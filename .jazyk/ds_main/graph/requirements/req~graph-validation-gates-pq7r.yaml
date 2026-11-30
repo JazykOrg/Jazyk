@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-pq7r
+statement: An entity name that looks like syntax needs a note to explain the concept.
+entities:
+- ent:validation-gates
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: An entity name that looks like syntax rather than a concept (a file path, a CLI flag, a markdown term) is rejected unless the call carries an explaining `note`.

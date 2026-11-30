@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-sub-agents-q1c8
+requirement: req:agent-runtime-sub-agents-h3pd
+statement: Spawn and message children while their parent is active. Runtime handles both calls before MCP, records ordinary receipts and starts turns concurrently.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/sub-agents
+  quote: The agent tools join the run's catalog. Their calls are answered by the runtime before the serving sees them, and their results are ordinary tool receipts. - `spawn_agent` and `message_agent` start a sub-agent turn at once. The turn runs beside the parent, polled with the parent's run on the same owner thread, or awaited from its own thread. Its result answers a waiting call or waits for delivery.

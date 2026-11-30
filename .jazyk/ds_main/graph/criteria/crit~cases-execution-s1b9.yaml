@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cases-execution-s1b9
+requirement: req:cases-execution-56fx
+statement: Given two benchmark cases use the same initial fixture, each begins with its own fresh sandbox and writes no changes to the active project graph.
+given: Given two benchmark cases use the same initial fixture,
+then: each begins with its own fresh sandbox and writes no changes to the active project graph.
+kind: positive
+source:
+  doc: docs/benchmark/cases.md
+  section: /cases/execution
+  quote: |-
+    Each case runs in a fresh sandbox store seeded from `given`. The project graph is
+      never touched.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-style-q8fv
+statement: Site code blocks copy actual graph and tool output from a run, with line condensation for display.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/style
+  quote: '- Code blocks are real output: trace events, shard YAML, cards, and terminal lines are copied from a run, condensed where a line would wrap, never invented.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-chat-tools-byk2~req:tools-conversational-graph-edits-a35h
+verdict: consistent
+statements:
+  req:tools-chat-tools-byk2: 9d0b69bc184b8fcd
+  req:tools-conversational-graph-edits-a35h: 515b572ea2b9ef77

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-the-catalog-n1vs
+requirement: req:reconciler-the-catalog-6402
+statement: Given the graph has no applicable limit, dangling reference or other input for a given GC kind, the registry does not derive that kind merely because the feature exists.
+given: Given the graph has no applicable limit, dangling reference or other input for a given GC kind,
+then: the registry does not derive that kind merely because the feature exists.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-catalog
+  quote: Compile goals bring the graph in line with the documents. GC goals restructure and tidy. `M` mandatory, `O` optional, `O→M` optional until the hard threshold, `B` blocked on a human. A kind derives only when its input exists in the graph; nothing enumerates features. Each kind's page states its gate, its hints, its contract paragraph, and its tools.

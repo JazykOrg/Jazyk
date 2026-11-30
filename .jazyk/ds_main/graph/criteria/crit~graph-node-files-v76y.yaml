@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-node-files-v76y
+requirement: req:graph-node-files-tabp
+statement: Given the derived output is missing but authored graph facts remain, relationships and machines can be rebuilt without adding a view definition.
+given: Given the derived output is missing but authored graph facts remain,
+then: relationships and machines can be rebuilt without adding a view definition.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: Relationships and state machines are rebuilt under `derived/graph/`. Missing derived files are recomputed from current facts. Views remain authored files under `graph/views/`; a query expands only an existing view.

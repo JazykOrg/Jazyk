@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pm-graph-to-tracker-items-j14f
+statement: A tracker item shows derived ledger verification state.
+entities:
+- ent:project-management
+sources:
+- doc: docs/consumers/pm.md
+  section: /project-management/graph-to-tracker-items
+  quote: |-
+    - A ledger row maps to the item's verification state
+      ([status is derived](./gen.md#status-is-derived-never-stored)): `verified`,
+      `unimplemented`, `failing`, or stale.

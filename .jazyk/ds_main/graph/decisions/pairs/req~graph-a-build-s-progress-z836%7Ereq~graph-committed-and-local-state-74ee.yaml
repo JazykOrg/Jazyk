@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-a-build-s-progress-z836~req:graph-committed-and-local-state-74ee
+verdict: consistent
+statements:
+  req:graph-a-build-s-progress-z836: 1cdf5f06fcccdec2
+  req:graph-committed-and-local-state-74ee: fd80b01ffe41f22b

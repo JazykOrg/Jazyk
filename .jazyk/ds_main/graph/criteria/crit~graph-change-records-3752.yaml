@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-change-records-3752
+requirement: req:graph-change-records-46c3
+statement: Given a session explicitly fails one goal, the committed finding records the goal kind, target and reason, and blocks that matching goal while the failure evidence applies.
+given: Given a session explicitly fails one goal,
+then: the committed finding records the goal kind, target and reason, and blocks that matching goal while the failure evidence applies.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: |-
+    A goal a
+    session marks failed becomes a `goal-failed` [diagnostic](./model/diagnostic.md) on its
+    target. The diagnostic blocks the matching goal while the failure stands. A person
+    can answer or resolve the diagnostic. Qualifying changes in evidence reopen the goal
+    under [parked and failed](./reconciler.md#parked-and-failed).

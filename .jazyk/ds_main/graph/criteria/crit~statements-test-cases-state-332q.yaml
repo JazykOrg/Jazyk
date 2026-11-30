@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-test-cases-state-332q
+requirement: req:statements-test-cases-state-san8
+statement: A test-case section states an observable result already recorded as an exact quoted criterion. The section is treated as normative and the criterion quote can serve as coverage evidence.
+given: A test-case section states an observable result already recorded as an exact quoted criterion.
+then: The section is treated as normative and the criterion quote can serve as coverage evidence.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/test-cases-state-obligations
+  quote: A test-case section is normative. A quoted criterion can cover the section.

@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-aa6w
+statement: Reads are public. Compiler writes stage in a goal batch; authorized chat or the raw writable graph mode may commit independent changesets, with edit_graph grouping atomic edits.
+entities:
+- ent:compiler
+- ent:mcp-server
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools
+  quote: |-
+    Read tools are public. Write tools stage into an
+    open changeset: a session's batch, an MCP batch claimed with `begin_goals`, or a raw
+    changeset per call in writable chat or under `jazyk mcp graph --write`. Chat also
+    accepts independent atomic transactions through `edit_graph`. A compiler worker
+    without an open batch is rejected toward `begin_goals`.

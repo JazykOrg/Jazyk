@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-medium-is-decided-once-yp34
+requirement: req:gen-the-medium-is-decided-once-hmfh
+statement: Given a built-medium manifest omits its build command on first submission, the worker receives one corrective opportunity before missing build evidence can fail generation.
+given: Given a built-medium manifest omits its build command on first submission,
+then: the worker receives one corrective opportunity before missing build evidence can fail generation.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-medium-is-decided-once-before-anything-is-generated
+  quote: |-
+    - Under `produced: built`, recording a build is not optional. The manifest step is
+      rejected when it records none and none is recorded yet, with one corrective retry,
+      the same gate that catches an unrunnable test command. A generator that cannot name
+      the command that produces the artifact has not produced it.

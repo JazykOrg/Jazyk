@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-file-ownership-and-edt0
+requirement: req:gen-file-ownership-and-x53g
+statement: Given a file reply includes a redundant deliverable-name prefix and no corresponding subdirectory exists, the worker removes the prefix and reports the repair.
+given: Given a file reply includes a redundant deliverable-name prefix and no corresponding subdirectory exists,
+then: the worker removes the prefix and reports the repair.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - A path that starts with the deliverable directory's own name (`handbook/hiring.md`
+      when the deliverable is `handbook`) while the deliverable holds no directory of that
+      name restates the root. The file tools, `record_generation`, and `record_binding`
+      strip the prefix, keep the path under the root (`hiring.md`), and say so in the
+      reply's `note`, so the worker learns the convention. A deliverable that holds a
+      directory of that name keeps the path as given. The organization handbook's
+      generation once wrote every page one level too deep, under `handbook/handbook/`.

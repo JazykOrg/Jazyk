@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-acp-bridge-mr4n
+statement: External agents can drive compiler batches through MCP with CLI compile semantics.
+entities:
+- ent:compiler
+- ent:mcp-server
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-acp-bridge
+  quote: An external agent can also drive compilation itself by claiming goal batches over [MCP](../frontends/mcp.md#compilation-over-mcp), with the same semantics as `jazyk compile`.

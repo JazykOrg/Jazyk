@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-tests-tie-criteria-to-the-3wbs
+requirement: req:gen-tests-tie-criteria-to-the-r18y
+statement: Given generation proposes a current programmatic declaration and a valid LLM judgment declaration, required executable tests run through run_tests while the LLM judgment stays pending until Review.
+given: Given generation proposes a current programmatic declaration and a valid LLM judgment declaration,
+then: required executable tests run through run_tests while the LLM judgment stays pending until Review.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    Recording files or declarations does not invent execution evidence. A generation
+    cannot close with missing or stale required test declarations, or incomplete required
+    programmatic execution. Programmatic verdicts come from `run_tests`. Valid judgment
+    test declarations remain unjudged until the separate Review action. Generation
+    does not invent a passing verdict or require Review before producing the artifact.

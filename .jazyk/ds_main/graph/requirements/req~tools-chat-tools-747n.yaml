@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-chat-tools-747n
+statement: Creation inserts quoted prose at the chosen place or section end and references existing entities. Retraction removes one selected sentence and source atomically, requiring a section for multiple sources and an exact quote for a same-section tie. The requirement survives while other sources remain. Deleting its last quote records dependent retrace work.
+entities:
+- ent:conversational-mcp-tools
+- ent:requirement
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/chat-tools
+  quote: |-
+    - `add_requirement({doc, section, after_quote?, text, statement, entities})`: insert
+      `text` into the section (after the located `after_quote`, or at the section's end)
+      and stage the requirement sourced from it. The entities must exist; search before
+      naming them.
+    - `retract_requirement({id, reason, section?, quote?})` removes the selected
+      sentence and source in one changeset. A requirement with multiple sources needs
+      a `section` (`doc#section`). Give the exact `quote` when that section has several sources.
+      Other locations stay attached. Removing the last source from a quoted requirement deletes it.
+      `retrace` derives where a view or instance referenced the deleted requirement.

@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-section-tree-t527
+statement: Preamble at / covers text before any heading or heading-free prose, without title or parent. It participates in coverage and reconciliation. Blank-only files have no sections.
+entities:
+- ent:parser
+- ent:compiler
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/section-tree
+  quote: |-
+    Content before the first heading, and a document with no headings at all, forms a
+    `preamble` section referenced `/`, with no title and no parent. Its whole text is its
+    body: it owes [coverage](./compilation.md#coverage) and derives a `reconcile-section`
+    goal like any heading section with a body. No prose is invisible to extraction because
+    of where it sits. A file of only blank lines yields no sections (that is
+    [`empty-file`](./compilation.md#checks) territory).

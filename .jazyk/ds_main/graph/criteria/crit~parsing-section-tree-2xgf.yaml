@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-section-tree-2xgf
+requirement: req:parsing-section-tree-0bxw
+statement: Given a Markdown heading contains a list and a blockquote, both remain within the containing section instead of becoming child sections.
+given: Given a Markdown heading contains a list and a blockquote,
+then: both remain within the containing section instead of becoming child sections.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/section-tree
+  quote: |-
+    List items and blockquotes stay inside their section's body; no handler produces a
+    section for them. The closed list of kinds names only what a handler produces today,
+    and a handler that splits finer adds its kinds when it lands.

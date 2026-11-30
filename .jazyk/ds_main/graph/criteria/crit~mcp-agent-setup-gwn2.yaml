@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-gwn2
+requirement: req:mcp-agent-setup-xcaw
+statement: Detecting Codex on PATH or its VS Code extension enables setup and writes [mcp_servers.jazyk] in .codex/config.toml.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `codex` | Codex (CLI, VS Code extension) | `codex` on `PATH`, the `openai.chatgpt` extension | project file | `.codex/config.toml` (`[mcp_servers.jazyk]`) |'

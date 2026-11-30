@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-6x4g
+statement: npm packages list jazyk.org as homepage. The editor is served at jazyk.dev.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution
+  quote: Every npm package declares `https://jazyk.org` as its homepage. The editor remains at `jazyk.dev`.

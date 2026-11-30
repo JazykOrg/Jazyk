@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-slash-commands-82be~req:graph-a-build-s-progress-330v
+verdict: consistent
+statements:
+  req:acp-slash-commands-82be: e1b4cf93a35fe5d4
+  req:graph-a-build-s-progress-330v: ff9d5fcefa54c82c

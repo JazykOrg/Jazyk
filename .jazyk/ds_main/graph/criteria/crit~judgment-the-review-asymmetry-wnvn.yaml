@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:judgment-the-review-asymmetry-wnvn
+requirement: req:judgment-the-review-asymmetry-9y9m
+statement: Given two apparently similar nodes whose source scopes leave a credible difference unresolved, judgment retains both nodes and reports the uncertainty.
+given: Given two apparently similar nodes whose source scopes leave a credible difference unresolved,
+then: judgment retains both nodes and reports the uncertainty.
+kind: positive
+source:
+  doc: docs/compiler/concepts/judgment.md
+  section: /judgment/the-review-asymmetry
+  quote: |-
+    A wrong delete destroys information; a missed duplicate leaves a finding. When in doubt,
+    a session keeps both nodes and files a diagnostic. The asymmetry governs every judgment
+    goal: merges, deletes, and contradiction verdicts in
+    [`rejudge-pair`](../goals/rejudge-pair.md), [`review-entity`](../goals/review-entity.md),
+    and [`dedupe-candidates`](../goals/dedupe-candidates.md). The `judgment` skill
+    ([`skills/judgment.md`](../skills/judgment.md)) carries it into those sessions.

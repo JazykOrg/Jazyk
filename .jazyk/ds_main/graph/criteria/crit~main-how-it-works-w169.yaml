@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-how-it-works-w169
+requirement: req:main-how-it-works-06gn
+statement: Derive the board twice from identical documents, graph and committed change records. Verify both produce the same ready goal identities and causes.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: The deterministic [reconciler](./compiler/reconciler.md) derives goals from the documents, the graph, and the change records earlier commits left behind.

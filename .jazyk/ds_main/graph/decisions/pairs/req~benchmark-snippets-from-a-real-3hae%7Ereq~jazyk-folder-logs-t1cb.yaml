@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-snippets-from-a-real-3hae~req:jazyk-folder-logs-t1cb
+verdict: consistent
+statements:
+  req:benchmark-snippets-from-a-real-3hae: b71e4048cb2a4c33
+  req:jazyk-folder-logs-t1cb: 4996cc3b75e5918e

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-deployment-and-atk4
+requirement: req:agent-runtime-deployment-and-ga96
+statement: Race terminal Stop with reclaim and inspect a separately suspended job. Stop wins, while suspension preserves original limits, deadline, billing, consumed input and the streamed cursor without duplicate text.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/deployment-and-stop
+  quote: Stop is final. It wins over reclaim and does not auto-resume. Suspension does not reset limits, extend task deadlines, create a new billed turn or redeliver input. Partial model text is provisional and restored from stable message identities. Recovery reconciles retained job chat events after the saved workspace cursor. Their already published model prefix is added to the active request receipt, so replaying a saved complete response does not append that prefix again.

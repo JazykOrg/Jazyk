@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-over-limit-views-fj7d
+statement: The diagram title reports auto-collapsed subtree counts or exceeded members, edges or participants.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/over-limit-views
+  quote: 'Both cases mark the picture. The `title` line carries the view''s title with the suffix `(collapsed: n subtrees over limit)`, or `(over limit: n members)`, `(over limit: n edges)`, or `(over limit: n participants)` when nothing could collapse, naming the limit that was crossed.'

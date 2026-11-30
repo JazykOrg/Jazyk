@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-node-kinds-nckp
+statement: The graph supports multiple subject media using the same kinds and open stereotypes.
+entities:
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: The graph is medium-neutral. Nothing enumerates stereotypes, and the same kinds read a software system, a slide deck, an organization, or a novel. The model adapts to what it reads.

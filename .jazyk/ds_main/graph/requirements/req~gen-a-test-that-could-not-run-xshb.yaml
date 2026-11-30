@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-a-test-that-could-not-run-xshb
+statement: A test command that cannot run clears previous verdict evidence, retains the new output, and leaves the row unverified with runner-failed.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/runners/a-test-that-could-not-run-says-nothing
+  quote: |-
+    A command that never executed has not judged the requirement, so the row reads
+    `unverified` with reason `runner-failed` and keeps the output as evidence. The run
+    clears any previous verdict: it moved the row's `lastRun` and learned nothing, so the
+    honest state is unknown, not yesterday's answer restated with today's timestamp.
+    Recording it as `failing` would blame the deliverable for a broken machine, and the two
+    are indistinguishable in a status table.

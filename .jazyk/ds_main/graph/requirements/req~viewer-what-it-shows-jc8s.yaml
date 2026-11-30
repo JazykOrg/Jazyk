@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:viewer-what-it-shows-jc8s
+statement: The viewer entity card shows identity, scope, definition, aliases, quoted mentions, associated requirements and the shared entity card sections.
+entities:
+- ent:viewer
+sources:
+- doc: docs/frontends/viewer.md
+  section: /viewer/what-it-shows
+  quote: 'Entities: id, `name`, `scope` when not `public`, `definition`, `aliases`, mentions (document, section, and the located `quote`), the requirements referencing the entity, and the sections of the [entity card](../consumers/docsgen.md#entity-cards) (the shared card model, `card.rs`), every link an anchor to another card in the same file: - `sits in`: the breadcrumb from the scope root down to the entity, each ancestor a link to its card (the scope root to its level section), the entity itself last and unlinked. This is the link up.'

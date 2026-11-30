@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-execution-profile-xazs
+statement: Injected isolated task runtime serves saved task IDs and imports reports/products as local. Without runtime programmatic rows stay pending CI. LLM verification uses supplied transport. Hosted jobs provide compile/gen/verify/audit. Virtual file generation retains normal gates.
+entities:
+- ent:hosted-runtime
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: An injected task runtime runs saved finite tasks in isolated containers. Programmatic tests and builds use `task:<id>` and the same report and product import rules as local execution. Without an injected runtime, programmatic rows remain in `pendingCi` without a pass or fail. LLM verification uses the supplied model transport and files in the snapshot. `POST /api/jobs` supports `compile`, `gen`, `verify`, and `audit`. Source and test generation edit virtual files through the same tool gates. See [task runtimes](./task-runtime.md).

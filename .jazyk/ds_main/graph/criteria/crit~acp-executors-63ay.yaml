@@ -1,0 +1,23 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-executors-63ay
+requirement: req:acp-executors-77r5
+statement: Inspect routing for goal kinds and classes with and without executor overrides. Native ACP uses the default profile when neither applies.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/executors
+  quote: |-
+    The `[acp]` profile is the executor for every session unless an override names
+    another. The [`[executors]` settings](../compiler/project-settings.md#executors) map
+    a goal kind or a goal class to a profile, so extraction can run on a cheap agent
+    while GC judgment runs on the strongest one available. E.g.:
+
+    ```toml
+    [acp]
+    agent = "embedded"
+
+    [executors]
+    gc = "claude"                    # every GC goal kind
+    reconcile-section = "embedded"   # one compile goal kind
+    ```

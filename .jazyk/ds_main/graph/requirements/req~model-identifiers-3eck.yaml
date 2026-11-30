@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-identifiers-3eck
+statement: Section IDs join the document path and internal reference with a hash delimiter. Goal IDs contain kind and target, and loaded sets mint expansion handles.
+entities:
+- ent:graph-identifiers
+sources:
+- doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: 'Section: a document path plus an internal reference, joined by `#`. E.g. `docs/cli.md#/cli/commands`. See [parsing](./parsing.md#references). - Goal: `g:<kind>:<target>`, the target a node id, a section reference, a document path, or a pair `req:a~req:b`. Goals are derived, never stored. See [goal derivation](./reconciler.md#goal-derivation). - Expansion handle: `h:<target>:<axis>`, minted by the loaded set. See [policy](./context.md#policy).'

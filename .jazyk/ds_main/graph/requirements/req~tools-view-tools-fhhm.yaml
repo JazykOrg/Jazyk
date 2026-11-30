@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-view-tools-fhhm
+statement: Deleting a view removes its authored definition and rendering without deleting semantic facts or recreating it automatically.
+entities:
+- ent:mcp-write-tools
+- ent:diagram
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/view-tools
+  quote: |-
+    `delete_view({id, reason})` deletes the definition and its rendering, never its
+      semantic facts. No recomputation recreates it.

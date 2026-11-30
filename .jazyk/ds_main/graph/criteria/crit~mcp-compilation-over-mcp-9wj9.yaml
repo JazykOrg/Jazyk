@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-9wj9
+requirement: req:mcp-compilation-over-mcp-en5p
+statement: Scheduled batch IDs combine generation and index. Repacking can change the goals at the same index before commit, and an advancing generation changes new IDs.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: 'A batch id is `b<generation>-<n>`: the generation the board derives from and an index assigned in that board. An ID in a listing is not a reservation. Opening or closing another batch can change the goals a listed ID names without changing the graph generation. A commit also changes the generation used in newly scheduled IDs.'

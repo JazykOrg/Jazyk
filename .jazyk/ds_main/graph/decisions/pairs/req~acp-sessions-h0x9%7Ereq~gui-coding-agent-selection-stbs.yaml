@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-sessions-h0x9~req:gui-coding-agent-selection-stbs
+verdict: consistent
+statements:
+  req:acp-sessions-h0x9: a615e69a284c39e2
+  req:gui-coding-agent-selection-stbs: 799668f5faff9406

@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-references-ndpm
+statement: 'Full section refs join document path and internal reference using #. Relative linked docs feed the scheduling graph.'
+entities:
+- ent:parser
+- ent:compiler
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/references
+  quote: |-
+    The full reference joins the document path and the internal reference with `#`.
+      E.g. `docs/cli.md#/cli/commands/compile`.
+    - Links between documents in the source (relative markdown links) are recorded and feed
+      the [reconciler's scheduling](./reconciler.md#scheduling) as the document link graph.

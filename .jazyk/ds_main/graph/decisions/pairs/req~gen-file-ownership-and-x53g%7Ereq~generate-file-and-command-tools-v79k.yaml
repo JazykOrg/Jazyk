@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-file-ownership-and-x53g~req:generate-file-and-command-tools-v79k
+verdict: consistent
+statements:
+  req:gen-file-ownership-and-x53g: dc5c026f331dfaca
+  req:generate-file-and-command-tools-v79k: 13889946508fb114

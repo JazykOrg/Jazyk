@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-a-build-p7hq
+requirement: req:compilation-a-build-vwtv
+statement: Stop after progress is recorded and inspect the run file. It retains progress until another build resumes or replaces the run.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: The build's progress (what it parked and why) stays in its run file until the next build resumes or replaces it ([a build's progress](./graph.md#a-builds-progress)).

@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:offline-pair-ranking-evaluation
+name: Offline pair ranking evaluation
+definition: Offline pair ranking evaluation compares review ordering and budgets on a frozen set of candidate pairs and supplied labels.
+parent: ent:benchmark
+mentions:
+- doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/compare-review-budgets
+  quote: 'Offline pair ranking evaluation: Offline pair ranking evaluation compares review ordering and budgets on a frozen set of candidate pairs and supplied labels.'

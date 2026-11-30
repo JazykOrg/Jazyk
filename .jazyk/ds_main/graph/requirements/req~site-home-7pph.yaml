@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-home-7pph
+statement: The home pitch explains downstream application of documentation changes and upstream reporting of holes, ambiguity, and contradictions.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/pages/home
+  quote: 'A change to the docs trickles down to the code, including migration, deployment, rollback. A problem downstream trickles up to the docs as a warning or an error: a hole, an ambiguity, a contradiction.'

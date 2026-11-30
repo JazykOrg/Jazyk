@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-status-6hm7
+statement: Status costs reads graph and journal without deriving the board, sending model calls or writing. It summarizes the whole journal since the store began and is distinct from last-build cost.
+entities:
+- ent:cli-status-and-spend
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: '`jazyk status --costs` prints the cost report instead of the status lines: what the whole journal spent, so a change to a contract or a skill can be judged on cost as well as on quality. It reads the [journal](../compiler/graph.md#journal) and the graph and nothing else: no board, no LLM call, no write. The journal spans every build since the store began (an [archive](../compiler/graph.md#store-version) starts it over), so the report covers every build, where `costs` in `build.yaml` covers the last one.'

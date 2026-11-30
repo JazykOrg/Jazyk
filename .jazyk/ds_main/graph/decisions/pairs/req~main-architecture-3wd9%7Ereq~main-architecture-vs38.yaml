@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:main-architecture-3wd9~req:main-architecture-vs38
+verdict: consistent
+statements:
+  req:main-architecture-3wd9: 1ef6f870041c457b
+  req:main-architecture-vs38: 6ab6bdbbce980d75

@@ -45,13 +45,31 @@ impl McpServer {
     // JSON-RPC error stays for an unknown method or tool, a call without a name, and a
     // stopped or suspended run. Mirrors docs/frontends/mcp.md#toolsets.
     pub fn handle(&self, method: &str, params: &Value) -> Result<Value, (i64, String)> {
-        if method == "tools/call" {
+        if method == "tools/call"
+            && params["name"] == "begin_goals"
+            && params["arguments"]["goals"]
+                .as_array()
+                .is_some_and(Vec::is_empty)
+            && self
+                .modes
+                .iter()
+                .any(|mode| mode == "compile" || mode == "chat")
+        {
+            return Ok(text_result(
+                json!({"error": {"rule": "empty-goal-selection",
+                    "message": "pass at least one ready goal ID, or omit goals and batch to let the scheduler pick the next ready batch"}}),
+                true,
+            ));
+        }
+        if method == "tools/call" && !super::review_scope::exact_call(params) {
             if let Some(refused) = self.select_batch(params) {
                 return Ok(refused);
             }
         }
-        let parked_for_begin =
-            method == "tools/call" && params["name"] == "begin_goals" && self.park_active();
+        let parked_for_begin = method == "tools/call"
+            && params["name"] == "begin_goals"
+            && !super::review_scope::exact_call(params)
+            && self.park_active();
         let mut reply = self.route(method, params);
         // A begin that opened nothing leaves the batch it parked active again.
         if parked_for_begin && self.open.lock().unwrap().is_none() {
@@ -724,21 +742,24 @@ impl McpServer {
         }
         let routed = crate::webapi::sets::route("/", params["arguments"].clone())
             .map_err(|e| (-32602, e.1))?;
+        let exact = super::review_scope::exact_call(params);
         let ids = if let Some(id) = routed.selector.as_deref() {
             vec![w.select(id).map_err(|e| (-32602, e.1))?.id.clone()]
         } else if w.sets.len() == 1 {
             vec![w.sets[0].id.clone()]
-        } else if matches!(
-            name,
-            "search"
-                | "goals"
-                | "graph_status"
-                | "diagnostics"
-                | "binding_tasks"
-                | "generation_tasks"
-                | "verification_tasks"
-                | "decompile_tasks"
-        ) {
+        } else if !exact
+            && matches!(
+                name,
+                "search"
+                    | "goals"
+                    | "graph_status"
+                    | "diagnostics"
+                    | "binding_tasks"
+                    | "generation_tasks"
+                    | "verification_tasks"
+                    | "decompile_tasks"
+            )
+        {
             w.sets.iter().map(|s| s.id.clone()).collect()
         } else {
             return Err((
@@ -749,43 +770,71 @@ impl McpServer {
         let mut replies = Vec::new();
         let mut children = self.children.lock().unwrap();
         for id in ids {
-            if name != "abandon_goals"
+            let config_moved = name != "abandon_goals"
                 && children
                     .get(&id)
-                    .is_some_and(|s| *s.config_revision.lock().unwrap() != w.hash)
-            {
-                if children[&id].open.lock().unwrap().is_some() {
+                    .is_some_and(|s| *s.config_revision.lock().unwrap() != w.hash);
+            if config_moved {
+                if children[&id].open.lock().unwrap().is_some()
+                    || (exact && !children[&id].parked.lock().unwrap().is_empty())
+                {
                     return Err((
                         -32602,
                         "configuration changed during the open batch; abandon it before continuing"
                             .into(),
                     ));
                 }
-                children.remove(&id);
-            }
-            if !children.contains_key(&id) {
-                let p = w.resolve(Some(&id)).map_err(|e| (-32602, e.1))?;
-                let mut child = Self::with_bridge(
-                    p.clone(),
-                    p.out.clone(),
-                    self.modes.clone(),
-                    self.write,
-                    self.bridge.clone(),
-                );
-                // A set's call runs under the transport's request: one interrupt record.
-                child.interrupts = self.interrupts.clone();
-                child.handle_local("initialize",&json!({"clientInfo":{"name":self.client.lock().unwrap().clone().unwrap_or_else(||"agent".into())}}))?;
-                *child.identity.lock().unwrap() = self.identity.lock().unwrap().clone();
-                children.insert(id.clone(), child);
+                if !exact {
+                    children.remove(&id);
+                }
             }
             let mut local = params.clone();
             local["arguments"] = routed.body.clone();
             if let Some(o) = local["arguments"].as_object_mut() {
                 o.remove("setId");
             }
-            let reply = children[&id].handle_local(method, &local)?;
+            let reply = if exact && (config_moved || !children.contains_key(&id)) {
+                // Discovery or a refusal must not create a worker or transcript.
+                let p = w.resolve(Some(&id)).map_err(|e| (-32602, e.1))?;
+                let mut child = Self::without_transcript(
+                    p.clone(),
+                    p.out.clone(),
+                    self.modes.clone(),
+                    self.write,
+                    self.bridge.clone(),
+                );
+                child.interrupts = self.interrupts.clone();
+                *child.client.lock().unwrap() = self.client.lock().unwrap().clone();
+                *child.identity.lock().unwrap() = self.identity.lock().unwrap().clone();
+                let reply = child.handle_local(method, &local)?;
+                if name == "begin_goals" && reply["isError"] != true {
+                    child.start_transcript();
+                    children.insert(id.clone(), child);
+                }
+                reply
+            } else {
+                if !children.contains_key(&id) {
+                    let p = w.resolve(Some(&id)).map_err(|e| (-32602, e.1))?;
+                    let mut child = Self::with_bridge(
+                        p.clone(),
+                        p.out.clone(),
+                        self.modes.clone(),
+                        self.write,
+                        self.bridge.clone(),
+                    );
+                    // A set's call runs under the transport's request: one interrupt record.
+                    child.interrupts = self.interrupts.clone();
+                    child.handle_local("initialize",&json!({"clientInfo":{"name":self.client.lock().unwrap().clone().unwrap_or_else(||"agent".into())}}))?;
+                    *child.identity.lock().unwrap() = self.identity.lock().unwrap().clone();
+                    children.insert(id.clone(), child);
+                }
+                children[&id].handle_local(method, &local)?
+            };
             let text = reply["content"][0]["text"].as_str().unwrap_or_default();
             let mut result: Value = serde_json::from_str(text).unwrap_or_else(|_| json!(text));
+            let endpoints = result
+                .as_object_mut()
+                .and_then(|result| result.remove("reviewEndpoints"));
             let opening = match name {
                 "begin_goals" if reply["isError"] != true => Some(&mut result),
                 "done" => result.get_mut("began"),
@@ -805,6 +854,21 @@ impl McpServer {
                     goals
                         .into_iter()
                         .map(|row| qualify_opening_goal(row, &id))
+                        .collect(),
+                );
+            }
+            if let Some(Value::Object(endpoints)) = endpoints {
+                // Qualify endpoint IDs without interpreting the verbatim evidence as IDs.
+                result["reviewEndpoints"] = Value::Object(
+                    endpoints
+                        .into_iter()
+                        .map(|(key, mut endpoint)| {
+                            if let Some(resolved) = endpoint["resolvedId"].as_str() {
+                                endpoint["resolvedId"] =
+                                    json!(crate::webapi::sets::qualify(resolved, &id));
+                            }
+                            (crate::webapi::sets::qualify(&key, &id), endpoint)
+                        })
                         .collect(),
                 );
             }

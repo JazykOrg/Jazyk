@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-runners-3hmm
+requirement: req:gen-runners-n2vg
+statement: Given two selected JUnit cases use one saved task and the fresh report omits one case, the task executes once and only the reported case receives a verdict.
+given: Given two selected JUnit cases use one saved task and the fresh report omits one case,
+then: the task executes once and only the reported case receives a verdict.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/runners
+  quote: |-
+    - A `task:<id>` reference runs through the task runtime. The verification package
+      directs the agent to `run_tests`, not to a shell command named `task:<id>`.
+      Each selected saved task runs once after the build. Its JUnit cases supply separate
+      verdicts by test name; an exit-zero suite can contain failing cases. Skipped,
+      missing, ambiguous, and uncollected cases remain unverified. A selection may mix
+      saved tasks and legacy commands. Native runners execute both; hosted runners
+      return legacy commands as pending. Neither silently drops the other.

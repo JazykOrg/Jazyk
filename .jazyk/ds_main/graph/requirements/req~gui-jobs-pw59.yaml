@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-pw59
+statement: Stopping reports cancelRequested until cleanup completes, then cancelled. The provider request is cancelled where supported and otherwise its eventual reply is ignored.
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: The job reports `cancelRequested` while stopping and `cancelled` after cleanup. The provider request is cancelled where supported; otherwise its eventual reply is ignored.

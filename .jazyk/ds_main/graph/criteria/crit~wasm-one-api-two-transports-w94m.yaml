@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-one-api-two-transports-w94m
+requirement: req:wasm-one-api-two-transports-ws6q
+statement: Call a supported read through browser dispatch. It accepts the native method, path and JSON request shape and returns a status/body envelope.
+when: Call a supported read through browser dispatch.
+then: It accepts the native method, path and JSON request shape and returns a status/body envelope.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/one-api-two-transports
+  quote: '- `crate::gui` is the native transport: axum handlers, each a thin wrapper that loads the store off the async runtime and calls one of those functions. - `crate::webapi::dispatch` is the browser transport: one `request(method, path, body)` that routes the same method and the same path to the same functions and answers the same JSON. The browser request envelope is `{ status, body }`. Hosts translate a native HTTP response or a WASM module response into that shape. Engine endpoints do not depend on the application transport adapter.'

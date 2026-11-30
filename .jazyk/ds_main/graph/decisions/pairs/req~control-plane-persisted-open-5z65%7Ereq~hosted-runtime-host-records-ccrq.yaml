@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-persisted-open-5z65~req:hosted-runtime-host-records-ccrq
+verdict: consistent
+statements:
+  req:control-plane-persisted-open-5z65: 5a5048087445aaa7
+  req:hosted-runtime-host-records-ccrq: f5a840b331660072

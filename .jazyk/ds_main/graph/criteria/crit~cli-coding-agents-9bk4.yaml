@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-coding-agents-9bk4
+requirement: req:cli-coding-agents-wjrb
+statement: For each supported coding CLI, setup writes the Jazyk MCP entry to its specified config. Claude Code also gets local approval, and OpenCode reuses an existing opencode.jsonc.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/coding-agents
+  quote: 'Claude Code: `.mcp.json`, with approval in `.claude/settings.local.json`. - Codex: `.codex/config.toml`. - Gemini CLI: `.gemini/settings.json`. - OpenCode: `opencode.json`, or existing `opencode.jsonc`. - Pi: `.pi/mcp.json`. - Factory Droid: `.factory/mcp.json`.'

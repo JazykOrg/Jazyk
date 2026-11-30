@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-test-artifact-selection-1sam~req:gen-tests-tie-criteria-to-the-r18y
+verdict: consistent
+statements:
+  req:gen-test-artifact-selection-1sam: 65b0396f2e31d60f
+  req:gen-tests-tie-criteria-to-the-r18y: 2d06899d253fe772

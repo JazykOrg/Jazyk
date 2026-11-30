@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-local-supervision-qv54
+statement: Separate local run owner and observer. Cancelling its MCP build or ACP owner stops child runs only; disconnection and other owners do not. Supervisor cancels independently of tools.
+entities:
+- ent:task-execution
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/local-supervision-and-ownership
+  quote: A local run stores its owning operation separately from its observer. MCP build cancellation and ACP session cancellation stop active child runs. Independent runs keep running when another session is cancelled. Connection loss alone does not cancel a run. The supervisor observes cancellation without a further tool call.

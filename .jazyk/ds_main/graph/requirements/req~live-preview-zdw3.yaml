@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:live-preview-zdw3
+statement: Deliver cumulative preview events in job order. On reconnect replay only the running job and reject older revisions. Clear provisional display on missing or truncated snapshots until a fresh snapshot arrives.
+entities:
+- ent:session
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/live-preview.md
+  section: /live-compilation-preview
+  quote: |-
+    Preview events are cumulative and ordered within the job. Reconnecting clients
+      replay only the current running job and reject older revisions. A missing or
+      truncated preview disables the provisional display until a fresh snapshot.

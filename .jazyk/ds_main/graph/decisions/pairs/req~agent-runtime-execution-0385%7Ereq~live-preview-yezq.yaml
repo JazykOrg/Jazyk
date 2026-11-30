@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-execution-0385~req:live-preview-yezq
+verdict: consistent
+statements:
+  req:agent-runtime-execution-0385: 5fcad6b4e561cae6
+  req:live-preview-yezq: 601e1c3802ef9abe

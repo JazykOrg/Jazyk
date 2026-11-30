@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-claude-md-and-hgzg
+statement: Append a managed AGENTS.md import to an existing Claude or Gemini instruction file that does not already import it. Use a relative import path.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/the-jazyk-section-of-agents-md/claude-md-and-gemini-md
+  quote: 'Claude Code reads `AGENTS.md` only where no `CLAUDE.md` exists. When a project''s `CLAUDE.md` (or `.claude/CLAUDE.md`, or `GEMINI.md`) exists and does not already import `AGENTS.md`, jazyk appends the import (`@../AGENTS.md` from `.claude/CLAUDE.md`): ```markdown <!-- JAZYK:BEGIN --> @AGENTS.md <!-- JAZYK:END -->'

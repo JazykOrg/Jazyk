@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-budgets-and-thresholds-f4zn
+statement: Batch sizing uses 24 rounds and 8 per section, and the embedded worker defaults to a maximum of 512 model round trips. Staging allows 1024 mutations and 96000 loaded characters.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits/budgets-and-thresholds
+  quote: Session budgets (24 rounds, 8 per section, as batch sizing; the embedded agent's flat stop of 512 model round-trips; 1024 mutations; 96000 characters of loaded context),

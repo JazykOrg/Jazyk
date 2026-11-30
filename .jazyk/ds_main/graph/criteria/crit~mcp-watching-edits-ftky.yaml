@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-watching-edits-ftky
+requirement: req:mcp-watching-edits-ghgn
+statement: Selected native document and Source files and project configuration are watched using size and modification fingerprints; irrelevant and compiler output events do not count.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop/watching-edits
+  quote: A native serving watches the project root with native file events from its first request until it exits. A file counts when it is `.jazyk/jazyk.toml` or a `docs` or `source` file of any document set. Its fingerprint is its size and modification time; an event that leaves every fingerprint unchanged records nothing, so editor temp files, renames, and Jazyk's own state writes never count.

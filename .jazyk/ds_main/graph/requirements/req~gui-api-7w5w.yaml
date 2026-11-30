@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-7w5w
+statement: '`GET /api/docsgen/{slug}` returns the rendered requirements document for an entity.'
+entities:
+- ent:gui-graph-inspection
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/docsgen/{slug}`: the rendered per-entity requirements document.'

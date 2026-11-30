@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-compile-and-garbage-6mwc
+statement: The deterministic commit sweep deletes orphaned facts, leaves redirects, and settles stranded diagnostics.
+entities:
+- ent:semantic-graph
+- ent:sweep
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: 'GC also names the store''s deterministic sweep at commit (orphaned facts deleted, tombstone redirects left, stranded diagnostics settled):'

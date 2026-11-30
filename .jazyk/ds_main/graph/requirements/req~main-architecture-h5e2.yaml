@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-architecture-h5e2
+statement: Documentation generation consumes renderer output.
+entities:
+- ent:renderer
+- ent:documentation-generation
+edges:
+- a: ent:renderer
+  b: ent:documentation-generation
+  type: association
+sources:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Renderer --> Docsgen;

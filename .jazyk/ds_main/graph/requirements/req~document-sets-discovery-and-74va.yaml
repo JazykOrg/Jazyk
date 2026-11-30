@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-discovery-and-74va
+statement: Invalid config reports the parse error and retains browsing/editing but blocks mapped operations, without stale fallback for writes.
+entities:
+- ent:project-settings
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/discovery-and-opening
+  quote: Invalid config keeps file browsing and config editing available. Show the parse error and suspend operations that require its mappings. Do not use stale mappings for writes while silently falling back to the last valid config.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-architecture-5h7z
+requirement: req:main-architecture-zk8a
+statement: A configured Markdown document containing natural-language prose appears in the parser output with its body text available to downstream reconciliation without an executable language annotation.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Docs --> Parser;

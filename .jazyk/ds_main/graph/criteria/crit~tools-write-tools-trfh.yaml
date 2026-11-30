@@ -1,0 +1,31 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-write-tools-trfh
+requirement: req:tools-write-tools-qq2m
+statement: Entity upsert keys by name, scope and supplied parent, validates containment and attributes, and requires true source or derived evidence before accepting a name or justified near-name.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `upsert_entity({name, definition?, aliases?, scope?, stereotype?, parent?, attributes?, mention?, provenance?, note?})`
+      → `{id, created}`. Keys on `name` plus `scope`, and `parent` joins the key when
+      given; a match updates instead of duplicating. Without `parent`, exactly one entity
+      with that name and scope may exist, whatever its parent; several matches is an error
+      naming the candidates and asking for `parent`
+      ([the natural key under containment](./concepts/identity.md#the-natural-key-under-containment)).
+      Exactly one of `mention: {section, quote}` (the quote provenance) or
+      `provenance: {derived: {from, reasoning}}` (an entity the documents do not state,
+      as [`abstract-entity`](./goals/abstract-entity.md) creates) is required; a session
+      never stages a decree. `stereotype` is free-form judgment. `parent` must resolve
+      and keep the tree acyclic ([containment](./model/entity.md#containment)).
+      `attributes` are `[{name, type?, value?, provenance?}]`, keyed by `name` within the
+      entity; an attribute without its own provenance takes the call's quote. A name
+      variant of an existing entity is rejected toward reusing that entity and recording
+      the wording as an alias; a `note` overrides and is kept on the new entity as
+      `distinct_from`, so the pair is never asked about again. A name that looks like syntax rather
+      than a concept is rejected unless `note` explains it
+      ([what is an entity](./model/entity.md#what-is-an-entity)); a name starting with an
+      article passes when a document writes it capitalized mid-sentence ("upstairs at The
+      Lantern Room"), since the article is then part of a proper name. Omit `scope` unless the
+      documents explicitly name a bounded context.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-capabilities-jhpp
+requirement: req:lsp-capabilities-d4ef
+statement: Changed or newly added sections show one Changed since last build lens on the heading, or the first line before a heading. Activating it invokes jazyk.showLastBuild.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Changed since last build: on the heading line of each section of the open document whose current text hashes differently from its stored section (the comparison the [dirty set](../compiler/reconciler.md#dirty-set) makes), one code lens `Changed since last build`. A section new since the last build counts as changed. The text before the first heading lenses on its first line. Clicking runs `jazyk.showLastBuild` (see [commands](#commands)).'

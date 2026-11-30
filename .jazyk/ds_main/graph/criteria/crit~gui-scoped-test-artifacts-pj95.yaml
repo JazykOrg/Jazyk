@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-scoped-test-artifacts-pj95
+requirement: req:gui-scoped-test-artifacts-qpsm
+statement: Inspect capabilities for testPaths and submit verify with nonempty project-relative test artifact paths and an explicit set. The API accepts this scoped form.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/scoped-test-artifacts
+  quote: 'The capability descriptor advertises `testPaths: true` when verify jobs support exact artifact selection. `POST /api/jobs` with `kind: verify` accepts nonempty `testPaths`, a list of project-relative test filenames, and an explicit `setId` to restrict the run to one set.'

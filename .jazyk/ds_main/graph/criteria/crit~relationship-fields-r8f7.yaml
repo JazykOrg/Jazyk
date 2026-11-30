@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:relationship-fields-r8f7
+requirement: req:relationship-fields-3vz4
+statement: Commit an edge whose author gives the endpoints in reverse lexical order. The derived file uses the lexically sorted relationship ID and lists members in that order, independently of edge direction.
+when: Commit an edge whose author gives the endpoints in reverse lexical order.
+then: The derived file uses the lexically sorted relationship ID and lists members in that order, independently of edge direction.
+kind: positive
+source:
+  doc: docs/compiler/model/relationship.md
+  section: /relationship/fields
+  quote: '- `id`: `rel:<a>~<b>`, with the two member entity slugs in lexical order. E.g. `rel:order-item~shopping-cart`. Each relationship has one file under `derived/graph/relationships/`. - `members: [a, b]`: the two entity ids, in the id''s order.'

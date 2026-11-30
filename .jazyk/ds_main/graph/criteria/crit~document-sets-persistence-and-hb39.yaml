@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-persistence-and-hb39
+requirement: req:document-sets-persistence-and-18vb
+statement: Detach a set and inspect its abandoned store. It appears as recoverable but supplies no active membership or implicitly reused ID.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: Removed IDs cannot be silently reused for an unrelated set. An externally deleted definition leaves an orphaned store visible for recovery; do not infer new memberships from it. - Archive/reset operations target a set store, never the enclosing `.jazyk` folder. A graph-version mismatch must not archive the config or other sets.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-scheduling-qjc3
+requirement: req:reconciler-scheduling-ktn7
+statement: Given an alignment batch remains in flight while a rederived board offers extraction work, the loop opens no extraction batch until the lower-tier in-flight work clears.
+given: Given an alignment batch remains in flight while a rederived board offers extraction work,
+then: the loop opens no extraction batch until the lower-tier in-flight work clears.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: '- Open batches only from the highest ready tier. While a batch the loop opened from a lower tier is in flight, open nothing from a higher tier: the barrier keeps alignment before ingest and ingest before judgment.'

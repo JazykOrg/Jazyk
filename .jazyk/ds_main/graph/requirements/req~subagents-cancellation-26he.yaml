@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-cancellation-26he
+statement: Stopping a conversation cascades to all running descendants; the operation delivers completed results and records remaining results as cancelled.
+entities:
+- ent:sub-agents
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/cancellation
+  quote: 'Stopping a conversation stops its running descendants. Each sub-agent''s stop signal is derived from its parent''s, so the stop cascades down the tree. - On a stop, the parent''s operation finalizes its cancellation: results that already finished are delivered, and the rest are recorded as cancelled.'

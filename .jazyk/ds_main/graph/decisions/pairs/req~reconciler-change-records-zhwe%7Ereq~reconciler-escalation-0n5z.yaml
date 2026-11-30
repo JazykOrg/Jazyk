@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-change-records-zhwe~req:reconciler-escalation-0n5z
+verdict: consistent
+statements:
+  req:reconciler-change-records-zhwe: 998d7651875a7833
+  req:reconciler-escalation-0n5z: a7d11687e85061ce

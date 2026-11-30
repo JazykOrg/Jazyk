@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:derive-criteria-gate-a4g9~req:rejudge-pair-tools-86cj
+verdict: consistent
+statements:
+  req:derive-criteria-gate-a4g9: dd851ec628bdda73
+  req:rejudge-pair-tools-86cj: c8ad759ba8c697fd

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-scheduling-xkh9
+requirement: req:reconciler-scheduling-968z
+statement: Given a build reaches its stopping point after compiler work, deterministic checks, diagram rendering, documentation generation and the final verdict still run.
+given: Given a build reaches its stopping point after compiler work,
+then: deterministic checks, diagram rendering, documentation generation and the final verdict still run.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: '- Re-derive the board. GC goals whose cone the commit quieted are ready; they run next, in a burst, before the loop returns to the compile tiers, unless the build budget is tight, in which case compile outranks GC. - Repeat until no goal is ready or a budget is spent. Then the deterministic tail runs: [checks](./compilation.md#checks), rendering, docsgen, the verdict. The tail needs no model, so whichever consumer emptied the board runs it.'

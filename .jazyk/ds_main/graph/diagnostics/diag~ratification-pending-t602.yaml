@@ -1,0 +1,26 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-t602
+rule: ratification-pending
+severity: info
+subjects:
+- ent:invented-choices
+message: ent:invented-choices is derived and no document states it.
+reasoning: Generation records invented choices for human review and reports the unattached part of an implementation. The exact Generation-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:generation, req:compilation-edit-paths-3bn7, req:gen-invented-choices-41ph, req:gen-invented-choices-6rzt, req:gen-invented-choices-bswq, req:gen-invented-choices-j70f, req:gen-invented-choices-m3jw, req:gen-pluggable-workers-tbzp, req:gen-the-unattached-remainder-0hjm, req:gen-the-unattached-remainder-7ezs, req:gen-the-unattached-remainder-8d9q, req:gen-the-unattached-remainder-wse3, req:generate-invented-choices-c951)
+lifecycle: resolved
+prompt:
+  question: 'Should docs/consumers/gen.md state it? "Invented choices: Generation records invented choices for human review and reports the unattached part of an implementation."'
+  options:
+  - label: Insert into docs/consumers/gen.md /generation/invented-choices
+    edit:
+      doc: docs/consumers/gen.md
+      section: /generation/invented-choices
+      old_text: ''
+      new_text: 'Invented choices: Generation records invented choices for human review and reports the unattached part of an implementation.'
+  - label: Retract
+    answer: retract
+  freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/consumers/gen.md /generation/invented-choices
+  status: applied

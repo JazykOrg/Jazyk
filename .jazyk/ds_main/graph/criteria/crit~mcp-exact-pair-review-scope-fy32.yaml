@@ -1,0 +1,30 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-exact-pair-review-scope-fy32
+requirement: req:mcp-exact-pair-review-scope-kqwy
+statement: A mixed-validity preview returns complete validScope and endpoint proof only for an eligible roster that fits one batch. Otherwise it preserves indexed mismatch order, reports eligible IDs and fingerprints without endpoints, and rechecks freshness and fit on opening.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    `review-scope-mismatch` reports
+    `mismatches` by goal with a machine-readable `reason`. For a partial preview,
+    the individually eligible entries must fit together in one scheduler batch and
+    within the serving's initial context budget, including loaded context, skills,
+    and endpoint evidence. A fitting subset is returned as `validScope` with
+    `reviewEndpoints` for those pairs, once per endpoint. The client can explicitly
+    submit that subset as `reviewScope` without a second preview.
+
+    If the eligible subset fails either fit check, the partial preview returns an
+    empty `validScope` and the eligible IDs and fingerprints in `eligibleScope`.
+    It reports `scope-does-not-fit` for those entries at their original request
+    indices alongside the original per-entry reasons, in request order. The reply
+    omits `reviewEndpoints`. The client explicitly chooses a smaller `reviewScope`
+    from `eligibleScope`. An all-invalid preview also omits `reviewEndpoints`.
+
+    Opening checks readiness, fingerprints, and fit again. An opening with
+    per-entry mismatches returns the entries that passed individual validation in
+    `validScope`. A stale entry needs a fresh `goals({reviewPairs: [...]})` read.
+    When an otherwise valid selection fails to fit, every selected ID is reported
+    with `scope-does-not-fit` and the client chooses a smaller scope for a new request.

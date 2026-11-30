@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-the-scope-root-wn9c
+requirement: req:levels-the-scope-root-vqqp
+statement: A new grouping of parentless scope members is itself parentless, and its ratification proposal locates in the scope entry document.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/the-scope-root
+  quote: A grouping minted at the root has no parent, so it becomes a new parentless entity, and its ratification proposal targets the front door.

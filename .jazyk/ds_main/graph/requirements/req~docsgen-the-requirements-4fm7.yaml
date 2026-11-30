@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-the-requirements-4fm7
+statement: Generated quote links remain resolvable from the generated page to the original relative target or source anchor.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: A relative link inside a quote is rewritten to resolve from the page (a bullet quoting `[User Management](./subsystems/user.md)` from `docs/backend.md` links to `../../docs/subsystems/user.md`; an anchor-only link such as `(#api-endpoints)` points into the source document), so the quote reads verbatim and its link still lands.

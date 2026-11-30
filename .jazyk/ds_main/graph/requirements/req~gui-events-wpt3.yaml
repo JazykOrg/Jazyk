@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-events-wpt3
+statement: Document change events report matched document edits and whether the graph is stale.
+entities:
+- ent:gui-event-stream
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: '`docs.changed`: matched documents changed on disk, with whether the graph is stale against them.'

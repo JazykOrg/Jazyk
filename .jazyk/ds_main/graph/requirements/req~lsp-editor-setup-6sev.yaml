@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-editor-setup-6sev
+statement: Supported JetBrains launchers use one LSP4IJ plugin. It attaches to Markdown in Jazyk projects and reads the executable set in .jazyk/local/ide.json independently of ACP.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/editor-setup
+  quote: '- The JetBrains choices use one [JetBrains plugin](../../bootstrap/editors/jetbrains/README.md), with the free LSP4IJ client. This includes IntelliJ IDEA, PhpStorm, WebStorm, PyCharm, GoLand, RustRover, CLion, Rider, and RubyMine. The plugin attaches to Markdown only in a Jazyk project. Each launcher records the executable in `.jazyk/local/ide.json`. ACP settings remain separate.'

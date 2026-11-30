@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-requirement-locations-s16f
+statement: Binding reads every source and follows requirement redirects. Source-location-only changes preserve the requirement hash and existing binding.
+entities:
+- ent:binding
+- ent:requirement
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/requirement-locations
+  quote: Binding reads every requirement source and follows requirement redirects. Adding or removing a location alone preserves requirement hashes and current test bindings.

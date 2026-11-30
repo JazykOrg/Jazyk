@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:ratify-skkz~req:ratify-what-the-model-sees-44ew
+verdict: consistent
+statements:
+  req:ratify-skkz: 72a80ce6327b62d5
+  req:ratify-what-the-model-sees-44ew: d8edeba3a802c4e6

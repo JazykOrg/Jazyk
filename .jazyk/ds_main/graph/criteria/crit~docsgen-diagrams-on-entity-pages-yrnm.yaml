@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-diagrams-on-entity-pages-yrnm
+requirement: req:docsgen-diagrams-on-entity-pages-vgy7
+statement: Open an entity page for a view with a failed rendering. The page links the available definition and source and shows the render state without expecting an image.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/diagrams-on-entity-pages
+  quote: Missing SVGs link to the definition and PlantUML with rendering status. Flow lists link to diagrams that actually exist.

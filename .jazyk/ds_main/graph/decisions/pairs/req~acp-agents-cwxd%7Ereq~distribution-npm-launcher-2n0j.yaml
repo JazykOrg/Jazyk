@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-agents-cwxd~req:distribution-npm-launcher-2n0j
+verdict: consistent
+statements:
+  req:acp-agents-cwxd: 2feb5a109be4aad4
+  req:distribution-npm-launcher-2n0j: 0d8ec61afa2256f4

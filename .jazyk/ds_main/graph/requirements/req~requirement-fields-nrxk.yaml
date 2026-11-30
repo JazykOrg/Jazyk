@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:requirement-fields-nrxk
+statement: A requirement source identifies its document, section and verbatim quote. Its anchor uses whitespace-insensitive search and can span consecutive sentences in the same section.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/fields
+  quote: '- `sources`: a non-empty list of `{doc, section, quote}` locations for an obligation extracted from prose. Each quote is verbatim, located by whitespace-insensitive string search, and may span consecutive sentences within its section.'

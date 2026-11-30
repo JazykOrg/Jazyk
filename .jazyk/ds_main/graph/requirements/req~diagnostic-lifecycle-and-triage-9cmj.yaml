@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-lifecycle-and-triage-9cmj
+statement: Human triage is separate from lifecycle, retained across checks and journaled as triage. Suppressed findings stay in the store but are hidden from frontends.
+entities:
+- ent:diagnostic
+- ent:frontends
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/lifecycle-and-triage
+  quote: '- `triage` is orthogonal to `lifecycle`. A `suppressed` diagnostic stays in the graph and keeps being updated, but frontends do not surface it. The compiler shall never overwrite a human-set `triage` value. A triage change is journaled as a `triage` entry. See [journal](../graph.md#journal).'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-worker-sessions-fj5m~req:gen-coverage-as-a-graph-query-jd34
+verdict: consistent
+statements:
+  req:acp-worker-sessions-fj5m: 1c4843c6b992a75f
+  req:gen-coverage-as-a-graph-query-jd34: eae5d857856a4f9c

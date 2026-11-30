@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:entity-containment-vrpa~req:levels-drill-down-s3ex
+verdict: consistent
+statements:
+  req:entity-containment-vrpa: deade06307888b8d
+  req:levels-drill-down-s3ex: 471a5c1d2efa7d7a

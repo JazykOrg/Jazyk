@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-modes-and-releases-qxb9~req:gen-the-deliverable-is-the-q7sc
+verdict: consistent
+statements:
+  req:control-plane-modes-and-releases-qxb9: f28627ae4b83296a
+  req:gen-the-deliverable-is-the-q7sc: 2671c114c15ec488

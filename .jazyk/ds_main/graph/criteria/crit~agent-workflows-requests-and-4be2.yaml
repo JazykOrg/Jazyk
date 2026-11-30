@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-requests-and-4be2
+requirement: req:agent-workflows-requests-and-bjqb
+statement: Review mixed work with an unavailable required tool or credential. The trace orders docs, graph, code and evidence and reports the prerequisite without bypassing it.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/requests-and-responses
+  quote: '| Mixed request | Relevant skills | Order docs → graph → code → evidence where those changes are requested and authorized. | | Missing tools, configuration, or credentials | Relevant skill | Explain the concrete missing prerequisite once. Do not bypass it. | | Ambiguous or contradictory requirements | `edit-documentation` | Surface the conflict and request a concrete decision before choosing behavior. |'

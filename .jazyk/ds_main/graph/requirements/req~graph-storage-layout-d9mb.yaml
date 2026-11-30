@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-storage-layout-d9mb
+statement: The derived folder holds reconstructed graph data, diagrams, docsgen, last-build copies and previews.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: '`derived/` holds what is rebuilt from the committed files: the derived graph kinds, diagrams, docsgen, the last-build copies, previews.'

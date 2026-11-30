@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-compile-and-garbage-3bed
+statement: Builds interleave compile and garbage-collection goals in bursts.
+entities:
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: Goals come in two classes, and a build interleaves them in bursts.

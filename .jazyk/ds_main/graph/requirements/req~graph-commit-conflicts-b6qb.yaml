@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-commit-conflicts-b6qb
+statement: Overlapping staging succeeds with a warning about the other work and possible later merge conflict, without a review or override.
+entities:
+- ent:graph-commit-protocol
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/changesets/commit-conflicts
+  quote: Staging a mutation on another live changeset's target succeeds with a warning. The warning names the work and staged changes, and says that a later commit will report merge conflicts if the other work commits first. No override or review acknowledgment is required. Merely overlapping work opens no review goals.

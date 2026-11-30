@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-coverage-335t
+requirement: req:compilation-coverage-b91a
+statement: Record non-normative coverage on a navigation section. Completion requires a note explaining why it contributes no requirements.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/coverage
+  quote: '`non-normative`: the model marked it as carrying no requirements (examples, prose, navigation). A `note` is required.'

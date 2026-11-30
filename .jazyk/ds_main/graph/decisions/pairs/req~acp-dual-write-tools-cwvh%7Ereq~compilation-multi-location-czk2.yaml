@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-dual-write-tools-cwvh~req:compilation-multi-location-czk2
+verdict: consistent
+statements:
+  req:acp-dual-write-tools-cwvh: 6e3a09aacc216396
+  req:compilation-multi-location-czk2: d3da83beffea9cf5

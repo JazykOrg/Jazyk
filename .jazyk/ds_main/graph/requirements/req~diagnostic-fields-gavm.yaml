@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-fields-gavm
+statement: A diagnostic carries optional prompt and human answer alongside in-memory generation markers.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/fields
+  quote: '- `prompt`: an optional question or proposal attached to the finding. See [prompts](#prompts). - `answer`: the human response, once one arrives. See [answers](#answers). - `created` and `updated`: generation markers.'

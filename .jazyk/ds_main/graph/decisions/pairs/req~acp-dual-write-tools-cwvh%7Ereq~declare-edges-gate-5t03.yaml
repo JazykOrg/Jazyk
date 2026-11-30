@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-dual-write-tools-cwvh~req:declare-edges-gate-5t03
+verdict: consistent
+statements:
+  req:acp-dual-write-tools-cwvh: 6e3a09aacc216396
+  req:declare-edges-gate-5t03: 76247f9d9e4d3910

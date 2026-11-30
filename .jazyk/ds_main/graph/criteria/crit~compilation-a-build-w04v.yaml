@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-a-build-w04v
+requirement: req:compilation-a-build-4epp
+statement: Stop an active build after a successful commit. Retain the commit and recorded spend, write incomplete status and run no remaining deterministic tail.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: A user stop retains completed commits and drops the active session. It saves the incomplete verdict and spend, then ends its run. It runs no further checks, rendering, or docsgen.

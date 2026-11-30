@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-gate-pgr7
+requirement: req:bind-gate-7g28
+statement: When the saved requirement hash is stale, a completion claim for the bound row is refused.
+kind: negative
+source:
+  doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/gate
+  quote: 'A ledger row recorded for the requirement by `record_binding` and current: the row''s `hashes.requirement` equals the live statement hash, and the test artifact exists and contains the declared test name (for an `llm` row, the criteria file exists). The harness also checks current Source membership for implementing files and deliverable test artifacts. Internal criteria remain metadata. The harness checks the ledger, not the model''s word:'

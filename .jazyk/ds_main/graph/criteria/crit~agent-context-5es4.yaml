@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-5es4
+requirement: req:agent-context-jrc7
+statement: A noted project workflow is represented by the managed AGENTS policy and its project configuration changes. Run a normal working open. The project AGENTS section reflects the current project and workflow guidance.
+given: A noted project workflow is represented by the managed AGENTS policy and its project configuration changes.
+when: Run a normal working open.
+then: The project AGENTS section reflects the current project and workflow guidance.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context
+  quote: Jazyk also keeps one section of the project's `AGENTS.md` current, so every other agent learns that the project is a jazyk project and how to work with it.

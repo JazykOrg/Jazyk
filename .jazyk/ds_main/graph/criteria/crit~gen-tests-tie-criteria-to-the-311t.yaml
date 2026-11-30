@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-tests-tie-criteria-to-the-311t
+requirement: req:gen-tests-tie-criteria-to-the-xav3
+statement: Given a criterion can only be assessed by human-like judgment, the LLM verification package includes its requirement, relevant context and implementing locations.
+given: Given a criterion can only be assessed by human-like judgment,
+then: the LLM verification package includes its requirement, relevant context and implementing locations.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    - `llm`: a test that requires judgment an executable assertion cannot establish.
+      Non-software artifacts can still have programmatic checks for their contents,
+      structure, or format. When no programmatic definition exists, the harness gives an agent the
+      requirement, its context, and the location of the implementing files, and asks it to
+      confirm the behavior. The verdict is the test. See
+      [criteria files](#criteria-files-for-llm-tests).

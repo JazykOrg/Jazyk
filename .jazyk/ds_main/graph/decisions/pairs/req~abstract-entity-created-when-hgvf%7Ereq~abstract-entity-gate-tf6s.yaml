@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-created-when-hgvf~req:abstract-entity-gate-tf6s
+verdict: consistent
+statements:
+  req:abstract-entity-created-when-hgvf: b1262aadc68b99dc
+  req:abstract-entity-gate-tf6s: 1141230e580f242f

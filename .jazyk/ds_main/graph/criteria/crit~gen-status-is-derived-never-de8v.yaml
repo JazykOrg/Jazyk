@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-status-is-derived-never-de8v
+requirement: req:gen-status-is-derived-never-b08f
+statement: Given a user reviews a failing generated candidate, the action makes current requirement, test and implementation evidence available for a justified repair or diagnostic.
+given: Given a user reviews a failing generated candidate,
+then: the action makes current requirement, test and implementation evidence available for a justified repair or diagnostic.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-is-derived-never-stored
+  quote: |-
+    This prevents automatic rescheduling, not an authorized worker's repair.
+       `run_tests` identifies a failed generated candidate from the current ledger.
+       Its guidance asks the operator to compare the requirement, implementation and
+       test. An implementation or test defect can be repaired through the owning
+       entity's generation tools, then recorded and verified again. Existing ownership
+       and completion gates apply. A document contradiction needs a diagnostic and an
+       author decision. The tool never silently rewrites prose or schedules another
+       generation loop.

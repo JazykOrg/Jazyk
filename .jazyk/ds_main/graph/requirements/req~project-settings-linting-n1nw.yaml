@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-linting-n1nw
+statement: Lint config groups plain-English rules by severity. Entity review and checks report lint diagnostics. Warnings pass check and errors fail it.
+entities:
+- ent:diagnostic
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/docs/linting
+  quote: 'Linting rules are plain English, grouped by the severity they produce. Rules are evaluated by [`review-entity`](./goals/review-entity.md) sessions and by the [checks](./compilation.md#checks). Findings become [diagnostics](./model/diagnostic.md) under the `lint` rule: `warnings` let `jazyk check` pass, `errors` fail it.'

@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-hosted-context-hdm5
+requirement: req:agent-context-hosted-context-q9t0
+statement: A project proposes one HTTPS server and one stdio entry. Inspect availability before and after administrator approval, then edit the approved HTTPS entry. Only the approved unchanged HTTPS proposal is enabled; stdio is unavailable and the edit disables the prior approval.
+given: A project proposes one HTTPS server and one stdio entry.
+when: Inspect availability before and after administrator approval, then edit the approved HTTPS entry.
+then: Only the approved unchanged HTTPS proposal is enabled; stdio is unavailable and the edit disables the prior approval.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/hosted-context
+  quote: '- HTTPS only. Stdio entries in a project file are listed as unavailable. - A project file only proposes a server. An administrator enables it, and an edited entry is disabled again.'

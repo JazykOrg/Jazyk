@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-nn6s
+statement: Diagnostic subjects exist and a decision diagnostic carries a prompt.
+entities:
+- ent:validation-gates
+- ent:diagnostic
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: Diagnostic `subjects` must exist. A `decision` diagnostic carries a `prompt`.

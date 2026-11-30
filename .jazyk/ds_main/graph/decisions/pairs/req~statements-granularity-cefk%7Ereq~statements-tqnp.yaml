@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-granularity-cefk~req:statements-tqnp
+verdict: consistent
+statements:
+  req:statements-granularity-cefk: 8c8514ffc28103ce
+  req:statements-tqnp: f20a3e6a3cd3fa9f

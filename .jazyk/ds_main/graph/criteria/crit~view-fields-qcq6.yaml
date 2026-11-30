@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-fields-qcq6
+requirement: req:view-fields-327a
+statement: Select one of two canonical directional relationship groups before collapsing endpoints. The selected group remains reproducible after lifting and an exclusion requires a reason.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/fields
+  quote: '- `relationships` selects canonical directional `{a, b, type}` groups before lifting. Mode is `all` or `selected`; excluded selectors require reasons.'

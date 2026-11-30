@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:levels-drill-down-rkm1~req:levels-drill-down-s3ex
+verdict: consistent
+statements:
+  req:levels-drill-down-rkm1: f6fa64212b1352af
+  req:levels-drill-down-s3ex: 471a5c1d2efa7d7a

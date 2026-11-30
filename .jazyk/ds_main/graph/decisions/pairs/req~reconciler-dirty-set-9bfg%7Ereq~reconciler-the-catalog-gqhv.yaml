@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-dirty-set-9bfg~req:reconciler-the-catalog-gqhv
+verdict: consistent
+statements:
+  req:reconciler-dirty-set-9bfg: b78031efbfb9e14c
+  req:reconciler-the-catalog-gqhv: 9439e6dd5776b65a

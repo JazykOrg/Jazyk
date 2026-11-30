@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-w5jd
+statement: A bind classifies existing implementation, tests, and satisfaction for new, adopted, and changed requirements.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding
+  quote: 'The bind goal answers three questions in one bounded session: is it already implemented, is it already tested, and does the deliverable satisfy it. The verdict sorts the requirement into existing work, new work, or a contradiction, and the same goal serves every arrival: a requirement extracted from a fresh document, a whole project [adopted](#adoption) at once, or a statement reworded after its binding existed.'

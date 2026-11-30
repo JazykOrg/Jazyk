@@ -1,0 +1,26 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-g6nq
+rule: ratification-pending
+severity: info
+subjects:
+- ent:acp-chat-commands-and-updates
+message: ent:acp-chat-commands-and-updates is derived and no document states it.
+reasoning: ACP chat commands and updates advertise and dispatch proxy commands and encode committed edits, build traces and outcomes in ACP client updates. These exact source-backed responsibilities preserve existing secondary roles. (from ent:acp-agent, req:acp-dual-write-tools-7may, req:acp-edit-effects-390z, req:acp-slash-commands-2nyz, req:acp-slash-commands-82be, req:acp-slash-commands-fsd5, req:acp-slash-commands-jsg0, req:acp-slash-commands-kssh, req:acp-slash-commands-mb4b, req:acp-slash-commands-mb8w)
+lifecycle: resolved
+prompt:
+  question: 'Should docs/frontends/acp.md state it? "ACP chat commands and updates: ACP chat commands and updates advertise and dispatch proxy commands and encode committed edits, build traces and outcomes in ACP client updates."'
+  options:
+  - label: Insert into docs/frontends/acp.md /acp/chat-sessions/slash-commands
+    edit:
+      doc: docs/frontends/acp.md
+      section: /acp/chat-sessions/slash-commands
+      old_text: ''
+      new_text: 'ACP chat commands and updates: ACP chat commands and updates advertise and dispatch proxy commands and encode committed edits, build traces and outcomes in ACP client updates.'
+  - label: Retract
+    answer: retract
+  freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/frontends/acp.md /acp/chat-sessions/slash-commands
+  status: applied

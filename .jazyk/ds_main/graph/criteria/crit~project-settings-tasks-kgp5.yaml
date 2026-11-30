@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-tasks-kgp5
+requirement: req:project-settings-tasks-0wv8
+statement: Given a project with a saved task configured with a timeout and product globs, running it uses the declared command and globs within the host's execution limits.
+given: Given a project with a saved task configured with a timeout and product globs,
+then: running it uses the declared command and globs within the host's execution limits.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/tasks
+  quote: The project-level `[[tasks]]` list defines finite command execution. See [task execution](task-runtime.md) for fields, file globs, and host limits.

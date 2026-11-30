@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-model-api-2s4n
+requirement: req:project-settings-model-api-6a03
+statement: Replay an opaque Responses item first with its original endpoint and model, then with a different one. Verify only the original pair can replay it and provider replay restores original call IDs.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/model-api-selection
+  quote: They stay bound to the endpoint and model that produced them. The harness scopes tool ids locally and restores the original call ids on provider replay.

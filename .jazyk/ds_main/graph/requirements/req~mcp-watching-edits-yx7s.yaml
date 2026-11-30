@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-watching-edits-yx7s
+statement: Recent edits returns a cursor, graphStale and watching, checks current fingerprints before responding, and can narrow results to a set. It performs no compilation, release or graph write.
+entities:
+- ent:mcp-work-loop
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop/watching-edits
+  quote: 'The reply carries `cursor` (pass it as the next `since`), `graphStale` (such a goal stands in a set the rows name), and `watching`. Each call compares fingerprints itself before it answers, so an edit inside the event debounce still shows. `setId` narrows the rows to one set; a set-scoped worker defaults to its own set. The tool is read only: it never compiles, releases work, or writes the graph.'

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-coverage-vypw
+statement: Coverage measures build completion. Unprocessed sections create reconcile-section work and appear in progress counts.
+entities:
+- ent:section-coverage
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/coverage
+  quote: Coverage is the completeness meter of a build and part of its termination criterion. Unprocessed sections derive `reconcile-section` goals and appear in coverage and build progress, without document warnings.

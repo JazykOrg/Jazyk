@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-requirement-5jfj
+requirement: req:reconciler-requirement-a308
+statement: Given pair judgment finds a genuine duplicate quoted from two different sections, the survivor keeps both source locations after merge.
+given: Given pair judgment finds a genuine duplicate quoted from two different sections,
+then: the survivor keeps both source locations after merge.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/requirement-consolidation
+  quote: Any changed source section dirties its requirement. Pair judgment compares obligation text, independent of location. A duplicate verdict merges requirements and their sources.

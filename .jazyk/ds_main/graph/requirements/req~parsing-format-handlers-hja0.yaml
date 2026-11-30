@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-format-handlers-hja0
+statement: Opaque input envelopes contain project-relative path, size, SHA-256 and incoming referring sections. Requirements quote the referring prose.
+entities:
+- ent:parser
+- ent:graph-store
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/format-handlers
+  quote: |-
+    A blob section carries a compiler-generated envelope: project-relative path,
+      byte size, SHA-256, and incoming references with their surrounding document
+      sections. The envelope is context, never quoted source. Requirements about the
+      file quote the referring document. No fact may quote the envelope.

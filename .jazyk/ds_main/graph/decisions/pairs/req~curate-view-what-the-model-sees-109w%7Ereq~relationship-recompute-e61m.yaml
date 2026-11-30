@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:curate-view-what-the-model-sees-109w~req:relationship-recompute-e61m
+verdict: consistent
+statements:
+  req:curate-view-what-the-model-sees-109w: 834b0b7e6e728f3d
+  req:relationship-recompute-e61m: 512982f65443fc2f

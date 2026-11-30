@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-division-of-labor-g3jd
+requirement: req:compiler-division-of-labor-0rg0
+statement: Open an abstraction or split-view goal and inspect the resulting authored operations. Model judgment chooses the child grouping or view split from graph evidence.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: 'abstraction: splitting an entity into a parent and children, splitting a view into sub-views,'

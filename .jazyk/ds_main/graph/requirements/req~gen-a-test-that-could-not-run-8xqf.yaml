@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-a-test-that-could-not-run-8xqf
+statement: Audit prunes ledger rows for requirements absent from the graph.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/runners/a-test-that-could-not-run-says-nothing
+  quote: |-
+    - Rows whose requirement left the graph are pruned, the same way `record_generation`
+      prunes them.

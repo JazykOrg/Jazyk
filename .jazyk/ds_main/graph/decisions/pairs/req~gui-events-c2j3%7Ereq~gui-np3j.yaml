@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-events-c2j3~req:gui-np3j
+verdict: consistent
+statements:
+  req:gui-events-c2j3: c62528129cdf5ceb
+  req:gui-np3j: 459bbf0a6cb069e5

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-machine-wide-history-37nk~req:decision-only-checkpoint-what-ntf7
+verdict: consistent
+statements:
+  req:benchmark-machine-wide-history-37nk: 1ed095c12512540b
+  req:decision-only-checkpoint-what-ntf7: 10cbfe25040093b0

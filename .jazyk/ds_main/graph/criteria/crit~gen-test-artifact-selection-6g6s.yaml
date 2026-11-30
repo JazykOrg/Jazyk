@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-test-artifact-selection-6g6s
+requirement: req:gen-test-artifact-selection-gf3j
+statement: Given a saved suite's recorded command reaches artifacts outside the selected verification path, the scoped run refuses before execution and offers a containing folder or scoped task as the repair.
+given: Given a saved suite's recorded command reaches artifacts outside the selected verification path,
+then: the scoped run refuses before execution and offers a containing folder or scoped task as the repair.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/command/test-artifact-selection
+  quote: |-
+    A saved task or legacy command recorded for artifacts outside the selection is
+    unscopable and fails before execution. The user can select a containing folder or
+    configure separate scoped tasks. Test commands are never guessed from filenames.

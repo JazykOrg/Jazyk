@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-slash-commands-kssh~req:subagents-agent-tools-emkz
+verdict: consistent
+statements:
+  req:acp-slash-commands-kssh: b80683f7af6738c6
+  req:subagents-agent-tools-emkz: 65942a8eda737a1d

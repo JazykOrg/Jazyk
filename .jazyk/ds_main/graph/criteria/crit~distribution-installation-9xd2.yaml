@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-installation-9xd2
+requirement: req:distribution-installation-nta5
+statement: Inspect the native archive for PDFium, its notices, Rust dependency licenses, and pinned renderer notices. Inspect native linkage for Graphviz compiled into the executable.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/installation
+  quote: The archive includes PDFium and its notices. Rust dependency license files and the pinned native renderer notices are included in `THIRD_PARTY_NOTICES`. Graphviz is linked into the executable.

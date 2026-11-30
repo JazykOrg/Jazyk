@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-diagram-3-ps0e~req:diagrams-diagram-3-zw5c
+verdict: consistent
+statements:
+  req:diagrams-diagram-3-ps0e: f1fe7842876d2904
+  req:diagrams-diagram-3-zw5c: 29eb12790cf7430a

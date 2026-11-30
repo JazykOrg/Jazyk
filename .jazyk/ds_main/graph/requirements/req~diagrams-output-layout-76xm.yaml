@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-output-layout-76xm
+statement: Docsgen embeds diagram SVG through a relative link.
+entities:
+- ent:renderer
+- ent:documentation-generation
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/output-layout
+  quote: 'The `.svg` files are what other outputs link: an entity page under `docsgen/` embeds `../diagrams/<kind>/<slug>.svg`.'

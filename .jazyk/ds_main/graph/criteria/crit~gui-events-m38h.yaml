@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-events-m38h
+requirement: req:gui-events-ygb8
+statement: A control event identifies its set, releases and active workers with snapshot details, and is followed by a board derivation.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: '`control.changed`: the [control plane](../compiler/control-plane.md) moved: a release landed, a worker registered or dropped, a worker opened or ended a batch. Carries the workers snapshot the workers strip renders. The event is scoped: one per document set whose control files moved, `setId` naming it, and that set''s board re-derives behind it.'

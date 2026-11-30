@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-what-a-good-criterion-m224
+statement: Binding waits for at least one criterion. Missing criteria yield criterion-missing and the rule can require more cases.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/what-a-good-criterion-is
+  quote: One per requirement is the norm, the shape of the statement adding the rest (a bound's edge, a conditional's negative, a quality's measure); one is the floor [bind](../../consumers/bind.md) waits for; none is a `criterion-missing` finding.

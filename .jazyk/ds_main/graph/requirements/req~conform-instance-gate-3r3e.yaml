@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:conform-instance-gate-3r3e
+statement: Submit one verdict per declared and inherited attribute and one per outgoing instance link other than instantiation. Incoming containment is the container’s verdict.
+entities:
+- ent:instance-conformance
+sources:
+- doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal/gate
+  quote: '`mark_goal_done({goal, justification, evidence})` carries `evidence` with one verdict per attribute the type declares and one per link the instance carries: its outgoing edges other than the `instantiation` edge to its type, as the `links` hint lists them. An inbound `composition` or `aggregation` from a container is the container''s edge, not a link of the instance, and takes no verdict.'

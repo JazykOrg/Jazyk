@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-a-build-w71d
+requirement: req:compilation-a-build-yay6
+statement: Open ready batches under an executor with a configured session limit. The number of simultaneous sessions stays within it, and independent commits serialize publication.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: Sessions run concurrently, up to the executor's `max_sessions`, and builds run beside each other and beside agents; commits are the only synchronization ([concurrent work](./control-plane.md#concurrent-work)).

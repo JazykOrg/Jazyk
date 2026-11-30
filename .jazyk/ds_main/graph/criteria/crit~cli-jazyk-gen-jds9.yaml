@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-gen-jds9
+requirement: req:cli-jazyk-gen-nzxt
+statement: An undecided design choice creates an invented-choice finding. The old codegen and testgen commands only point to gen, exit 2, and do not start work.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-gen
+  quote: A choice the documents do not settle is recorded as an `invented-choice` diagnostic graded by the scope of the invention. `jazyk codegen` and `jazyk testgen` print a pointer to `jazyk gen` and exit `2` without running anything.

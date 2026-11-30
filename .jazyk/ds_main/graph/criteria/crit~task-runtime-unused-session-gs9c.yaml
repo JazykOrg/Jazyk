@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-unused-session-gs9c
+requirement: req:task-runtime-unused-session-mvge
+statement: Given a build closes with one unchanged unused session-owned task and one otherwise similar task referenced by a ledger row, cleanup removes only the unused task and preserves the referenced one.
+given: Given a build closes with one unchanged unused session-owned task and one otherwise similar task referenced by a ledger row,
+then: cleanup removes only the unused task and preserves the referenced one.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/unused-session-tasks
+  quote: Tasks a binding, generation, or verification session adds are session-owned while their definition is unchanged. When a build ends, a session-owned task that no ledger row, build, or generation record uses is removed. Tasks an author writes or edits are never removed.

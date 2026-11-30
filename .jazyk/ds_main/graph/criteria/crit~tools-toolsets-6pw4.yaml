@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-toolsets-6pw4
+requirement: req:tools-toolsets-kqw8
+statement: The published tool schema defines the accepted input and result shapes for each tool.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/toolsets
+  quote: Tool input and output shapes are specified in [`tools.schema.yaml`](./tools.schema.yaml).

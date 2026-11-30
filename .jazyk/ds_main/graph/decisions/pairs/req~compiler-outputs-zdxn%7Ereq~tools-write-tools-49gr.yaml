@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-outputs-zdxn~req:tools-write-tools-49gr
+verdict: consistent
+statements:
+  req:compiler-outputs-zdxn: 1a20a107941dd3b5
+  req:tools-write-tools-49gr: 742f8a42c19b04ec

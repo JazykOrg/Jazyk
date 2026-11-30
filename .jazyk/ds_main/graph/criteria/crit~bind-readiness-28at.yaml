@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-readiness-28at
+requirement: req:bind-readiness-fntg
+statement: With generation in manual mode and its release absent, an otherwise ready Bind goal shows a release block and contributes to blocked count.
+kind: positive
+source:
+  doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/readiness
+  quote: '- The session writes test files into the deliverable, so in `manual` mode the goal is `blocked {on: release}` until the generate [release](../control-plane.md#modes-and-releases) lands. A blocked goal counts in the verdict and renders on every status surface. - Batches group by locality ([batching](../reconciler.md#batching)): the requirements of one entity, and under [containment](../model/entity.md#containment) the entities of one component subtree, so one session searches one part of the deliverable. - The executor resolves through [`[executors]`](../project-settings.md#executors). Searching a codebase is what a coding agent''s own tools do best; the [embedded agent](../../frontends/acp.md#the-embedded-agent) gets file tools served.'

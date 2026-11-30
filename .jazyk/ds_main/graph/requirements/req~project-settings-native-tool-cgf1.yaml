@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-native-tool-cgf1
+statement: Embedded Jazyk requires native model tool calls and explicitly rejects unsupported models. JAZYK_CODEC and text protocol fallback are retired; old labels remain historical.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/native-tool-capability
+  quote: The embedded runtime requires native tool calling. `JAZYK_CODEC` is no longer read. No run switches to a text tool protocol. An unsupported model receives an explicit capability error. Older benchmark and transcript codec labels remain historical data.

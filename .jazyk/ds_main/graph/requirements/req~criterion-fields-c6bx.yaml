@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-fields-c6bx
+statement: A quoted criterion can use a test case, example, bullet, or prose that already states an observable condition and outcome.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/fields
+  quote: '`source`: `{doc, section, quote}` for a criterion the documents state: a test case, an example with values, a bullet under the rule, or descriptive prose that already states the criterion''s observable condition and outcome. The criterion may phrase that observation as a test while its quote keeps the original wording.'

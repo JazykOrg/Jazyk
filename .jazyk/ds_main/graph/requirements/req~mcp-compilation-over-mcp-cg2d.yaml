@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-cg2d
+statement: Binding and generation discovery flag a missing source selection as setup work and direct requested generation through document-set configuration and criteria reconciliation.
+entities:
+- ent:compilation-over-mcp
+- ent:binding
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: Binding and generation discovery report a missing document-set `source` selection as setup work. They direct an explicitly requested generation workflow to `list_document_sets`, then `update_document_set` with its configuration hash, then the newly derived criteria goals. An empty source selection is not a finished deliverable or a request for a nonexistent criteria batch.

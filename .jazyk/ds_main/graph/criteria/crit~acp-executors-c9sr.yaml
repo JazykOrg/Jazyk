@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-executors-c9sr
+requirement: req:acp-executors-jptj
+statement: Exercise kind and class execution accounting in a fixture build. Inspect token costs in build.yaml and executor identity in session traces and worker records.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/executors
+  quote: |-
+    Per-kind and per-class token costs land in `build.yaml` (`costs.by_kind`,
+      `costs.by_class`), so the choice is informed by what each kind spends. The resolved
+      executor is recorded on the session's trace (`batchStart`, `sessionStart`) and on
+      the worker record the control plane writes for the session.

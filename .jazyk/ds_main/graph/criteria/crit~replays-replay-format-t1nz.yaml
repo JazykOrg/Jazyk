@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:replays-replay-format-t1nz
+requirement: req:replays-replay-format-wzz5
+statement: Given a refusal-only replay has no done step, its sandbox assertions evaluate against the initial fixture and do not require a committed change.
+given: Given a refusal-only replay has no done step,
+then: its sandbox assertions evaluate against the initial fixture and do not require a committed change.
+kind: positive
+source:
+  doc: docs/benchmark/replays.md
+  section: /replays/replay-format
+  quote: '`assert`: the [checks](./cases.md#checks) over the sandbox after the commit, as in a case. A replay whose steps never reach `done` still runs its checks over the seeded fixture, so a replay about a refusal asserts on the refusal alone.'

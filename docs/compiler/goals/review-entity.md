@@ -5,8 +5,8 @@ in full and reads its requirements, gathered across all documents, as a whole. I
 refreshes the `definition` when it drifted (and `stereotype` and `parent` the same way,
 only when the statements as a whole support the change), merges lookalike entities that
 are one concept, adds missing entity references, declares the edges structural
-statements imply, deletes same-document duplicate requirements, files
-[diagnostics](../model/diagnostic.md) (`contradiction`, `duplicate-entity`,
+statements imply, merges confirmed equivalent requirements while retaining their sources,
+files [diagnostics](../model/diagnostic.md) (`contradiction`, `duplicate-entity`,
 `duplicate-requirement`, `ambiguity`, `missing-link`, `lint`, `decision`), and settles
 open diagnostics that lapsed. It sees the entity's whole statement set, which makes it
 the net for conflicts the [pairwise judgment](./rejudge-pair.md) cannot pair lexically.
@@ -24,25 +24,24 @@ new entity, or one whose facts changed since its last review. The finding is an
 `entity-changed` [change record](../graph.md#change-records), computed per derivation,
 `via` naming what differs.
 
-The fact hash covers what a review judges, and nothing else:
+The persisted review fingerprint includes the entity's name, aliases, definition,
+stereotype, parent, attributes, authored mentions, and direct children. For each
+requirement that names the entity, the fingerprint includes its ID, normalized
+statement, exact source documents, sections and quotes, provenance, and transition.
+Each authored edge touching the entity contributes its endpoints and type. The
+loader compares this fingerprint with the saved decision.
 
-- The entity's own `definition`, `aliases`, `stereotype`, `scope`, and `attributes`
-  (`via: fields`).
-- The requirements naming it in `entities`, each with its statement hash, and its
-  `transition`s (`via: entities`, `transition`). A requirement that adds or drops the
-  entity changes it; one already naming it whose other entities change does not.
-- Its `composition` edges, as whole or part (`via: edges`): the part may need its
-  `parent` set. Other edge types are declare-edges' and the review's own output, and
-  re-reviewing every entity of a statement for them made a quarter of a run's batches
-  empty re-reviews.
-- Its children (`via: parent`). A move is the parents' business: it changes the parent
-  it leaves and the one it joins, never the child, so a grouping of twelve children
-  opens one review, the grouping's own, not thirteen.
-- Its mentions (`via: mentions`), and what a merge brought into it (`via: merge`).
+Local commits use change records to identify affected reviews. Changing a
+requirement's statement, exact source, provenance, or transition affects its
+entities. Changing only the requirement's entity list affects the entities added
+or removed. A parent-only move records the old and new parents. An edge-only edit
+records the endpoints of each newly added composition edge. Entity field edits,
+mention edits, and merges also record the affected review targets. Local publication
+updates the fingerprint for entities with no open entity change record.
 
-`detail` lists the requirements and fields that differ from the review. Resolving the
-goal writes the entity's decision, `graph/decisions/reviews/<entity>.yaml`, with the
-fact hash the commit leaves, so the session's own repairs do not reopen it:
+Resolving the goal writes the entity's decision to
+`graph/decisions/reviews/<entity>.yaml`. The decision records the result's fact hash,
+so the session's own repairs do not reopen the goal.
 
 ```yaml
 # Jazyk decision: an entity reviewed against its requirements. Written by jazyk.
@@ -175,6 +174,8 @@ whose statement set is too contradictory to say what the entity is. A failed goa
 becomes a `goal-failed` [diagnostic](../model/diagnostic.md) on the entity; no review
 derives on it while that is open, and it blocks convergence.
 
+Entity Review: Entity review judges an entity’s supported definition, references, structural facts, and diagnostics once its authored evidence settles.
+
 ## Hints
 
 Computed by the harness and rendered under the goal block:
@@ -226,13 +227,14 @@ Computed by the harness and rendered under the goal block:
 The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
 agent contract, the active skills, the project block, the goals block, the loaded set.
 The goal block carries the contract paragraph from
-[`prompts/review-entity.md`](./prompts/review-entity.md): read the requirements as a
+[`prompts/goals/review-entity.md`](./prompts/goals/review-entity.md): read the requirements as a
 whole; refresh the definition, stereotype, and parent only when the statements support
 it; set the part's `parent` where a stated composition leaves it unset; judge every
 listed lookalike, merging name variants and synonyms and keeping
 fields, parts, states, roles, thresholds, instances, and child concepts apart; add a
-missing reference with `update_requirement` passing only `id` and `entities`; delete a
-same-document duplicate and file a cross-document one; report only what the author can
+missing reference with `update_requirement` passing only `id` and `entities`. Merge
+confirmed equivalents and retain all their sources. Keep genuinely distinct requirements.
+Keep uncertain pairs and record the unresolved distinction. Only report what the author can
 act on, with severity `error` only when two statements cannot both hold; add missing
 edges with `update_requirement` passing only `id` and `edges`; resolve lapsed
 diagnostics and refile those naming a dead subject; when in doubt keep both and file;
@@ -300,7 +302,8 @@ The `review-entity` toolset ([toolsets](../tools.md#toolsets)):
   requirements, attributes, children, and edges follow; a redirect remains.
 - `update_requirement({id, entities?, edges?})`: a missing reference or a missing edge,
   passing only `id` and the one field.
-- `delete_requirement({id, reason})`: the worse-sourced same-document duplicate.
+- `delete_requirement({id, reason})`: remove a fact that independently fails to state
+  a valid obligation. Use `merge_requirements` for equivalent obligations to retain their sources.
 - `report_diagnostic({rule, severity, subjects, message, reasoning, prompt?})`, rules
   `contradiction`, `duplicate-entity`, `duplicate-requirement`, `ambiguity`,
   `missing-link`, `lint`, `decision`.

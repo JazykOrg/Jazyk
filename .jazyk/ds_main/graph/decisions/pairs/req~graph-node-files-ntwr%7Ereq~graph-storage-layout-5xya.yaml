@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-node-files-ntwr~req:graph-storage-layout-5xya
+verdict: consistent
+statements:
+  req:graph-node-files-ntwr: 7bcb37812c86dc81
+  req:graph-storage-layout-5xya: 08d84121f2ac0518

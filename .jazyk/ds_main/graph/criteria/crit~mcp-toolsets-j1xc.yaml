@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-j1xc
+requirement: req:mcp-toolsets-tcpc
+statement: Decompile tools validate a draft against inspected deliverables and write the draft outside goal-board work.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`jazyk mcp decompile`: the [decompilation tools](../compiler/tools.md#decompilation-tools). The agent reads the code with its own tools and submits prose drafts; jazyk validates and lands them in the docs tree. Decompilation stays outside the board.'

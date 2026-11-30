@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-identity-6js1
+requirement: req:criterion-identity-djq8
+statement: Create a criterion with a quote in a different document from its owner. The resulting ID uses the owner document stem, and an owner without a document uses x.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/identity
+  quote: '`crit:<stem>-<hash>`, the stem of the owning requirement whatever section the criterion''s own quote sits in, so a requirement''s criteria read as one family (a session once found `crit:expenses-24` between `crit:policies-10` and `-11`); stem `x` only when the requirement has no document either. The hash is of the requirement id and the statement ([identifiers](../model.md#identifiers)).'

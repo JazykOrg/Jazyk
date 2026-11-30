@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-storage-layout-g5r8
+requirement: req:graph-storage-layout-371k
+statement: Given a store is initialized for the current version, store.yaml records version 7.
+given: Given a store is initialized for the current version,
+then: store.yaml records version 7.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: '`store.yaml`: `version`, the store version, `7`.'

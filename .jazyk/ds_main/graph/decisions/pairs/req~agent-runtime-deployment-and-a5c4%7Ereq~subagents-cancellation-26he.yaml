@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-deployment-and-a5c4~req:subagents-cancellation-26he
+verdict: consistent
+statements:
+  req:agent-runtime-deployment-and-a5c4: a3c10415c8611a1d
+  req:subagents-cancellation-26he: 04cfc8277fd16b72

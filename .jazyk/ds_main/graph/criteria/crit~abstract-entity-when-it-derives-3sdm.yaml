@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-when-it-derives-3sdm
+requirement: req:abstract-entity-when-it-derives-0b14
+statement: After a sweep a derived grouping with just one remaining child dissolves and restores that child to the enclosing level. The underfilled group no longer derives its own fan-out work.
+kind: boundary
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/when-it-derives
+  quote: '- Minimum membership is not a limit row: a derived grouping with fewer than two children dissolves in [the sweep](../graph.md#the-sweep) at commit, so nothing derives for it.'

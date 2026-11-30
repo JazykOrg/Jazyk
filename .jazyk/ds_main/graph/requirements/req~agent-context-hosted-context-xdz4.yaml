@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-hosted-context-xdz4
+statement: The host adds Jazyk-Hop to outbound MCP requests. Hosted MCP rejects requests with that header to prevent relay loops.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/hosted-context
+  quote: '- Every request carries a `Jazyk-Hop` header. A jazyk-hosted MCP endpoint refuses any request that carries it, so no loop forms through a relay.'

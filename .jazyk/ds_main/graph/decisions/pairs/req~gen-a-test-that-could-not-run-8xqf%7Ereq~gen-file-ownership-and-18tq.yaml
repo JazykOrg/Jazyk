@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-a-test-that-could-not-run-8xqf~req:gen-file-ownership-and-18tq
+verdict: consistent
+statements:
+  req:gen-a-test-that-could-not-run-8xqf: 1958e4dcf580b877
+  req:gen-file-ownership-and-18tq: a6ba0f214a08ac1d

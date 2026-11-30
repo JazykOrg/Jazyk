@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-vvaz
+statement: The `countsNote` distinguishes mandatory open, ready, parked and failed counts from class and kind counts that also include optional goals.
+entities:
+- ent:compilation-over-mcp
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: A `countsNote` says which counts include optional goals (`open`, `ready`, `parked`, `failed` are the mandatory ones; `by_class` and `by_kind` include both), since a reader once tried to reconcile the block against itself.

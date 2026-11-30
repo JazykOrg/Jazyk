@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-budgets-0ptd
+requirement: req:sessions-budgets-y8bh
+statement: Given a worker submits the same read a third time without the relevant state changing, the serving refuses that repeated read.
+given: Given a worker submits the same read a third time without the relevant state changing,
+then: the serving refuses that repeated read.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: '- Consecutive tool errors: 20. Successful calls reset the count. Unchanged repeated reads still stop on the third identical call. These guards detect lack of progress.'

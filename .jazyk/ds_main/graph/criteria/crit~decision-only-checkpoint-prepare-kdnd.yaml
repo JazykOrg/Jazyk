@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decision-only-checkpoint-prepare-kdnd
+requirement: req:decision-only-checkpoint-prepare-e1v2
+statement: Given a checkpoint trial produces an unexpected deterministic journal entry or extra generation advance, the benchmark rejects the trial instead of timing it as equivalent.
+given: Given a checkpoint trial produces an unexpected deterministic journal entry or extra generation advance,
+then: the benchmark rejects the trial instead of timing it as equivalent.
+kind: positive
+source:
+  doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/prepare-the-inputs
+  quote: |-
+    Use a stable snapshot and stable binary paths throughout the run. A fixture with
+    ready mandatory compile work left after all 80 outcomes keeps the deterministic
+    completion tail out of the timed `done` call. The report indicates whether `done`
+    returned a tail verdict. A trial fails if a secondary write advances the generation
+    or adds a journal entry beyond the single expected decision commit.

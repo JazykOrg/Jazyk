@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-coding-agent-selection-ezbq~req:protocol-discovery-c1k4
+verdict: consistent
+statements:
+  req:gui-coding-agent-selection-ezbq: 549e443b85f48d96
+  req:protocol-discovery-c1k4: f3fcc76cbca7090d

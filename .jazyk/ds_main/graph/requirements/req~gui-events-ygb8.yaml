@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-events-ygb8
+statement: Control change events are set-scoped and include release and worker activity, worker snapshots and a following board derivation.
+entities:
+- ent:gui-event-stream
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: '`control.changed`: the [control plane](../compiler/control-plane.md) moved: a release landed, a worker registered or dropped, a worker opened or ended a batch. Carries the workers snapshot the workers strip renders. The event is scoped: one per document set whose control files moved, `setId` naming it, and that set''s board re-derives behind it.'

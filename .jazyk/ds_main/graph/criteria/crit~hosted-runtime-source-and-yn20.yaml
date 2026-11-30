@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-source-and-yn20
+requirement: req:hosted-runtime-source-and-80r8
+statement: Read a Workspace projection and compare the snapshot before and after. The operation returns source, files, criteria and graph generation with slash-separated paths and leaves bytes unchanged.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/source-and-delivery-projections
+  quote: Projection names and committed-state prefixes use `/` separators on every native host. Native filesystem separators do not enter snapshot or delivery keys. `Workspace::projection` takes the previous authored file paths. It returns `source`, `files`, `criteria`, and `graph_generation`. Paths are workspace-relative. The operation is read-only and uses the same project, graph, and generation ledger loaders as compilation.

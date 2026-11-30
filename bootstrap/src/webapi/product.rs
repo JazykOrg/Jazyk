@@ -235,6 +235,7 @@ mod tests {
                     verdict: "none".into(),
                     last_run: None,
                     exit_code: None,
+                    evidence_origin: None,
                     evidence: None,
                 },
             );

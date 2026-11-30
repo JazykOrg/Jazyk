@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:derive-criteria-gate-hn97
+requirement: req:derive-criteria-gate-a4g9
+statement: Claim open-question for a requirement with a live ambiguity prompt naming it. Reuse that prompt and leave Bind waiting without opening a duplicate question.
+kind: positive
+source:
+  doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/gate
+  quote: '- `open-question`: the requirement''s evidence depends on a value the documents do not give, or give twice, and an open diagnostic with a prompt names the requirement: an `invented-choice` staged here for a value nobody stated ([invented choices](../../consumers/gen.md#invented-choices)), or a standing `contradiction`, `decision`, or `ambiguity` whose prompt already carries the question (the 21 versus 30 day deadline is that case; filing a second question would be a twin; `unbacked-question` otherwise). The requirement keeps no criterion until the answer; `bind` stays blocked on it.'

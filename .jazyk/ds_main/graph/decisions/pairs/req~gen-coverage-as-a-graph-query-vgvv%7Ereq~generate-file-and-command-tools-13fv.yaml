@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-coverage-as-a-graph-query-vgvv~req:generate-file-and-command-tools-13fv
+verdict: consistent
+statements:
+  req:gen-coverage-as-a-graph-query-vgvv: d9dccc5add07f21c
+  req:generate-file-and-command-tools-13fv: fe025c258d989131

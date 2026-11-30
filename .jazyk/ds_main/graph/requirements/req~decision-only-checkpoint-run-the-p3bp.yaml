@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decision-only-checkpoint-run-the-p3bp
+statement: The benchmark caps inputs at 64 MiB and 20,000 entries, refuses symlinks, checks the snapshot size plus 512 MiB free, caps individual child files at 128 MiB and defaults to a 120-second call timeout. Summaries include verification digests and omit full transcripts.
+entities:
+- ent:decision-only-checkpoint
+sources:
+- doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/run-the-comparison
+  quote: |-
+    The input cap is 64 MiB and
+    20,000 filesystem entries. The script refuses symlinks and uses independent files
+    for every copy. It checks for the snapshot size plus 512 MiB of free scratch space
+    and caps individual child files at 128 MiB. Native transcripts are suppressed.
+    Each call has a default timeout of 120 seconds. The report contains measurements
+    and verification digests without the full tool payloads.

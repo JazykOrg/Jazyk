@@ -1,0 +1,23 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-generation-tools-kmyx
+requirement: req:tools-generation-tools-yv47
+statement: Generation records declared test evidence without inventing verdicts, preserves current bound tests, stales changed runner evidence, reports worker choices and leaves a stale-factHash target pending.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/generation-tools
+  quote: |-
+    A criterion
+      entry names both `requirement` and `criterion`. It creates or refreshes that
+      criterion's test declaration with no invented verdict. A current bound test keeps
+      its artifact, selector, kind, and assertions. Its `run` and `cwd` may change to a
+      shared suite task, clearing evidence until the same selector runs again.
+      Missing or stale required tests keep the generation gate open;
+      programmatic evidence still comes from `run_tests`. Recording one entity does not
+      require an immediate test run. Finish the related source changes in the assigned
+      batch, then run the shared suite at a useful execution milestone. `choices` lists
+      what the worker had to invent, each `{choice, scope, reasoning, requirements?}`,
+      recorded as [`invented-choice`](../consumers/gen.md#invented-choices) diagnostics
+      graded by scope. A `factHash` that no longer matches the live graph is recorded but leaves the
+      entity pending, so a graph that moved mid-goal is never masked.

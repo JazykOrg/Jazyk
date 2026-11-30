@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-the-sweep-mz6t~req:model-provenance-fsr0
+verdict: consistent
+statements:
+  req:graph-the-sweep-mz6t: d1ba83573bf02144
+  req:model-provenance-fsr0: 50b76e66869eeedb

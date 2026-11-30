@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-bind-goal-vy6r
+statement: Paths in begin_binding and record_binding are relative to the deliverable directory.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: Every path in the package and in the recorded binding (`existingTests`, `files`, a test's `artifact`) is relative to the deliverable directory, and a `pathsNote` says so.

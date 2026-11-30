@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-fields-7377~req:criterion-what-a-good-criterion-1rdt
+verdict: consistent
+statements:
+  req:criterion-fields-7377: ce41a0a1de60d9cb
+  req:criterion-what-a-good-criterion-1rdt: bea355c3ffd2feac

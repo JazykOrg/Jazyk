@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-executors-4763
+statement: Executor keys are supported session goal kinds and compile or gc classes. Reject unknown keys. Ratify and answer do not use an executor.
+entities:
+- ent:scheduler
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/executors
+  quote: A key is a goal kind that runs in a session (`place-anchors`, `reconcile-section`, `rejudge-pair`, `review-entity`, `retrace`, `conform-instance`, `derive-criteria`, `bind`, `generate`, `verify`, `declare-edges`, `dedupe-candidates`, `curate-view`, `split-view`, `abstract-entity`; see [goal derivation](./reconciler.md#goal-derivation)) or a goal class (`compile`, `gc`). Any other key is a settings error naming the accepted keys. - A value names a built-in profile (`embedded`, `claude`, `codex`, or `opencode`) or a profile from `[acp.agents.<name>]`. An unknown name is a settings error naming the available profiles. - `ratify` and `answer` run no session and take no executor.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-kf13
+requirement: req:compilation-edit-paths-3wc2
+statement: Given a requirement deletion leaves a reference to it in a surviving view, the board derives retrace on the affected reference.
+given: Given a requirement deletion leaves a reference to it in a surviving view,
+then: the board derives retrace on the affected reference.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: A deletion leaves dangling references as usual, and `retrace` derives on them.

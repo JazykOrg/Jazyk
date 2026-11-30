@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:requirement-edges-1z9v
+statement: Edge endpoints must be listed requirement entities. A sourced statement supports each arrow, and the store recomputes relationships from all requirement edges on every commit.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/edges
+  quote: 'Only entities listed in `entities` may appear as `a` or `b` (a gate). Requirements are the only source of edges: a diagram arrow or a structural sentence ("A is part of B") is captured as a requirement, which yields the edge, so every arrow is backed by a statement and provenanced through it. On every commit the store recomputes relationships from all edges. See [recompute](./relationship.md#recompute).'

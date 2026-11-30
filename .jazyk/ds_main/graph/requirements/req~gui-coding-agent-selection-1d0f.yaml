@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-coding-agent-selection-1d0f
+statement: Agent choice is independent of model source. Hosted projects use hosted tools, connected local projects use the local server, and browser projects run embedded browser tools.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: The editor chooses a coding agent independently of its model source. The open project determines where the agent runs. Cloud projects use the hosted agent. A connected local project runs its agent in `jazyk gui`. Browser projects run the embedded agent in the browser. A local connection never grants local tools to a Cloud project.

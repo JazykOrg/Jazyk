@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:relationship-3vqa
+statement: Every relationship contribution identifies the requirement statements that supply its direction and type. No independent edge exists without a requirement.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/model/relationship.md
+  section: /relationship
+  quote: 'An edge with no requirement cannot exist. Every relationship carries provenance for free: each contribution names exactly the statements that tie the pair together in that direction and type.'

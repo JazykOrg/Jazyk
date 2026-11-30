@@ -1,0 +1,12 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:viewer
+name: Viewer
+not_about:
+- req:binary-documents-projection-sm5j
+- req:site-hosting-fnt9
+parent: ent:frontends
+mentions:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Viewer[Viewer];

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-repository-validation-cp94
+statement: CI limits Rust jobs to 30 minutes and Go jobs to 10 minutes.
+entities:
+- ent:engine-ci
+sources:
+- doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Rust jobs have a 30-minute limit and Go jobs a 10-minute limit.

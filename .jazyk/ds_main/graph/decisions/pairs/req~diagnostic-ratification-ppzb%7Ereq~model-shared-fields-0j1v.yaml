@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-ratification-ppzb~req:model-shared-fields-0j1v
+verdict: consistent
+statements:
+  req:diagnostic-ratification-ppzb: a5f5fb3d98a23162
+  req:model-shared-fields-0j1v: 263512dec8612d2f

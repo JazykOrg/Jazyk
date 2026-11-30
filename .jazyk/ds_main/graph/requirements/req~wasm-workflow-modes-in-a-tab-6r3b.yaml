@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-workflow-modes-in-a-tab-6r3b
+statement: Browser settings exposes manual and automatic Build modes. Manual mode starts on request and browser has no Generate switch.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/workflow-modes-in-a-tab
+  quote: '- Settings shows the Build switch: Build on save or Build on request. A tab runs no generation, so it has no Generate switch. - `compile: manual` (the default): a build runs on a click on the action button.'

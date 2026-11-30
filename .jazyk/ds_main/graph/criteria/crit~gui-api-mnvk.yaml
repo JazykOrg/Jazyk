@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-mnvk
+requirement: req:gui-api-9zd6
+statement: A valid positive per-node limit edit produces the same explicit decree operation and threshold change as board dismissal.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`field: limits.<limit>` with a positive `value`: the node''s own threshold. The server stages [`bump_limit`](../compiler/graph.md#mutations), not `edit_fact`: `limits: {<limit>: value}` lands on the entity or view with decree provenance in the journal ([per-node bumps](../compiler/graph.md#per-node-bumps)). This is the board''s `dismiss` action ([board](#board)).'

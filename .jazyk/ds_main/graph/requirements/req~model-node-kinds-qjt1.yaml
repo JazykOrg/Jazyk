@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-node-kinds-qjt1
+statement: Human edits and session tools create authored facts. Commit recomputation derives graph projections without a derived-node write tool.
+entities:
+- ent:derived-graph-data
+sources:
+- doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: The graph stores four authored kinds and derives the rest. Authored content enters through write tools during sessions or through human edits. Derived content is recomputed by the store on every commit and has no write tool.

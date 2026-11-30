@@ -19,15 +19,14 @@ diagnostics: it moves provenance and sets a flag, and the
 
 ## Created when
 
-Work is computed, never stored ([what needs building](../graph.md#what-needs-building)).
-The goal derives from an `alignment-pending` [change record](../graph.md#change-records)
-on the document, computed per derivation: [alignment](../alignment.md) of the document's
-[`sources/` file](../jazyk-folder.md#sourcesdoc-pathyaml) against the document on disk
-leaves at least one proposal it cannot apply alone: an anchor whose section was edited,
-split, merged, or deleted, with candidates ranked by similarity, or with no candidate at
-all (`homeless`). The proposals are computed again by every derivation, the same while
-the document and the graph stand; the finding's `detail` counts them, and the goal's
-`change` is the document's proposals.
+The board derives placement goals from pending alignment evidence
+([what needs building](../graph.md#what-needs-building)). Alignment compares the
+stored sections with the current document and records a proposal when an anchor
+still has candidates but needs a decision. Store evidence in
+[`graph/alignment.yaml`](../jazyk-folder.md#graphalignmentyaml). Later edits
+refresh candidates from the current sections. The `alignment-pending` finding
+counts the proposals, and the goal's `change` carries the proposals for its
+document. An anchor with no candidate follows the ordinary stale-source rules.
 
 E.g.:
 
@@ -41,26 +40,23 @@ E.g.:
 `cause` is the build's `edit` journal entry that first saw the document change, when
 this machine's journal holds one ([goal derivation](../reconciler.md#goal-derivation)).
 The document edit behind it is one of the [edit paths](../compilation.md#edit-paths).
-One goal per document, whatever the proposal count: the proposals of one document are
-decided together because the section changes block that explains them is one
-computation. The commit that resolves the goal rewrites the document's tree in
-`sources/` to its new shape, each section under its new reference with its old text,
-so no proposal remains and the edits inside the sections still derive
-[`reconcile-section`](./reconcile-section.md). A document that gains proposals again on
-a later edit derives the goal again.
+One goal covers each document with outstanding proposals. Intake can write the
+current section tree under `sources/` before placement. The pending record
+preserves the exact historical source. Completing the goal clears its decided
+proposals and lets [reconciliation](./reconcile-section.md) proceed for affected
+sections. A later edit can open the goal again.
 
 ## Readiness
 
-- Tier 0: always ready ([readiness](../reconciler.md#readiness)). Alignment runs before
-  ingest because a `reconcile-section` goal on the document is not ready while the
-  document has an `alignment-pending` finding: extraction over a section whose
-  anchors are undecided would re-extract statements that exist under another section
-  and mint duplicates.
+- Placement runs at tier zero ([readiness](../reconciler.md#readiness)). A
+  document with pending alignment must settle its anchors before ingestion so
+  extraction can reuse the existing requirements.
 - Locality is the document ([batching](../reconciler.md#batching)). A batch is one
   document's goal. Several documents' goals share a session only when their proposals
   are few and their loaded sets fit the context budget together.
-- A parked goal of this kind resumes first next build. An undecided document blocks its
-  own sections and nothing else.
+- Parked placement resumes first on the next build. Open or parked placement
+  goals keep tier one gated. A failed placement blocks only its document's
+  sections.
 
 ## Gate
 
@@ -72,27 +68,33 @@ Every proposal computed for the document is decided, by a `place_anchor` or
   `undecided-proposal`, naming each one.
 - `done` runs the same gate over every goal in the batch
   ([validation gates](../graph.md#validation-gates)), on top of the per-mutation gates:
-  a `place_anchor` quote must locate whitespace-insensitively in the target section,
-  and an entity with several proposed mentions is decided by one call.
-- An implicit `done` (the session ended with mutations staged and no `done`) commits
-  the decided proposals, and the goal stays open on the rest: a placement is never
-  discarded over a missing call, and an undecided proposal is never decided by the
-  harness ([commit](../sessions.md#commit)).
+  a replacement `quote` supplied to `place_anchor` must locate whitespace-insensitively
+  in the target section. Omitting `quote` retains the stored wording. If that wording
+  no longer locates, the moved anchor stays pending reevaluation by `reconcile-section`.
+  An entity with several proposed mentions is decided by one call.
+- Ending an MCP session without `done` leaves accepted placements staged for
+  [recovery](../../frontends/mcp.md#recoverable-changesets). Use
+  `done({checkpoint: true})` to save valid partial work while unclaimed goals remain
+  open. An undecided proposal still prevents claiming the goal
+  ([commit](../sessions.md#commit)).
 - `mark_goal_failed({goal, reason})` is for a document whose candidates make no sense
   together (the text was replaced wholesale). A failed goal becomes a `goal-failed`
   [diagnostic](../model/diagnostic.md) on the document; the anchors stay where they were, their quotes do not
   locate, and the `stale-provenance` [check](../compilation.md#checks) reports them
   until a human edits the document or a later session decides.
 
-At commit the document's tree in `sources/` takes its new shape, so no proposal
-remains. A placement whose stored quote does not locate in its new section is an
-`anchor-stale` finding on the target section, so that section's `reconcile-section` goal
-lists the anchor as stale ([created when](./reconcile-section.md#created-when)). A
-`reevaluate: true` placement drops the target section's hash in `sources/`, so the
-section derives `reconcile-section` like an edited one; nothing else records it. An
-orphaned anchor is stale on the nearest surviving ancestor of its old section, the
-document's root section at worst, so the fact is re-recorded or deleted by a session
-that reads the document.
+The placement commit clears the decided proposal. A placement whose stored quote
+does not locate in its new section is an `anchor-stale` finding on the target section.
+That section's `reconcile-section` goal lists the anchor as stale
+([created when](./reconcile-section.md#created-when)). A `reevaluate: true`
+placement records pending reevaluation. The target section derives
+`reconcile-section` even when the replacement quote locates. An orphaned anchor is
+stale on the nearest surviving ancestor of its old section, or the document's root
+section, so reconciliation can re-record or delete the fact.
+
+The reevaluation flag belongs to the exact placed requirement source, including
+its quote. Other sources of the same requirement retain their own placement and
+reevaluation state.
 
 ## Hints
 
@@ -114,7 +116,7 @@ Computed by the harness and rendered under the goal block:
 The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
 agent contract, the project block, the goals block, the loaded set. The goal block
 carries the contract paragraph from
-[`prompts/place-anchors.md`](./prompts/place-anchors.md): read the section changes
+[`prompts/goals/place-anchors.md`](./prompts/goals/place-anchors.md): read the section changes
 first; decide exactly one outcome per proposal; place as-is when the same statement is
 made in a place that still governs the same subject; re-evaluate when the wording, the
 scope, or the surrounding section changed what it means; orphan when no candidate makes
@@ -173,9 +175,8 @@ The `place-anchors` toolset ([toolsets](../tools.md#toolsets)):
 - `place_anchor({id, section, quote?, reevaluate})`: moves the anchor to `section`. A
   `quote` must locate there and becomes the stored quote; without one the stored quote
   stays. An entity listed with several mentions is decided once; all of them move.
-  `reevaluate: true` drops the target section's hash in `sources/`, so its
-  `reconcile-section` goal derives and re-reads the anchor; a stored quote that does not
-  locate in the new section makes the anchor stale whatever the flag says.
+  `reevaluate: true` records pending reevaluation so the target `reconcile-section`
+  goal re-reads the anchor. An unlocatable stored quote also makes the anchor stale.
 - `orphan_anchor({id})`: no home. The anchor stays where it was, listed as stale for the
   document, and the `reconcile-section` goal that sees it re-records or deletes the
   fact.

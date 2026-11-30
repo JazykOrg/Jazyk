@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-chat-input-admission-ctpy~req:gui-serving-jjda
+verdict: consistent
+statements:
+  req:gui-chat-input-admission-ctpy: 2dfaab2871641bda
+  req:gui-serving-jjda: d3db73a9beea37fd

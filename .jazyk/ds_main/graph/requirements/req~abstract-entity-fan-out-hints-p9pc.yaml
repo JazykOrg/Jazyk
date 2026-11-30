@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-fan-out-hints-p9pc
+statement: Fan-out hints include loaded target/children, count and thresholds, bounded weighted partitions, and member stereotypes and source-document or heading evidence.
+entities:
+- ent:grouping
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/fan-out-hints
+  quote: 'The hint computer emits, per fan-out goal: - `load <target>`: the node with its direct children as stubs, or `scope:<scope>`, which loads the top level as stubs. - `fan-out <n> > <soft> (children-per-entity, soft 9, hard 15)`: the change. - `candidate [<id>, ...] (weight <w>)`: one line per coupling partition, largest first, at most the soft threshold of candidates and 12 ids per candidate (the rest summarized as a count), each with its internal weight. Suggestions from counts, never judgments. - `member <ent> «<stereotype>» (<section>; <document>)`: each child with its stereotype, the section of the node''s own document that lists it (the heading it sits under, when the node''s document mentions it), and the document it is mentioned in most. Documents and headings are strong naming hints; the listing sections are the partition when they differ ([naming](../concepts/levels.md#naming)).'

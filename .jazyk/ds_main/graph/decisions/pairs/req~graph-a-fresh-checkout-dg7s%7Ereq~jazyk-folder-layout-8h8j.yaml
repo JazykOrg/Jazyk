@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-a-fresh-checkout-dg7s~req:jazyk-folder-layout-8h8j
+verdict: consistent
+statements:
+  req:graph-a-fresh-checkout-dg7s: 050b9624d8c52e1d
+  req:jazyk-folder-layout-8h8j: e76d88ea27cfda24

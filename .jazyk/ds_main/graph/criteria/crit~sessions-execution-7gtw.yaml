@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-execution-7gtw
+requirement: req:sessions-execution-g16h
+statement: Given a normal worker turn ends with required goals unfinished, the runner provides its completion reminder and waits for teardown without dropping staging.
+given: Given a normal worker turn ends with required goals unfinished,
+then: the runner provides its completion reminder and waits for teardown without dropping staging.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/execution
+  quote: '- The runner reminds once when the prompt ends in prose without the batch landing, then translates the agent''s update stream into [trace events](#trace-events), closes the session, and waits for the teardown so a session that ended with staged work still retains it for explicit completion.'

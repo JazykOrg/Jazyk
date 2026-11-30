@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-spend-d1mw
+requirement: req:cli-jazyk-spend-88c0
+statement: Spend leaves already measured, already reported, non-session and unknown generations unchanged. A valid stamp reads and rewrites only the selected journal entry without invoking a model.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-spend
+  quote: 'The command refuses an entry that already carries a figure, measured or reported, and says what it carries: a stamp never overwrites what the harness measured, and a driver that reports twice is told so. It refuses a generation that is not a `session` entry, and one the journal does not hold. It reads the one journal file and writes it back: no board, no LLM call, no other write.'

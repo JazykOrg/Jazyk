@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-modes-and-releases-8e68~req:distribution-editor-adapters-1s0d
+verdict: consistent
+statements:
+  req:control-plane-modes-and-releases-8e68: 05d7a158453ce31a
+  req:distribution-editor-adapters-1s0d: 245bc0297f5694a5

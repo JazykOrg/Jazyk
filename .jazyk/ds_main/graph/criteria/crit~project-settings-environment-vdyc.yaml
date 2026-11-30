@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-environment-vdyc
+requirement: req:project-settings-environment-vmnf
+statement: Set a run-level timeout environment variable and an ACP profile max_sessions. Verify the former changes that run and the latter controls worker concurrency without modifying the registry budgets.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: Run-level knobs are environment variables only, since they tune one run, not the project. They bound the endpoint and the process; session and build budgets are [registry constants](./sessions.md#budgets), and build concurrency is the [ACP profile's](#acp) `max_sessions`.

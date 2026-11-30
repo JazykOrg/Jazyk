@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decision-only-checkpoint-run-the-qacy
+statement: The checkpoint benchmark runs locally on macOS or Linux with Python 3.11 or newer and PyYAML 6. It accepts baseline and candidate binaries, snapshot and outcomes, an optional existing scratch parent, repetition count and phase tracing.
+entities:
+- ent:decision-only-checkpoint
+sources:
+- doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/run-the-comparison
+  quote: |-
+    Run with Python 3.11 or newer and PyYAML 6 on macOS or Linux. Use `--scratch` to
+    select an existing temporary parent directory if needed.
+
+    ```sh
+    python3 scripts/benchmark-review-checkpoint.py \
+      --baseline /path/to/baseline/jazyk \
+      --candidate /path/to/candidate/jazyk \
+      --snapshot /path/to/prepared/project \
+      --outcomes /path/to/consistent-pairs.json \
+      --repeat 3 --phase-trace > checkpoint.json

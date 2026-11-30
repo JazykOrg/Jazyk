@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-workflow-jobs-ggem
+statement: Portable binary project file reads return base64 and content type. Native and hosted reads use raw bytes; text reads retain their ordinary shape.
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/workflow-jobs
+  quote: The portable browser response to `GET /api/project/file?binary=true&path=...` contains `base64` and `contentType`. Native and hosted servers return raw bytes. Text reads without `binary=true` retain their existing response shape.

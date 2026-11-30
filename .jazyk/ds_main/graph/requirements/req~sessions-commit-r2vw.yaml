@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-commit-r2vw
+statement: A nonempty checkpoint commits valid staging and accepted outcomes and leaves unclaimed goals open without coverage marks. Other resolution and integrity gates still apply.
+entities:
+- ent:session-changeset
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/commit
+  quote: 'An explicit `checkpoint: true` saves valid staged work and accepted outcomes while leaving unclaimed goals open. It does not require coverage marks for those open goals. All accepted resolutions, honest coverage claims, stale-anchor and proposal contracts, and store integrity gates still apply. A checkpoint cannot declare incomplete work done. An empty checkpoint with no mutations or recorded outcomes is refused.'

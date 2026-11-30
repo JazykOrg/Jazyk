@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-restructuredtext-section-nwn7~req:parsing-section-tree-8c3k
+verdict: consistent
+statements:
+  req:parsing-restructuredtext-section-nwn7: 53e5252d2fd8e223
+  req:parsing-section-tree-8c3k: afbf2a3af51b0028

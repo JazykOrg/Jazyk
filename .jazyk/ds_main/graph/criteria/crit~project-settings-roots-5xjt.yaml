@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-roots-5xjt
+requirement: req:project-settings-roots-03we
+statement: Configure a front-door document with a linked child and an unreachable document. Reconciliation uses link distance and reports the unreachable entities separately.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/roots
+  quote: 'A set''s `roots` is a glob list (matched like [a set''s `docs`](#glob)) naming the root documents. Roots seed [readiness](./reconciler.md#readiness): `reconcile-section` goals order by document link level from the roots, so the core vocabulary exists before other documents need it. Roots also anchor the reachability [check](./compilation.md#checks): an entity unreachable from a root is flagged `unreachable-entity`.'

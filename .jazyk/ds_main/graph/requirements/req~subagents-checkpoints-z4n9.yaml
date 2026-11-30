@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-checkpoints-z4n9
+statement: Stopping a suspended execution finalizes its child conversations as cancelled and records other child cancellations in each parent so its next turn does not wait. A turn with no checkpoint record reports failure.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/checkpoints
+  quote: 'Stopping a suspended execution ends its sub-agent conversations as `cancelled`. Each parent conversation records the recorded results and `cancelled` for its other sub-agents, so its next turn does not wait for them. - A turn the execution kept no record of, such as one lost with its process, is delivered as `Subagent <id> failed: ...`.'

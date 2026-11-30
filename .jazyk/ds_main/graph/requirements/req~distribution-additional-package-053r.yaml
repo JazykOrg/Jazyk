@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-additional-package-053r
+statement: Homebrew supports macOS and glibc Linux on ARM64 and x64. Scoop supports Windows x64.
+entities:
+- ent:native-distribution
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: Homebrew supports the four macOS and glibc Linux targets. Scoop supports Windows x64.

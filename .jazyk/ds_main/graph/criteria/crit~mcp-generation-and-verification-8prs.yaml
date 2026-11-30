@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-8prs
+requirement: req:mcp-generation-and-verification-yqn5
+statement: For one canonical owner, a combined `binding_tasks` response matches that owner's individually listed Bind, Generate and Verify counts and ready counts in the same unchanged board, including `0` for an empty stage.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: |-
+    For one owner's combined queue, call `binding_tasks` with a canonical
+    `entity` and `includeProgress: true`. The response counts Bind, Generate and
+    Verify rows from the same board. It reports ready, release-gated and other
+    blocked counts with the board's reasons, and gives both the committed and input
+    preview generations. A zero count means no row is owed at that stage. A Generate
+    row with reason `incomplete-bindings` is provisional. That reason alone does not
+    block implementation.

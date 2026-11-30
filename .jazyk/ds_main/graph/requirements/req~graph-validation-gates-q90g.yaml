@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-q90g
+statement: A requirement quote can span consecutive sentences within one section.
+entities:
+- ent:validation-gates
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: Each requirement source quote is a non-empty verbatim contiguous passage within one section, matched whitespace-insensitively. Consecutive sentences are allowed. Granularity concerns obligations, not sentence boundaries.
+- doc: docs/compiler/graph.md
+  section: /graph-store/requirement-source-mutations
+  quote: The quote gate requires a non-empty verbatim contiguous passage within one section; it does not count sentences.
+- doc: docs/compiler/model.md
+  section: /model/requirement-provenance
+  quote: Each quote may span consecutive sentences in one section.

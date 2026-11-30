@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-worker-sessions-m49z
+requirement: req:acp-worker-sessions-bn6z
+statement: Have a worker end with prose twice without finishing and without a watchdog event. The first ending generates one reminder in the original session and the second fails it.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/worker-sessions
+  quote: |-
+    Reminds once when the prompt ends in prose: an agent that answers without tool
+       calls ends its prompt by design, so when the prompt ends, the batch has not
+       committed, and the watchdog did not fire, the runner sends one follow-up prompt in
+       the same session ("the goals are not resolved; continue with tool calls, finish
+       with `done`"). The agent stays generic; the client owns the reminder. One reminder
+       per batch; a second prose ending is a failed session.

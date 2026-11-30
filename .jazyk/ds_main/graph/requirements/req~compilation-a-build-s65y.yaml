@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-a-build-s65y
+statement: A session sees its batch goals, local loaded graph and a summary of the remaining work.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: The session sees exactly the batch's goals, the loaded graph for their locality, and one summary line for the rest.

@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pair-ranking-sample-and-label-edvw
+requirement: req:pair-ranking-sample-and-label-g5jt
+statement: Given review has only a stale or unresolved judgment for a frozen pair, that pair receives no labeled verdict and cannot increase measured label coverage.
+given: Given review has only a stale or unresolved judgment for a frozen pair,
+then: that pair receives no labeled verdict and cannot increase measured label coverage.
+kind: positive
+source:
+  doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/sample-and-label
+  quote: |-
+    - Record `merge` for a backed duplicate judgment with a committed merge of these
+      two requirements.
+    - Record `contradiction` for a backed contradiction that applies to this pair.
+    - Record `duplicate-diagnostic` for a backed duplicate that only filed a diagnostic.
+    - Record `consistent` for an accepted judgment that the two frozen obligations can
+      both hold. Omit cleanup-only resolutions and judgments made after evidence changed.
+    - Omit unresolved labels. Optionally record `review_seconds` as nonnegative whole
+      seconds measured for that pair under a consistent timing protocol.

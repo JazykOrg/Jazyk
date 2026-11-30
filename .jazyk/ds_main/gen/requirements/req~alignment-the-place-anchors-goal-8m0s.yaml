@@ -1,0 +1,39 @@
+id: req:alignment-the-place-anchors-goal-8m0s
+entity: ent:anchor-relocation
+files:
+- bootstrap/src/board/readiness.rs
+- bootstrap/src/goals/place_anchors.rs
+test:
+  kind: programmatic
+  label: a_parked_placement_keeps_its_document_waiting
+  artifact: bootstrap/src/store/tests/anchor_relocation.rs
+  name: store::tests::anchor_relocation::a_parked_placement_keeps_its_document_waiting
+  run: cargo test --locked --lib store::tests::anchor_relocation::a_parked_placement_keeps_its_document_waiting -- --exact
+  cwd: bootstrap
+tests:
+  crit:alignment-the-place-anchors-goal-x8wm:
+    test:
+      kind: programmatic
+      label: a_parked_placement_keeps_its_document_waiting
+      artifact: bootstrap/src/store/tests/anchor_relocation.rs
+      name: store::tests::anchor_relocation::a_parked_placement_keeps_its_document_waiting
+      run: cargo test --locked --lib store::tests::anchor_relocation::a_parked_placement_keeps_its_document_waiting -- --exact
+      cwd: bootstrap
+    criterion_hash: 16449a982500ecc4
+    test_hash: d7f1f01037a08f13
+    verdict: pass
+    last_run: 2026-11-30T17:09:09Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::anchor_relocation::a_parked_placement_keeps_its_document_waiting -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' …'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 0bdff8fc2c308fc7
+  test: d7f1f01037a08f13
+  files: e0cc61ffc066a9f0
+verdict: pass
+lastRun: 2026-11-30T17:09:09Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::anchor_relocation::a_parked_placement_keeps_its_document_waiting -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' …'
+evidenceOrigin:
+  kind: engine-observed

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-escalation-b2nn
+requirement: req:reconciler-escalation-0n5z
+statement: Given a human decree raises one node's soft limit, the node uses the new threshold and its hard threshold remains the same registry-defined distance above it.
+given: Given a human decree raises one node's soft limit,
+then: the node uses the new threshold and its hard threshold remains the same registry-defined distance above it.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/escalation
+  quote: 'Dismissing a limit goal is a graph write, not goal state. The node''s own limit is raised (`limits: {<limit>: n}`) with decree provenance recorded in the journal (`kind: decree`); the goal derives only when the count crosses `n`, and escalates when it crosses `n` plus the registry''s distance between soft and hard. Nothing tunes limits in `jazyk.toml`; the registry is built into the binary, and bumps are per node.'

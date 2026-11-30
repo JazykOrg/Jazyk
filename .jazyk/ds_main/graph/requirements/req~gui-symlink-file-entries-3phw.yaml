@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-symlink-file-entries-3phw
+statement: Project file creation can exclusively create a native or virtual symlink to a direct eligible project file. The request cannot mix symlinkTarget and file content.
+entities:
+- ent:gui-project-files
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/symlink-file-entries
+  quote: '`PUT /api/project/file?path=...` accepts `{symlinkTarget: relative-target}` to create an actual native or virtual file symlink. It is exclusive and cannot combine with `text` or `base64`. The target must be a direct eligible file within the project.'

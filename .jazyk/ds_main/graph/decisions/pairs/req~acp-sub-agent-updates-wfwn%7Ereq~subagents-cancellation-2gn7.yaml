@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-sub-agent-updates-wfwn~req:subagents-cancellation-2gn7
+verdict: consistent
+statements:
+  req:acp-sub-agent-updates-wfwn: 4b788c03a0d8eb55
+  req:subagents-cancellation-2gn7: a01eb46b14368219

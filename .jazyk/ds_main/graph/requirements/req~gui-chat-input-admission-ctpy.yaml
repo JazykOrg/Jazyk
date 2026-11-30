@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-chat-input-admission-ctpy
+statement: If a terminal transcript event does not persist, the admitted input restores as interrupted. Incremental writes report errors without flushing every text delta.
+entities:
+- ent:gui-conversations
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/chat-input-admission
+  quote: The retained admission restores as interrupted when the terminal event could not be written. Incremental transcript writes report errors without flushing each text delta.

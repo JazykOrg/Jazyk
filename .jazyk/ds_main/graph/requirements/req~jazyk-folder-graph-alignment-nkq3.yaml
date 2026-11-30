@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-graph-alignment-nkq3
+statement: Commit graph/alignment.yaml when a set has pending anchor placement evidence. After the last placement settles, preserve an empty list so older local snapshots cannot restore superseded proposals.
+entities:
+- ent:graph-store
+- ent:anchor-relocation
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/committed-set-files-jazyk-set-id/graph-alignment-yaml
+  quote: |-
+    Pending [anchor placement evidence](./alignment.md#what-applies-and-what-is-proposed)
+    travels with the committed graph. The file retains an empty list after its last
+    placement clears, so an old local snapshot cannot revive the proposals.

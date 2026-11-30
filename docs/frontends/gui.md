@@ -41,9 +41,10 @@ independently. The client checks compatibility before adopting a connection.
 - An explicit `--port` binds only that port. A busy port is an error.
   Explicit `--port 0` asks the operating system for an ephemeral port. The opened
   connection link carries the actual port.
-- `GET /api/ping` answers without a token: the app name, version, and the served
-  project root. A server per project is normal, so when the default port is busy the
-  startup line probes the occupant and names which project it serves. A stale tab is
+- `GET /api/ping` answers without a token. The response contains the app name,
+  version, editor protocol version, and project root. A server per project is
+  normal, so when the default port is busy the startup line probes the occupant
+  and names which project it serves. A stale tab is
   self-evident too: the app titles itself with the project directory and shows the
   root in the status bar.
 - The server serves the API alone. The app is the page at
@@ -87,9 +88,10 @@ independently. The client checks compatibility before adopting a connection.
   dropped too, since the next one repaints the same documents.
 - A request to a path the API does not serve answers `404`. The server serves no
   page.
-- Each start mints a random session token, embedded in the URL the browser opens. Every
-  API and LSP request carries it (`Authorization: Bearer` or a `token` query
-  parameter). Requests without it get `401`. The token keeps other local processes from
+- Each start mints a random session token, embedded in the URL the browser opens.
+  Protected API and LSP requests carry it (`Authorization: Bearer` or a `token` query
+  parameter). A protected request without it gets `401`. Ping and CORS preflight do
+  not need a token. The token keeps other local processes from
   spending LLM budget or writing documents through the API. `--no-token` disables the
   check, for frontend development.
 - The app reads the port and the token from the connect route once, stores them
@@ -108,6 +110,8 @@ independently. The client checks compatibility before adopting a connection.
   connections (the event stream, the editor's WebSocket) never delay shutdown; they
   drop with the process. Shutdown cancels the running job and waits briefly for it,
   so no stale store lock is left behind.
+
+Local GUI serving: Local GUI serving binds the editor API on loopback and enforces its host, origin and session-token rules.
 
 ### Connecting to a local jazyk
 
@@ -141,7 +145,8 @@ opens:
 
 ## API
 
-All endpoints live under `/api` and speak JSON. Reads load the store the same
+The API lives under `/api`. Structured endpoints exchange JSON. File and download
+routes return the formats specified for each route. Reads load the store the same
 [lock-free way](../compiler/graph.md#concurrency) every frontend does. Node ids resolve
 through [redirects](../compiler/graph.md#mutations).
 
@@ -174,7 +179,7 @@ Project and store reads:
 - `GET /api/views/{id}`: one view resolved for drawing: the members in order, the
   excluded members with their notes, the query matches, the collapse set, and every
   relationship among the members with lifting applied (one arrow per direction-and-type
-  group, the concrete edges beneath each lifted arrow, each with its requirements). A
+  group, the concrete edges beneath each lifted arrow, each with its requirements).
   The response always includes current `puml`. When no SVG can be produced or
   reused, `renderSource` supplies renderer-adapted PlantUML and element link pairs
   for a browser renderer. Both use the engine's deterministic emission and shared
@@ -538,6 +543,12 @@ Transcripts:
   every event, elided the same way the live stream is ([jobs](#jobs)). Event `n`
   with nothing cut is `GET /api/trace/{stem}/{n}` ([jobs](#jobs)).
 
+GUI project files: GUI project file operations list, read and edit eligible project files and distinguish retained deliverable outputs.
+
+GUI graph inspection: GUI graph inspection exposes set-scoped graph, diagram, diagnostic and history views as read operations.
+
+GUI document and fact editing: GUI document and fact editing checks source identity and applies permitted prose and graph updates.
+
 ## Jobs
 
 The local API server runs builds and workers itself. `POST /api/jobs` with
@@ -601,9 +612,10 @@ The agent chooses the order of source work and checks, as in the CLI and ACP.
   ([selected builds](#selected-builds)).
 - A job whose run panics ends `failed` with the panic message as its result, and the
   worker goes on to the next job: nothing stays `running`.
-- Stop cancels the active session and discards its staged changes and model context.
+- Stop cancels the active session and releases its live attachments. Durable staged
+  work remains available through [recoverable changesets](./mcp.md#recoverable-changesets).
   Completed session commits remain. Cancellation prevents late replies and implicit
-  end-of-input finishes from committing the discarded session. A commit already
+  end-of-input finishes from committing the cancelled session. A commit already
   accepted remains atomic. The job reports `cancelRequested` while stopping and
   `cancelled` after cleanup. The provider request is cancelled where supported;
   otherwise its eventual reply is ignored.
@@ -615,6 +627,8 @@ The agent chooses the order of source work and checks, as in the CLI and ACP.
   the event stream, the same events the `compile` command renders as its live trace:
   `batchStart`, `sessionStart`, `sessionDone`, `sessionFailed`, `gcBurst`, the `goal`
   events with cause and justification, and the tool rows.
+
+GUI jobs: GUI jobs queue and track editor work, including selected builds, workflows, and scoped verification.
 
 ## Events
 
@@ -668,6 +682,8 @@ External activity surfaces the same way: a `jazyk compile` run from a terminal, 
 and the GUI renders it live without owning the job. The goal events come from the
 journal entries at commit, not from the job, so a build run anywhere moves the board.
 
+GUI event stream: The GUI event stream delivers job and project changes and identifies when a client should resynchronize.
+
 ## Backends and capabilities
 
 One app, three backends, chosen when a project opens, never at build time. The
@@ -688,8 +704,8 @@ renders against it:
     refetches after every write).
   - `lsp`: whether `GET /lsp` exists. Without it the editor derives the same
     decorations from the graph's mentions and quotes on the client.
-  - `jobs`: the job kinds the backend runs, from `compile`, `gen`, `verify`, `audit`,
-    `decompile`, `benchmark`.
+  - `jobs`: the job kinds the backend advertises, from `workflow`, `build`,
+    `compile`, `gen`, `verify`, `audit`, `decompile`, and `benchmark`.
   - `selection`: whether compile and workflow jobs take a
     [selection](#selected-builds).
   - `agent`: `embedded`, `external`, or `none`. Without an agent the chat column
@@ -844,6 +860,8 @@ A restored conversation opens a new ACP session when its old process is gone. Th
 
 
 Native input admission flushes the original message before returning acceptance. A later transcript write failure marks the session failed, stops the active prompt, and emits a persistence error. The retained admission restores as interrupted when the terminal event could not be written. Incremental transcript writes report errors without flushing each text delta.
+
+GUI conversations: GUI conversations report chat and agent state, admit input and expose committed effects.
 
 ## Agents
 

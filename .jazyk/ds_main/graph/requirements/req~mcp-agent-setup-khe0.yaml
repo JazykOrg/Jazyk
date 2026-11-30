@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-agent-setup-khe0
+statement: Agent setup row `pi` detects Pi through `pi` on `PATH` and uses project file at `.pi/mcp.json`.
+entities:
+- ent:mcp-agent-setup
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `pi` | Pi | `pi` on `PATH` | project file | `.pi/mcp.json` |'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-yk0h
+statement: The local server queues supported build, compile, generation, verification, audit, decompilation and benchmark jobs through `POST /api/jobs` and returns a job ID.
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'The local API server runs builds and workers itself. `POST /api/jobs` with `{kind: build | compile | gen | verify | audit | decompile | benchmark}` (plus targets and `force` where the kind takes them) queues a job and returns its id.'

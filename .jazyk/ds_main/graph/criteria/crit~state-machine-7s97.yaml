@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-7s97
+requirement: req:state-machine-5192
+statement: Inspect the derived state machine for the documented Order subject. Its stored record identifies sm:order and names ent:order as its subject.
+when: Inspect the derived state machine for the documented Order subject.
+then: Its stored record identifies sm:order and names ent:order as its subject.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine
+  quote: 'Each machine is stored in `derived/graph/state-machines/<id>.yaml`. ```yaml id: sm:order subject: ent:order states: [placed, paid, held] initial: placed transitions: - {from: placed, to: paid, trigger: payment succeeds, requirements: [req:shop-7, req:shop-12]} - {from: placed, to: held, trigger: payment declined, requirements: [req:shop-8]} ``` - `id`: `sm:<entity-slug>`, using the subject''s slug. See [identifiers](../model.md#identifiers). - `subject`: the entity whose lifecycle this is.'

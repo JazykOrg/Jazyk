@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-6d8z
+requirement: req:diagrams-bnn6
+statement: A derived machine with no corresponding authored view has no diagram rendering. Adding a compatible authored state view makes it a render target.
+kind: negative
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams
+  quote: Nothing renders without an authored view, including a state machine with no state diagram.

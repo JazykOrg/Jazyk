@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-gate-bwax
+statement: A requirement-count caps split meets the effective soft limit on the requirements the entity leads. A partial split can commit while over-limit work remains open.
+entities:
+- ent:entity-abstraction
+- ent:entity
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/gate
+  quote: 'Sub-entities with `parent`, detail moved, docs proposals staged, count within the limit. At `mark_goal_done` the harness checks over the staged state: - The crossed count (the statements the entity leads) is within the limit''s soft value named in the goal''s `Change` line, or the entity''s bump (`count-over-limit` otherwise, the refusal naming the count and both honest exits). A split that only de-escalates commits its work at `done` but does not resolve the goal: the goal stays open, optional, and the session moves more grouped statements or fails it with the reason (the remaining statements are about the whole, so the count is honest and the entity''s own limit is the bump to recommend); the staged split commits either way.'

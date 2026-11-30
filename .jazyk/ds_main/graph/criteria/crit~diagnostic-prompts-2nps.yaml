@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-prompts-2nps
+requirement: req:diagnostic-prompts-x0v5
+statement: A proposed edit can update the related requirement’s statement, entities, edges or transition in its own section using normal field shapes. Unknown fields, cross-section edits and invalid shapes are refused.
+kind: negative
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/prompts
+  quote: '- `facts`: optional, the fact changes the rewrite implies for the requirements it touches, each `{id, field, value}`. `id` is a requirement quoted from the edit''s section; `field` is one of `statement`, `entities`, `edges`, `transition`; `value` is the field''s new content in the shape [`edit_fact`](../tools.md#chat-tools) and `update_requirement` take. The model proposing the option fills it when the rewrite changes a structured fact, e.g. a transition''s destination. See [answers](#answers).'

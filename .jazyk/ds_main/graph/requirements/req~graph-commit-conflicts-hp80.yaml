@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-commit-conflicts-hp80
+statement: Accepted staging persists before the tool reply in local work records.
+entities:
+- ent:graph-store
+- ent:session
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/changesets/commit-conflicts
+  quote: Open changesets persist before accepted tool replies. Their runtime records live in `local/open/<work-id>/`, never in committed graph files.

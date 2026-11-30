@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-sessions-9tfs~req:sessions-execution-tbbr
+verdict: consistent
+statements:
+  req:acp-sessions-9tfs: d2c3309ffb6d0bab
+  req:sessions-execution-tbbr: 46fe1fb1b3be6fac

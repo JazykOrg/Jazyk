@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-what-the-verdict-means-m9h4~req:mcp-generation-and-verification-3t1m
+verdict: consistent
+statements:
+  req:bind-what-the-verdict-means-m9h4: 1ad5a7e8f75cf3ff
+  req:mcp-generation-and-verification-3t1m: c5b85459ded41538

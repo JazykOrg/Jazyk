@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-conversational-graph-edits-mf8n
+statement: Conversational graph edits preserve provenance, reference, quote, containment, byte hash, budgets and concurrency gates. Derived data and pending work recompute; the edit launches no additional workflow.
+entities:
+- ent:conversational-mcp-tools
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/conversational-graph-edits
+  quote: |-
+    Both paths retain provenance, live references, quote location, containment,
+    byte-hash, mutation budget, store version, locking, and stale-generation checks.
+    They edit authored nodes. Relationships and state machines remain derived from
+    requirements. Search and reconciliation hints guide judgment. A missing build
+    goal is not an integrity failure. Pending goals are derived normally after the
+    commit. A graph edit never releases work, starts a build or model session, runs a
+    task, or publishes anything by itself.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-host-records-pja2~req:hosted-runtime-host-records-xasx
+verdict: consistent
+statements:
+  req:hosted-runtime-host-records-pja2: 36186946426c0151
+  req:hosted-runtime-host-records-xasx: e9dac68284493b8e

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-policy-a5cc
+requirement: req:context-policy-t4b2
+statement: With loaded-node usage at 90 percent, load and expand report context-full with unload candidates. Subject reads remain available and add only accounted one-line stubs.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'High-water mark: at 90 percent of the budget, `load` and `expand` are refused with a `context-full` error naming the unload candidates, until something is unloaded. Reads still answer; their stubs are one line each and count like any item.'

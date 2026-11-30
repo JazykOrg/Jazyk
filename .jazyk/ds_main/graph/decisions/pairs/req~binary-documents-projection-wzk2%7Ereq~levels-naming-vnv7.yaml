@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:binary-documents-projection-wzk2~req:levels-naming-vnv7
+verdict: consistent
+statements:
+  req:binary-documents-projection-wzk2: d261a80d9729cd68
+  req:levels-naming-vnv7: e96ec3543bfc4f71

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:derive-criteria-gate-kbbt
+statement: Criterion completion claims carry ID, criterion list, and complete, stated-only or open-question verdict for every owed requirement. Reject missing or malformed evidence.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/gate
+  quote: '`mark_goal_done({goal, justification, evidence})` carries one entry per requirement the `change` listed: `{id, criteria: [crit ids], verdict: complete | stated-only | open-question}`, under `requirements` (`bad-evidence` for another shape). A listed requirement without an entry is refused (`criteria-unjudged`), naming it.'

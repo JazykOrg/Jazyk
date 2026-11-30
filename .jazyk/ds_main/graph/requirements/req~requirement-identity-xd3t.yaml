@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:requirement-identity-xd3t
+statement: The first requirement source determines document order. Updating sources in an existing document section replaces the first matching slot and removes additional matches without reordering other sections. A new section appends.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/identity
+  quote: |-
+    - The first source places the requirement in [document order](./view.md#membership).
+      When `update_requirement` replaces the sources in a document section, the
+      replacement takes the first matching slot. Sources in other sections keep their
+      relative order. A source for a new section appends to the list.

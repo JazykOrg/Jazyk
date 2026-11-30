@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:split-view-created-when-ndgd
+requirement: req:split-view-created-when-791y
+statement: For an oversized authored view with a per-view soft limit bump, the board reports computed counts, the active bumped threshold and highest-edge contributors rather than using the unmodified soft limit.
+kind: boundary
+source:
+  doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal/created-when
+  quote: 'Work is computed, never stored ([what needs building](../graph.md#what-needs-building)). One [change record](../graph.md#change-records) kind derives the goal: `threshold-crossed` on a view (`via: limits`), computed per derivation from the limit counts ([derived data](../graph.md#derived-data)) when a count is over the view''s threshold. Five limits of [the registry](../graph.md#the-registry) apply to views: | limit | soft | hard | counts | |---|---|---|---| | `members-per-structural-view` | 20 | 30 | shown members of a class, object, package, component, composite, or deployment view, after `collapse` | | `edges-per-view` | 40 | 60 | arrows the view draws after lifting and collapse, one per direction-and-type group | | `members-per-flow-view` | 12 | 20 | members of a use-case, activity, sequence, communication, timing, or overview view | | `participants-per-sequence-view` | 8 | 12 | the participants a sequence or communication view draws: for a level''s flow view, the members'' initiators and receivers after [lifting](../diagrams.md#level-views) to the level, so a flow the fan-out folded into two boxes counts two, never the eleven leaves beneath them; otherwise the union of the members'' initiators and receivers | | `instances-per-object-view` | 15 | 25 | members of an object view | A view''s own bump (`limits: {<limit>: n}`) is the soft threshold for that view ([per-node bumps](../graph.md#per-node-bumps)). `detail` carries the limit, the count, the thresholds in force, and for `edges-per-view` the shown pairs with the most arrows.'

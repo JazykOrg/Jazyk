@@ -1,0 +1,23 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconcile-section-what-the-model-5w27
+requirement: req:reconcile-section-what-the-model-24e4
+statement: Reconcile an edited passage that still states an existing obligation. The session finds the existing fact, retains its intended identity and records a verbatim source while completing coverage once.
+kind: positive
+source:
+  doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/what-the-model-sees
+  quote: |-
+    The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
+    agent contract, the active skills, the project block, the goals block, the loaded set.
+    The goal block carries the contract paragraph from
+    [`prompts/goals/reconcile-section.md.mustache`](./prompts/goals/reconcile-section.md.mustache): apply the extraction
+    skill to every sentence, code block step, test case, and list item; record each
+    obligation as one atomic `statement` in clear wording with its entities, edges,
+    transition and a verbatim quote; leave an unchanged statement alone,
+    re-record a changed one, delete one the section stopped making; honor every stale
+    anchor; search before creating an entity and read "the system" as the entity another
+    document introduced, never minting a sibling for the document's own subject; record
+    the facts as stated; account for each normative sentence by the requirement id that
+    carries it; set coverage exactly once, with the three rejected reasons named; stage nothing when the section already yielded everything
+    it states. Then the change in one line, the gate in one line, and the hints.

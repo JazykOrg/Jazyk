@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-scheduling-qssq
+requirement: req:reconciler-scheduling-7erw
+statement: Given an open worker batch and equally ready candidates with overlapping and disjoint cones, the scheduler ranks the disjoint candidate ahead of the overlapping one.
+given: Given an open worker batch and equally ready candidates with overlapping and disjoint cones,
+then: the scheduler ranks the disjoint candidate ahead of the overlapping one.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: '- Prefer ready batches whose cones do not overlap a batch already open by any worker (`openBy`). Overlap is allowed when nothing else is ready: the first commit wins and the other session gets a [commit conflict](./graph.md#commit-conflicts). Avoiding overlap saves spend; commits keep it correct. - A batch that overlaps a batch this build has in flight waits for that session to end. Two batches overlap when they share a locality key (one document, one entity neighborhood) or when a goal target of one lies in the [cone](#cones) of a goal target of the other. Overlap with another worker''s open work only lowers a batch''s rank.'

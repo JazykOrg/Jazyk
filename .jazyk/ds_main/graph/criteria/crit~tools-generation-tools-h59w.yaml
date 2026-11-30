@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-generation-tools-h59w
+requirement: req:tools-generation-tools-b9r4
+statement: Recording a built medium requires its artifact, while a written medium does not. A medium can change only before any entity records generation.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/generation-tools
+  quote: |-
+    `record_medium({form, produced, toolchain?, artifact?})`: record what the
+      deliverable is made of when no session has
+      ([the medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)):
+      `produced` is `written` or `built`, `artifact` is required when built. Replaces an
+      earlier decision until an entity is generated, refused (`medium-settled`) after.

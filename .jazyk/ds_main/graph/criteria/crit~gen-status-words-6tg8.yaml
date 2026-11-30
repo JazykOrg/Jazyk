@@ -1,0 +1,21 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-status-words-6tg8
+requirement: req:gen-status-words-smbx
+statement: Given rendered rows display verified, failing, stale, question and not built states, they use green, red, amber, violet and neutral indicators respectively.
+given: Given rendered rows display verified, failing, stale, question and not built states,
+then: they use green, red, amber, violet and neutral indicators respectively.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-words
+  quote: |-
+    Each word has one color role:
+
+    | Word | Color role |
+    | --- | --- |
+    | `verified` | green |
+    | `failing` | red |
+    | `stale` | amber |
+    | `question` | violet |
+    | `not built` | neutral |

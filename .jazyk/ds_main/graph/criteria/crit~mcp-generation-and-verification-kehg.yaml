@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-kehg
+requirement: req:mcp-generation-and-verification-p9w1
+statement: After removing the wrong-owner row from the refused request, the structurally valid remainder in the unreleased project receives `awaiting-release`.
+kind: negative
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: |-
+    A stable committed owner mismatch can refuse the whole request before
+    release, input preview or readiness derivation. In that case `checked`
+    names the checks this response performed and `readinessDeferred` lists
+    the other requested rows by index and ID. Resubmit a structurally valid
+    roster for full admission.

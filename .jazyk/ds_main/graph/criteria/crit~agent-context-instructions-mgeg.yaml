@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-instructions-mgeg
+requirement: req:agent-context-instructions-s18k
+statement: An instruction file includes ordinary guidance and a managed Jazyk section. Assemble the discovered instructions and serving context. Ordinary guidance remains in discovered text and the managed block is absent from it.
+given: An instruction file includes ordinary guidance and a managed Jazyk section.
+when: Assemble the discovered instructions and serving context.
+then: Ordinary guidance remains in discovered text and the managed block is absent from it.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/instructions
+  quote: '- The [jazyk section](#the-jazyk-section-of-agentsmd) is left out. The jazyk serving''s own instructions already carry it.'

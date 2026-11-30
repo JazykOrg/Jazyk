@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-graded-skills-0t0h~req:pair-ranking-freeze-the-input-d11w
+verdict: consistent
+statements:
+  req:benchmark-graded-skills-0t0h: 80bf13d2aa89ef34
+  req:pair-ranking-freeze-the-input-d11w: a8ff9a7a79bfd214

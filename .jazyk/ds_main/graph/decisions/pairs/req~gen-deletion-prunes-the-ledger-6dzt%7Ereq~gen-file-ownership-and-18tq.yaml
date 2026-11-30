@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-deletion-prunes-the-ledger-6dzt~req:gen-file-ownership-and-18tq
+verdict: consistent
+statements:
+  req:gen-deletion-prunes-the-ledger-6dzt: 38c1d49ea714f610
+  req:gen-file-ownership-and-18tq: a6ba0f214a08ac1d

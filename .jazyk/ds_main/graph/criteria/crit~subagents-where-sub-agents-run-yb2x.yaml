@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-where-sub-agents-run-yb2x
+requirement: req:subagents-where-sub-agents-run-042h
+statement: Inspect browser and hosted work with simultaneous child turns. They interleave as async tasks on one workspace thread, use separate child chat servings and serialize commits.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/where-sub-agents-run
+  quote: The browser engine and the hosted runtime run sub-agents as asynchronous tasks on the workspace's one thread, interleaved with the parent. They mostly await the model, so they progress together, and their commits are serial by construction. Each sub-agent is a conversation of the engine, with its own `chat` serving.

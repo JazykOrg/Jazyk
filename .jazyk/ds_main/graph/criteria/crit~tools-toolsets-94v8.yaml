@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-toolsets-94v8
+requirement: req:tools-toolsets-0tkg
+statement: Alignment stages only anchor placement or orphaning. Reconciliation stages facts, criteria and section coverage for its scope, while diagnostic judgment stays in its assigned goals.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/toolsets
+  quote: |-
+    [`place-anchors`](./goals/place-anchors.md): `place_anchor`, `orphan_anchor`.
+    - [`reconcile-section`](./goals/reconcile-section.md): `upsert_entity`,
+      `update_entity`, `delete_entity`, `upsert_requirement`, `update_requirement`,
+      `delete_requirement`, `upsert_criterion`, `update_criterion`, `delete_criterion`
+      (the stated criteria: test cases, examples, thresholds), `set_coverage`. No `report_diagnostic`: extraction records,
+      judgment goals judge.

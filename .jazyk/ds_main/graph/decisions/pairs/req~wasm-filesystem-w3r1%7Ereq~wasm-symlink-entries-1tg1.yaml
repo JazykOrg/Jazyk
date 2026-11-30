@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-filesystem-w3r1~req:wasm-symlink-entries-1tg1
+verdict: consistent
+statements:
+  req:wasm-filesystem-w3r1: fd2ea403303dafbd
+  req:wasm-symlink-entries-1tg1: 5b90238fab90642b

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-build-lifecycle-h8dp~req:compiler-the-store-1z6c
+verdict: consistent
+statements:
+  req:compiler-build-lifecycle-h8dp: 0ff53e5b7cd004f8
+  req:compiler-the-store-1z6c: a9e33a45393a802e

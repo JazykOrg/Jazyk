@@ -1,0 +1,34 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cases-case-format-h9n2
+requirement: req:cases-case-format-a590
+statement: Given a case selects a requirement-pair goal, its target uses the canonical sorted requirement IDs.
+given: Given a case selects a requirement-pair goal,
+then: its target uses the canonical sorted requirement IDs.
+kind: positive
+source:
+  doc: docs/benchmark/cases.md
+  section: /cases/case-format
+  quote: |-
+    [`review-entity`](../compiler/goals/review-entity.md): `target` is an entity id.
+      - [`generate`](../compiler/goals/generate.md): `target` is an entity id; the session
+        generates into a temp deliverable.
+      - [`verify`](../compiler/goals/verify.md): `target` is a requirement id; the
+        llm-judge path over a planted ledger row.
+      - [`rejudge-pair`](../compiler/goals/rejudge-pair.md): `target` is a requirement
+        pair, `req:a~req:b`, the smaller id first.
+      - [`declare-edges`](../compiler/goals/declare-edges.md): `target` is a requirement
+        id.
+      - [`derive-criteria`](../compiler/goals/derive-criteria.md): `target` is an entity
+        id. The sandbox configures a deliverable so the goal derives.
+      - [`bind`](../compiler/goals/bind.md): `target` is a requirement id, unbound in the
+        fixture. The session binds it against the fixture's `deliverable`.
+      - [`dedupe-candidates`](../compiler/goals/dedupe-candidates.md): `target` is an
+        entity pair, `ent:a~ent:b`, the smaller id first.
+      - [`curate-view`](../compiler/goals/curate-view.md) and
+        [`split-view`](../compiler/goals/split-view.md): `target` is a view id.
+      - [`abstract-entity`](../compiler/goals/abstract-entity.md): `target` is an entity
+        id, or `scope:<scope>` for the fan-out on a scope's top level
+        ([the scope root](../compiler/concepts/levels.md#the-scope-root)).
+      These eight kinds derive their goal from the seeded fixture; see
+      [derived goals](#derived-goals).

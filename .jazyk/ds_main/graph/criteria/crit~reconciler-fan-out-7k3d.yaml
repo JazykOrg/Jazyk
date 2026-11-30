@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-fan-out-7k3d
+requirement: req:reconciler-fan-out-3grm
+statement: Given two processes derive grouping candidates from identical graph inputs, both return the same candidates and change evidence without assigning names to proposed groups.
+given: Given two processes derive grouping candidates from identical graph inputs,
+then: both return the same candidates and change evidence without assigning names to proposed groups.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/fan-out
+  quote: '- Deterministic: a re-derivation over the same graph yields the same candidates, so the goal''s `change` is stable and matches its predecessor across builds and processes. The candidates are suggestions; the gate is the truth. The model may accept a candidate, adjust it with reasons, or decline it with a reason. The harness never names a grouping, and the model never counts. A grouping lands through `group_entities` and undoes through `dissolve_entity` ([write tools](./tools.md#write-tools)); a level that is genuinely flat fails the goal with that reason rather than gaining invented tiers.'

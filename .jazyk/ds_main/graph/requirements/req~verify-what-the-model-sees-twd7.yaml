@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:verify-what-the-model-sees-twd7
+statement: Begin verification returns fact text and hash, graph context, manifest files and criterion steps. The model inspects files with its own or served tools and records concise evidence and verdict.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/what-the-model-sees
+  quote: '`begin_verification({requirement})` answers with the package: the statement, quote, and hash; the requirement''s neighborhood ([rendering](../context.md#rendering)); the manifest files; the criteria and confirm steps. The model reads the deliverable with its own tools or the served [file tools](./generate.md#file-and-command-tools), and records with `record_verdict({requirement, verdict, factHash, evidence})`. The evidence is short: what was inspected or executed and what was observed.'

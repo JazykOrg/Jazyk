@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-format-handlers-dyxv
+requirement: req:parsing-format-handlers-s1jc
+statement: Given a selected UTF-8 file has no supported handler, the original bytes are inventoried and the parser produces one opaque blob at /.
+given: Given a selected UTF-8 file has no supported handler,
+then: the original bytes are inventoried and the parser produces one opaque blob at /.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/format-handlers
+  quote: |-
+    Every selected file is a whole-file input. The inventory hashes its original
+      bytes. A handler may project those bytes into sections. A file without a handler
+      compiles as one opaque `blob` section at `/`, including formats that happen to be
+      valid UTF-8. Its contents are never decoded as prose.

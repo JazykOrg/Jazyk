@@ -1,0 +1,23 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:place-anchors-tools-d2bd
+statement: Orphaning leaves a stale source for ingestion. Place exact surviving obligations, rejudge changed ones and orphan removed ones. Placement cannot change extracted facts, coverage or diagnostics.
+entities:
+- ent:compile-goal
+- ent:mcp-server
+sources:
+- doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/tools
+  quote: |-
+    `orphan_anchor({id})`: no home. The anchor stays where it was, listed as stale for the
+      document, and the `reconcile-section` goal that sees it re-records or deletes the
+      fact.
+    - [`report_feedback`](../tools.md#feedback-tool).
+
+    No entity or requirement mutation, no `set_coverage`, no `report_diagnostic`: the
+    session places, it does not extract or judge. The rule of thumb the contract states:
+    place as-is when the same statement is made in a place that still governs the same
+    subject; re-evaluate when the wording, the scope, or the surrounding section changed
+    the meaning; orphan when the statement is gone. An orphaned anchor loses its id and its
+    history once the following session deletes it, so placing wins whenever a candidate
+    holds the statement, and re-evaluating costs one re-check, never information.

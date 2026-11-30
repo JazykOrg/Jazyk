@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-the-seams-ream
+statement: Modules requiring processes, sockets, a terminal or file watching are native-gated. The answer engine builds for both targets.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-seams
+  quote: Modules that need a process, a socket, a terminal, or file watching are gated off the wasm build in `src/lib.rs`, including `acp`, `cli`, `gui`, `lsp`, `viewer`, `benchmark`, `jsonrpc`, `launcher`, and `replay`. The answer engine is shared.

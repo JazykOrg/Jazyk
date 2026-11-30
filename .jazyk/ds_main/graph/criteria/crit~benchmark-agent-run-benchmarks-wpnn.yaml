@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-agent-run-benchmarks-wpnn
+requirement: req:benchmark-agent-run-benchmarks-x12c
+statement: Given the same case fixture is opened through agent and endpoint benchmark paths, both use the same derived goal change, hints and initial loaded context.
+given: Given the same case fixture is opened through agent and endpoint benchmark paths,
+then: both use the same derived goal change, hints and initial loaded context.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: 'The fixture seeds exactly as an endpoint run seeds it: a [derived-goal](./cases.md#derived-goals) case commits its fixture and takes its goal off the board, with the goal''s `change` and hints intact, and the session opens holding the loaded set its prompt lists. Both paths build the case session through one code path, so an agent and an endpoint face the same session.'

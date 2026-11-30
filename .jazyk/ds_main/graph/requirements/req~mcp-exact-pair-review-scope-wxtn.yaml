@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-exact-pair-review-scope-wxtn
+statement: Opening returns ordinary instructions without repeating endpoint context. The pair goal identifies its endpoints and each dictionary entry holds full statement and verbatim quotes once or a missing or redirect marker.
+entities:
+- ent:compilation-over-mcp
+- ent:compile-goal
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    An opening also returns the regular batch instructions. The endpoint dictionary
+    replaces the endpoint copies in the instructions' loaded context. Each entry in
+    `reviewScope` refers to its endpoints
+    through the pair target in its goal ID. `reviewEndpoints` holds each endpoint
+    once, with its full statement and verbatim quotes, or a missing or redirected
+    endpoint marker.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:derive-criteria-what-the-model-w66v~req:verify-what-the-model-sees-xm26
+verdict: consistent
+statements:
+  req:derive-criteria-what-the-model-w66v: 4287e1aea59514ed
+  req:verify-what-the-model-sees-xm26: 54c3a0597edd035f

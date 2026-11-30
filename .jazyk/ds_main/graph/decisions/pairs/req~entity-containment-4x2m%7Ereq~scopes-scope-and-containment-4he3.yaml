@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:entity-containment-4x2m~req:scopes-scope-and-containment-4he3
+verdict: consistent
+statements:
+  req:entity-containment-4x2m: 4ae5510267a5c3d5
+  req:scopes-scope-and-containment-4he3: 231e1bd1970b0505

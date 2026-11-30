@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:main-how-it-works-dbd9~req:split-view-linking-sub-views-yynv
+verdict: consistent
+statements:
+  req:main-how-it-works-dbd9: 5485576a15523b24
+  req:split-view-linking-sub-views-yynv: 97c855cf66e425d2

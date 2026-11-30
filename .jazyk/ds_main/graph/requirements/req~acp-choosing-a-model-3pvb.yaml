@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-choosing-a-model-3pvb
+statement: ACP advertises model-category select configOptions on session creation and accepts choices through session/set_config_option.
+entities:
+- ent:acp-embedded-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/choosing-a-model
+  quote: |-
+    The protocol carries the choice: an agent may return `configOptions` from
+    `session/new`, and the client sets one with `session/set_config_option`. A select
+    option in the `model` category is what an IDE renders as a model picker.

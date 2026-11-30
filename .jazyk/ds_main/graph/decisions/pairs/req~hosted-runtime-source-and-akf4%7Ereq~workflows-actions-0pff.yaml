@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-source-and-akf4~req:workflows-actions-0pff
+verdict: consistent
+statements:
+  req:hosted-runtime-source-and-akf4: 69521e2c1af833f9
+  req:workflows-actions-0pff: 6e0528f356c2dfcf

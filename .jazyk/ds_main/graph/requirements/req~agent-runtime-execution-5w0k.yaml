@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-execution-5w0k
+statement: Check stop, suspension, ownership and budgets before admitting work. Deliver inputs once, execute authorized tools, apply completion gates, compact when needed and admit inference.
+entities:
+- ent:embedded-agent-runtime
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/execution
+  quote: The pipeline checks Stop, suspension, ownership and budgets before new work. It delivers accepted input once, executes pending authorized tool calls, applies goal completion gates, compacts when required and admits the next inference.

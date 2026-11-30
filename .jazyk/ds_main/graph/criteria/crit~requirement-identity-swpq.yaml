@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:requirement-identity-swpq
+requirement: req:requirement-identity-a8gt
+statement: Reconcile two plausible stale matches for an edited obligation in one section. The ambiguous mutation requires the explicit existing requirement ID.
+kind: positive
+source:
+  doc: docs/compiler/model/requirement.md
+  section: /requirement/identity
+  quote: A stale anchor in the same section identifies an edited obligation before minting another id. Ambiguous matches require an explicit id, never an arbitrary merge.

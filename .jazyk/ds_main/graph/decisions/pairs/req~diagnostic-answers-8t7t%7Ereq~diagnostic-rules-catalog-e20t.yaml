@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-answers-8t7t~req:diagnostic-rules-catalog-e20t
+verdict: consistent
+statements:
+  req:diagnostic-answers-8t7t: cc803ea9231babd1
+  req:diagnostic-rules-catalog-e20t: 9402fcdc43dc76c4

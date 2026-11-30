@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagram-coverage-2ts4
+statement: Diagram coverage reviews an area after semantic extraction and structural review, choosing an authored diagram or evidence-backed suppression.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/goals/diagram-coverage.md
+  section: /the-diagram-coverage-goal
+  quote: Review one area's visual explanation after its requirements and structure settle. The model loads its facts and existing diagrams, chooses a useful kind, and saves an authored diagram or a reasoned suppression.

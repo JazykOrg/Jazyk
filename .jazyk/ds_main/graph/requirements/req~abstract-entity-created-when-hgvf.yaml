@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-created-when-hgvf
+statement: Abstraction threshold findings remain while a count stays over its effective threshold. Fold simultaneous threshold findings on one target into one goal.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/created-when
+  quote: '- The finding is level-triggered: it stands while the count is over the threshold and ends when the count falls back under it by any path (a delete, a merge elsewhere, a re-pointed statement). A goal resolved while the count is still over derives again. - Findings for two limits on one entity fold into one goal whose `change` names both.'

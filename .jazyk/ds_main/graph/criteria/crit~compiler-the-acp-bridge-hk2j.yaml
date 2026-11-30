@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-acp-bridge-hk2j
+requirement: req:compiler-the-acp-bridge-mr4n
+statement: Given the same ready compiler goal is addressed through external MCP and CLI compile on identical copies, a goal outcome missing the required evidence is refused by the same semantic gate in both paths.
+given: Given the same ready compiler goal is addressed through external MCP and CLI compile on identical copies,
+then: a goal outcome missing the required evidence is refused by the same semantic gate in both paths.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-acp-bridge
+  quote: An external agent can also drive compilation itself by claiming goal batches over [MCP](../frontends/mcp.md#compilation-over-mcp), with the same semantics as `jazyk compile`.

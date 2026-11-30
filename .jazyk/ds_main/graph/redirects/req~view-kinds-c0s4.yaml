@@ -1,0 +1,4 @@
+# Jazyk redirect: an id merged into another. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/redirect.json
+id: req:view-kinds-c0s4
+to: req:diagrams-the-emitters-m8xn

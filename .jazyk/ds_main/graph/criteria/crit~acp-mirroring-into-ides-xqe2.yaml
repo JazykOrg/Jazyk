@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-mirroring-into-ides-xqe2
+requirement: req:acp-mirroring-into-ides-eczy
+statement: Activate two conversations in order and trigger a background build. Only the latest conversation receives the plan and session info updates, and GUI presentation occurs outside prompt content.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-ide-proxy/mirroring-into-ides
+  quote: |-
+    Background builds additionally push the [plan](#plans) and a session info update
+      into the most recently active jazyk session, and only that one. Rendering of
+      updates outside a prompt varies by IDE; the GUI always renders them.

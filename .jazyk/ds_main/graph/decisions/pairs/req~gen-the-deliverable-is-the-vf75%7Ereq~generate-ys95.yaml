@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-the-deliverable-is-the-vf75~req:generate-ys95
+verdict: consistent
+statements:
+  req:gen-the-deliverable-is-the-vf75: 14b381067c0b26dc
+  req:generate-ys95: 51a16778321779c4

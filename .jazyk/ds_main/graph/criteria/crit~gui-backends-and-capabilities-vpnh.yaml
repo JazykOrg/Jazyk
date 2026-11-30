@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-backends-and-capabilities-vpnh
+requirement: req:gui-backends-and-capabilities-zkq5
+statement: Persistence distinguishes native disk, folder mirror, browser storage and memory. Browser-local data survives reload.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/backends-and-capabilities
+  quote: '`persistence`: where a change goes. - `disk`: the server writes the project''s files. - `folder`: a folder on the computer, through its directory handle, mirrored back from the tab ([a folder on disk](./wasm.md#a-folder-on-disk)). - `browser`: the browser''s own storage, on this browser only: a [project started in the browser](./wasm.md#a-project-in-the-browser) or a demo, whose first edit keeps a copy ([browser storage](./wasm.md#browser-storage)). A reload keeps the changes. - `memory`: the tab only. The browser has no storage to offer, and a reload starts from the seed.'

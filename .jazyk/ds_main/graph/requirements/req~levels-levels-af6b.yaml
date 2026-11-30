@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-levels-af6b
+statement: Levels converge bottom-up without a new scheduler. Fan-out applies the GC gating rule in its target cone. Leaves reconcile first, groupings form cone by cone, and each new level becomes eligible for diagram review afterward.
+entities:
+- ent:containment-level
+- ent:garbage-collection-goal
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/levels
+  quote: |-
+    - Levels converge bottom-up without a new scheduler. Fan-out applies the
+      [GC gating](../reconciler.md#gc-gating) rule in its target cone. Leaves reconcile
+      first, groupings form cone by cone, and each new level becomes eligible for
+      diagram review after.

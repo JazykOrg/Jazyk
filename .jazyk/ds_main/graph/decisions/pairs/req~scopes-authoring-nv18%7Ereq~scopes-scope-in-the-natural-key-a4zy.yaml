@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:scopes-authoring-nv18~req:scopes-scope-in-the-natural-key-a4zy
+verdict: consistent
+statements:
+  req:scopes-authoring-nv18: 4949a0f901295d57
+  req:scopes-scope-in-the-natural-key-a4zy: 8249b8b3628e8db6

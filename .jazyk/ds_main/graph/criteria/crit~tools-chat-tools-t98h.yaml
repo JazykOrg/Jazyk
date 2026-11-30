@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-chat-tools-t98h
+requirement: req:tools-chat-tools-ez6t
+statement: Chat exposes authorized conversational editing and release tools independently of compile batch operations.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/chat-tools
+  quote: |-
+    The [chat serving](../frontends/mcp.md#toolsets) carries tools built for a conversation
+    about the project. They are not in any session's toolset: they stage the human paths
+    (dual write, decree, ratification, answer) that sessions never take.
+
+    Native and hosted chat expose `release_work({stage, setId?})` for an explicit user
+    request to compile or generate.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-monitor-mz3z
+statement: Jazyk monitor observes compiler state changes and reports ready goals, claiming guidance and blocking reasons without starting work. Text uses notice blocks; JSON emits one flushed object per notice.
+entities:
+- ent:cli-status-and-spend
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-monitor
+  quote: '`jazyk monitor [--json] [--once]` watches the same surfaces `watch` does but performs nothing: on every state change it prints the ready goals on the [board](../compiler/reconciler.md#readiness) and which MCP tool claims them, then goes quiet until the next change. One block per notice; `--json` prints one JSON object per line instead. Output is flushed per notice, so a pipe reads events as they happen.'

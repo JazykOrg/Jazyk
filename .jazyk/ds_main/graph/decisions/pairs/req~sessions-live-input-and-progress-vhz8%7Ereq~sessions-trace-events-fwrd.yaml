@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-live-input-and-progress-vhz8~req:sessions-trace-events-fwrd
+verdict: consistent
+statements:
+  req:sessions-live-input-and-progress-vhz8: 55a153ecab2be074
+  req:sessions-trace-events-fwrd: ce0c2d9e9cc9d608

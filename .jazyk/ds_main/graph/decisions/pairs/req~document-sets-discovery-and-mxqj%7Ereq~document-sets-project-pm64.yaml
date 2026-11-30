@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-discovery-and-mxqj~req:document-sets-project-pm64
+verdict: consistent
+statements:
+  req:document-sets-discovery-and-mxqj: 468fd2fab96bb11b
+  req:document-sets-project-pm64: 84cb33d9c787e92a

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-results-and-9fmf
+requirement: req:task-runtime-results-and-a45g
+statement: Given a task finishes with binary products and retained logs and its container is torn down, history still returns the exact product bytes, with logs available through dedicated reads rather than ordinary status.
+given: Given a task finishes with binary products and retained logs and its container is torn down,
+then: history still returns the exact product bytes, with logs available through dedicated reads rather than ordinary status.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: Results include logs, file changes, products, test cases, frozen input identity, and termination. Imports compare revisions and preserve newer edits. Binary products remain binary files. Historical results remain readable after container teardown. `task_context` history and the `run_task`, `inspect_run`, `wait_run`, and `cancel_run` replies omit log text, including idempotent starts and cleanup. Repeated context requests do not reload historical logs into the model context. `read_run_log` and `search_run_log` read the retained log in bounded parts.

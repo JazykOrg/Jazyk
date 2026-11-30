@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-referenced-assets-tnym
+statement: A file classified as an asset contributes its original bytes to referenced generation fingerprints regardless of extension.
+entities:
+- ent:referenced-assets
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    An input classified as an asset is an input regardless of extension. A linked PDF
+    asset contributes its exact bytes to the referencing entity's `factHash`.
+    Classification is described in [parsing](../compiler/parsing.md#asset-classification).

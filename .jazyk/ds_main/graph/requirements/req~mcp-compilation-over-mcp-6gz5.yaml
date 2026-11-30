@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-6gz5
+statement: Batch write and goal calls require an open batch and apply the identity, provenance and scope rules of the compiler.
+entities:
+- ent:compilation-over-mcp
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: Write tools and goal tools outside an open batch are rejected toward `begin_goals`. Identity, provenance, and scope rules hold because they are the same code path.

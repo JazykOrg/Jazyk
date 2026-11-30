@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-live-input-and-progress-swe8
+statement: A stop preserves accepted responses, completed tool receipts and call identities. Pending calls get interrupted results without execution and the next turn does not replay the stopped work.
+entities:
+- ent:session-execution
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/live-input-and-progress
+  quote: A stopped conversation retains accepted model responses and completed tool receipts in its history. Pending calls receive interrupted results without being dispatched. Provider call identities and native response metadata stay paired. The next human turn receives that history and does not replay the stopped work.

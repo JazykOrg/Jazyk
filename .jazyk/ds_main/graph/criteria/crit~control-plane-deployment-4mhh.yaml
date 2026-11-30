@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-deployment-4mhh
+requirement: req:control-plane-deployment-t86v
+statement: Suspend a job at deployment after accepted work is checkpointed. Verify the old owner cannot dispatch or save, and automatic reclaim preserves job identity, budget, receipts and event cursor.
+kind: boundary
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/deployment-suspension
+  quote: The [embedded runtime](./agent-runtime.md#deployment-and-stop) checkpoints accepted work before deployment handoff. Suspension is nonterminal and distinct from Stop. The host fences old owners at dispatch and save boundaries. Automatic reclaim retains job identity, budgets, input receipts and the event cursor.

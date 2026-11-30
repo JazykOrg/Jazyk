@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-execution-aeym
+requirement: req:sessions-execution-1t83
+statement: Given an ACP worker is launched for an assigned compiler batch, the runner uses the resolved executor and injects one MCP serving limited to the batch toolset.
+given: Given an ACP worker is launched for an assigned compiler batch,
+then: the runner uses the resolved executor and injects one MCP serving limited to the batch toolset.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/execution
+  quote: '- The runner resolves the batch''s executor and creates a session on that agent whose tools are one injected MCP serving, scoped to the batch''s toolset ([MCP into sessions](../frontends/mcp.md#mcp-into-acp-sessions)).'

@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cases-derived-goals-m98p
+statement: Find the exact derived goal by kind and target and retain its change and hints. A missing derived goal fails the fixture. Benchmark execution bypasses scheduling readiness and grades the sandbox afterward.
+entities:
+- ent:benchmark-sandbox-execution
+- ent:benchmark
+- ent:readiness
+sources:
+- doc: docs/benchmark/cases.md
+  section: /cases/execution/derived-goals
+  quote: |-
+    The board derives over the seeded sandbox ([goal derivation](../compiler/reconciler.md#goal-derivation))
+      and the case's goal is `g:<kind>:<target>` on it, `change` and hints intact. A
+      fixture that derives no such goal is a fixture error.
+    - Readiness is not consulted: the seeding commit leaves compile goals open in every
+      cone (each section is unprocessed), and readiness is scheduling, not a precondition
+      of the session ([snippets](./benchmark.md#snippets-from-a-real-project)).
+    - The turn runs as a snippet does, one goal with its derived change, and the checks run
+      over the sandbox after its commit. A `curate-view` case grades query matches.

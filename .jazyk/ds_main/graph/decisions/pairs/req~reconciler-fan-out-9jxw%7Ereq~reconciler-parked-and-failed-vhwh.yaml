@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-fan-out-9jxw~req:reconciler-parked-and-failed-vhwh
+verdict: consistent
+statements:
+  req:reconciler-fan-out-9jxw: 591859b89cc5f710
+  req:reconciler-parked-and-failed-vhwh: 97672ee212e97157

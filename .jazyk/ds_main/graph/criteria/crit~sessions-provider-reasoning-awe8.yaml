@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-provider-reasoning-awe8
+requirement: req:sessions-provider-reasoning-6h8c
+statement: Given a completed inference receipt is recovered after a worker interruption, the provider request is not replayed and already displayed summary deltas are not duplicated.
+given: Given a completed inference receipt is recovered after a worker interruption,
+then: the provider request is not replayed and already displayed summary deltas are not duplicated.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/provider-reasoning-summaries
+  quote: Recovered receipts do not repeat paid inference or duplicate displayed summary deltas.

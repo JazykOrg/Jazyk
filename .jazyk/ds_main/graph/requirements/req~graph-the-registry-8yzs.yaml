@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-registry-8yzs
+statement: The `requirements-per-entity` limit has soft threshold 50, hard threshold 80, and derives `abstract-entity`.
+entities:
+- ent:structural-limits
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: '| `requirements-per-entity` | 50 | 80 | `abstract-entity` |'

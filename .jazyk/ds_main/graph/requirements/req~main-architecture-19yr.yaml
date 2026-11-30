@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-architecture-19yr
+statement: The viewer reads the graph store.
+entities:
+- ent:semantic-graph
+- ent:viewer
+edges:
+- a: ent:semantic-graph
+  b: ent:viewer
+  type: association
+sources:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Store --> Viewer;
+- doc: docs/frontends/viewer.md
+  section: /viewer
+  quote: The viewer reads the same node files every frontend reads.

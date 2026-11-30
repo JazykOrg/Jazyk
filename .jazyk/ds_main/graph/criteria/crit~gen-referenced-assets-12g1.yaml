@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-referenced-assets-12g1
+requirement: req:gen-referenced-assets-tjvk
+statement: Given a worker copies a scope-valid supplied asset into a Source-owned output, the original bytes stay intact and the manifest records the destination and the current asset fingerprints.
+given: Given a worker copies a scope-valid supplied asset into a Source-owned output,
+then: the original bytes stay intact and the manifest records the destination and the current asset fingerprints.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    Generation may use `link_asset` to expose an original asset at a Source path.
+    Record that destination in the existing entity file manifest. Reading or hashing
+    it resolves the target bytes. Editing the link never edits the asset. Use
+    `inspect_asset_link` and `remove_asset_link` to inspect or remove a link before
+    replacing it. Record generation only against current referenced asset hashes.

@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-drafts-land-in-the-5kcw
+statement: Record each draft path and submitted hash atomically under local/decompile/drafts.yaml. Report parsing errors and preserve an unparseable record file.
+entities:
+- ent:decompilation
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/drafts-land-in-the-docs-tree
+  quote: |-
+    The out directory records each draft in `local/decompile/drafts.yaml` (written through a
+    sibling temporary file renamed into place; a file that does not parse is reported and
+    no draft is recorded over it): the document path and
+    the content hash as submitted. That record is what ratification reads.

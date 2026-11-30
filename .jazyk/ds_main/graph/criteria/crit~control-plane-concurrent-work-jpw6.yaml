@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-concurrent-work-jpw6
+requirement: req:control-plane-concurrent-work-b0mx
+statement: An external MCP client opens a ready batch with begin_goals, stages an authorized change, and sees the change become visible on the committed graph only after a successful done.
+kind: positive
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/concurrent-work
+  quote: 'An external consumer over MCP works the same way: `begin_goals` opens a batch, `done` commits it ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).'

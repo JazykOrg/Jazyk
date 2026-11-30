@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-escalation-nsey
+statement: The endpoint breaker parks open goals after consecutive zero-token failures and trips immediately for quota or context-limit failures.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/escalation
+  quote: 'A dead endpoint trips a breaker before the cap: five consecutive failed sessions that spent no tokens park what is open the same way, the last error named in the reason, because an endpoint answering only errors (a rate limit, an outage) must not grind the session cap into hundreds of futile attempts. A failure naming a rate limit (HTTP 429, a rate, usage, or quota limit, an agent''s "hit your limit") trips the breaker at once, since a quota does not reset between sessions, and so does one saying the prompt does not fit the model''s context ("too large", "too long", "context length"), since the fixed part of a session''s prompt is the same for every batch and a retry cannot help (a browser''s built-in model once failed every batch of a sync that way before the cap).'

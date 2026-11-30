@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-switching-agents-vmmc~req:agent-runtime-deployment-and-191s
+verdict: consistent
+statements:
+  req:acp-switching-agents-vmmc: 19f69cd4e3290365
+  req:agent-runtime-deployment-and-191s: 8a73af89f8910e28

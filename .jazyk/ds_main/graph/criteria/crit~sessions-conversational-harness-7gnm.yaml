@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-conversational-harness-7gnm
+requirement: req:sessions-conversational-harness-sqk4
+statement: Given the serving contract changes between turns of a persisted conversation, the next turn uses the current system contract while retaining prior message roles, reasoning and native tool identities.
+given: Given the serving contract changes between turns of a persisted conversation,
+then: the next turn uses the current system contract while retaining prior message roles, reasoning and native tool identities.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/conversational-harness-context
+  quote: A conversational turn supplies its current serving contract through system-message assembly. The contract is replaced on the next turn. It is not appended to the persisted human-message history. Human messages, tool results, provider reasoning fields, and call-result pairs retain their own identities and contents.

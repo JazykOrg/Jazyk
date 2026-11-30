@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-mrz4
+statement: Abandoning an MCP batch explicitly discards its staged work and retains a receipt. A process death preserves staged work for resume or adoption.
+entities:
+- ent:compilation-over-mcp
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: '`abandon_goals({reason})` explicitly discards own staged work. A lifecycle receipt remains. A server that dies mid-batch retains staging for resume or adoption.'

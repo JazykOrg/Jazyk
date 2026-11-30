@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-declarative-prose-qeme
+statement: Normative examples become instances with typed instantiation edges and attribute values. Illustrative examples contribute only unique standing rules without incidental values or transitions.
+entities:
+- ent:extraction
+- ent:entity
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: 'A worked example ("Ana keeps 3 items in her cart") is an instance: an entity tied to its type by an `instantiation` edge, with the values on its own `attributes`. A worked example under an illustration heading whose values nothing else uses is illustration, not an instance: extract only a rule no other section states; its incidental values (a day of week, a quantity) are illustration detail, never a statement, and a sentence in an example never records a transition.'

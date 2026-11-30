@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-test-bya4
+requirement: req:cli-jazyk-test-h6a9
+statement: Test --kind selects only the requested programmatic or LLM rows, --force permits verified rows to rerun, and --list reports status and repair without running tests.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-test
+  quote: '`--kind programmatic|llm` filters; `--force` also reruns `verified` rows; `--list` prints the derived status table (one row per requirement: id, `statement`, status, and for a row that is not `verified` the reason and the repair the ledger names, e.g. `stale-test the test file changed rerun: jazyk test req:orders-6`) without running;'

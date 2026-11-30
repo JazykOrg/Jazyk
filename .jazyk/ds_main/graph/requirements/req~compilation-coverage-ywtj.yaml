@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-coverage-ywtj
+statement: Every section with a body carries coverage, except fenced code blocks whose text is covered by their parent.
+entities:
+- ent:section-coverage
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/coverage
+  quote: 'Every section carries a coverage state in the store, except a `code-block` section, which owes no mark of its own: its parent keeps its whole body and the parent''s mark covers the block.'

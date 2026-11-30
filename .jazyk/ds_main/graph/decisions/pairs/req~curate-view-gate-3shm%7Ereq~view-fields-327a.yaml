@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:curate-view-gate-3shm~req:view-fields-327a
+verdict: consistent
+statements:
+  req:curate-view-gate-3shm: 0bda330e29571bc0
+  req:view-fields-327a: 55508017bc55d2f4

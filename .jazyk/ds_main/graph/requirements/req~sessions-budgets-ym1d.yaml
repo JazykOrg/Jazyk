@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-budgets-ym1d
+statement: Five consecutive zero-spend failures or one rate limit stop the build without counting those retries toward goals. The CLI can override the session cap for one run.
+entities:
+- ent:session
+- ent:cli
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: 'Five consecutive failed sessions that spent no tokens stop the build early the same way: an endpoint answering only errors parks the rest instead of grinding the cap, and a rate limit stops it at the first such failure; a session that spent nothing never counts as its goals'' attempt ([escalation](./reconciler.md#escalation)). `jazyk compile --sessions N` replaces the cap with N for one run ([compile](../frontends/cli.md#jazyk-compile)).'

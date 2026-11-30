@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-after-the-split-ghxk
+statement: A committed split opens changed entities, moved requirement judgment and ledger work as applicable. Recompute relationships and machines; expose new containment levels and consider diagram review after graph reviews.
+entities:
+- ent:entity
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/gate/after-the-split
+  quote: '- Compile goals reopen in the cone and the loop runs them before returning: the commit writes `entity-changed` on the target and each sub-entity ([`review-entity`](./review-entity.md)), `requirement-revised` on each moved statement ([`rejudge-pair`](./rejudge-pair.md)), and the ledger comparison flags the target''s changed fact set for [`generate`](./generate.md) ([compile and garbage collection](../compilation.md#compile-and-garbage-collection)). - Relationships and state machines recompute at commit. Containment navigation exposes the new levels without a diagram. Diagram review considers the area after structural and requirement reviews settle.'

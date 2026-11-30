@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-grouping-hty3
+requirement: req:abstract-entity-grouping-js64
+statement: Given a proposed algorithmic partition across two named responsibilities, the staged grouping follows the responsibility boundaries in authored evidence, reuses any matching entity identity, and records a ratification when the wording is derived.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/grouping
+  quote: '- A grouping is a concept a reader of the documents would recognize and name, never a coupling artifact. The candidates are boundaries: accept one, adjust it with a reason (a candidate mixing two responsibilities splits, two candidates the documents treat as one area merge), or decline it. - Name it in the documents'' wording: a document''s name or heading is the strongest hint (`payment.md` suggests a Payments grouping), and a lookalike of an existing area reuses that entity ([naming](../concepts/levels.md#naming)). The stereotype comes from the existing vocabulary (`system`, `component`, `module`, and so on) or is absent; no stereotype marks a grouping. - A split the documents do not suggest (a model, view, controller split) is a choice. State it as one in the reasoning and let the ratification proposal carry it to the owner.'

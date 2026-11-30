@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-when-it-is-written-8xcg
+statement: Agent section writes are atomic and preserve bytes outside the markers, including line endings. Changes print a stderr notice.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/the-jazyk-section-of-agents-md/when-it-is-written
+  quote: '- Writes are atomic. Everything outside the markers stays byte for byte, including line endings. Each change prints one line on standard error, e.g. `jazyk: updated the jazyk section in AGENTS.md`.'

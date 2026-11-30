@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-journal-myc1~req:tools-spend-tool-k6s0
+verdict: consistent
+statements:
+  req:graph-journal-myc1: cf42c1f5627899ad
+  req:tools-spend-tool-k6s0: 90b5b81b88cf1c48

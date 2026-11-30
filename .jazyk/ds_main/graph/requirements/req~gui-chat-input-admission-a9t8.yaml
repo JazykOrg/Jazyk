@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-chat-input-admission-a9t8
+statement: Restored conversation context grants no new authorization and the current user message remains a separate input.
+entities:
+- ent:gui-conversations
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/chat-input-admission
+  quote: Prior conversation context is not new authorization. The new prompt retains the current user message separately.

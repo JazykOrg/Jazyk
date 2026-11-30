@@ -1,0 +1,23 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconcile-section-created-when-4nas
+statement: Empty headings stay outside extraction coverage unless stale provenance remains. Unchanged children retain coverage on parent move; deletion sweeps anchors and may open retrace.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/created-when
+  quote: |-
+    A section without a body of its own (a bare heading, a document title whose content
+    sits in child sections) derives no goal from its dirt or from unprocessed coverage:
+    there is nothing to extract and nothing to mark, and the coverage meter does not count
+    it ([coverage](../compilation.md#coverage)). A stale anchor orphaned onto such a
+    heading still rides there, since the anchor is the work. A fresh build once handed three such
+    headings to a session, which had to guess between `covered` and `non-normative` for
+    text that was not there.
+    A section whose own body did not change is not dirty when its parent heading changed:
+    a heading rename that moves children is an exact move. A section removed from the
+    document derives nothing here: the sweep kills the quotes anchored in it
+    ([garbage collection](../graph.md#garbage-collection)), and what those facts held up
+    surfaces as [`retrace`](./retrace.md) goals.

@@ -1,0 +1,24 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-toolsets-yrf2
+requirement: req:tools-toolsets-da3z
+statement: GC toolsets expose only the relevant edge, dedupe, curation, split or abstraction slice. Abstraction can group or dissolve but exposes no direct entity delete or merge.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/toolsets
+  quote: |-
+    GC goals:
+
+    - [`declare-edges`](./goals/declare-edges.md): `update_requirement`.
+    - [`dedupe-candidates`](./goals/dedupe-candidates.md): `merge_entities`,
+      `update_entity`, `report_diagnostic` (`duplicate-entity`).
+    - [`curate-view`](./goals/curate-view.md): the view tools.
+    - [`split-view`](./goals/split-view.md): the view tools.
+    - [`abstract-entity`](./goals/abstract-entity.md): `upsert_entity` (derived
+      provenance), `update_entity`, `upsert_requirement` (derived provenance, the docs
+      proposals `ratify` follows), `update_requirement`, `upsert_view`, `update_view`,
+      `group_entities` and `dissolve_entity` (the [fan-out](./reconciler.md#fan-out)
+      variant, see [grouping tools](#grouping-tools)), and `report_diagnostic`
+      (`decision`, for structure the documents cannot yet support). No deletes, no
+      merges, no `delete_view`; a dissolve leaves a redirect, it is not a delete.

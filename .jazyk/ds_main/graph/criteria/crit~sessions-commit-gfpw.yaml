@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-commit-gfpw
+requirement: req:sessions-commit-8aq1
+statement: Given a passing changeset resolves a goal and alters an affected authored view, the committing generation advances, the decision and journal land, and the affected view and derived work board are refreshed.
+given: Given a passing changeset resolves a goal and alters an affected authored view,
+then: the committing generation advances, the decision and journal land, and the affected view and derived work board are refreshed.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/commit
+  quote: 'A failure names the repair, and the model gets up to two repair rounds. A clean batch commits atomically ([changesets](./graph.md#changesets)): the mutations apply, derived data recomputes, the resolved goals'' decisions land under `graph/decisions/` where their kind has one, the journal entry lands with `kind: session`, `batch`, `mutations`, `resolved_goals`, `opened_goals`, `rounds`, and `tokens` ([journal](./graph.md#journal)), the generation bumps, the renderer redraws the views the commit touched, and the board re-derives.'

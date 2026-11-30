@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-context-claude-md-and-0kkq~req:agent-context-instructions-knd6
+verdict: consistent
+statements:
+  req:agent-context-claude-md-and-0kkq: 1bef04975e19c523
+  req:agent-context-instructions-knd6: ce0f5a4fc6987eec

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-k9yq
+statement: A matcher repair by an owned worker requires its current attempt token. A replacement worker uses a different token, and the config lock and baseHash protect replacement.
+entities:
+- ent:mcp-toolsets
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: An owned build can edit only when its unique attempt token matches its own run. A replacement build never inherits the previous attempt's token. The short configuration lock and `baseHash` comparison still protect replacement.

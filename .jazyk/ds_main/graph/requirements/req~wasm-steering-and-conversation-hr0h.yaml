@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-steering-and-conversation-hr0h
+statement: Browser jobs can carry conversation and job identity with workflow session updates. Inputs enter the owning mailbox, retain batch gates, and are consumed at safe boundaries or recovered undelivered after the last worker.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/steering-and-conversation-recovery
+  quote: '`POST /api/jobs` accepts an optional `conversationId` and numeric `jobId`. An owned job records `{"sessionUpdate":"workflow","jobId":42}` in that conversation. The editor supplies the job identity before starting the worker and retains the association in its job snapshot. Inputs enter the owning conversation''s mailbox. Worker batches consume them at the same safe boundaries as conversational turns. They preserve the current batch''s tool scope and gates. Admission stays open between batches. A delivery event means the text entered the active worker''s history. A request arriving after the last worker stays undelivered for recovery.'

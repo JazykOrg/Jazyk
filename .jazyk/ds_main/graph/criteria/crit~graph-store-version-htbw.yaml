@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-store-version-htbw
+requirement: req:graph-store-version-a5nx
+statement: Given a build must archive an obsolete store but its archive operation fails, the build stops and names the affected directory.
+given: Given a build must archive an obsolete store but its archive operation fails,
+then: the build stops and names the affected directory.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/store-version
+  quote: 'When the archive itself fails (the archive cannot be replaced, the rename is refused), the build does not proceed over the old directory: the store is read-only and the error names the directory.'

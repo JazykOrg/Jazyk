@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-a-build-s-progress-khf4
+statement: The local run file holds open locally caused changes, ended-build parks, pending alignment, reevaluation and resolved roots.
+entities:
+- ent:build-progress-records
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/a-build-s-progress
+  quote: |-
+    `local/run.yaml` holds what this machine's commits and ended builds leave:
+
+    - the change records this machine's commits opened, each with its cause (generation and
+      mutation), so `jazyk explain` and `ripple` can name it;
+    - the goals ended builds parked;
+    - the anchor moves [alignment](./alignment.md) proposed and a person has not placed yet;
+    - the exact requirement sources a `place_anchor` marked for reevaluation;
+    - the document set's resolved roots.

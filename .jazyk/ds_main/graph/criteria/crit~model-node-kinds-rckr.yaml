@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-node-kinds-rckr
+requirement: req:model-node-kinds-be7g
+statement: Repeat an entity upsert with the same name, scope and supplied parent, then compare a same-name entity in another scope. The first reuses the authored identity while the changed scope selects a separate key.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: '| `ent:<slug>` | [entity](./model/entity.md) | authored | `name` + `scope` (+ `parent` when supplied) | | `req:<stem>-<hash>` | [requirement](./model/requirement.md) | authored | entity scopes + normalized statement | | `crit:<stem>-<hash>` | [criterion](./model/criterion.md) | authored | owning requirement + statement | | `view:<kind>/<slug>` | [view](./model/view.md) | authored | `kind` + `title` |'

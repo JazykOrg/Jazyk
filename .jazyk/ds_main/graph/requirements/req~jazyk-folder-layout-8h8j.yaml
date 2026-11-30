@@ -1,0 +1,53 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-layout-8h8j
+statement: Keep each set at .jazyk/<set-id>/ under its immutable ID. Commit project configuration and the generated .gitignore, .gitattributes and README.md, and each set’s store.yaml, graph node and decision shards, source records and generation ledger, including entity and requirement rows and criterion test setup. Keep project machine state such as the lock, IDE settings, removed sets and archives in .jazyk/local/ and keep each set’s runtime state in its local/ directory. Rebuild each set’s derived/ outputs from committed state. Keep native project conversations, grouped-job records and transcripts in the log directory outside the project and its repository.
+entities:
+- ent:graph-store
+- ent:document-set
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/layout
+  quote: |-
+    ```
+    .jazyk/
+      jazyk.toml                         committed   project configuration
+      .gitignore                         committed   generated: what a repository commits
+      .gitattributes                     committed   generated: the merge driver for set files
+      README.md                          committed   generated: this layout in brief
+      local/                             local       project machine state
+      <set-id>/                          one document set, e.g. my-set-ks8mf/
+        store.yaml                       committed   store version
+        graph/alignment.yaml             committed   pending anchor placement evidence, when used
+        graph/entities/<id>.yaml         committed   one entity
+        graph/requirements/<id>.yaml     committed   one requirement
+        graph/criteria/<id>.yaml         committed   one criterion
+        graph/views/<id>.yaml            committed   one curated view
+        graph/diagnostics/<id>.yaml      committed   one finding or question
+        graph/redirects/<id>.yaml        committed   one merged id
+        graph/decisions/lookalikes/<pair>.yaml  committed   two similar entities kept apart
+        graph/decisions/pairs/<pair>.yaml       committed   two requirements judged together
+        graph/decisions/reviews/<id>.yaml       committed   one entity reviewed
+        graph/decisions/conformance/<id>.yaml   committed   one instance checked against its type
+        graph/decisions/structure/<id>.yaml     committed   one requirement judged not structural
+        graph/decisions/curation/<id>.yaml      committed   one view's query matches reviewed
+        sources/<doc path>.yaml          committed   one document as the graph last reflected it
+        gen/ledger.yaml                  committed   the deliverable-wide ledger keys
+        gen/entities/<slug>.yaml         committed   one entity's generation state
+        gen/requirements/<id>.yaml       committed   one requirement's binding and verdict
+        gen/criteria/<slug>.md           committed   one judged criterion's test setup
+        local/                           local       this machine's state
+        derived/                         local       rebuilt output
+    ```
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: '```text .jazyk/ jazyk.toml committed: project configuration .gitignore .gitattributes committed: generated README.md committed: generated, the layout in brief local/ project machine state: project.lock, ide.json, removed-sets/, archive/ <set-id>/ store.yaml graph/ sources/ gen/ committed: the current graph, its decisions, its sources, the ledger local/ this checkout''s machine state derived/ rebuilt output ``` Logs (project-wide conversations, grouped job records, transcripts) live in the project''s [log directory](./jazyk-folder.md#logs), outside the repository. Every file is listed in [the .jazyk folder](./jazyk-folder.md).'
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/committed-and-local-state
+  quote: '`derived/` is rebuilt from the committed files. - Local, per project: `.jazyk/local/`. - Logs are outside the project ([logs](./jazyk-folder.md#logs)).'
+- doc: docs/compiler/compiler.md
+  section: /compiler/outputs
+  quote: Everything lives in the set's out directory (`.jazyk/<set-id>/`), except logs. Every file is listed in [the .jazyk folder](./jazyk-folder.md).
+- doc: docs/compiler/compilation.md
+  section: /compilation
+  quote: Each set owns `.jazyk/<set-id>/`;

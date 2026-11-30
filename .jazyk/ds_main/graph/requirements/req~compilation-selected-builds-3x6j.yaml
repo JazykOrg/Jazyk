@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-selected-builds-3x6j
+statement: The report records selection items and resolved and remaining selected goal counts.
+entities:
+- ent:build-selection
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: Its report carries `selection` with the items and the counts of selected goals resolved and remaining.

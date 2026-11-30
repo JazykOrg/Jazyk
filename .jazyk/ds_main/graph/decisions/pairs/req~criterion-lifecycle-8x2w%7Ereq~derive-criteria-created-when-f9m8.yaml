@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-lifecycle-8x2w~req:derive-criteria-created-when-f9m8
+verdict: consistent
+statements:
+  req:criterion-lifecycle-8x2w: 9788f264e951289b
+  req:derive-criteria-created-when-f9m8: 786db3b102f81956

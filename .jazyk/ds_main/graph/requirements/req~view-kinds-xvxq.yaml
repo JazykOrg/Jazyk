@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-kinds-xvxq
+statement: Only participating entities labeled actor are use-case actors.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '- The actors of a flow are the members'' entities labeled `actor`. Where no member''s entity carries that label, the use case draws no actor: a flow among the subject''s own parts has no outside initiator, and drawing the first component as a stick figure (a Shipment "acting" on Inventory) misreads the picture.'

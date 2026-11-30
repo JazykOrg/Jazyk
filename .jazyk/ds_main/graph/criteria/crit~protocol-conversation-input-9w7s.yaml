@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:protocol-conversation-input-9w7s
+requirement: req:protocol-conversation-input-e0sv
+statement: Observe chat.input admission and later delivery for a steered message. Snapshots preserve message and turn identity, and the admitted event alone does not report delivery.
+kind: positive
+source:
+  doc: docs/frontends/protocol.md
+  section: /editor-protocol/conversation-input-compatibility
+  quote: '`chat.input` events report admission and delivery. Snapshots preserve input IDs and current turn identity. Acceptance does not claim model delivery.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-generation-makes-bound-vq4e~req:bind-portable-file-names-5tta
+verdict: consistent
+statements:
+  req:bind-generation-makes-bound-vq4e: 7b6183d8b6e62dc7
+  req:bind-portable-file-names-5tta: e29cf6180d3dc2a1

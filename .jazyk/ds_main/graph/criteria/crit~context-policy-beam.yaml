@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-policy-beam
+requirement: req:context-policy-e21v
+statement: A full view load exposes kind and title, members as ordered stubs, exclusions, collapse, query and limits, plus counted relationships between members.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'For a view: `kind`, `title`, the ordered members as stubs, `excluded`, `collapse`, `query`, `limits`, and the relationships among the members with a count.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-manual-releases-jhsn
+requirement: req:distribution-manual-releases-wpqn
+statement: Exercise a registry fixture that accepts submission but delays visibility beyond the phase limit. The phase times out at the 30-minute bound without claiming availability, and the retry checks visibility first.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: Registry checks allow up to 30 minutes per publication phase for npm scanning. A timeout leaves the accepted package pending at npm. Wait for it to become public before retrying.

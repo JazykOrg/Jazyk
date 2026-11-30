@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-source-and-5hpg
+requirement: req:hosted-runtime-source-and-akf4
+statement: Project a workspace with authored input, ledger-owned implementation and tests, unrecorded build output and local state. Verify the delivery file selection contains tracked and ledger-owned files and excludes the unrecorded output and local state.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/source-and-delivery-projections
+  quote: '`files` adds existing ledger-recorded implementation files, support files, and programmatic test artifacts to `source`. It also adds each set''s committed compiler state: the files the generated `.jazyk/.gitignore` keeps ([committed and local state](./graph.md#committed-and-local-state)), the LLM judgment criteria under `gen/` among them. A repository that receives `files` can be checked out and compiled incrementally. Built artifacts and local compiler state (logs, diagrams, derived kinds, the journal, the control plane) stay in the full snapshot. Unrecorded output does not enter a delivery merely because it exists. A ledger record identifies ownership, not a current verification verdict. Delivery still requires its own approval and CI evidence against `criteria` and `graph_generation`.'

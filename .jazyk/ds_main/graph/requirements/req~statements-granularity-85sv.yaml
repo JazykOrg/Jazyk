@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-granularity-85sv
+statement: Naming a concept alone does not justify minting an entity.
+entities:
+- ent:extraction
+- ent:entity
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/granularity
+  quote: 'The same judgment governs entities: naming a concept does not mint it.'

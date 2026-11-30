@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-declarative-prose-049v
+statement: Whole-part statements create a requirement with a composition edge and set the contained entity’s parent.
+entities:
+- ent:extraction
+- ent:entity
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: Whole and part. "The shop contains an order service" is a requirement on the shop with a `composition` edge from the shop to the order service, and the order service's `parent` follows the edge. See [containment](../model/entity.md#containment) and [edges](../model/requirement.md#edges).

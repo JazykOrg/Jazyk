@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:protocol-capabilities-mhwn
+statement: Capabilities returns the same protocol as ping and reports jobs, docs, events, LSP, agent, model, rendering and persistence. Clients ignore unknown descriptor fields.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/protocol.md
+  section: /editor-protocol/capabilities
+  quote: '`GET /api/capabilities` includes the same `protocol` field. The existing capability descriptor remains authoritative for supported operations. Its `jobs`, `docs`, `events`, `lsp`, `agent`, `model`, `rendering`, and `persistence` fields describe the active backend. A matching protocol does not imply every backend has every capability. Clients ignore additional descriptor fields they do not understand.'

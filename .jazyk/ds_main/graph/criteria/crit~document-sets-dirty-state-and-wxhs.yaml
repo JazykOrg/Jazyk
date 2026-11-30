@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-dirty-state-and-wxhs
+requirement: req:document-sets-dirty-state-and-4xt0
+statement: Rename a running set and try changing its mapping while work is active. The label edit can proceed but the mapping edit is refused.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/dirty-state-and-execution
+  quote: Running work pins its mapping revision. Membership/removal edits affecting a running or queued set return a busy result. The user can cancel it, then save. External config edits cause safe cancellation before any new write uses changed mappings, followed by revalidation. Name-only changes can apply immediately.

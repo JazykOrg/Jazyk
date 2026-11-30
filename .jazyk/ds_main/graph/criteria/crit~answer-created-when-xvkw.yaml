@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:answer-created-when-xvkw
+requirement: req:answer-created-when-m6d3
+statement: Compare otherwise similar diagnostics that already have an answer, carry suppressed triage, or contain a ratification prompt. None derives an ordinary Answer goal.
+kind: positive
+source:
+  doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/created-when
+  quote: 'What derives no goal of this kind: - A `ratification-pending` prompt. A proposal about the prose behind a derived or decreed fact is the [`ratify`](./ratify.md) goal; the two human seams stay distinct and both count as `blocked`. - A diagnostic that already carries an `answer`. A re-detected condition on a node that carries one is not re-asked, so no goal derives; a rejected suggestion stays rejected across rebuilds. - A prompt on a diagnostic whose `triage` is `suppressed` or `wontfix`: the owner declined the question (below). - A prompt on an info-severity diagnostic whose rule is not `decision`. An observation''s prompt is advice riding on the node, not a standing question; only `decision` prompts and warning or error severities open the goal. - A diagnostic without a prompt. A finding with no enumerable resolution is triage work in the [diagnostics queue](../model/diagnostic.md#lifecycle-and-triage), not a goal; the board carries questions, not every warning.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:consolidate-requirements-ezys
+statement: Consolidation writes through merge_requirements, update_requirement and report_diagnostic. Merging unions source locations and redirects absorbed IDs.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/consolidate-requirements.md
+  section: /the-consolidate-requirements-goal
+  quote: '`merge_requirements` preserves the union of source locations and redirects absorbed IDs. The goal also serves `update_requirement` and `report_diagnostic`.'

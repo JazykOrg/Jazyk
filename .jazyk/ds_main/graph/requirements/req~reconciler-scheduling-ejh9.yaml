@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-scheduling-ejh9
+statement: A GC goal is ready when open or parked compile work that blocks its cone under the linked GC gating rule has settled. Each executor profile independently caps concurrent sessions.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: |-
+    - A GC goal is ready once the open or parked compile work that blocks its cone under
+      [GC gating](#gc-gating) has settled.
+    - Each executor runs at most its `max_sessions` sessions at once. Slots are counted
+      per executor profile, so a cheap extraction profile and a strong GC profile fill
+      their own slots.

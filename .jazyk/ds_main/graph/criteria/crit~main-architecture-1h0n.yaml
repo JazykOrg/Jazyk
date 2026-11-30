@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-architecture-1h0n
+requirement: req:main-architecture-nt9h
+statement: Given a session agent requests a Jazyk tool through ACP, the session returns the tool result to that agent within the same bidirectional conversation.
+given: Given a session agent requests a Jazyk tool through ACP,
+then: the session returns the tool result to that agent within the same bidirectional conversation.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Sessions <--> Agent;

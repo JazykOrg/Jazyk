@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-doc-edit-delegation-6z9x~req:tools-conversational-document-g2gw
+verdict: consistent
+statements:
+  req:acp-doc-edit-delegation-6z9x: 9f891bf29a5b586f
+  req:tools-conversational-document-g2gw: 94499b6b44c39196

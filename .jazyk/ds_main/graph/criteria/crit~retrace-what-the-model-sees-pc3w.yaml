@@ -1,0 +1,33 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:retrace-what-the-model-sees-pc3w
+requirement: req:retrace-what-the-model-sees-xnh3
+statement: Open Retrace with an identifiable lost reference and one likely surviving replacement. The initial context includes the full target, dead-node evidence, relevant skill and a replacement stub.
+kind: positive
+source:
+  doc: docs/compiler/goals/retrace.md
+  section: /the-retrace-goal/what-the-model-sees
+  quote: |-
+    The active skill follows the target: `flow-views` for a use-case, activity, sequence,
+    communication, timing, or overview view (read the survivors as a flow; a removed step
+    can leave a branch without its condition; a view with no flow left is deleted);
+    `structural-views` for a class, object, package, component, composite, deployment, or
+    state view (drop the member or point it at its redirect target; a collapsed entity that
+    died leaves `collapse`); `conformance` for an instance (re-link it through the
+    requirement that states the example, or file `nonconformant-instance`); `abstraction`
+    for a derived entity or a derived requirement (keep it when the surviving `from` set
+    still supports it, otherwise move its detail back and delete it); none for an entity
+    whose only loss is an attribute's anchor.
+
+    The initially loaded set for the batch holds:
+
+    - The target in full ([policy](../context.md#policy)): a view with its members in
+      order, each member's statement and entities, the dead one marked
+      `(deleted in g409: duplicate)`; an entity with its attributes and their provenance,
+      the dead provenance marked; a derived fact with its `from` list, the dead entry
+      marked, and the survivors as stubs.
+    - The dead node's tombstone line: id, kind, last statement or title, generation,
+      reason.
+    - For an instance, its type as a stub and the requirement that stated the example,
+      when it survives.
+    - The candidate replacements as stubs, each with its statement and section.

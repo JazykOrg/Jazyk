@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-referenced-assets-b3me
+requirement: req:gen-referenced-assets-9dge
+statement: Given a selected opaque asset is referenced by a requirement and its recorded deliverable copy has matching current bytes, generation can reuse the existing ledger and exact asset evidence for that copy.
+given: Given a selected opaque asset is referenced by a requirement and its recorded deliverable copy has matching current bytes,
+then: generation can reuse the existing ledger and exact asset evidence for that copy.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    Selected opaque inputs also compile as whole-file blob sections. Their original
+    bytes remain inputs even when a generated copy exists at a different path. Blob
+    coverage links the input to requirements quoted from referring documents. Reuse
+    this asset fingerprint and ledger for delivery; do not create a second copy system.
+    A matching existing deliverable copy satisfies the copy obligation after verification.

@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-open-changeset-ffbd
+statement: Replace the native local lease atomically under the work metadata lock with the full event sequence, owner epoch, heartbeat and expiry. Preserve the full event sequence, activity, staged payload, manifest and audit. Renew only an active receipt with the current owner and epoch. Defer contended renewal to the next scheduled heartbeat, which rechecks cancellation and ownership. Expired receipts cannot be renewed by heartbeat.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/open-changeset-records
+  quote: |-
+    A periodic native local heartbeat atomically replaces `lease.json` under the
+    open-work metadata lock. It records the full event's sequence and owner epoch
+    with the heartbeat and expiry timestamps. The heartbeat leaves the full event
+    sequence, last activity, staged mutations, manifest and lifecycle audit unchanged.
+    It requires an active receipt with the current owner and epoch. Lock contention
+    defers renewal to the next scheduled heartbeat, which checks cancellation and
+    ownership again. An expired receipt cannot be renewed by a heartbeat.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:state-machine-5qw1
+statement: Represent states as the union of transition names and the initial state only when unique. Each arrow retains from/to, optional trigger and guard, and nonempty requirement provenance.
+entities:
+- ent:state-machine
+sources:
+- doc: docs/compiler/model/state-machine.md
+  section: /state-machine
+  quote: '- `states`: the union of the names the transitions use. - `initial`: the state no transition enters, when exactly one exists. - `transitions`: `[{from, to, trigger?, guard?, requirements: [ids]}]`, one per arrow. `requirements` lists the contributing requirement ids and is never empty. Every transition carries its requirements, so every arrow walks to a sentence.'

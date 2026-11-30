@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-host-records-8z7c
+requirement: req:hosted-runtime-host-records-0237
+statement: Record two numbered conversation updates for different conversation keys. Each JSON stream retains only the updates under its own key.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/host-records
+  quote: 'The execution carries an optional record store. It knows nothing of databases: it stores records in named streams, each record a JSON value. - Streams: `chat-updates` (a conversation''s numbered timeline), `chat-history` (the messages the model reads, in generations), `feedback` (one set''s feedback log), and `trace` (reserved for a host that stores run transcripts as records; the engine writes none), and `open-work` (persisted uncommitted changesets). A stream is keyed by conversation id, set id, run, or stable work ID.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:consolidate-requirements-ezys~req:rejudge-pair-tools-5te4
+verdict: consistent
+statements:
+  req:consolidate-requirements-ezys: 30476fe2ac2ccd61
+  req:rejudge-pair-tools-5te4: 84aacab908d3c3f6

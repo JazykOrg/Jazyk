@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-file-ownership-and-b8ea~req:gen-the-build-rtzm
+verdict: consistent
+statements:
+  req:gen-file-ownership-and-b8ea: 2ba5d918151841a6
+  req:gen-the-build-rtzm: 967d60f6ee9a76d8

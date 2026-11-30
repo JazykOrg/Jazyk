@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-asset-classification-ztpp~req:parsing-section-tree-0bxw
+verdict: consistent
+statements:
+  req:parsing-asset-classification-ztpp: 4255c4b56ca3983a
+  req:parsing-section-tree-0bxw: 37e7b2ef9284226a

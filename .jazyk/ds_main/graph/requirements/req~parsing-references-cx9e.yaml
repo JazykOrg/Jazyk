@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-references-cx9e
+statement: Heading paths derive from normalized slugs, suffixing repeated sibling slugs in document order and naming empty title section.
+entities:
+- ent:parser
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/references
+  quote: |-
+    A section's internal reference is its path inside the document, derived from heading
+      slugs. E.g. `/cli/commands/compile`. A slug repeated under one parent takes a numeric
+      suffix in document order (`/notes`, `/notes-2`), the GitHub convention, so no
+      heading's prose vanishes behind a sibling's reference; a heading with no title slugs
+      to `section`.

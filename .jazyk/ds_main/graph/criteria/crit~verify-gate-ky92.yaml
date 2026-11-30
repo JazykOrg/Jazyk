@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:verify-gate-ky92
+requirement: req:verify-gate-qv2v
+statement: Report a verdict against an old statement hash after the requirement changed. The old evidence can be recorded but cannot close Verify on the current fact.
+kind: negative
+source:
+  doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/gate
+  quote: 'A verdict (`pass` or `fail`) recorded on the row with a `factHash` equal to the live statement hash, and the `test` and `files` hashes rebaselined. A stale `factHash` is recorded but leaves the row pending: verifying an old statement never launders a changed one, and the goal derives again.'

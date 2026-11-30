@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-unattached-remainder-ecza
+requirement: req:gen-the-unattached-remainder-8d9q
+statement: Given a file has significant lines before the first site marker and another anchored run after it, the measure counts the unanchored lines and excludes the run from its head through the next site or end.
+given: Given a file has significant lines before the first site marker and another anchored run after it,
+then: the measure counts the unanchored lines and excludes the run from its head through the next site or end.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/invented-choices/the-unattached-remainder
+  quote: |-
+    - `files`: owned files no requirement row names in `files`, the per-entity slice of the
+      [unclaimed report](./bind.md#the-unclaimed-report).
+    - `lines`: significant lines (non-blank, non-comment in the medium's comment syntax)
+      that no site's run covers. A site's run starts at its `head` line and ends before the
+      next site in the same file, or at the end of the file; the lines before the first site
+      are unattached.
+    - `ratio`: `lines` over the entity's significant lines.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-tools-19bh
+statement: A bare path loads the document root, whole file, or preamble. Missing section errors list available references.
+entities:
+- ent:context-engine
+sources:
+- doc: docs/compiler/context.md
+  section: /context/tools
+  quote: A bare document path loads its actual root, or its whole-file or preamble section when that document has no heading root. A missing section error names available section references from that document.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-toolsets-t0px
+statement: Ledger worker profiles can serve file read and write tools to bind and generate. Verify only receives read-only file tools.
+entities:
+- ent:session-execution
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/toolsets
+  quote: When the executor's profile sets `serve_files` ([generation sessions](#generation-sessions)), a `bind` or `generate` batch adds the [file tools](./goals/generate.md#file-and-command-tools) `read_text_file`, `write_text_file`, `list_files`, and `search_files`, and a `verify` batch adds only the read-only `read_text_file`, `list_files`, and `search_files` ([verify tools](./goals/verify.md#tools)). A tool outside the batch's toolset is not served, so the model cannot call it.

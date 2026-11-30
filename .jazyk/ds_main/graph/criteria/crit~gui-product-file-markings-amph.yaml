@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-product-file-markings-amph
+requirement: req:gui-product-file-markings-qcgd
+statement: List files inside the selected deliverable with ordinary output, source docs, configuration, hidden files and compiler state. Check that only the eligible outputs receive product flags, including when the deliverable is the project root.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/product-file-markings
+  quote: Files under `[gen].deliverable` are also products, except documents, project configuration, hidden files, and compiler state. The default deliverable `.` does not mark those excluded inputs.

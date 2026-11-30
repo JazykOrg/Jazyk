@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-claude-transcript-forwarding-caey
+statement: A valid Claude parentToolUseId in a text, thought, tool, or plan update identifies the child as root-session-id/claude/parent-tool-use-id. The proxy preserves adapter metadata and annotates child ID and proxied root parentId under _meta.jazyk.agent.
+entities:
+- ent:acp-ide-proxy
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/claude-transcript-forwarding
+  quote: |-
+    The proxy reads `_meta.claudeCode.parentToolUseId` on Claude text, thought, tool,
+    and plan transcript updates. A valid marker identifies a child by
+    `<root-session-id>/claude/<parent-tool-use-id>`. The proxy adds the child ID and
+    proxied root `parentId` under `_meta.jazyk.agent` and keeps the adapter's metadata.
+    The root ID groups flattened transcripts. The adapter marker does not describe a
+    child's depth, title, task, or write scope.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-fields-876p~req:diagnostic-locations-cgx4
+verdict: consistent
+statements:
+  req:diagnostic-fields-876p: 0620efaabcae57b4
+  req:diagnostic-locations-cgx4: 45ec1327cee3e3d7

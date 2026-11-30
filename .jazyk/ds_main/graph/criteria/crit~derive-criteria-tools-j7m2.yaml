@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:derive-criteria-tools-j7m2
+requirement: req:derive-criteria-tools-8y6k
+statement: List views and diagram suppressions in a criteria session with each kind already present. Both lists expose the authored records relevant to the session.
+kind: positive
+source:
+  doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/tools
+  quote: '`list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.'

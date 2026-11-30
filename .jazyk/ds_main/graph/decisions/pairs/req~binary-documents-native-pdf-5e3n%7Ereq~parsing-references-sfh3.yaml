@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:binary-documents-native-pdf-5e3n~req:parsing-references-sfh3
+verdict: consistent
+statements:
+  req:binary-documents-native-pdf-5e3n: 9cb4faa278e1b037
+  req:parsing-references-sfh3: d9508767bad4806f

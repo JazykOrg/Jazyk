@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-benchmark-5r1n
+statement: CLI benchmark grades configured agent and model capability and writes per-set results and case transcripts in the logs. A case list selects a subset.
+entities:
+- ent:cli
+- ent:benchmark
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-benchmark
+  quote: Grade whether the configured [agent](../compiler/project-settings.md#acp) and model can drive jazyk's [sessions](../compiler/sessions.md). See [benchmark](../benchmark/benchmark.md); cases per goal kind are deferred there. Results land in `<set-id>/benchmark/results.yaml` in the [log directory](../compiler/jazyk-folder.md#logs), per-case transcripts under `<set-id>/benchmark/trace/`. `jazyk benchmark [case...]` grades [a subset](../benchmark/benchmark.md#running-a-subset) for iterating on one failure.

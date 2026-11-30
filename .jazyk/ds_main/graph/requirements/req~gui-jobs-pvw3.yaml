@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-pvw3
+statement: Every job persists a JSON-lines transcript with metadata, numbered events and outcome. Job history survives process restarts and startup removes transcripts older than 30 days.
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'Every job''s trace persists as one JSON-lines file under `<set-id>/trace/` in the [log directory](../compiler/jazyk-folder.md#logs): a metadata line, one line per numbered event, and a final line with the outcome. The activity panel lists past jobs from these files, so the history survives server restarts and page reloads, and any tool can load a transcript programmatically. Files older than 30 days are removed when the server starts.'

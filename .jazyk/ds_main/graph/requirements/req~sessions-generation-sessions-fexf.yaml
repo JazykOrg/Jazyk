@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-generation-sessions-fexf
+statement: A valid committed ledger row or manifest survives a later model failure. An unfinished target stops work before the next target and retains the model or runtime error, with no invented judgment.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: Ledger workers judge the committed row or manifest before the session's stop. A current binding or a fresh, valid generation manifest remains completed when a later model call fails. An unfinished ledger goal retains the model or runtime error and stops the action before another target is attempted. The error reaches the action result and the endpoint breaker. It does not become a missing-row error for every remaining target. A normal turn end, the round limit, cancellation, and recovery suspension retain their distinct outcomes. A model transport error during review stops further judgments without recording invented verdicts.

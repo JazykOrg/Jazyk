@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:lsp-multiple-anchors-of-one-2w75~req:lsp-requirement-source-locations-qcgg
+verdict: consistent
+statements:
+  req:lsp-multiple-anchors-of-one-2w75: 550a3fdf07ad779e
+  req:lsp-requirement-source-locations-qcgg: a997e03f7191cd02

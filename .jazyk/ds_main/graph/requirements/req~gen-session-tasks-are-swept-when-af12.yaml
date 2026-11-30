@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-session-tasks-are-swept-when-af12
+statement: A task counts as used when named by a test, criterion test, build, or manifest.tasks in an entity generation record.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/session-tasks-are-swept-when-unused
+  quote: |-
+    A session-owned task is used while a ledger names it:
+
+    - a requirement row's `test` or a criterion's test has `run = "task:<id>"`;
+    - the `build` has `run = "task:<id>"`;
+    - an entity's generation record lists it under `tasks`. `record_generation` takes
+      `manifest.tasks` for a utility the generation runs beyond its tests, such as a task
+      that copies a supplied asset into the deliverable.

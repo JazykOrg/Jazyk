@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-rows-recorded-over-an-open-tv6e
+requirement: req:gen-rows-recorded-over-an-open-4vz5
+statement: Given an otherwise eligible requirement carries an unresolved error diagnostic, binding or generation can still record evidence and the result flags the dispute.
+given: Given an otherwise eligible requirement carries an unresolved error diagnostic,
+then: binding or generation can still record evidence and the result flags the dispute.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/rows-recorded-over-an-open-contradiction
+  quote: |-
+    A requirement that is a subject of an open `error`
+    [diagnostic](../compiler/model/diagnostic.md) (a `contradiction`, an unresolved
+    ambiguity) states something the graph itself disputes, and code written against it is
+    code written against one side of an open question. Generation and binding do not wait
+    for the answer (that is the [`answer` goal](../compiler/goals/answer.md)'s seam), but
+    they never run green over it silently:

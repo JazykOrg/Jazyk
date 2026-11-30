@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-skill-gated-ep07
+statement: Policy, serving instructions, skill catalogs and core descriptions name only core tools. A skill and its newly listed descriptions name core and that skill’s own tools.
+entities:
+- ent:conversational-policy
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/skill-gated-tools
+  quote: A text names only tools its reader can see. The main policy, the serving instructions, the skill catalog and the core tool descriptions name core tools. They reach a locked workflow through its skill. A skill body, and the description of every tool listed after reading only that skill, name core tools and that skill's tools.

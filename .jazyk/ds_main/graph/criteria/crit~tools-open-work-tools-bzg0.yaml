@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-open-work-tools-bzg0
+requirement: req:tools-open-work-tools-adba
+statement: Open-work discovery filters saved batches and exposes their staging. Expired work supports adoption with its observed epoch or explicit discard; current owners can discard their own work.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/open-work-tools
+  quote: |-
+    `open_work({node?, goal?, state?, cursor?, limit?})` lists persisted work.
+    `read_open_work({id})` returns its manifest and staged mutations.
+    `adopt_open_work({id, expectedEpoch, reason})` transfers expired work explicitly.
+    `discard_open_work({id, expectedEpoch, reason})` discards own or expired work.

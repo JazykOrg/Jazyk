@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-multi-location-vb65
+requirement: req:compilation-multi-location-mqfz
+statement: Give a requirement two stale anchors and inspect stale-provenance findings. Each missing location is reported independently.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/multi-location-obligations
+  quote: Justification closure accounts for each stale source separately. `stale-provenance` reports each missing anchor.

@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-sub-agent-updates-w5q8
+requirement: req:acp-sub-agent-updates-cqfn
+statement: Close or cancel the root with descendants active and observe the entire child tree stop. Inspect GUI row metadata and verify child controls arrive as root-session ACP requests.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/sub-agent-updates
+  quote: |-
+    Cancelling or closing the root session stops every running sub-agent of its tree.
+
+    The [GUI](./gui.md#agents) shows each sub-agent as a chat session with its tree
+    fields and routes the session's inputs and stop through these requests.

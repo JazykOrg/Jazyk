@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-gr8s
+statement: Jazyk maintains the persistent semantic graph in place across builds without regenerating it, and mints each authored node ID once.
+entities:
+- ent:semantic-graph
+- ent:jazyk
+sources:
+- doc: docs/compiler/model.md
+  section: /model
+  quote: The graph is persistent. Nodes are created once and edited in place. Nothing is regenerated from scratch.
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: The graph is edited in place across builds, never regenerated.

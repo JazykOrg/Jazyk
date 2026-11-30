@@ -211,7 +211,7 @@ impl McpServer {
                 return json!({"error": {"rule": "bad-argument", "message": "finish_case on a verification case needs verdict: pass or fail"}});
             }
             let evidence = params["arguments"]["evidence"].as_str().unwrap_or("");
-            if let Err(e) = crate::verify::mark(
+            if let Err(e) = crate::verify::mark_with_origin(
                 &o.store,
                 &case.target,
                 verdict,
@@ -219,6 +219,7 @@ impl McpServer {
                 Some(evidence),
                 None,
                 &o.gs,
+                crate::gen::EvidenceOrigin::CallerReported,
             ) {
                 b.open = Some(o);
                 return json!({"error": {"rule": "bad-argument", "message": e}});

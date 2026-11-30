@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-agent-run-benchmarks-vf2p
+requirement: req:benchmark-agent-run-benchmarks-egkb
+statement: Given a case attempts a write outside the opened goal kind's tool scope, the sandbox serving refuses that write instead of staging it.
+given: Given a case attempts a write outside the opened goal kind's tool scope,
+then: the sandbox serving refuses that write instead of staging it.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: The write tools stage into the open case's sandbox exactly as compilation over MCP stages into the project, gated by the case's goal kind.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-j62p
+requirement: req:mcp-generation-and-verification-2y0m
+statement: A successful record clears the serving's ledger ownership. A refusal preserves it for a corrected record, and reopening an entity does not expand a pinned scope.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: Successful recording clears the target; a rejected record keeps it available for repair. Editing a recorded entity again starts with `begin_generation`, including a repair a human requested when no generation goal is owed. A serving pinned to a goal keeps that goal's ownership scope.

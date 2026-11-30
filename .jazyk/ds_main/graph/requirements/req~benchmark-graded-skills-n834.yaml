@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-graded-skills-n834
+statement: Tool-call fidelity is exercised by every benchmark case.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Tool-call fidelity has no dedicated case. Every case exercises it: a model that cannot emit valid calls passes nothing.'

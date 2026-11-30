@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-file-ownership-and-qcgq
+requirement: req:gen-file-ownership-and-cwc0
+statement: Given generation proposes an eligible scaffold and a hidden path excluded by the file role policy, the scaffold is still checked for Source and ownership and the excluded path is not admitted.
+given: Given generation proposes an eligible scaffold and a hidden path excluded by the file role policy,
+then: the scaffold is still checked for Source and ownership and the excluded path is not admitted.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - Project scaffolding under `.github` and `.gitignore` files can be implementation
+      or support files. They follow the same source selection, ownership, and path
+      boundaries as other deliverable files. Other hidden paths remain excluded by
+      the shared [file-role policy](../compiler/document-sets.md#matching-and-file-roles).

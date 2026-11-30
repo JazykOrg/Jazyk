@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-toolsets-9853~req:tools-aa6w
+verdict: consistent
+statements:
+  req:mcp-toolsets-9853: 1ded1ef58e569e89
+  req:tools-aa6w: 397c298a04f33d38

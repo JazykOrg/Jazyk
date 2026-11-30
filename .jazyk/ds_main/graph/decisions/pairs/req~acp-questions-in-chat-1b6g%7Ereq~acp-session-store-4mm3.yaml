@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-questions-in-chat-1b6g~req:acp-session-store-4mm3
+verdict: consistent
+statements:
+  req:acp-questions-in-chat-1b6g: ee20b3d1cbd53849
+  req:acp-session-store-4mm3: 314dcb32771fc6fb

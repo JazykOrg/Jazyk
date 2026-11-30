@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-tiers-nycg
+statement: Diagram coverage waits for upstream extraction and judgment to settle and for any open or parked mandatory abstract-entity goal in its area. Tier-four criteria, binding, generation, verification, ratification and answer work wait while a tier-zero, one or two goal is open or parked.
+entities:
+- ent:readiness
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/tiers
+  quote: |-
+    | 3 | `diagram-coverage` | upstream extraction and judgment settled, and no open or parked mandatory `abstract-entity` goal in the area |
+    | 4 | `derive-criteria`, `bind`, `generate`, `verify`, `ratify`, `answer` | no tier 0, 1, or 2 goal is open or parked |
+- doc: docs/compiler/goals/diagram-coverage.md
+  section: /the-diagram-coverage-goal/readiness
+  quote: |-
+    Diagram review waits for upstream extraction and judgment. A review for an area
+    also waits for an open or parked mandatory `abstract-entity` goal on that area.
+    Optional abstraction does not delay diagram review. See
+    [GC gating](../reconciler.md#gc-gating).

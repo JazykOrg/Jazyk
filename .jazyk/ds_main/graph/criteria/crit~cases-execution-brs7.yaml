@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cases-execution-brs7
+requirement: req:cases-execution-7rck
+statement: Given a worker explicitly fails its goal and then completes the session with done, the benchmark records failure and the reason, and counts skipped checks as failures.
+given: Given a worker explicitly fails its goal and then completes the session with done,
+then: the benchmark records failure and the reason, and counts skipped checks as failures.
+kind: positive
+source:
+  doc: docs/benchmark/cases.md
+  section: /cases/execution
+  quote: |-
+    Checks run after accepted execution and after any staged graph mutations have
+      committed. An aborted session fails the case with the abort reason. A goal
+      marked failed fails the case with the model's reason. In both outcomes the
+      checks are skipped and count as failed. See [runs](./benchmark.md#runs).

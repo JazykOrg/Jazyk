@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-gnvb
+statement: Jazyk controls scheduler, prompts, graph, tool gates, task grants, persistence, budgets and completion. The GDK runtime does not derive goals, bypass gates, import Goose application facade or use former text-tool and streaming loops.
+entities:
+- ent:embedded-agent-runtime
+- ent:jazyk
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime
+  quote: Jazyk owns scheduling, prompts, MCP tools, graph context, mutation gates, task grants, budgets, persistence and completion. The runtime does not derive goals or write around their gates. It does not import the Goose application facade. The former embedded loop, text tool protocol and handwritten streaming collector are removed.

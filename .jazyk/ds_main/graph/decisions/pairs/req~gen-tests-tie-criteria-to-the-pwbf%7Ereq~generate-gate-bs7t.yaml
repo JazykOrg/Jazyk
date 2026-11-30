@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-tests-tie-criteria-to-the-pwbf~req:generate-gate-bs7t
+verdict: consistent
+statements:
+  req:gen-tests-tie-criteria-to-the-pwbf: 82b7eebc77ba4196
+  req:generate-gate-bs7t: b115d78e2712b99f

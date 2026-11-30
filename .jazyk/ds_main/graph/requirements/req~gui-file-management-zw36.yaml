@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-file-management-zw36
+statement: Project file management advertises fileActions and offers single-file rename and delete. These operations apply project write guards, reject directories, protected paths and collisions, and leave graph updates to the next authorized build.
+entities:
+- ent:gui-project-files
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/file-management
+  quote: '`GET /api/project/files` advertises `fileActions: true` when file management is available. `POST /api/project/rename` with `{from, to}` moves or renames one file. `DELETE /api/project/file?path=` deletes one file. Both use the project write path rules. They refuse directories, protected paths and destination collisions. The graph stays unchanged until the next authorized build.'

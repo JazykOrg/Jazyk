@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:binary-documents-document-api-nhvz
+requirement: req:binary-documents-document-api-pyqw
+statement: Attempt a binary save at a symbolic link or inside a nested project. Verify the write is refused and existing file bytes and permissions remain unchanged.
+kind: negative
+source:
+  doc: docs/compiler/binary-documents.md
+  section: /binary-documents/document-api
+  quote: Validate the document package before writing. Serialize writes through a project document lock and replace an existing file atomically, keeping its permissions. A new file gets ordinary permissions (`0644` on Unix). Refuse malformed data, oversized files, path escapes, symlinks, and nested-project writes.

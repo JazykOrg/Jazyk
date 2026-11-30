@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-division-of-labor-3kcv~req:reconciler-bubbling-wgxk
+verdict: consistent
+statements:
+  req:compiler-division-of-labor-3kcv: 67e1ea3ab24ac0bc
+  req:reconciler-bubbling-wgxk: 2469af96e7283670

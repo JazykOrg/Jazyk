@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-the-work-loop-p1kb
+statement: Compile-only refuses ledger batches outside its toolset. Bind and Generate belong to generation, and Verify belongs to verification.
+entities:
+- ent:mcp-work-loop
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: A compile-only serving refuses a ledger batch whose tools it does not serve. Bind and Generate use a generation serving. Verify uses a verification serving.

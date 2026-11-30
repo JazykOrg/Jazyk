@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:alignment-what-applies-and-what-t6gh
+statement: A homeless anchor stays stale in a surviving section. The sweep removes a vanished source location when no pending placement protects that location. Another quoted source or independent provenance preserves the requirement, and replacement prose is reconciled against surviving facts.
+entities:
+- ent:anchor-relocation
+- ent:graph-store
+- ent:requirement
+- ent:sweep
+sources:
+- doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
+  quote: |-
+    - A homeless anchor with no candidate stays stale while its old section exists.
+      A pending placement protects its exact source location. When the section is gone
+      and no placement is pending for that location, the [sweep](./graph.md#the-sweep)
+      removes the location. The requirement survives while it has another source or
+      independent provenance. Reconcile replacement prose against the surviving facts.

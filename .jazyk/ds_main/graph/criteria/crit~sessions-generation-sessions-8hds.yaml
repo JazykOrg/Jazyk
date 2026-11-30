@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-generation-sessions-8hds
+requirement: req:sessions-generation-sessions-6h55
+statement: Given a provider emits malformed native tool arguments, the request does not execute, and feedback reports the JSON parsing error location, argument length and bounded excerpt separately from the provider finish reason.
+given: Given a provider emits malformed native tool arguments,
+then: the request does not execute, and feedback reports the JSON parsing error location, argument length and bounded excerpt separately from the provider finish reason.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: Malformed JSON tool arguments retain the parser's exact error, line and column in the model's repair feedback. The feedback includes the complete argument length and a bounded excerpt near the error. A shortened diagnostic excerpt does not mean the provider cut off its output. The provider's actual finish reason is reported separately. The rejected call does not execute. The model repairs its proposal in its next ordinary inference. The adapter does not rewrite the proposed arguments.

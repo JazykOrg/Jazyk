@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-goal-derivation-9wfb
+requirement: req:reconciler-goal-derivation-a2ma
+statement: Given a document has an unsynchronized exact move, a read-only board command shows the aligned derivation without changing source or journal files. A build committing alignment persists the moved source and journal entry.
+given: Given a document has an unsynchronized exact move,
+then: a read-only board command shows the aligned derivation without changing source or journal files. A build committing alignment persists the moved source and journal entry.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation
+  quote: A derivation outside a build (`jazyk status`, `preview`, `release`, `monitor`, the GUI board, a `goals` call) aligns the documents in memory and derives from that, so the board shows the goals the next build will open; it writes nothing. The synced sources and the `edit` and `align` journal entries are written by the build that aligns for real, or by the serving's `done` before its commit. A read-only command never moves the graph.

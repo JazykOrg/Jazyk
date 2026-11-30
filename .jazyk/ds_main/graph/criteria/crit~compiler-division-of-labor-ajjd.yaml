@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-division-of-labor-ajjd
+requirement: req:compiler-division-of-labor-pckn
+statement: Commit requirements with directional relationship edges and explicit transitions. The resulting relationship and state-machine records reflect those inputs without requiring authored writes to either derived kind.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: '[derived data](./graph.md#derived-data): relationships, state machines,'

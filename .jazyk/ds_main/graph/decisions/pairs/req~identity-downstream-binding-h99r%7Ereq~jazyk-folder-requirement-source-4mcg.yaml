@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:identity-downstream-binding-h99r~req:jazyk-folder-requirement-source-4mcg
+verdict: consistent
+statements:
+  req:identity-downstream-binding-h99r: eb34fbf884be1afc
+  req:jazyk-folder-requirement-source-4mcg: 5a04ac846c136a15

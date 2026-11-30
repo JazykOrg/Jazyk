@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-mx3g
+statement: The launcher omits Recent when the remembered program is unavailable. Failed setup does not replace preferences.
+entities:
+- ent:cli-launcher
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk
+  quote: Recent is omitted if the remembered program is unavailable. A failed setup is not remembered.

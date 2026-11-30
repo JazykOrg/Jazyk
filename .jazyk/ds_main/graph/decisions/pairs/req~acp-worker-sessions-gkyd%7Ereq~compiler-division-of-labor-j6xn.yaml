@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-worker-sessions-gkyd~req:compiler-division-of-labor-j6xn
+verdict: consistent
+statements:
+  req:acp-worker-sessions-gkyd: 768a0feae4882363
+  req:compiler-division-of-labor-j6xn: 9bda335fda5e3190

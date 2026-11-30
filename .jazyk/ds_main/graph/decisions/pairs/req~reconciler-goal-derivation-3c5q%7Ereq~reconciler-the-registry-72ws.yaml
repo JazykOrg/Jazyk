@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-goal-derivation-3c5q~req:reconciler-the-registry-72ws
+verdict: consistent
+statements:
+  req:reconciler-goal-derivation-3c5q: e639cec3d1da9263
+  req:reconciler-the-registry-72ws: 8dca3596b973b86a

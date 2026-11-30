@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-level-views-m394
+requirement: req:diagrams-level-views-q5zq
+statement: A single containment level can hold two authored views with different purposes and the same area, and neither changes its member parent links.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/levels/level-views
+  quote: Containment defines levels without requiring diagrams. An authored view names its area and question. Multiple diagrams may explain one level.

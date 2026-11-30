@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-fields-s35p
+statement: A view records its reader question in purpose, with an optional contextual description.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/fields
+  quote: '- `purpose` states the reader''s question. `description` adds optional context.'

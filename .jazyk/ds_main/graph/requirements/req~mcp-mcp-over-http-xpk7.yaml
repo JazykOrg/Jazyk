@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-over-http-xpk7
+statement: Each worker HTTP serving uses an OS-generated bearer token. Missing or incorrect credentials receive 401 before tool dispatch, with a refusal note in the transcript.
+entities:
+- ent:mcp-transport
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-over-http
+  quote: 'A per-session bearer token guards it. The token is minted from the OS entropy source when the server starts and travels in the entry''s headers as `Authorization: Bearer <token>`. A request without the header, or with another token, answers `401` and never reaches the handler; the refusal is a `note` in the transcript. Nothing else on the machine can call the serving, because nothing else holds the token.'

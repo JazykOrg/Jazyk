@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:scopes-scope-in-the-natural-key-xyfs
+requirement: req:scopes-scope-in-the-natural-key-a4zy
+statement: Given a public Order and a billing Order already exist, an upsert for Order in the billing scope matches the billing ID.
+given: Given a public Order and a billing Order already exist,
+then: an upsert for Order in the billing scope matches the billing ID.
+kind: positive
+source:
+  doc: docs/compiler/concepts/scopes.md
+  section: /scopes/scope-in-the-natural-key
+  quote: |-
+    The natural key for entity upserts is `name` plus `scope`, and `parent` joins the key
+    when the caller supplies it. See
+    [the natural key under containment](./identity.md#the-natural-key-under-containment)
+    and [mutations](../graph.md#mutations). An `upsert_entity` call for `Order` in scope
+    `billing` matches only an existing `Order` in scope `billing`; a public `Order`
+    elsewhere is a different node.

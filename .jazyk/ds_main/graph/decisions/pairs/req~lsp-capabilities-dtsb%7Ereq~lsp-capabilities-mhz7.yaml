@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:lsp-capabilities-dtsb~req:lsp-capabilities-mhz7
+verdict: consistent
+statements:
+  req:lsp-capabilities-dtsb: 3836b070fa6d75b9
+  req:lsp-capabilities-mhz7: c545c297bb8f8784

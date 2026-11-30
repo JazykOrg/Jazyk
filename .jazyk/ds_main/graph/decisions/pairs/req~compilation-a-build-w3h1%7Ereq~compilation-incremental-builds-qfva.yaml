@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-a-build-w3h1~req:compilation-incremental-builds-qfva
+verdict: consistent
+statements:
+  req:compilation-a-build-w3h1: 583f2bd060812cb2
+  req:compilation-incremental-builds-qfva: 69469e7c9119204f

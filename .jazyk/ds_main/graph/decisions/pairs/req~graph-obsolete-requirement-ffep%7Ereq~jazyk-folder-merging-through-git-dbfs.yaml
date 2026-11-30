@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-obsolete-requirement-ffep~req:jazyk-folder-merging-through-git-dbfs
+verdict: consistent
+statements:
+  req:graph-obsolete-requirement-ffep: 42100d6b2b5f27dd
+  req:jazyk-folder-merging-through-git-dbfs: 9aec25fb03f65bd7

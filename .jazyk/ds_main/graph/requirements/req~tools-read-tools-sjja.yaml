@@ -1,0 +1,25 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-read-tools-sjja
+statement: diagnostics filters lifecycle/rule/subject with 50-item paging and truncation metadata. Reports severity, triage and prompts. Harness-owned bookkeeping defaults to counts by rule and is listed explicitly on a rule filter.
+entities:
+- ent:mcp-read-tools
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/read-tools
+  quote: |-
+    `diagnostics({lifecycle?, rule?, subject?, offset?})`: the diagnostics, `open` by
+      default (`lifecycle` takes `open`, `resolved`, or `all`; `rule` and `subject` narrow
+      further). One reply lists at most 50 entries from `offset` (default `0`); `count` is
+      the number that match, and a cut listing carries `truncated: true` and `nextOffset`. Each entry carries id, rule, severity, lifecycle, triage, subjects,
+      message, whether it carries an unanswered prompt, and `owner: harness` on the
+      build's own bookkeeping rules (`goal-failed`, `ratification-pending`,
+      `criterion-missing`, `unstable-*`), which no session resolves
+      ([lifecycle](./model/diagnostic.md#lifecycle-and-triage)). Without a `rule`, those
+      bookkeeping entries are counted per rule under `bookkeeping` rather than listed, and
+      `rule` lists them: a novel compile's listing carried 222 `ratification-pending`
+      entries, one per derived criterion, and Codex read it as a truncated wall that hid its
+      three judgment findings. This is the read surface for
+      document health; without it an agent can only learn diagnostic state by reading the
+      out directory off disk.

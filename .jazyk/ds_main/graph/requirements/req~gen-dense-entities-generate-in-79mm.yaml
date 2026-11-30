@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-dense-entities-generate-in-79mm
+statement: Dense entity generation partitions requirements into successive work parts. The first part supplies foundational state and types; later parts preserve earlier generated work. File-reply mode concatenates additive parts before writing one complete file.
+entities:
+- ent:incremental-regeneration
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/dense-entities-generate-in-parts
+  quote: |-
+    The generation divides:
+
+    - The first part generates the types, state, and the first group of requirements.
+    - Each further part receives what was generated so far and the next group of
+      requirements, and extends the artifact while preserving the earlier parts.
+    - In file-reply mode, later replies contain only additions. The worker buffers
+      and concatenates the product replies before one complete file write. This reply
+      assembly does not authorize partial rewrites of an existing file. Traceability
+      markers per requirement are unaffected.

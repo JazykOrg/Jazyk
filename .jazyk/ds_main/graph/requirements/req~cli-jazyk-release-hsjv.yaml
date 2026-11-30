@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-release-hsjv
+statement: Release exits zero on success and two for an invalid stage.
+entities:
+- ent:cli-compilation-and-release
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-release
+  quote: Exit `0`; `2` when the stage is not `compile` or `generate`.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-46rt
+requirement: req:mcp-generation-and-verification-3t1m
+statement: Missing or stale bindings open work on the owner. Generation can write source, tests and criterion declarations together while existing code and test-first work can still use explicit binding.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: Missing or stale requirement bindings open development work on their owning entity. The agent creates source and tests together through `begin_generation` and records their criterion declarations in the manifest. Binding remains an explicit lifecycle for existing code and tests or deliberate test-first work.

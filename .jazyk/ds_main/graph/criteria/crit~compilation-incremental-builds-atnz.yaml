@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-incremental-builds-atnz
+requirement: req:compilation-incremental-builds-t6j7
+statement: Change one sourced obligation while leaving an unrelated cone intact. Its section reconciles and downstream work follows from the committed affected facts.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: 'A real edit → sessions for that section, then for the goals its commit opens. The rest of the graph is not visited: a change reaches exactly its cone, never the pyramid.'

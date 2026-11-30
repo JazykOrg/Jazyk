@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:entity-identity-a7aw
+requirement: req:entity-identity-emev
+statement: Merge equivalent entities with distinct mentions and children. The survivor keeps the supported references and the absorbed ID redirects.
+kind: positive
+source:
+  doc: docs/compiler/model/entity.md
+  section: /entity/identity
+  quote: '- A merge keeps one entity and leaves a redirect from the absorbed id to the survivor, so downstream consumers holding the old id still resolve. The absorbed entity''s mentions, attributes, children, and edges move to the survivor before derived data recomputes. - A dissolved [grouping](#groupings) leaves a redirect from its id to its parent, so an id that named the grouping resolves to the node its children now sit under.'

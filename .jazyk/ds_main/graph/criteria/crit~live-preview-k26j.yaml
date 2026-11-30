@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:live-preview-k26j
+requirement: req:live-preview-dd9t
+statement: Given a cancelled job has produced a provisional graph preview, job completion clears that display and subsequent graph reads show the published graph.
+given: Given a cancelled job has produced a provisional graph preview,
+then: job completion clears that display and subsequent graph reads show the published graph.
+kind: positive
+source:
+  doc: docs/compiler/live-preview.md
+  section: /live-compilation-preview
+  quote: |-
+    A committed session publishes the store's actual authored nodes. Failed,
+      abandoned, and cancelled attempts discard their staged display. A consumer
+      clears provisional state on a project switch, stream reset, and job completion.

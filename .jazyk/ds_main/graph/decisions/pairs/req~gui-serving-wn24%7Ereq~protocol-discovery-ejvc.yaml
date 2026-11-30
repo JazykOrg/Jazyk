@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-serving-wn24~req:protocol-discovery-ejvc
+verdict: consistent
+statements:
+  req:gui-serving-wn24: 8549f39b543ac404
+  req:protocol-discovery-ejvc: 4643b2fe9882fce0

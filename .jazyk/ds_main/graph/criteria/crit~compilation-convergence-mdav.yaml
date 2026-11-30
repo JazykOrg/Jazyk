@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-convergence-mdav
+requirement: req:compilation-convergence-0j77
+statement: Exhaust the budget after a session exits without acceptance. Its goal remains open and parked work is still available to a later build.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: 'Work still open when the cap runs out stays open: the verdict counts it, the build''s run file keeps what it parked, and the next build derives the same work and resumes it ([a build''s progress](./graph.md#a-builds-progress)). A session that exhausts its round budget without meeting its gate leaves its goals open, so the verdict counts them; a build that stopped halfway is never reported as converged.'

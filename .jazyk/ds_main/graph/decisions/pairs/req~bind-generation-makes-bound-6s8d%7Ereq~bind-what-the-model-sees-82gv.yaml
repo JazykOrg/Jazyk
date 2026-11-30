@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-generation-makes-bound-6s8d~req:bind-what-the-model-sees-82gv
+verdict: consistent
+statements:
+  req:bind-generation-makes-bound-6s8d: 8340f8e11e6b4205
+  req:bind-what-the-model-sees-82gv: 9f03bb0e255d1f95

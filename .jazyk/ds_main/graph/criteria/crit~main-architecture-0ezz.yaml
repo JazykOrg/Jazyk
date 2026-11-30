@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-architecture-0ezz
+requirement: req:main-architecture-xdhj
+statement: The architecture's Scheduler-to-Sessions handoff is exercised on a dispatchable batch. A session starts for the scheduler's selected work.
+given: The architecture's Scheduler-to-Sessions handoff is exercised on a dispatchable batch.
+then: A session starts for the scheduler's selected work.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Scheduler --> Sessions;

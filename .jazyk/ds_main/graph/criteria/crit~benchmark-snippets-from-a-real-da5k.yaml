@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-snippets-from-a-real-da5k
+requirement: req:benchmark-snippets-from-a-real-e027
+statement: Given a named snippet goal is neither parked nor open, the snippet refuses it and lists eligible open goals.
+given: Given a named snippet goal is neither parked nor open,
+then: the snippet refuses it and lists eligible open goals.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: A goal that is neither is an error listing the open goals;

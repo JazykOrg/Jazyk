@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-ew6t
+requirement: req:gui-api-gzse
+statement: Requirement detail returns the requested fact and its derived verification status.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/requirements/{id}`: the requirement (statement, entities, edges, transition, provenance) and its verification status.'

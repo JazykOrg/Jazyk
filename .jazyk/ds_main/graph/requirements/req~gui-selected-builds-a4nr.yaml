@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-selected-builds-a4nr
+statement: A running job accepts added selected items in its first action when every newly selected document is unchanged since start. The board includes them after the active batch and the trace records selection.
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/selected-builds
+  quote: A running job of the same kind, set, and steps takes the new items while it is still in its first action and none of the newly selected documents was saved after it started. The next board derivation applies them, so they run in the same build, after the batch in flight. The trace records a `selection` event. A running job without a selection already covers the items.

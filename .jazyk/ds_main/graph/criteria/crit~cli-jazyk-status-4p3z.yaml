@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-status-4p3z
+requirement: req:cli-jazyk-status-h5y2
+statement: Status derives pending work from disk and reports open counts by class, blocked, parked, failed, optional and degree-capped waiting pairs.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: 'the board counts: open goals by class (compile, GC), blocked, parked, failed, optional advised, and the pairs waiting under the degree cap when any do ([pairs](../compiler/reconciler.md#pairs)). The board is derived from disk the same way `compile` derives it, so on a tree with pending edits `status` shows the goals the next build will run,'

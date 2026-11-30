@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-changesets-9nja
+requirement: req:graph-changesets-hgad
+statement: Given staged validation previews a downstream goal and its mutation subsequently commits, the commit gives the newly opened goal a journal cause.
+given: Given staged validation previews a downstream goal and its mutation subsequently commits,
+then: the commit gives the newly opened goal a journal cause.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/changesets
+  quote: While a mutation is staged, the same computation that derives goals at commit previews the goals the mutation will open, and the tool reply says so ([bubbling](./reconciler.md#bubbling)). At commit the previews become goals with causes.

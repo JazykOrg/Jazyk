@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-architecture-9mma
+requirement: req:main-architecture-b9av
+statement: Generate requirements documentation for a saved entity. The output reflects the applicable requirements from the graph store.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Store --> Docsgen;

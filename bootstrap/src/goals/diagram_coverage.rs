@@ -36,12 +36,18 @@ impl GoalKind for DiagramCoverage {
             .collect()
     }
     fn ready(&self, goal: &Goal, board: &Board) -> Ready {
+        if let Some(section) = goal.target.strip_prefix("source:") {
+            let extraction = goal_id("reconcile-section", section);
+            if board.goal(&extraction).is_some() {
+                return Ready::Blocked(format!("{extraction} runs before source diagram review"));
+            }
+        }
         let upstream = tier3_ready(board);
         if !upstream.is_ready() {
             return upstream;
         }
         if let Some(target) = goal.change["target"].as_str() {
-            if board.open_kind_on("abstract-entity", target) {
+            if board.mandatory_abstraction_open_on(target) {
                 return Ready::Blocked("Structural review runs before diagram review".into());
             }
         }

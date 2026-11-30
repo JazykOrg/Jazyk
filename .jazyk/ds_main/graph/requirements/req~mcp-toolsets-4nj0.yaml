@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-4nj0
+statement: The generate toolset provides binding and generation workflows and stores their ledger evidence while the agent uses its own file tools.
+entities:
+- ent:mcp-toolsets
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`jazyk mcp generate`: the [binding tools](../compiler/tools.md#binding-tools) and the [generation tools](../compiler/tools.md#generation-tools). The agent searches and writes the deliverable with its own editor and shell; jazyk holds the ledger.'

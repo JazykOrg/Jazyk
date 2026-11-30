@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-the-loaded-set-66ye
+requirement: req:context-the-loaded-set-wx7t
+statement: The opening prompt places the full renderings of initially loaded items after their status block.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: In the session prompt the status block is followed by the rendered items themselves, the text `load` would return for each, so the initially loaded set is read, not only listed.

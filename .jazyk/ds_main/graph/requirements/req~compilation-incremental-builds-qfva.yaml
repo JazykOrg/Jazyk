@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-incremental-builds-qfva
+statement: Incremental rebuilds use the ordinary lifecycle. Identical inputs derive no work or model calls.
+entities:
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: 'There is no separate incremental mode: - Nothing changed → empty dirty set → zero goals, zero LLM calls.'

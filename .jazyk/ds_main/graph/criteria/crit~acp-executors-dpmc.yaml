@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-executors-dpmc
+requirement: req:acp-executors-zyft
+statement: Schedule ready goals with multiple profiles. Each batch contains a single resolved profile and its worker runs with that profile.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/executors
+  quote: |-
+    A [goal batch](../compiler/reconciler.md#batching) resolves to one executor. The
+      scheduler resolves the executor per kind before it batches and never groups goals
+      whose kinds resolve to different profiles into one batch, so a worker session is
+      created against exactly one agent.

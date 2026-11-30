@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-store-jqy4
+statement: The store derives work rather than storing goals.
+entities:
+- ent:semantic-graph
+- ent:reconciler
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-store
+  quote: 'It stores no work: goal derivation computes it ([what needs building](./graph.md#what-needs-building)).'

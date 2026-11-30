@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:levels-naming-e0qv~req:levels-naming-k01w
+verdict: consistent
+statements:
+  req:levels-naming-e0qv: afb84651102e83ed
+  req:levels-naming-k01w: 82ad3148ab72964e

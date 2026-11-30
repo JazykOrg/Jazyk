@@ -50,6 +50,7 @@ machine, or in the host's database when hosted, and is gone when the build ends.
   local/                             local       project machine state
   <set-id>/                          one document set, e.g. my-set-ks8mf/
     store.yaml                       committed   store version
+    graph/alignment.yaml             committed   pending anchor placement evidence, when used
     graph/entities/<id>.yaml         committed   one entity
     graph/requirements/<id>.yaml     committed   one requirement
     graph/criteria/<id>.yaml         committed   one criterion
@@ -334,6 +335,12 @@ id: ent:order
 facts: 554cea9f27e74ea7
 ```
 
+### `graph/alignment.yaml`
+
+Pending [anchor placement evidence](./alignment.md#what-applies-and-what-is-proposed)
+travels with the committed graph. The file retains an empty list after its last
+placement clears, so an old local snapshot cannot revive the proposals.
+
 ### `sources/<doc path>.yaml`
 
 One source document's sections as the graph last reflected them. A build compares the
@@ -450,8 +457,8 @@ tokens: 4100
 
 ## Derived set files: `.jazyk/<set-id>/derived/`
 
-Rewritten from the committed files. Delete the folder at any time: a load recomputes the
-derived graph kinds, and the next build's tail rewrites the rest.
+Derived outputs are disposable. A load recomputes the derived graph kinds. Builds,
+editor commands, and preview operations write their own projections.
 
 | Path | What it is | Format |
 |---|---|---|
@@ -459,7 +466,7 @@ derived graph kinds, and the next build's tail rewrites the rest.
 | `graph/state-machines/<id>.yaml` | One entity's states and transitions, from requirement `transition`s ([state machine](./model/state-machine.md)). | YAML |
 | `diagrams/<kind>/<slug>.puml`, `.svg`, `.png` | One rendering per view ([output layout](./diagrams.md#output-layout)). | PlantUML, SVG, PNG |
 | `docsgen/` | Generated requirements documentation ([docsgen](../consumers/docsgen.md)). | Markdown |
-| `last-build/<doc path>` | Each document as the last build stored it, for the editor's diff ([commands](../frontends/lsp.md#commands)). | the document's format |
+| `last-build/<doc path>` | Text reconstructed from the stored sections by `jazyk.showLastBuild` for the editor diff ([commands](../frontends/lsp.md#commands)). | UTF-8 text |
 | `preview/<hash>.json` | Live graph previews ([live preview](./live-preview.md)). | JSON |
 
 ```yaml
@@ -584,11 +591,43 @@ until their area disappears. Rendering files remain under derived output.
 
 ## Open changeset records
 
-`local/open/<work-id>/manifest.yaml` identifies persisted work and its owner epoch,
-opening generation, heartbeat and expiry. `events.jsonl` appends accepted staged
-calls and lifecycle events. Runtime snapshots remain local. These records never
-enter Git or source/delivery exports. Expiry unlocks work and never deletes it.
-Explicit discard removes staged payload and retains a small lifecycle audit receipt.
+`local/open/<work-id>/manifest.yaml` projects the latest full event, including the
+owner epoch, opening generation, heartbeat and expiry. `events.jsonl` records
+accepted staged calls and lifecycle events. `local/journal/open-work.jsonl` records
+the lifecycle audit. Runtime snapshots remain local. These
+records never enter Git or source/delivery exports. Expiry unlocks work and never
+deletes it. Explicit discard removes staged payload and retains a small lifecycle
+audit receipt.
+
+A fresh MCP opening persists one full event at sequence `0`. It carries the
+receipt, opening snapshot and staged state. Resume restores ownership from the
+event receipt. Later accepted staged calls append full events. Work with no
+staged targets has no overlap warnings or conflict notices.
+
+Native local readers scan backward in bounded chunks for the latest
+newline-terminated event and deserialize that event alone. An unterminated tail
+is ignored on read and removed before the next append. Reads fail if the log has
+no complete event or the latest complete event is invalid. A published graph
+journal receipt takes precedence over an open event when commit recovery confirms
+publication.
+
+A periodic native local heartbeat atomically replaces `lease.json` under the
+open-work metadata lock. It records the full event's sequence and owner epoch
+with the heartbeat and expiry timestamps. The heartbeat leaves the full event
+sequence, last activity, staged mutations, manifest and lifecycle audit unchanged.
+It requires an active receipt with the current owner and epoch. Lock contention
+defers renewal to the next scheduled heartbeat, which checks cancellation and
+ownership again. An expired receipt cannot be renewed by a heartbeat.
+
+Readers apply a lease only to open work whose latest complete event has the same
+sequence and epoch. The lease must extend expiry with a valid heartbeat timestamp.
+Missing, malformed or stale leases leave the full event's timestamps in effect.
+Readers ignore temporary files from interrupted lease writes. A full event
+supersedes the lease, including during adoption or close.
+
+The full event format stays compatible with older readers. Older processes see
+expiry from full events alone. Coordinate a restart of all native local processes
+serving the same document set when switching to or from compact leases.
 
 ## Obsolete requirement fields
 

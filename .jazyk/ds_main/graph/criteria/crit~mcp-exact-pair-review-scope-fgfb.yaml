@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-exact-pair-review-scope-fgfb
+requirement: req:mcp-exact-pair-review-scope-bvm0
+statement: When all selected exact entries are valid but do not fit, each returns scope-does-not-fit and the caller can explicitly choose fewer.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    When an otherwise valid selection fails to fit, every selected ID is reported
+    with `scope-does-not-fit` and the client chooses a smaller scope for a new request.

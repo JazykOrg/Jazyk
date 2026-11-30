@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-workers-and-open-meag~req:distribution-additional-package-hwp5
+verdict: consistent
+statements:
+  req:control-plane-workers-and-open-meag: d67062e744f20553
+  req:distribution-additional-package-hwp5: 313fc0b4a58e686f

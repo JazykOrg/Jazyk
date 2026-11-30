@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-native-chat-sign-in-cwg8
+statement: Native embedded chat initializes without endpoint or Cloud grant. An unconfigured prompt provides browser setup commands without probing or sending a model request.
+entities:
+- ent:acp-chat-provider-setup
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/native-chat-sign-in
+  quote: |-
+    The built-in Jazyk chat can initialize and create a session without a model
+    endpoint or Cloud authorization. Discovery does not probe an unconfigured model.
+    An unconfigured message replies with `/login` for Jazyk Cloud or `/setup` for an
+    OpenAI-compatible endpoint, without sending the message to a model.

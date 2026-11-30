@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-byxh~req:parsing-section-tree-0bxw
+verdict: consistent
+statements:
+  req:parsing-byxh: 1fcaae264b72fde8
+  req:parsing-section-tree-0bxw: 37e7b2ef9284226a

@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-bind-goal-k1xb
+statement: Criterion tests are recorded separately in a requirement row. Saved task runs can share a suite and use an exact JUnit case; legacy commands identify one test by exit status.
+entities:
+- ent:binding
+- ent:criterion
+- ent:requirement
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: One test per criterion, keyed by the criterion id and its statement hash; the requirement's row groups them. Test functions can share source files and a project suite across requirements. For `run = "task:<id>"`, every entry can name the same saved task. Its `name` selects its exact JUnit case, so one suite run still judges each criterion independently. Only a legacy command whose exit code supplies the verdict must select its own case.

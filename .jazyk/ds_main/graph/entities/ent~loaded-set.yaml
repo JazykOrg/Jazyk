@@ -1,0 +1,14 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:loaded-set
+name: Loaded set
+not_about:
+- req:benchmark-runs-8vrx
+- req:model-ec3f
+- req:pm-gwk0
+- req:replays-replay-format-amex
+parent: ent:context-engine
+mentions:
+- doc: docs/compiler/context.md
+  section: /context
+  quote: 'the loaded set: an explicit working set of graph nodes'

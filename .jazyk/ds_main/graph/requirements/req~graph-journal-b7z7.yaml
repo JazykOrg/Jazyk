@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-journal-b7z7
+statement: Journal entries carry resolved goals with justification and evidence and opened goals with their causes. Ripple walks those links.
+entities:
+- ent:journal
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: 'Every kind can carry `resolved_goals` (each with its one-line `justification`, and `evidence` where the gate wanted some) and `opened_goals` (each with its `cause`: generation, mutation index, and the edge or computation it traveled). The ripple DAG is derivable, never stored: start at a generation, follow `opened_goals` to the generations that resolved them, repeat; or walk backward from any node''s `updated` marker to the `edit` entry that started everything.'
+- doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: the journal entry records resolved goals with their justifications and opened goals with their causes ([journal](./graph.md#journal)),

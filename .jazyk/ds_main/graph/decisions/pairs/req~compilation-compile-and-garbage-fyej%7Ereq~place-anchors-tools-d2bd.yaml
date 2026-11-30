@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-compile-and-garbage-fyej~req:place-anchors-tools-d2bd
+verdict: consistent
+statements:
+  req:compilation-compile-and-garbage-fyej: 3a5dab1d1fae05ee
+  req:place-anchors-tools-d2bd: a62b307d72aef6f8

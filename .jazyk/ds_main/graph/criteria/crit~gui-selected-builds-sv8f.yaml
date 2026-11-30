@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-selected-builds-sv8f
+requirement: req:gui-selected-builds-a4nr
+statement: During a running selected job, submit a new selection on documents unchanged since start. The first action accepts it, and the board and trace expose it after the active batch.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/selected-builds
+  quote: A running job of the same kind, set, and steps takes the new items while it is still in its first action and none of the newly selected documents was saved after it started. The next board derivation applies them, so they run in the same build, after the batch in flight. The trace records a `selection` event. A running job without a selection already covers the items.

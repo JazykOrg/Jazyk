@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-executors-kjsg~req:project-settings-llm-gm70
+verdict: consistent
+statements:
+  req:control-plane-executors-kjsg: 6bfa26a18cd6cfb9
+  req:project-settings-llm-gm70: adac23bac2145776

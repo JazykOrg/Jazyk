@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:retrace-gate-88hd
+statement: Recreating a dead fact to pass the gate and inventing unsupported replacements are prohibited. A meaningless target needing human review may fail and blocks convergence.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/retrace.md
+  section: /the-retrace-goal/gate
+  quote: |-
+    What the gate cannot see, the contract forbids: re-creating the dead node to make a
+    reference valid, and inventing a replacement the documents do not state. A dead
+    requirement whose section is gone cannot be re-created anyway (its quote would not
+    locate); one deleted as a duplicate from a live section could be, and the session must
+    not. `mark_goal_failed({goal, reason})` is for a target the loss leaves meaningless but
+    that a human should see before it is deleted: a curated flow whose surviving members
+    are branches without a step, an instance whose type the documents stopped stating. A
+    failed goal becomes a `goal-failed` [diagnostic](../model/diagnostic.md) on the target; it blocks convergence.

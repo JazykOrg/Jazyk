@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-jobs-f6xd~req:jazyk-folder-local-fysn
+verdict: consistent
+statements:
+  req:gui-jobs-f6xd: 060f365e228d1a2f
+  req:jazyk-folder-local-fysn: b824be80389ac28d

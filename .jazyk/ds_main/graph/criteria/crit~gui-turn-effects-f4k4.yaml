@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-turn-effects-f4k4
+requirement: req:gui-turn-effects-jk0s
+statement: Compare a turn receipt with the harness tool results when the assistant’s prose omits or misstates an effect. The receipt follows actual results.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/turn-effects
+  quote: The harness builds the receipt from the turn's own tool results, never from the reply text.

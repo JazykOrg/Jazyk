@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-source-independent-tgrv~req:retrace-consolidated-jyx5
+verdict: consistent
+statements:
+  req:criterion-source-independent-tgrv: 3afe694e9eb9adda
+  req:retrace-consolidated-jyx5: 7b5de3b15a141c38

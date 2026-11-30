@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-z818
+statement: '`GET /api/diagram-suppressions` lists current and expired decisions with reason, baseline, provenance and document set.'
+entities:
+- ent:gui-graph-inspection
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/diagram-suppressions`: active and expired suppression decisions with their reasons, baseline measures, provenance, and document set.'

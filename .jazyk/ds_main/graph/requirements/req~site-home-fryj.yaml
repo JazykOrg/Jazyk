@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-home-fryj
+statement: The home page links to the editor to open a demo or project folder and choose named document sets, and omits a direct repository link.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/pages/home
+  quote: '- A link to [the editor](#the-editor) to open the demos, start a project, or open a folder. A folder needs no existing configuration. Choose named document sets and the source files each describes in the editor. - No link to the repository.'

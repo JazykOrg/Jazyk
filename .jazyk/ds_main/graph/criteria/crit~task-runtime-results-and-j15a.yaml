@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-results-and-j15a
+requirement: req:task-runtime-results-and-2g4x
+statement: Given a durable invocation is replayed and a later distinct call requests the same saved test, the replay retains its original run and deadline while the new invocation receives a fresh intention.
+given: Given a durable invocation is replayed and a later distinct call requests the same saved test,
+then: the replay retains its original run and deadline while the new invocation receives a fresh intention.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: Durable task receipts distinguish the nearest pending GDK tool invocation. A new `run_tests` call receives a fresh task intention, including after source edits in the same agent session. Replaying the same invocation retains its original intention, destination run, and deadline. Parent compiler progress keeps its existing command identity. This contract was introduced in checkpoint operation set `jazyk-gdk-2` and is retained by later operation sets. Release preflight refuses incompatible operation sets, rather than guessing which invocation an old task receipt belongs to. Compatible checkpoints continue to resume normally.

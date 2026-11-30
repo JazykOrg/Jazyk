@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-build-lifecycle-hchf~req:compiler-outputs-5gnv
+verdict: consistent
+statements:
+  req:compiler-build-lifecycle-hchf: 4ffcbf3bb3d3bd5a
+  req:compiler-outputs-5gnv: cfd8a86cd626e3dc

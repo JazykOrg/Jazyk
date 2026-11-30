@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-view-tools-xy69
+requirement: req:tools-view-tools-ajvg
+statement: Diagram workflows list only their permitted mutation tools. Reads and skill loading grant no write capacity; an explicitly human graph edit requires no inference.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/view-tools
+  quote: |-
+    Diagram review receives view mutations and suppression tools for its area.
+    Curation, splitting and retrace retain their view mutation slices. Diagram reads
+    are available in every read surface and never expand mutation authority. Loading
+    `diagrams` supplies selection guidance, not permission to edit.
+
+    The editor exposes these same gated operations through the explicit human
+    [`POST /api/diagrams/edit`](../frontends/gui.md#api) endpoint. It does not call a model.

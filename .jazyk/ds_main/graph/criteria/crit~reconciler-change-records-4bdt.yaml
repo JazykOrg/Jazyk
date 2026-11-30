@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-change-records-4bdt
+requirement: req:reconciler-change-records-n15m
+statement: Given a requirement that lacks edges acquires the needed edge through another authorized operation, its finding lapses without a session resolving that goal.
+given: Given a requirement that lacks edges acquires the needed edge through another authorized operation,
+then: its finding lapses without a session resolving that goal.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/change-records
+  quote: '- A finding whose evidence lapses on its own goes without a session: a `threshold-crossed` count falls back under its threshold, a requirement gains edges by any path.'

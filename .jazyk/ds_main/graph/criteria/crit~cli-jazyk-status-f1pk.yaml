@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-status-f1pk
+requirement: req:cli-jazyk-status-7s1j
+statement: Scoped status shows the last build session count, token total and token allocation by goal kind.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: 'the last build''s cost (`costs`: sessions, tokens, the share per goal kind),'

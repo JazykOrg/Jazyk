@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-workers-and-open-w2tw~req:workflows-execution-41cr
+verdict: consistent
+statements:
+  req:control-plane-workers-and-open-w2tw: e19f85eda01c6026
+  req:workflows-execution-41cr: 3c52e909b935f7be

@@ -16,9 +16,8 @@ when the selected document set has a nonempty `source` selection
 ([project settings](../project-settings.md)) and the entity has a requirement that:
 
 - carries no criterion, or
-- carries a derived criterion whose `statement_hash` no longer matches the requirement's
-  statement ([criterion fields](../model/criterion.md#fields)): the statement changed
-  since the criterion was written.
+- carries a derived criterion marked `stale` because the requirement's statement
+  changed since the criterion was written ([criterion fields](../model/criterion.md#fields)).
 
 Work is computed, never stored ([what needs building](../graph.md#what-needs-building)):
 both conditions are read from the graph at every derivation.
@@ -45,10 +44,10 @@ reports the gaps as information ([checks](../compilation.md#checks)).
 
 ## Readiness
 
-Tier 3, with the ledger work: no tier 0, 1, or 2 goal open or parked, so pairs and
-reviews have settled the statements the criteria describe. `bind` on a requirement waits
-for at least one criterion on it ([tiers](../reconciler.md#tiers)); `derive-criteria`
-runs first by construction.
+Tier 4 shares the ledger tier. Open or parked work in tiers 0, 1, or 2 must settle
+first. Mandatory diagram review for the entity's area also blocks the goal.
+`bind` on a requirement waits for at least one criterion on it and for its entity's
+`derive-criteria` work to finish. See [tiers](../reconciler.md#tiers).
 
 ## Gate
 

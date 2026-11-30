@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-paseo-client-setup-6jcx
+statement: The Paseo launcher choice registers an ACP provider and reloads the configured existing daemon, without launching Paseo Desktop or another daemon. Select Jazyk from the existing client.
+entities:
+- ent:acp-registration
+- ent:cli
+- ent:jazyk
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/paseo-client-setup
+  quote: |-
+    `jazyk paseo` registers the built-in Jazyk ACP provider and reloads the existing
+    Paseo daemon for the configured local home. It returns without starting Paseo
+    Desktop or another daemon. The launcher lists Paseo under Coding agents. The
+    provider is selected in the existing Paseo client.

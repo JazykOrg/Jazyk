@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-build-px2f
+statement: An incomplete generation group stops the action and reports unfinished targets and the stop reason. Completed files and ledger records remain, and the final build does not run.
+entities:
+- ent:deliverable-build
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-build
+  quote: |-
+    - An incomplete generation group stops the action before the next group starts.
+      A partial write to a shared page or entry point is not input to another group.
+      The error names the group, its unfinished targets, and the observed stop reason
+      or unmet gate. Completed files and ledger records remain available for the next
+      invocation. A failed or stopped generation action does not run the final build.

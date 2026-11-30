@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-journal-r07n
+statement: Journal mutation lookups scan newest first for node history and goal causes. Rebased commits record their opening generation.
+entities:
+- ent:journal
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: '`mutations` is how a node finds the commits that created and changed it, and how a goal finds its cause: both lookups read entries newest first and stop at the first hit. A changeset that [rebased](#commit-conflicts) onto commits it did not stage against carries `rebased_from`: the generation it loaded.'

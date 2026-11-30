@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decompile-draft-goals-xx60~req:tools-decompilation-tools-1vag
+verdict: consistent
+statements:
+  req:decompile-draft-goals-xx60: 87379bfb16df1d59
+  req:tools-decompilation-tools-1vag: 884747aba7c8077f

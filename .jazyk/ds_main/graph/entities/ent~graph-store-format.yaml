@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:graph-store-format
+name: Graph store format
+definition: The graph store format defines the committed node and source files, their stable identities and encoding, and how compatible versions open or migrate.
+parent: ent:graph-store
+mentions:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: 'Graph store format: The graph store format defines the committed node and source files, their stable identities and encoding, and how compatible versions open or migrate.'

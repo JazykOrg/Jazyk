@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:conform-instance-created-when-t0m9
+requirement: req:conform-instance-created-when-pt8t
+statement: Check an instance with an undeclared attribute. The build exposes nonconformant-instance, and correcting its sourced name clears the corresponding finding.
+kind: positive
+source:
+  doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal/created-when
+  quote: The mechanical conformance check files `nonconformant-instance` for an attribute name the type does not declare, at the end of every build. Those diagnostics are open when the session runs; a repair of the name resolves them.

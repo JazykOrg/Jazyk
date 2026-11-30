@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-anatomy-j60t
+requirement: req:sessions-anatomy-xcfn
+statement: Given a session opens with more than one compatible goal requiring differing tools, the opening carries assembled project and goal context, the goal-kind tool union and the session budget.
+given: Given a session opens with more than one compatible goal requiring differing tools,
+then: the opening carries assembled project and goal context, the goal-kind tool union and the session budget.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/anatomy
+  quote: '- the assembled [prompt](#the-prompt): the agent contract, the active [skills](#skills), the project block, one block per goal, and the initially [loaded set](./context.md#the-loaded-set) for the batch''s locality. - a [toolset](#toolsets): the union of what the batch''s goal kinds need. - [budgets](#budgets): rounds, staged mutations, context size.'

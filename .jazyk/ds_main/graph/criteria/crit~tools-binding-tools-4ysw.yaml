@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-binding-tools-4ysw
+requirement: req:tools-binding-tools-7f63
+statement: Open the same ready binding with and without deferInstructions. The deferred reply replaces inline instructions with a bind skill reference whose fetch returns the declared content hash, with the same per-requirement evidence.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/binding-tools
+  quote: |-
+    - MCP callers can set `deferInstructions: true` to receive `instructionSkill`
+      in place of inline instructions. Reuse the bind skill body only when its
+      `contentHash` matches. Fetch it with the returned `read_jazyk_skill` call
+      when the body is missing or its digest has changed. A new worker or a worker
+      resuming without that body fetches it before acting. Per-requirement evidence
+      and gates are the same in either response. Saved-task guidance is available
+      separately through the `execute-task` skill.

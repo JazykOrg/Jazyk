@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:rejudge-pair-tools-5te4
+statement: Repair drifted requirement text with an id and statement, without changing source locations unless the quote itself moves. Merge equivalent requirements with retained sources and redirect. Delete independently invalid obligations only.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/tools
+  quote: '- `update_requirement({id, statement?, ...})`: repair a statement that drifted from its quote before judging. A call that only changes the `statement` passes `id` and `statement`; `section` and `quote` re-anchor the provenance and are for a quote that itself must move. - `merge_requirements({keep, absorb, reason})`: merge equivalent obligations, retaining their sources and redirecting the absorbed requirement. - `delete_requirement({id, reason})`: remove a requirement that independently fails to state a valid obligation.'

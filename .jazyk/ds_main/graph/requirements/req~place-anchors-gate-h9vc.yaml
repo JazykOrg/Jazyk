@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:place-anchors-gate-h9vc
+statement: Committing placement clears the decided proposal. Unlocatable or reconsidered sources reopen ingestion. Reconciliation examines an orphaned anchor on the closest surviving section.
+entities:
+- ent:compile-goal
+- ent:graph-store
+sources:
+- doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/gate
+  quote: |-
+    The placement commit clears the decided proposal. A placement whose stored quote
+    does not locate in its new section is an `anchor-stale` finding on the target section.
+    That section's `reconcile-section` goal lists the anchor as stale
+    ([created when](./reconcile-section.md#created-when)). A `reevaluate: true`
+    placement records pending reevaluation. The target section derives
+    `reconcile-section` even when the replacement quote locates. An orphaned anchor is
+    stale on the nearest surviving ancestor of its old section, or the document's root
+    section, so reconciliation can re-record or delete the fact.

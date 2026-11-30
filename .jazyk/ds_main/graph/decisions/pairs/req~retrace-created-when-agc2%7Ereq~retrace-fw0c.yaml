@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:retrace-created-when-agc2~req:retrace-fw0c
+verdict: consistent
+statements:
+  req:retrace-created-when-agc2: f1172a9551bb8a1e
+  req:retrace-fw0c: 787937cf4eb011f7

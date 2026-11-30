@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-fan-out-tools-dvgw~req:review-entity-gate-xkrb
+verdict: consistent
+statements:
+  req:abstract-entity-fan-out-tools-dvgw: 25d6e08619b71834
+  req:review-entity-gate-xkrb: ee69b3cfa8724ad7

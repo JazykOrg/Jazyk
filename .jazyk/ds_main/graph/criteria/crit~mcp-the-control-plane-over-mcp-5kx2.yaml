@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-the-control-plane-over-mcp-5kx2
+requirement: req:mcp-the-control-plane-over-mcp-yb9c
+statement: Release_work requires explicit human authority and an idle project, is absent from read-only chat and leaves CLI and GUI release paths available.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/the-control-plane-over-mcp
+  quote: The agent uses it only for an explicit user request covering that stage. It refuses while another build or an open graph batch holds the project. Other servings retain the CLI and GUI release paths. A read-only chat cannot release work.

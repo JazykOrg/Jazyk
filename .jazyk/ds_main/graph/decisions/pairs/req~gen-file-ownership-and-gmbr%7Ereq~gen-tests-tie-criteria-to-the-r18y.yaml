@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-file-ownership-and-gmbr~req:gen-tests-tie-criteria-to-the-r18y
+verdict: consistent
+statements:
+  req:gen-file-ownership-and-gmbr: 74775b26308b6b95
+  req:gen-tests-tie-criteria-to-the-r18y: 2d06899d253fe772

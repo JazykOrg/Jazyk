@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-created-when-d0cd
+statement: Checks can enumerate remedies as prompts; generation can file invented-choice options and chat can file or refine the same question LSP presents.
+entities:
+- ent:jazyk
+- ent:generation
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/created-when
+  quote: 'Checks, mechanically, where the resolution is enumerable: `pinned-fact-drift` (the docs are right and the code must change, the value is stale here, or a freeform reply) and `unstable-derivation`, filed by [flip detection](../reconciler.md#flip-detection) with both justifications side by side (keep the split, keep the merge, or a freeform ruling). See [checks](../compilation.md#checks). - Generation. `record_generation` files one `invented-choice` diagnostic per choice the deliverable needed and the documents never stated, graded by the scope of the invention; its prompt''s `edit` option proposes the sentence the docs should gain ([invented choices](./generate.md#invented-choices)). - Chat. An agent in a [chat session](../../frontends/acp.md#questions-in-chat) files or sharpens a question with `report_diagnostic` and `update_diagnostic`; the question it sharpens in chat is the same one the LSP shows inline in the file.'

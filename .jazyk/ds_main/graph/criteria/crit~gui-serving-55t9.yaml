@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-serving-55t9
+requirement: req:gui-serving-eq4j
+statement: Connect, restart the server on the same port, and reconnect with its new token. Check port-keyed storage, removal of credentials from the route, rejection of the old token, and restored live connections without an editor reload.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: 'The app reads the port and the token from the connect route once, stores them in `localStorage` under the port (`jazyk.server.<port>`), and drops the fragment so copied URLs do not carry the secret. A reload, a new tab, or a browser restart resumes the connection with the stored token, no fragment needed. A stale entry (the server restarted and minted a new token) surfaces as the token prompt, and a pasted URL or token replaces the stored one. - A `401` never fails quietly: the app blocks with a token prompt. This is the restarted-server case: a restart mints a new token, and an open tab''s requests stop passing. Pasting the fresh URL (or just the token) into the prompt resumes the session in place, without a reload, so unsaved editor work in the tab survives. The prompt verifies the token against the API before it closes, then the event stream and the editor''s WebSocket reconnect with it.'

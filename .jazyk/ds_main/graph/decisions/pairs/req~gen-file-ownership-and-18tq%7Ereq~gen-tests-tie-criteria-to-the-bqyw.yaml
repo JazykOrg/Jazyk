@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-file-ownership-and-18tq~req:gen-tests-tie-criteria-to-the-bqyw
+verdict: consistent
+statements:
+  req:gen-file-ownership-and-18tq: a6ba0f214a08ac1d
+  req:gen-tests-tie-criteria-to-the-bqyw: 53e639a542c133f0

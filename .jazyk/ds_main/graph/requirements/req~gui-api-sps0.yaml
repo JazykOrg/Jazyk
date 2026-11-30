@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-sps0
+statement: Project-wide find searches section titles and text, entity names, aliases and definitions, requirement and criterion statements, and diagram titles.
+entities:
+- ent:gui-graph-inspection
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`section`: a document section, by its title or its text (`path`, `section`, and `line`, one-based in the document). - `entity`: by its name, an alias, or its definition (`id`). - `requirement` and `criterion`: by statement (`id`; a criterion also names its `requirement`, whose page lists it). - `view`: a diagram, by its title (`id`).'

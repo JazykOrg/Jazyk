@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-budgets-t8wh
+requirement: req:sessions-budgets-ms94
+statement: Given done refuses an incomplete changeset that already has staging and coverage, its repair guidance leaves prior staging and coverage recoverable with no partial graph commit.
+given: Given done refuses an incomplete changeset that already has staging and coverage,
+then: its repair guidance leaves prior staging and coverage recoverable with no partial graph commit.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: A session ending without `done` retains its staged work for resume or adoption. It does not commit implicitly. Repair attempts and spend remain recorded. A rejected completion retains staged work and reports its repair. It does not drop coverage marks or commit a partial changeset implicitly.

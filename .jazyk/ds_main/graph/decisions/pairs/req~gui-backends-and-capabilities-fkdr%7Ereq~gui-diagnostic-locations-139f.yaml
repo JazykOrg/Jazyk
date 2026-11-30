@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-backends-and-capabilities-fkdr~req:gui-diagnostic-locations-139f
+verdict: consistent
+statements:
+  req:gui-backends-and-capabilities-fkdr: 67caf303a74952f4
+  req:gui-diagnostic-locations-139f: ad865e78f73d89cb

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-checkpoints-jjb6
+statement: After resume a parent continues children from their saved frame or opening, reports already saved results, and reuses saved model responses.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/checkpoints
+  quote: 'A resumed parent continues each turn it still waits for: from the turn''s frame, or from its opening when the turn saved no frame. A turn that had ended reports its recorded result. Saved model responses are reused, not requested again.'

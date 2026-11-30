@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-coding-agents-7ben~req:cli-jazyk-amp8
+verdict: consistent
+statements:
+  req:cli-coding-agents-7ben: 330302b20a50cfe2
+  req:cli-jazyk-amp8: d1dd49273f1d34f5

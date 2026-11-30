@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-ratification-proposals-xk6s
+requirement: req:docsgen-ratification-proposals-12en
+statement: Generate a proposal with explicitly supplied author wording and a different graph definition. The proposed sentence uses the supplied wording.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/ratification-proposals
+  quote: '- The sentence. When the fact''s author staged one, that sentence stands: a session that stages a derived fact writes its statement to be read as prose (the `abstract-entity` goal proposes sentences for the structure it introduces), and a decree carries the human''s `note`. Otherwise docsgen composes it from the fact: a requirement''s `statement` verbatim; an entity''s name and `definition` as one sentence; an attribute as the entity, the attribute name, and its type or value.'

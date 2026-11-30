@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-registry-tvy4
+requirement: req:graph-the-registry-ehca
+statement: Given an unoverridden flow view has 13 listed members and then 21, members-per-flow-view opens optional then mandatory split-view work.
+given: Given an unoverridden flow view has 13 listed members and then 21,
+then: members-per-flow-view opens optional then mandatory split-view work.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: '| `members-per-flow-view` | 12 | 20 | `split-view` |'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-status-tna6
+requirement: req:cli-jazyk-status-0ag3
+statement: Status with --set prints the selected store, build and board. From an ad hoc directory it reports the missing project on stderr and uses that directory's store.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: With `--set` it summarizes that set's `store.yaml` and `local/build.yaml` (see [storage layout](../compiler/graph.md#storage-layout)) and the board. Outside a project (no `jazyk.toml` above the working directory) it says so on stderr and reads the ad hoc store at the working directory.

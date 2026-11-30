@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-gui-vywq
+requirement: req:cli-jazyk-gui-b5y0
+statement: Invoking jazyk web accepts the same GUI flags and starts the same command behavior as jazyk gui.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-gui
+  quote: '`jazyk web` is an alias for `jazyk gui` and accepts the same options.'

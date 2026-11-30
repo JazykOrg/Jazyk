@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-chat-tools-zzvn
+requirement: req:tools-chat-tools-747n
+statement: Creation inserts the selected quoted prose and references existing entities. Retraction removes only its uniquely selected source, retaining other anchors or deriving retrace when the final quote is removed.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/chat-tools
+  quote: |-
+    - `add_requirement({doc, section, after_quote?, text, statement, entities})`: insert
+      `text` into the section (after the located `after_quote`, or at the section's end)
+      and stage the requirement sourced from it. The entities must exist; search before
+      naming them.
+    - `retract_requirement({id, reason, section?, quote?})` removes the selected
+      sentence and source in one changeset. A requirement with multiple sources needs
+      a `section` (`doc#section`). Give the exact `quote` when that section has several sources.
+      Other locations stay attached. Removing the last source from a quoted requirement deletes it.
+      `retrace` derives where a view or instance referenced the deleted requirement.

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-coverage-b91a
+statement: The non-normative state requires a note explaining why a section carries no requirements.
+entities:
+- ent:section-coverage
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/coverage
+  quote: '`non-normative`: the model marked it as carrying no requirements (examples, prose, navigation). A `note` is required.'

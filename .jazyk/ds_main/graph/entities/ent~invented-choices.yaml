@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:invented-choices
+name: Invented choices
+definition: Generation records invented choices for human review and reports the unattached part of an implementation.
+parent: ent:generation
+mentions:
+- doc: docs/consumers/gen.md
+  section: /generation/invented-choices
+  quote: 'Invented choices: Generation records invented choices for human review and reports the unattached part of an implementation.'

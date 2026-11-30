@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:verify-created-when-nphf
+requirement: req:verify-created-when-h9js
+statement: Change runnable test bytes while preserving the recorded test name. The current requirement derives Verify with the test-changed reason.
+kind: positive
+source:
+  doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/created-when
+  quote: 'The goal derives from a `ledger-stale` change, derived by the ledger comparison at derivation and never stored ([change records](../graph.md#change-records)), whose `detail.goal` is `verify`, present whenever a row''s derived status says action: - `never-run`: the row has a current test and files and no verdict (`unverified`). - `test-changed`: the test artifact bytes differ from `hashes.test` (`stale-test`) and the artifact still contains the declared test name. - `code-changed`: the manifest files hash differs from `hashes.files` (`stale-code`). - `runner-failed`: the last run could not execute, so the row is `unverified` with its output as evidence.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:rejudge-pair-ev80
+requirement: req:rejudge-pair-bz2y
+statement: Judge a pair with supported incompatible obligations. It can be recorded as a contradiction linked to an actionable diagnostic while both facts remain visible.
+kind: positive
+source:
+  doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal
+  quote: '`rejudge-pair` judges one pair of requirements: one that was created or revised, against one neighbor the reconciler picked because it overlaps it. The session owes exactly one verdict: duplicate (merge obligations and union their sources), contradiction (file `contradiction`, with a [prompt](../model/diagnostic.md#prompts) when the repair is enumerable), or consistent (no action, stated in the justification). It also settles an open pair diagnostic whose condition lapsed or whose other subject died. Focused pairwise judgment is deliberate: a model answers "can these two both hold?" far more reliably than "is this entity coherent?". The reach is lexical by design, and the [`review-entity`](./review-entity.md) goal is the net for conflicts a pair cannot reach.'

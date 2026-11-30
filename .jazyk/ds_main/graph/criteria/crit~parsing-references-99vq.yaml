@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-references-99vq
+requirement: req:parsing-references-d71r
+statement: Given a link appears on a line after a character encoded as a UTF-16 surrogate pair, the read API reports zero-based line and UTF-16 columns without making that range the graph identity.
+given: Given a link appears on a line after a character encoded as a UTF-16 surrogate pair,
+then: the read API reports zero-based line and UTF-16 columns without making that range the graph identity.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/references
+  quote: |-
+    Link locations are computed from the current source text. They are not graph
+      identities or stored byte offsets. Read APIs expose zero-based line numbers and
+      UTF-16 character columns over the whole Markdown link occurrence.

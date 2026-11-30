@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-policy-8gx4~req:requirement-edges-1z9v
+verdict: consistent
+statements:
+  req:context-policy-8gx4: 66f6411c110d945b
+  req:requirement-edges-1z9v: ba12ee2a07507e25

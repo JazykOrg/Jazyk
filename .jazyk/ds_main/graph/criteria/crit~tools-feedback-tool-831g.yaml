@@ -1,0 +1,29 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-feedback-tool-831g
+requirement: req:tools-feedback-tool-0pnk
+statement: Both read and write servings can report feedback without graph writes. The log includes caller metadata, retains at most five records per scope, and states whether a record landed.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/feedback-tool
+  quote: |-
+    The tool never touches the graph. It stages no mutation, counts against no mutation
+    budget, and passes no gate beyond a non-empty `message`, so a confused model is never
+    bounced while asking for help. It is in every [toolset](#toolsets), including the
+    read-only MCP serving.
+
+    Each call appends one JSON line to the feedback log, with the payload plus the
+    references that identify the caller: the timestamp, the source (`session` or `mcp`), the
+    batch (the goal ids of the open batch, absent when none is open), the serving mode for an
+    MCP call, the model, the codec, the store generation, the run's transcript name, and the
+    MCP client name when one is known. The log is append-only and is never read back by the
+    compiler. The [GUI](../frontends/gui.md#feedback) renders its history.
+
+    A session records at most 5 feedback entries (an MCP serving, 5 per open batch, per
+    ledger claim, and across its calls outside both). Beyond
+    that the call is acknowledged without a record, so a confused model cannot flood the
+    log.
+
+    The reply is `{recorded, note}`. The note tells the model to continue with its best
+    judgment: feedback is not an escape from the goal.

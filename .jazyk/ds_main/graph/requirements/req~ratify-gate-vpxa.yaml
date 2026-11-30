@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:ratify-gate-vpxa
+statement: Only a locating quote in a live section or deleting the fact closes ratify. Missing active proposals on derived/decree facts produce unjustified-fact diagnostics.
+entities:
+- ent:compile-goal
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/gate
+  quote: 'The fact''s provenance is `quote` (the accepted or hand-written sentence locates verbatim in a live section), or the fact is gone. Nothing else closes it. The deterministic checks agree: a `derived` or `decree` fact without an open proposal is an `unjustified-fact` diagnostic ([checks](../compilation.md#checks)), and the open `ratify` goal with its proposal is what keeps such a fact justified meanwhile.'

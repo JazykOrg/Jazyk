@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-escalation-bd8s
+statement: A mandatory failed goal blocks convergence, human-blocked work is counted, and a cap parks remaining open goals.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/escalation
+  quote: 'The other escalations are states, not thresholds: a mandatory goal a session fails files a `goal-failed` diagnostic and blocks convergence ([parked and failed](#parked-and-failed)); a goal that waits on a human is `blocked` and counted; a build that exhausts its cap parks what is open, and the verdict counts it as open work.'

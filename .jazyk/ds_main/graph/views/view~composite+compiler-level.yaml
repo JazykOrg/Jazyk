@@ -1,0 +1,29 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:composite/compiler-level
+area:
+  target: ent:compiler
+  extent: area
+purpose: Which entities are directly inside the compiler boundary?
+kind: composite
+title: Compiler level
+members:
+- ent:compiler
+- ent:build
+- ent:compile-goal
+- ent:context-engine
+- ent:extraction
+- ent:garbage-collection-goal
+- ent:graph-store
+- ent:parser
+- ent:reconciler
+- ent:renderer
+- ent:scheduler
+query:
+  parent: ent:compiler
+  depth: 1
+provenance:
+  derived:
+    from:
+    - ent:compiler
+    reasoning: The saved Compiler containment and the sourced architecture connections support a one-level structural explanation. Explain the graph level while leaving shared frontends and ACP outside this boundary.

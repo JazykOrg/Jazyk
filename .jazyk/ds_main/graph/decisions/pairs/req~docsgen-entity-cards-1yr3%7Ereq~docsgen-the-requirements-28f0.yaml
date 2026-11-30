@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:docsgen-entity-cards-1yr3~req:docsgen-the-requirements-28f0
+verdict: consistent
+statements:
+  req:docsgen-entity-cards-1yr3: 417ecbc3c8701c36
+  req:docsgen-the-requirements-28f0: 97a82ae3c2bcfd77

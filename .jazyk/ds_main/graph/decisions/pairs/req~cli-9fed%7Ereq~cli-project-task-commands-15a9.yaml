@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-9fed~req:cli-project-task-commands-15a9
+verdict: consistent
+statements:
+  req:cli-9fed: 5148a83ca0576050
+  req:cli-project-task-commands-15a9: 14a1110e3e452cf4

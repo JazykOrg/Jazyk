@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-sweep-a4qs
+statement: The sweep resolves legacy uncovered-section and incomplete-build markers. Unfinished work remains a derived goal outcome rather than a diagnostic.
+entities:
+- ent:sweep
+- ent:diagnostic
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: 'Legacy `uncovered-section` and `incomplete-build` marker diagnostics resolve at every sweep, even when their sections still await processing. A session never adjudicates them. Unfinished work files no diagnostic: it is the open work the next derivation computes, and the verdict counts it ([convergence](./compilation.md#convergence)). The settle is journaled as `settle-diagnostics`.'

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-sweep-ectg
+statement: The sweep tombstones entities with no mentions, requirements, attributes, children, or independent derived or decree provenance.
+entities:
+- ent:sweep
+- ent:entity
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: An entity with zero mentions, zero requirements, zero attributes, zero children, and no derived or decree provenance is deleted, with a tombstone redirect.

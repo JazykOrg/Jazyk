@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-convergence-texd~req:compiler-build-lifecycle-h8dp
+verdict: consistent
+statements:
+  req:compilation-convergence-texd: 4910f562aae12ad7
+  req:compiler-build-lifecycle-h8dp: 0ff53e5b7cd004f8

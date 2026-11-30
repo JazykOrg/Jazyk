@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-authored-diagram-n6ez~req:tools-open-work-tools-mmxv
+verdict: consistent
+statements:
+  req:tools-authored-diagram-n6ez: 3dcaa534415dc697
+  req:tools-open-work-tools-mmxv: 50c27cb7c97aa816

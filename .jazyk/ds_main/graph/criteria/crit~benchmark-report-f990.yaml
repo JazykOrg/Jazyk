@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-report-f990
+requirement: req:benchmark-report-6knh
+statement: Given a completed case uses twice its par rounds, the efficiency metric is one half and that figure does not veto the grading verdict.
+given: Given a completed case uses twice its par rounds,
+then: the efficiency metric is one half and that figure does not veto the grading verdict.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: 'efficiency: per case, the rounds and completion tokens spent, and the ratio of the case''s `par_rounds` (the rounds a competent model needs, part of the case definition) to the rounds used, capped at 1. The codec''s efficiency is the mean over completed cases. Efficiency never gates a verdict;'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-ratification-proposals-12en
+statement: An author’s staged proposal sentence takes precedence. Otherwise docsgen composes it from requirement wording, entity definition, or the attribute’s name and value or type.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/ratification-proposals
+  quote: '- The sentence. When the fact''s author staged one, that sentence stands: a session that stages a derived fact writes its statement to be read as prose (the `abstract-entity` goal proposes sentences for the structure it introduces), and a decree carries the human''s `note`. Otherwise docsgen composes it from the fact: a requirement''s `statement` verbatim; an entity''s name and `definition` as one sentence; an attribute as the entity, the attribute name, and its type or value.'

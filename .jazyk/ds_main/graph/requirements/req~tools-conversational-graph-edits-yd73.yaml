@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-conversational-graph-edits-yd73
+statement: Chat graph edits parse local source deterministically and persist alignment and journal data only with a successful graph transaction.
+entities:
+- ent:conversational-mcp-tools
+- ent:parser
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/conversational-graph-edits
+  quote: |-
+    Document parsing for a chat edit is local and uses no model. Source alignment and
+    its journal entries persist only with a successful graph transaction, so quotes
+    can refer to current input sections before the first build. A failed edit does
+    not save an unrelated document sync.

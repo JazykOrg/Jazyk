@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-control-plane-aaks
+statement: Builds, sessions and agents can open the same work concurrently.
+entities:
+- ent:build
+- ent:session
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-control-plane
+  quote: policy. Builds, sessions, and agents can open the same work concurrently.

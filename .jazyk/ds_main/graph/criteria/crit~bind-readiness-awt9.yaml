@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-readiness-awt9
+requirement: req:bind-readiness-ycaw
+statement: An unresolved mandatory diagram review in its area blocks an otherwise eligible Bind goal.
+kind: positive
+source:
+  doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/readiness
+  quote: '- Tier 4 waits for open or parked work in tiers 0, 1, and 2 across the board ([readiness](../reconciler.md#readiness)). Mandatory diagram review for the entity''s area also blocks binding. The set needs a source mapping, the requirement needs at least one criterion, and the entity''s `derive-criteria` work must finish.'

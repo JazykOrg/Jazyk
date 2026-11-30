@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:levels-6twp~req:view-membership-zb59
+verdict: consistent
+statements:
+  req:levels-6twp: ee05796886ac1243
+  req:view-membership-zb59: 57691ad6263ecc7b

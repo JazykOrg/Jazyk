@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:workflows-execution-72zw
+statement: Ledger steps check committed binding or manifest before counting a late session failure. If required work is absent halt on model/runtime errors while preserving completed/failed counts; unattempted targets do not fail.
+entities:
+- ent:workflow
+- ent:binding
+sources:
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: A ledger action checks what was committed before reporting a session error. A completed binding or valid generation manifest remains successful after a later model error. When required work did not land, a model or runtime error stops the action before the next target. The result retains that reason beside the completed and failed counts. Unattempted targets are not counted as failed.

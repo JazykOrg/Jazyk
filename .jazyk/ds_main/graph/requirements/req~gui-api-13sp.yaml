@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-13sp
+statement: '`GET /api/gen/pending` exposes open generation and binding work. A per-entity generation package read returns 404 on unknown entities.'
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/gen/pending`, `GET /api/gen/package/{entity}`: the open `generate` and `bind` goals as [generation](../consumers/gen.md) rows, and the per-entity generation package a session receives (`404` for an unknown entity).'

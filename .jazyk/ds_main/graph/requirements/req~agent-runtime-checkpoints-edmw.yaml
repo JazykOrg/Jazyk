@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-checkpoints-edmw
+statement: Track nested tool intention and active sessions. Cache hosted utility inference by prompt until acknowledgement. Parent can checkpoint between sessions; restore accepted chat input and cursor without reappending opening.
+entities:
+- ent:execution-checkpoint
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/checkpoints
+  quote: Nested compilation retains the outer tool intention and each active inner session. Hosted utility inference retains its response under a key derived from its prompt. A parent retry reuses the response until it acknowledges that work. Parent progress can be checkpointed between sessions without an active model conversation. A running chat retains its accepted input and event cursor in the same workspace checkpoint. Restoring it does not append the opening input again.

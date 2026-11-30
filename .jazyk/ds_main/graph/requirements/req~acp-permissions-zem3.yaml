@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-permissions-zem3
+statement: ACP worker permissions allow Jazyk tools and scoped reads while rejecting effects outside project or deliverable, without human interaction.
+entities:
+- ent:acp-worker-sessions
+- ent:session
+- ent:jazyk
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/permissions
+  quote: |-
+    Two policies, chosen per session kind:
+
+    - Worker sessions answer permission requests by rule: reads and jazyk tool calls are
+      allowed, anything touching files outside the project or the deliverable is
+      rejected. Automated work never blocks on a human.

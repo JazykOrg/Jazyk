@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-how-it-works-s34n
+requirement: req:main-how-it-works-d93a
+statement: Complete compile work for a changed doc section and reread its graph facts. The stored obligation reflects the revised authored sentence.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: Compile goals bring the graph in line with the documents.

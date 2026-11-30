@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:ratify-the-proposal-g9b1
+requirement: req:ratify-the-proposal-4j5x
+statement: A derived fact locates its proposal in the existing section quoted by the most inputs. A decree without former provenance uses the first entity mention; replacing previously quoted text instead preserves the saved location and old text. No proposal creates a document.
+kind: boundary
+source:
+  doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/the-proposal
+  quote: The target. For a derived fact, the section quoted by most of its `from` nodes; for a decree, the first entity's first mention; always an existing section (an oversized document keeps its `doc-too-large` advice to split; the proposal never creates a document). A decree that replaced a quoted fact keeps the fact's former source section, and the `edit` rewrites the former quote (`old_text` is the former quote), so accepted prose never stands beside the sentence it overrules.

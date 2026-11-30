@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-traceability-dq0h~req:generate-invented-choices-c951
+verdict: consistent
+statements:
+  req:gen-traceability-dq0h: 1d9a6f97720d8b28
+  req:generate-invented-choices-c951: c0e7689a1b056286

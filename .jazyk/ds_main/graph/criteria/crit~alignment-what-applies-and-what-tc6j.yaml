@@ -1,0 +1,31 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-what-applies-and-what-tc6j
+requirement: req:alignment-what-applies-and-what-w395
+statement: Given a committed graph has a pending placement and its source tree has advanced past the old wording. A fresh checkout without local run files presents the same exact old quote and historical excerpt and keeps that source attached until the proposal is explicitly decided or a new scan clears it.
+given: A committed graph has a pending placement and its source tree has advanced past the old wording.
+then: A fresh checkout without local run files presents the same exact old quote and historical excerpt and keeps that source attached until the proposal is explicitly decided or a new scan clears it.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
+  quote: |-
+    Pending placements travel with the graph in `graph/alignment.yaml`. Each records
+    the anchor, old location, verbatim quote, historical excerpt, and candidate evidence.
+    A structured
+    [MCP opening](../frontends/mcp.md#compilation-over-mcp) also shows current text at
+    the original reference when that section survives. The source section tree can
+    advance at intake. Pending placement evidence protects the exact old source during
+    the sweep, including on a fresh checkout with no local run files.
+
+    A later edit refreshes pending candidates from the current sections. It follows
+    section matches through the new edit and searches the original document and exact
+    quote hits elsewhere. The old location, quote and historical excerpt stay fixed.
+    An anchor that locates again at its old reference clears its proposal. A fresh
+    search with no candidate clears protection and ordinary stale-source rules apply.
+    Placement or orphaning clears the exact decided source. Pending sources require
+    an explicit placement even when a candidate section moves mechanically again.
+
+    On an older checkout, local pending proposals remain readable and enter the
+    canonical record on the next save. If two Git branches change that record
+    incompatibly, the merge reports a conflict.

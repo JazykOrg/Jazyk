@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-tools-3yey
+statement: The CLI context command prints load output and follows requested expand handles first.
+entities:
+- ent:context-engine
+- ent:cli
+sources:
+- doc: docs/compiler/context.md
+  section: /context/tools
+  quote: Outside a session, [`jazyk context <target>`](../frontends/cli.md#jazyk-context) prints exactly what `load` renders for a target, with `--expand` following named handles first. It is the debug window into the loaded set.

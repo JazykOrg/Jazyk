@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-slash-commands-mb4b
+statement: ACP build stream hides begin_goals and done rows, while its closing line preserves the worker summary.
+entities:
+- ent:acp-chat-commands-and-updates
+- ent:session
+- ent:build
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/slash-commands
+  quote: |-
+    The lifecycle calls (`begin_goals`, `done`) get no row: the person asked for the
+      build, so its machinery is not news. What the `done` call says lands where it
+      belongs: the closing line carries the model's own summary of what it did.

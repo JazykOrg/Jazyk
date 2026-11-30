@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-one-api-two-transports-ws6q
+statement: The native GUI wraps shared functions in Axum and loads the store off the async runtime. WASM dispatch uses the same method, path and JSON with a status/body envelope.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/one-api-two-transports
+  quote: '- `crate::gui` is the native transport: axum handlers, each a thin wrapper that loads the store off the async runtime and calls one of those functions. - `crate::webapi::dispatch` is the browser transport: one `request(method, path, body)` that routes the same method and the same path to the same functions and answers the same JSON. The browser request envelope is `{ status, body }`. Hosts translate a native HTTP response or a WASM module response into that shape. Engine endpoints do not depend on the application transport adapter.'

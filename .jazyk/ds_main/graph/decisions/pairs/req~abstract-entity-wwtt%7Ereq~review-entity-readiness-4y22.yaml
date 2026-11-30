@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-wwtt~req:review-entity-readiness-4y22
+verdict: consistent
+statements:
+  req:abstract-entity-wwtt: b5abbdfcdd644413
+  req:review-entity-readiness-4y22: a9b816fc5896e307

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-tqxy
+statement: Unused entities have neither requirements nor children. Unreachable entities cannot be reached from declared roots through relationships, shared requirements, or containment.
+entities:
+- ent:deterministic-checks
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: '`unused-entity`: an entity with no requirements and no children: a grouping that holds children is used as their container, so an area a front door names and never states a rule about draws no warning. `unreachable-entity`: an entity not reachable from the declared [roots](./project-settings.md#roots) over relationships, shared requirements, and containment (a child through its `parent` and back), so a level under a grouping is as reachable as the grouping.'

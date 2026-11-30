@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-native-downloads-xjeq
+requirement: req:site-native-downloads-pywp
+statement: Inspect native downloads on the site. It displays both npm commands and links supported archives through latest release links with checksums and release history.
+when: Inspect native downloads on the site.
+then: It displays both npm commands and links supported archives through latest release links with checksums and release history.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/native-downloads
+  quote: The site shows `npx -y jazyk` and `npm install -g jazyk`. It links each supported platform archive through GitHub latest-release URLs, with checksums and all releases beside them.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-opaque-inputs-5rgk~req:parsing-reconstruction-s9b7
+verdict: consistent
+statements:
+  req:alignment-opaque-inputs-5rgk: 8e622a5a745f767e
+  req:parsing-reconstruction-s9b7: a972f63a6b3313ef

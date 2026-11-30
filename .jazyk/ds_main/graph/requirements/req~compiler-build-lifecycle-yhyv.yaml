@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-build-lifecycle-yhyv
+statement: The board rederives after commit. Eligible local follow-up work can join under the context budget.
+entities:
+- ent:build
+- ent:reconciler
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: The board re-derives. Goals a commit opened join the running session when they fit its locality and budget, or wait for a later one.

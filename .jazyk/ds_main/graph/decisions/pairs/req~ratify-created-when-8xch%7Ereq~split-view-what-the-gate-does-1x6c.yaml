@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:ratify-created-when-8xch~req:split-view-what-the-gate-does-1x6c
+verdict: consistent
+statements:
+  req:ratify-created-when-8xch: dd7c63336b8f2eb3
+  req:split-view-what-the-gate-does-1x6c: ff4513c994302337

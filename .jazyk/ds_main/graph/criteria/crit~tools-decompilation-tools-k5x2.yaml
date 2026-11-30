@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-decompilation-tools-k5x2
+requirement: req:tools-decompilation-tools-x5f9
+statement: A valid submit_draft saves a doc-tree draft and hash for ratification and consumes its release; invalid drafts produce no write.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/decompilation-tools
+  quote: |-
+    `submit_draft({path, content, scope?})`: validate the draft (lint rules, extractable
+      statements, evidence anchors) and write it into the docs tree. Records the draft hash
+      for [ratification](../consumers/decompile.md#ratification) and consumes the release
+      of `scope` when given.

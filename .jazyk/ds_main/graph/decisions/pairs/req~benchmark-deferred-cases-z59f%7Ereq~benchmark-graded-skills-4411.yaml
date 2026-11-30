@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-deferred-cases-z59f~req:benchmark-graded-skills-4411
+verdict: consistent
+statements:
+  req:benchmark-deferred-cases-z59f: eec9d00b1b02abaf
+  req:benchmark-graded-skills-4411: cecb5e364cee0519

@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-status-words-smbx
+statement: Reader status colors are green for verified, red for failing, amber for stale, violet for question, and neutral for not built.
+entities:
+- ent:generation-ledger
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-words
+  quote: |-
+    Each word has one color role:
+
+    | Word | Color role |
+    | --- | --- |
+    | `verified` | green |
+    | `failing` | red |
+    | `stale` | amber |
+    | `question` | violet |
+    | `not built` | neutral |

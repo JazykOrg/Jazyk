@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:protocol-conversation-input-e0sv
+statement: chat.input reports admission and delivery. Snapshots preserve input and turn IDs, and admission alone does not establish delivery.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/protocol.md
+  section: /editor-protocol/conversation-input-compatibility
+  quote: '`chat.input` events report admission and delivery. Snapshots preserve input IDs and current turn identity. Acceptance does not claim model delivery.'

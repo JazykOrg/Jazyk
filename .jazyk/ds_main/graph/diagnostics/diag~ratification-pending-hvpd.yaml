@@ -1,0 +1,26 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-hvpd
+rule: ratification-pending
+severity: info
+subjects:
+- ent:deliverable-build
+message: ent:deliverable-build is derived and no document states it.
+reasoning: The deliverable build records the selected medium and assembles and checks its promised artifact when that medium requires a build. The exact Generation-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:generation, req:gen-file-ownership-and-1v80, req:gen-file-ownership-and-2r0k, req:gen-file-ownership-and-gswn, req:gen-file-ownership-and-t7w3, req:gen-the-build-1hyb, req:gen-the-build-7cxc, req:gen-the-build-a5t3, req:gen-the-build-c648, req:gen-the-build-m0kk, req:gen-the-build-ngcz, req:gen-the-build-px2f, req:gen-the-build-rtzm, req:gen-the-build-w4pw, req:gen-the-medium-is-decided-once-55k8, req:gen-the-medium-is-decided-once-a5r4, req:gen-the-medium-is-decided-once-hmfh, req:gen-the-medium-is-decided-once-jnx5, req:gen-the-medium-is-decided-once-m9b8, req:gen-the-medium-is-decided-once-zbc1, req:generate-the-medium-decision-nphq)
+lifecycle: resolved
+prompt:
+  question: 'Should docs/consumers/gen.md state it? "Deliverable build: The deliverable build records the selected medium and assembles and checks its promised artifact when that medium requires a build."'
+  options:
+  - label: Insert into docs/consumers/gen.md /generation/the-build
+    edit:
+      doc: docs/consumers/gen.md
+      section: /generation/the-build
+      old_text: ''
+      new_text: 'Deliverable build: The deliverable build records the selected medium and assembles and checks its promised artifact when that medium requires a build.'
+  - label: Retract
+    answer: retract
+  freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/consumers/gen.md /generation/the-build
+  status: applied

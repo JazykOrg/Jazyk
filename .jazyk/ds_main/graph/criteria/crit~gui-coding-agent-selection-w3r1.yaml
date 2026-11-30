@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-coding-agent-selection-w3r1
+requirement: req:gui-coding-agent-selection-hs7r
+statement: Admission returns an opaque process-local identity for the selected agent and optional model. Unknown IDs refuse and saved settings and replies expose no selected API key.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: '`POST /api/agents/selections` admits a tab''s selection. It returns an opaque id. Subsequent requests carry `X-Jazyk-Agent-Selection`. An unknown id fails instead of falling back. A selection is process-local and contains an agent profile and optional model settings. Keys are never returned or written to project settings.'

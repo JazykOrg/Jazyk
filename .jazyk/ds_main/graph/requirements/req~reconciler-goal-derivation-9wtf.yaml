@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-goal-derivation-9wtf
+statement: Change evidence matches a derived goal to its predecessor across processes. Cause identifies the journaled generation, mutation, and propagation edge when available locally.
+entities:
+- ent:goal-derivation
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation
+  quote: '- `change` is the attached evidence and the goal''s identity: re-deriving the board matches a goal to its predecessor by the change, so a goal survives across builds and processes without being stored. - `cause` names the committed change that made the finding true: the generation, the mutation index within it (`0` for store-level causes), and the edge or computation that carried the dirtiness. It is read from this machine''s journal, the newest entry whose mutations touched the subject ([change records](./graph.md#change-records)), and is absent when no local entry did (a fresh checkout, work merged from another branch).'

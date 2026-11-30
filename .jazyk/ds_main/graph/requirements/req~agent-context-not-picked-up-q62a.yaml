@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-not-picked-up-q62a
+statement: Agent context discovery excludes other agents' hooks, permission and settings files, slash commands, scoped rules and subagent definitions. Jazyk permissions govern the embedded agent.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/not-picked-up
+  quote: '- Hooks (`.claude/settings.json`, `.codex/hooks.json`, `.cursor/hooks.json`, and the like) are never read. Running them would execute repository commands. - Permission and settings files of other agents are not read. Jazyk''s own [permission policy](./acp.md#permissions) governs. - Slash commands (`.claude/commands`, `.github/prompts`, `.gemini/commands`), scoped rules (`.claude/rules`, `.cursor/rules`, `.github/instructions`), and subagent definitions are not read yet.'

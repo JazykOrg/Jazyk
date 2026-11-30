@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-as7z
+statement: A diagram create, update or suppression requires a human decision; deletion and unsuppression require a reason. Suppression requires the current expectedAreaHash. The set ID selects a set when no graph reference identifies one.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: Creates, updates, and suppression require a nonempty human `decision`. Deletes and unsuppression require a reason. The endpoint uses the same tool validators and atomic graph commit as writable chat. It starts no model session. Pass `setId` when no graph reference identifies the document set. Suppression requires the current `expectedAreaHash`; an area that moved is refused. A successful response contains `committed`, the tool result, and `generation`.

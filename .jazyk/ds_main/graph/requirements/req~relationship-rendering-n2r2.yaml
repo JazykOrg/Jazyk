@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:relationship-rendering-n2r2
+statement: Explain a lifted arrow through concrete mapped requirement quotes without persisting extra graph nodes. Track arrows against soft 40 and hard 60 view edge limits; split views instead of silently omitting edges.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/model/relationship.md
+  section: /relationship/rendering
+  quote: '- A lifted arrow''s justification is the set of concrete contributions beneath it. Clicking it in the GUI lists them, each walking to its requirement and quote. Lifting stores nothing, so it cannot drift. - Arrows count toward `edges-per-view` (40 soft, 60 hard, resolved by [`split-view`](../goals/split-view.md)). A view never silently omits an arrow.'

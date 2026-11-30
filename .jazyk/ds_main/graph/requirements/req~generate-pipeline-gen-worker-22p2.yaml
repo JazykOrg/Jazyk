@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-pipeline-gen-worker-22p2
+statement: Pipeline generation runs one-shot completions for each product part, tests and manifest. It writes files through the harness and gets one corrective retry per complaint under the same ledger gates.
+entities:
+- ent:generation
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/what-the-model-sees/pipeline-gen-worker-pipeline
+  quote: 'A fixed sequence of one-shot completions, each with the generation contract as the system prompt: one ask per product part (dense entities split into groups of `{GROUP}` requirements), one for the tests, one for the manifest. No tools; the harness writes the returned files itself, applies the same manifest gates with one corrective retry per complaint, and records. The pipeline resolves the same goal through the same ledger.'

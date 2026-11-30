@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-opaque-inputs-5rgk~req:parsing-asset-classification-c0hp
+verdict: consistent
+statements:
+  req:alignment-opaque-inputs-5rgk: 8e622a5a745f767e
+  req:parsing-asset-classification-c0hp: 0bf53234ebd1a13e

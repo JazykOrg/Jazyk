@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-steering-and-conversation-qvv6~req:wasm-workflow-modes-in-a-tab-s5af
+verdict: consistent
+statements:
+  req:wasm-steering-and-conversation-qvv6: 53aa940495a81c23
+  req:wasm-workflow-modes-in-a-tab-s5af: 1bab1660d52029cb

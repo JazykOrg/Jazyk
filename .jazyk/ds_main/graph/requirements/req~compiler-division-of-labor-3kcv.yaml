@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-division-of-labor-3kcv
+statement: The harness derives, prioritizes and batches goals for sessions.
+entities:
+- ent:reconciler
+- ent:scheduler
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: '[goal derivation](./reconciler.md#goal-derivation), [readiness](./reconciler.md#readiness), and [batching](./reconciler.md#batching): what work exists, in what order, in which session,'

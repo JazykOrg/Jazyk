@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-dirty-state-and-cwxt
+statement: Recheck current content hash and write scope. Invalidate bindings when implementation or artifacts leave scope or become prose, even unchanged; preserve files and ledger history. Shared source changes invalidate all relevant sets. Verify each result separately and detect external stale writes.
+entities:
+- ent:document-set
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/dirty-state-and-execution
+  quote: Source writes must check current content hashes and allowed paths at write time. Changing Source membership invalidates a binding that names an excluded implementing file or deliverable test artifact, even when its bytes stay the same. Assigning it to Documents in any set has the same effect. The row needs binding again and cannot retain verified evidence. Files and ledger history are preserved. After a shared source file changes, every set with relevant bindings loses its previously fresh evidence. Project serialization prevents simultaneous Jazyk writes; it does not prove two sets agree semantically. Rebinding and verification establish their respective results. Detect stale writes from external editors too. There is no “last compiled set wins and every other set stays green” behavior.

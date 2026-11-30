@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-docs-proposals-ycpp~req:requirement-edges-712e
+verdict: consistent
+statements:
+  req:abstract-entity-docs-proposals-ycpp: d16f0ea90d586165
+  req:requirement-edges-712e: 60e48a284d21fe37

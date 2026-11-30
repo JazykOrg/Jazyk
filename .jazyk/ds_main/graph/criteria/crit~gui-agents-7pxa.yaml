@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-agents-7pxa
+requirement: req:gui-agents-cr2t
+statement: GET /api/agent-tree returns build and conversation rows, ordering running work first and limiting ordinary idle conversations to 20 recent items.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/agents
+  quote: '`GET /api/agent-tree` answers `{"agents": [row]}`: the running build sessions, then the conversations and [sub-agents](./subagents.md). Running rows come first, then the most recent idle conversations, at most 20 of them.'

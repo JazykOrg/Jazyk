@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-h1q0
+statement: Reads maintain context per open batch and mutation replies carry its condensed status. Tool result text is pretty-printed JSON.
+entities:
+- ent:mcp-toolsets
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: The reads maintain the [loaded set](../compiler/context.md#the-loaded-set) per open batch, and every mutating reply carries its condensed status block. A reply's text content is the JSON object pretty-printed ([tools](../compiler/tools.md)), so the agent's user reads it in the client's tool call view the way the model does.

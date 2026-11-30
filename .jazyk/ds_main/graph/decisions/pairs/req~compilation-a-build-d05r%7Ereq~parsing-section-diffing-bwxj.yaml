@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-a-build-d05r~req:parsing-section-diffing-bwxj
+verdict: consistent
+statements:
+  req:compilation-a-build-d05r: d5e986d9e42e4bd1
+  req:parsing-section-diffing-bwxj: a57d603620d72831

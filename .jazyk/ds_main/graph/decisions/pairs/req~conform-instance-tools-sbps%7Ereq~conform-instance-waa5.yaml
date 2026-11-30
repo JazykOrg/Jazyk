@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:conform-instance-tools-sbps~req:conform-instance-waa5
+verdict: consistent
+statements:
+  req:conform-instance-tools-sbps: 0f2736c1efc7863e
+  req:conform-instance-waa5: cfb9bd4b22217a2d

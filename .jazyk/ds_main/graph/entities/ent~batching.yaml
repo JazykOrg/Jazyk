@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:batching
+name: Batching
+definition: The Reconciler packs ready goals into batches by locality and budget and previews additional goals an open session can handle.
+parent: ent:reconciler
+mentions:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/batching
+  quote: 'Batching: The Reconciler packs ready goals into batches by locality and budget and previews additional goals an open session can handle.'

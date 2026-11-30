@@ -1,0 +1,4 @@
+/*/store.yaml merge=jazyk
+/*/graph/** merge=jazyk
+/*/sources/** merge=jazyk
+/*/gen/** merge=jazyk

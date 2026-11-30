@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-budgets-rhbx
+statement: Near the build cap, the scheduler stops opening GC bursts before compile batches. Exhaustion parks remaining open goals.
+entities:
+- ent:session
+- ent:scheduler
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: 'When the cap is tight, compile outranks GC: the scheduler stops opening GC bursts before it stops compile batches. Exhaustion parks every open goal ([convergence](./compilation.md#convergence)).'

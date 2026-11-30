@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-workflow-modes-in-a-tab-v52n
+requirement: req:wasm-workflow-modes-in-a-tab-6r3b
+statement: Inspect default browser Build settings. Build starts on request by default and no Generate switch is shown.
+when: Inspect default browser Build settings.
+then: Build starts on request by default and no Generate switch is shown.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/workflow-modes-in-a-tab
+  quote: '- Settings shows the Build switch: Build on save or Build on request. A tab runs no generation, so it has no Generate switch. - `compile: manual` (the default): a build runs on a click on the action button.'

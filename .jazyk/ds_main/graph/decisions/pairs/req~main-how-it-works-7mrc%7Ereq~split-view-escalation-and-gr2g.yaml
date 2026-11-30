@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:main-how-it-works-7mrc~req:split-view-escalation-and-gr2g
+verdict: consistent
+statements:
+  req:main-how-it-works-7mrc: dc71dfbd5678d1f1
+  req:split-view-escalation-and-gr2g: df58576e52c7e780

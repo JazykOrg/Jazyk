@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:binary-documents-document-api-jw2t
+statement: Document GET returns original bytes in base64, type, byte revision, writability, projection and diagnostics. Extraction failure retains original bytes, null projection and error. Restrict reads to project DOCX/PDF paths.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/binary-documents.md
+  section: /binary-documents/document-api
+  quote: '`GET /api/docs/document?path=...` returns original bytes as `base64`, `format`, byte `revision`, `writable`, `projection`, and `diagnostics`. A failed extraction returns `projection: null` and `extractionError` alongside the original bytes. The path must name a DOCX or PDF within the open project.'

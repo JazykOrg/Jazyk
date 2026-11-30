@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:protocol-compatibility-1vjp
+statement: Additive optional fields retain protocol 2. Removing endpoints, changing required field types or changing operations incompatibly increments the protocol. Release checks exercise current, omitted and incompatible protocol values.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/protocol.md
+  section: /editor-protocol/compatibility
+  quote: Additive optional fields preserve protocol `2`. Removing an endpoint, changing a required field's type, or changing an existing operation incompatibly requires a new protocol version. Release checks exercise the current descriptor, the legacy response without a version, and an explicitly incompatible response.

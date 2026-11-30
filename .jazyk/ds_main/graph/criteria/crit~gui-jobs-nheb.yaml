@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-jobs-nheb
+requirement: req:gui-jobs-y2wx
+statement: Send a prompt or reply with a string longer than 2,000 characters. The transcript retains the full text, and the browser event reports the original length, a preview, and elided flags on containing objects.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'The file holds the [full payloads](../compiler/sessions.md#trace-events): every prompt sent and every reply received. What travels to the browser is elided: a string over 2000 characters becomes a preview naming its full length, and every object holding one carries `elided: true`.'

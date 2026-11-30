@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-document-set-chat-actions-8c4p~req:wasm-one-api-two-transports-dy8t
+verdict: consistent
+statements:
+  req:wasm-document-set-chat-actions-8c4p: 9ecfb399e2dec68d
+  req:wasm-one-api-two-transports-dy8t: 4b19eb43e5952e8b

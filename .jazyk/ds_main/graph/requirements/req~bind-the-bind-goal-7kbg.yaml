@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-bind-goal-7kbg
+statement: Requirement IDs remain stable within a graph. IDs and hashes help discover tests; binding inspects how they judge the criterion, preserves valid names and selectors, and uses suggested names for new tests.
+entities:
+- ent:binding
+- ent:requirement
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: Requirement IDs remain stable within a graph. IDs and statement hashes locate candidate tests. Inspect each candidate against the current criterion. Keep a valid existing test's name and runner selector. Use the suggested name for a newly written test.

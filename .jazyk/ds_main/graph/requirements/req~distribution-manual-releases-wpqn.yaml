@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-manual-releases-wpqn
+statement: Npm publication waits up to 30 minutes per registry phase. A timeout may leave an accepted package pending; wait for visibility before a retry.
+entities:
+- ent:native-distribution
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: Registry checks allow up to 30 minutes per publication phase for npm scanning. A timeout leaves the accepted package pending at npm. Wait for it to become public before retrying.

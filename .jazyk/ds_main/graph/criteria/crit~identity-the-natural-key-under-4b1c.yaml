@@ -1,0 +1,22 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:identity-the-natural-key-under-4b1c
+requirement: req:identity-the-natural-key-under-a8w5
+statement: Given an entity already exists below a parent and a second call offers a same-scope parentless twin without explicit distinction, the store refuses the twin, gives the existing ID and directs a repair instead.
+given: Given an entity already exists below a parent and a second call offers a same-scope parentless twin without explicit distinction,
+then: the store refuses the twin, gives the existing ID and directs a repair instead.
+kind: positive
+source:
+  doc: docs/compiler/concepts/identity.md
+  section: /identity/the-natural-key-under-containment
+  quote: |-
+    The rule for `upsert_entity`:
+
+    - An upsert that supplies `parent` matches only an entity with that `name`, `scope`, and
+      `parent`. It never matches an entity with a different or missing `parent`; placing an
+      existing entity under a parent is `update_entity` with `parent`, on the id. When the
+      only same-named entity in the scope has no parent, the upsert is refused with
+      `parentless-twin` naming it and that call, since a parentless twin is almost always
+      the concept whose whole the section just stated (an f2 session minted `ent:admin-cli-2`
+      under Orderly beside a parentless `ent:admin-cli` this way); a `note` saying what tells
+      the two apart lets the second one through.

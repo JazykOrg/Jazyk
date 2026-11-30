@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cases-derived-goals-qmre
+requirement: req:cases-derived-goals-twy1
+statement: Given a case selects a derived goal kind such as declare-edges, the harness finds its goal and change payload from the seeded fixture rather than constructing a generic one.
+given: Given a case selects a derived goal kind such as declare-edges,
+then: the harness finds its goal and change payload from the seeded fixture rather than constructing a generic one.
+kind: positive
+source:
+  doc: docs/benchmark/cases.md
+  section: /cases/execution/derived-goals
+  quote: |-
+    A `reconcile-section`, `review-entity`, `generate`, or `verify` case builds its goal
+    from the kind and the target alone: the fixture's nodes are written straight into the
+    sandbox graph. The other kinds carry a `change` the harness computes (a fan-out's
+    coupling candidates, a pair's shared entity and tokens, a lookalike score, a query's
+    new matches, a crossed limit, an unbound requirement and its criteria count), so
+    their goal must be derived, never assembled:

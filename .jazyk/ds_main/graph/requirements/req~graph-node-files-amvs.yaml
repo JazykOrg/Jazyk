@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-node-files-amvs
+statement: Each graph node has an independent YAML file grouped by kind.
+entities:
+- ent:graph-store-format
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: Every node of the graph is one file under `graph/<kind>/`, so two branches that change different nodes touch different files and git merges them without a conflict.

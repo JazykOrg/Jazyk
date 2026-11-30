@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:consolidate-requirements-7gj0
+requirement: req:consolidate-requirements-9vz5
+statement: Consolidate two supported equivalent obligations. The surviving requirement owns both sources, the old ID redirects, and supported criteria and structural facts remain represented.
+kind: positive
+source:
+  doc: docs/compiler/goals/consolidate-requirements.md
+  section: /the-consolidate-requirements-goal
+  quote: '- Search and compare the obligations. Merge confirmed duplicates with `merge_requirements`, preserving all locations and redirecting absorbed ids. - Reconcile criteria, edges and transitions before completion.'

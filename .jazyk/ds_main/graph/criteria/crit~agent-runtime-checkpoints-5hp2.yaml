@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-checkpoints-5hp2
+requirement: req:agent-runtime-checkpoints-vjv0
+statement: Interrupt capsule and workspace persistence at the effect boundary. Both advance atomically, unreceipted local work replays from its pre-effect state, and uncertain remote work pauses.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/checkpoints
+  quote: The capsule and workspace are one atomic host write. A local tool without a saved receipt can restart against that saved pre-effect workspace. Remote task submission or cancellation without a destination receipt pauses for reconciliation.

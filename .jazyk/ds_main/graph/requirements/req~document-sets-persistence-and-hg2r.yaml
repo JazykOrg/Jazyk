@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-persistence-and-hg2r
+statement: Cross-set writes remain separate provenance-gated commits and honestly report partial completion.
+entities:
+- ent:document-set
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: All graph changes retain existing provenance and changeset gates. A project operation spanning sets is several identified commits, not a cross-store atomic transaction. Its result reports partial completion honestly.

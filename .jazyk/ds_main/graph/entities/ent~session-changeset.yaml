@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:session-changeset
+name: Session Changeset
+definition: A session changeset holds staged mutations and goal outcomes until validated publication or explicit abandonment.
+parent: ent:session
+mentions:
+- doc: docs/compiler/sessions.md
+  section: /sessions/commit
+  quote: 'Session Changeset: A session changeset holds staged mutations and goal outcomes until validated publication or explicit abandonment.'

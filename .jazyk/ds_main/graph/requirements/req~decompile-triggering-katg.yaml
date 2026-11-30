@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-triggering-katg
+statement: Draft work consumes model budget and waits for an explicit release naming its unclaimed scope.
+entities:
+- ent:decompilation
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/triggering
+  quote: |-
+    Decompilation spends model budget on every draft, so it never runs on save and has no
+    auto mode. `draft-document` goals derive from the unclaimed report but are always
+    gated until a decompile release names their scope:

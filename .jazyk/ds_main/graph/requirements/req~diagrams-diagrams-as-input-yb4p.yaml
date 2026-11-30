@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-diagrams-as-input-yb4p
+statement: A PlantUML fence in documentation becomes a diagram section. Reconciliation extracts verbatim requirements, named entity boxes, and edges, and the graph renders the extracted projection.
+entities:
+- ent:diagram
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/diagrams-as-input
+  quote: 'A PlantUML block inside a source document is the opposite thing: input. The parser makes it a `diagram` section ([section tree](./parsing.md#section-tree)), and [`reconcile-section`](./goals/reconcile-section.md) reads it as prose ([statements](./concepts/statements.md)): the obligations it states become requirements with verbatim quotes located in the block''s text, its named boxes become entities or mentions like any other noun phrase, and its arrows are the edges those statements declare. The block is never rendered back or compared to the graph''s own renderings. What the graph then draws is a projection of the extracted facts, and the two pictures agree exactly as far as the extraction did.'

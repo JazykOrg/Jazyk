@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-cli-and-lsp-3mqd~req:project-settings-llm-7z3y
+verdict: consistent
+statements:
+  req:document-sets-cli-and-lsp-3mqd: d3feff38408b853d
+  req:project-settings-llm-7z3y: 41247f9d689b2791

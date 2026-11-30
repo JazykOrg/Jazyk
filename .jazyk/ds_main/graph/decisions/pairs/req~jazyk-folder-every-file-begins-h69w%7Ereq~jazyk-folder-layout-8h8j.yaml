@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-every-file-begins-h69w~req:jazyk-folder-layout-8h8j
+verdict: consistent
+statements:
+  req:jazyk-folder-every-file-begins-h69w: 32064e86ba58c39e
+  req:jazyk-folder-layout-8h8j: e76d88ea27cfda24

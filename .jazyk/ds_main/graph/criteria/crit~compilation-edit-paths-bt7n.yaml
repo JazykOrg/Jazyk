@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-bt7n
+requirement: req:compilation-edit-paths-ktgg
+statement: Edit recorded test or deliverable bytes without changing the requirement statement. The existing ledger evidence becomes stale and Verify derives against the affected row.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: Edit the deliverable or tests. Ledger statuses flip (`stale-code`, `stale-test`; [status is derived](../consumers/gen.md#status-is-derived-never-stored)) and `verify` goals derive.

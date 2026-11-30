@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-anchor-relocation-9ddy~req:alignment-phases-c0ve
+verdict: consistent
+statements:
+  req:alignment-anchor-relocation-9ddy: c250c76beb0dd093
+  req:alignment-phases-c0ve: 022f1b991ed144b0

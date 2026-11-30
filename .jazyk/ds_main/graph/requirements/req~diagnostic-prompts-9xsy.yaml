@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-prompts-9xsy
+statement: Prompt gates require labels, a locating replacement and one choice payload. Apply related fact changes in listed order and validate against the resulting requirement entities and fields.
+entities:
+- ent:diagnostic
+- ent:requirement
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/prompts
+  quote: 'Gates: an `edit` option''s `old_text` must locate in its section (whitespace-insensitively) when it is non-empty, `label` is required, and `edit` and `answer` are mutually exclusive per option. Each of an edit''s `facts` names a requirement quoted from the edit''s section and an editable field, and its `value` passes the same gates `update_requirement` runs on that field (a transition''s subject among the requirement''s entities, edge ends among them, entities that exist); facts apply in order, so a `transition` after an `entities` change is judged against the new list.'

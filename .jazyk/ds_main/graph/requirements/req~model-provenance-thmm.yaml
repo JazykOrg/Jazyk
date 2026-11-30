@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-provenance-thmm
+statement: 'Every graph fact has exactly one provenance: a verbatim source quote, a derivation from upstream facts, or a human decree.'
+entities:
+- ent:graph-provenance
+- ent:jazyk
+sources:
+- doc: docs/compiler/model.md
+  section: /model/provenance
+  quote: 'Every fact carries exactly one provenance. Three kinds exist:'
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: 'Every fact carries [provenance](./compiler/model.md#provenance): a verbatim quote, a derivation from upstream facts, or a human decree.'
+- doc: docs/compiler/compiler.md
+  section: /compiler
+  quote: Nothing enters the graph without [provenance](./model.md#provenance).

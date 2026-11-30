@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-tests-tie-criteria-to-the-19kp
+statement: Executing the headline test records its verdict on the matching criterion test.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    A run of the row's headline test records its verdict on the criterion entry that is
+    the same test (the same test name; two criteria may share one runner command), so the
+    first criterion's entry never stays at
+    its binding-time verdict while the row moves.

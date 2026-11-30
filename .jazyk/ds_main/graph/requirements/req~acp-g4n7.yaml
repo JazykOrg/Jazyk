@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-g4n7
+statement: Jazyk bridges the ACP client in an IDE or its GUI with a configured ACP coding agent or its embedded agent.
+entities:
+- ent:frontends
+- ent:acp-agent
+- ent:gui
+- ent:jazyk
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp
+  quote: |-
+    Jazyk speaks the [Agent Client Protocol](https://agentclientprotocol.com) (ACP) and
+    sits between ACP clients and ACP agents. An ACP client is an editor or IDE (Zed,
+    JetBrains, or jazyk's own [GUI](./gui.md)). An ACP agent is a coding agent (OpenCode,
+    Claude Code through `claude-agent-acp`, Codex through `codex-acp`, or jazyk's
+    [embedded agent](#the-embedded-agent)).

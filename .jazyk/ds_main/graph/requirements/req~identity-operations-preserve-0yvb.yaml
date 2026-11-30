@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:identity-operations-preserve-0yvb
+statement: Changing containment and moving requirement subjects under abstraction edits existing facts without recreating nodes.
+entities:
+- ent:graph-mutations
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/identity.md
+  section: /identity/operations-preserve-identity
+  quote: |-
+    Re-parenting keeps the id. An [`abstract-entity`](../goals/abstract-entity.md) goal
+      that introduces a parent and moves detail under it edits `parent` on the children and
+      `entities` on the requirements; no node is recreated. See
+      [containment](../model/entity.md#containment).

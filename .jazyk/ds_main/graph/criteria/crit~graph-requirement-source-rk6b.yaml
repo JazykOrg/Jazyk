@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-requirement-source-rk6b
+requirement: req:graph-requirement-source-z1bk
+statement: Given requirement upsert receives another exact source for the same natural key and that new location is later removed, the other source and requirement ID remain unchanged.
+given: Given requirement upsert receives another exact source for the same natural key and that new location is later removed,
+then: the other source and requirement ID remain unchanged.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/requirement-source-mutations
+  quote: '`upsert_requirement` unions source locations under the requirement natural key. `add_requirement_source` attaches one validated quote to an existing requirement. `remove_requirement_source` removes one exact source and deletes only a last-source requirement. `merge_requirements` consolidates obligations and leaves a redirect.'

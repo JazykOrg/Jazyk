@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-questions-in-chat-m6zj~req:lsp-capabilities-88m9
+verdict: consistent
+statements:
+  req:acp-questions-in-chat-m6zj: 7fda41a1ef7d8e2a
+  req:lsp-capabilities-88m9: d5e4c616f95bfa5f

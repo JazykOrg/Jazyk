@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-project-4fpf
+statement: Sets inherit project LLM, ACP, executor, workflow, generation and lint defaults. Arrays replace and empty arrays clear inherited values. Named agents merge by key and can be disabled, with the same rules proposed for custom format handlers. Resolve the model from CLI, environment, set, project, global and default in order. Keep secrets out of committed configuration.
+entities:
+- ent:document-set
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: Project-level `[llm]`, `[acp]`, `[executors]`, `[workflow]`, and `[gen]` supply shared defaults, with corresponding `[sets.llm]`, `[sets.acp]`, etc. overrides. Linting uses `[linting.rules]` and `[sets.linting.rules]`. This keeps the `docs` path array separate from settings tables. Omitted values inherit. Arrays replace as a whole, and an empty array clears an inherited array. Named agents merge by key, with an explicit disabled flag to remove an inherited entry. - Planned [custom format handlers](./project-settings.md#handlers) use `[handlers.<name>]` and `[sets.handlers.<name>]`. The proposed handler entries use the same named-entry merge and disable rules. - Model resolution keeps CLI → environment → set → project → global → default. Secrets remain outside committed configuration.

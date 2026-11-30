@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-architecture-k99f
+requirement: req:main-architecture-t9a9
+statement: A language-server hover for an entity with a rendered diagram includes the renderer-produced local file link.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Renderer --> LSP;

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-skill-gated-wzjh
+requirement: req:agent-workflows-skill-gated-vk9m
+statement: Read a skill and compare the newly listed session tools and reported names with its frontmatter. Observe catalog change signaling and an embedded refresh before the next request.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/skill-gated-tools
+  quote: Each skill's front matter lists the tools its procedure uses under `tools`. `read_jazyk_skill` adds them to the serving's catalog for the rest of the conversation. Its reply names the newly listed tools under `unlocked`, with a note for a client that does not refresh. `list_jazyk_skills` shows each skill's tools. The serving announces the change with `notifications/tools/list_changed`; the embedded agent refreshes its catalog before every model request.

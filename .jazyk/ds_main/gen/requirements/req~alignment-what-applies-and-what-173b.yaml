@@ -1,0 +1,38 @@
+id: req:alignment-what-applies-and-what-173b
+entity: ent:anchor-relocation
+files:
+- bootstrap/src/store/sync.rs
+test:
+  kind: programmatic
+  label: renamed_heading_carries_anchors_and_dirties_the_section
+  artifact: bootstrap/src/store/tests/sync.rs
+  name: store::tests::sync::renamed_heading_carries_anchors_and_dirties_the_section
+  run: cargo test --locked --lib store::tests::sync::renamed_heading_carries_anchors_and_dirties_the_section -- --exact
+  cwd: bootstrap
+tests:
+  crit:alignment-what-applies-and-what-csss:
+    test:
+      kind: programmatic
+      label: renamed_heading_carries_anchors_and_dirties_the_section
+      artifact: bootstrap/src/store/tests/sync.rs
+      name: store::tests::sync::renamed_heading_carries_anchors_and_dirties_the_section
+      run: cargo test --locked --lib store::tests::sync::renamed_heading_carries_anchors_and_dirties_the_section -- --exact
+      cwd: bootstrap
+    criterion_hash: bd5feed6152ecc09
+    test_hash: 35a79d025aee8c72
+    verdict: pass
+    last_run: 2026-11-30T17:09:10Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::sync::renamed_heading_carries_anchors_and_dirties_the_section -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 406463be3b02656d
+  test: 35a79d025aee8c72
+  files: 538f0c3eef7590dd
+verdict: pass
+lastRun: 2026-11-30T17:09:10Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::sync::renamed_heading_carries_anchors_and_dirties_the_section -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no…'
+evidenceOrigin:
+  kind: engine-observed

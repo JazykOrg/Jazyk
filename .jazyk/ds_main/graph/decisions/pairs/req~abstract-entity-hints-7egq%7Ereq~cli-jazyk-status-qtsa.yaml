@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-hints-7egq~req:cli-jazyk-status-qtsa
+verdict: consistent
+statements:
+  req:abstract-entity-hints-7egq: 593767f2ed20b4f4
+  req:cli-jazyk-status-qtsa: 10f7081167e79880

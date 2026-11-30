@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-incremental-builds-0txx~req:compilation-review-and-author-06g8
+verdict: consistent
+statements:
+  req:compilation-incremental-builds-0txx: 9e8a6b55673ce4ce
+  req:compilation-review-and-author-06g8: 9757c50c26108a82

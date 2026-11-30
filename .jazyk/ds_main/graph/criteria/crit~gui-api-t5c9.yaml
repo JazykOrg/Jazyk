@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-t5c9
+requirement: req:gui-api-z818
+statement: Suppression listing includes current and expired records with reason, baseline, provenance and set.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/diagram-suppressions`: active and expired suppression decisions with their reasons, baseline measures, provenance, and document set.'

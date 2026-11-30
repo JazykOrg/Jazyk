@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-fp2r
+requirement: req:context-tn95
+statement: Repeating a load from the same graph and initial state returns identical content without invoking a model.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context
+  quote: Loading is pure computation over the graph store. No LLM runs in the loading path, so loading is fast, deterministic, and cacheable.

@@ -1,0 +1,23 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-sessions-9tfs
+statement: GUI and IDE chat sessions can use read, workflow, dual-write, diagnostic and project tools. An open batch gates compiler writes. Embedded chat can run sub-agents and external agents supply their own.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:gui
+- ent:compiler
+- ent:sub-agents
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/sessions
+  quote: |-
+    Chat sessions: created by a user in the [GUI chat pane](./gui.md#chat) or from an
+      IDE through the proxy. The agent gets the `chat` toolset: the read tools, the
+      compilation, binding, generation, and verification lifecycles, the
+      [dual-write tools](#dual-write-tools), `update_diagnostic`, `answer_diagnostic`,
+      and the [project tools](#project-tools). Compiler writes require an open goal batch.
+      A chat session of the embedded agent can also start
+      [sub-agents](./subagents.md), which appear as chat sessions with a parent
+      ([sub-agent updates](#sub-agent-updates)). An external agent uses its own
+      sub-agents.

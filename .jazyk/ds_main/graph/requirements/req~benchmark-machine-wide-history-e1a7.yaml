@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-machine-wide-history-e1a7
+statement: Curated published grades are copied into the known results file manually.
+entities:
+- ent:benchmark-result-retention
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/machine-wide-history
+  quote: 'Curation is manual: a run worth publishing is copied into the file by hand.'

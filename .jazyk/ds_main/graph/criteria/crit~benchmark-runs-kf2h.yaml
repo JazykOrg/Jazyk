@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-runs-kf2h
+requirement: req:benchmark-runs-4vy6
+statement: Given an embedded GDK benchmark reaches a fixture tool call, that call runs through the native tool-call path.
+given: Given an embedded GDK benchmark reaches a fixture tool call,
+then: that call runs through the native tool-call path.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/runs
+  quote: '`jazyk benchmark` grades the embedded GDK runtime through native tool calls.'

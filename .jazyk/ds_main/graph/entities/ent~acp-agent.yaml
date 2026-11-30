@@ -1,0 +1,11 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:acp-agent
+name: ACP agent
+not_about:
+- req:control-plane-executors-ah9m
+parent: ent:jazyk
+mentions:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-acp-bridge
+  quote: The executor is chosen per goal kind or per goal class through [`[executors]`](./project-settings.md#executors), so extraction can run on a cheap model while GC judgment runs on the strongest one available.

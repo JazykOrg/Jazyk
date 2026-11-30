@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-hosted-context-n68j
+requirement: req:agent-context-hosted-context-6spz
+statement: A hosted snapshot supplies a host-connected MCP catalog and a dispatch spy. Call a listed tool in the hosted session. The call goes through the supplied function and engine networking records no direct remote connection.
+given: A hosted snapshot supplies a host-connected MCP catalog and a dispatch spy.
+when: Call a listed tool in the hosted session.
+then: The call goes through the supplied function and engine networking records no direct remote connection.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/hosted-context
+  quote: '- `mcp`: remote MCP servers the host already connected, each with its name, instructions, and tool catalog, plus one call function. The engine never opens a network connection for them.'

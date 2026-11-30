@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-the-loaded-set-42sg
+statement: The status names loaded items, available frontier, budget costs and active skill sizes.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: renders its status into every round, so the model always knows what is loaded, what could be loaded next, and what it costs; the header counts the items against the budget and names the skills' size beside them, uncounted,

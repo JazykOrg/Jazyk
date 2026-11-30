@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-live-input-and-progress-vhz8~req:sessions-live-input-and-progress-yt2p
+verdict: consistent
+statements:
+  req:sessions-live-input-and-progress-vhz8: 55a153ecab2be074
+  req:sessions-live-input-and-progress-yt2p: 78446f345349e03b

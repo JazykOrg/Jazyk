@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-diagnostic-locations-x6kk
+statement: Related locations follow provenance, ownership or proposed edits. Recorded implementation sites can supply a one-based line for navigation.
+entities:
+- ent:gui-graph-inspection
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/diagnostic-locations
+  quote: A related location follows provenance, ownership, or a proposed edit rather than quoting a subject directly. File locations may carry a one-based `line` from a recorded implementing site. The line is a navigation hint, not fresh verification evidence.

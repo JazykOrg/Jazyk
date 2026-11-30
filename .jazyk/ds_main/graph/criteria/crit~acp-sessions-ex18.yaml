@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-sessions-ex18
+requirement: req:acp-sessions-h0x9
+statement: Inspect a follow session in the GUI and IDE lists alongside human conversations. Its worker updates are readable and prompts cannot mutate the source worker session.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/sessions
+  quote: |-
+    Follow sessions: read-only mirrors of worker sessions, so a person can watch
+      automated work as it happens. In the GUI they appear in the chat pane beside chat
+      sessions. Toward IDEs they are served through [session list mirroring](#mirroring-into-ides).

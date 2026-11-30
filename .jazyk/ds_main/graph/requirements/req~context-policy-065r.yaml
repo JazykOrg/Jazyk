@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-policy-065r
+statement: Loading the same target at any depth is a repeat. Use expansion handles to deepen it. Unloading clears its repeat count.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'Repeats: a `load` of a target that is already loaded is a repeat whatever its `depth`, answered by the [repeated-call guard](./sessions.md#repeated-calls). Deepening a loaded node is `expand` on its handles. An `unload` clears the count for its target.'

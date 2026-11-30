@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-t38y
+statement: Checks settle and journal open judged diagnostics whose subjects all disappeared. The sweep clears legacy uncovered-section markers.
+entities:
+- ent:deterministic-checks
+- ent:diagnostic
+- ent:sweep
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'The checks also settle stranded diagnostics: every open judged diagnostic whose subjects are all missing from the graph is resolved and journaled (`settle-diagnostics`), so a store deleted into a stranded state heals at the next build or board poll instead of staying wedged. [The sweep](./graph.md#the-sweep) also resolves legacy `uncovered-section` markers, including those for sections still awaiting processing.'
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/lifecycle-and-triage
+  quote: '- A judged diagnostic whose subjects are all gone from the graph is resolved by the checks and journaled as `settle-diagnostics`.'

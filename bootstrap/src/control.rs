@@ -21,7 +21,7 @@ pub const BUILD_LEASE: &str = "build";
 // ---------------------------------------------------------------------------
 // control.yaml: modes and releases.
 
-#[derive(Serialize, Deserialize, Default, Clone)]
+#[derive(Serialize, Deserialize, Default, Clone, PartialEq, Eq)]
 #[serde(default)]
 pub struct Control {
     // auto | manual, defaulted from [workflow] in jazyk.toml when the file is absent.
@@ -32,13 +32,15 @@ pub struct Control {
     pub released: Released,
 }
 
-#[derive(Serialize, Deserialize, Default, Clone)]
+#[derive(Serialize, Deserialize, Default, Clone, PartialEq, Eq)]
 #[serde(default)]
 pub struct Released {
     // Document -> content hash approved for reconciliation.
     pub compile: BTreeMap<String, String>,
     // Graph generation approved for generation and binding work.
     pub generate: u64,
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub generate_zero_approved: bool,
     // Scopes approved for decompilation. A submitted draft covering a scope consumes
     // it; there is no auto mode. Mirrors docs/consumers/decompile.md#triggering.
     pub decompile: Vec<String>,
@@ -65,6 +67,12 @@ impl Control {
             c.worker = proj.workflow.worker.clone();
         }
         c
+    }
+
+    pub fn allows_generation(&self, generation: u64) -> bool {
+        self.generate != "manual"
+            || (self.released.generate == generation
+                && (generation != 0 || self.released.generate_zero_approved))
     }
 
     // Write the file whole. A file on disk that does not parse is a human's text, not
@@ -119,6 +127,7 @@ pub fn release(proj: &Project, out: &Path, stage: Option<&str>) {
         let (parsed, _) = crate::reconcile::parse_all(proj);
         s.sync_docs(&parsed);
         c.released.generate = s.status.generation;
+        c.released.generate_zero_approved = s.status.generation == 0;
     }
     c.save(out);
 }
@@ -555,6 +564,14 @@ pub struct BuildGuard {
 impl BuildGuard {
     pub fn token(&self) -> &str {
         &self.claim.lease.worker
+    }
+
+    pub(crate) fn output(&self) -> &Path {
+        &self.claim.out
+    }
+
+    pub(crate) fn owns_lease(&self, out: &Path, lease: &Lease) -> bool {
+        self.claim.out == out && same_claim(&self.claim.lease, lease)
     }
 
     // The command the build runs for (`compile`, `generate`).
@@ -1097,6 +1114,28 @@ mod tests {
             assert_eq!(ws[0].task, "docs/a.md");
         }
         assert!(workers(&out).is_empty());
+        crate::vfs::remove_dir_all(&out).ok();
+    }
+
+    #[test]
+    fn manual_generation_at_zero_requires_explicit_release() {
+        let out = tmp();
+        let proj = Project::default();
+        let control = Control::load(&proj, &out);
+        assert_eq!(control.generate, "manual");
+        assert!(!control.allows_generation(0));
+        let legacy = "generate: manual\nreleased:\n  generate: 0\n";
+        crate::vfs::create_dir_all(crate::layout::local_dir(&out)).unwrap();
+        crate::vfs::write(Control::path(&out), legacy).unwrap();
+        assert!(!Control::load(&proj, &out).allows_generation(0));
+        release(&proj, &out, Some("generate"));
+        let approved = Control::load(&proj, &out);
+        assert!(approved.allows_generation(0));
+        assert!(!approved.allows_generation(1));
+        let legacy_positive: Control =
+            serde_norway::from_str("generate: manual\nreleased:\n  generate: 4\n").unwrap();
+        assert!(legacy_positive.allows_generation(4));
+        assert!(!legacy_positive.allows_generation(0));
         crate::vfs::remove_dir_all(&out).ok();
     }
 

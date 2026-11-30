@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-wording-3egx
+requirement: req:statements-wording-z9kk
+statement: Extract a response that changes the subject’s state at creation. Its transition represents the authored initial state and creation event rather than inventing a state.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: When the response is a state change, the requirement also carries a `transition`; its states come from the documents, never invented, and the event that creates the subject names its initial state. See [transition](../model/requirement.md#transition).

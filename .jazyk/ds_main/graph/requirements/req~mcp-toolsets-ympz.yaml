@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-ympz
+statement: Chat graph changes stage behind the selected compile batch gates or commit directly behind integrity checks when no batch is open.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: Compiler write and goal tools are available for a claimed batch. Writes stage under that batch's toolset and gates. Outside a batch, authored graph mutations commit directly with the same integrity checks.

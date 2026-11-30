@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-registration-8qn1
+requirement: req:acp-registration-03xp
+statement: Install each supported editor registration with matching and nonmatching PATH resolutions. Compare unrelated bytes, rerun for an exact no-op, and check stale registration is repaired in place.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/registration
+  quote: |-
+    The Zed, JetBrains, VS Code, and Cursor entries follow two rules.
+
+    - The command is the name the user runs, `jazyk`, whenever that name resolves to this
+      same binary on `PATH`; the absolute path only when it does not. A registration
+      written as a path into a build directory breaks on the next rebuild or move.
+    - These files are kept by hand. The merge is a splice at the entry's own position, so
+      comments, trailing commas, formatting, and every other agent survive it. A rerun
+      that would change nothing writes nothing; a stale `Jazyk` entry is corrected in
+      place rather than duplicated.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-llm-7q1f
+requirement: req:project-settings-llm-gm70
+statement: An embedded session receives the configured Jazyk model settings. A mocked external ACP profile retains its own model configuration when Jazyk’s embedded-model setting changes.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/llm
+  quote: These settings feed the [embedded agent](../frontends/acp.md#the-embedded-agent). An external [ACP agent](../frontends/acp.md#agents) brings its own model and ignores them.

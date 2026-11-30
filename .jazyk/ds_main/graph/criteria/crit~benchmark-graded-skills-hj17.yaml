@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-hj17
+requirement: req:benchmark-graded-skills-my3p
+statement: Given a fixture's two semantically duplicate requirements fall below lexical overlap eligibility, review grading still expects discovery and resolution of that duplicate.
+given: Given a fixture's two semantically duplicate requirements fall below lexical overlap eligibility,
+then: review grading still expects discovery and resolution of that duplicate.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Rephrase-duplicates: two requirements stating one fact in different words collapse to one. The deterministic `duplicate-requirement` check catches reordered tokens; this case plants a pair below its overlap threshold, so only judgment finds it. See [review-duplicate](./cases/review-duplicate.md).'

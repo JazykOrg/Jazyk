@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-a-test-that-could-not-run-7xdn
+statement: A runner failure clears the affected criterion's verdict and records the error. A passing headline cannot make an unverified criterion pass.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/runners/a-test-that-could-not-run-says-nothing
+  quote: |-
+    The same rule applies to a criterion test. A failed launch or a runner failure
+    clears that criterion's previous verdict and retains the error as evidence. A
+    passing headline cannot hide the now unverified criterion.

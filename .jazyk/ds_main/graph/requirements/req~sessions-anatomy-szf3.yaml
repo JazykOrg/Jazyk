@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-anatomy-szf3
+statement: A session persists unfinished work outside the committed graph or commits a changeset with individual goal outcomes. An open goal parks after four attempts.
+entities:
+- ent:session-changeset
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/anatomy
+  quote: A session produces either a committed [changeset](./graph.md#changesets) with each goal of the batch resolved, failed, or left open, or persisted unfinished work. Uncommitted work remains outside the graph until explicit completion. A goal left open after four attempts parks ([resolving, failing, parking](#resolving-failing-parking)).

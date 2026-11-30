@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:referenced-assets
+name: Referenced assets
+definition: Generation resolves referenced assets and records their input evidence so deliverables can use the current original bytes.
+parent: ent:generation
+mentions:
+- doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: 'Referenced assets: Generation resolves referenced assets and records their input evidence so deliverables can use the current original bytes.'

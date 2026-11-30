@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-reply-fj6s~req:ratify-retract-yt72
+verdict: consistent
+statements:
+  req:answer-reply-fj6s: 09571bc2529055fa
+  req:ratify-retract-yt72: c9614301f1b73b9e

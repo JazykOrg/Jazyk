@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-native-request-cvrb
+requirement: req:document-sets-native-request-k9wb
+statement: Change set mapping after a native grouped request queued writes. The requests refresh set mappings and the stale queued writes stop instead of adopting the new mapping.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/native-request-contexts
+  quote: Each request resolves its document set from the current configuration. Graph responses qualify identifiers, including references and map keys. Project file paths remain physical paths. Jobs record their set and configuration revision when queued. A changed configuration cancels a queued job before it writes. A group compile visits the selected sets in configuration order. Cancellation stops the current build at its next boundary and skips the remaining sets.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-rm1h
+requirement: req:gui-api-mt37
+statement: A GUI graph read avoids the graph write lock and resolves an absorbed ID to its survivor.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: Reads load the store the same [lock-free way](../compiler/graph.md#concurrency) every frontend does. Node ids resolve through [redirects](../compiler/graph.md#mutations).

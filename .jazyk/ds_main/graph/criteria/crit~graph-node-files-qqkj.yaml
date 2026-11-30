@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-node-files-qqkj
+requirement: req:graph-node-files-d252
+statement: Given an older absorbed ID redirects to a node that is absorbed in a later merge, the older redirect is repointed directly to the current survivor.
+given: Given an older absorbed ID redirects to a node that is absorbed in a later merge,
+then: the older redirect is repointed directly to the current survivor.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: 'A redirect file holds `id` and `to: <surviving id>`, one hop: a merge or a dissolve that redirects an id to a survivor repoints every redirect into that id at the survivor too.'

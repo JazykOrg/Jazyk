@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-project-tools-0t58
+requirement: req:acp-project-tools-p85r
+statement: Attempt to remove both manual release gates from a settings tool fixture. Each reports needs-human and identifies manual controls; adding gates remains available and set selection uses separate tools.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/project-tools
+  quote: |-
+    `auto` for `workflow.compile` or
+      `workflow.generate` lets work run with no release, so it needs a human: the tool
+      refuses it (`needs-human`) and the message names the human paths (the GUI's
+      workflow toggle, `/config workflow.compile auto` typed in chat, or `[workflow]` in
+      `jazyk.toml`). No tool call asks a human mid-call, so a model cannot carry that
+      approval. `manual` stays editable: it only adds a gate. Document-set selections use the document-set tools.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-policy-e21v~req:gen-the-entity-is-the-unit-of-mjy9
+verdict: consistent
+statements:
+  req:context-policy-e21v: 4262bcf5f088f489
+  req:gen-the-entity-is-the-unit-of-mjy9: 7ad0e30ab2426027

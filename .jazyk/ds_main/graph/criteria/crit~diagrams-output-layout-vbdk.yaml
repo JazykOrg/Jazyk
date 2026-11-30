@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-output-layout-vbdk
+requirement: req:diagrams-output-layout-g3q3
+statement: Move a generated output tree to an unrelated directory. Its relative card, diagram and document links still resolve without references to the old checkout.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/output-layout
+  quote: 'Links out of a rendering are relative paths under the out directory: a [drill-down](#drill-down) link in `diagrams/component/shop.svg` reads `../../docsgen/entities/order-service.md`. Nothing in a rendering names the out directory or the project root, so the out directory can be copied or served whole and every link holds.'

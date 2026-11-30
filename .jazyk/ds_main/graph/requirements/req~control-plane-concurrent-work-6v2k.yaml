@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-concurrent-work-6v2k
+statement: A build runs at most the selected executor’s max_sessions, defaulting to one for a local endpoint. It waits for opened lower-tier batches to end before starting a higher tier.
+entities:
+- ent:scheduler
+- ent:build
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/concurrent-work
+  quote: 'Work runs concurrently. A build keeps up to `max_sessions` sessions of one [executor](#executors) running at once (default 1 for a local endpoint, so a laptop model still works one batch at a time by resource choice). Readiness keeps its order: a build opens a higher [tier](./reconciler.md#readiness) only after every lower-tier batch it opened has committed or ended ([scheduling](./reconciler.md#scheduling)).'

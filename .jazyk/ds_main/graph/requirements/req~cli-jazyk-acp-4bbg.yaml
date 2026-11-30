@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-acp-4bbg
+statement: CLI ACP install registers a supported client by flag or positional name. It merges editable configuration, prints manual snippets for other clients and exits one for write failure.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-acp
+  quote: '`jazyk acp install --ide <client>` registers Jazyk with an ACP client: `zed`, `jetbrains`, `vscode`, `cursor`, `neovim`, `emacs`, `obsidian`, `acpx`, `marimo` (see [registration](./acp.md#registration)). The editor may also be given positionally (`jazyk acp install zed`). For a client whose config jazyk writes, the entry is merged in place, leaving comments and other agents alone; for the rest, the snippet to paste is printed. Exit `0` when the entry was written, was already current, or the snippet was printed, `1` when a file could not be written.'

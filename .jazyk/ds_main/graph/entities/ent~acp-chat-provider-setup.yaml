@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:acp-chat-provider-setup
+name: ACP chat provider setup
+definition: ACP chat provider setup configures the native chat provider and selects conversation-specific routes without starting inference.
+parent: ent:acp-agent
+mentions:
+- doc: docs/frontends/acp.md
+  section: /acp/agents/switching-agents
+  quote: 'ACP chat provider setup: ACP chat provider setup configures the native chat provider and selects conversation-specific routes without starting inference.'

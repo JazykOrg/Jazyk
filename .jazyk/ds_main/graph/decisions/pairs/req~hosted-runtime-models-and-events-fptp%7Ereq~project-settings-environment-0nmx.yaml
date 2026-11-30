@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-models-and-events-fptp~req:project-settings-environment-0nmx
+verdict: consistent
+statements:
+  req:hosted-runtime-models-and-events-fptp: 76fbfb991513c7cb
+  req:project-settings-environment-0nmx: 65ed609bb1f1a993

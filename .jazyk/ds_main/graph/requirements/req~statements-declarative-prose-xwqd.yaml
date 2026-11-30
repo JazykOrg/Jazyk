@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-declarative-prose-xwqd
+statement: Declarative descriptions of what the subject or its parts are, do, contain, show, use, allow, require, or limit are requirements.
+entities:
+- ent:extraction
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: 'Documentation rarely says "shall". A declarative sentence about the subject states an obligation all the same. The test per sentence: does it say what the subject or one of its parts is, does, contains, shows, uses, allows, requires, or limits? If yes, it is a requirement. The extractor writes the obligation as the `statement` and keeps the source sentence verbatim in the `quote`.'

@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-grouping-by-component-vqzk
+requirement: req:gen-grouping-by-component-9x0d
+statement: Given two ready entities are parentless leaves in a flat graph, generation does not put them into one containment-derived component group.
+given: Given two ready entities are parentless leaves in a flat graph,
+then: generation does not put them into one containment-derived component group.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-entity-is-the-unit-of-generation/grouping-by-component
+  quote: |-
+    A flat graph (no `parent` anywhere) has no groups, and the entity is the unit
+    throughout. Nothing configures this; the containment the documents state, or an
+    `abstract-entity` goal introduced and the owner ratified, is what activates it.

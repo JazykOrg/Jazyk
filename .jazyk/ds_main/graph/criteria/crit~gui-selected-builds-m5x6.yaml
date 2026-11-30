@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-selected-builds-m5x6
+requirement: req:gui-selected-builds-jdp2
+statement: On the browser backend request a selected preview and selected compile, and inspect capabilities. The preview is available, compile returns 501, and selection support is absent.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/selected-builds
+  quote: 'The [browser backend](./wasm.md) serves the selected board. It runs no selected build: a compile request with a selection answers `501`, and its descriptor does not advertise `selection`.'

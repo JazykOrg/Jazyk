@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-the-bind-goal-5m4g
+requirement: req:bind-the-bind-goal-xbje
+statement: When a criterion has existing conforming implementation but no test, the new test exercises that implementation and passes.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: '- When a criterion has no test, write one. Both directions get one: - Implementation found: the test pins the observed behavior against the criterion. It should pass. - Implementation absent: the test encodes the criterion and fails by design. The failing tests are the spec, and they are the acceptance gate [generation](./gen.md) later has to clear.'

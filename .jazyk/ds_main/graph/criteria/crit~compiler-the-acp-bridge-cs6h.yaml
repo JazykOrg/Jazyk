@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-acp-bridge-cs6h
+requirement: req:compiler-the-acp-bridge-y0b2
+statement: Given scoped-workspace extraction and GC have distinct configured executors for their kind and class, their sessions select those profiles through the in-process embedded runtime.
+given: Given scoped-workspace extraction and GC have distinct configured executors for their kind and class,
+then: their sessions select those profiles through the in-process embedded runtime.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-acp-bridge
+  quote: |-
+    Browser and scoped-workspace builds use the [embedded runtime](./agent-runtime.md)
+    in process. The executor is chosen per goal kind or per goal class through
+    [`[executors]`](./project-settings.md#executors), so extraction can run on a cheap model
+    while GC judgment runs on the strongest one available.

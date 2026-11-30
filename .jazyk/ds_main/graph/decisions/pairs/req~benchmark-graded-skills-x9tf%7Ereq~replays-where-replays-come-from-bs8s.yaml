@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-graded-skills-x9tf~req:replays-where-replays-come-from-bs8s
+verdict: consistent
+statements:
+  req:benchmark-graded-skills-x9tf: e5a6443b7daf7df9
+  req:replays-where-replays-come-from-bs8s: 36ab81cabbc73e56

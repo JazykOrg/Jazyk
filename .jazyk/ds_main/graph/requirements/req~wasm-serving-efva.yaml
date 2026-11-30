@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-serving-efva
+statement: Hosts serialize project operations but deliver model replies, cancellation and accepted inputs independently. Late replies cannot complete other requests. Application owns caching, feature policy and deployment.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/serving
+  quote: Hosts serialize project operations while delivering model replies, cancellation and accepted inputs independently. A late model response cannot satisfy another request. Offline caching, browser feature policy and deployment belong to the [browser application](https://github.com/JazykOrg/jazyk-cloud/blob/master/docs/editor/browser.md#serving).

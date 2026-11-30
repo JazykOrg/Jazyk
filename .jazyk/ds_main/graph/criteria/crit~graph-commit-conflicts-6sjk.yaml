@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-commit-conflicts-6sjk
+requirement: req:graph-commit-conflicts-pqb8
+statement: Given an open work lease expires after several accepted mutations, the target is no longer shown as locked and the staged event history remains available.
+given: Given an open work lease expires after several accepted mutations,
+then: the target is no longer shown as locked and the staged event history remains available.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/changesets/commit-conflicts
+  quote: |-
+    An append-only
+    event log retains accepted staging and lifecycle changes. On native local
+    workspaces, a [compact lease](jazyk-folder.md#open-changeset-records) records
+    periodic heartbeats. Reads derive node locks from the current work and its
+    effective expiry. Expiry unlocks work without deleting it.

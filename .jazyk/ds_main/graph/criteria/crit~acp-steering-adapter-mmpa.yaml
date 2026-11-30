@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-steering-adapter-mmpa
+requirement: req:acp-steering-adapter-bcn7
+statement: Use a delayed fixture to check timeout leaves delivery unknown without resend. Compare embedded admission and later insertion event with the documented supported external injected acknowledgment.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/steering-active-turns/steering-adapter-compatibility
+  quote: 'Pinned references: [Codex steering](https://github.com/agentclientprotocol/codex-acp/blob/v2.4.0/docs/steering.md) and [Claude adapter](https://github.com/agentclientprotocol/claude-agent-acp/blob/v0.99.0/src/acp-agent.ts). A transport timeout records unknown delivery and never automatically resends. The embedded adapter advertises `inputDeliveryEvents: true`. Its acknowledgement accepts the input; its later delivery event confirms history insertion. Pinned external adapters acknowledge insertion with `outcome: injected`.'

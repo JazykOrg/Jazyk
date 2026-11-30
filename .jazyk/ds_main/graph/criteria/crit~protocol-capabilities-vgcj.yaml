@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:protocol-capabilities-vgcj
+requirement: req:protocol-capabilities-sjq3
+statement: Inspect browser backend activation and verify that its descriptor includes the engine protocol obtained from WASM ping before activation.
+kind: positive
+source:
+  doc: docs/frontends/protocol.md
+  section: /editor-protocol/capabilities
+  quote: The browser adapter adds the protocol to its capability descriptor. It obtains the engine protocol from the WebAssembly ping before activating the backend.

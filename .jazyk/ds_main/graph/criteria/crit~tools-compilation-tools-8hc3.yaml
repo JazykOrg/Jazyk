@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-compilation-tools-8hc3
+requirement: req:tools-compilation-tools-62mb
+statement: Complete a batch and ask Done for the next batch. The response reflects the journaled outcomes and rederived board and opens the next eligible batch when available.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/compilation-tools
+  quote: |-
+    `done({summary, beginNext?})`: the same tool as in [goal tools](#goal-tools): run the
+      batch gates, commit atomically, write the journal entry with `resolved_goals` and
+      `opened_goals`, re-derive the board, and return `{committed, next}` naming the next
+      ready batch. `beginNext: true` claims it in the same call and carries its
+      `instructions` and `package` in the reply. The commit that leaves no open goal on the
+      board (blocked and optional goals aside) also runs the deterministic tail
+      ([checks](./compilation.md#checks), rendering, docsgen, verdict) and reports the
+      verdict and the generation rows that became ready.

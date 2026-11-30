@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-sub-agents-s5nw
+requirement: req:agent-runtime-sub-agents-p44g
+statement: Compare sub-agent tree, limit and delivery handling across host types. Runtime owns the conversation semantics, and host scheduling uses native threads or asynchronous tasks.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/sub-agents
+  quote: 'A conversational run of a Jazyk agent can start [sub-agents](../frontends/subagents.md). The runtime owns the agent tools, the tree, the limits, the write scope, and result delivery. The host supplies how a sub-agent turn runs: a thread of the [embedded agent](../frontends/acp.md#sub-agent-updates), or an asynchronous task of the [browser engine](../frontends/wasm.md#chat) and the hosted runtime.'

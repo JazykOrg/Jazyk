@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pm-graph-to-tracker-items-z2rn
+statement: Map entities to tracker items keyed by entity hierarchy, with a containing entity as an epic and its stereotype as the label.
+entities:
+- ent:project-management
+sources:
+- doc: docs/consumers/pm.md
+  section: /project-management/graph-to-tracker-items
+  quote: |-
+    - Each [entity](../compiler/model/entity.md) maps to a tracker item. The `parent`
+      tree maps to the item hierarchy: a containing entity is the epic, its children the
+      items under it ([containment](../compiler/model/entity.md#containment)). The
+      `stereotype` is the item's label.

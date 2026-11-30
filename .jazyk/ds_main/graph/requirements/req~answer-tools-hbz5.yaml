@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-tools-hbz5
+statement: Human answer and decline surfaces journal answer or triage. Judgment sessions attach or revise prompts through report_diagnostic. Chat and writable raw MCP can replace only the prompt through update_diagnostic. Generation and deterministic checks can attach prompts. No goal-session tool answers them.
+entities:
+- ent:human-answer
+- ent:session
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/tools
+  quote: 'No session tools. The human''s tools: `answer_diagnostic({id, option?, text?})` in chat ([chat tools](../tools.md#chat-tools)), the LSP code action, the GUI questions panel, and the triage controls that decline a question. Every answer lands the same `answer` entry; every decline lands a `triage` entry. Judgment sessions attach or revise prompts through `report_diagnostic({rule, severity, subjects, message, reasoning, prompt?})` ([write tools](../tools.md#write-tools)). Chat and writable raw MCP can replace only the prompt with `update_diagnostic({id, prompt})`. `record_generation` files invented choices ([generation tools](../tools.md#generation-tools)). Checks can attach prompts mechanically.'

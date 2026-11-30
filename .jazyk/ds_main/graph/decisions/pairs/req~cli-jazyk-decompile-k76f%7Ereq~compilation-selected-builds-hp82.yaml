@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-decompile-k76f~req:compilation-selected-builds-hp82
+verdict: consistent
+statements:
+  req:cli-jazyk-decompile-k76f: f03c3d5c654ecbd5
+  req:compilation-selected-builds-hp82: 8c7d950e76447d65

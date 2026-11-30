@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-models-and-events-0sct
+requirement: req:hosted-runtime-models-and-events-fptp
+statement: Send a hosted read with no model transport and then an inference request in the same profile. The read can proceed and inference is refused rather than using machine credentials.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/models-and-events
+  quote: Token meters and completion limits are private to an execution. Native tool calling is required. Hosted execution never reads the machine owner's provider settings or environment credentials. A missing transport refuses model work. Read-only API requests need no model. Trace callbacks are thread safe and carry the existing [trace events](./sessions.md#trace-events).

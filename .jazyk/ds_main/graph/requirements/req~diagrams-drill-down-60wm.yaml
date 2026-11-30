@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-drill-down-60wm
+statement: Flow participants carry entity links. Flow messages carry no entity link.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/drill-down
+  quote: A participant of a flow view links the same way; a message does not.

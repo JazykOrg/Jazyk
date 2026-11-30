@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-main-prompt-jdb9
+statement: Report ambiguity or contradiction, edit compiler state only through tools, and load a relevant workflow skill before its procedure. Use current packages and gates.
+entities:
+- ent:conversational-policy
+- ent:compiler
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/main-prompt
+  quote: Surface ambiguity and contradictions. Never edit compiler state by hand. - Load a workflow skill before its procedure. Follow active packages and gates.

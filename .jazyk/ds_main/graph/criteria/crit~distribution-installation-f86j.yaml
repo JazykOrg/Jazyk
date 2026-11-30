@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-installation-f86j
+requirement: req:distribution-installation-qjem
+statement: Compare the native artifact roster with the documented OS and architecture matrix and check the declared Linux glibc 2.35 minimum and musl exclusion.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/installation
+  quote: Targets are macOS ARM64 and x64, glibc Linux ARM64 and x64, and Windows x64. Linux requires glibc 2.35 or newer. Musl is not supported.

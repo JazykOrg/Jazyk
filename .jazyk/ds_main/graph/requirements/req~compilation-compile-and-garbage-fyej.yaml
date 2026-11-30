@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-compile-and-garbage-fyej
+statement: Compile goals are mandatory and reconcile dirty inputs, changed statements, references, instance conformance, and stale ledger rows.
+entities:
+- ent:compile-goal
+- ent:instance-conformance
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: 'Compile goals bring the graph in line with the documents: dirty sections, changed statements needing re-judgment, dangling references, instance conformance, stale ledger rows. They are mandatory.'

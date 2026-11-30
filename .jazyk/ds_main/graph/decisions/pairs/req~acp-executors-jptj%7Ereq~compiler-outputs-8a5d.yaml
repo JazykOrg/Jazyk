@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-executors-jptj~req:compiler-outputs-8a5d
+verdict: consistent
+statements:
+  req:acp-executors-jptj: 67fae30944da6e09
+  req:compiler-outputs-8a5d: 67781b30c6fc8979

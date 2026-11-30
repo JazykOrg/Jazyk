@@ -229,7 +229,10 @@ Files written so far for entity {{{id}}}: {{{files}}} under the deliverable dire
 Recorded run commands already in use (reuse this toolchain, never introduce a second test runner): {{{commands}}}
 Build already recorded for this deliverable: {{{build}}}
 The build's entry point and its current content (rewrite it in supportFiles so it includes your part; empty when there is no build yet): {{{entry}}}
-Test names the harness found in the tests file (declare each of these programmatic with its run command; declare a requirement whose name is absent as llm): {{{names}}}
+Suggested test names found in the tests file (declare each as programmatic with its run command): {{{names}}}
+A test may use a different name that appears in the artifact. Declare every requirement once.
+Use an explicit llm row only when the behavior requires judgment an executable assertion cannot
+establish. Repair a missing executable test or selector rather than choosing llm.
 Each programmatic run command must invoke the tests artifact and select only that test: the command
 text must reference the tests file path or the testName.
 
@@ -308,12 +311,8 @@ A build is already recorded for this deliverable; omit `build` and reuse it.
 {{{request}}}
 Your reply was not valid JSON ({{{error}}}). Reply again with the same object, valid JSON this time, nothing else: no prose, no trailing commas, every string quoted.
 
-<!-- mismatch-undeclared -->
-- {{{id}}} [{{{test}}}] is present in the tests file; declare it programmatic with a run command that
-invokes the tests file and selects this test (reference `{{{tests}}}` or the testName in the command)
-
-<!-- mismatch-absent -->
-- {{{id}}} is declared programmatic but `{{{test}}}` does not appear in the tests file; declare it llm or fix the name
+<!-- mismatch-test -->
+- {{{id}}}: {{{problem}}}
 
 <!-- mismatch-entry -->
 - the build entry `{{{entry}}}` does not name these parts, so `{{{artifact}}}` will not carry them:
@@ -333,6 +332,7 @@ Your answer was:
 It has these problems:
 {{{problems}}}
 Return the corrected, complete JSON manifest object, same schema, no prose.
+Keep every known executable test and every previously declared programmatic test programmatic.
 
 Change only what the problems name; keep every other field exactly as you gave it, supportFiles and
 build included.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-lifting-and-collapse-eax5
+requirement: req:diagrams-lifting-and-collapse-2dhw
+statement: A single direct relationship connecting two drawn nodes shows its authored cardinality. With one endpoint hidden under a shown ancestor, the lifted arrow omits that cardinality.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/lifting-and-collapse
+  quote: 'A cardinality is drawn only when the arrow''s one concrete edge joins the two shown nodes themselves: a lifted arrow speaks for a hidden pair (`Order o-- "1..*" Product` lifts to `Order o-- Catalog` when Product hides under Catalog), and a count that belonged to the leaf would be false on the ancestor, so the lifted arrow drops it.'

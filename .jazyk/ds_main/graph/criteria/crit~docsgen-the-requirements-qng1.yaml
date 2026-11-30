@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-the-requirements-qng1
+requirement: req:docsgen-the-requirements-k8vw
+statement: Render a cited criterion with a recorded ledger verdict. Its line contains its ID, kind, wording, source and verdict.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: 'Under the block, `Criteria:` lists the requirement''s [criteria](../compiler/model/criterion.md), one line each: id, `kind`, the statement, its quote''s section or `proposed` for a derived one, and the test verdict from the ledger when a row exists; a requirement with none shows no criteria line.'

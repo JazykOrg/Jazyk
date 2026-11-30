@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-rendering-h514
+requirement: req:state-machine-rendering-1s4n
+statement: Render an authored state view. The output directory derived/diagrams/state contains its slug-named .puml and adjacent .svg.
+when: Render an authored state view.
+then: The output directory derived/diagrams/state contains its slug-named .puml and adjacent .svg.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/rendering
+  quote: The output lands at `<out>/derived/diagrams/state/<slug>.puml` with its `.svg` beside it. See [the emitters](../diagrams.md#the-emitters) and [output layout](../diagrams.md#output-layout).

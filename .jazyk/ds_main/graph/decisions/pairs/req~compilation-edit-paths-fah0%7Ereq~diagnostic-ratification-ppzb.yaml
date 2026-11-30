@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-edit-paths-fah0~req:diagnostic-ratification-ppzb
+verdict: consistent
+statements:
+  req:compilation-edit-paths-fah0: 4a9d2920567906f1
+  req:diagnostic-ratification-ppzb: a5f5fb3d98a23162

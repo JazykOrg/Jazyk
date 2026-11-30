@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-wording-gsjg
+requirement: req:statements-wording-j1z4
+statement: Read a requirement extracted from an event-triggered obligation. Its statement places the named event before the behavior that must follow.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: Trigger and response. When the sentence has a trigger (an event, a state, a condition), the statement names it and the response it obliges, in that order.

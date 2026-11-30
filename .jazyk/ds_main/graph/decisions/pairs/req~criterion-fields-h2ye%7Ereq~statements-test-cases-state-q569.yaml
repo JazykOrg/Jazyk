@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-fields-h2ye~req:statements-test-cases-state-q569
+verdict: consistent
+statements:
+  req:criterion-fields-h2ye: 8b0571bfcb8bf15c
+  req:statements-test-cases-state-q569: 5ce5f44ced9e20eb

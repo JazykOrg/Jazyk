@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-the-requirements-55pe
+statement: Relationship sections group directional typed contributions with the other entity, cardinality and originating requirement IDs.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: '- `## Relationships`: the derived [relationships](../compiler/model/relationship.md), one line per direction-and-type group, with the other member linked to its page, the cardinality, and the contributing requirements by id.'

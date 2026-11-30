@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-the-loaded-set-tbpe
+statement: Unload removes loaded items and frees budget. The high-water gate tells the session when it cannot load more.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: 'What leaves it: `unload`. Nothing else shrinks the set; a session that loads freely and never unloads reaches the high-water mark and is told so.'

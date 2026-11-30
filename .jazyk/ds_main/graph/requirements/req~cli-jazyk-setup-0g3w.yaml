@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-setup-0g3w
+statement: A guided setup removal is manual and identifies where. Setup exits zero for success, one for I/O failure and two for invalid usage.
+entities:
+- ent:cli-project-setup
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-setup
+  quote: 'A guided step is removed by hand: the line names where. Exit `0` when the command did what it asked, `1` when a file could not be read or written, `2` on a usage error.'

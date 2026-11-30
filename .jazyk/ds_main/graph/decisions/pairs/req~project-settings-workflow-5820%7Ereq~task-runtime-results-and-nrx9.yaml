@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:project-settings-workflow-5820~req:task-runtime-results-and-nrx9
+verdict: consistent
+statements:
+  req:project-settings-workflow-5820: 5c58aaa3162dd7eb
+  req:task-runtime-results-and-nrx9: 059a93f60bde7b72

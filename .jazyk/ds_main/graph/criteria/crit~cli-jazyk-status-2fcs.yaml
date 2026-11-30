@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-status-2fcs
+requirement: req:cli-jazyk-status-k81y
+statement: Scoped status shows version, generation and verdict, and a running line for each active build with its command, started sessions, in-flight batches and parked work.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: 'the store `version` and the generation counter, - the last verdict with its counts, - one `running:` line per build running on the set, from its [run file](../compiler/graph.md#a-builds-progress): its command, the sessions it started, its batches in flight, and the goals it parked so far,'

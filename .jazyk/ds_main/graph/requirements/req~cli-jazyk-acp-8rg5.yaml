@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-acp-8rg5
+statement: CLI ACP serves the IDE proxy over stdio and adds Jazyk tools, document edit delegation, slash commands and build status around the downstream agent. It passes through outside projects.
+entities:
+- ent:cli
+- ent:jazyk
+- ent:acp-agent
+- ent:gui
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-acp
+  quote: '`jazyk acp` starts the [IDE-facing ACP proxy](./acp.md#the-ide-proxy) on stdio. An IDE spawns it as its "Jazyk" agent; it drives the configured downstream agent and adds jazyk in between: tool injection, doc edit delegation, slash commands, build status. Outside a jazyk project it is a transparent passthrough. Not meant to be run by hand.'
+- doc: docs/frontends/acp.md
+  section: /acp/roles
+  quote: |-
+    Agent toward the IDE. `jazyk acp` is a stdio process an IDE spawns like any other
+      ACP agent. It proxies to the downstream agent and adds jazyk on the way through:
+      tool injection, doc edit translation, build status. See [the IDE proxy](#the-ide-proxy).

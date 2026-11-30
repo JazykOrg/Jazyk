@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-batching-s1d1
+statement: A session gets one batch of goals in one class, tier and kind with the same executor.
+entities:
+- ent:batching
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/batching
+  quote: 'The model never sees the whole board. Each session gets one batch. The scheduler forms a graph batch from goals of one class, one tier, and one kind that resolve to one [executor](./control-plane.md#executors), grouped by locality. Different goal kinds use separate batches so an unfinished review or reference repair cannot prevent completed pair judgments from committing. Goals of the same kind still batch across compatible localities within the context budget:'

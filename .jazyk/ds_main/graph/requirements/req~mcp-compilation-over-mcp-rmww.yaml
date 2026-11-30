@@ -1,0 +1,30 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-rmww
+statement: Ordinary structured place-anchors openings include change and alignmentProposals for the target document. Each proposal carries its anchor, original reference, saved anchor quote, saved section context, and candidates with section, similarity, quoteLocates, excerpt and optional nearest. When the exact original reference still resolves, originalSection carries that same reference and verbatim current section text, starting at the best same-section candidate’s nearest opening words, then the saved quote’s opening words, then section start. This heuristic current excerpt is capped at seven lines and 1024 bytes on a UTF-8 boundary.
+entities:
+- ent:compilation-over-mcp
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: |-
+    Ordinary structured opening rows for
+      these two kinds also carry `change` from the goal on the opening snapshot. A
+      `place-anchors` row includes `alignmentProposals` for its target document. Each
+      proposal has `anchor`, `from`, `quote`, `excerpt`, and `candidates`. At the
+      proposal level, `quote` is the saved anchor quote and `excerpt` is context from
+      the saved section text. A candidate has `section`, `similarity`, `quoteLocates`,
+      `excerpt`, and optional `nearest`. If the exact `from` reference still resolves
+      on the opening snapshot, `originalSection.section` is that reference and
+      `originalSection.excerpt` is verbatim text from the current section at that
+      reference. The current excerpt starts on the line matching the opening words
+      of the best same-section candidate's `nearest` text. It falls
+      back to the original quote's opening words, then to the start of the section.
+      It includes at most seven lines and 1024 bytes, ending on a UTF-8 character
+      boundary. This excerpt is heuristic context for judging the anchor's placement.
+- doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
+  quote: |-
+    A structured
+    [MCP opening](../frontends/mcp.md#compilation-over-mcp) also shows current text at
+    the original reference when that section survives.

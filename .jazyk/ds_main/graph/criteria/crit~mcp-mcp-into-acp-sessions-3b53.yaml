@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-mcp-into-acp-sessions-3b53
+requirement: req:mcp-mcp-into-acp-sessions-jrej
+statement: An ephemeral worker opens no separate registration. EOF preserves staged work, while explicit done commits only after completion gates pass.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: '`--ephemeral`: the serving belongs to one session. It does not register in the [worker registry](../compiler/control-plane.md#workers-and-open-work) (the session is not a peer worker, it is part of a run that already registered), and end of input with an open batch retains its staged work; explicit `done` commits under the same [completion gates](../compiler/sessions.md#commit). An agent that dies mid-batch leaves valid extractions available for resume.'

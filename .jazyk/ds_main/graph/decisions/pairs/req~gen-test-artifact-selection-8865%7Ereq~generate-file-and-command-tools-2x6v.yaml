@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-test-artifact-selection-8865~req:generate-file-and-command-tools-2x6v
+verdict: consistent
+statements:
+  req:gen-test-artifact-selection-8865: 612a2a35c9d2d8ef
+  req:generate-file-and-command-tools-2x6v: 6e56f75243625872

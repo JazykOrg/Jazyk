@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-editor-setup-08hs
+statement: Setup errors point to a missing or failed adapter. An installed artifact records setup; LSP initialization and document diagnostics establish connection.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/editor-setup
+  quote: Missing release assets or failed downloads are errors, with an actionable path. An installed adapter is setup evidence. A successful LSP initialize exchange and document diagnostics are connection evidence.

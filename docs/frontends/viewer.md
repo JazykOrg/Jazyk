@@ -88,10 +88,10 @@ never compiles.
     `width` and `height` dropped (the attributes and the same declarations in the root
     `style`), the rendering's own width kept as the figure's maximum so a small diagram
     scales down to the card and never up. Every [drill-down](../compiler/diagrams.md#drill-down)
-    anchor is rewritten from `../../docsgen/entities/<slug>.md` to the entity's card
-    anchor in the file, and a collapsed node's link to another rendering to that view's
-    card, so a box click jumps to the card. A missing `.svg` degrades to the card
-    without the image, as before; the file stays self-contained and offline either way.
+    link from `../../docsgen/entities/<slug>.md` is rewritten to the entity's card
+    anchor in the file. A relative link to another rendering is rewritten to that view's
+    card. If the `.svg` is missing, the card keeps its diagram details without the image.
+    The file stays self-contained and viewable offline.
   - `drawn`: the legend under the diagram, the same one docsgen writes: one line per
     drawn entity in drawing order, a link to its card, its `stereotype`, and, when the
     entity has a level view, a link to that view's card marked `level below`.

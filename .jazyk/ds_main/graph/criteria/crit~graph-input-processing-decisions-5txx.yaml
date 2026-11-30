@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-input-processing-decisions-5txx
+requirement: req:graph-input-processing-decisions-qhmd
+statement: Given a classified input changes only its original bytes, the input keeps its processing mode and reopens reconciliation on the new hash.
+given: Given a classified input changes only its original bytes,
+then: the input keeps its processing mode and reopens reconciliation on the new hash.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/input-processing-decisions
+  quote: Unlike content judgments, the processing mode survives byte changes. `sha256` records the bytes at classification and guards the write. The input inventory's current byte hash reopens reconciliation when those bytes change. The decision's old hash never makes current bytes look reconciled.

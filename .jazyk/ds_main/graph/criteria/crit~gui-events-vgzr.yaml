@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-events-vgzr
+requirement: req:gui-events-shyd
+statement: Verification-pending and unclaimed counts appear in pending-change events. Bind and generate counts appear with board changes.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: '`pending.changed`: the verification worklist or the [unclaimed report](../consumers/bind.md#the-unclaimed-report) changed size. Bind and generate work sits on the board, so its counts travel as `board.changed`.'

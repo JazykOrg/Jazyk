@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-escalation-and-j5c1
+statement: Trace reports the abstraction burst with the target and threshold crossing.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/created-when/escalation-and-dismissal
+  quote: 'The trace prints the burst as it starts: `gc burst: abstract-entity ent:order (54 > 50)` ([compile and garbage collection](../compilation.md#compile-and-garbage-collection)).'

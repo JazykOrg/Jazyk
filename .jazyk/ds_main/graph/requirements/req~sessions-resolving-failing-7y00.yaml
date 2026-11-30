@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-resolving-failing-7y00
+statement: Goal completion claims include concise justification and kind-specific evidence. The serving checks the claim at staging and again during commit.
+entities:
+- ent:session-changeset
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/resolving-failing-parking
+  quote: '- `mark_goal_done({goal, justification, evidence?})` resolves a goal. The serving validates the claim against the kind''s gate when the call is staged and again at commit over the final changeset, and rejects a false one with the gate named; the model supplies what the gate asks for or fails the goal. The justification is mandatory and concise, one or two sentences of why the gate holds. `evidence` carries what a kind''s gate reads (a `rejudge-pair` verdict, the mutation or diagnostic that carried it).'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-readiness-pw3a
+requirement: req:generate-readiness-r6cq
+statement: Given one dense entity has 21 generation requirements, its selected executor receives ordered generation work in two parts under the 20-requirement part size.
+given: Given one dense entity has 21 generation requirements,
+then: its selected executor receives ordered generation work in two parts under the 20-requirement part size.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/readiness
+  quote: '- Batches group by locality ([batching](../reconciler.md#batching)): one entity per session by default; where [containment](../model/entity.md#containment) exists, a component subtree (a parent and the children whose goals are ready) batches into one session when the budget allows, so one session composes the whole part. A dense entity generates in parts of `{GROUP}` (20) requirements ([dense entities](../../consumers/gen.md#dense-entities-generate-in-parts)). - The executor resolves through [`[executors]`](../project-settings.md#executors).'

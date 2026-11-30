@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:binary-documents-projection-ketw
+requirement: req:binary-documents-projection-3eb1
+statement: 'For a DOCX fixture with both an external hyperlink relationship and an internal bookmark, the projected Markdown link destinations use the original relationship target and # followed by the bookmark name.'
+kind: positive
+source:
+  doc: docs/compiler/binary-documents.md
+  section: /binary-documents/projection-structure
+  quote: A Word hyperlink becomes `[text](target)`. An external link keeps its relationship target verbatim. A bookmark link becomes `[text](#bookmark)`.

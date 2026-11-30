@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-repeated-calls-dw6y
+statement: The second unchanged tool call warns. The third is refused unless the latest answer or intervening staged or committed state changed.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/repeated-calls
+  quote: '- The second identical call answers as usual, with a `repeat` field on the result saying the answer is unchanged and to act on it. - The third is refused with a `repeated-call` error naming the tool and the way forward: act on the answer already given, or finish with `done`. Before refusing, a read without side effects answers again and any other call checks whether a mutation was staged or committed since its last answer: a moved state is no repeat. - A repeat whose answer differs from the previous one is no repeat: the state moved between them (a file rewritten, a refusal repaired), so it carries no `repeat` field and the count starts again. A `record_binding` that was refused for a missing test name, re-sent after the test file was fixed, once landed marked "unchanged". A `load` is the exception: it repeats by target, below.'

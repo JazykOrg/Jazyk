@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-serving-726k
+requirement: req:gui-serving-2cnh
+statement: Issue private-network preflight and cross-origin resource requests from the admitted editor origin. Inspect CORS, the private-network allowance, and cross-origin resource policy.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: 'The page runs on a different origin than the server, so every API response carries `Access-Control-Allow-Origin` for the admitted page origin only (`https://jazyk.dev` by default), the headers and methods the app uses, `Access-Control-Allow-Private-Network: true` for the preflight, and `Cross-Origin-Resource-Policy: cross-origin`, since the page is cross-origin isolated ([serving in a tab](./wasm.md#serving)) and would otherwise refuse the response. A request from any other origin gets no allow header and the browser drops it. The token still guards every request: the allow header opens the transport, never the project.'

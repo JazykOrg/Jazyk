@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-store-4fnx~req:graph-concurrency-fdq0
+verdict: consistent
+statements:
+  req:compiler-the-store-4fnx: 9d0eac9db6d1b470
+  req:graph-concurrency-fdq0: 31bca702ff0845ca

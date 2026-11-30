@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-rendering-z12f
+requirement: req:context-rendering-2tbv
+statement: A successful load reply includes the rendering of the item just loaded.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/rendering
+  quote: A `load` reply renders the item itself.

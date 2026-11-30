@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-how-it-works-9xzj
+statement: Garbage collection goals restructure settled neighborhoods by splitting dense entities and views, declaring edges, and merging lookalikes.
+entities:
+- ent:garbage-collection-goal
+- ent:semantic-graph
+- ent:jazyk
+sources:
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: Garbage collection (GC) goals restructure it (splitting dense entities and views, declaring edges, merging lookalikes) once the neighborhood they target has settled.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-mcp-over-http-fgc1
+requirement: req:mcp-mcp-over-http-h0qf
+statement: Equivalent HTTP and stdio tool calls use the same catalogs, schemas, worker flags and batch/transcript lifecycle.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/mcp-over-http
+  quote: 'Every request dispatches through the same handler the stdio loop uses: one registry, one set of schemas ([tools](../compiler/tools.md)), the same [bridge flags](#mcp-into-acp-sessions) (`--ephemeral`, `--only`, `--build-token`, `--packaged`, `--serve-files`), the same transcript under `<set-id>/trace/` in the [log directory](../compiler/jazyk-folder.md#logs). The batch lifecycle (`begin_goals`, the write tools, `mark_goal_done`, `done`) behaves identically, because it is the same code.'

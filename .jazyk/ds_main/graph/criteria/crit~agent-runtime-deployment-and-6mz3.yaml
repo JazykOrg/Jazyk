@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-deployment-and-6mz3
+requirement: req:agent-runtime-deployment-and-6akk
+statement: Drain a run with pending and active work. Admission closes, the same job suspends at a durable boundary and releases ownership without a terminal finish event.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/deployment-and-stop
+  quote: Deployment suspension differs from user Stop. Draining closes new admission and allows in-flight operations to reach a durable boundary. It then suspends the same job and releases ownership. No terminal finished event is emitted for suspension.

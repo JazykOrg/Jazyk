@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-hosting-0xhx
+statement: Site deployment runs on master pushes changing the site or workflow and manual dispatch. It assumes an IAM role via OpenID Connect with no long-lived GitHub key.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/hosting
+  quote: The GitHub Actions workflow runs the same script on pushes to `master` that touch `site/` or the workflow file, and on manual dispatch. It assumes an IAM role through OpenID Connect; no long-lived key is stored in GitHub.

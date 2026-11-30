@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-open-changeset-0kgd
+requirement: req:jazyk-folder-open-changeset-4z7q
+statement: Given open staged work expires without explicit discard, its effective lock ends while its staged payload and last full-event manifest remain local.
+given: Given open staged work expires without explicit discard,
+then: its effective lock ends while its staged payload and last full-event manifest remain local.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/open-changeset-records
+  quote: |-
+    `local/open/<work-id>/manifest.yaml` projects the latest full event, including the
+    owner epoch, opening generation, heartbeat and expiry. `events.jsonl` records
+    accepted staged calls and lifecycle events. `local/journal/open-work.jsonl` records
+    the lifecycle audit. Runtime snapshots remain local. These
+    records never enter Git or source/delivery exports. Expiry unlocks work and never
+    deletes it. Explicit discard removes staged payload and retains a small lifecycle
+    audit receipt.

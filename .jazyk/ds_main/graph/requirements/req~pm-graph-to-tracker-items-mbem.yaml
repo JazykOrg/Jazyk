@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pm-graph-to-tracker-items-mbem
+statement: A flow view maps to a story grouping its member requirements in flow order.
+entities:
+- ent:project-management
+sources:
+- doc: docs/consumers/pm.md
+  section: /project-management/graph-to-tracker-items
+  quote: |-
+    - A flow [view](../compiler/model/view.md) (use case, sequence) maps to a story grouping
+      its member requirements in flow order.

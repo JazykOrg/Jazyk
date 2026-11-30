@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-the-product-zrpw
+requirement: req:wasm-the-product-s4rz
+statement: Read the browser deliverable tree. Its file entries expose ledger-bound entities, requirements and tests with recorded medium/build details.
+when: Read the browser deliverable tree.
+then: Its file entries expose ledger-bound entities, requirements and tests with recorded medium/build details.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-product
+  quote: '- `GET /api/deliverable`: the product files with the entities, requirements, and tests the ledger binds to each, and the recorded medium and build (the Files tree, the product form). - `GET /api/deliverable/file`: one file''s text with its resolved [sites](../consumers/gen.md#traceability), the code lenses of the product file viewer. `GET /api/deliverable/baseline` answers the file as it stood before the last generation, when the project carries that snapshot. - `GET /api/product/overview`: the product as the [overview](./gui.md#overview) shows it, a written product''s parts in reading order, a built product''s artifacts, or a program''s README and run commands.'

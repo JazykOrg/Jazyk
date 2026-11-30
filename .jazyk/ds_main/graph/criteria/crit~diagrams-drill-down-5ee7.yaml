@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-drill-down-5ee7
+requirement: req:diagrams-drill-down-pvej
+statement: The emitted PlantUML includes stable relative card links for all drawn entities. If only a link target changes, the PlantUML differs and the render cache treats it as changed.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/drill-down
+  quote: 'In the `.puml`, the element carries a PlantUML `[[...]]` hyperlink to the entity''s card: `[[../../docsgen/entities/<entity-slug>.md]]`, the same form as the collapsed-node link under [lifting and collapse](#lifting-and-collapse). The link is part of the emitted text, so it takes part in determinism and in the skip rule.'

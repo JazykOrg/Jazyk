@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-gc-goals-vm87
+requirement: req:graph-gc-goals-ec91
+statement: A GC mutation can open a new compile review after its checkpoint. Repeated inverse natural-key or containment choices reach the flip guard and stop churning the same target.
+kind: boundary
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/gc-goals
+  quote: 'GC mutations are ordinary changesets: they open compile goals like any other commit, and [flip detection](./reconciler.md#flip-detection) bounds the alternation: a natural key flipping between the classes, or a child reparented back and forth between the same two parents (the reparent flip, which `group_entities`, `dissolve_entity`, and the sweep''s dissolve can all cause).'

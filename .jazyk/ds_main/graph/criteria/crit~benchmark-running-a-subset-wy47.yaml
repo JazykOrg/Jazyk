@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-running-a-subset-wy47
+requirement: req:benchmark-running-a-subset-133n
+statement: Given the caller requests an unknown case name, the command refuses and lists the available names.
+given: Given the caller requests an unknown case name,
+then: the command refuses and lists the available names.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/running-a-subset
+  quote: An unknown case name is an error that lists the available names.

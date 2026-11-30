@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-answers-j5we~req:diagnostic-lifecycle-and-triage-t152
+verdict: consistent
+statements:
+  req:diagnostic-answers-j5we: 9d54f31ce5410a23
+  req:diagnostic-lifecycle-and-triage-t152: 5a72e809d458c634

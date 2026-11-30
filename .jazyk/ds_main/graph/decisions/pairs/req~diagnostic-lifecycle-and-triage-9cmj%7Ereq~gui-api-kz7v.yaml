@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-lifecycle-and-triage-9cmj~req:gui-api-kz7v
+verdict: consistent
+statements:
+  req:diagnostic-lifecycle-and-triage-9cmj: 74c94d19c6e2ff57
+  req:gui-api-kz7v: 726abcb33aea313f

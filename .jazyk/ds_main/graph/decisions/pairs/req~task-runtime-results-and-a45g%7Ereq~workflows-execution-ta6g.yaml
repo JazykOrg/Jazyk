@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:task-runtime-results-and-a45g~req:workflows-execution-ta6g
+verdict: consistent
+statements:
+  req:task-runtime-results-and-a45g: 3f964cd0565353aa
+  req:workflows-execution-ta6g: 82e193537d78eb07

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-drill-down-pvej~req:diagrams-the-emitters-cbm6
+verdict: consistent
+statements:
+  req:diagrams-drill-down-pvej: f59b2911e86aba68
+  req:diagrams-the-emitters-cbm6: d62fde48dec6997a

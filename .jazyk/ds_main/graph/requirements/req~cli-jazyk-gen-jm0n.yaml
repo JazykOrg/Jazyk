@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-gen-jm0n
+statement: CLI gen runs tier-four ledger work. It releases bind and generate when invoked, while verification remains outside generation gating.
+entities:
+- ent:cli-generation-and-verification
+- ent:generation
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-gen
+  quote: '`jazyk gen [entity...]` runs the built-in [generation](../consumers/gen.md) worker over the ledger goals: [`bind`](../compiler/goals/bind.md), [`generate`](../compiler/goals/generate.md), and [`verify`](../compiler/goals/verify.md) sit on the same board at tier 4. `bind` and `generate` are gated by the generate [release](../compiler/control-plane.md#modes-and-releases), and `jazyk gen` is that release. `verify` is not release-gated (verification writes nothing into the deliverable).'

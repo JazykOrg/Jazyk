@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-node-files-d252~req:identity-the-natural-key-under-j7bf
+verdict: consistent
+statements:
+  req:graph-node-files-d252: 895a4d6d1a462859
+  req:identity-the-natural-key-under-j7bf: bd333f5ea8e8bff5

@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:identity-operations-preserve-t740
+statement: Renaming preserves node ID. A merge preserves the survivor and directs absorbed IDs to it.
+entities:
+- ent:graph-mutations
+sources:
+- doc: docs/compiler/concepts/identity.md
+  section: /identity/operations-preserve-identity
+  quote: |-
+    A rename is an update that keeps the id. `ent:shopping-cart` stays `ent:shopping-cart`
+      after a rename to `Basket`. The slug goes stale; the identity does not.
+    - A merge keeps one id. The absorbed id leaves a redirect to the survivor, so anything
+      holding the old id still lands on the right node. See
+      [mutations](../graph.md#mutations).

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-manual-releases-p1pd
+requirement: req:distribution-manual-releases-tpxn
+statement: Exercise a draft release fixture and confirm drafts are found before tag publication. Existing versions require exact prepared bytes, and retries reuse retained artifacts.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: Drafts are located through the release list before their tag is published. Existing versions must match the prepared bytes. Published content is never replaced. Rerun failed jobs to reuse retained artifacts after partial publication.

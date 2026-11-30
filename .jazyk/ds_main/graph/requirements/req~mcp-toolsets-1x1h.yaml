@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-1x1h
+statement: A matcher repair that would affect a second set is refused. Preview is read-only.
+entities:
+- ent:mcp-toolsets
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: A repair that would change another set's selection is refused toward project settings. A preview does not write.

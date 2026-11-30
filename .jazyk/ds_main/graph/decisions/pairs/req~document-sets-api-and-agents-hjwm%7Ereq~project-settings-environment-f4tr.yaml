@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-api-and-agents-hjwm~req:project-settings-environment-f4tr
+verdict: consistent
+statements:
+  req:document-sets-api-and-agents-hjwm: f8542c045a68dd7b
+  req:project-settings-environment-f4tr: b5c77002e7497bf7

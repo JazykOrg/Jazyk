@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:dedupe-candidates-hints-9qjq
+requirement: req:dedupe-candidates-hints-5mch
+statement: The candidate evidence names both full entities, ranking components, common words, differing mention documents, shared requirements and family, and includes the judgment skill and permitted merge and diagnostic tools.
+kind: positive
+source:
+  doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/hints
+  quote: 'The hint computer emits, per goal: - `load <ent:a>` and `load <ent:b>`: both entities in full. - `score <s> (tokens <t>, documents <d>; shared: <tokens>)`: the change, with the documents that mention one and not the other. - `load <req>` for the statements that name both entities, when any do: the documents'' own evidence that the two are one thing or two. - `load <ent>` for a parent or a child of either, when the two sit in different branches of the containment tree: two same-named children of two parents are two entities. - `skill judgment`. - `merge_entities`, `report_diagnostic`: the tools that resolve the kind.'

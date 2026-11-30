@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-authored-intent-3nqd
+requirement: req:diagrams-authored-intent-ay4e
+statement: Where a set of graph relations exceeds a selected subset, the authored relationship pressure count equals only the chosen relations before any render lifting.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/authored-intent
+  quote: Relationship limit counts respect authored relationship selection before lifting.

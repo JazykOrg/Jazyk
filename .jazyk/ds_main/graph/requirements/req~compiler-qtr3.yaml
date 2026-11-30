@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-qtr3
+statement: The graph is the build artifact. Builds edit the graph in place.
+entities:
+- ent:semantic-graph
+- ent:build
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler
+  quote: The graph is the build artifact. It is edited in place, never regenerated.
+- doc: docs/compiler/model.md
+  section: /model
+  quote: The compiler maintains one semantic graph per document set. The graph is the build artifact.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-the-scope-root-2rv3
+requirement: req:levels-the-scope-root-302v
+statement: Address the public scope root through a goal target, structural view or loaded context. Each resolves the same root through scope:public rather than requiring a synthetic entity ID.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/the-scope-root
+  quote: Where a goal, a view, or a loaded set needs a target for it, the address is `scope:<scope>`. E.g. `scope:public` for the default scope.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-native-request-k9wb~req:project-settings-llm-ccch
+verdict: consistent
+statements:
+  req:document-sets-native-request-k9wb: 92b08936d31bccbb
+  req:project-settings-llm-ccch: b0cf96083bc6e700

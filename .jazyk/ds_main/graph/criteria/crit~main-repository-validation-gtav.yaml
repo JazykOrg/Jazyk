@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-repository-validation-gtav
+requirement: req:main-repository-validation-1dwe
+statement: 'Resolve the default engine CI job commands: it runs the formatting check, locked test-profile Rust tests, the standalone WASM check and runtime-worker Go tests.'
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Its default checks use the formatting check, the Rust test profile, the standalone WASM check, and the Go helper tests.

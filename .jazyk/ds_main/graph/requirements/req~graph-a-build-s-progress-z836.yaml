@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-a-build-s-progress-z836
+statement: Each active build has a run file named after its worker, distinct from concurrent builds.
+entities:
+- ent:build-progress-records
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/a-build-s-progress
+  quote: '`local/runs/<run>.yaml` holds one running graph build''s own progress (a `jazyk compile`, a GUI build job), so two builds on one set never overwrite each other''s ([concurrent work](./control-plane.md#concurrent-work)). `<run>` is the build''s worker id, the one its open `build` entry names.'

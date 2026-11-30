@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-checks-yxz9
+requirement: req:compilation-checks-2h4b
+statement: Build a state machine containing an unreachable state or ambiguous transition. The deterministic check reports the corresponding issue on the machine.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'State machine checks, wherever transitions exist: `unreachable-state`, `dead-end-state`, `nondeterministic-transition`, `unhandled-event` ([state machine](./model/state-machine.md#checks)).'

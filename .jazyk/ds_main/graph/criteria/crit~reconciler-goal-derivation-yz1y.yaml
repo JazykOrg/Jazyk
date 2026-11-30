@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-goal-derivation-yz1y
+requirement: req:reconciler-goal-derivation-6ht7
+statement: Given an otherwise unchanged active build records a goal as parked and the board is consulted again, the fresh board reflects the current build's parked state instead of reading a persisted board snapshot.
+given: Given an otherwise unchanged active build records a goal as parked and the board is consulted again,
+then: the fresh board reflects the current build's parked state instead of reading a persisted board snapshot.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation
+  quote: 'Compilation is a goal board. A goal is one unit of work the harness holds evidence for: a dirty section, a revised statement, a dangling view member, a crossed limit. The board is derived, never stored. `derive_goals` recomputes it from disk whenever it is consulted: at the start of a build, after every commit, on every `goals` call over [MCP](../frontends/mcp.md#compilation-over-mcp), and for the [GUI board](../frontends/gui.md#board). The inputs are the documents, the graph with its decisions and sources, the ledger, and, inside a running build, that build''s progress ([a build''s progress](./graph.md#a-builds-progress)): the goals it parked and the reopen counts.'

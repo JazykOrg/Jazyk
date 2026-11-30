@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-open-work-tools-q97a
+requirement: req:tools-open-work-tools-bdd5
+statement: Unstage withdraws whole atomic calls and rejects dependent partial removals. Same-owner resume uses its receipt token; expired adoption changes token and epoch.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/open-work-tools
+  quote: |-
+    `unstage({mutationIds})` withdraws selected atomic staged calls and validates the
+    remaining changeset. Whole atomic calls are withdrawn together. Dependent
+    creates cannot be withdrawn without their consumers. Withdrawal invalidates goal
+    claims, which must be marked again against the retained work. `begin_goals({workId, ownerToken})` resumes owned persisted work.
+    The opening reply supplies `ownerToken`; discovery never reveals it. Adoption
+    rotates the token and advances the owner epoch.

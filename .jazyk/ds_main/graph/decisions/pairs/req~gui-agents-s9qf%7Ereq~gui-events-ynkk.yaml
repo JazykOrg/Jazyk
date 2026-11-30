@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-agents-s9qf~req:gui-events-ynkk
+verdict: consistent
+statements:
+  req:gui-agents-s9qf: 561d5842d581d9b8
+  req:gui-events-ynkk: a8495701208b1c09

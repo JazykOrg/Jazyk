@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-store-version-5s85
+requirement: req:graph-store-version-tebc
+statement: Given store.yaml exists but cannot be read, opening reports store-unreadable and does not move that file to an archive.
+given: Given store.yaml exists but cannot be read,
+then: opening reports store-unreadable and does not move that file to an archive.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/store-version
+  quote: 'A `store.yaml` that exists and does not parse is not a version mismatch. The store is read-only with `store-unreadable` naming the file, and a build does not archive it: a torn or hand-broken file never costs the graph.'

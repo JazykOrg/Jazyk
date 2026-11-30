@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-x0ce
+requirement: req:mcp-toolsets-5sxz
+statement: A comma-separated toolset selector exposes the union of the selected toolsets.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: 'The argument names what the serving is for. One serving can carry several, comma separated; each adds its tools to the union:'

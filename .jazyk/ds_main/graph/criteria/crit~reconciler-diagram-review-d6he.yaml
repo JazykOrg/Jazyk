@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-diagram-review-d6he
+requirement: req:reconciler-diagram-review-3xtx
+statement: Given a stored heuristic suppression with ten baseline candidates and unchanged rule and boundary, two cumulative qualifying additions expire the suppression.
+given: Given a stored heuristic suppression with ten baseline candidates and unchanged rule and boundary,
+then: two cumulative qualifying additions expire the suppression.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/diagram-review
+  quote: A suppression stores its baseline candidate identities and semantic hashes. It expires at cumulative growth or churn of `max(1, ceil(baseline / 5))`, a changed boundary or rule, or human unsuppression.

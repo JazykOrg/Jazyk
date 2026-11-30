@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-roles-f1be~req:control-plane-workers-and-open-cxsx
+verdict: consistent
+statements:
+  req:acp-roles-f1be: 683c8fab75c76388
+  req:control-plane-workers-and-open-cxsx: 517c64461bac33b6

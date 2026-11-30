@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-enumerations-feac
+statement: Anchor separately testable list obligations on the items rather than the lead-in.
+entities:
+- ent:extraction
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/enumerations
+  quote: 'A sentence ending in a colon followed by a list is a claim about the items. The lead-in sentence alone states nothing the items do not, so requirements anchor on the items: - An item that states its own testable obligation gets its own requirement, quoting that item''s line verbatim. An operations list is the common case: each operation is separately built and separately tested.'

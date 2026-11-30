@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:place-anchors-gate-928g
+requirement: req:place-anchors-gate-s8vz
+statement: Disconnect an MCP placement session after accepted staging. Its work remains recoverable, and an explicit partial checkpoint can publish valid placements without completing undecided ones.
+kind: positive
+source:
+  doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/gate
+  quote: |-
+    Ending an MCP session without `done` leaves accepted placements staged for
+      [recovery](../../frontends/mcp.md#recoverable-changesets). Use
+      `done({checkpoint: true})` to save valid partial work while unclaimed goals remain
+      open. An undecided proposal still prevents claiming the goal
+      ([commit](../sessions.md#commit)).

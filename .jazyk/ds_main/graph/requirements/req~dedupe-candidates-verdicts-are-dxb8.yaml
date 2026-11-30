@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:dedupe-candidates-verdicts-are-dxb8
+statement: Keep a persisted lookalike separate decision containing pair score from the committing graph, so no-op rebuilds do not reask. A merge deletes one endpoint and needs no decision.
+entities:
+- ent:garbage-collection-goal
+sources:
+- doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/created-when/verdicts-are-remembered
+  quote: 'A kept pair must not be asked about again on every build: a no-op rebuild derives zero goals. Each pair kept apart is a decision in the graph, `graph/decisions/lookalikes/<a~b>.yaml` ([the .jazyk folder](../jazyk-folder.md#graphdecisionskindidyaml)), with the pair''s score at judgment. - Resolving the goal with `separate` writes the decision with the pair''s score at judgment. The score is the formula''s value over the graph as the session''s changeset commits (an alias the session added counts). A merge needs no decision: one of the ids is gone, and the pair with it.'

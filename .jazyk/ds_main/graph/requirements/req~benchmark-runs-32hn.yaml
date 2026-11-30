@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-runs-32hn
+statement: The benchmark uses agent-run serving to grade an external agent.
+entities:
+- ent:agent-run-benchmarks
+- ent:acp-agent
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/runs
+  quote: An external agent is graded through the [agent-run serving](#agent-run-benchmarks).

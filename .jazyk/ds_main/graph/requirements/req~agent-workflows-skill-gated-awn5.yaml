@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-skill-gated-awn5
+statement: Results referencing locked tools report lockedTools with listing skills and lockedToolsNote. Recognize single-word tool names only in code context or preceding a parenthesis.
+entities:
+- ent:conversational-policy
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/skill-gated-tools
+  quote: 'A tool result or error that names a locked tool carries `lockedTools`, each such tool with the skills that list it, and `lockedToolsNote`, the instruction to read one. A one-word tool name such as `goals` counts only as code: in backticks or before `(`.'

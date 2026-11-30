@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-m374
+requirement: req:bind-5nh2
+statement: An explicit binding action over already existing source can create the requirement’s binding without performing generation.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding
+  quote: Binding can run inside generation or as an explicit action over existing source. It is not a mandatory phase before implementation. A requirement enters the graph knowing nothing about the deliverable.

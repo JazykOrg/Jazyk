@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-the-control-plane-over-mcp-yb9c~req:tools-conversational-graph-edits-ngkj
+verdict: consistent
+statements:
+  req:mcp-the-control-plane-over-mcp-yb9c: c9377e4de4b27287
+  req:tools-conversational-graph-edits-ngkj: 272a3189abaadf79

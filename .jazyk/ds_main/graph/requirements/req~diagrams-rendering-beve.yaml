@@ -1,0 +1,32 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-rendering-beve
+statement: On each commit, the renderer computes deterministic PlantUML for each authored view from the saved graph and view. It writes the PlantUML and attempts to render the adjacent SVG when the PlantUML differs from disk or either output is missing. It skips SVG rendering when the PlantUML matches and the SVG exists. The graph has no separate diagram element model.
+entities:
+- ent:renderer
+- ent:diagram
+- ent:jazyk
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/rendering
+  quote: |-
+    - On each commit the renderer computes deterministic PlantUML for each authored view.
+      The same store snapshot and view produce byte-identical `.puml`. If the computed text
+      differs from its saved file or either output is missing, the renderer writes the
+      `.puml` and attempts to render the adjacent `.svg`.
+    - The renderer is skipped for a view whose emitted `.puml` equals the file already on
+      disk and whose `.svg` exists. Most commits touch few views, so most renders are
+      skipped.
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/rendering
+  quote: The renderer is skipped for a view whose emitted `.puml` equals the file already on disk and whose `.svg` exists. Most commits touch few views, so most renders are skipped.
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-renderer
+  quote: The [renderer](./diagrams.md) evaluates every view on each commit and regenerates changed output.
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: |-
+    Diagrams are projections. Each commit computes PlantUML from graph facts and authored views. Changed or missing
+    outputs are written and rendered as needed ([diagrams](./compiler/diagrams.md)). The
+    graph stores facts and views without separate diagram elements. Downstream consumers work

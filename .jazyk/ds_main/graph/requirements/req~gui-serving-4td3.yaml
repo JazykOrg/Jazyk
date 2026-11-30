@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-serving-4td3
+statement: Each start creates a session token. API and LSP requests use a bearer header or token query value, and protected requests without the token return 401 unless --no-token is set. Ping and CORS preflight are exempt from token checks.
+entities:
+- ent:local-gui-serving
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: 'Each start mints a random session token, embedded in the URL the browser opens. Protected API and LSP requests carry it (`Authorization: Bearer` or a `token` query parameter). A protected request without it gets `401`. Ping and CORS preflight do not need a token. The token keeps other local processes from spending LLM budget or writing documents through the API. `--no-token` disables the check, for frontend development.'

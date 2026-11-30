@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-lifting-and-collapse-qq1f
+requirement: req:diagrams-lifting-and-collapse-pfh1
+statement: Opposing directed dependencies retain their directions between two shown nodes. Opposing associations with the same shown pair are grouped into one undirected relation.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/lifting-and-collapse
+  quote: Contributions landing on the same shown pair collapse to one arrow per direction and type (an `association` collapses both directions, since it draws without an arrowhead).

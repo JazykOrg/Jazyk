@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-rc3j
+requirement: req:diagnostic-jent
+statement: For a model-owned finding, a scoped mutation call reports and resolves it with evidence. A deterministic fixture separately derives the relevant harness checks without relying on a model report.
+kind: positive
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic
+  quote: 'Diagnostics enter the graph through the `report_diagnostic` and `resolve_diagnostic` [write tools](../tools.md#write-tools). Sessions file the judged rules (`contradiction`, `duplicate-entity`, `duplicate-requirement`, `missing-link`, `ambiguity`, `lint`, `decision`, `nonconformant-instance`) and no others. The harness files the rest: the deterministic [checks](../compilation.md#checks), the commit that lands a `derived` or `decree` fact, generation, and decompilation.'

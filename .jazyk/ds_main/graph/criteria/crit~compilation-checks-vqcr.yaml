@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-checks-vqcr
+requirement: req:compilation-checks-rteb
+statement: Remove the matching text of one saved quote while leaving its requirement visible. Stale-provenance reports that anchor when it remains unaddressed.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: '`stale-provenance`: an anchor no session addressed, a quote that fails to locate.'

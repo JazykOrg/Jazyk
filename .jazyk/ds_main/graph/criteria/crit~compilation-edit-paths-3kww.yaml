@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-3kww
+requirement: req:compilation-edit-paths-scfy
+statement: Edit a quote-provenanced fact from the inspector using the corresponding dual-write tool. Its source sentence and the graph quote change together.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'Edit a quote-provenanced fact through a diagram, the GUI inspector, or chat. The fact''s provenance names the sentence, so the edit is a dual write ([dual-write tools](../frontends/acp.md#dual-write-tools): `revise_requirement`, `add_requirement`, `retract_requirement`, `edit_fact`).'

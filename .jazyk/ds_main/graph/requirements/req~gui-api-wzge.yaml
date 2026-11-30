@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-wzge
+statement: '`GET /api/feedback` returns recent caller-attributed feedback newest first, default 200 and maximum 2000 records. An absent or unreadable log returns an empty list.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/feedback?limit=`: the [feedback log](../compiler/tools.md#feedback-tool), newest first, capped (default 200, maximum 2000). Each entry carries the model''s report plus the references that name its caller. An unreadable or absent log is an empty list, never an error.'

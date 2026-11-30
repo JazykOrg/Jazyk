@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-executors-2nh8~req:reconciler-bubbling-srd5
+verdict: consistent
+statements:
+  req:control-plane-executors-2nh8: 2f2ff91f5a20e7e7
+  req:reconciler-bubbling-srd5: b01b9961eec3ea7c

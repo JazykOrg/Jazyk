@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-registry-cptt
+requirement: req:graph-the-registry-zygk
+statement: Given an unoverridden sequence view has 9 listed participants and then 13, participants-per-sequence-view opens optional then mandatory split-view work.
+given: Given an unoverridden sequence view has 9 listed participants and then 13,
+then: participants-per-sequence-view opens optional then mandatory split-view work.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: '| `participants-per-sequence-view` | 8 | 12 | `split-view` |'

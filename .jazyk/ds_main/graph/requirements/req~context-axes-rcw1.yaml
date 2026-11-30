@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-axes-rcw1
+statement: The requirements axis connects entities, source sections, and their obligations. The next hop visits linked entities and their requirements.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/axes
+  quote: '`requirements`: from an entity, its requirements; from a section, the requirements sourced from it; from a requirement, the entities it names. Hop 2 continues to the other entities those requirements tie the target to, and their requirements.'

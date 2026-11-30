@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:acp-embedded-agent
+name: ACP embedded agent
+definition: The embedded ACP agent adapts the shared runtime to the ACP session lifecycle, MCP connections, model selection and ACP child-turn updates.
+parent: ent:acp-agent
+mentions:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: 'ACP embedded agent: The embedded ACP agent adapts the shared runtime to the ACP session lifecycle, MCP connections, model selection and ACP child-turn updates.'

@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-qq6h
+requirement: req:reconciler-023p
+statement: Given the same disk snapshot is opened after a missed change notification and after duplicate notifications, both runs derive the same pending work from disk.
+given: Given the same disk snapshot is opened after a missed change notification and after duplicate notifications,
+then: both runs derive the same pending work from disk.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler
+  quote: |-
+    The reconciler derives the goal board on every read
+    ([what needs building](./graph.md#what-needs-building)). It reads the current
+    documents, graph decisions and sources, and [ledger](../consumers/gen.md#the-ledger).
+    A missed or duplicated change notification does not alter the board for the same
+    inputs. Pending alignment evidence and recoverable open changesets have their
+    own stored records. A clone or Git merge carries the committed evidence.

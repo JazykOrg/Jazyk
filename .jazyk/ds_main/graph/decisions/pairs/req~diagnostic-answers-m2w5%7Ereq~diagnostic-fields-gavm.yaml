@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-answers-m2w5~req:diagnostic-fields-gavm
+verdict: consistent
+statements:
+  req:diagnostic-answers-m2w5: 4de944b672d4cbd0
+  req:diagnostic-fields-gavm: aebfc324ac08611c

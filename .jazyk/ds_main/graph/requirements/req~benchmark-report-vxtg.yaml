@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-report-vxtg
+statement: A run without completions is unmeasured, exits nonzero, and saves no results or verdict.
+entities:
+- ent:benchmark-report-metrics
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: A run where no session ever produced a completion (e.g. the endpoint rejects every call) is reported as `unmeasured`, not `not capable`. Nothing was graded, so the run gets no verdict and no results entry, writes no results, and exits non-zero.

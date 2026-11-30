@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-coding-agents-pfrv
+statement: Coding setup preserves existing entries and comments and is idempotent. Missing programs and failed writes return a named error, and the launcher propagates the CLI exit code.
+entities:
+- ent:cli-launcher
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/coding-agents
+  quote: Setup preserves other entries and comments. Repeated setup is idempotent. Missing programs and failed configuration writes exit nonzero and name the problem. The launched CLI's exit code is the launcher's exit code.

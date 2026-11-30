@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:entity-containment-c0cb
+requirement: req:entity-containment-4x2m
+statement: Load a public scope root that has one parentless entity and a nested child. The root lists the parentless entity and the entity’s own level lists the child.
+kind: positive
+source:
+  doc: docs/compiler/model/entity.md
+  section: /entity/containment
+  quote: '- Levels. A node''s level is its set of direct children. The scope root (the parentless entities of a scope) is the top level, addressed as `scope:<scope>` where a goal or a view needs a target for it. See [levels](../concepts/levels.md#levels) and [the scope root](../concepts/levels.md#the-scope-root).'

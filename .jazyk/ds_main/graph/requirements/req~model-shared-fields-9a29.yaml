@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-shared-fields-9a29
+statement: Entity and view limits support a decreed per-node threshold. Raising the limit suppresses the goal until the count crosses the new threshold.
+entities:
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/model.md
+  section: /model/shared-fields
+  quote: '`limits`: `{<limit>: n}` on entities and views, a per-node bump above a built-in limit. Dismissing a size goal writes this field with decree provenance. The goal derives again only when the raised threshold is crossed. See [limits](./graph.md#limits).'
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/fields
+  quote: '- `limits` retains per-view human limit bumps.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-review-and-author-0b3k
+requirement: req:compilation-review-and-author-cknz
+statement: Read an existing entity through the context interface. The response returns its data without starting a model session.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/review-and-author-diagrams
+  quote: Reading entity context never starts a session.

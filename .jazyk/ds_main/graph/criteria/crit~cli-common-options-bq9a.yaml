@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-common-options-bq9a
+requirement: req:cli-common-options-n81g
+statement: CLI flags select the stated ACP profile; with the embedded profile, the configured endpoint and model are used and the supplied API key becomes a bearer credential.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/common-options
+  quote: '`--agent NAME`: the [ACP agent profile](../compiler/project-settings.md#acp) to use. - `--llm-base-url URL`: the LLM endpoint (used by the embedded agent).'

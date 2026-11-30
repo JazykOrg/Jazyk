@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:declare-edges-what-the-model-gye2~req:relationship-rendering-n2r2
+verdict: consistent
+statements:
+  req:declare-edges-what-the-model-gye2: 87d43b0eb7794221
+  req:relationship-rendering-n2r2: d7cdfb02ed45465e

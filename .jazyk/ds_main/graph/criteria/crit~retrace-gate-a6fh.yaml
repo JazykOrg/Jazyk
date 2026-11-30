@@ -1,0 +1,27 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:retrace-gate-a6fh
+requirement: req:retrace-gate-z3rq
+statement: Claim Retrace done while a target still has a dead pointer. The gate rejects it even with explanatory evidence; repointing or removing the last broken reference permits completion.
+kind: positive
+source:
+  doc: docs/compiler/goals/retrace.md
+  section: /the-retrace-goal/gate
+  quote: |-
+    Nothing on the target points at a dead or missing node, over the store plus what the
+    session has staged:
+
+    - A view: every id in `members`, `excluded`, and `collapse` exists.
+    - An entity: `parent` exists; every attribute's provenance names live nodes or a quote
+      that locates; a `from` list names live nodes.
+    - A requirement: `entities`, every edge end, `transition.subject`, and `from` name live
+      nodes.
+    - A target deleted in this session passes: nothing is left to point.
+
+    `mark_goal_done({goal, justification, evidence?})` is validated against this and
+    rejected naming the reference still dangling. `evidence` may list one disposition per
+    dangling reference (`repaired`, `re-derived`, `dropped`, `deleted`) for the journal;
+    the gate reads the graph, not the list. `done` runs the same gate over every goal in
+    the batch and the per-mutation gates ([validation gates](../graph.md#validation-gates)):
+    `update_view` members exist, `delete_view` carries a reason, a re-anchored attribute's
+    quote locates.

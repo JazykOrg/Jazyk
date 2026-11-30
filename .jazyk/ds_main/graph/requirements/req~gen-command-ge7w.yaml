@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-command-ge7w
+statement: Named entities scope generation, force ignores unchanged facts, and the manual generation command stores its release.
+entities:
+- ent:incremental-regeneration
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/command
+  quote: |-
+    - Named entities restrict the run to their goals.
+    - `--force` ignores the fact-hash skip.
+    - In `manual` mode the command records the generate release
+      ([modes and releases](../compiler/control-plane.md#modes-and-releases)).

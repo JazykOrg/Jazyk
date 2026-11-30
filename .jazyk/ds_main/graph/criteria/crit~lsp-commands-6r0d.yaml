@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-commands-6r0d
+requirement: req:lsp-commands-cb1n
+statement: LSP compile starts one selected set and returns its identity immediately. Omission works only when exactly one set exists; otherwise no build starts and the response asks for a set.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/commands
+  quote: '- `jazyk.compile`: start a [build](../compiler/compilation.md#a-build) of one set, named by `setId`; a project with exactly one set may omit it. In a project with several sets a call without `setId` is refused with a message to choose a document set, and nothing starts. The reply names the started set and returns at once:'

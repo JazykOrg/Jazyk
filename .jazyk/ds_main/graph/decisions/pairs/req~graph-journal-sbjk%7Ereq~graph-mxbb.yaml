@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-journal-sbjk~req:graph-mxbb
+verdict: consistent
+statements:
+  req:graph-journal-sbjk: a70d189c810095dc
+  req:graph-mxbb: 649488516ba99120

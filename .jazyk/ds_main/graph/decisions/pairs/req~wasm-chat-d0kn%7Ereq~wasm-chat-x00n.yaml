@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-chat-d0kn~req:wasm-chat-x00n
+verdict: consistent
+statements:
+  req:wasm-chat-d0kn: ae3a48e6211c701a
+  req:wasm-chat-x00n: 4529baf6d2a3d43a

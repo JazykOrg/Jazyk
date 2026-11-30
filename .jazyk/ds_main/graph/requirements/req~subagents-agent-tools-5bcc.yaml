@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-agent-tools-5bcc
+statement: The Jazyk agent tools operate only on descendants of their caller.
+entities:
+- ent:sub-agents
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/agent-tools
+  quote: A Jazyk agent run lists five agent tools beside its serving's tools. They act only on the caller's own descendants.

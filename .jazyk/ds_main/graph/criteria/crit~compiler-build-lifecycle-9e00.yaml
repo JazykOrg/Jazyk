@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-build-lifecycle-9e00
+requirement: req:compiler-build-lifecycle-3n40
+statement: Run a build with an empty ready board. The CLI prints the initial summary and proceeds directly to checks.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: 'Derive the board. `jazyk compile` prints the summary first: `compile: N goals (k kind, ...), b blocked`. An empty board skips straight to the checks.'

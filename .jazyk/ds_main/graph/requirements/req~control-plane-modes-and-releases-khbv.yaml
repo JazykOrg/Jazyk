@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-modes-and-releases-khbv
+statement: Release inventories follow parser input selection and include matched opaque inputs. Unreadable inputs carry a marker instead of a content hash and cannot be approved as current.
+entities:
+- ent:control-plane
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: The document hash inventory follows the parser's [format handlers](./parsing.md#format-handlers) and includes matched opaque inputs. Files that cannot be read carry an unreadable marker instead of a content hash, so a release cannot make their stored content current.

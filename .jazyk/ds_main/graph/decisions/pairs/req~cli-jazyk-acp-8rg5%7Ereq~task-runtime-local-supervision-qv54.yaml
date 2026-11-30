@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-acp-8rg5~req:task-runtime-local-supervision-qv54
+verdict: consistent
+statements:
+  req:cli-jazyk-acp-8rg5: 74a4ffba931a667f
+  req:task-runtime-local-supervision-qv54: e85c158e2e2f0cdf

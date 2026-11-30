@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-glossary-n3j7
+statement: Glossary source links use the source heading’s GitHub-style anchor, with punctuation removed and without the complete section path.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/glossary
+  quote: 'relative links into the source documents, anchored by GitHub''s slug of the heading text: `docs/main.md#/warehouse-erp/backend` links to `../../docs/main.md#backend`, since a GitHub anchor is the heading alone, never the path, and a heading `main.ts` anchors as `#maints`, punctuation dropped, where the section reference reads `main-ts`).'

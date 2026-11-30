@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-node-kinds-mfk0
+statement: An instance uses an instantiation relationship to its type and stores values as attributes.
+entities:
+- ent:semantic-graph
+- ent:entity
+sources:
+- doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: An instance is an entity tied to its type by an `instantiation` relationship, its values on `attributes`.

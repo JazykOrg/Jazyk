@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-persisted-open-mz8p~req:task-runtime-results-and-nrx9
+verdict: consistent
+statements:
+  req:control-plane-persisted-open-mz8p: fbef7f9d024a9588
+  req:task-runtime-results-and-nrx9: 059a93f60bde7b72

@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-session-tasks-are-swept-when-h8rv
+requirement: req:gen-session-tasks-are-swept-when-3tac
+statement: Given build shutdown retires unused session tasks, identical inputs produce the same sweep result without a model call.
+given: Given build shutdown retires unused session tasks,
+then: identical inputs produce the same sweep result without a model call.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/session-tasks-are-swept-when-unused
+  quote: |-
+    The sweep makes no model call. A task whose last binding a session moved or pruned
+    leaves the list when that build ends, so the task list converges with the ledger.

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-execution-profile-fxvr
+statement: Read project instruction files and skills from snapshot. Receive host context and remote MCP in Execution.agent_context without connecting or running skill scripts. Host syncs managed AGENTS on create and before writable jobs; config writes refresh it.
+entities:
+- ent:agent-context
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: 'Hosted conversations receive the project''s [agent context](../frontends/agent-context.md) from the snapshot: instruction files and skills. The host''s global layer and its remote MCP servers arrive through `Execution.agent_context` ([hosted context](../frontends/agent-context.md#hosted-context)). The engine opens no connection for a remote server and never runs a skill script. The host creates the [jazyk section of `AGENTS.md`](../frontends/agent-context.md#the-jazyk-section-of-agentsmd) in a new project with `Workspace::sync_agents_md(true)` and refreshes it with `Workspace::sync_agents_md(false)` before a writable job. Configuration writes inside the engine refresh it as they do natively.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-mutations-zntg~req:review-entity-readiness-nzk4
+verdict: consistent
+statements:
+  req:graph-mutations-zntg: 8eeda6d3d47616d0
+  req:review-entity-readiness-nzk4: 2ed2cfe179f15a8a

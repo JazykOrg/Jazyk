@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:state-machine-rendering-1s4n
+statement: State rendering writes PlantUML under derived/diagrams/state keyed by slug and places the SVG alongside.
+entities:
+- ent:state-machine
+sources:
+- doc: docs/compiler/model/state-machine.md
+  section: /state-machine/rendering
+  quote: The output lands at `<out>/derived/diagrams/state/<slug>.puml` with its `.svg` beside it. See [the emitters](../diagrams.md#the-emitters) and [output layout](../diagrams.md#output-layout).

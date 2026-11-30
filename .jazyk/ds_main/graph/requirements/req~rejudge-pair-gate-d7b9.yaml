@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:rejudge-pair-gate-d7b9
+statement: At done, validate each verdict and staged mutation. Batch settlements keep accepted verdict staging even if other entries are refused, with one justification and evidence per goal.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/gate
+  quote: '`done` runs the same gate over every goal in the batch and the per-mutation gates on what was staged ([validation gates](../graph.md#validation-gates)): `report_diagnostic` subjects exist, a prompt''s `old_text` locates in the section it names, a `delete_requirement` carries a reason. Staging nothing is the common correct outcome: every pair consistent, one `mark_goal_done` each, `done` with a one-line summary. A batch of pairs settles in one call: `settle_pairs({verdicts: [{goal, verdict, justification, ...}]})` takes one entry per goal (`consistent`, `duplicate`, `contradiction`, or `resolved`), stages the diagnostic the verdict carries or resolves the pair''s open one. A duplicate stages a merge. Each entry marks its goal done under the same gate, with the justification and evidence recorded per goal. An entry the gate refuses is reported with the rule and the repair while the other entries land ([goal tools](../tools.md#goal-tools)).'

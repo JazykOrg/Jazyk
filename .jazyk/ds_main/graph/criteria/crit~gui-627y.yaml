@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-627y
+requirement: req:gui-ec5f
+statement: The local GUI binds a loopback API with event stream and WebSocket LSP; the launched URL receives connection details, and dev mode opens Debug.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api
+  quote: '`jazyk gui [--port N] [--no-open] [--watch] [--gui-url URL] [--no-token] [--dev]` starts a loopback HTTP API over the [graph store](../compiler/graph.md), a live event stream, and the [language server](./lsp.md) over WebSocket. It opens `https://jazyk.dev` with connection details. `--dev` asks the application to open its Debug mode.'

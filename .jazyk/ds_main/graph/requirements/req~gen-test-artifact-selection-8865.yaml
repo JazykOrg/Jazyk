@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-test-artifact-selection-8865
+statement: Verification testPaths select an explicit nonempty list of project-relative artifacts. They cannot be combined with requirement or entity targets. Current bindings, live artifacts and supported runners are required before execution.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/command/test-artifact-selection
+  quote: |-
+    A verification job may supply nonempty `testPaths`, an exact list of project-relative
+    test files. It does not combine them with requirement or entity `targets`.
+    Every selected file must have a current recorded test binding. An unbound file,
+    missing artifact, changed requirement, or unsupported runner fails before the build
+    or any test starts. No empty selection means every test.

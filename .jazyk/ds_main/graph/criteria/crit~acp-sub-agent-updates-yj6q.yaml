@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-sub-agent-updates-yj6q
+requirement: req:acp-sub-agent-updates-hs6m
+statement: Capture a nested child result as a user_message_chunk at its parent. Check source identity and parent ancestry in its metadata.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/sub-agent-updates
+  quote: |-
+    A result delivered to a parent is a `user_message_chunk` with
+      `_meta.jazyk.input` carrying `source: {agentId}`, like any
+      [delivered input](#steering-active-turns). A result delivered to an idle parent
+      is sent between prompts. When the parent is a sub-agent, the update also carries
+      the parent's `_meta.jazyk.agent`.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-file-and-command-tools-6tam
+requirement: req:generate-file-and-command-tools-v79k
+statement: Given one UTF-8 line exceeds the file-read reply cap, the response returns a valid UTF-8 prefix and truncation indication, bounded by 64 KiB, with the full-file SHA-256.
+given: Given one UTF-8 line exceeds the file-read reply cap,
+then: the response returns a valid UTF-8 prefix and truncation indication, bounded by 64 KiB, with the full-file SHA-256.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/tools/file-and-command-tools
+  quote: '- `read_text_file({path, line?, limit?})`: one file''s content, path relative to the deliverable. `limit` defaults to 400 lines and the content is capped at 64 KiB. Content preserves the original UTF-8 bytes, including LF or CRLF line endings and a final newline. Delimiters count toward the byte cap. Concatenating complete pages reproduces the file exactly. The reply includes `hash`, the SHA-256 of the whole file, even when only part of its content is returned. When more lines remain the reply carries `truncated: true` and `nextLine`, so a bundle or a lockfile never floods the history the session resends every round. A single longer line returns a UTF-8-safe prefix within the same byte cap and `truncatedLine` names that line. The reply states that the rest of the line was omitted. `nextLine` advances to a following line only when one exists. Reads reject hidden paths, credential paths, Git internals and private compiler state and nested projects, even under a broad Source selection. The same rule checks the resolved symlink target and its owning project. Ordinary documents, build evidence and explicit `.github` files remain readable without requiring them to be Source.'

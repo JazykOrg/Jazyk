@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-where-sub-agents-run-3drp
+requirement: req:subagents-where-sub-agents-run-y06a
+statement: Start a child from the GUI while the root is idle. The child appears as a conversation and its events still reach the root ACP session.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/where-sub-agents-run
+  quote: and the GUI shows each sub-agent as a conversation. A turn a person started can run while the root conversation is idle. Its updates travel on the root session all the same.

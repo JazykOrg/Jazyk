@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-derivation-x423
+requirement: req:state-machine-derivation-m8as
+statement: Two otherwise matching transition contributions provide guards with different text. The derived arrows retain those guard texts as distinct; they are not resolved by evaluating either expression.
+when: Two otherwise matching transition contributions provide guards with different text.
+then: The derived arrows retain those guard texts as distinct; they are not resolved by evaluating either expression.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/derivation
+  quote: A transition with `from` equal to `to` is a handled event that leaves the state as it is. A `guard` is free text the model wrote to distinguish transitions; the harness compares guards as text and never evaluates them.

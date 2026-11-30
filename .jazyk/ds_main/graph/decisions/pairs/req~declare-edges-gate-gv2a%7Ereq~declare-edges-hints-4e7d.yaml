@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:declare-edges-gate-gv2a~req:declare-edges-hints-4e7d
+verdict: consistent
+statements:
+  req:declare-edges-gate-gv2a: aa01e6a9acd8e9a6
+  req:declare-edges-hints-4e7d: 681a90c9e0cfe65e

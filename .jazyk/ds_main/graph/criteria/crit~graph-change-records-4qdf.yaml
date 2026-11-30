@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-change-records-4qdf
+requirement: req:graph-change-records-s76q
+statement: Given a pair review rebases after an endpoint statement changes, the earlier verdict is not written for the changed pair.
+given: Given a pair review rebases after an endpoint statement changes,
+then: the earlier verdict is not written for the changed pair.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: |-
+    A rebased review only writes a verdict when both endpoint statements still
+    match the review's snapshot.

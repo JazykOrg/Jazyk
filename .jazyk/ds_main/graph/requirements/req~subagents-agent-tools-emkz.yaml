@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-agent-tools-emkz
+statement: wait_agents defaults to all running children and all-mode, permits any-mode and bounded wait, and returns a row per named child with completed results.
+entities:
+- ent:sub-agents
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/agent-tools
+  quote: '`wait_agents({ids?, mode?, wait_ms?})`: wait for sub-agents. `ids` defaults to the caller''s running children. `mode` is `all` (default) or `any`. `wait_ms` defaults to `AGENT_WAIT_DEFAULT_MS` and is capped at `AGENT_WAIT_MAX_MS`. Returns each named sub-agent''s row, with its result once its turn ended.'

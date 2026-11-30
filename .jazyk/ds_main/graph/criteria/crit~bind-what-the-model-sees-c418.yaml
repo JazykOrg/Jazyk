@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-what-the-model-sees-c418
+requirement: req:bind-what-the-model-sees-72ta
+statement: A Bind goal session whose opening carries the task execution contract receives the binding contract from begin_binding without a second copy of the execution contract.
+kind: positive
+source:
+  doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/what-the-model-sees
+  quote: 'The binding contract rides the tool reply, not the prompt, because the model must interleave jazyk''s package with its own file and shell work ([generation sessions](../sessions.md#generation-sessions)): A session whose batch holds a `bind` goal already carries the task execution contract in its opening prompt. Every session form assembles it the same way: an owned worker batch, a benchmark case, a snippet, a replay. Its `begin_binding` reply carries the full binding contract without repeating that execution contract. A standalone serving carries both contracts in the reply. The binding rules and package fields stay the same.'

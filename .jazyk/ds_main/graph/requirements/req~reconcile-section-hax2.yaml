@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconcile-section-hax2
+statement: Reconcile one changed, stale or unprocessed section by recording its stated requirements and supporting entities, repairing anchors and marking coverage. Contradiction judgment happens in later goals.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal
+  quote: |-
+    `reconcile-section` brings the graph in line with one section whose text changed, whose
+    anchors went stale, or that was never processed. The session reads the section body
+    with its diff marked, extracts the statements the section makes and the entities they
+    need, updates what drifted, addresses every stale anchor, and marks the section
+    `covered` or `non-normative`. It records the facts as stated, even when sections
+    disagree: judging is the job of the [`rejudge-pair`](./rejudge-pair.md) and
+    [`review-entity`](./review-entity.md) goals that follow, and `report_diagnostic` is not
+    in this toolset. A conflict noticed here is not lost; the judgment goals see the
+    statements side by side.

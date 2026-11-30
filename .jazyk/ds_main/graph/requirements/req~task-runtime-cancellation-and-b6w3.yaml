@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-cancellation-and-b6w3
+statement: Distinguish command outcome, collection and confirmed termination. Show cancelling until shutdown, reconcile unknown shutdown/publication, and preserve completed external writes and committed artifacts.
+entities:
+- ent:task-execution
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/cancellation-and-limits
+  quote: The run distinguishes command outcome, collection completeness, and confirmed termination. It says cancelling until the provider confirms shutdown. Unknown shutdown remains subject to reconciliation. Cancellation does not roll back a completed external write or an already committed artifact. Unknown publication outcomes require inspection before retry.

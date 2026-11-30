@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-locations-96k4
+requirement: req:diagnostic-locations-rc9b
+statement: With redirects, a provenance cycle and derived relationships, machines or views in a fixture, projection resolves live IDs and reaches only valid source evidence without looping or dropping a project-wide finding.
+kind: boundary
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/locations
+  quote: '- Derived provenance follows `from` references. Redirects resolve before traversal. Cycles stop at visited nodes. - A relationship follows its contributing requirements. A state machine follows its subject and transition requirements. A view follows its provenance and members.'

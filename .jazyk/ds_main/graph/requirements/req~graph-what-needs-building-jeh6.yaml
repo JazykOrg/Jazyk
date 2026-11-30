@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-what-needs-building-jeh6
+statement: Work derives as goals from documents, committed graph, decisions, sources, and ledger. Restart, merge, clone and edits derive work from current state.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building
+  quote: 'Work to do is never stored. Every derivation computes it from what is there: the documents on disk, the committed graph, its decisions and sources, and the ledger. A build that stops anywhere loses nothing, and the next one finds the same work again; a merge, a clone, and a hand edit need no bookkeeping, because the next derivation looks at the result. The [reconciler](./reconciler.md#goal-derivation) turns each finding into a goal.'

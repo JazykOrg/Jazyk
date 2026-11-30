@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-convergence-b800~req:compiler-the-control-plane-aaks
+verdict: consistent
+statements:
+  req:compilation-convergence-b800: 418dd213620d3cca
+  req:compiler-the-control-plane-aaks: 3f037abeae6f1da1

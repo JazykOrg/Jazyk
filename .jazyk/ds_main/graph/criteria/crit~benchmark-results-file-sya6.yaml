@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-results-file-sya6
+requirement: req:benchmark-results-file-nska
+statement: Given a model produces a new measured result after an earlier run, the per-model scorecard updates in place and the machine-wide raw history keeps the earlier record.
+given: Given a model produces a new measured result after an earlier run,
+then: the per-model scorecard updates in place and the machine-wide raw history keeps the earlier record.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/results-file
+  quote: The entry updates in place per model. Analysis history lives in the scorecard (`bootstrap/VALIDATION.md`); the raw run history is machine-wide (below).

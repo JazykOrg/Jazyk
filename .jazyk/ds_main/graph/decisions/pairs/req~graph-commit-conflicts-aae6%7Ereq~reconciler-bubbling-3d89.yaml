@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-commit-conflicts-aae6~req:reconciler-bubbling-3d89
+verdict: consistent
+statements:
+  req:graph-commit-conflicts-aae6: 1736601e9b4db8f5
+  req:reconciler-bubbling-3d89: 3441d94543abcbad

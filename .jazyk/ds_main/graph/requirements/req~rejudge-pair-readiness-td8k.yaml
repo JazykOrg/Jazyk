@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:rejudge-pair-readiness-td8k
+statement: Correcting a drifted obligation changes its statement hash and reopens the pair with the new cause. A subsequent judgment without edits can settle it.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/readiness
+  quote: '- A statement the session repairs before judging (`update_requirement` on a drifted `statement`) changes its statement hash, so the pair derives again with the new cause ([bubbling](../reconciler.md#bubbling)). The second judgment stages nothing, and the cascade ends there: that is the fixed point.'

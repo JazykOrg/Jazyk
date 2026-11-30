@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-unattached-remainder-0w0h
+requirement: req:gen-the-unattached-remainder-0hjm
+statement: Given an entity owns one unclaimed implementation file and the deliverable also has shared support, the recording-time unattached measure covers the owned file and excludes shared support.
+given: Given an entity owns one unclaimed implementation file and the deliverable also has shared support,
+then: the recording-time unattached measure covers the owned file and excludes shared support.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/invented-choices/the-unattached-remainder
+  quote: |-
+    The deliverable itself measures how much was invented. Generated mass attached to no
+    requirement is exactly the invented detail, and the ledger already computes attachment
+    ([traceability](#traceability)). At record time the harness measures each entity's
+    unattached remainder over the files it owns (support files excluded):

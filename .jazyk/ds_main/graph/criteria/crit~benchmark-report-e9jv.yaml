@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-report-e9jv
+requirement: req:benchmark-report-ecyy
+statement: Given a tier contains cases with scores one and zero, its reported mean score is one half.
+given: Given a tier contains cases with scores one and zero,
+then: its reported mean score is one half.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: 'per-tier scores: the mean case score for `extraction`, `review`, `structure`, `generation`, and `verification`.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-modes-and-releases-tz69~req:document-sets-cli-and-lsp-yb21
+verdict: consistent
+statements:
+  req:control-plane-modes-and-releases-tz69: ac09717e90921634
+  req:document-sets-cli-and-lsp-yb21: 5f90fe94490dabb8

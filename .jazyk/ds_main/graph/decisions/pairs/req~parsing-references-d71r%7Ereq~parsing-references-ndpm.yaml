@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-references-d71r~req:parsing-references-ndpm
+verdict: consistent
+statements:
+  req:parsing-references-d71r: a83946acc508dcbd
+  req:parsing-references-ndpm: b1a89f7dfaaa5987

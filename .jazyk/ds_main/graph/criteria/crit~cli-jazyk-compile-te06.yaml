@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-compile-te06
+requirement: req:cli-jazyk-compile-0a6r
+statement: Compile uses the configured ACP profile for worker sessions, never runs more concurrent sessions than its max_sessions, and keeps the agent process available for the run.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: Sessions run as [ACP worker sessions](./acp.md#worker-sessions) against the configured [agent](../compiler/project-settings.md#acp), up to the profile's `max_sessions` at once ([concurrent work](../compiler/control-plane.md#concurrent-work)); the agent process lives for the run.

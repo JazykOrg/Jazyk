@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:verify-gate-e1aw
+statement: Harness records exit code and output for programmatic rows without a model. Non-executable runs report runner-failed without a verdict and remain available to retry.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/gate
+  quote: '- A programmatic row resolves without a session: the harness records the exit code and the output tail, and the journal entry names the goal with the command as its justification. Zero LLM calls. - A run that could not execute (exit `127` or `126`, or every executed row failing with identical evidence once the command line is stripped) records `runner-failed`, leaves the verdict at `none`, and fails the goal with that reason: a broken machine never reads as a failing deliverable, and a build whose tests cannot run does not converge ([a test that could not run says nothing](../../consumers/gen.md#a-test-that-could-not-run-says-nothing)). The next build derives the goal again and retries.'

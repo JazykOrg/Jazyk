@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-draft-goals-ac70
+statement: Drafting uses the executor for its goal kind, read-only deliverable evidence, and one session and draft per scope.
+entities:
+- ent:decompilation
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/draft-goals
+  quote: |-
+    Drafting is code-reading work, so the executor resolves per goal kind
+    ([executors](../compiler/project-settings.md#executors),
+    [dispatch](../compiler/control-plane.md#dispatch)). The embedded agent runs the goal as a
+    session with read-only file tools over the deliverable; an attached coding agent with its
+    own tools is the better executor and the default dispatch target. One session per scope,
+    one draft per session.

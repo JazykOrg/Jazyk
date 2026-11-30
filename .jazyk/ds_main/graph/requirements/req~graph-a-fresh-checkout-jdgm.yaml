@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-a-fresh-checkout-jdgm
+statement: Load reconstructs derived kinds and source-derived mentions. The next build tail writes derived outputs.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/a-fresh-checkout
+  quote: The derived kinds and the by-reference mentions are recomputed at load. `derived/` is rewritten at the next build's tail.

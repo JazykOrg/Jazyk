@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-editor-setup-qcm9
+statement: Editor adapters launch the native language server. Only an explicit compile command starts a build. Standard LSP features and optional rendering depend on client support.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/editor-setup
+  quote: Editor adapters launch the existing native server. They never compile documents or call a model on their own; only the explicit `jazyk.compile` command starts a build. Diagnostics, hover, definitions, references, completion and quick fixes use standard LSP. Client support determines diagram images, code lenses, and server-driven navigation. Freeform diagnostic answers remain available through the CLI and ACP chat.

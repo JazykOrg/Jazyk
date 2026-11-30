@@ -131,6 +131,27 @@ pub struct Unattached {
     pub markerless: bool,
 }
 
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Eq)]
+#[serde(
+    tag = "kind",
+    rename_all = "kebab-case",
+    rename_all_fields = "camelCase"
+)]
+pub enum EvidenceOrigin {
+    RuntimeSealed {
+        run_id: String,
+        input_digest: String,
+    },
+    CallerReported,
+    EngineObserved,
+}
+
+impl EvidenceOrigin {
+    pub(crate) fn for_verdict(self, verdict: &str) -> Option<Self> {
+        matches!(verdict, "pass" | "fail").then_some(self)
+    }
+}
+
 #[derive(Serialize, Deserialize, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct ReqRow {
@@ -158,6 +179,22 @@ pub struct ReqRow {
     pub exit_code: Option<i32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub evidence: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub evidence_origin: Option<EvidenceOrigin>,
+}
+
+impl ReqRow {
+    pub(crate) fn evidence_provenance(&self) -> Value {
+        fn visible(origin: Option<&EvidenceOrigin>) -> Value {
+            origin.map_or_else(|| json!({"kind":"untracked"}), |origin| json!(origin))
+        }
+        let criteria: serde_json::Map<String, Value> = self
+            .tests
+            .iter()
+            .map(|(id, test)| (id.clone(), visible(test.evidence_origin.as_ref())))
+            .collect();
+        json!({"headline":visible(self.evidence_origin.as_ref()),"criteria":criteria})
+    }
 }
 
 fn verdict_none() -> String {
@@ -180,6 +217,8 @@ pub struct CritTest {
     pub exit_code: Option<i32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub evidence: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub evidence_origin: Option<EvidenceOrigin>,
 }
 
 #[derive(Serialize, Deserialize, Clone)]
@@ -506,6 +545,16 @@ pub struct LedgerLock {
     path: PathBuf,
     #[cfg(not(target_arch = "wasm32"))]
     file: Option<std::fs::File>,
+}
+
+impl LedgerLock {
+    pub(crate) fn acquired(&self) -> bool {
+        #[cfg(not(target_arch = "wasm32"))]
+        if !crate::vfs::is_scoped() {
+            return self.file.is_some();
+        }
+        true
+    }
 }
 
 thread_local! {

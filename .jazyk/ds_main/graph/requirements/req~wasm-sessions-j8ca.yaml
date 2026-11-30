@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-sessions-j8ca
+statement: Browser model execution is asynchronous and serialized for project operations, with independent replies, Stop and steering. Deterministic APIs remain unchanged. A browser runs one session regardless of max_sessions.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/sessions
+  quote: Session execution is asynchronous. The worker serializes project operations while model replies, Stop and accepted steering remain deliverable independently. A model-driven request returns through an async WASM entry point. Deterministic reads retain their existing API values and routes. A build in a tab runs one session at a time, whatever the profile's `max_sessions` says ([scheduling](../compiler/reconciler.md#scheduling)).

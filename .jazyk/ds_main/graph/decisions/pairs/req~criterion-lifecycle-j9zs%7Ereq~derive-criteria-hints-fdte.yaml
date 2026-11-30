@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-lifecycle-j9zs~req:derive-criteria-hints-fdte
+verdict: consistent
+statements:
+  req:criterion-lifecycle-j9zs: ca76c2b7f7f5c91a
+  req:derive-criteria-hints-fdte: e4fc5d6734efcacf

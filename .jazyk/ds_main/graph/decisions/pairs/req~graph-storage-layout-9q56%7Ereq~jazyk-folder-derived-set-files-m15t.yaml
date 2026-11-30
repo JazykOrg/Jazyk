@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-storage-layout-9q56~req:jazyk-folder-derived-set-files-m15t
+verdict: consistent
+statements:
+  req:graph-storage-layout-9q56: ed5afe91439fd1fe
+  req:jazyk-folder-derived-set-files-m15t: 49d97a041ab7d3e5

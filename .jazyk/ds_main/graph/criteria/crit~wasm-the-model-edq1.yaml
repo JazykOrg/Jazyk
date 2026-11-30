@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-the-model-edq1
+requirement: req:wasm-the-model-m7r7
+statement: Complete a model response containing native tool calls, reasoning and usage. History and checkpoints retain the complete native response independently of streamed UI deltas.
+when: Complete a model response containing native tool calls, reasoning and usage.
+then: History and checkpoints retain the complete native response independently of streamed UI deltas.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-model
+  quote: The host preserves native tool calls, reasoning and usage in the completed response. UI deltas may stream separately. The engine receives complete native messages for history and checkpointing. Models without verified native tool calling are unavailable for tool-driven work. There is no text tool fallback.

@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:requirement-identity-79m0
+requirement: req:requirement-identity-xd3t
+statement: Replace two sources from one section when another source lies between their slots. The replacement occupies the first matching slot; other sources keep order and a new section appends.
+kind: positive
+source:
+  doc: docs/compiler/model/requirement.md
+  section: /requirement/identity
+  quote: |-
+    - The first source places the requirement in [document order](./view.md#membership).
+      When `update_requirement` replaces the sources in a document section, the
+      replacement takes the first matching slot. Sources in other sections keep their
+      relative order. A source for a new section appends to the list.

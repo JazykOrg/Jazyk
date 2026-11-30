@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-reads-and-locking-kaev
+requirement: req:mcp-reads-and-locking-97te
+statement: Persisted graph reads use the configured out directory. Before any graph exists, compile still exposes the unprocessed board and other toolsets explain setup.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/reads-and-locking
+  quote: Reads load the persisted graph from the out directory (see [storage layout](../compiler/graph.md#storage-layout)). The server never compiles on its own. If no graph exists yet, the compile toolset offers the board (a first build is a board where every section is unprocessed); the other toolsets answer with guidance to compile first.

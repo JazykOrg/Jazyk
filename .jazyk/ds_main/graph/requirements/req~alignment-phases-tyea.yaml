@@ -1,0 +1,21 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:alignment-phases-tyea
+statement: Fuzzy matching tests split/merge one-sided containment before moves, with threshold 0.6 total, 0.3 part containment and at least 0.2 new coverage per additional part.
+entities:
+- ent:parser
+- ent:graph-store
+sources:
+- doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/phases
+  quote: |-
+    Fuzzy, over what remains. Splits and merges come first because they are one-sided
+       containments, and a half would otherwise pair with its whole as a move:
+       - `split`: one old section whose shingles are covered at or above the split
+         threshold (`0.6`) by two or more new sections (remaining or
+         `edited`). Parts are taken by descending containment in the old, each at least
+         `0.3` contained, and each further part must add at least `0.2` of the old's
+         shingles the earlier parts did not cover (the guard that keeps a moved section
+         with a loosely similar neighbor from reading as a split),
+       - `merged`: the mirror, one new section covered by two or more old sections under
+         the same rules,

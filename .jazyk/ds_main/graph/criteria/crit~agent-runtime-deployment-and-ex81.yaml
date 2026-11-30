@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-deployment-and-ex81
+requirement: req:agent-runtime-deployment-and-9wte
+statement: Restore with replacement and expired-worker fixtures. Matching saved claims and batch and ledger IDs can be reclaimed after compatibility and operation checks; foreign claims remain untouched.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/deployment-and-stop
+  quote: A replacement worker validates compatibility, claims a new lease, reconciles pending operations and continues automatically. Expired ownership follows the same recovery path. A resumed execution releases only its matching saved control claims before build admission. Restored MCP sessions reclaim their batch and ledger claims under the replacement worker. A foreign claim still refuses admission.

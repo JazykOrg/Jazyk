@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-diagram-decisions-7pgp~req:reconciler-change-records-6sc6
+verdict: consistent
+statements:
+  req:jazyk-folder-diagram-decisions-7pgp: 8130b0b588912e32
+  req:reconciler-change-records-6sc6: 1bade1248e45f3b0

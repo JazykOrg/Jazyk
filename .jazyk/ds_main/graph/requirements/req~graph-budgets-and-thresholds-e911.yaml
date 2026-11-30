@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-budgets-and-thresholds-e911
+statement: A derive-criteria batch contains at most four goals.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits/budgets-and-thresholds
+  quote: 'The criteria batch cap is one too: `CRITERIA_GOALS_PER_BATCH` is 4, the most `derive-criteria` goals one batch packs ([batching](./reconciler.md#batching)).'

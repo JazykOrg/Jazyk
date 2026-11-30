@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-init-g6rq~req:cli-jazyk-init-nzcf
+verdict: consistent
+statements:
+  req:cli-jazyk-init-g6rq: b2de186e0b2fecf4
+  req:cli-jazyk-init-nzcf: 12a497cfbd010799

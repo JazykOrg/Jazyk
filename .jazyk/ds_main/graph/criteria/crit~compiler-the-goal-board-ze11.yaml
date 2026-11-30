@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-goal-board-ze11
+requirement: req:compiler-the-goal-board-689j
+statement: Given a board goal opened by a known mutation, its record exposes kind, class, mandatory flag, target, change evidence, opening cause, state and hints.
+given: Given a board goal opened by a known mutation,
+then: its record exposes kind, class, mandatory flag, target, change evidence, opening cause, state and hints.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-goal-board
+  quote: A goal carries its kind, its class (`compile` or `gc`), whether it is mandatory, its target, the change that is its evidence and its identity, the cause that opened it, its state, and hints.

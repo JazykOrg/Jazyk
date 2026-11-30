@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-fields-876p
+statement: A diagnostic stores the human-readable message and severity reasoning. Lifecycle is open or resolved and human-set triage is acknowledged, suppressed, wontfix or none.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/fields
+  quote: '- `message`: the human-facing text. - `reasoning`: why this severity was chosen. - `lifecycle`: `open` or `resolved`. - `triage`: `null`, `acknowledged`, `suppressed`, or `wontfix`. Set by a human, never changed by the compiler.'

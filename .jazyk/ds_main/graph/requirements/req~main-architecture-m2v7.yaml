@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-architecture-m2v7
+statement: The language server accesses the graph store.
+entities:
+- ent:semantic-graph
+- ent:language-server
+edges:
+- a: ent:semantic-graph
+  b: ent:language-server
+  type: association
+sources:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Store --> LSP;
+- doc: docs/frontends/lsp.md
+  section: /lsp
+  quote: The server is thin. It reads the [graph store](../compiler/graph.md)

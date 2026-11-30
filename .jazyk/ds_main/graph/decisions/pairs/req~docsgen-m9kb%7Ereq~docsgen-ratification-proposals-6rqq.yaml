@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:docsgen-m9kb~req:docsgen-ratification-proposals-6rqq
+verdict: consistent
+statements:
+  req:docsgen-m9kb: 13bd197756270b45
+  req:docsgen-ratification-proposals-6rqq: 0ea2eef0adffe733

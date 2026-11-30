@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-agent-setup-jy3s
+statement: 'Agent setup row `copilot` detects GitHub Copilot in VS Code through VS Code installed (it ships Copilot Chat built in), or the `github.copilot-chat` extension and uses project file at `.vscode/mcp.json` (`servers`, `"type": "stdio"`).'
+entities:
+- ent:mcp-agent-setup
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `copilot` | GitHub Copilot in VS Code | VS Code installed (it ships Copilot Chat built in), or the `github.copilot-chat` extension | project file | `.vscode/mcp.json` (`servers`, `"type": "stdio"`) |'

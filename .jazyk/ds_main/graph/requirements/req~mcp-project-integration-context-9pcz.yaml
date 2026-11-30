@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-project-integration-context-9pcz
+statement: Read-only project_context refreshes integration context without a document-set ID. Initialization and ACP consume the same context.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/project-integration-context
+  quote: Every serving exposes read-only `project_context`, without a document-set ID. The initialize instructions include the same context. ACP consumes these MCP instructions too.

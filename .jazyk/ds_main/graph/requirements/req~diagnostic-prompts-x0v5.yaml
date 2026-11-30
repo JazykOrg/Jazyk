@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-prompts-x0v5
+statement: A proposed edit may carry structured requirement fact changes for its own section. Only statement, entities, edges and transition are editable using the normal field shapes.
+entities:
+- ent:diagnostic
+- ent:requirement
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/prompts
+  quote: '- `facts`: optional, the fact changes the rewrite implies for the requirements it touches, each `{id, field, value}`. `id` is a requirement quoted from the edit''s section; `field` is one of `statement`, `entities`, `edges`, `transition`; `value` is the field''s new content in the shape [`edit_fact`](../tools.md#chat-tools) and `update_requirement` take. The model proposing the option fills it when the rewrite changes a structured fact, e.g. a transition''s destination. See [answers](#answers).'

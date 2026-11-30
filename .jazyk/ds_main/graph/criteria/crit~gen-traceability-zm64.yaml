@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-traceability-zm64
+requirement: req:gen-traceability-m62d
+statement: Given a worker marks an implementing location and the surrounding file subsequently changes, the harness records the chosen site and can relocate the mark against current file content.
+given: Given a worker marks an implementing location and the surrounding file subsequently changes,
+then: the harness records the chosen site and can relocate the mark against current file content.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/traceability
+  quote: |-
+    The division of labor: the worker owns localization (it knows where each requirement
+    lands while it writes), the harness owns anchoring (recording, locating, healing).

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-edge-summary-j5hw
+statement: Context follows graph axes under a budget. Dirtiness walks fact and view-membership links, and ledger rows refer into graph state.
+entities:
+- ent:semantic-graph
+- ent:loaded-set
+sources:
+- doc: docs/compiler/model.md
+  section: /model/edge-summary
+  quote: The [loaded set](./context.md#axes) walks `parents`, `mentions`, `requirements`, `related` (relationships, `instantiation` included), and `members` under a budget. The [dirty set](./reconciler.md#dirty-set) walks the same edges plus view membership, so a change reaches exactly the nodes with a justification path through it. The [ledger](../consumers/gen.md#the-ledger) is not part of the graph. Its rows point into it.

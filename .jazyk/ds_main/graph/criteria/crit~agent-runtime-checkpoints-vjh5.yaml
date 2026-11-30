@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-checkpoints-vjh5
+requirement: req:agent-runtime-checkpoints-940j
+statement: Inspect a saved execution capsule for its independent format version and protected operational location outside project graph and committed files.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/checkpoints
+  quote: An execution checkpoint is protected operational state. It is separate from the committed graph (`store.yaml`, node files, decisions, sources), diagnostic exports, and project files, and like a build's progress it is never committed ([a build's progress](./graph.md#a-builds-progress)). Its format has its own version.

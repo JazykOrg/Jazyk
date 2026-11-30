@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-matching-and-file-6tsy~req:document-sets-matching-and-file-zs14
+verdict: consistent
+statements:
+  req:document-sets-matching-and-file-6tsy: 078840ad3e2a477b
+  req:document-sets-matching-and-file-zs14: 1997e241af83e2c6

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-serving-baaa
+requirement: req:gui-serving-xx3m
+statement: Supply a specific port and check that no other port is attempted. With port zero, compare the OS-assigned listener port with the launched connect URL.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: An explicit `--port` binds only that port. A busy port is an error. Explicit `--port 0` asks the operating system for an ephemeral port. The opened connection link carries the actual port.

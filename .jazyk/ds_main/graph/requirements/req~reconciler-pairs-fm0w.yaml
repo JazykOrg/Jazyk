@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-pairs-fm0w
+statement: The pair degree cap applies to both endpoints. Pinned pairs go first and bypass the wait, while failed pairs hold no slot.
+entities:
+- ent:requirement-pairs
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: 'The degree is capped. Each changed requirement picks six, but a broad statement is picked by many (on a sixteen-document corpus one requirement sat in forty pairs and a hundred and fifty sat in more than six, 1336 pairs over 418 requirements), and a pair session settles about eight. A requirement takes part in at most `pairs-per-requirement` open pair goals at once, 8 in the [registry](./graph.md#budgets-and-thresholds): the count a pair session settles, so one requirement''s open pairs fit one session in its locality, with room beside its own six picks for the pairs that picked it. The derivation places the pairs in one deterministic order and a pair opens when both sides have a slot: - Pinned pairs go first, in target order, and never wait: a pair an open `contradiction` or `duplicate-requirement` diagnostic ties (sticky), a pair a `node-deleted` finding derives for a surviving diagnostic subject, a pair the build parked. A pair blocked on a `goal-failed` diagnostic holds no slot: it is not open.'

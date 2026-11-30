@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-open-changeset-ffas
+statement: Apply a lease only to open work with matching complete-event sequence and owner epoch and a valid heartbeat that extends expiry. Ignore missing, malformed, stale or temporary lease files. A later full event supersedes the lease, including at adoption and close.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/open-changeset-records
+  quote: |-
+    Readers apply a lease only to open work whose latest complete event has the same
+    sequence and epoch. The lease must extend expiry with a valid heartbeat timestamp.
+    Missing, malformed or stale leases leave the full event's timestamps in effect.
+    Readers ignore temporary files from interrupted lease writes. A full event
+    supersedes the lease, including during adoption or close.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-dual-write-tools-z4jr~req:agent-workflows-requests-and-7wxa
+verdict: consistent
+statements:
+  req:acp-dual-write-tools-z4jr: e7c2324f6f7ae9c3
+  req:agent-workflows-requests-and-7wxa: eb98ad4a5aa93d3d

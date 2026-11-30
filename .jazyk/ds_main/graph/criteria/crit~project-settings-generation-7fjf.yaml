@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-generation-7fjf
+requirement: req:project-settings-generation-gnat
+statement: Inspect an active set’s deliverable root and its built-in criteria paths. The root remains the project directory and built-in criteria and ledger evidence use the set output.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/generation
+  quote: '- The deliverable is the project root. The generated product lands beside `.jazyk/`. The ledger and criteria files written by the built-in worker stay in the set''s output directory. An external worker can write [criteria files](../consumers/gen.md#criteria-files-for-llm-tests) under the deliverable. The set''s [docs patterns](#glob) select its documentation. The default keeps `docs/` as input.'

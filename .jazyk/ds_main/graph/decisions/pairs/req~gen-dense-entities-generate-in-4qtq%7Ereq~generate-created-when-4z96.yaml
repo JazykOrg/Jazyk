@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-dense-entities-generate-in-4qtq~req:generate-created-when-4z96
+verdict: consistent
+statements:
+  req:gen-dense-entities-generate-in-4qtq: 089d3d29bc7848b7
+  req:generate-created-when-4z96: cc839dc468c1404c

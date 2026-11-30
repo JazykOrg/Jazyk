@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagram-coverage-gate-jbg4
+statement: Every diagram finding needs a live compatible authored diagram or current suppression. Recheck membership and source support; empty diagrams fail. Commit claims and mutations atomically.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/goals/diagram-coverage.md
+  section: /the-diagram-coverage-goal/gate
+  quote: Every finding is covered by live compatible diagrams or a current suppression. The gate recomputes membership and source support. An empty diagram never passes. Model completion claims and staged mutations commit atomically.

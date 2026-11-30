@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-registration-03xp
+statement: For Zed, JetBrains, VS Code and Cursor use jazyk when PATH resolves the same binary and otherwise use its absolute path. Splice the existing config while preserving unrelated bytes, no-op unchanged reruns and fix stale entries in place.
+entities:
+- ent:acp-registration
+- ent:cli
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/registration
+  quote: |-
+    The Zed, JetBrains, VS Code, and Cursor entries follow two rules.
+
+    - The command is the name the user runs, `jazyk`, whenever that name resolves to this
+      same binary on `PATH`; the absolute path only when it does not. A registration
+      written as a path into a build directory breaks on the next rebuild or move.
+    - These files are kept by hand. The merge is a splice at the entry's own position, so
+      comments, trailing commas, formatting, and every other agent survive it. A rerun
+      that would change nothing writes nothing; a stale `Jazyk` entry is corrected in
+      place rather than duplicated.

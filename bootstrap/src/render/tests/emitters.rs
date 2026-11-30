@@ -1,13 +1,13 @@
 use super::*;
 use crate::render::renderer::{hosted_svg, in_process_svg, strip_element_links};
 use crate::render::scene::structure;
-use crate::render::text::{alias_of, bracketed, inert, quoted};
+use crate::render::text::{alias_of, inert, quoted, quoted_part};
 use std::collections::BTreeMap;
 
 #[test]
 fn part_names_and_stereotypes_cannot_break_the_component_syntax() {
-    assert_eq!(bracketed("Queue [legacy]"), "[Queue (legacy)]");
-    assert_eq!(bracketed("Cache]"), "[Cache)]");
+    assert_eq!(quoted_part("Queue [legacy]"), "\"Queue (legacy)\"");
+    assert_eq!(quoted_part("Cache]"), "\"Cache)\"");
     assert_eq!(quoted("say \"hi\""), "\"say 'hi'\"");
 }
 
@@ -379,7 +379,15 @@ fn component_emitter_draws_lollipops_and_sockets() {
 
 #[test]
 fn composite_emitter_frames_parts() {
-    let s = showcase();
+    let mut s = showcase();
+    add_req(
+        &mut s,
+        "req:shop-cross-boundary",
+        "ent:shopping-cart",
+        "ent:stock-api",
+        "dependency",
+    );
+    recompute(&mut s, "g2", &mut RecordBatch::new(2));
     let puml = emit_kind(
         &s,
         "composite",
@@ -388,15 +396,42 @@ fn composite_emitter_frames_parts() {
             "ent:shopping-cart",
             "ent:order",
             "ent:order-item",
+            "ent:stock-api",
         ],
     );
     let c = canon(&puml);
     assert_eq!(c[1], "component Order Service {");
-    assert_eq!(c[2], "[Shopping Cart]");
-    assert_eq!(c[3], "[Order]");
-    assert_eq!(c[4], "[Order Item]");
+    assert_eq!(c[2], "component Shopping Cart");
+    assert_eq!(c[3], "component Order");
+    assert_eq!(c[4], "component Order Item");
     assert_eq!(c[5], "}");
-    assert_eq!(c[6], "Shopping Cart *-- 1..* Order Item");
+    assert_eq!(c[6], "component stock API");
+    assert_eq!(c[7], "Shopping Cart *-- 1..* Order Item");
+    assert_eq!(c[8], "Shopping Cart ..> stock API");
+}
+
+#[test]
+fn a_composite_without_connectors_draws_and_links_queried_parts() {
+    let s = tree_store();
+    let mut v = view("composite", "Boundary", &["ent:a"]);
+    v.query = Some(ViewQuery {
+        parent: Some("ent:a".into()),
+        depth: Some(1),
+        ..Default::default()
+    });
+    let puml = emit(&s, "view:composite/boundary", &v);
+    let svg = in_process_svg(&puml).unwrap();
+    assert!(svg.contains("class=\"cluster\""), "{}", svg);
+    assert!(svg.contains(">A</text>"), "{}", svg);
+    for (label, slug) in [("A1", "a1"), ("A2", "a2")] {
+        assert!(svg.contains(&format!(">{label}</text>")), "{}", svg);
+        assert!(
+            svg.contains(&format!("href=\"../../docsgen/entities/{slug}.md\"")),
+            "{}",
+            svg
+        );
+    }
+    assert!(!svg.contains(">B</text>"), "{}", svg);
 }
 
 #[test]

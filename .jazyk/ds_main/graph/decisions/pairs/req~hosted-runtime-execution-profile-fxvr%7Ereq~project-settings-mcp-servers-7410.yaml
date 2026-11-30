@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-execution-profile-fxvr~req:project-settings-mcp-servers-7410
+verdict: consistent
+statements:
+  req:hosted-runtime-execution-profile-fxvr: 7bedc92e42ce4ab4
+  req:project-settings-mcp-servers-7410: 794d41f96fc2b11e

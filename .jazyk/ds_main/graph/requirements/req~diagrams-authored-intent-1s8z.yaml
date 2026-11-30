@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-authored-intent-1s8z
+statement: Sequence ref fragments name the referenced view and identify the replaced interval through operands. Nested placement follows member order.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/authored-intent
+  quote: Sequence `ref` fragments name a sequence in `view` and identify its replaced member interval through operands. Nested fragment placement follows member order.

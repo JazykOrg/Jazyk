@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-schemas-40cp
+statement: Site publishes each sourced JSON Schema at the URL of its schema identifier.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/schemas
+  quote: 'Every JSON Schema in `docs/` is served at the URL its `$id` names, so an editor or a validator that follows the `$id` reads the current schema:'

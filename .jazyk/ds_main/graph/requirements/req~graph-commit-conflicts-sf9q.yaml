@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-commit-conflicts-sf9q
+statement: Overwrite reports identify node, field and prior value, generation and author. Journals retain the evidence and rebased_from.
+entities:
+- ent:graph-commit-protocol
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/changesets/commit-conflicts
+  quote: An overwrite of a field changed since the opening generation is reported with node, field, prior value, prior generation and prior author. The journal retains these details and `rebased_from`.

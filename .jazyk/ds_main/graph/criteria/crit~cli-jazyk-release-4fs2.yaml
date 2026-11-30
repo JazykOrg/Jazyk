@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-release-4fs2
+requirement: req:cli-jazyk-release-4p8w
+statement: Release output reports newly approved gated work, ready counts per stage and a next command. In auto mode it reports that no work was gated.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-release
+  quote: 'The output says what the release did: how many gated goals it approved, how many goals are ready now per stage (compile, bind, generate), and a `next:` line naming the command that runs them. In `auto` mode nothing is gated and the line says so.'

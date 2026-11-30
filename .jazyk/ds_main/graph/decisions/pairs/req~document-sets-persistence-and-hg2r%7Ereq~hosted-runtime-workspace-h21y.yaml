@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-persistence-and-hg2r~req:hosted-runtime-workspace-h21y
+verdict: consistent
+statements:
+  req:document-sets-persistence-and-hg2r: e5f8fea85365f78d
+  req:hosted-runtime-workspace-h21y: 457b7378e9522549

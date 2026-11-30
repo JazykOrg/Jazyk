@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:verify-created-when-26gk
+requirement: req:verify-created-when-7bb0
+statement: After a recorded test-file edit makes proof stale, inspect the derived goal cause. It points to the edit journal entry that observed the changed deliverable evidence.
+kind: positive
+source:
+  doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/created-when
+  quote: '`cause` is the commit that rebaselined the row, or the `edit` journal entry the build writes when it notices the deliverable or a test changed ([edit paths](../compilation.md#edit-paths)).'

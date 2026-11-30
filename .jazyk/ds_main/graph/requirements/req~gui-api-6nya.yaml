@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-6nya
+statement: '`PUT /api/docs/content` requires a matching hash to replace an existing document and uses exclusive creation when the hash is omitted. Conflicting writes return 409.'
+entities:
+- ent:gui-document-and-fact-editing
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`PUT /api/docs/content?path=` with `{text, baseHash}`: write the document. When the on-disk hash differs from `baseHash`, the write is rejected with `409` and the client re-reads. Paths are validated: inside the project root, matching the docs glob, never inside the out directory, no traversal, no symlink escape. A path that matches the glob but does not exist yet creates a new document. A null or omitted `baseHash` is create-only: an exclusive filesystem create refuses an existing file with `409`, including a file created after the caller''s read or one whose bytes cannot be read as UTF-8. It never replaces that file.'

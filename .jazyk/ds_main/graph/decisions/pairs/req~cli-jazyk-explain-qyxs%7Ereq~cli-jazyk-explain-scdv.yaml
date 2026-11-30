@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-explain-qyxs~req:cli-jazyk-explain-scdv
+verdict: consistent
+statements:
+  req:cli-jazyk-explain-qyxs: 61d6842f01e22c1d
+  req:cli-jazyk-explain-scdv: cc3ccd3c9f66dc49

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-agent-tools-snh4
+requirement: req:subagents-agent-tools-ahhx
+statement: Inspect status rows for descendants without results, send messages to active and idle descendants, then cancel and observe the selected branch stop.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/agent-tools
+  quote: '`agent_status({ids?})`: the rows of the caller''s sub-agents, or of the named ids, without results. - `message_agent({id, text})`: send a sub-agent a message. A running sub-agent receives it as [steering](./acp.md#steering-active-turns). An idle one starts a new turn with it, within the [limits](#limits). - `cancel_agent({id})`: stop a sub-agent and its descendants.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:docsgen-diagram-pages-zgkb~req:docsgen-the-requirements-5gq2
+verdict: consistent
+statements:
+  req:docsgen-diagram-pages-zgkb: e29c1ce8d4df825d
+  req:docsgen-the-requirements-5gq2: acfb4395436425e6

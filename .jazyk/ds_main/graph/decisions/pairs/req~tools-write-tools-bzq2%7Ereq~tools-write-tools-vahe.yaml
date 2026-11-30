@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-write-tools-bzq2~req:tools-write-tools-vahe
+verdict: consistent
+statements:
+  req:tools-write-tools-bzq2: c0f322aa5e45f46b
+  req:tools-write-tools-vahe: 36d3fe3983619a8d

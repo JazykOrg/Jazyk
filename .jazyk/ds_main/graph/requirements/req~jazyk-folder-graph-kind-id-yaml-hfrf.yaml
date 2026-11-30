@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-graph-kind-id-yaml-hfrf
+statement: Each authored node YAML stores only the node facts, with no generation counter or requirement-derived mentions.
+entities:
+- ent:graph-store-format
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/committed-set-files-jazyk-set-id/graph-kind-id-yaml
+  quote: |-
+    One node of the [graph](./model.md). The file holds the node's own facts only: no
+    generation markers, and no mention a requirement adds by reference
+    ([node files](./graph.md#node-files)).

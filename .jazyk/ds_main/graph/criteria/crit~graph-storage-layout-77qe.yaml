@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-storage-layout-77qe
+requirement: req:graph-storage-layout-g1kb
+statement: Given a document is reflected with a covered section, its source shard records section structure, verbatim raw, hash and coverage.
+given: Given a document is reflected with a covered section,
+then: its source shard records section structure, verbatim raw, hash and coverage.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: 'Each source file under `sources/` holds: - `sections`: map of internal reference → `title`, `kind`, `order`, `parent`, `raw`, `hash`. - `coverage`: map of internal reference → `state`, `note`, `claimedBy`. See [coverage](./compilation.md#coverage).'

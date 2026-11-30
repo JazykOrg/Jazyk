@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-created-when-4z96
+statement: Use the first applicable ledger reason. A settled adopted entity may need only a referenced-input baseline; an entity without requirements owes no generation. Force runs regardless of ledger freshness.
+entities:
+- ent:incremental-regeneration
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/created-when
+  quote: The reasons are checked in that order and the first that holds names the goal. An entity with no ledger entry becomes generation work through missing bindings or `unimplemented` rows. An adopted entity whose bindings are current and whose rows all read `verified` or `failing` derives nothing unless it needs that referenced-input baseline. An entity with no requirement derives nothing. `jazyk gen --force` regenerates the named entities against the recorded decision regardless of the ledger ([incremental regeneration](../../consumers/gen.md#incremental-regeneration)).

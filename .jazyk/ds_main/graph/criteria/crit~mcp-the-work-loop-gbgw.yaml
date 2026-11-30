@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-the-work-loop-gbgw
+requirement: req:mcp-the-work-loop-e0wx
+statement: Monitor and await_changes respond to relevant graph, docs, deliverable, ledger or control changes. The MCP wait defaults to 300 seconds and is capped at 3600.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: 'To watch for new work instead of polling, either run [`jazyk monitor`](./cli.md#jazyk-monitor) as a background process and act on each notice it prints (`--once` for a single blocking wake-up), or call `await_changes`: - `await_changes({timeout_seconds?})`: a long poll. It returns when the graph''s generation counter moves, a documentation file changes on disk, a manifest or test file in the deliverable changes, the ledger changes, or the [control plane](../compiler/control-plane.md) changes (a mode toggle or a release, so the user''s click in the GUI is what wakes the agent), or at the timeout (default 300 seconds). The timeout is capped at 3600 seconds, and `timeout_seconds: 0` waits for the cap.'

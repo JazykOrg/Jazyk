@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-file-ownership-and-t7w3~req:gen-invented-choices-m3jw
+verdict: consistent
+statements:
+  req:gen-file-ownership-and-t7w3: ca5d3889d2a5c418
+  req:gen-invented-choices-m3jw: c7cd6f1518ae8332

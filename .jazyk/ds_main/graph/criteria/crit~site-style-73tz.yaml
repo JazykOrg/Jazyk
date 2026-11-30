@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-style-73tz
+requirement: req:site-style-q8fv
+statement: Compare a site example snippet with the corresponding run output. Displayed graph and tool content comes from the run, with condensation for display only.
+when: Compare a site example snippet with the corresponding run output.
+then: Displayed graph and tool content comes from the run, with condensation for display only.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/style
+  quote: '- Code blocks are real output: trace events, shard YAML, cards, and terminal lines are copied from a run, condensed where a line would wrap, never invented.'

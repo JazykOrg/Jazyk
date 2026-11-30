@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-fields-e37y
+requirement: req:view-fields-bcr5
+statement: Save ordered members and a structural membership query with a reasoned exclusion. The saved presentation keeps explicit order and the exclusion while a shown collapse ancestor remains visible.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/fields
+  quote: '- `members` is ordered. `query` expands structural membership. `excluded` names omitted members with reasons. `collapse` names shown ancestors hiding detail.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-checks-28af
+requirement: req:compilation-checks-fpqe
+statement: Check composition whose part is parented below the whole and then below an unrelated branch. Only the incompatible branch yields containment mismatch.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'Containment consistency: `containment-mismatch` when the part of a `composition` edge has a `parent` in a different containment branch from the whole. The part may have no parent. Otherwise, its parent and the whole must be the same entity or one must contain the other ([containment](./model/entity.md#containment)).'

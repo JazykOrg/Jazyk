@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-writes-and-unreadable-8jd5
+statement: Native replacement preserves permissions. Build status is written last and stores the commit generation a reader verifies. Write failures report path and error.
+entities:
+- ent:graph-commit-protocol
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/writes-and-unreadable-files
+  quote: 'Native replacement preserves the existing file permissions. `save` writes `local/build.yaml` last: its generation is the commit point a reader checks. A write that fails is reported with its path and the error, never dropped.'

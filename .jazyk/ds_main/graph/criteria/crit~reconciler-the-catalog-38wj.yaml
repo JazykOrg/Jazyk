@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-the-catalog-38wj
+requirement: req:reconciler-the-catalog-gra7
+statement: Given an unanswered authored diagram obligation for an area, diagram-coverage derives on that area in tier three.
+given: Given an unanswered authored diagram obligation for an area,
+then: diagram-coverage derives on that area in tier three.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-catalog
+  quote: '| [`diagram-coverage`](./goals/diagram-coverage.md) | compile | 3 | O→M | area | unanswered diagram questions and source obligations |'

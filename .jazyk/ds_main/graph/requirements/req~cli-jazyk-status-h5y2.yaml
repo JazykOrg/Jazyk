@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-status-h5y2
+statement: The status board includes open goals by class, blocked, parked, failed and optional counts and waiting pairs. It derives from disk and shows work opened by pending edits.
+entities:
+- ent:cli-status-and-spend
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: 'the board counts: open goals by class (compile, GC), blocked, parked, failed, optional advised, and the pairs waiting under the degree cap when any do ([pairs](../compiler/reconciler.md#pairs)). The board is derived from disk the same way `compile` derives it, so on a tree with pending edits `status` shows the goals the next build will run,'

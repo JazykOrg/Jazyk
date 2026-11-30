@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-mcp-servers-p0wc
+requirement: req:agent-context-mcp-servers-e5k7
+statement: Native and hosted entries interpolate a set variable, an explicit default, and a required unset variable. Resolve server configurations. Each environment supplies values from its specified source, the default is used when applicable, and the missing required value warns and omits its server.
+given: Native and hosted entries interpolate a set variable, an explicit default, and a required unset variable.
+when: Resolve server configurations.
+then: Each environment supplies values from its specified source, the default is used when applicable, and the missing required value warns and omits its server.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/mcp-servers
+  quote: '- `${VAR}` and `${VAR:-default}` expand in `command`, `args`, `env`, `url`, and `headers`. Natively they read the process environment. Hosted, they read only the host''s secret store. An unset variable without a default skips the server with a warning.'

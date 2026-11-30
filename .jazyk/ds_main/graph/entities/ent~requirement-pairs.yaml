@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:requirement-pairs
+name: Requirement pairs
+definition: The Reconciler selects and tracks requirement pairs for judgment, preserving settled decisions while their evidence remains current.
+parent: ent:reconciler
+mentions:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: 'Requirement pairs: The Reconciler selects and tracks requirement pairs for judgment, preserving settled decisions while their evidence remains current.'

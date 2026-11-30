@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-athd
+requirement: req:diagnostic-8shb
+statement: After recording human triage, rerun deterministic checks over unchanged evidence. The diagnostic keeps its ID and triage while the graph store updates in place.
+kind: positive
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic
+  quote: Because diagnostics are nodes, they keep their id across builds and get edited, not regenerated. Human triage survives recompilation by construction.

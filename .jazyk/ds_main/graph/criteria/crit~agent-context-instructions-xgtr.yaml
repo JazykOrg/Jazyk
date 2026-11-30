@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-instructions-xgtr
+requirement: req:agent-context-instructions-4063
+statement: An importing file is in a child directory and names a relative instruction file using a whitespace-delimited token. Load the importing file. Insert that file in place using the importing directory as the base.
+given: An importing file is in a child directory and names a relative instruction file using a whitespace-delimited token.
+when: Load the importing file.
+then: Insert that file in place using the importing directory as the base.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/instructions
+  quote: '- `@path` imports a file in place. The token starts a line or follows whitespace, and it is never read inside a code fence or a code span. The path is relative to the importing file, or starts with `~/` (native only). Imports nest four deep, a file is imported once, and a hosted import never leaves the project. A token naming no file stays as written, e.g. `@types/node`.'

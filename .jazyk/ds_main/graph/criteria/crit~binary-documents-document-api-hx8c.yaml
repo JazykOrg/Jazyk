@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:binary-documents-document-api-hx8c
+requirement: req:binary-documents-document-api-z5dv
+statement: Resolve diagnostic quotes against the current binary projection. Verify a unique quote receives a source location, while ambiguous or unlocated diagnostics still appear without a location.
+kind: boundary
+source:
+  doc: docs/compiler/binary-documents.md
+  section: /binary-documents/document-api
+  quote: The projection carries text, ordered source blocks, source locations, and reader limitations. Diagnostic locations require a unique quote in the current revision. Unlocated diagnostics remain in the list.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:generate-agentic-the-default-1c3n~req:generate-file-and-command-tools-13fv
+verdict: consistent
+statements:
+  req:generate-agentic-the-default-1c3n: 58cf67c774ab22f1
+  req:generate-file-and-command-tools-13fv: fe025c258d989131

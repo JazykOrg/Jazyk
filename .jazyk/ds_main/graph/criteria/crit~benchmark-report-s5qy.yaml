@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-report-s5qy
+requirement: req:benchmark-report-vxtg
+statement: Given a run receives no eligible model completion, it reports unmeasured, exits nonzero and saves no result or capability verdict.
+given: Given a run receives no eligible model completion,
+then: it reports unmeasured, exits nonzero and saves no result or capability verdict.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: A run where no session ever produced a completion (e.g. the endpoint rejects every call) is reported as `unmeasured`, not `not capable`. Nothing was graded, so the run gets no verdict and no results entry, writes no results, and exits non-zero.

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-enumerations-hyjt
+statement: List items introduce entities when they name actors, components or subsystems that statements are about. Operation names and incidental fields stay requirement details.
+entities:
+- ent:extraction
+- ent:entity
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/enumerations
+  quote: 'List items are also where entities hide, under the same rule as everywhere: an item naming an actor, a component, or a sub-system that statements are about introduces that concept ("allows 3 roles: Admins, Warehouse Manager, Warehouse Staff" introduces three actor entities). An item naming an operation does not: `addProduct` states what the inventory system does, a requirement only, never an entity. A named stored field stays requirement detail until statements are about the field itself.'

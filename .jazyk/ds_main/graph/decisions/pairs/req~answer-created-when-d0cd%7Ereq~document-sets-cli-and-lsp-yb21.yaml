@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-created-when-d0cd~req:document-sets-cli-and-lsp-yb21
+verdict: consistent
+statements:
+  req:answer-created-when-d0cd: a9c5d21ec74fb523
+  req:document-sets-cli-and-lsp-yb21: 5f90fe94490dabb8

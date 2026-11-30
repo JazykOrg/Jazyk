@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-convergence-c7yx~req:compilation-convergence-texd
+verdict: consistent
+statements:
+  req:compilation-convergence-c7yx: 285b797ba79fdb07
+  req:compilation-convergence-texd: 4910f562aae12ad7

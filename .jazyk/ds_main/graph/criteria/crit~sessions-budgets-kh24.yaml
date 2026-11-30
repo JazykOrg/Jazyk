@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-budgets-kh24
+requirement: req:sessions-budgets-nsft
+statement: Given a session already holds eight rendered skills, including inactive ones, an explicit request for a ninth cannot extend the set past eight.
+given: Given a session already holds eight rendered skills, including inactive ones,
+then: an explicit request for a ninth cannot extend the set past eight.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: '- Skills per session: 8, counting every skill rendered this session, active or inactive ([skills](#skills)). Enforced by the tool serving on `load_skill` and by the harness on auto-load.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-9zd6
+statement: A positive limits field edit records a per-node threshold bump with decree provenance, using the same operation as the board dismiss action.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`field: limits.<limit>` with a positive `value`: the node''s own threshold. The server stages [`bump_limit`](../compiler/graph.md#mutations), not `edit_fact`: `limits: {<limit>: value}` lands on the entity or view with decree provenance in the journal ([per-node bumps](../compiler/graph.md#per-node-bumps)). This is the board''s `dismiss` action ([board](#board)).'

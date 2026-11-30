@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-input-classification-sg33~req:tools-read-tools-pv9r
+verdict: consistent
+statements:
+  req:tools-input-classification-sg33: 8e6af3bfc7103a46
+  req:tools-read-tools-pv9r: dcc71a55191783cc

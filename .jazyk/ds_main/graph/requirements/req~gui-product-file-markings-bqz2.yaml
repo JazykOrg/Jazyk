@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-product-file-markings-bqz2
+statement: The engine matches product patterns independently of source membership, and frontends use the engine’s markings.
+entities:
+- ent:gui-project-files
+- ent:frontends
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/product-file-markings
+  quote: The engine performs matching. Frontends do not reinterpret task glob syntax. Product markings are independent of document-set source membership.

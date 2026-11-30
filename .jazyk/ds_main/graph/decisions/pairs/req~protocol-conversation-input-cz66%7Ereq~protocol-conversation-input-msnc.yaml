@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:protocol-conversation-input-cz66~req:protocol-conversation-input-msnc
+verdict: consistent
+statements:
+  req:protocol-conversation-input-cz66: 0d162ef42cf2f115
+  req:protocol-conversation-input-msnc: aa66abd969685249

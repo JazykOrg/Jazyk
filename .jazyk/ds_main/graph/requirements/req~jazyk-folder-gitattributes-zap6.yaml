@@ -1,0 +1,27 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-gitattributes-zap6
+statement: Generated tracked Git attributes assign merge=jazyk to committed set files. Setup and builds register the repository driver locally; without it Git merges text normally.
+entities:
+- ent:graph-store
+- ent:build
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/project-files-jazyk/gitattributes
+  quote: |-
+    Generated. Committed.
+
+    ```
+    /*/store.yaml merge=jazyk
+    /*/graph/** merge=jazyk
+    /*/sources/** merge=jazyk
+    /*/gen/** merge=jazyk
+    ```
+
+    Each line names a committed path of every set directory (`/*/` matches any set; the
+    project's `local/` holds none of these). When a merge finds such a file changed on both
+    sides, git runs the merge driver named `jazyk` instead of its own line-by-line merge
+    ([merging through git](#merging-through-git)). Git takes the driver's command from the
+    repository's own configuration, which a repository cannot commit, so `jazyk setup` and
+    every build register it there. Where it is not registered (a fresh clone before the
+    first Jazyk command, a merge on GitHub's website), git merges the file as plain text.

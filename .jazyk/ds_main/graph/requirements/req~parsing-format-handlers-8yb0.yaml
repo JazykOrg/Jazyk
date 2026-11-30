@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-format-handlers-8yb0
+statement: Per-project handler configuration is planned under project settings.
+entities:
+- ent:parser
+- ent:project-settings
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/format-handlers
+  quote: |-
+    Custom handlers per project are planned. The
+      configuration format is specified in
+      [project settings](./project-settings.md).

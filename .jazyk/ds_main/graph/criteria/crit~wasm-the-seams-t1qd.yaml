@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-the-seams-t1qd
+requirement: req:wasm-the-seams-8bs9
+statement: Call the portable run_shell seam in the browser. It returns missing shell capability instead of running a command.
+when: Call the portable run_shell seam in the browser.
+then: It returns missing shell capability instead of running a command.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-seams
+  quote: '- `crate::sys` is the process and the clock: `run_shell`, `process_id`, `now_unix`, `now_millis`, `sleep`. A tab has no shell, so `run_shell` answers an error naming what is missing rather than pretending a command failed. `sleep` does nothing: the single thread the backend runs on is the one the page draws with. - `crate::runner` is what runs a goal batch as a session. See [sessions](#sessions).'

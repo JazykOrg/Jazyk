@@ -1,0 +1,39 @@
+id: req:answer-gate-yqp0
+entity: ent:compile-goal
+files:
+- bootstrap/src/goals/answer.rs
+- bootstrap/src/store/apply.rs
+test:
+  kind: programmatic
+  label: first_handler_answer_journals_only_the_live_goal
+  artifact: bootstrap/src/answer.rs
+  name: answer::tests::first_handler_answer_journals_only_the_live_goal
+  run: cargo test --locked --lib answer::tests::first_handler_answer_journals_only_the_live_goal -- --exact
+  cwd: bootstrap
+tests:
+  crit:answer-gate-p87w:
+    test:
+      kind: programmatic
+      label: first_handler_answer_journals_only_the_live_goal
+      artifact: bootstrap/src/answer.rs
+      name: answer::tests::first_handler_answer_journals_only_the_live_goal
+      run: cargo test --locked --lib answer::tests::first_handler_answer_journals_only_the_live_goal -- --exact
+      cwd: bootstrap
+    criterion_hash: 03725f02b8f81cff
+    test_hash: 8ea17aadaa1276f9
+    verdict: pass
+    last_run: 2026-11-30T17:09:12Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib answer::tests::first_handler_answer_journals_only_the_live_goal -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file),…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: e839e72fa1ad5a48
+  test: 8ea17aadaa1276f9
+  files: 9d23c4661700e6aa
+verdict: pass
+lastRun: 2026-11-30T17:09:12Z
+exitCode: 0
+evidence: 'cargo test --locked --lib answer::tests::first_handler_answer_journals_only_the_live_goal -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file),…'
+evidenceOrigin:
+  kind: engine-observed

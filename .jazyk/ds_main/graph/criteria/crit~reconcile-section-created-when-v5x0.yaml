@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconcile-section-created-when-v5x0
+requirement: req:reconcile-section-created-when-2z48
+statement: Finish ingest on an edited section. The source record reflects current text and the observed edit remains discoverable as causal evidence.
+kind: positive
+source:
+  doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/created-when
+  quote: |-
+    Successful reconciliation records coverage for the current section and retires
+    its outstanding change evidence. The source tree can already carry the current
+    text from intake. A goal's `cause` is the build's `edit` journal entry that first
+    saw the change, when this machine's journal holds one. An unmarked section still
+    derives work on a fresh store or after an incomplete session.
+
+    Several findings on one section fold into one goal whose `change` merges their details
+    (the line lists join, a line the body no longer holds drops out of `addedLines`)
+    ([change records](../reconciler.md#change-records)).

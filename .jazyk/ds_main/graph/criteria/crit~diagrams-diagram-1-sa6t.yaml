@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-diagram-1-sa6t
+requirement: req:diagrams-diagram-1-21zj
+statement: In the reference shop class output, the Shopping Cart and Order Item declarations each have class notation.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-1
+  quote: class "Shopping Cart" as Cart class Order { total currency } class "Order Item" as Item

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-steering-adapter-v0e1
+statement: ACP live steering requires advertised support and idle promptRequired, or exact Codex 2.4.0 and Claude 0.99.0 compatible adapter identities. Other versions queue the next turn.
+entities:
+- ent:acp-conversation-replay-and
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/steering-active-turns/steering-adapter-compatibility
+  quote: 'The host enables live steering when `supported` is true and the handshake advertises `idleBehavior: promptRequired`. It also accepts the exact adapter identities `@agentclientprotocol/codex-acp` version `2.4.0` and `@agentclientprotocol/claude-agent-acp` version `0.99.0`. Their pinned contracts support the host-owned fallback. Other versions queue a normal next turn. Names alone do not enable steering.'

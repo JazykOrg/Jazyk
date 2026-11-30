@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:ratify-accept-92pz
+statement: Accept through LSP, GUI, chat or CLI in a ratify dual write. Land the person’s sentence, absorb section hashes, reanchor fact provenance and update reworded requirement statement, resolve applied with no session.
+entities:
+- ent:ratification
+- ent:cli
+sources:
+- doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/the-human-path/accept
+  quote: 'Choosing the `edit` (an [LSP code action](../../frontends/lsp.md#capabilities), the [GUI questions panel](../../frontends/gui.md#questions), [`answer_diagnostic`](../../frontends/acp.md#questions-in-chat) in chat, or [`jazyk answer`](../../frontends/cli.md#jazyk-answer) in the terminal) is a dual write, journaled as `ratify` ([journal](../graph.md#journal)): - The sentence lands in the document, edited by the human when they changed it. - The section hashes are absorbed in the same changeset, so the edit does not dirty the document it just changed. - The fact''s provenance flips to `quote: {doc, section, quote}` with the landed sentence as the quote (`source` on a requirement); an edited sentence also becomes a requirement''s `statement`. - The diagnostic resolves (`status: applied`), the fact is quoted, and the goal is gone. No session runs.'

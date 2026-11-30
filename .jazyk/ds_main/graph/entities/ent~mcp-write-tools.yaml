@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:mcp-write-tools
+name: MCP write tools
+definition: MCP write tools stage, validate and commit changes to authored graph facts and their provenance.
+parent: ent:mcp-server
+mentions:
+- doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: 'MCP write tools: MCP write tools stage, validate and commit changes to authored graph facts and their provenance.'

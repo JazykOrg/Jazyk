@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-coverage-hqx1
+requirement: req:compilation-coverage-vypw
+statement: Leave an input section unprocessed and inspect compilation. The board derives reconciliation and progress counts it without emitting a document warning for the missing mark.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/coverage
+  quote: Coverage is the completeness meter of a build and part of its termination criterion. Unprocessed sections derive `reconcile-section` goals and appear in coverage and build progress, without document warnings.

@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-traceability-m62d
+statement: Workers choose implementing sites as they write. The harness records and relocates their anchors.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/traceability
+  quote: |-
+    The division of labor: the worker owns localization (it knows where each requirement
+    lands while it writes), the harness owns anchoring (recording, locating, healing).

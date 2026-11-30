@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-events-xc3b~req:gui-jobs-z7tn
+verdict: consistent
+statements:
+  req:gui-events-xc3b: d0571352183d75d9
+  req:gui-jobs-z7tn: 8ebd08ca596dfec1

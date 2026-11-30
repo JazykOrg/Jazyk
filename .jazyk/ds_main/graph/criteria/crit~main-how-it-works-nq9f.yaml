@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-how-it-works-nq9f
+requirement: req:main-how-it-works-hpgt
+statement: Commit a new authored edge and transition. Verify the resulting relationship and state machine are derived from the committed facts without an independent write to either derived kind.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: Relationships and state machines are computed from them on every commit.

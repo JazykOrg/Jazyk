@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-rendering-etdn~req:context-sqzx
+verdict: consistent
+statements:
+  req:context-rendering-etdn: 1a732473707d8baf
+  req:context-sqzx: 29fb7bd5fa2460be

@@ -1,0 +1,23 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-zones-3nnc
+requirement: req:jazyk-folder-zones-m8vq
+statement: Given a project exports tracked set state, configuration and graph shards are included while set-local state, derived outputs and external chat logs remain outside the tracked set.
+given: Given a project exports tracked set state,
+then: configuration and graph shards are included while set-local state, derived outputs and external chat logs remain outside the tracked set.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/zones
+  quote: |-
+    **Committed**: `.jazyk/` and the set directory `.jazyk/<set-id>/`, except the two
+      folders below.
+    - **`local/`**: what one machine's runs leave behind: the commit counter, the last
+      verdict, costs, controls, the journal, locks, an interrupted build's run file, task
+      runs, stop flags, local sockets. Never committed. Machine state never sits at the
+      top of `.jazyk/` or of a set directory: the project's goes in `.jazyk/local/`, a
+      set's in `.jazyk/<set-id>/local/`.
+    - **`derived/`**: output rebuilt from the committed files: derived graph kinds, diagrams,
+      docsgen. Deleting it loses nothing. Never committed.
+    - **The log directory**: transcripts, chats, feedback, replay snapshots. Outside the
+      project, never committed ([logs](#logs)).

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:state-machine-5192~req:state-machine-derivation-rzat
+verdict: consistent
+statements:
+  req:state-machine-5192: 514193dc2a3d2dd3
+  req:state-machine-derivation-rzat: 9fddb402f7598b43

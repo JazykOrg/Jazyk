@@ -1,0 +1,26 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:composite/deliverable-generation-and
+area:
+  target: ent:generation
+  extent: area
+purpose: Which generation responsibilities turn requirements into a deliverable and keep evidence current?
+kind: composite
+title: Deliverable generation and evidence
+members:
+- ent:generation
+- ent:deliverable-build
+- ent:file-ownership-and-conventions
+- ent:generation-ledger
+- ent:incremental-regeneration
+- ent:invented-choices
+- ent:referenced-assets
+- ent:test-runners
+query:
+  parent: ent:generation
+  depth: 1
+provenance:
+  derived:
+    from:
+    - ent:generation
+    reasoning: The Generation specification separates artifact builds, file ownership, incremental processing, test runners, and the ledger, with separate handling for referenced assets and invented choices. The view follows those seven responsibilities.

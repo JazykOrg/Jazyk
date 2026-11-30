@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-runs-3ts4~req:bind-what-the-model-sees-a8eb
+verdict: consistent
+statements:
+  req:benchmark-runs-3ts4: 87eae1185fec7ad5
+  req:bind-what-the-model-sees-a8eb: c6d8b1d7a294ad55

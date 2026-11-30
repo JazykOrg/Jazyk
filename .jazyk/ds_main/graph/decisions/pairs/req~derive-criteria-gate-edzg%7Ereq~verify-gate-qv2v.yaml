@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:derive-criteria-gate-edzg~req:verify-gate-qv2v
+verdict: consistent
+statements:
+  req:derive-criteria-gate-edzg: 72aed836a396c496
+  req:verify-gate-qv2v: e2482e85aabd7321

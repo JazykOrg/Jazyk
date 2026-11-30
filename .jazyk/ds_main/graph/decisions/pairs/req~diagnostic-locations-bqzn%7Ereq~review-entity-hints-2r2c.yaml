@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-locations-bqzn~req:review-entity-hints-2r2c
+verdict: consistent
+statements:
+  req:diagnostic-locations-bqzn: d22a5368eebe3637
+  req:review-entity-hints-2r2c: e71b34c15903b84a

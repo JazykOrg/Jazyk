@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-runs-am58
+requirement: req:benchmark-runs-84et
+statement: Given a case's sandbox has a saved task and the active project has another task with the same ID, benchmark task reads, edits and snapshots use only its sandbox project definition and files.
+given: Given a case's sandbox has a saved task and the active project has another task with the same ID,
+then: benchmark task reads, edits and snapshots use only its sandbox project definition and files.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/runs
+  quote: Task discovery, task edits, and container snapshots use this sandbox project. They cannot fall back to the project running the benchmark.

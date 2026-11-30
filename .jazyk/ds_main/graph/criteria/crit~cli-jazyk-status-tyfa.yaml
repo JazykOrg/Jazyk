@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-status-tyfa
+requirement: req:cli-jazyk-status-tcsm
+statement: When saved run commands disagree with the recorded medium, status displays a medium warning.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: the medium warning, when the ledger's medium and the recorded run commands disagree ([the medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)),

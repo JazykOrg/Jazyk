@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-durable-execution-1gpq
+requirement: req:hosted-runtime-durable-execution-8h19
+statement: Request suspension separately from Stop and inspect the checkpoint callback. The callback receives a versioned execution capsule and scoped workspace and validates the next sequence.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/durable-execution
+  quote: Hosted execution supplies a versioned resume capsule, a suspension signal distinct from Stop, an admitted asynchronous model transport and an asynchronous checkpoint callback. The callback receives owned execution state and the scoped workspace snapshot. It validates and advances the execution sequence before returning.

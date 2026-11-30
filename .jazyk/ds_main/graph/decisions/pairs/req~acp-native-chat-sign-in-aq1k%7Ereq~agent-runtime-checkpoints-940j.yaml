@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-native-chat-sign-in-aq1k~req:agent-runtime-checkpoints-940j
+verdict: consistent
+statements:
+  req:acp-native-chat-sign-in-aq1k: 804ad1f755d475e6
+  req:agent-runtime-checkpoints-940j: ef03114814f8a367

@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:declare-edges-gate-70qb
+statement: Fail the optional goal when a truthful edge type cannot be determined, recording a goal-failed diagnostic on the requirement until author action.
+entities:
+- ent:relationship
+- ent:diagnostic
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/gate
+  quote: 'The goal fails (`mark_goal_failed`) when the sentence is too ambiguous to type honestly and `dependency` would be a guess about whether any relationship exists at all: the failure is a `goal-failed` [diagnostic](../model/diagnostic.md) on the requirement, where the author sees it ([parked and failed](../reconciler.md#parked-and-failed)). A failed optional goal stands until the author acts.'

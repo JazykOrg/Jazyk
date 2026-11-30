@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-d4ej
+requirement: req:gui-api-sps0
+statement: Find searches section titles and text, entity names and aliases, definitions, requirement and criterion statements, and view titles.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`section`: a document section, by its title or its text (`path`, `section`, and `line`, one-based in the document). - `entity`: by its name, an alias, or its definition (`id`). - `requirement` and `criterion`: by statement (`id`; a criterion also names its `requirement`, whose page lists it). - `view`: a diagram, by its title (`id`).'

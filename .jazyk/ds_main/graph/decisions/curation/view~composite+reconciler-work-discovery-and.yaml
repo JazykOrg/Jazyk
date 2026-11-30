@@ -1,0 +1,10 @@
+# Jazyk decision: the nodes a curated view's query matched, reviewed. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/curation.json
+id: view:composite/reconciler-work-discovery-and
+matched:
+- ent:anchor-relocation
+- ent:batching
+- ent:dirty-set
+- ent:goal-derivation
+- ent:readiness
+- ent:requirement-pairs

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-provenance-2jrh
+statement: Explicit human graph edits can create decrees. Contradictory prose yields a diagnostic, with ratification pending until prose adopts the decree or a human retracts it.
+entities:
+- ent:graph-provenance
+sources:
+- doc: docs/compiler/model.md
+  section: /model/provenance
+  quote: '`decree`: authored by a human directly on the graph (an inspector edit, a chat tool, a limit bump). A decree outranks derivation, not the documents: prose that contradicts it draws a diagnostic, and its ratification proposal stands until the decree is written into the documents or retracted. The compiler never overwrites a decree.'

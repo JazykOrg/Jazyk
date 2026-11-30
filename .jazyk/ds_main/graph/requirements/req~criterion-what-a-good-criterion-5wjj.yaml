@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-what-a-good-criterion-5wjj
+statement: Criteria cover boundaries, conditional negative outcomes, and measurable quality thresholds.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/what-a-good-criterion-is
+  quote: 'Covers what the requirement leaves implicit: the boundary of every bound, the negative case of every conditional, the measure of every quality.'

@@ -34,10 +34,10 @@ item into the survivor's.
 
 ## Diagnostics as a review queue
 
-Open [diagnostics](../compiler/model/diagnostic.md) with their triage state form a review
-queue: contradictions, ambiguities, invented choices, and coverage gaps, ordered by
-severity and `confidence`. Diagnostics are graph nodes, so triage survives rebuilds and
-the queue does not reset when the build reruns. Goals blocked on a human (`ratify`,
+Open [diagnostics](../compiler/model/diagnostic.md) form a review queue of
+contradictions, ambiguities, invented choices, and coverage gaps. The queue orders
+findings by severity and shows their triage state. Diagnostic triage persists across
+rebuilds. Goals blocked on a human (`ratify`,
 `answer`) sit in the same queue: each names the fact or diagnostic waiting on a decision
 ([the ratify goal](../compiler/goals/ratify.md),
 [the answer goal](../compiler/goals/answer.md)). The GUI board renders the same goals as

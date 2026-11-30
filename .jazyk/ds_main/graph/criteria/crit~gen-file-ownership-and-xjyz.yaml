@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-file-ownership-and-xjyz
+requirement: req:gen-file-ownership-and-gswn
+statement: Given the deliverable already has a medium and recorded test commands, a later generation package preserves that medium and includes the existing runner conventions.
+given: Given the deliverable already has a medium and recorded test commands,
+then: a later generation package preserves that medium and includes the existing runner conventions.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - One toolchain per deliverable. The first generation or binding session that needs
+      the medium establishes its toolchain. Later sessions reuse the settled choice.
+      Generation packages carry the ledger's run commands, so a worker follows the
+      existing test runner and build conventions.

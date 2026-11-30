@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-not-a-criterion-t5ab
+requirement: req:criterion-not-a-criterion-e8kk
+statement: Inspect an LLM test setup in gen/criteria that was generated for a criterion. Its identity refers to the criterion, while the setup remains an artifact separate from the graph criterion.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/not-a-criterion
+  quote: 'A test artifact: tests are what criteria become, keyed by criterion id. - The llm test setup file under `gen/criteria/` is a test artifact of that kind, not a criterion ([criteria files for llm tests](../../consumers/gen.md#criteria-files-for-llm-tests)).'

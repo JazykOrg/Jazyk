@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-change-records-fmwr
+statement: A multi-entity requirement missing edges and a structure decision derives edge declaration.
+entities:
+- ent:change-records
+- ent:reconciler
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: '| `edges-missing` | a requirement naming several entities with no `edges` and no `structure/` decision on its statement | `declare-edges` |'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-serving-ztf2~req:sessions-the-prompt-7zgn
+verdict: consistent
+statements:
+  req:compiler-the-serving-ztf2: 0f0742bb38b579db
+  req:sessions-the-prompt-7zgn: 4b4a4158f02e824d

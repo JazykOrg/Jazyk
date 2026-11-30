@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-yx78
+requirement: req:diagrams-the-emitters-9nf9
+statement: A composite with two queried child components and no connectors renders both child labels, each linked to its entity card.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-renderer
+  quote: |-
+    - A composite with only a component boundary and bracket shorthand can be parsed
+      as a class diagram, which drops the parts when there are no connectors. Emit
+      explicit component declarations for all non-boundary members so the renderer
+      draws and links them even without connectors.

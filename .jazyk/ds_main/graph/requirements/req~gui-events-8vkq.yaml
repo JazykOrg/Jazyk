@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-events-8vkq
+statement: Board changes follow commits, document saves, control changes and triage. The event reports counts and the editor fetches cards separately.
+entities:
+- ent:gui-event-stream
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: '`board.changed`: the board was re-derived, after a commit, a document save, a control change, or a triage. Carries the counts by class, kind, and state; the client refetches `GET /api/board` for the cards.'

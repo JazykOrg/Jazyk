@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-workspace-9ztc
+requirement: req:hosted-runtime-workspace-m2m6
+statement: Request a binary file through an imported Workspace and export the snapshot afterward. The response retains status, MIME type and original bytes.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/workspace-snapshots
+  quote: '`Workspace::new` validates a snapshot. `Workspace::request` handles the shared editor API synchronously. `Workspace::snapshot` exports the current snapshot. Replies contain an HTTP status, content type, and bytes. JSON routes retain the editor API response shape. File routes can return binary data.'

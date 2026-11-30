@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-authored-diagram-hm5k
+requirement: req:graph-authored-diagram-h67f
+statement: Given a diagram suppression decision is persisted, the corresponding decision record is under graph/decisions/diagram-coverage.
+given: Given a diagram suppression decision is persisted,
+then: the corresponding decision record is under graph/decisions/diagram-coverage.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/authored-diagram-persistence
+  quote: Diagram suppression decisions live in `graph/decisions/diagram-coverage/`.

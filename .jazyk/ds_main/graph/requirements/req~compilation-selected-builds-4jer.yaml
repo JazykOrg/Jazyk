@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-selected-builds-4jer
+statement: A selected document includes every section in it.
+entities:
+- ent:build-selection
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: A document path selects every section of the document.

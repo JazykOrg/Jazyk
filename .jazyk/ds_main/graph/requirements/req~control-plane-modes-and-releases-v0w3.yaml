@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-modes-and-releases-v0w3
+statement: Judgment, retrace, conformance, verification and garbage collection bypass release gates. Ratification and diagnostic answers always wait for people.
+entities:
+- ent:control-plane
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: '`rejudge-pair`, `review-entity`, `retrace`, `conform-instance`, and `verify` goals are never gated: judgment is the second half of a reconciliation already approved, and verification only exists for recorded generation work. GC goals are never gated either: they follow from approved content, and the prose they propose goes through ratification. The fix-fail-reverify loop stays self-driving. - `ratify` and `answer` goals wait on a human in every mode; a release does not touch them.'

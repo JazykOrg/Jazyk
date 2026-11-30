@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decision-only-checkpoint-prepare-gkg3
+statement: The benchmark accepts exactly 80 distinct ready consistent pair goals with two live statements, no open pair finding, and actual one- or two-sentence gate-reviewed justifications.
+entities:
+- ent:decision-only-checkpoint
+sources:
+- doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/prepare-the-inputs
+  quote: |-
+    - Provide an ordered JSON array of exactly 80 distinct pair goals and their actual
+      one- or two-sentence justifications. Use ready `rejudge-pair` goals whose two live
+      statements can hold independently and have no open pair finding. The tool gate
+      checks the justification and evidence contract. The author of the input verifies
+      the substance of each judgment. Each row has the following shape.

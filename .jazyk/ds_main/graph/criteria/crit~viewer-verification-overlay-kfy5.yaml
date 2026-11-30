@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-verification-overlay-kfy5
+requirement: req:viewer-verification-overlay-t4ta
+statement: A viewer fixture containing one requirement in each of the verified, failing, stale, unverified and not-generated categories reports a count of one for each.
+kind: positive
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer/verification-overlay
+  quote: 'The header gains a verification summary: verified, failing, stale, and unverified counts, plus not-generated requirements.'

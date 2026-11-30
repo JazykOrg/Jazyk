@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-workers-and-open-cxsx
+statement: Workers persist session identity, kind, client, PID, start and heartbeat. A 90-second stale heartbeat is swept on board derivation; register at MCP initialize, GUI job start or CLI run lifetime.
+entities:
+- ent:control-plane
+- ent:gui
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/workers-and-open-work
+  quote: '`workers/<id>.yaml`: one file per attached worker session. `kind` (`internal`, `gui`, `agent`), `client` (the MCP client name when there is one), `pid`, `startedAt`, and `heartbeatAt`. A worker refreshes its heartbeat while alive; a file whose heartbeat is older than 90 seconds is stale and swept on the next board derivation. Registration happens at MCP `initialize` for the lifecycle servings, at job start in the GUI, and for the lifetime of a `jazyk compile`/`gen`/`test` run.'

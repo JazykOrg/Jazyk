@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-batching-mt56
+requirement: req:abstract-entity-batching-1fk6
+statement: With eligible descendant and ancestor abstractions in one cone, schedule the deeper one first. Recompute the ancestor count after that commit.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/created-when/batching
+  quote: 'When several `abstract-entity` goals are ready in one cone (an entity and its ancestor both over a limit), the batch takes the deepest target first; the ancestor''s goal re-derives from the counts the commit leaves, since a child''s split changes the ancestor''s child count and the arrows lifted to it. An entity''s goal batches with the [`split-view`](./split-view.md) goals on the views that show it ([batching](../reconciler.md#batching)): a view over its member limit because its entities were never grouped is resolved by the same split.'

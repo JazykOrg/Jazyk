@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-identity-6p5j
+requirement: req:view-identity-azj0
+statement: Create a view whose kind contains a hyphen and then retitle it. Its ID uses the normalized kind and original title slug and survives the retitle.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/identity
+  quote: '- The ID is `view:<kind>/<slug>`, with hyphens removed from the kind segment. The slug comes from the title once. Retitling keeps the ID.'

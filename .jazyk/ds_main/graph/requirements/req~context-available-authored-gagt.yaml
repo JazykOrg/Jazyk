@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-available-authored-gagt
+statement: Entity reads list authored diagram references with presentation, association, counts and fact hash.
+entities:
+- ent:context-engine
+- ent:diagram
+- ent:entity
+sources:
+- doc: docs/compiler/context.md
+  section: /context/available-authored-diagrams
+  quote: Every entity read lists available diagram references with kind, title, purpose, area, association reason, counts and fact hash.

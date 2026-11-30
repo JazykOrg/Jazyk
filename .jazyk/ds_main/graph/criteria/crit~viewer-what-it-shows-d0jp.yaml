@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-what-it-shows-d0jp
+requirement: req:viewer-what-it-shows-7z44
+statement: For a requirement with exact provenance and a derived relationship, their cards show graph IDs, statement or structural details as appropriate, and the evidence linking the relationship to that requirement.
+kind: positive
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer/what-it-shows
+  quote: 'Requirements: id, the `statement`, the entities it references, the provenance (the `source` quote, or the `derived` or `decree` record), its `edges` when declared, and its `transition` when present. - Relationships: id, members, and each contribution group (direction, `type`, cardinality, the contributing requirement ids). Derived nodes, shown as stored. See [derived data](../compiler/graph.md#derived-data).'

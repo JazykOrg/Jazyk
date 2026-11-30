@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-scope-and-iteration-d61q
+requirement: req:decompile-scope-and-iteration-1gdj
+statement: After a selected scope has been drafted, reconciled and bound to the described implementation files, those bound files disappear from its unclaimed list while unrelated scopes remain.
+kind: positive
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/scope-and-iteration
+  quote: |-
+    The [unclaimed report](./bind.md#the-unclaimed-report) drives decompilation: files no
+    binding names are the territory without docs. Decompiling a subset is not a mode;
+    a draft goal simply takes a scope, its statements bind to their files, and the report
+    shrinks.

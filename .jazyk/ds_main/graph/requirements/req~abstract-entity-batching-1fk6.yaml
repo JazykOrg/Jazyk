@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-batching-1fk6
+statement: Process deepest ready abstraction in a cone first and rederive ancestor counts after commit. Batch related split views that show the same target.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/created-when/batching
+  quote: 'When several `abstract-entity` goals are ready in one cone (an entity and its ancestor both over a limit), the batch takes the deepest target first; the ancestor''s goal re-derives from the counts the commit leaves, since a child''s split changes the ancestor''s child count and the arrows lifted to it. An entity''s goal batches with the [`split-view`](./split-view.md) goals on the views that show it ([batching](../reconciler.md#batching)): a view over its member limit because its entities were never grouped is resolved by the same split.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-5edh
+statement: '`DELETE /api/docs/content` removes the document and leaves graph reconciliation and garbage collection to the next build.'
+entities:
+- ent:gui-document-and-fact-editing
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`DELETE /api/docs/content?path=`: delete the document. The graph is not touched: the next build reconciles the disappearance, and [garbage collection](../compiler/graph.md#garbage-collection) removes what nothing mentions anymore.'

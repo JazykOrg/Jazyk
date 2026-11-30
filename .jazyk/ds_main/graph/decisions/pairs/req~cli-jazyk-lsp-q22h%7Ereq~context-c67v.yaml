@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-lsp-q22h~req:context-c67v
+verdict: consistent
+statements:
+  req:cli-jazyk-lsp-q22h: e3a714034286c55d
+  req:context-c67v: ec92c5a9194ea194

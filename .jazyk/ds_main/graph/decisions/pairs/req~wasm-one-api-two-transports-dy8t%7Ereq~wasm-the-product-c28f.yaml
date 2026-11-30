@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-one-api-two-transports-dy8t~req:wasm-the-product-c28f
+verdict: consistent
+statements:
+  req:wasm-one-api-two-transports-dy8t: 4b19eb43e5952e8b
+  req:wasm-the-product-c28f: 2cd61a5e3b0a3aa8

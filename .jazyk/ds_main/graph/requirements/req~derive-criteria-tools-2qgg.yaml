@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:derive-criteria-tools-2qgg
+statement: Upsert criteria from section quote or derived provenance with owning requirement and reason. Update and delete existing criteria through their tools and report invented-choice or ambiguity when appropriate.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/tools
+  quote: '- `upsert_criterion({requirement, statement, kind, measure?, given?, when?, then?, entities?, section?, quote?, provenance?})`: a stated criterion carries `section` and `quote`; a derived one carries `provenance: {derived: {from: [req id], reasoning}}` and the proposal follows at commit. - `update_criterion({id, statement?, kind?, measure?, given?, when?, then?, entities?, section?, quote?})`. - `delete_criterion({id, reason})`. - `report_diagnostic` (`invented-choice`, `ambiguity`).'

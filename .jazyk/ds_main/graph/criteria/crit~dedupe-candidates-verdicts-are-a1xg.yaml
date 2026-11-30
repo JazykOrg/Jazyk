@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:dedupe-candidates-verdicts-are-a1xg
+requirement: req:dedupe-candidates-verdicts-are-4kc8
+statement: Save a separate review verdict below the lookalike threshold. Recompute with the same score and then with a changed score, and verify only the changed score reopens the comparison.
+kind: boundary
+source:
+  doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/created-when/verdicts-are-remembered
+  quote: A `separate` verdict a [`review-entity`](./review-entity.md#gate) session records in its `evidence` writes the same decision for that pair, so a review that kept two entities apart with a reason is not asked again by this goal. The decision carries the formula's value for the pair whether or not it reaches the threshold, so a pair the review kept apart below the threshold is still remembered when it later crosses it unchanged. A merge it stages removes the pair outright. - A decision applies while the pair's score equals the recorded one. A rename, a new alias, or a new mention document changes the score, the decision lapses, and the pair is judged again over the new evidence; resolving it again rewrites the decision. - A decision whose pair lost one of its ids (a delete, a merge, a retraction) is deleted by the sweep at the same commit. - The decisions are the only memory. Goal derivation does not read the journal's resolved goals for this kind.

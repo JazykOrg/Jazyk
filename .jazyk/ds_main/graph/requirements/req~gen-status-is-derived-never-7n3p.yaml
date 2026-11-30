@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-status-is-derived-never-7n3p
+statement: Current ledger discrepancies derive bind, generate, or verify goals by reason. Failing rows remain diagnostics unless explicitly rerun.
+entities:
+- ent:generation-ledger
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-is-derived-never-stored
+  quote: |-
+    Each status that says action is a goal on the board, derived from a `ledger-stale`
+    change the ledger comparison computes at derivation and never stores: a `bind` goal for `missing`, `stale-requirement`, and a gone artifact
+    ([when binding runs](./bind.md#when-binding-runs)), a `generate` goal for the entity of
+    an `unimplemented` or `partial` row or an entity whose facts moved, a `verify` goal for `stale-test`,
+    `stale-code`, and `unverified` ([the verify goal](../compiler/goals/verify.md)). A
+    `failing` row is a diagnostic, never a goal: `verification_tasks` and the board leave
+    it alone until its test or files change. `jazyk test` and `run_tests` with no target
+    rerun it anyway, because a rerun is what a person asking for one wants.

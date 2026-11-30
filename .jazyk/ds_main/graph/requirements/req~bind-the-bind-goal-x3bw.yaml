@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-bind-goal-x3bw
+statement: An open error does not prevent binding. Its diagnostic is carried in the package, and resulting evidence is filed as contradicted.
+entities:
+- ent:binding
+- ent:diagnostic
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: 'A requirement under an open `error` diagnostic binds anyway. The package names the diagnostic (`openDiagnostics`), the row lands in the ledger''s `contradicted` map, and the reply says so ([rows recorded over an open contradiction](./gen.md#rows-recorded-over-an-open-contradiction)): the verdict judges one side of a dispute, and the record says which.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-authored-intent-k2nj
+statement: Sequence fragments cite source guards and member requirements, each message appears once, and explicit detail and phase links connect views.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/authored-intent
+  quote: Sequence fragments cite member requirements and sourced guards; each message occurs once. Explicit detail and phase links connect diagrams without matching titles.

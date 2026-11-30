@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-division-of-labor-9ve1
+statement: The model justifies goal completion or failure and marks section coverage.
+entities:
+- ent:compiler
+- ent:session
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: 'justifications: why a goal is done or why it cannot be, and marking sections covered or non-normative.'

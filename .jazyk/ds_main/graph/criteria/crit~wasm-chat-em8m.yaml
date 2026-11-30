@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-chat-em8m
+requirement: req:wasm-chat-ny1f
+statement: A subagent emits a browser chat update. The update carries the child session ID and is visible alongside the agents stream and tree listing.
+when: A subagent emits a browser chat update.
+then: The update carries the child session ID and is visible alongside the agents stream and tree listing.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/chat
+  quote: 'Until then the sub-agents'' updates reach the page as `chat.update` events under their own session ids, beside `chat.sessions` and the [`agents`](./gui.md#agents) event. `GET /api/agent-tree` lists the conversations. A sub-agent conversation takes a prompt of its own only while no turn runs, like any conversation. Its result reaches the parent as an input with `source: {agentId}` ([prompting a sub-agent](./subagents.md#prompting-a-sub-agent)). A parent whose turn is running takes it as steering. An idle parent''s history records it for its next turn. Deleting a conversation deletes its sub-agent conversations and their descendants.'

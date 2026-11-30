@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:model-edge-summary-bmm0~req:statements-what-statements-do-d3rp
+verdict: consistent
+statements:
+  req:model-edge-summary-bmm0: 65f7dd220162544b
+  req:statements-what-statements-do-d3rp: c48a59d8746d4ec2

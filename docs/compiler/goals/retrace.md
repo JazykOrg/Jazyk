@@ -42,12 +42,14 @@ computed per derivation from references that name no live node
 
 Deleting an entity still referenced by requirements or named as a `parent` is refused
 ([mutations](../graph.md#mutations)), so `entities`, `transition`, and `parent` never
-dangle. A requirement deleted while entities reference it is the ordinary case: those
-entities' fact hashes change, which derives [`review-entity`](./review-entity.md),
-not a retrace; `retrace` derives only where a stored reference or a provenance on the
-live node names the dead one. A merge rewrites every reference mechanically and derives
-no retrace. A section removed from a document kills its quotes, the sweep deletes the
-requirements they anchored, and the findings above follow from those deletions.
+dangle. A requirement deleted while entities reference it changes their fact hashes
+and derives [`review-entity`](./review-entity.md). `retrace` derives where a stored
+reference or provenance on a live node names the dead node. A merge rewrites
+references mechanically and derives no retrace. When a section disappears,
+the sweep removes its unprotected source locations. Pending placement protects
+the exact old location. A requirement survives while it has another source or
+independent provenance. Only a deleted requirement can open the retrace or
+review findings that follow from deletion.
 
 E.g.:
 
@@ -128,7 +130,7 @@ Computed by the harness and rendered under the goal block:
 - The dead node: id, kind, its last `statement` or title from the journal, deleted in
   `g<N>` with the reason and the mutation, and the `jazyk ripple <target> --back`
   pointer ([`jazyk ripple`](../../frontends/cli.md#jazyk-ripple)).
-- Whether the dead id resolves through `redirects.yaml` to a survivor (a merge target)
+- Whether a stored redirect resolves the dead ID to a survivor (a merge target)
   or is a tombstone.
 - The dangling references on the target, computed: `members[3]`, `collapse`,
   `attributes.tier.provenance`, `from[0]`.
@@ -149,7 +151,7 @@ Computed by the harness and rendered under the goal block:
 The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
 agent contract, the active skills, the project block, the goals block, the loaded set.
 The goal block carries the contract paragraph from
-[`prompts/retrace.md`](./prompts/retrace.md): load the target in full and find every
+[`prompts/goals/retrace.md`](./prompts/goals/retrace.md): load the target in full and find every
 place it still points at the dead node; decide per reference between repair (point at
 the surviving node that states the same thing, or at a merge's redirect target),
 re-derive (a view member replaced by the requirement that carries the step under a new
@@ -242,8 +244,10 @@ justification died ends the cascade by deleting the fact, and
 
 ## Consolidated requirements
 
-A requirement merge follows redirects for ledger rows, pair decisions, criteria,
-and view members. Source removal alone requires no retrace while other sources survive.
+A requirement merge moves ledger rows, criteria, and view references to the survivor.
+The merge preserves matching [pair decisions](../graph.md#change-records) already
+recorded for the survivor. Decisions on the absorbed requirement expire.
+Source removal alone requires no retrace while other sources survive.
 
 Source tools: `add_requirement_source`, `remove_requirement_source`, `merge_requirements`.
 

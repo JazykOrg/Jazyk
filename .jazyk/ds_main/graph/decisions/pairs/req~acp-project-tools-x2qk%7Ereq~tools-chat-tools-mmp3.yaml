@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-project-tools-x2qk~req:tools-chat-tools-mmp3
+verdict: consistent
+statements:
+  req:acp-project-tools-x2qk: 8b4cbb6a6f336c1b
+  req:tools-chat-tools-mmp3: 740a0297c1cc0749

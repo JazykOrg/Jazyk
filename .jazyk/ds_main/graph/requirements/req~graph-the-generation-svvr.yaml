@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-generation-svvr
+statement: Each checkout tracks a local generation counter in local/build.yaml and uses it for the local journal.
+entities:
+- ent:journal
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/the-generation
+  quote: 'The generation is a local counter in `local/build.yaml`. Two branches that commit from one base each bump it from the same number, so a committed counter would conflict on every parallel commit. No committed file names a generation: no node marker, no record cause, no verdict. The journal that the generation numbers is local too, so two checkouts can count the same numbers without ever meeting.'

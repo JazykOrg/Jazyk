@@ -1,0 +1,26 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-eyvk
+rule: ratification-pending
+severity: info
+subjects:
+- ent:cli-project-setup
+message: ent:cli-project-setup is derived and no document states it.
+reasoning: CLI project setup initializes local configuration and manages the project and agent integrations selected by the user. These exact source-backed responsibilities preserve existing secondary roles. (from ent:cli, req:cli-jazyk-init-72xb, req:cli-jazyk-init-cdyd, req:cli-jazyk-init-g6rq, req:cli-jazyk-init-nzcf, req:cli-jazyk-init-r94n, req:cli-jazyk-init-sgrj, req:cli-jazyk-init-xchf, req:cli-jazyk-setup-0b50, req:cli-jazyk-setup-0g3w, req:cli-jazyk-setup-4cg1, req:cli-jazyk-setup-avcd, req:cli-jazyk-setup-f5w7, req:cli-jazyk-setup-fqvj, req:cli-jazyk-setup-fw4s, req:cli-jazyk-setup-p036)
+lifecycle: resolved
+prompt:
+  question: 'Should docs/frontends/cli.md state it? "CLI project setup: CLI project setup initializes local configuration and manages the project and agent integrations selected by the user."'
+  options:
+  - label: Insert into docs/frontends/cli.md /cli/commands/jazyk-setup
+    edit:
+      doc: docs/frontends/cli.md
+      section: /cli/commands/jazyk-setup
+      old_text: ''
+      new_text: 'CLI project setup: CLI project setup initializes local configuration and manages the project and agent integrations selected by the user.'
+  - label: Retract
+    answer: retract
+  freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/frontends/cli.md /cli/commands/jazyk-setup
+  status: applied

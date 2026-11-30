@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-chat-configuration-commands-kja9
+statement: Setup helpers keep independent process groups and a one-hour browser connection. Credentials changes publish configuration updates across all open proxy sessions.
+entities:
+- ent:acp-chat-provider-setup
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-configuration-commands
+  quote: |-
+    Setup helpers have an independent process group and remain available for one hour,
+    including after saving, so the setup browser stays connected.
+    Credential changes publish standard ACP `config_option_update` notifications to all
+    open conversations, including conversations in other proxy processes.

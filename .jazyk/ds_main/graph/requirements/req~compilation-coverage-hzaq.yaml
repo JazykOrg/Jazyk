@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-coverage-hzaq
+statement: The covered state means the model claims the graph reflects the section.
+entities:
+- ent:section-coverage
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/coverage
+  quote: '`covered`: the model claimed it; its content is reflected in the graph.'

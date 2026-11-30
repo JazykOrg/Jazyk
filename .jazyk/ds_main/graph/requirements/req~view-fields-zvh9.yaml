@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-fields-zvh9
+statement: Labels, notes, groups, layout, fragments and links express presentation intent without adding semantic facts.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/fields
+  quote: '- `labels`, `notes`, `groups`, `layout`, `fragments`, and `links` carry authored presentation intent. They add no semantic facts.'

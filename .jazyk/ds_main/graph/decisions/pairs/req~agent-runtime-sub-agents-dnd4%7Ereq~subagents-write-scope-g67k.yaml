@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-sub-agents-dnd4~req:subagents-write-scope-g67k
+verdict: consistent
+statements:
+  req:agent-runtime-sub-agents-dnd4: 25cbff762c9d3146
+  req:subagents-write-scope-g67k: d869405178c785e7

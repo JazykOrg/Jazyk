@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:live-preview-y4ce
+statement: Graph preview trace events carry label, revision, generation and cumulative authored entities, requirements and criteria. Relationships, diagrams and verification remain committed projections.
+entities:
+- ent:session
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/live-preview.md
+  section: /live-compilation-preview
+  quote: |-
+    `graphPreview` trace events carry a session `label`, a monotonic `revision`, the
+      base `generation`, and a cumulative snapshot of entities, requirements, and
+      criteria. The snapshot includes accepted staged writes. Derived relationships,
+      diagrams, checks, and verification remain committed projections.

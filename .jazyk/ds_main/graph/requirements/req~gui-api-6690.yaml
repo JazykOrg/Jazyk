@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-6690
+statement: '`GET /api/diagram-coverage` includes all current review findings, including covered areas, identity, family, levels, baseline area hash and suppression flags. Only eligible findings can be suppressed.'
+entities:
+- ent:gui-graph-inspection
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/diagram-coverage`: current diagram review findings with `id`, `target`, `family`, suggested `kinds`, `count`, soft and hard thresholds, `areaHash`, `covered`, `suppressed`, and `mandatory`. Findings include covered areas so a human can inspect the current analysis. Source-backed findings cannot be suppressed.'

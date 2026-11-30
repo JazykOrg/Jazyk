@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-status-0ag3
+statement: Scoped status reports the selected store, build and derived board. Outside a project it warns on stderr and reads the ad hoc store from the working directory.
+entities:
+- ent:cli-status-and-spend
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: With `--set` it summarizes that set's `store.yaml` and `local/build.yaml` (see [storage layout](../compiler/graph.md#storage-layout)) and the board. Outside a project (no `jazyk.toml` above the working directory) it says so on stderr and reads the ad hoc store at the working directory.

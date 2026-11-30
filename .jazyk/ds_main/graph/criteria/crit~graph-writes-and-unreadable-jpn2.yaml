@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-writes-and-unreadable-jpn2
+requirement: req:graph-writes-and-unreadable-f31v
+statement: Given one authored graph file is malformed while other records parse, those records remain readable and every writer refuses with store-unreadable naming the malformed path.
+given: Given one authored graph file is malformed while other records parse,
+then: those records remain readable and every writer refuses with store-unreadable naming the malformed path.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/writes-and-unreadable-files
+  quote: |-
+    An existing file that does not parse during store load makes the store read-only.
+    The load reports the file and the parse error, reads continue with what did parse,
+    and every writer (`apply`, the sweep, a verdict write, a persisting alignment)
+    refuses with `store-unreadable` naming the file until it is repaired or removed.
+    Unreadable journal entries follow the [journal recovery rule](#journal).
+    A node file is never
+    read as empty because it failed to parse: that would let the next commit overwrite it,
+    and the sweep would collect the requirements of a document whose record did not load.

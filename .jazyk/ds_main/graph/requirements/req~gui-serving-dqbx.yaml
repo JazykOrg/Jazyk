@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-serving-dqbx
+statement: The GUI HTTP server binds only to `127.0.0.1`.
+entities:
+- ent:local-gui-serving
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: The server binds `127.0.0.1` only. It is never exposed beyond the local machine.

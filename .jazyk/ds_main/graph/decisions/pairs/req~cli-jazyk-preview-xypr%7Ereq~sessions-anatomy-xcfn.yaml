@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-preview-xypr~req:sessions-anatomy-xcfn
+verdict: consistent
+statements:
+  req:cli-jazyk-preview-xypr: b3ee313c4b8f999b
+  req:sessions-anatomy-xcfn: 32748cdb2dd3622b

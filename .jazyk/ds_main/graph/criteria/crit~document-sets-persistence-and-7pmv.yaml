@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-persistence-and-7pmv
+requirement: req:document-sets-persistence-and-94br
+statement: Detach and restore a set after editing an input while it is detached. Its retained ID and files return, and the changed input is dirty.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: Remove set saves its definition in `removed-sets/<id>.toml`, detaches it from config, and retains its store. Restore validates the saved paths/name and attaches the same ID; files changed while detached are dirty on restore. A separate purge action explicitly deletes retained state and the saved definition. Neither action deletes docs or source.

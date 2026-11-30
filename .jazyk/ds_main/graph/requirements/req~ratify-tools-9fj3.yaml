@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:ratify-tools-9fj3
+statement: Humans accept or retract using diagnostic options in LSP, GUI, chat and CLI; chat and inspector expose fact/decree operations. Journal ratification consistently without session tools.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/tools
+  quote: 'No session tools. The human''s tools: the `edit` and `answer` options of the proposal through the LSP, the GUI, chat''s `answer_diagnostic`, or `jazyk answer`; `edit_fact` and `retract_requirement` in chat ([chat tools](../tools.md#chat-tools)); the GUI inspector''s decree edits. Every path lands the same `ratify` journal entry.'

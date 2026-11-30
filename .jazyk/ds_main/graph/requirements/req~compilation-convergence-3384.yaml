@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-convergence-3384
+statement: Build costs include sessions, tokens, and breakdowns by goal kind and class. Ripple reports build causality alongside costs.
+entities:
+- ent:build
+- ent:cli
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: 'Costs ride there too: `costs {sessions, tokens, by_kind, by_class}`, and [`jazyk ripple <generation>`](../frontends/cli.md#jazyk-ripple) renders the whole build''s causality with cost beside it.'

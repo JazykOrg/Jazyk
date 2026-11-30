@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-status-8cv9
+statement: Scoped status JSON returns project and output paths, version, generation, verdict, readiness and gating counts, coverage and the count of entities without interaction evidence, diagnostics, medium, shape, cost, attachment reports and next actions.
+entities:
+- ent:cli-status-and-spend
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: |-
+    `--json` prints one JSON object with the same fields (`root`, `out`, `version`,
+    `generation`, `verdict`, `board` with its counts including `ready` and `gated`,
+    `coverage`, `entitiesWithoutInteractionEvidence`, `diagnostics`, `medium`, `shape`,
+    `cost`, `unattached`, `unclaimed`,
+    `next`) for scripts. Exit `0`.

@@ -19,8 +19,8 @@ downstream (generated code, tests, tickets, triage, pictures) stays bound. See
 
 Compilation is a goal board. The harness derives goals from the documents and the graph,
 and one agent resolves them in sessions, one goal batch at a time. A build is converged
-when no mandatory goal is open or failed and the checks are clean. A rebuild with no
-changes derives zero goals and makes zero LLM calls.
+when no mandatory goal is open or failed. The build reports diagnostics alongside the
+verdict. A rebuild with no changes derives zero goals and makes zero LLM calls.
 
 ## Division of labor
 
@@ -99,9 +99,8 @@ rest). GC goals restructure it ([`split-view`](./goals/split-view.md),
 The scheduler picks the next batch: the highest ready [tier](./reconciler.md#readiness),
 open goals grouped by [locality](./reconciler.md#batching) (one document, one entity
 neighborhood, one view), filled until the context budget says stop. A GC goal is ready
-only when no compile goal is open or parked in its target's cone
-([GC gating](./reconciler.md#gc-gating)), so restructuring sees settled content and the
-two classes interleave in bursts. Sessions run concurrently,
+when the open or parked compile work that blocks its cone under
+[GC gating](./reconciler.md#gc-gating) has settled. Compile and GC interleave in bursts. Sessions run concurrently,
 synchronized only by their commits ([concurrent work](./control-plane.md#concurrent-work)). Hard thresholds
 [escalate](./reconciler.md#escalation) optional goals to mandatory. Exhausted budgets
 [park](./reconciler.md#parked-and-failed) goals; the next build derives the same work.
@@ -109,9 +108,11 @@ synchronized only by their commits ([concurrent work](./control-plane.md#concurr
 
 ### The serving
 
-The serving is the [tool registry](./tools.md) as one session sees it: served in process
-to the embedded agent and over stdio to any other agent (`jazyk mcp`), injected into
-every session, so the tools have one implementation whoever calls them. The serving
+The serving exposes the same [tool registry](./tools.md) to every session. Hosted and
+browser sessions call it in process. Native [ACP worker sessions](../frontends/acp.md#worker-sessions)
+receive an injected MCP serving. Jazyk defaults to stdio for its built-in ACP agent,
+which does not advertise HTTP capability. Standalone agents can connect to `jazyk mcp`
+over stdio. The serving
 maintains the [loaded set](./context.md#the-loaded-set) and renders its status into
 every round, stages mutations and validates them as staged
 ([staged mutations](./sessions.md#staged-mutations)), previews the goals a mutation will
@@ -125,13 +126,13 @@ external agent given `--write`.
 
 ### The renderer
 
-The [renderer](./diagrams.md) draws every view on every commit: one
-[emitter](./diagrams.md#the-emitters) per view kind, each a pure function of the store
-snapshot and the view, writing `<out>/derived/diagrams/<kind>/<slug>.puml` and `.svg`, with
-`.png` on request. Diagrams are projections. There are no diagram elements in the graph,
-and a rendering cannot drift from it because every build recomputes it. Rendering runs
-in process (`plantuml-little`, `resvg`): no Java, no external tool. See
-[the renderer](./diagrams.md#the-renderer).
+The [renderer](./diagrams.md) evaluates every view on each commit and regenerates
+changed output. One [emitter](./diagrams.md#the-emitters) per view kind computes
+PlantUML from the store snapshot and the view. Outputs are
+`<out>/derived/diagrams/<kind>/<slug>.puml` and `.svg`, with `.png` on request.
+Diagrams project graph facts. The default renderer uses `plantuml-little` and
+`resvg` in process. On native targets, `JAZYK_PLANTUML` selects the official native
+PlantUML binary. See [the renderer](./diagrams.md#the-renderer).
 
 ### The control plane
 
@@ -139,16 +140,18 @@ The [control plane](./control-plane.md) decides whether anyone may act and who i
 acting: everything in `auto` mode, only released work in `manual`
 ([modes and releases](./control-plane.md#modes-and-releases)). Modes, releases, and the
 worker registry are files in the out directory, so every frontend reads the same
-policy. Nothing claims work: builds, sessions, and agents work the same board at once,
-and the first commit wins ([workers and open work](./control-plane.md#workers-and-open-work)).
+policy. Builds, sessions, and agents can open the same work concurrently.
+Commits serialize publication. Later commits replay against the current graph,
+preserve disjoint fields, and report overwrites
+([workers and open work](./control-plane.md#workers-and-open-work)).
 
 ### The ACP bridge
 
-Every session runs as one worker session over the
-[ACP bridge](../frontends/acp.md#worker-sessions): jazyk is the ACP client of one
-configured agent (an external coding agent, or the generic
-[embedded agent](../frontends/acp.md#the-embedded-agent)). All AI work takes this one
-path. The executor is chosen per goal kind or per goal class through
+Native unscoped builds run worker sessions over the
+[ACP bridge](../frontends/acp.md#worker-sessions). Jazyk is the ACP client of the
+configured external agent or [embedded agent](../frontends/acp.md#the-embedded-agent).
+Browser and scoped-workspace builds use the [embedded runtime](./agent-runtime.md)
+in process. The executor is chosen per goal kind or per goal class through
 [`[executors]`](./project-settings.md#executors), so extraction can run on a cheap model
 while GC judgment runs on the strongest one available. An external agent can also drive
 compilation itself by claiming goal batches over
@@ -162,14 +165,15 @@ One build, from `jazyk compile` to the verdict:
 open the store → parse → align → dirty set → derive the board → sessions and commits,
 re-deriving after each → checks → verdict
 
-- Open the store for the build and register the build's run. A store of another version is
-  archived and the graph starts empty. The first build is not special: it is
-  reconciliation against an empty graph.
+- Open the store and register the build. Upgrade the immediately preceding store version
+  in place. Open newer versions read-only. Archive older versions and start with an empty
+  graph. The first build reconciles against an empty graph.
 - Parse every document into its section tree ([parsing](./parsing.md)), align the trees
   across all documents ([alignment](./alignment.md)), and compute the
-  [dirty set](./reconciler.md#dirty-set). A human save that dirtied sections journals an
-  `edit` entry. Exact moves apply mechanically and journal an `align` entry. The rest
-  become proposals for [`place-anchors`](./goals/place-anchors.md).
+  [dirty set](./reconciler.md#dirty-set). A human save that dirtied sections journals an `edit` entry. Exact moves apply
+mechanically and journal an `align` entry. Other moves with candidates become
+proposals for [`place-anchors`](./goals/place-anchors.md). An anchor with no candidate
+follows the stale-source rules.
 - Derive the board. `jazyk compile` prints the summary first:
   `compile: N goals (k kind, ...), b blocked`. An empty board skips straight to the
   checks.

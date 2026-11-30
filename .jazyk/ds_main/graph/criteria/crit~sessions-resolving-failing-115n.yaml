@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-resolving-failing-115n
+requirement: req:sessions-resolving-failing-p511
+statement: Given pair settlement accepts a completed judgment with justification, the trace shows acceptance and the successful commit journals its outcome and justification.
+given: Given pair settlement accepts a completed judgment with justification,
+then: the trace shows acceptance and the successful commit journals its outcome and justification.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/resolving-failing-parking
+  quote: 'The journal records the resolution with its justification (`resolved_goals`), [`jazyk ripple`](../frontends/cli.md#jazyk-ripple) shows it beside each step, and the [board](../frontends/gui.md#editor-specification) shows it on the card. An accepted claim emits a `goal` trace event. A `rejudge-pair` batch also sees `settle_pairs`, one claim for several pairs: each entry is validated like a `mark_goal_done` claim and records one resolution with its own justification ([goal tools](./tools.md#goal-tools)).'

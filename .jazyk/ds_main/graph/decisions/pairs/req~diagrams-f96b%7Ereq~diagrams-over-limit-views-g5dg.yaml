@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-f96b~req:diagrams-over-limit-views-g5dg
+verdict: consistent
+statements:
+  req:diagrams-f96b: facb1e609faa06ab
+  req:diagrams-over-limit-views-g5dg: 46aae7e2029618ea

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-source-checkout-whr7
+statement: Source and embedded text retain LF line endings on every platform. Other files keep committed bytes. Cargo release metadata uses UTF-8.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/source-checkout
+  quote: '`.gitattributes` keeps source and embedded text payloads at LF on every platform. Other files retain their committed bytes, including opaque document fixtures. Release metadata from Cargo is UTF-8.'

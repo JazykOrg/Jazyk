@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-runners-j5tj
+requirement: req:gen-runners-8bjw
+statement: Given a legacy recorded artifact no longer contains its declared test name, verification calls for rebinding and does not run that command as if the test still existed.
+given: Given a legacy recorded artifact no longer contains its declared test name,
+then: verification calls for rebinding and does not run that command as if the test still existed.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/runners
+  quote: |-
+    - For a legacy `programmatic` test, `jazyk test` executes `run` in `cwd` under the
+      deliverable within the [command timeout](../compiler/graph.md#budgets-and-thresholds). Exit
+      0 is a pass, anything else is a fail. Before running, the runner greps the artifact for the
+      test `name`; if absent the row is `missing` (reason `artifact-gone`), not `failing`,
+      nothing executes, and the row is bind work. The row records the exit code beside the
+      output, so a verdict can be read back without rerunning it.

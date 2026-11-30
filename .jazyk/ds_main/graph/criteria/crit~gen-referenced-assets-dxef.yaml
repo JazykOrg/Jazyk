@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-referenced-assets-dxef
+requirement: req:gen-referenced-assets-9xds
+statement: Given two relative references from the same document differ only by fragment and query, they resolve to the same asset file path.
+given: Given two relative references from the same document differ only by fragment and query,
+then: they resolve to the same asset file path.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    - A relative URL resolves against its document. A leading `/` resolves against the
+      project root. Query strings and fragments do not select different file bytes.
+      Percent-encoded filenames retain their exact case.

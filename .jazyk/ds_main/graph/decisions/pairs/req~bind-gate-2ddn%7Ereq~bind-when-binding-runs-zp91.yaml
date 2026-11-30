@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-gate-2ddn~req:bind-when-binding-runs-zp91
+verdict: consistent
+statements:
+  req:bind-gate-2ddn: 8328261ba7de7753
+  req:bind-when-binding-runs-zp91: 3dbd2c939a1df84c

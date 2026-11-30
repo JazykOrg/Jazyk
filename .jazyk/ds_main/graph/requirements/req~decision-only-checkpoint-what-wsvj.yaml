@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decision-only-checkpoint-what-wsvj
+statement: An optional disjoint peer scope stages one outcome during the primary done request and is abandoned without committing. The timing records whether done was still outstanding without inferring lock timings, and the zero-outcome control has no peer.
+entities:
+- ent:decision-only-checkpoint
+sources:
+- doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/what-each-trial-measures
+  quote: |-
+    To measure concurrent staging, repeat the comparison with `--peer-outcome`
+    pointing to a one-element JSON array in the same outcome format. Its goal must
+    be in a ready pair batch with no endpoints in common with the primary batch.
+    The probe opens that peer, submits the primary `done` request, then times the
+    peer's `settle_pairs` call. It records whether the primary request was still
+    outstanding when the peer stage began. This does not prove when either lock was
+    held. The probe abandons the peer without committing. The zero-outcome control
+    does not start a peer.

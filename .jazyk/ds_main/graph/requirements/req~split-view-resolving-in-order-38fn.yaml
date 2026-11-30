@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:split-view-resolving-in-order-38fn
+statement: 'Resolve in order: collapse structural internals and lift relationships with linked detail, exclude members held elsewhere with notes, then split by documented scope, container, stereotype, phase or example. Do not obscure arrows by hiding entities.'
+entities:
+- ent:diagram
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal/what-the-model-sees/resolving-in-order
+  quote: 'Collapse first. In a structural view, `update_view` `collapse` on the entities whose internals the view does not need: a service in a system view, a chapter in a book view, a department in a company view. The hidden subtree''s relationships lift to the collapsed node. Keep a linked sub-view detailing the entity. Create it with `upsert_view` when absent. The rendered node links to the entity card, whose `Inside` section shows the authored diagram for that level when one exists. - Then exclude members that belong to another view, with notes naming it. - Then split along the structure the documents state. Structural: one sub-view per child container, per scope, or per stereotype (the actors and interfaces in one component view, the internals in another), the parent collapsing the entity each sub-view details. Flow: one sequence view per phase along the documents'' own breaks and an overview referencing them; a sequence view over its participant limit splits by phase, never by dropping the members whose participants are inconvenient. Object: one sub-view per worked example or per type, the parent excluding what moved. - Never hide an entity to hide an arrow. An arrow that looks wrong is a statement that looks wrong: read the contributing requirements (the arrow''s justification) and leave the finding to the statement''s judgment goals.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-manual-releases-sgaw
+requirement: req:distribution-manual-releases-78t9
+statement: In a fixture release, observe GitHub publication first, submission of every platform package before polling, and launcher submission only after integrity and public visibility of every platform package. Check stable latest and prerelease next/GitHub prerelease flags.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: '`release-npm.yml` follows the GitHub Release. It publishes platform packages first and the launcher last. All platform packages are submitted before waiting for registry visibility. The launcher is submitted only after every platform is publicly available and its integrity matches. Stable versions use `latest`. Prereleases use `next` and a GitHub prerelease.'

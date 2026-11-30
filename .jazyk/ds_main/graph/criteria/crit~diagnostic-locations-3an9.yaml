@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-locations-3an9
+requirement: req:diagnostic-locations-fkp3
+statement: A document or section subject locates directly. A proposed edit adds its target and old text, and ledger-owned related file positions show evidence sites without claiming that those lines themselves were measured.
+kind: positive
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/locations
+  quote: '- Document and section subjects resolve directly. A proposed edit contributes its target and `old_text`, even when another subject already has a location. - Ledger ownership adds implementing files, anchored sites, and test artifacts for affected entities, requirements, and criteria. These are related locations, not claims that the diagnostic was measured on a particular code line.'

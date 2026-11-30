@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-scoped-test-artifacts-mq2c
+requirement: req:gui-scoped-test-artifacts-40y7
+statement: With scoped artifact selection advertised, send a scoped verify job and inspect standard durable job history, trace, cancellation, model selection and evidence behavior. With capability absent, the editor omits the selector.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/scoped-test-artifacts
+  quote: It uses the normal durable job, cancellation, trace, model selection, and evidence paths. Older engines do not advertise the capability, so an editor must not submit this selector to them.

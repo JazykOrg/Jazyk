@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-explain-fnmb~req:cli-jazyk-explain-scdv
+verdict: consistent
+statements:
+  req:cli-jazyk-explain-fnmb: a8f3d401631fcdd7
+  req:cli-jazyk-explain-scdv: cc3ccd3c9f66dc49

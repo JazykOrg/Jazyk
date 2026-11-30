@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-available-authored-j8pt
+requirement: req:context-available-authored-v7s9
+statement: A goal whose target is a diagram loads the view definition, while an area-coverage goal begins with summaries. Reading either leaves the authored view count unchanged.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/available-authored-diagrams
+  quote: Diagram goal targets load full; coverage review begins with summaries. No read creates a diagram.

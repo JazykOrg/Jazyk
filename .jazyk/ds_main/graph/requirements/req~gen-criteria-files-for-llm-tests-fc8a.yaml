@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-criteria-files-for-llm-tests-fc8a
+statement: A criteria file has YAML requirement and hash keys and a criterion ID when applicable. Validate live IDs, ownership, statement hash and nonempty verdict instructions at record time. Re-bind old invalid files.
+entities:
+- ent:test-runners
+- ent:statement
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/criteria-files-for-llm-tests
+  quote: |-
+    The front matter is YAML with `requirement` and `hash`. A criterion test also
+    has `criterion`; its `hash` is the criterion statement hash. A requirement test
+    without a criterion uses the requirement statement hash. The body is nonempty
+    and states both `PASS` and `FAIL` outcomes. Recording validates the IDs, owning
+    requirement, live hash, and body. An executable test source is not a criteria file.
+    Previously recorded files that lack this contract require binding again. The model
+    still judges whether the steps and evidence actually establish the criterion.

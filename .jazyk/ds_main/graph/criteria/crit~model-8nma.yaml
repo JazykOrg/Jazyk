@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-8nma
+requirement: req:model-gr8s
+statement: Recompile after changing a supported fact without changing its identity. Existing references still resolve to the same authored ID, rather than a regenerated replacement.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model
+  quote: The graph is persistent. Nodes are created once and edited in place. Nothing is regenerated from scratch.

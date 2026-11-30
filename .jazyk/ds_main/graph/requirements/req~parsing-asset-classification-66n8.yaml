@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-asset-classification-66n8
+statement: Byte and referring prose changes reopen asset reconciliation while keeping mode. An unchanged asset stays clear, the agent can reconsider and responses/envelopes expose the reason.
+entities:
+- ent:parser
+- ent:compiler
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/asset-classification
+  quote: |-
+    Byte changes retain the processing mode and reopen whole-file reconciliation.
+    Referring prose changes also reopen it. A model can reconsider the classification
+    without user configuration. An unchanged asset creates no work. A classification
+    reason appears in the whole-file envelope and in the tool response.

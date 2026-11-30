@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-5e04
+requirement: req:compilation-edit-paths-r207
+statement: Compare verification of a missing artifact, a failing row with implementing files and a failing row with none. They route to binding, a failure finding and generation respectively.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'The rerun''s verdict decides what follows: an `unimplemented` outcome (a `fail` on a row with no implementing files) derives `generate`; a `fail` on a row with implementing files is a `failing` row, a finding, never a goal; a gone artifact derives `bind` ([the cascade](../consumers/gen.md#the-cascade)).'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-cancellation-and-2d9r
+requirement: req:task-runtime-cancellation-and-6a0z
+statement: Given a successful task produces a reportable product and a cache that exceeds its own allowance, the oversized cache is omitted and product collection remains complete.
+given: Given a successful task produces a reportable product and a cache that exceeds its own allowance,
+then: the oversized cache is omitted and product collection remains complete.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/cancellation-and-limits
+  quote: Missing cache causes rebuilding. Oversized cache is omitted without making product collection incomplete. Changed input files remain reviewable even if a cache glob also matches their paths. Retained output has priority over disposable cache. Failed and cancelled commands save no new cache. Partial results remain attached to the run and cannot replace a successful product.

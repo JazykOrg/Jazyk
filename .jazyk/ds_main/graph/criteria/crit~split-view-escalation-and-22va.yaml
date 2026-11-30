@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:split-view-escalation-and-22va
+requirement: req:split-view-escalation-and-rcv5
+statement: Save a human bump for a view and recompute its thresholds. Verify the journal records decree and the hard limit stays the registry distance above the new soft limit.
+kind: boundary
+source:
+  doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal/created-when/escalation-and-dismissal
+  quote: 'Dismissal is a graph write, never goal state. A human raises the view''s own limit with `bump_limit`, recorded with decree provenance in the journal (`kind: decree`, [journal](../graph.md#journal)). The goal derives only when the count crosses `n`, and escalates when it crosses `n` plus the registry''s distance between soft and hard. No session can bump: the tool is a human path (the [GUI board](../../frontends/gui.md#board), chat), and a session that finds the count honest fails the goal recommending the bump, so the recommendation surfaces on the view. - Nothing tunes limits in `jazyk.toml`. The registry is built into the binary, and bumps are per node. The trace prints the burst as it starts: `gc burst: split-view view:class/commerce (23 > 20)` ([compile and garbage collection](../compilation.md#compile-and-garbage-collection)).'

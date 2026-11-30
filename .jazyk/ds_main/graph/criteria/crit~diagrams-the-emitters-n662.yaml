@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-n662
+requirement: req:diagrams-the-emitters-rr38
+statement: The reference-shop emitter comparison normalizes whitespace, aliases and free-text labels while preserving structural lines. Its package example emits no empty package body.
+kind: quality
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: 'The reference output is one small graph drawn in every kind: a «system» `shop` (attribute `region = EU`) containing the «service» entities `order-service` and `inventory-service`; `order-service` contains the «interface» `checkout-api` and the concepts `shopping-cart`, `order` (attributes `total`, `currency`), and `order-item`; `inventory-service` contains the «interface» `stock-api`; an «actor» `customer` (attribute `tier : string`); the instances `ana` (`tier = gold`) and `anas-cart`. Its requirements state that the customer submits the cart through the checkout API (`req:shop-1`), that the order service provides the checkout API (`req:shop-2`) and reserves stock through the stock API (`req:shop-3`), that the inventory service provides the stock API (`req:shop-4`), that a cart holds one or more order items (`req:shop-6`, composition `1..*`), and that an order moves from `placed` to `paid` on `payment succeeds` (`req:shop-7`) and to `held` on `payment declined` (`req:shop-8`). Unit tests build this graph and compare every emitter''s output to the reference blocks after normalizing whitespace, aliases, and free-text labels (the reference abbreviates step and message labels by hand; the emitters print statements). The package emitter''s output differs from its reference block only in never emitting an empty body.'

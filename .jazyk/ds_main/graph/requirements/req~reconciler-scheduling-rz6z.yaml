@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-scheduling-rz6z
+statement: Sessions select a ready tier, group work by locality and context budget, and receive exactly their batch goals.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: '- Derive the board. Take the highest ready [tier](#readiness) that has an open goal; goals an interrupted run of the same build parked resume first. - Group the ready goals by [locality](#batching) and fill one batch under the context budget. - Run one session for the batch ([execution](./sessions.md#execution)). The session prompt lists exactly the batch''s goals and one summary line for the rest.'

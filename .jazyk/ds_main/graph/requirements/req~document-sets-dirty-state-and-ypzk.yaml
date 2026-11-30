@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-dirty-state-and-ypzk
+statement: Summaries report distinct execution, compile needs, verdict, source freshness and blocked/error counts. Source freshness does not imply docs freshness, and current docs may have unresolved issues.
+entities:
+- ent:document-set
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/dirty-state-and-execution
+  quote: Each summary has separate execution state, compile-needed status, convergence verdict, source-evidence freshness, and blocked/error counts. “Up to date” does not imply “no problems”. “Source changed” does not imply “docs changed”.

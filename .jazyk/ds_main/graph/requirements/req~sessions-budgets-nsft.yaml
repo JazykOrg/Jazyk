@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-budgets-nsft
+statement: The session caps rendered skills at eight. Active and inactive skills count, and explicit and automatic loading both enforce it.
+entities:
+- ent:session-prompt
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: '- Skills per session: 8, counting every skill rendered this session, active or inactive ([skills](#skills)). Enforced by the tool serving on `load_skill` and by the harness on auto-load.'

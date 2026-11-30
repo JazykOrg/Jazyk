@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-committed-and-local-state-w33r~req:graph-validation-gates-nn6s
+verdict: consistent
+statements:
+  req:graph-committed-and-local-state-w33r: df013169ea6544c2
+  req:graph-validation-gates-nn6s: 35b2f2f09ea468b3

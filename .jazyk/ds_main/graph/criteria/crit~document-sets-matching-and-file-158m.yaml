@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-matching-and-file-158m
+requirement: req:document-sets-matching-and-file-aewk
+statement: Check absolute, traversal and out-of-project symlink paths in document matching. All are rejected and caches and compiler outputs stay outside docs.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: Normalize paths relative to the project. Reject absolute paths, traversal outside it, and symlinks escaping it. External folders require a later mount contract; choosing a common parent project is the initial way to include sibling folders. - Compiler state, archives, `.git`, build caches, and existing mandatory exclusions remain ineligible. A selected file with no text handler compiles as an opaque whole-file input. Config is a project file, not doc input.

@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decision-only-checkpoint-run-the-x790
+requirement: req:decision-only-checkpoint-run-the-8ff1
+statement: Given reproducibility is requested with two checkpoint repetitions, trials run serially on independently fingerprinted copies with isolated home, alternate binary order, and remove their temporary state.
+given: Given reproducibility is requested with two checkpoint repetitions,
+then: trials run serially on independently fingerprinted copies with isolated home, alternate binary order, and remove their temporary state.
+kind: positive
+source:
+  doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/run-the-comparison
+  quote: |-
+    The script fingerprints the snapshot and checks every copy against it. Each trial
+    gets its own project and home directory. Trials run serially, delete their temporary
+    state, and alternate binary order each repetition.

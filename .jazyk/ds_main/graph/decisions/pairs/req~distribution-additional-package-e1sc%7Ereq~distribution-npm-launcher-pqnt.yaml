@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:distribution-additional-package-e1sc~req:distribution-npm-launcher-pqnt
+verdict: consistent
+statements:
+  req:distribution-additional-package-e1sc: 8460c85bba699dad
+  req:distribution-npm-launcher-pqnt: f23381efd652b6ab

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-context-skills-qgfm~req:agent-context-skills-v3r0
+verdict: consistent
+statements:
+  req:agent-context-skills-qgfm: 3342d5f1ff496bb3
+  req:agent-context-skills-v3r0: 2acf4ce4afd8452a

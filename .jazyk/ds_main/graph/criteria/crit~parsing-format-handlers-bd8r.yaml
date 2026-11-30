@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-format-handlers-bd8r
+requirement: req:parsing-format-handlers-4nn5
+statement: Given an opaque input keeps identical bytes but a referring source section changes, the target blob reopens for ingest after its referrer.
+given: Given an opaque input keeps identical bytes but a referring source section changes,
+then: the target blob reopens for ingest after its referrer.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/format-handlers
+  quote: |-
+    Byte changes reopen compilation. Changes to a referring section also reopen
+      blob compilation. The blob follows its referring documents in ingest order.
+      Unchanged inputs derive no new work. Selected input bytes participate in compile
+      approvals and downstream readiness, even when no requirement references them.

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-runs-3ts4
+statement: Generate and bind benchmark cases receive the contracts and opening tool replies used by build workers.
+entities:
+- ent:benchmark-sandbox-execution
+- ent:generation
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/runs
+  quote: 'A `generate` or `bind` case opens with the deliverable contracts a build session opens with: the task execution contract, and for `generate` the generation contract after the prompt. Its `begin_generation` and `begin_binding` replies are the ones an owned worker reads, so the case grades the text live runs use ([generate](../compiler/goals/generate.md#what-the-model-sees), [bind](../compiler/goals/bind.md#what-the-model-sees)).'

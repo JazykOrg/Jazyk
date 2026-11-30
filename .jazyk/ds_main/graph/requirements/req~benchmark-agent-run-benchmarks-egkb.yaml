@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-agent-run-benchmarks-egkb
+statement: Case write tools stage sandbox changes and gate them by goal kind.
+entities:
+- ent:agent-run-benchmarks
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: The write tools stage into the open case's sandbox exactly as compilation over MCP stages into the project, gated by the case's goal kind.

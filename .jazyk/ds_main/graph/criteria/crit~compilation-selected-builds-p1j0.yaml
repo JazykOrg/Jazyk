@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-selected-builds-p1j0
+requirement: req:x-2wbb
+statement: Start a Build carrying a selection of one part of one Document Set. Subsequent scheduled work follows that selected part rather than treating the selection as another set.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: 'A build can carry a selection: the part of one document set it runs. A selection is a list of items, each a project-relative path with optional lines:'

@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cases-case-format-k95c
+statement: Cases have a unique name, skill description and scoring tier. Optional par rounds compare effort with tier defaults.
+entities:
+- ent:benchmark-case-format
+sources:
+- doc: docs/benchmark/cases.md
+  section: /cases/case-format
+  quote: |-
+    - `name`: unique case name, usually the file stem.
+    - `description`: one sentence stating the skill the case grades.
+    - `tier`: `extraction` (the default), `review`, `structure`, `generation`, or
+      `verification`. Tier scores and workflow verdicts derive from these; see
+      [report](./benchmark.md#report).
+    - `par` (optional): `rounds`, the rounds a competent model needs; the efficiency
+      ratio compares against it. Defaults per tier when omitted.

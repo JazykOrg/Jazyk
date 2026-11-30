@@ -1,0 +1,23 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:alignment-phases-c0ve
+statement: Fuzzy moves greedily match remaining pairs by capped Dice shingles plus slug/document/parent bonuses and threshold 0.5. Unmatched sections are additions/deletions; thresholds and candidate caps are registry constants.
+entities:
+- ent:parser
+- ent:graph-store
+sources:
+- doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/phases
+  quote: |-
+    `moved`: every remaining old section is scored against every remaining new
+         section. The score is the Dice coefficient over shingles, plus `0.15` for the
+         same title slug, `0.05` for the same document, and `0.05` for the same parent,
+         capped at `1.0`. Pairs at or above the move threshold (`0.5`) are taken greedily
+         by descending score, one to one, the rule git uses for rename
+         detection,
+       - what remains: old → `deleted`, new → `added`.
+
+    The result is one operation per section: `unchanged`, `edited`, `moved`, `split`,
+    `merged`, `deleted`, or `added`, each with its similarity where one applies. The two
+    thresholds and the candidate cap below are registry constants
+    ([budgets and thresholds](./graph.md#budgets-and-thresholds)), not settings.

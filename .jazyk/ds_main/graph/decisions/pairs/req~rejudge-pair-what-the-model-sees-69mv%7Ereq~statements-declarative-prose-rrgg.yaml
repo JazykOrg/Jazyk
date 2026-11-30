@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:rejudge-pair-what-the-model-sees-69mv~req:statements-declarative-prose-rrgg
+verdict: consistent
+statements:
+  req:rejudge-pair-what-the-model-sees-69mv: 886a11cd16efd9d2
+  req:statements-declarative-prose-rrgg: fc0ab12e80c572e6

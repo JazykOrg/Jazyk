@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-independent-x9qq~req:reconcile-section-gate-bpqb
+verdict: consistent
+statements:
+  req:alignment-independent-x9qq: cf91e981c7a9883c
+  req:reconcile-section-gate-bpqb: cd036a633f2b3178

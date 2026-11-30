@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-edit-paths-z1qm
+statement: Every human edit journals a generation. Subsequent derivation computes and schedules work to restore the fixed point.
+entities:
+- ent:build
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'Every human edit enters as one of four paths, and all four end the same way: the next derivation computes the work the edit left, goals derive, sessions run, fixed point restored. Every path journals its own generation, so the root of every ripple is itself a generation ([journal](./graph.md#journal)).'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-k11d
+statement: '`GET /api/preview` shows the prompt, tools and executor of the next batch or an identified goal’s batch. Manual gating shows the prospective batch with an explanation and no model call.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/preview?goal=`: the next session''s prompt exactly as the model receives it ([preview](../compiler/sessions.md#preview)), plus the batch''s toolset and the executor it resolves to. With `goal=`, the batch that goal would join. In `compile: manual` before a release, the gated goals form no batch yet, so the reply carries the batch the release would form, with `gated: true` and a note saying so. A preview makes no LLM call and spends nothing.'

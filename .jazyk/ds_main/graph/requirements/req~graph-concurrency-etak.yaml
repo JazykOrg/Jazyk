@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-concurrency-etak
+statement: Sessions, builds, agents and human paths can overlap. Commit locking orders writes and later changesets rebase over intervening human edits.
+entities:
+- ent:graph-commit-protocol
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/concurrency
+  quote: 'Work is concurrent and claims nothing: any number of sessions, builds, and agents stage changesets against the same store, and the commit lock orders their commits. See [workers and open work](./control-plane.md#workers-and-open-work). - Human paths (chat dual writes, decrees, triage, answers) commit under the same lock, between or during sessions. A session that staged against an older generation rebases onto them at commit ([commit conflicts](#commit-conflicts)).'

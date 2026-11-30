@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-remote-execution-s7e2
+requirement: req:task-runtime-remote-execution-r7ap
+statement: Given host runtime settings specify a non-loopback HTTP URL, the runtime refuses it instead of sending the host-configured token over non-HTTPS transport.
+given: Given host runtime settings specify a non-loopback HTTP URL,
+then: the runtime refuses it instead of sending the host-configured token over non-HTTPS transport.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/remote-execution-from-a-local-engine
+  quote: '`JAZYK_RUNTIME_URL` selects a Cloud project''s runtime endpoint. `JAZYK_RUNTIME_TOKEN_FILE` names a private host file holding its runtime access token. These are host settings. They are not project TOML or model tools. HTTPS is required except for loopback development servers. Redirects are refused.'

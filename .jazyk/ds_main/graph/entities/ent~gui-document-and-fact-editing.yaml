@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:gui-document-and-fact-editing
+name: GUI document and fact editing
+definition: GUI document and fact editing checks source identity and applies permitted prose and graph updates.
+parent: ent:gui
+mentions:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: 'GUI document and fact editing: GUI document and fact editing checks source identity and applies permitted prose and graph updates.'

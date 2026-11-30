@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-graded-skills-bjjg
+statement: Extraction grades atomic recall from dense declarative prose.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Extraction density: plain declarative prose (technology choices, enumerations, access rules) yields atomic requirements at recall, not a non-normative pass. See [density](./cases/density.md).'

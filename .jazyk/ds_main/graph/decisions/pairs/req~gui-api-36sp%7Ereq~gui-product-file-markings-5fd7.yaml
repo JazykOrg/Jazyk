@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-api-36sp~req:gui-product-file-markings-5fd7
+verdict: consistent
+statements:
+  req:gui-api-36sp: 354a6e0c3d4a5c94
+  req:gui-product-file-markings-5fd7: 4a224bf056ac22d2

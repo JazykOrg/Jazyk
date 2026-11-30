@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-ripple-zt61
+statement: A generation argument roots the forward DAG. A build’s first generation adds costs and parked or failed goals with reasons.
+entities:
+- ent:cli-graph-inspection
+- ent:build
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-ripple
+  quote: 'For a generation (`g87`, or `87`): the full tree forward from it. Rooted at the generation a build opened with, this is the whole-build report: the causality DAG, the cost totals (sessions, tokens, per goal kind), and the parked and failed goals with their reasons (`parked: <goal> (<reason>)`, `failed: <goal> (<reason>)`). A generation doubles as the whole-build report this way.'

@@ -1,0 +1,23 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cases-checks-cj69
+statement: Workflow checks grade generated requirement rows, tests, falsifiability and verification verdicts. Binding checks read derived status and rerun recorded programmatic tests. A failing-test assertion requires at least one recorded test and all those tests to exit nonzero.
+entities:
+- ent:deterministic-grading
+sources:
+- doc: docs/benchmark/cases.md
+  section: /cases/checks
+  quote: |-
+    Workflow checks (generation and verification cases): `generationRecorded`,
+    `rowPerRequirement`, `testsPass`, `testFalsifiable {requirement, replace}`,
+    `verdictIs {requirement, verdict}`. See [gen-basic](./cases/gen-basic.md) and
+    [verify-judge](./cases/verify-judge.md). Two more grade a binding over the ledger row,
+    never the verdict the session claimed:
+
+    - `statusIn {requirement, statuses}`: the row's
+      [derived status](../consumers/gen.md#status-is-derived-never-stored) is one of the
+      listed (`verified`, `unimplemented`, `partial`, `failing`, `unverified`).
+    - `testsFail {requirement}`: the row records at least one programmatic test, and every
+      one exits non-zero when the harness reruns it as recorded. A test that passes against
+      a deliverable that carries nothing reads a description. See
+      [bind-descriptor](./cases/bind-descriptor.md).

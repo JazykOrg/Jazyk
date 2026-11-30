@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-the-decision-at-b8kn
+requirement: req:abstract-entity-the-decision-at-88pf
+statement: With manual generation and a pending structural decision, inspect downstream generation readiness. It still needs release while the human can retain, retract or propose another structure.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/gate/the-decision-at-the-top-of-the-tree
+  quote: '- Generation groups by containment where it exists ([generation](../../consumers/gen.md)), so the ruling is owed before the deliverable is regrouped. The `answer` goal rides in the verdict as `blocked` ([convergence](../compilation.md#convergence)) and on the board summary line, and in `manual` mode the `generate` goals on the target and its new children wait on the generate release ([readiness](./generate.md#readiness)), which is where the owner holds the deliverable until the decision is answered. - The answer session applies the ruling: keep the structure (the diagnostic resolves, the ratification proposals stand); keep the entity whole (the sub-entities are retracted, their requirements return to the target, and the target''s limit is bumped by decree so the goal stops deriving); an alternative structure (the sub-entities are re-derived along the ruling).'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-capabilities-a9h0
+requirement: req:lsp-capabilities-0jyb
+statement: Clients with text entry send freeform answer text, while base clients retain fixed options. Completion offers both an entity's name and its aliases.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Freeform replies need a text input, which base LSP does not define; clients with an input surface (the [GUI](./gui.md#questions), the VS Code extension''s `Jazyk: answer` command) send `jazyk.answerDiagnostic` with `text` instead of an option index. Base clients still get every option. - Completion: entity names and aliases, from the name index (see [derived data](../compiler/graph.md#derived-data)).'

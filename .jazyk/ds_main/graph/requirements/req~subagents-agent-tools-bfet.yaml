@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-agent-tools-bfet
+statement: Limits, an excessive write scope, IDs outside the caller’s descendants, and an empty task refuse the requested agent tool without stopping the caller’s turn.
+entities:
+- ent:sub-agents
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/agent-tools
+  quote: 'A refusal is a tool result, never a stopped turn: a limit, a write scope wider than the caller''s own, an id that is not the caller''s descendant, or an empty task.'

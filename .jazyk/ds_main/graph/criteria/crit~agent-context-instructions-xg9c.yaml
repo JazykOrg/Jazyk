@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-instructions-xg9c
+requirement: req:agent-context-instructions-7870
+statement: A session receives both project guidance and serving instructions. Inspect the assembled context for the session. The project guidance appears after the agent prompt with a project label. Serving instructions and tool replies retain authority when the guidance disagrees.
+given: A session receives both project guidance and serving instructions.
+when: Inspect the assembled context for the session.
+then: The project guidance appears after the agent prompt with a project label. Serving instructions and tool replies retain authority when the guidance disagrees.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/instructions
+  quote: '- The total is capped at 32 KiB. A longer text is cut at a line boundary with a note naming the cap. - The text enters the session after the agent prompt, framed as the project''s guidance. The jazyk serving''s instructions and tool replies take precedence.'

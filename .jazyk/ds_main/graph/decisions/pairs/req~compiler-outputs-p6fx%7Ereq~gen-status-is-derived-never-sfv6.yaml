@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-outputs-p6fx~req:gen-status-is-derived-never-sfv6
+verdict: consistent
+statements:
+  req:compiler-outputs-p6fx: 7ad552862eaa6082
+  req:gen-status-is-derived-never-sfv6: 8ae93c2b8a9fe6ab

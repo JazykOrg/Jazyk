@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-agentic-the-default-swd6
+requirement: req:generate-agentic-the-default-ar7s
+statement: Given agentic generation opens for an entity with a parent, children and requirements, the package loads the full entity and requirements, uses parent and child stubs, and gives the appropriate opening its generation contract.
+given: Given agentic generation opens for an entity with a parent, children and requirements,
+then: the package loads the full entity and requirements, uses parent and child stubs, and gives the appropriate opening its generation contract.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/what-the-model-sees/agentic-the-default
+  quote: 'The session prompt is [assembled](../sessions.md#the-prompt): the agent contract, the project block, the goals block, the loaded set. The goal block carries the contract paragraph from [`prompts/goals/generate.md`](./prompts/goals/generate.md) (claim the entity with `begin_generation`, follow the package, write real files, record, run), the change in one line, the gate in one line, and the hints; the last hint names the resolving calls: `begin_generation`, then `record_generation`, then `run_tests`. The loaded set holds the entity in full with its requirements, and its parent and children as stubs. A session whose batch holds a `generate` goal opens with one generation contract, [`prompts/generation/20-generate-contract.md.mustache`](./prompts/generation/20-generate-contract.md.mustache) (`{GROUP}` replaced by the part size, 20 requirements), after the assembled prompt. Every session form assembles it the same way: an owned worker batch, a benchmark case, a snippet, a replay. Its `begin_generation` replies then omit `instructions`. A standalone serving holds no batch, so its reply carries the contract.'

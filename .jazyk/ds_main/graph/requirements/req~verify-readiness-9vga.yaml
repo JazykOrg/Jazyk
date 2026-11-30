@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:verify-readiness-9vga
+statement: Verification needs no deliverable release. Programmatic work batches by test run, with one build. LLM rows batch by owning entity.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/readiness
+  quote: '- Never gated by a release: verification writes nothing into the deliverable. - Batches group by run: every ready programmatic row in a burst runs as one `run_tests` pass, the build first, once. `llm` rows batch by entity into sessions ([batching](../reconciler.md#batching)).'

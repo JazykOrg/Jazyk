@@ -1,0 +1,22 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-pluggable-workers-dkfz
+requirement: req:gen-pluggable-workers-fxn5
+statement: Given equivalent ledger work is opened by built-in and MCP generation, both receive the same substantive tool contract, current graph and ledger evidence.
+given: Given equivalent ledger work is opened by built-in and MCP generation,
+then: both receive the same substantive tool contract, current graph and ledger evidence.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/pluggable-workers
+  quote: |-
+    Generation and verification are defined by the
+    [generation tools](../compiler/tools.md#generation-tools) and
+    [verification tools](../compiler/tools.md#verification-tools), not by the built-in
+    commands. `jazyk gen` and `jazyk test` are workers: they consume the same goal
+    packages in-process, drive the configured model, and mark results. An external agent
+    connected to [`jazyk mcp generate`](../frontends/mcp.md#toolsets) is another worker
+    with the same contract: same instructions, same loaded set, same change diffs, same
+    ledger ([generation over MCP](../frontends/mcp.md#generation-and-verification-over-mcp)).
+    The executor per goal kind is a setting
+    ([executors](../compiler/project-settings.md#executors)).

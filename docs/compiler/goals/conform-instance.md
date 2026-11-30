@@ -131,6 +131,8 @@ marks the goal done with a justification naming what was compared.
 types and documents that do not say which governs. A failed goal becomes a `goal-failed`
 [diagnostic](../model/diagnostic.md) on the instance; it blocks convergence.
 
+Instance Conformance: Instance conformance compares a stated example with its type and records supported repairs or findings about values, attributes, and links.
+
 ## Hints
 
 Computed by the harness and rendered under the goal block:
@@ -153,7 +155,7 @@ Computed by the harness and rendered under the goal block:
 The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
 agent contract, the active skills, the project block, the goals block, the loaded set.
 The goal block carries the contract paragraph from
-[`prompts/conform-instance.md`](./prompts/conform-instance.md): load the instance and
+[`prompts/goals/conform-instance.md`](./prompts/goals/conform-instance.md): load the instance and
 its type in full and compare; every value names an attribute the type declares with a
 compatible type, every link corresponds to a relationship the type has with the linked
 entity's type, every mandatory whole-part is satisfied; conform the instance when the
@@ -223,9 +225,10 @@ The `conform-instance` toolset ([toolsets](../tools.md#toolsets)):
   condition lapsed.
 - [`report_feedback`](../tools.md#feedback-tool).
 
-No creation or delete tools, no coverage, and no view tools: an object view derives
-from the `instantiation` edges ([authored views](../model/view.md#membership)), and
-its curation is [GC](../graph.md#garbage-collection). An example that proves to be a
+This goal has no creation, deletion, coverage, or view write tools. The object
+emitter uses `instantiation` edges to name instance types in an existing
+[authored view](../model/view.md#membership). View curation is
+[GC](../graph.md#garbage-collection). An example that proves to be a
 type, or two instances that are one example, is not a conformance finding: the session
 files `duplicate-entity` or `ambiguity` with `report_diagnostic` naming the entities,
 and the type's next [`review-entity`](./review-entity.md) goal judges it with the

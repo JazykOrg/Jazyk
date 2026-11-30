@@ -1,0 +1,15 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:renderer
+name: Renderer
+not_about:
+- req:distribution-installation-nta5
+definition: The Renderer converts authored diagram views and graph relationships into deterministic PlantUML and native SVG outputs.
+parent: ent:compiler
+mentions:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Renderer["Renderer<br/>(diagrams)"];
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/rendering
+  quote: On each commit the renderer computes deterministic PlantUML for each authored view. The same store snapshot and view produce byte-identical `.puml`. If the computed text differs from its saved file or either output is missing, the renderer writes the `.puml` and attempts to render the adjacent `.svg`.

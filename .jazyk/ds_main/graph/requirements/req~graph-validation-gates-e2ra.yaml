@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-e2ra
+statement: Non-normative coverage requires a substantive note. Restaging replaces the earlier mark for the section.
+entities:
+- ent:validation-gates
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: '`set_coverage` with state `non-normative` requires a `note`. A placeholder note (`<nil>`, `none`, `n/a`) counts as absent. Restaging coverage for a section supersedes the earlier staged mark: one coverage mark per section per changeset.'

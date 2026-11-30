@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:workflows-execution-gcyf
+requirement: req:workflows-execution-ys5m
+statement: Attempt Bind or Generate with open mandatory actionable graph work and then with only human-waiting questions. Verify the first is blocked, the second preserves visible questions, and open error findings accompany affected ledger rows.
+kind: boundary
+source:
+  doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: Document changes must be compiled before binding or generating. Unfinished mandatory graph work blocks these actions. Goals waiting on a human answer or ratification do not block compile completion, binding, or generation. Their questions and proposals remain visible. Binding and generation carry open error diagnostics into their packages and record affected rows as [`contradicted`](../consumers/gen.md#rows-recorded-over-an-open-contradiction).

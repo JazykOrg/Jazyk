@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:main-repository-validation-pdr2~req:main-repository-validation-pxpm
+verdict: consistent
+statements:
+  req:main-repository-validation-pdr2: 50adff815b698bf8
+  req:main-repository-validation-pxpm: 7544bdd6d6e3d0ac

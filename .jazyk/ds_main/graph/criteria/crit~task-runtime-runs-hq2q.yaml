@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-runs-hq2q
+requirement: req:task-runtime-runs-eh0h
+statement: Given task submission follows an eligible local edit that has not been recorded for generation, the frozen input reflects the eligible bytes present at submission, independently of later edits.
+given: Given task submission follows an eligible local edit that has not been recorded for generation,
+then: the frozen input reflects the eligible bytes present at submission, independently of later edits.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs
+  quote: The command runs through `/bin/sh -c`. Arguments and environment are passed as data. Concurrent source edits do not change the input snapshot. The input includes current eligible workspace writes, including writes made before `record_generation`. A run's `source_revision` alone does not establish that it omitted those writes. Inspect its input digest and retained evidence before diagnosing a stale snapshot.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-a-build-w3h1~req:compiler-the-goal-board-px3a
+verdict: consistent
+statements:
+  req:compilation-a-build-w3h1: 583f2bd060812cb2
+  req:compiler-the-goal-board-px3a: 913ab517835f33a2

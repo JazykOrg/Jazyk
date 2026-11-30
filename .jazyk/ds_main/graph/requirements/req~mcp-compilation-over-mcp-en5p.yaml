@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-en5p
+statement: A scheduled batch ID combines board generation and index and does not reserve that packing. Concurrent opens or closes can change the goals it names in the same generation. Commits advance the generation used for newly scheduled IDs.
+entities:
+- ent:compilation-over-mcp
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: 'A batch id is `b<generation>-<n>`: the generation the board derives from and an index assigned in that board. An ID in a listing is not a reservation. Opening or closing another batch can change the goals a listed ID names without changing the graph generation. A commit also changes the generation used in newly scheduled IDs.'

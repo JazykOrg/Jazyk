@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-readiness-y3p7
+requirement: req:generate-readiness-7p4t
+statement: Given a generation entity has finished criteria work but awaits mandatory diagram review in its area, MCP refuses generation admission and names the diagram prerequisite.
+given: Given a generation entity has finished criteria work but awaits mandatory diagram review in its area,
+then: MCP refuses generation admission and names the diagram prerequisite.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/readiness
+  quote: '- Tier 4 waits for open or parked work in tiers 0, 1, and 2, the entity''s `derive-criteria` work, and mandatory diagram review for its area ([readiness](../reconciler.md#readiness)). Missing bindings do not delay implementation. The requirements and criteria define the outcome; the coding agent chooses source, tests, and their development order. Over MCP, `begin_generation` refuses an entity whose goal is not ready with the reason (`not-ready`). Existing bindings remain available for reuse.'

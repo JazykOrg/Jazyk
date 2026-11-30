@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-bubbling-p2tc
+statement: Validated staged mutations preview which goals would open or become ready. Repeated previews count under opensRepeated.
+entities:
+- ent:batching
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/bubbling
+  quote: 'Downstream work is never silent and never model-invented. Staged mutations are validated when staged ([staged mutations](./sessions.md#staged-mutations)), and the same computation previews what the mutation will open and what it will make ready. The tool reply says so. E.g.: ``` ok: delete_requirement req:orders-6 staged this delete will open: retrace view:usecase/holds (member gone), retrace ent:order (statement gone) ``` A goal line previewed once in a session is not repeated on later replies: the reply counts it under `opensRepeated` instead, since an extraction batch of nineteen statements about one entity once read the same review line on every upsert.'

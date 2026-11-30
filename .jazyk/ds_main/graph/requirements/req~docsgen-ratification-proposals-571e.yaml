@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-ratification-proposals-571e
+statement: Entity pages render proposal wording, target, origins and options. The index groups pending proposals by target document.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/ratification-proposals
+  quote: 'The proposal renders on the entity page under `## Proposals`: the sentence, the target as `doc.md#/ref`, the upstream nodes with their reasoning (or the decree''s author and note), and the two options. The index carries a `## Ratification` report grouping every pending proposal by target document, so an owner reviews one document''s proposals together, as one draft.'

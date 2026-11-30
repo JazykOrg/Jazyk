@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-batching-n50d
+requirement: req:reconciler-batching-rxrq
+statement: Given one document has ready reconcile sections and a neighboring document has ready sections too, the first document's batch groups adjacent sections in document order without admitting sections from the neighbor.
+given: Given one document has ready reconcile sections and a neighboring document has ready sections too,
+then: the first document's batch groups adjacent sections in document order without admitting sections from the neighbor.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/batching
+  quote: '- document locality: `place-anchors` is one goal for the document; `reconcile-section` goals of one document batch in document order, adjacent sections together. - node locality: `rejudge-pair`, `review-entity`, `retrace`, and `conform-instance` goals of the same kind whose targets share an entity, a requirement, or a view batch together, so a judgment sees the merges and diagnostics of its neighbors. Entities that share requirements or relationships form one group.'

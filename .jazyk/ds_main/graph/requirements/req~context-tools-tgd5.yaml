@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-tools-tgd5
+statement: Goal kinds select batch skills. Edge-declaration batches get edges without auto-loading extraction merely from a reference section.
+entities:
+- ent:context-engine
+sources:
+- doc: docs/compiler/context.md
+  section: /context/tools
+  quote: A batch loads the skills selected by its goal kinds. Edge declaration uses the focused `edges` skill. Loading a section as reference in that batch does not auto-load the full extraction skill. Other skills remain available by name.

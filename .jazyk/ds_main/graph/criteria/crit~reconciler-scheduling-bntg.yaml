@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-scheduling-bntg
+requirement: req:reconciler-scheduling-5a5y
+statement: Given one session resolves a goal and its mutations open a downstream goal, the commit journals the resolved goal with its justification and the opened goal with its cause.
+given: Given one session resolves a goal and its mutations open a downstream goal,
+then: the commit journals the resolved goal with its justification and the opened goal with its cause.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: '- Commit the changeset: derived data recomputes, the decisions the resolved goals asked for land, the journal entry records `resolved_goals` with their justifications and `opened_goals` with their causes ([commit](./sessions.md#commit)). - Scan inputs using the current persisted processing decisions. A classification can replace document sections with a blob or change its envelope. Never restore the build opening''s parsed snapshot over committed state.'

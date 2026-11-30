@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagram-coverage-2ts4~req:diagrams-level-views-q5zq
+verdict: consistent
+statements:
+  req:diagram-coverage-2ts4: 1c7f44b8d36e2828
+  req:diagrams-level-views-q5zq: 3184108eeb92f0d1

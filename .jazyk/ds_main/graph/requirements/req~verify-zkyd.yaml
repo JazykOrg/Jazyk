@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:verify-zkyd
+statement: Verification settles one ledger row. Programmatic rows use the recorded command, directory and exit code without model execution. LLM rows use judgment.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal
+  quote: '`verify` settles one ledger row''s verdict. Most of the work is no model call at all: a `programmatic` row runs its recorded command in its recorded `cwd`, and the exit code is the verdict. Only an `llm` row asks a model, because its requirement needs judgment no command can render. See [the ledger''s verification statuses](../../consumers/gen.md#status-is-derived-never-stored).'

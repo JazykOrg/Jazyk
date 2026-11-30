@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:relationship-recompute-ftv7
+requirement: req:relationship-recompute-ctwg
+statement: Remove the final edge of one contribution group and then the last edge of the pair. The empty group and then the relationship disappear during derivation without a cleanup goal.
+when: Remove the final edge of one contribution group and then the last edge of the pair.
+then: The empty group and then the relationship disappear during derivation without a cleanup goal.
+kind: positive
+source:
+  doc: docs/compiler/model/relationship.md
+  section: /relationship/recompute
+  quote: '- A group whose last contributing edge disappears (requirement deleted, edges changed, entity merged) is removed. A relationship with no group is removed. A merge redirects the absorbed entity''s edges to the survivor before the recompute. No cleanup goal runs for it, and nothing retraces derived data.'

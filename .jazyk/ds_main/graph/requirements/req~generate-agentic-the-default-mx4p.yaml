@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-agentic-the-default-mx4p
+statement: Develop code and tests, run and repair the build and record generation evidence. Benchmark, native and external MCP executions use the same package and support preview.
+entities:
+- ent:generation
+- ent:benchmark
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/what-the-model-sees/agentic-the-default
+  quote: '2. The model writes its files, extends and runs the build when there is one, reads failures, repairs its own work, records the manifest, runs the tests. The [benchmark](../../benchmark/benchmark.md) grades this same opening prompt and these same replies: a case session assembles its prompt through the build''s path. [`jazyk gen`](../../consumers/gen.md#command) runs the same goal outside a full build; an external agent on the `generate` serving claims the same package with `generation_tasks` and `begin_generation` ([generation over MCP](../../frontends/mcp.md#generation-and-verification-over-mcp)). `jazyk preview <goal>` shows the assembled prompt before it is spent.'

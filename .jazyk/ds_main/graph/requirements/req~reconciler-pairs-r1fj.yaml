@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-pairs-r1fj
+statement: The ordered pair ID represents one goal shared by both endpoints. Entity review catches non-lexical conflicts and waits for candidates under the cap.
+entities:
+- ent:requirement-pairs
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: 'A requirement with no undecided neighbor, no sticky partner, and no open diagnostic naming it derives no pair goal. A pair is one goal, `g:rejudge-pair:req:a~req:b`, carried by the smaller id: judging A against B is judging B against A, so two changed requirements that neighbor each other derive one goal, not two. The reach is lexical by design: a contradiction expressible only through concrete example values shares no tokens with its opposite and derives no pair. `review-entity` is the net for those; it sees the entity''s whole statement set. A pair waiting under the cap is not one of those: it opens later, and the review waits for it like any open pair.'

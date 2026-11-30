@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-validation-gates-eywz
+requirement: req:graph-validation-gates-1xzg
+statement: Given an authored reference uses a prefix matching more than one live node, the resolver refuses the ambiguous identifier and reports candidates.
+given: Given an authored reference uses a prefix matching more than one live node,
+then: the resolver refuses the ambiguous identifier and reports candidates.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: 'Every referenced id must exist in the graph or earlier in the same changeset. Resolution is lenient toward intent: an id missing its `ent:` prefix, a case or spacing variant of an existing id, or an entity named by its exact name or alias, resolves to the unique matching node. Only genuine absence or ambiguity is an error, and the error names the nearest candidates.'

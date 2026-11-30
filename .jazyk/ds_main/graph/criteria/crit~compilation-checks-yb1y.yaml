@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-checks-yb1y
+requirement: req:compilation-checks-fq08
+statement: Supply two criteria with the same given and when on one entity, but incompatible then outcomes. A check warns about the conflicting outcomes.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: '`criterion-restates` for a criterion whose normalized text equals its requirement''s statement; `criteria-conflict` (`warning`) for two criteria about one entity whose `given` and `when` are the same and whose `then` differ: the same situation observed two ways is a contradiction written into the evidence, most often a stated example that disagrees with its rule ([criteria skill](./skills/criteria.md)). The check reads the split fields only, never the free-text statement.'

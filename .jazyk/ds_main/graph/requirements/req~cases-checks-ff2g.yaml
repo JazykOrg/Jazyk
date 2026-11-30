@@ -1,0 +1,24 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cases-checks-ff2g
+statement: Deliverable assertions count regex matches in named files and count included paths after excluding optional patterns. Missing files fail a file-match assertion.
+entities:
+- ent:deterministic-grading
+sources:
+- doc: docs/benchmark/cases.md
+  section: /cases/checks
+  quote: |-
+    Two more read the deliverable's files, for the
+    [conventions](../consumers/gen.md#file-ownership-and-conventions) a generated
+    deliverable follows (a pinned manifest, a package named for its owner, one entry
+    point), which no test the model writes grades:
+
+    - `fileMatches {path, pattern, min?, max?}`: the number of matches of the pattern in
+      the deliverable file at `path` (deliverable-relative) is within bounds. A missing
+      file fails the check. `max: 0` over `"(latest|\*)"` says no dependency is
+      unpinned; `min: 1` over a `"name"` pattern says the package is named for its owner.
+    - `fileCount {pathPattern, excludePattern?, min?, max?}`: the number of files under
+      the deliverable whose deliverable-relative path matches `pathPattern`, and does not
+      match `excludePattern` when one is given, is within bounds. `max: 1` over the
+      modules that are not tests says the deliverable has one entry point and no duplicate
+      of it. See [gen-node](./cases/gen-node.md).

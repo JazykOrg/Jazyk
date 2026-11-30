@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-invented-choices-bswq~req:gen-tests-tie-criteria-to-the-n6kb
+verdict: consistent
+statements:
+  req:gen-invented-choices-bswq: b1b6844c397a3eed
+  req:gen-tests-tie-criteria-to-the-n6kb: 38ef38339270522d

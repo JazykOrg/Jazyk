@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:derive-criteria-created-when-zp2x
+statement: In a source-mapped generation scope, derive one goal per entity with an unmet criterion or stale derived criterion after the requirement statement changed.
+entities:
+- ent:criterion
+- ent:statement
+- ent:requirement
+- ent:generation
+sources:
+- doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/created-when
+  quote: 'One goal per entity in the generation scope, `g:derive-criteria:<entity id>`, derived when the selected document set has a nonempty `source` selection ([project settings](../project-settings.md)) and the entity has a requirement that: - carries no criterion, or - carries a derived criterion marked `stale` because the requirement''s statement changed since the criterion was written ([criterion fields](../model/criterion.md#fields)).'

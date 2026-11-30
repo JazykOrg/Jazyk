@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-the-catalog-6402~req:reconciler-the-registry-y5m1
+verdict: consistent
+statements:
+  req:reconciler-the-catalog-6402: 2c790bcc604dbbfc
+  req:reconciler-the-registry-y5m1: 1028f263107d66a4

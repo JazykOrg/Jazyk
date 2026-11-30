@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-deployment-and-7sn0
+requirement: req:agent-runtime-deployment-and-0dhv
+statement: Attempt model dispatch, task submit and checkpoint writes under stale and valid execution identities. Only a current owner at the correct execution sequence starts work.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/deployment-and-stop
+  quote: Model dispatch, task submission and checkpoint writes validate ownership and execution sequence. A stale owner cannot claim new work.

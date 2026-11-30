@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-convergence-xr2p
+requirement: req:compilation-convergence-y31m
+statement: Commit the same supported conclusion again. The upsert preserves its identity without reopening downstream work.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: Idempotent upserts leave unchanged conclusions in place without opening another cascade.

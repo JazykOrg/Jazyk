@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-authored-diagram-q067
+statement: Authored diagram writes accept presentation fields with reasoning and live source evidence. Coverage review gets scoped edit/suppression capabilities, while view reads do not confer mutation access.
+entities:
+- ent:mcp-write-tools
+- ent:diagram
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/authored-diagram-operations
+  quote: |-
+    View creation and updates accept purpose, description, area, relationship
+    selection, labels, notes, groups, direction hints, sequence fragments and links.
+    Every model mutation requires reasoning and live sources. All kinds are editable
+    and deletable. Diagram-coverage sessions receive view writes and area-scoped
+    suppression operations. Other sessions retain their goal-specific write slices.
+    Reads list views and suppression status without authorizing writes.

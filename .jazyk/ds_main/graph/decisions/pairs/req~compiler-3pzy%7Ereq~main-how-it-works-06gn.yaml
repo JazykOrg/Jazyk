@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-3pzy~req:main-how-it-works-06gn
+verdict: consistent
+statements:
+  req:compiler-3pzy: edb9c94de949ada0
+  req:main-how-it-works-06gn: 4c1913916e840570

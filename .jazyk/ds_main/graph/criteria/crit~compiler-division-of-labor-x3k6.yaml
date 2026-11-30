@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-division-of-labor-x3k6
+requirement: req:compiler-division-of-labor-j6xn
+statement: Given a committed mutation opens new compiler work, the new goal's cause identifies that mutation's journal generation.
+given: Given a committed mutation opens new compiler work,
+then: the new goal's cause identifies that mutation's journal generation.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: '[budgets](./sessions.md#budgets) and causality (the [journal](./graph.md#journal), the cause on every goal),'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-modes-and-releases-mhwz~req:gen-grouping-by-component-9x0d
+verdict: consistent
+statements:
+  req:control-plane-modes-and-releases-mhwz: b0a2db935766a5bb
+  req:gen-grouping-by-component-9x0d: 1b385847a5217f84

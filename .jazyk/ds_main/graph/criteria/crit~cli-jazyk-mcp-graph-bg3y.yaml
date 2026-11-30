@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-mcp-graph-bg3y
+requirement: req:cli-jazyk-mcp-graph-fccs
+statement: The graph MCP command serves reads over stdio by default. Adding --write also makes the graph mutation tools available.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-mcp-graph
+  quote: Start the [MCP server](./mcp.md) on stdio. Read tools by default; `--write` adds the [write tools](../compiler/tools.md#write-tools).

@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-the-place-anchors-goal-tg75
+requirement: req:alignment-the-place-anchors-goal-bpm3
+statement: Given a placement session marks a vanished statement's anchor orphaned, the old location remains as stale and the placement operation itself does not delete the requirement.
+given: Given a placement session marks a vanished statement's anchor orphaned,
+then: the old location remains as stale and the placement operation itself does not delete the requirement.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment/the-place-anchors-goal
+  quote: |-
+    `orphan_anchor`: the statement is no longer made anywhere. The anchor stays a stale
+      anchor on its old document.
+
+    The session only places anchors and sets their state. Extraction, revision, and deletion
+    stay with `reconcile-section`; judgment stays with the review goals. The page
+    [place-anchors](./goals/place-anchors.md) states exactly what the model sees.

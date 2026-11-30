@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-modes-and-releases-7j3h~req:gui-events-ygb8
+verdict: consistent
+statements:
+  req:control-plane-modes-and-releases-7j3h: a465975ca3b33889
+  req:gui-events-ygb8: affdfbbe626b40fe

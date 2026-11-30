@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-open-changeset-f24z
+requirement: req:jazyk-folder-open-changeset-8etn
+statement: Given compact lease renewal leaves the prior full event in place, a reader that understands only full events can still parse that event and calculate its original expiry from it.
+given: Given compact lease renewal leaves the prior full event in place,
+then: a reader that understands only full events can still parse that event and calculate its original expiry from it.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/open-changeset-records
+  quote: |-
+    The full event format stays compatible with older readers. Older processes see
+    expiry from full events alone. Coordinate a restart of all native local processes
+    serving the same document set when switching to or from compact leases.

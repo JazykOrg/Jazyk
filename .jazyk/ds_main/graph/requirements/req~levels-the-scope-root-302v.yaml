@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-the-scope-root-302v
+statement: Goal, view, and loaded-context references address a root as scope:<scope>.
+entities:
+- ent:containment-level
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/the-scope-root
+  quote: Where a goal, a view, or a loaded set needs a target for it, the address is `scope:<scope>`. E.g. `scope:public` for the default scope.

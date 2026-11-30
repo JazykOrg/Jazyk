@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-lifting-and-collapse-ccnd~req:view-kinds-c36w
+verdict: consistent
+statements:
+  req:diagrams-lifting-and-collapse-ccnd: 7fd475c751ca7ecc
+  req:view-kinds-c36w: 8e53596f0ae11de5

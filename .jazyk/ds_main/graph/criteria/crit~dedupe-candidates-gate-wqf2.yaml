@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:dedupe-candidates-gate-wqf2
+requirement: req:dedupe-candidates-gate-0vav
+statement: Given inconsistent evidence that does not support identity, resolving the pair as separate leaves both entity IDs and records the uncertainty. If the definitions conflict and the work fails, the goal-failed finding names both.
+kind: negative
+source:
+  doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/gate
+  quote: 'The review asymmetry governs the verdict ([the review asymmetry](../concepts/judgment.md#the-review-asymmetry)): a wrong merge destroys information and everything bound to it, and the graph cannot tell afterwards that two concepts were ever there; a missed duplicate leaves two nodes and a finding for the next build. When in doubt, keep both and file. The goal fails (`mark_goal_failed`) when the documents contradict each other about what the two names mean; the failure is a `goal-failed` [diagnostic](../model/diagnostic.md) on both entities ([parked and failed](../reconciler.md#parked-and-failed)).'

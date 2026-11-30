@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-the-sweep-ectg~req:graph-validation-gates-dn4h
+verdict: consistent
+statements:
+  req:graph-the-sweep-ectg: 3412ecd9d0800a4a
+  req:graph-validation-gates-dn4h: 4ad8318c9408072b

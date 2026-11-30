@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:acp-worker-sessions
+name: ACP worker sessions
+definition: ACP worker sessions configure and run goal workers through the ACP bridge with scoped prompts, transport and outcome recovery.
+parent: ent:acp-agent
+mentions:
+- doc: docs/frontends/acp.md
+  section: /acp/worker-sessions
+  quote: 'ACP worker sessions: ACP worker sessions configure and run goal workers through the ACP bridge with scoped prompts, transport and outcome recovery.'

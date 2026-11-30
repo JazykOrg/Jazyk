@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-storage-layout-1nef~req:graph-storage-layout-vj4c
+verdict: consistent
+statements:
+  req:graph-storage-layout-1nef: 514b37659b17292b
+  req:graph-storage-layout-vj4c: 03b747ccb9e166f2

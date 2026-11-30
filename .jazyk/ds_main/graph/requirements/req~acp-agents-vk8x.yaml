@@ -1,0 +1,23 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-agents-vk8x
+statement: A named ACP profile launches from the first matching nonempty command table, project before global, or the same-named built-in when no such table exists. A command-less table only supplies max_sessions, and a name without any matching launch is refused. Jazyk init and jazyk acp report the settings file shadowing a built-in launch.
+entities:
+- ent:acp-agent-profiles
+- ent:jazyk
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/agents
+  quote: |-
+    The adapters are pinned to the versions whose steering contract the host knows
+    ([steering](#steering-adapter-compatibility)). An `[acp.agents.<name>]` table with a `command` in
+    the project or the global config shadows the built-in profile of the same name. A
+    table without `command` (e.g. one that sets only `max_sessions`) keeps the built-in
+    launch ([ACP settings](../compiler/project-settings.md#acp)). A
+    shadowed built-in is easy to forget (an old adapter, a forced model the account no
+    longer serves), so [`jazyk init`](./cli.md#jazyk-init)
+    and `jazyk acp` at startup (on standard error, into the IDE's agent log) name the file
+    whose table shadows it.
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/acp
+  quote: 'A table without `command` launches nothing of its own: the profile launches as the first table of that name with a `command` (project, then global) or as the built-in profile of that name. Only its `max_sessions` applies. A name with neither has no command and is refused.'

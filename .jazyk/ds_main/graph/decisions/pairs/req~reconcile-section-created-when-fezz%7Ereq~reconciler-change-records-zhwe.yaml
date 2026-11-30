@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconcile-section-created-when-fezz~req:reconciler-change-records-zhwe
+verdict: consistent
+statements:
+  req:reconcile-section-created-when-fezz: bbfc42b6d9b76408
+  req:reconciler-change-records-zhwe: 998d7651875a7833

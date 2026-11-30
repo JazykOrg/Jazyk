@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-what-a-tab-does-not-do-tj4d
+statement: Browser builds omit LSP, ACP and external executors and run chat in-process. No native slash commands or shell-driven chat jobs are available.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/what-a-tab-does-not-do
+  quote: '- No [LSP](./lsp.md), no [ACP](./acp.md), no external [executors](./acp.md#agents): all three need a process or a socket. [Chat](#chat) runs the loop in the worker instead of an agent. - No binding, generation, or verification in chat, and no slash commands. See [chat](#chat).'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-architecture-adva
+requirement: req:main-architecture-zvk0
+statement: Given a compiler worker needs to query a graph fact and stage an authorized mutation, it uses the session's graph tools for both operations.
+given: Given a compiler worker needs to query a graph fact and stage an authorized mutation,
+then: it uses the session's graph tools for both operations.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Sessions -- "tools" --> Store;

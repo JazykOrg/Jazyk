@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-gate-tm2f~req:control-plane-persisted-open-7smg
+verdict: consistent
+statements:
+  req:answer-gate-tm2f: c8a4137fe35aa1a0
+  req:control-plane-persisted-open-7smg: 2c98ed99c7cb1a20

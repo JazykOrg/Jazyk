@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-graded-skills-4411~req:replays-replay-format-45cz
+verdict: consistent
+statements:
+  req:benchmark-graded-skills-4411: cecb5e364cee0519
+  req:replays-replay-format-45cz: 5b102630cebb771c

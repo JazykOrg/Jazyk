@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-identifiers-26vw
+requirement: req:model-identifiers-5gyr
+statement: Rename a stored entity, then add another entity whose creation-time name produces an occupied slug. The rename preserves the old ID and the new entity uses a name-seeded collision suffix.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: 'Entity: `ent:<slug>`, the id slug of the name at creation time. When that id is taken, `ent:<slug>-<hash>`, with a hash seeded by the name. E.g. `ent:shopping-cart`, `ent:shopping-cart-4f7a`. A rename keeps the id, so the slug can go stale. That is expected.'

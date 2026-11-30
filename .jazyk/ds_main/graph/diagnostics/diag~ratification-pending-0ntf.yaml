@@ -1,0 +1,26 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-0ntf
+rule: ratification-pending
+severity: info
+subjects:
+- ent:benchmark-result-retention
+message: ent:benchmark-result-retention is derived and no document states it.
+reasoning: Benchmark result retention records measured results in run-local reports and machine-wide history and preserves the case definitions needed for comparison. The exact Benchmark-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:benchmark, req:benchmark-machine-wide-history-37nk, req:benchmark-machine-wide-history-4pe1, req:benchmark-machine-wide-history-6mmc, req:benchmark-machine-wide-history-b3ze, req:benchmark-machine-wide-history-e1a7, req:benchmark-machine-wide-history-gvf5, req:benchmark-machine-wide-history-trn1, req:benchmark-results-file-03th, req:benchmark-results-file-7ctg, req:benchmark-results-file-jbny, req:benchmark-results-file-nska, req:benchmark-results-file-pk0r, req:benchmark-results-file-qhj5)
+lifecycle: resolved
+prompt:
+  question: 'Should docs/benchmark/benchmark.md state it? "Benchmark result retention: Benchmark result retention records measured results in run-local reports and machine-wide history and preserves the case definitions needed for comparison."'
+  options:
+  - label: Insert into docs/benchmark/benchmark.md /benchmark/machine-wide-history
+    edit:
+      doc: docs/benchmark/benchmark.md
+      section: /benchmark/machine-wide-history
+      old_text: ''
+      new_text: 'Benchmark result retention: Benchmark result retention records measured results in run-local reports and machine-wide history and preserves the case definitions needed for comparison.'
+  - label: Retract
+    answer: retract
+  freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/benchmark/benchmark.md /benchmark/machine-wide-history
+  status: applied

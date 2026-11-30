@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-the-work-loop-60bs
+statement: A cancelled await_changes or closed input ends the wait without a response to a cancelled call. An ordinary wake reports edits, staleness, board and diagnostic counts, pending ledger work and gating modes.
+entities:
+- ent:mcp-work-loop
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: A `notifications/cancelled` naming the call, or the end of input, ends the wait at once, and a cancelled call gets no response. The reply carries the changed documents, whether the graph is stale (documents changed but not yet reconciled), the board counts (open, blocked, parked, failed, per class), the open diagnostic counts, the pending generation work, the pending verification work grouped by reason, and the workflow modes with the gated counts.

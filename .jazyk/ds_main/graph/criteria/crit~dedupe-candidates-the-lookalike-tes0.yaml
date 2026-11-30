@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:dedupe-candidates-the-lookalike-tes0
+requirement: req:dedupe-candidates-the-lookalike-t4ya
+statement: Use a pair with weighted token overlap one half and document overlap one half. Verify the weighted score is 0.5 at the candidate threshold using the registry constants.
+kind: boundary
+source:
+  doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/created-when/the-lookalike-score
+  quote: '`documents`: the documents mentioning each entity, as one set per entity. The overlap is the Jaccard index: the shared documents over the union. - `score = 0.75 × tokens + 0.25 × documents`. A pair is a candidate when the score reaches `0.5`. The weights (`lookalike-token-weight` 0.75, `lookalike-document-weight` 0.25), the threshold (`lookalike-threshold` 0.5), and the holder count (`lookalike-distinctive-holders` 3) are registry constants, not settings ([budgets and thresholds](../graph.md#budgets-and-thresholds)). A pair whose score reaches the threshold is a candidate. E.g. "backend" and "backend system", each mentioned in its own document: `tokens` 0.67, `documents` 0, score 0.5, a candidate. "Product" and "Product price" mentioned in the same two documents: `tokens` 0.67, `documents` 1, score 0.75, a candidate the judgment keeps apart. "Order" and "Reorder point": no shared token, never a candidate. E.g. the weight at work: "Auth Service" and "Billing Service" among sixteen `X Service` entities in a graph of 25, both mentioned in the same two documents. `service` is held by 16 of 25 entities: `weight = ln(1 + 25/16) / ln(1 + 25/3) = 0.94 / 2.23 = 0.42`; `auth` and `billing` weigh 1. `tokens = 2 × 0.42 / (1.42 + 1.42) = 0.3`, `documents` 1, score 0.47, not a candidate. The same two names in a graph of two entities: `service` is held by both, weight 1, `tokens` 0.5, score 0.63, a candidate. Sixteen services that share one generic word are not 120 pairs to judge; a shared word two names hold still is.'

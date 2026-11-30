@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-build-lifecycle-0npx~req:reconciler-dirty-set-e5ds
+verdict: consistent
+statements:
+  req:compiler-build-lifecycle-0npx: 9afbd741774e55b6
+  req:reconciler-dirty-set-e5ds: 63b4fc92e47b6f09

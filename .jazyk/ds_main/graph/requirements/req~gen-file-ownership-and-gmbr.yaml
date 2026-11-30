@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-gmbr
+statement: Generation recording rejects a programmatic row with an empty artifact path or run command and identifies the row and missing field.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - Recording enforces the shape for every worker: `record_generation` rejects a
+      programmatic row whose `artifact` or `run` is empty, naming the row and the missing
+      field. An empty artifact resolves to the deliverable directory itself and fails at
+      run time with a path that explains nothing; the rejection at record time says what
+      to fix.

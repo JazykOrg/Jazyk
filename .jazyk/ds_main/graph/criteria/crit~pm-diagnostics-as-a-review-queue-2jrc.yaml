@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pm-diagnostics-as-a-review-queue-2jrc
+requirement: req:pm-diagnostics-as-a-review-queue-m945
+statement: Given a waiting ratification and an unanswered diagnostic, the review queue and GUI board show their separate cards and each identifies the affected fact or diagnostic.
+kind: positive
+source:
+  doc: docs/consumers/pm.md
+  section: /project-management/diagnostics-as-a-review-queue
+  quote: |-
+    rebuilds. Goals blocked on a human (`ratify`,
+    `answer`) sit in the same queue: each names the fact or diagnostic waiting on a decision
+    ([the ratify goal](../compiler/goals/ratify.md),
+    [the answer goal](../compiler/goals/answer.md)). The GUI board renders the same goals as
+    cards ([board](../frontends/gui.md#board)).

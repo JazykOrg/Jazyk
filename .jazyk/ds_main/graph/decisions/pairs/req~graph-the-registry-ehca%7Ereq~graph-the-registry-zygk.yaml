@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-the-registry-ehca~req:graph-the-registry-zygk
+verdict: consistent
+statements:
+  req:graph-the-registry-ehca: 4e08d5583e824608
+  req:graph-the-registry-zygk: 026ba2eb7e9207c9

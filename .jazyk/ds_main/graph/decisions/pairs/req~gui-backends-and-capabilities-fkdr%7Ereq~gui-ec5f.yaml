@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-backends-and-capabilities-fkdr~req:gui-ec5f
+verdict: consistent
+statements:
+  req:gui-backends-and-capabilities-fkdr: 67caf303a74952f4
+  req:gui-ec5f: 0a90499eef0fca35

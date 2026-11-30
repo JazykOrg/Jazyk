@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-cones-5cm6
+statement: A scope root covers all parentless entities and their descendants in that scope. Regrouping waits for compile work that blocks this cone under GC gating. Explain uses the same reachability to report affected goals.
+entities:
+- ent:readiness
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/cones
+  quote: |-
+    The cone of a leaf entity is its requirements, its views, the derived facts built on it,
+    and the sections that anchor them. The cone of a top-level «system» entity is most of
+    the graph. The target `scope:<scope>` names the scope root
+    ([the scope root](./concepts/levels.md#the-scope-root)). Its cone is the downward walk
+    from every parentless entity of the scope and covers the whole scope. Regrouping at
+    the top level waits for the compile work that blocks this cone under [GC gating](#gc-gating).
+    See [fan-out](#fan-out). The same computation answers `jazyk explain <target>`
+    with the goals a change to the target would open
+    ([`jazyk explain`](../frontends/cli.md#jazyk-explain)).

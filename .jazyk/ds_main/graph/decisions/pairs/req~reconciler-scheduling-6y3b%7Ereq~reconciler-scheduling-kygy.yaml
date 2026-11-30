@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-scheduling-6y3b~req:reconciler-scheduling-kygy
+verdict: consistent
+statements:
+  req:reconciler-scheduling-6y3b: d0fb4178a37f4e8b
+  req:reconciler-scheduling-kygy: f45784e1e02b65c7

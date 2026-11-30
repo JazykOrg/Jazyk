@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-status-k5ba
+statement: Status reports generated mass unattached to requirements with its worst entity ratio, and deliverable files unnamed by bindings.
+entities:
+- ent:cli-status-and-spend
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: 'the [unattached remainder](../consumers/gen.md#the-unattached-remainder): generated mass no requirement claims, summed over the ledger, with the worst entity''s ratio, - the [unclaimed report](../consumers/bind.md#the-unclaimed-report): deliverable files no binding names,'

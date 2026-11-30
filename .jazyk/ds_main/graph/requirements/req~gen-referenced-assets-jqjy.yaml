@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-referenced-assets-jqjy
+statement: Task inputs and site publication materialize valid asset links as bytes. An unsafe or broken link fails snapshot creation. The task snapshot remains self-contained.
+entities:
+- ent:referenced-assets
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    Task snapshots materialize allowed asset file links as their current exact bytes.
+    The resulting task input is self-contained; local originals remain symlinks.
+    A broken or unsafe link fails snapshot creation rather than silently disappearing.
+    Standalone consumers use the materialized bytes and do not need the original
+    docs directory. Website publishers package the resolved bytes at deliverable paths.

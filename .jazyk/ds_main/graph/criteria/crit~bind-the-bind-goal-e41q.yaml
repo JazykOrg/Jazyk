@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-the-bind-goal-e41q
+requirement: req:bind-the-bind-goal-85q0
+statement: When a deliverable test file contains a current criterion ID or statement hash, begin_binding includes the file among existingTests candidates.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: 'open error diagnostics naming the requirement, and `existingTests`: the deliverable files matching the requirement id, test-name slug, or statement hash, or a criterion id or criterion statement hash. This finds a test recorded under an earlier id or hash for reuse ([binding tools](../compiler/tools.md#binding-tools)). Every path'

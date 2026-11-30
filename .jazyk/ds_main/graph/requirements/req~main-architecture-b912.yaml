@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-architecture-b912
+statement: Generation consumes the graph store.
+entities:
+- ent:semantic-graph
+- ent:generation
+edges:
+- a: ent:semantic-graph
+  b: ent:generation
+  type: association
+sources:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Store --> Gen;

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-a-build-0k3w
+requirement: req:compilation-a-build-qt78
+statement: Start the first build of a configured project with a document containing one section body. The graph begins empty and the section is dirty.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: The first build and every rebuild run the same lifecycle. The first build starts from an empty graph, so every section is dirty.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-angz
+statement: Answer submission accepts an option index or freeform text. Edit options apply and resolve immediately; other answers record handling for a session.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`POST /api/questions/{id}/answer` with `{option}` (an option index) or `{text}` (a freeform reply): answer a prompted diagnostic, the same engine every frontend uses ([answers](../compiler/model/diagnostic.md#answers)). An `edit` option applies and resolves in the reply; any other answer records handling and an [answer session](./acp.md#answer-sessions) acts on it.'

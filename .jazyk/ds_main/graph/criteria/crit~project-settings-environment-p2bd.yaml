@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-environment-p2bd
+requirement: req:project-settings-environment-0nmx
+statement: Run the native transport against a controlled delayed response with a low configured call deadline. Verify the complete call expires at that bound and the default setting reads 1800 seconds.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: '`JAZYK_CALL_TIMEOUT`: seconds for one whole native LLM call (default 1800). Hosted and browser transports enforce their host''s deadline. Session round budgets, the ACP idle watchdog and the commit lock''s wait provide additional bounds.'

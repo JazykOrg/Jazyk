@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-checks-e2z0~req:compilation-edit-paths-z1qm
+verdict: consistent
+statements:
+  req:compilation-checks-e2z0: e4ada6fbf4768d69
+  req:compilation-edit-paths-z1qm: 6aa53dc9b1e244d6

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-rendering-mwc4
+statement: Section rendering includes reference, title, coverage, body, sourced requirements, mentions and a dirty diff.
+entities:
+- ent:context-engine
+sources:
+- doc: docs/compiler/context.md
+  section: /context/rendering
+  quote: A section renders as its reference, its title, its coverage state, the body, then the requirements already sourced from it and the entities it mentions; a dirty section marks the diff.

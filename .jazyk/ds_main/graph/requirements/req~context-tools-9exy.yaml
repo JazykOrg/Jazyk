@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-tools-9exy
+statement: Expand follows a frontier handle, renders new context and lists what remains.
+entities:
+- ent:context-engine
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/tools
+  quote: '`expand({handle})`: load the frontier behind a handle. Every truncation emits a handle, so the model picks the direction that deserves the next slice of budget. The reply renders the frontier and re-renders the item''s line with what remains.'

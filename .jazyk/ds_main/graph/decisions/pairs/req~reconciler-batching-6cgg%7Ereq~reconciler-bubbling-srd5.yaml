@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-batching-6cgg~req:reconciler-bubbling-srd5
+verdict: consistent
+statements:
+  req:reconciler-batching-6cgg: 06904f25783a9eed
+  req:reconciler-bubbling-srd5: b01b9961eec3ea7c

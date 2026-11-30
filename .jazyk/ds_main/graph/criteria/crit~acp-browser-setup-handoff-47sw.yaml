@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-browser-setup-handoff-47sw
+requirement: req:acp-browser-setup-handoff-hzj2
+statement: Request endpoint add without a name. Inspect the returned setup URL and observe browser navigation submitting the fields to a one-use callback nonce without project API calls.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/browser-setup-handoff
+  quote: |-
+    Chat replies include the setup URL. Endpoint setup opens a hosted form that collects the endpoint name, URL, model
+    and key. It submits by browser navigation to a one-use local callback, with no
+    localhost fetch. The callback nonce grants no access to the project API. `/jazyk openai add` needs no argument.

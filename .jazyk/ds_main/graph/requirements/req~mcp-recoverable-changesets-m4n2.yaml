@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-recoverable-changesets-m4n2
+statement: Resume authenticates with the private owner token from the opening reply. Discovery and warnings omit that token.
+entities:
+- ent:mcp-work-loop
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/recoverable-changesets
+  quote: Resume uses the private owner token from the opening reply; discovery and warning replies never disclose that token.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-jcsm
+statement: The verify toolset provides the verification workflow.
+entities:
+- ent:mcp-toolsets
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`jazyk mcp verify`: the [verification tools](../compiler/tools.md#verification-tools). Small enough to hand a subagent whose only job is judging one row.'

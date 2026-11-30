@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:ratify-hints-2p5g
+statement: Show proposal sentence and target, docsgen destination, upstream provenance/reasoning or decree author/time/note, and accept or retract options.
+entities:
+- ent:compile-goal
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/hints
+  quote: 'Rendered for the human, on the goal card and in `jazyk explain`: - The proposed sentence, its target document and section, and the docsgen page that carries the proposal. - For a derived fact: the upstream facts (`from`) and the session''s reasoning. - For a decree: the author, the time, and the note. - The two ways out: accept (`Apply:` the edit) or retract.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:protocol-discovery-a7qe
+requirement: req:protocol-discovery-ejvc
+statement: Exercise native protocol discovery alongside loopback binding and allowed-origin preflight. The protocol metadata is available without changing the existing listener or CORS policy.
+kind: positive
+source:
+  doc: docs/frontends/protocol.md
+  section: /editor-protocol/discovery
+  quote: The local listener remains bound to loopback. The admitted editor origin and the CORS rules do not change when the protocol version is added.

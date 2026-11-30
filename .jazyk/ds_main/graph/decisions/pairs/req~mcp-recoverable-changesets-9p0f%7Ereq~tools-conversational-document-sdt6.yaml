@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-recoverable-changesets-9p0f~req:tools-conversational-document-sdt6
+verdict: consistent
+statements:
+  req:mcp-recoverable-changesets-9p0f: d4909c0da114eb6d
+  req:tools-conversational-document-sdt6: 3f8414bc2c8b4c17

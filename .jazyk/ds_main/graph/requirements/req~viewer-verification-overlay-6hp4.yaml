@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:viewer-verification-overlay-6hp4
+statement: Requirement cards show verification state, test kind, run command and latest evidence.
+entities:
+- ent:viewer
+sources:
+- doc: docs/frontends/viewer.md
+  section: /viewer/verification-overlay
+  quote: Each requirement card carries a status chip (`verified`, `failing`, `stale-requirement`, `stale-test`, `stale-code`, `unverified`, `missing`) with the test kind, the recorded run command, and the last evidence line.

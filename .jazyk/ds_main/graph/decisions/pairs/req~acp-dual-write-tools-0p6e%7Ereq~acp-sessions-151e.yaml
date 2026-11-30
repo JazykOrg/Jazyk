@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-dual-write-tools-0p6e~req:acp-sessions-151e
+verdict: consistent
+statements:
+  req:acp-dual-write-tools-0p6e: 1537d6b06df2e450
+  req:acp-sessions-151e: 01df6f9d9f04a694

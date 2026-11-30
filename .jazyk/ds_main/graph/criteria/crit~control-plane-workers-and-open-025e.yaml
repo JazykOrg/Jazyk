@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-workers-and-open-025e
+requirement: req:control-plane-workers-and-open-vzht
+statement: When one worker opens a ready goal, the next board lists it in openBy. A separate worker can still open the same ready goal using its own receipt.
+kind: positive
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/workers-and-open-work
+  quote: The registry is information, never a lock. The board reports `openBy` per goal (the workers with it open) so an agent can choose other work and avoid paying twice for the same goal. Nothing filters or refuses on it.

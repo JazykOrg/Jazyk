@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:conform-instance-gate-72c0~req:graph-mutations-c16c
+verdict: consistent
+statements:
+  req:conform-instance-gate-72c0: 97bc704969a21b67
+  req:graph-mutations-c16c: 6051137e6497c196

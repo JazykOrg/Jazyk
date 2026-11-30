@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-gate-a4m0
+requirement: req:generate-gate-tcym
+statement: Given an entity's generation result names an implementing file already carried by another entity and that file remains current, the generation record can cite that live implementation without requiring a new entity-owned file.
+given: Given an entity's generation result names an implementing file already carried by another entity and that file remains current,
+then: the generation record can cite that live implementation without requiring a new entity-owned file.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/gate
+  quote: '- `mark_goal_done({goal, justification})` is validated against the ledger entry. No record, or a stale `factHash`, is rejected naming the gate. A record whose files are all gone is rejected naming them; a record with no implementing file of its own stands when every requirement of the entity has a row naming an implementing file that exists (an actor whose statements the tool it uses implements writes nothing of its own), and is rejected naming the requirements that have none. Test artifacts and criteria files are not implementation. A `factHash` that moved mid-session is recorded but leaves the entity pending: the goal derives again with the new facts.'

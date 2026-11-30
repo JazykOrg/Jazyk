@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-switching-agents-df9d~req:sessions-provider-reasoning-q7b2
+verdict: consistent
+statements:
+  req:acp-switching-agents-df9d: f4017c747066e5e4
+  req:sessions-provider-reasoning-q7b2: 9a2ea0c1d95cd260

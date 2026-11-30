@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-fields-h2ye
+statement: Each criterion has one requirement owner. A case shared by requirements is recorded once per owner.
+entities:
+- ent:criterion
+- ent:requirement
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/fields
+  quote: '`requirement`: the id of the one requirement this criterion belongs to. A criterion has exactly one owner; an example two requirements share splits into one criterion per requirement.'

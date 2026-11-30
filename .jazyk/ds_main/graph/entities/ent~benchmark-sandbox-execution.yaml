@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:benchmark-sandbox-execution
+name: Benchmark sandbox execution
+definition: Benchmark sandbox execution seeds an isolated project and runs the selected goal with the normal build contract and gates.
+parent: ent:benchmark
+mentions:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/runs
+  quote: 'Benchmark sandbox execution: Benchmark sandbox execution seeds an isolated project and runs the selected goal with the normal build contract and gates.'

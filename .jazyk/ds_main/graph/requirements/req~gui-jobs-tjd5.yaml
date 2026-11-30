@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-tjd5
+statement: An incomplete automatic compile retries per set with backoff from 30 seconds, doubling to five minutes. Completion and document changes reset it.
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'In the automatic compile mode a compile that ends `incomplete` (work parked, e.g. a transient endpoint outage) retries with the backoff `jazyk watch` uses: 30 seconds doubling to 5 minutes, kept per document set for the life of the server, reset by a compile that completes or by a document change.'

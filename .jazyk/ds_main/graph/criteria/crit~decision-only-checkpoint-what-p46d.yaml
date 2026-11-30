@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decision-only-checkpoint-what-p46d
+requirement: req:decision-only-checkpoint-what-4pse
+statement: Given the checker runs the requested 16- and 80-outcome trial variants from their scheduled batch, each publishes exactly its requested verdicts and one durable session journal with zero graph mutations.
+given: Given the checker runs the requested 16- and 80-outcome trial variants from their scheduled batch,
+then: each publishes exactly its requested verdicts and one durable session journal with zero graph mutations.
+kind: positive
+source:
+  doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/what-each-trial-measures
+  quote: |-
+    - **16 and 80 outcomes.** Claim the same full batch, send one `settle_pairs` call
+      with the first 16 or all 80 recorded verdicts, then call `done(checkpoint: true)`
+      without `beginNext`. Every requested outcome must be accepted and resolved, with
+      zero staged graph mutations and one durable session journal entry.

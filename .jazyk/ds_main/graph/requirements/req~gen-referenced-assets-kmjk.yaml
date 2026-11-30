@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-referenced-assets-kmjk
+statement: Local links and images anchored in requirement, criterion, entity or attribute quotes identify inputs. Reference definitions may occur elsewhere in the same document. Code, HTML and directory links are excluded.
+entities:
+- ent:referenced-assets
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    Quoted requirements, their criteria, entity mentions and quoted attributes can name
+    local input files. Markdown links and images, including reference-style links, name
+    these inputs. The quote limits which references belong to the fact. Reference
+    definitions may occur elsewhere in the same document. Inline code, fenced code and
+    raw HTML do not declare inputs.
+    Directory navigation links do not declare input files.

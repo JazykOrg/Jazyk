@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-authored-intent-j3tg
+requirement: req:diagrams-authored-intent-sy3f
+statement: Views of different catalog kinds use the same scoped authoring interface. Rendering the same saved view twice yields identical output, and its provided text remains display content.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/authored-intent
+  quote: All catalog kinds are authored through the same tools. Text remains inert through the existing escaping pipeline. The same snapshot produces the same PlantUML.

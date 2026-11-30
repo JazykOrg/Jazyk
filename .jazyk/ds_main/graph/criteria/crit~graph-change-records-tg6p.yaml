@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-change-records-tg6p
+requirement: req:graph-change-records-gvke
+statement: Given the current entity review fingerprint differs from its saved review decision, entity review derives again for that entity.
+given: Given the current entity review fingerprint differs from its saved review decision,
+then: entity review derives again for that entity.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: |-
+    | `entity-changed` | an entity with no saved `reviews/` decision or a current fact hash that differs from the saved decision. The [review fingerprint](./goals/review-entity.md#created-when) includes the entity fields, direct children, authored mentions, attached requirements and their exact sources, and touching edges | `review-entity` |
+    | `instance-changed` | an instance whose own and type's fact hash differ from its `conformance/` decision | `conform-instance` |

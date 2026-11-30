@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-following-agents-g6ty
+statement: GET /api/agent-tree lists conversations including sub-agents and running build sessions. The agents event emits the same list on changes.
+entities:
+- ent:acp-agent
+- ent:sub-agents
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/following-agents
+  quote: '`GET /api/agent-tree` lists conversations, sub-agents, and running build sessions. The `agents` event carries the same list whenever it changes ([agents](./gui.md#agents)).'

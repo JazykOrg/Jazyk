@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-deletion-prunes-the-ledger-beaj
+requirement: req:gen-deletion-prunes-the-ledger-71kw
+statement: Given recording generation for entity A finds an unrelated orphan ledger row formerly owned by entity B, the operation prunes that orphan even though B was not the recorded target.
+given: Given recording generation for entity A finds an unrelated orphan ledger row formerly owned by entity B,
+then: the operation prunes that orphan even though B was not the recorded target.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/deletion-prunes-the-ledger
+  quote: |-
+    - `record_generation` prunes every row whose requirement id is absent from the graph,
+      whatever entity the call records. The manifest never needs to name a dead
+      requirement to bury it; absence from the graph is the signal.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:split-view-9szt
+requirement: req:split-view-sf92
+statement: Split a documented over-limit view into coarse and detail views. Every original member and arrow remains represented through the parent, linked detail, lifting or a supported exclusion where allowed.
+kind: positive
+source:
+  doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal
+  quote: 'Goal: resolve one view over a limit. A class view of thirty entities, a sequence view of fourteen participants, or an object view of twenty instances is unreadable, and readability is computed, not taste ([limits](../graph.md#limits)). The model brings the view within its limit by collapse, by exclusion, or by splitting it into sub-views along the structure the documents state, and links the sub-views so the coarse view stays true and the detail stays one click away. Nothing is dropped: every member and every arrow of the original survives in the parent view, in a sub-view, or lifted into a collapsed node.'

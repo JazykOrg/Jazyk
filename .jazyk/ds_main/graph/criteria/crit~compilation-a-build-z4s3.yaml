@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-a-build-z4s3
+requirement: req:compilation-a-build-jejb
+statement: With several ready same-tier goals in neighboring areas, inspect the opened sessions. The scheduler packs local work under context budget and opens one session for each selected batch.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: The [scheduler](./reconciler.md#scheduling) takes the highest ready tier, groups goals by locality, fills one batch under the context budget, and runs one [session](./sessions.md) for it.

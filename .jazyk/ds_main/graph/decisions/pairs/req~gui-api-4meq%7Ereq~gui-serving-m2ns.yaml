@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-api-4meq~req:gui-serving-m2ns
+verdict: consistent
+statements:
+  req:gui-api-4meq: 4af8a7747de8efd5
+  req:gui-serving-m2ns: c8312cf4102bd30d

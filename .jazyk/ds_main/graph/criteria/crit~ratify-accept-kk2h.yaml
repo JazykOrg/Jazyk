@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:ratify-accept-kk2h
+requirement: req:ratify-accept-5d5m
+statement: Accepting a ratification that rewords an existing requirement opens its replacement pair judgments and binding refresh. The same commit records the corresponding entity review with the exact confirmed mention.
+kind: positive
+source:
+  doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/the-human-path/accept
+  quote: 'A requirement whose statement the human reworded opens `rejudge-pair` and `bind` on it. No `review-entity` follows: the accepting commit writes the review decision of each entity it touches, because the person just read the sentence and the mention it adds is the quote they confirmed ([edit paths](../compilation.md#edit-paths)).'

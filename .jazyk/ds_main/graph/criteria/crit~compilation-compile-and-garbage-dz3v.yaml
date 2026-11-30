@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-compile-and-garbage-dz3v
+requirement: req:compilation-compile-and-garbage-xrc9
+statement: A completion claim for GC work whose staged final count still exceeds its effective bound is refused even if its opening snapshot had a different count.
+kind: negative
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: A GC session sees the cone's final counts, so an entity that doubled its requirements this build is abstracted once, holistically.

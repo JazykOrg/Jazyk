@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-tests-tie-criteria-to-the-3a37
+requirement: req:gen-tests-tie-criteria-to-the-hanb
+statement: Given a runnable project suite already covers related criteria, the worker can reuse or extend it with distinct selectors without being required to execute a failing baseline before writing implementation.
+given: Given a runnable project suite already covers related criteria,
+then: the worker can reuse or extend it with distinct selectors without being required to execute a failing baseline before writing implementation.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    Related requirements and criteria share ordinary project test tasks with distinct
+    JUnit selectors. Inspect the saved tasks and existing runner configuration before
+    adding one. Extend a discoverable suite rather than creating a command, task or
+    container for each criterion. Different toolchains, isolation needs or independently
+    useful suites can justify separate tasks. Run a useful group against meaningful
+    source. A failing baseline is not required before implementation.

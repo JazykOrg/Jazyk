@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-file-paths-fx30
+statement: A failed read establishes absence only for the requested path. Inspect the containing document and file inventory before proposing to add a file.
+entities:
+- ent:conversational-policy
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/file-paths
+  quote: A missing read establishes only that the requested path is missing. Check the containing document and the available file inventory before proposing a new file.

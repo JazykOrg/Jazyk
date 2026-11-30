@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-runners-pdjv
+statement: Changing the implementation hash clears all prior criterion verdicts. A fresh report or judgment restores only the criteria it actually verifies. Audit follows the same rebaseline behavior.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/runners
+  quote: |-
+    When implementing files change, refreshing a row's file hash clears previous
+    criterion verdicts. A report or judgment restores only the tests it covers.
+    Untested criteria remain unverified. Audit follows the same rule.

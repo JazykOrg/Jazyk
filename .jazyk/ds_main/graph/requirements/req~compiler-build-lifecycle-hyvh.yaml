@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-build-lifecycle-hyvh
+statement: Human saves journal edit records. Exact moves journal align records. Uncertain moves with candidates become place-anchors proposals. An anchor without a candidate follows stale-source handling.
+entities:
+- ent:build
+- ent:reconciler
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: |-
+    A human save that dirtied sections journals an `edit` entry. Exact moves apply
+    mechanically and journal an `align` entry. Other moves with candidates become
+    proposals for [`place-anchors`](./goals/place-anchors.md). An anchor with no candidate
+    follows the stale-source rules.

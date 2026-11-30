@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-convergence-tsws
+requirement: req:compilation-convergence-e471
+statement: Compare a run with a failed mandatory GC goal and one with only blocked or optional work. The first cannot converge; the second can report separate advisory counts.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: '`converged` when no open or failed mandatory goal of either class remains. The counts ride with it: `blocked` (goals waiting on a human: unanswered prompts, ratification proposals, gated releases) and `optional` (standing advice). Printed as `converged, 2 blocked, 1 optional advised`.'

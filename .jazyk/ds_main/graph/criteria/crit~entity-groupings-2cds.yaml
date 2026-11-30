@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:entity-groupings-2cds
+requirement: req:entity-groupings-rca9
+statement: Create an unstated grouping over known members. It is an Entity with a definition and derived provenance naming those exact members.
+kind: positive
+source:
+  doc: docs/compiler/model/entity.md
+  section: /entity/groupings
+  quote: 'A grouping is an entity in role, not a node kind: an entity that exists to hold a level of the tree. See [groupings](../concepts/levels.md#groupings). - Provenance. A grouping the documents never state carries `derived` provenance whose `from` names exactly its members (the children it was minted over) and whose `reasoning` says why the domain would recognize it. It has no mentions. An entity the documents state (quote provenance) can hold children too: it is a grouping in role, not in provenance, and the dissolve rule below never touches it. - Fields. A grouping carries a `definition` (one sentence stating its responsibility), a `stereotype` from the existing vocabulary (`system`, `component`, `module`, and so on) or none, and the scope of its members. No stereotype is reserved for groupings.'

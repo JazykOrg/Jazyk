@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-reaching-each-agent-y16b
+statement: The setup summary directs `codex` to jazyk tools load once Codex trusts the folder.
+entities:
+- ent:mcp-agent-setup
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup/reaching-each-agent
+  quote: '| `codex` | jazyk tools load once Codex trusts the folder |'

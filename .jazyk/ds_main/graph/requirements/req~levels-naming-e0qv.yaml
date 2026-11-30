@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-naming-e0qv
+statement: A model may adjust grouping boundaries around cohesion by splitting mixed responsibilities or merging one documented area, with a reason.
+entities:
+- ent:grouping
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/naming
+  quote: 'Boundaries follow the cohesion hints, and the model may split or merge a candidate with a reason: a candidate that mixes two responsibilities splits; two candidates the documents treat as one area merge.'

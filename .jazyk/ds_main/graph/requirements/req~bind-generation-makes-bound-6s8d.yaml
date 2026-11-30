@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-generation-makes-bound-6s8d
+statement: Binding owns the tests and generation owns the product. An entity owes generation after its facts change or an unimplemented bound row appears.
+entities:
+- ent:binding
+- ent:entity
+- ent:generation
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/generation-makes-bound-tests-pass
+  quote: '- Binding owns the tests. Generation owns the product. - The `generate` goals derive from bindings: an entity is generation work when its facts moved, or when any of its requirements'' rows is `unimplemented`.'

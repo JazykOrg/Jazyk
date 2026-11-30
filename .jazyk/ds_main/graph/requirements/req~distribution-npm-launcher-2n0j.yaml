@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-npm-launcher-2n0j
+statement: The launcher preserves child arguments, cwd, environment and standard streams, and forwards signals and exit status. Diagnostics use stderr; protocol output remains on stdout.
+entities:
+- ent:native-distribution
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/npm-launcher
+  quote: The child inherits arguments, working directory, environment and standard streams. Termination signals and exit status are forwarded. Launcher diagnostics use stderr. MCP and ACP stdout remains protocol data.

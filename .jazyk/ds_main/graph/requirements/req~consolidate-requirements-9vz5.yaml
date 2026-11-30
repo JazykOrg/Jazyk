@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:consolidate-requirements-9vz5
+statement: Search and compare obligations; merge confirmed duplicates, preserving sources and redirects, and reconcile criteria, edges and transitions before completion.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/consolidate-requirements.md
+  section: /the-consolidate-requirements-goal
+  quote: '- Search and compare the obligations. Merge confirmed duplicates with `merge_requirements`, preserving all locations and redirecting absorbed ids. - Reconcile criteria, edges and transitions before completion.'

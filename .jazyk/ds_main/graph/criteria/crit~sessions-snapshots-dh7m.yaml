@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-snapshots-dh7m
+requirement: req:sessions-snapshots-0x0s
+statement: Given compilation runs without snapshot opt-in, it creates no replay snapshot, and a hosted build omits snapshots.
+given: Given compilation runs without snapshot opt-in,
+then: it creates no replay snapshot, and a hosted build omits snapshots.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/snapshots
+  quote: 'Snapshots are never read by the compiler and cost the size of the graph per batch, so a build without `--record` writes none; delete them freely. The [hosted runtime](./hosted-runtime.md#workspace-snapshots) writes no snapshots: nothing prunes a hosted workspace, so a copy per batch would grow it without bound.'

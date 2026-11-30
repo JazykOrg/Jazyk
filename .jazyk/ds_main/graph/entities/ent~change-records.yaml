@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:change-records
+name: Change records
+definition: The Graph store uses change records and durable judgments to represent what still needs building.
+parent: ent:graph-store
+mentions:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: 'Change records: The Graph store uses change records and durable judgments to represent what still needs building.'

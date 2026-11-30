@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-outputs-8a5d~req:compiler-t2yk
+verdict: consistent
+statements:
+  req:compiler-outputs-8a5d: 67781b30c6fc8979
+  req:compiler-t2yk: 303823d444c38a66

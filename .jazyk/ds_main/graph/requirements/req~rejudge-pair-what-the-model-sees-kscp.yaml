@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:rejudge-pair-what-the-model-sees-kscp
+statement: Loaded pair context includes both requirements, shared entity stubs, and open diagnostics with dead-subject markers. The judgment skill is active and neighboring pairs share loaded context.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/what-the-model-sees
+  quote: 'The `judgment` skill is active from the first round: the three verdicts, the review asymmetry, prompts, findings, severity, verdict quality ([the review asymmetry](../concepts/judgment.md#the-review-asymmetry)). The initially loaded set for the batch holds: - Both requirements in full: `statement`, quote, section, entities, edges, transition, `confidence` and `reasoning`; the changed side marked with the fields that changed. - The shared entity as a stub (name, one definition line, stereotype, edge count). - The open diagnostics naming either requirement, each with its rule, severity, message, and subjects, `(deleted)` where a subject is gone. - The other pairs of the batch share what is loaded: a changed requirement loaded once serves its six pairs.'

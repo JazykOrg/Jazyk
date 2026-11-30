@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-explain-na7j
+requirement: req:cli-jazyk-explain-53te
+statement: Explaining a node, section or document reports each affected goal with kind, target and reaching edge, plus the graph data a commit would recompute.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-explain
+  quote: 'For a target (a node id, a section reference, a document path): the cone of goals a change to it would open, walking the stored references and the computed derivations from it, each with the kind, the target, and the edge it is reached through, plus the [derived data](../compiler/graph.md#derived-data) a commit would recompute.'

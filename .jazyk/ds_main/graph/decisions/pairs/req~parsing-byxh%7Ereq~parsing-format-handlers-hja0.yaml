@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-byxh~req:parsing-format-handlers-hja0
+verdict: consistent
+statements:
+  req:parsing-byxh: 1fcaae264b72fde8
+  req:parsing-format-handlers-hja0: 21dd6e31416f1117

@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-report-only-binding-fhrn
+requirement: req:task-runtime-report-only-binding-ps44
+statement: A report-only Podman test attempting to reach a controlled external endpoint from the container cannot connect.
+kind: negative
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs/report-only-binding-runs
+  quote: |-
+    Report-only runs require the native local Podman runtime. Podman mounts a fresh
+    workspace over `/project`, disables copying from the image and automatic image
+    volumes, and runs with networking disabled. Only the selected project files are
+    materialized there. Dependencies outside the workspace must be in the image.
+    Jazyk retains the run result and reports. Finalized scoped runs report
+    `input_scope = "selected-files"`. Publication imports no outputs, cache,
+    or automatic ledger verdicts. Use the retained run ID with a fenced
+    [binding record](../frontends/mcp.md#generation-and-verification-over-mcp).
+    Other runtime types refuse scoped runs before dispatch.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-generation-sessions-vmc1
+statement: Ledger workers get one checkpointed continuation reminder after an unfinished normal turn. Existing budgets, cancellation and transport stops still apply, and token truncation has its own outcome.
+entities:
+- ent:session-execution
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: The embedded ledger worker receives one continuation reminder when it ends a model turn without a successful `done`. The reminder asks it to finish all assigned rows or report the observed blocker in `done.summary`. The reminder is checkpointed with the conversation and is not repeated after recovery. It preserves completed writes and evidence. A second normal turn end still finishes the session. The request budget, cancellation and transport failures retain their existing limits. A provider response cut off by its output token limit is reported as such when the session cannot continue, rather than as a completed normal turn.

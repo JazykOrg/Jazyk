@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-ratification-ppzb~req:docsgen-staleness-reports-6j79
+verdict: consistent
+statements:
+  req:diagnostic-ratification-ppzb: a5f5fb3d98a23162
+  req:docsgen-staleness-reports-6j79: 886d1e74f404d786

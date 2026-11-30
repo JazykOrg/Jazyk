@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-workflow-jobs-t1rk
+statement: GUI workflow jobs use kind workflow, a document set selector, and an ordered step list. Each step declares its action and task steps identify the saved task.
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/workflow-jobs
+  quote: '`POST /api/jobs` accepts `kind: workflow` with `steps` and a document set selector. Each step is an object with `action`, and `taskId` for `task` actions. The shared [workflow contract](../compiler/workflows.md) defines action boundaries.'

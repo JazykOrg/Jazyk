@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-project-tools-p85r~req:tools-task-runtime-tools-r0j0
+verdict: consistent
+statements:
+  req:acp-project-tools-p85r: ceaf8dea49625c9f
+  req:tools-task-runtime-tools-r0j0: f54f8b304e1acf8a

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-qer3
+requirement: req:benchmark-graded-skills-hp6b
+statement: Given a structure case has a whole and part and also has unrelated pairs, passing requires the correctly directed composition edge and no edges for the unrelated pairs.
+given: Given a structure case has a whole and part and also has unrelated pairs,
+then: passing requires the correctly directed composition edge and no edges for the unrelated pairs.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Edge declaration ([`declare-edges`](../compiler/goals/declare-edges.md)): a whole-part sentence yields directional `composition` edges from the whole to each part and none between the parts; a sentence that relates no pair stages nothing. See [declare-edges](./cases/declare-edges.md).'

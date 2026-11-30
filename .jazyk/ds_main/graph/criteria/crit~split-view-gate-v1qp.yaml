@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:split-view-gate-v1qp
+requirement: req:split-view-gate-e1ac
+statement: Stage a split where a member moves to an unlinked child view, then add the child link and retain the member’s original relationship on a resulting view. Completion accepts only the linked, supported coverage.
+kind: positive
+source:
+  doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal/gate
+  quote: 'No member lost: every node the view listed before the session is still in its `members`, or hidden under a member the view collapses (structural kinds), or a member of a sub-view staged in this session, or listed in the view''s `excluded` with a note naming the view that holds it. - No arrow dropped: every relationship contribution among the original members is drawn in the view after lifting (direct, or inside a lifted arrow on a collapsed member), or drawn in a staged sub-view whose members hold both ends ([lifting and collapse](../diagrams.md#lifting-and-collapse)). - Every staged sub-view is linked to the view ([linking](#linking-sub-views)), and every sub-view is itself within its limits.'

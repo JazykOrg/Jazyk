@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:entity-identity-e3jq
+requirement: req:entity-identity-h97c
+statement: Delete and recreate the same natural key across builds. Repeated replacement surfaces unstable-extraction rather than reading as a stable rewording.
+kind: positive
+source:
+  doc: docs/compiler/model/entity.md
+  section: /entity/identity
+  quote: '- A natural key deleted and recreated across builds is `unstable-extraction`. A key that a GC split and a compile merge flip back and forth is `unstable-derivation`: the pair parks, blocked on a human. See [flip detection](../reconciler.md#flip-detection).'

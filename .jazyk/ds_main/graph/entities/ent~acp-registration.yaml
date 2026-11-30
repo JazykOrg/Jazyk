@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:acp-registration
+name: ACP registration
+definition: ACP registration installs or documents client entries for the Jazyk ACP command and preserves existing client configuration.
+parent: ent:acp-agent
+mentions:
+- doc: docs/frontends/acp.md
+  section: /acp/registration
+  quote: 'ACP registration: ACP registration installs or documents client entries for the Jazyk ACP command and preserves existing client configuration.'

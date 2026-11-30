@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:declare-edges-gate-82z1
+requirement: req:declare-edges-gate-70qb
+statement: A session fails its declare-edges goal because the quote cannot establish whether a structural tie exists. The failure leaves a goal-failed diagnostic with the reason on that requirement for author action.
+when: A session fails its declare-edges goal because the quote cannot establish whether a structural tie exists.
+then: The failure leaves a goal-failed diagnostic with the reason on that requirement for author action.
+kind: positive
+source:
+  doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/gate
+  quote: 'The goal fails (`mark_goal_failed`) when the sentence is too ambiguous to type honestly and `dependency` would be a guess about whether any relationship exists at all: the failure is a `goal-failed` [diagnostic](../model/diagnostic.md) on the requirement, where the author sees it ([parked and failed](../reconciler.md#parked-and-failed)). A failed optional goal stands until the author acts.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-a-build-a3nx
+requirement: req:compilation-a-build-40dv
+statement: Open a board with ready alignment and ledger work. Alignment is scheduled first, while human-only Ratify and Answer remain blocked.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: tier 0 place-anchors (a document's alignment proposals) tier 1 reconcile-section (link levels, roots first) tier 2 rejudge-pair, review-entity, retrace, conform-instance tier 3 diagram-coverage (review and author diagrams) tier 4 derive-criteria, bind, generate, verify (ratify and answer wait on a human)

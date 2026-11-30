@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:alignment-the-deterministic-pass-2yvv
+statement: Alignment uses stored sources and fresh parses globally. Unchanged document hashes and unchanged section reference/identity pairs bypass matching; cross-document section moves are detected.
+entities:
+- ent:parser
+- ent:graph-store
+- ent:section
+sources:
+- doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass
+  quote: |-
+    Inputs: every document's entry in `sources/` (its sections as the graph last reflected
+    them) and the fresh parse of every matched file, all documents at once. A document whose
+    content hash in `local/build.yaml` is unchanged drops out whole.
+    A section whose reference and identity (below) are unchanged drops out. Matching is global: a
+    section that left one file for another is a move, not a removal.

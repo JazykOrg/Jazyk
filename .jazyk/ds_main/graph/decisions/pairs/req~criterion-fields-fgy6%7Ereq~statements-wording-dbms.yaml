@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-fields-fgy6~req:statements-wording-dbms
+verdict: consistent
+statements:
+  req:criterion-fields-fgy6: af84120ede398d14
+  req:statements-wording-dbms: 298739847096b7e7

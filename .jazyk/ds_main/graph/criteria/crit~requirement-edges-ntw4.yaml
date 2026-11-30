@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:requirement-edges-ntw4
+requirement: req:requirement-edges-vg8c
+statement: Derive work for a supported multi-entity requirement with no edges and no current structure judgment. One optional Declare Edges goal can end with declared edges or a nonstructural verdict.
+kind: positive
+source:
+  doc: docs/compiler/model/requirement.md
+  section: /requirement/edges
+  quote: A requirement with two or more entities and no edges is the `edges-missing` change and opens the optional [`declare-edges` goal](../goals/declare-edges.md). The session declares the edges or records that the statement is not structural.

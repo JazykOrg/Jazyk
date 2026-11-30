@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-exact-pair-review-scope-a164
+requirement: req:mcp-exact-pair-review-scope-whkn
+statement: Exact replies preserve request order in scope lists and scheduler order in opened goals, so matching by goal ID preserves correspondence across order differences.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    Successful previews and openings return `reviewScope` and `reviewEndpoints`.
+    The entries in `reviewScope`, `validScope`, and `eligibleScope` follow request order.
+    The opening's `goals` rows follow the scheduler's batch order and may appear in a
+    different order. Match `reviewScope[].goal` to `goals[].id` by goal ID.

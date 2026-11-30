@@ -1,0 +1,32 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-gitignore-d32g
+statement: The generated committed ignore file defaults to ignoring new output and whitelists tracked project/set graph, source and ledger files. Project and set local/derived folders remain ignored.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/project-files-jazyk/gitignore
+  quote: |-
+    Generated. Ignores everything, then keeps the committed paths by name, so a new kind of
+    output never enters a commit by accident. `/*/` is every set directory; `/local/` and
+    each set's `local/` and `derived/` stay out because they are not named. Committed.
+
+    ```
+    *
+    !/jazyk.toml
+    !/.gitignore
+    !/.gitattributes
+    !/README.md
+    !/*/
+    /local/
+    /*/*
+    !/*/store.yaml
+    !/*/graph/
+    !/*/graph/**
+    !/*/sources/
+    !/*/sources/**
+    !/*/gen/
+    !/*/gen/**
+    .*.tmp
+    ```

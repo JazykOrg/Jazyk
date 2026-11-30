@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-change-records-z62y~req:reconcile-section-ba37
+verdict: consistent
+statements:
+  req:graph-change-records-z62y: 6b33b74ff16f4b73
+  req:reconcile-section-ba37: 4241d4e9ea6edcd4

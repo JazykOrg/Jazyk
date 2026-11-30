@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-context-claude-md-and-hgzg~req:project-settings-agents-gd7p
+verdict: consistent
+statements:
+  req:agent-context-claude-md-and-hgzg: 11ad1dfc20c67e16
+  req:project-settings-agents-gd7p: 125d62a048ed3a8b

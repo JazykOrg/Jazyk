@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-session-store-4mm3
+statement: When the first prompt arrives, push the conversation title in session_info_update.
+entities:
+- ent:acp-conversation-replay-and
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/sessions/session-store
+  quote: |-
+    A conversation is named the moment it has a first prompt: jazyk pushes
+      `session_info_update` with the title rather than making the client wait for the
+      next listing.

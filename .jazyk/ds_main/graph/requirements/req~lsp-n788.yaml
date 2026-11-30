@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-n788
+statement: The server maps graph data to editor positions and shares deterministic link checks. Only explicit human commands write project state or start model work.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp
+  quote: 'and maps graph nodes to editor positions. It shares the deterministic document-link check with the compiler. Hovers, diagnostics, and every other request read only and never call the LLM. Its writes are explicit, human-initiated [commands](#commands): answering a [diagnostic prompt](../compiler/model/diagnostic.md#prompts), editing a document set, starting a compile, and writing the [last-build projection](#commands) of a document.'

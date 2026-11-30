@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-capabilities-rhjf
+requirement: req:lsp-capabilities-jh3f
+statement: Section diagnostics use the current heading, first sentence or paragraph line, or diagram fence as appropriate, and relocate after preceding text changes.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Diagnostic ranges use the shared [location resolver](../compiler/model/diagnostic.md#locations). Every located quote in the document is published once per finding and range. - A finding about a whole section (e.g. `suspicious-non-normative`) is published on the section''s heading text, never across its body. A section without a heading (the text before a document''s first heading, a document with none) anchors on its first sentence: the text up to the first `.`, `!`, or `?` that ends a word in its first paragraph, or that paragraph''s first line when no sentence ends in it. A `diagram` section anchors on its opening fence line. The anchor is located in the current text, so it follows edits above it.'

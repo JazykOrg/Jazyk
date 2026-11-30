@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-fan-out-hints-k6zf~req:reconciler-fan-out-3grm
+verdict: consistent
+statements:
+  req:abstract-entity-fan-out-hints-k6zf: a9d3419c21c6cf3e
+  req:reconciler-fan-out-3grm: 0a77e563193104cf

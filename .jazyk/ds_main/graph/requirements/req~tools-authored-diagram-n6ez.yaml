@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-authored-diagram-n6ez
+statement: Human view edit or suppression may record explicit decree, source quotation uses upsert_view, and model suppressions cite area evidence and reasoning.
+entities:
+- ent:mcp-write-tools
+- ent:diagram
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/authored-diagram-operations
+  quote: |-
+    `update_view` accepts an explicit human `decision` in writable chat. It records
+    that decision as decree provenance after applying the field edits. Source
+    quotation uses `upsert_view` with `section` and `quote`, including existing views.
+    Suppression accepts `decision` for an explicit human choice; model suppression
+    records derived provenance with the area's sources and reasoning.

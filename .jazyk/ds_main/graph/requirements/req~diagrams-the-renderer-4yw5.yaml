@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-renderer-4yw5
+statement: PlantUML is exactly pinned, Graphviz resolves through the lockfile, and Resvg follows the 0.48 line. Dependency updates require fixture renders and diff review.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-renderer
+  quote: '`plantuml-little` is pinned exactly (`=`), the lockfile resolves `graphviz-anywhere`, and the `resvg` dependency uses the `0.48` line. A bump is a deliberate change: the reference graph and the fixtures re-render and the diffs are reviewed.'

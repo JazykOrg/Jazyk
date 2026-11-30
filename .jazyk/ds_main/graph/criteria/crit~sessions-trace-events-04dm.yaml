@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-trace-events-04dm
+requirement: req:sessions-trace-events-w9cj
+statement: Given a session handles a tool call that returns an error, its live trace contains condensed call and error events.
+given: Given a session handles a tool call that returns an error,
+then: its live trace contains condensed call and error events.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/trace-events
+  quote: '- `toolCall`, `toolResult`, `toolError`: one row per tool call, condensed.'

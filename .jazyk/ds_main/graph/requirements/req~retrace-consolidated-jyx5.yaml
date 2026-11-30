@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:retrace-consolidated-jyx5
+statement: A requirement merge moves ledger rows, criteria, and view references to the survivor. The merge preserves matching pair decisions already recorded for the survivor. Decisions on the absorbed requirement expire. Removing one source requires no retrace while other sources survive.
+entities:
+- ent:compile-goal
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/retrace.md
+  section: /the-retrace-goal/consolidated-requirements
+  quote: |-
+    A requirement merge moves ledger rows, criteria, and view references to the survivor.
+    The merge preserves matching [pair decisions](../graph.md#change-records) already
+    recorded for the survivor. Decisions on the absorbed requirement expire.
+    Source removal alone requires no retrace while other sources survive.
+
+    Source tools: `add_requirement_source`, `remove_requirement_source`, `merge_requirements`.
+
+    `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.

@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-tests-tie-criteria-to-the-hanb
+statement: Related criteria share saved test suites with distinct JUnit selectors. Reuse or extend an existing runnable suite; no failing baseline execution is required before implementing.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    Related requirements and criteria share ordinary project test tasks with distinct
+    JUnit selectors. Inspect the saved tasks and existing runner configuration before
+    adding one. Extend a discoverable suite rather than creating a command, task or
+    container for each criterion. Different toolchains, isolation needs or independently
+    useful suites can justify separate tasks. Run a useful group against meaningful
+    source. A failing baseline is not required before implementation.

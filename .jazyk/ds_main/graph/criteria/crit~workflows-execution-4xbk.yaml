@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:workflows-execution-4xbk
+requirement: req:workflows-execution-qawn
+statement: Reject a workflow with zero or over 100 actions, an unknown action, a repeated action or a repeated task ID. Restoring a suspended workflow resumes the saved active action with its frozen tasks and preserves name, result and state for finished actions without rerunning them or marking the suspended step failed.
+kind: boundary
+source:
+  doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: A request includes an ordered, nonempty `steps` array, with at most 100 actions. Unknown actions and duplicate actions or task IDs are refused. Actions run sequentially. Each action records its name, result, and state in the job result. The execution checkpoint retains the frozen task definitions, current action and completed results. Restoration resumes the active action before selecting another one. Completed actions retain their results and do not execute again. Deployment suspension retains the current action and does not record a failed result.

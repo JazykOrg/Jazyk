@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-tools-kahc
+statement: Binding observes and judges existing implementation and writes only test or criteria artifacts. It rejects writes to recorded implementation files and names their owner.
+entities:
+- ent:binding
+sources:
+- doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/tools
+  quote: 'Test and criteria files are the only files a bind session writes. A `write_text_file` to a path the ledger records as an entity''s implementing file is rejected with the owner named: binding observes, generation changes.'
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: 'The session observes and judges; it never changes implementation files. Test and criteria files are the only files it writes: a write to a path the ledger records as an entity''s implementing file is rejected with the owner named ([file and command tools](../compiler/goals/generate.md#file-and-command-tools)).'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-coding-agent-selection-hs7r~req:gui-coding-agent-selection-vvch
+verdict: consistent
+statements:
+  req:gui-coding-agent-selection-hs7r: 72cfe7d89d319a6f
+  req:gui-coding-agent-selection-vvch: 2e36c5195e1fb646

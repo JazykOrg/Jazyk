@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-spend-bx6e
+statement: Spend accepts a generation with or without g prefix, a positive integer token total, and optional cached input tokens bounded by the total.
+entities:
+- ent:cli-status-and-spend
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-spend
+  quote: '`<generation>`: the `session` entry to stamp, `g42` or `42`. - `<tokens>`: the tokens the agent''s endpoint billed for that session, input and output of every round. A whole number above zero. - `--cached N`: the input tokens among them the endpoint served from its prompt cache. At most `<tokens>`.'

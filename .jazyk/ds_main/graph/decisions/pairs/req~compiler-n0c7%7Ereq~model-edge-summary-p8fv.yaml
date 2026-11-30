@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-n0c7~req:model-edge-summary-p8fv
+verdict: consistent
+statements:
+  req:compiler-n0c7: 5577713b6002ccb9
+  req:model-edge-summary-p8fv: 31f8621ba07eb420

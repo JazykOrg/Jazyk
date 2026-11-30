@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-steering-and-conversation-9s1g
+statement: History export and idle restore use a versioned book. Restored running turns become interrupted. Save by project identity, retain accepted in-flight messages until next snapshot and never rerun uncertain writes or include credentials.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/steering-and-conversation-recovery
+  quote: '`GET /api/chat/history` exports `{version: 1, book}`. `PUT /api/chat/history` restores that envelope while no conversation is running. A restored running conversation becomes interrupted. The page stores this history under its project identity and retains accepted in-flight messages until the next snapshot. A refresh never automatically reruns an uncertain write. Model credentials are not part of the history.'

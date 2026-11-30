@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-48x5
+requirement: req:mcp-compilation-over-mcp-qv9j
+statement: When the opening omits a skill due to inline limits, the skill becomes recorded as delivered only after load_skill returns its content.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: A skill omitted because of the inline limit is not delivered. `load_skill` delivers it before the serving labels it as delivered earlier.

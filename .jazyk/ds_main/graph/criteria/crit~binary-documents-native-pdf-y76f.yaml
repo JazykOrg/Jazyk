@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:binary-documents-native-pdf-y76f
+requirement: req:binary-documents-native-pdf-5e3n
+statement: Given a native PDF input has no usable PDFium library at any configured or default lookup location, the reader emits an actionable failure explaining the missing library.
+given: Given a native PDF input has no usable PDFium library at any configured or default lookup location,
+then: the reader emits an actionable failure explaining the missing library.
+kind: positive
+source:
+  doc: docs/compiler/binary-documents.md
+  section: /binary-documents/native-pdf-runtime
+  quote: '`JAZYK_PDFIUM` selects a PDFium dynamic library. Otherwise the binary checks its adjacent `lib` directory and the system library path. A missing library produces an actionable reader error. It does not silently discard PDF input. The native runtime is independent of the browser''s PDFium WASM module.'

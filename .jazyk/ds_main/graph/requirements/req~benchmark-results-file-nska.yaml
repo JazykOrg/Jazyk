@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-results-file-nska
+statement: Results update in place per model. The scorecard holds analysis and raw history is machine-wide.
+entities:
+- ent:benchmark-result-retention
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/results-file
+  quote: The entry updates in place per model. Analysis history lives in the scorecard (`bootstrap/VALIDATION.md`); the raw run history is machine-wide (below).

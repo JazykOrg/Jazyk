@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-agent-tools-5yh1
+requirement: req:subagents-agent-tools-xcqm
+statement: Spawn with task and optional title, scope and wait settings. The tool returns child identity and state and reports completion or timeout for a waiting call.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/agent-tools
+  quote: '`spawn_agent({task, title?, write?, wait?, wait_ms?})`: start a sub-agent. `task` says what to do and what to report. `write` is `none` (default), `all`, or a list of project-relative paths. Returns `agentId` and the sub-agent''s state. With `wait: true` the call returns when the sub-agent''s turn ends, with its result, or after `wait_ms` with its running state.'

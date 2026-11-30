@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-identity-w68t
+requirement: req:criterion-identity-ak7d
+statement: Upsert the same criterion twice under the same requirement with only punctuation changed. The second call preserves the existing criterion ID instead of adding another node.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/identity
+  quote: The natural key is the owning requirement plus the punctuation-insensitive `statement`, so a retried upsert lands on the same node and a reworded sentence refreshes it in place ([mutations](../graph.md#mutations)).

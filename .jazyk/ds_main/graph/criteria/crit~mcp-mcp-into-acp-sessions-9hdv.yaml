@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-mcp-into-acp-sessions-9hdv
+requirement: req:mcp-mcp-into-acp-sessions-ryjd
+statement: Initialize echoes a supported requested protocol, chooses the latest supported protocol for an unsupported request, and defaults to 2024-11-05 when absent.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: The `initialize` reply answers the client's requested `protocolVersion` when the serving supports it (`2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`), and its latest supported version otherwise, so a client never reads support for a version the serving does not speak. A request without a version gets `2024-11-05`.

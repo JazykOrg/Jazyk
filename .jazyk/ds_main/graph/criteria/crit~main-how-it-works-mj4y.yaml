@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-how-it-works-mj4y
+requirement: req:main-how-it-works-zvzf
+statement: Record a derived or decreed fact. Verify the graph also exposes a pending proposal with its suggested prose sentence.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: A derived or decreed fact carries a proposal for the sentence the documents should gain, so the graph converges toward fully quoted.

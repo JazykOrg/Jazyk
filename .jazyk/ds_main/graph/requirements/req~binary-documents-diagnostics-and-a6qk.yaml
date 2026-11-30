@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:binary-documents-diagnostics-and-a6qk
+statement: ACP workers and graph tools consume native document sections. document-read returns projection to the CLI and MCP read_document accepts project-relative DOCX/PDF and returns text, locations and diagnostics without base64.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/binary-documents.md
+  section: /binary-documents/diagnostics-and-agents
+  quote: ACP workers and graph tools consume the sections produced by the native reader. `jazyk document-read FILE` exposes the projection for command-line consumers. The project MCP tool `read_document` accepts a relative `path` and returns compiler text, source locations, and diagnostics without binary base64. ACP clients using the project tools can read a DOCX or PDF before compiling it.

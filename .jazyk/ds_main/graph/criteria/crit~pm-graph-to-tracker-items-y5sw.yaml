@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pm-graph-to-tracker-items-y5sw
+requirement: req:pm-graph-to-tracker-items-j14f
+statement: Changing current ledger evidence from verified to failing changes the exposed tracker verification state without modifying the mapped requirement identity.
+kind: positive
+source:
+  doc: docs/consumers/pm.md
+  section: /project-management/graph-to-tracker-items
+  quote: |-
+    - A ledger row maps to the item's verification state
+      ([status is derived](./gen.md#status-is-derived-never-stored)): `verified`,
+      `unimplemented`, `failing`, or stale.

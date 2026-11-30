@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:identity-the-natural-key-under-a8w5~req:scopes-scope-and-containment-4he3
+verdict: consistent
+statements:
+  req:identity-the-natural-key-under-a8w5: 1c43585dc7b0cdf4
+  req:scopes-scope-and-containment-4he3: 231e1bd1970b0505

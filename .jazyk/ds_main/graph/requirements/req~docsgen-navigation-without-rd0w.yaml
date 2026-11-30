@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-navigation-without-rd0w
+statement: Containment pages and entity cards retain parent, child, and relationship navigation without diagram files. All nonempty levels appear.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/navigation-without-diagrams
+  quote: Containment pages and entity cards exist independently of diagrams. Every nonempty level has navigation, including single-child levels. Diagram sections list only actual authored nodes. Empty diagram lists retain parent, children and relationship links.

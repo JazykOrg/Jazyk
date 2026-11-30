@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-monitor-0jsd
+statement: Monitor text shows at most five ready and three blocked goals, prioritizes human blockers before release gating and counts remaining rows. JSON carries every goal.
+entities:
+- ent:cli-status-and-spend
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-monitor
+  quote: Blocked goals print with their reason (an unanswered prompt, a ratification proposal, a gated release), so the notice says what a human owes. The text notice lists at most five ready goals and three blocked ones, the goals blocked on a human before the gated ones, and counts the rest (`... and N more ready`, `... and N more blocked`); the JSON notice carries every goal.

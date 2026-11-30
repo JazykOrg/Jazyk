@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-the-loaded-set-wmg7
+requirement: req:context-the-loaded-set-42sg
+statement: At each round, loaded status identifies current items, available frontiers and cost, while listing skill sizes beside the item budget separately.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: renders its status into every round, so the model always knows what is loaded, what could be loaded next, and what it costs; the header counts the items against the budget and names the skills' size beside them, uncounted,

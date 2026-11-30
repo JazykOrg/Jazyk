@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-9q56
+statement: Goal claims include justification and optional evidence. The serving checks claims during staging and at commit, returns the named gate for a refusal, and accepts a reasoned failure.
+entities:
+- ent:compilation-over-mcp
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: '`mark_goal_done({goal, justification, evidence?})` is validated against the goal kind''s gate when staged and again at commit; a claim the gate refuses comes back with the gate named. `mark_goal_failed({goal, reason})` is always accepted.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-agent-setup-etqa
+statement: For application-owned agent state, setup prints a manual menu path and JSON without writing or treating the guide as a completed setup.
+entities:
+- ent:mcp-agent-setup
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: 'Guided step: for an agent whose MCP servers live in application state jazyk must not write. The summary prints the menu path and the JSON to paste; nothing is written, so the step alone does not count as a setup.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-rendering-bb0x
+requirement: req:diagrams-rendering-z0pg
+statement: For the same saved view, docsgen embeds its SVG, LSP hover exposes a local file link, and the GUI projection can read the relevant graph facts directly.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/rendering
+  quote: '[Docsgen](../consumers/docsgen.md) embeds `.svg`. The [LSP](../frontends/lsp.md) hover embeds `.svg` through a `file://` link. The [GUI](../frontends/gui.md) draws its projections from the graph directly and reads none of these files.'

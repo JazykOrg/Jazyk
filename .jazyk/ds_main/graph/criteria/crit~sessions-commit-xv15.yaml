@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-commit-xv15
+requirement: req:sessions-commit-w0a0
+statement: Given a reconcile-section claim leaves one stale anchor untouched, completion refuses the claim and retains previously staged mutations for repair.
+given: Given a reconcile-section claim leaves one stale anchor untouched,
+then: completion refuses the claim and retains previously staged mutations for repair.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/commit
+  quote: 'One thing the harness never commits around: an untouched stale anchor. Stale anchors are a contract only the model can honor. A `reconcile-section` goal whose section carries a stale anchor the session neither re-anchored, revised, nor deleted refuses completion. Staged mutations remain available for repair.'

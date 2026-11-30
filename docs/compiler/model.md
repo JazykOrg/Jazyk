@@ -1,6 +1,6 @@
 # Model
 
-The compiler maintains one semantic graph per project. The graph is the build artifact.
+The compiler maintains one semantic graph per document set. The graph is the build artifact.
 It is stored in the [graph store](./graph.md), read through the
 [loaded set](./context.md#the-loaded-set), and modified only through
 [write tools](./tools.md#write-tools) during [sessions](./sessions.md).
@@ -19,7 +19,7 @@ store on every commit and has no write tool.
 | `ent:<slug>` | [entity](./model/entity.md) | authored | `name` + `scope` (+ `parent` when supplied) |
 | `req:<stem>-<hash>` | [requirement](./model/requirement.md) | authored | entity scopes + normalized statement |
 | `crit:<stem>-<hash>` | [criterion](./model/criterion.md) | authored | owning requirement + statement |
-| `view:<kind>/<slug>` | [view](./model/view.md) | authored (defaults derived) | `kind` + `title` |
+| `view:<kind>/<slug>` | [view](./model/view.md) | authored | `kind` + `title` |
 | `rel:<a>~<b>` | [relationship](./model/relationship.md) | derived from requirement `edges` | member pair |
 | `sm:<entity-slug>` | [state machine](./model/state-machine.md) | derived from requirement `transition` | subject entity |
 | `doc.md#/ref` | [section](./model/section.md) | structural | document path + reference |
@@ -67,6 +67,10 @@ The graph is medium-neutral. Nothing enumerates stereotypes, and the same kinds 
 software system, a slide deck, an organization, or a novel. The model adapts to what it
 reads.
 
+The semantic graph contains authored Entity nodes and persistent Diagnostic nodes that record judgments.
+
+Derived Graph Data: Derived graph data recomputes relationships, state machines and query membership from the committed authored facts.
+
 ## Provenance
 
 Every fact carries exactly one provenance. Three kinds exist:
@@ -104,9 +108,9 @@ Where the provenance sits:
 - Requirement: non-empty `sources: [{doc, section, quote}]` is the quote form. `provenance` carries the
   other two kinds. A requirement has exactly one of non-empty `sources` or `provenance`.
 - Attribute: each attribute carries its own `provenance`, any of the three kinds.
-- View: `provenance` is `derived` for views a model authors,
-  `decree` for views a human creates. Views are projections and are not ratified. Their
-  justification closes through their members.
+- View: `provenance` is `derived` for model choices, `decree` for human choices,
+  and `quote` for a view authored from a source diagram block. Views are projections.
+  They do not open ratification goals. Their justification closes through their members.
 
 Ratification pressure pushes every fact toward `quote`. A `derived` or `decree` fact on an
 entity, a requirement, or an attribute opens a blocked [`ratify` goal](./goals/ratify.md)
@@ -115,6 +119,8 @@ provenance upward from any fact or rendered element ends in a verbatim quote in 
 section, or in a `derived` or `decree` fact with live upstream nodes and an open
 ratification proposal. Anything else is `unjustified-fact`. See
 [checks](./compilation.md#checks).
+
+Graph Provenance: Graph provenance links facts to verbatim sources, upstream support or human decrees and records when those facts need ratification or repair.
 
 ## Edge summary
 
@@ -141,9 +147,8 @@ change reaches exactly the nodes with a justification path through it. The
 
 - The graph store mints every id at node creation. Ids are immutable. See
   [identity](./concepts/identity.md).
-- An id is built from the node's natural key, never from a counter, so two branches
-  that create different nodes never mint the same id, and two branches that extract the
-  same statement mint the same one.
+- An id uses a stable name or source stem, with a hash suffix where needed.
+  The store checks for collisions against existing and staged IDs.
 - The slug part of an id is the id slug of a text: the text transliterated to ASCII,
   lowercased, every run of characters other than letters and digits written as one
   `-`, leading and trailing `-` dropped, and cut to at most 32 characters at the last
@@ -162,15 +167,16 @@ change reaches exactly the nodes with a justification path through it. The
   in keys are punctuation-insensitive, the same normalization as the
   [natural key](./graph.md#mutations).
 - Entity: `ent:<slug>`, the id slug of the name at creation time. When that id is taken,
-  `ent:<slug>-<hash>`, the hash of name, scope, and parent. E.g. `ent:shopping-cart`,
+  `ent:<slug>-<hash>`, with a hash seeded by the name. E.g. `ent:shopping-cart`,
   `ent:shopping-cart-4f7a`. A rename keeps the id, so the slug can go stale. That is
   expected.
 - Requirement: `req:<stem>-<hash>`. The stem is the id slug of the source document's
   file stem and the last segment of its section reference (the segment dropped when the
-  section is the document's root or preamble). The hash is of the document, the section
-  reference, and the statement. E.g. `req:catalog-search-9k2d` for a statement in
-  `docs/catalog.md#/catalog/search`. A derived or decreed requirement has no document
-  behind it: stem `x`, the hash of the `from` ids (sorted) and the statement.
+  section is the document's root or preamble). For a quoted requirement, the hash
+  uses the entity scopes and normalized statement. E.g. `req:catalog-search-9k2d`
+  for a statement in `docs/catalog.md#/catalog/search`. A derived or decreed
+  requirement uses stem `x` and hashes the normalized statement with sorted
+  derivation sources when present.
 - Criterion: `crit:<stem>-<hash>`, the stem of its requirement (whatever section its own
   quote sits in, so a requirement's criteria read as one family), the hash of the
   requirement id and the statement. E.g. `crit:catalog-search-m3qa`.
@@ -199,11 +205,13 @@ change reaches exactly the nodes with a justification path through it. The
 Ids are short and readable on purpose. Models copy readable ids into tool calls more
 reliably than opaque tokens.
 
+Graph Identifiers: Graph identifiers define how authored and derived graph records are addressed and how identity survives ordinary edits.
+
 ## Shared fields
 
 - Provenance, in one of the three kinds above. Nothing enters the graph without it.
-- `confidence`: a number from 0 to 1 on extracted facts. High confidence facts can be acted
-  on automatically. Low confidence facts drive review.
+- `confidence`: optional numeric metadata on entities, requirements, and criteria.
+  Goal derivation uses the facts and recorded decisions.
 - `reasoning`: the recorded why behind a judgment. See [judgment](./concepts/judgment.md).
 - `created` and `updated`: generation markers, the generation that created the node and
   the generation of its last mutation. They are read from the local

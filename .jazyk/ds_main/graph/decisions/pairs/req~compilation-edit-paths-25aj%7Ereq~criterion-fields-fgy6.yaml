@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-edit-paths-25aj~req:criterion-fields-fgy6
+verdict: consistent
+statements:
+  req:compilation-edit-paths-25aj: bd6034ccdcd8415d
+  req:criterion-fields-fgy6: af84120ede398d14

@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pair-ranking-compare-review-r7j2
+statement: The comparison reports input digests and pair order up to the largest cutoff for descending lexical score and interleaved one-per-stratum order, breaking ties by pair ID.
+entities:
+- ent:offline-pair-ranking-evaluation
+sources:
+- doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/compare-review-budgets
+  quote: |-
+    The report includes both input digests and the ranked pair IDs through the
+    largest requested cutoff.
+
+    - `score-first` orders by descending lexical score, then pair ID.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-3jpm
+statement: The model words statements clearly in the documents’ terms without a prescribed template or keyword.
+entities:
+- ent:statement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements
+  quote: 'The wording is the model''s: it writes whatever sentence carries the obligation most clearly, in the documents'' own terms. No template and no keyword is prescribed; [wording](#wording) says what a clear statement has.'

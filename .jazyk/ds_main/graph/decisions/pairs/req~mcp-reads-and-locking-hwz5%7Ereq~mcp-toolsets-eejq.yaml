@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-reads-and-locking-hwz5~req:mcp-toolsets-eejq
+verdict: consistent
+statements:
+  req:mcp-reads-and-locking-hwz5: 8e74160e2fbeee6b
+  req:mcp-toolsets-eejq: 3714c99685e8f0cd

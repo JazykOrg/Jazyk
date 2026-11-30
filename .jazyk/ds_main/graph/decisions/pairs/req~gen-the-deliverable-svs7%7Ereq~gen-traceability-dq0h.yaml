@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-the-deliverable-svs7~req:gen-traceability-dq0h
+verdict: consistent
+statements:
+  req:gen-the-deliverable-svs7: 1d4e92e55dac6bf3
+  req:gen-traceability-dq0h: 1d9a6f97720d8b28

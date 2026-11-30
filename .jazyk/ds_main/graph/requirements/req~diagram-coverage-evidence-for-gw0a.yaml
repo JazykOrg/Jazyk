@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagram-coverage-evidence-for-gw0a
+statement: Interaction suggestions use directional dependency edges, transitions and existing scenario criteria without requirement classifications.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/goals/diagram-coverage.md
+  section: /the-diagram-coverage-goal/evidence-for-suggestions
+  quote: Interaction candidates use directional dependency edges, transitions, and existing criteria with scenario conditions. They never inspect requirement classifications.

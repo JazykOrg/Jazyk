@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-gate-jdwn
+requirement: req:abstract-entity-gate-bwax
+statement: Publish a supported partial caps split while the original still leads more than its effective soft value. The edits can persist and the over-limit goal remains open.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/gate
+  quote: 'Sub-entities with `parent`, detail moved, docs proposals staged, count within the limit. At `mark_goal_done` the harness checks over the staged state: - The crossed count (the statements the entity leads) is within the limit''s soft value named in the goal''s `Change` line, or the entity''s bump (`count-over-limit` otherwise, the refusal naming the count and both honest exits). A split that only de-escalates commits its work at `done` but does not resolve the goal: the goal stays open, optional, and the session moves more grouped statements or fails it with the reason (the remaining statements are about the whole, so the count is honest and the entity''s own limit is the bump to recommend); the staged split commits either way.'

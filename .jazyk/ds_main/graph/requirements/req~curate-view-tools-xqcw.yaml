@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:curate-view-tools-xqcw
+statement: Curate view batches complete with evidence and atomically commit at done. Failure requires its concrete reason, load_skill adds guidance, and feedback/spend record observations.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/goals/curate-view.md
+  section: /the-curate-view-goal/tools
+  quote: '`mark_goal_failed` records a concrete failure. `load_skill` supplies diagram guidance. `report_feedback` and `report_spend` record session observations.'

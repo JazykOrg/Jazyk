@@ -1,0 +1,22 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:statement
+name: Statement
+not_about:
+- req:benchmark-agent-run-benchmarks-x33h
+- req:bind-gate-7g28
+- req:bind-the-bind-goal-85q0
+- req:bind-the-bind-goal-r8er
+- req:compilation-checks-asxt
+- req:consolidate-requirements-z778
+- req:criterion-identity-djq8
+- req:declare-edges-created-when-27v9
+- req:decompile-draft-goals-xx60
+- req:docsgen-the-requirements-k8vw
+- req:docsgen-the-requirements-nsvn
+- req:docsgen-the-requirements-vnn5
+parent: ent:requirement
+mentions:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements
+  quote: A statement is the text of a [requirement](../model/requirement.md)

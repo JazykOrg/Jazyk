@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-local-85d3
+statement: Local task state stores frozen requests, results, locks and cancellation markers alongside remote run and pending-submission records. Project-local admission allows one active task run.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/project-files-jazyk/local
+  quote: |-
+    `runtime/runs/<id>/` | One local task run: its frozen request, state, validated result, finalization lock, and cancel flag. `runtime/runs/.admission` admits one active run per project ([task runtime](./task-runtime.md#local-supervision-and-ownership)). | JSON, empty locks |
+    | `runtime/remote_runs/<id>.json`, `pending-<key>.json` | A run submitted to a remote runtime endpoint, and a submission not yet answered; `.cancel`, `.lock`, and `.ownership` beside them ([remote execution](./task-runtime.md#remote-execution-from-a-local-engine)). | JSON, empty flags and locks |

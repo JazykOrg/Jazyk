@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-test-artifact-selection-1sam~req:generate-file-and-command-tools-9jgx
+verdict: consistent
+statements:
+  req:gen-test-artifact-selection-1sam: 65b0396f2e31d60f
+  req:generate-file-and-command-tools-9jgx: 13f97eab8cf5ff77

@@ -1,0 +1,22 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-gm2m
+requirement: req:abstract-entity-wwtt
+statement: Attempt abstraction while its target cone contains an open or parked compile goal. It waits until that cone settles and evaluates the resulting count.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal
+  quote: |-
+    - Kind: `abstract-entity`. Class: GC. Optional past the soft threshold, mandatory past
+      the hard one ([escalation](../reconciler.md#escalation)).
+    - Unit: one entity. Id: `g:abstract-entity:<ent>`; under the fan-out variant the target
+      may be a scope root, `g:abstract-entity:scope:<scope>`
+      ([the scope root](../concepts/levels.md#the-scope-root)).
+    - Ready when no open or parked compile work blocks the entity's
+      [cone](../reconciler.md#cones) under [GC gating](../reconciler.md#gc-gating).
+      The cone includes everything under the entity in the containment tree, its
+      requirements, the views that show it, and the sections anchoring them. A top-level
+      «system» can have most of the graph in its cone. The session sees the final counts
+      from settled upstream work, so it can abstract an entity's requirements together
+      even when their count doubled in this build.

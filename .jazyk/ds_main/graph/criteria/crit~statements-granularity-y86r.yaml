@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-granularity-y86r
+requirement: req:statements-granularity-486a
+statement: Reconcile one sentence containing two independently failing obligations. It yields two requirement IDs, each supported by the same exact quote.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/granularity
+  quote: 'Split what can fail independently. "The gateway is a REST service built with Go" can fail as not-REST or as not-Go: two requirements, both quoting the same sentence.'

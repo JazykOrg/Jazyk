@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-bind-goal-s9x4
+statement: A recorded current row resolves the goal on derivation. Its verdict does not gate binding, and an unimplemented row opens generation.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: 'never on the model''s word: `mark_goal_done` is validated against the row and rejected naming the gate otherwise, and a session that recorded the row and ended without marking still resolves the goal at the next derivation. The verdict is not part of the gate: a failing test on an unimplemented requirement is the intended outcome. The reply to `record_binding` previews what the row opens ([bubbling](../compiler/reconciler.md#bubbling)): an `unimplemented` row opens `generate` on the owning entity.'

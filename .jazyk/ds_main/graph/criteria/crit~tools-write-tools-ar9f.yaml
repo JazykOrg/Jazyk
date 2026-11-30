@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-write-tools-ar9f
+requirement: req:tools-write-tools-hkp1
+statement: Deleting a requirement can leave view or derivation pointers for retrace. The sweep removes unsupported projected mentions.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `delete_requirement({id, reason})`: allowed while views or `from` lists reference the
+      requirement; the references left dangling derive `retrace`. The sweep
+      prunes the mentions the requirement carried
+      ([garbage collection](./graph.md#garbage-collection)).

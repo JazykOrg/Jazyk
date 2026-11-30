@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-1xk4
+requirement: req:gen-n405
+statement: Given a ledger manifest no longer matches its entity's current facts and no upstream gate blocks it, the board derives generation, and a current record_generation can settle it.
+given: Given a ledger manifest no longer matches its entity's current facts and no upstream gate blocks it,
+then: the board derives generation, and a current record_generation can settle it.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation
+  quote: |-
+    Generation is goal work on the board: a `generate` goal per entity whose facts differ
+    from the ledger, ready at the ledger tier after the entity's compile goals settle, resolved
+    when `record_generation` lands ([the generate goal](../compiler/goals/generate.md)).

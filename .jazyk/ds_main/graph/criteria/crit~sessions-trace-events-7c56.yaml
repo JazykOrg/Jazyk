@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-trace-events-7c56
+requirement: req:sessions-trace-events-29pd
+statement: Given one goal resolves and its commit opens downstream work, the resolution trace carries justification at acceptance and the opening event carries its cause at commit.
+given: Given one goal resolves and its commit opens downstream work,
+then: the resolution trace carries justification at acceptance and the opening event carries its cause at commit.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/trace-events
+  quote: '- `goal`: a goal changed state. `opened` carries the `cause` (generation, mutation, `via`, when the local journal holds the commit that made the finding true); `resolved` carries the `justification`; `failed` the `reason`; `parked` the session that left it, or the reopen cycle that parked it; `reopened` the cycle count of a goal re-derived with the same `change` after its resolution ([parked and failed](./reconciler.md#parked-and-failed)). Resolved and failed events fire when the claim is accepted at staging; opened events fire at commit, one per entry in `opened_goals`.'

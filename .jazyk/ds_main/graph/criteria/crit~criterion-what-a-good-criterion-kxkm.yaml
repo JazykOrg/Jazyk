@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-what-a-good-criterion-kxkm
+requirement: req:criterion-what-a-good-criterion-5wjj
+statement: Inspect criteria for a requirement that states a bound or conditional. The boundary case tests the stated edge, and the conditional includes a negative outcome without changing its inputs.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/what-a-good-criterion-is
+  quote: 'Covers what the requirement leaves implicit: the boundary of every bound, the negative case of every conditional, the measure of every quality.'

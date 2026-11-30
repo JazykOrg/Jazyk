@@ -1,0 +1,26 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-change-records-46c3
+statement: An explicitly failed goal commits a goal-failed diagnostic naming its kind, target and reason. While the failure applies, the board retains the diagnostic and shows the matching goal as blocked on goal-failed. Human answer or resolution can clear it, and qualifying evidence changes can reopen the work.
+entities:
+- ent:change-records
+- ent:reconciler
+- ent:diagnostic
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: |-
+    A goal a
+    session marks failed becomes a `goal-failed` [diagnostic](./model/diagnostic.md) on its
+    target. The diagnostic blocks the matching goal while the failure stands. A person
+    can answer or resolve the diagnostic. Qualifying changes in evidence reopen the goal
+    under [parked and failed](./reconciler.md#parked-and-failed).
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/parked-and-failed
+  quote: '- A goal a session marks failed becomes a `goal-failed` [diagnostic](./model/diagnostic.md) on its target, with the goal kind and the reason in its message. It is graph state: committed, seen by every checkout, answered by a person. While it is open, no goal of that kind derives on that target; the board shows the goal `blocked {on: goal-failed}`.'
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/change-records
+  quote: |-
+    An open `goal-failed` diagnostic blocks the matching goal kind on its named target
+    while the failure still applies ([parked and failed](#parked-and-failed)). The board
+    retains the finding and shows that goal `blocked {on: goal-failed}`.

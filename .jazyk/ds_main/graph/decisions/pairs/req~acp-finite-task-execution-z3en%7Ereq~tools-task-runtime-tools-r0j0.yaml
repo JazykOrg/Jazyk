@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-finite-task-execution-z3en~req:tools-task-runtime-tools-r0j0
+verdict: consistent
+statements:
+  req:acp-finite-task-execution-z3en: 9208d5f9d3d28400
+  req:tools-task-runtime-tools-r0j0: f54f8b304e1acf8a

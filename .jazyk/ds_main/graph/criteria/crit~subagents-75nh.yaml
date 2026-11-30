@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-75nh
+requirement: req:subagents-9wzj
+statement: Compare embedded, browser and hosted engine agent catalogs with an external ACP serving. Managed child tools belong to the first three engines and external child management remains external.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents
+  quote: 'Two agents offer sub-agents: - The [embedded agent](./acp.md#the-embedded-agent) (`jazyk agent`), which the native [GUI chat](./gui.md#chat) runs. - The conversations of the [browser engine](./wasm.md#chat) and the [hosted runtime](../compiler/hosted-runtime.md). External agents (Claude Code, Codex, and other [ACP agents](./acp.md#agents)) use their own sub-agents. Jazyk starts none for them.'

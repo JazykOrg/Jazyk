@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-generation-sessions-0rkc
+statement: Compaction keeps call-result groups and recent human input verbatim and summarizes older history, reasoning, and later prose under 6000 characters.
+entities:
+- ent:session-prompt
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: Batched requests retain their paired results together. Human input after the latest tool result stays verbatim. Later assistant prose goes to the summary, rather than keeping a long answer merely because the last tool exchange preceded it. The summarizer receives older history and that prose, excluding retained exchanges and the opening. Reasoning attached to retained tool requests is summarized. The project compaction prompt asks for a concise progress handoff under 6000 characters. It does not ask for full files or a transcript. Source, logs and exact package data remain available through their original tools or retained exchanges.

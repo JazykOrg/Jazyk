@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-runs-w68m
+requirement: req:task-runtime-runs-xsjv
+statement: Given the host selected Podman when a run was accepted and later changes its default engine, that run's inspection, cancellation and watchdog still use its frozen engine selection.
+given: Given the host selected Podman when a run was accepted and later changes its default engine,
+then: that run's inspection, cancellation and watchdog still use its frozen engine selection.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs
+  quote: '`JAZYK_CONTAINER_ENGINE` selects `docker` (default) or `podman`. This is a host setting, never a project command or executable path. Discovery probes the selected engine with a short deadline and reports unavailable daemons accurately. Submission freezes the selected engine in the run record. Later reads, cancellation, and the watchdog use that engine even if the environment changes. Inputs and outputs copy through the engine API. No host directory is mounted into the project container. Local images use the engine platform. Private images use the operator''s existing engine registry authentication. Registry credentials never enter project files.'

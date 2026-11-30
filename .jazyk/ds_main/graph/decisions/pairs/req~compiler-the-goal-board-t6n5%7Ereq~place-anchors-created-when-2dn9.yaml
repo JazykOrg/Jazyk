@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-goal-board-t6n5~req:place-anchors-created-when-2dn9
+verdict: consistent
+statements:
+  req:compiler-the-goal-board-t6n5: a538beea489aeb96
+  req:place-anchors-created-when-2dn9: 6404403524c5c411

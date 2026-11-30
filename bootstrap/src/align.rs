@@ -223,24 +223,54 @@ fn lcs(needle: &[String], hay: &[String]) -> (usize, Option<(usize, usize)>) {
     (len, Some((first, last)))
 }
 
+fn excerpt_match_line<'a>(mut lines: impl Iterator<Item = &'a str>, probe: &str) -> Option<usize> {
+    let head: Vec<String> = probe
+        .split_whitespace()
+        .map(normalize_word)
+        .filter(|token| !token.is_empty())
+        .take(3)
+        .collect();
+    if head.is_empty() {
+        None
+    } else {
+        lines.position(|line| {
+            let (_, tokens) = tokenize(line);
+            tokens.windows(head.len()).any(|w| w == head.as_slice())
+        })
+    }
+}
+
 // An excerpt of `raw` around the first line holding `probe` (normalized compare), with
 // context lines on either side. Falls back to the head of the section.
 fn excerpt_around(raw: &str, probe: &str) -> String {
     let lines: Vec<&str> = raw.lines().collect();
-    let (_, probe_tokens) = tokenize(probe);
-    let head: Vec<String> = probe_tokens.into_iter().take(3).collect();
-    let hit = if head.is_empty() {
-        None
-    } else {
-        lines.iter().position(|l| {
-            let (_, t) = tokenize(l);
-            t.windows(head.len()).any(|w| w == head.as_slice())
-        })
-    };
-    let center = hit.unwrap_or(0);
+    let center = excerpt_match_line(lines.iter().copied(), probe).unwrap_or(0);
     let start = center.saturating_sub(EXCERPT_CONTEXT);
     let end = (center + EXCERPT_CONTEXT + 1).min(lines.len());
     lines[start..end].join("\n")
+}
+
+pub(crate) fn original_section_excerpt<'a>(raw: &'a str, proposal: &AnchorProposal) -> &'a str {
+    use crate::limits::{
+        ALIGN_ORIGINAL_SECTION_EXCERPT_BYTES, ALIGN_ORIGINAL_SECTION_EXCERPT_LINES,
+    };
+
+    let line = proposal
+        .candidates
+        .iter()
+        .find(|candidate| candidate.section == proposal.from)
+        .and_then(|candidate| candidate.nearest.as_deref())
+        .and_then(|nearest| excerpt_match_line(raw.lines(), nearest))
+        .or_else(|| excerpt_match_line(raw.lines(), &proposal.quote))
+        .unwrap_or(0);
+    let mut lines = raw.split_inclusive('\n');
+    let start: usize = lines.by_ref().take(line).map(str::len).sum();
+    let len: usize = lines
+        .take(ALIGN_ORIGINAL_SECTION_EXCERPT_LINES)
+        .map(str::len)
+        .sum();
+    let excerpt = &raw[start..start + len];
+    &excerpt[..excerpt.floor_char_boundary(ALIGN_ORIGINAL_SECTION_EXCERPT_BYTES)]
 }
 
 struct Candidate {
@@ -249,6 +279,13 @@ struct Candidate {
     quote_locates: bool,
     nearest: Option<String>,
     excerpt: String,
+}
+
+#[derive(PartialEq, Eq, PartialOrd, Ord)]
+enum CandidateLocation {
+    MatchedSection,
+    OriginalDocument,
+    OtherDocument,
 }
 
 fn score_candidate(p: &Print, quote: &str) -> Option<Candidate> {
@@ -282,6 +319,36 @@ fn score_candidate(p: &Print, quote: &str) -> Option<Candidate> {
         nearest,
         excerpt,
     })
+}
+
+fn rank_candidates<'a>(
+    pool: impl IntoIterator<Item = (CandidateLocation, &'a Print)>,
+    quote: &str,
+) -> Vec<AnchorCandidate> {
+    let mut seen = BTreeSet::new();
+    let mut candidates: Vec<_> = pool
+        .into_iter()
+        .filter(|(_, p)| seen.insert(p.full.clone()))
+        .filter_map(|(location, p)| score_candidate(p, quote).map(|c| (location, c)))
+        .collect();
+    candidates.sort_by(|(a_location, a), (b_location, b)| {
+        b.similarity
+            .partial_cmp(&a.similarity)
+            .unwrap()
+            .then(a_location.cmp(b_location))
+            .then(a.full.cmp(&b.full))
+    });
+    candidates.truncate(crate::limits::ALIGN_CANDIDATES);
+    candidates
+        .into_iter()
+        .map(|(_, c)| AnchorCandidate {
+            section: c.full.render(),
+            similarity: (c.similarity * 100.0).round() / 100.0,
+            quote_locates: c.quote_locates,
+            nearest: c.nearest,
+            excerpt: c.excerpt,
+        })
+        .collect()
 }
 
 // Every anchor sourced from one old section: requirement ids by source, entity ids by
@@ -642,13 +709,19 @@ pub fn align(
                     continue;
                 }
             }
-            let mut cands: Vec<Candidate> = Vec::new();
-            let mut seen: BTreeSet<Full> = BTreeSet::new();
-            let mut pool: Vec<&Print> = Vec::new();
+            let mut pool = Vec::new();
             if let Some((_, js, _)) = matched {
-                pool.extend(js.iter().map(|j| &new_pool[*j]));
+                pool.extend(
+                    js.iter()
+                        .map(|j| (CandidateLocation::MatchedSection, &new_pool[*j])),
+                );
             }
-            pool.extend(new_pool.iter().filter(|n| n.full.doc == o.full.doc));
+            pool.extend(
+                new_pool
+                    .iter()
+                    .filter(|n| n.full.doc == o.full.doc)
+                    .map(|n| (CandidateLocation::OriginalDocument, n)),
+            );
             // Elsewhere, only a quote hit counts (whitespace-insensitive, like every
             // location): a fuzzy window in an unrelated document is noise, and scoring
             // every section of every document against every anchor is a cost with no
@@ -656,23 +729,11 @@ pub fn align(
             pool.extend(
                 all_new
                     .iter()
-                    .filter(|n| n.full.doc != o.full.doc && text_contains(&n.normalized, &quote)),
+                    .filter(|n| n.full.doc != o.full.doc && text_contains(&n.normalized, &quote))
+                    .map(|n| (CandidateLocation::OtherDocument, n)),
             );
-            for p in pool {
-                if seen.insert(p.full.clone()) {
-                    if let Some(c) = score_candidate(p, &quote) {
-                        cands.push(c);
-                    }
-                }
-            }
-            cands.sort_by(|a, b| {
-                b.similarity
-                    .partial_cmp(&a.similarity)
-                    .unwrap()
-                    .then(a.full.cmp(&b.full))
-            });
-            cands.truncate(crate::limits::ALIGN_CANDIDATES);
-            if cands.is_empty() {
+            let candidates = rank_candidates(pool, &quote);
+            if candidates.is_empty() {
                 plan.homeless.push((anchor, o.full.clone()));
                 continue;
             }
@@ -681,20 +742,128 @@ pub fn align(
                 from: o.full.render(),
                 quote: quote.clone(),
                 excerpt: excerpt_around(&o.raw, &quote),
-                candidates: cands
-                    .into_iter()
-                    .map(|c| AnchorCandidate {
-                        section: c.full.render(),
-                        similarity: pct(c.similarity),
-                        quote_locates: c.quote_locates,
-                        nearest: c.nearest,
-                        excerpt: c.excerpt,
-                    })
-                    .collect(),
+                candidates,
             });
         }
     }
     plan
+}
+
+// Replan from the original anchor and follow historical section matches through
+// this edit. Candidate scores and excerpts always use the current parse.
+pub(crate) fn refresh_pending(
+    pending: &[DocAlignment],
+    parsed: &crate::reconcile::ParsedDocs,
+    graph: &Graph,
+    edits: &[SectionOp],
+) -> (Vec<AnchorProposal>, Vec<SectionOp>) {
+    if pending.is_empty() {
+        return (Vec::new(), Vec::new());
+    }
+    let current: BTreeMap<_, _> = parsed
+        .iter()
+        .flat_map(|(doc, (_, sections))| {
+            sections.iter().map(move |(section, s)| {
+                let full = Full::new(doc, section);
+                (full.render(), print(full, s))
+            })
+        })
+        .collect();
+    let edit_targets: BTreeMap<_, _> = edits
+        .iter()
+        .flat_map(|op| op.from.iter().map(move |from| (from, &op.to)))
+        .collect();
+    let mut anchors = BTreeMap::new();
+    let mut proposals = Vec::new();
+    let mut history = Vec::new();
+    for block in pending {
+        for p in &block.proposals {
+            let Some((doc, section)) = split_section_ref(&p.from) else {
+                continue;
+            };
+            let from = Full::new(&doc, &section);
+            if !anchors
+                .entry(from.clone())
+                .or_insert_with(|| anchors_in(graph, &from))
+                .iter()
+                .any(|(id, quote)| id == &p.anchor && quote == &p.quote)
+                || current
+                    .get(&p.from)
+                    .is_some_and(|s| text_contains(&s.normalized, &p.quote))
+            {
+                continue;
+            }
+            let mut matches: Vec<SectionOp> = block
+                .changes
+                .iter()
+                .filter(|op| op.from.contains(&p.from) && !op.to.is_empty())
+                .cloned()
+                .collect();
+            if matches.is_empty() {
+                // Local records written before portable alignment may have left out
+                // the match if another document held the highest-ranked exact hit.
+                let to: Vec<_> = p
+                    .candidates
+                    .iter()
+                    .filter(|c| {
+                        !c.quote_locates
+                            && split_section_ref(&c.section)
+                                .is_some_and(|(target, _)| target != doc)
+                    })
+                    .map(|c| c.section.clone())
+                    .collect();
+                if !to.is_empty() {
+                    matches.push(SectionOp {
+                        op: "moved".into(),
+                        from: vec![p.from.clone()],
+                        to,
+                        similarity: None,
+                    });
+                }
+            }
+            for op in &mut matches {
+                op.to = op
+                    .to
+                    .iter()
+                    .flat_map(|prior| {
+                        edit_targets
+                            .get(prior)
+                            .map_or(std::slice::from_ref(prior), |targets| targets.as_slice())
+                    })
+                    .filter(|target| current.contains_key(*target))
+                    .cloned()
+                    .collect::<BTreeSet<_>>()
+                    .into_iter()
+                    .collect();
+            }
+            let matched: BTreeSet<_> = matches.iter().flat_map(|op| &op.to).collect();
+            let pool = matched
+                .iter()
+                .filter_map(|target| current.get(*target))
+                .map(|s| (CandidateLocation::MatchedSection, s))
+                .chain(current.values().filter_map(|s| {
+                    if s.full.doc == doc {
+                        Some((CandidateLocation::OriginalDocument, s))
+                    } else {
+                        text_contains(&s.normalized, &p.quote)
+                            .then_some((CandidateLocation::OtherDocument, s))
+                    }
+                }));
+            let candidates = rank_candidates(pool, &p.quote);
+            if !candidates.is_empty() {
+                proposals.push(AnchorProposal {
+                    candidates,
+                    ..p.clone()
+                });
+                for op in matches {
+                    if !op.to.is_empty() && !history.contains(&op) {
+                        history.push(op);
+                    }
+                }
+            }
+        }
+    }
+    (proposals, history)
 }
 
 // The document a proposal belongs to: where its best candidate lives.
@@ -710,6 +879,20 @@ pub fn target_doc(p: &AnchorProposal) -> String {
 mod tests {
     use super::*;
     use crate::md::parse_sections;
+
+    #[test]
+    fn original_section_excerpt_respects_utf8_byte_cap() {
+        let prefix = "x".repeat(crate::limits::ALIGN_ORIGINAL_SECTION_EXCERPT_BYTES - 1);
+        let raw = format!("{prefix}é tail");
+        let proposal = AnchorProposal {
+            anchor: "req:old".into(),
+            from: "docs/a.md#/a".into(),
+            quote: "No match here".into(),
+            excerpt: String::new(),
+            candidates: Vec::new(),
+        };
+        assert_eq!(original_section_excerpt(&raw, &proposal), prefix);
+    }
 
     fn docs(files: &[(&str, &str)]) -> crate::reconcile::ParsedDocs {
         files
@@ -1156,6 +1339,75 @@ mod tests {
         assert!(plan
             .homeless
             .contains(&("req:2".to_string(), Full::new("a.md", "/a/cart"))));
+    }
+
+    #[test]
+    fn fuzzy_anchor_reports_its_closest_window_in_the_original_document() {
+        let before = docs(&[
+            (
+                "a.md",
+                "# Queue\n\n## Rule\n\nAmber bronze copper denim emerald.\n",
+            ),
+            ("b.md", "# Other\n\nAmber bronze copper denim flax.\n"),
+        ]);
+        let after = docs(&[
+            (
+                "a.md",
+                "# Queue\n\n## Rule\n\nAmber bronze copper denim gold.\n",
+            ),
+            ("b.md", "# Other\n\nAmber bronze copper denim flax.\n"),
+        ]);
+        let graph = graph_with(&[(
+            "req:1",
+            "a.md",
+            "/queue/rule",
+            "Amber bronze copper denim emerald.",
+        )]);
+        let plan = align(&stored(&before), &after, &graph, &Thresholds::default());
+        assert_eq!(plan.proposals.len(), 1);
+        let candidates = &plan.proposals[0].candidates;
+        assert_eq!(candidates.len(), 1);
+        assert_eq!(candidates[0].section, "a.md#/queue/rule");
+        assert_eq!(candidates[0].similarity, 0.8);
+        assert_eq!(
+            candidates[0].nearest.as_deref(),
+            Some("Amber bronze copper denim")
+        );
+        assert!(!candidates[0].quote_locates);
+    }
+
+    #[test]
+    fn anchor_candidates_keep_only_the_three_highest_qualifying_scores() {
+        let before = docs(&[("a.md", "# Queue\n\n## Rule\n\nThe original context stays here. Amber bronze copper denim emerald. Lima maple neon opal pine.\n")]);
+        let after = docs(&[("a.md", "# Queue\n\n## Rule\n\nThe original context stays here.\n\n## Exact\n\nAmber bronze copper denim emerald.\n\n## Four\n\nAmber bronze copper denim flax.\n\n## Three\n\nAmber bronze copper flax.\n\n## Two\n\nAmber bronze flax.\n\n## Below\n\nAmber and pine.\n")]);
+        let graph = graph_with(&[
+            (
+                "req:1",
+                "a.md",
+                "/queue/rule",
+                "Amber bronze copper denim emerald.",
+            ),
+            ("req:2", "a.md", "/queue/rule", "Lima maple neon opal pine."),
+        ]);
+        let plan = align(&stored(&before), &after, &graph, &Thresholds::default());
+        assert_eq!(plan.proposals.len(), 1);
+        assert_eq!(plan.proposals[0].anchor, "req:1");
+        assert_eq!(
+            plan.proposals[0]
+                .candidates
+                .iter()
+                .map(|c| (c.section.as_str(), c.similarity))
+                .collect::<Vec<_>>(),
+            [
+                ("a.md#/queue/exact", 1.0),
+                ("a.md#/queue/four", 0.8),
+                ("a.md#/queue/three", 0.6)
+            ]
+        );
+        assert_eq!(
+            plan.homeless,
+            [("req:2".into(), Full::new("a.md", "/queue/rule"))]
+        );
     }
 
     #[test]

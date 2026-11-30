@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-hzpd
+statement: Output directory listing recurses through a validated output subdirectory and reports each visible file’s relative path and size.
+entities:
+- ent:gui-project-files
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/out/list?path=`: the files under one directory of the out directory, recursively, each with its path (relative to the out directory) and size, hidden entries skipped. The same validation as the file read. The explorer lists `derived/docsgen/` with it.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-renderer-60zq
+requirement: req:compiler-the-renderer-dm7y
+statement: An authored graph view renders SVG using the in-process PlantUML implementation with no external renderer configured, and its on-demand PNG is produced from the same SVG by resvg.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-renderer
+  quote: Diagrams project graph facts. The default renderer uses `plantuml-little` and `resvg` in process.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:model-node-kinds-gzq6~req:task-runtime-results-and-jsnf
+verdict: consistent
+statements:
+  req:model-node-kinds-gzq6: badd297959da2968
+  req:task-runtime-results-and-jsnf: 675cabd071790c1f

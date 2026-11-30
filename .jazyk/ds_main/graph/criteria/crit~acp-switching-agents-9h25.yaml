@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-switching-agents-9h25
+requirement: req:acp-switching-agents-df9d
+statement: Switch providers with a recorded conversation, then send the next human prompt. Inspect new downstream identity, completed history bounded at 65,536 characters, ignored superseded updates, intact approval routing and no inference during discovery or switch.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/agents/switching-agents
+  quote: |-
+    The proxy opens a new downstream session when crossing providers. It carries the
+    most recent 65,536 characters of completed transcript as clearly marked context on
+    the next human turn, without
+    replaying old prompts as new work. Switching and model discovery make no inference
+    request. Requests and notifications remain scoped to their originating backend;
+    late updates from a replaced session are ignored. Permission and filesystem
+    requests retain the client's existing approval path.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-deployment-t86v~req:hosted-runtime-conversation-6wxv
+verdict: consistent
+statements:
+  req:control-plane-deployment-t86v: ef3da736b6c2ead6
+  req:hosted-runtime-conversation-6wxv: 16c60cd1c59cec8b

@@ -1,0 +1,52 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:component/reference-shop-components
+area:
+  target: ent:reference-output
+  extent: selection
+  document: docs/compiler/diagrams.md
+labels:
+- target: ent:checkout-api
+  text: checkout API
+- target: ent:stock-api
+  text: stock API
+purpose: How do the reference services and actor provide and use interfaces?
+relationships:
+  mode: selected
+  include:
+  - a: ent:customer
+    b: ent:checkout-api
+    type: dependency
+  - a: ent:order-service
+    b: ent:checkout-api
+    type: realization
+  - a: ent:inventory-service
+    b: ent:stock-api
+    type: realization
+  - a: ent:order-service
+    b: ent:stock-api
+    type: dependency
+kind: component
+title: Reference shop components
+members:
+- ent:customer
+- ent:order-service
+- ent:inventory-service
+- ent:checkout-api
+- ent:stock-api
+provenance:
+  quote:
+    doc: docs/compiler/diagrams.md
+    section: /diagrams/the-emitters/diagram-2
+    quote: |-
+      @startuml
+      actor Customer
+      component "Order Service" as OS
+      component "Inventory Service" as IS
+      interface "checkout API" as C
+      interface "stock API" as S
+      Customer ..> C
+      OS -- C
+      IS -- S
+      OS --( S : use
+      @enduml

@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pm-release-diffs-from-the-w4ag
+requirement: req:pm-release-diffs-from-the-0brz
+statement: For a generation with a human edit and a subsequent goal cause, the ripple view identifies the changed subjects, causal sequence and recorded cost, allowing the affected review and regression scope to be identified.
+kind: positive
+source:
+  doc: docs/consumers/pm.md
+  section: /project-management/release-diffs-from-the-journal
+  quote: |-
+    That scopes release notes, review effort, and regression testing to what actually
+    moved. `jazyk ripple <generation>` renders the same entries as the causal tree of one
+    build, cost beside it ([CLI](../frontends/cli.md#jazyk-ripple)).

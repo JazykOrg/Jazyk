@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-store-6j2m
+requirement: req:compiler-the-store-fkz6
+statement: Open the store metadata for an initialized set. Its store.yaml contains the format version used to interpret the persisted graph.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-store
+  quote: The store carries a [version](./graph.md#store-version) in `store.yaml`.

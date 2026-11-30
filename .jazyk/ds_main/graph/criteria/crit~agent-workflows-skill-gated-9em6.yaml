@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-skill-gated-9em6
+requirement: req:agent-workflows-skill-gated-fnyw
+statement: Open task, verification and graph workflows and compare catalog deltas. The expected task tools, run_tests and both graph mutation tools unlock together with their corresponding workflow.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/skill-gated-tools
+  quote: 'Related tools travel together: the task tools as one group, `run_tests` with the verification tools, the graph write tools with `edit_graph` and `edit_fact`.'

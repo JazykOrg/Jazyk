@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-validation-and-errors-7sen~req:tools-view-tools-p7er
+verdict: consistent
+statements:
+  req:tools-validation-and-errors-7sen: 4cd34dfc661dfb90
+  req:tools-view-tools-p7er: fc45875e8743122d

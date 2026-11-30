@@ -1,0 +1,25 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-status-is-derived-never-6hjp
+requirement: req:gen-status-is-derived-never-qt3m
+statement: Given the headline passes and one required criterion lacks a verdict, the requirement remains unverified.
+given: Given the headline passes and one required criterion lacks a verdict,
+then: the requirement remains unverified.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-is-derived-never-stored
+  quote: |-
+    6. A passing headline with any bound criterion lacking a passing verdict reads
+       `unverified` (reason `criteria-incomplete`). A headline cannot hide an unrun,
+       skipped, or interrupted case. Otherwise the last verdict: `pass` → `verified`; `fail` with an empty `files` list
+       → `unimplemented` (the requirement is [bound](./bind.md) but nothing implements it:
+       generation work, and the bound test is its acceptance gate; after a generation over
+       the current facts it reads `failing` by the same rule); `fail` with
+       implementing files → `failing` (the deliverable contradicts the statement: the
+       `failing-binding` [check](../compiler/compilation.md#checks) files the diagnostic
+       for the author at the next check run, since the binding loop has no batch to file
+       into; never automatic regeneration); `none` → `unverified`. A run whose
+       command never executed leaves the verdict at `none` and the reason at
+       `runner-failed`, so a broken machine reads as unverified, not as a failing
+       deliverable (see [runners](#runners)).

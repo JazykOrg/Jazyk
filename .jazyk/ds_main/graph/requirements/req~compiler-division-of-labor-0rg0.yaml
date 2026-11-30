@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-division-of-labor-0rg0
+statement: The model abstracts entities into parents and children and splits views.
+entities:
+- ent:entity
+- ent:diagram
+- ent:session
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: 'abstraction: splitting an entity into a parent and children, splitting a view into sub-views,'

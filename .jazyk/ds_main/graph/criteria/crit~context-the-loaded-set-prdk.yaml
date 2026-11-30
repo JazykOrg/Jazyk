@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-the-loaded-set-prdk
+requirement: req:context-the-loaded-set-r13m
+statement: Loaded context distinguishes full nodes, one-line stubs and section bodies. Each remaining expandable frontier has an addressable handle with its size estimate.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: 'The set holds items of three depths: a node loaded in full, a stub (one line), and a section body. Each item carries the handles at its frontier, the things that could be loaded next with a size estimate.'

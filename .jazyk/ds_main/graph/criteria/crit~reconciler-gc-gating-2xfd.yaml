@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-gc-gating-2xfd
+requirement: req:reconciler-gc-gating-26g3
+statement: Given mandatory abstraction has an open diagram review that depends on that same abstraction and no other blocking work in its cone, the downstream review does not block abstraction. An independent open diagram review in the same cone does block it.
+given: Given mandatory abstraction has an open diagram review that depends on that same abstraction and no other blocking work in its cone,
+then: the downstream review does not block abstraction. An independent open diagram review in the same cone does block it.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/gc-gating
+  quote: 'A GC goal is ready when no compile goal is open or parked in its target''s [cone](#cones). Blocked compile goals do not count, a goal blocked on a `goal-failed` diagnostic included: a ratification proposal that a GC goal itself created must not hold its own cone, and a section the model could not reconcile is as settled as it will get. Restructuring therefore always sees settled content: an entity is abstracted knowing every requirement this build gives it, never a stream of partial states. Nothing waits for a global phase: as each cone settles, its GC goals become ready and run right there, while the graph is loaded. Mandatory GC goals run before optional ones within a burst.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-3sv4
+requirement: req:benchmark-v2ff
+statement: Given a benchmark and build use the same selected agent configuration, the benchmark uses that configuration consistently for every case.
+given: Given a benchmark and build use the same selected agent configuration,
+then: the benchmark uses that configuration consistently for every case.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark
+  quote: '`jazyk benchmark` runs every [case](./cases.md) against the configured agent, the same configuration a build would use.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-when-binding-runs-gv0b~req:gen-the-medium-is-decided-once-zbc1
+verdict: consistent
+statements:
+  req:bind-when-binding-runs-gv0b: 0d5911c26d29c656
+  req:gen-the-medium-is-decided-once-zbc1: e22509e12dc05a18

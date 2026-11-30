@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-the-work-loop-60bs~req:mcp-watching-edits-7m2m
+verdict: consistent
+statements:
+  req:mcp-the-work-loop-60bs: e8ce50e510cf8e50
+  req:mcp-watching-edits-7m2m: 0a783a34c588e752

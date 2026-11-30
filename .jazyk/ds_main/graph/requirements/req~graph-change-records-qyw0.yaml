@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-change-records-qyw0
+statement: A dirty or uncovered section derives reconciliation. Removed sections feed the sweep, stale anchors derive reconciliation, and unresolved alignment derives anchor placement.
+entities:
+- ent:change-records
+- ent:reconciler
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: '| `section-dirty` | a section on disk whose hash differs from its `sources/` entry, that `sources/` lacks or marks with no coverage, or that a git merge listed in `local/merged.yaml` ([merging through git](./jazyk-folder.md#merging-through-git)) | `reconcile-section` | | `section-removed` | a section in `sources/` that is gone from disk | the sweep | | `anchor-stale` | a fact whose quote no longer locates in its section on disk | `reconcile-section` | | `alignment-pending` | [alignment](./alignment.md) of `sources/` against disk proposing a move it cannot apply alone | `place-anchors` |'

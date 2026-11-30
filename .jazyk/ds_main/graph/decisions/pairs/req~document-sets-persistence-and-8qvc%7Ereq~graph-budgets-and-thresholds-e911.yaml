@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-persistence-and-8qvc~req:graph-budgets-and-thresholds-e911
+verdict: consistent
+statements:
+  req:document-sets-persistence-and-8qvc: 3fbeb860fd89cda8
+  req:graph-budgets-and-thresholds-e911: be0dc5badd65648a

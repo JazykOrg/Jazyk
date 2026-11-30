@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:verify-created-when-7bb0
+statement: Use the commit rebaselining a row or deliverable edit journal event as the cause.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/created-when
+  quote: '`cause` is the commit that rebaselined the row, or the `edit` journal entry the build writes when it notices the deliverable or a test changed ([edit paths](../compilation.md#edit-paths)).'

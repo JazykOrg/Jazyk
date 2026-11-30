@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-agents-rcag
+statement: Build-session rows follow session start, section and terminal trace entries, one per concurrent session. A running job without a session has one row.
+entities:
+- ent:gui-conversations
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/agents
+  quote: 'Build sessions come from the running job''s trace: a session opens at `sessionStart`, moves with `section`, and closes with its terminal event. Several sessions of one build run at once ([concurrent work](../compiler/control-plane.md#workers-and-open-work)), and each is a row. A running job with no open session is one row.'

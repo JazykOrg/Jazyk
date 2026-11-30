@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:levels-5q02~req:levels-the-scope-root-3amf
+verdict: consistent
+statements:
+  req:levels-5q02: 6b9df766999bc351
+  req:levels-the-scope-root-3amf: b3b22603a248b11e

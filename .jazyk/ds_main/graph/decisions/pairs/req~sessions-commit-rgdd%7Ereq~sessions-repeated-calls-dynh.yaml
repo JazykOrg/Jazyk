@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-commit-rgdd~req:sessions-repeated-calls-dynh
+verdict: consistent
+statements:
+  req:sessions-commit-rgdd: 57800af75b2aaa05
+  req:sessions-repeated-calls-dynh: 87688d98f6b90d08

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-editor-setup-se96
+statement: VS Code and Cursor configure jazyk.server.path in their platform-specific user settings.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/editor-setup
+  quote: VS Code and Cursor record `jazyk.server.path` in their user settings. On macOS these are `~/Library/Application Support/Code/User/settings.json` and `~/Library/Application Support/Cursor/User/settings.json`. Linux uses `~/.config/<Code|Cursor>/User/settings.json`; Windows uses `%APPDATA%/<Code|Cursor>/User/settings.json`.

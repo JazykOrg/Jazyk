@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-the-requirements-7nwh
+statement: Entity proposals include pending ratification for the entity, its attributes and requirements, and open invented-choice prompts.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: '- `## Proposals`: the pending [ratification proposals](#ratification-proposals) on the entity, its attributes, and its requirements, and the open `invented-choice` prompts generation filed on the entity ([invented choices](./gen.md#invented-choices)), which propose sentences the same way.'

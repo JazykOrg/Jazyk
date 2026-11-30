@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-pluggable-workers-fxn5
+statement: Built-in and MCP generation and verification use the same tool contracts, goal packages, loaded graph, changes and ledger. Executor choice is configurable by goal kind.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/pluggable-workers
+  quote: |-
+    Generation and verification are defined by the
+    [generation tools](../compiler/tools.md#generation-tools) and
+    [verification tools](../compiler/tools.md#verification-tools), not by the built-in
+    commands. `jazyk gen` and `jazyk test` are workers: they consume the same goal
+    packages in-process, drive the configured model, and mark results. An external agent
+    connected to [`jazyk mcp generate`](../frontends/mcp.md#toolsets) is another worker
+    with the same contract: same instructions, same loaded set, same change diffs, same
+    ledger ([generation over MCP](../frontends/mcp.md#generation-and-verification-over-mcp)).
+    The executor per goal kind is a setting
+    ([executors](../compiler/project-settings.md#executors)).

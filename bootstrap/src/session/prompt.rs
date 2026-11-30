@@ -322,7 +322,7 @@ pub fn session_prompt(
 // their payloads; the project, goals, and loaded blocks always ship whole.
 // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
 pub fn session_prompt_elided(
-    _store: &Store,
+    store: &Store,
     batch: &[Goal],
     loaded: &LoadedSet,
     skills: &SkillState,
@@ -372,7 +372,15 @@ pub fn session_prompt_elided(
     // The contract paragraph renders once per kind, under the first goal of that kind;
     // later goals of the kind point at it. Mirrors docs/compiler/sessions.md#the-prompt.
     let mut contracted: BTreeSet<String> = BTreeSet::new();
-    // A hint repeated verbatim from an earlier goal renders once.
+    let include_blob = batch
+        .iter()
+        .filter(|goal| goal.kind == "reconcile-section")
+        .any(|goal| {
+            crate::model::split_section_ref(&goal.target)
+                .and_then(|(doc, section)| store.docs.get(&doc)?.sections.get(&section))
+                .is_none_or(|section| section.kind == "blob")
+        });
+    // Review evidence is per goal, so its hints always render.
     let mut hinted: BTreeSet<String> = BTreeSet::new();
     for g in batch {
         s.push_str(&BLOCKS.fill(
@@ -390,6 +398,17 @@ pub fn session_prompt_elided(
             let paragraph = k.prompt().trim();
             if !paragraph.is_empty() {
                 if contracted.insert(g.kind.clone()) {
+                    let rendered;
+                    let paragraph = if g.kind == "reconcile-section" {
+                        rendered = crate::payload::render_mustache(
+                            paragraph,
+                            &serde_json::json!({ "include_blob": include_blob }),
+                        )
+                        .expect("valid embedded reconcile-section prompt");
+                        rendered.as_str()
+                    } else {
+                        paragraph
+                    };
                     for line in paragraph.lines() {
                         s.push_str("  ");
                         s.push_str(line);
@@ -405,7 +424,7 @@ pub fn session_prompt_elided(
         let fresh: Vec<&String> = g
             .hints
             .iter()
-            .filter(|h| hinted.insert((*h).clone()))
+            .filter(|h| hinted.insert((*h).clone()) || g.kind == "review-entity")
             .collect();
         if !fresh.is_empty() {
             let line: Vec<&str> = fresh.iter().map(|h| h.as_str()).collect();
@@ -454,6 +473,14 @@ pub fn session_prompt_elided(
 // goals' hints; the skills of the batch's goal kinds activate from the first round.
 // Mirrors docs/compiler/context.md#the-loaded-set.
 pub fn initial_loaded(store: &Store, batch: &[Goal]) -> (LoadedSet, SkillState) {
+    initial_loaded_excluding(store, batch, |_| false)
+}
+
+pub(crate) fn initial_loaded_excluding(
+    store: &Store,
+    batch: &[Goal],
+    exclude: impl Fn(&str) -> bool,
+) -> (LoadedSet, SkillState) {
     let mut loaded = LoadedSet::new(crate::limits::CONTEXT_BUDGET);
     let mut skills = SkillState::new();
     for g in batch {
@@ -480,7 +507,7 @@ pub fn initial_loaded(store: &Store, batch: &[Goal]) -> (LoadedSet, SkillState) 
             else {
                 continue;
             };
-            if loaded.contains(target) {
+            if exclude(target) || loaded.contains(target) {
                 continue;
             }
             // A goal's own target is primary, and so is each side of a pair

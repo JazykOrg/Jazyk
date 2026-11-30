@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-diagrams-xxtd
+statement: Without matching SVG, supply prepared PlantUML with element links for bounded browser rendering. Editors preserve document-set navigation and sanitize converted SVG. Compiler does not persist browser SVG or rasterize PNG.
+entities:
+- ent:browser-backend
+- ent:compiler
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/diagrams
+  quote: When no matching SVG exists, `renderSource` carries prepared PlantUML and element link pairs. An editor can convert it through `plantuml-little-web` and `graphviz-anywhere-web` in a bounded worker. The editor restores those links on rendered elements, retains the document set on navigation, and sanitizes the SVG. This draws newly authored and edited diagrams without a model or a native server. The compiler does not persist the browser's SVG or rasterize PNG files.

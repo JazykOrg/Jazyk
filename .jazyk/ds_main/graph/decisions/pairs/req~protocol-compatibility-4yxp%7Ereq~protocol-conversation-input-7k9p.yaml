@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:protocol-compatibility-4yxp~req:protocol-conversation-input-7k9p
+verdict: consistent
+statements:
+  req:protocol-compatibility-4yxp: c51ae5c18af0ed24
+  req:protocol-conversation-input-7k9p: 7c5e28d4a5caadb5

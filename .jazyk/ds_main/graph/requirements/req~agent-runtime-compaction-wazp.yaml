@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-compaction-wazp
+statement: Compaction uses the job route and cost limits. Preserve graph loaded-set policy, fixed contracts and skills. Owned worker compaction keeps the verbatim opening before the summary and continuation.
+entities:
+- ent:embedded-agent-runtime
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/compaction
+  quote: Compaction uses the same admitted model route and job limits. Its cost counts toward the job. Graph loaded-set policy remains independent of conversation compaction. Jazyk retains its fixed agent contract and domain skill payloads. An owned worker batch also retains its original opening user message verbatim. The compacted conversation keeps that message before the summary and continuation. Generation and execution contracts in that opening remain authoritative, including after restoration. Ordinary chat compaction does not retain an old opening this way.

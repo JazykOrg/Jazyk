@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-change-records-mbn5
+requirement: req:graph-change-records-whp9
+statement: Given a missing view member and a separate unanswered diagnostic prompt, the board derives retrace for the missing reference and answer for the prompt.
+given: Given a missing view member and a separate unanswered diagnostic prompt,
+then: the board derives retrace for the missing reference and answer for the prompt.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: '| `node-deleted`, `view-member-gone` | a view member, an exclusion, a collapse entry, an instance''s type, a derived fact''s `from`, or a diagnostic subject that names no live node | `retrace`, `rejudge-pair` for a surviving diagnostic subject | | `prompt-unanswered` | a diagnostic with a prompt and no answer | `answer` | | `provenance-pending` | a derived or decreed fact | `ratify` |'

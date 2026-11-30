@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-the-catalog-gra7
+statement: Tier three reviews diagram coverage for unresolved area questions and source obligations.
+entities:
+- ent:goal-derivation
+- ent:diagram
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-catalog
+  quote: '| [`diagram-coverage`](./goals/diagram-coverage.md) | compile | 3 | O→M | area | unanswered diagram questions and source obligations |'

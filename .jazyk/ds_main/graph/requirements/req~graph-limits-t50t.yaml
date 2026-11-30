@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-limits-t50t
+statement: Structural limits are constants compiled into Jazyk.
+entities:
+- ent:structural-limits
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits
+  quote: Limits make readability computed, not taste. They are built into the binary, in the registry below, and are not project settings ([project settings](./project-settings.md) carries none).

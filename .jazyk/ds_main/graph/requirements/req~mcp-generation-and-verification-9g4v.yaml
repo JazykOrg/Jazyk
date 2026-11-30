@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-9g4v
+statement: Writable native and hosted chat serve project file operations under path and ownership guards. Execution uses saved tasks. Browser and read-only chat expose smaller toolsets.
+entities:
+- ent:generation-and-verification-over
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: Writable native and hosted chat enable these file tools by default. Reads and writes remain inside the selected project's file and ownership guards. Execution uses saved tasks; no host shell is exposed. Browser and read-only chat keep their smaller toolsets.

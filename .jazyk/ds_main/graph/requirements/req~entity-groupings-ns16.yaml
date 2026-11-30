@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:entity-groupings-ns16
+statement: Park repeated flips between the same two parents. Authored groupings persist across rebuilds and reopen the containing level only at crossed limits.
+entities:
+- ent:entity
+- ent:containment-level
+sources:
+- doc: docs/compiler/model/entity.md
+  section: /entity/groupings
+  quote: '- The reparent flip. A child that moves between the same two parents across generations parks the second move, like a cross-class flip. See [flip detection](../reconciler.md#flip-detection). - Persistence. A grouping is an authored node: it persists across rebuilds and never recomputes at commit. Only a crossed limit reopens the level it sits in.'

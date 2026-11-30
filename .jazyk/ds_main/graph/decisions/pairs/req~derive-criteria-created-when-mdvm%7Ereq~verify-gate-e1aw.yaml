@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:derive-criteria-created-when-mdvm~req:verify-gate-e1aw
+verdict: consistent
+statements:
+  req:derive-criteria-created-when-mdvm: 867d24e95b5f47d1
+  req:verify-gate-e1aw: 65a08b790bd7966a

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-snippets-from-a-real-23j0
+statement: A benchmark snippet copies the selected project documents and Jazyk state to a sandbox and derives a goal board there.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: 'A snippet seeds it from a real project at a real moment: `jazyk benchmark --project <dir> --goal <goal-id>` copies the project (its documents and its `.jazyk`) into a sandbox, derives the [board](../compiler/reconciler.md#goal-derivation) there, and runs'

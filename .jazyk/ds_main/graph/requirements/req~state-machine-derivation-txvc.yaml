@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:state-machine-derivation-txvc
+statement: Merge restatements with the same endpoints and matching or unspecified triggers and guards. Keep named trigger/guard spelling and all requirements. Distinct triggers or guards remain distinct arrows.
+entities:
+- ent:state-machine
+sources:
+- doc: docs/compiler/model/state-machine.md
+  section: /state-machine/derivation
+  quote: '- A restated transition draws one arrow. Two contributions merge when their `from` and `to` are the same states, their triggers agree, and their guards agree. Two triggers agree when they are equal after normalization or when only one contribution names one; guards agree the same way. The merged arrow carries the trigger and the guard its contributions name, in the first spelling in document order, and lists every contributing requirement in `requirements`, the way a [relationship](./relationship.md#fields) groups its contributions. Two distinct triggers, or two distinct guards, stay two arrows: the model wrote them to distinguish the transitions.'

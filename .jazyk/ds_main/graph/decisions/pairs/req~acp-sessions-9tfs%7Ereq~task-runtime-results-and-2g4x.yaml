@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-sessions-9tfs~req:task-runtime-results-and-2g4x
+verdict: consistent
+statements:
+  req:acp-sessions-9tfs: d2c3309ffb6d0bab
+  req:task-runtime-results-and-2g4x: 4a03df4cb88bea87

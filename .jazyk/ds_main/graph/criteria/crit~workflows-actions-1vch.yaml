@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:workflows-actions-1vch
+requirement: req:workflows-actions-n3zp
+statement: Given a required artifact is missing, a standalone Test or Review action blocks the check, does not launch an artifact build, and leaves source files unchanged. When the artifact exists, standalone Test still rejects stale ledger evidence under the same freshness rules.
+kind: negative
+source:
+  doc: docs/compiler/workflows.md
+  section: /selected-workflows/actions
+  quote: Binding and generation may run focused checks while constructing their output. They do not imply the final artifact build or a full test run. The editor states this execution permission beside generation. `jazyk gen` uses the same adaptive development contract. Workflow actions use the explicit boundaries above. Tests and reviews do not implicitly rebuild artifacts. Select `build` first when required. Missing artifacts block a check. A standalone test run uses existing files and retains the requirement freshness rules of the verification ledger.

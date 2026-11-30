@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-steering-and-conversation-7xn7
+requirement: req:wasm-steering-and-conversation-9s1g
+statement: Restore a saved versioned conversation containing a running turn. The restored turn is interrupted and remains available in the restored conversation history.
+when: Restore a saved versioned conversation containing a running turn.
+then: The restored turn is interrupted and remains available in the restored conversation history.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/steering-and-conversation-recovery
+  quote: '`GET /api/chat/history` exports `{version: 1, book}`. `PUT /api/chat/history` restores that envelope while no conversation is running. A restored running conversation becomes interrupted. The page stores this history under its project identity and retains accepted in-flight messages until the next snapshot. A refresh never automatically reruns an uncertain write. Model credentials are not part of the history.'

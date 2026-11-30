@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-coding-agent-selection-k902
+requirement: req:gui-coding-agent-selection-yrms
+statement: Browser inference includes tool calls and full project context. An authenticated local bridge retains selection and reports timeout or browser closure as failure.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: A browser model requires native tool calls and the complete project prompt. Basic Prompt API presence is insufficient. A local project using browser inference routes model requests through an authenticated bridge. A missing browser reply fails within a deadline. It never switches to another provider. Browser closure aborts its requests. Inference and tool execution remain separate.

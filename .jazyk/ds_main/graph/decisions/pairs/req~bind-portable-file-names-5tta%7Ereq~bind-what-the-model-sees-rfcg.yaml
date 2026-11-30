@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-portable-file-names-5tta~req:bind-what-the-model-sees-rfcg
+verdict: consistent
+statements:
+  req:bind-portable-file-names-5tta: e29cf6180d3dc2a1
+  req:bind-what-the-model-sees-rfcg: 853dbb176ccd8672

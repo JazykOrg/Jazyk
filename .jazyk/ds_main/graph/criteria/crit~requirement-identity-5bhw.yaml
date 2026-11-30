@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:requirement-identity-5bhw
+requirement: req:requirement-identity-k00g
+statement: Move a source without changing requirement text and compare pair and ledger evidence. Their statement identities stay unchanged while source-aware review evidence reflects the new location.
+kind: positive
+source:
+  doc: docs/compiler/model/requirement.md
+  section: /requirement/identity
+  quote: '- Pair decisions hash the normalized requirement statement. The ledger `hashes.requirement` hashes the exact statement text, and a legacy requirement test name uses the requirement ID and a prefix of that exact hash. Source attachment, removal, relocation, and quote formatting leave these values unchanged when the statement stays the same. A change to the statement text marks its derived criteria stale. Review fact hashes include all source locations.'

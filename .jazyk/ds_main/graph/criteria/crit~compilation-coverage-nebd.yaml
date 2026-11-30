@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-coverage-nebd
+requirement: req:compilation-coverage-ywtj
+statement: Parse a heading body containing a fenced code block. The parent mark covers its included text and the code-block child owes no separate mark.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/coverage
+  quote: 'Every section carries a coverage state in the store, except a `code-block` section, which owes no mark of its own: its parent keeps its whole body and the parent''s mark covers the block.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-division-of-labor-3gfc~req:review-entity-jvje
+verdict: consistent
+statements:
+  req:compiler-division-of-labor-3gfc: d99d24b9c86bbe4e
+  req:review-entity-jvje: 814973f5be8a980f

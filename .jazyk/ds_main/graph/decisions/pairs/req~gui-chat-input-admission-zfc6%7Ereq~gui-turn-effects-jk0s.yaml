@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-chat-input-admission-zfc6~req:gui-turn-effects-jk0s
+verdict: consistent
+statements:
+  req:gui-chat-input-admission-zfc6: 7cc42a8af3f67865
+  req:gui-turn-effects-jk0s: 320a2b113c865416

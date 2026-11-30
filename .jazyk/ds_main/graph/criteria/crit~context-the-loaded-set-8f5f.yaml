@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-the-loaded-set-8f5f
+requirement: req:context-the-loaded-set-pshr
+statement: Separate open batches have independent loaded sets. For a process running read-only graph serving or CLI context, one loaded set belongs to that process.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: The [serving](./compiler.md#the-serving) keeps one loaded set per open goal batch (per process for the read-only `graph` serving and the CLI)

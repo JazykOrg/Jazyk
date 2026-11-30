@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-command-ge7w~req:gen-command-m37b
+verdict: consistent
+statements:
+  req:gen-command-ge7w: 31000f0c9dd1767a
+  req:gen-command-m37b: b3b92d30ff359299

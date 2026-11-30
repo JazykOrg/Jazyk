@@ -2213,6 +2213,9 @@ definitions:
     properties:
       entity:
         type: string
+      includeProgress:
+        type: boolean
+        description: Scope a combined MCP Bind, Generate, and Verify progress response to entity.
     additionalProperties: false
   bindingTasksResponse:
     description: Response of binding_tasks
@@ -2239,13 +2242,31 @@ definitions:
           additionalProperties: false
     additionalProperties: false
   beginBinding:
-    description: Request payload of begin_binding
+    description: Request payload of begin_binding. Select one requirement or an exact MCP owner cohort.
     type: object
-    required:
-      - requirement
     properties:
       requirement:
         type: string
+      deferInstructions:
+        type: boolean
+      entity:
+        type: string
+      requirements:
+        type: array
+        minItems: 1
+        maxItems: 20
+        uniqueItems: true
+        items:
+          type: string
+    oneOf:
+      - required: [requirement]
+        not:
+          anyOf:
+            - required: [entity]
+            - required: [requirements]
+      - required: [entity, requirements]
+        not:
+          required: [requirement]
     additionalProperties: false
   recordBinding:
     description: Request payload of record_binding. An empty files list is the honest record of an unimplemented requirement
@@ -2256,6 +2277,12 @@ definitions:
     properties:
       requirement:
         type: string
+      bindingFence:
+        type: string
+        description: Exact MCP cohort row fence from begin_binding.
+      testRunId:
+        type: string
+        description: Finalized local saved-task run used with a bindingFence to check each programmatic case.
       files:
         type: array
         items:

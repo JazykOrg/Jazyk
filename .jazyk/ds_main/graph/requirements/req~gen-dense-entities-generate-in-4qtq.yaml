@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-dense-entities-generate-in-4qtq
+statement: Generation uses 20 requirements per part. The requirements-per-entity limit opens abstract-entity when its soft 50 or hard 80 threshold is exceeded.
+entities:
+- ent:incremental-regeneration
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/dense-entities-generate-in-parts
+  quote: |-
+    The group size is 20 requirements per part (the `{GROUP}` placeholder of the generation
+    contract). The `requirements-per-entity` limit (soft 50, hard 80) opens an
+    `abstract-entity` goal on an entity that grows past it
+    ([the limits registry](../compiler/graph.md#limits),
+    [the abstract-entity goal](../compiler/goals/abstract-entity.md)), so splitting the
+    entity into a containment subtree, and proposing that structure to the documents, stays
+    a choice made in the graph, not an emergency at generation time.

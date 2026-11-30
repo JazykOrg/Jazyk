@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-the-trace-p7w5
+statement: Show answer and reasoning deltas while the harness awaits a complete validated response. Tool arguments remain in the native tool call channel.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-trace
+  quote: The page can show answer and reasoning deltas while the harness awaits a complete validated model response. Tool arguments stay in the native tool-call channel.

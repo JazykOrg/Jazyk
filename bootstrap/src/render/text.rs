@@ -12,10 +12,10 @@ pub(super) fn quoted(name: &str) -> String {
     format!("\"{}\"", oneline(name).replace('"', "'"))
 }
 
-// The `[Part]` form of a component view: a bracket inside the name would end it, so
-// it renders as a parenthesis. Mirrors docs/compiler/diagrams.md#the-emitters.
-pub(super) fn bracketed(name: &str) -> String {
-    format!("[{}]", oneline(name).replace('[', "(").replace(']', ")"))
+// Composite parts display brackets in names as parentheses.
+// Mirrors docs/compiler/diagrams.md#the-emitters.
+pub(super) fn quoted_part(name: &str) -> String {
+    quoted(&name.replace('[', "(").replace(']', ")"))
 }
 
 // Words PlantUML reads as syntax at the start of a line; an alias never spells one.

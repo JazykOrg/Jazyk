@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-renderer-vsty
+statement: Package output uses quoted names without an alias, while classes inside retain aliases.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-renderer
+  quote: 'A `package` with an alias and a body (`package "X" as X { ... }`) fails in `plantuml-little` with `invalid DOT input`. The package emitter therefore never aliases a package: packages go by their quoted name, and the classes inside keep their aliases.'

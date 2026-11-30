@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-ratification-my2c
+statement: Proposal text comes from the fact’s statement, definition or attribute. Source-backed decrees replace the former quote. For a new fact, use the existing section supported by the most primary sources of its derived inputs, or fall back to the first location on its subject or entities.
+entities:
+- ent:diagnostic
+- ent:statement
+- ent:entity
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/ratification-proposals
+  quote: 'The sentence and its target: - The sentence is the fact''s own text: a requirement''s `statement`; an entity''s `name` and `definition`; an attribute as a sentence naming the entity, the attribute, and its type or value. A session that stages a derived fact writes it to be read as prose, because the statement is the proposal. - A decree on a fact that had a quote targets the fact''s former source section, and `old_text` is the former quote: the edit overwrites the sentence. - A new derived fact targets the section named by the most primary source locations of its `from` facts. With no such location, use the subject''s primary location, then the first available location among its entities. A new decree uses the same fallback. An insertion leaves `old_text` empty and appends the sentence to the section''s body. - The target is always an existing section. An oversized section or document keeps its `section-too-large` or `doc-too-large` advice to split; the proposal never creates a document, and it follows the section wherever a split moves it.'

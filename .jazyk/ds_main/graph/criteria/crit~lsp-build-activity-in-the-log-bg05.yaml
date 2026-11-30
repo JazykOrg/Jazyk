@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-build-activity-in-the-log-bg05
+requirement: req:lsp-build-activity-in-the-log-8rng
+statement: After the generation advances, the LSP log includes one line for each committed mutation with kind, operation and node, and one for each opened or resolved goal with its cause or justification.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/build-activity-in-the-log
+  quote: '- when the generation counter moves, one line per committed mutation, read from the [journal](../compiler/graph.md#journal): the entry kind (a session''s goal batch, or a store-level kind such as `edit`, `gc`, `decree`), the operation, and the node id; then one line per goal the entry resolved (with its justification) or opened (with its cause). The log is a mirror of the journal, so watching the output panel during a build shows the same additions, updates, deletions, and goal movements the audit trail records.'

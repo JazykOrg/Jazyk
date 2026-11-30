@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-escalation-0n5z
+statement: A human per-node limit decree changes soft and hard thresholds while preserving the registry gap. Project configuration cannot change limits.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/escalation
+  quote: 'Dismissing a limit goal is a graph write, not goal state. The node''s own limit is raised (`limits: {<limit>: n}`) with decree provenance recorded in the journal (`kind: decree`); the goal derives only when the count crosses `n`, and escalates when it crosses `n` plus the registry''s distance between soft and hard. Nothing tunes limits in `jazyk.toml`; the registry is built into the binary, and bumps are per node.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-n1fg
+statement: '`GET /api/docs/baseline` reconstructs the last reconciled text from the stored section tree and returns 404 before first reconciliation.'
+entities:
+- ent:gui-document-and-fact-editing
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/docs/baseline?path=`: the last reconciled text, reconstructed from the stored [section tree](../compiler/parsing.md) (sections in order, raw bodies joined). This is the diff baseline the editor marks changes against: the difference between it and the on-disk text is exactly what the next build''s [dirty set](../compiler/reconciler.md#dirty-set) sees. `404` when the document has never reconciled.'

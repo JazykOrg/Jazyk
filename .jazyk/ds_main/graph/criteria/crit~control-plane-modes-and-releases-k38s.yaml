@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-modes-and-releases-k38s
+requirement: req:control-plane-modes-and-releases-sms2
+statement: A scoped typed command can open in-scope otherwise-ready work using its build token before a manual release. The token cannot open a goal outside scope or bypass a readiness dependency, and Gen renews its recorded release after a binding commit.
+kind: boundary
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: 'A typed command approval covers the command''s own work: its sessions carry the run''s build token, and a release gate never refuses a session holding one, only real readiness does; `jazyk gen` also stamps the release again after its bind phase.'

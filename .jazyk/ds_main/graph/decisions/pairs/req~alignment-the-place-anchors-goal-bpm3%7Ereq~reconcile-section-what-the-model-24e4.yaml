@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-the-place-anchors-goal-bpm3~req:reconcile-section-what-the-model-24e4
+verdict: consistent
+statements:
+  req:alignment-the-place-anchors-goal-bpm3: e6a9947491522881
+  req:reconcile-section-what-the-model-24e4: 3ea7e0eb7e264859

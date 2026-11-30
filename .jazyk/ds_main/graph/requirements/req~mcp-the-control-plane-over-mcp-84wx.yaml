@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-the-control-plane-over-mcp-84wx
+statement: When several batches are open, change tools take the batch ID returned by `begin_goals`. An omitted batch ID is refused with `batch-required` and the open IDs.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-control-plane-over-mcp
+  quote: A serving holds any number of open batches. With one open, the write tools, `mark_goal_done`, `done`, and `abandon_goals` act on it. With several, they take `batch`, the id `begin_goals` returned; a call without it is refused with `batch-required` listing the open ids.

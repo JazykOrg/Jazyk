@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-plain-english-lint-2axz
+requirement: req:docsgen-plain-english-lint-q2a9
+statement: Open entity review with a configured prose lint rule and file a supported violation. The resulting diagnostic retains the verbatim quote and reasoning and can be triaged.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/plain-english-lint
+  quote: The rules ride along in `review-entity` sessions ([the review-entity goal](../compiler/goals/review-entity.md)). Findings are ordinary diagnostics under the `lint` rule (e.g. `diag:lint-1`), so each carries a `quote` and `reasoning`, lands in the same triage queue, and is resolved like any other diagnostic.

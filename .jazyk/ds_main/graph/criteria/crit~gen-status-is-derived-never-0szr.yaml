@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-status-is-derived-never-0szr
+requirement: req:gen-status-is-derived-never-btg2
+statement: Given the current requirement statement hash differs from a binding, verification refuses to execute it until rebinding records evidence for the revised statement.
+given: Given the current requirement statement hash differs from a binding,
+then: verification refuses to execute it until rebinding records evidence for the revised statement.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-is-derived-never-stored
+  quote: |-
+    2. The live `statement` hash differs from `hashes.requirement` → `stale-requirement`.
+       The test verifies a sentence the graph does not hold. The repair is a re-bind, then
+       generation if the re-bind reads `unimplemented` ([the cascade](#the-cascade));
+       `jazyk test` refuses to run the row and says so.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-input-classification-wz5m
+requirement: req:tools-input-classification-9k6d
+statement: Inspect_input returns the selected path's original byte hash, size and processing mode without running its parser.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/input-classification
+  quote: |-
+    `inspect_input` returns the byte hash, size, and classification of a selected
+    input without invoking a parser.

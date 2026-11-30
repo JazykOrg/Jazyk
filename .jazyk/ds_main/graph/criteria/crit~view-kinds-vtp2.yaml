@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-kinds-vtp2
+requirement: req:view-kinds-dgyq
+statement: Cross a structural diagram budget and separately exceed the state limit on one subject machine. The former derives Split View while the latter derives abstraction of the subject.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: 'The limits: `structural` is `members-per-structural-view` (20 soft, 30 hard), `edges` is `edges-per-view` (40, 60), `flow` is `members-per-flow-view` (12, 20), `participants` is `participants-per-sequence-view` (8, 12), `instances-per-object-view` is (15, 25), all resolved by `split-view`. `states` is `states-per-state-machine` (12, 20), resolved by `abstract-entity` on the subject.'

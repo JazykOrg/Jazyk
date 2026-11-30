@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-matching-and-file-7bvy
+statement: Documents in any set are never writable source in any set, even if raw TOML overlaps. Typed edits save exclusions from preview.
+entities:
+- ent:document-set
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: Files claimed as documents by any set are excluded from source write scopes in every set. Broad source patterns cannot authorize generation over another set's prose. This guard also applies to unresolved overlaps written through raw TOML. Typed management edits save the explicit exclusions shown in preview.

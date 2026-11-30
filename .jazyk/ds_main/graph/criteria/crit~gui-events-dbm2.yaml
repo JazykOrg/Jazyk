@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-events-dbm2
+requirement: req:gui-events-afcz
+statement: Board causes for a set coalesce in approximately 300 milliseconds and never run more than one derivation for that set at the same time.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: 'Derivations coalesce per document set: the causes landing within about 300 ms of each other produce one derivation and one event, and one derivation runs per set at a time, so a burst of commits or a worker heartbeat never queues work behind itself.'

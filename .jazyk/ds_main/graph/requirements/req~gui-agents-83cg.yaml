@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-agents-83cg
+statement: Agent rows expose identity, kind, ancestry, title, state, optional location, build job and result. Build IDs use the job ID and label.
+entities:
+- ent:gui-conversations
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/agents
+  quote: '`id`, `agentId`: the conversation''s id, or `<jobId>:<label>` for a build session. - `kind`: `chat` (a conversation a person opened), `subagent`, or `build`. - `parentId`, `rootId`, `depth`, `task`: the [agent tree](./subagents.md#the-agent-tree). A build session is its own root. - `title`, and `state`: `idle`, `running`, `failed`, or `cancelled`. - `location`: `{path, section?}`, the file the agent last named in a tool call, or the document and section a build session works on. Absent when unknown. - `jobId`: the job a build session belongs to. - `result`: `{status, text}`, a sub-agent''s last turn result.'

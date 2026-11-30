@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-fields-dynf
+requirement: req:criterion-fields-7377
+statement: Read a criterion with its observation split into given, when and then. The statement still expresses the condition and observable outcome with the same stated values.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/fields
+  quote: '`statement`: one condition and its observable outcome, concrete values kept. Never a restatement of the requirement and never an implementation detail. - `given`, `when`, `then`: optional. The same condition split the way acceptance tests are written; `statement` stays the one line that carries it.'

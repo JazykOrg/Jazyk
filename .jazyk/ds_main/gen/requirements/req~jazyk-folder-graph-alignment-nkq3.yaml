@@ -1,0 +1,39 @@
+id: req:jazyk-folder-graph-alignment-nkq3
+entity: ent:graph-store
+files:
+- bootstrap/src/layout.rs
+- bootstrap/src/store/files.rs
+test:
+  kind: programmatic
+  label: pending_alignment_survives_a_canonical_transfer_and_a_second_edit
+  artifact: bootstrap/src/store/tests/sync.rs
+  name: store::tests::sync::pending_alignment_survives_a_canonical_transfer_and_a_second_edit
+  run: cargo test --locked --lib store::tests::sync::pending_alignment_survives_a_canonical_transfer_and_a_second_edit -- --exact
+  cwd: bootstrap
+tests:
+  crit:jazyk-folder-graph-alignment-b8t0:
+    test:
+      kind: programmatic
+      label: pending_alignment_survives_a_canonical_transfer_and_a_second_edit
+      artifact: bootstrap/src/store/tests/sync.rs
+      name: store::tests::sync::pending_alignment_survives_a_canonical_transfer_and_a_second_edit
+      run: cargo test --locked --lib store::tests::sync::pending_alignment_survives_a_canonical_transfer_and_a_second_edit -- --exact
+      cwd: bootstrap
+    criterion_hash: 1b0dd8e315ab9eba
+    test_hash: 35a79d025aee8c72
+    verdict: pass
+    last_run: 2026-11-30T17:09:18Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::sync::pending_alignment_survives_a_canonical_transfer_and_a_second_edit -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: f527341172b84c6c
+  test: 35a79d025aee8c72
+  files: a2b3f5e69e28cd57
+verdict: pass
+lastRun: 2026-11-30T17:09:18Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::sync::pending_alignment_survives_a_canonical_transfer_and_a_second_edit -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.…'
+evidenceOrigin:
+  kind: engine-observed

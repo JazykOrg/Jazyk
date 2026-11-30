@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pair-ranking-compare-review-sdy3
+statement: At each cutoff the evaluator reports selected count, label coverage, known-positive recall overall and by stratum, duplicate diagnostics separately, and estimated and observed review time. Recall or observed time is null when supporting evidence is absent.
+entities:
+- ent:offline-pair-ranking-evaluation
+sources:
+- doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/compare-review-budgets
+  quote: |-
+    - At each requested cutoff the report gives the selected count, label coverage,
+      and recall over known `merge` and `contradiction` labels, overall and by stratum.
+      Each denominator includes all supplied labels of that outcome in scope, even
+      below the cutoff. Recall is `null` when the denominator is zero. Unknown pairs
+      use budget and remain unlabeled. Duplicate diagnostics are counted separately.
+    - Estimated time is the selected count times `--seconds-per-pair`. Observed time
+      is the sum for selected rows with recorded durations, alongside the number of
+      timed rows. It is `null` when no selected row has timing evidence. A cutoff larger
+      than the candidate pool selects the whole pool.

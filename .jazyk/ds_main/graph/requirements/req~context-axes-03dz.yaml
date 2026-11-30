@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-axes-03dz
+statement: The parents axis loads section or entity ancestors and direct child stubs, with deeper descendants behind a children handle.
+entities:
+- ent:loaded-set
+- ent:entity
+sources:
+- doc: docs/compiler/context.md
+  section: /context/axes
+  quote: '`parents`: the containment trees. From a section: its ancestors up to the document root, and its direct subsections as stubs. From an entity: its `parent` chain, and its direct children as stubs. Deeper descendants sit behind a `children` handle.'

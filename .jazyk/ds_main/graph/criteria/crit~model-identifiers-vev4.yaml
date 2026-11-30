@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-identifiers-vev4
+requirement: req:model-identifiers-46az
+statement: Create keys with colliding short ID hashes. The second ID extends the lowercase Crockford hash to an available longer prefix before using a numeric suffix.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: The id hash of a key is the 64-bit FNV-1a hash of its UTF-8 bytes written in lowercase Crockford base 32 (`0123456789abcdefghjkmnpqrstvwxyz`), its first four characters. When the id is already taken by another node, the next longer prefix (six, eight, then all thirteen characters) is used, then `-2`, `-3`, and so on.

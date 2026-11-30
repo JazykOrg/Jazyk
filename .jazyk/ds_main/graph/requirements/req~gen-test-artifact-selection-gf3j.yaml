@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-test-artifact-selection-gf3j
+statement: Fail before execution when a recorded command crosses the selected artifact scope. Users can select a containing folder or define a scoped task.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/command/test-artifact-selection
+  quote: |-
+    A saved task or legacy command recorded for artifacts outside the selection is
+    unscopable and fails before execution. The user can select a containing folder or
+    configure separate scoped tasks. Test commands are never guessed from filenames.

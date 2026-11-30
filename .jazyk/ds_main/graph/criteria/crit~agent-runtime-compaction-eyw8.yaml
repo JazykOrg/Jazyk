@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-compaction-eyw8
+requirement: req:agent-runtime-compaction-ztaf
+statement: Restore a saved summary at its boundary and change runtime configuration. Previously admitted request bytes stay identical and only new inference can use the update.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/compaction
+  quote: The fixed agent contract applies the same boundary to restored summaries. Saved model requests retain their admitted bytes. A runtime update does not rewrite an inference already admitted before the update.

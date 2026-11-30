@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-hints-yafw~req:ratify-write-the-sentence-by-pyqb
+verdict: consistent
+statements:
+  req:answer-hints-yafw: 040c8dd209a8ef32
+  req:ratify-write-the-sentence-by-pyqb: e0682aa301dc8b2d

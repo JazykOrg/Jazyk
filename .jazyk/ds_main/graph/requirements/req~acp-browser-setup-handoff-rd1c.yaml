@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-browser-setup-handoff-rd1c
+statement: Native Cloud sign-in uses a browser challenge and a native-held proof. Browser authorization works after sign-in or for an already signed-in user and confirms completion without local browser fetch or inference.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:gui
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/browser-setup-handoff
+  quote: |-
+    Cloud sign-in opens the hosted `/account/cli-login` page with a SHA-256 challenge. The
+    native helper retains the proof and exchanges it after browser authorization.
+    The browser never fetches a loopback API during Cloud sign-in. A signed-out user
+    signs in and returns to the pending authorization page. A signed-in user can
+    authorize immediately. The page confirms completion without running a model.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-generation-makes-bound-wsex
+requirement: req:bind-generation-makes-bound-vq4e
+statement: After a documented requirement is reworded and its bound row becomes stale, ripple links the new binding work to the prose edit rather than treating it as an independent request.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/generation-makes-bound-tests-pass
+  quote: 'The cascade after a docs edit is: compile → re-bind the reworded requirements → generate the `unimplemented` ones → the tests go green → `verified`. Each arrow is a goal the board derives with its cause on record; nothing in the loop is remembered by a human, and `jazyk ripple` replays it ([edit paths](../compiler/compilation.md#edit-paths), [the cascade](./gen.md#the-cascade)).'

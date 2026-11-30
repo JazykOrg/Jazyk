@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pair-ranking-28qx
+statement: The offline pair ranking evaluator requires Python 3.9 or later and its standard library and writes its JSON report to stdout.
+entities:
+- ent:offline-pair-ranking-evaluation
+sources:
+- doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation
+  quote: |-
+    It runs locally with Python 3.9 or later and
+    the standard library. It reads the supplied exports and writes JSON to stdout.

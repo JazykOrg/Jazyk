@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-store-version-t0t2
+statement: An obsolete store is read-only outside a build and reports store-version until archived.
+entities:
+- ent:graph-store-format
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/store-version
+  quote: 'Outside a build, such a store reads as empty and read-only: a writer refuses with `store-version` until a build archives it.'

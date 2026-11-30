@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-current-chat-instructions-tj4j
+statement: Build the active chat system contract anew for each turn. Persist human text and actual exchanges, strip legacy prefixes only when proven by recorded text, and do not reauthorize from closed compiler packages.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/steering-and-conversation-recovery/current-chat-instructions
+  quote: The embedded loop assembles the current chat contract into its system message for each turn. Persistent history stores human text and actual model/tool exchanges, not repeated serving contracts. Hosted reopening and browser refresh use the same contract. Recognized legacy generated prefixes are removed only when recorded human text proves the remainder. Compiler packages from completed or cancelled earlier turns stay as evidence and do not authorize a new batch.

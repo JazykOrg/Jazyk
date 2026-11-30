@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-the-work-loop-nnc1
+requirement: req:mcp-the-work-loop-smb3
+statement: Compile stages graph updates and justified goal outcomes. Binding locates test evidence, generation edits deliverable files, and verification evaluates the recorded tests.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: '3. Do the work: a goal batch stages graph writes and marks each goal `mark_goal_done` with a one-line justification (or `mark_goal_failed` with a reason); binding searches the deliverable and writes the missing test; generation edits deliverable files with the agent''s own tools; verification runs or judges tests.'

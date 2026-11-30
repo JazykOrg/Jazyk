@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-x7qk
+requirement: req:benchmark-graded-skills-x9tf
+statement: Given a fixture plants requirements and entities and includes incidental text, grading checks both recall of the planted nodes and absence of junk nodes.
+given: Given a fixture plants requirements and entities and includes incidental text,
+then: grading checks both recall of the planted nodes and absence of junk nodes.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Extraction sanity: the model finds the planted requirements and entities and creates no junk nodes. See [extract](./cases/extract.md).'

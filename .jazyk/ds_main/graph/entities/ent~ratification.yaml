@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:ratification
+name: Ratification
+definition: Ratification applies to derived and decreed graph facts. It can accept exact quoted support or retract the proposal in a deterministic changeset.
+parent: ent:compile-goal
+mentions:
+- doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/the-human-path/retract
+  quote: 'Ratification: Ratification applies to derived and decreed graph facts. It can accept exact quoted support or retract the proposal in a deterministic changeset.'

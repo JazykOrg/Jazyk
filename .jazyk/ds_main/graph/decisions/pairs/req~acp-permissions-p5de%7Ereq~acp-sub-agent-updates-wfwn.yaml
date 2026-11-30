@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-permissions-p5de~req:acp-sub-agent-updates-wfwn
+verdict: consistent
+statements:
+  req:acp-permissions-p5de: 380f99ff4d3298ae
+  req:acp-sub-agent-updates-wfwn: 4b788c03a0d8eb55

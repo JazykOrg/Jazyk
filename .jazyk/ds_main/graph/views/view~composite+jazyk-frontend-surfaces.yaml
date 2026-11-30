@@ -1,0 +1,24 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:composite/jazyk-frontend-surfaces
+area:
+  target: ent:frontends
+  extent: area
+purpose: Which Jazyk frontends provide command-line, graphical, editor, agent, and diagram access?
+kind: composite
+title: Jazyk frontend surfaces
+members:
+- ent:frontends
+- ent:cli
+- ent:gui
+- ent:language-server
+- ent:mcp-server
+- ent:viewer
+query:
+  parent: ent:frontends
+  depth: 1
+provenance:
+  derived:
+    from:
+    - ent:frontends
+    reasoning: The frontend specifications establish CLI, GUI, Language Server, MCP Server, and Viewer as separate access surfaces. Their saved containment supports showing these five entry points in one view.

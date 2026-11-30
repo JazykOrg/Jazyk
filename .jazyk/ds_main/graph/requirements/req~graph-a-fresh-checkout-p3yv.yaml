@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-a-fresh-checkout-p3yv
+statement: A fresh checkout uses configured modes without releases. Verdict and costs are empty until the next local build.
+entities:
+- ent:build-progress-records
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/a-fresh-checkout
+  quote: '`local/control.yaml` is absent: modes read the `jazyk.toml` defaults and nothing is released. - `local/build.'

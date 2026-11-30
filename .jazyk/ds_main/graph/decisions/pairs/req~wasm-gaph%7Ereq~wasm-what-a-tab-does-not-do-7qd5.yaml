@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-gaph~req:wasm-what-a-tab-does-not-do-7qd5
+verdict: consistent
+statements:
+  req:wasm-gaph: 4fa89ee88b23b6aa
+  req:wasm-what-a-tab-does-not-do-7qd5: 45802a0b26545076

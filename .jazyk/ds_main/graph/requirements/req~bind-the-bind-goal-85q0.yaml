@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-bind-goal-85q0
+statement: Bind discovery identifies candidate files by requirement identifiers, test-name slug and statement hash, and by criterion identifiers or criterion statement hashes.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: 'open error diagnostics naming the requirement, and `existingTests`: the deliverable files matching the requirement id, test-name slug, or statement hash, or a criterion id or criterion statement hash. This finds a test recorded under an earlier id or hash for reuse ([binding tools](../compiler/tools.md#binding-tools)). Every path'

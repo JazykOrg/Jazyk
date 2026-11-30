@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-diagram-pages-rncr
+requirement: req:docsgen-diagram-pages-emxt
+statement: Delete an authored view and regenerate docs. Its old diagram page and images are pruned.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/diagram-pages
+  quote: Entity links open their cards. Deleting a view prunes its page and rendering.

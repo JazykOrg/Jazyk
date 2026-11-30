@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-choosing-a-model-c9fj~req:acp-slash-commands-p76z
+verdict: consistent
+statements:
+  req:acp-choosing-a-model-c9fj: 48730df10f34784b
+  req:acp-slash-commands-p76z: 8c982fe460ab566c

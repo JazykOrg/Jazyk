@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-prompting-a-sub-agent-z7qv
+requirement: req:subagents-prompting-a-sub-agent-ts0b
+statement: Start a turn as a person and observe the parent proceed without waiting. When the result arrives it steers a running parent or stands in idle history for its next turn.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/prompting-a-sub-agent
+  quote: 'The parent did not request that turn, so it does not wait for it. When the turn ends, its result is delivered to the parent as the same message, with `source: {agentId}`. A running parent receives it as [steering](./acp.md#steering-active-turns). An idle parent''s conversation records it, and the parent''s model reads it at its next turn.'

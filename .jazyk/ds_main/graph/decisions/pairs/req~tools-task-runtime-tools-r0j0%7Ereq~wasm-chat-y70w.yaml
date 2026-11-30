@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-task-runtime-tools-r0j0~req:wasm-chat-y70w
+verdict: consistent
+statements:
+  req:tools-task-runtime-tools-r0j0: f54f8b304e1acf8a
+  req:wasm-chat-y70w: a84cade2280a633d

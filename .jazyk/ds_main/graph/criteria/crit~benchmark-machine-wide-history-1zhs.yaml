@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-machine-wide-history-1zhs
+requirement: req:benchmark-machine-wide-history-b3ze
+statement: Given a measured run is added to an existing history, it appends an entry with model, endpoint, time, case definition hash and codec reports without replacing prior entries.
+given: Given a measured run is added to an existing history,
+then: it appends an entry with model, endpoint, time, case definition hash and codec reports without replacing prior entries.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/machine-wide-history
+  quote: Entries are append-only and contain the model, endpoint, `gradedAt`, `caseSetHash`, and the per-codec report.

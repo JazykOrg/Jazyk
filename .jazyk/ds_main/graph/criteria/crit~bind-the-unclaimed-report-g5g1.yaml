@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-the-unclaimed-report-g5g1
+requirement: req:bind-the-unclaimed-report-1q4e
+statement: A recorded build produces path does not appear in the unclaimed Source report.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/the-unclaimed-report
+  quote: '- The scope is the set''s [`source`](../compiler/project-settings.md#generation) selection minus the files any set claims as documents and the standard exclusions. - A build output is never unclaimed: it is made, not written. That is every path in the [build](./gen.md#the-build)''s `produces`, and the medium''s `artifact` while no build is recorded (a built deck a fixture carries).'

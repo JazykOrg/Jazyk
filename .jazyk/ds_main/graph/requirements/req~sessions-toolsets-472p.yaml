@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-toolsets-472p
+statement: A batch resolves to one executor profile. ACP workers and standalone MCP compile sessions use the same serving, prompt and toolset.
+entities:
+- ent:session-execution
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/toolsets
+  quote: 'A batch resolves to exactly one executor: the scheduler never groups goals whose kinds resolve to different profiles ([executors](../frontends/acp.md#executors)). The same serving, prompt, and toolset serve an ACP worker session and an external agent that claims the batch over [MCP](../frontends/mcp.md#compilation-over-mcp) on its own.'

@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:judgment-calibration-7867
+statement: Compiler findings are actionable against natural language documentation. Missing formal-spec detail or lack of special sentence syntax does not by itself justify a finding.
+entities:
+- ent:compiler
+- ent:requirement
+- ent:documentation
+sources:
+- doc: docs/compiler/concepts/judgment.md
+  section: /judgment/calibration
+  quote: |-
+    Documentation is loose by design. The compiler calibrates against that, not against a
+    formal spec:
+
+    - The compiler flags only findings the document author can act on.
+    - It does not demand formal-spec completeness from prose. Missing persistence details,
+      versioning schemes, or exhaustive case enumeration are not findings.
+    - It does not demand a sentence syntax from prose either. A declarative statement about
+      the subject is extracted as a requirement, worded as a free-form statement. See
+      [declarative prose states obligations](./statements.md#declarative-prose-states-obligations)
+      and [wording](./statements.md#wording).

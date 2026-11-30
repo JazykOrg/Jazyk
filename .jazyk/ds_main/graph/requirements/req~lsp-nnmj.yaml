@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-nnmj
+statement: The language server opens all project sets, scopes graph operations to one set and reports all shared-file memberships.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp
+  quote: A project opens all [document sets](../compiler/document-sets.md). Graph operations address one set explicitly. Each set owns `.jazyk/<set-id>/`; project file operations share the physical files and report every membership. The document-set contract defines configuration, aggregate reads, management commands, and grouped compilation.

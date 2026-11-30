@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:derive-criteria-readiness-d6c9
+requirement: req:derive-criteria-readiness-v6f7
+statement: While mandatory diagram review remains open in the entity area, criterion derivation waits. After it clears, Bind still waits until a criterion is recorded and the entity’s done outcome lands.
+kind: positive
+source:
+  doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/readiness
+  quote: Tier 4 shares the ledger tier. Open or parked work in tiers 0, 1, or 2 must settle first. Mandatory diagram review for the entity's area also blocks the goal. `bind` on a requirement waits for at least one criterion on it and for its entity's `derive-criteria` work to finish. See [tiers](../reconciler.md#tiers).

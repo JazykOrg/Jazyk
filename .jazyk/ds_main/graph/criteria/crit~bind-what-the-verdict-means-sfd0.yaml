@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-what-the-verdict-means-sfd0
+requirement: req:bind-what-the-verdict-means-m9h4
+statement: A current failing binding with no implementing files is unimplemented before generation over the current facts. Its entity gains a generate goal and the bound test is the acceptance gate. A failure remaining after current generation reads failing.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/what-the-verdict-means
+  quote: '- Before generation over the current facts, a failing current binding with no implementing files reads `unimplemented`. The requirement''s entity gains a `generate` goal ([incremental regeneration](./gen.md#incremental-regeneration)), and the bound test is its acceptance gate. After generation over current facts, a remaining failure reads `failing` even if the binding names no files.'

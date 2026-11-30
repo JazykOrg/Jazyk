@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-the-cascade-q10f~req:gen-the-cascade-ykze
+verdict: consistent
+statements:
+  req:gen-the-cascade-q10f: 33d1ffa2dcf2f49f
+  req:gen-the-cascade-ykze: ae8b46fff7acf79a

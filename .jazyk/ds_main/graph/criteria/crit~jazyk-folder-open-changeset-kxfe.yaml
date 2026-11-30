@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-open-changeset-kxfe
+requirement: req:jazyk-folder-open-changeset-g2dm
+statement: Given a work log ends with one valid complete event followed by an unterminated tail, readback uses that complete event and the next append removes the partial tail first.
+given: Given a work log ends with one valid complete event followed by an unterminated tail,
+then: readback uses that complete event and the next append removes the partial tail first.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/open-changeset-records
+  quote: |-
+    Native local readers scan backward in bounded chunks for the latest
+    newline-terminated event and deserialize that event alone. An unterminated tail
+    is ignored on read and removed before the next append. Reads fail if the log has
+    no complete event or the latest complete event is invalid. A published graph
+    journal receipt takes precedence over an open event when commit recovery confirms
+    publication.

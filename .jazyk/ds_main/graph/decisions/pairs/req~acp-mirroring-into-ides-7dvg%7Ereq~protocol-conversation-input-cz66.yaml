@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-mirroring-into-ides-7dvg~req:protocol-conversation-input-cz66
+verdict: consistent
+statements:
+  req:acp-mirroring-into-ides-7dvg: 736a5190ed8be1cc
+  req:protocol-conversation-input-cz66: 0d162ef42cf2f115

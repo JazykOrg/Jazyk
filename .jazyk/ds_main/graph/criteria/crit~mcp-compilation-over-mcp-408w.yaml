@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-408w
+requirement: req:mcp-compilation-over-mcp-n8dy
+statement: Both goals response forms report loaded committed generation and generation after in-memory synchronization. Legacy generation equals previewGeneration, which can advance alone.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: Both full and compact replies report `committedGeneration` from the loaded store and `previewGeneration` from that same snapshot after synchronizing pending documents in memory. `generation` remains equal to `previewGeneration`. Preview synchronization can advance the board generation without advancing the committed store.

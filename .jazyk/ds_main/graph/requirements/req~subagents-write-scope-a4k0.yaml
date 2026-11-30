@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-write-scope-a4k0
+statement: The agent run checks a sub-agent’s scope before dispatch. A parent cannot grant a broader scope than its own, and refused calls name that scope.
+entities:
+- ent:sub-agents
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/write-scope
+  quote: A parent grants at most its own scope. The agent run enforces the scope on every tool call of the sub-agent, before dispatch, and answers a refused call with a tool result that names the scope.

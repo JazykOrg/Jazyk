@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-agent-setup-e697
+statement: A known coding agent without a Jazyk integration row is shown as unsupported when its program is on PATH.
+entities:
+- ent:mcp-agent-setup
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: A known coding agent with no setup row (`aider`, `amp`, `goose`, `kiro-cli`, `qwen`, `auggie`, `crush`) is listed dim as `unsupported` when its program is on `PATH`.

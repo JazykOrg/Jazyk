@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:model-shared-fields-yh8n~req:x-beya
+verdict: consistent
+statements:
+  req:model-shared-fields-yh8n: ec713cbab2ae5b90
+  req:x-beya: 32e0603f77f70460

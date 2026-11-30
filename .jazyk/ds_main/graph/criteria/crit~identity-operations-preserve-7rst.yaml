@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:identity-operations-preserve-7rst
+requirement: req:identity-operations-preserve-khrm
+statement: Given a pending derived fact is accepted and attached to a verbatim quote, the fact's provenance changes on the same ID and downstream references still address it.
+given: Given a pending derived fact is accepted and attached to a verbatim quote,
+then: the fact's provenance changes on the same ID and downstream references still address it.
+kind: positive
+source:
+  doc: docs/compiler/concepts/identity.md
+  section: /identity/operations-preserve-identity
+  quote: |-
+    A provenance change keeps the id. A ratified fact flips from `derived` or `decree` to
+      `quote` in place, and a dual write rewrites the sentence and the fact under the same
+      id. See [provenance](../model.md#provenance) and
+      [edit paths](../compilation.md#edit-paths).

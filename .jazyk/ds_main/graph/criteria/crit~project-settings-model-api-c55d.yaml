@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-model-api-c55d
+requirement: req:project-settings-model-api-yh5b
+statement: Fail an instrumented Responses request at the protocol boundary. Verify the runtime never submits a fallback to a different API and preserves complete local output history with store set to false across continuation.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/model-api-selection
+  quote: 'The transport is selected before submission. A protocol failure does not submit a second request through another API. Chat Completions remains supported. Responses uses locally owned history and `store: false`. Complete provider output items, including encrypted reasoning, survive tool rounds and recovery.'

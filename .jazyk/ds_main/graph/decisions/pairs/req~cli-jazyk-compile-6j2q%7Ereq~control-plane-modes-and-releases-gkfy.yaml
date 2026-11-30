@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-compile-6j2q~req:control-plane-modes-and-releases-gkfy
+verdict: consistent
+statements:
+  req:cli-jazyk-compile-6j2q: bffe46feadb4dd32
+  req:control-plane-modes-and-releases-gkfy: 8ba865dbc9554bed

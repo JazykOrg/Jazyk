@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-repeated-calls-n1ep
+statement: Pair settlement tracks repeats per accepted entry. Failed entries can be repaired and resent.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/repeated-calls
+  quote: '`settle_pairs` is exempt as a whole and counts its accepted entries instead: an entry re-sent verbatim after it was accepted is marked on the second send and refused on the third, while a rejected entry can be repaired and re-sent. The guard lives in the serving, not in any agent, so every agent gets the same contract.'

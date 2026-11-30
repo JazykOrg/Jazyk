@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-jmhd
+requirement: req:diagrams-the-emitters-pf09
+statement: A sequence uses the selected requirement edge and resolves the interface receiver to its provider. A step without an edge renders a self-message, and an authored fragment wins over inferred alternatives on the same steps.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`sequence`: the ordered member requirements as messages. A member''s message follows the edge the [message rule](./model/view.md#fields) picks (the subject''s edge first, then a dependency, then any): the sender is `a`, the receiver is `b`, and a receiver that is an «interface» resolves to its provider (the entity with a `realization` toward it). A member with no edges is a self-message on its first entity. «actor» participants render as `actor`. A member with a transition guard or trigger can draw an `alt` fragment labeled by that stated condition. Authored sequence fragments take precedence. No branch condition is invented.'

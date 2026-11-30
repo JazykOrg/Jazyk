@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-multi-location-ej13
+requirement: req:compilation-multi-location-8pbr
+statement: Inspect a duplicate-requirement finding for two obligations with the same meaning. It points to one consolidated obligation rather than preserving both as independent nodes.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/multi-location-obligations
+  quote: '`duplicate-requirement` is a consolidation signal, never a reason to retain redundant obligation nodes.'

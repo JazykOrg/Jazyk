@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-test-artifact-selection-vq99
+statement: Scoped verification records each selected criterion separately. A requirement verifies only with current passing evidence on every bound criterion.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/command/test-artifact-selection
+  quote: |-
+    A scoped result records each selected criterion independently. The row cannot pass
+    until every bound criterion has current passing evidence. Existing verification
+    without `testPaths` keeps its target and pending-row behavior.

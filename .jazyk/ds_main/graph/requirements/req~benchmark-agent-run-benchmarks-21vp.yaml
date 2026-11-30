@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-agent-run-benchmarks-21vp
+statement: The benchmark MCP toolset serves each case as a claimable goal in a throwaway sandbox, with the compile session write tools.
+entities:
+- ent:agent-run-benchmarks
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: 'A coding agent is graded the same way an endpoint is: by performing the cases. The `jazyk mcp benchmark` [toolset](../compiler/tools.md#toolsets) serves each case as a claimable goal against a throwaway sandbox store, and the agent under test does the work with the same write tools a compile session holds:'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-the-deterministic-pass-2yvv~req:graph-budgets-and-thresholds-m66f
+verdict: consistent
+statements:
+  req:alignment-the-deterministic-pass-2yvv: 933f4428db2f8083
+  req:graph-budgets-and-thresholds-m66f: 28c0533a7fbf15b6

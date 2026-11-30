@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-agent-run-benchmarks-x12c
+statement: Agent and endpoint benchmarks use the same case session creation path, preserving derived goal changes, hints and initial loaded context.
+entities:
+- ent:agent-run-benchmarks
+- ent:session
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: 'The fixture seeds exactly as an endpoint run seeds it: a [derived-goal](./cases.md#derived-goals) case commits its fixture and takes its goal off the board, with the goal''s `change` and hints intact, and the session opens holding the loaded set its prompt lists. Both paths build the case session through one code path, so an agent and an endpoint face the same session.'

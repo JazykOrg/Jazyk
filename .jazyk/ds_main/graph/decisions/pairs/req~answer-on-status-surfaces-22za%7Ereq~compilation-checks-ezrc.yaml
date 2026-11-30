@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-on-status-surfaces-22za~req:compilation-checks-ezrc
+verdict: consistent
+statements:
+  req:answer-on-status-surfaces-22za: 24123143dfeeb312
+  req:compilation-checks-ezrc: 5466c4afdfb81f30

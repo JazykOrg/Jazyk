@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-results-kfd4
+requirement: req:subagents-results-4pvg
+statement: Complete, fail and cancel distinct child turns and inspect the returned final reply, error, or cancelled outcome respectively.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/results
+  quote: 'A sub-agent''s result is the final reply of its turn: `completed` with the reply text, `failed` with the error, or `cancelled`.'

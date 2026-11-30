@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-execution-profile-qg93
+statement: Bound the stop-history repair receipt to two missing human turns, eight tools per turn and 6 KiB each. Mark truncation and preserve old conversation readability.
+entities:
+- ent:hosted-runtime
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: The receipt retains at most two missing human turns and eight tool records per turn. Each turn's serialized evidence is bounded to 6 KiB. Longer text and omitted records are marked as truncated. Existing conversation storage remains readable.

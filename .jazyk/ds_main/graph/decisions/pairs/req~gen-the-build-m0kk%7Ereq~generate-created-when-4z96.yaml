@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-the-build-m0kk~req:generate-created-when-4z96
+verdict: consistent
+statements:
+  req:gen-the-build-m0kk: c5c09d193960dad0
+  req:generate-created-when-4z96: cc839dc468c1404c

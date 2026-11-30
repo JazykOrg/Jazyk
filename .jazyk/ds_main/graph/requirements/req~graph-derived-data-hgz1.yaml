@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-derived-data-hgz1
+statement: Each commit recomputes derived data from authored facts without graph write tools.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/derived-data
+  quote: Derived data is recomputed on every commit and never written by a tool. It cannot drift from the facts because it is a function of them.

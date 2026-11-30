@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:derive-criteria-gate-a4g9
+statement: Open-question verdict requires a supporting live prompted question on the requirement. Reuse standing conflicts; record invented-choice where evidence is missing. The requirement remains unbound until answered.
+entities:
+- ent:criterion
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/gate
+  quote: '- `open-question`: the requirement''s evidence depends on a value the documents do not give, or give twice, and an open diagnostic with a prompt names the requirement: an `invented-choice` staged here for a value nobody stated ([invented choices](../../consumers/gen.md#invented-choices)), or a standing `contradiction`, `decision`, or `ambiguity` whose prompt already carries the question (the 21 versus 30 day deadline is that case; filing a second question would be a twin; `unbacked-question` otherwise). The requirement keeps no criterion until the answer; `bind` stays blocked on it.'

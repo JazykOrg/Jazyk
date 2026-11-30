@@ -51,7 +51,8 @@ field. See [cases](./cases.md#case-format).
 - Cases never touch the project graph. See [execution](./cases.md#execution).
 - Each runnable fixture has project settings and its input documents on disk. Its
   graph and ledger live under `.jazyk/ds_main`, and generated files live under
-  `deliverable`. Task discovery, task edits, and container snapshots use this
+  the sandbox project root, which is the
+  deliverable. Task discovery, task edits, and container snapshots use this
   sandbox project. They cannot fall back to the project running the benchmark.
 - A case passes only when its session completes. An aborted session (endpoint error,
   a rejected-call streak, an exhausted round budget) fails the case with the abort
@@ -64,11 +65,21 @@ field. See [cases](./cases.md#case-format).
   skipped and count as failed, as on an abort. Every fixture is resolvable by design,
   so a failure claim measures the model, not the fixture.
 
+Benchmark sandbox execution: Benchmark sandbox execution seeds an isolated project and runs the selected goal with the normal build contract and gates.
+
 ## Replays
 
 A [replay](./replays.md) is a case whose tool calls are scripted: it grades the
 harness, not a model, and verifies a fix against the recorded scenario that exposed
 it in seconds. `jazyk replay extract` writes one from any session's trace.
+
+For a same-snapshot performance comparison of decision-only pair judgments, see the
+[checkpoint benchmark](./decision-only-checkpoint.md).
+
+## Offline pair ranking
+
+The [pair ranking evaluator](./pair-ranking.md) compares review orderings and
+budgets against frozen requirement pairs and supplied gate-reviewed labels.
 
 ## Running a subset
 
@@ -163,10 +174,13 @@ answering prose, and a codec that scored high an hour earlier collapses to abort
 collapsed grade beside a recent healthy one is endpoint trouble first, model second;
 rerun before concluding. The scorecard keeps history for exactly this comparison.
 
+Benchmark report metrics: Benchmark report metrics summarize case evidence as case and tier scores, capability verdicts, throughput and efficiency.
+
 ## Results file
 
-Every run writes `<set-id>/benchmark/results.yaml` in the log directory, one entry per graded configuration
-(agent profile, plus the model under the `embedded` profile):
+A measured embedded benchmark run writes `<set-id>/benchmark/results.yaml` in the log directory.
+Entries are keyed by model. Filtered runs can update an entry. Unmeasured runs leave it intact.
+The MCP agent report writes to the machine-wide history. Each results file entry includes:
 
 - the workflow verdicts, tier scores, efficiency, throughput, and each case's score,
   rounds, tokens, and first failing check, per codec,
@@ -229,11 +243,13 @@ batches several calls into one round, so `par_rounds` undercounts what honest
 sequential MCP calls need. The checks, the scores, and the verdicts are the same code
 path, so an agent's grade sits in the same table as an endpoint's.
 
+Agent-run benchmarks: Agent-run benchmarks expose isolated case sessions to external agents through the benchmark MCP tools.
+
 ## Machine-wide history
 
-Every run also appends one entry to `~/.jazyk/benchmarks/history.yaml`, keyed by
-nothing and never overwritten: model, endpoint, `gradedAt`, `caseSetHash`, and the
-per-codec report. Grades outlive the project that produced them, so a model graded
+A measured, unfiltered embedded benchmark or an MCP agent report appends one entry
+to `~/.jazyk/benchmarks/history.yaml`. Entries are append-only and contain the model,
+endpoint, `gradedAt`, `caseSetHash`, and the per-codec report. Grades outlive the project that produced them, so a model graded
 once is comparable everywhere, and endpoint variance shows up as history instead of
 overwriting itself.
 
@@ -251,6 +267,8 @@ models and codecs.
 Unmeasured codecs are omitted from the entry, and a run where both codecs are
 unmeasured does not touch the file. A dead endpoint never overwrites a real grade.
 See [report](#report).
+
+Benchmark result retention: Benchmark result retention records measured results in run-local reports and machine-wide history and preserves the case definitions needed for comparison.
 
 ## Graded skills
 
@@ -297,9 +315,10 @@ Review tier (one `review-entity` goal):
 - Lint application: a project lint rule is reported where it fires and nowhere else.
   See [review-lint](./cases/review-lint.md).
 - Pair judgment (one [`rejudge-pair`](../compiler/goals/rejudge-pair.md) goal): two
-  statements that cannot both hold are filed as `contradiction` naming both, and one
-  obligation stated in two documents is filed as `duplicate-requirement` with both
-  requirements kept, never deleted. See [rejudge-pair](./cases/rejudge-pair.md).
+  statements that cannot both hold are filed as `contradiction` naming both, with both
+  requirements retained. One obligation stated in two documents merges under either
+  original ID, preserving both exact sources and redirecting the absorbed ID.
+  See [rejudge-pair](./cases/rejudge-pair.md).
 - Lookalike pair judgment (one
   [`dedupe-candidates`](../compiler/goals/dedupe-candidates.md) goal): one concept
   under two names merges with the absorbed name kept as an alias, and two entities

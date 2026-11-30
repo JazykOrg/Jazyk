@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-zf5g
+requirement: req:cli-kwng
+statement: The CLI is installable from the Jazyk npm package and from a native archive.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli
+  quote: Install through npm or a native archive as described in [distribution](distribution.md).

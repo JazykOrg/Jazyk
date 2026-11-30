@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-answers-g430
+requirement: req:diagnostic-answers-8t7t
+statement: If one explicit fact edit fails normal validation after an answer reanchors its quote, none of the proposed document or fact edits commit and the diagnostic stays unanswered.
+kind: negative
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/answers
+  quote: '- The rewrite carries its fact changes in the same changeset. Each of the option''s `facts` applies after the re-anchoring as an `update_requirement` on its one field, through the gates that tool runs ([prompts](#prompts)). The changeset is all or nothing: a fact change the gates refuse fails the whole answer with the reason, the document and the graph stay as they were, and no answer is recorded, so the diagnostic stays answerable (`update_diagnostic` can re-author the option).'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-change-records-8j49~req:reconciler-parked-and-failed-mwn7
+verdict: consistent
+statements:
+  req:graph-change-records-8j49: 08a342883267d89d
+  req:reconciler-parked-and-failed-mwn7: 52bb36653b0f723f

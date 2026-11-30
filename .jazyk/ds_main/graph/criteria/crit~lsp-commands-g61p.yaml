@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-commands-g61p
+requirement: req:lsp-commands-wy61
+statement: OpenRequirement opens the generated heading. ShowLastBuild writes stored raw sections in document order to the selected set's local projection, opens it via window/showDocument, and preserves the graph.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/commands
+  quote: '- `jazyk.openRequirement`: open a requirement''s heading in its requirements document (see the code lens under [capabilities](#capabilities)). - `jazyk.showLastBuild`: write the document as the last build stored it to `<out>/derived/last-build/<doc path>` and answer with a `window/showDocument` request that opens it. The text is the stored sections'' [raw](../compiler/model/section.md#fields) joined in document order ([reconstruction](../compiler/parsing.md#reconstruction)). `<out>` is the out directory of the document set that holds the document. The file is a projection: local, rewritten on every call, safe to delete. The command never touches the graph. A client with a diff view compares the two files.'

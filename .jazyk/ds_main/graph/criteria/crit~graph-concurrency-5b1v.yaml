@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-concurrency-5b1v
+requirement: req:graph-concurrency-ez3x
+statement: Given a workspace's single writer takes a nested in-memory acquire under the same owner, the nested acquire retains that owner.
+given: Given a workspace's single writer takes a nested in-memory acquire under the same owner,
+then: the nested acquire retains that owner.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/concurrency
+  quote: A store in an in-memory workspace (the [browser engine](../frontends/wasm.md), a hosted workspace) belongs to one thread, so its `.lock` is an in-memory marker that thread owns. Concurrent work there interleaves on that thread, and its commits are serial by construction. A nested acquire on that thread proceeds and leaves the marker to its holder; a marker no holder on the thread owns (a snapshot carried it in) is taken over at once. Releasing removes only the marker the releaser owns.

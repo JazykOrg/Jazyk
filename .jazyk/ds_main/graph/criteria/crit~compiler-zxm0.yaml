@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-zxm0
+requirement: req:compiler-8d9m
+statement: Given a documentation edit has made a section eligible for reconciliation, the harness derives its goal and supplies the agent with a scheduled batch to resolve in a session.
+given: Given a documentation edit has made a section eligible for reconciliation,
+then: the harness derives its goal and supplies the agent with a scheduled batch to resolve in a session.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler
+  quote: Compilation is a goal board. The harness derives goals from the documents and the graph, and one agent resolves them in sessions, one goal batch at a time.

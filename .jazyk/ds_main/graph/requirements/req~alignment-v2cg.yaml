@@ -1,0 +1,24 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:alignment-v2cg
+statement: Alignment matches fresh and stored trees, classifies changes and relocates provenance before ingest. Deterministic matches apply first, unresolved placements become model work, and moved facts retain IDs.
+entities:
+- ent:parser
+- ent:reconciler
+- ent:graph-store
+sources:
+- doc: docs/compiler/alignment.md
+  section: /alignment
+  quote: |-
+    Alignment is the step between [parsing](./parsing.md) and the
+    [dirty set](./reconciler.md#dirty-set). It matches the fresh section trees against the
+    stored ones, classifies every change, and carries each anchored node (a requirement's
+    `source`, an entity's `mentions`) to the section that now holds its text. It runs in two
+    passes: a deterministic pass that applies what is certain and proposes the rest, and a
+    [`place-anchors` goal](./goals/place-anchors.md) that decides the proposals. Only then does
+    [ingest](./compilation.md#a-build) run.
+
+    Without alignment, a section that moved and changed one word is a removal plus an
+    addition: every statement sourced from it becomes a stale anchor, and the
+    `reconcile-section` goal must re-record each one from scratch. Alignment keeps the ids,
+    keeps the provenance, and tells the session what actually happened.

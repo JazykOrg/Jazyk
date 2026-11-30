@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-capabilities-v34j
+statement: Entity findings anchor on the defining mention or section heading fallback. Prompt actions include the same primary and related locations without inventing quotes.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- A finding about an entity (an entity subject, e.g. a parked `review-entity` goal) is published on the entity''s defining mention only, the sentence [go to definition](#capabilities) lands on, never on every sentence that names the entity. When that sentence no longer locates in the current text, the finding sits on its section''s heading. Other documents that mention the entity show nothing for it. Prompt code actions use those same ranges, including related context. Related document locations identify the affected context without inventing a quote.'

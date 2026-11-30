@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-results-and-nrx9
+statement: Task context optionally selects task_ids, indexing all unselected tasks with identity and description. Empty list requests index; unknown IDs refuse. Full config edit requires full default list. Owned worker caps history to five, supports cursor paging and keeps definitions and metadata; polls omit file snapshots.
+entities:
+- ent:task-execution
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: '`task_context` accepts optional `task_ids`. Without it, the reply carries every task definition. With it, `tasks` carries full definitions only for the named IDs and `index` lists every other task by `id`, `name`, and `description`. An empty list returns the index alone. An unknown ID is an error that names it. The revision, defaults, execution capabilities, and run history are unchanged. `update_tasks` replaces the whole list, so read the full default before editing tasks. An owned worker''s `task_context` returns at most five recent runs. `before` and `next_cursor` page through older runs. It still returns every current task definition (or the `task_ids` selection and index), the configuration revision, defaults, and execution capabilities. A standalone serving keeps the normal history page. Status polls never include source snapshots or file contents.'

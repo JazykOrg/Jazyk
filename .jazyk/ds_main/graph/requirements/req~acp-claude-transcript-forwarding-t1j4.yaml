@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-claude-transcript-forwarding-t1j4
+statement: The proxy keeps Claude child text in its transcript update and excludes it from the root answer used for conversation continuation.
+entities:
+- ent:acp-ide-proxy
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/claude-transcript-forwarding
+  quote: |-
+    Child text stays in the update record
+    and is excluded from the root answer used for conversation continuation.

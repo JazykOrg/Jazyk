@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-coverage-trtf
+statement: Source diagram sections carry their own coverage marks.
+entities:
+- ent:section-coverage
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/coverage
+  quote: A `diagram` section is input parsed as prose and owes its mark like any section.

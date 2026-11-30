@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:judgment-the-review-asymmetry-tn58~req:tools-goal-tools-23wc
+verdict: consistent
+statements:
+  req:judgment-the-review-asymmetry-tn58: dee005ef7ad08bb6
+  req:tools-goal-tools-23wc: 7d59cfe4bb714c2e

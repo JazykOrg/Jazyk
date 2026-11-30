@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-repository-validation-31qb
+statement: A missing CI run after a master push does not trigger a replacement dispatch.
+entities:
+- ent:engine-ci
+sources:
+- doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: An absent CI run after pushing to `master` is expected. Do not dispatch a replacement after each task.

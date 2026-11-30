@@ -83,7 +83,7 @@ separated; each adds its tools to the union:
   out the binding, generation, and verification lifecycles, which need a shell
   ([chat in a tab](./wasm.md#chat)).
 
-Every serving includes the [read tools](../compiler/tools.md#read-tools) (`load`,
+Graph-facing servings include the [read tools](../compiler/tools.md#read-tools) (`load`,
 `expand`, `unload`, `graph_status`, `search`, `read_section`, `get_entity`,
 `get_view`, `diagnostics`), [`report_feedback`](../compiler/tools.md#feedback-tool),
 [`report_spend`](../compiler/tools.md#spend-tool) (what an external agent's run
@@ -129,11 +129,14 @@ The short configuration lock and `baseHash` comparison still protect replacement
 On a compile serving, `done` is the one finishing call: the session prompt says
 `done`, so the model never translates a verb.
 
+MCP toolsets: MCP toolsets determine which tools a serving exposes for the selected workflow and the active scope.
+
 ## MCP into ACP sessions
 
 When jazyk creates an [ACP session](./acp.md#worker-sessions), it injects one MCP
-server into it: `jazyk mcp` with the batch's toolsets and flags. The flags exist for
-this spawning path and are not for standalone servings:
+server into it: `jazyk mcp` with the batch's toolsets and flags. Worker-specific
+flags use the surrounding run or batch context. Standalone servings can also use
+`--all-tools`.
 
 - `--ephemeral`: the serving belongs to one session. It does not register in the
   [worker registry](../compiler/control-plane.md#workers-and-open-work) (the session is not
@@ -199,9 +202,11 @@ instructions do not advertise graph mutations or an unavailable long poll.
 
 The injected serving reaches the agent over one of two transports. Stdio is the
 default: the `session/new` entry names the `jazyk mcp` command and the agent spawns
-it. An agent that speaks MCP only over HTTP gets the same serving over
-[MCP over HTTP](#mcp-over-http) instead; the choice is made per agent from its
-`initialize` reply ([worker sessions](./acp.md#worker-sessions)).
+it. An agent that advertises `mcpCapabilities.http` in its `initialize` reply gets
+the same serving over [MCP over HTTP](#mcp-over-http) by default
+([worker sessions](./acp.md#worker-sessions)).
+
+MCP transport: MCP transport carries tool calls over stdio or HTTP and defines how Jazyk supplies a serving to ACP sessions.
 
 ## Workflow skills
 
@@ -215,15 +220,15 @@ packages constrain what the agent can do.
 
 Every coding agent that reads MCP configuration can run jazyk's tools without the
 [IDE proxy](./acp.md#the-ide-proxy): its config gets one server entry named `jazyk`
-serving `jazyk mcp all`. `.mcp.json` is the canonical project file: every project
-setup writes the `jazyk` entry there too, whichever agents are chosen, because
-Claude Code, VS Code, and jazyk's own [agent context](./agent-context.md#mcp-servers)
-read it. A row's own file is written only for an agent that does not read
-`.mcp.json`. The setup also keeps the [jazyk section of
-`AGENTS.md`](./agent-context.md#the-jazyk-section-of-agentsmd) current. The [launcher](./cli.md#ide-agents) and
-[`jazyk init`](./cli.md#jazyk-init) write these entries, and
-[`jazyk setup`](./cli.md#jazyk-setup) lists and removes them; each agent has a setup
-name.
+serving `jazyk mcp all`. Project checklist setup through
+[`jazyk init`](./cli.md#jazyk-init) and [`jazyk setup`](./cli.md#jazyk-setup) writes
+the canonical `.mcp.json` entry. Claude Code, VS Code, and Jazyk's
+[agent context](./agent-context.md#mcp-servers) read that file. A selected row adds
+its own file when the agent needs one. Setup also keeps the [Jazyk section of
+`AGENTS.md`](./agent-context.md#the-jazyk-section-of-agentsmd) current.
+The [launcher](./cli.md#coding-agents) configures the selected coding agent's file
+and any approval it needs. Each agent has a setup name, and `jazyk setup` lists
+and removes the managed entries.
 The command in every entry follows the [registration rule](./acp.md#registration):
 `jazyk` when that name on `PATH` is this binary, the absolute path otherwise, with a
 warning that the entry breaks when the binary moves.
@@ -264,6 +269,8 @@ detected through an extension or plugin counts in the IDE that has it.
 
 A known coding agent with no setup row (`aider`, `amp`, `goose`, `kiro-cli`, `qwen`,
 `auggie`, `crush`) is listed dim as `unsupported` when its program is on `PATH`.
+
+MCP agent setup: MCP agent setup configures how external clients connect to the appropriate Jazyk serving and keeps registration changes scoped to that integration.
 
 ### Reaching each agent
 
@@ -376,11 +383,13 @@ Omit `filter` to inspect the board and its `readyCount`.
 1. Ask for work: `goals`, `binding_tasks`, `generation_tasks`, or
    `verification_tasks`. An empty answer is an answer, not an error; the board
    carries the build verdict when no goal is open.
-2. Begin: `begin_goals` opens the next ready batch, the named batch, or the named
-   goals as one batch; `begin_binding`, `begin_generation`, `begin_verification`
-   claim one row each. The reply is the batch's contract: the assembled prompt as
-   `instructions` and the loaded set as `package` for goals, the package for the
-   rest.
+2. Begin: `begin_goals` opens the next ready batch, the named batch, or the
+   scheduled batch containing all named goals. Exact pair review opens only the
+   requested pairs. `begin_generation` and `begin_verification` open one row
+   each. `begin_binding` can open one row or an
+   [exact cohort for existing evidence](#generation-and-verification-over-mcp).
+   Goal openings return `instructions` and the loaded `package`. Ledger
+   openings return the selected row or cohort package.
 3. Do the work: a goal batch stages graph writes and marks each goal
    `mark_goal_done` with a one-line justification (or `mark_goal_failed` with a
    reason); binding searches the deliverable and writes the missing test; generation
@@ -411,13 +420,15 @@ notice it prints (`--once` for a single blocking wake-up), or call `await_change
   pending generation work, the pending verification work grouped by reason, and the
   workflow modes with the gated counts.
 
+MCP work loop: The MCP work loop discovers work, observes changes, preserves staged work and records completion and recovery evidence.
+
 ### Watching edits
 
-An agent edits project files with its own tools. Jazyk has no edit tool of its own
-for them and needs none: the [dirty set](../compiler/reconciler.md#dirty-set) is
-computed from content hashes on disk, so the next build sees every edit, whatever
-wrote it. The serving watches so the agent sees the effect of an edit at once,
-before any build.
+An agent edits project files with its own tools or the project edit tools the
+serving exposes. Writable chat offers guarded prose edits through `write_document`.
+The [dirty set](../compiler/reconciler.md#dirty-set) uses on-disk content hashes,
+so the next build sees edits from either path. The serving watches so the agent
+sees their effect before a build.
 
 - A native serving watches the project root with native file events from its first
   request until it exits. A file counts when it is `.jazyk/jazyk.toml` or a `docs`
@@ -490,6 +501,60 @@ The serving is a worker among workers, and says so:
   `gated` and `openBy` per goal, so an agent sees the whole board before
   opening work.
 
+## Exact pair review scope
+
+An unscoped compile or chat serving accepts `goals({reviewPairs: [...]})` with
+one or more canonical `rejudge-pair` goal IDs. The read returns `reviewScope`,
+an array of `{goal, fingerprint}` entries, and `reviewEndpoints`, the evidence
+dictionary. Pass the `reviewScope` entries to
+`begin_goals({reviewScope})` to open exactly those pairs. `reviewScope` is an
+exclusive selector. `full` can still request the full session instructions.
+
+The serving derives current readiness and runs the scheduler's tier, executor,
+locality and context packing on the requested pairs. All pairs must fit one
+batch together. Exact review follows the normal release and toolset gates.
+Batch numbering, store generation and unrelated packing changes have no bearing
+on the evidence fingerprints. A fingerprint covers both endpoint facts,
+including full source quotes, redirect targets, referenced entity context and
+open judged diagnostics on either side.
+
+Preview and validation align documents in memory. An invalid or empty request
+leaves the store and open work unchanged. `review-scope-mismatch` reports
+`mismatches` by goal with a machine-readable `reason`. For a partial preview,
+the individually eligible entries must fit together in one scheduler batch and
+within the serving's initial context budget, including loaded context, skills,
+and endpoint evidence. A fitting subset is returned as `validScope` with
+`reviewEndpoints` for those pairs, once per endpoint. The client can explicitly
+submit that subset as `reviewScope` without a second preview.
+
+If the eligible subset fails either fit check, the partial preview returns an
+empty `validScope` and the eligible IDs and fingerprints in `eligibleScope`.
+It reports `scope-does-not-fit` for those entries at their original request
+indices alongside the original per-entry reasons, in request order. The reply
+omits `reviewEndpoints`. The client explicitly chooses a smaller `reviewScope`
+from `eligibleScope`. An all-invalid preview also omits `reviewEndpoints`.
+
+Opening checks readiness, fingerprints, and fit again. An opening with
+per-entry mismatches returns the entries that passed individual validation in
+`validScope`. A stale entry needs a fresh `goals({reviewPairs: [...]})` read.
+When an otherwise valid selection fails to fit, every selected ID is reported
+with `scope-does-not-fit` and the client chooses a smaller scope for a new request.
+If the inputs move while the request is being checked, `review-snapshot-moved`
+leaves no work open. Retry the same scope to check each fingerprint again.
+
+Successful previews and openings return `reviewScope` and `reviewEndpoints`.
+The entries in `reviewScope`, `validScope`, and `eligibleScope` follow request order.
+The opening's `goals` rows follow the scheduler's batch order and may appear in a
+different order. Match `reviewScope[].goal` to `goals[].id` by goal ID.
+An opening also returns the regular batch instructions. The endpoint dictionary
+replaces the endpoint copies in the instructions' loaded context. Each entry in
+`reviewScope` refers to its endpoints
+through the pair target in its goal ID. `reviewEndpoints` holds each endpoint
+once, with its full statement and verbatim quotes, or a missing or redirected
+endpoint marker. The opening persists the exact goal set as recoverable work
+before returning its receipt. A successful opening can then persist pending
+document alignment. The work uses the ordinary pair tools and gates.
+
 ## Compilation over MCP
 
 A skill omitted because of the inline limit is not delivered. `load_skill`
@@ -501,12 +566,16 @@ as setup work. They direct an explicitly requested generation workflow to
 the newly derived criteria goals. An empty source selection is not a finished
 deliverable or a request for a nonexistent criteria batch.
 
-Goal batches mutate the graph, so the serving holds an open changeset between calls,
-exactly one at a time. The lifecycle has the same begin and done shape as every other
-serving; what it claims is a batch:
+Each goal batch retains its own open changeset between calls. The
+[control plane](#the-control-plane-over-mcp) defines how a call chooses its batch when
+several are open. The compile lifecycle uses the following tools.
 
 - `goals({full?})` derives [the board](../compiler/reconciler.md#goal-derivation) from
-  disk. The default reply is compact: the counts, the batches the scheduler would form
+  disk. Both full and compact replies report `committedGeneration` from the loaded
+  store and `previewGeneration` from that same snapshot after synchronizing pending
+  documents in memory. `generation` remains equal to `previewGeneration`. Preview
+  synchronization can advance the board generation without advancing the committed
+  store. The default reply is compact: the counts, the batches the scheduler would form
   (each with its id, its resolved [executor](./acp.md#executors), and its goals as
   id, kind, target, `mandatory`), one line per ready goal outside a batch, and the
   goals that are not ready summarized by kind and by blocking reason with their ids,
@@ -532,13 +601,14 @@ serving; what it claims is a batch:
   compact form exists because a thirty-goal board with forty-five gated bind goals
   once answered with seventy-five thousand characters, most of them hints on goals
   the agent could not claim. A batch id is `b<generation>-<n>`: the
-  generation the board derives from and the batch's index within it. Batch ids are
-  derived with the board, so a commit re-derives both and an id from an earlier
-  generation names nothing. When no goal is open the reply carries the verdict with
-  its counts instead.
-- `begin_goals({batch?, goals?, full?})` claims the named batch, the named goals as
-  one batch when they share a locality and their kinds' executors agree, or (with
-  neither) the next ready batch (the highest ready tier, one locality, filled to the
+  generation the board derives from and an index assigned in that board. An ID in
+  a listing is not a reservation. Opening or closing another batch can change the
+  goals a listed ID names without changing the graph generation. A commit also
+  changes the generation used in newly scheduled IDs. When no goal is open the
+  reply carries the verdict with its counts instead.
+- `begin_goals({batch?, goals?, full?})` opens the named batch on the current board,
+  the entire scheduled batch containing all named `goals`, or (with neither)
+  the next ready batch (the highest ready tier, one locality, filled to the
   context budget: [batching](../compiler/reconciler.md#batching)). A `batch` the
   current board does not hold is refused, and the reply carries the current
   batches so the agent picks again without a second `goals` call. The claim reloads
@@ -556,16 +626,26 @@ serving; what it claims is a batch:
   while its document has pending alignment. Ordinary structured opening rows for
   these two kinds also carry `change` from the goal on the opening snapshot. A
   `place-anchors` row includes `alignmentProposals` for its target document. Each
-  proposal has `anchor`, `from`, `quote`, `excerpt`, and `candidates`. A candidate
-  has `section`, `similarity`, `quoteLocates`, `excerpt`, and optional `nearest`.
+  proposal has `anchor`, `from`, `quote`, `excerpt`, and `candidates`. At the
+  proposal level, `quote` is the saved anchor quote and `excerpt` is context from
+  the saved section text. A candidate has `section`, `similarity`, `quoteLocates`,
+  `excerpt`, and optional `nearest`. If the exact `from` reference still resolves
+  on the opening snapshot, `originalSection.section` is that reference and
+  `originalSection.excerpt` is verbatim text from the current section at that
+  reference. The current excerpt starts on the line matching the opening words
+  of the best same-section candidate's `nearest` text. It falls
+  back to the original quote's opening words, then to the start of the section.
+  It includes at most seven lines and 1024 bytes, ending on a UTF-8 character
+  boundary. This excerpt is heuristic context for judging the anchor's placement.
   A `reconcile-section` row includes `pendingReevaluation`, the IDs in its own
-  `change.staleAnchors` that still have a reevaluation flag. A flagged quote can
-  already locate. An empty `pendingReevaluation` array means no flagged anchors
-  in that goal. Workspace serving set-qualifies `change.anchors`,
+  `change.staleAnchors` with a reevaluation flag on a source owned by the goal's
+  section. A flagged quote can already locate. An empty `pendingReevaluation`
+  array means no flagged anchors in that goal. Workspace serving set-qualifies `change.anchors`,
   `change.staleAnchors`, `alignmentProposals[].anchor`, and `pendingReevaluation`.
   Proposal text, section references, and dirty lines retain their exact values.
   Packaged bridge openings carry goal IDs only. The serving's toolset for the batch is
   the union of its goal kinds' [toolsets](../compiler/sessions.md#toolsets).
+  [Exact pair review scope](#exact-pair-review-scope) is available by explicit selection.
 - The write tools stage into the changeset, validated by the same
   [gates](../compiler/graph.md#validation-gates) a session faces, scoped to the
   batch's locality the same way. A mutating reply previews the goals the mutation
@@ -580,7 +660,7 @@ serving; what it claims is a batch:
 - Write tools and goal tools outside an open batch are rejected toward
   `begin_goals`. Identity, provenance, and scope rules hold because they are the
   same code path.
-- `done({summary, goals?, beginNext?})` accepts final goal claims with the same
+- `done({summary, goals?, beginNext?, checkpoint?})` accepts final goal claims with the same
   `{goal, justification, evidence?}` shape and gates as `mark_goal_done`. It checks
   every inline claim before accepting the combined finish. A rejected claim or
   batch gate leaves none of this call's claims or staged effects behind. Earlier
@@ -591,7 +671,9 @@ serving; what it claims is a batch:
   `next` naming the next ready batch by id with its goals, and a `ratificationNote`
   when the commit landed derived facts, saying how many ratify goals they opened and
   that they wait on a human (a session once watched the blocked count climb from 17 to
-  46 across three criteria batches with no word why). `beginNext: true` claims
+  46 across three criteria batches with no word why). The opened goals and the
+  suggested next batch can come from the same board snapshot. A later claim
+  checks the current board. `beginNext: true` claims
   that batch in the same call and carries its `instructions` and `package` in the
   reply, saving a round trip per batch; the default reply only names it. A `beganNote`
   beside the claim says that `abandon_goals` releases the batch untouched, since a
@@ -611,9 +693,10 @@ serving; what it claims is a batch:
   `load_skill` returns its text, since a session once heard that a skill it had never
   seen "already stands in the conversation". `begin_goals` with `full: true` repeats everything
   for a client that lost its context.
-- A goal the batch neither resolved nor failed when `done` commits parks; a parked
-  goal resumes first in the next batch that fits it
-  ([parked and failed](../compiler/reconciler.md#parked-and-failed)).
+- An ordinary `done` requires an outcome for every mandatory goal.
+  `checkpoint: true` saves validated progress and leaves unfinished goals open for a
+  later batch. A checkpoint still runs the applicable batch gates and requires staged
+  work or an outcome.
 - `abandon_goals({reason})` explicitly discards own staged work. A lifecycle receipt
   remains. A server that dies mid-batch retains staging for resume or adoption.
 - GC goals become ready as their cones settle
@@ -633,6 +716,8 @@ serving; what it claims is a batch:
   read "converged, 15 blocked" as a contradiction. A refused status write (the
   verdict, or the failed and parked goals a `done` recorded) carries `unsaved` with
   the refusal ([concurrency](../compiler/graph.md#concurrency)).
+
+Compilation over MCP: Compilation over MCP exposes readiness, scoped work opening, staged graph reconciliation and exact review evidence to compile clients.
 
 ## Generation and verification over MCP
 
@@ -686,6 +771,83 @@ reason). Generation waits for graph and criterion readiness, then completes sour
 and current requirement bindings together
 ([readiness](../compiler/goals/generate.md#readiness)).
 
+For one owner's combined queue, call `binding_tasks` with a canonical
+`entity` and `includeProgress: true`. The response counts Bind, Generate and
+Verify rows from the same board. It reports ready, release-gated and other
+blocked counts with the board's reasons, and gives both the committed and input
+preview generations. A zero count means no row is owed at that stage. A Generate
+row with reason `incomplete-bindings` is provisional. That reason alone does not
+block implementation.
+
+To review an exact binding cohort on a standalone native serving, call
+`begin_binding` with `entity` and `requirements` (1–20 distinct canonical
+requirement IDs). All rows must be ready Bind goals led by that owner on the
+current committed graph. Send this selector alone. If any row fails admission,
+the call returns the mismatches and opens no cohort. Success returns the rows
+in request order, one bind skill reference, and common deliverable, source and
+test conventions under `shared`. This opening is for existing evidence and
+does not acquire a file-writing lease.
+
+A stable committed owner mismatch can refuse the whole request before
+release, input preview or readiness derivation. In that case `checked`
+names the checks this response performed and `readinessDeferred` lists
+the other requested rows by index and ID. Resubmit a structurally valid
+roster for full admission.
+
+Record each row with ordinary `record_binding` arguments and the row's
+`bindingFence`. Each write uses the normal evidence validation. A fence covers
+the store and generation, current source inputs and source settings, exact
+requirement and criteria evidence, and the prior binding row. If any changes,
+reopen the affected row before recording. A different row recorded from the
+same cohort does not consume this row's fence. Check scoped progress after a
+lost record reply before attempting another write. A fence is a concurrency
+check, not a release or authority to execute tests.
+
+For runtime-checked evidence, send `testRunId` with the cohort row's
+`bindingFence` to `record_binding`. Use a finalized local Jazyk saved-task
+run. The headline and all criteria must be programmatic cases of that one
+task. The task definition, working directory, frozen project inputs and
+selected artifacts must still match. Jazyk checks the complete report for
+one matching case per selector and requires the supplied verdict to agree.
+A suite receipt can support independent rows. Run it before opening a
+cohort if execution also refreshes existing ledger rows.
+
+An input change refuses the receipt-backed write as `stale-test-evidence`.
+Rerun the suite. A current row fence remains usable after a receipt refusal.
+Malformed, incomplete, missing or ambiguous receipts are refused. An
+accepted reply includes `testRunId` and `inputDigest`. The ledger records
+observed input hashes and run evidence.
+
+The receipt trusts Jazyk's local runtime records, the configured task, and
+the test's asserted behavior. It proves the retained run result for those
+inputs. Selection of the correct test for a criterion remains the binding
+worker's responsibility. Bindings without `testRunId` keep the existing
+external evidence contract. The caller is responsible for running the
+declared test and reporting a verdict for the current files.
+
+A local Podman task can declare exact `receipt_inputs` for a
+[report-only run](../compiler/task-runtime.md#report-only-binding-runs).
+Submit the retained run ID with the row fence. The binding must name only
+test artifacts and implementation files present in the sealed input. A change
+to any selected file requires a fresh run.
+
+Binding replies and `verification_tasks(filter: "all")` expose
+`evidenceProvenance` for the headline and each criterion. Each entry
+reports its `kind`:
+
+- `runtime-sealed` identifies a validated binding receipt with `runId`
+  and `inputDigest`.
+- `caller-reported` identifies a verdict supplied by a tool caller.
+- `engine-observed` identifies a verdict produced by Jazyk's verification
+  or task report import under its existing execution contract.
+- `untracked` indicates no persisted origin for the verdict, including
+  older rows.
+
+Jazyk records the origin when it replaces a verdict and clears the origin
+when it discards that verdict. It carries the origin with a verdict kept
+across an unchanged binding. Evidence text and selectors do not determine
+origin. Verdict freshness and `verified` retain their existing rules.
+
 Verification: `run_tests` executes recorded programmatic tests (the build first, then
 the commands) and records verdicts as a side effect. `llm` rows go through
 `begin_verification` for the criteria and `record_verdict` for the judgment.
@@ -736,6 +898,8 @@ exactly the rows whose files hash moved, and the pending list shrinks monotonica
 once tests pass. [`jazyk ripple docs/orders.md`](./cli.md#jazyk-ripple) replays the
 whole cascade afterward, one line per journal entry.
 
+Generation and verification over MCP: Generation and verification over MCP expose the binding, delivery and verification evidence workflows supported by each serving.
+
 ## Transcripts
 
 Every serving leaves a transcript: one JSON-lines file under `<set-id>/trace/` in the [log directory](../compiler/jazyk-folder.md#logs)
@@ -757,9 +921,10 @@ is a board where every section is unprocessed); the other toolsets answer with
 guidance to compile first. `report_feedback` answers either way: it writes only the
 feedback log, never the graph.
 
-Readers do not lock. They read the generation counter, load the node files, and retry if the
-counter moved mid-read. Writers respect the store lock, so one changeset commits at a
-time even with a compile running next to the server. See
+Graph readers read the generation counter, load the node files, and retry if the
+counter moved mid-read. Graph snapshot reads use no graph write lock. MCP receipt
+handling can acquire a separate open-work metadata lock. Writers serialize changesets
+on the graph write lock even when a compile runs beside the server. See
 [concurrency](../compiler/graph.md#concurrency).
 
 ## Stop fence

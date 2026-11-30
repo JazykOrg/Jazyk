@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-jobs-x1re
+requirement: req:gui-jobs-y5cz
+statement: Force a queued job to panic. Its status becomes failed with the panic message in the result, and the worker starts the next job.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'A job whose run panics ends `failed` with the panic message as its result, and the worker goes on to the next job: nothing stays `running`.'

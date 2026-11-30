@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-policy-6kzd
+statement: Context walks breadth-first per axis in fixed order. Frontiers follow document order, with ID tie breaks. At budget it emits a handle.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'The walk is breadth-first per axis in a fixed order (`parents`, `mentions`, `requirements`, `related`, `members`), each frontier in document order (document link level, then path, then section order) with ties broken by id. Size accounting runs during the walk: when the next item would exceed the budget, the walk stops on that frontier and emits a handle instead.'

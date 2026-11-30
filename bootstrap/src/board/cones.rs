@@ -391,9 +391,9 @@ pub fn cone(store: &Store, target: &str) -> Cone {
 // derivation. Mirrors docs/compiler/reconciler.md#cones.
 pub fn cone_with(store: &Store, refs: &Refs, target: &str) -> Cone {
     let mut nodes: BTreeSet<String> = BTreeSet::new();
-    // The scope root's cone is the downward walk from every parentless entity of the
-    // scope: the whole scope, so the top level is regrouped only once everything in
-    // it has settled. A parentless entity has nothing above it to walk up to.
+    // A scope root's cone walks downward from every parentless entity in the scope.
+    // Readiness applies the GC cone blockers separately. A parentless entity has no
+    // ancestor to visit.
     let scope = scope_target(target);
     let seeds: Vec<String> = match (scope, goals::pair_members(target)) {
         (Some(s), _) => scope_root(store, s),

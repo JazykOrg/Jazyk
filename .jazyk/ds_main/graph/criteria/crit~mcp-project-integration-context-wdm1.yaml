@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-project-integration-context-wdm1
+requirement: req:mcp-project-integration-context-brzg
+statement: Integration context reports project/repo identity, branch and base commit, local changes and available actions, with unknown fields represented as null.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/project-integration-context
+  quote: Context identifies the project, repository URL, selected branch, default branch, base commit, local changes, and available integration actions. Unknown values remain null.

@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-referenced-assets-9xds
+statement: Input paths resolve from the document or from the project root on a leading slash. Query and fragment parts select the same file, and percent decoding preserves case.
+entities:
+- ent:referenced-assets
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    - A relative URL resolves against its document. A leading `/` resolves against the
+      project root. Query strings and fragments do not select different file bytes.
+      Percent-encoded filenames retain their exact case.

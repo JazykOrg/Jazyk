@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-the-requirements-r5rj
+statement: Entity pages show open diagnostic severity, message and triage for the entity and its requirements, plus mentions with verbatim quotes.
+entities:
+- ent:documentation-generation
+- ent:diagnostic
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: '- `## Open diagnostics`: every open diagnostic whose subjects include the entity or one of its requirements, with severity, message, and triage state. - `## Mentioned in`: the sections that mention the entity, with the verbatim quotes.'

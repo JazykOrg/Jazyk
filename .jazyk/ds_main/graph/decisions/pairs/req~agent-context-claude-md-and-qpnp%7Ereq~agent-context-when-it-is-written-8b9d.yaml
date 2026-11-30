@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-context-claude-md-and-qpnp~req:agent-context-when-it-is-written-8b9d
+verdict: consistent
+statements:
+  req:agent-context-claude-md-and-qpnp: cc1c96d792cfcbc0
+  req:agent-context-when-it-is-written-8b9d: b05dcef7d61b14d6

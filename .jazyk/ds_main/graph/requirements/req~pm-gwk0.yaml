@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pm-gwk0
+statement: A tracker consumer reads the semantic graph through the loaded set and read tools to map it to issues, epics and boards.
+entities:
+- ent:project-management
+sources:
+- doc: docs/consumers/pm.md
+  section: /project-management
+  quote: |-
+    Project management maps the semantic graph onto a tracker (issues, epics, boards). It reads
+    the graph through the [loaded set](../compiler/context.md#the-loaded-set) and the
+    [read tools](../compiler/tools.md#read-tools), never the raw source files.

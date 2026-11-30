@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-capabilities-4t1n
+requirement: req:lsp-capabilities-s3ye
+statement: Recorded implementation and test anchors relocate in the open buffer and present every attached requirement on shared lines with links, criteria and verdicts. Missing anchors and removed requirements have no lens, and cross-set IDs stay qualified.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Recorded implementation sites and programmatic test names also expose traceability in source files. Each located anchor shows a clickable requirement code lens. Hovering its line shows the requirement card, its acceptance criteria, and each criterion''s recorded test link and verdict. Go to definition opens the original requirement quote, or its generated requirement heading when no quote is available. Shared lines expose every attached requirement. Anchors relocate against the open editor buffer. Lost anchors and requirements removed from the graph show no lens. Project-wide servers read every document set''s ledger and qualify requirement IDs. The VS Code adapter attaches to source files as well as Markdown. Other language servers keep providing their language features.'

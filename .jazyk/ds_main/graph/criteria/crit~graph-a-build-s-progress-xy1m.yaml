@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-a-build-s-progress-xy1m
+requirement: req:graph-a-build-s-progress-330v
+statement: Given an active local build has started sessions, spent tokens and parked a goal, its active run file exposes command, process and times, counts, in-flight batch details and the park reason.
+given: Given an active local build has started sessions, spent tokens and parked a goal,
+then: its active run file exposes command, process and times, counts, in-flight batch details and the park reason.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/a-build-s-progress
+  quote: '`run`, `command` (e.g. `compile`), `pid`, `startedAt`, and `updatedAt`; - `sessions` (the sessions the build started) and `tokens` (their spend); - `inFlight`: each batch the build has a session open on, with its id, goals, executor, class, tier, and `startedAt`; - `parked`: the goals this build parked so far, each with its `reason`.'

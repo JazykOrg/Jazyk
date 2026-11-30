@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-grouping-tools-gwvy
+requirement: req:tools-grouping-tools-ehak
+statement: A valid group or dissolve stages a containment changeset with provenance citing the members affected by the abstraction.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/write-tools/grouping-tools
+  quote: |-
+    Two write tools in the graph group build and unbuild
+    [levels](./concepts/levels.md#levels). A [grouping](./concepts/levels.md#groupings) is
+    an entity with derived provenance from its members and no mentions. Each tool stages
+    one changeset under the same gates as the other write tools. They serve the fan-out
+    variant of [`abstract-entity`](./goals/abstract-entity.md)
+    ([fan-out](./reconciler.md#fan-out)).

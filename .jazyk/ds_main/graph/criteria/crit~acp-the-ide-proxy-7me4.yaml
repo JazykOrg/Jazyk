@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-the-ide-proxy-7me4
+requirement: req:acp-the-ide-proxy-j2av
+statement: Capture a fixture IDE spawning Jazyk over stdio, Jazyk starting the configured downstream agent, and upstream file capabilities reflected in delegation.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-ide-proxy
+  quote: |-
+    `jazyk acp` is the process an IDE registers as its "Jazyk" agent. Upstream it serves
+    the protocol on stdio; downstream it drives the configured agent. In between:
+
+    - `initialize` passes through, recording the IDE's capabilities (file system support
+      decides whether [doc edit delegation](#doc-edit-delegation) is available).

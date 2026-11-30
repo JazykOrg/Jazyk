@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-pages-w9qg
+requirement: req:site-pages-bf8r
+statement: Inspect the site's primary content routes. The home page is the sole primary content page, with 404 serving error handling.
+when: Inspect the site's primary content routes.
+then: The home page is the sole primary content page, with 404 serving error handling.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/pages
+  quote: One page.

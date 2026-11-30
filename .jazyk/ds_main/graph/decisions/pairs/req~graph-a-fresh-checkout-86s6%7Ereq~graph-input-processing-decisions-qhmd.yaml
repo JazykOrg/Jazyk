@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-a-fresh-checkout-86s6~req:graph-input-processing-decisions-qhmd
+verdict: consistent
+statements:
+  req:graph-a-fresh-checkout-86s6: 2dfb2164a60e9081
+  req:graph-input-processing-decisions-qhmd: b06b1cdc60dc2d48

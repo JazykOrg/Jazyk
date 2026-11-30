@@ -1,0 +1,26 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-graph-decisions-7khj
+statement: Persistent decisions assert the judged evidence hash and lapse on relevant subject changes. Removed subjects sweep orphaned decisions. Separate files record lookalike, pair, review, conformance, structural and curation judgments.
+entities:
+- ent:change-records
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/committed-set-files-jazyk-set-id/graph-decisions-kind-id-yaml
+  quote: |-
+    A judgment a session or a person made on purpose, kept so no later build asks again.
+    Each decision records a hash of what it judged; once that changes, the decision no
+    longer applies and the question comes back by itself. A decision with no subject left in
+    the graph is deleted by the sweep.
+
+    | Kind | Decides | Lapses when |
+    |---|---|---|
+    | `lookalikes/<pair>.yaml` | Two entities with similar names are different things ([dedupe](./goals/dedupe-candidates.md#verdicts-are-remembered)). | Their lookalike score changes (a rename, a new alias, a new document mentioning them). |
+    | `pairs/<pair>.yaml` | Two requirements were judged against each other: consistent, or a diagnostic was filed ([rejudge-pair](./goals/rejudge-pair.md)). | Either statement changes. |
+    | `reviews/<id>.yaml` | An entity's definition, parent, and attributes were reviewed against its requirements ([review-entity](./goals/review-entity.md)). | The entity's facts change. |
+    | `conformance/<id>.yaml` | An instance was checked against its type ([conform-instance](./goals/conform-instance.md)). | The instance or its type changes. |
+    | `structure/<id>.yaml` | A requirement naming several entities states no structural link between them ([declare-edges](./goals/declare-edges.md)). | The statement changes. |
+    | `curation/<id>.yaml` | The nodes a curated view's query matched were reviewed: kept or excluded ([curate-view](./goals/curate-view.md)). | The query matches a node it does not list. |
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: '`graph/decisions/<kind>/<file id>.yaml`: one judgment made on purpose so no later build asks again: two similar entities kept apart (`lookalikes/`), two requirements judged against each other (`pairs/`), an entity reviewed (`reviews/`), an instance checked against its type (`conformance/`), a requirement judged not structural (`structure/`), a curated view''s query matches reviewed (`curation/`). Each records a hash of what it judged and lapses when that changes ([the .jazyk folder](./jazyk-folder.md#graphdecisionskindidyaml)).'

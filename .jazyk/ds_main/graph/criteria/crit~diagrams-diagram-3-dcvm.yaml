@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-diagram-3-dcvm
+requirement: req:diagrams-diagram-3-zw5c
+statement: The reference Order state output has a directed arrow from placed to held labeled payment declined.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-3
+  quote: 'placed --> held : payment declined'

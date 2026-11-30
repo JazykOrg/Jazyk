@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:curate-view-gate-3shm
+statement: Inspect purpose, area and members before retaining a query match or saving a reasoned exclusion. Keep ordinary validation and delete a view only when it no longer serves a purpose, with a concrete reason.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/goals/curate-view.md
+  section: /the-curate-view-goal/gate
+  quote: The model inspects the view's purpose, area and existing members before choosing. Keep a match in membership or save an exclusion with a concrete reason. Queries and exclusions retain their ordinary validation gates. Delete a diagram only when its explanation no longer serves a purpose, with a reason.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-6t6p
+requirement: req:diagrams-p0dh
+statement: Update an authored view’s member list and purpose. Its diagram reflects those choices while the rendering implementation still determines geometry.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams
+  quote: A view records the question, membership and presentation intent chosen by a session or human. Geometry remains renderer-owned.

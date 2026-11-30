@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-4bfs
+statement: Pipeline manifests protect owned files from support overwrite. Shared entries use explicit preserve-first promotion.
+entities:
+- ent:file-ownership-and-conventions
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - A pipeline manifest step never silently overwrites an owned file with support
+      content, this goal's own product and tests included. Reclassifying a real existing
+      composition point uses the explicit preserve-first record above.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-serving-m2ns
+statement: Raw file responses use a sandbox content security policy and nosniff header.
+entities:
+- ent:local-gui-serving
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: 'A file served as its bytes (`GET /api/deliverable/raw`, `GET /api/out/file`, `GET /api/project/file`, `GET /api/project/raw`) carries `Content-Security-Policy: sandbox` and `X-Content-Type-Options: nosniff`. A file opened directly in a tab (an SVG with a script, an HTML page) then runs no script with the API''s origin, and the browser never guesses a type the server did not name.'

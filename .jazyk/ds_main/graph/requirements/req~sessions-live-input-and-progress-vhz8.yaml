@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-live-input-and-progress-vhz8
+statement: Steering retains separate input identities and delivery events, merges adjacent human text only for role alternation, and preserves native tool roles and call identities.
+entities:
+- ent:session-execution
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/live-input-and-progress
+  quote: Steering keeps separate input identities and delivery events. Adjacent human text is joined into one user message in model history when a template requires alternating roles. Native tool results retain their tool role and call identity. The embedded ACP agent applies the same shaping to initial MCP instruction blocks and the first human prompt.

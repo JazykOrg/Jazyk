@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-storage-layout-xc97
+requirement: req:graph-storage-layout-a20d
+statement: Read a reflected source record and compare it with local build status. The source record has no whole-file hash or line numbers; line positions come from raw text and the file hash resides in local build state.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: A record holds no line numbers and no whole-file hash, so an edit to one section changes only that section's entry. A load recomputes each section's `lines` from the `raw` texts in document order. The content hash of the source file at last reconcile is local, in `local/build.yaml`.

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-2zar
+statement: Native hosted Workspace provides the same loader, graph, API, gates and reconciler as CLI/browser, while project storage, accounts, subscriptions and scheduling belong to the host. Local use needs no service.
+entities:
+- ent:hosted-runtime
+- ent:reconciler
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime
+  quote: The native library exposes `hosted::Workspace` for a service that owns project storage, accounts, subscriptions, and scheduling. It uses the same project loader, graph store, API operations, goal gates, and reconciler as the CLI and browser. The service is separate from the engine. A local installation needs no service.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:ratify-retract-kmcg
+requirement: req:ratify-retract-r1a8
+statement: Retracting a grouping entity with a parent moves its quoted references and children to the parent, writes a redirect and journals the moved children. Retraction of a root that still has quoted references is refused.
+kind: boundary
+source:
+  doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/the-human-path/retract
+  quote: 'Quoted requirements that referenced a retracted entity are re-pointed to its `parent` in the same changeset, so no quoted fact is orphaned and the parent''s `review-entity` goal judges the result; an entity with no parent cannot be retracted while quoted requirements reference it, and the refusal names them. A retracted entity that holds children (a [grouping](../concepts/levels.md#groupings)) dissolves exactly as `dissolve_entity` would ([write tools](../tools.md#write-tools)): its children reparent to its parent (parentless when the grouping was top-level), the entity tombstones with a redirect to that parent, and the `ratify` entry journals the dissolution as a `dissolve_entity` mutation with the children moved, so the reparent flip replays from the journal.'

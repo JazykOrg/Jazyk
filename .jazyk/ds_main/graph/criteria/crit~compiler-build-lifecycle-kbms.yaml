@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-build-lifecycle-kbms
+requirement: req:compiler-build-lifecycle-shef
+statement: Settle the compile cone of a GC goal and commit a relevant GC change. Its burst may run and reopen affected compile work, subject to cycle protection.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: 'As each cone''s compile goals settle, its GC goals become ready and run in a burst (`gc burst: <kind> <target> (<count> > <limit>)`). A GC commit can reopen compile goals; the loop runs compile for that cone and comes back, bounded by flip detection and budgets.'

@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-eptv
+requirement: req:gen-114t
+statement: Given authored requirements specify a supported non-software deliverable and an appropriate medium, generation can record that deliverable and its criterion evidence without requiring source code as the product.
+given: Given authored requirements specify a supported non-software deliverable and an appropriate medium,
+then: generation can record that deliverable and its criterion evidence without requiring source code as the product.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation
+  quote: |-
+    The end product is called the deliverable. It is usually code, but the workflow does not
+    assume software: a book, a schematic, a course.

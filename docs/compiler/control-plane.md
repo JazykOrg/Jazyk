@@ -32,9 +32,9 @@ The service owns project scheduling and snapshot persistence.
   scopes approved for [decompilation](../consumers/decompile.md#triggering).
 
 The document hash inventory follows the parser's
-[format handlers](./parsing.md#format-handlers). Unsupported matched files are not
-documents. Supported files that cannot be read carry an unreadable marker instead
-of a content hash, so a release cannot make their stored content current.
+[format handlers](./parsing.md#format-handlers) and includes matched opaque inputs.
+Files that cannot be read carry an unreadable marker instead of a content hash,
+so a release cannot make their stored content current.
 
 In `auto` mode nothing is gated. In `manual` mode a change still updates the board
 (dirty sets are hashing, no model runs), but its goals carry `blocked {on: release}`
@@ -47,7 +47,9 @@ until a release approves them:
   it to the hash after, since the commit absorbed the new text and nothing in it
   waits to be read.
 - A `generate` goal is blocked until `released.generate` equals the graph's current
-  generation. A commit moves the generation, so new graph facts gate new generation
+  generation. At generation zero, the control file must also record an explicit
+  generation release in `released.generate_zero_approved`. A missing marker or a
+  legacy zero alone leaves manual work gated. A commit moves the generation, so new graph facts gate new generation
   work until the next release. The generate release first syncs the documents on disk
   into the store, writing the pending `edit` entry a build would write, and approves
   the generation that results, so the approval covers the state the human sees. A
@@ -102,6 +104,8 @@ with the release that would lift it, `begin_goals` refuses a blocked goal with a
 [verdict](./compilation.md#convergence) as `blocked` and never hold a
 [cone](./reconciler.md#cones).
 
+Control Plane: The Control Plane records workflow policy and releases and tells engine workers and frontends what work is authorized and active.
+
 ## Workers and open work
 
 Nothing claims work. Any number of workers (the internal loop, an MCP agent, a chat
@@ -127,8 +131,9 @@ Commits serialize publication. Later commits merge fields and report overwrites
   write tools limited to those goals. It takes nothing from anyone. Releases still
   gate it ([modes and releases](#modes-and-releases)): a release is an approval, not
   a lock.
-- The store's commit lock (`.lock`) is the one mutual exclusion. It is held only while
-  one changeset applies ([concurrency](./graph.md#concurrency)).
+- The store's commit lock (`local/.lock`) serializes graph changeset publication
+  ([concurrency](./graph.md#concurrency)). Native `local/.open.lock` separately
+  serializes persisted open-work receipt checks and updates.
 
 ## Concurrent work
 
@@ -155,14 +160,15 @@ run cheap while GC judgment runs on the strongest model available. E.g.:
 agent = "embedded"
 
 [executors]
-gc = "claude-code"
+gc = "claude"
 reconcile-section = "embedded"
 ```
 
 Resolution for one goal kind, first match wins: the `--agent` flag, `JAZYK_ACP_AGENT`,
-`[executors].<kind>`, `[executors].<class>` for the kind's class, `[acp] agent`, the
-built-in default. The scheduler resolves the executor per kind before it batches, and
-goals whose kinds resolve to different executors never share a batch
+the project then global `[executors].<kind>`, the project then global
+`[executors].<class>`, and the [ACP agent fallback](./project-settings.md#acp).
+The scheduler resolves the executor per kind before it batches. Goals whose kinds
+resolve to different executors never share a batch
 ([batching](./reconciler.md#batching)), so every batch has exactly one executor. The
 resolved profile is recorded on the session's trace and its worker file, and per-kind
 cost accounting in `build.yaml` (`costs.by_kind`, `costs.by_class`) is what makes the
@@ -188,8 +194,9 @@ retains job identity, budgets, input receipts and the event cursor.
 
 ## Persisted open work
 
-Open work has a stable ID independent of batch and worker IDs. The native registry
-is `local/open/<work-id>/manifest.yaml` plus an append-only staged event log.
+Open work has a stable ID independent of batch and worker IDs. The native local
+[registry](jazyk-folder.md#open-changeset-records) stores the manifest, full event
+log and compact heartbeat lease under `local/open/<work-id>/`.
 Hosted work uses the host record store. Browser work uses its in-memory workspace;
 process-exit survival requires host persistence. Every accepted mutation is saved
 before the tool replies. TTL and heartbeat values belong in `limits.rs`.
@@ -199,3 +206,5 @@ when execution detaches. Expired records remain inspectable, unlocked and availa
 for explicit adoption or discard. Adoption changes the owner epoch atomically and
 records both identities. Active foreign work cannot be discarded. Resume requires
 the current owner's receipt. Discovery never refreshes expiry.
+
+Persisted Open Work: Persisted Open Work keeps staged graph changes under a stable work ID and restores them only under their fenced owner.

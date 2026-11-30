@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-manual-releases-6tc3
+requirement: req:distribution-manual-releases-6437
+statement: Inspect release smoke steps for PDF loading and diagram rendering on both extracted and cached layouts without model calls, and confirm the post-publication checklist covers clean public npm and archive installations.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: Smoke checks cover PDF loading and diagram rendering without model calls, both in an extracted archive and in the launcher download cache. After publication, verify clean npm and archive installations from public URLs.

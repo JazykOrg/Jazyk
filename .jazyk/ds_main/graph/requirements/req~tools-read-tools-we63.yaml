@@ -1,0 +1,27 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-read-tools-we63
+statement: Entity/view search is deterministic, ranking name normalization and aliases before overlap. Supports multiple ordered queries, up to eight results each, and empty-hit inventories with kind-appropriate next steps including staged nodes.
+entities:
+- ent:mcp-read-tools
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/read-tools
+  quote: |-
+    `search({query, kind?})`: deterministic lookup over names and aliases: normalized
+      exact match, then alias, then substring, then token overlap. `kind` narrows to
+      `entity` (default) or `view` (matched on `title`). Returns `{hits}`, up to 8
+      `{id, name, definition}` entries. `queries: [..]` in place of `query` answers
+      several names in one call as `{results: [{query, hits, ...}]}`, one entry per
+      query in order, so the search-before-create doctrine costs one round per section,
+      not one per name. No embeddings, no LLM. A miss is an answer, not a
+      dead end: `hits` is empty and the result carries an inventory of the requested
+      kind, including staged nodes, with up to 25 ids and names. Entity misses return
+      `entityCount`, `entities`, and a `next` line guiding reuse or creation of an entity.
+      View misses return `viewCount`, `views`, and a `next` line guiding `get_view` with
+      a listed id, or reading entities and requirements directly with `get_entity` or
+      `load`. A view miss never suggests creating an entity. When the view inventory is
+      truncated, the caller can refine the query to find an unlisted title. A bare empty
+      list reads as "ask again", and models loop on it; the inventory and next step
+      let the caller proceed.

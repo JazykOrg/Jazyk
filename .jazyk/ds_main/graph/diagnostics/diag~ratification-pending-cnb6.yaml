@@ -1,0 +1,26 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-cnb6
+rule: ratification-pending
+severity: info
+subjects:
+- ent:acp-embedded-agent
+message: ent:acp-embedded-agent is derived and no document states it.
+reasoning: The embedded ACP agent adapts the shared runtime to the ACP session lifecycle, MCP connections, model selection and ACP child-turn updates. These exact source-backed responsibilities preserve existing secondary roles. (from ent:acp-agent, req:acp-choosing-a-model-3pvb, req:acp-choosing-a-model-c9fj, req:acp-sub-agent-updates-a6nr, req:acp-sub-agent-updates-hs6m, req:acp-sub-agent-updates-m213, req:acp-sub-agent-updates-mzy1, req:acp-sub-agent-updates-pp6s, req:acp-the-embedded-agent-2ey4, req:acp-the-embedded-agent-74x6, req:acp-the-embedded-agent-nfqc, req:acp-the-embedded-agent-rj74, req:acp-the-embedded-agent-s4rf, req:acp-the-embedded-agent-s5dz, req:acp-the-embedded-agent-xj51, req:acp-the-embedded-agent-y7wy)
+lifecycle: resolved
+prompt:
+  question: 'Should docs/frontends/acp.md state it? "ACP embedded agent: The embedded ACP agent adapts the shared runtime to the ACP session lifecycle, MCP connections, model selection and ACP child-turn updates."'
+  options:
+  - label: Insert into docs/frontends/acp.md /acp/the-embedded-agent
+    edit:
+      doc: docs/frontends/acp.md
+      section: /acp/the-embedded-agent
+      old_text: ''
+      new_text: 'ACP embedded agent: The embedded ACP agent adapts the shared runtime to the ACP session lifecycle, MCP connections, model selection and ACP child-turn updates.'
+  - label: Retract
+    answer: retract
+  freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/frontends/acp.md /acp/the-embedded-agent
+  status: applied

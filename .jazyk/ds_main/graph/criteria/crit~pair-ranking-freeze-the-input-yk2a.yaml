@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pair-ranking-freeze-the-input-yk2a
+requirement: req:pair-ranking-freeze-the-input-8d23
+statement: Given the exporter freezes lexical ranking candidates before judgments, its inputs use pre-review lexical evidence and omit gate outcomes, decisions and live readiness.
+given: Given the exporter freezes lexical ranking candidates before judgments,
+then: its inputs use pre-review lexical evidence and omit gate outcomes, decisions and live readiness.
+kind: positive
+source:
+  doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/freeze-the-input
+  quote: |-
+    Use lexical neighbor scores from the [pair scorer](../compiler/reconciler.md#pairs).
+    Use a cohort of lexical candidates with real scores. Board priority, waiting
+    position, sticky status, zero scores substituted for sticky-only pairs, previous
+    decisions, diagnostics, merge redirects, and gate outcomes can expose review
+    outcomes. Keep those fields out of the candidate export. The score baseline is
+    the lexical part of pair ordering. Pinned work and cap scheduling are outside the
+    comparison.

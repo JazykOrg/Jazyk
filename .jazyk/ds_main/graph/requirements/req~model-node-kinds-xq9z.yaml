@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-node-kinds-xq9z
+statement: Diagnostics are persistent graph judgment records. Goals represent derived work.
+entities:
+- ent:semantic-graph
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: 'Diagnostic: a recorded judgment (a contradiction, an ambiguity, a conformance finding, a pending decision). Diagnostics are nodes, so they are sticky by construction. Diagnostics record findings and questions. [Goals](./reconciler.md#goal-derivation) carry work and are never stored.'
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic
+  quote: 'A diagnostic is a first-class node recording a judgment: a contradiction, an ambiguity, a conformance finding, a pending decision, an uncovered section. Because diagnostics are nodes, they keep their id across builds and get edited, not regenerated. Human triage survives recompilation by construction. Diagnostics record findings and questions; [goals](../reconciler.md#goal-derivation) carry work and are never stored.'

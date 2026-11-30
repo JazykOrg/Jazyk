@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-requirement-source-tools-3qfy
+requirement: req:tools-requirement-source-tools-cdtv
+statement: Adding or removing an exact attached source leaves the obligation hash unchanged. A duplicate outcome names a supported merge with explicit keep, absorb and reason.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/requirement-source-tools
+  quote: |-
+    `upsert_requirement` accepts a section and quote and unions that source on its
+    natural-key match. `add_requirement_source` accepts `id`, `section`, and `quote`.
+    `remove_requirement_source` accepts `id`, `section`, `quote`, and `reason`.
+    `merge_requirements` accepts `keep`, `absorb`, and `reason`. Source attachment
+    and removal preserve obligation hashes. A duplicate pair verdict merges its sides.

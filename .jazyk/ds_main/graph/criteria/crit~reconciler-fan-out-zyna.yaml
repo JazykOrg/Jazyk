@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-fan-out-zyna
+requirement: req:reconciler-fan-out-smc6
+statement: Given a fan-out target has candidate partitions, source-backed children and an existing group, its hints show the fan-out count, partition cohesion, member stereotypes and source locations, and the existing group.
+given: Given a fan-out target has candidate partitions, source-backed children and an existing group,
+then: its hints show the fan-out count, partition cohesion, member stereotypes and source locations, and the existing group.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/fan-out
+  quote: '- Hints: the fan-out count, the candidate partitions with their cohesion scores, the members'' stereotypes, the section of the node''s own document that lists each member and the document each member is mentioned in most (documents and headings are strong naming hints, see [naming](./concepts/levels.md#naming)), and any existing grouping under the node ([groupings](./concepts/levels.md#groupings)).'

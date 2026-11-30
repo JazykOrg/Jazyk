@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-chat-p9bm
+requirement: req:wasm-chat-hh7x
+statement: Send a second prompt while the first browser chat turn is running. The overlapping prompt conflicts instead of starting another turn.
+when: Send a second prompt while the first browser chat turn is running.
+then: The overlapping prompt conflicts instead of starting another turn.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/chat
+  quote: '- `POST /api/chat/sessions/{id}/prompt` runs one turn: `crate::harness::run_loop_with_instructions` with the serving''s tools and a dispatch closure that calls `tools/call` on it, against the page''s model through [the bridge](#the-model). The first turn opens with the serving''s instructions, so the model knows which project it is in and which tools move the prose. A prompt sent while a turn runs is answered `409` by the page, since the worker is inside the turn and runs one at a time. - The loop runs as a conversation: a prose reply after tool calls is the answer and ends the turn. The finish nudge a worker session gets ([the embedded agent](./acp.md#the-embedded-agent)) would hold the answer back and ask for a one-line summary in its place. The other nudges (an announced action, an empty reply, a cut call) still apply.'

@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-chat-tools-pwcy
+requirement: req:tools-chat-tools-7qby
+statement: With valid explicit human authority, retracting a decree deletes an invented node or restores the prior fact and quote. Limit bumps require a valid registry key and a positive value above the current threshold.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/chat-tools
+  quote: |-
+    `retract_decree({id, reason})`: undo one decree. A node created by decree is deleted;
+      a field decreed over a quoted fact returns to the prior value and source the decree's
+      journal entry recorded. The open `ratify` goal closes.
+    - `bump_limit({id, limit, value, note?})`: raise one node's own threshold above the
+      [built-in limit](./graph.md#per-node-bumps): `limits: {<limit>: value}` on the
+      entity or view, recorded with decree provenance in the journal. The `limit` must be
+      a registry name that applies to the node's kind, `value` positive. This is how a
+      size goal is dismissed: the goal stops deriving until the count crosses the raised
+      threshold.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:ratify-give-instructions-ed35
+requirement: req:ratify-give-instructions-fr8q
+statement: Give a freeform reply pointing to existing prose for a pending criterion. Verify it becomes a handling instruction and the exact supporting quote can replace derived provenance without pasting the reply into the document.
+kind: positive
+source:
+  doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/the-human-path/give-instructions
+  quote: 'A freeform reply records `answer.status: handling` and follows the ordinary [answer-session path](./answer.md#reply). Accept and retract remain deterministic. The reply is an instruction to the agent, not replacement prose. "This is already stated, link the existing text" asks the agent to find the supporting passage and link the pending criterion with `update_criterion`, `section`, and `quote`. No document edit is needed for that link. If the prose does not support the whole criterion, the agent explains the gap and refines the question rather than inserting the instruction or silently accepting the proposal. Handling a reply has the same approval and cost rules as other answer sessions.'

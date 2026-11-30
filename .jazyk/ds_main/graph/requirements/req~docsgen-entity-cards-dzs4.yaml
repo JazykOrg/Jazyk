@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-entity-cards-dzs4
+statement: Entity cards offer hierarchy, context, relationships, flows, siblings, children and more navigation.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/entity-cards
+  quote: Cards provide Sits in, In context, Inside, Relationships, Flows, Siblings, Children and More.

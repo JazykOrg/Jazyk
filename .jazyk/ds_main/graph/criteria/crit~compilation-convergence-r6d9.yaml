@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-convergence-r6d9
+requirement: req:compilation-convergence-ppx6
+statement: Compare mandatory fan-out that remains open to optional fan-out on the same settled graph. The mandatory work prevents convergence, while optional fan-out appears only in advice counts.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: 'A mandatory [fan-out](./reconciler.md#fan-out) goal ([`abstract-entity`](./goals/abstract-entity.md) on a node, or on `scope:<scope>` for the top level) open or failed blocks `converged`: it is a mandatory GC goal, and the rule above already counts it. An optional fan-out goal rides under `optional`.'

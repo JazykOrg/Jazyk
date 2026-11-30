@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-rendering-beve~req:diagrams-the-renderer-x8th
+verdict: consistent
+statements:
+  req:diagrams-rendering-beve: 55f9eec2093beb2b
+  req:diagrams-the-renderer-x8th: a9f9a3d6edc6d23a

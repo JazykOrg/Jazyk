@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-matching-and-file-aewk
+statement: Normalize paths within project, rejecting absolute paths, traversal and escaping symlinks. External sources require a mount contract; compiler outputs, caches, config and existing mandatory exclusions stay out of documents.
+entities:
+- ent:document-set
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: Normalize paths relative to the project. Reject absolute paths, traversal outside it, and symlinks escaping it. External folders require a later mount contract; choosing a common parent project is the initial way to include sibling folders. - Compiler state, archives, `.git`, build caches, and existing mandatory exclusions remain ineligible. A selected file with no text handler compiles as an opaque whole-file input. Config is a project file, not doc input.

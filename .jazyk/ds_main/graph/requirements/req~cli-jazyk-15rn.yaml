@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-15rn
+statement: Launcher rows show names and a preview describes the current action and files. Moving selection updates the preview and earlier options remain in terminal scrollback.
+entities:
+- ent:cli-launcher
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk
+  quote: Rows show names only. One line below the menu describes the highlighted action and the files it will configure. Moving the cursor updates that line. Earlier choices remain in terminal scrollback; there is no selected-items panel.

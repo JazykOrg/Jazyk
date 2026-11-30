@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-results-4pvg
+statement: A completed sub-agent turn returns its final reply, a failed turn returns the error, and cancellation returns cancelled.
+entities:
+- ent:sub-agents
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/results
+  quote: 'A sub-agent''s result is the final reply of its turn: `completed` with the reply text, `failed` with the error, or `cancelled`.'

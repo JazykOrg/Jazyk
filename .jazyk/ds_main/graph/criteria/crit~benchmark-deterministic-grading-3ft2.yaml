@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-deterministic-grading-3ft2
+requirement: req:benchmark-deterministic-grading-eax6
+statement: Given a fixture plants a known verdict and the submitted LLM judgment disagrees, the checker marks the case incorrect against the fixture ground truth.
+given: Given a fixture plants a known verdict and the submitted LLM judgment disagrees,
+then: the checker marks the case incorrect against the fixture ground truth.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/deterministic-grading
+  quote: There is no LLM judge grading answers. A benchmark graded by a model would inherit the weakness it is supposed to measure; the verification tier grades a model's judgment against planted ground truth, which is judgment measured by code.

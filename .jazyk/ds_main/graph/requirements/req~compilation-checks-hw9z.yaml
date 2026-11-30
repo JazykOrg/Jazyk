@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-hw9z
+statement: Extraction instability detects natural keys deleted and recreated across recent builds.
+entities:
+- ent:deterministic-checks
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: '`unstable-extraction`: a natural key deleted and recreated across recent builds ([flip detection](./reconciler.md#flip-detection)).'

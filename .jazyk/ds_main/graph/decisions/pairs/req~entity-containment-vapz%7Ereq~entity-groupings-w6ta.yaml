@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:entity-containment-vapz~req:entity-groupings-w6ta
+verdict: consistent
+statements:
+  req:entity-containment-vapz: 0393d4a97ce03541
+  req:entity-groupings-w6ta: 63313be26a0c433e

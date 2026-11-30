@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-change-records-gvtj
+requirement: req:graph-change-records-s45s
+statement: Given an open change arose from a known local commit and an independent disk finding has no local cause, the open change retains its cause in local/run.yaml and the disk finding is recomputed in memory.
+given: Given an open change arose from a known local commit and an independent disk finding has no local cause,
+then: the open change retains its cause in local/run.yaml and the disk finding is recomputed in memory.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: subject, and the evidence, which becomes the goal's `change`. Findings without a local commit cause are re-derived in memory. Open records caused by local commits persist in `local/run.yaml`.

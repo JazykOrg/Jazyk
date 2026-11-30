@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-executors-zyft
+statement: Resolve profiles before batching. All goal kinds in one batch share a profile and the worker session runs against that agent.
+entities:
+- ent:acp-worker-sessions
+- ent:session
+- ent:batching
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/executors
+  quote: |-
+    A [goal batch](../compiler/reconciler.md#batching) resolves to one executor. The
+      scheduler resolves the executor per kind before it batches and never groups goals
+      whose kinds resolve to different profiles into one batch, so a worker session is
+      created against exactly one agent.

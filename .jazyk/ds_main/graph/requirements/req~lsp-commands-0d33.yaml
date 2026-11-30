@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-commands-0d33
+statement: GUI-backed LSP compile starts a visible, queued, cancellable GUI job. Stdio compile uses resolved LLM configuration, refuses a concurrent build and cancels on exit at a commit-safe boundary.
+entities:
+- ent:language-server
+- ent:gui
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/commands
+  quote: '- Inside the [GUI server](./gui.md) (the editor''s `/lsp` WebSocket), the build is a GUI [job](./gui.md#jobs), queued, cancellable, and visible like any other. - Over stdio, the server runs it with the LLM settings `jazyk lsp` resolved from its flags, the environment, and the configuration. A second call while it runs is refused. On `exit` the server cancels it and waits for it to stop at a boundary, so no build is cut off mid-commit.'

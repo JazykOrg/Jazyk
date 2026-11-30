@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-watch-jcbw
+statement: An incomplete watch build retries with backoff from 30 seconds up to five minutes, reset by file changes. It uses the selected sets’ verdicts and resumes parked goals first.
+entities:
+- ent:cli-compilation-and-release
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-watch
+  quote: A build that ends `incomplete` (work parked, e.g. by a transient endpoint outage) retries on its own with backoff (30s doubling to 5 minutes, reset by any file change) instead of idling until the next edit. The verdict that decides it is the named set's with `--set`, otherwise that of each set the watch compiles (the sets the paths claim, or every set). [Parked goals](../compiler/reconciler.md#parked-and-failed) resume first. Unfinished work is never silent, and watch is the loop that owns resuming it.

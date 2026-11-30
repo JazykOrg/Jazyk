@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-the-subject-is-58dr
+statement: Extraction skips completed historical events and concepts appearing only in historical context, and captures standing rules.
+entities:
+- ent:extraction
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/the-subject-is-whatever-the-documents-describe
+  quote: 'History is the other counterweight. A sentence reporting a completed past event states no obligation on the subject today: only the standing rules such prose hides are extracted, and nothing mentioned only in history is minted.'

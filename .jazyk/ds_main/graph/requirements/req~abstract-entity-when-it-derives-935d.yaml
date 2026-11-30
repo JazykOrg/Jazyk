@@ -1,0 +1,38 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-when-it-derives-935d
+statement: Fan-out counts direct children or parentless entities in a scope against soft nine and hard fifteen, deriving optional and mandatory work respectively and ending it below soft without a session. It targets the parent or a stable scope root; the cone is the subtree or whole scope, and readiness follows the GC gating rule for open or parked compile blockers. Leaves reconcile first, groupings form cone by cone, and each new level becomes eligible for diagram review afterward.
+entities:
+- ent:grouping
+- ent:containment-level
+- ent:scheduler
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/when-it-derives
+  quote: |-
+    - The limit: `children-per-entity`, soft 9, hard 15, counting the entities whose
+      `parent` is the node; the scope root counts its parentless entities under the same row
+      ([the registry](../graph.md#the-registry)).
+    - Crossing soft derives the goal optional; hard escalates it to mandatory; dropping
+      back under soft ends it without a session, the level-triggered rule of [created when](#created-when). The reconciler's
+      [fan-out](../reconciler.md#fan-out) derivation names the finding and the target form.
+    - Target: the node whose children are over the limit, or `scope:<scope>` for the top
+      level (`g:abstract-entity:scope:public` for the default scope). The cone is the node's
+      subtree or the whole scope for the root form. The goal is ready when no open or
+      parked compile work blocks that cone under [GC gating](../reconciler.md#gc-gating).
+      Leaves reconcile first, groupings form cone by cone, and each new level becomes
+      eligible for diagram review after.
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/the-scope-root
+  quote: The scope root counts its parentless entities under `children-per-entity`, the same row as any node. Crossing it derives the `fan-out` goal on `scope:<scope>`, and the goal's cone is the whole scope.
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/levels
+  quote: A level is bounded by the `children-per-entity` limit ([limits](../graph.md#limits)). Crossing the soft threshold derives an optional [`abstract-entity`](../goals/abstract-entity.md) goal on the node with the `fan-out` change; crossing the hard threshold makes it mandatory ([escalation](../reconciler.md#escalation)). Dropping back under the soft threshold ends the finding without a session.
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/fan-out
+  quote: |-
+    - The cone is the node's subtree, the downward walk from the node ([cones](#cones)).
+      The root form's cone is the whole scope. The goal is ready once the open or parked
+      compile work that blocks its cone under [GC gating](#gc-gating) has settled.
+      A level is regrouped over settled children.

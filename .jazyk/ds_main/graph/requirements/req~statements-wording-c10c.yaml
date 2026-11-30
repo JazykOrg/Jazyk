@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-wording-c10c
+statement: A statement names its subject and each relevant entity by entity name and references them. The subject entity must exist first.
+entities:
+- ent:statement
+- ent:entity
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: Entity-anchored. The subject appears by its entity's name, and so does every other entity the sentence names; the requirement references each of them. A statement whose subject is not an entity in the graph is not extractable until that entity exists.

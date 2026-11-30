@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:ratify-2gd1
+requirement: req:ratify-skkz
+statement: Inspect the scheduling and prompt catalog for a pending Ratify. It supplies no session skill or goal contract to a model.
+kind: positive
+source:
+  doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal
+  quote: 'Skill: none. No contract paragraph: `prompts/` carries no `ratify.md`.'

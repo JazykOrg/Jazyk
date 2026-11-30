@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-source-and-tbv7
+requirement: req:hosted-runtime-source-and-jwen
+statement: Project a workspace containing an otherwise eligible binary file. The binary is omitted from UTF-8 maps but remains available in the original snapshot and document selection.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/source-and-delivery-projections
+  quote: These two maps contain UTF-8 text. Binary authored files, documentation inputs, and ledger-owned assets stay in the full snapshot and are omitted from these text maps. They do not fail projection or prevent an upload from being saved. Document selection still applies to binary inputs. Committed compiler state must be valid UTF-8 text. Projection never deletes a file from the workspace.

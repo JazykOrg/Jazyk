@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-random-tmp-dxaz
+requirement: req:jazyk-folder-random-tmp-qwtq
+statement: Given a project configuration update commits, it atomically replaces the configuration using a Git-ignored project temporary file.
+given: Given a project configuration update commits,
+then: it atomically replaces the configuration using a Git-ignored project temporary file.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/project-files-jazyk/random-tmp
+  quote: |-
+    A new `jazyk.toml` while it is written; it is renamed over `jazyk.toml` at once and
+    never outlives the write. Ignored by git.

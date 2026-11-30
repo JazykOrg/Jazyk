@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:identity-operations-preserve-2049
+requirement: req:identity-operations-preserve-0yvb
+statement: Given abstraction moves existing requirements to a child entity, their existing IDs remain while their entity references change.
+given: Given abstraction moves existing requirements to a child entity,
+then: their existing IDs remain while their entity references change.
+kind: positive
+source:
+  doc: docs/compiler/concepts/identity.md
+  section: /identity/operations-preserve-identity
+  quote: |-
+    Re-parenting keeps the id. An [`abstract-entity`](../goals/abstract-entity.md) goal
+      that introduces a parent and moves detail under it edits `parent` on the children and
+      `entities` on the requirements; no node is recreated. See
+      [containment](../model/entity.md#containment).

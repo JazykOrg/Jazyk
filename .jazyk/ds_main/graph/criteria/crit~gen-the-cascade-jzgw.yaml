@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-cascade-jzgw
+requirement: req:gen-the-cascade-9ax8
+statement: Given a recorded edit causes a new ledger goal, ripple can trace that goal back to the edit's journaled cause.
+given: Given a recorded edit causes a new ledger goal,
+then: ripple can trace that goal back to the edit's journaled cause.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/the-cascade
+  quote: |-
+    Each arrow is a goal the board derives with its cause on record
+    ([edit paths](../compiler/compilation.md#edit-paths)); nothing in this loop is
+    remembered by a human, and `jazyk ripple` replays it
+    ([CLI](../frontends/cli.md#jazyk-ripple)).

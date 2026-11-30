@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:live-preview-dd9t
+statement: A successful commit publishes the actual authored graph. Failed, abandoned, and cancelled attempts discard staged display. Consumers clear provisional state on a project switch, stream reset, and job completion.
+entities:
+- ent:session
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/live-preview.md
+  section: /live-compilation-preview
+  quote: |-
+    A committed session publishes the store's actual authored nodes. Failed,
+      abandoned, and cancelled attempts discard their staged display. A consumer
+      clears provisional state on a project switch, stream reset, and job completion.

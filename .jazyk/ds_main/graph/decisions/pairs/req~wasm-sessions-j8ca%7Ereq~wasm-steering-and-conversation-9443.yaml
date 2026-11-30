@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-sessions-j8ca~req:wasm-steering-and-conversation-9443
+verdict: consistent
+statements:
+  req:wasm-sessions-j8ca: 48b557f2736d359f
+  req:wasm-steering-and-conversation-9443: 52e2e32ca768e5fb

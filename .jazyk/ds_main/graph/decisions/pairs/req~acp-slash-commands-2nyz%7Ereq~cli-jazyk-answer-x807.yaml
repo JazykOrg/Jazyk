@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-slash-commands-2nyz~req:cli-jazyk-answer-x807
+verdict: consistent
+statements:
+  req:acp-slash-commands-2nyz: 3244bc18aa4da457
+  req:cli-jazyk-answer-x807: 6011aaf73763fe88

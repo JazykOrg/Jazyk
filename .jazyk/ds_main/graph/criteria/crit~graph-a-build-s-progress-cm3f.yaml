@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-a-build-s-progress-cm3f
+requirement: req:graph-a-build-s-progress-wa8c
+statement: Given a build changes its in-flight state and token spend without committing a graph mutation, only local build progress reflects those updates and the committed graph remains identical.
+given: Given a build changes its in-flight state and token spend without committing a graph mutation,
+then: only local build progress reflects those updates and the committed graph remains identical.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/a-build-s-progress
+  quote: What a build is doing (its batches, the goals it parked when a budget ran out, its spend, its reopen counts) is not graph state. A local build keeps it in memory and in two machine-local kinds of file.

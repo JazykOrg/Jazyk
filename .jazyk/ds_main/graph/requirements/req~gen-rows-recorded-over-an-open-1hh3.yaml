@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-rows-recorded-over-an-open-1hh3
+statement: The contradicted flag retains record-time diagnostic evidence independently from test verdicts. Resolve the diagnostic and re-bind to clear it.
+entities:
+- ent:generation-ledger
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/rows-recorded-over-an-open-contradiction
+  quote: |-
+    - The flag is a record, never a verdict. A `verified` row that is `contradicted` is
+      verified against one side of a dispute. Resolving the diagnostic (an answer, a docs
+      edit) reworks the statement, [re-binds](./bind.md#when-binding-runs) the row, and
+      the next record clears the flag.

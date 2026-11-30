@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-budgets-and-thresholds-9c3x
+requirement: req:graph-budgets-and-thresholds-kc1v
+statement: Given a writer cannot acquire the store lock within 30 seconds, it reports store-busy instead of waiting indefinitely.
+given: Given a writer cannot acquire the store lock within 30 seconds,
+then: it reports store-busy instead of waiting indefinitely.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/budgets-and-thresholds
+  quote: 'The commit lock bounds are registry constants too: `STORE_LOCK_WAIT` is 30 seconds, the longest a writer waits for `.lock` before failing `store-busy`, and `STORE_LOCK_HOLD` is 60 seconds, past which a commit holding the lock is reported'

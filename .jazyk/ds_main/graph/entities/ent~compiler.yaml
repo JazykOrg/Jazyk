@@ -1,0 +1,29 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:compiler
+name: Compiler
+not_about:
+- req:acp-native-chat-sign-in-pt3c
+- req:acp-slash-commands-p76z
+- req:acp-switching-agents-8p07
+- req:cli-jazyk-monitor-mz3z
+- req:distribution-additional-package-e1sc
+- req:document-sets-matching-and-file-aewk
+- req:gui-api-d3hw
+- req:gui-product-file-markings-qcgd
+- req:hosted-runtime-source-and-jwen
+- req:hosted-runtime-source-and-tp56
+- req:mcp-compilation-over-mcp-e8d2
+- req:mcp-toolsets-tcpc
+- req:mcp-transcripts-xcvg
+- req:tools-conversational-repairs-zsye
+- req:wasm-building-4c6y
+- req:wasm-current-chat-instructions-tj4j
+parent: ent:jazyk
+mentions:
+- doc: docs/main.md
+  section: /jazyk/compiler
+  quote: The compiler reconciles
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-acp-bridge
+  quote: The executor is chosen per goal kind or per goal class through [`[executors]`](./project-settings.md#executors), so extraction can run on a cheap model while GC judgment runs on the strongest one available.

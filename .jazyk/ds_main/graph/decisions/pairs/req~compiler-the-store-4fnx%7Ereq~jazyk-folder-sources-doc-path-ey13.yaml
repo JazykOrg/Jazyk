@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-store-4fnx~req:jazyk-folder-sources-doc-path-ey13
+verdict: consistent
+statements:
+  req:compiler-the-store-4fnx: 9d0eac9db6d1b470
+  req:jazyk-folder-sources-doc-path-ey13: 6ee1c117eab6450e

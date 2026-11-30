@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:gui-jobs
+name: GUI jobs
+definition: GUI jobs queue and track editor work, including selected builds, workflows, and scoped verification.
+parent: ent:gui
+mentions:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'GUI jobs: GUI jobs queue and track editor work, including selected builds, workflows, and scoped verification.'

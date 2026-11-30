@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-section-tree-8c3k
+statement: Fences use matching character and length, with unclosed blocks running to the section end. Diagram children recognize PlantUML names or opening markers and owe independent coverage. Code children do not. Parent raw retains the entire fenced block.
+entities:
+- ent:parser
+- ent:compiler
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/section-tree
+  quote: |-
+    A fenced block (three or more backticks or tildes, closed by a fence of the same
+    character at least as long, or running to the end of its section when unclosed) is a
+    section of its own, a child of the section whose body holds it, ordered before that
+    section's subheadings. A block whose info string names PlantUML (`plantuml`, `puml`,
+    `uml`) or whose first line opens one (`@start...`) is a `diagram`
+    ([diagrams as input](./diagrams.md#diagrams-as-input)); any other fence is a
+    `code-block`. The block's `raw` is the block with its fences. The parent keeps its whole
+    body, the block included, so a quote locates in the section that states it and a change
+    inside a block dirties the block and its parent both. A `code-block` section derives no
+    reconcile goal and owes no coverage mark of its own (the parent's session reads the
+    block inside the body it covers); a `diagram` section does, as input of its own.

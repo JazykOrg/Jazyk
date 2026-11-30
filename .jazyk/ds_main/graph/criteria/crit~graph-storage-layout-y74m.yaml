@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-storage-layout-y74m
+requirement: req:graph-storage-layout-d9mb
+statement: Given a build's deterministic rendering and docsgen complete, their generated output lives under derived, separate from committed graph shards.
+given: Given a build's deterministic rendering and docsgen complete,
+then: their generated output lives under derived, separate from committed graph shards.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: '`derived/` holds what is rebuilt from the committed files: the derived graph kinds, diagrams, docsgen, the last-build copies, previews.'

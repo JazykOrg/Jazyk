@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-lifting-and-collapse-mapv~req:diagrams-the-emitters-fzf2
+verdict: consistent
+statements:
+  req:diagrams-lifting-and-collapse-mapv: 8c472e6afac16f31
+  req:diagrams-the-emitters-fzf2: ce3c0cdf87042289

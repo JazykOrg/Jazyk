@@ -9,12 +9,12 @@ runs next: it resolves, fails, or parks the goals it is handed
 scheduled work is [compilation's](./compilation.md) to describe; whether anyone may act
 on it is the [control plane's](./control-plane.md).
 
-The loop is level-triggered, not edge-triggered. Nothing about pending work is stored
-([what needs building](./graph.md#what-needs-building)). Every derivation reads the
-current documents, the current graph with its decisions and sources, and the
-[ledger](../consumers/gen.md#the-ledger), so a missed or duplicated change notification
-is harmless, any process computes the same board, an interrupted build resumes from any
-consumer, and a clone or a git merge needs no bookkeeping. Initial compilation is not a special case:
+The reconciler derives the goal board on every read
+([what needs building](./graph.md#what-needs-building)). It reads the current
+documents, graph decisions and sources, and [ledger](../consumers/gen.md#the-ledger).
+A missed or duplicated change notification does not alter the board for the same
+inputs. Pending alignment evidence and recoverable open changesets have their
+own stored records. A clone or Git merge carries the committed evidence. Initial compilation is not a special case:
 it is reconciliation against an empty graph. A rebuild with nothing changed derives zero
 goals and makes zero LLM calls.
 
@@ -67,6 +67,8 @@ Sections whose coverage is still `unprocessed` need no finding of their own:
 derive from it directly. A store whose version does not match the binary is upgraded,
 refused, or archived by [store version](./graph.md#store-version); an archived one starts
 from an empty graph, which is an ordinary dirty set with every section dirty.
+
+Dirty set: The Reconciler builds the dirty set from current documents and stored facts, and uses change records to identify what requires another reconciliation.
 
 ## Goal derivation
 
@@ -136,8 +138,8 @@ trace, and control plane are generic underneath it:
 - `kind`: the name. `class`: compile or GC. `unit`: what one target is (document,
   section, pair, entity, node, requirement, ledger row, view), so the board and the GUI
   can render it.
-- `derive_goals(store, findings) -> Vec<Goal>`: this kind's goals from the store and
-  the derivation's computed change records. Deterministic, idempotent, cheap.
+- `derive_goals(store, gen) -> Vec<Goal>`: this kind's goals from the store, including
+  its findings, and the generation settings. Derivation is deterministic and idempotent.
 - `ready(goal, board) -> Ready | Blocked(reason)`: the [readiness](#readiness) rule,
   the reason rendered as a sentence because every surface shows it.
 - `pack(store, batch)`: a batch's initially [loaded set](./context.md#the-loaded-set).
@@ -155,14 +157,14 @@ tool enqueues work: the model writes graph state, the harness derives the goals.
 Current graph state alone cannot say "revised since last judged". The decisions can: a
 judgment made on purpose is stored in the graph with a hash of what it judged
 ([decisions](./graph.md#what-needs-building)), and a derivation compares the hash with the
-graph now. Every derivation computes its change records in memory
-([change records](./graph.md#change-records)) from the documents and the sources (the
-dirty set), the graph and its decisions, the counts and the name index, the ledger
-comparison, and the [checks](./compilation.md#checks). Nothing writes a record, so
-nothing clears one.
+graph now. Derivation computes findings in memory from the documents, sources,
+graph decisions, counts, name index, ledger comparison, and
+[checks](./compilation.md#checks). Open [change records](./graph.md#change-records)
+caused by local commits persist in `local/run.yaml` and carry the local cause.
 
-- One finding per kind and subject. Several findings on one target with the same goal
-  kind fold into one goal whose `change` merges their details.
+- One finding per kind and subject, with one `threshold-crossed` finding per limit on
+  the subject. Several findings on one target with the same goal kind fold into one
+  goal whose `change` merges their details.
 - A goal is resolved when its finding stops: the session's commit changes the graph
   (the section is reconciled and its source synced, the dead member is retraced) or
   writes the decision the kind's gate asks for. The decision a resolved goal writes:
@@ -203,9 +205,9 @@ The kinds, what each is computed from, and what derives from it:
 | `lookalike` | entity pair | the name index over the threshold, no `lookalikes/` decision at or above the score | `dedupe-candidates` |
 | `query-match` | view | the view's query against its `curation/` decision | `curate-view` |
 
-No goal derives on a target an open `goal-failed` diagnostic names
-([parked and failed](#parked-and-failed)): the derivation keeps the finding and renders
-the goal `blocked {on: goal-failed}`.
+An open `goal-failed` diagnostic blocks the matching goal kind on its named target
+while the failure still applies ([parked and failed](#parked-and-failed)). The board
+retains the finding and shows that goal `blocked {on: goal-failed}`.
 
 `via` names how dirtiness reached the subject. The set is closed here, and every goal
 page draws its values from it:
@@ -278,8 +280,8 @@ matches its hash):
   entities can share every noun and few other words, because the shared names leave
   the token pool, but two entities alone are what every statement of one page shares
   (Payment and Order sit together in each payment rule), and a same-entity
-  restatement with no word in common is review-entity's catch, which reads the
-  entity's statements whole and deletes the same-document duplicate.
+  restatement with no word in common is review-entity's catch. It reads the entity's
+  statements whole and merges equivalent requirements while preserving their sources.
 - two transitions of one subject with different `from` or `to` never pair: they are
   siblings of one state machine, distinct by construction, and the machine's checks
   (`nondeterministic-transition`) judge their conflicts; six transition bullets of a
@@ -384,6 +386,8 @@ concrete example values shares no tokens with its opposite and derives no pair.
 waiting under the cap is not one of those: it opens later, and the review waits for it
 like any open pair.
 
+Requirement pairs: The Reconciler selects and tracks requirement pairs for judgment, preserving settled decisions while their evidence remains current.
+
 ### Fan-out
 
 An [`abstract-entity`](./goals/abstract-entity.md) goal derives on a node whose direct
@@ -405,9 +409,9 @@ and computes coupling; the model names and judges.
   proposes. A finding for another limit on the same node folds into the same goal, as
   findings do ([change records](#change-records)).
 - The cone is the node's subtree, the downward walk from the node ([cones](#cones)).
-  The root form's cone is the whole scope. The goal is ready under the GC rule, when no
-  compile goal is open or parked in the cone ([GC gating](#gc-gating)), so a level is
-  regrouped once, over settled children.
+  The root form's cone is the whole scope. The goal is ready once the open or parked
+  compile work that blocks its cone under [GC gating](#gc-gating) has settled.
+  A level is regrouped over settled children.
 - Hints: the fan-out count, the candidate partitions with their cohesion scores, the
   members' stereotypes, the section of the node's own document that lists each
   member and the document each member is mentioned in most (documents and
@@ -461,7 +465,7 @@ tools.
 | [`retrace`](./goals/retrace.md) | compile | 2 | M | node | `view-member-gone`, `node-deleted` |
 | [`conform-instance`](./goals/conform-instance.md) | compile | 2 | M | instance | `instance-changed` |
 | [`diagram-coverage`](./goals/diagram-coverage.md) | compile | 3 | O→M | area | unanswered diagram questions and source obligations |
-| [`derive-criteria`](./goals/derive-criteria.md) | compile | 4 | M | entity | a requirement with no criterion, or whose statement no longer matches the statement hash its derived criteria record, in a set with a nonempty `source` |
+| [`derive-criteria`](./goals/derive-criteria.md) | compile | 4 | M | entity | a requirement with stale criteria or with no criterion and no pending answer, in a set with a nonempty `source` |
 | [`bind`](./goals/bind.md) | compile | 4 | M | requirement | `ledger-stale` (`goal: bind`: no current row) |
 | [`generate`](./goals/generate.md) | compile | 4 | M | entity | `ledger-stale` (`goal: generate`: facts differ from the ledger, `unimplemented` rows) |
 | [`verify`](./goals/verify.md) | compile | 4 | M | ledger row | `ledger-stale` (`goal: verify`: the derived status says action) |
@@ -469,6 +473,7 @@ tools.
 | [`answer`](./goals/answer.md) | compile | 4 | B | diagnostic | `prompt-unanswered` |
 | [`declare-edges`](./goals/declare-edges.md) | gc | | O | requirement | `edges-missing` |
 | [`dedupe-candidates`](./goals/dedupe-candidates.md) | gc | | O | entity pair | `lookalike` |
+| [`consolidate-requirements`](./goals/consolidate-requirements.md) | gc | | O→M | requirement cluster | a near-identical requirement cluster meeting the size threshold |
 | [`curate-view`](./goals/curate-view.md) | gc | | O | view | `query-match` |
 | [`split-view`](./goals/split-view.md) | gc | | O→M | view | `threshold-crossed` (view limits) |
 | [`abstract-entity`](./goals/abstract-entity.md) | gc | | O→M | entity | `threshold-crossed` (entity limits, state limit; the [fan-out](#fan-out) form on a node or on `scope:<scope>`) |
@@ -480,6 +485,8 @@ data needs no retrace: [relationships](./model/relationship.md#recompute), state
 machines and query membership recompute at commit.
 Decompilation stays outside the board: draft work is released per scope
 ([decompilation](../consumers/decompile.md#triggering)).
+
+Goal derivation: The Reconciler derives compiler goals from current evidence through its registry of goal kinds.
 
 ## Scheduling
 
@@ -508,7 +515,8 @@ one batch ([concurrent work](./control-plane.md#concurrent-work)); with
   ([`--only`](../frontends/mcp.md#mcp-into-acp-sessions)), whatever a board derived
   after another session's commit numbers them. The build refreshes the entry while
   the session runs and removes it when the session ends.
-- A GC goal is ready when no compile goal is open or in flight in its cone.
+- A GC goal is ready once the open or parked compile work that blocks its cone under
+  [GC gating](#gc-gating) has settled.
 - Each executor runs at most its `max_sessions` sessions at once. Slots are counted
   per executor profile, so a cheap extraction profile and a strong GC profile fill
   their own slots.
@@ -561,7 +569,7 @@ and wait for their cone instead.
 | 0 | `place-anchors` | always |
 | 1 | `reconcile-section` | no tier 0 goal is open or parked; the document's link level is reached; the document has no `alignment-pending` finding |
 | 2 | `rejudge-pair`, `review-entity`, `retrace`, `conform-instance` | no tier 0 or 1 goal is open or parked |
-| 3 | `diagram-coverage` | upstream extraction, judgment and structural review in the area settled |
+| 3 | `diagram-coverage` | upstream extraction and judgment settled, and no open or parked mandatory `abstract-entity` goal in the area |
 | 4 | `derive-criteria`, `bind`, `generate`, `verify`, `ratify`, `answer` | no tier 0, 1, or 2 goal is open or parked |
 
 - Open and parked goals hold the later tiers. Blocked goals do not, a goal blocked on a
@@ -580,6 +588,8 @@ and wait for their cone instead.
   pages describe.
 - A release gate ([modes and releases](./control-plane.md#modes-and-releases)) renders
   as `blocked {on: release}`.
+
+Readiness: The Reconciler computes goal readiness using tiers, document link levels, target cones, selection and diagram review gates.
 
 ### Link levels
 
@@ -614,6 +624,12 @@ content: an entity is abstracted knowing every requirement this build gives it, 
 stream of partial states. Nothing waits for a global phase: as each cone settles, its GC
 goals become ready and run right there, while the graph is loaded. Mandatory GC goals
 run before optional ones within a burst.
+
+A mandatory `abstract-entity` goal excludes its downstream diagram reviews from
+its cone blockers. It also excludes criteria, binding, generation, and verification
+that wait on one of those mandatory reviews. Independent diagram reviews and other
+open or parked compile work in the cone still block it. Optional abstraction uses
+the ordinary cone rule.
 
 One GC goal yields to another: a [`split-view`](./goals/split-view.md) goal on a
 level view or on a lifted flow view of a level is blocked while an
@@ -656,13 +672,13 @@ document contains such a section.
 
 The cone of a leaf entity is its requirements, its views, the derived facts built on it,
 and the sections that anchor them. The cone of a top-level «system» entity is most of
-the graph, which is correct: abstracting the top of the tree must wait for everything
-under it. The target `scope:<scope>` names the scope root
-([the scope root](./concepts/levels.md#the-scope-root)); its cone is the downward walk
-from every parentless entity of the scope, which is the whole scope, so the top level
-is regrouped only when everything in the scope has settled ([fan-out](#fan-out)). The
-same computation answers `jazyk explain <target>`: the goals a change to the target
-would open ([`jazyk explain`](../frontends/cli.md#jazyk-explain)).
+the graph. The target `scope:<scope>` names the scope root
+([the scope root](./concepts/levels.md#the-scope-root)). Its cone is the downward walk
+from every parentless entity of the scope and covers the whole scope. Regrouping at
+the top level waits for the compile work that blocks this cone under [GC gating](#gc-gating).
+See [fan-out](#fan-out). The same computation answers `jazyk explain <target>`
+with the goals a change to the target would open
+([`jazyk explain`](../frontends/cli.md#jazyk-explain)).
 
 ## Batching
 
@@ -705,7 +721,7 @@ counted one changed requirement's six pairs as twelve statements and cut pair se
 at five to seven pairs where twelve fit. A corpus of hundreds
 of small pair judgments therefore runs as a few full sessions, never one session per
 shared entity. The skills of the batch's goal kinds render
-into the same session context budget (24000 chars, a
+into the same session context budget (96000 characters, a
 [registry constant](./graph.md#limits)), so the registry's `pack` computes the batch's
 initially loaded set from the goals' hints under what the skill payloads leave; a goal
 whose loads do not fit waits for the next batch. The initial set never passes the
@@ -734,6 +750,8 @@ batch's kinds' toolsets ([toolsets](./tools.md#toolsets)); the skills are the un
 their skills ([skills](./sessions.md#skills)). `jazyk preview` renders the next batch's
 prompt exactly as the model would receive it
 ([preview](./sessions.md#preview)).
+
+Batching: The Reconciler packs ready goals into batches by locality and budget and previews additional goals an open session can handle.
 
 ## Bubbling
 

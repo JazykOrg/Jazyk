@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-task-runtime-tools-r0j0
+statement: Shared task execution tools are available for generation, binding, verification, writable MCP and ACP sessions.
+entities:
+- ent:mcp-server
+- ent:task-execution
+- ent:binding
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/task-runtime-tools
+  quote: |-
+    [Task execution](task-runtime.md#tools-and-access) supplies the shared task and run
+    tools to generation, binding, verification, writable MCP, and ACP sessions.

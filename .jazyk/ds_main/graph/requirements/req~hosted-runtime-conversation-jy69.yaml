@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-conversation-jy69
+statement: Sub-agent turns run on the hosted request thread as async tasks using the same execution tools, events, checkpoint and Stop. Save each turn in the capsule and resume it with its parent.
+entities:
+- ent:hosted-runtime
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/conversation-input-and-model-deltas
+  quote: 'A conversation''s [sub-agents](../frontends/subagents.md) run inside its prompt request, as asynchronous tasks on the request''s thread. They share the execution profile: its model transport, its events, its checkpoints, and its Stop. Each running sub-agent turn is saved in the execution''s capsule and resumes with its parent ([sub-agent checkpoints](../frontends/subagents.md#checkpoints)).'

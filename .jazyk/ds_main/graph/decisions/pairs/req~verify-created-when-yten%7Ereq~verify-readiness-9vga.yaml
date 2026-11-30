@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:verify-created-when-yten~req:verify-readiness-9vga
+verdict: consistent
+statements:
+  req:verify-created-when-yten: 17dc77bacad3b2d5
+  req:verify-readiness-9vga: d43feba3d533a34c

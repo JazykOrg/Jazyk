@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-zfm6
+requirement: req:mcp-generation-and-verification-cvr7
+statement: Generation task lists mark stale ledger state and reflect renewed generation goals after test rebaselining. An empty list only reports no pending task rows.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: '`generation_tasks` carries a `staleNote` when rows went stale since their last run (a shared test file or implementation file changed under a generation), since their generate goals return only after `run_tests` re-baselines them and a Codex session saw entities appear in the list it had read as complete. An empty generation list does not assert that a deliverable exists.'

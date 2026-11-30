@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cases-derived-goals-7rjj~req:replays-where-replays-come-from-er4c
+verdict: consistent
+statements:
+  req:cases-derived-goals-7rjj: f7d0d2957fef75f1
+  req:replays-where-replays-come-from-er4c: 13a8b0cf821eaf7c

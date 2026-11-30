@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-budgets-scn3
+requirement: req:sessions-budgets-ym1d
+statement: Given a build has five consecutive failed sessions with zero recorded token spend, it stops dispatching without counting those failures against the goals' attempt budgets.
+given: Given a build has five consecutive failed sessions with zero recorded token spend,
+then: it stops dispatching without counting those failures against the goals' attempt budgets.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: 'Five consecutive failed sessions that spent no tokens stop the build early the same way: an endpoint answering only errors parks the rest instead of grinding the cap, and a rate limit stops it at the first such failure; a session that spent nothing never counts as its goals'' attempt ([escalation](./reconciler.md#escalation)). `jazyk compile --sessions N` replaces the cap with N for one run ([compile](../frontends/cli.md#jazyk-compile)).'

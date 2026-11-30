@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-test-artifact-selection-8wr5
+requirement: req:gen-test-artifact-selection-8865
+statement: Given a testPaths verification request also specifies a requirement target, selection is rejected before executing artifacts.
+given: Given a testPaths verification request also specifies a requirement target,
+then: selection is rejected before executing artifacts.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/command/test-artifact-selection
+  quote: |-
+    A verification job may supply nonempty `testPaths`, an exact list of project-relative
+    test files. It does not combine them with requirement or entity `targets`.
+    Every selected file must have a current recorded test binding. An unbound file,
+    missing artifact, changed requirement, or unsupported runner fails before the build
+    or any test starts. No empty selection means every test.

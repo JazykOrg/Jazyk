@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-tools-and-access-967k
+requirement: req:task-runtime-tools-and-access-693y
+statement: Inspect task capabilities for Generation, Binding and extraction workers. Verify the first two can run ordinary suites within budget and extraction has no default task or goal-scheduling authority.
+kind: boundary
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/tools-and-access
+  quote: Generation and binding receive the execution prompt and task descriptions. They reuse ordinary project suites, repair owned files, and run useful checks within a cumulative budget. A bind goal's one-requirement scope does not define a task or container boundary. Generation chooses the order of implementation and test work. Focused test-first work remains available when it is useful. Missing implementation does not require an expensive failing baseline before source can be developed. Graph extraction and judgment do not receive execution authority by default. Existing goal gates still apply. The model does not schedule compiler goals.

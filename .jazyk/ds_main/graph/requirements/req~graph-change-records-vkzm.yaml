@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-change-records-vkzm
+statement: Threshold crossings derive view splitting or entity abstraction. Unsettled scored lookalikes derive deduplication, and unreviewed query matches derive curation.
+entities:
+- ent:change-records
+- ent:reconciler
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: '| `threshold-crossed` | a count over its node''s limit ([limits](#limits)) | `split-view`, `abstract-entity` | | `lookalike` | an entity pair over the score threshold with no `lookalikes/` decision at its current score | `dedupe-candidates` | | `query-match` | a node an authored view''s query matches that its `curation/` decision does not list | `curate-view` |'

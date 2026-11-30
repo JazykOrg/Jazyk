@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-fn3r
+statement: Document reads accept a one-based line and limit and return up to 64 KiB of text. Truncated responses expose totalLines and nextLine, while an oversized line returns a UTF-8-safe prefix and truncatedLine.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp
+  quote: '`line` (1-based) and `limit` (a line count) select part of a text document. A reply carries at most 64 KiB of `text`; a cut reply carries `truncated: true`, `totalLines`, and `nextLine`. A single line longer than the cap returns a UTF-8-safe prefix with `truncated: true` and `truncatedLine`.'

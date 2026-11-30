@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconcile-section-incoming-links-apsj
+requirement: req:reconcile-section-incoming-links-yfdp
+statement: Compare an incoming link with no named subject to a quote that names the linked entity by alias. Only the latter identifies the subject for extraction.
+kind: positive
+source:
+  doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/incoming-links
+  quote: |-
+    A document set describes one subject by splitting it across files. A parent lists its
+    parts and links to a file per part; the file details the part. The link is what says
+    which entity the file is about, and the parent's session has already recorded it: the
+    list item yielded a requirement, and that requirement introduced the part's entity
+    ([enumerations](../concepts/statements.md#enumerations)). A link introduces an entity
+    only when the sentence carrying it names that entity (its name or an alias in the
+    quote): `[User Management](./user.md)` introduces User Management, while a scene's
+    `setting: the upstairs room` line linking to `settings.md` introduces no Scene, since
+    the sentence's own entity is not what the linked page is about.

@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-generation-tools-qwyj
+requirement: req:tools-generation-tools-h86k
+statement: Named-set generation paths are project-relative and respect role exclusions. Package asset references use their resolved paths, while a scoped direct tool session may supply its own deliverable root.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/generation-tools
+  quote: |-
+    The file inventory includes `.github` and `.gitignore` within the selected source
+    scope. Other hidden paths keep the shared
+    [file-role exclusions](./document-sets.md#matching-and-file-roles).
+    For named document sets, the deliverable root is the project root. File tool paths
+    are project-relative, including Source subdirectories. `deliverable/index.html`
+    stays `deliverable/index.html` when Source includes `deliverable/**`. A quoted
+    Markdown link is relative to its document; use the package's `referencedAssets.path`
+    for a file tool call. The served schemas name the current path root. A direct tool
+    session with an explicit deliverable directory keeps paths relative to that directory.

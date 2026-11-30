@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:verify-the-one-shot-form-m1n4
+requirement: req:verify-the-one-shot-form-gz5k
+statement: Run one-shot LLM verification using an implementing file longer than 12,000 characters. The request supplies criteria and graph context and sends no tools, with that file limited to 12,000 characters.
+kind: positive
+source:
+  doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/what-the-model-sees/the-one-shot-form
+  quote: '`jazyk test` outside a build holds no session. It judges an `llm` row with one completion and no tools: - System prompt, from the row''s package: "Confirm the requirement is satisfied by the implementing files. Follow the criteria''s confirm steps using the deliverable paths. Report verdict pass only if every criterion is met; state what you inspected or executed and what you observed." - User message, assembled in this order: ```text {the criteria file: front matter, statement, quote, implementing paths, confirm steps, verdict contract} Context: {the requirement''s neighborhood (../context.md#rendering)} Implementing files: === {path} === {file content, truncated at 12k characters each} Reply with a verdict line `PASS` or `FAIL`, then your reasoning.'

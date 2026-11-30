@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:curate-view-what-the-model-sees-109w
+statement: Load the view and matched entities in full, with related requirements and sources on request. Preserve authored labels, groups, notes, relationship selections and links during membership changes.
+entities:
+- ent:diagram
+- ent:relationship
+sources:
+- doc: docs/compiler/goals/curate-view.md
+  section: /the-curate-view-goal/what-the-model-sees
+  quote: The session receives the diagram in full and matched entities in full. Load related requirements and source sections on demand. Preserve authored grouping, labels, annotations, relationship choices and links while curating membership.

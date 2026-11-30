@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-cli-and-lsp-3mqd
+statement: Names and IDs are accepted set selectors. No-selector reads aggregate all; compile defaults to dirty sets. Mutations require a set if more than one exists. Path compile resolves all owning sets. Explicit one-set out cannot overlap other stores or config.
+entities:
+- ent:document-set
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/cli-and-lsp
+  quote: Names resolve to immutable IDs. Flags also accept IDs. No-selector aggregate reads show all sets. Bare compile means all dirty sets. Mutations such as generate, bind, decompile, and answering a diagnostic require an explicit set unless exactly one exists. Path-limited compile resolves all sets claiming those paths and prints the targets; it does not silently create sets. `--out`, if retained, requires one explicit set and cannot redirect into another set's store or the project config.

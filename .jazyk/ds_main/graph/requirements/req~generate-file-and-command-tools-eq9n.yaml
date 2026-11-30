@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-file-and-command-tools-eq9n
+statement: Expose deliverable-confined file and command tools to profiles opting in; external coding agents can bring their own editor and shell.
+entities:
+- ent:file-ownership-and-conventions
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/tools/file-and-command-tools
+  quote: 'Generation, binding, and verification sessions edit and inspect the deliverable ([generation sessions](../sessions.md#generation-sessions)), so their toolsets add file and command tools sandboxed to the deliverable directory. They are served into a session only when the agent''s profile sets `serve_files`: a coding agent brings its own editor and shell ([MCP into sessions](../../frontends/mcp.md#mcp-into-acp-sessions)); the [embedded agent](../../frontends/acp.md#the-embedded-agent) has none, so jazyk serves these:'

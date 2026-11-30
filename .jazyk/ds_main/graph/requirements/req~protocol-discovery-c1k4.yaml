@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:protocol-discovery-c1k4
+statement: Ping reads metadata without loading or migrating the graph. It is available without a local session token while other routes keep existing token requirements.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/protocol.md
+  section: /editor-protocol/discovery
+  quote: The ping reads metadata only. It does not load or migrate the graph. It remains available without the local session token. Other API routes retain their token checks.

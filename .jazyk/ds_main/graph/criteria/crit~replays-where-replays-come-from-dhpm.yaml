@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:replays-where-replays-come-from-dhpm
+requirement: req:replays-where-replays-come-from-er4c
+statement: Given a trace contains toolCall and toolResult events for one named batch, replay extraction writes a fixture and ordered calls with corresponding success or refusal expectations to stdout.
+given: Given a trace contains toolCall and toolResult events for one named batch,
+then: replay extraction writes a fixture and ordered calls with corresponding success or refusal expectations to stdout.
+kind: positive
+source:
+  doc: docs/benchmark/replays.md
+  section: /replays/where-replays-come-from
+  quote: 'Every session leaves a [trace](../compiler/sessions.md#trace-events) whose `toolCall` and `toolResult` events carry each call''s full arguments and reply. `jazyk replay extract <trace.jsonl> <label>` turns one session of a trace (its batch label, `b24-1`, or its goal id for a ledger session) into a replay file on stdout: the goal, the project''s documents as the fixture, the calls in order, and each call''s recorded outcome as its expectation (`ok`, or the `rule` the harness refused with).'

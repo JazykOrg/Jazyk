@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-chat-42zr
+requirement: req:wasm-chat-156m
+statement: A page model request fails during a browser turn. The turn ends and the transcript visibly reports the model error.
+when: A page model request fails during a browser turn.
+then: The turn ends and the transcript visibly reports the model error.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/chat
+  quote: '- A turn the model fails ends with the model''s error in the transcript, never a hang. A small context window is the usual cause: the conversation, the instructions, and the tool schemas travel on every call, and on the browser''s built-in model they may not fit at all. The error line then says the conversation does not fit the model''s context and names the remedy: a new conversation, or a source with a larger window. A rate limit or a spent quota (`429`, `rate limit`, `quota`) is told apart from that: its line says to wait or choose another source, since a new conversation would not help.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-commands-wp5g
+requirement: req:lsp-commands-0d33
+statement: GUI-backed compile appears as a queued cancellable job. Stdio compile uses resolved model settings, refuses overlap, and cancels on exit only at a commit-safe boundary.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/commands
+  quote: '- Inside the [GUI server](./gui.md) (the editor''s `/lsp` WebSocket), the build is a GUI [job](./gui.md#jobs), queued, cancellable, and visible like any other. - Over stdio, the server runs it with the LLM settings `jazyk lsp` resolved from its flags, the environment, and the configuration. A second call while it runs is refused. On `exit` the server cancels it and waits for it to stop at a boundary, so no build is cut off mid-commit.'

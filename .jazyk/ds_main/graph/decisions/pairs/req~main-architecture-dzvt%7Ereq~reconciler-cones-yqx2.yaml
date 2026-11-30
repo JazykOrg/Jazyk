@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:main-architecture-dzvt~req:reconciler-cones-yqx2
+verdict: consistent
+statements:
+  req:main-architecture-dzvt: e1ad7487aaf8e249
+  req:reconciler-cones-yqx2: d966df0b190116bc

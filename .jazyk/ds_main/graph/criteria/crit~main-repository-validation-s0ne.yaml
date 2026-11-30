@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-repository-validation-s0ne
+requirement: req:main-repository-validation-dhqy
+statement: In a static trigger evaluation, a master update touching site files matches the site publication workflow, while an engine-only update does not. Site publication has its own dispatch and does not depend on the engine CI workflow.
+kind: boundary
+source:
+  doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: The [static site](./site.md#hosting) publishes independently when its own files change.

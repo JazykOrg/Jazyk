@@ -1,0 +1,13 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:scheduler
+name: Scheduler
+not_about:
+- req:levels-levels-af6b
+- req:mcp-compilation-over-mcp-4ffz
+- req:mcp-exact-pair-review-scope-whkn
+parent: ent:compiler
+mentions:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Scheduler["Scheduler"];

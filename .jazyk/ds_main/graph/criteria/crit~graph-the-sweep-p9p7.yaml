@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-sweep-p9p7
+requirement: req:graph-the-sweep-prng
+statement: Given a vanished section holds one source of a multi-source requirement and independently supplies a criterion's only quote, the sweep removes the unprotected source and criterion while retaining the still-sourced requirement.
+given: Given a vanished section holds one source of a multi-source requirement and independently supplies a criterion's only quote,
+then: the sweep removes the unprotected source and criterion while retaining the still-sourced requirement.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: The sweep removes disappeared source locations unless alignment still proposes them. It deletes a quoted requirement and its criteria when no source location remains. A quoted criterion whose own section disappears is also deleted.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-diagram-pages-7mcy
+requirement: req:docsgen-diagram-pages-pw21
+statement: Open a link from a standalone diagram page to its diagram output. The relative path resolves within the output layout.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/diagram-pages
+  quote: Standalone output uses relative links under the output directory.

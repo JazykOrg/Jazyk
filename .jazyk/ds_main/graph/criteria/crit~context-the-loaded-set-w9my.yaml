@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-the-loaded-set-w9my
+requirement: req:context-the-loaded-set-ekqm
+statement: Loading an alignment target packs pending section actions, anchor identities, old locations and quotes, and ranked candidates into one item. Truncation exposes a body handle and reloading after compaction can restore that block.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: '`alignment:<document>` loads the pending alignment block as one budgeted item. It carries section operations, anchor identities and statements, previous locations and quotes, and ranked candidates with their excerpts. A truncated block exposes a `body` handle. `load` can reload the block after compaction.'

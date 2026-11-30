@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:entity-what-is-an-entity-jznn
+statement: Instances are entities with source-stated attribute values and a requirement instantiation edge to the type. Conformance judgment checks values/links; the deterministic check validates attribute names against the type and generalizations.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/model/entity.md
+  section: /entity/what-is-an-entity
+  quote: 'Instances are entities too. "Ana, a gold-tier customer, keeps 3 items in her cart" mints `ent:ana` with `tier: gold` on its `attributes`, tied to `ent:customer` by an `instantiation` edge on the requirement that states it. Conformance stays checkable: the [`conform-instance` goal](../goals/conform-instance.md) judges values and links against the type, and the mechanical part (every attribute name on the instance exists on the type or one of its generalizations) is the `nonconformant-instance` check.'

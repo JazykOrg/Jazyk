@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-the-deliverable-zyj9~req:gen-the-entity-is-the-unit-of-sa4n
+verdict: consistent
+statements:
+  req:gen-the-deliverable-zyj9: a367429a3e2a9b96
+  req:gen-the-entity-is-the-unit-of-sa4n: 597ed05bd45f7f48

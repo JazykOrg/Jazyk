@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-environment-vmnf
+statement: Run-level endpoint/process tuning comes from environment variables. Session/build budgets remain registry constants and ACP profile settings control build concurrency.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: Run-level knobs are environment variables only, since they tune one run, not the project. They bound the endpoint and the process; session and build budgets are [registry constants](./sessions.md#budgets), and build concurrency is the [ACP profile's](#acp) `max_sessions`.

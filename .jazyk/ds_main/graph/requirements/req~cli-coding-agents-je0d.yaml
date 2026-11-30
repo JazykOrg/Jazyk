@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-coding-agents-je0d
+statement: The user selects Jazyk in the existing Paseo client. An unreachable daemon gives a reload error; setup starts no inference, removes obsolete IDE preferences after success and installs no LSP adapter.
+entities:
+- ent:cli-launcher
+- ent:jazyk
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/coding-agents
+  quote: The user selects Jazyk in that server's provider picker. A daemon that cannot be reached produces a clear reload error. No prompt is submitted and no model inference starts. The launcher ignores and removes obsolete Paseo IDE agent preferences after successful setup. Paseo configures no LSP adapter.

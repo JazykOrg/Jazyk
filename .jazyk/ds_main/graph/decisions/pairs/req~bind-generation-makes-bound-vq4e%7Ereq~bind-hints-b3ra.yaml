@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-generation-makes-bound-vq4e~req:bind-hints-b3ra
+verdict: consistent
+statements:
+  req:bind-generation-makes-bound-vq4e: 7b6183d8b6e62dc7
+  req:bind-hints-b3ra: 93ca04f81cbe7586

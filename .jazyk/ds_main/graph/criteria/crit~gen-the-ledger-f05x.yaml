@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-ledger-f05x
+requirement: req:gen-the-ledger-0yqv
+statement: Given one ledger row changes and another is removed from the ledger, save atomically replaces the changed row file, removes the deleted row file and leaves unrelated rows unchanged.
+given: Given one ledger row changes and another is removed from the ledger,
+then: save atomically replaces the changed row file, removes the deleted row file and leaves unrelated rows unchanged.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger
+  quote: |-
+    Each file is written through a sibling temporary file renamed into place, so a reader
+    or a crash never sees a half-written ledger, the same way the
+    [store](../compiler/graph.md#writes-and-unreadable-files) writes. A save writes the
+    files whose bytes changed and deletes the files of rows that left the ledger.

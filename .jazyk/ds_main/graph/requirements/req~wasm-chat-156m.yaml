@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-chat-156m
+statement: Model failures end the turn with a visible error. Distinguish context limit failures (fresh thread or a larger model) from quota and rate limits (wait or change provider).
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/chat
+  quote: '- A turn the model fails ends with the model''s error in the transcript, never a hang. A small context window is the usual cause: the conversation, the instructions, and the tool schemas travel on every call, and on the browser''s built-in model they may not fit at all. The error line then says the conversation does not fit the model''s context and names the remedy: a new conversation, or a source with a larger window. A rate limit or a spent quota (`429`, `rate limit`, `quota`) is told apart from that: its line says to wait or choose another source, since a new conversation would not help.'

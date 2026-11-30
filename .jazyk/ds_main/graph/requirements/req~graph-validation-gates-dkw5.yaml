@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-dkw5
+statement: Anchor operations accept only proposed IDs, and a replacement quote must locate in the target section.
+entities:
+- ent:validation-gates
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: '`place_anchor` and `orphan_anchor` accept only the ids in the session''s proposals, and a `quote` passed to `place_anchor` must locate in the target section.'

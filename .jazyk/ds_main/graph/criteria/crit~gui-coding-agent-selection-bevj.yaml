@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-coding-agent-selection-bevj
+requirement: req:gui-coding-agent-selection-vqa9
+statement: Codex and Claude appear usable only when both agent executable and adapter launcher are available. A custom profile keeps its configured command.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: Codex and Claude require their executable as well as an ACP adapter launcher. Custom profiles retain their configured command.

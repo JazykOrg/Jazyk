@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-ek5g
+requirement: req:gui-api-s6f4
+statement: A view expansion adds descendants with depth and parent, recalculates lifted relationships and reports applied depth and deeper availability.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`?detail=N` is the [explorer''s](#explore) detail: every drawn entity''s children join the members N levels down, each marked `detail` with the level it came in at and `parent` set, and the arrows lift to the wider set by the same code. The reply''s `detail` is the number of levels applied (the expansion stops where the tree ends) and `deeper` says whether one more level would draw anything.'

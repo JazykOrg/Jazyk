@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:mcp-work-loop
+name: MCP work loop
+definition: The MCP work loop discovers work, observes changes, preserves staged work and records completion and recovery evidence.
+parent: ent:mcp-server
+mentions:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: 'MCP work loop: The MCP work loop discovers work, observes changes, preserves staged work and records completion and recovery evidence.'

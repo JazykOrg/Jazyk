@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-validation-gates-yqjz
+requirement: req:graph-validation-gates-th1m
+statement: Given an edge cardinality is a range with a numeric lower bound and an open upper bound, the edge validator accepts the cardinality form.
+given: Given an edge cardinality is a range with a numeric lower bound and an open upper bound,
+then: the edge validator accepts the cardinality form.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: The optional `cardinality` is `*`, a nonnegative count, or a range such as `0..1`, `2..3`, or `1..*`.

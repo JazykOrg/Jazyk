@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-host-records-qydy
+requirement: req:hosted-runtime-host-records-xasx
+statement: Read a legacy version-four conversation book without saving, then perform a record-backed save. The read leaves the old file intact; only the save migrates it.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/host-records
+  quote: Stopping a recovered job runs under the host's execution (`Workspace::stop_recovery_with`), so the stopped job's conversations are restored in the host's record store. - A version 4 workspace holds its book in `.jazyk/conversations.json`. A request reads it in memory; only a request that saves writes it through the store and removes the file, so a read never writes.

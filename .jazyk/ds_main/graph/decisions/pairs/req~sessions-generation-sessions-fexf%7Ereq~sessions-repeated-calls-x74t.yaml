@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-generation-sessions-fexf~req:sessions-repeated-calls-x74t
+verdict: consistent
+statements:
+  req:sessions-generation-sessions-fexf: baef38db3785357d
+  req:sessions-repeated-calls-x74t: 82efb1bf4bd9c127

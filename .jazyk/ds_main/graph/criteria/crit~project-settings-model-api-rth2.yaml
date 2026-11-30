@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-model-api-rth2
+requirement: req:project-settings-model-api-rwjn
+statement: A model dispatch uses chat_completions by default and uses responses when that higher-precedence field is set. A supported selected reasoning summary is sent in its declared mode, and unsupported configuration is rejected before transport dispatch.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/model-api-selection
+  quote: '`[llm].api` selects `chat_completions` (default) or `responses`. `--llm-api` and `JAZYK_LLM_API` use the existing per-field configuration precedence. `[llm].reasoning_summary`, `--reasoning-summary`, and `JAZYK_REASONING_SUMMARY` select `auto`, `concise`, or `detailed`. An absent summary setting requests no summary. Summary support belongs to the exact provider and model. Responses support does not establish summary support. Invalid settings fail before dispatch.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-limits-t6bt
+requirement: req:graph-limits-5pd1
+statement: Given a structural count exceeds hard while its cone still has blocking compile work, the mandatory GC goal is visible but waits for that cone to settle.
+given: Given a structural count exceeds hard while its cone still has blocking compile work,
+then: the mandatory GC goal is visible but waits for that cone to settle.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits
+  quote: 'Crossing a soft threshold opens an optional goal; crossing the hard one makes the goal mandatory, and the build cannot report `converged` until the split, merge, or abstraction happens ([escalation](./reconciler.md#escalation)). A limit goal is GC work: it runs once its target''s cone is quiet and sees final counts.'

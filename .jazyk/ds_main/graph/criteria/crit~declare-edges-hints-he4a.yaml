@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:declare-edges-hints-he4a
+requirement: req:declare-edges-hints-4e7d
+statement: Open declare-edges for a requirement whose entities already have a relationship from another requirement. The hints include the requirement and entity loads, the existing pair's type and count, and the edge update tool.
+when: Open declare-edges for a requirement whose entities already have a relationship from another requirement.
+then: The hints include the requirement and entity loads, the existing pair's type and count, and the edge update tool.
+kind: positive
+source:
+  doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/hints
+  quote: 'The hint computer emits, per goal: - `load <req>`: the requirement with its statement, its quote, and its entities as stubs. - `<n> entities, no edges (g<N>)`: the change. - `load <ent>` for each entity, so the session sees stereotypes and parents: a whole and its part, a realizer and its interface, a type and its instance. - `related <ent>~<ent>: <type> (<count>)` for each pair already tied by a relationship through other requirements, so a declared edge agrees with what the graph holds. - `skill edges`. - `update_requirement`: the tool that resolves the kind.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-graded-skills-a8sm
+statement: Verification expects pass for satisfied criteria.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Judged pass: criteria whose implementing file satisfies the statement come back `pass`. See [verify-judge](./cases/verify-judge.md).'

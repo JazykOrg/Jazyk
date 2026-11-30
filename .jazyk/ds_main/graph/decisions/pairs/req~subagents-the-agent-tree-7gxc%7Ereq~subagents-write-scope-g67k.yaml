@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:subagents-the-agent-tree-7gxc~req:subagents-write-scope-g67k
+verdict: consistent
+statements:
+  req:subagents-the-agent-tree-7gxc: fd45d391e8ed70d3
+  req:subagents-write-scope-g67k: d869405178c785e7

@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-1v80
+statement: Package naming follows the deliverable or owning entity.
+entities:
+- ent:deliverable-build
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - The package or module is named for the deliverable or the entity that owns it, never
+      for one part of it. The same generation named the package that held the backend
+      beside the frontend after the frontend alone.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-expansion-handles-b7wp
+statement: Expansion supports the standard five axes plus children, body, and edges. An axis-free handle identifies an entire stub neighborhood.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/policy/expansion-handles
+  quote: 'The axis names are a closed set: the five walk axes plus three frontiers that only handles name: `children` (the containment subtree below the direct children), `body` (the rest of a truncated section body or alignment block; sections are also reachable with `read_section`), and `edges` (the relationships among a view''s members beyond those shown). A handle without an axis names a stub''s whole neighborhood.'

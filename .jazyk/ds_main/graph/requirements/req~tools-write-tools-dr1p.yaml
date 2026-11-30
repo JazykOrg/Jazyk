@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-write-tools-dr1p
+statement: Exact independent mention retraction preserves prose and authored facts. A requirement-derived mention follows its requirement. Graph transactions can couple mention retraction and classification atomically.
+entities:
+- ent:mcp-write-tools
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `retract_entity_mention({id, source: {doc, section, quote}, reason})` removes one
+      exact entity mention from the graph without changing prose or other mentions.
+      It preserves independent requirements, attributes, and provenance. A mention
+      supplied by a live requirement cannot be retracted independently: delete or
+      relocate that requirement instead. The normal orphan sweep still applies.
+      The source must match a current mention and the reason must be nonempty.
+      Use `edit_graph` to combine independent mention retractions with asset
+      classification. A failed edit rolls the transaction back.

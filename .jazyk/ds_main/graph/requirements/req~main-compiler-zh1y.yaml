@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-compiler-zh1y
+statement: The compiler renders every view as a diagram.
+entities:
+- ent:compiler
+- ent:diagram
+sources:
+- doc: docs/main.md
+  section: /jazyk/compiler
+  quote: The compiler reconciles the documentation into the semantic graph, surfaces ambiguity, open-endedness, and contradictions as diagnostics along the way, and draws every view as a diagram.

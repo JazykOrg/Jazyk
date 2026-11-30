@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-agent-tools-ksj3
+requirement: req:subagents-agent-tools-y5b2
+statement: Inspect returned child rows for identity, title, state, depth, scope and available result. At maximum depth the spawn tool is unavailable.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/agent-tools
+  quote: A row carries `agentId`, `title`, `state` (`running`, `idle`, `failed`, or `cancelled`), `depth`, `write`, and, when a call returns it, `result` (`{status, text}`). A sub-agent at `AGENT_MAX_DEPTH` is not offered `spawn_agent`.

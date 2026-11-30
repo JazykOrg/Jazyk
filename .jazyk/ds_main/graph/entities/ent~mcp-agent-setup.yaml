@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:mcp-agent-setup
+name: MCP agent setup
+definition: MCP agent setup configures how external clients connect to the appropriate Jazyk serving and keeps registration changes scoped to that integration.
+parent: ent:mcp-server
+mentions:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: 'MCP agent setup: MCP agent setup configures how external clients connect to the appropriate Jazyk serving and keeps registration changes scoped to that integration.'

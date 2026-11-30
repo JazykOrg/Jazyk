@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-commit-conflicts-qswr~req:retrace-gate-z3rq
+verdict: consistent
+statements:
+  req:graph-commit-conflicts-qswr: 03803173b6485bc3
+  req:retrace-gate-z3rq: cd65f3ce349ebf7f

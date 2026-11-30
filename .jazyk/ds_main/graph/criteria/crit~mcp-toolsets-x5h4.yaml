@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-x5h4
+requirement: req:mcp-toolsets-hgnd
+statement: The init-registered all selector combines compile, generate, verify, decompile and chat, leaving benchmark and explicit graph surgery separate.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`jazyk mcp all`: `compile`, `generate`, `verify`, `decompile`, and `chat` in one serving, the union an agent working a whole project needs, so a config names one entry instead of listing them. `benchmark` stays out (it performs cases against sandbox stores, not the project) and so do the raw write tools of `graph --write` (a write outside a batch is graph surgery, served on purpose). `jazyk init` writes this one ([init](./cli.md#jazyk-init)).'

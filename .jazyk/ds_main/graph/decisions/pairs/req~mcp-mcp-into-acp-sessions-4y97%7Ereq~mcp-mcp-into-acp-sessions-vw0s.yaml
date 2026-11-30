@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-mcp-into-acp-sessions-4y97~req:mcp-mcp-into-acp-sessions-vw0s
+verdict: consistent
+statements:
+  req:mcp-mcp-into-acp-sessions-4y97: d687b24d42ff0166
+  req:mcp-mcp-into-acp-sessions-vw0s: 1716f2db9616d979

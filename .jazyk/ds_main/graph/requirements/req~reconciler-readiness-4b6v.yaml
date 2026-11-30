@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-readiness-4b6v
+statement: Compile tiers order alignment, extraction, judgment and ledger work. GC readiness follows the target cone.
+entities:
+- ent:readiness
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness
+  quote: 'Ordering inside compile is small and internal: alignment before ingest, ingest before judgment, judgment before ledger work. Tiers carry it. GC goals sit outside the tiers and wait for their cone instead.'

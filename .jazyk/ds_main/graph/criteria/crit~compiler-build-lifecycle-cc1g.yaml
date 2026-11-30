@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-build-lifecycle-cc1g
+requirement: req:compiler-build-lifecycle-3brj
+statement: Reach the end of ready work with another goal blocked. Checks and DocsGen run before the verdict, and a later build can resume the remaining work.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: 'When no goal is ready, the deterministic [checks](./compilation.md#checks) run, [docsgen](../consumers/docsgen.md) renders, and the [verdict](./compilation.md#convergence) closes the build: `converged` with its `blocked` and `optional` counts, or `incomplete` with open, failed, blocked, and optional counts. Budget exhaustion parks the leftovers in the build''s progress; the next build derives the same work and resumes it.'

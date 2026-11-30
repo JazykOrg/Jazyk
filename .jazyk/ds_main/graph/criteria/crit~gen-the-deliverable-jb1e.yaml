@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-deliverable-jb1e
+requirement: req:gen-the-deliverable-tr3r
+statement: Given the selected set's deliverable is the project root and a proposed output lies outside its Source patterns, generation does not accept that file as writable implementation evidence for the set.
+given: Given the selected set's deliverable is the project root and a proposed output lies outside its Source patterns,
+then: generation does not accept that file as writable implementation evidence for the set.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-deliverable
+  quote: |-
+    The deliverable is the project directory itself: the generated product lands beside
+    `.jazyk/`, and the default docs glob keeps `docs/` as source. The selected document
+    set's `source` patterns say which of its files generation may write and which count as
+    implementation ([generation settings](../compiler/project-settings.md#generation)):

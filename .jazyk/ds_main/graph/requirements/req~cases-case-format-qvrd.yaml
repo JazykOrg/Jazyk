@@ -1,0 +1,29 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cases-case-format-qvrd
+statement: The fixture restricts visible documents to its Markdown map. It optionally seeds graph entities, requirements, views, criteria and section coverage with their documented fields. Seeded views are curated.
+entities:
+- ent:benchmark-case-format
+sources:
+- doc: docs/benchmark/cases.md
+  section: /cases/case-format
+  quote: |-
+    - `given`: the fixture.
+      - `docs`: map of document path → markdown text. These are the only source files the
+        case sees.
+      - `graph` (optional): nodes pre-seeded into the sandbox store before the session
+        runs:
+        - `entities`: map of id → `name`, `aliases`, `definition`, `mentions` (each a
+          `section` reference and a `quote`), plus `stereotype`, `parent`, `scope`, and
+          `provenance` (`{derived: {from, reasoning}}` for a grouping) where the case
+          needs them.
+        - `requirements`: map of id → `statement`, `entities`, and `source` (a `section`
+          reference and a `quote`), plus `edges`, `transition` where the
+          case needs them.
+        - `views`: map of view id → `kind`, `title`, `members`, `query`, `collapse`,
+          `excluded`, and `provenance` ([view fields](../compiler/model/view.md#fields)).
+          A seeded view is curated: `default` is never set.
+        - `criteria`: map of criterion id → `requirement`, `statement`, `kind`, and a
+          `source` (a `section` reference and a `quote`) or a `provenance`
+          ([criterion fields](../compiler/model/criterion.md#fields)).
+        - `coverage`: map of section reference → state.

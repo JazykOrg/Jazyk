@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-naming-5vbk
+requirement: req:levels-naming-d325
+statement: In a fixture with owning-document headings and differently named member documents, the first grouping layer follows the owning headings. Member document names inform a deeper grouping only when needed.
+kind: quality
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/naming
+  quote: 'Headings first. When the node''s own document lists the level''s members under headings (`## Data model` with fourteen classes, `## Request handling` with four handlers, `## Rendering` with three renderers), those headings are the partition: one grouping per heading, named by the heading. The names of the documents the members come from (`identity.md`, `billing.md`) name the level below such a grouping, not this one; they wait for the fan-out on it.'

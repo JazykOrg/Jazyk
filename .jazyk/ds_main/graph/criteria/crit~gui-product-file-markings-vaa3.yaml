@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-product-file-markings-vaa3
+requirement: req:gui-product-file-markings-5fd7
+statement: List project files containing matches and nonmatches for task products patterns. Each returned file includes a boolean product marking with corresponding values.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/product-file-markings
+  quote: '`GET /api/project/files` includes `product: true | false` for each file. Task `products` patterns identify retained outputs.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-concurrency-mgz4
+statement: Writes outside changesets use the lock and report refusals. Refused verdict writes are marked unsaved and cannot report convergence.
+entities:
+- ent:graph-commit-protocol
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/concurrency
+  quote: 'A write outside a changeset (a build''s opening, the verdict, a build''s run file) is a writer too: it takes the lock and is refused the same way (`store-unreadable`, `store-version`, `store-moved`). A refused write is reported on stderr with what it wrote and why. A refused verdict write also lands in the build report as `unsaved`: the verdict line names it and the build does not count as converged, because `local/build.yaml` still holds the previous verdict ([convergence](./compilation.md#convergence)).'

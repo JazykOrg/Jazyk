@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-goal-tools-rwt5
+requirement: req:tools-goal-tools-ecrf
+statement: Submit Done with a malformed inline claim after accepted staging. Publication refuses the invalid claim and leaves earlier staging repairable; an explicit valid checkpoint preserves partial progress.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/goal-tools
+  quote: |-
+    `done({summary, goals?, checkpoint?, beginNext?})`: end the session and request commit. `goals`
+      supplies final claims as `{goal, justification, evidence?}` entries. Each runs
+      the same gate as `mark_goal_done`. Use it to resolve the final goals and commit
+      in one call. A repeated goal or an invalid claim refuses the call. If any claim
+      or batch gate fails, none of this call's claims or staged effects remain. Earlier
+      staged work and claims stay available for repair. `checkpoint: true` saves valid
+      staged work and accepted outcomes while unclaimed goals remain open, retaining
+      evidence, stale-anchor, proposal and store integrity checks.

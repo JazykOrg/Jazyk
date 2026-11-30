@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-format-handlers-r751
+requirement: req:parsing-format-handlers-axdg
+statement: Given a reflected input becomes unreadable, the parser raises parse-error, retains its previous tree and blocks downstream readiness until the input can be read or leaves selection.
+given: Given a reflected input becomes unreadable,
+then: the parser raises parse-error, retains its previous tree and blocks downstream readiness until the input can be read or leaves selection.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/format-handlers
+  quote: |-
+    A handler failure or unreadable input yields `parse-error`. A previously stored
+      input keeps its last section tree while unreadable. A new unreadable input
+      contributes no sections. Neither may pass downstream readiness. The diagnostic
+      resolves when the input is readable again or leaves the selection.

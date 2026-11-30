@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:docsgen-obligation-locations-ffhf~req:docsgen-staleness-reports-kdr0
+verdict: consistent
+statements:
+  req:docsgen-obligation-locations-ffhf: 351d45a253c86e26
+  req:docsgen-staleness-reports-kdr0: 7c782328b01e910d

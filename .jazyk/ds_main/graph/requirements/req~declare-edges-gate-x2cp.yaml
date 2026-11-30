@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:declare-edges-gate-x2cp
+statement: A justified nonstructural outcome writes a structure decision. Declare-edges cannot change the entity list, statement or transition.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/gate
+  quote: '- `not-structural`: no edges are staged on the target (`edges-staged` otherwise), and the justification names the sentence and why it relates no pair. The commit writes the requirement''s `structure/` decision, which is what stops the goal from deriving again: ```yaml # Jazyk decision: a requirement judged to state no structural link. Written by jazyk. # yaml-language-server: $schema=https://jazyk.org/schemas/structure.json id: req:shop-3 statement: 2d4f81c90ab37e65 ``` The `entities` list is not this goal''s to change: whether an entity belongs on the requirement is [`review-entity`](./review-entity.md)''s question. A staged `update_requirement` that changes `entities`, `statement`, `transition` is rejected under this goal, naming the field.'

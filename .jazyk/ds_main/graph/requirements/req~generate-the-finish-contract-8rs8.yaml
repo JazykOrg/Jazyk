@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-the-finish-contract-8rs8
+statement: Record all written files, tests, build evidence and invented choices. Convert trace markers into anchored ledger sites and prune dead rows.
+entities:
+- ent:generation
+- ent:invented-choices
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/tools/the-finish-contract
+  quote: '`record_generation` records the manifest (every file written, one test row per requirement, the build when the medium is built) and the invented choices. Recording strips every single-line marker comment (`req:<id> hash:<hash8>`) from the manifest files and records each as an anchored site on its requirement''s row ([traceability](../../consumers/gen.md#traceability)), updates both ledger maps, and [prunes rows](../../consumers/gen.md#deletion-prunes-the-ledger) whose requirement left the graph.'

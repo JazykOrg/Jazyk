@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-ratification-my2c~req:review-entity-created-when-nch5
+verdict: consistent
+statements:
+  req:diagnostic-ratification-my2c: 8d2540a77c7b6f83
+  req:review-entity-created-when-nch5: b4f03166f856838b

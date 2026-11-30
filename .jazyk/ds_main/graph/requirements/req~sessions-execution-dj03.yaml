@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-execution-dj03
+statement: The runner checks stored per-goal outcomes and leaves agent model control to the executor. Read calls answer directly and write calls stage.
+entities:
+- ent:session-execution
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/execution
+  quote: '- Success is read from the store, never from the agent''s word: every goal in the batch is resolved (`mark_goal_done` accepted at commit), failed with a reason (a `goal-failed` diagnostic), or parked. - Read tools answer immediately. Write tools stage mutations. How the agent drives its model between calls is the agent''s business.'

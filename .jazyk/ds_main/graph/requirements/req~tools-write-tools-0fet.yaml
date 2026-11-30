@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-write-tools-0fet
+statement: Criterion updates preserve ID and ownership. A derived criterion can adopt exact existing evidence and resolve ratification; existing quoted criteria use upsert_criterion for a new source. Delete unsupported criteria with reason.
+entities:
+- ent:mcp-write-tools
+- ent:requirement
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `update_criterion({id, statement?, kind?, measure?, given?, when?, then?, entities?, section?, quote?})`:
+      a wording or kind repair; the id and the owner stay. Pass `section` and `quote`
+      together to link a pending derived criterion to existing supporting prose without
+      editing that prose. The quote must locate verbatim. This clears derived provenance
+      and resolves its ratification proposal (or removes that member from a shared
+      proposal). Already quoted criteria must be re-sourced through `upsert_criterion`.
+    - `delete_criterion({id, reason})`: a criterion the documents no longer support.

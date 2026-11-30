@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-goal-board-689j~req:reconciler-batching-s1d1
+verdict: consistent
+statements:
+  req:compiler-the-goal-board-689j: 0bd87b433196cbf3
+  req:reconciler-batching-s1d1: 31c8fc3927652d69

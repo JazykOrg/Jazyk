@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-qx7e
+statement: A transition requires an existing subject among the requirement’s entities and nonempty state names.
+entities:
+- ent:validation-gates
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: '`transition.subject` must exist and be among the requirement''s `entities`; `from` and `to` are non-empty state names. See [transition](./model/requirement.md#transition).'

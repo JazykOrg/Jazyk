@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:review-entity-gate-tmx9~req:review-entity-what-the-model-gtzg
+verdict: consistent
+statements:
+  req:review-entity-gate-tmx9: 39fc1d4f196d45d3
+  req:review-entity-what-the-model-gtzg: 35826b3f6637bb7c

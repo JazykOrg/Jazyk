@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:viewer-what-it-shows-75am
+statement: Embedded SVG retains its viewBox, scales down without enlarging and rewrites diagram drill-down targets to the corresponding in-file cards.
+entities:
+- ent:viewer
+- ent:diagram
+sources:
+- doc: docs/frontends/viewer.md
+  section: /viewer/what-it-shows
+  quote: the `viewBox` kept and the hard `width` and `height` dropped (the attributes and the same declarations in the root `style`), the rendering's own width kept as the figure's maximum so a small diagram scales down to the card and never up. Every [drill-down](../compiler/diagrams.md#drill-down) link from `../../docsgen/entities/<slug>.md` is rewritten to the entity's card anchor in the file. A relative link to another rendering is rewritten to that view's card. If the `.svg` is missing, the card keeps its diagram details without the image. The file stays self-contained and viewable offline.

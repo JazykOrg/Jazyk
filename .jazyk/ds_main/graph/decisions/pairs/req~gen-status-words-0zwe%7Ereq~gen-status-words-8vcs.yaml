@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-status-words-0zwe~req:gen-status-words-8vcs
+verdict: consistent
+statements:
+  req:gen-status-words-0zwe: b4b05981446e6443
+  req:gen-status-words-8vcs: c46a78ec982e9cda

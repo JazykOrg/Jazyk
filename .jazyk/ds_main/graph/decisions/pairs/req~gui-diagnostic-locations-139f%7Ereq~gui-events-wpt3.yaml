@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-diagnostic-locations-139f~req:gui-events-wpt3
+verdict: consistent
+statements:
+  req:gui-diagnostic-locations-139f: ad865e78f73d89cb
+  req:gui-events-wpt3: 94227ec1cb99289d

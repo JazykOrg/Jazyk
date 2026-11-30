@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-incremental-builds-t6j7
+statement: A substantive edit schedules its own section and the work its commit opens in its cone.
+entities:
+- ent:build
+- ent:reconciler
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: 'A real edit → sessions for that section, then for the goals its commit opens. The rest of the graph is not visited: a change reaches exactly its cone, never the pyramid.'

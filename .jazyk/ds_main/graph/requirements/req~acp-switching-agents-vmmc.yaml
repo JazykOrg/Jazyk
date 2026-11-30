@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-switching-agents-vmmc
+statement: A chat agent or model selection affects only the current conversation. Switching waits for current turns to finish or be cancelled and keeps the previous route on failure.
+entities:
+- ent:acp-chat-provider-setup
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/agents/switching-agents
+  quote: |-
+    Selecting a choice changes the current conversation. `/agent NAME` remains an
+    alias for selecting that agent in the current conversation. `/model CHOICE` uses
+    the same picker choices. Neither command changes shared compiler configuration
+    or the default agent of other conversations. An active turn must finish or be
+    cancelled before switching. Failed switching preserves the previous route.

@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-graph-kind-id-yaml-mwaf
+statement: Node paths and fixed headers identify entity, requirement, criterion, view, diagnostic and redirect records.
+entities:
+- ent:graph-store-format
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/committed-set-files-jazyk-set-id/graph-kind-id-yaml
+  quote: |-
+    | Kind | Header sentence |
+    |---|---|
+    | `entities/` | `Jazyk entity: one concept your docs name.` |
+    | `requirements/` | `Jazyk requirement: one obligation stated in your docs.` |
+    | `criteria/` | `Jazyk criterion: how one would observe a requirement is met.` |
+    | `views/` | `Jazyk view: what one diagram shows, curated.` |
+    | `diagnostics/` | `Jazyk diagnostic: a finding or question about your docs.` |
+    | `redirects/` | `Jazyk redirect: an id merged into another.` |

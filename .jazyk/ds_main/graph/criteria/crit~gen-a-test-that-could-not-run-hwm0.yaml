@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-a-test-that-could-not-run-hwm0
+requirement: req:gen-a-test-that-could-not-run-xshb
+statement: Given a formerly passing test's configured executable can no longer launch, verification clears the stale pass, keeps the new error output and reports runner-failed.
+given: Given a formerly passing test's configured executable can no longer launch,
+then: verification clears the stale pass, keeps the new error output and reports runner-failed.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/runners/a-test-that-could-not-run-says-nothing
+  quote: |-
+    A command that never executed has not judged the requirement, so the row reads
+    `unverified` with reason `runner-failed` and keeps the output as evidence. The run
+    clears any previous verdict: it moved the row's `lastRun` and learned nothing, so the
+    honest state is unknown, not yesterday's answer restated with today's timestamp.
+    Recording it as `failing` would blame the deliverable for a broken machine, and the two
+    are indistinguishable in a status table.

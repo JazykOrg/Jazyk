@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-adoption-xjs1
+statement: Adoption compiles docs against an existing codebase and binds initially unbound requirements to classify existing, unimplemented, or contradictory behavior.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/adoption
+  quote: 'Pointing Jazyk at an existing codebase is not a mode. The code is the [deliverable](./gen.md#the-deliverable), the docs (written or [decompiled](./decompile.md)) compile into the graph, and every requirement arrives unbound. The resulting burst of `bind` goals classifies the whole document against the whole codebase: `verified` where the doc described what exists, `unimplemented` where it described what is missing, `failing` where the two disagree.'

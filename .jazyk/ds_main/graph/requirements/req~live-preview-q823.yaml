@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:live-preview-q823
+statement: Start the preview from the committed graph and replace it with each accepted graph write. Clear the preview for unsupported compound changes or oversized snapshots.
+entities:
+- ent:session
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/live-preview.md
+  section: /live-compilation-preview
+  quote: |-
+    A session starts with its committed base. Accepted graph writes replace the
+      cumulative preview. Unsupported compound mutations and oversized snapshots
+      clear the preview rather than presenting an incomplete graph as current.

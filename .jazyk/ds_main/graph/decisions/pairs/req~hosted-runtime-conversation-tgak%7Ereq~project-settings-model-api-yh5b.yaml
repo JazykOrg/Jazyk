@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-conversation-tgak~req:project-settings-model-api-yh5b
+verdict: consistent
+statements:
+  req:hosted-runtime-conversation-tgak: 178533818c3b49e5
+  req:project-settings-model-api-yh5b: 7bd3374b5b5f5c28

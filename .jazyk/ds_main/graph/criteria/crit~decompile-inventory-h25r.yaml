@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-inventory-h25r
+requirement: req:decompile-inventory-1b3g
+statement: Two inventory scans of the same unclaimed root file and files below different top-level directories return the same order and scope grouping. The root file is in dot.
+kind: positive
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/inventory
+  quote: |-
+    The harness builds the inventory deterministically. It groups unclaimed files by
+    their top-level directory, with `.` for root-level files.

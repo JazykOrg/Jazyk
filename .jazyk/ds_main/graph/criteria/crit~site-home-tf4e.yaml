@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-home-tf4e
+requirement: req:site-home-fryj
+statement: Follow the editor entry point from home and inspect its link choices. The editor supports demos, new projects and unconfigured folders with named document-set selection, and the home page has no direct repository link.
+when: Follow the editor entry point from home and inspect its link choices.
+then: The editor supports demos, new projects and unconfigured folders with named document-set selection, and the home page has no direct repository link.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/pages/home
+  quote: '- A link to [the editor](#the-editor) to open the demos, start a project, or open a folder. A folder needs no existing configuration. Choose named document sets and the source files each describes in the editor. - No link to the repository.'

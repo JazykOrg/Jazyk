@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-ykga~req:gui-events-ar9n
+verdict: consistent
+statements:
+  req:control-plane-ykga: 767d16e75386550a
+  req:gui-events-ar9n: 4975041157ca6e3a

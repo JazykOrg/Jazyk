@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-open-changeset-en7z
+requirement: req:jazyk-folder-open-changeset-ffbd
+statement: Given an active local receipt renews before expiry with matching owner and epoch, the compact lease extends its expiry without changing the staged payload or full-event sequence.
+given: Given an active local receipt renews before expiry with matching owner and epoch,
+then: the compact lease extends its expiry without changing the staged payload or full-event sequence.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/open-changeset-records
+  quote: |-
+    A periodic native local heartbeat atomically replaces `lease.json` under the
+    open-work metadata lock. It records the full event's sequence and owner epoch
+    with the heartbeat and expiry timestamps. The heartbeat leaves the full event
+    sequence, last activity, staged mutations, manifest and lifecycle audit unchanged.
+    It requires an active receipt with the current owner and epoch. Lock contention
+    defers renewal to the next scheduled heartbeat, which checks cancellation and
+    ownership again. An expired receipt cannot be renewed by a heartbeat.

@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:judgment-the-review-asymmetry-tn58
+statement: Judgment gates require complete reasoned verdict evidence, while benchmark cases measure verdict quality.
+entities:
+- ent:compiler
+- ent:compile-goal
+- ent:benchmark
+sources:
+- doc: docs/compiler/concepts/judgment.md
+  section: /judgment/the-review-asymmetry
+  quote: |-
+    Judgment gates verify completeness, not correctness. The `rejudge-pair` gate checks that
+    a verdict with reasoning exists per neighbor; it cannot know that a `consistent` verdict
+    is true. Verdict quality is measured by the [benchmark](../../benchmark/benchmark.md),
+    not by a gate.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:state-machine-tzv8
+statement: Derive one state machine per entity named as transition subject. Recompute on commit from requirement transitions and expose no direct write tool.
+entities:
+- ent:state-machine
+sources:
+- doc: docs/compiler/model/state-machine.md
+  section: /state-machine
+  quote: 'A state machine is a derived node: one per [entity](./entity.md) that any [requirement](./requirement.md) `transition` names as subject. It is never written directly, and there is no write tool for it. On every commit the store recomputes each subject''s machine from the transitions, exactly as relationships are recomputed from edges. See [derived data](../graph.md#derived-data).'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:binary-documents-4w00~req:binary-documents-diagnostics-and-x75r
+verdict: consistent
+statements:
+  req:binary-documents-4w00: db465c0ee2dc4ebc
+  req:binary-documents-diagnostics-and-x75r: 8304226d5bf3ef37

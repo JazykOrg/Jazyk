@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-generation-sessions-2p7x
+statement: Worker file paths are relative and confined to the deliverable; saved task commands run in bounded containers with project-relative paths.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: '- The file tools are sandboxed to the deliverable directory: paths are relative to it, and a path that escapes it is rejected. The [task tools](./tools.md#task-runtime-tools) run saved commands in finite containers, with project-relative paths and fixed timeouts.'

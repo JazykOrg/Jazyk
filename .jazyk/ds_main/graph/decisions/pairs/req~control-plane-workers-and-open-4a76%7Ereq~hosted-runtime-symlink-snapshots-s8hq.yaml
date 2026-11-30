@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-workers-and-open-4a76~req:hosted-runtime-symlink-snapshots-s8hq
+verdict: consistent
+statements:
+  req:control-plane-workers-and-open-4a76: 6c41a83d3bdc878d
+  req:hosted-runtime-symlink-snapshots-s8hq: 74efc6d2052309a7

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-the-requirements-sgmw
+requirement: req:docsgen-the-requirements-4fm7
+statement: Follow a source-relative link embedded in a quote rendered in derived output. It resolves to the original target relative to the source’s location.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: A relative link inside a quote is rewritten to resolve from the page (a bullet quoting `[User Management](./subsystems/user.md)` from `docs/backend.md` links to `../../docs/subsystems/user.md`; an anchor-only link such as `(#api-endpoints)` points into the source document), so the quote reads verbatim and its link still lands.

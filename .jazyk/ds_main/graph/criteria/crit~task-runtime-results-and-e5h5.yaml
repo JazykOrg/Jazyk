@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-results-and-e5h5
+requirement: req:task-runtime-results-and-jsnf
+statement: Given a saved task whose name is unrelated to testing reports the exact case selected by an existing programmatic binding, the case verdict enters the ledger and is available to status derivation without creating an authored pass fact.
+given: Given a saved task whose name is unrelated to testing reports the exact case selected by an existing programmatic binding,
+then: the case verdict enters the ledger and is available to status derivation without creating an authored pass fact.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: Reports map exact case identities to existing criterion bindings. A task can produce reports regardless of its name or purpose. The harness imports programmatic verdicts into the generation ledger. Status is derived from verdicts and tested input hashes; execution never writes authored graph facts claiming a pass.

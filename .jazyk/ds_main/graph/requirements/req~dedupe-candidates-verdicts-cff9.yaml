@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:dedupe-candidates-verdicts-cff9
+statement: When uncertain keep both and report duplicate-entity on both IDs with reason and severity. Offer a human answer prompt when evidence cannot decide the merge/keep directions.
+entities:
+- ent:garbage-collection-goal
+sources:
+- doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/what-the-model-sees/verdicts
+  quote: 'Uncertain: keep both and file `duplicate-entity`, subjects both ids, the message naming what makes them look alike and what keeps them apart, severity `warning` when the session judges them probably one concept and `info` when they are only alike, with `reasoning`. When the owner can settle it in one answer, attach a [prompt](../model/diagnostic.md#prompts): one `answer` option per direction ("merge into ent:backend", "keep both"), `freeform: true`. The unanswered prompt opens the blocked [`answer`](./answer.md) goal, and the answer session applies the ruling.'

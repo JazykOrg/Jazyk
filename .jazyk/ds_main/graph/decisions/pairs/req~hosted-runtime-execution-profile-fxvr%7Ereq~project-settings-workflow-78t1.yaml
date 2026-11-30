@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-execution-profile-fxvr~req:project-settings-workflow-78t1
+verdict: consistent
+statements:
+  req:hosted-runtime-execution-profile-fxvr: 7bedc92e42ce4ab4
+  req:project-settings-workflow-78t1: 6169888a50c83cba

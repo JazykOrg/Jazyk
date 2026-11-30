@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-checks-swqr
+requirement: req:compilation-checks-3vp1
+statement: Compare an unreadable selected file with a readable unhandled format. The former reports parse-error and the latter remains eligible as an opaque blob.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'Input readability, over the files the docs glob matches: `parse-error` for an unreadable input or failed format projection. Unknown formats compile as blobs. Earlier `unsupported-format` findings resolve on the next check.'

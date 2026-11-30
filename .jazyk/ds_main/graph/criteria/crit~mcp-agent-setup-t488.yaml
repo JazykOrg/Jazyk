@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-t488
+requirement: req:mcp-agent-setup-jy3s
+statement: A VS Code installation or its Copilot Chat extension enables the Copilot row; setup writes a Jazyk stdio server under servers in .vscode/mcp.json.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `copilot` | GitHub Copilot in VS Code | VS Code installed (it ships Copilot Chat built in), or the `github.copilot-chat` extension | project file | `.vscode/mcp.json` (`servers`, `"type": "stdio"`) |'

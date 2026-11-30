@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-ledger-tw94
+requirement: req:gen-the-ledger-jhtb
+statement: Given a built deliverable has a decided medium, shared support, disputed evidence and a session-created task, the ledger can reconstruct those shared records after reload.
+given: Given a built deliverable has a decided medium, shared support, disputed evidence and a session-created task,
+then: the ledger can reconstruct those shared records after reload.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger
+  quote: |-
+    Five more keys sit beside them: `support`, the deliverable-wide files any session may
+    rewrite; `medium`, the deliverable's
+    [decided form](#the-medium-is-decided-once-before-anything-is-generated), written by
+    the first run; `build`, present only when that medium must be produced by a tool
+    ([the build](#the-build)); `contradicted`, the rows recorded over an open error
+    diagnostic ([rows recorded over an open contradiction](#rows-recorded-over-an-open-contradiction));
+    and `tasks`, the project tasks a ledger session created
+    ([session tasks are swept when unused](#session-tasks-are-swept-when-unused)).

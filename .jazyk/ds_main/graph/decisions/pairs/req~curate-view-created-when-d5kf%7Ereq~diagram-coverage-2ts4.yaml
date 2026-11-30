@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:curate-view-created-when-d5kf~req:diagram-coverage-2ts4
+verdict: consistent
+statements:
+  req:curate-view-created-when-d5kf: 8a3d87d16ef3cbd7
+  req:diagram-coverage-2ts4: 1c7f44b8d36e2828

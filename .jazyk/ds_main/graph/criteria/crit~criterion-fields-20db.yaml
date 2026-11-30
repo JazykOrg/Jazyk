@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-fields-20db
+requirement: req:criterion-fields-fgy6
+statement: After editing the requirement statement, check its derived and quoted criteria. The derived item appears as revised and clears after an edit; the quoted item retains its original support.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/fields
+  quote: '`stale`: the store marks a derived criterion stale when its requirement statement changes. [`derive-criteria`](../goals/derive-criteria.md) reads it as `revised`. Updating or re-upserting the criterion clears the mark. A quoted criterion relies on its own source quote.'

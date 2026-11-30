@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:replays-running-replays-4wdy
+statement: Bundled replays run in cargo test and guard recorded harness scenarios. Replays run no model; a next-action single model call belongs to the future snippet workflow.
+entities:
+- ent:replays
+sources:
+- doc: docs/benchmark/replays.md
+  section: /replays/running-replays
+  quote: The replays under `replays/` also run under `cargo test`, so a harness change that breaks a recorded scenario fails the build. A replay never calls a model. The single-call variant (run the recorded steps up to a point, then ask the configured model for its next action once and grade that action) is the [snippet](./benchmark.md#snippets-from-a-real-project) path's next step and is not implemented yet.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-architecture-8q1g
+requirement: req:main-architecture-0d80
+statement: Given compatible work is scheduled for an embedded or external ACP profile, the scheduler starts the session through the selected agent profile.
+given: Given compatible work is scheduled for an embedded or external ACP profile,
+then: the scheduler starts the session through the selected agent profile.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Agent(["ACP agent<br/>(external or embedded)"]);

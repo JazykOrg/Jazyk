@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-modes-and-releases-f14h~req:document-sets-discovery-and-8gra
+verdict: consistent
+statements:
+  req:control-plane-modes-and-releases-f14h: 52b47b0e33c78c32
+  req:document-sets-discovery-and-8gra: fec0108952385ad8

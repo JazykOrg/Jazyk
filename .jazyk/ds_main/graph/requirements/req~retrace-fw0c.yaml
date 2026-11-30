@@ -1,0 +1,24 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:retrace-fw0c
+statement: Retrace repairs authored facts and view membership when an upstream reference dies. The affected goals share the deletion cause, and the gate rejects any remaining dead pointer on the target. Relationships, state machines and query membership recompute separately.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/retrace.md
+  section: /the-retrace-goal
+  quote: |-
+    `retrace` repairs one node whose upstream died: a curated view's member was deleted, an
+    instance's type or a type attribute is gone, an attribute of an entity rests on a
+    sentence that vanished, a node a derived fact's `from` cited was removed. It is one
+    kind whatever the node: delete a requirement, and the flow view that stepped through
+    it, the instance that conformed to it, and the derived entity that cited it each
+    surface as a `retrace` goal with the same cause, each hinting what to load to see the
+    damage. The gate is uniform: nothing on the target may keep pointing at a dead node.
+    Derived data needs no retrace: [relationships](../model/relationship.md#recompute),
+    [state machines](../model/state-machine.md#derivation) recompute at commit, and query-based
+    membership recomputes with them.
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-catalog
+  quote: '`retrace` is one kind: delete a requirement, and the flow view that stepped through it, the instance that conformed to it, and the derived fact that cited it each surface as a `retrace` goal with the same cause, each hinting what to load to see the damage. Derived data needs no retrace: [relationships](./model/relationship.md#recompute), state machines and query membership recompute at commit.'

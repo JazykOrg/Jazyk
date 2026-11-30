@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-components-rxfy~req:compiler-the-control-plane-w1e2
+verdict: consistent
+statements:
+  req:compiler-components-rxfy: adf1be3676ea5d6d
+  req:compiler-the-control-plane-w1e2: 895f611a55f41c85

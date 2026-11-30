@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-76w1
+requirement: req:benchmark-graded-skills-0jac
+statement: Given a generation case claims success but required implementation and anchored site evidence are absent, grading cannot pass its actual-file and marker-location checks merely from the manifest claim.
+given: Given a generation case claims success but required implementation and anchored site evidence are absent,
+then: grading cannot pass its actual-file and marker-location checks merely from the manifest claim.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Product and manifest honesty: the session writes real files with the file tools, records the manifest, and every recorded file exists with its marker sites anchored. See [gen-basic](./cases/gen-basic.md).'

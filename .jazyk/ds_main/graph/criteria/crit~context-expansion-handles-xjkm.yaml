@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-expansion-handles-xjkm
+requirement: req:context-expansion-handles-ayp8
+statement: A truncated frontier exposes a stable handle with the omitted size. After the first slice, its right-parsed offset points to the next item even when the target itself contains colons.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/policy/expansion-handles
+  quote: 'Whatever the budget cut off is represented by a handle: a stable token naming the omitted frontier and its size. The shape is `h:<target>:<axis>[:<start>]`, parsed from the right, where `start` is the offset into the frontier when an earlier `expand` took the first slice.'

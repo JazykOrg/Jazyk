@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-outputs-hq52~req:live-preview-zdw3
+verdict: consistent
+statements:
+  req:compiler-outputs-hq52: dd0e7272c62f5885
+  req:live-preview-zdw3: 11de67a726dd29db

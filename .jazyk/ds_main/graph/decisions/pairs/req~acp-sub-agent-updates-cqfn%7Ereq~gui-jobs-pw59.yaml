@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-sub-agent-updates-cqfn~req:gui-jobs-pw59
+verdict: consistent
+statements:
+  req:acp-sub-agent-updates-cqfn: e8bfe3848f292d8a
+  req:gui-jobs-pw59: 01ab1f3e91d356be

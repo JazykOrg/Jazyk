@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:relationship-fields-dzya
+requirement: req:relationship-fields-v27e
+statement: Commit a pair with multiple directions or types. The relationship stores a separate nonempty requirements list for each directed type group.
+when: Commit a pair with multiple directions or types.
+then: The relationship stores a separate nonempty requirements list for each directed type group.
+kind: positive
+source:
+  doc: docs/compiler/model/relationship.md
+  section: /relationship/fields
+  quote: '- `contributions: [{a, b, type, cardinality?, requirements: [ids]}]`: one group per direction and type. `a` acts on `b`. `requirements` lists the contributing requirement ids and is never empty. A pair can carry `a→b dependency`, `a→b association`, and `b→a dependency` side by side, each group with its own requirements.'

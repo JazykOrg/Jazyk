@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-write-tools-7jtj
+requirement: req:tools-write-tools-dr1p
+statement: Explicit retraction of an independent mention removes only that exact anchor. Requirement-projected mentions instead follow the source requirement, and classification plus retraction can occur atomically.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `retract_entity_mention({id, source: {doc, section, quote}, reason})` removes one
+      exact entity mention from the graph without changing prose or other mentions.
+      It preserves independent requirements, attributes, and provenance. A mention
+      supplied by a live requirement cannot be retracted independently: delete or
+      relocate that requirement instead. The normal orphan sweep still applies.
+      The source must match a current mention and the reason must be nonempty.
+      Use `edit_graph` to combine independent mention retractions with asset
+      classification. A failed edit rolls the transaction back.

@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-file-ownership-and-y93s
+requirement: req:gen-file-ownership-and-hf2r
+statement: Given a recorded test uses a helper file needed by its command, the command runs from the deliverable directory and the helper is recorded as shared support.
+given: Given a recorded test uses a helper file needed by its command,
+then: the command runs from the deliverable directory and the helper is recorded as shared support.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - A recorded run command must execute from the deliverable directory as recorded. When
+      it needs a build or configuration file no session has written yet (a `package.json`, a
+      `Cargo.toml`), the session returns that file as a support file. Recording a command
+      that cannot run is a generation defect; verification surfaces it as a failing row.

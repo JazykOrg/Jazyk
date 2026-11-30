@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-enumerations-41c6
+requirement: req:statements-enumerations-wtqt
+statement: A lead-in prescribes separate paragraphs with stated order and content. A distinct layout requirement preserves the count, order and content of the source blocks before coverage is marked.
+given: A lead-in prescribes separate paragraphs with stated order and content.
+then: A distinct layout requirement preserves the count, order and content of the source blocks before coverage is marked.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/enumerations
+  quote: A lead-in prescribing layout, such as "Written as separate paragraphs:", carries a separate obligation. Its statement retains the count, order and content of each source block. Quoting its individual sentences does not preserve grouping. The layout lead-in is checked independently before coverage is marked.

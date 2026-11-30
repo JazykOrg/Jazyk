@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-a-fresh-checkout-p3yv~req:graph-the-generation-svvr
+verdict: consistent
+statements:
+  req:graph-a-fresh-checkout-p3yv: a885e5921d254ef3
+  req:graph-the-generation-svvr: 500595f7a1c51a92

@@ -14,27 +14,6 @@ static MARKDOWN_LINK: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::n
     regex::Regex::new(r"\[([^\]]*)\]\([^)]*\)").expect("a literal pattern")
 });
 
-// The synthesized state view of an entity's machine, when no stored view exists (the
-// renderer synthesizes the same one). Mirrors render targets.
-pub(super) fn synthesized_state_view(store: &Store, id: &str) -> Option<View> {
-    let m = store
-        .graph
-        .state_machines
-        .values()
-        .find(|m| m.subject == id)?;
-    let name = store
-        .graph
-        .entities
-        .get(&m.subject)
-        .map(|e| e.name.clone())?;
-    Some(View {
-        kind: "state".to_string(),
-        title: name,
-        members: vec![m.subject.clone()],
-        ..Default::default()
-    })
-}
-
 // The views an entity page embeds, in the order the docs state: the level neighborhood
 // (the parent's level view, or the scope root's, then the entity's own), the entity's
 // own state view, every flow view naming it, the object view of its type, then every
@@ -70,13 +49,8 @@ fn relevant_views(
         }
     }
     let state_id = format!("view:state/{}", entity_slug(id));
-    match stored(&state_id) {
-        Some(v) => push(state_id, v, &mut out),
-        None => {
-            if let Some(v) = synthesized_state_view(store, id) {
-                push(state_id, v, &mut out);
-            }
-        }
+    if let Some(v) = stored(&state_id) {
+        push(state_id, v, &mut out);
     }
     for (vid, v) in &store.graph.views {
         if !FLOW_KINDS.contains(&v.kind.as_str()) {

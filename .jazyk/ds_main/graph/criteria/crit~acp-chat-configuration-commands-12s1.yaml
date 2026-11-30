@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-chat-configuration-commands-12s1
+requirement: req:acp-chat-configuration-commands-xvqt
+statement: Inspect the initial Configure options for redacted provider status and the documented slash commands. Endpoint add opens browser setup without exposing secrets in chat.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-configuration-commands
+  quote: |-
+    `[Configure]` is the first chat choice. Its reply lists Cloud sign-in state,
+    installed coding agents and saved OpenAI-compatible endpoints without credentials.
+    `/jazyk` shows this status from any model. `/jazyk login`, `/jazyk logout`,
+    `/jazyk openai add NAME` and `/jazyk openai remove NAME` manage machine chat settings.
+    Named endpoints coexist. Adding an endpoint opens browser setup; secrets never enter chat.

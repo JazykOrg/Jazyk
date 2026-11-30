@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-reaching-each-agent-5nbk
+requirement: req:mcp-reaching-each-agent-74ex
+statement: After launching an IDE, the setup summary explains where to reach each configured agent.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup/reaching-each-agent
+  quote: 'The launcher''s summary names where each agent is reached in the IDE it started:'

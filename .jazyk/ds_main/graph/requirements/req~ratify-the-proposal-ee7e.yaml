@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:ratify-the-proposal-ee7e
+statement: Accept is an edit, retract is an answer option, and freeform instructs a handler without editing text. Related derived criteria can share a proposal and report drafts grouped by document.
+entities:
+- ent:diagnostic
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/the-proposal
+  quote: 'The options: the `edit` (accept), and an `answer` option labeled retract. Freeform replies instruct an answer session. They are never accepted as literal document text. One goal per fact. Related derived criteria share a proposal as specified in [ratification proposals](../model/diagnostic.md#ratification-proposals). Docsgen groups the pending proposals of one target document together in its ratification report, so a reviewer reads them as one draft.'

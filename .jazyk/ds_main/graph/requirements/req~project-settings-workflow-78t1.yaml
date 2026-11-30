@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-workflow-78t1
+statement: Project workflow settings supply defaults. Runtime control.yaml stores overrides without writing config, and deletion resets to defaults.
+entities:
+- ent:project-settings
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/workflow
+  quote: These are defaults; the live values sit in `control.yaml` in the set's `local/` directory, where a GUI toggle or CLI flag changes them at runtime without editing the project file. Deleting `control.yaml` returns to the defaults.

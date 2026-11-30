@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-7qma
+statement: The store operates deterministically without an LLM. Each document set owns one graph that is edited in place across builds.
+entities:
+- ent:graph-store
+- ent:document-set
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store
+  quote: The store is deterministic code. No LLM runs inside it. Each document set owns one graph, edited in place across builds.
+- doc: docs/compiler/model.md
+  section: /model
+  quote: The compiler maintains one semantic graph per document set.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-cancellation-2gn7
+statement: cancel_agent stops the selected sub-agent branch without stopping the parent. Error or round exhaustion applies the same stop to descendants.
+entities:
+- ent:sub-agents
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/cancellation
+  quote: '`cancel_agent` stops one sub-agent and its descendants. Its parent keeps running and receives the `cancelled` result. - A turn that ends in an error or at its round budget stops its sub-agents the same way.'

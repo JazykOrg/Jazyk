@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-build-lifecycle-v5rg
+requirement: req:compiler-build-lifecycle-0cxa
+statement: Inspect the opening prompt for a scheduled ACP batch. It includes the applicable skills, project, goal facts and loaded context selected for that batch.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: 'Loop while a goal is ready: the scheduler takes a batch, the harness assembles the [prompt](./sessions.md#the-prompt) (agent contract, skills, project block, goals block, loaded set), the session runs over ACP'

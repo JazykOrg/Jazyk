@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-goal-tools-mc0r
+requirement: req:tools-goal-tools-yfmx
+statement: Request Done with a provenance or coverage gate unsatisfied. Valid staging remains open and retryable, and EOF preserves it for recovery.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/goal-tools
+  quote: |-
+    Runs the batch
+      gates per goal kind: every goal of the batch marked done or failed, every stale
+      anchor from the batch addressed (its quote locates again, or a staged mutation
+      re-records, revises, or deletes it), every dirty section of the batch carrying a
+      coverage mark, staged or already recorded, and every `covered` claim honest. A gate
+      failure leaves the changeset open and names the repair. Goals neither marked done
+      nor failed when `done` commits park. A session ending without `done` retains staging
+      without committing ([budgets](./sessions.md#budgets)). Over MCP, `beginNext: true` claims the next
+      ready batch in the same call ([compilation tools](#compilation-tools)). `done` is
+      exempt from the repeated-call guard, so repairing a rejected `done` is legitimate.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-store-rqnm
+statement: The store commits changes atomically after validation. It recomputes derived data and journals each generation, and sweeps mechanically.
+entities:
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-store
+  quote: It commits [changesets](./graph.md#changesets) atomically behind the validation gates, recomputes [derived data](./graph.md#derived-data) on every commit, journals every generation, and runs the deterministic sweep half of [garbage collection](./graph.md#garbage-collection).

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-the-requirements-hwvd
+requirement: req:docsgen-the-requirements-7nwh
+statement: Generate pending proposal sections for an entity with a requirement or attribute proposal and an open invented choice. The applicable items remain visible on the page.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: '- `## Proposals`: the pending [ratification proposals](#ratification-proposals) on the entity, its attributes, and its requirements, and the open `invented-choice` prompts generation filed on the entity ([invented choices](./gen.md#invented-choices)), which propose sentences the same way.'

@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-incremental-regeneration-2jxz
+requirement: req:gen-incremental-regeneration-ncbf
+statement: Given one generation run writes an existing file twice, its baseline remains the original bytes from before the first write so the frontend can show the correct diff.
+given: Given one generation run writes an existing file twice,
+then: its baseline remains the original bytes from before the first write so the frontend can show the correct diff.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/incremental-regeneration
+  quote: |-
+    Before a run rewrites or removes a deliverable file, the previous content is
+    snapshotted to `<out>/local/deliverable-baseline/` under the file's relative path, once per
+    run per file. The snapshot is the diff baseline for frontends: the
+    [GUI](../frontends/gui.md#editor-specification) shows what the last generation changed
+    against it. A file the run creates fresh has no baseline.

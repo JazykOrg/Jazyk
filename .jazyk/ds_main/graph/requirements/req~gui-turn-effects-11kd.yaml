@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-turn-effects-11kd
+statement: The chat loop emits one turn_end receipt for a completed, cancelled, limited or failed turn. Its effects list non-read tool calls in call order.
+entities:
+- ent:gui-conversations
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/turn-effects
+  quote: 'A chat turn ends with one `turn_end` update. When the turn''s loop ends it (an answer, a cancel, a limit, or an error), the update carries `effects`, the turn''s receipt: one entry per tool call the turn made, other than reads, in call order.'

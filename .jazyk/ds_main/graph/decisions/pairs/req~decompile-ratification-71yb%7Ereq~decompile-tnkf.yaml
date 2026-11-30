@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decompile-ratification-71yb~req:decompile-tnkf
+verdict: consistent
+statements:
+  req:decompile-ratification-71yb: fa9b61a0a8380284
+  req:decompile-tnkf: 203b562435b9dc43

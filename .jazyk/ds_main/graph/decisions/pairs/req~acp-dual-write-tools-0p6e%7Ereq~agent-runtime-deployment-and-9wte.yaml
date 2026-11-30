@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-dual-write-tools-0p6e~req:agent-runtime-deployment-and-9wte
+verdict: consistent
+statements:
+  req:acp-dual-write-tools-0p6e: 1537d6b06df2e450
+  req:agent-runtime-deployment-and-9wte: 0cb93936b5dd00ff

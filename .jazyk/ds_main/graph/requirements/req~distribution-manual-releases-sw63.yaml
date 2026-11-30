@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-manual-releases-sw63
+statement: Local release validation covers launcher, package, workflow and docs checks. Hosted release validation runs native release-profile Rust tests, WASM build checking and Go tests.
+entities:
+- ent:native-distribution
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: Local validation covers launcher behavior, packages, workflow syntax and docs. Hosted validation runs native Rust tests in the release profile, the WASM check and Go helper tests.

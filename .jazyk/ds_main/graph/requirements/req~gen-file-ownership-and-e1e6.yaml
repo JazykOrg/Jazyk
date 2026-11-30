@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-e1e6
+statement: A programmatic run command must execute its recorded test. The stepwise pipeline checks for a literal artifact path, filename, or test selector. A missing signal gets one corrective manifest retry. If still invalid, generation fails with the requirement ID, artifact and declared selector.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - A programmatic run command must execute its recorded test. The pipeline checks
+      for a literal reference to the artifact path, its file name, or the test name.
+      A command missing these signals gets one corrective manifest retry. If the
+      command remains invalid, generation fails and names the requirement, test
+      artifact, and declared selector.

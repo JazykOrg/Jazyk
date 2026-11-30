@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-mcp-over-http-h0qf~req:mcp-mcp-over-http-wr8a
+verdict: consistent
+statements:
+  req:mcp-mcp-over-http-h0qf: 9d5c75a2d4b83654
+  req:mcp-mcp-over-http-wr8a: 2bd3f9e6c3519433

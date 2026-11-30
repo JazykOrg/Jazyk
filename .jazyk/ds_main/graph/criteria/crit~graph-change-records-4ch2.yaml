@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-change-records-4ch2
+requirement: req:graph-change-records-j009
+statement: Given a ranked requirement pair's saved decision matches only one current statement, pair review can derive for the unmatched evidence subject to admission limits.
+given: Given a ranked requirement pair's saved decision matches only one current statement,
+then: pair review can derive for the unmatched evidence subject to admission limits.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: '| `requirement-revised` | a candidate pair of requirements ([pairs](./reconciler.md#pairs)) with no `pairs/` decision whose statement hashes match both statements now | `rejudge-pair`, at most `pairs-per-requirement` open per requirement |'

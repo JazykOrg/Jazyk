@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-gc-gating-26g3~req:reconciler-jzb3
+verdict: consistent
+statements:
+  req:reconciler-gc-gating-26g3: b3c014350bf6c11a
+  req:reconciler-jzb3: b786937c070b9c3f

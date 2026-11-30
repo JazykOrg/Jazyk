@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-conversational-repairs-t5gf
+requirement: req:tools-conversational-repairs-zsye
+statement: A chat criterion edit changes an allowed field and preserves existing evidence links. It stages in an open compiler batch or commits directly outside one.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/conversational-repairs
+  quote: |-
+    Chat exposes `update_criterion` as a committed single-call edit when no goal batch
+    is open. It validates the same fields as a compiler criterion update and keeps
+    existing evidence links. The call requires at least one field to change. With an open batch, the update stays staged behind its
+    gates. `edit_fact` names its supported node kinds explicitly and directs criterion
+    edits to `update_criterion`. No compile batch is needed solely to edit a criterion.

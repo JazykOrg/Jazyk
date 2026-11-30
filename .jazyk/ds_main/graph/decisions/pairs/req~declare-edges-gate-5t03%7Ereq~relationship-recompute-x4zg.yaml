@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:declare-edges-gate-5t03~req:relationship-recompute-x4zg
+verdict: consistent
+statements:
+  req:declare-edges-gate-5t03: 76247f9d9e4d3910
+  req:relationship-recompute-x4zg: e88cc9a2b7a63e01

@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decision-only-checkpoint-what-4pse
+statement: The 16- and 80-outcome trials settle the exact requested subset from one batch, checkpoint without starting more work, and require every verdict plus one durable session journal entry with zero graph mutations.
+entities:
+- ent:decision-only-checkpoint
+- ent:graph-mutations
+sources:
+- doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/what-each-trial-measures
+  quote: |-
+    - **16 and 80 outcomes.** Claim the same full batch, send one `settle_pairs` call
+      with the first 16 or all 80 recorded verdicts, then call `done(checkpoint: true)`
+      without `beginNext`. Every requested outcome must be accepted and resolved, with
+      zero staged graph mutations and one durable session journal entry.

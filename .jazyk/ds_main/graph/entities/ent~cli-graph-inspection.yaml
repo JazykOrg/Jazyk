@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:cli-graph-inspection
+name: CLI graph inspection
+definition: CLI graph inspection exposes planned session context, graph search, and committed causal history.
+parent: ent:cli
+mentions:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-ripple
+  quote: 'CLI graph inspection: CLI graph inspection exposes planned session context, graph search, and committed causal history.'

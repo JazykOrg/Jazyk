@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-sub-agent-updates-cqfn
+statement: Closing or cancelling the root stops its sub-agent tree. GUI sub-agent rows expose tree fields and route inputs and controls through root-session ACP requests.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:gui
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/sub-agent-updates
+  quote: |-
+    Cancelling or closing the root session stops every running sub-agent of its tree.
+
+    The [GUI](./gui.md#agents) shows each sub-agent as a chat session with its tree
+    fields and routes the session's inputs and stop through these requests.

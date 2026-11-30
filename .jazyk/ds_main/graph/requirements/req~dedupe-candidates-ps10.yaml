@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:dedupe-candidates-ps10
+statement: Dedupe candidates is a cross-document optional GC judgment per sorted entity pair. Compare full evidence, merge identical concepts or retain separation and remember unchanged verdicts. Review-entity handles a changed entity’s own judgments.
+entities:
+- ent:garbage-collection-goal
+sources:
+- doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal
+  quote: 'Goal: judge one pair of entities the name index scored as lookalikes across documents. Two documents that each introduce "the backend" and "the backend system" leave two entities for one concept, each extracted without the other in view. Two documents that each describe a `Product` and a `Product price` leave two entities that share a word and nothing else. The model reads both in full and merges them, or keeps both with the reason, and the verdict is remembered so the pair is not asked about again while nothing about it moves. [`review-entity`](./review-entity.md) judges lookalikes from one changed entity''s side, among its other duties; this goal is the pair-level net over the whole graph, changed or not.'

@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-write-tools-yk8h
+statement: Orphaning retains a selected stale anchor in its original section while that section exists, so reconciliation can re-record or remove it. The commit sweep removes a vanished requirement source only after pending placement no longer protects it, records requirement-deleted only when no other source or independent provenance remains, and prunes vanished mention anchors.
+entities:
+- ent:mcp-write-tools
+- ent:requirement
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `orphan_anchor({id})`: leave one proposed anchor homeless; it stays a stale anchor
+      on its old document while that section still exists, for the
+      [`reconcile-section`](./goals/reconcile-section.md) goal there to re-record or
+      delete. The [sweep](./graph.md#the-sweep) behind the commit removes a vanished source
+      location once no pending placement protects it. It records `requirement-deleted`
+      only when no other source or independent provenance remains. The sweep also
+      prunes vanished mention anchors. Same `id` rule.

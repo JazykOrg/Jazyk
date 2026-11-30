@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-scheduler-vzmq~req:compiler-the-scheduler-z161
+verdict: consistent
+statements:
+  req:compiler-the-scheduler-vzmq: 7262f3c5b503942e
+  req:compiler-the-scheduler-z161: 506077cdccf8cbdb

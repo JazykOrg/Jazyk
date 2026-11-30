@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-mutations-xavj
+requirement: req:graph-mutations-zf4k
+statement: Given a diagram coverage suppression is added and then explicitly removed, the suppression record is absent after the removal commits.
+given: Given a diagram coverage suppression is added and then explicitly removed,
+then: the suppression record is absent after the removal commits.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: Criterion and view tools create, update and delete their respective nodes. Diagram coverage tools can record or remove a suppression.

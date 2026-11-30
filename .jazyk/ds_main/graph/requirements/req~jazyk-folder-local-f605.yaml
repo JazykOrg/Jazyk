@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-local-f605
+statement: A project-scoped ACP proxy stores edit socket and owned runtime stop flags in project-local state.
+entities:
+- ent:graph-store
+- ent:acp-agent
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/project-files-jazyk/local
+  quote: |-
+    `acp-edit-sink-<pid>.sock` | The ACP proxy's edit socket while it runs, when it serves the whole project ([doc edit delegation](../frontends/acp.md#doc-edit-delegation)). | Unix-domain socket |
+    | `runtime-cancel-<pid>-<ms>-<n>` | One ACP session's stop flag for the task runs it owns, when the proxy serves the whole project. | text |

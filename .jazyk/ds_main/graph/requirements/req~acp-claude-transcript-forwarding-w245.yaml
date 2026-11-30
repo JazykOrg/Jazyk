@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-claude-transcript-forwarding-w245
+statement: Only the native embedded backend accepts Jazyk child-targeted steering and uses the embedded child transcript. The proxy rejects external child targets before recording or sending the input, requires nonempty string agentId on cancelAgent and deleteAgent, and preserves root steering.
+entities:
+- ent:acp-ide-proxy
+- ent:jazyk
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/claude-transcript-forwarding
+  quote: |-
+    Only the native embedded launch accepts Jazyk child targets. The proxy rejects a
+    `_session/steering` request with `_meta.jazyk.agentId` on external backends before
+    recording a user message or sending the request downstream. Embedded child input
+    uses the embedded child transcript. `cancelAgent` and `deleteAgent` require a
+    nonempty string `agentId`. Root steering keeps its existing protocol.

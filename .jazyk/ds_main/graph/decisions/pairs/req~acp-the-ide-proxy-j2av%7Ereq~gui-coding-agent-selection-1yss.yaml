@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-the-ide-proxy-j2av~req:gui-coding-agent-selection-1yss
+verdict: consistent
+statements:
+  req:acp-the-ide-proxy-j2av: 3f589b42bd4548b0
+  req:gui-coding-agent-selection-1yss: 0186a6caa366ea0f

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-v9wt
+requirement: req:gui-api-8c7n
+statement: View detail returns current deterministic PlantUML; where a rendered SVG cannot be used, renderSource includes browser-ready text and element links.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: The response always includes current `puml`. When no SVG can be produced or reused, `renderSource` supplies renderer-adapted PlantUML and element link pairs for a browser renderer. Both use the engine's deterministic emission and shared renderer adaptation.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:identity-the-natural-key-under-j7bf~req:parsing-section-tree-8c3k
+verdict: consistent
+statements:
+  req:identity-the-natural-key-under-j7bf: bd333f5ea8e8bff5
+  req:parsing-section-tree-8c3k: afbf2a3af51b0028

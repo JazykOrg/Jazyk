@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-es37
+requirement: req:benchmark-mfnf
+statement: Given a configured external agent supports the Jazyk worker's ACP protocol, it can run a Jazyk session through ACP without requiring the embedded executor.
+given: Given a configured external agent supports the Jazyk worker's ACP protocol,
+then: it can run a Jazyk session through ACP without requiring the embedded executor.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark
+  quote: '[Sessions](../compiler/sessions.md) are agent-agnostic: any [ACP agent](../frontends/acp.md#agents) can drive them.'

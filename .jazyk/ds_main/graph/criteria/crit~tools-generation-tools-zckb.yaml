@@ -1,0 +1,26 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-generation-tools-zckb
+requirement: req:tools-generation-tools-d7jm
+statement: Generation reads graph and ledger without authoring graph facts. If file tools are served, writes cannot escape the deliverable after symlink resolution and path normalization is reported.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/generation-tools
+  quote: |-
+    [Generation](../consumers/gen.md) is a workflow over the graph, so its steps are tools
+    too. Any agent that speaks MCP can be the generation worker; `jazyk gen` is one such
+    worker in-process (the [`generate`](./goals/generate.md) goal; its session runs in
+    the `generate` serving, see [toolsets](./sessions.md#toolsets)). These tools read the graph and the
+    [ledger](../consumers/gen.md#the-ledger) (`gen/`); they never mutate the
+    graph. An agent may edit deliverable files with its own tools. When the profile sets
+    [`serve_files`](./project-settings.md#acp), the serving adds `read_text_file`,
+    `write_text_file`, `list_files`, and `search_files`, sandboxed to the deliverable
+    ([file and command tools](./goals/generate.md#file-and-command-tools)). The sandbox
+    holds after symlinks resolve: a path is relative, carries no `..`, and its deepest
+    existing ancestor canonicalizes under the canonical deliverable directory, so a link
+    inside the deliverable that points outside is refused (`bad-path`) like `..` would be,
+    and neither `list_files` nor `search_files` walks it. A path that starts with the deliverable directory's
+    own name while the deliverable holds no directory of that name is normalized under
+    the root, and the reply's `note` says so
+    ([file ownership](../consumers/gen.md#file-ownership-and-conventions)).

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:review-entity-tools-kg0d
+statement: Review sessions expose common reads and goal controls. Update entity definitions, merge equivalent entities with redirect, and update omitted requirement references or edges.
+entities:
+- ent:entity-review
+sources:
+- doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/tools
+  quote: '`inspect_input` reads a selected file''s byte identity and processing decision without parsing it. The `review-entity` toolset ([toolsets](../tools.md#toolsets)): - The [read tools](../tools.md#read-tools): `load`, `expand`, `unload`, `graph_status`, `search`, `read_section`, `get_entity`, `get_view`, `diagnostics`. - The [goal tools](../tools.md#goal-tools): `mark_goal_done`, `mark_goal_failed`, `load_skill`, `done`. - `update_entity({id, definition?, add_aliases?, stereotype?, parent?, attributes?})`: the living definition, refreshed, never forked. - `merge_entities({keep, absorb, reason})`: the absorbed name becomes an alias; its requirements, attributes, children, and edges follow; a redirect remains. - `update_requirement({id, entities?, edges?})`: a missing reference or a missing edge, passing only `id` and the one field.'

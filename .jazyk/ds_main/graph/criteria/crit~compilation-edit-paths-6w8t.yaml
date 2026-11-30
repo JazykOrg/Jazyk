@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-6w8t
+requirement: req:compilation-edit-paths-brc2
+statement: Compile an input that contradicts a stored human decree. The decree remains and a diagnostic records the disagreement.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: The compiler never overwrites a decree; it files diagnostics against it. Derived facts a GC session creates (`abstract-entity`'s new parents) take the same path.

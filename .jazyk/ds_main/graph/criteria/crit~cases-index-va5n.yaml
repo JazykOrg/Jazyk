@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cases-index-va5n
+requirement: req:cases-index-0s71
+statement: Given a case Markdown file has two YAML blocks with different names, requesting one name selects only the case declared by that block.
+given: Given a case Markdown file has two YAML blocks with different names,
+then: requesting one name selects only the case declared by that block.
+kind: positive
+source:
+  doc: docs/benchmark/cases.md
+  section: /cases/index
+  quote: |-
+    A case name is the `name` field of its `yaml` block, usually the file stem. A file
+    holding a pair adds suffixed names: [review](./cases/review.md) holds `review` and
+    `review-clean`, [verify-judge](./cases/verify-judge.md) holds `verify-judge-pass` and
+    `verify-judge-fail`, [rejudge-pair](./cases/rejudge-pair.md) holds
+    `rejudge-pair-contradiction` and `rejudge-pair-duplicate`. `jazyk benchmark
+    [case...]` takes these names as written.

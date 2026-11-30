@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-invented-choices-7q10
+requirement: req:gen-invented-choices-41ph
+statement: Given generation invents an otherwise unspecified feature that changes deliverable scope, recording reports that invention as a product-level error.
+given: Given generation invents an otherwise unspecified feature that changes deliverable scope,
+then: recording reports that invention as a product-level error.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/invented-choices
+  quote: |-
+    - `error`: the invention decides what the deliverable or an entity is. A medium no
+      statement names, an entity whose requirements do not say what it does, a whole feature
+      the documents only allude to. "Build me a Facebook" is an error: the invention is the
+      product.

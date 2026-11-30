@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-hosting-tqqe
+statement: Porkbun DNS points the apex ALIAS and www CNAME at the distribution and preserves the certificate validation CNAME.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/hosting
+  quote: '- DNS is at Porkbun, the registrar: an ALIAS on the apex and a CNAME on `www`, both to the distribution''s domain, plus the certificate''s validation CNAME, which must stay.'

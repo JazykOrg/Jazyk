@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-the-bind-goal-2xq5
+requirement: req:bind-the-bind-goal-fdst
+statement: Opening g:bind for one requirement loads that requirement’s statement, edges, transition, quote and criteria and represents the defining entity as a stub.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: 'One requirement per goal, `g:bind:<requirement id>` ([the bind goal](../compiler/goals/bind.md)), ready once the requirement carries at least one [criterion](../compiler/model/criterion.md) ([tiers](../compiler/reconciler.md#tiers)). The goal''s loaded set is the requirement in full: its `statement`, edges, and transition, the verbatim quote, its criteria (id, kind, statement, quote or proposal), and its entity as a stub with its definition.'

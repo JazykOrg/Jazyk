@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-obligations-and-vwmm
+statement: Search existing requirements and attach supporting sources before creating a separate obligation.
+entities:
+- ent:requirement
+- ent:extraction
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/obligations-and-locations
+  quote: Search existing requirements and attach sources before creating another concept.
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/identity
+  quote: '- Search existing requirements before creating one. Semantic equivalents with different wording attach their source with `add_requirement_source` to the existing id.'

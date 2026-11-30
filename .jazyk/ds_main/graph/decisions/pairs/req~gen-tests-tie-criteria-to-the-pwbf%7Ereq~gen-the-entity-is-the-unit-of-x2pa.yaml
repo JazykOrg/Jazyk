@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-tests-tie-criteria-to-the-pwbf~req:gen-the-entity-is-the-unit-of-x2pa
+verdict: consistent
+statements:
+  req:gen-tests-tie-criteria-to-the-pwbf: 82b7eebc77ba4196
+  req:gen-the-entity-is-the-unit-of-x2pa: db96a6584afcd4f7

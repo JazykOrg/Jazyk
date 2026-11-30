@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-8hm5
+requirement: req:gui-api-2am8
+statement: Renaming a valid document to an absent valid destination moves the file and leaves reference reconciliation for the next build.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`POST /api/docs/rename` with `{from, to}`: move a document. Both paths pass the same validation; the target must not exist. The graph is not touched: the next build''s dirty set sees the move, and the reconciler rewrites references mechanically.'

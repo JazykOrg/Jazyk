@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-generation-and-verification-621z~req:tools-goal-tools-zfe7
+verdict: consistent
+statements:
+  req:mcp-generation-and-verification-621z: 22214c6f98401f9d
+  req:tools-goal-tools-zfe7: 9f2594159556d98a

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-what-a-good-criterion-ewem~req:derive-criteria-gate-a4g9
+verdict: consistent
+statements:
+  req:criterion-what-a-good-criterion-ewem: 1523bf79549a9d29
+  req:derive-criteria-gate-a4g9: dd851ec628bdda73

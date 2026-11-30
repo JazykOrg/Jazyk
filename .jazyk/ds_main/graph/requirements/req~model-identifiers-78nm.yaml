@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-identifiers-78nm
+statement: Graph IDs use stable name or source stems and hash suffixes as needed, avoiding collisions against existing and staged IDs.
+entities:
+- ent:graph-identifiers
+- ent:graph-store
+sources:
+- doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: An id uses a stable name or source stem, with a hash suffix where needed. The store checks for collisions against existing and staged IDs.

@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-referenced-assets-exd6
+statement: The generation package includes referencedAssets path, status, readable SHA-256 and originating facts and documents. Use file tools or saved tasks to copy exact bytes into the product within its Source bounds.
+entities:
+- ent:referenced-assets
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    `begin_generation` supplies `referencedAssets`, with each resolved path, `status`,
+    `sha256` when readable, and the fact and document references that name it. The package
+    contains metadata, not binary file contents. Read the exact input with the existing
+    file tools. Copy it into the generated product when its layout needs another location.
+    Preserve the supplied appearance and content. Saved project tasks can copy binary
+    inputs through the project snapshot when text file tools cannot carry them, or when
+    an older deliverable layout places the input outside its directory. Source write
+    boundaries still apply.

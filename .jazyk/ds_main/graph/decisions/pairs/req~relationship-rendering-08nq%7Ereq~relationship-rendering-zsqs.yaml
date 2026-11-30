@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:relationship-rendering-08nq~req:relationship-rendering-zsqs
+verdict: consistent
+statements:
+  req:relationship-rendering-08nq: cc74509267821da4
+  req:relationship-rendering-zsqs: 1a918a2b8a3e42ad

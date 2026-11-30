@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-the-embedded-agent-yzmx
+statement: Cancellation stops new inference and dispatch, preserving already dispatched effects with their actual or explicit uncertain result.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: |-
+    `session/cancel` stops new inference and tool dispatch. Already dispatched
+      effects retain their actual result or an explicit uncertain outcome.

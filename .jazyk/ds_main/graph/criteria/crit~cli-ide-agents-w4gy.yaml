@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-ide-agents-w4gy
+requirement: req:cli-ide-agents-3n0k
+statement: Selecting an IDE prompts once for its agent, which a later launch for that IDE remembers independently of other IDEs. Selecting Jazyk Web leaves agent choice to its in-app chooser.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/ide-agents
+  quote: After selecting an IDE, the launcher asks for one agent. It remembers the answer for that IDE. Jazyk Web uses its own agent chooser inside the web app.

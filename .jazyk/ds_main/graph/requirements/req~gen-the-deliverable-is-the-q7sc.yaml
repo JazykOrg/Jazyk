@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-deliverable-is-the-q7sc
+statement: Content requirements demand the requested values in the delivered artifact. Missing required content produces a failing row.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-deliverable-is-the-artifact-never-a-description-of-it
+  quote: |-
+    Content requirements are satisfied by content, not by placeholders. A requirement saying
+    an artifact shows a title, states a definition, or uses a color is met only when the
+    artifact carries that exact title, that definition, that color value. A generator that
+    does not know what to write is missing a requirement, and the honest outcome is a
+    failing row, not invented filler.

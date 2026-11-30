@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-chat-tools-7qby
+statement: Retract a decree to delete its node or restore the prior fact and source. Human per-node limit bumps select valid registry keys and exceed existing thresholds with a positive value.
+entities:
+- ent:conversational-mcp-tools
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/chat-tools
+  quote: |-
+    `retract_decree({id, reason})`: undo one decree. A node created by decree is deleted;
+      a field decreed over a quoted fact returns to the prior value and source the decree's
+      journal entry recorded. The open `ratify` goal closes.
+    - `bump_limit({id, limit, value, note?})`: raise one node's own threshold above the
+      [built-in limit](./graph.md#per-node-bumps): `limits: {<limit>: value}` on the
+      entity or view, recorded with decree provenance in the journal. The `limit` must be
+      a registry name that applies to the node's kind, `value` positive. This is how a
+      size goal is dismissed: the goal stops deriving until the count crosses the raised
+      threshold.

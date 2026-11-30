@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-what-the-verdict-means-zfgt
+statement: The bind package supplies criteria front matter and allowed Source selection. Rejected criteria paths need correction before recording.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/what-the-verdict-means
+  quote: The package supplies `criteriaFrontMatter` for each criterion and the requirement, and `sourceSelection` for allowed deliverable paths. A rejected criteria write must be repaired before recording. `list_document_sets` shows the source globs; `update_document_set` can include the intended criteria path without adding docs.

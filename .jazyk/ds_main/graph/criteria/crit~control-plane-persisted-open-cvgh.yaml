@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-persisted-open-cvgh
+requirement: req:control-plane-persisted-open-mz8p
+statement: A work ID remains stable across worker reattachment and differs from its scheduled batch and worker IDs. The native work directory contains manifest, event log and heartbeat lease under that ID. Hosted persistence uses its host record store and a browser work record only survives process exit with host persistence.
+kind: positive
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/persisted-open-work
+  quote: |-
+    Open work has a stable ID independent of batch and worker IDs. The native local
+    [registry](jazyk-folder.md#open-changeset-records) stores the manifest, full event
+    log and compact heartbeat lease under `local/open/<work-id>/`.
+    Hosted work uses the host record store. Browser work uses its in-memory workspace;
+    process-exit survival requires host persistence.

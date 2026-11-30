@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-jobs-v9qw
+requirement: req:gui-jobs-tjd5
+statement: Incomplete automatic builds retry per set at 30 seconds doubling up to five minutes, with the delay reset by completion or a document change.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'In the automatic compile mode a compile that ends `incomplete` (work parked, e.g. a transient endpoint outage) retries with the backoff `jazyk watch` uses: 30 seconds doubling to 5 minutes, kept per document set for the life of the server, reset by a compile that completes or by a document change.'

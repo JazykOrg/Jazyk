@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-exact-pair-review-scope-kqwy~req:retrace-what-the-model-sees-xnh3
+verdict: consistent
+statements:
+  req:mcp-exact-pair-review-scope-kqwy: 026e5426b8ab61a1
+  req:retrace-what-the-model-sees-xnh3: 11b42f972c3407dc

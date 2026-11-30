@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-agent-run-benchmarks-1wh9
+statement: Ordinary cases finish with finish_case. Generation and verification have distinct handling. The sandbox is discarded after case grading.
+entities:
+- ent:agent-run-benchmarks
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: 'Every case but generation and verification finishes this way, whatever its goal kind: a serving that committed only extraction and review cases graded six kinds against their untouched fixtures, and an agent that had staged three criteria correctly scored zero. The sandbox is discarded either way.'

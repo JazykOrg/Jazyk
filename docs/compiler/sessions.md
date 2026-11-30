@@ -75,9 +75,10 @@ prompt, so it can be shown before it is spent. The parts, in order:
    kind carries `Contract: as the first <kind> goal above` in its place, so a batch of
    eight pairs reads the pair contract once. The change line renders the change record
    as `field: value` pairs (`section unprocessed`, `req:orders-6 revised: statement,
-   transition`), never as raw JSON. A hint repeated verbatim from an earlier goal in
-   the batch (`skill judgment`, the kind's tool advice) renders once, on the first goal
-   that carries it.
+   transition`), never as raw JSON. Each `review-entity` goal renders all its hints
+   because its gate checks evidence for that goal. For other goal kinds, a hint
+   already rendered on an earlier goal in the batch is omitted when it repeats
+   verbatim.
 5. `## Loaded (x of y chars; skills z besides, uncounted)`: the [status block](./context.md#rendering) of the loaded set,
    then the skill index line, then the rendered items of the initially loaded set, the
    same text `load` returns for each (section bodies with their diff marks, nodes in
@@ -285,6 +286,8 @@ The lifecycle inside a session:
   skill without re-rendering it. A goal kind's skill never goes inactive while its goal
   is open.
 
+Session Prompt: The session prompt assembles goal instructions, skills and budgeted evidence and preserves context needed on later model turns.
+
 ## Toolsets
 
 The session's toolset is the union of what the batch's goal kinds need, computed by the
@@ -483,6 +486,8 @@ the provider cut off its output. The provider's actual finish reason is reported
 separately. The rejected call does not execute. The model repairs its proposal in
 its next ordinary inference. The adapter does not rewrite the proposed arguments.
 
+Session Execution: Session execution runs the resolved agent against its scoped toolset and preserves ordered input and accepted tool results across stops or recovery.
+
 ## Staged mutations
 
 Write tools never touch the store directly. They stage mutations into the session's
@@ -521,18 +526,17 @@ Every goal in the batch ends in one of three states, and the session says which.
   `settle_pairs`, one claim for several pairs: each entry is validated like a
   `mark_goal_done` claim and records one resolution with its own justification
   ([goal tools](./tools.md#goal-tools)).
-- `mark_goal_failed({goal, reason})` is always accepted. A goal that cannot honestly be
-  accomplished (documents too deeply contradictory, a target that stopped making
-  sense, a repair the tools cannot express) must be failable, or the board fills with
-  dishonestly resolved goals. Failure files a `goal-failed`
-  [diagnostic](./model/diagnostic.md) on the goal's target with the reason, so the
-  failure surfaces on the thing itself everywhere it renders, and no goal derives on that
-  target while the diagnostic is open. A failed mandatory goal blocks convergence; a
-  failed optional goal is recorded and stands. A change to the target resolves the
-  diagnostic, and so does a person retrying it.
-- Parking is neither. A goal the session neither resolved nor failed when it finished
-  (out of rounds, disconnection, a claim the gate refused) stays open, gets one
-  fresh session in the same build, and parks when that session leaves it open too.
+- `mark_goal_failed({goal, reason})` is available for a goal in the session. Give a
+  concrete reason that passes the [goal tool's validation](./tools.md#goal-tools). A
+  goal that cannot honestly be accomplished must be failable. Failure files a
+  `goal-failed` [diagnostic](./model/diagnostic.md) on the goal's target with the
+  reason. The failed goal stays closed while the diagnostic applies. A failed mandatory
+  goal blocks convergence. A failed optional goal is recorded and remains visible.
+  A [qualifying change](./reconciler.md#parked-and-failed) or an explicit human retry
+  clears the diagnostic.
+- Parking is neither. A goal that a session leaves unresolved and unfailed stays open
+  for another session in the same build. The build parks it after four counted
+  attempts. Cancellation and endpoint failures that spent nothing do not count.
   Parking is the build's own progress, never committed: the goal stays in memory, and in
   the build's run file while a local build runs
   ([a build's progress](./graph.md#a-builds-progress)). A parked goal counts as open in
@@ -588,6 +592,8 @@ leaving unclaimed goals open. It does not require coverage marks for those open 
 All accepted resolutions, honest coverage claims, stale-anchor and proposal contracts,
 and store integrity gates still apply. A checkpoint cannot declare incomplete work done.
 An empty checkpoint with no mutations or recorded outcomes is refused.
+
+Session Changeset: A session changeset holds staged mutations and goal outcomes until validated publication or explicit abandonment.
 
 ## Budgets
 
@@ -792,6 +798,8 @@ reader that wants the retained payload asks for that one event
 `--verbose` and nothing at the default level, where the tool rows already say what
 happened. Host event admission and retention limits still apply. A host may omit an
 oversized event with an explicit notice instead of presenting partial JSON as `full`.
+
+Session Trace: A session trace records its identified events, tool results, and model output for inspection and historical replay.
 
 ## Preview
 

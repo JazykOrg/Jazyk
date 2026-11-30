@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-selected-builds-3thx
+requirement: req:compilation-selected-builds-n346
+statement: Request a selected build. A goal targeting `scope:<scope>`, a view, or a diagnostic remains outside the scope.
+kind: negative
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: Nothing else. A `scope:<scope>` target, a view, and a diagnostic stay outside.

@@ -1,6 +1,50 @@
 // Text normalization, search, pair scoring, and requirement neighbors.
 // Mirrors docs/compiler/reconciler.md#pairs.
 use super::*;
+use std::cell::RefCell;
+
+// Only inputs to raw neighbor ranking belong here. Decisions and diagnostics
+// are applied to the ranked neighbors by the current store on every pass.
+#[derive(PartialEq, Eq)]
+struct PairRankingKey {
+    requirements: Vec<RequirementRankingKey>,
+    entities: Vec<(String, String, Vec<String>)>,
+    redirects: BTreeMap<String, String>,
+    opening_sections: BTreeMap<String, String>,
+}
+
+#[derive(PartialEq, Eq)]
+struct RequirementRankingKey {
+    id: String,
+    statement: String,
+    entities: Vec<String>,
+    transition: Option<(String, String, String)>,
+    first_source: Option<(String, String, Option<usize>)>,
+}
+
+#[derive(Default)]
+struct PairScoringReuse {
+    entry: Option<(PairRankingKey, PairScoring)>,
+}
+
+thread_local! {
+    static PAIR_SCORING_REUSE: RefCell<Option<PairScoringReuse>> = const { RefCell::new(None) };
+}
+
+pub(crate) fn with_pair_scoring_reuse<T>(f: impl FnOnce() -> T) -> T {
+    struct Restore(Option<PairScoringReuse>);
+
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            PAIR_SCORING_REUSE.with(|reuse| *reuse.borrow_mut() = self.0.take());
+        }
+    }
+
+    let _restore = Restore(
+        PAIR_SCORING_REUSE.with(|reuse| reuse.borrow_mut().replace(PairScoringReuse::default())),
+    );
+    f()
+}
 
 pub(crate) fn normalize(name: &str) -> String {
     name.split_whitespace()
@@ -285,6 +329,69 @@ impl Store {
     // and each requirement's content tokens. Computed once per pass and shared by
     // every requirement the pass scores. Mirrors docs/compiler/reconciler.md#pairs.
     pub fn pair_scoring(&self) -> PairScoring {
+        PAIR_SCORING_REUSE.with(|reuse| {
+            let mut reuse = reuse.borrow_mut();
+            let Some(reuse) = reuse.as_mut() else {
+                return self.build_pair_scoring(self.pair_opening_sections());
+            };
+            let key = self.pair_ranking_key();
+            match &reuse.entry {
+                Some((previous, scoring)) if previous == &key => scoring.clone(),
+                _ => {
+                    let scoring = self.build_pair_scoring(key.opening_sections.clone());
+                    reuse.entry = Some((key, scoring.clone()));
+                    scoring
+                }
+            }
+        })
+    }
+
+    fn pair_ranking_key(&self) -> PairRankingKey {
+        PairRankingKey {
+            requirements: self
+                .graph
+                .requirements
+                .iter()
+                .map(|(id, r)| RequirementRankingKey {
+                    id: id.clone(),
+                    statement: r.statement.clone(),
+                    entities: r.entities.clone(),
+                    transition: r
+                        .transition
+                        .as_ref()
+                        .map(|t| (t.subject.clone(), t.from.clone(), t.to.clone())),
+                    first_source: r.sources.first().map(|source| {
+                        let order = self
+                            .docs
+                            .get(&source.doc)
+                            .and_then(|doc| doc.sections.get(&source.section))
+                            .map(|section| section.order);
+                        (source.doc.clone(), source.section.clone(), order)
+                    }),
+                })
+                .collect(),
+            entities: self
+                .graph
+                .entities
+                .iter()
+                .map(|(id, e)| (id.clone(), e.name.clone(), e.aliases.clone()))
+                .collect(),
+            redirects: self.graph.redirects.clone(),
+            opening_sections: self.pair_opening_sections(),
+        }
+    }
+
+    fn pair_opening_sections(&self) -> BTreeMap<String, String> {
+        self.docs
+            .keys()
+            .filter_map(|doc| {
+                self.opening_section(doc)
+                    .map(|section| (doc.clone(), section.into()))
+            })
+            .collect()
+    }
+
+    fn build_pair_scoring(&self, opening_sections: BTreeMap<String, String>) -> PairScoring {
         #[cfg(test)]
         PAIR_SCORINGS.with(|n| n.set(n.get() + 1));
         let mut counts: BTreeMap<String, (usize, BTreeMap<String, usize>)> = BTreeMap::new();
@@ -307,10 +414,14 @@ impl Store {
             tokens.insert(rid.clone(), toks);
         }
         PairScoring {
-            hub: self.hub_entity(),
-            counts,
-            by_entity,
-            tokens,
+            shared: Arc::new(PairScoringData {
+                hub: self.hub_entity(),
+                counts,
+                by_entity,
+                tokens,
+                opening_sections,
+                ranked: Mutex::default(),
+            }),
         }
     }
 
@@ -357,7 +468,7 @@ impl Store {
         if shared.is_empty() {
             return BTreeSet::new();
         }
-        Self::boilerplate_of(&scoring.counts, shared)
+        Self::boilerplate_of(&scoring.shared.counts, shared)
     }
 
     // The graph's hub: the entity co-referenced with the most other entities across
@@ -424,17 +535,29 @@ impl Store {
         rid: &str,
         scoring: &PairScoring,
     ) -> Vec<(usize, String)> {
+        let memo = &scoring.shared.ranked;
+        if let Some(ranked) = memo.lock().unwrap().get(rid) {
+            return ranked.clone();
+        }
+        let neighbors = self.rank_requirement_neighbors(rid, scoring);
+        memo.lock().unwrap().insert(rid.into(), neighbors.clone());
+        neighbors
+    }
+
+    fn rank_requirement_neighbors(&self, rid: &str, scoring: &PairScoring) -> Vec<(usize, String)> {
         let Some(req) = self.graph.requirements.get(rid) else {
             return Vec::new();
         };
         let subject_entities: BTreeSet<&str> =
             req.entities.iter().map(|e| self.resolve_id(e)).collect();
-        let PairScoring {
+        let PairScoringData {
             hub,
             counts,
             by_entity,
             tokens,
-        } = scoring;
+            opening_sections,
+            ..
+        } = scoring.shared.as_ref();
         let toks: BTreeSet<String> = tokens
             .get(rid)
             .cloned()
@@ -448,9 +571,9 @@ impl Store {
             .map(|t| (self.resolve_id(&t.subject), norm(&t.from), norm(&t.to)));
         // Whether the subject sits in its document's opening section, or in a later one.
         let placement = req.sources.first().and_then(|s| {
-            let opening = self.opening_section(&s.doc)?;
+            let opening = opening_sections.get(&s.doc)?;
             let order = self.docs.get(&s.doc)?.sections.get(&s.section)?.order;
-            Some((s.doc.as_str(), s.section == opening, order))
+            Some((s.doc.as_str(), &s.section == opening, order))
         });
         // The candidates: every requirement naming one of the subject's entities. The
         // final sort is total (score, then id), so the walk's order does not matter.
@@ -541,7 +664,7 @@ impl Store {
                         .get(&s.doc)
                         .and_then(|d| d.sections.get(&s.section))
                         .map(|sec| sec.order);
-                    let other_intro = self.opening_section(&s.doc) == Some(s.section.as_str());
+                    let other_intro = opening_sections.get(&s.doc) == Some(&s.section);
                     match other_order {
                         Some(o) => (*intro && o > *order) || (other_intro && *order > o),
                         None => false,
@@ -624,7 +747,19 @@ impl Store {
     // duplicate-requirement diagnostics tie pairs; editing one side of a known pair
     // always re-judges the other.
     pub fn pair_review_neighbors(&self, rid: &str) -> Vec<String> {
-        let mut nbrs = self.requirement_neighbors(rid);
+        self.pair_review_neighbors_with(rid, &self.pair_scoring())
+    }
+
+    pub(super) fn pair_review_neighbors_with(
+        &self,
+        rid: &str,
+        scoring: &PairScoring,
+    ) -> Vec<String> {
+        let mut nbrs: Vec<_> = self
+            .requirement_neighbors_scored_with(rid, scoring)
+            .into_iter()
+            .map(|(_, id)| id)
+            .collect();
         for partner in self.sticky_partners(rid) {
             if !nbrs.contains(&partner) {
                 nbrs.push(partner);

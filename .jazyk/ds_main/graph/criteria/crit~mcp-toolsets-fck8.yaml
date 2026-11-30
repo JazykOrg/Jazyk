@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-fck8
+requirement: req:mcp-toolsets-fhc4
+statement: The final binding or generation gate checks the current Source selection. After an allowed matcher repair, admitted identity and already completed groups remain pinned while file authorization follows the current selection.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: The parent binding and generation gates also read the current selected set's Source mapping. The command retains its admitted settings for checkpoint identity. Matcher repairs do not restart completed groups, including a forced generation. Current settings still govern execution and file authorization. Existing checkpoints without an admission record use their current unchanged settings.

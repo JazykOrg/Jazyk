@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:answer-gate-8nwr
+requirement: req:answer-gate-tm2f
+statement: A valid edit answer lands all its documented edits atomically. A non-edit reply goes to its chosen handler. If a standalone execution fails, the diagnostic records the failed handling and error, leaves its answer goal closed, and a retry uses the saved reply.
+kind: boundary
+source:
+  doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/gate
+  quote: |-
+    Applying the answer is separate from the gate. An `edit` option applies in the same
+    entry (a dual write). An `answer` option or freeform reply follows the [reply routing](#reply).
+    A standalone answer session failure leaves `answer.status: failed` and the error on
+    the node. The recorded answer keeps the goal closed. The failure surfaces where
+    questions surface ([on status surfaces](#on-status-surfaces)). Running the reply
+    again uses a new answer session over the same recorded text.

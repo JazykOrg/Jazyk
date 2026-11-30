@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-prompting-a-sub-agent-ah35
+requirement: req:subagents-prompting-a-sub-agent-a10f
+statement: Steer an active child, then start its next idle turn. The numbered turn preserves depth, scope and parent and a limit refusal identifies the governing limit.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/prompting-a-sub-agent
+  quote: 'A person can open a sub-agent''s conversation and write to it: - Text to a running sub-agent steers its turn. - A prompt to an idle sub-agent starts its next turn, `<id>#<n>`, with its own depth, write scope, and parent, within the [limits](#limits). A limit refuses the prompt and names the limit.'

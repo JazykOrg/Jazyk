@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-lsp-q22h
+statement: CLI LSP serves the last committed graph and diagrams on stdio and refreshes after builds. Writes use explicit answer, document-set or compile commands.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-lsp
+  quote: '`jazyk lsp [--stdio]` starts the [language server](./lsp.md) on stdio. It serves the last committed graph and its rendered diagrams, and a rebuild refreshes it. It writes only through its explicit [commands](./lsp.md#commands): answering a diagnostic, editing a document set, and `jazyk.compile`, which builds one set with the LLM settings this command resolved.'

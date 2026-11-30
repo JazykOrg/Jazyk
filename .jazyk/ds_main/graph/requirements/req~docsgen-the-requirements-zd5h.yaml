@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-the-requirements-zd5h
+statement: Requirement blocks group in document and section order; derived and decreed groups follow quoted groups.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: The blocks are grouped by the source document and section they quote, in document order, each group opened by a bold line naming the document and the section title; derived and decreed requirements group last under their provenance.

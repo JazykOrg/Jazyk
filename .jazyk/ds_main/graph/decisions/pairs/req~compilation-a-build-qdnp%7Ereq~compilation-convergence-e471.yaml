@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-a-build-qdnp~req:compilation-convergence-e471
+verdict: consistent
+statements:
+  req:compilation-a-build-qdnp: 1a755fa0cecd389b
+  req:compilation-convergence-e471: 7df9c0c4673c2618

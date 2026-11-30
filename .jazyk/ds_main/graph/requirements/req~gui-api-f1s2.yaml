@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-f1s2
+statement: '`GET /api/find` matches every query word case-insensitively and returns each hit kind, title, relevant detail and navigation target.'
+entities:
+- ent:gui-graph-inspection
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/find?q=`: the editor''s project-wide search. It is not the model''s search tool, whose results stay as they are. A hit is every word of the query, matched case-insensitively anywhere in a field. Each hit carries `kind`, `title`, a one-line `detail` around the first match, and where it opens:'

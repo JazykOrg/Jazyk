@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-the-subject-is-kkjv
+requirement: req:statements-the-subject-is-58dr
+statement: A historical section reports a completed event and separately states a standing rule. Extraction records the standing rule without creating nodes for concepts unique to the completed event.
+given: A historical section reports a completed event and separately states a standing rule.
+then: Extraction records the standing rule without creating nodes for concepts unique to the completed event.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/the-subject-is-whatever-the-documents-describe
+  quote: 'History is the other counterweight. A sentence reporting a completed past event states no obligation on the subject today: only the standing rules such prose hides are extracted, and nothing mentioned only in history is minted.'

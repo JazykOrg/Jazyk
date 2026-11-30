@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-f6xd
+statement: A build job runs compilation, then generation when owed, then review when generated code exists. Its result records executed steps, failure ends the job, and cancellation stops subsequent steps.
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: '`build` is the whole pipeline for one document set in one job: compile, then generate when entities wait to be generated, then review when the ledger holds generated code. A failed step ends the job; a cancelled one stops at the next step. Its result lists each step it ran.'

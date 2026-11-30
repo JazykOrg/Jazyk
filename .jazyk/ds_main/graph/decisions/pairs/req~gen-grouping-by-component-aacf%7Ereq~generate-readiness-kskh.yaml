@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-grouping-by-component-aacf~req:generate-readiness-kskh
+verdict: consistent
+statements:
+  req:gen-grouping-by-component-aacf: e48e21a7cc341c43
+  req:generate-readiness-kskh: aaf56fe33c38c39d

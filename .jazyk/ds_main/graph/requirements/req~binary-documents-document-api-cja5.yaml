@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:binary-documents-document-api-cja5
+statement: Binary PUT accepts base64 and prior byte hash for DOCX replacement, refusing stale writes with 409. New imports create exclusively without hash, PDF replacement is 405, and valid project paths need not belong to a set.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/binary-documents.md
+  section: /binary-documents/document-api
+  quote: '`PUT /api/docs/document?path=...` accepts `base64` and `baseHash`. Existing DOCX saves require the current byte revision. A mismatch returns `409`. New DOCX or PDF imports omit `baseHash` and create exclusively. Existing PDF writes return `405`. The destination may be any project file path (see [`/api/project/text`](../frontends/gui.md#api)), inside a document set or not.'

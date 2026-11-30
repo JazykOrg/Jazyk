@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:docsgen-diagram-pages-emxt~req:docsgen-fragmentation-reports-t438
+verdict: consistent
+statements:
+  req:docsgen-diagram-pages-emxt: 188c4a72fd75fc05
+  req:docsgen-fragmentation-reports-t438: 6a2d7092da177a2d

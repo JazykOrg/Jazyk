@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-s0ks
+requirement: req:mcp-generation-and-verification-gewc
+statement: A binding whose test artifact or named implementation path was not captured by the selected-file run is refused without saving a row.
+kind: negative
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs/report-only-binding-runs
+  quote: |-
+    Submission seals the exact selected paths and bytes. Binding publication
+    recaptures the same declared files and requires the same digest and saved task.
+    An edited or deleted input requires a fresh run. Adding or changing an
+    unselected file leaves the digest valid. Every named test artifact and
+    implementation file in the binding must have been captured by the run.

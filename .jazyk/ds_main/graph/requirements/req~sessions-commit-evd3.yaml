@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-commit-evd3
+statement: The commit gate revalidates goal outcomes over final staging, checks coverage and anchor or proposal completeness by kind, and checks store integrity.
+entities:
+- ent:session-changeset
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/commit
+  quote: 'The batch gates check: - every goal in the batch is resolved or failed, unless `checkpoint: true`, - every resolution''s gate still holds over the final changeset, - the kinds'' batch gates: the coverage contract for `reconcile-section` (every section in the batch carries a mark, staged in this session or already recorded, and every `covered` claim is honest), stale anchors addressed, no alignment proposal left undecided for `place-anchors`, - the store''s gates over the changeset as a whole.'

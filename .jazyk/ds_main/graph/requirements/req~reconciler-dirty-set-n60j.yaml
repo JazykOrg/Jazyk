@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-dirty-set-n60j
+statement: Edits, splits, merges and removals dirty surviving sections. Alignment proposes placements and reports stale anchors when no candidate exists.
+entities:
+- ent:dirty-set
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/dirty-set
+  quote: '- edited, split, merged, or removed section → dirty where it still exists; its anchors are relocated to their best candidate as proposals for the [`place-anchors` goal](./goals/place-anchors.md), and anchors with no candidate become stale anchors.'

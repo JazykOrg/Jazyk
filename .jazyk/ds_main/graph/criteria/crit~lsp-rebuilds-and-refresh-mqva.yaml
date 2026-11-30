@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-rebuilds-and-refresh-mqva
+requirement: req:lsp-rebuilds-and-refresh-bhvm
+statement: After replacing a rendered image at its stable path, the next hover shows the new image without needing a graph reload.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/rebuilds-and-refresh
+  quote: Hover images are read from disk at hover time. A view's file path is stable across builds, so a rebuilt diagram appears at the next hover without a reload.

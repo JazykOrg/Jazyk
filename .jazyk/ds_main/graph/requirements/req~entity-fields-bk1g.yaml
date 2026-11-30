@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:entity-fields-bk1g
+statement: Keep one evolving definition and default scope public. Scope separates same-name concepts in distinct domains.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/model/entity.md
+  section: /entity/fields
+  quote: '- `definition`: the one living definition, refined as documents are reconciled. It is never forked per document. - `scope`: keeps distinct same-name concepts apart; defaults to `public`. See [scopes](../concepts/scopes.md).'

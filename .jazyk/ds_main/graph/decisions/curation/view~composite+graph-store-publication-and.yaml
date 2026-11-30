@@ -1,0 +1,13 @@
+# Jazyk decision: the nodes a curated view's query matched, reviewed. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/curation.json
+id: view:composite/graph-store-publication-and
+matched:
+- ent:build-progress-records
+- ent:change-records
+- ent:graph-commit-protocol
+- ent:graph-mutations
+- ent:graph-store-format
+- ent:journal
+- ent:structural-limits
+- ent:sweep
+- ent:validation-gates

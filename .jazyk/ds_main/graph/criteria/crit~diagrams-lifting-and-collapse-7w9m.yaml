@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-lifting-and-collapse-7w9m
+requirement: req:diagrams-lifting-and-collapse-6f4n
+statement: A descendant omitted from membership or located under an authored collapsed member is not drawn independently in the structural view.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/lifting-and-collapse
+  quote: 'A member''s descendants (through `parent`) are hidden when the view does not list them, or when the member is in the view''s `collapse` list. Lifting keeps the coarse picture true without drawing every leaf:'

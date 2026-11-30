@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-workflow-s86t
+requirement: req:project-settings-workflow-78t1
+statement: A runtime workflow override writes control.yaml without modifying .jazyk/jazyk.toml. Reopening uses the override, and removing control.yaml returns to the project defaults.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/workflow
+  quote: These are defaults; the live values sit in `control.yaml` in the set's `local/` directory, where a GUI toggle or CLI flag changes them at runtime without editing the project file. Deleting `control.yaml` returns to the defaults.

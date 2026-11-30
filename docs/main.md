@@ -49,8 +49,8 @@ Imagine a requirements doc and UML diagrams as a programming language.
 The compiler maintains a persistent [semantic graph](./compiler/model.md) reconciled
 against the documentation. Four authored kinds live in the
 [graph store](./compiler/graph.md): entities, requirements (free-form
-[statements](./compiler/concepts/statements.md), each with a verbatim quote as its
-provenance), [criteria](./compiler/model/criterion.md) (the observable evidence one
+[statements](./compiler/concepts/statements.md), with verbatim quotes for obligations
+extracted from prose), [criteria](./compiler/model/criterion.md) (the observable evidence one
 requirement is met), and [views](./compiler/model/view.md) (what one diagram includes).
 Relationships and state machines are computed from them on every commit.
 Diagrams are explicitly authored after requirement and structural review. The
@@ -70,9 +70,9 @@ lookalikes) once the neighborhood they target has settled. A build interleaves t
 classes in bursts until it [converges](./compiler/compilation.md#convergence). A
 rebuild with no changes derives zero goals and makes zero LLM calls.
 
-Diagrams are projections. Every UML diagram kind renders from the graph on every commit
-([diagrams](./compiler/diagrams.md)): there are no diagram elements, only facts and
-views, so a picture cannot drift from the documents behind it. Downstream consumers work
+Diagrams are projections. Each commit computes PlantUML from graph facts and authored views. Changed or missing
+outputs are written and rendered as needed ([diagrams](./compiler/diagrams.md)). The
+graph stores facts and views without separate diagram elements. Downstream consumers work
 the same way: they query the graph one entity, one requirement, or one view at a time,
 staying in the small-prompt regime where LLMs are reliable.
 
@@ -125,6 +125,10 @@ graph TD;
   Store --> PM;
   Store --> Docsgen;
 ```
+
+Consumers: Downstream workflows that use the Jazyk graph for generation, decompilation, project management, and generated documentation.
+
+Frontends: Compiler integration surfaces that expose the Jazyk graph to tools and users.
 
 ## Compiler
 

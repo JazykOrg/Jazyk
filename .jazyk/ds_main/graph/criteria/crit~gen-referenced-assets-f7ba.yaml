@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-referenced-assets-f7ba
+requirement: req:gen-referenced-assets-jqjy
+statement: Given a task snapshot sees a scope-valid selected asset link, its task input materializes the referenced bytes and does not depend on the original link target during execution.
+given: Given a task snapshot sees a scope-valid selected asset link,
+then: its task input materializes the referenced bytes and does not depend on the original link target during execution.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    Task snapshots materialize allowed asset file links as their current exact bytes.
+    The resulting task input is self-contained; local originals remain symlinks.
+    A broken or unsafe link fails snapshot creation rather than silently disappearing.
+    Standalone consumers use the materialized bytes and do not need the original
+    docs directory. Website publishers package the resolved bytes at deliverable paths.

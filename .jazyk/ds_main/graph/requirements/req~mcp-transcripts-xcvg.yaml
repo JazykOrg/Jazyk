@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-transcripts-xcvg
+statement: MCP transcripts record calls and outcomes with condensed payloads and label them by open batch or serving, using the compiler trace event format.
+entities:
+- ent:mcp-work-loop
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/transcripts
+  quote: 'one `toolCall`/`toolResult`/`toolError` event per call with condensed payloads, labeled by the open batch''s id when one exists (`b412-3`) and by the serving otherwise. The same format the compile trace writes ([trace events](../compiler/sessions.md#trace-events)), so an MCP session is reviewable beside a build: what an agent asked, what it was told, and where it stumbled.'

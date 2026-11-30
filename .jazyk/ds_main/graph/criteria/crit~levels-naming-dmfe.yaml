@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-naming-dmfe
+requirement: req:levels-naming-vnv7
+statement: The fan-out hints identify the useful listing sections and most-mentioned documents for the level, and a chosen label follows the applicable authored wording.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/naming
+  quote: Documents and headings are the strongest naming hints. A `payment.md` suggests a Payments grouping; a `## Fulfillment` heading suggests Fulfillment. The model prefers a name the documents already use for the area. The fan-out hints name the section of the node's own document that lists each member and the document each member is mentioned in most for this reason.

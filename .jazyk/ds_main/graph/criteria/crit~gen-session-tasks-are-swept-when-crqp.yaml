@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-session-tasks-are-swept-when-crqp
+requirement: req:gen-session-tasks-are-swept-when-be4m
+statement: Given a workflow performs an intermediate checkpoint and later finishes successfully, unused-task sweep is deferred at the checkpoint and eligible at final workflow completion.
+given: Given a workflow performs an intermediate checkpoint and later finishes successfully,
+then: unused-task sweep is deferred at the checkpoint and eligible at final workflow completion.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/session-tasks-are-swept-when-unused
+  quote: |-
+    The sweep runs once at the end of a build: when a standalone
+    compile closes, or when a workflow job ends done or failed. A cancelled build does not
+    sweep. A workflow's `compile`
+    action does not sweep, so a later `task` action in the same workflow still finds its
+    task. The sweep never runs inside a session or at a batch's `done`, so a task added
+    for a binding still in progress survives until the build ends.

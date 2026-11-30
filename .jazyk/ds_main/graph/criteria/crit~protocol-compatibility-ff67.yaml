@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:protocol-compatibility-ff67
+requirement: req:protocol-compatibility-bn33
+statement: Compare equivalent HTTP and WASM connections and verify that a shared protocol leaves each backend’s authorization, persistence and capability behavior intact.
+kind: positive
+source:
+  doc: docs/frontends/protocol.md
+  section: /editor-protocol/compatibility
+  quote: The [local API](gui.md) and the [WebAssembly engine](wasm.md) define the transports. The protocol does not replace their authorization, persistence, or capability contracts.

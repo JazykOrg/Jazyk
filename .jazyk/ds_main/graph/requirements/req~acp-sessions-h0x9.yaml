@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-sessions-h0x9
+statement: Follow sessions mirror worker sessions read-only. GUI chat and IDE session mirroring expose them beside human conversations.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:gui
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/sessions
+  quote: |-
+    Follow sessions: read-only mirrors of worker sessions, so a person can watch
+      automated work as it happens. In the GUI they appear in the chat pane beside chat
+      sessions. Toward IDEs they are served through [session list mirroring](#mirroring-into-ides).

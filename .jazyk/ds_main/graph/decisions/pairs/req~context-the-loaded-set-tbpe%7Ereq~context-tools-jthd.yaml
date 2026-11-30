@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-the-loaded-set-tbpe~req:context-tools-jthd
+verdict: consistent
+statements:
+  req:context-the-loaded-set-tbpe: f54a5e557cd78fc8
+  req:context-tools-jthd: 4d7faad211953012

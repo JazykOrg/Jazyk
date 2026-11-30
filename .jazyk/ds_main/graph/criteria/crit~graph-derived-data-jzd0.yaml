@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-derived-data-jzd0
+requirement: req:graph-derived-data-c9bc
+statement: Given an authored alias changes in a commit, search uses the rebuilt name and alias index to find the entity by the new alias.
+given: Given an authored alias changes in a commit,
+then: search uses the rebuilt name and alias index to find the entity by the new alias.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/derived-data
+  quote: The name index (name and alias → entity id) is rebuilt on load and after each commit. The [search tool](./tools.md#read-tools) queries it, and lookalike scoring across documents reads it.

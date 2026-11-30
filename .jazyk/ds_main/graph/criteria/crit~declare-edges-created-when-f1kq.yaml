@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:declare-edges-created-when-f1kq
+requirement: req:declare-edges-created-when-bts4
+statement: Derive the board for a requirement with at least two entity references, no edges and no current structure decision. An edges-missing change via entities makes a declare-edges goal for that requirement.
+when: Derive the board for a requirement with at least two entity references, no edges and no current structure decision.
+then: An edges-missing change via entities makes a declare-edges goal for that requirement.
+kind: positive
+source:
+  doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/created-when
+  quote: 'Work is computed, never stored ([what needs building](../graph.md#what-needs-building)). The goal derives from an `edges-missing` [change record](../graph.md#change-records) (`via: entities`), computed per derivation for a requirement that lists two or more entities, carries no `edges` ([edges](../model/requirement.md#edges)), and holds no [`structure/` decision](../jazyk-folder.md#graphdecisionskindidyaml) on its current statement. E.g.: ```yaml - kind: edges-missing subject: req:shop-3 via: entities detail: {entities: [ent:order-service, ent:stock-api], edges: 0} ```'

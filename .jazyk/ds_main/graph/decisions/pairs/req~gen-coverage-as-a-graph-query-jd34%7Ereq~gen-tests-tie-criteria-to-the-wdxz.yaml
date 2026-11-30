@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-coverage-as-a-graph-query-jd34~req:gen-tests-tie-criteria-to-the-wdxz
+verdict: consistent
+statements:
+  req:gen-coverage-as-a-graph-query-jd34: eae5d857856a4f9c
+  req:gen-tests-tie-criteria-to-the-wdxz: 14e1cec0d0e32b0b

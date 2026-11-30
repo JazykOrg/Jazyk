@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-format-handlers-5xsw
+requirement: req:parsing-format-handlers-4774
+statement: Given a DOCX's original bytes change without modifying its projected text, its inventory SHA-256 identifies the changed bytes independently of the unchanged section hashes.
+given: Given a DOCX's original bytes change without modifying its projected text,
+then: its inventory SHA-256 identifies the changed bytes independently of the unchanged section hashes.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/format-handlers
+  quote: |-
+    Text projection hashes remain section hashes. Whole-file inventory hashes
+      identify original bytes. UTF-8 prose retains its existing SipHash identity. DOCX and PDF use SHA-256 of their original package
+      bytes, including formatting changes. Blob inventory revisions hash their envelope
+      so referring context also invalidates compilation. `sha256` in that envelope
+      identifies the exact original bytes. An empty prose document yields `empty-file`;
+      an empty blob still requires a decision.

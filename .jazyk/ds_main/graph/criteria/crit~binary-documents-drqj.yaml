@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:binary-documents-drqj
+requirement: req:binary-documents-d80w
+statement: Open an unreadable binary projection in compilation. Verify a parse error appears and the GUI can still present the original package with the reader failure.
+kind: negative
+source:
+  doc: docs/compiler/binary-documents.md
+  section: /binary-documents
+  quote: An unreadable projection produces a parse error. The GUI can still show the original file and explain why compilation cannot read it.

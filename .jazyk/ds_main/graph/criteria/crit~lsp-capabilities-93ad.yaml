@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-capabilities-93ad
+requirement: req:lsp-capabilities-v24n
+statement: A located source quote gets a requirement ID and status lens opening its generated heading via window/showDocument. A quote that no longer locates has no lens.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Code lens: every requirement sourced in the open document shows one lens above its located quote: the requirement id and its [status word](../consumers/gen.md#status-words). The attachment is visible without hovering. A lens is emitted only where the quote locates, so a broken quote never shows a misplaced lens. Clicking runs `jazyk.openRequirement` (declared under `executeCommandProvider`); the server answers with a `window/showDocument` request that opens the requirement''s heading in its entity''s requirements document at `<out>/derived/docsgen/<slug>.md` (see [documentation generation](../consumers/docsgen.md)). Navigation is server-driven, so any LSP client gets it without client-side commands.'

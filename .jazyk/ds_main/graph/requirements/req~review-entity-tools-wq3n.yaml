@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:review-entity-tools-wq3n
+statement: Merge requirements preserves every source and redirects its absorbed ID. Read authored views and diagram suppressions through the common tools.
+entities:
+- ent:entity-review
+sources:
+- doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/tools
+  quote: '`merge_requirements` consolidates duplicate obligations found during entity review. It preserves every source location and redirects the absorbed requirement. `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.'

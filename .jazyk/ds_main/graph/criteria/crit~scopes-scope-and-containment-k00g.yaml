@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:scopes-scope-and-containment-k00g
+requirement: req:scopes-scope-and-containment-4he3
+statement: Create a parent-child pair whose entities have explicitly different scopes. The containment edge remains while the child resolves names in its own scope.
+kind: positive
+source:
+  doc: docs/compiler/concepts/scopes.md
+  section: /scopes/scope-and-containment
+  quote: |-
+    Scope and `parent` are different axes. Scope says which same-named mentions resolve to
+    one concept; `parent` says which entity contains this one. See
+    [containment](../model/entity.md#containment). An entity's scope is stated for that
+    entity; containment does not set it, and a child does not inherit its parent's scope.

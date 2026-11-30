@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:workflows-execution-tzwj
+requirement: req:workflows-execution-r6jm
+statement: Change a task definition after workflow submission. Verify its run is blocked instead of substituting the new command and the original submission and idempotency records remain.
+kind: boundary
+source:
+  doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: A changed task definition after submission blocks its run; it never substitutes a new command. Every task uses the existing snapshot, idempotency, cancellation, and retained-product contract.

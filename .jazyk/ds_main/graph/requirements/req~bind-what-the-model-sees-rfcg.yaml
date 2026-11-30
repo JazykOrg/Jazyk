@@ -1,0 +1,39 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-what-the-model-sees-rfcg
+statement: begin_binding takes a requirement ID and returns the current statement, ordered exact sources and factHash, the entity, graph context, loaded set, deliverable and recorded entity files. The admission reason is current for a voluntary rebind. The package includes criteria and new-test naming suggestions, existing test candidates discovered by ID, slug or statement hash including an earlier ID, open error diagnostics, available medium and divergence warning, build and test conventions. The worker opening carries the execution contract and the reply carries the binding contract. A standalone reply carries both. Opening records the current requirement for this serving and makes the worker visible. Other workers may open the same requirement. The first durable recording wins over a conflicting later record. The testConventionsNote explains that recorded run commands and files provide the toolchain and command style to reuse. They do not prescribe the test assertion style.
+entities:
+- ent:binding
+- ent:mcp-server
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/what-the-model-sees
+  quote: '1. `begin_binding({requirement})` answers with [`prompts/generation/10-bind-contract.md.mustache`](./prompts/generation/10-bind-contract.md.mustache) as `instructions` (search before write, both directions get a test, the two test kinds, falsifiability, the naming scheme) and the package: ```text requirement, entity, reason a ledger change reason, or current for a re-bind by choice statement, sources, quote, factHash the statement, ordered exact sources, their quotes, and the statement hash criteria, existingTests per-criterion suggestions and candidate tests to inspect suggestedTestName a proposed name for a new requirement test medium, mediumWarning the recorded medium when present and its standing divergence build the recorded build, when one exists testConventions recorded rows to imitate (runner, command style, the files they name) entityFiles the entity''s recorded files: start the search here openDiagnostics the open error diagnostics disputing the statement context the requirement''s neighborhood (../context.md#rendering)'
+- doc: docs/compiler/tools.md
+  section: /tools/binding-tools
+  quote: |-
+    - `begin_binding({requirement, deferInstructions?})`: the package for one requirement: the instructions
+      (the [bind contract](../consumers/bind.md#the-bind-goal): search before write, both
+      directions get a test, the two test kinds, falsifiability, the naming scheme), the
+      statement, quote, and hash, the loaded set, the deliverable directory, the decided
+      [medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)
+      and build when they exist, the test conventions already recorded in the ledger, and
+      `existingTests`, the deliverable files that name the requirement by id, slug, or
+      statement hash (a test left under an earlier id is found here, never by hand).
+      An owned worker batch receives the execution contract in its opening prompt, so
+      this reply carries only the full binding contract. A standalone serving carries
+      both contracts.
+      Opening records the current requirement for this serving and makes the worker
+      visible. Other workers can open the same requirement. A conflicting later
+      recording is refused.
+    - MCP callers can set `deferInstructions: true` to receive `instructionSkill`
+      in place of inline instructions. Reuse the bind skill body only when its
+      `contentHash` matches. Fetch it with the returned `read_jazyk_skill` call
+      when the body is missing or its digest has changed. A new worker or a worker
+      resuming without that body fetches it before acting. Per-requirement evidence
+      and gates are the same in either response. Saved-task guidance is available
+      separately through the `execute-task` skill.
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: 'The contract rides the `begin_binding` reply as `instructions`, with the package: the statement, the quote, the reason, the suggested test name, the decided medium and build when they exist, the entity''s recorded files, the ledger''s recorded conventions (the run commands, the files other rows name: the toolchain and command style to reuse, never an assertion style, and a `testConventionsNote` says so, since an earlier row''s test that read a descriptive object literal once read as the convention to follow),'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-editor-adapters-ms5r
+requirement: req:distribution-editor-adapters-njkw
+statement: Use different adapter and native binary versions in the release metadata. Verify the launcher uses the embedded adapter version and a correction requires a new published asset version.
+kind: boundary
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/editor-adapters
+  quote: Adapter versions are independent of the native binary. The launcher uses the editor release version embedded at build time. Published assets are immutable; corrections require a new version.

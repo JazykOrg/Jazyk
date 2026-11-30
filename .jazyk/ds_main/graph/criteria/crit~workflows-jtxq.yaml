@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:workflows-jtxq
+requirement: req:workflows-xyay
+statement: After submitting an ordered workflow for one set and closing its editor page, the engine job keeps running. Reopening by job ID exposes its results and trace in action order, and a cancellation from a new client reaches the same job.
+kind: positive
+source:
+  doc: docs/compiler/workflows.md
+  section: /selected-workflows
+  quote: A workflow runs an ordered selection of actions for one document set. The engine owns execution, cancellation, traces, and results. The editor selects actions. A workflow is a job, so closing its page does not stop its engine actions.

@@ -37,10 +37,10 @@ upward pressure that builds the tree and the views that show each level.
 - Higher levels carry no requirements of their own. Lifting covers edges and flows. A
   grouping gets a definition and a ratification proposal, nothing more. Derived summary
   statements stay out until a diagram needs one.
-- Levels converge bottom-up without a new scheduler. A GC goal is ready only when no
-  compile goal is open in its target's cone ([cones](../reconciler.md#cones)), so
-  leaves reconcile first, groupings form cone by cone, and each new level becomes eligible for diagram review
-  after.
+- Levels converge bottom-up without a new scheduler. Fan-out applies the
+  [GC gating](../reconciler.md#gc-gating) rule in its target cone. Leaves reconcile
+  first, groupings form cone by cone, and each new level becomes eligible for
+  diagram review after.
 - A `level-shape` check closes every build: no node is over the hard fan-out threshold, and no derived
   grouping has fewer than two children. See [checks](../compilation.md#checks).
 
@@ -97,8 +97,9 @@ two parents across generations parks the second move. See
   goal's cone is the whole scope.
 - A grouping minted at the root has no parent, so it becomes a new parentless entity,
   and its ratification proposal targets the front door.
-- The scope root's level view is the per-scope view: `view:component/<scope>` or
-  `view:class/<scope>` by the kind rule in [level views](../diagrams.md#level-views).
+- An authored structural view can use `scope:<scope>` as its area or query parent.
+  The scope root stays navigable before a view is authored.
+  See [level views](../diagrams.md#level-views).
 - Loading `scope:<scope>` renders the top level as stubs. See
   [the loaded set](../context.md#the-loaded-set).
 

@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-zqg5
+requirement: req:tools-efpw
+statement: Given an open compiler batch calls a hidden write outside its tool scope and then a repair read, the write is refused and the repair read remains callable.
+given: Given an open compiler batch calls a hidden write outside its tool scope and then a repair read,
+then: the write is refused and the repair read remains callable.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools
+  quote: |-
+    An open compiler worker advertises only its goal kinds' tools, the read and goal
+    tools, and the compilation lifecycle. Writable chat keeps authored mutation tools
+    and `edit_graph` visible alongside the batch tools. Hidden writes still pass the same scope checks and
+    are refused outside that batch's toolset. Repair reads, `mark_goal_failed`, and
+    `abandon_goals` remain available after a gate refusal.

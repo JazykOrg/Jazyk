@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-unattached-remainder-0hjm
+statement: Generation measures unclaimed implementation for each entity at record time across owned files outside shared support.
+entities:
+- ent:invented-choices
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/invented-choices/the-unattached-remainder
+  quote: |-
+    The deliverable itself measures how much was invented. Generated mass attached to no
+    requirement is exactly the invented detail, and the ledger already computes attachment
+    ([traceability](#traceability)). At record time the harness measures each entity's
+    unattached remainder over the files it owns (support files excluded):

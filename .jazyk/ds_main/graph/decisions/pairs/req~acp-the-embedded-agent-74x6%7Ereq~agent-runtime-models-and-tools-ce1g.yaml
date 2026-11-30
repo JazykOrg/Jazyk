@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-the-embedded-agent-74x6~req:agent-runtime-models-and-tools-ce1g
+verdict: consistent
+statements:
+  req:acp-the-embedded-agent-74x6: 34e160ccfab1ad5d
+  req:agent-runtime-models-and-tools-ce1g: ee20c9d5eb30fdc8

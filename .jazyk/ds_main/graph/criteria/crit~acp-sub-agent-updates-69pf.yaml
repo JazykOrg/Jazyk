@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-sub-agent-updates-69pf
+requirement: req:acp-sub-agent-updates-m213
+statement: Finish a child turn and inspect its usage_update for the corresponding defined stop value, result status and text.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/sub-agent-updates
+  quote: |-
+    A turn ends with a `usage_update` carrying `_meta.jazyk.agent.turnEnd`:
+      `{stop, result: {status, text}}`. `stop` is `end_turn`, `cancelled`,
+      `max_turn_requests`, or `error`.

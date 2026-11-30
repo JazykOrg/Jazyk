@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagram-coverage-source-diagrams-wp8q~req:statements-code-blocks-state-dqdd
+verdict: consistent
+statements:
+  req:diagram-coverage-source-diagrams-wp8q: ae9d46bd9d60c82c
+  req:statements-code-blocks-state-dqdd: 88a57a07a05b36ed

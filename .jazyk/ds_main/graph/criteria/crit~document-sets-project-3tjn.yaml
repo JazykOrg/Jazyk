@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-project-3tjn
+requirement: req:document-sets-project-e280
+statement: A version-1 project resolves source and doc paths against the folder containing .jazyk and finds machine settings independently. Loading it does not require the same numeric version in the graph or editor.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: '`.jazyk/jazyk.toml` describes the whole project. Its parent `.jazyk` directory is metadata, never the project root. All document, source, root, handler, and tool paths resolve from the project folder. Machine settings stay in `~/.jazyk/config.toml`; that file never marks a project. - `version = 1` versions the new configuration schema, independently of graph and editor protocol versions.'

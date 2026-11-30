@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-k4eq
+requirement: req:cli-jazyk-vvky
+statement: Launcher places Jazyk Web under Web, installed editors under IDEs, and installed coding CLIs and ACP clients under Coding agents.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk
+  quote: Web contains Jazyk Web, which also opens with `jazyk web`. IDEs contains installed editors. Coding agents contains installed agent CLIs and ACP clients such as Paseo.

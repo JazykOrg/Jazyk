@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-etfz
+statement: On a terminal, bare jazyk opens the launcher and waits for confirmation, highlighting an available remembered target under Recent and showing its IDE agent. Enter opens the highlighted target. jazyk --setup omits Recent and asks again for the IDE agent.
+entities:
+- ent:cli-launcher
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk
+  quote: Bare `jazyk` opens the launcher and waits for confirmation. When the last target is available, the launcher highlights it under Recent. A remembered IDE shows its agent, for example `Zed with Claude Code`. Enter opens the highlighted target. `jazyk --setup` opens the menu without Recent and asks for the IDE agent again.

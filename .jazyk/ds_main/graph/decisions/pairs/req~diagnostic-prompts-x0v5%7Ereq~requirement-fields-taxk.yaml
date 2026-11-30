@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-prompts-x0v5~req:requirement-fields-taxk
+verdict: consistent
+statements:
+  req:diagnostic-prompts-x0v5: 1cee5ec1f157b603
+  req:requirement-fields-taxk: eaf04bc5206dd33e

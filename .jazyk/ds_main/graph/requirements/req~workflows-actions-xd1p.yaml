@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:workflows-actions-xd1p
+statement: Compile reconciles graph, docs, diagrams and diagnostics. Leave ledger goals open and do not release generation.
+entities:
+- ent:workflow
+sources:
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/actions
+  quote: '`compile`: reconcile documents, graph, diagrams, and diagnostics. Ledger goals stay open. A workflow compile never releases generation as a side effect.'

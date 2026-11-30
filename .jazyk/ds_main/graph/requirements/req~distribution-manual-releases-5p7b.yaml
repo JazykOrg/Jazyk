@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-manual-releases-5p7b
+statement: The workflow tests and builds all native targets, bundles pinned checksummed PDFium, smoke-tests extracted archives and local npm installs, and retains failed job dependency caches.
+entities:
+- ent:native-distribution
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: The workflow tests and builds all targets, bundles pinned and checksummed PDFium, tests the extracted distributions and local npm installations, and prepares all archives and npm tarballs from those builds. Failed native jobs retain their dependency cache for a retry.

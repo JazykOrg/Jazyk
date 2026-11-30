@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-stopping-builds-qsmr
+statement: Stop cancels the selected job and rejects active model promises. Ignore late replies, keep committed changes, discard staged and provisional work and finish cancelled. An explicit Build reopens and derives saved work; Stop suppresses auto follow-ups.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/stopping-builds
+  quote: The page sends cancellation for the selected running job and rejects an outstanding model promise. The compiler checks cancellation before another request or tool call. Late model replies are ignored. Completed session commits remain; staged work and provisional display are discarded. The job ends `cancelled`. An explicit Build resets the flag and derives remaining work from saved documents. Stop suppresses automatic follow-up builds until an explicit Build.

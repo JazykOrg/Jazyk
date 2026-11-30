@@ -142,12 +142,12 @@ models. Prompt/skill directories are excluded from the docs glob.
   pushing those changes.
 - Remote: `git@github.com:JazykOrg/Jazyk.git`. Relevant `site/` or site-workflow
   changes on `master` publish jazyk.org. Engine-only pushes do not deploy or start CI.
-- Keep secrets out of tracked files. `.env`, `*.env`, `/bootstrap/target/`, and
-  `**/.jazyk/` are ignored. Only project configuration (`.jazyk/jazyk.toml`,
-  `.jazyk/.gitignore`) is tracked. Stage existing `.jazyk/` files with `git add -u`
-  (plain `git add` stages but exits 1); new project configuration needs `git add -f`.
+- Keep secrets out of tracked files. `.env`, `*.env`, and `/bootstrap/target/`
+  are ignored. The generated `.jazyk/.gitignore` governs which Jazyk files are
+  tracked. Commit project configuration and durable set state. Local journals,
+  leases, and derived outputs stay ignored.
 - Project discovery walks up to `.jazyk/jazyk.toml`. Run dogfood at repository root;
-  its graph is ignored under `.jazyk/ds_main/`. Set IDs are minted once (slug + five
+  its durable graph is tracked under `.jazyk/ds_main/`. Set IDs are minted once (slug + five
   random characters); older `ds_` IDs remain valid.
 
 ## Build and validation
@@ -311,7 +311,7 @@ state the concrete missing capability once. With no Jazyk MCP connection, use
 
 Document sets:
 
-- `ds_main` (Main): docs `docs/**/*.md` (4 exclusions), roots `docs/main.md`, source none
+- `ds_main` (Main): docs `docs/**/*.md` (5 exclusions), roots `docs/main.md`, source `bootstrap/**`, `docs/compiler/goals/prompts/**`, `docs/compiler/skills/**`, `runtime-worker/**`, `npm/jazyk/**`, `scripts/**`, `site/**`, `.github/workflows/**` (10 exclusions)
 
 `.jazyk/jazyk.toml` is authoritative. Use `list_document_sets` when a set-local
 operation needs an ID. Do not guess an ambiguous set or reuse IDs across sets.

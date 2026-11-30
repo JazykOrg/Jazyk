@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:model-node-kinds-gzq6~req:project-settings-glob-k8z4
+verdict: consistent
+statements:
+  req:model-node-kinds-gzq6: badd297959da2968
+  req:project-settings-glob-k8z4: bf2035bf03a5d490

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-serving-tj6b
+statement: Host validation accepts the loopback host names and the bound port or a missing Host header, and rejects other names with 403.
+entities:
+- ent:local-gui-serving
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: 'Every request must name the server by a loopback host: its `Host` header is `127.0.0.1`, `localhost`, or `[::1]` with the bound port. Any other `Host` is refused with `403`, token or not. A request without `Host` (an HTTP/1.0 tool) passes.'

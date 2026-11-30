@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-chat-tools-ez6t
+statement: Chat carries conversational editing and release approval tools beyond compiler batch writes.
+entities:
+- ent:conversational-mcp-tools
+- ent:acp-agent
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/chat-tools
+  quote: |-
+    The [chat serving](../frontends/mcp.md#toolsets) carries tools built for a conversation
+    about the project. They are not in any session's toolset: they stage the human paths
+    (dual write, decree, ratification, answer) that sessions never take.
+
+    Native and hosted chat expose `release_work({stage, setId?})` for an explicit user
+    request to compile or generate.

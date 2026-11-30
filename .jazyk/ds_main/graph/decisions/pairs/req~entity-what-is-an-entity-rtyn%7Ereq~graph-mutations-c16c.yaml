@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:entity-what-is-an-entity-rtyn~req:graph-mutations-c16c
+verdict: consistent
+statements:
+  req:entity-what-is-an-entity-rtyn: 4f5920415071e6cd
+  req:graph-mutations-c16c: 6051137e6497c196

@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decision-only-checkpoint-vkjf
+requirement: req:decision-only-checkpoint-7vgt
+statement: Given two prebuilt binaries and one quiescent snapshot are assigned the checkpoint performance benchmark, each trial uses a copy and settles the supplied judgments over local compile stdio without model or task execution.
+given: Given two prebuilt binaries and one quiescent snapshot are assigned the checkpoint performance benchmark,
+then: each trial uses a copy and settles the supplied judgments over local compile stdio without model or task execution.
+kind: positive
+source:
+  doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark
+  quote: |-
+    The [checkpoint benchmark](../../scripts/benchmark-review-checkpoint.py) compares
+    two prebuilt Jazyk binaries on the same prepared, quiescent project snapshot. It
+    replays human-reviewed `consistent` outcomes through the local compile toolset over
+    stdio. It uses no model, endpoint, live MCP server, or task runner.

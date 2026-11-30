@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-the-embedded-agent-9dhq
+requirement: req:acp-the-embedded-agent-s4rf
+statement: Start jazyk agent with local fixtures over ACP stdio. Confirm configured runtime and client MCP connectivity, and compare non-worker instruction context with worker scope.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: |-
+    `jazyk agent` exposes the shared [GDK runtime](../compiler/agent-runtime.md) over
+    ACP stdio. It uses the configured model, the MCP servers supplied by the client,
+    and, outside worker sessions, the project's and the user's
+    [agent context](./agent-context.md). It does not import the Goose application
+    facade.

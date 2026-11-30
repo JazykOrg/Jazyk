@@ -1,0 +1,25 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:judgment-disposition-of-an-fvdp
+requirement: req:judgment-disposition-of-an-q951
+statement: Given an ambiguity judgment records a small but real issue worth revisiting after reading the documents, the finding has severity none and reasoning and is hidden in the IDE by default.
+given: Given an ambiguity judgment records a small but real issue worth revisiting after reading the documents,
+then: the finding has severity none and reasoning and is hidden in the IDE by default.
+kind: positive
+source:
+  doc: docs/compiler/concepts/judgment.md
+  section: /judgment/disposition-of-an-ambiguity
+  quote: |-
+    The outcome of an ambiguity is graded by how much ambiguity remains after reading the
+    documents. The disposition and its reasoning are recorded:
+
+    | Ambiguity             | Disposition         | Recorded as                                                                     |
+    |-----------------------|---------------------|---------------------------------------------------------------------------------|
+    | none or trivial       | silent              | nothing                                                                         |
+    | small but real        | `none` (considered) | a diagnostic with severity `none` plus `reasoning`, hidden in the IDE by default |
+    | moderate              | `warning`           | a diagnostic plus `reasoning`                                                   |
+    | high or contradictory | `error`             | a diagnostic plus `reasoning`                                                   |
+
+    The severity `none` record is threshold-gated to avoid noise. It is kept when the
+    ambiguity is worth revisiting. It also gives continuity: if a later build raises the same
+    case to a warning, the earlier reasoning carries forward on the same diagnostic node.

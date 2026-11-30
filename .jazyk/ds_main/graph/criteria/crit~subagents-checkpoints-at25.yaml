@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-checkpoints-at25
+requirement: req:subagents-checkpoints-0r81
+statement: Interrupt a child after steering admission and before intake, then resume. The unread input is delivered from saved state, and a turn ending without intake drops it.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/checkpoints
+  quote: Steering a running sub-agent (`message_agent`) is saved with the sub-agent's conversation until its turn takes it. A message the turn has not read when the execution suspends reaches the resumed turn. A message the turn did not read before it ended is dropped with the turn.

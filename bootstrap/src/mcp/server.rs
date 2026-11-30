@@ -230,7 +230,18 @@ impl McpServer {
         write: bool,
         bridge: BridgeFlags,
     ) -> McpServer {
-        let out_for_trace = out.clone();
+        let mut server = Self::without_transcript(project, out, modes, write, bridge);
+        server.start_transcript();
+        server
+    }
+
+    pub(super) fn without_transcript(
+        project: crate::project::Project,
+        out: PathBuf,
+        modes: Vec<String>,
+        write: bool,
+        bridge: BridgeFlags,
+    ) -> McpServer {
         let generation_contract = bridge.ephemeral
             && modes.iter().any(|mode| mode == "generate")
             && bridge.only.as_deref().is_some_and(|only| {
@@ -266,8 +277,7 @@ impl McpServer {
             bench: std::sync::Mutex::new(BenchRun::default()),
             worker: std::sync::Arc::new(std::sync::Mutex::new(None)),
             preview: Default::default(),
-            trace: crate::session::Trace::stderr(crate::session::TraceLevel::Quiet)
-                .with_transcript(&out_for_trace, "mcp"),
+            trace: crate::session::Trace::stderr(crate::session::TraceLevel::Quiet),
             bridge,
             delivered: std::sync::Mutex::new(Delivered {
                 generation_contract,
@@ -286,6 +296,11 @@ impl McpServer {
             doc_hashes: Default::default(),
             skills: Default::default(),
         }
+    }
+
+    pub(super) fn start_transcript(&mut self) {
+        self.trace = crate::session::Trace::stderr(crate::session::TraceLevel::Quiet)
+            .with_transcript(&self.out, "mcp");
     }
 
     /// Protected owned session state. It is not a project file or a tool result.

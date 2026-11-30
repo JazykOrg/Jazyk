@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-medium-is-decided-once-sbpb
+requirement: req:gen-the-medium-is-decided-once-55k8
+statement: Given a named written artifact is recorded in an implementation manifest, its bytes still participate in implementation code-change checks.
+given: Given a named written artifact is recorded in an implementation manifest,
+then: its bytes still participate in implementation code-change checks.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-medium-is-decided-once-before-anything-is-generated
+  quote: |-
+    - `produced: written` means the generated files are the deliverable. `produced: built`
+      means they are the source that produces `artifact`, and [the build](#the-build) runs
+      it. If a written medium names an `artifact`, that file remains implementation.
+      It belongs in the generation manifest and participates in code-change detection.

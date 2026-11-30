@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-results-and-6ymv
+requirement: req:task-runtime-results-and-7j0x
+statement: Cancel a task after one required case has completed and another has no conclusive result. Verify the completed result remains, the run is cancelled, and the whole requirement stays unverified.
+kind: boundary
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: Passed and failed cases are conclusive evidence. Skipped, interrupted, proven not-run, ambiguous, and missing results are not passes. Absence from a report is not proof that a case never executed. Never ran means no execution history. Completed cases can survive a cancelled run, but the run remains cancelled. A requirement with criteria is verified only if every required bound criterion has current passing evidence. Command exit zero cannot verify a whole suite by itself.

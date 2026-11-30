@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-e4vs
+statement: Native navigation uses standard file URLs with lossless Unicode, spaces, delimiters and drive-letter paths. Non-file URIs lack a local document; Windows verbatim prefixes identify the same files.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp
+  quote: Native document links use standard file URLs. Drive letters, Unicode, spaces and URI delimiters round-trip through the URL library. A non-file URI does not name a local document. Windows verbatim path prefixes and drive-letter URLs identify the same project files.

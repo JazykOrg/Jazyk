@@ -1,0 +1,26 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-bj40
+rule: ratification-pending
+severity: info
+subjects:
+- ent:human-answer
+message: ent:human-answer is derived and no document states it.
+reasoning: The Answer chapter distinguishes the human response from the separate handling of a recorded reply. The requirement set identifies the prompt, closure, disposition, and explicit tools under the existing Compile Goal. (from req:answer-vz8h, req:answer-created-when-m6d3, req:answer-created-when-ry38, req:answer-gate-tm2f, req:answer-reply-eb1k, req:answer-reply-rk5h, req:answer-tools-hbz5, req:answer-what-the-model-sees-8kse)
+lifecycle: resolved
+prompt:
+  question: 'Should docs/compiler/goals/answer.md state it? "Human Answer: Human Answer records a person’s reply to an eligible diagnostic prompt. The reply closes the blocked goal, and a separate handler may act on the recorded response."'
+  options:
+  - label: Insert into docs/compiler/goals/answer.md /the-answer-goal/the-human-path/reply
+    edit:
+      doc: docs/compiler/goals/answer.md
+      section: /the-answer-goal/the-human-path/reply
+      old_text: ''
+      new_text: 'Human Answer: Human Answer records a person’s reply to an eligible diagnostic prompt. The reply closes the blocked goal, and a separate handler may act on the recorded response.'
+  - label: Retract
+    answer: retract
+  freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/goals/answer.md /the-answer-goal/the-human-path/reply
+  status: applied

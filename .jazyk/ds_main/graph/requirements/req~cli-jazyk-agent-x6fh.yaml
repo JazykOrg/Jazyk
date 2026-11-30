@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-agent-x6fh
+statement: CLI agent starts the generic embedded ACP agent using configured LLM settings over stdio. Jazyk spawns it when embedded is selected.
+entities:
+- ent:cli
+- ent:acp-agent
+- ent:jazyk
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-agent
+  quote: '`jazyk agent` starts the [embedded ACP agent](./acp.md#the-embedded-agent) on stdio: a generic agent over the configured [LLM endpoint](../compiler/project-settings.md#llm) with no jazyk knowledge. Jazyk spawns it when the `embedded` profile is selected. Not meant to be run by hand.'

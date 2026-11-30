@@ -1,0 +1,21 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-ratification-ppzb
+statement: 'Accepting fact ratification records one atomic ratify changeset without a session: it writes the approved sentence, absorbs the section hashes, and replaces pending provenance with that exact quote. The diagnostic resolves as applied and the ratify goal closes. The commit records touched entity reviews without opening another review for the new mention. A reworded statement follows ordinary pair rejudgment.'
+entities:
+- ent:diagnostic
+- ent:semantic-graph
+- ent:documentation
+- ent:documentation-generation
+- ent:entity
+- ent:statement
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/ratification-proposals
+  quote: '- Accept. Choosing the `edit` is a dual write journaled as `ratify`: the sentence lands in the document (as the human edited it), the section hashes are absorbed in the same changeset, and in the same changeset the fact''s provenance flips to `quote` with the landed sentence as the quote (`source` on a requirement, a mention on an entity, the attribute''s `provenance`). The diagnostic resolves with `status: applied`, the fact is no longer a `provenance-pending` finding, the goal is gone. No session runs. A reworded statement opens `rejudge-pair` as usual; the accepting commit writes the touched entities'' review decisions, so no `review-entity` follows the mention the sentence adds ([edit paths](../compilation.md#edit-paths)).'
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'Accepting the proposal is one changeset (journal entry `ratify`): the sentence lands in the document, the fact''s provenance flips to `quote` on that sentence, the diagnostic resolves, and the `ratify` goal is gone.'
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/ratification-proposals
+  quote: 'Accepting a proposal (the GUI questions panel, the LSP code action, or `answer_diagnostic` in chat) is a dual write journaled as `ratify`: the sentence lands in the section, the section hashes are absorbed, the fact''s provenance flips to `quote` in the same changeset, the diagnostic resolves, and the `ratify` goal is gone ([edit paths](../compiler/compilation.md#edit-paths)).'

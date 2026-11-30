@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-concurrency-mgz4~req:graph-store-version-t0t2
+verdict: consistent
+statements:
+  req:graph-concurrency-mgz4: 28d337220b2ce836
+  req:graph-store-version-t0t2: 12ba4c565e9be88b

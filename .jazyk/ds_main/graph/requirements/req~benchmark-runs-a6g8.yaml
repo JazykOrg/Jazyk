@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-runs-a6g8
+statement: Each case runs one real session with one goal in a sandbox graph store.
+entities:
+- ent:benchmark-sandbox-execution
+- ent:session
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/runs
+  quote: 'A case run is one real [session](../compiler/sessions.md#anatomy) in a sandbox store, holding exactly one goal: the case''s kind on the case''s target.'
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/deferred-cases
+  quote: 'The harness keeps compiling meanwhile: a case keys on a goal kind and a target, one session resolves that goal in a sandbox, and requirement checks match the `statement` field.'

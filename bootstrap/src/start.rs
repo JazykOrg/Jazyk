@@ -172,7 +172,13 @@ pub fn run(opts: &Options, picked: Option<&str>) -> i32 {
         Some(id) => id.to_string(),
         None => {
             if found.is_some() {
-                crate::cli::run_status(opts);
+                if opts.launcher_setup {
+                    println!(
+                        "Project summary skipped during setup. Run `jazyk status` to view it."
+                    );
+                } else {
+                    crate::cli::run_status(opts);
+                }
                 println!();
             }
             if !tty {

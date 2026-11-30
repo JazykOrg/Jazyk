@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-agents-xg4w
+statement: Stopping a sub-agent stops it and its descendants. Deleting a chat session deletes descendant sessions and stops running ones first.
+entities:
+- ent:gui-conversations
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/agents
+  quote: Stopping a sub-agent's session stops that sub-agent and its descendants. `DELETE /api/chat/sessions/{id}` deletes the conversation and every sub-agent session below it, stopping running ones first.

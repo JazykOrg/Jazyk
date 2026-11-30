@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:session-trace
+name: Session Trace
+definition: A session trace records its identified events, tool results, and model output for inspection and historical replay.
+parent: ent:session
+mentions:
+- doc: docs/compiler/sessions.md
+  section: /sessions/trace-events
+  quote: 'Session Trace: A session trace records its identified events, tool results, and model output for inspection and historical replay.'

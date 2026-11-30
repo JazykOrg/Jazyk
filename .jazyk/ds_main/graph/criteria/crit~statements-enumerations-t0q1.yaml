@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-enumerations-t0q1
+requirement: req:statements-enumerations-rzqa
+statement: Extract a linked enumeration that includes a separate description for one part. That description has its own quoted requirement in addition to the membership stated by the enumeration.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/enumerations
+  quote: 'An item''s own description ("Operations, which runs the warehouse and the stores") is that part''s own statement, quoting the item. An item that is a link still counts: under "The sub-systems are:", the item `[User Management](./user.md)` states that the parent includes the User Management sub-system. The link is navigation; the item''s text is a fact.'

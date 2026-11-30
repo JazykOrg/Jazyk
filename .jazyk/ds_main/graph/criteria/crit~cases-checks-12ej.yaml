@@ -1,0 +1,60 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cases-checks-12ej
+requirement: req:cases-checks-behw
+statement: Given a case declares a directed-edge assertion for one ordered entity pair, the evaluator reads committed graph evidence for that direction.
+given: Given a case declares a directed-edge assertion for one ordered entity pair,
+then: the evaluator reads committed graph evidence for that direction.
+kind: positive
+source:
+  doc: docs/benchmark/cases.md
+  section: /cases/checks
+  quote: |-
+    Graph checks:
+
+    - `entityExists {name}`: an entity with this exact name or alias exists.
+    - `entityAbsent {namePattern}`: no entity name matches the pattern.
+    - `entityCount {min?, max?}`: the number of entities is within bounds.
+    - `entityNameCount {namePattern, min?, max?}`: the number of entities whose name
+      matches the pattern is within bounds. `max: 1` on a stated name says no twin of it
+      was minted.
+    - `nodeExists {id}`: an entity, requirement, or view with this id exists, not
+      tombstoned or redirected.
+    - `requirementExists {statementPattern, entity?}`: a requirement whose `statement`
+      matches the pattern exists, referencing the entity when one is named.
+    - `requirementMerged {ids, sources}`: exactly one of the two distinct original
+      requirement IDs survives. The absorbed ID redirects to the survivor. The survivor
+      retains each listed `{section, quote}` source, and each quote locates verbatim in
+      its section, ignoring whitespace.
+    - `criteriaMatching {pattern, requirement?, min?, max?}`: the number of criteria whose
+      own statement matches the pattern (of one requirement, when named) is within bounds.
+      `max: 0` over a pattern names a kind of criterion that must not appear.
+    - `attributeExists {entity, name}`: the entity carries an attribute whose name matches
+      this pattern, case-insensitive. The wording of an attribute name is the model's
+      ("employee count" and "employees" are the same fact), so the check matches a pattern,
+      never a literal.
+    - `criteriaCount {requirement?, statementPattern?, min?, max?}`: the number of
+      criteria, of one requirement by id or of the requirements whose statement matches
+      the pattern, is within bounds. `max: 1` on a plain fact says no contrived negative
+      was added.
+    - `requirementCount {entity?, min?, max?}`: the number of requirements, optionally
+      only those referencing the entity, is within bounds.
+    - `relationshipExists {a, b, type?, types?}`: a derived relationship between the two
+      entities, optionally carrying the type, or any one of the listed `types` (a
+      containment stated in passing passes as `composition` or `aggregation`).
+    - `transitionSubject {entity, min?, max?}`: the number of requirements whose
+      `transition` names the entity as its `subject` is within bounds, `min` 1 when omitted.
+      The failure names the subjects the transitions carry instead.
+    - `edgeDeclared {requirement, a, b, type?}`: the requirement's `edges` carry an edge
+      from `a` to `b` (direction counts), optionally of the type.
+    - `edgeAbsent {requirement, a, b}`: the requirement's `edges` carry no edge between
+      the two in either direction.
+    - `mutationCount {min?, max?}`: the number of mutations the session staged is within
+      bounds.
+    - `diagnosticExists {rule, subject?, subjects?}`: an open diagnostic with the rule
+      exists; with `subject`, its subjects include it; with `subjects`, its subjects
+      include every listed id. A subject is included when the diagnostic names it or names
+      a requirement whose `entities` include it: a contradiction filed on two requirements
+      of one entity is on that entity, the shape the judgment doctrine asks for.
+    - `diagnosticAbsent {rule}`: no open diagnostic with the rule exists.
+    - `coverageSet {section, state}`: the section's coverage state equals `state`.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-status-rcas
+requirement: req:cli-jazyk-status-5qgw
+statement: Per-requirement and per-criterion cost are computed by dividing measured spend by current requirement and criterion totals respectively.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: '`per requirement` and `per criterion`: the measured tokens divided by the requirements and the criteria in the graph now.'

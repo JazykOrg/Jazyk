@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-flip-detection-kn41
+statement: Repeated compile and GC reversals of one natural key park both goals and record competing justifications in a human-blocking unstable-derivation diagnostic.
+entities:
+- ent:reconciler
+- ent:diagnostic
+- ent:build
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/flip-detection
+  quote: '- A flip between the classes is a GC commit undoing what a compile commit established on a key, or the reverse: `abstract-entity` introduces `ent:order-pricing` with derived provenance, `review-entity` merges it back into `ent:order`, `abstract-entity` derives again and re-creates it. The check replays the journal''s `session` entries into a per-key event list: entity creates, deletes, merges, and decree retractions, each stamped with its generation, the class of the session''s resolved goal, and that goal''s justification from `resolved_goals`. Two flips of one natural key between the classes stop the pair: both goals park for the rest of the build, and one `unstable-derivation` diagnostic is filed on the key''s surviving node with both justifications side by side (the latest from each direction). The diagnostic carries a [prompt](./model/diagnostic.md#prompts): keep the split, keep the merge, or a freeform ruling. While the diagnostic is open, the derivation renders both goals `blocked on human: unstable-derivation ruling` in every build, so no batch takes them. Answering it records the ruling as graph state and the next build resumes the chosen direction.'
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'Cross-class flip detection: `unstable-derivation`, parking the oscillating pair ([flip detection](./reconciler.md#flip-detection)).'

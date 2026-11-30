@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-obligation-locations-1g8n
+requirement: req:docsgen-obligation-locations-ffhf
+statement: Generate a page for one requirement with two exact source locations. It appears once and lists both locations.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/obligation-locations
+  quote: Render each requirement once and list all its source locations.

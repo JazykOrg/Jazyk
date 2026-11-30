@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-prompts-rzyf
+requirement: req:diagnostic-prompts-9xsy
+statement: Refuse an unlabeled option, an unlocatable replacement or a choice carrying two payloads. Valid related field updates apply in declared order and every edge is validated against the resulting entities.
+kind: boundary
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/prompts
+  quote: 'Gates: an `edit` option''s `old_text` must locate in its section (whitespace-insensitively) when it is non-empty, `label` is required, and `edit` and `answer` are mutually exclusive per option. Each of an edit''s `facts` names a requirement quoted from the edit''s section and an editable field, and its `value` passes the same gates `update_requirement` runs on that field (a transition''s subject among the requirement''s entities, edge ends among them, entities that exist); facts apply in order, so a `transition` after an `entities` change is judged against the new list.'

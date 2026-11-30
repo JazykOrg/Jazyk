@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-4bxy
+requirement: req:diagrams-the-emitters-fsvz
+statement: An explicit member, an overlapping query match, an excluded member and a missing member produce the deduplicated union minus the exclusion. The missing ID is omitted from rendered membership and is visible as retrace work.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: Members are the view's explicit list plus its query's matches at the snapshot, minus `excluded` ([membership](./model/view.md#membership)). A listed member the graph no longer holds is skipped; the [`retrace`](./goals/retrace.md) goal repairs the view.

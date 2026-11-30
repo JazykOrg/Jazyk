@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:verify-q9hq
+requirement: req:verify-zkyd
+statement: Verify one programmatic row using its saved command and working directory. The exit result determines the verdict without a model call; an LLM row instead uses criterion judgment.
+kind: positive
+source:
+  doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal
+  quote: '`verify` settles one ledger row''s verdict. Most of the work is no model call at all: a `programmatic` row runs its recorded command in its recorded `cwd`, and the exit code is the verdict. Only an `llm` row asks a model, because its requirement needs judgment no command can render. See [the ledger''s verification statuses](../../consumers/gen.md#status-is-derived-never-stored).'

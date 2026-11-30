@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-backends-and-capabilities-y96g
+requirement: req:gui-backends-and-capabilities-sjm6
+statement: An unsupported browser route responds 501 with its reason, which the panel shows. An absent capability hides its action and reports what is needed.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/backends-and-capabilities
+  quote: A route the backend does not serve answers `501` with a reason (the browser backend's rule). A panel whose read answers `501` hides behind that reason; it never renders empty or errors. - A missing capability hides its action and explains it in the empty state ("Build needs a model. Add one in Settings."). Nothing fails for want of a capability.

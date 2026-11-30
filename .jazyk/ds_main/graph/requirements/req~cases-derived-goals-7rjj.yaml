@@ -1,0 +1,21 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cases-derived-goals-7rjj
+statement: Seed derived-goal fixtures using one regular changeset in parent-first order, writing the corresponding origin changes. Reject invalid fixtures before execution. Place binding deliverable files next to the seeded store.
+entities:
+- ent:benchmark-sandbox-execution
+sources:
+- doc: docs/benchmark/cases.md
+  section: /cases/execution/derived-goals
+  quote: |-
+    The fixture is seeded through one commit: every entity, requirement, criterion, and
+      view of `given.graph` lands as a `create` mutation in one changeset, parents before
+      children, under the same commit path a build uses
+      ([mutations](../compiler/graph.md#mutations)). The commit writes the change records
+      the fixture implies: `threshold-crossed` on a level or a view over a limit,
+      `edges-missing` on a multi-entity requirement without edges, `requirement-created` on
+      every requirement, `query-match` on a seeded query view whose query picks up seeded
+      entities; the lookalike score is computed at derivation. A fixture the commit
+      refuses (an unknown parent, a quote that does not locate) fails the case as a
+      fixture error, never as a model failure. The fixture's `deliverable` files are
+      written beside the commit, so a `bind` goal finds them.

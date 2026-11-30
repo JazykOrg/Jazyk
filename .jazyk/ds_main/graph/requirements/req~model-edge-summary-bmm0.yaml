@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-edge-summary-bmm0
+statement: Requirements reference entities. Derived relationship contributions reference entities, and state-machine transitions and ledger verification point to requirements.
+entities:
+- ent:semantic-graph
+- ent:requirement
+sources:
+- doc: docs/compiler/model.md
+  section: /model/edge-summary
+  quote: '| `entities`, `edges`, `transition` | requirement | entities | | contribution groups | relationship (derived) | entities | | transitions | state machine (derived) | requirements | | `verifies` | ledger row | requirement |'

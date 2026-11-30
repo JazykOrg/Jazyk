@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cases-execution-7rck~req:cli-jazyk-gen-9jfz
+verdict: consistent
+statements:
+  req:cases-execution-7rck: df0b05ab8647d72b
+  req:cli-jazyk-gen-9jfz: 3080f3367c6e1692

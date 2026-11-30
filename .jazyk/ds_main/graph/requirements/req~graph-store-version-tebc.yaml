@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-store-version-tebc
+statement: An unreadable store.yaml is not archived and reports store-unreadable.
+entities:
+- ent:graph-store-format
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/store-version
+  quote: 'A `store.yaml` that exists and does not parse is not a version mismatch. The store is read-only with `store-unreadable` naming the file, and a build does not archive it: a torn or hand-broken file never costs the graph.'

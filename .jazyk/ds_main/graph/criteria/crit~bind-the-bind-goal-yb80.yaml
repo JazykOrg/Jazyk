@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-the-bind-goal-yb80
+requirement: req:bind-the-bind-goal-vqcq
+statement: If a found test only imports a descriptive constant, binding repairs the test under the same name to exercise the real artifact rather than adding a second test.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: '- Search for an existing test per criterion. Bind to it when found; never write a duplicate beside it. The exception is a test that reads a description of the artifact rather than driving it (it imports a constant, an object literal, or a table naming what the artifact should be): it is rewritten in place under the same name so it drives the artifact.'

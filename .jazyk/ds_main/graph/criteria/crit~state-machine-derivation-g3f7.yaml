@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-derivation-g3f7
+requirement: req:state-machine-derivation-65eb
+statement: The state machine has more than one state with no incoming transition. Its derived entry omits initial.
+when: The state machine has more than one state with no incoming transition.
+then: Its derived entry omits initial.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/derivation
+  quote: '- `initial` is the state with no incoming transition when exactly one such state exists. With none or several, `initial` is absent. - Arrows are ordered by their lowest requirement id and `requirements` within an arrow by id, so the file diffs cleanly.'

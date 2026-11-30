@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-chat-input-admission-x2th
+statement: When the old ACP session is gone, restoration starts a new one and supplies at most 24,000 trailing characters of earlier user and answer text. It excludes thoughts and tool results.
+entities:
+- ent:gui-conversations
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/chat-input-admission
+  quote: A restored conversation opens a new ACP session when its old process is gone. The first new prompt includes up to 24,000 trailing characters of user and answer text as prior conversation context. It excludes thoughts and tool results.

@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-dw3p
+statement: The configured ACP profile or executor override selects the agent for unscoped native compilation, binding, generation and verification judgment. ACP chat uses a configured agent.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:binding
+- ent:generation
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp
+  quote: |-
+    Native compilation, [binding](../consumers/bind.md), [generation](../consumers/gen.md),
+    verification judgment, and ACP chat use sessions with a configured agent. The
+    `[acp]` profile or an [executor](#executors) override selects the agent.

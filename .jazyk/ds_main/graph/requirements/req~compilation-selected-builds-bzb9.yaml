@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-selected-builds-bzb9
+statement: Selection admits document alignment and section reconciliation when they address selected sections.
+entities:
+- ent:build-selection
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: '`place-anchors` on a document with a selected section. - `reconcile-section` on a selected section.'

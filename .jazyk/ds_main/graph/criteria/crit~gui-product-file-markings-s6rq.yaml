@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-product-file-markings-s6rq
+requirement: req:gui-product-file-markings-bqz2
+statement: Use a source file matching a product glob and a non-source file with no match. Confirm the frontend presents the engine product flags independently of source membership.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/product-file-markings
+  quote: The engine performs matching. Frontends do not reinterpret task glob syntax. Product markings are independent of document-set source membership.

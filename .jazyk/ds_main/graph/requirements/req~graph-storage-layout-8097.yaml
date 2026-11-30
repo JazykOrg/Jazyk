@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-storage-layout-8097
+statement: Concurrent builds preserve each run’s cost record and only write their own under the store lock. A sole new build clears prior run costs.
+entities:
+- ent:build-progress-records
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: '`run_costs`: map of run id → one build''s own `{sessions, tokens, by_kind, by_class}`, one `{sessions, tokens}` line per goal kind and per class (`compile`, `gc`), for the latest builds. A build that opens while no other build runs on the set clears the map and adds its own entry. A build that opens beside a running build keeps the other entries, so builds running at once never reset each other''s ([concurrent work](./control-plane.md#concurrent-work)). A build writes only its own entry, under the store lock.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-derived-data-0vm6
+requirement: req:graph-derived-data-r90d
+statement: Given a machine's state count crosses an applicable threshold, the store records a threshold finding for its target.
+given: Given a machine's state count crosses an applicable threshold,
+then: the store records a threshold finding for its target.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/derived-data
+  quote: 'Limit counts: requirements per entity, children per entity (the scope root''s parentless entities counted under the same limit, the record written on `scope:<scope>`), members and rendered edges per view, participants per sequence view, instances per object view, states per state machine. A count that crosses its node''s threshold writes a `threshold-crossed` record.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-skills-bh1t
+requirement: req:sessions-skills-akw7
+statement: Given an unpinned loaded-context skill has only one remaining node of its kind and that node is unloaded, the skill deactivates, and reloading that kind reactivates the existing payload.
+given: Given an unpinned loaded-context skill has only one remaining node of its kind and that node is unloaded,
+then: the skill deactivates, and reloading that kind reactivates the existing payload.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/skills
+  quote: '- Inactive: unloading the last loaded node of a kind marks the kind''s skill inactive. The text already in context stands, the index line shows `(inactive)`, and the skill keeps its chars and its cap slot. Loading a node of that kind again re-activates the skill without re-rendering it. A goal kind''s skill never goes inactive while its goal is open.'

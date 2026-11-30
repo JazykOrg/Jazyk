@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:acp-chat-commands-and-updates
+name: ACP chat commands and updates
+definition: ACP chat commands and updates advertise and dispatch proxy commands and encode committed edits, build traces and outcomes in ACP client updates.
+parent: ent:acp-agent
+mentions:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/slash-commands
+  quote: 'ACP chat commands and updates: ACP chat commands and updates advertise and dispatch proxy commands and encode committed edits, build traces and outcomes in ACP client updates.'

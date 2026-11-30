@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-phases-c0ve~req:parsing-references-cx9e
+verdict: consistent
+statements:
+  req:alignment-phases-c0ve: 022f1b991ed144b0
+  req:parsing-references-cx9e: abf51bd89c9873c5

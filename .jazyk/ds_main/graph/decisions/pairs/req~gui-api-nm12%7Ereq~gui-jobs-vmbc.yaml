@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-api-nm12~req:gui-jobs-vmbc
+verdict: consistent
+statements:
+  req:gui-api-nm12: f7a1f61c5085cc99
+  req:gui-jobs-vmbc: 42a822243b7ba51a

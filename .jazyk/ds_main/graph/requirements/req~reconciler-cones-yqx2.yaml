@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-cones-yqx2
+statement: Goal cones follow stored references through ancestry, mentions, requirement incidence, view membership and derivation provenance.
+entities:
+- ent:readiness
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/cones
+  quote: 'The cone of a target is the set of nodes reachable from it through stored references. The references are the stored edges of the [model](./model.md#edge-summary): `parent` (entity to its containing entity) and `parents` (section to section), `mentions` (entity to section), `entities`, `edges`, and `transition` (requirement to entity), `members` and `collapse` (view to node; a `query` counts as listing what it matches), and `from` (derived provenance to upstream node). Every reference has a referrer and a referent, and the walk keeps one direction at a time:'

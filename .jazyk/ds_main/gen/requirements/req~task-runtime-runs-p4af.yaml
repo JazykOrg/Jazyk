@@ -1,0 +1,38 @@
+id: req:task-runtime-runs-p4af
+entity: ent:task-execution
+files:
+- bootstrap/src/document_sets.rs
+test:
+  kind: programmatic
+  label: task_input_snapshots_exclude_nested_projects_and_private_state_on_both_filesystems
+  artifact: bootstrap/src/task_runtime_scoped_tests.rs
+  name: task_runtime::scoped_tests::task_input_snapshots_exclude_nested_projects_and_private_state_on_both_filesystems
+  run: cargo test --locked --lib task_runtime::scoped_tests::task_input_snapshots_exclude_nested_projects_and_private_state_on_both_filesystems -- --exact
+  cwd: bootstrap
+tests:
+  crit:task-runtime-runs-bezp:
+    test:
+      kind: programmatic
+      label: task_input_snapshots_exclude_nested_projects_and_private_state_on_both_filesystems
+      artifact: bootstrap/src/task_runtime_scoped_tests.rs
+      name: task_runtime::scoped_tests::task_input_snapshots_exclude_nested_projects_and_private_state_on_both_filesystems
+      run: cargo test --locked --lib task_runtime::scoped_tests::task_input_snapshots_exclude_nested_projects_and_private_state_on_both_filesystems -- --exact
+      cwd: bootstrap
+    criterion_hash: f140352f0fbf3a27
+    test_hash: 09782af7eda7eb28
+    verdict: pass
+    last_run: 2026-11-30T17:09:28Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib task_runtime::scoped_tests::task_input_snapshots_exclude_nested_projects_and_private_state_on_both_filesystems -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-d…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 3f3f912e193e4724
+  test: 09782af7eda7eb28
+  files: d1c47539e9c01e3e
+verdict: pass
+lastRun: 2026-11-30T17:09:28Z
+exitCode: 0
+evidence: 'cargo test --locked --lib task_runtime::scoped_tests::task_input_snapshots_exclude_nested_projects_and_private_state_on_both_filesystems -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-d…'
+evidenceOrigin:
+  kind: engine-observed

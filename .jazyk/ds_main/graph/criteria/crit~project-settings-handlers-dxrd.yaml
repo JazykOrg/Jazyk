@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-handlers-dxrd
+requirement: req:project-settings-handlers-djf5
+statement: For the planned dispatcher, when two project custom matchers and a built-in handler match a file, the first custom match receives it through its declared implementation path. The later custom match and built-in handler do not run.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/docs/handlers
+  quote: Custom [format handlers](./parsing.md#format-handlers) are planned. The proposed configuration registers handlers per project. Each handler has a `matcher` for the files it claims and a `path` to its implementation. The planned dispatcher tries custom handlers before built-in ones and uses the first handler to claim a file.

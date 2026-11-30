@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-payload-files-f9z1
+requirement: req:sessions-payload-files-fz1m
+statement: Given a prompt payload contains a named fragment, loading that fragment uses the common parser and emits its content without the delimiter lines.
+given: Given a prompt payload contains a named fragment,
+then: loading that fragment uses the common parser and emits its content without the delimiter lines.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/payload-files
+  quote: '- A whole-file payload is one text: the agent contract, a protocol line, a contract paragraph, a skill. - A fragment file holds many short texts for one consumer. A marker line `<!-- name -->` opens each section, and the section runs to the next marker. Trailing newlines are dropped, so blank lines may separate sections. Markers never reach the model.'

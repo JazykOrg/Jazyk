@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:retrace-tools-9y1z
+statement: Retrace leaves coverage and anchor placement to their own goals. Deletes preview cascading retrace; unsupported derivatives are removed and closure is checked after build.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/retrace.md
+  section: /the-retrace-goal/tools
+  quote: |-
+    No `set_coverage`, no `resolve_diagnostic`, and no anchor tools: the diagnostics that
+    named the dead node are settled by the store at commit
+    ([journal](../graph.md#journal)), and a section's coverage is the
+    `reconcile-section` goal's. Every authored view can be a retrace target. A delete staged here previews the retraces it opens in the
+    tool reply ([bubbling](../reconciler.md#bubbling)), so the session sees the next hop
+    of the cascade before it commits it; the `retrace` on a derived fact whose only
+    justification died ends the cascade by deleting the fact, and
+    [justification closure](../compilation.md#checks) confirms it after the build.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-compilation-over-mcp-ehv0~req:tools-goal-tools-ecrf
+verdict: consistent
+statements:
+  req:mcp-compilation-over-mcp-ehv0: 8cbb34693c6a7ced
+  req:tools-goal-tools-ecrf: 8b0f09d5590093d6

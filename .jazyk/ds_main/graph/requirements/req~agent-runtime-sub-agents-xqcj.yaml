@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-sub-agents-xqcj
+statement: One SubagentOperation runs for the whole parent turn and after inference. At the reply boundary it waits for and appends results until requested children report.
+entities:
+- ent:embedded-agent-runtime
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/sub-agents
+  quote: The run holds one GDK `SubagentOperation` for its whole length, across passes of the state machine. It is the last pipeline step, after inference, so it runs only when the parent has ended its reply. It then waits for the next sub-agent result and appends it as a message the model reads, and inference continues. A run whose sub-agents have not all reported does not finish its turn.

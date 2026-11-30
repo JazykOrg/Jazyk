@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-groupings-prr5
+requirement: req:levels-groupings-04kq
+statement: A derived grouping with a valid existing stereotype and a derived grouping without a stereotype both save successfully. Neither has a prose mention before ratification.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: '`stereotype`: chosen from the existing vocabulary (`system`, `component`, `module`, and so on) or none. There is no grouping stereotype. - No `mentions`. No document states a grouping; that is what makes it derived.'

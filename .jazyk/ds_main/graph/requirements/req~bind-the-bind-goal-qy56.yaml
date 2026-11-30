@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-bind-goal-qy56
+statement: The first binding decides the medium when none is recorded. Diverging test commands warn or reset a medium before any generation has landed.
+entities:
+- ent:binding
+- ent:generation
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: 'A deliverable with no [decided medium](./gen.md#the-medium-is-decided-once-before-anything-is-generated) yet gets the decision from the first bind goal, the same way the first generation session decides it: a test is written in the medium''s toolchain, so the decision cannot wait. `record_binding` replies with a `mediumWarning` when the recorded run commands [diverge](./gen.md#the-medium-is-decided-once-before-anything-is-generated) from the decided medium; while no entity has been generated yet the medium is cleared instead, and the next bind session re-decides it from the recorded commands.'
+- doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/what-the-model-sees
+  quote: The package uses the [ledger change reasons above](#created-when). A binding that first encounters an undecided medium records it. Divergence can clear that choice before any entity is generated. After generation it reports the divergence and keeps the recorded medium ([medium and divergence](../../consumers/bind.md#the-bind-goal)).

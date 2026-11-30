@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-what-the-verdict-means-gtyy~req:gen-the-deliverable-svs7
+verdict: consistent
+statements:
+  req:bind-what-the-verdict-means-gtyy: 0ea98c146d552d1c
+  req:gen-the-deliverable-svs7: 1d4e92e55dac6bf3

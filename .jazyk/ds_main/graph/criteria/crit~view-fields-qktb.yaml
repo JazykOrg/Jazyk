@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-fields-qktb
+requirement: req:view-fields-s35p
+statement: Open an authored view with a saved purpose and description. Its reader question is supplied by the purpose, independently of the optional context.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/fields
+  quote: '- `purpose` states the reader''s question. `description` adds optional context.'

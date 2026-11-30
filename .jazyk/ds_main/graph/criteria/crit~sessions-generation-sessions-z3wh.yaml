@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-generation-sessions-z3wh
+requirement: req:sessions-generation-sessions-mkrc
+statement: Given compaction leaves a context still over its limit, the next attempt is deferred until context grows by one fifth of its budget from the checkpointed size.
+given: Given compaction leaves a context still over its limit,
+then: the next attempt is deferred until context grows by one fifth of its budget from the checkpointed size.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: The post-compaction size is checkpointed. When the preserved context still exceeds the compaction threshold, another compaction requires growth of one fifth of the context budget. Reopening the same package cannot consume the request budget in repeated compactions.

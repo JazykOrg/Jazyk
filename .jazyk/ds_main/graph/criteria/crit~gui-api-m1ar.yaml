@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-m1ar
+requirement: req:gui-api-e40z
+statement: Inbox reports counts and item IDs for questions, proposals, problems, unreleased documents and drafts, with their total.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/inbox`: the [Inbox](#inbox) rollup: the counts of open questions, pending proposals, open problems by severity, documents awaiting a release, and drafts, plus the sum the top bar shows, and the ids each section lists (`sections`).'

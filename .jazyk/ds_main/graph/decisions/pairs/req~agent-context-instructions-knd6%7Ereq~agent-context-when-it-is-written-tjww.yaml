@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-context-instructions-knd6~req:agent-context-when-it-is-written-tjww
+verdict: consistent
+statements:
+  req:agent-context-instructions-knd6: ce0f5a4fc6987eec
+  req:agent-context-when-it-is-written-tjww: 5ee4b3d542fd7c5f

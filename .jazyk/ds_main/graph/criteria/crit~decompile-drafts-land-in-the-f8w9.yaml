@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-drafts-land-in-the-f8w9
+requirement: req:decompile-drafts-land-in-the-9nmt
+statement: A repeat at the same path can replace its untouched submitted draft. If a person edited the file or it was authored independently, the call refuses naming the path and preserves its exact bytes.
+kind: negative
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/drafts-land-in-the-docs-tree
+  quote: |-
+    A draft never overwrites a document a person wrote or edited. A path that already
+    exists is accepted only when the file on disk is an unedited draft (its content hash
+    still equals the hash recorded at submission), so a scope drafted again replaces its
+    own earlier draft and nothing else; any other existing file is rejected naming the
+    path, and the session picks another.

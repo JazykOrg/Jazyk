@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-tests-tie-criteria-to-the-1yw7~req:gen-the-cascade-wh65
+verdict: consistent
+statements:
+  req:gen-tests-tie-criteria-to-the-1yw7: 0f41a8f7c7b096e6
+  req:gen-the-cascade-wh65: 40979096d23a54cd

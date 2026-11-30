@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-api-36sp~req:gui-requirement-source-selection-nxny
+verdict: consistent
+statements:
+  req:gui-api-36sp: 354a6e0c3d4a5c94
+  req:gui-requirement-source-selection-nxny: 05eebcaab2e6b7cc

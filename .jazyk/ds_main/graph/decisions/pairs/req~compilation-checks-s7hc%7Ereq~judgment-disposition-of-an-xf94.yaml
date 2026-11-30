@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-checks-s7hc~req:judgment-disposition-of-an-xf94
+verdict: consistent
+statements:
+  req:compilation-checks-s7hc: d48e7d76476359e0
+  req:judgment-disposition-of-an-xf94: b2cc017cd75b4979

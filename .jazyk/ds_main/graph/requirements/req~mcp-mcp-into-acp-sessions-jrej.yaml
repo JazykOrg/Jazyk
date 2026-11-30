@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-into-acp-sessions-jrej
+statement: An ephemeral MCP serving belongs to one worker, does not register separately, and retains staging at EOF. Explicit done commits behind completion gates.
+entities:
+- ent:mcp-transport
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: '`--ephemeral`: the serving belongs to one session. It does not register in the [worker registry](../compiler/control-plane.md#workers-and-open-work) (the session is not a peer worker, it is part of a run that already registered), and end of input with an open batch retains its staged work; explicit `done` commits under the same [completion gates](../compiler/sessions.md#commit). An agent that dies mid-batch leaves valid extractions available for resume.'
+- doc: docs/frontends/acp.md
+  section: /acp/worker-sessions
+  quote: |-
+    Closes the session and waits for teardown. A successful `done` commits the
+       changeset. Session close or cancellation retains accepted staged mutations for
+       [explicit recovery](./mcp.md#recoverable-changesets).

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-coding-agents-7ben
+statement: Paseo home selection prefers the explicit flag, saved project preference, PASEO_HOME and then default home. The selected home persists for future launches.
+entities:
+- ent:cli-launcher
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/coding-agents
+  quote: For multiple local servers, `jazyk paseo --paseo-home PATH` selects a server explicitly. The selected home is stored in `.jazyk/local/launcher.toml` and reused on later starts. Selection precedence is the explicit flag, the saved project preference, `PASEO_HOME`, then `~/.paseo`. A control server's inherited environment does not override a saved GUI-server preference.

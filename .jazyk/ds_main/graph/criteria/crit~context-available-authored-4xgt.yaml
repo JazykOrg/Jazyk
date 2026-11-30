@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-available-authored-4xgt
+requirement: req:context-available-authored-4hb5
+statement: With a diagram qualifying under several associations, list_views filtered by the entity returns that view once across its pages.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/available-authored-diagrams
+  quote: Deduplicate results and page them through `list_views` with the entity filter.

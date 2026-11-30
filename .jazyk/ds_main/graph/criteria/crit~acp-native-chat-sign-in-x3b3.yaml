@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-native-chat-sign-in-x3b3
+requirement: req:acp-native-chat-sign-in-cwg8
+statement: Initialize embedded chat with no provider or grant and submit text to a request-recording fixture. The response offers browser setup and the fixture records no probe or model request.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/native-chat-sign-in
+  quote: |-
+    The built-in Jazyk chat can initialize and create a session without a model
+    endpoint or Cloud authorization. Discovery does not probe an unconfigured model.
+    An unconfigured message replies with `/login` for Jazyk Cloud or `/setup` for an
+    OpenAI-compatible endpoint, without sending the message to a model.

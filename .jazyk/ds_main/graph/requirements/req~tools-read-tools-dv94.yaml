@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-read-tools-dv94
+statement: get_entity includes authored facts, mentions, requirements and derived relationships/state machine with optional fields when present, and reads staged entities.
+entities:
+- ent:mcp-read-tools
+- ent:state-machine
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/read-tools
+  quote: |-
+    `get_entity({id})`: one entity with its definition, stereotype, parent, children,
+      attributes, mentions, requirements, relationships, and its derived state machine
+      when one exists; `parent`, `stereotype`, `attributes`, and `children` appear only
+      when set, so a review can tell an absent parent from an unknown one.
+      The lookup sees the session's own staged entities, same as `search`.

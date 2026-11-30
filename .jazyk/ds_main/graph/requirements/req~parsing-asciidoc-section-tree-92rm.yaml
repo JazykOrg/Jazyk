@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-asciidoc-section-tree-92rm
+statement: AsciiDoc parsing keeps source text and normalized CRLF, disables includes and file access, and builds headings from single-line equal-sign styles outside block constructs. Inline attributes, lists and tables stay in their sections.
+entities:
+- ent:parser
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/asciidoc-section-tree
+  quote: |-
+    The AsciiDoc handler uses a syntax parser with includes and file access disabled.
+    Single-line `=` titles and `==` through `======` section headings produce the
+    same root, heading, parent, order, and slug references as other prose handlers.
+    Headings inside listings, literals, comments, or passthrough blocks do not create
+    sections. Lists, tables, admonitions, and attributes remain in their containing
+    section. Source text is retained verbatim for provenance and edits, without
+    attribute substitution in quoted text. CRLF uses the existing text normalization.

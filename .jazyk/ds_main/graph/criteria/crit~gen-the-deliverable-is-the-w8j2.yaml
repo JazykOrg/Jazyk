@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-deliverable-is-the-w8j2
+requirement: req:gen-the-deliverable-is-the-abbp
+statement: Given a requirement names a specific output format and only prose describing that format exists, acceptance evidence must inspect the actual requested artifact.
+given: Given a requirement names a specific output format and only prose describing that format exists,
+then: acceptance evidence must inspect the actual requested artifact.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-deliverable-is-the-artifact-never-a-description-of-it
+  quote: |-
+    A requirement naming a format, a medium, or a piece of content is an obligation to
+    produce that thing. Writing a document that says the thing will be produced satisfies
+    nothing, and a test asserting that such a document mentions the format verifies nothing:
+    both sides are prose, and the artifact does not exist.

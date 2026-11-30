@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-6d9f
+requirement: req:gui-api-wghm
+statement: Quoted fact edit initially returns a proposal. Accepting that proposal lands prose and graph atomically, but intervening disk or unsaved editor text yields 409.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: 'A quote-provenanced fact without `proposal`: nothing commits. The server asks the model for the sentence rewrite behind the fact and answers with `{proposal: {doc, section, old_text, new_text}}`. - The same call with the `proposal` echoed back: the dual write commits, the graph mutation and the prose replacement in one changeset. The commit absorbs the new section hashes, so the edit does not dirty the document it just changed. `409` when the document changed on disk since the proposal, or when the editor holds unsaved edits to it; save first, then retry.'

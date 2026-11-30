@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-requests-and-4qn7
+requirement: req:agent-workflows-requests-and-zfck
+statement: Inspect generate, bind and verify work records. Generate attaches evidence to requirements, bind uses existing implementation evidence, and verify separates execution from criterion judgment.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/requests-and-responses
+  quote: '| Generate implementation | `generate` | Follow requirements and criteria. Record the actual deliverable and tests. | | Bind existing implementation | `bind` | Inspect the code and evidence. Record observed bindings. | | Run tests or judge criteria | `verify` | Run authorized checks. Separate execution from judgment and record evidence. |'

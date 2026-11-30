@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-conversational-document-cx7e
+requirement: req:tools-conversational-document-sdt6
+statement: Reading workflow instructions does not require an existing graph or set and does not authorize any new operation beyond the user request and active tools.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/conversational-document-writes
+  quote: |-
+    General questions need no project discovery. The conversational policy is
+    rendered from `goals/prompts/conversation/agent-main.md.mustache`, also used in `AGENTS.md`.
+    `list_jazyk_skills` and `read_jazyk_skill` expose the built-in
+    [workflow skills](../frontends/agent-workflows.md). They are read-only and require
+    no graph or set ID. A readable skill does not grant its required capabilities.
+    Detailed lifecycle packages
+    apply to requested lifecycle work. A document edit does not authorize compilation,
+    generation, task execution, or a workflow release. A tool repair hint grants no
+    new authority.

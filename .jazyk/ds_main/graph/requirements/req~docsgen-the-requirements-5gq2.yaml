@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-the-requirements-5gq2
+statement: A page renders requirement verification only when a ledger row exists and derives status at render time with name, kind, run time, and evidence.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: 'When the [ledger](./gen.md#the-ledger) holds a row for a requirement, its block carries a verification line: the derived status, the test name and kind, the last run time, and the evidence. A requirement with no row shows no verification line (a project without a ledger once read `missing` a hundred times on one page). The status derives at render time ([status is derived](./gen.md#status-is-derived-never-stored)), so the document never shows a stored stale flag.'

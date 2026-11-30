@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-coverage-as-a-graph-query-vgvv
+statement: The unclaimed report lists deliverable files no binding names and feeds each entity's unattached file count.
+entities:
+- ent:generation-ledger
+- ent:binding
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/coverage-as-a-graph-query
+  quote: |-
+    The inverse query, deliverable files no binding names, is the
+    [unclaimed report](./bind.md#the-unclaimed-report), and its per-entity slice is the
+    `files` part of the [unattached remainder](#the-unattached-remainder).
+- doc: docs/consumers/bind.md
+  section: /binding/the-unclaimed-report
+  quote: '- Its per-entity slice is the `files` part of the [unattached remainder](./gen.md#the-unattached-remainder) generation measures.'
+- doc: docs/consumers/bind.md
+  section: /binding/the-unclaimed-report
+  quote: 'The inverse of coverage. Every binding names its files; the deliverable files named by no binding are unclaimed: behavior the code carries that no requirement describes.'

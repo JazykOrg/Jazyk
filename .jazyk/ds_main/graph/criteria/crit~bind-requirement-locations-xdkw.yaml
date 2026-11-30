@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-requirement-locations-xdkw
+requirement: req:bind-requirement-locations-s16f
+statement: When a source is added to an unchanged requirement, begin_binding returns both saved sources and the current binding’s requirement hash remains unchanged.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/requirement-locations
+  quote: Binding reads every requirement source and follows requirement redirects. Adding or removing a location alone preserves requirement hashes and current test bindings.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-executors-sr41
+requirement: req:project-settings-executors-93yx
+statement: Given an absent executors table and an explicitly selected ACP agent, a session-running goal uses the ACP agent without requiring a per-kind or per-class setting.
+given: Given an absent executors table and an explicitly selected ACP agent,
+then: a session-running goal uses the ACP agent without requiring a per-kind or per-class setting.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/executors
+  quote: 'The `[executors]` table overrides the `[acp]` agent per goal kind or per goal class, so extraction can run on a cheap agent while GC judgment runs on the strongest one available ([executors](./control-plane.md#executors)). All optional. ```toml [acp] agent = "embedded" [executors] gc = "claude" # every GC goal kind reconcile-section = "embedded" # one compile goal kind'

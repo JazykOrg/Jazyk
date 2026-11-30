@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-ripple-zt61~req:cli-jazyk-watch-jcbw
+verdict: consistent
+statements:
+  req:cli-jazyk-ripple-zt61: e7964d7869a12454
+  req:cli-jazyk-watch-jcbw: ad21bdaab6db5016

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagram-coverage-yard
+requirement: req:diagram-coverage-2ts4
+statement: After extraction and required structural review settle, the area’s diagram goal becomes ready. A decision for a candidate records an authored view or a current, supported suppression.
+kind: positive
+source:
+  doc: docs/compiler/goals/diagram-coverage.md
+  section: /the-diagram-coverage-goal
+  quote: Review one area's visual explanation after its requirements and structure settle. The model loads its facts and existing diagrams, chooses a useful kind, and saves an authored diagram or a reasoned suppression.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-file-ownership-and-gswn~req:gen-session-tasks-are-swept-when-acgs
+verdict: consistent
+statements:
+  req:gen-file-ownership-and-gswn: 9899aabefa9c7ee8
+  req:gen-session-tasks-are-swept-when-acgs: 95ce38012ea283bf

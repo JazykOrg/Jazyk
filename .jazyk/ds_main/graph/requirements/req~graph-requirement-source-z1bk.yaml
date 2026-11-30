@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-requirement-source-z1bk
+statement: Requirement upsert unions sources under the natural key. Source attachment validates the quote, removal addresses an exact source and deletes the requirement only when no source remains, and merging leaves a redirect.
+entities:
+- ent:graph-mutations
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/requirement-source-mutations
+  quote: '`upsert_requirement` unions source locations under the requirement natural key. `add_requirement_source` attaches one validated quote to an existing requirement. `remove_requirement_source` removes one exact source and deletes only a last-source requirement. `merge_requirements` consolidates obligations and leaves a redirect.'

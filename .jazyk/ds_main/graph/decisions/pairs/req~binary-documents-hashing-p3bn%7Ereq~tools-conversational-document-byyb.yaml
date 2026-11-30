@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:binary-documents-hashing-p3bn~req:tools-conversational-document-byyb
+verdict: consistent
+statements:
+  req:binary-documents-hashing-p3bn: 77d71391e1373430
+  req:tools-conversational-document-byyb: ba69659964c28274

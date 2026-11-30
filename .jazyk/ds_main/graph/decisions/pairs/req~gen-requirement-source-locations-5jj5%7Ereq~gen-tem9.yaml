@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-requirement-source-locations-5jj5~req:gen-tem9
+verdict: consistent
+statements:
+  req:gen-requirement-source-locations-5jj5: 75c312f13c4cf8ca
+  req:gen-tem9: 8825ced824bf71c3

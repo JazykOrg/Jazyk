@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-deployment-and-377t
+requirement: req:agent-runtime-deployment-and-zfd4
+statement: Stop a job after partial streaming or checkpoint error. Replay text once in event order, discard its own open state, and retain prior commits and others' work.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/deployment-and-stop
+  quote: It replays retained job chat events after the saved cursor before closing the conversation. Published partial text keeps its original position and appears once. Stop discards the stopped execution's open batches and ends its run. Earlier commits remain. Open batches of another execution remain. Cancellation discards an open changeset before returning, including after a checkpoint error.

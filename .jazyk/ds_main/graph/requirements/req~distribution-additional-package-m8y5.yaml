@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-additional-package-m8y5
+statement: The standalone source preparation script is followed by Cargo packaging and dry-run publishing. Publish the compaction dependency first. Registry versions are immutable.
+entities:
+- ent:native-distribution
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: '`scripts/release/source-package.py` prepares the standalone Cargo source tree. Run `cargo package` and `cargo publish --dry-run` in that tree before publication. Publish the patched compaction crate before Jazyk. Registry versions are immutable.'

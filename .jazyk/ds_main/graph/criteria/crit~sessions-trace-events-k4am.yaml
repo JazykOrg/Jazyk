@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-trace-events-k4am
+requirement: req:sessions-trace-events-j838
+statement: Given a scoped board yields a scheduled batch, the board event reports scoped counts before batchStart records the executor, class, tier and targets.
+given: Given a scoped board yields a scheduled batch,
+then: the board event reports scoped counts before batchStart records the executor, class, tier and targets.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/trace-events
+  quote: '- `board`: the board summary, emitted once after the build derives the board, before any batch forms. Carries the open goal count, the count per kind, and the blocked count; the label is `build`. It renders as the summary line [`jazyk compile`](../frontends/cli.md#jazyk-compile) prints first (`compile: 21 goals (9 reconcile-section, ...), 3 blocked`). In a [selected build](./compilation.md#selected-builds) the counts cover the selected goals and the event carries `selection`. - `batchStart`: the scheduler formed a batch. Carries the batch id, the class and tier, the goals with their kinds and targets, and the resolved executor, so a reader sees what is about to run before any session starts.'

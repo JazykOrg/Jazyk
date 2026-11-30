@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:gui-graph-inspection
+name: GUI graph inspection
+definition: GUI graph inspection exposes set-scoped graph, diagram, diagnostic and history views as read operations.
+parent: ent:gui
+mentions:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: 'GUI graph inspection: GUI graph inspection exposes set-scoped graph, diagram, diagnostic and history views as read operations.'

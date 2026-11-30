@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-diagram-review-45sk
+requirement: req:reconciler-diagram-review-853m
+statement: Given a mandatory diagram obligation comes from an explicit source, heuristic suppression is ineligible and a failed review does not become a suppression.
+given: Given a mandatory diagram obligation comes from an explicit source,
+then: heuristic suppression is ineligible and a failed review does not become a suppression.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/diagram-review
+  quote: A failed review is not suppression. Explicit source or human diagram obligations cannot be suppressed heuristically.

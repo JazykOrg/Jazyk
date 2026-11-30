@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-preview-q3sd
+requirement: req:cli-jazyk-preview-xypr
+statement: CLI preview displays the same policy, skills, project and goal blocks, loaded-set handles and protocol line the selected worker would receive.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-preview
+  quote: '`jazyk preview [goal|target|batch]` renders the next session''s prompt exactly as the model would receive it: the agent contract, the active skills, the project block, the goals block for the batch, the loaded set with its handles, and the worker protocol line (see [the prompt](../compiler/sessions.md#the-prompt)).'

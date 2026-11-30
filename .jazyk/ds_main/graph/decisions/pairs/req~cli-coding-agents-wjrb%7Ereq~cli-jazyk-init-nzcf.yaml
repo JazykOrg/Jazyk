@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-coding-agents-wjrb~req:cli-jazyk-init-nzcf
+verdict: consistent
+statements:
+  req:cli-coding-agents-wjrb: 3111e9410542b9a8
+  req:cli-jazyk-init-nzcf: 12a497cfbd010799

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:generate-agentic-the-default-mx4p~req:generate-the-finish-contract-8rs8
+verdict: consistent
+statements:
+  req:generate-agentic-the-default-mx4p: 2bca577bef5bd62c
+  req:generate-the-finish-contract-8rs8: 3ea62acc85b738c3

@@ -30,7 +30,9 @@ disagree about a requirement, with the reason in `detail.reason`:
   new (an [adopted](../../consumers/bind.md#adoption) project).
 - `requirement-changed`: the row's `hashes.requirement` differs from the live
   statement hash. The recorded test judges a sentence the documents have dropped.
-- `artifact-gone`: the row's test artifact is missing from disk.
+- `criterion-unbound`: a criterion has no recorded test.
+- `criterion-changed`: a criterion's statement hash differs from the one recorded with its test.
+- `artifact-gone`: a recorded test artifact is missing or no longer satisfies its artifact checks.
 - `source-selection-changed`: a recorded implementing file or deliverable test
   artifact is outside current Source, including any set's Documents.
 
@@ -54,10 +56,10 @@ never bound.
 
 ## Readiness
 
-- Tier 3: ready when no tier 0, 1, or 2 goal is open or parked anywhere on the board
-  ([readiness](../reconciler.md#readiness)). Tiers are global, not cone-scoped: a
-  cone gates GC goals only. The statement must be final before a test encodes it, so
-  every `reconcile-section` and `rejudge-pair` goal runs first.
+- Tier 4 waits for open or parked work in tiers 0, 1, and 2 across the board
+  ([readiness](../reconciler.md#readiness)). Mandatory diagram review for the entity's
+  area also blocks binding. The set needs a source mapping, the requirement needs
+  at least one criterion, and the entity's `derive-criteria` work must finish.
 - The session writes test files into the deliverable, so in `manual` mode the goal is
   `blocked {on: release}` until the generate
   [release](../control-plane.md#modes-and-releases) lands. A blocked goal counts in
@@ -98,13 +100,13 @@ a reason to withhold the row.
 
 Computed by the harness and rendered under the goal block:
 
-- The reason (`unbound`, `requirement-changed`, `artifact-gone`) and, for a changed
-  requirement, the test name the previous row recorded.
+- The [reason for the ledger change](#created-when). If a previous row exists,
+  report its recorded test name.
 - `load ent:<owner>` when the owning entity is not in the loaded set.
 - The entity's recorded files (`entityFiles`): start the search there.
-- The test conventions already recorded (runner, command style) and the suggested
-  test name, the requirement id plus the first 8 hex characters of the statement
-  hash ([traceability](../../consumers/gen.md#traceability)).
+- For new tests, use the names suggested by `begin_binding` for the requirement
+  and its criteria. Keep existing tests' recorded names and exact selectors
+  ([traceability](../../consumers/gen.md#traceability)).
 - Whether the medium is decided. When it is not, this session decides it
   ([the medium](../../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)),
   because a test is written in the medium's toolchain.
@@ -116,7 +118,7 @@ Computed by the harness and rendered under the goal block:
 The session prompt is [assembled](../sessions.md#the-prompt) like every session's:
 the agent contract, the project block, the goals block, the loaded set. The goal
 block for a `bind` goal carries the contract paragraph from
-[`prompts/bind.md`](./prompts/bind.md) (claim the requirement with `begin_binding`,
+[`prompts/goals/bind.md`](./prompts/goals/bind.md) (claim the requirement with `begin_binding`,
 follow the package, record the row, never touch implementation files), the change in
 one line, the gate in one line, and the hints. The last hint names the resolving
 calls: `begin_binding`, then `record_binding`. The loaded set holds the requirement
@@ -134,21 +136,27 @@ standalone serving carries both contracts in the reply. The binding rules and pa
 fields stay the same.
 
 1. `begin_binding({requirement})` answers with
-   [`prompts/bind-contract.md`](./prompts/bind-contract.md) as `instructions`
+   [`prompts/generation/10-bind-contract.md.mustache`](./prompts/generation/10-bind-contract.md.mustache) as `instructions`
    (search before write, both directions get a test, the two test kinds,
    falsifiability, the naming scheme) and the package:
 
 ```text
-requirement, entity, reason        unbound | requirement-changed | artifact-gone (current: a re-bind by choice)
-statement, quote, factHash         the statement, its verbatim source, and its hash
-suggestedTestName                  req id plus statement hash prefix
-medium, mediumWarning              already decided, never re-decided; its standing divergence, if any
+requirement, entity, reason        a ledger change reason, or current for a re-bind by choice
+statement, sources, quote, factHash the statement, ordered exact sources, their quotes, and the statement hash
+criteria, existingTests            per-criterion suggestions and candidate tests to inspect
+suggestedTestName                  a proposed name for a new requirement test
+medium, mediumWarning              the recorded medium when present and its standing divergence
 build                              the recorded build, when one exists
 testConventions                    recorded rows to imitate (runner, command style, the files they name)
 entityFiles                        the entity's recorded files: start the search here
 openDiagnostics                    the open error diagnostics disputing the statement
 context                            the requirement's neighborhood (../context.md#rendering)
 ```
+
+The package uses the [ledger change reasons above](#created-when). A binding that
+first encounters an undecided medium records it. Divergence can clear that choice
+before any entity is generated. After generation it reports the divergence and
+keeps the recorded medium ([medium and divergence](../../consumers/bind.md#the-bind-goal)).
 
 2. The model searches the deliverable, binds to an existing test or writes the missing
    one, runs it, and records with `record_binding`. The statement's shape suggests the

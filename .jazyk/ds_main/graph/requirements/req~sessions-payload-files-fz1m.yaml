@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-payload-files-fz1m
+statement: Whole-file and named-fragment payloads share the parser. Markers delimit fragment text and are removed before rendering.
+entities:
+- ent:session-prompt
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/payload-files
+  quote: '- A whole-file payload is one text: the agent contract, a protocol line, a contract paragraph, a skill. - A fragment file holds many short texts for one consumer. A marker line `<!-- name -->` opens each section, and the section runs to the next marker. Trailing newlines are dropped, so blank lines may separate sections. Markers never reach the model.'

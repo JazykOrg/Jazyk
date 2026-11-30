@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-gui-p1ez
+statement: GUI URL config opens an alternate page and admits its origin. Watch mode starts automatic compilation, while the default queues changes for explicit release.
+entities:
+- ent:cli
+- ent:gui
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-gui
+  quote: '`--gui-url URL` (or `JAZYK_GUI_URL`) opens another copy of the page (a dev server, a fork) and admits that origin. `--watch` starts in the automatic [compile mode](./gui.md#workflow-modes) (default: changes queue and compiling is an explicit click). Binds `127.0.0.1` only.'

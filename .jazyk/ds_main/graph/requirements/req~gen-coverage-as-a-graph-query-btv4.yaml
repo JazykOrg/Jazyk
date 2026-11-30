@@ -1,0 +1,25 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-coverage-as-a-graph-query-btv4
+statement: Detailed status and the whole-build ripple report count entities that no requirement with an edge or transition names.
+entities:
+- ent:generation-ledger
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/coverage-as-a-graph-query
+  quote: |-
+    - entities with no interaction evidence: no requirement with an edge or transition
+      names them. The informational line appears in detailed
+      [`jazyk status`](../frontends/cli.md#jazyk-status) and in the whole-build report
+      ([`jazyk ripple`](../frontends/cli.md#jazyk-ripple)).
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: |-
+    - the [interaction coverage](../consumers/gen.md#coverage-as-a-graph-query) count of
+      entities with no interaction evidence,
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-ripple
+  quote: |-
+    Bare `jazyk ripple` also reports the number of entities with no
+    [interaction evidence](../consumers/gen.md#coverage-as-a-graph-query) in the current
+    graph for the selected set.

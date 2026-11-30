@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-the-subject-is-1m2n
+requirement: req:statements-the-subject-is-yg6g
+statement: The source says an About slide explains Jazyk in a couple of sentences. Extraction records what that slide must say.
+given: The source says an About slide explains Jazyk in a couple of sentences.
+then: Extraction records what that slide must say.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/the-subject-is-whatever-the-documents-describe
+  quote: Content. What an artifact says, shows, or contains is an obligation on it. "This slide defines what Jazyk is about in a couple of sentences" yields "The About slide defines what Jazyk is about in a couple of sentences."

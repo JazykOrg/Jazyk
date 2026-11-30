@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-created-when-hgvf~req:cli-jazyk-status-qtsa
+verdict: consistent
+statements:
+  req:abstract-entity-created-when-hgvf: b1262aadc68b99dc
+  req:cli-jazyk-status-qtsa: 10f7081167e79880

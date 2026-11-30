@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-xxfs
+requirement: req:cli-jazyk-p461
+statement: Each launcher target has a direct command, with code opening vscode. An accepted external IDE-agent choice configures that agent directly without the Jazyk ACP proxy.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk
+  quote: Every target also has a command. `jazyk code` aliases `jazyk vscode`. `jazyk <target> --agent <name>` selects the agent for that IDE. Agent names are `embedded` (Jazyk), or a detected agent supported by the IDE. Selecting an external agent configures that agent directly, without wrapping it in Jazyk's ACP proxy.

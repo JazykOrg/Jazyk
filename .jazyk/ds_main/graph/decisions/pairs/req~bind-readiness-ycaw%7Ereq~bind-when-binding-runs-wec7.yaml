@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-readiness-ycaw~req:bind-when-binding-runs-wec7
+verdict: consistent
+statements:
+  req:bind-readiness-ycaw: 55a28202f9ed622d
+  req:bind-when-binding-runs-wec7: 576b4b32e2f86cd4

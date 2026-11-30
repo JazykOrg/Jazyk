@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:viewer-what-it-shows-a9vr
+statement: Diagnostic cards show rule, severity, lifecycle, subjects, message and reasoning. Coverage reports section counts per document.
+entities:
+- ent:viewer
+sources:
+- doc: docs/frontends/viewer.md
+  section: /viewer/what-it-shows
+  quote: 'Diagnostics: id, `rule`, a severity chip, `lifecycle`, subjects, `message`, and `reasoning`. - Coverage: one row per document with covered, non-normative, and unprocessed section counts.'

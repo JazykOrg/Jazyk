@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-report-s3cs
+requirement: req:benchmark-report-mf58
+statement: Given a case passes three of four deterministic checks, it reports a score of three quarters and identifies the first failed check.
+given: Given a case passes three of four deterministic checks,
+then: it reports a score of three quarters and identifies the first failed check.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: 'per-case scores: checks passed over checks total (0 to 1), with the first failing check named. An aborted session scores 0 with the abort reason.'

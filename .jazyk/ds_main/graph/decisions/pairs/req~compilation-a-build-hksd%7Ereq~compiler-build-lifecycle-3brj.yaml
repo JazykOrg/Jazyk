@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-a-build-hksd~req:compiler-build-lifecycle-3brj
+verdict: consistent
+statements:
+  req:compilation-a-build-hksd: 122886e0ab994030
+  req:compiler-build-lifecycle-3brj: 5fd45bb293747570

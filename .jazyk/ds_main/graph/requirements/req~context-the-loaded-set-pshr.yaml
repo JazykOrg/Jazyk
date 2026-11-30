@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-the-loaded-set-pshr
+statement: Each open batch owns a loaded set. The read-only graph server and CLI each keep one per process.
+entities:
+- ent:loaded-set
+- ent:cli
+sources:
+- doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: The [serving](./compiler.md#the-serving) keeps one loaded set per open goal batch (per process for the read-only `graph` serving and the CLI)

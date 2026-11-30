@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-fields-1vyf
+requirement: req:diagnostic-fields-876p
+statement: Reloading a finding reproduces its stored message, severity reasoning, open or resolved lifecycle and independent human triage value.
+kind: positive
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/fields
+  quote: '- `message`: the human-facing text. - `reasoning`: why this severity was chosen. - `lifecycle`: `open` or `resolved`. - `triage`: `null`, `acknowledged`, `suppressed`, or `wontfix`. Set by a human, never changed by the compiler.'

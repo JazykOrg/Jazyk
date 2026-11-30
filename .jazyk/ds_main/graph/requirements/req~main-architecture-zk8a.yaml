@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-architecture-zk8a
+statement: The parser reads natural-language documentation.
+entities:
+- ent:documentation
+- ent:parser
+edges:
+- a: ent:documentation
+  b: ent:parser
+  type: association
+sources:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Docs --> Parser;

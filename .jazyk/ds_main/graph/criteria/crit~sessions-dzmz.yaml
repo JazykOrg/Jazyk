@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-dzmz
+requirement: req:sessions-46mn
+statement: Given a worker opens a goal-kind batch, the shared prompt contains that kind's contract, gate guidance, hints and skills and limits action to assigned goals.
+given: Given a worker opens a goal-kind batch,
+then: the shared prompt contains that kind's contract, gate guidance, hints and skills and limits action to assigned goals.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions
+  quote: 'One agent, many goal kinds. Variety lives in the goal kinds, which are data: a contract paragraph, a gate, hints, a skill. The session prompt is one fixed contract, and everything kind-specific arrives inside it as data. The model never creates, routes, or prioritizes goals. It resolves them, fails them, or leaves them for the next session.'

@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:alignment-the-place-anchors-goal-2qgg
+statement: Each document with unresolved placement proposals yields one place-anchors goal showing old wording, location and candidate excerpts.
+entities:
+- ent:anchor-relocation
+- ent:compile-goal
+sources:
+- doc: docs/compiler/alignment.md
+  section: /alignment/the-place-anchors-goal
+  quote: |-
+    One `place-anchors` goal per document holding proposals. The model sees each anchor's
+    previous location and wording, its new candidates and their wording, and decides per
+    anchor:

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-shared-fields-dztg
+requirement: req:model-shared-fields-yh8n
+statement: Create and then edit a graph node and compare its file with local history. Its creation and last-update generations resolve from journal mutations and are absent from the versioned node file.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/shared-fields
+  quote: '`reasoning`: the recorded why behind a judgment. See [judgment](./concepts/judgment.md). - `created` and `updated`: generation markers, the generation that created the node and the generation of its last mutation. They are read from the local [journal](./graph.md#journal) (the oldest and newest entries whose mutations name the node), never stored in the node file ([node files](./graph.md#node-files)). A node no local entry names has none. `jazyk ripple --back` walks `updated` to the edit that started a cascade.'

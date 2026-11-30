@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-fields-s6a7
+requirement: req:view-fields-cy7r
+statement: Create a view restricted to a selected part of a scope root. Its area retains the scope-root target and selection extent with any specified source document.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/fields
+  quote: '- `area` identifies `{target, extent, document?}`. The target is an entity or scope root. Extent is `area` or `selection`.'

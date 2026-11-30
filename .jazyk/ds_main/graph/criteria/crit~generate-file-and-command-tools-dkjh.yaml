@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-file-and-command-tools-dkjh
+requirement: req:generate-file-and-command-tools-13fv
+statement: Given a deliverable contains more eligible files than one page and a directory reachable twice by links, file pages keep breadth-first name order and reach each eligible path without rewalking the linked directory.
+given: Given a deliverable contains more eligible files than one page and a directory reachable twice by links,
+then: file pages keep breadth-first name order and reach each eligible path without rewalking the linked directory.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/tools/file-and-command-tools
+  quote: '- `list_files({path?, pattern?, offset?, limit?})`: the deliverable tree, walked breadth first in name order. A directory reached again through a symlink is walked once. `pattern` is a glob over the listed paths, relative to the same root as the reply (e.g. `**/*.rs`, `src/*.ts`); a pattern without `/` matches file names at any depth. Pages follow the walk after the filter. The reply names at most `limit` files (default and maximum 500) and carries `truncated: true` and `nextOffset` when more remain; `offset` takes it, with the same query, to continue. No file past the cap is unreachable.'

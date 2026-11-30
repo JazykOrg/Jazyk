@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-sub-agent-updates-ta41
+requirement: req:acp-sub-agent-updates-mzy1
+statement: Send root steering to an agentId that is running, then to an idle child. Check that the active turn receives text, the idle child returns a new turn identity, and limits still apply.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/sub-agent-updates
+  quote: |-
+    The client talks to a sub-agent through `_session/steering` on the root session,
+    with `_meta.jazyk.agentId` naming the sub-agent:
+
+    - Text steers the running sub-agent turn and answers `injected`.
+    - Text to an idle sub-agent starts its next turn and answers
+      `{"outcome": "started", "turn": "<id>#<n>"}`. A [limit](./subagents.md#limits)
+      answers an error that names it.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-a-test-that-could-not-run-70wq~req:gen-status-is-derived-never-sfv6
+verdict: consistent
+statements:
+  req:gen-a-test-that-could-not-run-70wq: 9b952d47f3ea13a6
+  req:gen-status-is-derived-never-sfv6: 8ae93c2b8a9fe6ab

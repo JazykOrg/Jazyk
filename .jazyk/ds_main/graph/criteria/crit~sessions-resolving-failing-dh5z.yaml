@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-resolving-failing-dh5z
+requirement: req:sessions-resolving-failing-7y00
+statement: Given a session claims a goal with concise justification but omits evidence required by its kind, claim validation refuses the missing evidence, and final commit cannot publish an invalid claim.
+given: Given a session claims a goal with concise justification but omits evidence required by its kind,
+then: claim validation refuses the missing evidence, and final commit cannot publish an invalid claim.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/resolving-failing-parking
+  quote: '- `mark_goal_done({goal, justification, evidence?})` resolves a goal. The serving validates the claim against the kind''s gate when the call is staged and again at commit over the final changeset, and rejects a false one with the gate named; the model supplies what the gate asks for or fails the goal. The justification is mandatory and concise, one or two sentences of why the gate holds. `evidence` carries what a kind''s gate reads (a `rejudge-pair` verdict, the mutation or diagnostic that carried it).'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-choosing-a-model-3pvb~req:acp-choosing-a-model-f5cc
+verdict: consistent
+statements:
+  req:acp-choosing-a-model-3pvb: 49f8566397687a2e
+  req:acp-choosing-a-model-f5cc: a6c43de43e57e186

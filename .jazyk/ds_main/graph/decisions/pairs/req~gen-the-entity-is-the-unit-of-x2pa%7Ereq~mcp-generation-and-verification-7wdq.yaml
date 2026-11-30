@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-the-entity-is-the-unit-of-x2pa~req:mcp-generation-and-verification-7wdq
+verdict: consistent
+statements:
+  req:gen-the-entity-is-the-unit-of-x2pa: db96a6584afcd4f7
+  req:mcp-generation-and-verification-7wdq: 27795d4f6560a1ef

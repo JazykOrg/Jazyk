@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-medium-is-decided-once-55k8
+statement: Written media use generated files directly. Built media record a produced artifact and build its inputs. A named written artifact remains implementation in the manifest and code-change checks.
+entities:
+- ent:deliverable-build
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-medium-is-decided-once-before-anything-is-generated
+  quote: |-
+    - `produced: written` means the generated files are the deliverable. `produced: built`
+      means they are the source that produces `artifact`, and [the build](#the-build) runs
+      it. If a written medium names an `artifact`, that file remains implementation.
+      It belongs in the generation manifest and participates in code-change detection.

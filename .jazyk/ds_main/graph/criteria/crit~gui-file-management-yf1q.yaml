@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-file-management-yf1q
+requirement: req:gui-file-management-6h1m
+statement: Moving a project file updates relative Markdown links, images and reference definitions in writable project docs, preserving outgoing destinations and fragments or queries in the moved document.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/file-management
+  quote: A move updates Markdown link and image destinations in writable project Markdown files, including reference definitions. Incoming links follow the new path. Relative outgoing links in a moved Markdown file keep their original targets. Fragments and queries are retained.

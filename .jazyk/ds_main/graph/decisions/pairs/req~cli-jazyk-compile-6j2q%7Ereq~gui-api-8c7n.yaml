@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-compile-6j2q~req:gui-api-8c7n
+verdict: consistent
+statements:
+  req:cli-jazyk-compile-6j2q: bffe46feadb4dd32
+  req:gui-api-8c7n: 5c9e7b2062164e74

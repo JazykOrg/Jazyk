@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-api-cmmj~req:gui-api-hzpd
+verdict: consistent
+statements:
+  req:gui-api-cmmj: 4bf490710e2d0bca
+  req:gui-api-hzpd: 1fd210b1d33c0d90

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-pairs-0866
+statement: Pair lexical scoring adds shared content stems and shared entities after removing stopwords and shared entity name tokens. Short nonnumeric tokens are ignored.
+entities:
+- ent:requirement-pairs
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: '- each is scored by overlapping content tokens (statement tokens minus stop words and the shared entities'' own name tokens, reduced to crude stems, so "reverses" meets "reverse" and "sorting" meets "sort") plus the count of shared entities. The stop words are the function words (articles, prepositions, pronouns, auxiliaries, quantifiers such as `their`, `has`, `once`, `every`, `within`), and a token under three letters drops unless it is a number, since a five-document handbook once derived 113 pair goals on shared tokens like `s`, `at`, and `their`.'

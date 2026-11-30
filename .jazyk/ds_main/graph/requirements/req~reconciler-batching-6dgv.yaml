@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-batching-6dgv
+statement: Round budgets limit reconciliation to three sections per batch and parked goals take precedence.
+entities:
+- ent:batching
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/batching
+  quote: 'The round budget bounds the count too: at least 8 of the session''s 24 rounds per section in the batch, so a reconcile batch holds at most three sections. A batch is one to a handful of goals; the count is a consequence of budget and locality, never a fixed number. Goals the build parked are batched first.'

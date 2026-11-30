@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-fields-3953
+statement: A diagnostic ID binds rule and hash. Severity is error, warning, info or unsurfaced none. Existing graph IDs and section references identify its subjects; attribute findings name their entity and attribute.
+entities:
+- ent:diagnostic
+- ent:entity
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/fields
+  quote: '- `rule`: the rule that produced it. The id is `diag:<rule>-<hash>`. See [identifiers](../model.md#identifiers). - `severity`: `error`, `warning`, `info`, or `none`. `none` is a considered judgment recorded but not surfaced. See [judgment](../concepts/judgment.md). - `subjects`: the node ids or section references it concerns. Subjects must exist. A finding about an attribute subjects its entity and names the attribute in `message`. See [validation gates](../graph.md#validation-gates).'

@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-status-is-derived-never-9038
+requirement: req:gen-status-is-derived-never-x4jt
+statement: Given a built artifact changes while recorded implementing source bytes stay the same, the implementation hash does not change merely because of the generated artifact.
+given: Given a built artifact changes while recorded implementing source bytes stay the same,
+then: the implementation hash does not change merely because of the generated artifact.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-is-derived-never-stored
+  quote: |-
+    3. The test artifact bytes differ from `hashes.test` → `stale-test`. Rerun.
+    4. The manifest files hash differs from `hashes.files` → `stale-code`. Rerun. The hash
+       covers the implementing files alone: a built medium's `artifact` and every path the
+       build `produces` are output the tests inspect, rebuilt with fresh bytes on every run
+       (a deck's zip carries new timestamps), so a row listing them would read `stale-code`
+       after each run and its verify goal would never close, which the slides example did
+       for two days. Binding drops such paths from `files` and names them in its reply.

@@ -1,0 +1,25 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cases-checks-fz61
+requirement: req:cases-checks-cj69
+statement: Given a failing-test assertion finds no recorded programmatic test, it fails instead of accepting an empty set of nonzero exits.
+given: Given a failing-test assertion finds no recorded programmatic test,
+then: it fails instead of accepting an empty set of nonzero exits.
+kind: positive
+source:
+  doc: docs/benchmark/cases.md
+  section: /cases/checks
+  quote: |-
+    Workflow checks (generation and verification cases): `generationRecorded`,
+    `rowPerRequirement`, `testsPass`, `testFalsifiable {requirement, replace}`,
+    `verdictIs {requirement, verdict}`. See [gen-basic](./cases/gen-basic.md) and
+    [verify-judge](./cases/verify-judge.md). Two more grade a binding over the ledger row,
+    never the verdict the session claimed:
+
+    - `statusIn {requirement, statuses}`: the row's
+      [derived status](../consumers/gen.md#status-is-derived-never-stored) is one of the
+      listed (`verified`, `unimplemented`, `partial`, `failing`, `unverified`).
+    - `testsFail {requirement}`: the row records at least one programmatic test, and every
+      one exits non-zero when the harness reruns it as recorded. A test that passes against
+      a deliverable that carries nothing reads a description. See
+      [bind-descriptor](./cases/bind-descriptor.md).

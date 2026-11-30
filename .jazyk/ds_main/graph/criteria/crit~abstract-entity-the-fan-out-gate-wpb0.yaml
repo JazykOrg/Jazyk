@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-the-fan-out-gate-wpb0
+requirement: req:abstract-entity-the-fan-out-gate-v5hs
+statement: A cross-scope move or proposed containment cycle is refused without applying it. A valid justified sibling regrouping preserves existing stated composition and queues the new group for human ratification.
+kind: negative
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/the-fan-out-gate
+  quote: '- No member changed scope ([scope and containment](../concepts/scopes.md#scope-and-containment)). - A child moved under an existing sibling that already contains it conceptually (`update_entity` `parent`) lowers fan-out without a new grouping; the justification carries the reason. - `parent` stays acyclic and agrees with stated composition ([validation gates](../graph.md#validation-gates)). - The docs proposals follow mechanically: the commit files `ratification-pending` per grouping and one [`ratify`](./ratify.md) goal derives per grouping, blocked on a human. The proposal phrases the grouping as prose for the document that owns the node, or the front door for a top-level grouping ([naming](../concepts/levels.md#naming)).'

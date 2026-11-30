@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-capabilities-2qeh
+statement: Entity name and alias occurrences link to generated requirements when the target exists. Located requirement quotes in the requested range get status inlay hints, omitting not-built hints without generated evidence while retaining questions.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Document links: every whole-word occurrence of an entity name or alias in an open document links to that entity''s requirements document at `<out>/derived/docsgen/<slug>.md` (see [documentation generation](../consumers/docsgen.md)). A reader clicks any mention of a concept and lands on its assembled requirements. Links are emitted only when the target file exists. - Inlay hints: at the end of each located requirement quote in the open document, one hint with the requirement''s [status word](../consumers/gen.md#status-words), e.g. `· verified`. Its tooltip names the requirement id, the derived status, and its reason. A hint is emitted only where the quote locates, the code lens rule, and only inside the requested range. A project that never generated shows no `not built` hint: every sentence would carry it. Questions still show.'

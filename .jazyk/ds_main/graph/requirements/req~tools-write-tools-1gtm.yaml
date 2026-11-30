@@ -1,0 +1,24 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-write-tools-1gtm
+statement: Place anchors only for current proposals. Exact source updates and dependent mention moves preserve identity, while explicit reevaluation or an unlocated quote reopens stale anchor ingestion.
+entities:
+- ent:mcp-write-tools
+- ent:requirement
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `place_anchor({id, section, quote?, reevaluate})`: move one anchor (a requirement's
+      source, or every proposed mention of an entity) to `section`, in a
+      [`place-anchors`](./goals/place-anchors.md) session only. A `quote` must locate
+      verbatim in the section and replaces the stored one; omitted, the stored quote stays.
+      An entity with several proposed mentions takes the section alone, each mention
+      keeping its own quote. A placed requirement carries the mentions derived from its
+      source with it. A stored quote that does not locate in the new section leaves the
+      anchor stale, and the target section's
+      [`reconcile-section`](./goals/reconcile-section.md) goal lists it; a target section
+      whose text differs from `sources/` reconciles anyway, moved statements included.
+      `reevaluate: true` records pending reevaluation. The target
+      `reconcile-section` goal re-reads the anchor even when the quote locates.
+      The `id` must be one of the batch's proposals (`unknown-anchor` otherwise).

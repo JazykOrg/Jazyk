@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-edge-summary-p8fv
+statement: Sections and entities use parent edges. Views reference their member, excluded, and collapsed nodes, and entity mentions point to sections.
+entities:
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/model.md
+  section: /model/edge-summary
+  quote: '| `parents` | section | section | | `parent` | entity | entity | | `members` / `excluded` / `collapse` | view | entities, requirements | | `mentions` | entity | sections |'

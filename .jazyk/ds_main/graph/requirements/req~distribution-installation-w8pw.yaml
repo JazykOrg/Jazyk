@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-installation-w8pw
+statement: Optional execution backends have their own prerequisites. Windows local build and test commands require sh on PATH.
+entities:
+- ent:native-distribution
+- ent:build
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/installation
+  quote: Optional execution backends such as Docker retain their installation requirements. Executing local build and test commands on Windows requires `sh` on `PATH`, such as Git for Windows.

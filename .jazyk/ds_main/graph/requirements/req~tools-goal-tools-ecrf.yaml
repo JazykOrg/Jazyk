@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-goal-tools-ecrf
+statement: done validates final claim entries and commits atomically. Failed inline claims leave earlier staging repairable. Checkpoint saves validated partial progress and keeps unclaimed goals open.
+entities:
+- ent:compile-goal
+- ent:mcp-server
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/goal-tools
+  quote: |-
+    `done({summary, goals?, checkpoint?, beginNext?})`: end the session and request commit. `goals`
+      supplies final claims as `{goal, justification, evidence?}` entries. Each runs
+      the same gate as `mark_goal_done`. Use it to resolve the final goals and commit
+      in one call. A repeated goal or an invalid claim refuses the call. If any claim
+      or batch gate fails, none of this call's claims or staged effects remain. Earlier
+      staged work and claims stay available for repair. `checkpoint: true` saves valid
+      staged work and accepted outcomes while unclaimed goals remain open, retaining
+      evidence, stale-anchor, proposal and store integrity checks.
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: '- `done({summary, goals?, beginNext?, checkpoint?})` accepts final goal claims with the same `{goal, justification, evidence?}` shape and gates as `mark_goal_done`. It checks every inline claim before accepting the combined finish. A rejected claim or batch gate leaves none of this call''s claims or staged effects behind. Earlier work remains available for repair.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-architecture-5ysr
+requirement: req:main-architecture-h5e2
+statement: For a source-mapped view with produced SVG, docsgen consumes the emitted diagram and inserts its artifact reference in the matching generated document.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Renderer --> Docsgen;

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-persistence-and-3ek6
+statement: Qualify project wire references with setId, localId and node kind. Decode before store access; explicit setId must agree. Per-store IDs can overlap and results, caches, links and events include set identity.
+entities:
+- ent:document-set
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: Project-level references carry `setId` and `localId`. JSON graph identifiers use `<kind>:<setId>::<local-tail>` on the wire. The kind prefix stays unchanged. The API decodes these identifiers before accessing a store. Local identifiers on disk stay unchanged. Explicit `setId` and qualified identifiers must agree. Node, goal, generation, trace, diagnostic, and diagram IDs are only unique inside their store. Search results, caches, deep links, and events must carry the set ID. Existing graph IDs stay as-is.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-capabilities-8nee
+requirement: req:lsp-capabilities-mhz7
+statement: Document symbols nest headings and report requirement counts and coverage state. Fences and pre-heading content are omitted, and matching current references use current lines with stored fallback otherwise.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Document symbols: the stored [section tree](../compiler/model/section.md) of the open document, as nested symbols named by their headings. Fenced blocks and the text before the first heading are not symbols. Each symbol''s `detail` gives the number of requirements sourced in the section and its read state from [coverage](../compiler/model/section.md#coverage): `read` (`covered`), `not normative` (`non-normative`), or `not read yet` (`unprocessed`, or no mark). E.g. `3 requirements · read`. Ranges come from the current text: a section that still parses at the same reference takes its current lines, otherwise its stored ones.'

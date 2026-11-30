@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-compile-egjc
+statement: CLI compile reports converged when mandatory work and checks pass, or incomplete with pending and failed counts. Both include blocked and optional counts.
+entities:
+- ent:cli-compilation-and-release
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: The verdict last, with its counts. `converged` when no mandatory goal of either class is open or failed and the [checks](../compiler/compilation.md#checks) are clean; the blocked and optional counts ride beside it. `incomplete` otherwise, with the counts of open, failed, blocked, and optional goals.

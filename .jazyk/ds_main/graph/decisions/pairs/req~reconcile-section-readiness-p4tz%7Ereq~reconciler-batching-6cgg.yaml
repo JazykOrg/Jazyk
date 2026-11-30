@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconcile-section-readiness-p4tz~req:reconciler-batching-6cgg
+verdict: consistent
+statements:
+  req:reconcile-section-readiness-p4tz: 44a91a64e384b9e4
+  req:reconciler-batching-6cgg: 06904f25783a9eed

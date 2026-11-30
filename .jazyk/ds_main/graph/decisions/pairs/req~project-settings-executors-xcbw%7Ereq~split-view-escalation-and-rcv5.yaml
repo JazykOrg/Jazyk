@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:project-settings-executors-xcbw~req:split-view-escalation-and-rcv5
+verdict: consistent
+statements:
+  req:project-settings-executors-xcbw: 3c4b954945a49045
+  req:split-view-escalation-and-rcv5: ff520479cb17edb6

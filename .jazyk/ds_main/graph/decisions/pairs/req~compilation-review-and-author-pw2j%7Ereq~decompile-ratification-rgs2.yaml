@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-review-and-author-pw2j~req:decompile-ratification-rgs2
+verdict: consistent
+statements:
+  req:compilation-review-and-author-pw2j: f11d82da4f3cd7f3
+  req:decompile-ratification-rgs2: fb19c9021ba9a926

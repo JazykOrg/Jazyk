@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-spend-88c0
+statement: Spend refuses unknown, non-session or already measured entries, and touches only the selected journal file.
+entities:
+- ent:cli-status-and-spend
+- ent:journal
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-spend
+  quote: 'The command refuses an entry that already carries a figure, measured or reported, and says what it carries: a stamp never overwrites what the harness measured, and a driver that reports twice is told so. It refuses a generation that is not a `session` entry, and one the journal does not hold. It reads the one journal file and writes it back: no board, no LLM call, no other write.'

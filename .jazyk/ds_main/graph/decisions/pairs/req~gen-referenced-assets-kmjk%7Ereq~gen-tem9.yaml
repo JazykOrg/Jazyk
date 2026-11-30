@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-referenced-assets-kmjk~req:gen-tem9
+verdict: consistent
+statements:
+  req:gen-referenced-assets-kmjk: 7e7fc875423a8ce4
+  req:gen-tem9: 8825ced824bf71c3

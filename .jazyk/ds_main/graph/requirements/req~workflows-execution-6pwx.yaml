@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:workflows-execution-6pwx
+statement: Report saved unfinished attempts by work ID, batch and mutation/goal counts, explaining project-chat recovery. A lookup failure never implies work lost.
+entities:
+- ent:workflow
+sources:
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: It directs the user to those blockers instead of asking them to run the compile that just failed. When saved unfinished attempts exist, the report lists their work IDs, batch names, mutation counts, and goal counts under `unfinishedWork`. The error states that this work is saved for recovery in project chat and is not committed. A record lookup failure is reported without claiming that work was lost.

@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-trust-r5jd
+requirement: req:agent-context-trust-cm01
+statement: Project instructions, untrusted project servers and skills, and user global entries are available. Discover native context before giving trust. Project instructions and global entries remain eligible; project servers and skills are omitted and the warning directs the user to jazyk setup trust.
+given: Project instructions, untrusted project servers and skills, and user global entries are available.
+when: Discover native context before giving trust.
+then: Project instructions and global entries remain eligible; project servers and skills are omitted and the warning directs the user to jazyk setup trust.
+kind: negative
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/mcp-servers/trust
+  quote: '- An untrusted server or skill set is skipped with a warning naming `jazyk setup trust`. Instruction files need no trust: they are text the agent reads, like any other project file. - Global entries are the user''s own and need no trust.'

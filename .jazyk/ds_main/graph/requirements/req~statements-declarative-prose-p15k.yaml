@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-declarative-prose-p15k
+statement: Lists of operations, properties or rules carry obligations.
+entities:
+- ent:extraction
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: Lists of operations, properties, or rules are never non-normative; see [enumerations](#enumerations).

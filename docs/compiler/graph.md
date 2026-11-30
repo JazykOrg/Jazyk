@@ -8,7 +8,7 @@ configuration, aggregate reads, management commands, and grouped compilation.
 The graph store is the persistent home of the [semantic graph](./model.md). It owns
 identifiers, enforces invariants, recomputes derived data, records every change, and
 writes the typed dirtiness each commit causes. The store is deterministic code. No LLM
-runs inside it. One graph per project, edited in place, never regenerated.
+runs inside it. Each document set owns one graph, edited in place across builds.
 
 ## Storage layout
 
@@ -148,6 +148,8 @@ different nodes touch different files and git merges them without a conflict.
   Missing derived files are recomputed from current facts. Views remain authored
   files under `graph/views/`; a query expands only an existing view.
 
+Graph store format: The graph store format defines the committed node and source files, their stable identities and encoding, and how compatible versions open or migrate.
+
 ### Committed and local state
 
 A repository commits the state a checkout needs to resume compiling without a rebuild.
@@ -236,10 +238,12 @@ changes `local/build.yaml` (its generation moves), so the commit point is always
 written after the files it covers. A reader's generation check stays sound: an
 unchanged file reads the same before and after the commit.
 
-A file that exists but does not parse makes the store read-only. The load reports the
-file and the parse error, reads continue with what did parse, and every writer
-(`apply`, the sweep, a verdict write, a persisting alignment) refuses with
-`store-unreadable` naming the file until it is repaired or removed. A node file is never
+An existing file that does not parse during store load makes the store read-only.
+The load reports the file and the parse error, reads continue with what did parse,
+and every writer (`apply`, the sweep, a verdict write, a persisting alignment)
+refuses with `store-unreadable` naming the file until it is repaired or removed.
+Unreadable journal entries follow the [journal recovery rule](#journal).
+A node file is never
 read as empty because it failed to parse: that would let the next commit overwrite it,
 and the sweep would collect the requirements of a document whose record did not load.
 
@@ -285,21 +289,20 @@ sources, and ledger committed; machine state remains local.
 
 ## Mutations
 
-A mutation is one operation on the graph. The full set:
+A mutation is one operation on the graph. Sessions stage operations through the
+[write tools](./tools.md#write-tools) and [view tools](./tools.md#view-tools).
 
-- `upsert_entity`, `update_entity`, `delete_entity`, `merge_entities`
-- `upsert_requirement`, `update_requirement`, `delete_requirement`
-- `upsert_criterion`, `update_criterion`, `delete_criterion`
-- `upsert_view`, `update_view`, `delete_view`
-- `place_anchor`, `orphan_anchor`
-- `report_diagnostic`, `update_diagnostic`, `resolve_diagnostic`
-- `set_coverage`
-- `edit_doc_prose`
-- `edit_fact`, `retract_decree`, `bump_limit`
+- Entity tools create, update, delete, merge, group, and dissolve entities.
+  `retract_entity_mention` removes an independently sourced mention.
+- Requirement tools create, update, delete and merge obligations.
+  `add_requirement_source` and `remove_requirement_source` manage source locations.
+- Criterion and view tools create, update and delete their respective nodes.
+  Diagram coverage tools can record or remove a suppression.
+- Anchor tools place or orphan anchors. Input tools classify files and record coverage.
+- Diagnostic tools report, update and resolve findings.
 
-Sessions reach the first six groups as [write tools](./tools.md#write-tools) and
-[view tools](./tools.md#view-tools). The last two groups are human paths: the
-[chat tools](./tools.md#chat-tools) and the GUI inspector stage them. `mark_goal_done` and
+Dual-write operations can stage `edit_doc_prose`. The [chat tools](./tools.md#chat-tools)
+and GUI inspector also stage fact edits, decree retractions, and limit bumps. `mark_goal_done` and
 `mark_goal_failed` are not mutations: they record goal resolutions in the journal and
 clear or keep change records ([goal tools](./tools.md#goal-tools)). Relationships, state
 machines have no mutation at all: they are
@@ -350,11 +353,13 @@ Their semantics:
   never causes automatic recreation. See [view tools](./tools.md#view-tools).
 - `place_anchor` rewrites one anchor's `doc` and `section` (and `quote` when given).
   An anchor whose quote does not locate in its new section stays stale, and its section
-  reconciles. With `reevaluate`, it drops the target section's hash in `sources/`, so the
-  section reconciles like an edited one. `orphan_anchor` records nothing; the anchor's stale state stands. Both are
+  reconciles. With `reevaluate`, the exact placed source remains pending in
+  `local/run.yaml` until its owning section resolves, even when the replacement
+  quote locates. Older flags that recorded only a requirement ID still load. A
+  commit carries those flags forward once per existing source and clears them
+  as each owning section resolves. `orphan_anchor` leaves the anchor stale. Both are
   staged only by [`place-anchors`](./goals/place-anchors.md) sessions, which commit them
-  like any changeset; the document's proposals are computed again at the next
-  derivation and no longer include a placed anchor.
+  like any changeset. The next derivation omits the decided proposals.
   Exact moves never reach a session: [alignment](./alignment.md) rewrites them in the
   store and journals one `align` entry per build.
 - `edit_doc_prose` rewrites one text run in one document section. It is never staged
@@ -389,6 +394,8 @@ Their semantics:
 - `bump_limit` sets `limits.<limit>` on one entity or view to a value, recorded with
   decree provenance in the journal. See
   [per-node bumps](#per-node-bumps).
+
+Graph mutations: The Graph store applies graph mutations to stable authored identities, their provenance, and references.
 
 ## Changesets
 
@@ -433,8 +440,10 @@ Open changesets persist before accepted tool replies. Their runtime records live
 `local/open/<work-id>/`, never in committed graph files. The manifest identifies
 the worker, client, conversation/session, host and PID where available, batch,
 goals, opening generation, ownership epoch, heartbeat and expiry. An append-only
-event log retains accepted staging and lifecycle changes. Reads derive node locks
-from these records. Expiry unlocks work without deleting it.
+event log retains accepted staging and lifecycle changes. On native local
+workspaces, a [compact lease](jazyk-folder.md#open-changeset-records) records
+periodic heartbeats. Reads derive node locks from the current work and its
+effective expiry. Expiry unlocks work without deleting it.
 
 Staging a mutation on another live changeset's target succeeds with a warning.
 The warning names the work and staged changes, and says that a later commit will
@@ -525,13 +534,13 @@ The gates:
 - A requirement must reference at least one entity.
 - `edges` are directional (`a` acts on `b`), `a` and `b` are distinct, and both are among
   the requirement's own `entities`. `type`, when given, is a
-  [relationship type](./model/relationship.md#types); `cardinality`, when given, is one
-  of `1`, `0..1`, `1..*`, `*`.
+  [relationship type](./model/relationship.md#types). The optional `cardinality` is
+  `*`, a nonnegative count, or a range such as `0..1`, `2..3`, or `1..*`.
 - `transition.subject` must exist and be among the requirement's `entities`; `from` and
   `to` are non-empty state names. See [transition](./model/requirement.md#transition).
 - A view's `kind` is from the [catalog](./model/view.md#kinds), its `title` is
-  non-empty, and every id in `members`, `excluded`, and `collapse` exists. Members
-  follow the kind's row in the catalog: entities for structural kinds (`composite`
+  non-empty, and every id in `members`, `excluded`, and `collapse` exists. The member list may be
+  empty. A nonempty member list follows the kind's row in the catalog: entities for structural kinds (`composite`
   exactly one), requirements for flow kinds, one entity for `state`, one entity plus
   requirements for `timing`. `query.parent` resolves to an entity. See
   [membership](./model/view.md#membership).
@@ -555,14 +564,16 @@ batch's target sections, every stale anchor in the batch is addressed (its quote
 again, or a staged mutation re-records it under its natural key, revises it, or deletes
 it), every dirty section carries a coverage mark (staged or already recorded; enforced
 for the explicit `done` only, see [budgets](./sessions.md#budgets)), and a `covered`
-claim is honest. A section may be claimed `covered` only when at least one requirement
-is sourced from it. A section with nothing to extract is `non-normative` with a note,
+claim is honest. For prose sections, a requirement or criterion sourced from the section
+can support a `covered` claim. A section with nothing to extract is `non-normative` with a note,
 never silently `covered`. This stops a session from dropping a rejected requirement and
 claiming the section anyway, and from skimming past declarative prose without extracting
 ([declarative prose states obligations](./concepts/statements.md#declarative-prose-states-obligations)).
 Every other kind's gate is on its page under `goals/`; `mark_goal_done` is validated
 against the kind's gate and a false claim is rejected with the gate named
 ([resolving, failing, parking](./sessions.md#resolving-failing-parking)).
+
+Validation gates: The Graph store checks graph mutations and goal outcomes at staging and commit through validation gates.
 
 ## Derived data
 
@@ -629,8 +640,13 @@ a goal.
 ### Change records
 
 A change record is one finding of that computation: which goal kind it feeds, its
-subject, and the evidence, which becomes the goal's `change`. It lives in memory for one
-derivation and is never written.
+subject, and the evidence, which becomes the goal's `change`. Findings without a
+local commit cause are re-derived in memory. Open records caused by local commits
+persist in `local/run.yaml`.
+
+Each `threshold-crossed` record names one limit on its subject. The limit is part
+of the record identity. Refreshing or clearing one crossing leaves the records
+for the subject's other limits intact.
 
 ```yaml
 kind: section-dirty
@@ -649,10 +665,10 @@ detail:
   [fan-out](./reconciler.md#fan-out)). `via` names the reference or computation that
   carried it (`section`, `entities`, `members`, `parent`, `from`, `ledger`, and the rest
   of the closed list in [change records](./reconciler.md#change-records)).
-- A goal's `cause` is the commit that made the finding true, when this machine's
-  [journal](#journal) holds it: the newest entry whose mutations touched the subject.
-  After a clone or a merge, a finding about work done elsewhere has no known cause, and
-  the goal is the same.
+- A goal's `cause` comes from the local change evidence or [journal](#journal) that made the finding true.
+  The goal kind determines attribution.
+  A `reconcile-section` goal that folds several edits uses the earliest contributing cause.
+  After a clone or a merge, a finding about work done elsewhere has no known cause, and the goal is the same.
 
 The kinds, what each is computed from, and the goal it feeds:
 
@@ -663,7 +679,7 @@ The kinds, what each is computed from, and the goal it feeds:
 | `anchor-stale` | a fact whose quote no longer locates in its section on disk | `reconcile-section` |
 | `alignment-pending` | [alignment](./alignment.md) of `sources/` against disk proposing a move it cannot apply alone | `place-anchors` |
 | `requirement-revised` | a candidate pair of requirements ([pairs](./reconciler.md#pairs)) with no `pairs/` decision whose statement hashes match both statements now | `rejudge-pair`, at most `pairs-per-requirement` open per requirement |
-| `entity-changed` | an entity whose fact hash differs from its `reviews/` decision, or that has none. The fact hash covers the entity's name, aliases, definition, stereotype, parent, attributes, the mentions its file states, its children, the requirements naming it, and their edges touching it, all order-insensitive | `review-entity` |
+| `entity-changed` | an entity with no saved `reviews/` decision or a current fact hash that differs from the saved decision. The [review fingerprint](./goals/review-entity.md#created-when) includes the entity fields, direct children, authored mentions, attached requirements and their exact sources, and touching edges | `review-entity` |
 | `instance-changed` | an instance whose own and type's fact hash differ from its `conformance/` decision | `conform-instance` |
 | `edges-missing` | a requirement naming several entities with no `edges` and no `structure/` decision on its statement | `declare-edges` |
 | `node-deleted`, `view-member-gone` | a view member, an exclusion, a collapse entry, an instance's type, a derived fact's `from`, or a diagnostic subject that names no live node | `retrace`, `rejudge-pair` for a surviving diagnostic subject |
@@ -684,8 +700,9 @@ structural writes `structure/<requirement>`, a `curate-view` resolved writes
 `lookalikes/<a~b>` with its score. A human edit through a dual write or an accepted
 ratification writes the entity's review the same way: the person reviewed it. A goal a
 session marks failed becomes a `goal-failed` [diagnostic](./model/diagnostic.md) on its
-target, and the reconciler derives no goal on a target with an open `goal-failed`
-diagnostic until a person answers or resolves it.
+target. The diagnostic blocks the matching goal while the failure stands. A person
+can answer or resolve the diagnostic. Qualifying changes in evidence reopen the goal
+under [parked and failed](./reconciler.md#parked-and-failed).
 
 An accepted pair judgment writes the exact pair's verdict even if the pair
 leaves the current ranking by commit time. Ranking changes only affect which
@@ -699,6 +716,8 @@ Decisions on the survivor remain valid when both endpoint statements still
 match. A decision on the absorbed requirement is never retargeted to the
 survivor. The resulting pair needs its own judgment if eligible.
 
+Change records: The Graph store uses change records and durable judgments to represent what still needs building.
+
 ### A build's progress
 
 What a build is doing (its batches, the goals it parked when a budget ran out, its
@@ -711,7 +730,7 @@ two machine-local kinds of file.
   mutation), so `jazyk explain` and `ripple` can name it;
 - the goals ended builds parked;
 - the anchor moves [alignment](./alignment.md) proposed and a person has not placed yet;
-- the requirements a `place_anchor` marked for re-evaluation;
+- the exact requirement sources a `place_anchor` marked for reevaluation;
 - the document set's resolved roots.
 
 `local/runs/<run>.yaml` holds one running graph build's own progress (a `jazyk
@@ -737,6 +756,8 @@ names. A hosted build keeps the same in the host's database, so a build paused f
 deploy resumes where it stopped, and the host purges it when the build ends
 ([durable execution](./hosted-runtime.md#durable-execution)). Losing it costs nothing
 but the order and the causes: the next derivation finds the same work.
+
+Build progress records: Build progress records retain generation, run status, costs and active work across overlapping builds and resume.
 
 ## Journal
 
@@ -842,6 +863,8 @@ The journal is read as files, never indexed, and every reader bounds what it par
   silent, since a missing generation hides a cause from `jazyk ripple` and a spend from
   the cost report.
 
+Journal: The Graph store keeps a local journal of committed changes, build evidence, and causal history.
+
 ## Garbage collection
 
 Garbage collection has two halves. The sweep is mechanical: deterministic, at every
@@ -859,9 +882,9 @@ settles below), each a generation; a sweep with nothing to do writes nothing. Th
 commit's reply lists the sweep's actions, so a serving or a frontend can say what a
 commit swept. Nothing waits for the next build: the graph is honest between builds.
 
-- A requirement whose source section disappeared and was not re-anchored during
-  reconcile is deleted by the store, journaled. Its criteria go with it, and a quoted
-  criterion whose own section disappeared goes the same way.
+- The sweep removes disappeared source locations unless alignment still proposes them.
+  It deletes a quoted requirement and its criteria when no source location remains.
+  A quoted criterion whose own section disappears is also deleted.
 - A requirement whose `statement` changed marks its derived criteria revised
   (`criterion-revised`, via `requirement`): the evidence was written against the old
   text. An anchor named by a pending
@@ -901,14 +924,16 @@ Deletion runs the edit paths in reverse: dead prose kills quotes, which kills qu
 facts, which opens `retrace` on the views and instances that referenced them; derived
 data simply recomputes. See [edit paths](./compilation.md#edit-paths).
 
+Sweep: The Graph store runs a deterministic sweep to prune obsolete graph facts and settle affected diagnostics.
+
 ### GC goals
 
 The judgment half restructures: decoupling, splitting, combining. The kinds are
 [`declare-edges`](./goals/declare-edges.md), [`dedupe-candidates`](./goals/dedupe-candidates.md),
 [`curate-view`](./goals/curate-view.md), [`split-view`](./goals/split-view.md), and
-[`abstract-entity`](./goals/abstract-entity.md). A GC goal becomes ready only when no
-compile goal is open in its target's cone, so restructuring always sees settled content;
-the build interleaves the classes in bursts
+[`abstract-entity`](./goals/abstract-entity.md). A GC goal becomes ready when the open or
+parked compile work blocking its cone under [GC gating](./reconciler.md#gc-gating)
+has settled. The build interleaves the classes in bursts
 ([compile and garbage collection](./compilation.md#compile-and-garbage-collection),
 [readiness](./reconciler.md#readiness)). GC mutations are ordinary changesets: they open
 compile goals like any other commit, and [flip detection](./reconciler.md#flip-detection)
@@ -958,6 +983,8 @@ view renders meanwhile with collapse applied to the largest subtrees, marked as 
 the goal derives from the listed members, the store's truth, while the renderer judges
 the members and edges it draws after collapse, so a well-collapsed view can render
 cleanly while the goal stays open.
+
+Structural limits: The graph store counts authored graph structures against the structural limit registry, records crossings and preserves per-node bumps.
 
 ### Per-node bumps
 
@@ -1059,6 +1086,8 @@ thresholds and no goal resolves it, so it is not a row of the table above.
   read-only with `store-busy`, never as a mix of two commits.
 - A store in an in-memory workspace is read and written by one thread, so a reader never
   meets a commit in progress there and a marker in it is always a leftover.
+
+Graph commit protocol: The graph commit protocol stages changesets and publishes them under the store writer lock. It preserves reader consistency and reports conflicts when staged work rebases.
 
 ## Input processing decisions
 

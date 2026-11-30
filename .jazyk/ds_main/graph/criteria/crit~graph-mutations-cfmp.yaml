@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-mutations-cfmp
+requirement: req:graph-mutations-3jw2
+statement: Given a criterion is upserted twice under the same requirement with equivalent normalized wording, the second upsert updates the existing criterion ID.
+given: Given a criterion is upserted twice under the same requirement with equivalent normalized wording,
+then: the second upsert updates the existing criterion ID.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: For criteria the natural key is the owning requirement plus the punctuation-insensitive `statement`, whatever the provenance. For views the natural key is `kind` plus `title`. An upsert that matches an existing node updates it instead of creating a duplicate. This makes retries harmless.

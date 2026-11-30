@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-deferred-skills-jp5t
+requirement: req:agent-workflows-deferred-skills-vj1w
+statement: Read a workflow skill without required mutation authority, then attempt its restricted operation. Reading does not authorize it, and a colliding user/account/project skill cannot replace built-in policy.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/deferred-skills
+  quote: A skill being readable does not make its actions available or authorized. The serving's actual tool catalog and tool gates decide availability. User, project, and account skills continue to use `read_skill`. They cannot override built-in workflow skill names or replace the shared policy.

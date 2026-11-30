@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-traceability-dwdg
+statement: Site relocation compares the recorded head to current text without whitespace sensitivity and selects the nearest occurrence. Missing matches are lost. Relocating a site uses no syntax parser and staleness remains hash-based.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/traceability
+  quote: |-
+    Sites relocate defensively. A renderer locates a site by matching `head` against the
+    current file, whitespace-insensitively. More than one match: the occurrence nearest the
+    recorded line wins. No match: the site is `lost` and shown as such, never guessed.
+    Anchoring never parses the medium (no function names, no language syntax), so it works
+    for code, prose, or any other deliverable. Hand edits that move a site heal on the next
+    match; staleness stays a [hash comparison](#status-is-derived-never-stored), never an
+    anchor judgment.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-project-task-commands-myjd
+requirement: req:cli-project-task-commands-2d99
+statement: Tasks lists saved definitions and runtime availability, runs lists recent history, and run on a saved task returns a durable ID for its finite execution.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/project-task-commands
+  quote: '`jazyk tasks` lists task definitions and runtime availability. `jazyk runs` includes the recent run history. `jazyk run <task-id>` submits a finite task and returns its durable run ID.'

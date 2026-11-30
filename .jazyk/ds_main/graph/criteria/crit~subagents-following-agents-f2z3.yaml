@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-following-agents-f2z3
+requirement: req:subagents-following-agents-n5zn
+statement: Read a sub-agent transcript by its session ID and compare its live chat.update events with the ordinary conversation interface.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/following-agents
+  quote: 'A sub-agent''s transcript is an ordinary conversation: `GET /api/chat/sessions/{id}` and the `chat.update` events serve it.'

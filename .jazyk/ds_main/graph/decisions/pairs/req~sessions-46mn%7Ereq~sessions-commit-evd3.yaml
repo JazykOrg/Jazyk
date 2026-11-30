@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-46mn~req:sessions-commit-evd3
+verdict: consistent
+statements:
+  req:sessions-46mn: 696807c3ef80bc99
+  req:sessions-commit-evd3: 5a28715c753be5b0

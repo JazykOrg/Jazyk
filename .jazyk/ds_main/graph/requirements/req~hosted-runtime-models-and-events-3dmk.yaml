@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-models-and-events-3dmk
+statement: A supplied pause reason before cancellation records paused with reason in conversation history. User cancellation without a reason records cancelled, including after reopening.
+entities:
+- ent:hosted-runtime
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/models-and-events
+  quote: 'The host can set `Execution.pause_reason` before raising the cancellation flag to stop work for a provider or resource failure. Chat records `turn_end` with `stop: paused` and that reason. A user cancellation without a pause reason stays `cancelled`. The distinction survives snapshot storage and reopening the conversation.'

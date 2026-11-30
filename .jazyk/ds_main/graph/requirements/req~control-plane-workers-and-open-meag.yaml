@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-workers-and-open-meag
+statement: Persisted graph changesets are retained after expiry. Separate short-lived build or ledger visibility entries carry no staged mutations and can be swept.
+entities:
+- ent:persisted-open-work
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/workers-and-open-work
+  quote: '`open/<work-id>/`: persisted graph changesets, retained on expiry. - `open/<task>~<worker>.yaml`: short-lived ledger and build visibility entries. They carry no staged mutations and may be swept on expiry.'

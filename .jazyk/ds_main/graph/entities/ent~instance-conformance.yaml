@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:instance-conformance
+name: Instance Conformance
+definition: Instance conformance compares a stated example with its type and records supported repairs or findings about values, attributes, and links.
+parent: ent:entity
+mentions:
+- doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal/gate
+  quote: 'Instance Conformance: Instance conformance compares a stated example with its type and records supported repairs or findings about values, attributes, and links.'

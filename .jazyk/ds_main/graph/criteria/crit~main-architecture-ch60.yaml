@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-architecture-ch60
+requirement: req:main-architecture-46zt
+statement: Run a project-management graph operation for a saved requirement. Its inputs come from the requirement in the graph store.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Store --> PM;

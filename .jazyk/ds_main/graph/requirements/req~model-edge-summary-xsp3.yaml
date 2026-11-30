@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-edge-summary-xsp3
+statement: Diagnostic subjects reference graph nodes, and derived provenance references upstream nodes.
+entities:
+- ent:semantic-graph
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model.md
+  section: /model/edge-summary
+  quote: '| `subjects` | diagnostic | any node | | `from` | derived provenance | upstream nodes |'

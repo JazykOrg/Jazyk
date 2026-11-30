@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-claude-code-vv79
+statement: For adapter-routed file reads and writes, the host advertises ACP filesystem operations against the project root. Jazyk keeps that capability for IDE delegation and file tools for agents without an editor.
+entities:
+- ent:acp-agent
+- ent:mcp-server
+- ent:jazyk
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/agents/claude-code
+  quote: |-
+    The host advertises `fs.readTextFile` and `fs.writeTextFile` and answers both
+      against the project root, and the adapter routes Claude Code's Read and Write through
+      them. The routing is not consistent: a novel's bind run saw five of its reads and one
+      of its writes fail inside the adapter with `No such tool available: Read` while the
+      others succeeded, and the model recovered through Find and the jazyk tools. This is
+      the adapter's, not a missing capability; dropping the advertisement would break
+      [doc edit delegation](#doc-edit-delegation), and `serve_files` is for agents with no
+      editor of their own.

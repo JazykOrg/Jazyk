@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:viewer-verification-overlay-t4ta~req:viewer-what-it-shows-8rsr
+verdict: consistent
+statements:
+  req:viewer-verification-overlay-t4ta: 07a026dcf42ba101
+  req:viewer-what-it-shows-8rsr: 405fab15adfc6f73

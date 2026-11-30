@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-3vgq
+statement: For MCP binding and generation without a staged graph batch, the serving refuses graph mutations and identifies the workflow channel. Once the binding row is recorded, the failing-binding check surfaces contradictions the tests expose.
+entities:
+- ent:generation-and-verification-over
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: 'There is no batch in these lifecycles, so a graph write outside one is refused with a note that names the channel: a contradiction the tests expose reaches the author through the `failing-binding` check once the row is recorded, since a Codex session generating a handbook tried `report_diagnostic` for one.'

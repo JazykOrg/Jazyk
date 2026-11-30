@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:binary-documents-projection-3eb1
+statement: 'Project Word hyperlinks to Markdown, preserving relationship targets and prefixing bookmarks with #.'
+entities:
+- ent:documentation
+sources:
+- doc: docs/compiler/binary-documents.md
+  section: /binary-documents/projection-structure
+  quote: A Word hyperlink becomes `[text](target)`. An external link keeps its relationship target verbatim. A bookmark link becomes `[text](#bookmark)`.

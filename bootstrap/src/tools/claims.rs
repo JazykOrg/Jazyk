@@ -673,7 +673,10 @@ impl ToolSession {
                         }) {
                             return Err(ToolError::new(
                                 "duplicate-unbacked",
-                                format!("{} claims duplicate, but neither side is deleted in this session and no open duplicate-requirement names both; delete_requirement the worse-sourced side (one document), or report_diagnostic duplicate-requirement (two documents)", goal),
+                                format!(
+                                    include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-claims/duplicate-unbacked.md")),
+                                    goal
+                                ),
                             ));
                         }
                     }

@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-ledger-bs5p
+requirement: req:gen-the-ledger-1ks5
+statement: Given verification executes a recorded test and then records its verdict, execution runs outside the ledger lock and the verdict is applied to a fresh locked ledger load.
+given: Given verification executes a recorded test and then records its verdict,
+then: execution runs outside the ledger lock and the verdict is applied to a fresh locked ledger load.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger
+  quote: |-
+    Every path that changes the ledger loads, modifies, and saves it under the ledger lock,
+    `local/.ledger.lock` in the set directory, so two processes writing at once never lose each
+    other's rows. A test command never runs under the lock: its verdicts land on a fresh
+    load taken under the lock after the run. A save that fails is an error of the operation
+    that asked for it, never a recorded result.

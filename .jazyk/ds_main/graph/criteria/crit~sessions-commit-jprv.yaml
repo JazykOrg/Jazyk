@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-commit-jprv
+requirement: req:sessions-commit-j0gx
+statement: Given regular done still has one required goal neither resolved nor failed, the session cannot complete normally and the accepted work remains recoverable.
+given: Given regular done still has one required goal neither resolved nor failed,
+then: the session cannot complete normally and the accepted work remains recoverable.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/commit
+  quote: 'An explicit `done` holds the model to its claims: a session that extracts requirements from a section and never marks it is sent back to set the mark, not committed around, and a `done` without `checkpoint: true` that leaves a goal open is rejected naming the goal. A batch that cannot be repaired within its rounds remains persisted for resume or adoption.'

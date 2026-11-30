@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-declarative-prose-hekf~req:statements-the-subject-is-a6cf
+verdict: consistent
+statements:
+  req:statements-declarative-prose-hekf: d052dcec623f2c66
+  req:statements-the-subject-is-a6cf: b85057b6e41f07e5

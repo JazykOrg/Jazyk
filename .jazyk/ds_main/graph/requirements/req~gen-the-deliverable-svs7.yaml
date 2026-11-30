@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-deliverable-svs7
+statement: Generation chooses the product layout, file names and command-supporting build files. Each resolved goal records which files implement which requirements in the ledger manifest.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-deliverable
+  quote: |-
+    The generator chooses everything about the deliverable's form: the medium, the layout,
+    the file names, and the build files that make its recorded commands executable. What
+    binds the layout to the graph is the manifest: every resolved `generate` goal records
+    which deliverable files implement which requirements ([the ledger](#the-ledger)).

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-sub-agents-vg6y
+requirement: req:agent-runtime-sub-agents-p3qg
+statement: Observe spawn and message receipts and replay a completion already returned to the parent. Remaining obligations exclude that turn and duplicate delivery stays hidden.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/sub-agents
+  quote: The operation decides from the conversation which turns still owe a result. Every `spawn_agent` or `message_agent` result that started a turn requests it. A turn's result returned by a tool call is not requested again; if the operation already holds that turn, its message is recorded hidden from the model and from the transcript.

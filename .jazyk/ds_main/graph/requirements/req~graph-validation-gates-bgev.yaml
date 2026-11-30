@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-bgev
+statement: Quotes are contiguous verbatim text in a named section, with whitespace and Markdown escape tolerance. A heading alone cannot serve as a quote.
+entities:
+- ent:validation-gates
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: 'Every `quote` must appear verbatim in its named section. Locating is whitespace-insensitive and forgives markdown escapes (a model often writes `` \` `` for a backtick inside JSON); the stored quote is the form that locates in the source, so provenance stays verbatim to the document. A section''s heading is its title, not body text: a quote that is the heading is refused with a message saying so,'

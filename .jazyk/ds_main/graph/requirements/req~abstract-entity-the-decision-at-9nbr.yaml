@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-the-decision-at-9nbr
+statement: When deriving new component structure on an unstructured root, file a decision prompt with stated options and freeform response. Commit the split together with the decision and retain per-part ratifications.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/gate/the-decision-at-the-top-of-the-tree
+  quote: 'When the target is a containment root with no children, and no requirement states a whole-part with it as the whole, the split proposes component structure where the documents state none. That is the same move at the top of the tree, with one more step: the session files a `decision` diagnostic on the target ([rules catalog](../model/diagnostic.md#rules-catalog)) with a [prompt](../model/diagnostic.md#prompts): one question naming the proposed parts, one `answer` option per candidate structure (the split as staged, the entity kept whole, and any alternative the requirements support), `freeform: true`. The commit writes `prompt-unanswered`, and the blocked [`answer`](./answer.md) goal derives. - The split lands with the diagnostic. The decision is the owner''s chance to overrule at the structural level, not a gate on the session: the ratification proposals per part ask about each sentence, the decision asks about the shape.'

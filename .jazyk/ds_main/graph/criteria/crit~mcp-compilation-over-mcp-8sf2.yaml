@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-8sf2
+requirement: req:mcp-compilation-over-mcp-1p3b
+statement: The final compilation reply includes verdict counts, generation-ready rows and generation, reports blocked reasons, and identifies a refused status save as unsaved.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: 'The final `done` reply carries the [verdict](../compiler/compilation.md#convergence) with its counts and, under `ready`, the generation rows that became ready (`ready: {generate: [...]}`); `generation` stays the counter in every reply. A verdict that counts blocked goals carries a `verdictNote` saying what they wait on (a `jazyk release` of the ledger work, a human answer) and that they do not hold the verdict, since a Codex session read "converged, 15 blocked" as a contradiction. A refused status write (the verdict, or the failed and parked goals a `done` recorded) carries `unsaved` with the refusal ([concurrency](../compiler/graph.md#concurrency)).'

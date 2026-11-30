@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-created-when-791a
+statement: Recompute generation obligations from ledger staleness and entity fact hash, including entity fields, referencing statements, edges and referenced input digests.
+entities:
+- ent:incremental-regeneration
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/created-when
+  quote: 'The goal derives from a `ledger-stale` change, derived by the ledger comparison at derivation and never stored ([change records](../graph.md#change-records)), whose `detail.goal` is `generate`, present whenever the entity''s facts differ from the [ledger](../../consumers/gen.md#the-ledger): - `facts-changed`: the entity has a ledger entry whose `factHash` (name, definition, stereotype, attributes, every referencing statement with its edges, and [referenced input paths and byte digests](../../consumers/gen.md#referenced-assets)) differs from the live graph. `detail.changed` lists the requirement ids added, removed, or reworded since the last generation.'

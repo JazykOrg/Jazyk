@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-decompilation-tools-9zgw
+requirement: req:tools-decompilation-tools-1vag
+statement: Decompilation uses released scope inventory and draft context including evidence and lint constraints, without a graph-writing compile goal.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/decompilation-tools
+  quote: |-
+    [Decompilation](../consumers/decompile.md) produces documents, never graph writes. It
+    stays outside the goal board: released scopes are its worklist.
+
+    - `decompile_tasks({})`: the released scopes with their unclaimed files and inventory
+      summaries.
+    - `begin_decompile({scope})`: the package for one draft: the inventory slice, the test
+      files with their assertions, the lint rules, and the
+      [drafting contract](../consumers/decompile.md#draft-goals).

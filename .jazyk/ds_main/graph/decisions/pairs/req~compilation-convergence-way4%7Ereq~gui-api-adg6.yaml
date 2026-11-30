@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-convergence-way4~req:gui-api-adg6
+verdict: consistent
+statements:
+  req:compilation-convergence-way4: 6e9a2ddba1540fb2
+  req:gui-api-adg6: ac109852f2837b71

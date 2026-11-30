@@ -25,6 +25,10 @@ fn audit_clears_all_criterion_verdicts_when_implementing_files_change() {
     let (store, gs) = multi_llm_fixture(out);
     let mut ledger = Ledger::load(out);
     let row = ledger.requirements.get_mut("req:shop-1").unwrap();
+    row.evidence_origin = Some(crate::gen::EvidenceOrigin::EngineObserved);
+    for test in row.tests.values_mut() {
+        test.evidence_origin = Some(crate::gen::EvidenceOrigin::EngineObserved);
+    }
     // Audit recognizes a criteria headline by the requirement statement hash.
     let path = artifact_path(out, &gs, &row.test);
     let mut text = crate::vfs::read_to_string(&path).unwrap();
@@ -38,7 +42,10 @@ fn audit_clears_all_criterion_verdicts_when_implementing_files_change() {
     assert!(Ledger::load(out).requirements["req:shop-1"]
         .tests
         .values()
-        .all(|t| t.verdict == "none"));
+        .all(|t| t.verdict == "none" && t.evidence_origin.is_none()));
+    assert!(Ledger::load(out).requirements["req:shop-1"]
+        .evidence_origin
+        .is_none());
 }
 
 #[test]

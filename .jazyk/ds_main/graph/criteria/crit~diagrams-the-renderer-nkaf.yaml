@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-renderer-nkaf
+requirement: req:diagrams-the-renderer-4nff
+statement: The local reference validation has a default-renderer scene fixture and native renderer stub cases for failure, timeout and stream protocol. An optional local comparison renders the same graph with each renderer and compares expected elements, edges and links.
+kind: quality
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-renderer
+  quote: |-
+    CI tests the default renderer on the reference graph and uses stubs to check
+    the native binary protocol, failed commands, and timeout handling. For an
+    optional local comparison, render an already compiled graph with the default
+    renderer and again with an installed official binary. Compare the SVGs for
+    the expected elements, relationships, and links.

@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-layers-x9x8
+requirement: req:agent-context-layers-vjdz
+statement: Other clients' native global files and a host filesystem fixture are present. Discover native and hosted global context. Other clients' global files are ignored, and hosted global context comes from host inputs without reading its filesystem.
+given: Other clients' native global files and a host filesystem fixture are present.
+when: Discover native and hosted global context.
+then: Other clients' global files are ignored, and hosted global context comes from host inputs without reading its filesystem.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/layers
+  quote: '- Jazyk does not read other clients'' global files (`~/.claude`, `~/.codex`). Their formats belong to those products. - The hosted profile never reads the host filesystem. Its global layer is supplied by the host ([hosted context](#hosted-context)).'

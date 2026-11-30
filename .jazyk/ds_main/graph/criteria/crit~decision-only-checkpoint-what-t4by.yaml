@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decision-only-checkpoint-what-t4by
+requirement: req:decision-only-checkpoint-what-wsvj
+statement: Given an enabled peer trial stages its disjoint outcome while primary done is outstanding, the report notes the observed overlap and the peer is abandoned without adding a commit or inferring lock timing.
+given: Given an enabled peer trial stages its disjoint outcome while primary done is outstanding,
+then: the report notes the observed overlap and the peer is abandoned without adding a commit or inferring lock timing.
+kind: positive
+source:
+  doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/what-each-trial-measures
+  quote: |-
+    To measure concurrent staging, repeat the comparison with `--peer-outcome`
+    pointing to a one-element JSON array in the same outcome format. Its goal must
+    be in a ready pair batch with no endpoints in common with the primary batch.
+    The probe opens that peer, submits the primary `done` request, then times the
+    peer's `settle_pairs` call. It records whether the primary request was still
+    outstanding when the peer stage began. This does not prove when either lock was
+    held. The probe abandons the peer without committing. The zero-outcome control
+    does not start a peer.

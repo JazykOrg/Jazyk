@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-sub-agent-updates-mzy1
+statement: Root _session/steering addresses a sub-agent by agentId. Text injects into a running turn or starts an idle turn and returns its identity, subject to limits.
+entities:
+- ent:acp-embedded-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/sub-agent-updates
+  quote: |-
+    The client talks to a sub-agent through `_session/steering` on the root session,
+    with `_meta.jazyk.agentId` naming the sub-agent:
+
+    - Text steers the running sub-agent turn and answers `injected`.
+    - Text to an idle sub-agent starts its next turn and answers
+      `{"outcome": "started", "turn": "<id>#<n>"}`. A [limit](./subagents.md#limits)
+      answers an error that names it.

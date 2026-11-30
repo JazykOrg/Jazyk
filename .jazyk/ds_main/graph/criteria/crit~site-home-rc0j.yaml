@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-home-rc0j
+requirement: req:site-home-7pph
+statement: Read the explanation of change propagation on the home page. It describes doc changes driving code, migration, deployment and rollback, and downstream problems surfacing in docs as warnings or errors.
+when: Read the explanation of change propagation on the home page.
+then: It describes doc changes driving code, migration, deployment and rollback, and downstream problems surfacing in docs as warnings or errors.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/pages/home
+  quote: 'A change to the docs trickles down to the code, including migration, deployment, rollback. A problem downstream trickles up to the docs as a warning or an error: a hole, an ambiguity, a contradiction.'

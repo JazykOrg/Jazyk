@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-qjwe
+statement: Deliverable baselines are read from their confined snapshot directory and return 404 when generation has not rewritten the file.
+entities:
+- ent:gui-project-files
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/deliverable/baseline?path=`: the file as it stood before the last generation run rewrote it, from the snapshot generation takes at write time (see [incremental regeneration](../consumers/gen.md#incremental-regeneration)). `404` when generation never rewrote the file. Reads are confined to the baseline directory.'

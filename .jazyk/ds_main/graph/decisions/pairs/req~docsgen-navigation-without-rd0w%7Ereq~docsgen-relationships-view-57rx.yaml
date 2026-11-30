@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:docsgen-navigation-without-rd0w~req:docsgen-relationships-view-57rx
+verdict: consistent
+statements:
+  req:docsgen-navigation-without-rd0w: 4e4044b49cbaed2d
+  req:docsgen-relationships-view-57rx: cb217836f4293f2e

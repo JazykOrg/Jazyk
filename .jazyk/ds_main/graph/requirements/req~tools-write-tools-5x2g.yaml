@@ -1,0 +1,25 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-write-tools-5x2g
+statement: Coverage is scoped to the owner section; non-normative requires evidence and cannot contradict extraction. Covered prose accepts quoted requirement or criterion. Code blocks are owned by their parent while source diagrams retain their reference and goal.
+entities:
+- ent:mcp-write-tools
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `set_coverage({section, state, note?})`: `state` is `covered` or `non-normative`.
+      `non-normative` requires the `note`; a placeholder note (`<nil>`, `none`, `n/a`)
+      counts as absent. `non-normative` is rejected for a section that already yielded a
+      requirement, in the store or in this session's own staged work: the mark and the
+      statement contradict each other, and the statement is the evidence. The rejection
+      names the statements and asks for `covered`. A repeated call for the same section
+      within one session replaces the earlier mark: a changeset carries at most one
+      coverage mark per section. For prose, a `covered` claim requires a requirement
+      or criterion sourced from that section. The `done` gate enforces it
+      ([coverage](./compilation.md#coverage)).
+      A `code-block` reference (`docs/steps.md#/steps/code-block-1`) resolves to the
+      containing section. Its parent's one mark covers the block. A source diagram
+      keeps its own section reference and goal
+      ([section tree](./parsing.md#section-tree)).

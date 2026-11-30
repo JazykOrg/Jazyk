@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-graded-skills-2pve
+statement: Generation grades programmatic tests by requiring success before and failure after a planted product break.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Test falsifiability: each recorded programmatic command passes as recorded, and fails after the harness plants a break (a mandated exact value replaced in the product). A test that passes either way scores nothing. See [gen-basic](./cases/gen-basic.md).'

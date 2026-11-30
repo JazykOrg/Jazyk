@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-project-tools-yxet
+requirement: req:acp-project-tools-8ytq
+statement: Use baseHash from list_document_sets on an initialized project and observe the returned replacement hash. Try stale, active-build, locked and uninitialized cases and check refusal without a settings write.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/project-tools
+  quote: |-
+    `baseHash` is the configuration hash `list_document_sets` returns. A stale hash is
+      refused, and so is any edit while a build runs or another project operation holds
+      the project lock. The reply carries the new hash. An uninitialized directory has
+      no settings to edit, so this tool is offered only in a project.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:state-machine-rendering-sf7h
+statement: An authored timing view draws the machine lane using the first measure criterion on a view requirement or a requirement referring to a view entity. With no measure the lane has no marks.
+entities:
+- ent:state-machine
+sources:
+- doc: docs/compiler/model/state-machine.md
+  section: /state-machine/rendering
+  quote: '- An authored `timing` view draws the machine as a lane. It takes the first criterion `measure` on a requirement in the view or referring to a view entity. Without a measure, the lane has no marks. See [kinds](./view.md#kinds).'

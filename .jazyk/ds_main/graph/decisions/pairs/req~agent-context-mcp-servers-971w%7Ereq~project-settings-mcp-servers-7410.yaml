@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-context-mcp-servers-971w~req:project-settings-mcp-servers-7410
+verdict: consistent
+statements:
+  req:agent-context-mcp-servers-971w: 9c71aa649820b443
+  req:project-settings-mcp-servers-7410: 794d41f96fc2b11e

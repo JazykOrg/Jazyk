@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-agents-vk8x~req:project-settings-generation-49gb
+verdict: consistent
+statements:
+  req:acp-agents-vk8x: d4adebfcb69a7f2b
+  req:project-settings-generation-49gb: 55ac26f82367b525

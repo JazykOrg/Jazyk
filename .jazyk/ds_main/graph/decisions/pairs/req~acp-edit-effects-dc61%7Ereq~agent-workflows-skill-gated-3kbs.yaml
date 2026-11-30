@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-edit-effects-dc61~req:agent-workflows-skill-gated-3kbs
+verdict: consistent
+statements:
+  req:acp-edit-effects-dc61: d5cf05176b42a38a
+  req:agent-workflows-skill-gated-3kbs: 01a0769218afeb9d

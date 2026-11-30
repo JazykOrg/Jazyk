@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-the-registry-2vev
+requirement: req:reconciler-the-registry-ar5d
+statement: Given a batch opens for one goal kind with a defined tool slice, the kind selects the initially loaded context and the registry tools specific to that goal kind.
+given: Given a batch opens for one goal kind with a defined tool slice,
+then: the kind selects the initially loaded context and the registry tools specific to that goal kind.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-registry
+  quote: '- `pack(store, batch)`: a batch''s initially [loaded set](./context.md#the-loaded-set). - `toolset()`: the kind''s slice of the one [tool registry](./tools.md#toolsets).'

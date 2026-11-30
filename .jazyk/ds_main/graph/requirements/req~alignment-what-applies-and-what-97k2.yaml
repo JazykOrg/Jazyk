@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:alignment-what-applies-and-what-97k2
+statement: An unchanged local quote remains attached even when nearby text changes. Other fuzzy or deleted-source relocations to candidates need proposals; section change still owns dirtiness.
+entities:
+- ent:anchor-relocation
+- ent:graph-store
+- ent:section
+sources:
+- doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
+  quote: |-
+    An anchor whose quote still locates under its own reference has not moved, whatever
+      happened around it (an `edited` section, or the half of a `split` that kept its
+      heading): no proposal, and the dirty section's ingest sees it as an extracted
+      statement as usual.
+    - Every other relocation is a proposal: anchors leaving an `edited`, fuzzy `moved`,
+      `split`, or `merged` section, and anchors of a `deleted` section with at least one
+      candidate. The section itself is dirty by its hash, as always; the proposal concerns
+      where the anchor belongs and whether its statement must be re-judged.

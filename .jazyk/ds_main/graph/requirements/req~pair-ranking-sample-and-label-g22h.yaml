@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pair-ranking-sample-and-label-g22h
+statement: Sampling uses seeded repeatable selections across score band, locality and document relation, with inclusive configurable score cuts defaulting to four and eight.
+entities:
+- ent:offline-pair-ranking-evaluation
+sources:
+- doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/sample-and-label
+  quote: |-
+    Run from the repository root. `sample` selects up to `--per-stratum` pairs from
+    each populated combination of score band, locality, and document relation. For
+    the same pair IDs and seed, selections repeat regardless of input row order.
+    Repeated `--score-cut` values are inclusive lower bounds for new bands. The
+    defaults are `4` and `8`. Use the same cuts when evaluating the sample.

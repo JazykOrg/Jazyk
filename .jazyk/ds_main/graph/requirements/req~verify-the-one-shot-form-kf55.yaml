@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:verify-the-one-shot-form-kf55
+statement: Read verdict from the first verdict-bearing lead line or last PASS or FAIL conclusion. A missing verdict stays pending and the trimmed reply becomes evidence in the same ledger shape.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/what-the-model-sees/the-one-shot-form
+  quote: 'The verdict is read from the reply''s first non-empty line when that line leads with the word: bare, bolded, or after a `Verdict:` label. A reply that answers reasoning-first is read from its conclusion instead: the later of `PASS` or `FAIL` anywhere in the reply wins, so quoting the criteria''s own words on the way to the answer never flips the verdict. A reply carrying neither word is unparseable and the row stays pending. The trimmed reply rides into the ledger as evidence. Both forms land the same row.'

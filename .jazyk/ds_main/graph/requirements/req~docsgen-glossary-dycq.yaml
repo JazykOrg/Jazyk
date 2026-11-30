@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-glossary-dycq
+statement: The glossary includes only graph entities, and the generated index links it.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/glossary
+  quote: The graph is the only input, so a term missing from the glossary is a term missing from the graph. The index links the glossary.

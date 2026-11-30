@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-generation-tools-b9r4
+statement: record_medium distinguishes written vs built output, requires artifact for built, and allows changes only before the first generated entity.
+entities:
+- ent:generation-and-verification-over
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/generation-tools
+  quote: |-
+    `record_medium({form, produced, toolchain?, artifact?})`: record what the
+      deliverable is made of when no session has
+      ([the medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)):
+      `produced` is `written` or `built`, `artifact` is required when built. Replaces an
+      earlier decision until an entity is generated, refused (`medium-settled`) after.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-chat-vydh
+requirement: req:wasm-chat-x00n
+statement: Run a browser conversation using the selected page model. The shared agent loop reaches MCP serving in process without spawning an agent process.
+when: Run a browser conversation using the selected page model.
+then: The shared agent loop reaches MCP serving in process without spawning an agent process.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/chat
+  quote: 'The [chat column](./gui.md#chat) works in a tab, on the model the page chose. There is no agent process to spawn, so a conversation runs the way a goal batch does in [sessions](#sessions): the generic loop, a serving, and the page''s model, in one module.'

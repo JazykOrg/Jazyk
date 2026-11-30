@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-4vfr
+requirement: req:wasm-gaph
+statement: Inspect the portable engine's integration boundary. The host provides files, persistence, events and model responses without a private application dependency.
+when: Inspect the portable engine's integration boundary.
+then: The host provides files, persistence, events and model responses without a private application dependency.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend
+  quote: The engine has no dependency on that private application. A compatible host supplies files, persistence, events, and model responses. The [protocol version](./protocol.md) is independent of compiler and application releases.

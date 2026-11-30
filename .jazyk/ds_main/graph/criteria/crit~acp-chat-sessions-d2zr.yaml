@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-chat-sessions-d2zr
+requirement: req:acp-chat-sessions-z1z9
+statement: Inspect tool availability in chat and in a compiler worker. An accepted chat edit uses the dual-write path, and compile mutation requires the open batch, scoped message, gates and atomic commit.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions
+  quote: |-
+    A chat session is an open conversation with the agent about the project. The injected
+    `chat` serving carries the read tools, the compilation, binding, generation, and
+    verification lifecycles, the [dual-write tools](#dual-write-tools),
+    `update_diagnostic`, `answer_diagnostic`, and the [project tools](#project-tools),
+    and compiler write tools guarded by an open goal batch. Conversational edits use
+    the dual-write tools. Explicit compilation resolves the scheduled batches with
+    their write tools, goal gates, and atomic commit.

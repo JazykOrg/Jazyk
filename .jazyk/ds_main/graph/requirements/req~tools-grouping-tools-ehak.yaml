@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-grouping-tools-ehak
+statement: Grouping tools support abstraction by staging graph-level changesets with member-derived provenance.
+entities:
+- ent:mcp-write-tools
+- ent:compiler
+- ent:grouping
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/write-tools/grouping-tools
+  quote: |-
+    Two write tools in the graph group build and unbuild
+    [levels](./concepts/levels.md#levels). A [grouping](./concepts/levels.md#groupings) is
+    an entity with derived provenance from its members and no mentions. Each tool stages
+    one changeset under the same gates as the other write tools. They serve the fan-out
+    variant of [`abstract-entity`](./goals/abstract-entity.md)
+    ([fan-out](./reconciler.md#fan-out)).

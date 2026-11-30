@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:verify-gate-qv2v
+statement: A current pass or fail verdict requires the live fact hash and refreshed test and source hashes. A stale fact remains pending.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/gate
+  quote: 'A verdict (`pass` or `fail`) recorded on the row with a `factHash` equal to the live statement hash, and the `test` and `files` hashes rebaselined. A stale `factHash` is recorded but leaves the row pending: verifying an old statement never launders a changed one, and the goal derives again.'

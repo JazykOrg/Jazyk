@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-the-loaded-set-pshr~req:tools-spend-tool-k6s0
+verdict: consistent
+statements:
+  req:context-the-loaded-set-pshr: 38785859b1ce2f1f
+  req:tools-spend-tool-k6s0: 90b5b81b88cf1c48

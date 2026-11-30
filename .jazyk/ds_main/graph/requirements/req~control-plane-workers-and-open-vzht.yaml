@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-workers-and-open-vzht
+statement: The worker registry exposes informational openBy goal membership and never filters or refuses a goal by ownership.
+entities:
+- ent:control-plane
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/workers-and-open-work
+  quote: The registry is information, never a lock. The board reports `openBy` per goal (the workers with it open) so an agent can choose other work and avoid paying twice for the same goal. Nothing filters or refuses on it.

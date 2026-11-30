@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-fields-fgy6
+statement: Changing a requirement statement makes its derived criteria stale for derivation. Editing a criterion clears staleness, and quoted criteria remain grounded in their own sources.
+entities:
+- ent:criterion
+- ent:statement
+- ent:requirement
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/fields
+  quote: '`stale`: the store marks a derived criterion stale when its requirement statement changes. [`derive-criteria`](../goals/derive-criteria.md) reads it as `revised`. Updating or re-upserting the criterion clears the mark. A quoted criterion relies on its own source quote.'

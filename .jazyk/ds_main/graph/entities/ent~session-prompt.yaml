@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:session-prompt
+name: Session Prompt
+definition: The session prompt assembles goal instructions, skills and budgeted evidence and preserves context needed on later model turns.
+parent: ent:session
+mentions:
+- doc: docs/compiler/sessions.md
+  section: /sessions/skills
+  quote: 'Session Prompt: The session prompt assembles goal instructions, skills and budgeted evidence and preserves context needed on later model turns.'

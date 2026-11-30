@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-following-agents-3yq7
+requirement: req:subagents-following-agents-g6ty
+statement: Compare GET /api/agent-tree with an agents event after a child or build-session change. Both show conversations, descendants and running build sessions.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/following-agents
+  quote: '`GET /api/agent-tree` lists conversations, sub-agents, and running build sessions. The `agents` event carries the same list whenever it changes ([agents](./gui.md#agents)).'

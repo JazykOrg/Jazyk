@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:relationship-fields-v27e
+statement: Store each contribution as direction and type, optionally cardinality, with a nonempty list of contributing requirement IDs. A pair may contain distinct directional groups.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/model/relationship.md
+  section: /relationship/fields
+  quote: '- `contributions: [{a, b, type, cardinality?, requirements: [ids]}]`: one group per direction and type. `a` acts on `b`. `requirements` lists the contributing requirement ids and is never empty. A pair can carry `a→b dependency`, `a→b association`, and `b→a dependency` side by side, each group with its own requirements.'

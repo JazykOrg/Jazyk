@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-tiers-a1st
+requirement: req:reconciler-tiers-1avx
+statement: Given an open tier-zero placement goal and a tier-one goal whose link level is otherwise reached, placement is ready and extraction waits until the open placement has settled.
+given: Given an open tier-zero placement goal and a tier-one goal whose link level is otherwise reached,
+then: placement is ready and extraction waits until the open placement has settled.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/tiers
+  quote: '| 0 | `place-anchors` | always | | 1 | `reconcile-section` | no tier 0 goal is open or parked; the document''s link level is reached; the document has no `alignment-pending` finding | | 2 | `rejudge-pair`, `review-entity`, `retrace`, `conform-instance` | no tier 0 or 1 goal is open or parked |'

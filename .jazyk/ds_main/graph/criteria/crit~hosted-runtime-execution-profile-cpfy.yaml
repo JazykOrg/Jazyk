@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-execution-profile-cpfy
+requirement: req:hosted-runtime-execution-profile-chr3
+statement: Run hosted rendering through the native Workspace with an SVG request and a PNG request. SVG is served by the in-process renderer, while PNG remains unavailable in that profile.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: The hosted profile does not read the host filesystem, global configuration, or external renderer configuration. Diagram rendering stays in process. It uses the renderer's parser, layout, and SVG stages directly, with no filesystem preprocessor. Image markup and preprocessor directives are refused. SVG export is available; PNG rasterization is unavailable in the hosted profile because its font and image loader uses the host filesystem. It starts no lease heartbeat threads. The host owns the lifetime of a running operation.

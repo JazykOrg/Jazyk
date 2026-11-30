@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-report-ecyy
+statement: Each tier reports the mean of its case scores.
+entities:
+- ent:benchmark-report-metrics
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: 'per-tier scores: the mean case score for `extraction`, `review`, `structure`, `generation`, and `verification`.'

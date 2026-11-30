@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-status-is-derived-never-btg2~req:gen-status-is-derived-never-ez74
+verdict: consistent
+statements:
+  req:gen-status-is-derived-never-btg2: 75df751197312924
+  req:gen-status-is-derived-never-ez74: a4b877b661629d14

@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:hosted-runtime
+name: Hosted Runtime
+definition: Jazyk's Hosted Runtime runs native engine requests in isolated workspaces and exposes snapshots, read-only projections, and in-process execution to the hosting service.
+parent: ent:jazyk
+mentions:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: 'Hosted Runtime: Jazyk''s Hosted Runtime runs native engine requests in isolated workspaces and exposes snapshots, read-only projections, and in-process execution to the hosting service.'

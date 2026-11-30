@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:replays-replay-format-wzz5
+statement: Assert sandbox checks after commit or against the initial fixture when no step calls done, enabling refusal-only replay tests.
+entities:
+- ent:replays
+sources:
+- doc: docs/benchmark/replays.md
+  section: /replays/replay-format
+  quote: '`assert`: the [checks](./cases.md#checks) over the sandbox after the commit, as in a case. A replay whose steps never reach `done` still runs its checks over the seeded fixture, so a replay about a refusal asserts on the refusal alone.'

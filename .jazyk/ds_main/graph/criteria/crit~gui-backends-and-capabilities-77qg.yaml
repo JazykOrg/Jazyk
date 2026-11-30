@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-backends-and-capabilities-77qg
+requirement: req:gui-backends-and-capabilities-41n8
+statement: Capabilities distinguishes embedded, external or absent agent. Browser with no in-page model offers a model chooser.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/backends-and-capabilities
+  quote: '`agent`: `embedded`, `external`, or `none`. Without an agent the chat column shows build threads only and says why. In a tab, `embedded` is the [chat loop in the worker](./wasm.md#chat) on the page''s model. It holds whether or not that model is ready; `model` says which, and while it is not `in-page` the chat column offers the model chooser in place of the prompt box.'

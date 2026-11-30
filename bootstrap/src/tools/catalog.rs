@@ -12,7 +12,7 @@ fn obj(props: Value, required: &[&str]) -> Value {
 
 fn goal_claim_parameters() -> Value {
     obj(
-        json!({"goal": {"type": "string"}, "justification": {"type": "string"}, "evidence": {}}),
+        json!({"goal": {"type": "string"}, "justification": {"type": "string", "description": "One or two sentences justifying the outcome."}, "evidence": {}}),
         &["goal", "justification"],
     )
 }
@@ -479,12 +479,20 @@ pub fn catalog() -> Vec<ToolDef> {
         ToolDef {
             name: "binding_tasks",
             description: "Requirements owing a binding, with a reason (unbound, requirement-changed, artifact-gone). A binding ties one requirement to the deliverable: the implementing files (possibly none), the test that judges it, and the verdict. Deterministic; no model involved. Next: begin_binding on one requirement.",
-            parameters: obj(json!({"entity":{"type":"string"}}), &[]),
+            parameters: obj(json!({"entity":{"type":"string"}, "includeProgress":{"type":"boolean","description":"In MCP, count Bind, Generate, and Verify from one board for this entity."}}), &[]),
         },
         ToolDef {
             name: "begin_binding",
             description: include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-catalog/the-bind-package-for-one-requirement-instructions-1cb7e.md")),
-            parameters: obj(json!({"requirement": {"type": "string"}}), &["requirement"]),
+            parameters: obj(
+                json!({
+                    "requirement": {"type": "string"},
+                    "deferInstructions": {"type": "boolean"},
+                    "entity": {"type": "string", "description": "Canonical lead owner for an exact MCP cohort; use with requirements."},
+                    "requirements": {"type": "array", "minItems": 1, "maxItems": 20, "uniqueItems": true, "items": {"type": "string"}},
+                }),
+                &[],
+            ),
         },
         ToolDef {
             name: "record_binding",
@@ -492,6 +500,8 @@ pub fn catalog() -> Vec<ToolDef> {
             parameters: obj(
                 json!({
                     "requirement": {"type": "string"},
+                    "bindingFence": {"type": "string", "description": "Exact MCP cohort row fence from begin_binding, when recording from a cohort."},
+                    "testRunId": {"type": "string", "description": "Finalized local saved-task run. Supply with a cohort bindingFence to check exact programmatic case verdicts."},
                     "files": {"type": "array", "items": {"type": "string"}},
                     "test": {"type": "object", "properties": {
                         "kind": {"type": "string", "enum": ["programmatic", "llm"]},
@@ -663,7 +673,7 @@ pub fn catalog() -> Vec<ToolDef> {
                     "properties": {
                         "goal": {"type": "string"},
                         "verdict": {"type": "string", "enum": PAIR_VERDICTS},
-                        "justification": {"type": "string"},
+                        "justification": {"type": "string", "description": "One or two sentences justifying this verdict."},
                         "severity": {"type": "string", "enum": SEVERITIES},
                         "message": {"type": "string"},
                         "reasoning": {"type": "string"},

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-schemas-gcpr
+requirement: req:site-schemas-1jqb
+statement: Inspect the site's published schema assets. Graph, tool request, project settings and benchmark case each have a JSON Schema document.
+when: Inspect the site's published schema assets.
+then: Graph, tool request, project settings and benchmark case each have a JSON Schema document.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/schemas
+  quote: '- `https://jazyk.org/schemas/graph.json`: [`graph.schema.yaml`](compiler/graph.schema.yaml), the graph store''s files. - `https://jazyk.org/schemas/tools.json`: [`tools.schema.yaml`](compiler/tools.schema.yaml), the tool requests. - `https://jazyk.org/schemas/project-settings.json`: [`project-settings.schema.yaml`](compiler/project-settings.schema.yaml), `jazyk.toml`. - `https://jazyk.org/schemas/case.json`: [`case.schema.yaml`](benchmark/case.schema.yaml), the benchmark cases.'

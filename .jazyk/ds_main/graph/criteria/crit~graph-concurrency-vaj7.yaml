@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-concurrency-vaj7
+requirement: req:graph-concurrency-s11x
+statement: Given an unlocked native reader sees the generation change between the start and end of loading its snapshot, it rejects that snapshot and retries stability instead of accepting mixed state.
+given: Given an unlocked native reader sees the generation change between the start and end of loading its snapshot,
+then: it rejects that snapshot and retries stability instead of accepting mixed state.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/concurrency
+  quote: Readers (e.g. the [MCP server](../frontends/mcp.md)) do not lock. A read counts when no commit is in progress at its start and at its end (the marker is present and a writer holds `.lock`) and the generation counter held still across it. Otherwise the reader waits and retries. A store that never holds still for ten seconds loads read-only with `store-busy`, never as a mix of two commits.

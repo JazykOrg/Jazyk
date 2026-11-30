@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-drill-down-d1n9
+requirement: req:diagrams-drill-down-mwy3
+statement: The terminal viewer displays the saved graph’s containment hierarchy and lists its authored diagram IDs.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/drill-down
+  quote: The [terminal viewer](../frontends/viewer.md) prints the containment tree with each node's view ids, so the level views are addressable without a browser.

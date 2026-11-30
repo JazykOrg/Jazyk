@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:conform-instance-dc01
+requirement: req:conform-instance-waa5
+statement: Compare an example to its type after an attribute changes. Repair it only when its example supports the correction; otherwise retain a finding.
+kind: positive
+source:
+  doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal
+  quote: '`conform-instance` checks one instance against its type after either changed. An instance is an entity tied to its type by an `instantiation` edge ([edges](../model/requirement.md#edges)), its values on `attributes`, its links stated by the same worked example that introduced it: a fixture in software, sample data in a deck, a named team in an organization, a scene in a novel. The session compares values against the attributes the type declares, links against the relationships the type carries, and the example against the type''s statements. Where the example sentence supports a repair it conforms the instance; where the documents disagree it files `nonconformant-instance`. It never edits the type: the type is the general claim and the instance the example, and a mismatch is not evidence that the type is wrong. The mechanical half (attribute names against the type''s declarations) is a [check](../compilation.md#checks); this goal is the judgment half.'

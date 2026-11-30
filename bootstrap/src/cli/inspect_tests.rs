@@ -1,6 +1,6 @@
 use super::inspect::{
-    board_from_disk, preview_text, render_sets_overview, render_status, ripple_text_for,
-    status_report,
+    board_from_disk, committed_status, preview_text, render_sets_overview, render_status,
+    ripple_text_for, status_report,
 };
 use super::*;
 use crate::store::Store;
@@ -93,8 +93,7 @@ fn preview_names_the_boards_own_batch() {
 #[test]
 fn status_says_what_to_do_next() {
     let (proj, out) = temp_project("status");
-    let (store, _control, board) = board_from_disk(&proj, &out);
-    let report = status_report(&proj, &store, &board);
+    let report = status_report(&proj, &out);
     let next: Vec<&str> = report["next"]
         .as_array()
         .unwrap()
@@ -120,13 +119,96 @@ fn status_says_what_to_do_next() {
     crate::vfs::remove_dir_all(proj.root).ok();
 }
 
+#[test]
+fn scoped_status_previews_pending_docs_with_committed_coverage() {
+    use crate::model::{Coverage, DocRecord};
+    use serde_json::json;
+
+    let (proj, out) = temp_project("status-pending");
+    let prose = "# A\n\nThe body.\n";
+    let (parsed, _) = crate::reconcile::parse_all(&proj);
+    let (hash, sections) = &parsed["docs/a.md"];
+    let mut committed = Store::load(&out);
+    committed.status.generation = 7;
+    committed.docs.insert(
+        "docs/a.md".into(),
+        DocRecord {
+            content_hash: hash.clone(),
+            coverage: sections
+                .keys()
+                .map(|key| {
+                    (
+                        key.clone(),
+                        Coverage {
+                            state: "covered".into(),
+                            note: None,
+                            claimed_by: None,
+                        },
+                    )
+                })
+                .collect(),
+            sections: sections.clone(),
+        },
+    );
+    committed.save_for_test();
+    let clean = status_report(&proj, &out);
+    assert_eq!(clean["generation"], 7, "{clean}");
+    assert_eq!(
+        clean["coverage"],
+        json!({"percent":100,"covered":1,"total":1})
+    );
+
+    crate::vfs::write(
+        proj.root.join("docs/a.md"),
+        format!("{prose}\n## Pending\n\nThe new body.\n"),
+    )
+    .unwrap();
+    let pending = status_report(&proj, &out);
+    assert_eq!(pending["generation"], clean["generation"]);
+    assert_eq!(pending["coverage"], clean["coverage"]);
+    assert!(pending["board"]["open"].as_u64().unwrap() > clean["board"]["open"].as_u64().unwrap());
+    let after = Store::load(&out);
+    assert_eq!(after.status.generation, committed.status.generation);
+    assert_eq!(after.docs["docs/a.md"].content_hash, *hash);
+    crate::vfs::remove_dir_all(proj.root).ok();
+}
+
+#[test]
+fn unprocessed_section_counts_toward_coverage_without_a_warning() {
+    let (project, out) = temp_project("status-unprocessed");
+    let (parsed, _) = crate::reconcile::parse_all(&project);
+    let mut store = Store::load(&out);
+    store.sync_docs(&parsed);
+
+    let (committed, _, board) = board_from_disk(&project, &out);
+    let section = "docs/a.md#/a";
+    let goal = board
+        .goal(&format!("g:reconcile-section:{section}"))
+        .expect("the unprocessed section owes reconciliation");
+    assert_eq!(goal.change["unprocessed"], true);
+    assert!(!committed.docs["docs/a.md"].coverage.contains_key("/a"));
+    let status = status_report(&project, &out);
+    assert_eq!(
+        status["coverage"],
+        serde_json::json!({"percent":0,"covered":0,"total":1})
+    );
+    assert!(crate::reconcile::checks(&committed, &project).iter().all(
+        |(_, subjects, severity, _, _)| {
+            severity != "warning" || !subjects.iter().any(|subject| subject == section)
+        }
+    ));
+    crate::vfs::remove_dir_all(project.root).unwrap();
+}
+
 // A three-generation journal (an edit, a session resolving its goal and opening
 // another, a session resolving that one) renders as one indented cascade, and a
 // bare `jazyk ripple` roots at the same place: the last build.
 // Mirrors docs/frontends/cli.md#jazyk-ripple.
 #[test]
 fn ripple_renders_a_three_generation_cascade() {
-    use crate::model::{Cause, JournalEntry, OpenedGoal, Resolved};
+    use crate::model::{
+        Cause, Entity, JournalEntry, OpenedGoal, ReqEdge, Requirement, Resolved, Transition,
+    };
     let dir = std::env::temp_dir().join(format!("jazyk-ripple-test-{}", crate::sys::process_id()));
     crate::vfs::remove_dir_all(&dir).ok();
     crate::vfs::create_dir_all(crate::layout::journal_dir(&dir)).unwrap();
@@ -188,10 +270,67 @@ fn ripple_renders_a_three_generation_cascade() {
         )
         .unwrap();
     }
-    let store = Store {
+    let mut store = Store {
         out: dir.clone(),
         ..Default::default()
     };
+    for name in [
+        "folder",
+        "document",
+        "editor",
+        "workspace",
+        "draft",
+        "unused",
+    ] {
+        store.graph.entities.insert(
+            format!("ent:{name}"),
+            Entity {
+                name: name.into(),
+                ..Default::default()
+            },
+        );
+    }
+    store.graph.requirements.insert(
+        "req:structure".into(),
+        Requirement {
+            statement: "The folder has a name.".into(),
+            entities: vec!["ent:folder".into()],
+            ..Default::default()
+        },
+    );
+    store.graph.requirements.insert(
+        "req:editing".into(),
+        Requirement {
+            statement: "The editor opens the document in the workspace.".into(),
+            entities: vec![
+                "ent:editor".into(),
+                "ent:document".into(),
+                "ent:workspace".into(),
+            ],
+            edges: vec![ReqEdge {
+                a: "ent:editor".into(),
+                b: "ent:document".into(),
+                rel_type: None,
+                cardinality: None,
+            }],
+            ..Default::default()
+        },
+    );
+    store.graph.requirements.insert(
+        "req:approval".into(),
+        Requirement {
+            statement: "A submitted draft becomes approved.".into(),
+            entities: vec!["ent:draft".into()],
+            transition: Some(Transition {
+                subject: "ent:draft".into(),
+                from: "submitted".into(),
+                to: "approved".into(),
+                trigger: None,
+                guard: None,
+            }),
+            ..Default::default()
+        },
+    );
 
     let text = ripple_text_for(&store, Some("g1"), false).unwrap();
     assert!(
@@ -213,8 +352,15 @@ fn ripple_renders_a_three_generation_cascade() {
     assert!(text.contains("29k tokens"), "{}", text);
     assert!(text.contains("nothing parked or failed"), "{}", text);
 
-    // No root names the last build, which is this whole cascade.
-    assert_eq!(ripple_text_for(&store, None, false).unwrap(), text);
+    let coverage = "entities with no interaction evidence: 2\n";
+    assert!(!text.contains(coverage));
+    assert_eq!(
+        ripple_text_for(&store, None, false).unwrap(),
+        format!("{text}{coverage}")
+    );
+    let report = committed_status(&Project::default(), &store);
+    assert_eq!(report["entitiesWithoutInteractionEvidence"], 2);
+    assert!(render_status(&report).contains(coverage));
     // An unknown root is an error, not an empty tree.
     assert!(ripple_text_for(&store, Some("ent:ghost"), false).is_err());
     crate::vfs::remove_dir_all(&dir).ok();

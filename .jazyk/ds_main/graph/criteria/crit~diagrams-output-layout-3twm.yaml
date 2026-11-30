@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-output-layout-3twm
+requirement: req:diagrams-output-layout-mb4a
+statement: Deleting an authored view removes its prior rendering files. For a surviving view with changed PlantUML, the former PNG is removed and the next raster request produces a new PNG.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/output-layout
+  quote: The directory mirrors the set of views. A commit that deletes a view deletes its files. A `.png` is removed whenever its `.puml` changes and is rasterized again on the next request.

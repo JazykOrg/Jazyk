@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-ratification-m0b3
+requirement: req:diagnostic-ratification-ppzb
+statement: An accepted proposal yields one ratify generation with exact document text, absorbed hashes, retained fact ID and quote provenance. It closes the applied diagnostic without a model session, and a reworded statement can open ordinary pair work.
+kind: boundary
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/ratification-proposals
+  quote: '- Accept. Choosing the `edit` is a dual write journaled as `ratify`: the sentence lands in the document (as the human edited it), the section hashes are absorbed in the same changeset, and in the same changeset the fact''s provenance flips to `quote` with the landed sentence as the quote (`source` on a requirement, a mention on an entity, the attribute''s `provenance`). The diagnostic resolves with `status: applied`, the fact is no longer a `provenance-pending` finding, the goal is gone. No session runs. A reworded statement opens `rejudge-pair` as usual; the accepting commit writes the touched entities'' review decisions, so no `review-entity` follows the mention the sentence adds ([edit paths](../compilation.md#edit-paths)).'

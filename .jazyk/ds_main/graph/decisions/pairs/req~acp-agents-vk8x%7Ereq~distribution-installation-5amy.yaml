@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-agents-vk8x~req:distribution-installation-5amy
+verdict: consistent
+statements:
+  req:acp-agents-vk8x: d4adebfcb69a7f2b
+  req:distribution-installation-5amy: fde10f87c5650f62

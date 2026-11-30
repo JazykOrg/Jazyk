@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-batching-8w4p
+requirement: req:reconciler-batching-s1d1
+statement: Given equally ready rejudge-pair and review-entity goals share a class, tier, executor and neighborhood, they form separate batches so neither kind shares the other's session batch.
+given: Given equally ready rejudge-pair and review-entity goals share a class, tier, executor and neighborhood,
+then: they form separate batches so neither kind shares the other's session batch.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/batching
+  quote: 'The model never sees the whole board. Each session gets one batch. The scheduler forms a graph batch from goals of one class, one tier, and one kind that resolve to one [executor](./control-plane.md#executors), grouped by locality. Different goal kinds use separate batches so an unfinished review or reference repair cannot prevent completed pair judgments from committing. Goals of the same kind still batch across compatible localities within the context budget:'

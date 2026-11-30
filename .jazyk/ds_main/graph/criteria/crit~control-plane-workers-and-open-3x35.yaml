@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-workers-and-open-3x35
+requirement: req:control-plane-workers-and-open-meag
+statement: After expiry and a registry sweep, a persisted graph changeset remains readable with its staged mutations. An expired ephemeral build or ledger visibility entry can be swept and contains no staged mutation payload.
+kind: boundary
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/workers-and-open-work
+  quote: '`open/<work-id>/`: persisted graph changesets, retained on expiry. - `open/<task>~<worker>.yaml`: short-lived ledger and build visibility entries. They carry no staged mutations and may be swept on expiry.'

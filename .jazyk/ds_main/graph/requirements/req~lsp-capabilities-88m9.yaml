@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-capabilities-88m9
+statement: LSP quick fixes expose diagnostic prompt options at matching ranges. Edit actions write and resolve immediately, answers wait for the answer session, and ratification supports inserting and retracting provenance.
+entities:
+- ent:language-server
+- ent:diagnostic
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Code actions: a published diagnostic that carries a [prompt](../compiler/model/diagnostic.md#prompts) offers its options as code actions on the anchored range, so the question sits inline in the file where the finding is. An `edit` option is a quick fix ("Apply: `<label>`"); an `answer` option is "Answer: `<label>`". Both run `jazyk.answerDiagnostic` on the server: - An `edit` option applies as a [dual write](./acp.md#dual-write-tools) on disk and resolves the diagnostic immediately; the republish removes it from the editor. Editors reload externally changed files as they do for any tool. - An `answer` option records the reply and hands it to an [answer session](./acp.md#answer-sessions); the diagnostic republishes as resolved when that session lands. - A [ratification proposal](../compiler/model/diagnostic.md#ratification-proposals) (`ratification-pending`) offers its `edit` option as the quick fix that inserts the proposed sentence: applying it is the dual write that flips the fact''s provenance to `quote`; its "retract" answer retracts the fact. A `decision` prompt offers its options the same way.'

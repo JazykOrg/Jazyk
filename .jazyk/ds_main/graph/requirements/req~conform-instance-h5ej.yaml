@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:conform-instance-h5ej
+statement: Conformance is mandatory tier-two work on one instance entity and loads the conformance skill.
+entities:
+- ent:instance-conformance
+- ent:entity
+sources:
+- doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal
+  quote: '- Class: compile. Mandatory. Readiness tier 2. - Unit: one instance entity. Goal id `g:conform-instance:ent:<slug>`, e.g. `g:conform-instance:ent:ana`. - Skill: [`conformance`](../skills/conformance.md).'

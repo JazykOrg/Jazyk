@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-x3ww
+statement: Rendering lifts a relationship from a hidden descendant to its nearest shown ancestor.
+entities:
+- ent:containment-level
+- ent:renderer
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels
+  quote: Rendering already lifts a relationship that touches a hidden descendant to the nearest shown ancestor ([lifting and collapse](../diagrams.md#lifting-and-collapse)).
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/lifting-and-collapse
+  quote: Every relationship touching a hidden descendant lifts to the nearest shown ancestor.

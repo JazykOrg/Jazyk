@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-a-build-6173~req:compilation-compile-and-garbage-xrdg
+verdict: consistent
+statements:
+  req:compilation-a-build-6173: 89228c1bdabd6fb1
+  req:compilation-compile-and-garbage-xrdg: 3828ed459dd39e45

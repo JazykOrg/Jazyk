@@ -1,0 +1,24 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconcile-section-gate-6xxd
+statement: Rejected completion preserves staging. MCP EOF preserves accepted work for recovery. Explicit checkpoints save valid partial work while remaining subject to honesty, stale anchor and integrity gates.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/gate
+  quote: |-
+    `mark_goal_done({goal, justification})` is validated against these and rejected naming
+    the failing rule and the section. `done` runs the same gate over every goal in the
+    batch ([validation gates](../graph.md#validation-gates)) and returns the rule to repair.
+    See [completion and parking](../sessions.md#resolving-failing-parking) and
+    [commit](../sessions.md#commit).
+
+    - A dishonest `covered` claim or an untouched stale anchor refuses completion.
+      The changeset remains staged for repair.
+    - Ending an MCP session without `done` retains accepted staging for
+      [recovery](../../frontends/mcp.md#recoverable-changesets).
+    - An explicit `done({checkpoint: true})` can save valid staged work and accepted outcomes
+      while other goals remain open. Coverage honesty, provenance, stale-anchor and
+      store integrity gates still apply.

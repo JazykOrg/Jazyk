@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-results-dp1q
+requirement: req:subagents-results-bdem
+statement: Start several child turns from a parent and observe parent progress before results are ready. Its normal end waits for all requested turns and processes their results at its reply boundary.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/results
+  quote: 'The parent keeps working while its sub-agents run. A result is delivered when the parent ends its reply. A parent whose sub-agents still run does not end its turn: it waits for the next result, reads it, and continues. So a parent''s turn ends only after every sub-agent it started has reported.'

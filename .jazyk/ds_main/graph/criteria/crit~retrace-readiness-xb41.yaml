@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:retrace-readiness-xb41
+requirement: req:retrace-readiness-tc82
+statement: Inspect a Retrace goal while placement or ingest remains open. It waits for those prerequisites, then its target neighborhood, deletion cause and skill guide admission.
+kind: positive
+source:
+  doc: docs/compiler/goals/retrace.md
+  section: /the-retrace-goal/readiness
+  quote: |-
+    Tier 2: ready when no tier 0 or 1 goal is open or parked
+      ([readiness](../reconciler.md#readiness)). Ingest runs first because the section that
+      killed a statement often states it again under a new id; by the time the retrace runs,
+      the replacement exists to point at.
+    - Locality is the view or node neighborhood ([batching](../reconciler.md#batching)): a
+      view's retrace batches with the goals on its members, and the several retraces one
+      deletion opened share a session, since they share the cause and the neighborhood.
+    - The skill follows the target's kind at assembly, and loading the target brings it
+      again for a batch of mixed kinds ([skills](../sessions.md#skills)).

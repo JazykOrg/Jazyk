@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-4fb8
+statement: Docsgen requires human review before a source edit. It emits deterministic outputs on the docsgen command and at compilation finalization, including parked builds.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation
+  quote: Nothing is written to a source file without human review. The outputs are deterministic. `jazyk docsgen` renders them on demand. Compilation renders them during finalization, including a build that parks work.

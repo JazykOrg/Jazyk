@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-execution-99j7~req:agent-workflows-transport-parity-7rhj
+verdict: consistent
+statements:
+  req:agent-runtime-execution-99j7: 88efe7552201f8aa
+  req:agent-workflows-transport-parity-7rhj: efd49bd781ce3453

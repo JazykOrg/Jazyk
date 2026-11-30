@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-pq82
+requirement: req:benchmark-graded-skills-ksqe
+statement: Given extraction has a matching entity already in the graph, the reuse case requires reusing the existing entity instead of minting an additional one.
+given: Given extraction has a matching entity already in the graph,
+then: the reuse case requires reusing the existing entity instead of minting an additional one.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Reuse discipline: the model searches before creating and reuses the existing entity. See [reuse](./cases/reuse.md).'

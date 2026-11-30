@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-dual-write-tools-cwvh~req:compiler-the-acp-bridge-y0b2
+verdict: consistent
+statements:
+  req:acp-dual-write-tools-cwvh: 6e3a09aacc216396
+  req:compiler-the-acp-bridge-y0b2: e41d84f6dcda13f3

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-report-tc2y
+statement: Verification is capable when every case scores one and distinguishes satisfied from violated criteria.
+entities:
+- ent:benchmark-report-metrics
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: 'verification: `capable` when every verification-tier case scores 1: the model judges a satisfied criteria file `pass` AND a violated one `fail`.'

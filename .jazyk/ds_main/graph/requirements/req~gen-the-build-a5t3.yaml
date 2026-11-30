@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-build-a5t3
+statement: Saved-task builds use task working directories relative to the project. Promised products resolve relative to the deliverable and are checked after collection.
+entities:
+- ent:deliverable-build
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-build
+  quote: |-
+    - A `task:<id>` build follows the saved task's project-relative working directory.
+      Its `produces` paths remain deliverable-relative. Command success alone does not
+      satisfy the build: each promised product must be present after collection.

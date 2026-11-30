@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-gui-eh8r
+requirement: req:cli-jazyk-gui-5ttk
+statement: GUI startup exposes a loopback JSON API, event stream and WebSocket LSP, and opens the external editor with the listener port and session token. With --no-open it prints the address without opening the editor.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-gui
+  quote: '`jazyk gui [--port N] [--no-open] [--watch] [--gui-url URL] [--no-token] [--dev]` starts the [GUI](./gui.md)''s server: the JSON API, the event stream, and the language server over WebSocket, then opens the editor page at [jazyk.dev](../site.md#the-editor) with the port and the token in the address, so the page connects to this server ([connecting to a local jazyk](./gui.md#connecting-to-a-local-jazyk)). The binary carries no page. `--no-open` prints the address instead of opening the browser.'

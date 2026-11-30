@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-naming-9k8e
+requirement: req:levels-naming-e0qv
+statement: An ambiguous candidate combining two responsibilities can be split or a documented cohesive area combined. The resulting rationale identifies the evidence for the changed boundary and accounts for every original member.
+kind: quality
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/naming
+  quote: 'Boundaries follow the cohesion hints, and the model may split or merge a candidate with a reason: a candidate that mixes two responsibilities splits; two candidates the documents treat as one area merge.'

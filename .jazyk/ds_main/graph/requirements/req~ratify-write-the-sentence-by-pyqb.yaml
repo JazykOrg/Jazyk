@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:ratify-write-the-sentence-by-pyqb
+statement: The human can author prose directly. Matching natural key replaces derived/decree with quote; different wording creates a candidate judged against less-supported derived text, whose deletion closes ratify.
+entities:
+- ent:ratification
+sources:
+- doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/the-human-path/write-the-sentence-by-hand
+  quote: 'The owner may ignore the proposal and write the fact into the documents in their own words, anywhere. The next build''s `reconcile-section` extracts the sentence. When the extraction''s natural key matches the pending fact (a derived or decreed requirement keys on its statement, an entity on name and scope, [identity](../model/requirement.md#identity)), the upsert refreshes its provenance to `quote` and the goal closes. When the wording differs, the quoted statement lands beside the derived one and [`rejudge-pair`](./rejudge-pair.md) judges the pair: the derived statement is the worse-sourced duplicate, and its deletion closes the goal. The proposal is a convenience, never the only door.'

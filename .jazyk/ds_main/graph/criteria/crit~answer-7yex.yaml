@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:answer-7yex
+requirement: req:answer-vz8h
+statement: Read the board for one open eligible diagnostic with an unanswered prompt. It exposes one human-blocked Answer goal without opening an agent batch for it.
+kind: positive
+source:
+  doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal
+  quote: '`answer` is where a question the compiler cannot settle waits for a person. A diagnostic that carries a [prompt](../model/diagnostic.md#prompts) (one question, up to four options, freeform allowed or not) is a standing question about the documents: which of two bounds holds, whether a lookalike is one concept, whether a generated choice is what the owner meant. The goal stands while the question is open, unanswered and not declined. Only a person supplies an answer. If the underlying condition lapses, the goal disappears without an answer. No session runs the goal. It keeps the report honest: a build with open questions is `converged, 2 blocked`, never silently done. See [answers](../model/diagnostic.md#answers). - Class: compile. Blocked on a human: it never blocks convergence and rides in the verdict as a count. - Unit: one diagnostic. Goal id `g:answer:diag:<rule>-<hash>`. - Skill: none. No contract paragraph: `prompts/` carries no `answer.md`.'

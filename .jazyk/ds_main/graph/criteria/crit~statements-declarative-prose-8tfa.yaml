@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-declarative-prose-8tfa
+requirement: req:statements-declarative-prose-bthx
+statement: Extract a sentence about a named part that also refers to another known entity. The requirement leads with the part and references the other entity.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: 'Never substitute a broader system for a named part: "The inventory system manages products" is a requirement on the inventory system, not on the application that contains it. The requirement also references every other entity the statement names, which is what ties those concepts into the graph.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-trace-events-dcsx
+requirement: req:sessions-trace-events-6ngs
+statement: Given a build selection widens before a GC burst, the widening event lists additions and full selection, and the burst event identifies its target, kind and limit count.
+given: Given a build selection widens before a GC burst,
+then: the widening event lists additions and full selection, and the burst event identifies its target, kind and limit count.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/trace-events
+  quote: '- `selection`: a [selected build](./compilation.md#selected-builds) widened. Carries the items added and the whole selection now in force. The label is `build`. The next board derivation applies it. - `gcBurst`: a GC burst starts on a settled cone. Carries the kind, the target, and the count against the limit (`gc burst: abstract-entity ent:order (54 > 50)` on the terminal).'

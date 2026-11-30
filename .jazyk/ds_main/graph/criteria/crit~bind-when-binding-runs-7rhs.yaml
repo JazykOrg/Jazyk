@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-when-binding-runs-7rhs
+requirement: req:bind-when-binding-runs-mf83
+statement: If a saved LLM criteria file fails validation, the next board reopens Bind with artifact-gone.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/when-binding-runs
+  quote: |-
+    - `artifact-gone`: the saved test artifact is missing or fails its artifact checks.
+      A programmatic check can fail when its declared test name is absent. An LLM test
+      can fail criteria-file validation. The session searches for usable test evidence.

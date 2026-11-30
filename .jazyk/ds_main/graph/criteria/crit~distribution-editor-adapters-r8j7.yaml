@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-editor-adapters-r8j7
+requirement: req:distribution-editor-adapters-rhv7
+statement: Inspect output from a manual editor release fixture. Verify its editors version tag contains the VSIX, JetBrains ZIP, Zed archive, updatePlugins.xml and SHA256SUMS.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/editor-adapters
+  quote: A manually dispatched editor release publishes the VS Code VSIX, JetBrains plugin ZIP, Zed development source archive, `updatePlugins.xml`, and `SHA256SUMS` to a GitHub Release tagged `editors-v<version>`.

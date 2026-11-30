@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-report-9hj0
+requirement: req:benchmark-report-tc2y
+statement: Given a verification group includes satisfied and violated criteria whose expected verdicts are not all matched, it does not receive the capable verification verdict.
+given: Given a verification group includes satisfied and violated criteria whose expected verdicts are not all matched,
+then: it does not receive the capable verification verdict.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: 'verification: `capable` when every verification-tier case scores 1: the model judges a satisfied criteria file `pass` AND a violated one `fail`.'

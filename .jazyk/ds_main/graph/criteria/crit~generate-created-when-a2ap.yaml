@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-created-when-a2ap
+requirement: req:generate-created-when-dk4z
+statement: Given a previously recorded implementing file has left Source, generation can rederive while preserving the excluded file on disk.
+given: Given a previously recorded implementing file has left Source,
+then: generation can rederive while preserving the excluded file on disk.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/created-when
+  quote: '- `files-gone`: the entity has a ledger entry whose facts match, but a file it records is gone from the deliverable (deleted by hand). `detail.changed` lists the missing files. The part has to be written again before its rows can be judged. - `source-selection-changed`: a recorded implementing file left current Source, including a file assigned to Documents in any set. Re-bind first, then write the entity''s part inside current Source. Test artifacts and build outputs do not count as implementing files. Reclassification preserves every file.'

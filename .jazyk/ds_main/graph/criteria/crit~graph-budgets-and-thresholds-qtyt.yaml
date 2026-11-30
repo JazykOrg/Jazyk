@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-budgets-and-thresholds-qtyt
+requirement: req:graph-budgets-and-thresholds-e911
+statement: Given five context-fitting derive-criteria goals share compatible scheduling scope, a single batch contains at most four of them.
+given: Given five context-fitting derive-criteria goals share compatible scheduling scope,
+then: a single batch contains at most four of them.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/budgets-and-thresholds
+  quote: 'The criteria batch cap is one too: `CRITERIA_GOALS_PER_BATCH` is 4, the most `derive-criteria` goals one batch packs ([batching](./reconciler.md#batching)).'

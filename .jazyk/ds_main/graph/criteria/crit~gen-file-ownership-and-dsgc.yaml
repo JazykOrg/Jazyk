@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-file-ownership-and-dsgc
+requirement: req:gen-file-ownership-and-603e
+statement: Given an entity records an implementation file it wrote within a component group, the ledger names that writing entity and the applicable group shares the ownership.
+given: Given an entity records an implementation file it wrote within a component group,
+then: the ledger names that writing entity and the applicable group shares the ownership.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - Every deliverable file belongs to the entity whose session wrote it, recorded in
+      [the ledger](#the-ledger), and ownership is shared across the entity's
+      [component group](#grouping-by-component). The members of one group write and
+      record each other's files: one session composes the group's part, and a
+      document-like medium puts a component on one page (a handbook page for a department
+      and its roles). An entity outside every group (a system, the entities of a flat
+      graph) shares with nobody.

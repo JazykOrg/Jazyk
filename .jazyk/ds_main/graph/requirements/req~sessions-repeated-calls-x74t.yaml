@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-repeated-calls-x74t
+statement: Task runtime calls allow repeated submissions with the same key and still have fixed deadlines and failure guards.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/repeated-calls
+  quote: Task runtime calls are exempt. Their answers can change outside the graph session, and repeated submission with the same operation key is an intentional retry. Fixed run deadlines and the embedded agent's failed-call bound still apply.

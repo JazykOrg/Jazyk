@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-mt37
+statement: GUI API reads use lock-free store loads, and node identifiers resolve through graph redirects.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: Reads load the store the same [lock-free way](../compiler/graph.md#concurrency) every frontend does. Node ids resolve through [redirects](../compiler/graph.md#mutations).

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-local-supervision-y75w
+requirement: req:task-runtime-local-supervision-qv54
+statement: Given an ACP owner and a different observer are attached to a local child run, observer disconnection leaves it active, while cancelling the owning ACP operation stops it.
+given: Given an ACP owner and a different observer are attached to a local child run,
+then: observer disconnection leaves it active, while cancelling the owning ACP operation stops it.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/local-supervision-and-ownership
+  quote: A local run stores its owning operation separately from its observer. MCP build cancellation and ACP session cancellation stop active child runs. Independent runs keep running when another session is cancelled. Connection loss alone does not cancel a run. The supervisor observes cancellation without a further tool call.

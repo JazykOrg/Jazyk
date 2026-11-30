@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decompile-triggering-qekq~req:reconciler-the-catalog-tt3a
+verdict: consistent
+statements:
+  req:decompile-triggering-qekq: f74619cb8f45f370
+  req:reconciler-the-catalog-tt3a: 887c57265fc6e000

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-code-blocks-state-fncs~req:statements-declarative-prose-xwqd
+verdict: consistent
+statements:
+  req:statements-code-blocks-state-fncs: df18670ca8f45897
+  req:statements-declarative-prose-xwqd: dfe55e4c73921afc

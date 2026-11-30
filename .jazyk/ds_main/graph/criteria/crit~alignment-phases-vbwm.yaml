@@ -1,0 +1,22 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-phases-vbwm
+requirement: req:alignment-phases-8pc7
+statement: Given a heading changes title in place and preserves its body, parent and order, alignment treats it as an in-place rename and carries anchors and unchanged descendants.
+given: Given a heading changes title in place and preserves its body, parent and order,
+then: alignment treats it as an in-place rename and carries anchors and unchanged descendants.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/phases
+  quote: |-
+    Same place. An old and a new section with the same document and reference but a
+       different identity → `edited`, with the similarity recorded. A heading renamed in
+       place is `edited` too: an old and a new section in the same document with the same
+       parent (or a parent that itself renamed in this pass), the same `order`, the same
+       whitespace-collapsed body, and a different title. Its reference changed with its
+       slug, so the pair is recorded as a rename, and the anchors under the old reference
+       follow it mechanically ([what applies](#what-applies-and-what-is-proposed)). A
+       renamed parent heading is this case for the parent (its title changed) and an exact
+       move for each child. A section with a new title and a new body at the same place
+       is not a rename; it falls through to the fuzzy phase.

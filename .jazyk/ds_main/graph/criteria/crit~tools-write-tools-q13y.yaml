@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-write-tools-q13y
+requirement: req:tools-write-tools-49gr
+statement: A commit derives relationships from edges and state machines from transitions. Diagram analysis also considers criteria and containment.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    There is no write tool for relationships or state machines. They are
+    [derived data](./graph.md#derived-data), recomputed on every commit from requirement
+    `edges` and `transition`. Diagram analysis also reads criteria and containment.

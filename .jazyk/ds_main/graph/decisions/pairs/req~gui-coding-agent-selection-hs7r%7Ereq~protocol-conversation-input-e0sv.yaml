@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-coding-agent-selection-hs7r~req:protocol-conversation-input-e0sv
+verdict: consistent
+statements:
+  req:gui-coding-agent-selection-hs7r: 72cfe7d89d319a6f
+  req:protocol-conversation-input-e0sv: 46b71d4b1324fc44

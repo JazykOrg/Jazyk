@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-gate-sd1b
+requirement: req:generate-gate-v5f0
+statement: Given generation has a current manifest but has not executed the required post-record programmatic tests, the completion gate continues to require that evidence.
+given: Given generation has a current manifest but has not executed the required post-record programmatic tests,
+then: the completion gate continues to require that evidence.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/gate
+  quote: '`record_generation` landed for the entity with a `factHash` equal to the live graph''s, and `run_tests` ran afterwards. The manifest names every file the session wrote, one test row per requirement (`{requirement, kind, label, artifact, name, run, cwd}`), and the build when the medium is `built`. The harness checks the ledger, not the model''s word:'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-checkpoints-gm1z~req:agent-runtime-deployment-and-ga96
+verdict: consistent
+statements:
+  req:agent-runtime-checkpoints-gm1z: 30c6a16f7c6e3635
+  req:agent-runtime-deployment-and-ga96: 5d751fc2f7f8ff03

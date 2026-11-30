@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:place-anchors-gate-xgad
+statement: A document with impossible candidate decisions may fail; the diagnostic and stale provenance remain reviewable.
+entities:
+- ent:compile-goal
+- ent:diagnostic
+sources:
+- doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/gate
+  quote: |-
+    `mark_goal_failed({goal, reason})` is for a document whose candidates make no sense
+      together (the text was replaced wholesale). A failed goal becomes a `goal-failed`
+      [diagnostic](../model/diagnostic.md) on the document; the anchors stay where they were, their quotes do not
+      locate, and the `stale-provenance` [check](../compilation.md#checks) reports them
+      until a human edits the document or a later session decides.

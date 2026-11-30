@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-results-and-vs3d
+statement: Owned worker status returns frozen task identity instead of definition, one result without duplicate summary, and full lifecycle, input, error and termination fields. HTTP and standalone MCP keep full status.
+entities:
+- ent:task-execution
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: An owned worker's MCP status replies name the frozen task by `id` and `name` instead of repeating its definition. They carry one `result`, without a duplicate `summary`. All lifecycle, input identity, termination, error, and result fields remain available. Saved task definitions and the retained execution result do not change. HTTP task views keep their full response. A standalone MCP serving also keeps the full response.

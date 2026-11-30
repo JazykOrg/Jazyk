@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-workflow-5820
+statement: Workflow worker selects internal, agent or any (default) for GUI release dispatch.
+entities:
+- ent:project-settings
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/workflow
+  quote: '`worker`: who acts on a GUI release. `internal`, `agent`, or `any` (default). See [dispatch](./control-plane.md#dispatch).'

@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-restructuredtext-section-peh0
+requirement: req:parsing-restructuredtext-section-nwn7
+statement: Given RST has two real headline adornment styles and a heading-like line inside a literal block, first-seen adornments establish the hierarchy and the literal block creates no heading.
+given: Given RST has two real headline adornment styles and a heading-like line inside a literal block,
+then: first-seen adornments establish the hierarchy and the literal block creates no heading.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/restructuredtext-section-tree
+  quote: |-
+    The reStructuredText handler uses the pinned `rst_parser` grammar with Pest.
+    Underlined headings and headings with matching overlines and underlines produce
+    root and heading sections. Each first-seen adornment style defines a level. The
+    same adornment character with and without an overline defines distinct styles.
+    Literal blocks, code directives, comments, and raw directives cannot create
+    headings. Source stays verbatim. Code directives and literal blocks produce
+    `code-block` children. PlantUML code directives produce `diagram` children.
+    Lists, tables, fields, and admonitions stay in the containing section.

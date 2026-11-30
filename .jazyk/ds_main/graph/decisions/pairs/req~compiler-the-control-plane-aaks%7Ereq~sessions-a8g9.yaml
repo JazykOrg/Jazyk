@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-control-plane-aaks~req:sessions-a8g9
+verdict: consistent
+statements:
+  req:compiler-the-control-plane-aaks: 3f037abeae6f1da1
+  req:sessions-a8g9: 448b5899304510ca

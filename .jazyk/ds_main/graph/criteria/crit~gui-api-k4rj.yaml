@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-k4rj
+requirement: req:gui-api-4hkm
+statement: Settings returns explicit values, defaults, revision hash and redacted text. Credentials appear only as presence state and are masked in the text.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/settings`: the [project settings](../compiler/project-settings.md) as parsed from `jazyk.toml`: which keys the file sets, the effective defaults for the rest, and the file hash. The API key is reported only as set or unset, never its value. - `GET /api/settings` also returns `text`: the settings file as written, for the editor''s text mode. A stored `llm.api_key` value reads as `"(stored)"`; the key never reaches the client.'

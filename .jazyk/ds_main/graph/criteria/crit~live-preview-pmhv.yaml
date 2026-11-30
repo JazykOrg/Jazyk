@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:live-preview-pmhv
+requirement: req:live-preview-y4ce
+statement: Given an accepted graph mutation emits a preview event, the event carries label, revision, generation and cumulative authored nodes while relationships and verification continue to read committed projections.
+given: Given an accepted graph mutation emits a preview event,
+then: the event carries label, revision, generation and cumulative authored nodes while relationships and verification continue to read committed projections.
+kind: positive
+source:
+  doc: docs/compiler/live-preview.md
+  section: /live-compilation-preview
+  quote: |-
+    `graphPreview` trace events carry a session `label`, a monotonic `revision`, the
+      base `generation`, and a cumulative snapshot of entities, requirements, and
+      criteria. The snapshot includes accepted staged writes. Derived relationships,
+      diagrams, checks, and verification remain committed projections.

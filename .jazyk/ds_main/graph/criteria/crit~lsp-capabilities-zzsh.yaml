@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-capabilities-zzsh
+requirement: req:lsp-capabilities-0he7
+statement: Semantic tokens cover case-insensitive whole-word names and aliases, selecting the longest overlap and using type plus jazykEntity even without generated docs. Highlighting inside a requirement exposes its located quote and its same-document criterion quotes.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Semantic tokens (`full`): every whole-word, case-insensitive occurrence of an entity name or alias, the same occurrences completion offers, is one token, so themes color entity mentions. The legend has one token type, `type`, and one modifier, `jazykEntity`. The longest name wins where occurrences overlap. Unlike document links, a token needs no requirements document. Document links stay the navigation. - Document highlight: inside a requirement''s located quote, the whole quote highlights, with the located quotes of the requirement''s criteria in the same document.'

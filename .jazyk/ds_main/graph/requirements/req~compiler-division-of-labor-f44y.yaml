@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-division-of-labor-f44y
+statement: The harness owns stable identity, natural keys, redirects, graph storage and validation gates.
+entities:
+- ent:compiler
+- ent:semantic-graph
+- ent:validation-gates
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: 'identity: ids minted once, natural keys, redirects on merge, and the [graph store](./graph.md) with its [validation gates](./graph.md#validation-gates),'

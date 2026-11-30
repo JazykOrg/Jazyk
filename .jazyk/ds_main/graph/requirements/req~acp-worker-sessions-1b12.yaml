@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-worker-sessions-1b12
+statement: The runner translates ACP updates into tool, reasoning, text, usage and goal trace events independent of the agent profile.
+entities:
+- ent:acp-worker-sessions
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/worker-sessions
+  quote: |-
+    Consumes the update stream and translates it into
+       [trace events](../compiler/sessions.md#trace-events): message and thought chunks
+       become model text, `tool_call` and `tool_call_update` become tool rows, usage
+       updates accumulate into the token count, and `mark_goal_done` and
+       `mark_goal_failed` calls become `goal` events carrying the justification or the
+       reason. The trace, the transcript, and the GUI panels do not care which agent ran
+       the session.

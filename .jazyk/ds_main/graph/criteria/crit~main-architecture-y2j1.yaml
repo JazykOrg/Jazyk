@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-architecture-y2j1
+requirement: req:main-architecture-m2v7
+statement: Request language-server navigation for a stored graph fact. Its response reflects the fact read from the graph store.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp
+  quote: The server is thin. It reads the [graph store](../compiler/graph.md)

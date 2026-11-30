@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-components-rxfy
+statement: Five of the seven build components belong to the compiler, and all frontends share the control plane and the ACP bridge.
+entities:
+- ent:compiler
+- ent:acp-agent
+- ent:build
+- ent:control-plane
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components
+  quote: Seven components carry a build. Five are the compiler proper. The control plane and the ACP bridge are shared with every frontend.

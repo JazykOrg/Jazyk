@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-commands-cb1n
+statement: Compile selects exactly one document set. Omitting setId is valid only with one set; multi-set omissions refuse without starting. The reply immediately identifies the selected set.
+entities:
+- ent:language-server
+- ent:document-set
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/commands
+  quote: '- `jazyk.compile`: start a [build](../compiler/compilation.md#a-build) of one set, named by `setId`; a project with exactly one set may omit it. In a project with several sets a call without `setId` is refused with a message to choose a document set, and nothing starts. The reply names the started set and returns at once:'

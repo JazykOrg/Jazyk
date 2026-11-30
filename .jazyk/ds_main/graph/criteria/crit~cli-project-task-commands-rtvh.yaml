@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-project-task-commands-rtvh
+requirement: req:cli-project-task-commands-xf2c
+statement: CLI task execution can use local Docker without a Cloud account.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/project-task-commands
+  quote: These commands use local Docker without a Cloud account. See [Task execution](../compiler/task-runtime.md).

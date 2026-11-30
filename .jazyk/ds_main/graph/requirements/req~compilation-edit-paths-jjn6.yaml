@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-edit-paths-jjn6
+statement: A dual-write or an answer with an accepted edit records touched entities’ review decisions and skips redundant entity review.
+entities:
+- ent:entity
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'A human edit is the review: the person just read the sentence, and the mention it adds to each entity it names is the quote they confirmed, so a `dual-write` commit writes each touched entity''s review decision with its new fact hash and opens no `review-entity`; an answer whose chosen option carries a suggested edit lands the same way (journal entry `answer` with the prose edit).'

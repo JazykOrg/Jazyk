@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:model-node-kinds-w6at~req:statements-what-statements-do-d3rp
+verdict: consistent
+statements:
+  req:model-node-kinds-w6at: 93ee81adcd6b6eec
+  req:statements-what-statements-do-d3rp: c48a59d8746d4ec2

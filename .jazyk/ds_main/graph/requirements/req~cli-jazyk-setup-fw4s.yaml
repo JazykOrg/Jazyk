@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-setup-fw4s
+statement: The agents-md setup action refreshes Jazyk’s AGENTS section and imports in CLAUDE and GEMINI docs. Removing it deletes the managed blocks, and the agents setting prevents recreation.
+entities:
+- ent:cli-project-setup
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-setup
+  quote: '`jazyk setup agents-md`: create or refresh the [jazyk section of `AGENTS.md`](./agent-context.md#the-jazyk-section-of-agentsmd) and the `CLAUDE.md` and `GEMINI.md` imports. `--remove agents-md` deletes them. Set `[agents] block = false` first to keep them removed.'

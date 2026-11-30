@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-agentic-the-default-kd3h
+requirement: req:generate-agentic-the-default-mx4p
+statement: Given equivalent generation cases are prepared for native, benchmark and external MCP execution, preview and opening expose the same substantive generation package and evidence requirements.
+given: Given equivalent generation cases are prepared for native, benchmark and external MCP execution,
+then: preview and opening expose the same substantive generation package and evidence requirements.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/what-the-model-sees/agentic-the-default
+  quote: '2. The model writes its files, extends and runs the build when there is one, reads failures, repairs its own work, records the manifest, runs the tests. The [benchmark](../../benchmark/benchmark.md) grades this same opening prompt and these same replies: a case session assembles its prompt through the build''s path. [`jazyk gen`](../../consumers/gen.md#command) runs the same goal outside a full build; an external agent on the `generate` serving claims the same package with `generation_tasks` and `begin_generation` ([generation over MCP](../../frontends/mcp.md#generation-and-verification-over-mcp)). `jazyk preview <goal>` shows the assembled prompt before it is spent.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-glob-129r
+requirement: req:project-settings-glob-kbsb
+statement: Use the default document selection in a project whose deliverable is the project root. Eligible Markdown in the docs tree is included according to the ordered rules.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/docs/glob
+  quote: A set's `docs` patterns select documentation within the exclusions above, including when the [deliverable](#generation) is the project root. The default `docs/**/*.md` pattern admits the `docs/` tree.

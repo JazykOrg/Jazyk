@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-storage-layout-vj4c
+statement: The compiler ignores legacy jazyk-out directories unless the graph is moved into its current output layout.
+entities:
+- ent:graph-store-format
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: 'A `jazyk-out/` directory from before the name changed is never read and never compiled ([glob](./project-settings.md#glob)): move it to `.jazyk/` to keep its graph, or leave it and the next build reconciles from empty.'

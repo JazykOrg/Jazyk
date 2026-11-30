@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:binary-documents-projection-736w
+requirement: req:binary-documents-projection-sm5j
+statement: Find a visible DOCX heading or link label by quoting its plain text without Markdown markers. For a PDF fixture with links or annotations, the projection contains page text without generated Markdown headings or links from annotations.
+kind: boundary
+source:
+  doc: docs/compiler/binary-documents.md
+  section: /binary-documents/projection-structure
+  quote: 'The markup exists only in the projection. A view that locates a quote in the original reads it as visible text: heading markers are dropped and a link reads as its text. The PDF projection carries no heading or link markup. PDF link annotations are a viewer concern.'

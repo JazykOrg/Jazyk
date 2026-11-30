@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-read-tools-xf6n
+statement: unload removes loaded items and their handles and frees budget. graph_status renders full status while mutation replies carry condensed status.
+entities:
+- ent:mcp-read-tools
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/read-tools
+  quote: |-
+    `unload({target})`: drop an item from the loaded set. Its handles close and later
+      replies stop rendering it. Frees budget for the rest of the session.
+    - `graph_status({})`: re-render the status block in full
+      ([rendering](./context.md#rendering)). A condensed form rides on every mutating
+      reply, so this call is for a model that lost track.

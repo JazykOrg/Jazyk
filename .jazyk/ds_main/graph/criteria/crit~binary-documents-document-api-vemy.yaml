@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:binary-documents-document-api-vemy
+requirement: req:binary-documents-document-api-d04j
+statement: Compare a native serving with a browser-only engine. Verify native document content exposes extracted text and advertises binaryDocuments, while text writes reject DOCX and PDF and the browser does not advertise the capability.
+kind: boundary
+source:
+  doc: docs/compiler/binary-documents.md
+  section: /binary-documents/document-api
+  quote: '`GET /api/docs/content` exposes the extracted text for read-only consumers. Text write endpoints continue to refuse DOCX and PDF. The capability descriptor exposes `binaryDocuments: true` only where these native routes are available. The browser-only engine does not claim native format support.'

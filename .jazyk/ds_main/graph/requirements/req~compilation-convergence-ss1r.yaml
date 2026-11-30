@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-convergence-ss1r
+statement: A build permits at most eight times every distinct goal seen plus 64 sessions, updating the cumulative goal count after each commit.
+entities:
+- ent:build
+- ent:session
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: 'A hard per-build cap (8 × the distinct goals derived so far in the build + 64 sessions) backstops the loop. The count is cumulative: every goal id any board of this build has carried, recomputed after every commit, so a project whose deeper link levels derive their goals only after the roots ingest gets a cap sized for the whole build, not for its first board.'
+- doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: '- Per build: 8 × the distinct goals derived so far in the build plus 64 sessions, so a stuck build stops instead of looping. The count grows with the build: every goal id any board of this build has carried, recomputed after every commit, so goals that derive only after an earlier batch commits (the deeper link levels of a project) widen the cap instead of exhausting it ([convergence](./compilation.md#convergence)).'

@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-naming-fdwz
+statement: Search before creating a grouping name and reuse an existing area for a true lookalike.
+entities:
+- ent:grouping
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/naming
+  quote: 'A grouping''s name is judged like an entity name: search before create, and a lookalike of an existing area reuses it.'
+- doc: docs/compiler/model/entity.md
+  section: /entity/groupings
+  quote: '- Naming. A grouping''s name is judged like any entity name: search before create, and a lookalike of an existing area reuses it. See [naming](../concepts/levels.md#naming).'

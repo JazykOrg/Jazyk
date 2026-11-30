@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-compaction-xrth
+statement: Summaries preserve precise IDs, roots, hashes and evidence, distinguish facts and hypotheses, and require fresh reads for missing package detail. Do not reconstruct selectors.
+entities:
+- ent:embedded-agent-runtime
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/compaction
+  quote: A summary preserves exact identifiers, file roots, fact hashes, active claims and test binding objects needed by pending writes. It distinguishes observed results from hypotheses. Missing package details require a fresh read before a recording call. The continuation never reconstructs paths or selectors from a summary.

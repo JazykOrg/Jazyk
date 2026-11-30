@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-agents-44v8~req:cli-ide-agents-fsmr
+verdict: consistent
+statements:
+  req:acp-agents-44v8: d823fbb94c5222c7
+  req:cli-ide-agents-fsmr: cb6e820d9eb8d3c4

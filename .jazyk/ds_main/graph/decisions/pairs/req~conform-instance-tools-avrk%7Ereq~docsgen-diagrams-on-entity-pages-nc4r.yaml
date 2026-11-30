@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:conform-instance-tools-avrk~req:docsgen-diagrams-on-entity-pages-nc4r
+verdict: consistent
+statements:
+  req:conform-instance-tools-avrk: 42c8bcfeb65ebc91
+  req:docsgen-diagrams-on-entity-pages-nc4r: 8582c998f8fddec6

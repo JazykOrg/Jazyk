@@ -1,0 +1,26 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-1w9c
+rule: ratification-pending
+severity: info
+subjects:
+- ent:compilation-over-mcp
+message: ent:compilation-over-mcp is derived and no document states it.
+reasoning: Compilation over MCP exposes readiness, scoped work opening, staged graph reconciliation and exact review evidence to compile clients. The exact MCP Server-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:mcp-server, req:mcp-compilation-over-mcp-1p3b, req:mcp-compilation-over-mcp-2m2v, req:mcp-compilation-over-mcp-348n, req:mcp-compilation-over-mcp-4ffz, req:mcp-compilation-over-mcp-6gz5, req:mcp-compilation-over-mcp-6pvz, req:mcp-compilation-over-mcp-7edj, req:mcp-compilation-over-mcp-7r8c, req:mcp-compilation-over-mcp-89h3, req:mcp-compilation-over-mcp-91g2, req:mcp-compilation-over-mcp-97f3, req:mcp-compilation-over-mcp-9q56, req:mcp-compilation-over-mcp-cg2d, req:mcp-compilation-over-mcp-dtcz, req:mcp-compilation-over-mcp-e8d2, req:mcp-compilation-over-mcp-ehv0, req:mcp-compilation-over-mcp-en5p, req:mcp-compilation-over-mcp-j1qk, req:mcp-compilation-over-mcp-kp10, req:mcp-compilation-over-mcp-mrz4, req:mcp-compilation-over-mcp-n8dy, req:mcp-compilation-over-mcp-qv9j, req:mcp-compilation-over-mcp-rc89, req:mcp-compilation-over-mcp-rmww, req:mcp-compilation-over-mcp-rtmc, req:mcp-compilation-over-mcp-sdc0, req:mcp-compilation-over-mcp-v2a5, req:mcp-compilation-over-mcp-vvaz, req:mcp-exact-pair-review-scope-4jck, req:mcp-exact-pair-review-scope-6ysn, req:mcp-exact-pair-review-scope-bvm0, req:mcp-exact-pair-review-scope-ewfa, req:mcp-exact-pair-review-scope-kqwy, req:mcp-exact-pair-review-scope-nd1b, req:mcp-exact-pair-review-scope-tvtk, req:mcp-exact-pair-review-scope-whkn, req:mcp-exact-pair-review-scope-wxtn, req:mcp-exact-pair-review-scope-ztby)
+lifecycle: resolved
+prompt:
+  question: 'Should docs/frontends/mcp.md state it? "Compilation over MCP: Compilation over MCP exposes readiness, scoped work opening, staged graph reconciliation and exact review evidence to compile clients."'
+  options:
+  - label: Insert into docs/frontends/mcp.md /mcp/compilation-over-mcp
+    edit:
+      doc: docs/frontends/mcp.md
+      section: /mcp/compilation-over-mcp
+      old_text: ''
+      new_text: 'Compilation over MCP: Compilation over MCP exposes readiness, scoped work opening, staged graph reconciliation and exact review evidence to compile clients.'
+  - label: Retract
+    answer: retract
+  freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/frontends/mcp.md /mcp/compilation-over-mcp
+  status: applied

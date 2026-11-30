@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-diagram-2-bcy6
+requirement: req:diagrams-diagram-2-yab1
+statement: In the reference shop component output, the dependency arrow points from Customer to the checkout API interface.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-2
+  quote: Customer ..> C

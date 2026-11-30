@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-validation-w0n5
+statement: Validate prompt parity, marker placement, opt-out, restoration, human text and line endings across managed files and native or hosted MCP paths.
+entities:
+- ent:conversational-policy
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/validation
+  quote: Compare the rendered policy in `AGENTS.md`, MCP initialization, ACP-facing serving initialization, and hosted conversation instructions. - Check maintenance-comment placement, config-only opt-out, restoration of missing files and imports, and preservation of human text and line endings.

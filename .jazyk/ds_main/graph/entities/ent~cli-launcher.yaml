@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:cli-launcher
+name: CLI launcher
+definition: The CLI launcher presents entry points for Jazyk Web, installed IDEs, and coding agents and opens the selected target.
+parent: ent:cli
+mentions:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/coding-agents
+  quote: 'CLI launcher: The CLI launcher presents entry points for Jazyk Web, installed IDEs, and coding agents and opens the selected target.'

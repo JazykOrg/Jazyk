@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-jobs-1qym
+requirement: req:gui-jobs-n3ng
+statement: Queued jobs start in submission order. Build sessions respect configured executor concurrency and independent commits use shared synchronization.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'Jobs run in-process, one at a time, in submission order: a queue policy, not a lock. A build job runs its sessions concurrently up to the executor''s `max_sessions`, and a build from a terminal or an agent works beside it; commits synchronize them ([concurrent work](../compiler/control-plane.md#concurrent-work)).'

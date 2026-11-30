@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-host-records-0237
+statement: Optional generic record storage keeps JSON streams keyed by conversation, set, run or work. Streams cover chat timeline and generation history, feedback, external traces and durable open work.
+entities:
+- ent:hosted-runtime
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/host-records
+  quote: 'The execution carries an optional record store. It knows nothing of databases: it stores records in named streams, each record a JSON value. - Streams: `chat-updates` (a conversation''s numbered timeline), `chat-history` (the messages the model reads, in generations), `feedback` (one set''s feedback log), and `trace` (reserved for a host that stores run transcripts as records; the engine writes none), and `open-work` (persisted uncommitted changesets). A stream is keyed by conversation id, set id, run, or stable work ID.'

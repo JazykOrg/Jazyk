@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-gen-sd64
+statement: Unscoped gen covers entities with requirements, leaf-first and grouped by components. It skips unchanged facts unless forced and generates dense entities in parts.
+entities:
+- ent:cli-generation-and-verification
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-gen
+  quote: With no arguments it covers every entity that has at least one requirement, leaf entities first, grouped by component where containment gives one, skipping entities whose facts are unchanged (`--force` regenerates everything). Dense entities generate in parts.

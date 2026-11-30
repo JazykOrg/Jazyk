@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-prompts-atrd
+statement: Diagnostic prompts persist with their nodes and present a consistent question and optional suggestions in every frontend.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/prompts
+  quote: 'A diagnostic can carry a `prompt`: a question for the document owner, with optional suggested resolutions. The prompt lives on the node, so it survives rebuilds exactly like the finding itself, and every frontend renders the same question from the same place.'

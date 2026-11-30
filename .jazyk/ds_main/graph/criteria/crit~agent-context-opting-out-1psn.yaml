@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-opting-out-1psn
+requirement: req:agent-context-opting-out-ffc9
+statement: The managed block is enabled, then agents.block is set to false. Remove agents-md and start another working command. The block remains absent; a file left empty by removal is deleted and unrelated text is retained.
+given: The managed block is enabled, then agents.block is set to false.
+when: Remove agents-md and start another working command.
+then: The block remains absent; a file left empty by removal is deleted and unrelated text is retained.
+kind: negative
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/the-jazyk-section-of-agents-md/opting-out
+  quote: '- `[agents] block = false` in `jazyk.toml` stops every create and update. - `jazyk setup --remove agents-md` deletes the section, and the file too when nothing else is left in it. Set `[agents] block = false` first to keep it removed.'

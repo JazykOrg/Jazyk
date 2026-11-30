@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-choosing-a-model-81ym
+requirement: req:acp-choosing-a-model-c9fj
+statement: Give the standalone agent, compiler worker and chat distinct model configurations. Inspect model choices and selection at each boundary and verify chat changes leave jazyk.toml intact.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/choosing-a-model
+  quote: |-
+    The standalone embedded agent exposes only its endpoint models. Worker sessions
+    use compiler LLM settings; human chat uses machine chat-provider credentials.
+    Changing the human chat choice never edits `jazyk.toml`.

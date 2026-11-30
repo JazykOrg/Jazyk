@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:workflows-actions-jcs4
+requirement: req:workflows-actions-0pff
+statement: In a workflow with a buildable artifact, a programmatic binding and a model criterion, Build invokes the configured artifact task once, Test executes the existing binding, and Review records a judgment of existing files. Test and Review leave the product and test files byte-identical.
+kind: positive
+source:
+  doc: docs/compiler/workflows.md
+  section: /selected-workflows/actions
+  quote: '`build`: run the ledger''s artifact build once. A written product needs no build. - `test`: run existing programmatic bindings. Do not generate or repair files. - `review`: judge existing files against model criteria. Do not generate files.'

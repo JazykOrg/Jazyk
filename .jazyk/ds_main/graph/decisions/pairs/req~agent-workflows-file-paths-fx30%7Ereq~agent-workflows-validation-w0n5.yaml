@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-workflows-file-paths-fx30~req:agent-workflows-validation-w0n5
+verdict: consistent
+statements:
+  req:agent-workflows-file-paths-fx30: 68e0a5d44d573dfd
+  req:agent-workflows-validation-w0n5: 67735c053c2b900a

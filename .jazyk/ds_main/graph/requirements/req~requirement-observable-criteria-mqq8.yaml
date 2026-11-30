@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:requirement-observable-criteria-mqq8
+statement: An obligation remains an unclassified requirement statement. Criteria capture observable bounds, conditions, outcomes and test shape; edges and transitions provide graph structure.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/observable-criteria
+  quote: A requirement needs no classification. Its statement carries the obligation. Concrete bounds, observable conditions, outcomes and test shape belong in [criteria](./criterion.md). Edges and transitions supply graph structure and interaction evidence without classifying the statement.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-3rqd
+requirement: req:cli-jazyk-amp8
+statement: After remembering a target and two IDE choices, the project-local ignored launcher.toml contains those choices and no credentials, and the shared jazyk.toml bytes remain intact.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk
+  quote: Preferences are local to the project and machine. `.jazyk/local/launcher.toml` stores the last target and one agent choice per IDE. This file is git ignored. It contains no credentials. The launcher does not write personal choices into `.jazyk/jazyk.toml`.

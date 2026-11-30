@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:protocol-compatibility-4yxp
+statement: Validate compatibility before changing active backend, token, caches or unsaved state. On refusal identify the engine and retain the current project and graph. A compatible reconnection resumes the workflow, and editor installation alone requires no engine upgrade.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/protocol.md
+  section: /editor-protocol/compatibility
+  quote: The editor checks compatibility before changing the active backend, its session token, project caches, or unsaved document state. A refusal names the incompatible engine and retains the current project. It does not reset, migrate, regenerate, or delete graph data. Reconnecting to a compatible engine resumes the existing workflow. A new editor installation does not require an engine upgrade.

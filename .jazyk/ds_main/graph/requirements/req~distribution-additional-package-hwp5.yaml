@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-additional-package-hwp5
+statement: Cargo builds from a standalone tree containing canonical embedded docs, benchmark fixtures and task helper sources, staged without changing the canonical source layout.
+entities:
+- ent:native-distribution
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: Cargo builds from source. Its package contains the canonical embedded documentation, benchmark fixtures and task helper sources. Release preparation copies those files into a standalone staging tree without changing the canonical source layout.

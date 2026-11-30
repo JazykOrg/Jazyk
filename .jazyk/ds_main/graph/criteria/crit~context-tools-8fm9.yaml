@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-tools-8fm9
+requirement: req:context-tools-9exy
+statement: Expanding an open frontier handle returns newly loaded context and an updated status line showing the remaining frontier.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/tools
+  quote: '`expand({handle})`: load the frontier behind a handle. Every truncation emits a handle, so the model picks the direction that deserves the next slice of budget. The reply renders the frontier and re-renders the item''s line with what remains.'

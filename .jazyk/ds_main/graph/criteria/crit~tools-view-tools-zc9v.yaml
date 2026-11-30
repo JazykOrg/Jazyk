@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-view-tools-zc9v
+requirement: req:tools-view-tools-fyj8
+statement: Upsert_view identifies an authored view by kind and normalized title and requires quoted evidence, supported derivation or explicit human provenance.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/view-tools
+  quote: |-
+    Every view is an explicitly authored diagram definition. All catalog kinds are
+    editable and deletable. Mutations stage behind the normal session gates.
+
+    - `upsert_view({kind, title, purpose, members?, query?, collapse?, excluded?,
+      area?, description?, relationships?, labels?, notes?, groups?, layout?,
+      fragments?, links?, section?, quote?, decision?, reasoning})` searches kind and
+      normalized title, then creates or updates one diagram. Source section and quote
+      record quoted authorship; model choices record derived sources and reasoning.
+      Human decision provenance is available on the explicit writable chat path.

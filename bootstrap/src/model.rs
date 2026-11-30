@@ -868,7 +868,7 @@ pub struct AnchorProposal {
     pub candidates: Vec<AnchorCandidate>,
 }
 
-// The pending proposals of one target document, persisted in status.yaml.
+// The pending proposals of one target document in the canonical alignment record.
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 pub struct DocAlignment {
     pub doc: String,
@@ -898,9 +898,8 @@ pub struct ChangeRecord {
 }
 
 impl ChangeRecord {
-    // `index` orders the record within its generation (the id is `c<generation>-<hash>`);
-    // `mutation` is the 1-based index of the journal mutation that caused it, 0 for a
-    // store-level cause.
+    // The id is `c<generation>-<hash>`. The mutation is the 1-based index of the
+    // journal mutation that caused it, 0 for a store-level cause.
     pub fn new(
         generation: u64,
         _index: usize,
@@ -927,8 +926,26 @@ impl ChangeRecord {
     }
 
     pub fn with_detail(mut self, detail: serde_json::Value) -> ChangeRecord {
+        if self.kind == crate::store::CHANGE_THRESHOLD_CROSSED {
+            if let Some(limit) = detail["limit"].as_str() {
+                let key = format!("{}\n{}\n{}", self.kind, self.subject, limit);
+                self.id = format!("c{}-{}", self.generation, crate::ids::hash_full(&key));
+            }
+        }
         self.detail = detail;
         self
+    }
+
+    pub(crate) fn matches_finding(
+        &self,
+        kind: &str,
+        subject: &str,
+        detail: &serde_json::Value,
+    ) -> bool {
+        self.kind == kind
+            && self.subject == subject
+            && (kind != crate::store::CHANGE_THRESHOLD_CROSSED
+                || self.detail["limit"] == detail["limit"])
     }
 
     // The partners a requirement-created or requirement-revised record has been
@@ -1395,6 +1412,12 @@ pub const DECISION_KINDS: [&str; 8] = [
     "curation",
 ];
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct SourceReevaluation {
+    pub requirement: String,
+    pub source: SourceRef,
+}
+
 // The whole of status.yaml. Mirrors docs/compiler/graph.md#storage-layout.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Status {
@@ -1431,10 +1454,12 @@ pub struct Status {
     // Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub alignment: Vec<DocAlignment>,
-    // Anchors a place-anchors session placed with `reevaluate`: listed as stale anchors
-    // on their document's reconcile item until that session addresses them.
+    // Older stores flagged whole requirements without recording the source.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub reevaluate: Vec<String>,
+    // The exact placed sources still owed a reconcile-section decision.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub reevaluate_sources: Vec<SourceReevaluation>,
     // The documents matching the project roots, stamped by the build at sync. Commits
     // outside a build read it to order documents by link level.
     // Mirrors docs/compiler/graph.md#storage-layout and reconciler.md#link-levels.
@@ -1461,6 +1486,7 @@ impl Default for Status {
             diagnostics: BTreeMap::new(),
             alignment: Vec::new(),
             reevaluate: Vec::new(),
+            reevaluate_sources: Vec::new(),
             roots: Vec::new(),
             lookalikes: Vec::new(),
         }
@@ -1485,11 +1511,11 @@ impl Status {
             .any(|c| c.kind == kind && c.subject == subject)
     }
 
-    // Record one change. A newer record of the same kind on the same subject supersedes
-    // the older one. Mirrors docs/compiler/graph.md#change-records.
+    // A newer record for the same finding supersedes the older one.
+    // Mirrors docs/compiler/graph.md#change-records.
     pub fn record_change(&mut self, record: ChangeRecord) {
         self.changes
-            .retain(|c| !(c.kind == record.kind && c.subject == record.subject));
+            .retain(|c| !c.matches_finding(&record.kind, &record.subject, &record.detail));
         self.changes.push(record);
     }
 

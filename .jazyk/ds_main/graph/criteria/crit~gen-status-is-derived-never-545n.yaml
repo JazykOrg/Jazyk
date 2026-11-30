@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-status-is-derived-never-545n
+requirement: req:gen-status-is-derived-never-bgfe
+statement: Given a ledger row's live requirement is gone and its recorded file is also missing, status applies the requirement-gone reason at its precedence point instead of treating the file as actionable rerun work.
+given: Given a ledger row's live requirement is gone and its recorded file is also missing,
+then: status applies the requirement-gone reason at its precedence point instead of treating the file as actionable rerun work.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-is-derived-never-stored
+  quote: |-
+    A requirement's verification status is a pure function of the row, the live graph,
+    the current Source selection, and the files on disk, recomputed at every read.
+    First match wins:

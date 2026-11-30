@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-explain-3bcz
+requirement: req:cli-jazyk-explain-scdv
+statement: With no target, explain lists one row per goal in ready, waiting, blocked, parked and failed order and exits 0. An unknown target exits 1.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-explain
+  quote: 'Without an argument: the whole board, one line per goal (id, class, mandatory or optional, state, readiness), ready goals first, then waiting, blocked, parked, failed. Exit codes: `0`; `1` when the goal or target is unknown.'

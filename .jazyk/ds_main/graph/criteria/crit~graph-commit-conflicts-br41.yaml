@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-commit-conflicts-br41
+requirement: req:graph-commit-conflicts-yedv
+statement: Given two staged changesets change different fields of the same node, serial replay preserves both field changes.
+given: Given two staged changesets change different fields of the same node,
+then: serial replay preserves both field changes.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/changesets/commit-conflicts
+  quote: Commits apply staged field patches to the current graph under the commit mutex. Disjoint fields survive. The later writer wins overlapping fields.

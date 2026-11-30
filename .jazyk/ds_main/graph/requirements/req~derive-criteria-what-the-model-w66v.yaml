@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:derive-criteria-what-the-model-w66v
+statement: Start with entity stub, full listed requirements and criteria, and each unique source section. Oversized sections use handles and the derive-criteria payload supplies the model contract.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/what-the-model-sees
+  quote: 'The entity as a stub, each listed requirement in full with its criteria under it, and the source section of each listed requirement in full, once per section: the values a criterion needs live there, and a session that had to fetch them spent one to nine `read_section` rounds before its first criterion (every criteria session of one f2 run did). A section past the loaded set''s budget arrives as a handle. The contract paragraph is `goals/prompts/goals/derive-criteria.md`.'

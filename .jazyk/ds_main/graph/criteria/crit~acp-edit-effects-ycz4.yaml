@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-edit-effects-ycz4
+requirement: req:acp-edit-effects-6p28
+statement: Inspect completed chat tool results from dual writes, edit_fact and write_document for structured committed effects reflecting the saved change.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/edit-effects
+  quote: |-
+    Every chat tool reply that commits a change carries `effects`: what the call
+    changed, in one structured record. The dual-write tools, `edit_fact`, and
+    `write_document` carry it.

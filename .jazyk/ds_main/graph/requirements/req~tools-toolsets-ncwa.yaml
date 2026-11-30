@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-toolsets-ncwa
+statement: A session receives the union of its goal-kind tools plus shared read, goal, feedback and spend operations.
+entities:
+- ent:mcp-toolsets
+- ent:compile-goal
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/toolsets
+  quote: |-
+    Sessions see subsets, not the whole catalog: the union of the batch's goal kinds'
+    toolsets ([toolsets](./sessions.md#toolsets)). Every subset carries the
+    [read tools](#read-tools), the [goal tools](#goal-tools),
+    [`report_feedback`](#feedback-tool), and [`report_spend`](#spend-tool); they are listed
+    once here, not per kind. Each kind's page under `goals/` repeats its slice.
+
+    Compile goals:

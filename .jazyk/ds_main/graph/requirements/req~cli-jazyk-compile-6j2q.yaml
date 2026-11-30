@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-compile-6j2q
+statement: CLI compile, check, gen and test produce persisted per-set transcripts marked source cli, including in quiet mode, using the GUI-compatible format.
+entities:
+- ent:cli
+- ent:gui
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: 'Every build leaves a transcript: `compile`, `check`, `gen`, and `test` persist their trace as one JSON-lines file under `<set-id>/trace/` in the [log directory](../compiler/jazyk-folder.md#logs), the same format the [GUI](./gui.md#jobs) writes and lists, so a CLI build shows up in the GUI''s activity panel. The metadata line carries `source: cli` and no job id. `--quiet` still persists the transcript; only the terminal rendering is quiet.'
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'Every build leaves a transcript, whichever frontend ran it: the CLI `compile`, `check`, `gen`, and `test` commands persist the same file (the metadata line carries `source: cli` and no job id), so the activity panel also lists builds that ran outside the GUI. See [CLI](./cli.md).'

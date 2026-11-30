@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:entity-fields-7r2v
+statement: Record a review's unreferenced word-match requirements in not_about. Exclude them from later review hints and clear the entry when the requirement statement changes.
+entities:
+- ent:entity
+- ent:statement
+sources:
+- doc: docs/compiler/model/entity.md
+  section: /entity/fields
+  quote: '- `not_about`: the requirement ids a [`review-entity`](../goals/review-entity.md#gate) session judged to name this entity as a word match only (the verb "returns" under Returns, a trigger clause reading a Stock), written by the harness from the review''s `unreferenced` evidence. The review hint stops offering them, and a statement change on such a requirement clears its entry, since the judgment was about the old text.'

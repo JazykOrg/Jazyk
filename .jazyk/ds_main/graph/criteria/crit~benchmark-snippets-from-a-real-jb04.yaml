@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-snippets-from-a-real-jb04
+requirement: req:benchmark-snippets-from-a-real-ksfc
+statement: Given a snippet produces outcome and downstream work evidence, its report includes the outcome, staged mutations, newly opened goals and the sandbox and transcript paths.
+given: Given a snippet produces outcome and downstream work evidence,
+then: its report includes the outcome, staged mutations, newly opened goals and the sandbox and transcript paths.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: The run prints the goal's outcome (resolved, failed with the model's reason, or aborted), the mutations staged, the goals the commit opened, the sandbox path, and the transcript path under the sandbox's `benchmark/trace/`.

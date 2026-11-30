@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-cp2a
+requirement: req:mcp-compilation-over-mcp-dtcz
+statement: A successful mutation reply includes newly opened goals and the refreshed condensed status.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: A mutating reply previews the goals the mutation will open ([bubbling](../compiler/reconciler.md#bubbling)) and re-renders the condensed status block.

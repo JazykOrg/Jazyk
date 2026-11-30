@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-mcp-into-acp-sessions-fvv6
+requirement: req:mcp-mcp-into-acp-sessions-199r
+statement: A serving started with only rejects begin_goals outside its named batch or goal and uses the registered remaining goal IDs when recorded by the build.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: '`--only <batch|goal>`: `begin_goals` accepts only the named batch (`b<generation>-<n>`), or the batch the named goal (`g:...`) belongs to. When a live open entry names that batch with its goals (a concurrent build registers each batch it opens), `begin_goals` opens exactly those goals, the ones still open, under that id: a board re-derived after another session''s commit numbers its batches anew, and the session must work the batch its build opened.'

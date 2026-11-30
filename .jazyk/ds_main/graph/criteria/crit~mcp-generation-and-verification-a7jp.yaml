@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-a7jp
+requirement: req:mcp-generation-and-verification-9g4v
+statement: Writable native and hosted chat expose guarded file operations and saved task tools, while browser and read-only chat expose reduced tools.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: Writable native and hosted chat enable these file tools by default. Reads and writes remain inside the selected project's file and ownership guards. Execution uses saved tasks; no host shell is exposed. Browser and read-only chat keep their smaller toolsets.

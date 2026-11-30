@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-meee
+requirement: req:mcp-agent-setup-etqa
+statement: For an application-owned configuration, setup prints the manual steps and JSON without writing files or marking the integration installed.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: 'Guided step: for an agent whose MCP servers live in application state jazyk must not write. The summary prints the menu path and the JSON to paste; nothing is written, so the step alone does not count as a setup.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:declare-edges-judging-the-type-ee9h
+requirement: req:declare-edges-judging-the-type-mehj
+statement: Compare a quote that asserts an unspecified relationship with a quote that names an entity only incidentally. The unspecified relationship receives dependency; the incidental entity introduces no edge.
+when: Compare a quote that asserts an unspecified relationship with a quote that names an entity only incidentally.
+then: The unspecified relationship receives dependency; the incidental entity introduces no edge.
+kind: positive
+source:
+  doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/what-the-model-sees/judging-the-type
+  quote: '- The weakest honest type. A stronger type the sentence does not state is invented structure, and a wrong edge draws a wrong arrow in every view that shows the pair. A sentence that relates the pair without saying how yields `dependency`, and the justification says so. - Not structural: the second entity is context, an example, a unit, or a reference. "The order total is shown in the customer''s currency" states no relationship between the order and the customer. Declare nothing. - Containment. A `composition` declared here must agree with `parent`: when the part''s `parent` sits in a different branch, the `containment-mismatch` [check](../compilation.md#checks) files the disagreement, and setting `parent` is `review-entity`''s move ([containment](../model/entity.md#containment)).'

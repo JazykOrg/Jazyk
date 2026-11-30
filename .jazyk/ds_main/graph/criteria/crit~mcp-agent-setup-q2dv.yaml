@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-q2dv
+requirement: req:mcp-agent-setup-t1t2
+statement: Factory Droid detection on PATH enables setup and writes an entry in .factory/mcp.json.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `droid` | Factory Droid | `droid` on `PATH` | project file | `.factory/mcp.json` |'

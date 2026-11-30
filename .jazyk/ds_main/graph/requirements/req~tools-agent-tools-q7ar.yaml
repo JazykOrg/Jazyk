@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-agent-tools-q7ar
+statement: Embedded conversational runtime owns five sub-agent tools, which are absent from external servings. Status and wait read state, and dispatcher enforces each sub-agent write scope.
+entities:
+- ent:acp-agent
+- ent:mcp-server
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/agent-tools
+  quote: |-
+    A Jazyk agent's conversational run carries five agent tools beside its serving's
+    tools: `spawn_agent`, `wait_agents`, `agent_status`, `message_agent`, and
+    `cancel_agent`. They start and manage [sub-agents](../frontends/subagents.md#agent-tools).
+    The [agent runtime](./agent-runtime.md#sub-agents) answers them; no serving lists
+    them, so an external agent never sees them. `agent_status` and `wait_agents` are
+    read-only. A sub-agent's [write scope](../frontends/subagents.md#write-scope) is
+    checked before any of its tool calls dispatch.

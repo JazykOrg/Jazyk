@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-what-the-model-4qdc~req:review-entity-what-the-model-tmc7
+verdict: consistent
+statements:
+  req:abstract-entity-what-the-model-4qdc: 82ed22671de4df59
+  req:review-entity-what-the-model-tmc7: c053b1dd70412bfe

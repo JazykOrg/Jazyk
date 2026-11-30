@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-tests-tie-criteria-to-the-r18y
+statement: Generation requires current test declarations and execution of required programmatic tests through run_tests. Valid judgment tests stay unjudged until Review.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    Recording files or declarations does not invent execution evidence. A generation
+    cannot close with missing or stale required test declarations, or incomplete required
+    programmatic execution. Programmatic verdicts come from `run_tests`. Valid judgment
+    test declarations remain unjudged until the separate Review action. Generation
+    does not invent a passing verdict or require Review before producing the artifact.

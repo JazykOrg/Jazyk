@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-write-scope-sk3g
+requirement: req:subagents-write-scope-a4k0
+statement: Attempt child dispatch outside a granted path scope and attempt to grant a broader child scope. Scope checks refuse before dispatch and identify the applicable scope.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/write-scope
+  quote: A parent grants at most its own scope. The agent run enforces the scope on every tool call of the sub-agent, before dispatch, and answers a refused call with a tool result that names the scope.

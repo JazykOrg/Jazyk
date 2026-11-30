@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-command-w0rg
+statement: Unfinished generation reports the target and observed stop reason, with technical IDs available in structured trace events.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/command
+  quote: |-
+    - An unfinished generation report names the entity and the observed stop reason.
+      A session that records no completion says so in plain language. Structured trace
+      events keep the entity id for technical inspection.

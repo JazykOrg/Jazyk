@@ -17,6 +17,7 @@ mod skills;
 mod skills_tests;
 mod trace;
 
+pub(crate) use prompt::initial_loaded_excluding;
 pub(crate) use prompt::BLOCKS;
 #[cfg(test)]
 pub(crate) use prompt::GATES;

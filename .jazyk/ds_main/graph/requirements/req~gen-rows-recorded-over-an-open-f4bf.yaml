@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-rows-recorded-over-an-open-f4bf
+statement: Binding and generation record disputed requirements and their open diagnostic IDs in the contradicted ledger map. A later clean record clears the entry.
+entities:
+- ent:generation-ledger
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/rows-recorded-over-an-open-contradiction
+  quote: |-
+    - `record_generation` and `record_binding` write the rows that landed over an open
+      error diagnostic into the ledger's `contradicted` map (requirement id to the
+      diagnostic ids open at record time) and name them in the reply. A later record of
+      the same row under a clean graph clears its entry.

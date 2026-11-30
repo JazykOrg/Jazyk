@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-referenced-assets-9xds~req:gen-the-deliverable-dcfa
+verdict: consistent
+statements:
+  req:gen-referenced-assets-9xds: 05dd683bf9cbe2c8
+  req:gen-the-deliverable-dcfa: c05a7edd934e98d3

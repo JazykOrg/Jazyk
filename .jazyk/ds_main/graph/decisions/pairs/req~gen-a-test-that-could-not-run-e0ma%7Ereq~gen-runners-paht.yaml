@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-a-test-that-could-not-run-e0ma~req:gen-runners-paht
+verdict: consistent
+statements:
+  req:gen-a-test-that-could-not-run-e0ma: ef3ca8b827fc65d9
+  req:gen-runners-paht: cd4fbd8a17bc306b

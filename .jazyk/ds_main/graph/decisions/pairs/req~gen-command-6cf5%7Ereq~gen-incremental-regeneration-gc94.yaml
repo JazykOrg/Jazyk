@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-command-6cf5~req:gen-incremental-regeneration-gc94
+verdict: consistent
+statements:
+  req:gen-command-6cf5: 1d93c727715d71a9
+  req:gen-incremental-regeneration-gc94: 26327cd2c16c5d92

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-steering-active-turns-gaj1~req:sessions-provider-reasoning-q7b2
+verdict: consistent
+statements:
+  req:acp-steering-active-turns-gaj1: 9157cf11596328c9
+  req:sessions-provider-reasoning-q7b2: 9a2ea0c1d95cd260

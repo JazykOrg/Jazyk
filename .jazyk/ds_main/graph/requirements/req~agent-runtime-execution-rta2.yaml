@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-execution-rta2
+statement: Run tools on the workspace owner thread within its virtual filesystem scope. Reject missing or mismatched hosted scope and isolate concurrent projects.
+entities:
+- ent:embedded-agent-runtime
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/execution
+  quote: The operation pipeline runs on the workspace's owning thread. A tool must not move to a thread that lacks its virtual filesystem scope. Missing or mismatched hosted scope fails closed. Concurrent projects have separate scopes and state.

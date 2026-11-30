@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:declare-edges-sxpk
+statement: Declare-edges is optional GC for one requirement. It waits until the local cone has no open or parked compile goals, so extraction and judgment settle wording and entity references first.
+entities:
+- ent:relationship
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal
+  quote: '- Kind: `declare-edges`. Class: GC. Optional: it never blocks convergence and rides in the verdict as `optional`. - Unit: one requirement. Id: `g:declare-edges:<req>`. - Ready when no compile goal is open or parked in the requirement''s [cone](../reconciler.md#cones): the requirement, its entities and their ancestors, the views that list it, and the sections that anchor them ([readiness](../reconciler.md#readiness)). Extraction and judgment settle the statement and its entity list first; the edges are judged once, over the final wording.'

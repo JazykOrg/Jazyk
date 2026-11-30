@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-the-requirements-fbct
+statement: An entity page links to related entity pages and its card and includes relevant rendered diagrams.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: 'The requirements documents link among themselves (parent, children, ties, relationships); the card is the one link out of that web. - `## Diagrams`: the rendered views the entity appears in ([diagrams on entity pages](#diagrams-on-entity-pages)).'

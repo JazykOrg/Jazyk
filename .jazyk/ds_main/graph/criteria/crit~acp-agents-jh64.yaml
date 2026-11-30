@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-agents-jh64
+requirement: req:acp-agents-cwxd
+statement: Configure a named profile and inspect the resolved command, arguments, environment and file-tool policy. With no selection the resolved profile is embedded.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/agents
+  quote: |-
+    The downstream agent is a named profile in the [`[acp]` settings](../compiler/project-settings.md#acp).
+    The default profile is `embedded`. Agent choice is configuration only; nothing in
+    jazyk is specific to any agent.
+
+    A profile names a command, arguments, extra environment, and whether jazyk must serve
+    file tools to it (`serve_files`, for agents that bring no editor of their own).

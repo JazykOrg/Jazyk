@@ -1,6 +1,107 @@
 // Dual writes, answers carrying edits, and the ratification paths.
 use super::*;
 
+#[test]
+fn dual_write_rolls_back_prose_and_graph_when_a_later_operation_is_refused() {
+    let root = own_dir("dual-write-rollback");
+    let doc = "docs/cart.md";
+    let section = "/cart";
+    let path = root.join(doc);
+    let quote = "The cart holds items.";
+    let replacement = "The cart holds products.";
+    let original = format!("# Cart\n\n{quote}\n");
+    crate::vfs::create_dir_all(root.join("docs")).unwrap();
+    crate::vfs::write(&path, &original).unwrap();
+    let mut store = Store {
+        out: root.join(".jazyk"),
+        ..Default::default()
+    };
+    store.sync_docs(&BTreeMap::from([(
+        doc.into(),
+        (hash_hex(&original), crate::md::parse_sections(&original)),
+    )]));
+    let id = "req:cart-contents";
+    let seeded = store.apply(
+        vec![
+            create("ent:cart", "Cart"),
+            Op::CreateRequirement {
+                id: id.into(),
+                requirement: Requirement {
+                    statement: quote.into(),
+                    entities: vec!["ent:cart".into()],
+                    sources: vec![mention(doc, section, quote)],
+                    ..Default::default()
+                },
+            },
+        ],
+        &session(),
+    );
+    assert!(seeded.skipped.is_empty(), "{seeded:?}");
+    let raw = &store.docs[doc].sections[section].raw;
+    let edit = ProseEdit::locate(doc, section, Some(raw), &original, quote, replacement).unwrap();
+    let failure = store
+        .dual_write(
+            &root,
+            &edit,
+            vec![
+                Op::UpdateRequirement {
+                    id: id.into(),
+                    statement: Some(replacement.into()),
+                    entities: None,
+                    edges: None,
+                    transition: None,
+                    source: None,
+                    provenance: None,
+                },
+                Op::PlaceAnchor {
+                    id: id.into(),
+                    from: mention(
+                        doc,
+                        section,
+                        "A competing edit already changed this source.",
+                    ),
+                    to: mention(doc, section, replacement),
+                    reevaluate: false,
+                },
+            ],
+            &Commit::store("dual-write"),
+            None,
+        )
+        .unwrap_err();
+    assert!(failure.contains("source not found"), "{failure}");
+    assert_eq!(crate::vfs::read_to_string(&path).unwrap(), original);
+    for snapshot in [&store, &Store::load(&store.out)] {
+        assert_eq!(snapshot.graph.requirements[id].statement, quote);
+        assert_eq!(
+            snapshot.graph.requirements[id].sources,
+            vec![mention(doc, section, quote)]
+        );
+        assert_eq!(snapshot.docs[doc].content_hash, hash_hex(&original));
+        assert_eq!(snapshot.status.generation, seeded.generation);
+    }
+    let intervening = format!("{original}\nAnother editor added this line.\n");
+    crate::vfs::write(&path, &intervening).unwrap();
+    let failure = store
+        .dual_write(
+            &root,
+            &edit,
+            vec![Op::DeleteRequirement {
+                id: id.into(),
+                reason: "Concurrent edit test".into(),
+            }],
+            &Commit::store("dual-write"),
+            None,
+        )
+        .unwrap_err();
+    assert!(
+        failure.contains("changed before the prose write"),
+        "{failure}"
+    );
+    assert_eq!(crate::vfs::read_to_string(&path).unwrap(), intervening);
+    assert!(Store::load(&store.out).graph.requirements.contains_key(id));
+    crate::vfs::remove_dir_all(&root).unwrap();
+}
+
 // A dual write lands the prose and the graph as one changeset, absorbs its own
 // hashes so the document is not dirty against the graph, re-anchors the quoted
 // facts in the section, and puts the file back when the commit skips.

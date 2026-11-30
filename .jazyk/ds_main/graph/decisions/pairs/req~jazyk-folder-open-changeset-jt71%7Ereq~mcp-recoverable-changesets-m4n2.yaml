@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-open-changeset-jt71~req:mcp-recoverable-changesets-m4n2
+verdict: consistent
+statements:
+  req:jazyk-folder-open-changeset-jt71: c30ba21704cb01f9
+  req:mcp-recoverable-changesets-m4n2: 4cbc3519406d57fe

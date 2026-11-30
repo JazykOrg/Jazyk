@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-a-build-r1ph
+statement: Commits recompute relationships, state machines, and query membership.
+entities:
+- ent:derived-graph-data
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: Derived data recomputes (relationships, state machines, query membership),

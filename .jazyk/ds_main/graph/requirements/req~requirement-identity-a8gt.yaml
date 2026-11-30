@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:requirement-identity-a8gt
+statement: Use a stale anchor in the same section to identify an edited obligation. An ambiguous match requires an explicit requirement ID.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/identity
+  quote: A stale anchor in the same section identifies an edited obligation before minting another id. Ambiguous matches require an explicit id, never an arbitrary merge.

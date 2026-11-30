@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-ratification-hwvp
+requirement: req:diagnostic-ratification-prf1
+statement: Committing an unquoted authored fact creates one open ratification proposal for that fact and a separate blocked goal pointing to the same proposal.
+kind: positive
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/ratification-proposals
+  quote: A `derived` or `decree` fact has no sentence in the documents behind it. The commit that lands such a fact files one `ratification-pending` diagnostic on it, mechanically; the fact is a `provenance-pending` finding at every derivation, which the blocked [`ratify` goal](../goals/ratify.md) derives from. The diagnostic is the proposal; the goal is the count on the board. Each pending fact belongs to one open proposal.

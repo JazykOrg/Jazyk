@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-budgets-and-thresholds-t2dk
+requirement: req:graph-budgets-and-thresholds-qrgr
+statement: Given a goal resolves and reopens twice within one build on identical change evidence, the second reopen parks that goal.
+given: Given a goal resolves and reopens twice within one build on identical change evidence,
+then: the second reopen parks that goal.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/budgets-and-thresholds
+  quote: 'The reopen cycle count is one too: `REOPEN_CYCLES` is 2, the times a goal may be resolved and re-opened with the same `change` in one build before it parks'

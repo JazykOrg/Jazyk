@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-requirement-source-locations-pz4m
+requirement: req:gen-requirement-source-locations-5jj5
+statement: Given a requirement has multiple recorded sources, the generation package includes all of them.
+given: Given a requirement has multiple recorded sources,
+then: the generation package includes all of them.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/requirement-source-locations
+  quote: |-
+    Generation reads all requirement sources. The ledger hashes the requirement statement
+    text. A suggested requirement test name combines the immutable requirement ID and
+    that statement hash. Moving a source location leaves the ledger hash and suggested
+    test name unchanged.

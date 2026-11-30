@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-mcp-graph-gmrn
+statement: CLI MCP toolsets include compile, generate, verify, decompile, benchmark, chat and dedicated task runtime. All expands to compile, generate, verify, decompile and chat.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-mcp-graph
+  quote: '`jazyk mcp <toolsets>` serves the other [toolsets](./mcp.md#toolsets): `compile` claims goal batches ([compilation over MCP](./mcp.md#compilation-over-mcp)), `generate`, `verify`, `decompile`, `benchmark`, `chat`, and the dedicated task toolset `runtime`. `all` is `compile,generate,verify,decompile,chat`, the entry `jazyk init` writes.'

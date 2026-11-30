@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-claude-code-y46m
+statement: Claude adapter tool permissions go through the client. Jazyk workers apply their permission rules, and the adapter also reads Claude settings.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:jazyk
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/agents/claude-code
+  quote: |-
+    It asks the client for permission before every tool call, jazyk's tools included,
+      unless its permission mode bypasses that. Worker sessions answer by rule
+      ([permissions](#permissions)), so no Claude Code flag or setting is needed for
+      jazyk tools to run. The adapter reads the user's Claude Code settings (`user`,
+      `project`, `local` sources), so a rule there applies too.

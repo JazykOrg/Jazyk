@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-serving-bhqz~req:mcp-fn3r
+verdict: consistent
+statements:
+  req:compiler-the-serving-bhqz: 477e2cfe058ce365
+  req:mcp-fn3r: bdb34af435eb7d6d

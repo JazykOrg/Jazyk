@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-status-words-767a
+requirement: req:gen-status-words-v608
+statement: Given an otherwise current requirement row is partial, its simple reader-facing state displays failing.
+given: Given an otherwise current requirement row is partial,
+then: its simple reader-facing state displays failing.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-words
+  quote: |-
+    2. `failing`: status `failing` or `partial`.
+    3. `stale`: any `stale-*` status, or `missing` with reason `artifact-gone`.
+    4. `verified`: status `verified`.
+    5. `not built`: everything else (`missing` with reason `not-generated`,
+       `unimplemented`, `unverified`, a project with no ledger at all).

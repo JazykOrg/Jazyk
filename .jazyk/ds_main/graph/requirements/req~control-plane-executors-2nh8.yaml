@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-executors-2nh8
+statement: Batching resolves each goal kind’s executor and never puts multiple resolved executors in one batch. Trace, worker and build cost data retain executor and per-kind and per-class accounting.
+entities:
+- ent:scheduler
+- ent:batching
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/executors
+  quote: The scheduler resolves the executor per kind before it batches. Goals whose kinds resolve to different executors never share a batch ([batching](./reconciler.md#batching)), so every batch has exactly one executor. The resolved profile is recorded on the session's trace and its worker file, and per-kind cost accounting in `build.yaml` (`costs.by_kind`, `costs.by_class`) is what makes the choice informed.

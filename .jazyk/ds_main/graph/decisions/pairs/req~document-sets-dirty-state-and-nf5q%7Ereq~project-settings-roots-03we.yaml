@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-dirty-state-and-nf5q~req:project-settings-roots-03we
+verdict: consistent
+statements:
+  req:document-sets-dirty-state-and-nf5q: 11b7ec1d45a36d69
+  req:project-settings-roots-03we: d60f1db5423db4cb

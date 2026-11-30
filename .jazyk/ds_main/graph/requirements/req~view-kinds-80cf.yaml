@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-kinds-80cf
+statement: Communication views draw ordered messages with numbers and participants as boxes.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `communication` | requirements (ordered) | the same messages, numbered in order, the participants as boxes | flow, participants |'

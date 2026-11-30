@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:dedupe-candidates-verdicts-are-dw2q
+requirement: req:dedupe-candidates-verdicts-are-dxb8
+statement: A separate verdict is persisted with the committed graph score and survives a reload and unchanged checkpoint. A supported merge leaves a redirect in place of the absorbed endpoint, with no obsolete pair verdict.
+kind: boundary
+source:
+  doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/created-when/verdicts-are-remembered
+  quote: 'A kept pair must not be asked about again on every build: a no-op rebuild derives zero goals. Each pair kept apart is a decision in the graph, `graph/decisions/lookalikes/<a~b>.yaml` ([the .jazyk folder](../jazyk-folder.md#graphdecisionskindidyaml)), with the pair''s score at judgment. - Resolving the goal with `separate` writes the decision with the pair''s score at judgment. The score is the formula''s value over the graph as the session''s changeset commits (an alias the session added counts). A merge needs no decision: one of the ids is gone, and the pair with it.'

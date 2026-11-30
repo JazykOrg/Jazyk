@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-x7r8
+requirement: req:mcp-agent-setup-rasq
+statement: Coding-agent registration starts the jazyk server with mcp all. Canonical checklist setup writes the corresponding .mcp.json entry.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: 'Every coding agent that reads MCP configuration can run jazyk''s tools without the [IDE proxy](./acp.md#the-ide-proxy): its config gets one server entry named `jazyk` serving `jazyk mcp all`. Project checklist setup through [`jazyk init`](./cli.md#jazyk-init) and [`jazyk setup`](./cli.md#jazyk-setup) writes the canonical `.mcp.json` entry. Claude Code, VS Code, and Jazyk''s [agent context](./agent-context.md#mcp-servers) read that file.'

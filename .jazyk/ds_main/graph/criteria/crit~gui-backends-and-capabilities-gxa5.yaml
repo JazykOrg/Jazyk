@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-backends-and-capabilities-gxa5
+requirement: req:gui-backends-and-capabilities-4m01
+statement: Capabilities identifies project opening, document access and whether events stream, push or require refresh.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/backends-and-capabilities
+  quote: '`projects`: `list` (the server''s recent projects and a path input), `bundled` (the demo''s examples), `folder-picker` (the browser backend''s File System Access flow). - `docs`: `read` or `write`. - `events`: `stream` (the [event stream](#events)), `pushed` (trace events and chat events posted from work running in the page), `refetch` (no stream; the app refetches after every write).'

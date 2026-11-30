@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-tests-tie-criteria-to-the-qgm2
+requirement: req:gen-tests-tie-criteria-to-the-bqyw
+statement: Given one criterion fails within a multi-criterion requirement row, the result identifies that criterion and owning requirement and does not mark the requirement verified.
+given: Given one criterion fails within a multi-criterion requirement row,
+then: the result identifies that criterion and owning requirement and does not mark the requirement verified.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    Each [criterion](../compiler/model/criterion.md) derives a test, keyed by the criterion
+    id; the requirement it belongs to is the row that groups them, and the requirement
+    verifies when every criterion's test is green. Tests are written during generation
+    or explicit [binding](./bind.md). A failing test names the
+    criterion it verifies and the requirement above it.

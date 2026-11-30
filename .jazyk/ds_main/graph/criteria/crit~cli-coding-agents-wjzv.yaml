@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-coding-agents-wjzv
+requirement: req:cli-coding-agents-9crz
+statement: Setup sends reload to the already running daemon in the chosen home, verifies that Jazyk is enabled in that daemon’s provider list, and returns to the terminal. It starts neither a daemon, Desktop, nor an inference prompt.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/coding-agents
+  quote: Setup reloads only that existing daemon with `paseo --home <home> reload`, then returns to the terminal after verifying that server's provider list contains enabled Jazyk. It does not invoke `paseo <project>`, open Desktop, or start a daemon.

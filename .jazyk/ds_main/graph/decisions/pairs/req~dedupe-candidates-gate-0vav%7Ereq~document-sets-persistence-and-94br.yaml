@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:dedupe-candidates-gate-0vav~req:document-sets-persistence-and-94br
+verdict: consistent
+statements:
+  req:dedupe-candidates-gate-0vav: e9ff40b08e554d52
+  req:document-sets-persistence-and-94br: 2f40ae98d84cc973

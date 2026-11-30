@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-session-tasks-are-swept-when-be4m~req:gen-the-build-px2f
+verdict: consistent
+statements:
+  req:gen-session-tasks-are-swept-when-be4m: dbde55ab47685c76
+  req:gen-the-build-px2f: 2bd6ba43ee1ba6ac

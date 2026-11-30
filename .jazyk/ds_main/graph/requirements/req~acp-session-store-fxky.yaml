@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-session-store-fxky
+statement: ACP session/list returns newest-first recorded chats with title from opening prompt and updatedAt activity time, followed by mirrored runs.
+entities:
+- ent:acp-conversation-replay-and
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/sessions/session-store
+  quote: |-
+    `session/list` answers with the recorded conversations, newest first, each with the
+      first line of its opening prompt as `title` and its last activity as `updatedAt`.
+      A client renders that as a history row; without the timestamp the row cannot be
+      placed in time. The [mirrored runs](#mirroring-into-ides) follow the conversations
+      in the same list.

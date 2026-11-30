@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-model-api-rwjn
+statement: Set API to default chat_completions or responses using normal field precedence. Reasoning summary is auto, concise, detailed or omitted, with independent provider/model support and predispatch validation.
+entities:
+- ent:project-settings
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/model-api-selection
+  quote: '`[llm].api` selects `chat_completions` (default) or `responses`. `--llm-api` and `JAZYK_LLM_API` use the existing per-field configuration precedence. `[llm].reasoning_summary`, `--reasoning-summary`, and `JAZYK_REASONING_SUMMARY` select `auto`, `concise`, or `detailed`. An absent summary setting requests no summary. Summary support belongs to the exact provider and model. Responses support does not establish summary support. Invalid settings fail before dispatch.'

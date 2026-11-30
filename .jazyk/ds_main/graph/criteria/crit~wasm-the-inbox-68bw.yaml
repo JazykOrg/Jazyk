@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-the-inbox-68bw
+requirement: req:wasm-the-inbox-kph3
+statement: Start a browser build with a handling answer and an available model. An answer session receives the diagnostic, question and reply before the first goal batch.
+when: Start a browser build with a handling answer and an available model.
+then: An answer session receives the diagnostic, question and reply before the first goal batch.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-inbox
+  quote: '- The next build runs it. Before its first goal batch, a build in a tab runs one answer session per `handling` answer, on the page''s model, the way [sessions](#sessions) run: the `chat` serving, the prompt carrying the diagnostic, the question, the reply, and the subjects. The status moves to `handled` when the session ends, or `failed` with the error in `answer.error`. The build''s reply lists them under `answers`, and each session''s events reach the trace under the label `answer <diagnostic>`, in the build thread. The prose edits a session makes are dual writes: an open editor takes them in place and marks them "changed by your answer" ([editor](./gui.md#editor)).'

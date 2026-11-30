@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-73tm
+requirement: req:gui-api-nm12
+statement: Transcript detail returns metadata, outcome and elided events. The single-event endpoint returns the full selected event.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/trace/{stem}`: one whole transcript: the metadata, the outcome, and every event, elided the same way the live stream is ([jobs](#jobs)).'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-workflows-main-prompt-p5qr~req:agent-workflows-skill-gated-fnyw
+verdict: consistent
+statements:
+  req:agent-workflows-main-prompt-p5qr: 85d237d509ddfc94
+  req:agent-workflows-skill-gated-fnyw: c538d8967700433a

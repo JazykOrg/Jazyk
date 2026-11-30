@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-gzse
+statement: '`GET /api/requirements/{id}` returns the requirement and its verification status.'
+entities:
+- ent:gui-graph-inspection
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/requirements/{id}`: the requirement (statement, entities, edges, transition, provenance) and its verification status.'

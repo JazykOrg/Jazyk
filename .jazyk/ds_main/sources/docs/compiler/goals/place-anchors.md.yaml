@@ -1,0 +1,321 @@
+# Jazyk source: a document as the graph last reflected it, used to spot edits. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/source.json
+sections:
+  /the-place-anchors-goal:
+    title: The place-anchors goal
+    kind: root
+    order: 0
+    raw: |
+      # The place-anchors goal
+
+      `place-anchors` decides where the anchors that [alignment](../alignment.md#anchor-relocation)
+      could not place with certainty belong in one document. An anchor is a requirement's
+      `source` quote or an entity mention. The deterministic pass applies exact moves by
+      itself and leaves the rest as proposals
+      ([what applies and what is proposed](../alignment.md#what-applies-and-what-is-proposed));
+      this goal spends judgment on exactly those. For each proposal the session compares the
+      anchor's previous location and wording with the candidate sections and either places
+      the anchor as it stands, places it and marks it for re-evaluation, or leaves it
+      homeless. The session writes no entities, no requirements, no coverage, and no
+      diagnostics: it moves provenance and sets a flag, and the
+      [`reconcile-section`](./reconcile-section.md) goals that follow do the rest.
+
+      - Class: compile. Mandatory. Readiness tier 0.
+      - Unit: one document. Goal id `g:place-anchors:<doc path>`, e.g.
+        `g:place-anchors:docs/orders.md`.
+      - Skill: none. The contract paragraph carries the whole rule.
+    hash: 3258fa78d2440774
+  /the-place-anchors-goal/created-when:
+    title: Created when
+    kind: heading
+    order: 0
+    parent: /the-place-anchors-goal
+    raw: |
+      ## Created when
+
+      The board derives placement goals from pending alignment evidence
+      ([what needs building](../graph.md#what-needs-building)). Alignment compares the
+      stored sections with the current document and records a proposal when an anchor
+      still has candidates but needs a decision. Store evidence in
+      [`graph/alignment.yaml`](../jazyk-folder.md#graphalignmentyaml). Later edits
+      refresh candidates from the current sections. The `alignment-pending` finding
+      counts the proposals, and the goal's `change` carries the proposals for its
+      document. An anchor with no candidate follows the ordinary stale-source rules.
+
+      E.g.:
+
+      ```yaml
+      - kind: alignment-pending
+        subject: docs/orders.md
+        via: alignment
+        detail: {proposals: 3, ops: {edited: 1, split: 1, deleted: 1}}
+      ```
+
+      `cause` is the build's `edit` journal entry that first saw the document change, when
+      this machine's journal holds one ([goal derivation](../reconciler.md#goal-derivation)).
+      The document edit behind it is one of the [edit paths](../compilation.md#edit-paths).
+      One goal covers each document with outstanding proposals. Intake can write the
+      current section tree under `sources/` before placement. The pending record
+      preserves the exact historical source. Completing the goal clears its decided
+      proposals and lets [reconciliation](./reconcile-section.md) proceed for affected
+      sections. A later edit can open the goal again.
+    hash: 1ffe1c765ac2f5d1
+  /the-place-anchors-goal/created-when/code-block-1:
+    title: yaml
+    kind: code-block
+    order: 0
+    parent: /the-place-anchors-goal/created-when
+    raw: |-
+      ```yaml
+      - kind: alignment-pending
+        subject: docs/orders.md
+        via: alignment
+        detail: {proposals: 3, ops: {edited: 1, split: 1, deleted: 1}}
+      ```
+    hash: eb8b23ab0ede7eb7
+  /the-place-anchors-goal/gate:
+    title: Gate
+    kind: heading
+    order: 2
+    parent: /the-place-anchors-goal
+    raw: |
+      ## Gate
+
+      Every proposal computed for the document is decided, by a `place_anchor` or
+      `orphan_anchor` staged in the session or already committed:
+
+      - `mark_goal_done({goal, justification})` is validated against the block plus what the
+        session has staged. While one proposal is undecided the claim is rejected with
+        `undecided-proposal`, naming each one.
+      - `done` runs the same gate over every goal in the batch
+        ([validation gates](../graph.md#validation-gates)), on top of the per-mutation gates:
+        a replacement `quote` supplied to `place_anchor` must locate whitespace-insensitively
+        in the target section. Omitting `quote` retains the stored wording. If that wording
+        no longer locates, the moved anchor stays pending reevaluation by `reconcile-section`.
+        An entity with several proposed mentions is decided by one call.
+      - Ending an MCP session without `done` leaves accepted placements staged for
+        [recovery](../../frontends/mcp.md#recoverable-changesets). Use
+        `done({checkpoint: true})` to save valid partial work while unclaimed goals remain
+        open. An undecided proposal still prevents claiming the goal
+        ([commit](../sessions.md#commit)).
+      - `mark_goal_failed({goal, reason})` is for a document whose candidates make no sense
+        together (the text was replaced wholesale). A failed goal becomes a `goal-failed`
+        [diagnostic](../model/diagnostic.md) on the document; the anchors stay where they were, their quotes do not
+        locate, and the `stale-provenance` [check](../compilation.md#checks) reports them
+        until a human edits the document or a later session decides.
+
+      The placement commit clears the decided proposal. A placement whose stored quote
+      does not locate in its new section is an `anchor-stale` finding on the target section.
+      That section's `reconcile-section` goal lists the anchor as stale
+      ([created when](./reconcile-section.md#created-when)). A `reevaluate: true`
+      placement records pending reevaluation. The target section derives
+      `reconcile-section` even when the replacement quote locates. An orphaned anchor is
+      stale on the nearest surviving ancestor of its old section, or the document's root
+      section, so reconciliation can re-record or delete the fact.
+
+      The reevaluation flag belongs to the exact placed requirement source, including
+      its quote. Other sources of the same requirement retain their own placement and
+      reevaluation state.
+    hash: ec9ee49551eda553
+  /the-place-anchors-goal/hints:
+    title: Hints
+    kind: heading
+    order: 3
+    parent: /the-place-anchors-goal
+    raw: |
+      ## Hints
+
+      Computed by the harness and rendered under the goal block:
+
+      - The proposal count and the section changes that explain them: `moved`, `split`,
+        `merged`, `edited`, `deleted`, each with its similarity
+        ([phases](../alignment.md#phases)).
+      - Per proposal: the anchor's kind (requirement or mention), the candidate count, and
+        whether the stored quote locates in the best candidate. `quote locates: yes` means
+        placing as-is is the likely outcome; `no` means the wording changed and
+        `reevaluate: true` or a fresh quote is likely.
+      - `load docs/<doc>#/<ref>` for a candidate section whose body is not in the loaded
+        set.
+      - The tools that resolve the kind: `place_anchor` with `reevaluate`, `orphan_anchor`.
+    hash: 1b582dc2bd5592b9
+  /the-place-anchors-goal/readiness:
+    title: Readiness
+    kind: heading
+    order: 1
+    parent: /the-place-anchors-goal
+    raw: |
+      ## Readiness
+
+      - Placement runs at tier zero ([readiness](../reconciler.md#readiness)). A
+        document with pending alignment must settle its anchors before ingestion so
+        extraction can reuse the existing requirements.
+      - Locality is the document ([batching](../reconciler.md#batching)). A batch is one
+        document's goal. Several documents' goals share a session only when their proposals
+        are few and their loaded sets fit the context budget together.
+      - Parked placement resumes first on the next build. Open or parked placement
+        goals keep tier one gated. A failed placement blocks only its document's
+        sections.
+    hash: c73bcb0af139fd1c
+  /the-place-anchors-goal/source-identity:
+    title: Source identity
+    kind: heading
+    order: 6
+    parent: /the-place-anchors-goal
+    raw: |-
+      ## Source identity
+
+      An anchor names one requirement source, including its document, section, and quote.
+      Placement or orphaning changes only that source and preserves the other locations.
+
+      `place_anchor` and `orphan_anchor` accept `from: {doc, section, quote}` to
+      select one source. A requirement with several proposals requires this selector.
+      Completion and proposal retirement identify each source by its quote as well as
+      its document and section.
+
+      `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.
+    hash: 5c22ac1643417a1f
+  /the-place-anchors-goal/tools:
+    title: Tools
+    kind: heading
+    order: 5
+    parent: /the-place-anchors-goal
+    raw: |
+      ## Tools
+
+      `inspect_input` reads a selected file's byte identity and processing decision without parsing it.
+
+      The `place-anchors` toolset ([toolsets](../tools.md#toolsets)):
+
+      - The [read tools](../tools.md#read-tools): `load`, `expand`, `unload`, `graph_status`,
+        `search`, `read_section`, `get_entity`, `get_view`, `diagnostics`.
+      - The [goal tools](../tools.md#goal-tools): `mark_goal_done`, `mark_goal_failed`,
+        `load_skill`, `done`.
+      - `place_anchor({id, section, quote?, reevaluate})`: moves the anchor to `section`. A
+        `quote` must locate there and becomes the stored quote; without one the stored quote
+        stays. An entity listed with several mentions is decided once; all of them move.
+        `reevaluate: true` records pending reevaluation so the target `reconcile-section`
+        goal re-reads the anchor. An unlocatable stored quote also makes the anchor stale.
+      - `orphan_anchor({id})`: no home. The anchor stays where it was, listed as stale for the
+        document, and the `reconcile-section` goal that sees it re-records or deletes the
+        fact.
+      - [`report_feedback`](../tools.md#feedback-tool).
+
+      No entity or requirement mutation, no `set_coverage`, no `report_diagnostic`: the
+      session places, it does not extract or judge. The rule of thumb the contract states:
+      place as-is when the same statement is made in a place that still governs the same
+      subject; re-evaluate when the wording, the scope, or the surrounding section changed
+      the meaning; orphan when the statement is gone. An orphaned anchor loses its id and its
+      history once the following session deletes it, so placing wins whenever a candidate
+      holds the statement, and re-evaluating costs one re-check, never information.
+    hash: a96e9f4a0a2839af
+  /the-place-anchors-goal/what-the-model-sees:
+    title: What the model sees
+    kind: heading
+    order: 4
+    parent: /the-place-anchors-goal
+    raw: |
+      ## What the model sees
+
+      The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
+      agent contract, the project block, the goals block, the loaded set. The goal block
+      carries the contract paragraph from
+      [`prompts/goals/place-anchors.md`](./prompts/goals/place-anchors.md): read the section changes
+      first; decide exactly one outcome per proposal; place as-is when the same statement is
+      made in a place that still governs the same subject; re-evaluate when the wording, the
+      scope, or the surrounding section changed what it means; orphan when no candidate makes
+      the statement any more; prefer placing over orphaning, and re-evaluating over placing
+      as-is when in doubt about meaning; a candidate that differs only in spelling,
+      punctuation, formatting, or list position means the same thing; write nothing else.
+      Then the change in one line, the gate in one line, and the hints. No skill is active
+      unless the batch holds another kind.
+
+      The initially loaded set holds `alignment:<document>` in full, followed by
+      candidate section stubs. The alignment item is also available through `load`.
+      Its budgeted body holds:
+
+      - The section changes block: every operation the deterministic pass computed for the
+        document and for the old sections whose anchors it holds, so the model knows whether
+        it is looking at a rename, a move, a split, or a merge before it reads a quote.
+      - The proposals, one item per anchor: the requirement's `statement` or the entity's
+        name, the previous location and the stored quote with its old excerpt, and the
+        candidates in descending similarity, capped at three per anchor, each with its
+        section reference, title, similarity, whether the quote locates, the `nearest` text
+        when it does not, and an excerpt of up to three lines of context on each side. An
+        over-budget excerpt truncates with a `read_section` pointer
+        ([policy](../context.md#policy)).
+      - The candidate sections as stubs, loadable by handle.
+
+      E.g.:
+
+      ```
+      ## Goals
+      - [g:place-anchors:docs/orders.md] mandatory
+        [contract paragraph]
+        Change: 3 proposals (1 edited, 1 split, 1 deleted), aligned in g412.
+        Gate: every proposal decided.
+        Hints: req:orders-6 quote locates in candidate 1; ent:hold mention: 2 candidates;
+        load docs/orders.md#/orders/expiry
+
+      ## Loaded (6.1k of 24k chars)
+      - alignment:docs/orders.md   3 proposals, 3 section changes
+      - docs/orders.md#/orders/expiry   stub   [loadable: h:docs/orders.md#/orders/expiry:body]
+      Skills: none active; extraction, judgment, flow-views, structural-views, abstraction, conformance (load_skill)
+      ```
+
+      `jazyk preview <goal>` renders the prompt before it is spent
+      ([preview](../sessions.md#preview)).
+    hash: 5f25abbbfe2a81fa
+  /the-place-anchors-goal/what-the-model-sees/code-block-1:
+    title: ''
+    kind: code-block
+    order: 0
+    parent: /the-place-anchors-goal/what-the-model-sees
+    raw: |-
+      ```
+      ## Goals
+      - [g:place-anchors:docs/orders.md] mandatory
+        [contract paragraph]
+        Change: 3 proposals (1 edited, 1 split, 1 deleted), aligned in g412.
+        Gate: every proposal decided.
+        Hints: req:orders-6 quote locates in candidate 1; ent:hold mention: 2 candidates;
+        load docs/orders.md#/orders/expiry
+
+      ## Loaded (6.1k of 24k chars)
+      - alignment:docs/orders.md   3 proposals, 3 section changes
+      - docs/orders.md#/orders/expiry   stub   [loadable: h:docs/orders.md#/orders/expiry:body]
+      Skills: none active; extraction, judgment, flow-views, structural-views, abstraction, conformance (load_skill)
+      ```
+    hash: ded4fca2967f4053
+coverage:
+  /the-place-anchors-goal:
+    state: covered
+    note: Quoted requirements req:place-anchors-hdff, req:place-anchors-ynx8 cover the section’s stated behavior.
+    claimedBy: g348
+  /the-place-anchors-goal/created-when:
+    state: covered
+    note: Quoted requirements req:place-anchors-created-when-2dn9, req:place-anchors-created-when-hzp3 cover the section’s stated behavior.
+    claimedBy: g348
+  /the-place-anchors-goal/gate:
+    state: covered
+    note: The exact current quotes account for the scoped pending reevaluation and independent ownership of sibling sources.
+    claimedBy: g36
+  /the-place-anchors-goal/hints:
+    state: covered
+    note: Quoted requirements req:place-anchors-hints-swnh cover the section’s stated behavior.
+    claimedBy: g349
+  /the-place-anchors-goal/readiness:
+    state: covered
+    note: Quoted requirements req:place-anchors-readiness-pe19 cover the section’s stated behavior.
+    claimedBy: g348
+  /the-place-anchors-goal/source-identity:
+    state: covered
+    note: Quoted requirements req:place-anchors-source-identity-47e4, req:place-anchors-source-identity-ctga cover the section’s stated behavior.
+    claimedBy: g352
+  /the-place-anchors-goal/tools:
+    state: covered
+    note: Quoted requirements req:place-anchors-tools-kqa5, req:place-anchors-tools-d2bd cover the section’s stated behavior.
+    claimedBy: g352
+  /the-place-anchors-goal/what-the-model-sees:
+    state: covered
+    note: The corrected link target and display label occur within the exact quote. The surrounding prompt contract retains its existing meaning.
+    claimedBy: g863

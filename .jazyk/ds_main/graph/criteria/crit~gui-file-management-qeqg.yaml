@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-file-management-qeqg
+requirement: req:gui-file-management-yhq2
+statement: Move skips absolute URLs, code, prose, external docs and binary links, and returns the changed files. Deletion leaves existing links untouched.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/file-management
+  quote: Absolute web URLs, code examples and prose mentions are unchanged. Documents outside the project and binary document links cannot be rewritten. The response lists updated files and these limits are shown before a move. Deleting a file does not delete references to it.

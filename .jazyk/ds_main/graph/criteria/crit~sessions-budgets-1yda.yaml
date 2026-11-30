@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-budgets-1yda
+requirement: req:sessions-budgets-63y5
+statement: Given a derive-criteria batch lists additional requirements, its staging allowance adds three mutations per listed requirement to the 1024-mutation base.
+given: Given a derive-criteria batch lists additional requirements,
+then: its staging allowance adds three mutations per listed requirement to the 1024-mutation base.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: '- Staged mutations per session: 1024, raised for a session holding an [`abstract-entity`](./goals/abstract-entity.md) goal over a requirement count to 1024 plus that count: a split stages one move per grouped statement. A [`derive-criteria`](./goals/derive-criteria.md) goal raises it by three per listed requirement, the density the criteria skill asks for. Enforced by the tool serving.'

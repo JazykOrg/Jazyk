@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-vwpf
+requirement: req:mcp-agent-setup-6mcv
+statement: A detected Zed installation offers an agent setup row and stores Jazyk under context_servers in .zed/settings.json.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `zed` | Zed''s agent | Zed installed | project file | `.zed/settings.json` (`context_servers`) |'

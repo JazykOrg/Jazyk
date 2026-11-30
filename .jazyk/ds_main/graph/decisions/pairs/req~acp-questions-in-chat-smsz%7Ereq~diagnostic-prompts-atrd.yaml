@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-questions-in-chat-smsz~req:diagnostic-prompts-atrd
+verdict: consistent
+statements:
+  req:acp-questions-in-chat-smsz: 78cb3e7fa01a6f0b
+  req:diagnostic-prompts-atrd: 54eafcc00a3caeb7

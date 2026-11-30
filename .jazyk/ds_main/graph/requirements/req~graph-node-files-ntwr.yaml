@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-node-files-ntwr
+statement: Node YAML holds kind and schema headers, the full ID, fixed-order fields and sorted maps, ending with a newline.
+entities:
+- ent:graph-store-format
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: A file starts with its two header comment lines, then the node's full `id`, then the node's fields in a fixed order, maps sorted by key, ending in a newline, so a file read alone, piped, or pasted says what it is and which node it is.

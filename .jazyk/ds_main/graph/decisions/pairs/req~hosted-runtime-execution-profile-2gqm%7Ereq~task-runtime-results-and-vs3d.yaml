@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-execution-profile-2gqm~req:task-runtime-results-and-vs3d
+verdict: consistent
+statements:
+  req:hosted-runtime-execution-profile-2gqm: 29cdfd32976ba250
+  req:task-runtime-results-and-vs3d: 9d76cb064fe824e7

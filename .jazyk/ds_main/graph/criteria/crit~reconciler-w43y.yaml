@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-w43y
+requirement: req:reconciler-jzb3
+statement: Given a prompt proposes additional work without a corresponding graph or document change, only harness-derived work is scheduled and the model can resolve, fail or park its assigned goals.
+given: Given a prompt proposes additional work without a corresponding graph or document change,
+then: only harness-derived work is scheduled and the model can resolve, fail or park its assigned goals.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler
+  quote: 'The reconciler drives [compilation](./compilation.md). It compares the documents (desired state) against the graph (observed state), derives the goals that separate the two, and schedules [sessions](./sessions.md) until no mandatory goal remains. It is deterministic code. The model never decides what is stale, what work exists, or what runs next: it resolves, fails, or parks the goals it is handed ([division of labor](./compiler.md#division-of-labor)).'

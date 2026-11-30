@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-goal-board-7drw
+requirement: req:compiler-the-goal-board-wtes
+statement: Change a document sentence describing an existing requirement. The goal board exposes reconciliation for the graph fact affected by that revision.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-goal-board
+  quote: Compile goals bring the graph in line with the documents ([`reconcile-section`](./goals/reconcile-section.md), [`rejudge-pair`](./goals/rejudge-pair.md), [`retrace`](./goals/retrace.md), and the rest).

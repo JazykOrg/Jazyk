@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-what-applies-and-what-vgn2
+requirement: req:alignment-what-applies-and-what-vxab
+statement: Given an exact section move changes the document path and the quote still locates, alignment updates the source document and section in one align journal entry, carries coverage, and keeps the quote unchanged.
+given: Given an exact section move changes the document path and the quote still locates,
+then: alignment updates the source document and section in one align journal entry, carries coverage, and keeps the quote unchanged.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
+  quote: |-
+    Exact moves apply mechanically: the anchor's `section` (and `doc`, for a move across
+      files) is rewritten, the quote is untouched because it still locates, coverage
+      carries to the new reference, and nothing is dirty. The rewrites are journaled as one
+      `align` entry per build. An `unchanged` section keeps its coverage the same way, so
+      a heading level change or a trailing blank line dirties nothing.

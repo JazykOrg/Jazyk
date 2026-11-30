@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-skill-gated-83cr
+requirement: req:agent-workflows-skill-gated-1mw4
+statement: Restore a checkpoint and reopen a hosted conversation after unlocking skills. The catalog reflects recorded checkpoint or conversation skill history.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/skill-gated-tools
+  quote: The read skills are part of the serving's checkpoint, so a restored execution keeps its catalog. A hosted conversation also reapplies the skills its history read when it reopens its serving.

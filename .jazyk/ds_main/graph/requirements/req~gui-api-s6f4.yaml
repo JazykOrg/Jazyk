@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-s6f4
+statement: View detail expansion adds descendant members up to the requested depth with their depth and parent, re-lifts relationships, and reports applied depth and whether deeper detail exists.
+entities:
+- ent:gui-graph-inspection
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`?detail=N` is the [explorer''s](#explore) detail: every drawn entity''s children join the members N levels down, each marked `detail` with the level it came in at and `parent` set, and the arrows lift to the wider set by the same code. The reply''s `detail` is the number of levels applied (the expansion stops where the tree ends) and `deeper` says whether one more level would draw anything.'

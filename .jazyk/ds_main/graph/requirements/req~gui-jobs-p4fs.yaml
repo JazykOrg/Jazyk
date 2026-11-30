@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-p4fs
+statement: The `gen` job develops source and tests together under the generation contract, letting the agent order source work and checks.
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: The `gen` job develops source and tests together through the [generation contract](../consumers/gen.md). It does not run a binding phase first. The agent chooses the order of source work and checks, as in the CLI and ACP.

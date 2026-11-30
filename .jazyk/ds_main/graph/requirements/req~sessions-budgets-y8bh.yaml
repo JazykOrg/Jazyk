@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-budgets-y8bh
+statement: Twenty consecutive tool errors stop the worker. The serving refuses a third unchanged repeated read.
+entities:
+- ent:session-execution
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: '- Consecutive tool errors: 20. Successful calls reset the count. Unchanged repeated reads still stop on the third identical call. These guards detect lack of progress.'

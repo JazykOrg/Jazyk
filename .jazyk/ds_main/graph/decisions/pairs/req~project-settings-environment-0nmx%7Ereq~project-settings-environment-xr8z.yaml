@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:project-settings-environment-0nmx~req:project-settings-environment-xr8z
+verdict: consistent
+statements:
+  req:project-settings-environment-0nmx: 65ed609bb1f1a993
+  req:project-settings-environment-xr8z: de52998e6b6252b3

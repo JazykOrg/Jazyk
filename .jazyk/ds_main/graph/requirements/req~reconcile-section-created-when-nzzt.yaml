@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconcile-section-created-when-nzzt
+statement: A requirement source or entity mention whose quote no longer locates in its section on disk creates reconciliation work for the owning section. A requirement source pending reevaluation from place_anchor opens the same work even when its quote still locates. Read the pending anchor in context to decide whether the requirement still holds. An orphaned anchor lands on the nearest surviving ancestor of its old section. The anchor-stale finding lists the anchor IDs in detail.anchors. A section with a body of its own and unprocessed coverage derives reconciliation work with change.unprocessed set to true.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/created-when
+  quote: |-
+    `anchor-stale`: a requirement `source` or an entity mention whose quote no longer
+      locates in the section on disk, or a requirement anchor pending reevaluation from
+      `place_anchor` ([place-anchors](./place-anchors.md#gate)). A pending anchor can
+      already have a quote that locates. Read it in context to decide whether the
+      requirement still holds. An orphaned anchor lands on the nearest surviving
+      ancestor of its old section. `detail.anchors` lists the anchor IDs.
+    - Unprocessed coverage: a section with a body of its own whose coverage is
+      `unprocessed` derives the goal ([coverage](../compilation.md#coverage)); its `change`
+      is `{unprocessed: true}`.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-fragmentation-reports-23p7
+requirement: req:docsgen-fragmentation-reports-t438
+statement: Generate fragmentation when all entities occur in one document each. The report gives its empty state and remains reachable from the index.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/fragmentation-reports
+  quote: Fragmentation is a query over the `mentions` [axis](../compiler/context.md#axes), nothing more. Entities mentioned in one document only are left out; an empty report says so. The index links it.

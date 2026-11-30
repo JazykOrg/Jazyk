@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-wording-bbja
+requirement: req:statements-wording-4sd5
+statement: Reword an open requirement through its existing ID. Its requirement identity is preserved without deleting and recreating the same natural key.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: Rewording an existing requirement is `update_requirement` on its id, never a second upsert. A key deleted and recreated across builds is `unstable-extraction`; see [flip detection](../reconciler.md#flip-detection).

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-repository-validation-t6s9
+statement: Check the standalone WASM library for portable engine changes.
+entities:
+- ent:repository-validation
+sources:
+- doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Changes to portable engine code also require `cargo check --locked --target wasm32-unknown-unknown --lib` in `bootstrap/`.

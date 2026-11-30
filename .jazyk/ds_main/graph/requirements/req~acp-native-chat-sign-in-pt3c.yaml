@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-native-chat-sign-in-pt3c
+statement: The existing chat uses the newly saved provider on its next message, and expired grants trigger browser sign-in. Explicit chat configuration can use an endpoint without Cloud authorization; compiler endpoints do not configure chat.
+entities:
+- ent:acp-chat-provider-setup
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/native-chat-sign-in
+  quote: |-
+    The next message in the existing IDE chat uses the saved provider. Expired Cloud
+    grants open browser sign-in on the next message. Explicit chat CLI or environment
+    endpoint configuration continues to work without Cloud sign-in. Project and global compiler endpoints do not opt chat into inference.

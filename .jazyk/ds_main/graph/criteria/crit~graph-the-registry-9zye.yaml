@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-registry-9zye
+requirement: req:graph-the-registry-j8js
+statement: Given the registry row for the state-machine size limit is inspected, it names both thresholds and specifies abstraction on the machine's subject.
+given: Given the registry row for the state-machine size limit is inspected,
+then: it names both thresholds and specifies abstraction on the machine's subject.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: A new limit joins the table with both thresholds and the goal that resolves it. A state machine over its cap opens `abstract-entity` on its subject, because the machine derives from the subject's requirements.

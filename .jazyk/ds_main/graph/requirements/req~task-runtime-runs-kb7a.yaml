@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-runs-kb7a
+statement: Docker, Podman and hosted share tasks, results and cancellation, with browser execution unavailable. Local Docker/Podman requires no account. Hosted project commands do not run on the API server.
+entities:
+- ent:task-execution
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs
+  quote: Local Docker, Podman, and hosted execution share task, manifest, result, and cancellation contracts. Browser-only execution returns unavailable. Local execution requires no Cloud account. A project command never runs on the hosted API server.

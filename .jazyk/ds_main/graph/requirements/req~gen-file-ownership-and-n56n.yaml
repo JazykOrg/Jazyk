@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-n56n
+statement: Generation packages provide file paths with the statements they realize so workers can compose previously generated parts.
+entities:
+- ent:file-ownership-and-conventions
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - The goal package names those files with the statements they carry, not just their
+      paths. A composite deliverable is assembled from parts other sessions wrote, and a path
+      alone says nothing about what is inside; the statements do, and they are what the
+      graph already knows. So the entry per entity is its `files` and what each set
+      `holds`, and the session composing them reads or imports those paths knowing what they
+      contain.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-edit-effects-bdqc~req:mcp-compilation-over-mcp-rmww
+verdict: consistent
+statements:
+  req:acp-edit-effects-bdqc: 65da666906789bbd
+  req:mcp-compilation-over-mcp-rmww: ffbdc551e221281b

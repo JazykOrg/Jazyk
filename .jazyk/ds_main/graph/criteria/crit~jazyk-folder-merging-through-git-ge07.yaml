@@ -1,0 +1,29 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-merging-through-git-ge07
+requirement: req:jazyk-folder-merging-through-git-dbfs
+statement: Given a graph merge has differing source text on both sides, the driver keeps current-side text and queues the affected section for reconciliation.
+given: Given a graph merge has differing source text on both sides,
+then: the driver keeps current-side text and queues the affected section for reconciliation.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/merging-through-git
+  quote: |-
+    What still meets in one file is a real overlap: both places changed the same node,
+    decision, source, or ledger row. The merge driver `jazyk merge-file` merges such a file
+    field by field:
+
+    - Fields only one side changed take that side.
+    - Lists that are sets (`aliases`, `entities`, `members`) take the union.
+    - A ledger row takes the side with the newer verdict (`lastRun`).
+    - A decision both sides changed differently keeps the current branch's value. A
+      decision whose hashes no longer match the merged graph simply lapses, and its
+      question comes back.
+    - A source section both sides changed differently keeps the current branch's text and
+      is listed for the next build to reconcile, as below.
+    - Any other field both sides changed differently keeps the current branch's value, and
+      the driver lists the node's source sections in the set's `local/merged.yaml`. The
+      next load drops those sections' `hash` in `sources/`, so the build sees them as
+      changed and reconciles them again. Nothing is chosen silently. (The driver cannot
+      edit `sources/` itself: git writes the merged tree after every driver has run.)

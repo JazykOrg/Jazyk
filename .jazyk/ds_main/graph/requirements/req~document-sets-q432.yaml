@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-q432
+statement: A project opens all named document sets together. Each owns independent graph, ledger, diagnostics, diagrams and compilation state. Files stay at their chosen paths.
+entities:
+- ent:document-set
+- ent:semantic-graph
+- ent:diagram
+edges:
+- a: ent:document-set
+  b: ent:semantic-graph
+  type: composition
+- a: ent:document-set
+  b: ent:diagram
+  type: composition
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets
+  quote: A project contains independent named document sets. Each set has its own graph, ledger, diagnostics, diagrams, and compile state. The project opens every set together. Documents and source files keep their chosen locations.

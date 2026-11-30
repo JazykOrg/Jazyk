@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-preview-r6sg
+requirement: req:sessions-preview-m0bv
+statement: Given inputs and selected batch are unchanged across two preview calls, both render the same prompt and tools without starting inference or changing graph state.
+given: Given inputs and selected batch are unchanged across two preview calls,
+then: both render the same prompt and tools without starting inference or changing graph state.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/preview
+  quote: Every session prompt is assembled deterministically, so it can be shown before it is spent. [`jazyk preview`](../frontends/cli.md#jazyk-preview) renders the next session's prompt exactly as the model would receive it; `jazyk preview <goal|target>` renders the batch that goal would join, or the batch of the first ready goal on that target. The [GUI](../frontends/gui.md#editor-specification) shows the same pane before a release in `manual` mode, and from a board card. The rendering is the same code that runs the session, it makes no LLM call, and it writes nothing.

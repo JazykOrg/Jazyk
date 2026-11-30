@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pm-stable-ids-are-the-05p1
+statement: Re-sync updates existing ID-matched items idempotently. Entity redirects merge old items into the survivor.
+entities:
+- ent:project-management
+sources:
+- doc: docs/consumers/pm.md
+  section: /project-management/stable-ids-are-the-traceability-key
+  quote: |-
+    Re-syncing is idempotent: an existing key
+    updates its item and creates no duplicates. A merged entity leaves a redirect
+    ([mutations](../compiler/graph.md#mutations)); the sync follows it and folds the absorbed
+    item into the survivor's.

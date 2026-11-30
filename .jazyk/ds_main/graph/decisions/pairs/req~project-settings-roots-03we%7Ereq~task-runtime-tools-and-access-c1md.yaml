@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:project-settings-roots-03we~req:task-runtime-tools-and-access-c1md
+verdict: consistent
+statements:
+  req:project-settings-roots-03we: d60f1db5423db4cb
+  req:task-runtime-tools-and-access-c1md: 3a0d24e39377e398

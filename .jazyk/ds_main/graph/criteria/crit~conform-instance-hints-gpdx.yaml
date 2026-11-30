@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:conform-instance-hints-gpdx
+requirement: req:conform-instance-hints-gds8
+statement: Open conformance for an instance with inherited attributes and an existing finding. Hints show its type, links, cardinality, concrete instance values and finding.
+kind: positive
+source:
+  doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal/hints
+  quote: 'Computed by the harness and rendered under the goal block: - The type and what changed, from the finding''s `detail`. - The type''s declared attributes with their types, its generalizations, and the relationships between the type and the linked instances'' types with their cardinalities ([types](../model/relationship.md#types)). - The instance''s values and links side by side with the declaration each must match. - The mechanical findings already filed on the instance (attribute names), and any other open `nonconformant-instance` diagnostic on it. - The sibling instances of the type in the batch, so a pattern is filed once on the type. - `load ent:<instance>`, `load ent:<type>`, `skill conformance`, and the tools: `update_entity` on the instance, `update_requirement` on the example''s requirement, `report_diagnostic` `nonconformant-instance`.'

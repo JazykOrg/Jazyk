@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-gitignore-d32g~req:jazyk-folder-local-tnjy
+verdict: consistent
+statements:
+  req:jazyk-folder-gitignore-d32g: a44c563c09a11b53
+  req:jazyk-folder-local-tnjy: 68820402cab58a09

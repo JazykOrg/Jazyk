@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-storage-layout-c4qv
+statement: The set local folder holds build and control state, journals, workers, leases, drafts, and locks.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: '`local/` holds what this checkout''s runs leave behind and the next run on the same checkout reads: `build.yaml`, `control.yaml`, `journal/`, workers, leases, drafts, and the locks.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-staged-mutations-2g7e
+statement: Read and status replies use the session’s committed snapshot and flag touched nodes with pending staged mutations.
+entities:
+- ent:session-changeset
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/staged-mutations
+  quote: Read tools show the committed snapshot the session began with, not the staged mutations. While mutations are staged, every read reply and every status line touching a staged node carries a note saying so, so a session that reads back a node it just staged a delete for does not conclude the delete was lost.

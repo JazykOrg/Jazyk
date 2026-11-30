@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-report-8zs6
+statement: Completed worker rounds or received judge replies establish measurement. An unparseable received judgment fails grading.
+entities:
+- ent:benchmark-report-metrics
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: 'Completed worker rounds and received judge replies establish that a case was measured. Token accounting is not proof of receipt: an ACP child can return a judgment without updating the parent''s token counter. An unparseable judgment is still a received reply and is graded as a failure, not as an absent completion.'

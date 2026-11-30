@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-referenced-assets-zgv3
+requirement: req:gen-referenced-assets-kmjk
+statement: Given a quoted criterion refers to a local asset through a reference definition elsewhere in the same document, the inventory finds that anchored input while ignoring apparent links in code and raw HTML.
+given: Given a quoted criterion refers to a local asset through a reference definition elsewhere in the same document,
+then: the inventory finds that anchored input while ignoring apparent links in code and raw HTML.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    Quoted requirements, their criteria, entity mentions and quoted attributes can name
+    local input files. Markdown links and images, including reference-style links, name
+    these inputs. The quote limits which references belong to the fact. Reference
+    definitions may occur elsewhere in the same document. Inline code, fenced code and
+    raw HTML do not declare inputs.
+    Directory navigation links do not declare input files.

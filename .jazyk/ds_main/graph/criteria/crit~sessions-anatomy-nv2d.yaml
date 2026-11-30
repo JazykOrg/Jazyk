@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-anatomy-nv2d
+requirement: req:sessions-anatomy-k5y1
+statement: Given a new batch starts after another session finishes, its preview shows its own freshly assembled prompt and tool reads supply further context.
+given: Given a new batch starts after another session finishes,
+then: its preview shows its own freshly assembled prompt and tool reads supply further context.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/anatomy
+  quote: A session starts with fresh context. Nothing carries over from an earlier session except the graph itself, so a retry is a clean run, and what the model saw is exactly what the prompt and the tool replies rendered ([preview](#preview)).

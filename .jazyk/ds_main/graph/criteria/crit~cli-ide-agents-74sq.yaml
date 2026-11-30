@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-ide-agents-74sq
+requirement: req:cli-ide-agents-c2df
+statement: Selecting a supported external IDE agent installs the LSP adapter, writes Jazyk MCP in that agent’s project config, installs its available extension on VS Code or Cursor, and leaves interaction to the agent’s ordinary IDE UI.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/ide-agents
+  quote: A supported external agent installs the LSP adapter and configures Jazyk MCP in that agent's own project file. VS Code and Cursor install the agent's extension when one is available. The user opens that agent's normal IDE interface.

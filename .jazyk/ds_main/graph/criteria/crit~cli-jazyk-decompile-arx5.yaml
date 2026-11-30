@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-decompile-arx5
+requirement: req:cli-jazyk-decompile-k76f
+statement: Only explicit CLI or GUI decompilation actions start drafting. A compiler board scan lists no decompilation goal and automatic mode does not start it.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-decompile
+  quote: Decompilation is not a board goal and has no auto mode; this command and the GUI's decompile action are the only triggers.

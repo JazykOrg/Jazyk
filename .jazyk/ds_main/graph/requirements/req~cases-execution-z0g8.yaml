@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cases-execution-z0g8
+statement: The regular benchmark uses one goal session with build prompt, budget, toolset and completion gates. Verification runs the LLM judge over a planted ledger row.
+entities:
+- ent:benchmark-sandbox-execution
+- ent:benchmark
+sources:
+- doc: docs/benchmark/cases.md
+  section: /cases/execution
+  quote: |-
+    For a regular benchmark turn the harness runs one session for `goal.kind` on
+      `goal.target`. It assembles the build's
+      [prompt](../compiler/sessions.md#the-prompt),
+      [toolset](../compiler/tools.md#toolsets) and
+      [budgets](../compiler/sessions.md#budgets). The
+      [goal gate](../compiler/graph.md#validation-gates) runs at `mark_goal_done` and
+      `done` as in a build
+      ([resolving, failing, parking](../compiler/sessions.md#resolving-failing-parking)).
+      A `verify` benchmark runs the LLM judge against a planted ledger row.

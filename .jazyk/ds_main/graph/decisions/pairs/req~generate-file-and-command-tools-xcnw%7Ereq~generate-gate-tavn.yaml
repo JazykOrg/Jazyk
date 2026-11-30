@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:generate-file-and-command-tools-xcnw~req:generate-gate-tavn
+verdict: consistent
+statements:
+  req:generate-file-and-command-tools-xcnw: 0ae6f46cf476316d
+  req:generate-gate-tavn: ca452b0862de5dcb

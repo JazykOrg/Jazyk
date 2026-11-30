@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-lsp-and-the-proxy-br4f~req:sessions-payload-files-fz1m
+verdict: consistent
+statements:
+  req:acp-lsp-and-the-proxy-br4f: 9df7c3c852b3a272
+  req:sessions-payload-files-fz1m: 3197c3efaa565626

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-incremental-regeneration-34am~req:generate-gate-tcym
+verdict: consistent
+statements:
+  req:gen-incremental-regeneration-34am: 77da83e40bb04c74
+  req:generate-gate-tcym: d2186361c0702150

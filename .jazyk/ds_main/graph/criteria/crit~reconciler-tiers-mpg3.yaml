@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-tiers-mpg3
+requirement: req:reconciler-tiers-84wr
+statement: Given an unanswered proposal and an otherwise eligible manual-mode job with no release, the proposal is blocked on human action and the job identifies release as its blocker.
+given: Given an unanswered proposal and an otherwise eligible manual-mode job with no release,
+then: the proposal is blocked on human action and the job identifies release as its blocker.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/tiers
+  quote: '`verify` waits until the row''s entity is generated. `ratify` and `answer` are never ready for a session: they are `blocked {on: human}` and resolve through the human paths their pages describe. - A release gate ([modes and releases](./control-plane.md#modes-and-releases)) renders as `blocked {on: release}`.'

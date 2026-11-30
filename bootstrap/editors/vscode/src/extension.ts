@@ -117,6 +117,7 @@ async function startClient(): Promise<void> {
       fileEvents: [
         vscode.workspace.createFileSystemWatcher('**/*.md'),
         vscode.workspace.createFileSystemWatcher('**/.jazyk/*/{status,build}.yaml'),
+        vscode.workspace.createFileSystemWatcher('**/.jazyk/*/local/build.yaml'),
         vscode.workspace.createFileSystemWatcher('**/.jazyk/jazyk.toml'),
       ],
     },
@@ -209,7 +210,7 @@ function resolveBinary(configured: string | undefined): string {
 
 
 type DocumentSet = { id: string; name: string; docs: string[]; roots: string[]; source: string[] };
-type DocumentSets = { hash: string; sets: DocumentSet[] };
+type DocumentSets = { root: string; hash: string; sets: DocumentSet[] };
 async function execute<T>(command: string, arg: unknown = {}): Promise<T> {
   if (!client) throw new Error('Jazyk language server is not running.');
   const result = await client.sendRequest<T & { error?: string }>('workspace/executeCommand', { command, arguments: [arg] });
@@ -219,19 +220,48 @@ async function execute<T>(command: string, arg: unknown = {}): Promise<T> {
 async function compileSets(): Promise<void> {
   try {
     const snapshot = await execute<DocumentSets>('jazyk.documentSets');
-    const choice = await vscode.window.showQuickPick([{ label: 'All dirty document sets', id: '' }, ...snapshot.sets.map(s => ({ label: s.name, id: s.id }))]);
-    if (choice) await execute('jazyk.compile', choice.id ? { setId: choice.id } : {});
+    if (snapshot.sets.length === 0) {
+      void vscode.window.showInformationMessage('Add a document set before compiling.');
+      return;
+    }
+    const choice = await vscode.window.showQuickPick(
+      snapshot.sets.map(set => ({ label: set.name, id: set.id })),
+      { placeHolder: 'Choose one document set to compile' }
+    );
+    if (choice) await execute('jazyk.compile', { setId: choice.id });
   } catch (e) { void vscode.window.showErrorMessage(String(e)); }
 }
+function isOutsideProject(relative: string): boolean {
+  return relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative);
+}
+
 async function markSelection(uri: vscode.Uri, role: 'docs' | 'source'): Promise<void> {
   try {
-    if (!uri) return;
-    const folder = vscode.workspace.getWorkspaceFolder(uri);
-    if (!folder) return;
-    let relative = path.relative(folder.uri.fsPath, uri.fsPath).split(path.sep).join('/');
-    if (!relative || relative.startsWith('../')) return;
-    if ((await vscode.workspace.fs.stat(uri)).type & vscode.FileType.Directory) relative += '/**';
+    if (!uri || uri.scheme !== 'file') return;
     const snapshot = await execute<DocumentSets>('jazyk.documentSets');
+    const root = snapshot.root;
+    if (!root || !path.isAbsolute(root)) throw new Error('Jazyk did not return an absolute project root.');
+    const relative = path.relative(root, uri.fsPath);
+    if (!relative || isOutsideProject(relative)) {
+      throw new Error('Select a file or subfolder inside the Jazyk project.');
+    }
+
+    const [realRoot, realSelection] = await Promise.all([
+      fs.promises.realpath(root),
+      fs.promises.realpath(uri.fsPath),
+    ]);
+    if (isOutsideProject(path.relative(realRoot, realSelection))) {
+      throw new Error('The selected path resolves outside the Jazyk project.');
+    }
+
+    const projectPath = relative.split(path.sep).join('/');
+    if (/[\\:\x00]/.test(projectPath)) {
+      throw new Error('The selected path cannot be expressed as a document set pattern.');
+    }
+    // Match globset::escape, and keep a leading ! from becoming an exclusion.
+    const literal = projectPath.replace(/[?*\[\]{}]/g, character => `[${character}]`).replace(/^!/, '{!}');
+    const { type } = await vscode.workspace.fs.stat(uri);
+    const pattern = type & vscode.FileType.Directory ? `${literal}/**` : literal;
     const choice = await vscode.window.showQuickPick([{ label: 'New document set…', id: '' }, ...snapshot.sets.map(s => ({ label: s.name, id: s.id }))]);
     if (!choice) return;
     const existing = snapshot.sets.find(s => s.id === choice.id);
@@ -244,8 +274,8 @@ async function markSelection(uri: vscode.Uri, role: 'docs' | 'source'): Promise<
       docs = selection.split(',').map(s => s.trim()).filter(Boolean);
     }
     const set = { ...existing, name, docs, roots: existing?.roots ?? [], source: existing?.source ?? [] };
-    set[role] = [...new Set([...set[role], relative])];
-    const edit = { baseHash: snapshot.hash, set };
+    set[role] = [...set[role].filter(existing => existing !== pattern), pattern];
+    const edit = { baseHash: snapshot.hash, set, roleIntent: { role, patterns: [pattern] } };
     const preview = await execute<DocumentSets>('jazyk.previewDocumentSet', edit);
     const affected = preview.sets.find(s => s.name === name) as DocumentSet & { documents?: string[]; sourceFiles?: string[] };
     const apply = await vscode.window.showInformationMessage(`${name}: ${affected?.documents?.length ?? 0} documents, ${affected?.sourceFiles?.length ?? 0} source files.`, 'Save selections');

@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-registration-fck7
+requirement: req:acp-registration-w153
+statement: Inspect the global files and entry keys written by registration for Zed, JetBrains, VS Code and Cursor against their documented locations.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/registration
+  quote: |-
+    The clients jazyk writes config for:
+
+    - `zed`: `~/.config/zed/settings.json`, under `agent_servers`. A custom agent states
+      its kind: `"type": "custom"` alongside `command` and `args`.
+    - `jetbrains`: `~/.jetbrains/acp.json`, under `agent_servers`, with `command` and
+      `args` and no kind.
+    - `vscode`: the user `settings.json`, under `acp.agents`, read by the ACP Client
+      extension (`formulahendry.acp-client`; VS Code hosts no agent of its own).
+    - `cursor`: Cursor's user `settings.json`, under `acp.agents`, read by the same ACP
+      Client extension installed from Open VSX (Cursor hosts no ACP agent of its own).

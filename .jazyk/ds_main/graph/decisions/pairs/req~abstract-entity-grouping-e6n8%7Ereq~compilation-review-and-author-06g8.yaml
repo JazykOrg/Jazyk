@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-grouping-e6n8~req:compilation-review-and-author-06g8
+verdict: consistent
+statements:
+  req:abstract-entity-grouping-e6n8: 86bc4063522c75a3
+  req:compilation-review-and-author-06g8: 9757c50c26108a82

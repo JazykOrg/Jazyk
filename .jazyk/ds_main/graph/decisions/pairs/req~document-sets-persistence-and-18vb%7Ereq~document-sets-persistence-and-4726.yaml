@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-persistence-and-18vb~req:document-sets-persistence-and-4726
+verdict: consistent
+statements:
+  req:document-sets-persistence-and-18vb: d28d726ac2a614e1
+  req:document-sets-persistence-and-4726: d9e3c2bae24038a3

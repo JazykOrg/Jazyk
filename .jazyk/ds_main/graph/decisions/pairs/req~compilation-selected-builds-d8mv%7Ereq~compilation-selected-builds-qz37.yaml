@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-selected-builds-d8mv~req:compilation-selected-builds-qz37
+verdict: consistent
+statements:
+  req:compilation-selected-builds-d8mv: 5ab402f3a4d71627
+  req:compilation-selected-builds-qz37: 1c9cb65cb38792c3

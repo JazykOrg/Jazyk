@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-diagram-3-b4cs
+statement: The reference Order state changes from placed to paid on payment succeeds.
+entities:
+- ent:reference-output
+- ent:order
+transition:
+  subject: ent:order
+  from: placed
+  to: paid
+  trigger: payment succeeds
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-3
+  quote: 'placed --> paid : payment succeeds'

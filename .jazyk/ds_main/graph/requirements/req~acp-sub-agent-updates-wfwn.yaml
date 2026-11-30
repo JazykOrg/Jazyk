@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-sub-agent-updates-wfwn
+statement: Sub-agent cancellation stops the addressed branch and deletion also removes it from the tree.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/sub-agent-updates
+  quote: |-
+    `_meta.jazyk.cancelAgent: true` stops the sub-agent and its descendants.
+    - `_meta.jazyk.deleteAgent: true` stops the sub-agent and its descendants and
+      removes them from the tree.

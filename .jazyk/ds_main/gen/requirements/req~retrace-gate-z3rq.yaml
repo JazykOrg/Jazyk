@@ -1,0 +1,38 @@
+id: req:retrace-gate-z3rq
+entity: ent:compile-goal
+files:
+- bootstrap/src/goals/retrace.rs
+test:
+  kind: programmatic
+  label: retrace_refuses_a_dangling_reference_until_it_is_repaired
+  artifact: bootstrap/src/goals/tests/retrace.rs
+  name: goals::tests::retrace::retrace_refuses_a_dangling_reference_until_it_is_repaired
+  run: cargo test --locked --lib goals::tests::retrace::retrace_refuses_a_dangling_reference_until_it_is_repaired -- --exact
+  cwd: bootstrap
+tests:
+  crit:retrace-gate-a6fh:
+    test:
+      kind: programmatic
+      label: retrace_refuses_a_dangling_reference_until_it_is_repaired
+      artifact: bootstrap/src/goals/tests/retrace.rs
+      name: goals::tests::retrace::retrace_refuses_a_dangling_reference_until_it_is_repaired
+      run: cargo test --locked --lib goals::tests::retrace::retrace_refuses_a_dangling_reference_until_it_is_repaired -- --exact
+      cwd: bootstrap
+    criterion_hash: 682c027d314c2346
+    test_hash: d191bf2642f7a8da
+    verdict: pass
+    last_run: 2026-11-30T17:09:21Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib goals::tests::retrace::retrace_refuses_a_dangling_reference_until_it_is_repaired -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: a354a8043b4ba64d
+  test: d191bf2642f7a8da
+  files: ee163b6b80aac52d
+verdict: pass
+lastRun: 2026-11-30T17:09:21Z
+exitCode: 0
+evidence: 'cargo test --locked --lib goals::tests::retrace::retrace_refuses_a_dangling_reference_until_it_is_repaired -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib…'
+evidenceOrigin:
+  kind: engine-observed

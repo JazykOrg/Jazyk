@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-ratification-proposals-c5sg
+requirement: req:docsgen-ratification-proposals-571e
+statement: Generate an entity page and index for two pending proposals with one target document. Their pages show wording, target, provenance and options, and the index groups them under the document.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/ratification-proposals
+  quote: 'The proposal renders on the entity page under `## Proposals`: the sentence, the target as `doc.md#/ref`, the upstream nodes with their reasoning (or the decree''s author and note), and the two options. The index carries a `## Ratification` report grouping every pending proposal by target document, so an owner reviews one document''s proposals together, as one draft.'

@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-validation-and-errors-2mzz
+requirement: req:tools-validation-and-errors-w30c
+statement: Filler is removed before repeat comparison and validation. Top-level null and documented literal or replacement inputs retain their tool-specific meaning.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/validation-and-errors
+  quote: |-
+    Every call normalizes its arguments once, before validation or the repeated-call
+      guard. Empty filler is removed at any depth, so calls that differ only in filler
+      compare equally. The exceptions below preserve literal data and deliberate edits.
+      A top-level `null` stays, since some tools read it as "remove".

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-additional-package-hptb
+requirement: req:distribution-additional-package-053r
+statement: Inspect generated metadata for Homebrew macOS and glibc Linux on ARM64 and x64 and Scoop Windows x64.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: Homebrew supports the four macOS and glibc Linux targets. Scoop supports Windows x64.

@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-references-sfh3
+statement: CommonMark document links include reference targets and titles while excluding images and code. Relative supported document paths resolve without query/fragment, matching format suffix case-insensitively and rejecting unsafe paths or invalid encoding.
+entities:
+- ent:parser
+- ent:compiler
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/references
+  quote: |-
+    Document links use the CommonMark parser, including reference links and optional
+      titles. Images, code spans, code blocks, and raw HTML are not document links.
+      Only relative targets with a [supported format](#format-handlers) are checked.
+      Extension matching is case-insensitive.
+      External URLs, anchor-only links, assets, absolute paths, and paths escaping the
+      project are ignored. Strip the query and fragment before decoding URL escapes.
+      Invalid UTF-8, control characters, backslashes, and URI schemes are rejected.

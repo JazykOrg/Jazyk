@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:place-anchors-readiness-pe19
+statement: Placement is tier zero and batches by document and context cost. Open or parked placement goals block tier one. A failed placement blocks only the affected document. Parked placement resumes first on the next build.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/readiness
+  quote: |-
+    Placement runs at tier zero ([readiness](../reconciler.md#readiness)). A
+      document with pending alignment must settle its anchors before ingestion so
+      extraction can reuse the existing requirements.
+    - Locality is the document ([batching](../reconciler.md#batching)). A batch is one
+      document's goal. Several documents' goals share a session only when their proposals
+      are few and their loaded sets fit the context budget together.
+    - Parked placement resumes first on the next build. Open or parked placement
+      goals keep tier one gated. A failed placement blocks only its document's
+      sections.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-outputs-5gnv~req:model-node-kinds-3tbz
+verdict: consistent
+statements:
+  req:compiler-outputs-5gnv: cfd8a86cd626e3dc
+  req:model-node-kinds-3tbz: 095323f9bb38394d

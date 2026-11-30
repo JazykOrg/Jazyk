@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:entity-containment-vrpa
+statement: Generation uses containers, authored structural diagrams draw containment, and every node with children gets a level page. Diagram navigation opens cards listing level links and authored diagrams.
+entities:
+- ent:entity
+- ent:diagram
+sources:
+- doc: docs/compiler/model/entity.md
+  section: /entity/containment
+  quote: '- Consumers read the tree. Generation groups by container where containment exists. Authored package, component, and composite views draw containment. Generated [level pages](../../consumers/docsgen.md#level-pages) cover every node with children. Diagram navigation links to entity cards, which list level links and relevant authored diagrams. See [generation](../../consumers/gen.md), [view kinds](./view.md#kinds), and [drill-down](../concepts/levels.md#drill-down).'

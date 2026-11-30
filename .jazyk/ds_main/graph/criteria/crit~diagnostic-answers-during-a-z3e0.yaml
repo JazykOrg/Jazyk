@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-answers-during-a-z3e0
+requirement: req:diagnostic-answers-during-a-qj2v
+statement: A valid human reply routed to a named active conversation is journaled then admitted to ordered inputs without a second session. A missing or refusing target uses standalone handling. Freeform steering alone leaves the diagnostic unanswered.
+kind: boundary
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/answers-during-a-conversation
+  quote: A question answer can name the active `sessionId`. The native frontend records the answer through the normal answer API, then sends its handling contract to that conversation as an ordered input. It does not spawn a second handler for the accepted input. Without a named active conversation the existing standalone answer workflow applies. Failed input admission falls back to that workflow. Several independent answers can be submitted while an earlier answer is handled. Freeform steering text never resolves a diagnostic by itself.

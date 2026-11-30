@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-division-of-labor-f44y~req:judgment-disposition-of-an-q951
+verdict: consistent
+statements:
+  req:compiler-division-of-labor-f44y: 66b98d634137eef4
+  req:judgment-disposition-of-an-q951: f15b72ba57d919bc

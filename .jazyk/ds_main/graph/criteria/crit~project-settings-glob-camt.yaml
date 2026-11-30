@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-glob-camt
+requirement: req:project-settings-glob-k8z4
+statement: Place a ledger-recorded LLM criterion file under a matching docs glob. Selection excludes it as generation metadata.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/docs/glob
+  quote: 'A file the [ledger](../consumers/gen.md#the-ledger) records as a test artifact under the deliverable (an `llm` row''s criteria file): it is generation metadata, never a document, whatever the glob says. An erp deliverable''s `tests/crit_*.md` criteria files, pulled in by a `**/*.md` glob, once reconciled as documents and dropped the project''s coverage to 40 percent.'

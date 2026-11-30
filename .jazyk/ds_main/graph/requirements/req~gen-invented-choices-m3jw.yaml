@@ -1,0 +1,28 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-invented-choices-m3jw
+statement: Generation resolves unspecified choices provisionally and records each choice statement, scope, rationale and affected requirements. Each distinct choice opens a sticky invented-choice diagnostic.
+entities:
+- ent:invented-choices
+- ent:diagnostic
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/invented-choices
+  quote: |-
+    Anything the deliverable needs that the documents do not state is an ambiguity
+    ([edit paths](../compiler/compilation.md#edit-paths)). Generation does not stall on one:
+    it chooses with best judgment, records the choice, and raises it. The manifest a session
+    records through `record_generation` carries every choice it had to invent
+    (`choices: [{choice, scope, reasoning, requirements?}]`: the choice in one sentence,
+    its `scope` (`product`, `behavior`, or `detail`), the model's reasoning, and the
+    requirements it fills in when any exist), and the harness files one `invented-choice`
+    [diagnostic](../compiler/model/diagnostic.md) per entry, its subjects the entity and
+    those requirements, its `reasoning` the model's. Each choice is its own finding: the
+    sticky identity of `invented-choice` includes the choice sentence, so two choices over
+    the same subjects never merge. The severity follows the scope of the
+    invention:
+- doc: docs/consumers/gen.md
+  section: /generation
+  quote: |-
+    Anything the deliverable needs that the documents do not state is an ambiguity; generation
+    chooses, records the choice, and raises it ([invented choices](#invented-choices)).

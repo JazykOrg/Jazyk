@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-decompile-dsg8~req:sessions-conversational-harness-mjpc
+verdict: consistent
+statements:
+  req:cli-jazyk-decompile-dsg8: c8d789d9aa87429f
+  req:sessions-conversational-harness-mjpc: c951181c7fbb1c06

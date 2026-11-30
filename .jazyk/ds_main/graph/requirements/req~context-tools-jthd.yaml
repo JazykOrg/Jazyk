@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-tools-jthd
+statement: Unload removes the item and handles, frees its budget, and omits it from subsequent replies.
+entities:
+- ent:context-engine
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/tools
+  quote: '`unload({target})`: drop an item from the set. Its line leaves the status, its handles close, later replies stop rendering it, and its budget frees for the rest of the session.'

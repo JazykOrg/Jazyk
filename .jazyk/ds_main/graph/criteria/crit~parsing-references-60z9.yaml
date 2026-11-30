@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-references-60z9
+requirement: req:parsing-references-cx9e
+statement: Given sibling headings normalize to the same slug, the first keeps the slug and subsequent siblings receive numeric suffixes in document order.
+given: Given sibling headings normalize to the same slug,
+then: the first keeps the slug and subsequent siblings receive numeric suffixes in document order.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/references
+  quote: |-
+    A section's internal reference is its path inside the document, derived from heading
+      slugs. E.g. `/cli/commands/compile`. A slug repeated under one parent takes a numeric
+      suffix in document order (`/notes`, `/notes-2`), the GitHub convention, so no
+      heading's prose vanishes behind a sibling's reference; a heading with no title slugs
+      to `section`.

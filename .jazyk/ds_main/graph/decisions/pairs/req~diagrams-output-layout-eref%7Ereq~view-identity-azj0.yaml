@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-output-layout-eref~req:view-identity-azj0
+verdict: consistent
+statements:
+  req:diagrams-output-layout-eref: 2c6d68fc74a83bc1
+  req:view-identity-azj0: 5169fb90fa2bd652

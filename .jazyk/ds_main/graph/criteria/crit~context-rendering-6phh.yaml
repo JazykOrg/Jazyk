@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-rendering-6phh
+requirement: req:context-rendering-etdn
+statement: Render a node in two context consumers. Both produce the same compact Markdown shape and an inline node ID accepted by a subsequent load.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/rendering
+  quote: 'Rendering is part of the engine, not the consumer, so every consumer sees the same shape: compact markdown with node ids inline, so the model can name any id in a follow-up call.'

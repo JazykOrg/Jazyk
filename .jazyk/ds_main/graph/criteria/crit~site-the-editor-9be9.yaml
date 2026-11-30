@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-the-editor-9be9
+requirement: req:site-the-editor-8mz7
+statement: Launch the GUI for a local project without a Cloud account. It serves the local API and opens the hosted editor while retaining local project storage authority.
+when: Launch the GUI for a local project without a Cloud account.
+then: It serves the local API and opens the hosted editor while retaining local project storage authority.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/the-editor
+  quote: '[`jazyk gui`](./frontends/gui.md#serving) starts a local API and opens jazyk.dev. The API and IDE interfaces remain independent engine features. The website move does not change the local project''s storage authority or require a Cloud account.'

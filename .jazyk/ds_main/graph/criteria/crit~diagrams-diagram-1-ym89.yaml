@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-diagram-1-ym89
+requirement: req:diagrams-diagram-1-f1m8
+statement: In the reference shop class output, the Order body lists both total and currency.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-1
+  quote: class Order { total currency }

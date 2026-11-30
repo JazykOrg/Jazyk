@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-referenced-assets-9dge
+statement: Opaque selected inputs compile through blob coverage anchored in their referring requirements. Copies reuse asset fingerprints and the existing ledger, with current matching deliverable bytes satisfying the verified obligation.
+entities:
+- ent:referenced-assets
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    Selected opaque inputs also compile as whole-file blob sections. Their original
+    bytes remain inputs even when a generated copy exists at a different path. Blob
+    coverage links the input to requirements quoted from referring documents. Reuse
+    this asset fingerprint and ledger for delivery; do not create a second copy system.
+    A matching existing deliverable copy satisfies the copy obligation after verification.

@@ -12,9 +12,10 @@ authored view, including a state machine with no state diagram.
 
 view → `.puml` → `.svg` (→ `.png` on demand)
 
-- On every commit the renderer emits one PlantUML file per view and renders it to SVG
-  beside it. Emission is deterministic: the same store snapshot and the same view produce
-  byte-identical `.puml`.
+- On each commit the renderer computes deterministic PlantUML for each authored view.
+  The same store snapshot and view produce byte-identical `.puml`. If the computed text
+  differs from its saved file or either output is missing, the renderer writes the
+  `.puml` and attempts to render the adjacent `.svg`.
 - The renderer is skipped for a view whose emitted `.puml` equals the file already on
   disk and whose `.svg` exists. Most commits touch few views, so most renders are
   skipped.
@@ -140,9 +141,9 @@ The kinds, with what each reads from the graph:
   ```
 
 - `composite`: one member entity as the boundary, its children among the members as
-  parts (`[Part]`, a bracket in a part's name rendered as a parenthesis) inside
-  `component "Name" { }`, connectors from the relationships among the parts and from
-  parts to members outside the boundary.
+  parts (`component "Part" as Part`, a bracket in a part's name rendered as a
+  parenthesis) inside `component "Name" { }`, connectors from the relationships
+  among the parts and from parts to members outside the boundary.
 - `deployment`: the member entities as `artifact`s. Every attribute with a `value` on a
   member is a placement: the artifact sits inside a `node` labeled `<value> <name>`
   (`region = EU` → `node "EU region"`), and members sharing a placement share the node.
@@ -163,8 +164,8 @@ The kinds, with what each reads from the graph:
   action on the `yes` branch, the rest on the `no` branch. `start` and `stop` frame the
   flow.
 - `state`: the derived state machine of the view's subject entity: `[*] -->` the initial
-  state, one `from --> to : trigger [guard]` line per transition. The default is one per
-  entity that has a machine ([derivation](./model/state-machine.md#derivation)). E.g.:
+  state, one `from --> to : trigger [guard]` line per transition. An authored state view
+  selects the entity whose machine it shows ([derivation](./model/state-machine.md#derivation)). E.g.:
 
   ```
   @startuml
@@ -237,8 +238,8 @@ A ..> B
 
 A node's level is its set of direct children, and the scope root (the parentless
 entities of a scope) is the top level ([levels](./concepts/levels.md#levels),
-[the scope root](./concepts/levels.md#the-scope-root)). Each level gets its own diagrams,
-and digging into a member shows the level below it
+[the scope root](./concepts/levels.md#the-scope-root)). Each level can have authored diagrams.
+Opening a diagram member shows the level below it
 ([drill-down](./concepts/levels.md#drill-down)). The tree is as deep as the documents and
 the model's judgment make it; nothing here fixes a depth.
 
@@ -334,18 +335,19 @@ One renderer for the whole catalog, in process.
 
 - `plantuml-little = "=1.2026.2-4"`: a pure-Rust reimplementation of PlantUML with
   byte-exact SVG parity against the Java release, verified by its reference suite,
-  covering every kind in the catalog. Graphviz is linked as the
-  `graphviz-anywhere = "=0.2.5"` prebuilt static archive. The archive comes through the
-  crate's own opt-in path: `bootstrap/.cargo/config.toml` sets
-  `[env] GRAPHVIZ_ANYWHERE_ALLOW_DOWNLOAD = "1"`, and the crate version pins the download
-  to the `v0.2.5` release assets (macOS universal, Linux x86_64 and aarch64, Windows).
+  covering every kind in the catalog. Native rendering uses the
+  transitive `graphviz-anywhere` dependency, locked at `0.2.6` in `bootstrap/Cargo.lock`.
+  Native builds try a configured library and local assets before downloading the
+  matching release asset. The fallback is enabled by the dependency by default.
+  `GRAPHVIZ_ANYWHERE_DIR` selects a local library and
+  `GRAPHVIZ_ANYWHERE_NO_DOWNLOAD=1` disables the fallback.
   No Java, no external tool, nothing to install. The conversion runs the crate's
   parser, layout, and SVG stages directly, never its filesystem preprocessor, so no
   `!include` or `%load_json` reads a file.
 - `resvg = "0.48"` rasterizes `.svg` to `.png`, with system fonts loaded
   (`fontdb.load_system_fonts()`) so text measures as a viewer would draw it.
-- `plantuml-little` and `graphviz-anywhere` are pinned exactly (`=`); `resvg` is pinned
-  to its `0.48` line. A bump is a deliberate change: the reference graph and the
+- `plantuml-little` is pinned exactly (`=`), the lockfile resolves `graphviz-anywhere`,
+  and the `resvg` dependency uses the `0.48` line. A bump is a deliberate change: the reference graph and the
   fixtures re-render and the diffs are reviewed.
 
 The seam is one function:
@@ -354,18 +356,21 @@ The seam is one function:
 render::render_svg(puml: &str) -> Result<String, RenderError>
 ```
 
-Every caller (the commit, `.png` on request, the CI cross-check) goes through it, and
-nothing else in the binary knows which implementation sits behind it.
+Every caller (the commit and `.png` on request) goes through it, and nothing
+else in the binary knows which implementation sits behind it.
 
 The official PlantUML native binary (a GraalVM build per platform, no Java runtime) is
 the authorized swap behind the seam: `JAZYK_PLANTUML=<path to native binary>` selects it
 for the process. The binary runs once per diagram with `-tsvg -pipe`, the `.puml` on
 stdin and the SVG on stdout; a non-zero exit is a `RenderError`. It runs under the
 command timeout ([budgets](./graph.md#budgets-and-thresholds)): a binary still running
-at the deadline is killed, and the kill is a `RenderError`. It is the cross-check,
-not the default: CI renders the reference graph and the fixture views
-(`bootstrap/example/f1`, `f2`) through both implementations and diffs the SVGs, so a gap
-in the crate is measured before a reader meets it.
+at the deadline is killed, and the kill is a `RenderError`.
+
+CI tests the default renderer on the reference graph and uses stubs to check
+the native binary protocol, failed commands, and timeout handling. For an
+optional local comparison, render an already compiled graph with the default
+renderer and again with an installed official binary. Compare the SVGs for
+the expected elements, relationships, and links.
 
 Known gaps, and the emitter rules they dictate:
 
@@ -373,6 +378,10 @@ Known gaps, and the emitter rules they dictate:
   `plantuml-little` with `invalid DOT input`. The package emitter therefore never
   aliases a package: packages go by their quoted name, and the classes inside keep
   their aliases.
+- A composite with only a component boundary and bracket shorthand can be parsed
+  as a class diagram, which drops the parts when there are no connectors. Emit
+  explicit component declarations for all non-boundary members so the renderer
+  draws and links them even without connectors.
 - The crate rejects a diagram with no elements, so a view with no members renders as
   one `rectangle "<title>: no members"`.
 - In a component diagram the crate draws no `actor` (declared with an alias it drops the

@@ -19,13 +19,13 @@ are over the `children-per-entity` limit ([levels](../concepts/levels.md#levels)
 - Unit: one entity. Id: `g:abstract-entity:<ent>`; under the fan-out variant the target
   may be a scope root, `g:abstract-entity:scope:<scope>`
   ([the scope root](../concepts/levels.md#the-scope-root)).
-- Ready when no compile goal is open or parked in the entity's
-  [cone](../reconciler.md#cones): everything under it in the containment tree, its
-  requirements, the views that show it, and the sections anchoring them
-  ([readiness](../reconciler.md#readiness)). The cone of a top-level «system» is most of
-  the graph, which is correct: abstracting the top of the tree waits for everything
-  under it. The session therefore sees final counts, and an entity that doubled its
-  requirements this build is abstracted once, holistically.
+- Ready when no open or parked compile work blocks the entity's
+  [cone](../reconciler.md#cones) under [GC gating](../reconciler.md#gc-gating).
+  The cone includes everything under the entity in the containment tree, its
+  requirements, the views that show it, and the sections anchoring them. A top-level
+  «system» can have most of the graph in its cone. The session sees the final counts
+  from settled upstream work, so it can abstract an entity's requirements together
+  even when their count doubled in this build.
 
 ## Created when
 
@@ -166,10 +166,9 @@ between the classes: two flips of one natural key park the pair as
 - The sentence is the sub-entity's `definition`, written in the documents' vocabulary as
   prose the author would keep: "The order service contains a pricing module that
   computes totals and applies discounts." Never graph jargon.
-- The harness picks the target section ([the proposal](./ratify.md#the-proposal)): the
-  section that defines the parent, or a new sub-document beside it when that section is
-  over its size threshold. The session's `reasoning` names the section it has in mind,
-  for the reviewer.
+- The harness chooses an existing target section using the sub-entity's
+  `derived.from` primary source locations ([the proposal](./ratify.md#the-proposal)).
+  The session's `reasoning` names its intended section for the reviewer.
 - One proposal per fact. A parent that gains three parts is three definitions, or one
   derived requirement naming the three. The session may stage that requirement:
   `upsert_requirement` with `provenance: {derived: {from, reasoning}}` in place of
@@ -185,6 +184,8 @@ between the classes: two flips of one natural key park the pair as
   and mentions back to its parent ([retract](./ratify.md#retract)); the owner may also
   write the sentence by hand, and the next `reconcile-section` lands on the pending fact
   under its natural key ([write the sentence by hand](./ratify.md#write-the-sentence-by-hand)).
+
+Entity Abstraction: Entity abstraction uses documented narrower concepts to reduce the obligations led by an entity, preserving the whole and proposing any new facts for human ratification.
 
 ### The decision at the top of the tree
 
@@ -265,7 +266,7 @@ The hint computer emits, per goal:
 ## What the model sees
 
 The goal block in the [session prompt](../sessions.md#the-prompt) carries the contract
-paragraph from [`./prompts/abstract-entity.md`](./prompts/abstract-entity.md), the
+paragraph from [`prompts/goals/abstract-entity.md`](./prompts/goals/abstract-entity.md), the
 change in one line, the gate in one line, and the hints. E.g.:
 
 ```text
@@ -356,9 +357,9 @@ and `upsert_requirement` the same in place of `section` and `quote`: the session
 the provenance in the call, `from` naming the target and the requirements and children
 it moves under the new node, `reasoning` the cohesion the split follows. The store
 records what the call carries and never synthesizes `from`; the gate reads `from` off
-the staged call ([gate](#gate)). No deletes and no merges: an
-abstraction adds structure and moves detail, and what a merged or dead node needs is
-[`review-entity`](./review-entity.md)'s or [`retrace`](./retrace.md)'s work. See
+the staged call ([gate](#gate)). Leave existing entities in place. Entity merges
+belong to [`review-entity`](./review-entity.md), and broken references belong to
+[`retrace`](./retrace.md). See
 [write tools](../tools.md#write-tools). The toolset also carries `group_entities` and
 `dissolve_entity`, the tools of the [fan-out variant](#fan-out-tools); under this
 variant `dissolve_entity` on a sub-entity staged this session withdraws it from the
@@ -388,9 +389,10 @@ limit reopens it.
   [fan-out](../reconciler.md#fan-out) derivation names the finding and the target form.
 - Target: the node whose children are over the limit, or `scope:<scope>` for the top
   level (`g:abstract-entity:scope:public` for the default scope). The cone is the node's
-  subtree, the whole scope for the root form; the goal is ready when no compile goal is
-  open in it, the existing GC rule ([GC gating](../reconciler.md#gc-gating)). Leaves
-  reconcile first, groupings form cone by cone, and each new level becomes eligible for diagram review after.
+  subtree or the whole scope for the root form. The goal is ready when no open or
+  parked compile work blocks that cone under [GC gating](../reconciler.md#gc-gating).
+  Leaves reconcile first, groupings form cone by cone, and each new level becomes
+  eligible for diagram review after.
 - Minimum membership is not a limit row: a derived grouping with fewer than two children
   dissolves in [the sweep](../graph.md#the-sweep) at commit, so nothing derives for it.
 
@@ -488,7 +490,7 @@ The hint computer emits, per fan-out goal:
 ### The fan-out prompt
 
 The goal block carries the fan-out paragraph of
-[`./prompts/abstract-entity.md`](./prompts/abstract-entity.md), the change in one line,
+[`prompts/goals/abstract-entity.md`](./prompts/goals/abstract-entity.md), the change in one line,
 the gate in one line, and the hints. E.g.:
 
 ```text

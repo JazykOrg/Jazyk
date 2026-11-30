@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-policy-bjym~req:review-entity-hints-2r2c
+verdict: consistent
+statements:
+  req:context-policy-bjym: de6ad95d09833295
+  req:review-entity-hints-2r2c: e71b34c15903b84a

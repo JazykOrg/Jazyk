@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-coding-agents-enkg
+requirement: req:cli-coding-agents-pfrv
+statement: Running coding-agent setup twice produces the same config and preserves unrelated entries and comments. Missing programs and save failures exit nonzero and name the problem, and launched command failures propagate the child exit code.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/coding-agents
+  quote: Setup preserves other entries and comments. Repeated setup is idempotent. Missing programs and failed configuration writes exit nonzero and name the problem. The launched CLI's exit code is the launcher's exit code.

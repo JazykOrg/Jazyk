@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:identity-why-identity-is-state-tmax
+statement: Persistent node IDs prevent nondeterministic extraction wording, segmentation and ordering from changing fact identity on recompile.
+entities:
+- ent:graph-store
+- ent:compiler
+sources:
+- doc: docs/compiler/concepts/identity.md
+  section: /identity/why-identity-is-state
+  quote: |-
+    Identity is state, not something recomputed per build. Anything recomputed would churn
+    under a nondeterministic extractor: the same documents could yield slightly different
+    names, splits, or orderings on each run, and ids derived from that output would shift with
+    it. Minting an id once, at creation, and editing the node in place removes that failure
+    mode. The graph carries its identity forward; the model only proposes changes to nodes
+    that already have one.

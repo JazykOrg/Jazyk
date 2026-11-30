@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-the-medium-is-decided-once-zbc1~req:generate-tools-6r5n
+verdict: consistent
+statements:
+  req:gen-the-medium-is-decided-once-zbc1: e22509e12dc05a18
+  req:generate-tools-6r5n: 50b303e7999b271f

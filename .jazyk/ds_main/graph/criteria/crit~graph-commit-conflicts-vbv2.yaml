@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-commit-conflicts-vbv2
+requirement: req:graph-commit-conflicts-jv02
+statement: Given a worker opens a persisted changeset for a scheduled batch, its manifest records owner, batch goals, opening generation, ownership epoch and timing evidence for the lease.
+given: Given a worker opens a persisted changeset for a scheduled batch,
+then: its manifest records owner, batch goals, opening generation, ownership epoch and timing evidence for the lease.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/changesets/commit-conflicts
+  quote: The manifest identifies the worker, client, conversation/session, host and PID where available, batch, goals, opening generation, ownership epoch, heartbeat and expiry.

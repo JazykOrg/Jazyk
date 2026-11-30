@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-changesets-d3be
+statement: Sessions stage graph mutations in changesets and done runs batch gates before applying all mutations atomically.
+entities:
+- ent:graph-commit-protocol
+- ent:session
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/changesets
+  quote: 'Mutations are not applied one by one. A [session](./sessions.md#staged-mutations) stages mutations into a changeset, and `done` runs the batch gates. The changeset commits atomically: - every staged mutation is applied,'
+- doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: Write tools stage mutations; `done` runs the batch gates; the changeset commits atomically ([changesets](./graph.md#changesets)).

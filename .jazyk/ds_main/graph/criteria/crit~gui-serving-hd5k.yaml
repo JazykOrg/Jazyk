@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-serving-hd5k
+requirement: req:gui-serving-dqbx
+statement: Inspect the native GUI listener after start. Its bound address is 127.0.0.1.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: The server binds `127.0.0.1` only. It is never exposed beyond the local machine.

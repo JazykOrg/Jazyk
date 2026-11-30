@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-mcp-over-http-h9pa
+requirement: req:mcp-mcp-over-http-3enr
+statement: The HTTP worker serves one session on a loopback port assigned by the OS, with endpoint and headers in the ACP session/new entry.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/mcp-over-http
+  quote: 'One server per session, for the session''s lifetime. It binds `127.0.0.1` on a port the operating system picks, and the `session/new` entry is an `http` MCP server: `{type: "http", name: "jazyk", url: "http://127.0.0.1:<port>/mcp", headers: [...]}`.'

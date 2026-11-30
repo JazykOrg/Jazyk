@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-cf03
+requirement: req:gui-api-maxk
+statement: Entity detail returns containment, attributes, requirements and verification, relationships, view membership and any derived machine.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/entities/{id}`: the entity, its parent and children, its attributes, the requirements referencing it, its relationships, the views it belongs to, its derived state machine when one exists, and its verification statuses.'

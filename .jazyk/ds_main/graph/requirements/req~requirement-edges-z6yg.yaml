@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:requirement-edges-z6yg
+statement: A requirement can carry multiple edges. Each is directed from actor endpoint to target and follows the type-specific semantic direction.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/edges
+  quote: 'Edges are plural, directional, typed, and carry cardinality: - Plural: one sentence, several arrows. "System A calls system B''s API endpoint" yields `A→endpoint dependency` and `A→B dependency` at once. - Directional: `a` acts on `b`. The whole is `a` of a `composition`, the realizer is `a` of a `realization`, the instance is `a` of an `instantiation`, the dependent is `a` of a `dependency`, the specific is `a` of a `generalization`.'

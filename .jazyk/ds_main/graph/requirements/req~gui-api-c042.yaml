@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-c042
+statement: '`GET /api/views` lists authored views with kind, title, member and edge counts and limit status.'
+entities:
+- ent:gui-graph-inspection
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/views`: every authored [view](../compiler/model/view.md), with kind, title, member count, edge count, and where it stands against the [limits registry](../compiler/graph.md#limits).'

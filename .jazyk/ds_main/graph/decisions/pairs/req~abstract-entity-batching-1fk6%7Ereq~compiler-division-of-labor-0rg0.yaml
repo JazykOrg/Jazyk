@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-batching-1fk6~req:compiler-division-of-labor-0rg0
+verdict: consistent
+statements:
+  req:abstract-entity-batching-1fk6: 2897c892408f70ee
+  req:compiler-division-of-labor-0rg0: 3b96eb2499f9b00b

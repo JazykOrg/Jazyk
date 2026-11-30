@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:docsgen-diagram-pages-zgkb~req:split-view-linking-sub-views-yynv
+verdict: consistent
+statements:
+  req:docsgen-diagram-pages-zgkb: e29c1ce8d4df825d
+  req:split-view-linking-sub-views-yynv: 97c855cf66e425d2

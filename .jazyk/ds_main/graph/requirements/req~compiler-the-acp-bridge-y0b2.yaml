@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-acp-bridge-y0b2
+statement: Compiler executor settings select an agent by goal kind or class.
+entities:
+- ent:compiler
+- ent:acp-agent
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-acp-bridge
+  quote: |-
+    Browser and scoped-workspace builds use the [embedded runtime](./agent-runtime.md)
+    in process. The executor is chosen per goal kind or per goal class through
+    [`[executors]`](./project-settings.md#executors), so extraction can run on a cheap model
+    while GC judgment runs on the strongest one available.

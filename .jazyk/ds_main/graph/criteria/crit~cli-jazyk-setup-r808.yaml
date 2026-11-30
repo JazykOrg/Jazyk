@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-setup-r808
+requirement: req:cli-jazyk-setup-avcd
+statement: Setup --list and bare noninteractive setup print one line per integration with its state and file path, without writing project or integration files.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-setup
+  quote: '`--list`: one line per row with its state and its file, nothing written. Off a terminal, bare `jazyk setup` does the same.'

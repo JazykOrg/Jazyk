@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-bags
+requirement: req:abstract-entity-fd47
+statement: Split an overgrown subject using supported child concepts. Move the matching obligations, preserve coarse relationships through lifting and leave the new claims pending ratification.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal
+  quote: 'Goal: abstract one entity over a limit. A service that accrued sixty requirements, a system with twenty-five direct children, an order whose lifecycle names fifteen states: each is one node carrying what the documents describe as several. The model splits it into sub-entities under it, moves the detail down, and stages the sentences the documents should gain. Containment is the structural answer to scale ([containment](../model/entity.md#containment)): after the split, lifting keeps every coarse view true, and the ratification loop pushes the invented structure into prose or out of the graph. The kind has two changes. The caps variant (this page up to [the fan-out variant](#the-fan-out-variant)) splits one node downward when its requirements or states are over a limit. The fan-out variant groups a level upward when a node''s direct children are over the `children-per-entity` limit ([levels](../concepts/levels.md#levels)).'

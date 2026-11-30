@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-ripple-kg0d~req:reconciler-flip-detection-kn41
+verdict: consistent
+statements:
+  req:cli-jazyk-ripple-kg0d: 6c7129accb658793
+  req:reconciler-flip-detection-kn41: e397df53dd3a534d

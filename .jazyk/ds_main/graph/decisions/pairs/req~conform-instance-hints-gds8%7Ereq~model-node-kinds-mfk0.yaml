@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:conform-instance-hints-gds8~req:model-node-kinds-mfk0
+verdict: consistent
+statements:
+  req:conform-instance-hints-gds8: 38db77387bf53bce
+  req:model-node-kinds-mfk0: 6f6d5a294a6ea2e8

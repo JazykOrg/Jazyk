@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-setup-d5ry
+statement: In Git projects, setup and builds register the jazyk merge driver if needed. Its configured command is `jazyk merge-file %O %A %B %P`.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-setup
+  quote: In a git repository, setup also registers the `jazyk` merge driver in the repository's git configuration (`merge.jazyk.driver` set to `jazyk merge-file %O %A %B %P`), which `.jazyk/.gitattributes` names for set files. Every build registers it too when it is missing. See [merging through git](../compiler/jazyk-folder.md#merging-through-git).

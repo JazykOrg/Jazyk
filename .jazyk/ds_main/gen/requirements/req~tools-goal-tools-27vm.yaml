@@ -1,0 +1,38 @@
+id: req:tools-goal-tools-27vm
+entity: ent:compile-goal
+files:
+- bootstrap/src/tools/claims.rs
+test:
+  kind: programmatic
+  label: skill_batch_loads_valid_entries_around_an_unknown_name
+  artifact: bootstrap/src/tools/tests/claims.rs
+  name: tools::tests::claims::skill_batch_loads_valid_entries_around_an_unknown_name
+  run: cargo test --locked --lib tools::tests::claims::skill_batch_loads_valid_entries_around_an_unknown_name -- --exact
+  cwd: bootstrap
+tests:
+  crit:tools-goal-tools-4nvb:
+    test:
+      kind: programmatic
+      label: skill_batch_loads_valid_entries_around_an_unknown_name
+      artifact: bootstrap/src/tools/tests/claims.rs
+      name: tools::tests::claims::skill_batch_loads_valid_entries_around_an_unknown_name
+      run: cargo test --locked --lib tools::tests::claims::skill_batch_loads_valid_entries_around_an_unknown_name -- --exact
+      cwd: bootstrap
+    criterion_hash: 1223708ab112baae
+    test_hash: 014d23f6823b91e5
+    verdict: pass
+    last_run: 2026-11-30T17:09:33Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib tools::tests::claims::skill_batch_loads_valid_entries_around_an_unknown_name -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (n…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: dfd591defbe9c4dd
+  test: 014d23f6823b91e5
+  files: 54357754db4a8747
+verdict: pass
+lastRun: 2026-11-30T17:09:33Z
+exitCode: 0
+evidence: 'cargo test --locked --lib tools::tests::claims::skill_batch_loads_valid_entries_around_an_unknown_name -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (n…'
+evidenceOrigin:
+  kind: engine-observed

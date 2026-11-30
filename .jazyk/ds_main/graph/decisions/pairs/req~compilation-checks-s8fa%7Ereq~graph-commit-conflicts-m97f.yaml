@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-checks-s8fa~req:graph-commit-conflicts-m97f
+verdict: consistent
+statements:
+  req:compilation-checks-s8fa: 7178365c30b6ac88
+  req:graph-commit-conflicts-m97f: 7f75ef6f94772044

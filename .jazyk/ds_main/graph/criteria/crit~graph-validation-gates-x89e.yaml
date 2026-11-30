@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-validation-gates-x89e
+requirement: req:graph-validation-gates-vsbm
+statement: Given a new name is only a variant of a same-scope entity and no explanation or distinct containment is supplied, the mint refuses the variant and directs the caller to reuse the existing entity.
+given: Given a new name is only a variant of a same-scope entity and no explanation or distinct containment is supplied,
+then: the mint refuses the variant and directs the caller to reuse the existing entity.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: '`upsert_entity` with a name variant of an existing entity in the same scope is rejected toward reuse plus an alias, unless a `note` says how they differ or `parent` names the lookalike itself (a child concept declared as such). A variant is the same tokens (a plural counts as the same only for a grouping, since an area named `Orders` and the concept `Order` are two things; a grouping named `Departments` beside a stated `Department` is a twin), a name of two or more tokens contained in the other (`Order Service` beside `Order Service API`), or a shorter name that is one specific token of an existing name (`Billing` beside `Billing Handler`). A compound that extends an existing single name is a different concept and passes'

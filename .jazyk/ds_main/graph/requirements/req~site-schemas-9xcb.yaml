@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-schemas-9xcb
+statement: A schema change and published schema files land in the same commit. A push publishes the schema assets.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/schemas
+  quote: A schema change and its publication land in one commit, and the push publishes it.

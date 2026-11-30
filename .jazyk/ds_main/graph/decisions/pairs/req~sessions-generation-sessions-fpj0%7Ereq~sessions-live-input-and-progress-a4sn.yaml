@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-generation-sessions-fpj0~req:sessions-live-input-and-progress-a4sn
+verdict: consistent
+statements:
+  req:sessions-generation-sessions-fpj0: f05d036d74b6199a
+  req:sessions-live-input-and-progress-a4sn: fc03bb47f7babbba

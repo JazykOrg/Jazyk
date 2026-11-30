@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decision-only-checkpoint-what-ntf7
+statement: The optional checkpoint trace records ordered phase times, including repeats and nesting, and leaves phase results empty for a binary that emits none.
+entities:
+- ent:decision-only-checkpoint
+sources:
+- doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/what-each-trial-measures
+  quote: |-
+    `--phase-trace` sets `JAZYK_TRACE_CHECKPOINT=1` for both measured binaries. It collects
+    stderr lines of the form `jazyk-checkpoint phase=<snake_case> elapsed_us=<integer>`
+    in emission order. A binary without instrumentation emits an empty phase list.
+    Repeated phase names are kept, including retries. Timings can nest, so a parent and
+    its child must never be summed. Use a separate run with tracing off for primary
+    round-trip timings if trace overhead matters.

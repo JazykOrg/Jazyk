@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-journal-ex1w
+requirement: req:graph-journal-vcvw
+statement: Given a session completes with measured spend and supplied reasoning, its journal retains session metadata and the measured cost is stamped across the session's entries after the turn.
+given: Given a session completes with measured spend and supplied reasoning,
+then: its journal retains session metadata and the measured cost is stamped across the session's entries after the turn.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: '`session`: a goal batch''s changeset. Carries `batch`, `mutations`, `rounds`, `tokens` (the tokens the endpoint billed for the turn, input and output of every round), and the model''s `reasoning` where a mutation gave one. The entry commits inside the serving, before the turn''s cost is known, so `tokens` is stamped afterwards by the build that measured it, split across the `session` entries that turn wrote (a `checks` or `settle-diagnostics` entry between them takes no share, so the parts sum to the spend).'

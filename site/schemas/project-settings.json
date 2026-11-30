@@ -213,7 +213,7 @@
     },
     "handlers": {
       "type": "object",
-      "description": "Custom format handlers, keyed by handler name. Tried before built-in handlers",
+      "description": "Planned custom format handlers, keyed by handler name. Custom handlers would run before built-in handlers.",
       "additionalProperties": {
         "type": "object",
         "description": "One handler configuration",
@@ -377,6 +377,16 @@
             "type": "array",
             "description": "Project-relative globs of JUnit results",
             "maxItems": 40,
+            "items": {
+              "type": "string"
+            }
+          },
+          "receipt_inputs": {
+            "type": "array",
+            "description": "Exact project-relative files for a report-only local Podman run",
+            "minItems": 1,
+            "maxItems": 8192,
+            "uniqueItems": true,
             "items": {
               "type": "string"
             }
@@ -615,7 +625,7 @@
           },
           "handlers": {
             "type": "object",
-            "description": "Custom format handlers, keyed by handler name. Tried before built-in handlers",
+            "description": "Planned custom format handlers, keyed by handler name. Custom handlers would run before built-in handlers.",
             "additionalProperties": {
               "type": "object",
               "description": "One handler configuration",

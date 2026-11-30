@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-418k
+requirement: req:mcp-agent-setup-jfkx
+statement: Copilot detected on PATH offers its CLI row and writes the Jazyk mcpServers entry to the confirmed global .copilot/mcp-config.json.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `copilot-cli` | GitHub Copilot CLI | `copilot` on `PATH` | global file | `~/.copilot/mcp-config.json` (`mcpServers`) |'

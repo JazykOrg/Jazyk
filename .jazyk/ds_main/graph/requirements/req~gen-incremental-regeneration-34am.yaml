@@ -1,0 +1,24 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-incremental-regeneration-34am
+statement: Generation skips entities with current fact hashes and existing recorded files. A verified adopted entity without a generation entry is skipped unless referenced inputs require establishing its fingerprint. CLI output explains each skip.
+entities:
+- ent:incremental-regeneration
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/incremental-regeneration
+  quote: |-
+    A rerun skips entities whose `factHash`, including [referenced inputs](#referenced-assets),
+    is unchanged and whose recorded files still
+    exist, so a docs edit regenerates only the entities it touched; a group session
+    regenerates only the members whose facts moved
+    ([grouping by component](#grouping-by-component)). An entity with no ledger entry is
+    generation work through a missing or stale binding, or an `unimplemented` row
+    ([the generate goal](../compiler/goals/generate.md#created-when)), so adopted code whose
+    rows all read `verified` is never regenerated over unless it names referenced inputs
+    without an entity fingerprint. That entity generates once to establish its input
+    baseline. `jazyk gen` names the reason for
+    every entity it skips: unchanged, or current adopted rows with no generation work.
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/created-when
+  quote: '- `referenced-inputs`: an adopted entity names local input assets but has no entity fingerprint. Generate once to establish the input baseline, even when its bindings already pass. Later input path or byte changes use `facts-changed`.'

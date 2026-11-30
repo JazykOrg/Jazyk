@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-skill-gated-h3xy
+requirement: req:agent-workflows-skill-gated-3kbs
+statement: Call a served but unlisted tool directly and through the embedded dispatcher. Direct handling uses its normal authorization gates, while the embedded dispatcher refuses and points to skills.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/skill-gated-tools
+  quote: Gating changes what is listed, not what is authorized. A served tool that is not listed still answers a direct call under its usual gates. The embedded agent refuses a call to an unlisted tool before dispatch and names the skill tools as the way to list it.

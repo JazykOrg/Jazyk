@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-persistence-and-7zgk
+requirement: req:document-sets-persistence-and-7pqb
+statement: Leave a concurrently launched child holding a duplicated native project descriptor. Verify ending the parent guard unlocks the project and a second operation can acquire it before that child exits.
+kind: boundary
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: The project owns conversations that discuss several sets and records grouping jobs. - A native project operation explicitly unlocks when its guard ends. A duplicated descriptor inherited by a concurrently starting child cannot prolong that lock.

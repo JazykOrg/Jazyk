@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-project-tools-x2qk~req:agent-workflows-file-paths-xgtv
+verdict: consistent
+statements:
+  req:acp-project-tools-x2qk: 8b4cbb6a6f336c1b
+  req:agent-workflows-file-paths-xgtv: 607671774db5b697

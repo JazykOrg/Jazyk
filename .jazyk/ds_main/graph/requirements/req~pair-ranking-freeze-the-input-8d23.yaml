@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pair-ranking-freeze-the-input-8d23
+statement: Offline ranking uses lexical candidate scores from before review and excludes live readiness, sticky-only scores, decisions, diagnostics, redirects and gate outcomes from the candidate export.
+entities:
+- ent:offline-pair-ranking-evaluation
+sources:
+- doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/freeze-the-input
+  quote: |-
+    Use lexical neighbor scores from the [pair scorer](../compiler/reconciler.md#pairs).
+    Use a cohort of lexical candidates with real scores. Board priority, waiting
+    position, sticky status, zero scores substituted for sticky-only pairs, previous
+    decisions, diagnostics, merge redirects, and gate outcomes can expose review
+    outcomes. Keep those fields out of the candidate export. The score baseline is
+    the lexical part of pair ordering. Pinned work and cap scheduling are outside the
+    comparison.

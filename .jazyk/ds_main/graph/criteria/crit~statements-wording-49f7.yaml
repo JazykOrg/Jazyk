@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-wording-49f7
+requirement: req:statements-wording-32sc
+statement: Review an extracted statement for a non-software source, such as a chapter. Its controlling nouns follow the source medium’s vocabulary.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: In the documents' terms. The statement uses the vocabulary of the medium it reads (a slide, a chapter, a department, a service), not a software vocabulary imposed on it.

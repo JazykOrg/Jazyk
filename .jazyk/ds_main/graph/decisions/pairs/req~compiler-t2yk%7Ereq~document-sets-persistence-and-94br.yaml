@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-t2yk~req:document-sets-persistence-and-94br
+verdict: consistent
+statements:
+  req:compiler-t2yk: 303823d444c38a66
+  req:document-sets-persistence-and-94br: 2f40ae98d84cc973

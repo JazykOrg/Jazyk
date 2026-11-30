@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-8d9m
+statement: The harness derives goals from documents and graph. Agents resolve batches in sessions.
+entities:
+- ent:compiler
+- ent:session
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler
+  quote: Compilation is a goal board. The harness derives goals from the documents and the graph, and one agent resolves them in sessions, one goal batch at a time.

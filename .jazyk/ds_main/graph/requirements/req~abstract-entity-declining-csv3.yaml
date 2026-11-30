@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-declining-csv3
+statement: Fail an honestly flat level with a concrete reason. A human can authorize a bump or author grouping prose. Mandatory failures block convergence.
+entities:
+- ent:grouping
+- ent:containment-level
+- ent:scheduler
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/declining
+  quote: 'A level can be genuinely flat: nine peers with no cohesion among them, each a concept of its own. Then the goal fails (`mark_goal_failed`) with a reason naming why the level is flat, never a grouping invented to satisfy the count. The failure surfaces on the target ([parked and failed](../reconciler.md#parked-and-failed)); a failed mandatory goal blocks convergence ([convergence](../compilation.md#convergence)), and a human answers it by decree (the node''s own bump) or with prose that states the structure. Declining is honest work, graded like a grouping.'
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/naming
+  quote: Declining is honest work. A level that is genuinely flat (nine peers with no cohesion) fails the goal with that reason rather than inventing tiers.

@@ -1,0 +1,21 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-m6sj
+statement: Promote a shared composition point by loading the current owner's generation package and re-recording its unchanged manifest with the entrypoint in supportFiles. Preserve that evidence, then reload the consuming entity and extend the shared file; ordinary source hashes track implementation changes.
+entities:
+- ent:file-ownership-and-conventions
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - An existing exclusive entrypoint can become shared support through an explicit
+      `record_generation`. First call `begin_generation` for its recorded owner. Preserve
+      the file's current content and the owner's files and tests, then re-record that
+      manifest with the entrypoint added to `supportFiles`. This unchanged record keeps
+      existing requirement sites and evidence. Begin the entity being implemented again,
+      read the shared entrypoint, and extend it while preserving its existing parts.
+      List the path in `files` too when it implements that entity's requirements. An
+      implementation change invalidates prior evidence through the normal source hashes.
+      Promotion is for a real shared composition point, never a way to take over another
+      entity's exclusive module. No filename is automatically shared. Source and Documents
+      boundaries still apply to support files.

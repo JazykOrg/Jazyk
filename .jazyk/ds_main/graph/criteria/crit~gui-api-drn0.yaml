@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-drn0
+requirement: req:gui-api-fj3c
+statement: Search API returns the graph-model search results for the given query.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/search?q=`: the [search tool](../compiler/tools.md#read-tools).'

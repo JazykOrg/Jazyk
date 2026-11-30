@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-runs-b4vy
+requirement: req:benchmark-runs-8vrx
+statement: Given a benchmark case opens its session, the worker sees build-equivalent tools, gates, budgets, reminder and initially loaded context.
+given: Given a benchmark case opens its session,
+then: the worker sees build-equivalent tools, gates, budgets, reminder and initially loaded context.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/runs
+  quote: Same tool registry, same [validation gates](../compiler/graph.md#validation-gates), same [budgets](../compiler/sessions.md#budgets), same one mid-batch reminder when the session ends in prose without finishing ([worker sessions](../frontends/acp.md#worker-sessions)), and the session holds the loaded set its prompt lists from the first round, as a build session does (the first caps-split snippet measured held an empty set behind a prompt listing eleven items, and every `unload` of them bounced). Only the store and the fixture differ from a build.

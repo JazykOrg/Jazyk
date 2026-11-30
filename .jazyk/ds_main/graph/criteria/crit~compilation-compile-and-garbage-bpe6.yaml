@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-compile-and-garbage-bpe6
+requirement: req:compilation-compile-and-garbage-q8xk
+statement: In two independent cones with equivalent GC pressure, a parked compile blocker holds only its own cone. Settling that blocker makes its GC goal ready without changing the other cone’s readiness.
+kind: boundary
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: |-
+    [GC gating](./reconciler.md#gc-gating) ties the classes together. A GC goal becomes
+    ready when the open or parked compile work that blocks its cone has settled. Cones
+    become ready independently. The scheduler runs ready GC goals in their cone, often in the session that just finished the cone
+    ([bubbling](./reconciler.md#bubbling)). The trace prints one line per burst.

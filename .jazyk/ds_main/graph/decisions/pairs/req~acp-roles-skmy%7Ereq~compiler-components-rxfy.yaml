@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-roles-skmy~req:compiler-components-rxfy
+verdict: consistent
+statements:
+  req:acp-roles-skmy: 1da128bdb0e6e740
+  req:compiler-components-rxfy: adf1be3676ea5d6d

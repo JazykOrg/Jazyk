@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-gate-2ddn
+statement: Record failing verdicts when the evidence demands them, including expected lack of implementation. Verdict does not gate the row.
+entities:
+- ent:binding
+sources:
+- doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/gate
+  quote: The verdict is not part of the gate. A failing test on an unimplemented requirement is the intended outcome, and a failing test on implemented files is a finding, never a reason to withhold the row.

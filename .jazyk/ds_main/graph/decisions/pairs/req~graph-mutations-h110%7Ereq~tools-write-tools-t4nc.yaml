@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-mutations-h110~req:tools-write-tools-t4nc
+verdict: consistent
+statements:
+  req:graph-mutations-h110: 41e68e9a240e783e
+  req:tools-write-tools-t4nc: 8603de1cbd60c013

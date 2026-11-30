@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-edit-paths-bbss
+statement: The unclaimed deliverable report feeds decompilation drafts.
+entities:
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: The [unclaimed report](../consumers/bind.md#the-unclaimed-report) feeds decompile drafts.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-change-records-z62y~req:identity-identity-of-derived-0h4d
+verdict: consistent
+statements:
+  req:graph-change-records-z62y: 6b33b74ff16f4b73
+  req:identity-identity-of-derived-0h4d: 0fa37e4b1b404a62

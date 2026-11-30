@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-fqzm
+statement: Each set owns its output directory. Project file operations act on shared files and report memberships.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation
+  quote: |-
+    Each set owns `.jazyk/<set-id>/`; project file operations share the
+    physical files and report every membership. The document-set contract defines
+    configuration, aggregate reads, management commands, and grouped compilation.
+- doc: docs/consumers/decompile.md
+  section: /decompilation
+  quote: |-
+    Each set owns `.jazyk/<set-id>/`; project file operations share the
+    physical files and report every membership. The document-set contract defines
+    configuration, aggregate reads, management commands, and grouped compilation.

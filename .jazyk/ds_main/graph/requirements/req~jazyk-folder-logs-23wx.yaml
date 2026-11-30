@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-logs-23wx
+statement: Native log directory uses JAZYK_LOG_DIR or OS cache, under project name plus hashed absolute path. status reports its location. Build startup removes entries older than retention.
+entities:
+- ent:graph-store
+- ent:build
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/logs
+  quote: |-
+    Logs record what ran. Nothing reads them to compile, they grow with use, and they are
+    private to whoever ran it, so they live outside the project and never enter git.
+
+    - Locally, in the log directory: `JAZYK_LOG_DIR` when set, else the operating system's
+      cache directory (`~/Library/Caches/jazyk` on macOS, `$XDG_CACHE_HOME/jazyk` or
+      `~/.cache/jazyk` elsewhere), then `<project>-<key>/`, `<project>` the project
+      directory's name and `<key>` the first eight hex digits of a hash of its absolute path.
+      `jazyk status` prints the path. Files older than 30 days are removed when a build
+      starts.

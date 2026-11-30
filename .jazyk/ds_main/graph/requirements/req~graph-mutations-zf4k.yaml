@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-mutations-zf4k
+statement: Criteria and views support creation, updates and deletion, and diagram coverage supports adding or removing suppressions.
+entities:
+- ent:graph-mutations
+- ent:diagram
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: Criterion and view tools create, update and delete their respective nodes. Diagram coverage tools can record or remove a suppression.

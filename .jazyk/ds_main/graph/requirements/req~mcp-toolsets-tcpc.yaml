@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-tcpc
+statement: The decompile toolset accepts prose drafts from inspected deliverables and the compiler validates and writes them outside the goal board.
+entities:
+- ent:mcp-toolsets
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`jazyk mcp decompile`: the [decompilation tools](../compiler/tools.md#decompilation-tools). The agent reads the code with its own tools and submits prose drafts; jazyk validates and lands them in the docs tree. Decompilation stays outside the board.'

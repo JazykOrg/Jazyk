@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-the-bind-goal-2tkx
+requirement: req:bind-the-bind-goal-vy6r
+statement: The artifact path returned by begin_binding and stored by record_binding resolves relative to the deliverable directory, and the package supplies pathsNote explaining that base.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: Every path in the package and in the recorded binding (`existingTests`, `files`, a test's `artifact`) is relative to the deliverable directory, and a `pathsNote` says so.

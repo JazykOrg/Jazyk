@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:workflows-execution-r6jm
+statement: Changed task definitions block submitted tasks. Preserve the original snapshot, idempotency, cancellation and retained products.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: A changed task definition after submission blocks its run; it never substitutes a new command. Every task uses the existing snapshot, idempotency, cancellation, and retained-product contract.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-jdkh
+requirement: req:gui-api-yt2m
+statement: View detail preserves member order, exclusions and reasons, query matches and collapse, and names each lifted edge group's contributors.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/views/{id}`: one view resolved for drawing: the members in order, the excluded members with their notes, the query matches, the collapse set, and every relationship among the members with lifting applied (one arrow per direction-and-type group, the concrete edges beneath each lifted arrow, each with its requirements).'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-what-the-model-sees-rfcg~req:tools-view-tools-e80y
+verdict: consistent
+statements:
+  req:bind-what-the-model-sees-rfcg: 853dbb176ccd8672
+  req:tools-view-tools-e80y: 2a9ca75917610319

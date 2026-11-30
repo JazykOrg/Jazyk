@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-cmdz
+requirement: req:mcp-generation-and-verification-dh1y
+statement: The last successful ledger begin changes that serving's current set-local target. Another worker can open it, but a conflicting second record is refused after the first record persists.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: 'The latest successful `begin_generation` or `begin_binding` sets their ownership target within that document set. Another worker may open the same target: the first recording wins, and a later one meets a recorded row and gets a [commit conflict](../compiler/graph.md#commit-conflicts).'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-machine-wide-history-37nk
+statement: Known benchmark results from known-results.yaml are embedded in the binary during compilation.
+entities:
+- ent:benchmark-result-retention
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/machine-wide-history
+  quote: 'Known results ship in the binary: `docs/benchmark/known-results.yaml` is embedded at compile time, so a fresh install compares its local model against curated grades (popular models, both codecs) before running anything.'

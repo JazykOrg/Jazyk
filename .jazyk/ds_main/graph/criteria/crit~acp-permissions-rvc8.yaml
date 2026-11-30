@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-permissions-rvc8
+requirement: req:acp-permissions-p5de
+statement: Issue permission requests from GUI and IDE chat fixtures and check that the originating user receives them. Cancel the prompt while one remains unanswered and inspect its cancellation.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/permissions
+  quote: |-
+    Chat sessions forward permission requests to the user: the GUI shows them in the
+      pane, the proxy passes them through to the IDE. An unanswered request cancels with
+      the prompt.

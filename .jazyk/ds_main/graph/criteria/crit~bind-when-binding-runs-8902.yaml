@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-when-binding-runs-8902
+requirement: req:bind-when-binding-runs-gv0b
+statement: A Bind goal assigned to the embedded executor can use served file tools scoped to its deliverable.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/when-binding-runs
+  quote: The executor resolves per goal kind ([executors](../compiler/project-settings.md#executors), [dispatch](../compiler/control-plane.md#dispatch)); a coding agent is the natural choice, because searching a codebase is what its own tools are best at. The embedded agent performs the same goal in-process with file tools served over the deliverable; what separates the executors is model quality, never capability. `jazyk gen` develops source and tests together and records current bindings as part of generation ([command](./gen.md#command)).

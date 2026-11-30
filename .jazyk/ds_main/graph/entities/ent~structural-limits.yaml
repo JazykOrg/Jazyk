@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:structural-limits
+name: Structural limits
+definition: The graph store counts authored graph structures against the structural limit registry, records crossings and preserves per-node bumps.
+parent: ent:graph-store
+mentions:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: 'Structural limits: The graph store counts authored graph structures against the structural limit registry, records crossings and preserves per-node bumps.'

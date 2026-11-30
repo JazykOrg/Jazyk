@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-skills-ss8q~req:task-runtime-tools-and-access-693y
+verdict: consistent
+statements:
+  req:sessions-skills-ss8q: 9f0a188c75a7e5b4
+  req:task-runtime-tools-and-access-693y: 78895906343dbe14

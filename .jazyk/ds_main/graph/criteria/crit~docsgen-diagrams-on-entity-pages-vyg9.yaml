@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-diagrams-on-entity-pages-vyg9
+requirement: req:docsgen-diagrams-on-entity-pages-nc4r
+statement: Render an authored view on an entity page. Its caption identifies the view, purpose, members and sources.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/diagrams-on-entity-pages
+  quote: Entity pages embed relevant authored diagrams only. Captions name the view ID, kind, purpose, members and sources.

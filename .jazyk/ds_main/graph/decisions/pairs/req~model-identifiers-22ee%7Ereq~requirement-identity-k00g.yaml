@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:model-identifiers-22ee~req:requirement-identity-k00g
+verdict: consistent
+statements:
+  req:model-identifiers-22ee: a9f908d064548593
+  req:requirement-identity-k00g: 39c196817a8c7ebb

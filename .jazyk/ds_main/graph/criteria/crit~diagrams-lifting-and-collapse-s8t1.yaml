@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-lifting-and-collapse-s8t1
+requirement: req:diagrams-lifting-and-collapse-7ebc
+statement: A relation from a visible member to a hidden descendant with a visible ancestor lifts to that ancestor. An endpoint with no visible ancestor contributes no displayed line.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/lifting-and-collapse
+  quote: 'A view draws its members plus every relationship among them, direct or lifted. Nothing else: a relationship to an entity outside the view with no shown ancestor is not drawn.'

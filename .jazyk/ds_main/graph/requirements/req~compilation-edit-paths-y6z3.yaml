@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-edit-paths-y6z3
+statement: A prose edit parses, aligns, dirties sections, opens reconciliation and journals edit.
+entities:
+- ent:documentation
+- ent:reconciler
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: Edit prose. Parse, align, dirty sections, `reconcile-section`, cascade. The journal entry is `edit`.

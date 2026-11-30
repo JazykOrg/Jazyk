@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-selected-builds-aswg
+requirement: req:compilation-selected-builds-d8mv
+statement: Create a requirement anchored in a selected section during the build. The next board derivation includes it in the selection and schedules any goal it opens in the same build.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: Membership is computed again at every board derivation, so the requirements and entities a session creates in a selected section join the selection, and the goals they open run in the same build.

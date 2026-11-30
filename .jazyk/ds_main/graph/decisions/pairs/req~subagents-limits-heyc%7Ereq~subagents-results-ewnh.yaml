@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:subagents-limits-heyc~req:subagents-results-ewnh
+verdict: consistent
+statements:
+  req:subagents-limits-heyc: b6035f4cdb4eb005
+  req:subagents-results-ewnh: 815029af9feb2c40

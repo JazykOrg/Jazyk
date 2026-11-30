@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:replays-replay-format-cgyb
+requirement: req:replays-replay-format-45cz
+statement: Given a replay step expects refusal with a stated rule and reply text, the replay requires that rule and matches the requested text case-insensitively.
+given: Given a replay step expects refusal with a stated rule and reply text,
+then: the replay requires that rule and matches the requested text case-insensitively.
+kind: positive
+source:
+  doc: docs/benchmark/replays.md
+  section: /replays/replay-format
+  quote: '`steps`: the calls, in order. Each is `call` (a tool name from the goal''s [toolset](../compiler/tools.md#toolsets)), `args` (the arguments object), and an optional `expect`: - `ok: true` (the default): the reply is not an error. - `rule: <name>`: the reply is an error with this rule. - `contains: <pattern>`: the reply (the error message, or the reply JSON) matches the pattern, case-insensitive. - `absent: <pattern>`: the reply does not match the pattern. A `done` step ends the session the way the model''s `done` does: the batch gates run, and the staged work commits when they hold.'

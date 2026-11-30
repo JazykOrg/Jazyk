@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-pluggable-workers-a7ct
+requirement: req:gen-pluggable-workers-s9ry
+statement: Given a generation session makes scoped file changes and successfully runs checks but does not record a manifest, those actions alone do not satisfy completion without record_generation.
+given: Given a generation session makes scoped file changes and successfully runs checks but does not record a manifest,
+then: those actions alone do not satisfy completion without record_generation.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/pluggable-workers
+  quote: |-
+    The two workers hold the same power. The external agent edits files and runs commands
+    with its own tools; the built-in worker runs each group as a session
+    ([the generate goal](../compiler/goals/generate.md#tools)) whose toolset carries file
+    and command tools sandboxed to the deliverable, so it too writes multiple files, runs
+    the build it wrote, reads failures, and repairs its own work before recording. A goal
+    resolves when the ledger says so: the harness checks that `record_generation` landed
+    for the entity, not the model's word. What separates the workers is model quality,
+    never capability.

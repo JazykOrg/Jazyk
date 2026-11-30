@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-compile-n5d0
+statement: Compile selection accepts repeated document or folder paths or inclusive, one-based document line intervals. Selection uses the same set resolution as positional paths.
+entities:
+- ent:cli-compilation-and-release
+- ent:build-selection
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: '`--select <path>` runs a [selected build](../compiler/compilation.md#selected-builds): only the goals in the selection run. The flag repeats. A path is a document or a folder; `<path>:<first>-<last>` selects lines of a document (one-based, inclusive). E.g.: `jazyk compile --select docs/orders.md --select docs/billing.md:12-40`. Selected paths choose the set like positional paths.'

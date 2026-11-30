@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-3t1m
+statement: Missing and stale bindings open development work for their owner. Generation writes source, tests and criterion declarations together; explicit binding remains available for existing or test-first work.
+entities:
+- ent:generation-and-verification-over
+- ent:binding
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: Missing or stale requirement bindings open development work on their owning entity. The agent creates source and tests together through `begin_generation` and records their criterion declarations in the manifest. Binding remains an explicit lifecycle for existing code and tests or deliberate test-first work.

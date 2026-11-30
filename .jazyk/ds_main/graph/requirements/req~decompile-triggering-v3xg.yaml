@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-triggering-v3xg
+statement: An attached decompile worker lists released scopes, loads its draft package through begin_decompile and submits prose through submit_draft.
+entities:
+- ent:decompilation
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/triggering
+  quote: |-
+    An attached agent works the goals over `jazyk mcp decompile`
+    ([toolsets](../frontends/mcp.md#toolsets)): `decompile_tasks` lists the released scopes,
+    `begin_decompile` hands over the package, `submit_draft` lands the document
+    ([decompilation tools](../compiler/tools.md#decompilation-tools)).

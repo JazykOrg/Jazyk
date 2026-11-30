@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:binary-documents-native-pdf-5e3n
+statement: Resolve native PDFium from JAZYK_PDFIUM or adjacent lib and system paths. Report actionable reader error if missing. Native PDFium is independent of browser WASM PDFium.
+entities:
+- ent:parser
+sources:
+- doc: docs/compiler/binary-documents.md
+  section: /binary-documents/native-pdf-runtime
+  quote: '`JAZYK_PDFIUM` selects a PDFium dynamic library. Otherwise the binary checks its adjacent `lib` directory and the system library path. A missing library produces an actionable reader error. It does not silently discard PDF input. The native runtime is independent of the browser''s PDFium WASM module.'

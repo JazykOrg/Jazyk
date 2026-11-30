@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-execution-k5qk
+requirement: req:agent-runtime-execution-99j7
+statement: Feed GDK events while a trace consumer is slow. Usage and updates still derive from the stream, and bounded queues prevent blocking compilation or unbounded retention.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/execution
+  quote: GDK events feed existing traces, chat updates and usage events. Hosts drain event channels and bound retained events. A slow client cannot block the compiler or create an unbounded queue.

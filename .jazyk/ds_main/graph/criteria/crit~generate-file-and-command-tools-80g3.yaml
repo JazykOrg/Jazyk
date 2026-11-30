@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-file-and-command-tools-80g3
+requirement: req:generate-file-and-command-tools-53ws
+statement: Given a search reaches its response bound before traversing all eligible text files, it returns a continuation cursor and reports incomplete scanning until exhausted.
+given: Given a search reaches its response bound before traversing all eligible text files,
+then: it returns a continuation cursor and reports incomplete scanning until exhausted.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/tools/file-and-command-tools
+  quote: '- `search_files({pattern, path?, glob?, literal?, ignoreCase?, context?, filesOnly?, cursor?})`: search eligible file contents, the way a coding agent runs `grep`. `pattern` is a regular expression (Rust `regex` syntax), or literal text with `literal: true`. `path` narrows to a file or subdirectory, `glob` filters paths as in `list_files`. It walks the same files `list_files` lists, under the same protected-path fence as `read_text_file`. Files that are not UTF-8 text or exceed 1 MiB are skipped and counted in `skipped`. The reply lists matches in path and line order as `{path, line, column, text}`. A line over 300 characters is quoted as a 300-character excerpt that starts shortly before its first match, so the match is always shown. Up to 5 `context` lines before and after come as `before` and `after`. With `filesOnly: true` it lists `{path, count}` per matching file instead. Files are searched in sorted path order. One reply holds at most 100 matches and 32 KiB, and one call reads at most 8 MiB of files. Every reply carries `scanComplete`. When a cap stops the scan, `scanComplete` is `false` and `next` is `{path, line}`, the file and line where the scan stopped. Passing `next` unchanged as `cursor`, with the same `pattern`, `path` and `glob`, resumes there without rescanning earlier files, so every match is reachable and a stopped scan with no matches yet never reads as no match. The cursor names a path, not a position in a frozen inventory: files added before it are not revisited. `files` counts the files searched. It runs in process over the workspace''s filesystem, so a hosted workspace without a shell searches the same way. An invalid pattern is refused with the parser''s message.'

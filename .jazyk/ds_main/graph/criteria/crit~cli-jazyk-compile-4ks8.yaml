@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-compile-4ks8
+requirement: req:cli-jazyk-compile-wj7y
+statement: The default terminal trace reports session lifecycle, condensed calls and results, model reasoning when present, goal outcomes, and endpoint retry, rate-limit or capability events.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: 'Default: the session lifecycle lines (`batchStart`, `sessionStart`, `sessionDone`, `sessionFailed`), one line per session round showing the tool calls with condensed arguments, the condensed results, and the model''s reasoning text, and one line per goal resolved (with its justification) or failed (with its reason). See [trace events](../compiler/sessions.md#trace-events). Endpoint trouble prints here too: admitted retries, rate-limit waits and capability errors are trace events, so every frontend sees them.'

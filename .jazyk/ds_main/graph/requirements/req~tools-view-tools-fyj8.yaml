@@ -1,0 +1,23 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-view-tools-fyj8
+statement: View tools edit explicit authored diagram definitions. Upsert keys kind and normalized title, sourcing quoted authored clauses, derived reasoning, or explicit human provenance.
+entities:
+- ent:mcp-write-tools
+- ent:diagram
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/view-tools
+  quote: |-
+    Every view is an explicitly authored diagram definition. All catalog kinds are
+    editable and deletable. Mutations stage behind the normal session gates.
+
+    - `upsert_view({kind, title, purpose, members?, query?, collapse?, excluded?,
+      area?, description?, relationships?, labels?, notes?, groups?, layout?,
+      fragments?, links?, section?, quote?, decision?, reasoning})` searches kind and
+      normalized title, then creates or updates one diagram. Source section and quote
+      record quoted authorship; model choices record derived sources and reasoning.
+      Human decision provenance is available on the explicit writable chat path.
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/identity
+  quote: '- The natural key is `kind` plus normalized `title`. A retried create updates the existing authored node.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:section-fields-n8m1
+requirement: req:section-fields-ez78
+statement: For a reconciled document at project-relative path `<doc path>`, reopening the store reads its last-reflected section tree from `sources/<doc path>.yaml`.
+kind: positive
+source:
+  doc: docs/compiler/model/section.md
+  section: /section/fields
+  quote: The graph's last reflected section tree for each document is stored under `sources/<doc path>.yaml`. See [storage layout](../graph.md#storage-layout).

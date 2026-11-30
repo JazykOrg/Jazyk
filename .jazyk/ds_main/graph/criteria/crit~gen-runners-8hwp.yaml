@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-runners-8hwp
+requirement: req:gen-runners-pdjv
+statement: Given a changed implementation hash invalidates several criterion verdicts and a fresh observation verifies one, only that observed criterion regains a verdict while the other old results remain cleared.
+given: Given a changed implementation hash invalidates several criterion verdicts and a fresh observation verifies one,
+then: only that observed criterion regains a verdict while the other old results remain cleared.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/runners
+  quote: |-
+    When implementing files change, refreshing a row's file hash clears previous
+    criterion verdicts. A report or judgment restores only the tests it covers.
+    Untested criteria remain unverified. Audit follows the same rule.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-5nh2~req:bind-what-the-verdict-means-zfgt
+verdict: consistent
+statements:
+  req:bind-5nh2: c097a26d5236a739
+  req:bind-what-the-verdict-means-zfgt: 7112cc936df9a7d6

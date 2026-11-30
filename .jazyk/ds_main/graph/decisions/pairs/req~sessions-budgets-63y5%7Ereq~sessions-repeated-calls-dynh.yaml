@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-budgets-63y5~req:sessions-repeated-calls-dynh
+verdict: consistent
+statements:
+  req:sessions-budgets-63y5: a5061776371507e0
+  req:sessions-repeated-calls-dynh: 87688d98f6b90d08

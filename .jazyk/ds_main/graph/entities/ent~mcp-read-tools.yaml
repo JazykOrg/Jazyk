@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:mcp-read-tools
+name: MCP read tools
+definition: MCP read tools retrieve scoped graph and input evidence without staging graph mutations.
+parent: ent:mcp-server
+mentions:
+- doc: docs/compiler/tools.md
+  section: /tools/read-tools
+  quote: 'MCP read tools: MCP read tools retrieve scoped graph and input evidence without staging graph mutations.'

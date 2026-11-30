@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-fields-zdg8
+requirement: req:criterion-fields-3226
+statement: Save and reload a criterion carrying confidence and reasoning. Those fields remain available with its local creation and update generations.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/fields
+  quote: '`confidence` and `reasoning`; `created` and `updated`.'

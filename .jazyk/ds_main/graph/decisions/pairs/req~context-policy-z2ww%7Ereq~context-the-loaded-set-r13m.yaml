@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-policy-z2ww~req:context-the-loaded-set-r13m
+verdict: consistent
+statements:
+  req:context-policy-z2ww: 18df5753c8ed5065
+  req:context-the-loaded-set-r13m: 5dc93b26412e2dd5

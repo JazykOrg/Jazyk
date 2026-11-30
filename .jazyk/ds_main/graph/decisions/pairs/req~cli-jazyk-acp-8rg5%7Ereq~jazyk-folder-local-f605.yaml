@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-acp-8rg5~req:jazyk-folder-local-f605
+verdict: consistent
+statements:
+  req:cli-jazyk-acp-8rg5: 74a4ffba931a667f
+  req:jazyk-folder-local-f605: 7337cee4e7a25800

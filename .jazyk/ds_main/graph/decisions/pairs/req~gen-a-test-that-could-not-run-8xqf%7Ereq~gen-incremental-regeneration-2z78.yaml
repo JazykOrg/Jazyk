@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-a-test-that-could-not-run-8xqf~req:gen-incremental-regeneration-2z78
+verdict: consistent
+statements:
+  req:gen-a-test-that-could-not-run-8xqf: 1958e4dcf580b877
+  req:gen-incremental-regeneration-2z78: 10612aa2fb8968a6

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:verify-readiness-r9zg
+requirement: req:verify-readiness-3ydj
+statement: A current Verify goal remains blocked while its entity has a mandatory area diagram review or applicable Bind or Generate work. It becomes eligible once those prerequisites settle.
+kind: positive
+source:
+  doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/readiness
+  quote: '- Tier 4 waits for open or parked work in tiers 0, 1, and 2 and mandatory diagram review for the entity''s area ([tiers](../reconciler.md#tiers)). Verification also waits for binding on the requirement or its entity and generation on the entity ([readiness](../reconciler.md#readiness)).'

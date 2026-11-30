@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-status-w8c8
+requirement: req:cli-jazyk-status-8cv9
+statement: Scoped JSON returns root, output, version, generation, verdict, board readiness and gating counts, coverage, interaction-gap count, diagnostics, medium, shape, cost, unattached and unclaimed reports, and next actions.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: |-
+    `--json` prints one JSON object with the same fields (`root`, `out`, `version`,
+    `generation`, `verdict`, `board` with its counts including `ready` and `gated`,
+    `coverage`, `entitiesWithoutInteractionEvidence`, `diagnostics`, `medium`, `shape`,
+    `cost`, `unattached`, `unclaimed`,
+    `next`) for scripts. Exit `0`.

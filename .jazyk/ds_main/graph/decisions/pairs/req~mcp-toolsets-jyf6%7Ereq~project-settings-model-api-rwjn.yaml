@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-toolsets-jyf6~req:project-settings-model-api-rwjn
+verdict: consistent
+statements:
+  req:mcp-toolsets-jyf6: 4cd402202e93d46f
+  req:project-settings-model-api-rwjn: 5d8943cf653338fc

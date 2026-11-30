@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-axes-bzy5~req:context-expansion-handles-b7wp
+verdict: consistent
+statements:
+  req:context-axes-bzy5: 574d19d2f44fafdc
+  req:context-expansion-handles-b7wp: 7fa16ae0c5496c4c

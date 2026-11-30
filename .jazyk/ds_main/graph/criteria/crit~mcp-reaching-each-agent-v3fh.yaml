@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-reaching-each-agent-v3fh
+requirement: req:mcp-reaching-each-agent-qrz7
+statement: Cursor setup summary names the Jazyk MCP entry and enabled state in Cursor Settings.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup/reaching-each-agent
+  quote: '| `cursor` | Cursor Settings, MCP: jazyk, enabled |'

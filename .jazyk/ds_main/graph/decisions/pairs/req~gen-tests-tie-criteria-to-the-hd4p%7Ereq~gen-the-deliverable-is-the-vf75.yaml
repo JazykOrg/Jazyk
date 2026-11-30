@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-tests-tie-criteria-to-the-hd4p~req:gen-the-deliverable-is-the-vf75
+verdict: consistent
+statements:
+  req:gen-tests-tie-criteria-to-the-hd4p: 46e92bdc973fa6b8
+  req:gen-the-deliverable-is-the-vf75: 14b381067c0b26dc

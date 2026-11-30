@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-machine-wide-history-6j7p
+requirement: req:benchmark-machine-wide-history-37nk
+statement: Given the binary is built with a known-results.yaml input, its embedded known results are available without a benchmark execution.
+given: Given the binary is built with a known-results.yaml input,
+then: its embedded known results are available without a benchmark execution.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/machine-wide-history
+  quote: 'Known results ship in the binary: `docs/benchmark/known-results.yaml` is embedded at compile time, so a fresh install compares its local model against curated grades (popular models, both codecs) before running anything.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-fields-fgy6~req:gen-tests-tie-criteria-to-the-1yw7
+verdict: consistent
+statements:
+  req:criterion-fields-fgy6: af84120ede398d14
+  req:gen-tests-tie-criteria-to-the-1yw7: 0f41a8f7c7b096e6

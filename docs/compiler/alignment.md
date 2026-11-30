@@ -82,13 +82,11 @@ requirement's `source`, or an entity mention of its own: a mention that coincide
 requirement's source was derived from it at commit and follows the requirement wherever
 it is placed. For every anchor in an old section that is not `unchanged`:
 
-- locate the quote (whitespace-insensitive, as every [gate](./graph.md#validation-gates)
-  does) in the matched new section or sections; a hit is a candidate with
-  `quoteLocates: true`,
-- otherwise in every other new section of the same document, then in every document.
-  The search is whitespace-insensitive everywhere: a quote rewrapped across lines in
-  another file still locates,
-- otherwise take the best fuzzy window: the candidate section whose tokens hold the
+- look for exact quote hits in the matched sections, the original document, and other
+  documents. A hit is a candidate with `quoteLocates: true`. The search is
+  whitespace-insensitive, like the [gates](./graph.md#validation-gates), so a quote
+  rewrapped across lines in another file still locates,
+- score sections without a hit by their best fuzzy window, the span whose tokens hold the
   longest common subsequence with the quote's tokens, scored as that length over the
   quote's length, with the matched window recorded as `nearest`. Fuzzy windows are
   taken over the matched sections and the old section's own document only. In any
@@ -97,9 +95,12 @@ it is placed. For every anchor in an old section that is not `unchanged`:
   with no signal behind it.
 
 A candidate scoring under `0.3` is discarded. Candidates are ordered by descending
-similarity and capped at three per anchor (`alignment-candidates`), the ones the
-session will see. The outcome per anchor is a relocation (`anchor`, `from`, `to`,
-`quoteLocates`, `similarity`, `nearest`) or `homeless`.
+similarity. At equal similarity, matched sections come first, then other sections
+in the original document, then sections in other documents. Candidates with the same
+score and location priority sort by section reference. The session sees at most three
+candidates per anchor (`alignment-candidates`). The outcome per anchor is a
+relocation (`anchor`, `from`, `to`, `quoteLocates`, `similarity`, `nearest`)
+or `homeless`.
 
 ### What applies and what is proposed
 
@@ -108,13 +109,12 @@ session will see. The outcome per anchor is a relocation (`anchor`, `from`, `to`
   carries to the new reference, and nothing is dirty. The rewrites are journaled as one
   `align` entry per build. An `unchanged` section keeps its coverage the same way, so
   a heading level change or a trailing blank line dirties nothing.
-- A rename applies mechanically too: the anchors under the old reference are rewritten
-  to the new one and the rewrite is journaled in the same `align` entry. The body is
-  unchanged, so every quote in it still locates and no proposal is made; a quote taken
-  from the heading line itself no longer locates and surfaces as a stale anchor on the
-  renamed section. The section is dirty (`section-dirty`, outcome `edited`), and its
-  coverage is not carried: the `reconcile-section` session that reads the new heading
-  marks it again.
+- A rename moves anchors without a pending placement to the new reference and
+  journals the rewrite in the same `align` entry. An anchor with a pending
+  placement keeps its previous source until the placement is decided. A quote
+  from the unchanged body still locates. A quote taken from the old heading
+  surfaces as a stale anchor. The renamed section is dirty (`section-dirty`,
+  outcome `edited`) and the `reconcile-section` session marks coverage again.
 - An anchor whose quote still locates under its own reference has not moved, whatever
   happened around it (an `edited` section, or the half of a `split` that kept its
   heading): no proposal, and the dirty section's ingest sees it as an extracted
@@ -123,25 +123,33 @@ session will see. The outcome per anchor is a relocation (`anchor`, `from`, `to`
   `split`, or `merged` section, and anchors of a `deleted` section with at least one
   candidate. The section itself is dirty by its hash, as always; the proposal concerns
   where the anchor belongs and whether its statement must be re-judged.
-- A homeless anchor with no candidate is a stale anchor on its old document while that
-  section still exists; a section that is gone takes its anchors' requirements with it
-  at the commit's sweep ([the sweep](./graph.md#the-sweep)), and the prose that replaced
-  it restates them when it is reconciled. Otherwise it is the same
-  contract as before alignment existed.
+- A homeless anchor with no candidate stays stale while its old section exists.
+  A pending placement protects its exact source location. When the section is gone
+  and no placement is pending for that location, the [sweep](./graph.md#the-sweep)
+  removes the location. The requirement survives while it has another source or
+  independent provenance. Reconcile replacement prose against the surviving facts.
 
-Proposals are never stored. Every derivation runs the deterministic pass again and
-computes the same proposals, each carrying the old location, the old quote, an excerpt
-of the old section around it, and its candidates. That holds because `sources/` moves
-only when the work it implies commits:
+Pending placements travel with the graph in `graph/alignment.yaml`. Each records
+the anchor, old location, verbatim quote, historical excerpt, and candidate evidence.
+A structured
+[MCP opening](../frontends/mcp.md#compilation-over-mcp) also shows current text at
+the original reference when that section survives. The source section tree can
+advance at intake. Pending placement evidence protects the exact old source during
+the sweep, including on a fresh checkout with no local run files.
 
-- An exact move rewrites the anchors and the document's entry in `sources/` at once.
-- A document with proposals keeps its old sections in `sources/` until its
-  `place-anchors` commit has decided every proposal; that commit rewrites the entry.
-- A changed section keeps its old text in `sources/` until the `reconcile-section`
-  commit that covers it writes the new text and hash.
+A later edit refreshes pending candidates from the current sections. It follows
+section matches through the new edit and searches the original document and exact
+quote hits elsewhere. The old location, quote and historical excerpt stay fixed.
+An anchor that locates again at its old reference clears its proposal. A fresh
+search with no candidate clears protection and ordinary stale-source rules apply.
+Placement or orphaning clears the exact decided source. Pending sources require
+an explicit placement even when a candidate section moves mechanically again.
 
-So a build that stops before the decision loses nothing: the next derivation finds the
-same proposals and the same dirty sections ([what needs building](./graph.md#what-needs-building)).
+On an older checkout, local pending proposals remain readable and enter the
+canonical record on the next save. If two Git branches change that record
+incompatibly, the merge reports a conflict.
+
+Anchor relocation: The Reconciler uses anchor relocation and placement to preserve the sources of facts when sections move or change.
 
 ## The place-anchors goal
 
@@ -149,12 +157,13 @@ One `place-anchors` goal per document holding proposals. The model sees each anc
 previous location and wording, its new candidates and their wording, and decides per
 anchor:
 
-- `place_anchor`: the statement is made in the new place. The anchor moves. Whether it
-  must be re-judged follows from its new section, never from a stored flag: when the
-  section's text differs from `sources/`, its `reconcile-section` session sees the moved
-  statement with the rest and re-records, revises, or deletes it under the usual
-  [gate](./goals/reconcile-section.md#gate); a quote that no longer locates is a stale
-  anchor on that goal.
+- `place_anchor` moves the source to the section that states it. An explicit
+  `reevaluate: true` or a quote that no longer locates records pending
+  reevaluation for the exact replacement source. The owning `reconcile-section`
+  goal reads that anchor as stale and re-records, revises, or deletes the fact
+  under its [gate](./goals/reconcile-section.md#gate). Unchanged sibling sources
+  stay available as context. Completing the owning goal clears that source's
+  reevaluation, while independently flagged sources still owe their own review.
 - `orphan_anchor`: the statement is no longer made anywhere. The anchor stays a stale
   anchor on its old document.
 

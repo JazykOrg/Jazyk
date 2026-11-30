@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-the-decision-at-88pf~req:gen-command-ge7w
+verdict: consistent
+statements:
+  req:abstract-entity-the-decision-at-88pf: c33c2846b0df0277
+  req:gen-command-ge7w: 31000f0c9dd1767a

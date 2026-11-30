@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-logs-t1cb
+statement: Local log paths distinguish set transcript, chat, feedback, opt-in replay, benchmark and project-wide transcript artifacts.
+entities:
+- ent:graph-store
+- ent:benchmark
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/logs
+  quote: |-
+    | Path in the log directory | What it is | Format |
+    |---|---|---|
+    | `<set-id>/trace/<run>.jsonl` | Session transcripts, one event per line ([trace events](./sessions.md#trace-events)). | JSON Lines |
+    | `<set-id>/sessions/<id>.jsonl`, `sessions/<id>.jsonl` | Chat conversations ([session store](../frontends/acp.md#session-store)). | JSON Lines |
+    | `<set-id>/feedback.jsonl` | `report_feedback` entries ([feedback](./tools.md#feedback-tool)). | JSON Lines |
+    | `<set-id>/snapshots/<batch>/` | Graph copies per batch for replays, written only by `jazyk compile --record` ([snapshots](./sessions.md#snapshots)). | a set's files |
+    | `<set-id>/benchmark/` | Benchmark results and per-case transcripts ([benchmark](../benchmark/benchmark.md)). | YAML, JSON |
+    | `.jazyk/trace/<run>.jsonl` | Transcripts of work on the whole project rather than one set. | JSON Lines |

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-glossary-fmqh
+requirement: req:docsgen-glossary-dycq
+statement: Open the generated glossary through the index. Listed subjects are graph entities, without entries minted merely from unrelated prose terms.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/glossary
+  quote: The graph is the only input, so a term missing from the glossary is a term missing from the graph. The index links the glossary.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-outputs-d7n3~req:model-identifiers-mvk9
+verdict: consistent
+statements:
+  req:compiler-outputs-d7n3: 73e8b044af21310b
+  req:model-identifiers-mvk9: 86950e723ba03e7f

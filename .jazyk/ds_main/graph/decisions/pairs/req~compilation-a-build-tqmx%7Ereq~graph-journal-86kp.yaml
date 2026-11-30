@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-a-build-tqmx~req:graph-journal-86kp
+verdict: consistent
+statements:
+  req:compilation-a-build-tqmx: 7a384d45f43377cb
+  req:graph-journal-86kp: 229238bbf84417ba

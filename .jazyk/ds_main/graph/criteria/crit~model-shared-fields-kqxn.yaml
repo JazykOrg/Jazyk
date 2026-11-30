@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-shared-fields-kqxn
+requirement: req:model-shared-fields-9a29
+statement: Raise a per-node limit by human decree while the count is above the built-in threshold but within the raised limit. The old finding stays suppressed until the count crosses the new value.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/shared-fields
+  quote: '`limits`: `{<limit>: n}` on entities and views, a per-node bump above a built-in limit. Dismissing a size goal writes this field with decree provenance. The goal derives again only when the raised threshold is crossed. See [limits](./graph.md#limits).'

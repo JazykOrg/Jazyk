@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:answer-on-status-surfaces-y2c1
+requirement: req:answer-on-status-surfaces-fmv2
+statement: With an unanswered diagnostic, verify compact MCP goals show the blocked reason. After the ready work is exhausted, verify both goals and done report the open diagnostic count alongside the verdict.
+kind: positive
+source:
+  doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/on-status-surfaces
+  quote: '`goals({})` over MCP lists it as `blocked` with the reason; the empty-board `goals` reply and the final `done` reply carry the open diagnostic counts beside the verdict ([compilation over MCP](../../frontends/mcp.md#compilation-over-mcp)).'

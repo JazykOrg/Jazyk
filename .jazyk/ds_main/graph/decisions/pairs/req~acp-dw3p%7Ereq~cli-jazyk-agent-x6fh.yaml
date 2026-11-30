@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-dw3p~req:cli-jazyk-agent-x6fh
+verdict: consistent
+statements:
+  req:acp-dw3p: 80502429b288a3e2
+  req:cli-jazyk-agent-x6fh: df7d39c5ae32ba8a

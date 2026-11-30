@@ -100,13 +100,18 @@ impl McpServer {
                     tools.retain(|t| !LIFECYCLE.contains(&t["name"].as_str().unwrap_or_default()));
                     tools.push(json!({
                         "name": "goals",
-                        "description": "The goal board, compact: the counts, the batches the scheduler would form (each with its goals), the ready goals outside a batch, and the goals not ready summarized by kind and blocking reason with their ids. full: true lists every goal with its hints, change, cause, readiness, gated and claimedBy. Zero open goals carries the build verdict with its counts. Next: begin_goals.",
-                        "inputSchema": {"type": "object", "properties": {"full": {"type": "boolean", "description": "every goal whole, hints included"}}, "additionalProperties": false}
+                        "description": "The goal board, compact by default: counts, scheduled batches, ready goals outside a batch, and summaries of blocked goals. full: true lists every goal with its hints, change, cause, readiness, gated and openBy. Zero open goals carries the build verdict with its counts. Next: begin_goals.",
+                        "inputSchema": {"type": "object", "properties": {
+                            "full": {"type": "boolean", "description": "every goal whole, hints included"},
+                            "reviewPairs": {"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"},"description":"Preview exactly these rejudge-pair goal IDs on an unscoped serving. Returns reviewScope and full endpoint evidence."}
+                        }, "additionalProperties": false}
                     }));
                     tools.push(json!({
                         "name": "begin_goals",
                         "description": "Claim the named batch (batch, an id from goals), the named goals as one batch (goals, when one scheduled batch holds them all), or the next ready batch. Opens the changeset and returns the assembled session prompt as instructions and the initially loaded set as package. One batch open at a time.",
-                        "inputSchema": {"type": "object", "properties": {"batch": {"type": "string", "description": "a batch id from goals, e.g. b412-1"}, "goals": {"type": "array", "items": {"type": "string"}, "description": "goal ids sharing one locality and one executor"}, "workId":{"type":"string"},"ownerToken":{"type":"string"},"full": {"type": "boolean", "description": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/repeat-the-agent-contract-and-the-skills-8b332.md"))}}, "additionalProperties": false}
+                        "inputSchema": {"type": "object", "properties": {"batch": {"type": "string", "description": "a batch id from goals, e.g. b412-1"}, "goals": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "goal ids sharing one locality and one executor"}, "workId":{"type":"string"},"ownerToken":{"type":"string"},"full": {"type": "boolean", "description": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/repeat-the-agent-contract-and-the-skills-8b332.md"))},
+                            "reviewScope": {"type":"array","minItems":1,"description":"Open exactly the fingerprinted pairs returned by goals with reviewPairs. Exclusive selector on an unscoped serving.","items":{"type":"object","properties":{"goal":{"type":"string"},"fingerprint":{"type":"string","pattern":"^[0-9a-f]{64}$"}},"required":["goal","fingerprint"],"additionalProperties":false}}
+                        }, "additionalProperties": false}
                     }));
                     tools.push(json!({
                         "name": "done",
@@ -179,8 +184,8 @@ impl McpServer {
                 if !self.bridge.reader && self.modes.iter().any(|m| m == "chat") {
                     tools.push(json!({
                         "name": "revise_requirement",
-                        "description": "Change one requirement: the new prose replaces the old verbatim quote in its source document, and the graph node updates in the same atomic commit. Optional statement carries the new statement (defaults to keeping the old one).",
-                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "new_text": {"type": "string", "description": "the new prose sentence, written into the document"}, "statement": {"type": "string"}}, "required": ["id", "new_text"], "additionalProperties": false}
+                        "description": "Replace the selected prose and requirement source in one atomic commit. Other sources remain attached. Optional statement carries the new statement.",
+                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "new_text": {"type": "string", "description": "the new prose sentence, written into the document"}, "statement": {"type": "string"}, "section": {"type": "string", "description": "doc#section of the selected source, required for multiple locations"}, "quote": {"type": "string", "description": "exact old source quote, required when the section alone is ambiguous"}}, "required": ["id", "new_text"], "additionalProperties": false}
                     }));
                     tools.push(json!({
                         "name": "add_requirement",
@@ -189,8 +194,8 @@ impl McpServer {
                     }));
                     tools.push(json!({
                         "name": "retract_requirement",
-                        "description": "Remove one requirement: its sentence leaves the prose and the node leaves the graph, one atomic commit. The deletion writes its change records, so a view or instance that referenced it gets a retrace goal.",
-                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "reason": {"type": "string"}}, "required": ["id", "reason"], "additionalProperties": false}
+                        "description": "Remove the selected prose and requirement source in one atomic commit. The requirement is deleted only when its last source is removed.",
+                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "reason": {"type": "string"}, "section": {"type": "string", "description": "doc#section of the selected source, required for multiple locations"}, "quote": {"type": "string", "description": "exact old source quote, required when the section alone is ambiguous"}}, "required": ["id", "reason"], "additionalProperties": false}
                     }));
                     if let Some(t) = crate::tools::catalog()
                         .into_iter()
@@ -258,6 +263,15 @@ impl McpServer {
             }
             "tools/call" => {
                 let name = params["name"].as_str().unwrap_or_default().to_string();
+                if super::review_scope::exact_call(params) {
+                    let reply = self.tool_call(&name, params, "");
+                    self.update_preview(
+                        &name,
+                        "",
+                        name == "begin_goals" && reply.as_ref().is_ok_and(|v| v["isError"] != true),
+                    );
+                    return reply;
+                }
                 let previous_config = (name == "update_tasks")
                     .then(|| {
                         crate::vfs::read_to_string(
@@ -303,7 +317,21 @@ impl McpServer {
                     if name == "update_tasks" {
                         self.accept_task_revision(&reply, previous_config.as_deref());
                     }
-                    self.worker_reply(&name, reply)
+                    let mut reply = self.worker_reply(&name, reply);
+                    if name == "begin_binding"
+                        && params["arguments"]["deferInstructions"] == true
+                        && reply["isError"] != true
+                    {
+                        if let Some(mut package) = reply["content"][0]["text"]
+                            .as_str()
+                            .and_then(|text| serde_json::from_str::<Value>(text).ok())
+                        {
+                            package.as_object_mut().unwrap().remove("instructions");
+                            package["instructionSkill"] = crate::agent_workflows::bind_reference();
+                            reply = text_result(package, false);
+                        }
+                    }
+                    reply
                 });
                 if let Ok(v) = &reply {
                     let is_err = v["isError"] == true;
@@ -407,12 +435,37 @@ impl McpServer {
                         return Ok(text_result(self.await_changes(params), false));
                     }
                     "goals" if self.modes.iter().any(|m| m == "compile" || m == "chat") => {
+                        if let Some(pairs) = params["arguments"].get("reviewPairs") {
+                            let result = if params["arguments"].get("reviewScope").is_some() {
+                                Err(super::review_scope::bad_request(
+                                    "goals accepts reviewPairs",
+                                ))
+                            } else {
+                                self.list_review_scope(pairs)
+                            };
+                            return Ok(match result {
+                                Ok(value) => text_result(value, false),
+                                Err(error) => text_result(error, true),
+                            });
+                        }
+                        if params["arguments"].get("reviewScope").is_some() {
+                            return Ok(text_result(
+                                super::review_scope::bad_request("goals accepts reviewPairs"),
+                                true,
+                            ));
+                        }
                         let full = params["arguments"]["full"].as_bool() == Some(true);
                         let v = self.goals_answer(full);
                         let is_err = !v["error"].is_null();
                         return Ok(text_result(v, is_err));
                     }
                     "begin_goals" if self.modes.iter().any(|m| m == "compile" || m == "chat") => {
+                        if params["arguments"].get("reviewPairs").is_some() {
+                            return Ok(text_result(
+                                super::review_scope::bad_request("begin_goals accepts reviewScope"),
+                                true,
+                            ));
+                        }
                         let v = self.begin_goals(params);
                         let is_err = !v["error"].is_null();
                         return Ok(text_result(v, is_err));
@@ -449,6 +502,12 @@ impl McpServer {
                         if self.bridge.only.is_some()
                             && self.modes.iter().any(|m| m == "generate" || m == "verify") =>
                     {
+                        if super::review_scope::exact_call(params) {
+                            return Ok(text_result(
+                                json!({"error":{"rule":"wrong-target","message":"exact pair review requires an unscoped compile or chat serving"}}),
+                                true,
+                            ));
+                        }
                         let only = self.bridge.only.clone().unwrap_or_default();
                         let v = match name.as_str() {
                             "begin_goals" => json!({"batch": only,
@@ -584,10 +643,17 @@ impl McpServer {
                     }
                     _ => {}
                 }
-                let args = params["arguments"].clone();
+                let mut args = params["arguments"].clone();
                 let enabled = self.enabled_tools();
                 if !enabled.contains(&name.as_str()) {
                     return Err((-32602, format!("{UNKNOWN_TOOL} `{}`", name)));
+                }
+                if name == "run_task" {
+                    if let Some(fields) = args.as_object_mut() {
+                        // The workspace catalog adds setId for routing. Task
+                        // execution itself is project-wide.
+                        fields.remove("setId");
+                    }
                 }
                 let is_write = !crate::tools::READ_TOOLS.contains(&name.as_str())
                     && name != crate::tools::FEEDBACK_TOOL;
@@ -627,6 +693,15 @@ impl McpServer {
                 // Graph writes and goal tools stage into the open batch's changeset,
                 // narrowed to the union of the batch's goal kinds' toolsets. Mirrors
                 // docs/frontends/mcp.md#compilation-over-mcp.
+                let cohort_open = name == "begin_binding"
+                    && (args.get("requirements").is_some() || args.get("entity").is_some());
+                let cohort_record = name == "record_binding" && args.get("bindingFence").is_some();
+                if name == "record_binding" && args.get("testRunId").is_some() && !cohort_record {
+                    return Ok(super::ledger::reply(Err(json!({"error": {
+                        "rule": "bad-test-receipt",
+                        "message": "testRunId requires fenced MCP cohort recording."
+                    }}))));
+                }
                 let mut open = self.open.lock().unwrap();
                 if name == "edit_graph" && self.conversational_graph_writer() {
                     let mut reply = self.edit_graph_chat(&args);
@@ -635,6 +710,20 @@ impl McpServer {
                     }
                     let is_err = !reply["error"].is_null();
                     return Ok(text_result(reply, is_err));
+                }
+                if cohort_open || cohort_record {
+                    if open.is_some() || self.bridge.ephemeral || self.bridge.only.is_some() {
+                        return Ok(super::ledger::reply(Err(json!({"error": {
+                            "rule": "wrong-toolset", "message": "Exact binding cohorts use a standalone serving without an open batch."
+                        }}))));
+                    }
+                    drop(open);
+                    let result = if cohort_open {
+                        self.begin_binding_cohort(&args)
+                    } else {
+                        self.record_cohort_binding(&args)
+                    };
+                    return Ok(super::ledger::reply(result));
                 }
                 if let Some(o) = open.as_mut() {
                     let kinds = o.session.scope.kinds();
@@ -698,6 +787,10 @@ impl McpServer {
                     ));
                 }
                 drop(open);
+
+                if name == "binding_tasks" && args["includeProgress"] == true {
+                    return Ok(super::ledger::reply(self.binding_progress(&args)));
+                }
 
                 // The ledger task tools answer from the board: the open bind,
                 // generate, and verify goals, which the ledger lifecycles claim and
@@ -882,8 +975,7 @@ impl McpServer {
                 if name == "begin_generation" {
                     let c = crate::control::Control::load(&self.project, &self.out);
                     if self.bridge.build_token.is_none()
-                        && c.generate == "manual"
-                        && c.released.generate != Store::load(&self.out).status.generation
+                        && !c.allows_generation(Store::load(&self.out).status.generation)
                     {
                         return Ok(text_result(
                             json!({"error": {"rule": "awaiting-release", "message":
@@ -922,21 +1014,19 @@ impl McpServer {
                                 ));
                             }
                         }
-                        // Opening claims nothing; the first recording wins.
+                        // Publish worker visibility while allowing overlapping opens.
                         // Mirrors docs/compiler/control-plane.md#workers-and-open-work.
                         let _ = crate::control::claim(&self.out, ent, &self.worker_id());
                         self.note_ledger_row(ent);
                     }
                 }
-                // Binding rides the same control plane: it writes test files into the
-                // deliverable, so the generate release gates it, and the requirement
-                // lease makes the claim exclusive.
+                // Binding writes test files into the deliverable, so the generate
+                // release gates it. Opening publishes a nonexclusive worker entry.
                 // Mirrors docs/consumers/bind.md#when-binding-runs.
                 if name == "begin_binding" {
                     let c = crate::control::Control::load(&self.project, &self.out);
                     if self.bridge.build_token.is_none()
-                        && c.generate == "manual"
-                        && c.released.generate != Store::load(&self.out).status.generation
+                        && !c.allows_generation(Store::load(&self.out).status.generation)
                     {
                         return Ok(text_result(
                             json!({"error": {"rule": "awaiting-release", "message":

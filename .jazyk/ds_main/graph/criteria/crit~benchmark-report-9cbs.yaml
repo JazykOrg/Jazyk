@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-report-9cbs
+requirement: req:benchmark-report-r7nc
+statement: Given all extraction cases pass and a review case fails, the compilation verdict reaches extraction and does not award review capability.
+given: Given all extraction cases pass and a review case fails,
+then: the compilation verdict reaches extraction and does not award review capability.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: 'compilation: `not-capable`, `extraction` (can drive [`reconcile-section`](../compiler/goals/reconcile-section.md) sessions), or `review` (can also be trusted with judgment kinds; the graded ones are [`review-entity`](../compiler/goals/review-entity.md), [`rejudge-pair`](../compiler/goals/rejudge-pair.md), [`dedupe-candidates`](../compiler/goals/dedupe-candidates.md), and [`derive-criteria`](../compiler/goals/derive-criteria.md)). A tier is held when every one of its cases scores 1. The `structure` tier (the GC kinds that restructure the graph) reports a score and holds no verdict yet: its cases are young, and a verdict off them waits for measured runs.'

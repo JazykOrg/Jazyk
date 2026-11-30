@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-monitor-mz3z~req:cli-jazyk-status-nsam
+verdict: consistent
+statements:
+  req:cli-jazyk-monitor-mz3z: 62944567742f4dfe
+  req:cli-jazyk-status-nsam: dd131aa5ae044913

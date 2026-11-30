@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconcile-section-fqt4
+requirement: req:reconcile-section-ba37
+statement: Given rendered reconcile prompts for known prose only, a batch including a blob, and a batch with an unknown target kind, only the latter two include the whole-file blob instructions.
+given: Given rendered reconcile prompts for known prose only, a batch including a blob, and a batch with an unknown target kind,
+then: only the latter two include the whole-file blob instructions.
+kind: positive
+source:
+  doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal
+  quote: |-
+    The shared batch prompt omits whole-file blob instructions when all reconcile
+    targets are known non-blob sections. It retains them when any reconcile target
+    is a blob or its kind cannot be determined.

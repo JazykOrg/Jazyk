@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-b76s
+requirement: req:sessions-a8g9
+statement: Given an embedded GDK worker suspends on a durable host and later resumes the same open batch, it restores its checkpointed session state, while a newly opened batch starts fresh.
+given: Given an embedded GDK worker suspends on a durable host and later resumes the same open batch,
+then: it restores its checkpointed session state, while a newly opened batch starts fresh.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions
+  quote: The embedded agent uses the shared [GDK runtime](./agent-runtime.md). Native tool calling is required. Its state and the open MCP batch are checkpointed together when the host provides durable execution. Deployment suspension resumes that same session; a normal new batch still starts with fresh context.

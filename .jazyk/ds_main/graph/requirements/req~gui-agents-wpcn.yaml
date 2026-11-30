@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-agents-wpcn
+statement: Chat snapshots expose ancestry, task and write scope. Sub-agent results appear as attributed input and user-message events in the parent.
+entities:
+- ent:gui-conversations
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/agents
+  quote: 'A chat session snapshot (`GET /api/chat/sessions`, `GET /api/chat/sessions/{id}`) carries `parentId`, `rootId`, `depth`, `task`, and `write`. A sub-agent''s transcript is an ordinary conversation. A result delivered to a parent is an `input` and a `user_message` with `source: {agentId}`.'

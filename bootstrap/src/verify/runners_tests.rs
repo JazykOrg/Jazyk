@@ -116,6 +116,7 @@ fn headline_runner_failure_clears_its_criterion_entry() {
     );
     let mut ledger = Ledger::load(&out);
     let row = ledger.requirements.get_mut("req:shop-1").unwrap();
+    row.evidence_origin = Some(crate::gen::EvidenceOrigin::CallerReported);
     row.tests.insert(
         "c:check".into(),
         crate::gen::CritTest {
@@ -125,6 +126,7 @@ fn headline_runner_failure_clears_its_criterion_entry() {
             verdict: "fail".into(),
             last_run: None,
             exit_code: Some(1),
+            evidence_origin: Some(crate::gen::EvidenceOrigin::CallerReported),
             evidence: Some("earlier fail".into()),
         },
     );
@@ -132,6 +134,8 @@ fn headline_runner_failure_clears_its_criterion_entry() {
     record_runner_failure(&store, "req:shop-1", 127, "sh: not found").unwrap();
     let ledger = Ledger::load(&out);
     let row = &ledger.requirements["req:shop-1"];
+    assert!(row.evidence_origin.is_none());
+    assert!(row.tests["c:check"].evidence_origin.is_none());
     assert_eq!(row.tests["c:check"].verdict, "none");
     assert_eq!(row.tests["c:check"].exit_code, Some(127));
     assert_eq!(status_of(&store, "req:shop-1", row, &gs).1, "runner-failed");
@@ -172,6 +176,7 @@ fn criterion_sharing_the_headline_command_gets_a_verdict() {
             verdict: "none".into(),
             last_run: None,
             exit_code: None,
+            evidence_origin: None,
             evidence: None,
         },
     );
@@ -180,6 +185,11 @@ fn criterion_sharing_the_headline_command_gets_a_verdict() {
     assert_eq!(reply["passed"], 1, "{reply}");
     let ledger = Ledger::load(&out);
     let row = &ledger.requirements["req:shop-1"];
+    assert_eq!(
+        row.evidence_origin,
+        Some(crate::gen::EvidenceOrigin::EngineObserved)
+    );
+    assert_eq!(row.tests["c:other"].evidence_origin, row.evidence_origin);
     assert_eq!(row.tests["c:other"].verdict, "pass");
     assert_eq!(status_of(&store, "req:shop-1", row, &gs).0, "verified");
     let runs = crate::vfs::read_to_string(gs.deliverable.join("runs.txt")).unwrap();
@@ -227,6 +237,7 @@ fn criterion_runner_failures_clear_previous_passing_evidence() {
         let mut ledger = Ledger::load(&out);
         let row = ledger.requirements.get_mut("req:shop-1").unwrap();
         row.verdict = "pass".into();
+        row.evidence_origin = Some(crate::gen::EvidenceOrigin::CallerReported);
         let mut test = row.test.clone();
         test.run = command.into();
         test.cwd = cwd.into();
@@ -239,6 +250,7 @@ fn criterion_runner_failures_clear_previous_passing_evidence() {
                 verdict: "pass".into(),
                 last_run: None,
                 exit_code: Some(0),
+                evidence_origin: Some(crate::gen::EvidenceOrigin::CallerReported),
                 evidence: Some("earlier pass".into()),
             },
         );
@@ -249,6 +261,11 @@ fn criterion_runner_failures_clear_previous_passing_evidence() {
         let ledger = Ledger::load(&out);
         let row = &ledger.requirements["req:shop-1"];
         let test = &row.tests["c:check"];
+        assert_eq!(
+            row.evidence_origin,
+            Some(crate::gen::EvidenceOrigin::CallerReported)
+        );
+        assert!(test.evidence_origin.is_none());
         assert_eq!(test.verdict, "none");
         assert_eq!(test.exit_code, exit_code);
         assert!(test.last_run.is_some());
@@ -293,6 +310,7 @@ fn renamed_criterion_test_reads_artifact_gone() {
             verdict: "pass".into(),
             last_run: None,
             exit_code: Some(0),
+            evidence_origin: None,
             evidence: Some("earlier pass".into()),
         },
     );

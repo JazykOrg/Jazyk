@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-rows-recorded-over-an-open-1hh3~req:gen-the-cascade-q10f
+verdict: consistent
+statements:
+  req:gen-rows-recorded-over-an-open-1hh3: 5bc633596801f056
+  req:gen-the-cascade-q10f: 33d1ffa2dcf2f49f

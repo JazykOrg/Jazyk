@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-not-a-criterion-d5py
+requirement: req:criterion-not-a-criterion-ns30
+statement: Submit a proposed criterion that merely changes the verb in an existing requirement. It supplies no acceptable criterion evidence.
+kind: negative
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/not-a-criterion
+  quote: A requirement restated with a different verb.

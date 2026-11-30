@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-policy-bygt
+requirement: req:context-policy-065r
+statement: Loading an already-loaded target at another depth counts as a repeat. Expansion deepens it without a load repeat, and unloading clears that target’s repeat count.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'Repeats: a `load` of a target that is already loaded is a repeat whatever its `depth`, answered by the [repeated-call guard](./sessions.md#repeated-calls). Deepening a loaded node is `expand` on its handles. An `unload` clears the count for its target.'

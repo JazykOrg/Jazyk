@@ -1,0 +1,39 @@
+id: req:compilation-coverage-b91a
+entity: ent:section-coverage
+files:
+- bootstrap/src/goals/reconcile_section.rs
+- bootstrap/src/tools/anchors_coverage.rs
+test:
+  kind: programmatic
+  label: placeholder_note_counts_as_absent
+  artifact: bootstrap/src/tools/tests/claims.rs
+  name: tools::tests::claims::placeholder_note_counts_as_absent
+  run: cargo test --locked --lib tools::tests::claims::placeholder_note_counts_as_absent -- --exact
+  cwd: bootstrap
+tests:
+  crit:compilation-coverage-335t:
+    test:
+      kind: programmatic
+      label: placeholder_note_counts_as_absent
+      artifact: bootstrap/src/tools/tests/claims.rs
+      name: tools::tests::claims::placeholder_note_counts_as_absent
+      run: cargo test --locked --lib tools::tests::claims::placeholder_note_counts_as_absent -- --exact
+      cwd: bootstrap
+    criterion_hash: 6afb036c45f88b44
+    test_hash: 014d23f6823b91e5
+    verdict: pass
+    last_run: 2026-11-30T17:09:13Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib tools::tests::claims::placeholder_note_counts_as_absent -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 34085d2419e62784
+  test: 014d23f6823b91e5
+  files: 5e12127bd2ee9f4f
+verdict: pass
+lastRun: 2026-11-30T17:09:13Z
+exitCode: 0
+evidence: 'cargo test --locked --lib tools::tests::claims::placeholder_note_counts_as_absent -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+evidenceOrigin:
+  kind: engine-observed

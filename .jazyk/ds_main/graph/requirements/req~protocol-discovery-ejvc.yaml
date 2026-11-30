@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:protocol-discovery-ejvc
+statement: Local protocol version discovery preserves loopback binding, permitted editor origin, and CORS policies.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/protocol.md
+  section: /editor-protocol/discovery
+  quote: The local listener remains bound to loopback. The admitted editor origin and the CORS rules do not change when the protocol version is added.

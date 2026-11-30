@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-project-integration-context-v75m
+requirement: req:mcp-project-integration-context-sx7j
+statement: Native metadata reads local Git without fetching remote state, skip optional locking and configured filesystem monitors, and leave timed-out fields null after the five-second query bound.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/project-integration-context
+  quote: A local serving reads local Git metadata without contacting a remote. Each Git query has a five-second limit, takes no optional locks, and never runs a configured filesystem monitor. A query past its limit leaves its value null.

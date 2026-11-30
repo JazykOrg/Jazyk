@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-glossary-y4gy
+statement: Docsgen generates the glossary from graph entity names, aliases, stereotypes and definitions, sorted by name and linked to cards and source mentions.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/glossary
+  quote: 'The glossary, `<out>/derived/docsgen/glossary.md`, is generated from the graph: every entity''s name, aliases, `stereotype`, and `definition`, sorted by name, each linked to its [card](#entity-cards) and to its defining sections through its mentions'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:section-coverage-trpa
+statement: Section coverage records unprocessed, covered or non-normative, with note and claimedBy. Reconciliation records coverage through set_coverage and uses it to measure remaining extraction work.
+entities:
+- ent:section
+sources:
+- doc: docs/compiler/model/section.md
+  section: /section/coverage
+  quote: Every section carries a coverage state in the store (`unprocessed`, `covered`, or `non-normative`, with a `note` and `claimedBy`). Coverage is the completeness meter of a build. `reconcile-section` sessions set it through `set_coverage`. See [coverage](../compilation.md#coverage).

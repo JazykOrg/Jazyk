@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-node-files-0wva~req:graph-node-files-amvs
+verdict: consistent
+statements:
+  req:graph-node-files-0wva: c6cf1e4d313c7921
+  req:graph-node-files-amvs: 4279d42cccf3d6d5

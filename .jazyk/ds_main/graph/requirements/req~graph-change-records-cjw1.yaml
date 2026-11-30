@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-change-records-cjw1
+statement: A threshold-crossed finding is identified by kind, subject and limit. Refreshing or clearing one limit crossing preserves the subject’s other limit crossings.
+entities:
+- ent:change-records
+- ent:reconciler
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: |-
+    Each `threshold-crossed` record names one limit on its subject. The limit is part
+    of the record identity. Refreshing or clearing one crossing leaves the records
+    for the subject's other limits intact.
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/change-records
+  quote: |-
+    - One finding per kind and subject, with one `threshold-crossed` finding per limit on
+      the subject.

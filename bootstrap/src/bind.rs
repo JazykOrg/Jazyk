@@ -13,6 +13,8 @@ use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 use std::path::Path;
 
+mod receipt;
+
 // The bind contract, served as begin_binding instructions and as the internal
 // session's package preamble. Mirrors docs/consumers/bind.md#the-bind-goal.
 pub fn instructions() -> String {
@@ -69,18 +71,18 @@ fn bind_reason(
                 if t.criterion_hash != hash_hex(&c.statement) {
                     return Some("criterion-changed");
                 }
-                if t.test.kind == "llm"
-                    && crate::gen::validate_criteria_file(
-                        store,
-                        _rid,
-                        Some(&cid),
-                        &artifact_path(&store.out, gs, &t.test),
-                    )
-                    .is_err()
+                let artifact = artifact_path(&store.out, gs, &t.test);
+                if !artifact.vexists()
+                    || (t.test.kind == "programmatic"
+                        && !t.test.run.starts_with("task:")
+                        && !crate::verify::artifact_names(&artifact, &t.test.name))
                 {
                     return Some("artifact-gone");
                 }
-                if !artifact_path(&store.out, gs, &t.test).vexists() {
+                if t.test.kind == "llm"
+                    && crate::gen::validate_criteria_file(store, _rid, Some(&cid), &artifact)
+                        .is_err()
+                {
                     return Some("artifact-gone");
                 }
             }
@@ -268,11 +270,22 @@ pub fn pending(store: &Store, gs: &GenSettings) -> Vec<Value> {
 // The package for one bind task: everything a worker needs to search, test, and
 // record. Mirrors docs/compiler/tools.md#binding-tools.
 pub fn task(store: &Store, rid: &str, gs: &GenSettings) -> Result<Value, String> {
+    let ledger = Ledger::load(&store.out);
+    let mut package = task_with_ledger(store, rid, gs, &ledger)?;
+    package["instructions"] = json!(instructions());
+    Ok(package)
+}
+
+pub(crate) fn task_with_ledger(
+    store: &Store,
+    rid: &str,
+    gs: &GenSettings,
+    ledger: &Ledger,
+) -> Result<Value, String> {
     let rid = store.resolve_id(rid).to_string();
     let Some(r) = store.graph.requirements.get(&rid) else {
         return Err(format!("unknown requirement `{}`", rid));
     };
-    let ledger = Ledger::load(&store.out);
     let entity = r
         .entities
         .first()
@@ -298,7 +311,7 @@ pub fn task(store: &Store, rid: &str, gs: &GenSettings) -> Result<Value, String>
     // so the session knows it is re-binding by choice, not by the board's word.
     let reason = match ledger.requirements.get(&rid) {
         None => "unbound",
-        Some(row) => bind_reason(store, gs, &rid, r, row, &ledger).unwrap_or("current"),
+        Some(row) => bind_reason(store, gs, &rid, r, row, ledger).unwrap_or("current"),
     };
     // The deliverable files that already name this requirement: by id (a marker
     // comment), by test-name slug (an earlier hash), or by statement hash (an earlier
@@ -343,10 +356,10 @@ pub fn task(store: &Store, rid: &str, gs: &GenSettings) -> Result<Value, String>
         "deliverable": gs.deliverable.to_string_lossy(),
         "suggestedTestName": crate::gen::test_name(&rid, &r.statement),
         "medium": ledger.medium.as_ref().map(|m| m.line()),
-        "mediumNote": crate::gen::medium_note(&ledger),
+        "mediumNote": crate::gen::medium_note(ledger),
         // The medium's standing divergence from the recorded commands, if any
         // (docs/consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated).
-        "mediumWarning": crate::gen::medium_divergence(&ledger),
+        "mediumWarning": crate::gen::medium_divergence(ledger),
         "build": ledger.build.as_ref().map(|b| json!({"run": b.run, "cwd": b.cwd})),
         "testConventions": conventions,
         "testConventionsNote": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/bind/the-toolchain-and-command-style-already-recorded-d233e.md")),
@@ -355,7 +368,6 @@ pub fn task(store: &Store, rid: &str, gs: &GenSettings) -> Result<Value, String>
         "openDiagnostics": crate::gen::open_errors_on(store, &rid),
         "entityFiles": entity_files,
         "context": pack,
-        "instructions": instructions(),
     }))
 }
 
@@ -439,6 +451,24 @@ pub fn record(
     evidence: Option<&str>,
     gs: &GenSettings,
 ) -> Result<Value, String> {
+    record_binding(
+        store, rid, files_in, test, tests, verdict, evidence, gs, None,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn record_binding(
+    store: &Store,
+    rid: &str,
+    files_in: &[String],
+    test: &Value,
+    tests: &Value,
+    verdict: &str,
+    evidence: Option<&str>,
+    gs: &GenSettings,
+    test_run: Option<&str>,
+) -> Result<Value, String> {
+    let headline_supplied = test.is_object();
     let rid = store.resolve_id(rid).to_string();
     let Some(r) = store.graph.requirements.get(&rid) else {
         return Err(format!("unknown requirement `{}`", rid));
@@ -485,6 +515,7 @@ pub fn record(
                     verdict: v.to_string(),
                     last_run: Some(crate::verify::now_iso()),
                     exit_code: None,
+                    evidence_origin: None,
                     evidence: entry["evidence"]
                         .as_str()
                         .map(|e| crate::llm::truncate(e, 400).to_string()),
@@ -658,7 +689,7 @@ pub fn record(
         .unwrap_or_default();
     let _lock = Ledger::lock(&store.out);
     let mut ledger = Ledger::load(&store.out);
-    let row = ReqRow {
+    let mut row = ReqRow {
         entity,
         files: files.clone(),
         sites: Vec::new(),
@@ -672,8 +703,24 @@ pub fn record(
         verdict: verdict.into(),
         last_run: Some(crate::verify::now_iso()),
         exit_code: None,
+        evidence_origin: None,
         evidence: evidence.map(|e| crate::llm::truncate(e, 400).to_string()),
     };
+    let input_digest = test_run
+        .map(|id| receipt::apply(gs, &mut row, id, headline_supplied))
+        .transpose()?;
+    let origin = match test_run.zip(input_digest.as_ref()) {
+        Some((id, digest)) => crate::gen::EvidenceOrigin::RuntimeSealed {
+            run_id: id.into(),
+            input_digest: digest.clone(),
+        },
+        None => crate::gen::EvidenceOrigin::CallerReported,
+    };
+    row.evidence_origin = Some(origin.clone());
+    for criterion in row.tests.values_mut() {
+        criterion.evidence_origin = Some(origin.clone());
+    }
+    let provenance = row.evidence_provenance();
     ledger.requirements.insert(rid.clone(), row);
     // The row lands over an open error diagnostic or not; either way the ledger says
     // which (docs/consumers/gen.md#rows-recorded-over-an-open-contradiction).
@@ -699,6 +746,7 @@ pub fn record(
         crate::verify::status_of(store, &rid, ledger.requirements.get(&rid).unwrap(), gs);
     let mut reply = json!({
         "recorded": rid,
+        "evidenceProvenance": provenance,
         "verdict": verdict,
         "status": status,
         "reason": reason,
@@ -713,6 +761,10 @@ pub fn record(
             },
         },
     });
+    if let Some(digest) = input_digest {
+        reply["inputDigest"] = json!(digest);
+        reply["testRunId"] = json!(test_run);
+    }
     if !path_notes.is_empty() {
         reply["pathNote"] = json!(path_notes);
     }
@@ -739,7 +791,15 @@ pub fn record(
 // [gen] code globs when set, otherwise everything minus the standard exclusions.
 // Mirrors docs/consumers/bind.md#the-unclaimed-report.
 pub fn unclaimed(proj: &crate::project::Project, store: &Store, gs: &GenSettings) -> Vec<String> {
-    let ledger = Ledger::load(&store.out);
+    unclaimed_in(proj, &store.out, gs)
+}
+
+pub(crate) fn unclaimed_in(
+    proj: &crate::project::Project,
+    out_dir: &Path,
+    gs: &GenSettings,
+) -> Vec<String> {
+    let ledger = Ledger::load(out_dir);
     let mut claimed: BTreeSet<String> = BTreeSet::new();
     for e in ledger.entities.values() {
         claimed.extend(e.files.iter().cloned());
@@ -764,7 +824,7 @@ pub fn unclaimed(proj: &crate::project::Project, store: &Store, gs: &GenSettings
     // Docs are source, never unclaimed implementation.
     let docs: BTreeSet<std::path::PathBuf> = proj.doc_files().into_iter().collect();
     let mut all: Vec<std::path::PathBuf> = Vec::new();
-    collect_code_files(&gs.deliverable, &store.out, &mut all);
+    collect_code_files(&gs.deliverable, out_dir, &mut all);
     let mut out: Vec<String> = Vec::new();
     for f in all {
         if docs.contains(&f) {
@@ -1450,6 +1510,16 @@ mod tests {
         assert_eq!(row.tests.len(), 2);
         assert_eq!(row.test.name, n1);
         assert!(pending(&s, &gs).is_empty());
+        let artifact = gs.deliverable.join("tests/shop.sh");
+        crate::vfs::write(
+            &artifact,
+            format!("# {}\n# renamed_second_test\nexit 1\n", n1),
+        )
+        .unwrap();
+        let p = pending(&s, &gs);
+        assert_eq!(p.len(), 1);
+        assert_eq!(p[0]["reason"], "artifact-gone");
+        crate::vfs::write(&artifact, format!("# {}\n# {}\nexit 1\n", n1, n2)).unwrap();
         // A criterion moves: the row owes a bind again.
         s.graph.criteria.get_mut("crit:shop-2").unwrap().statement =
             "An empty shop prints nothing.".into();

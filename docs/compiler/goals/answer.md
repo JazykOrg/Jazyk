@@ -4,9 +4,10 @@
 diagnostic that carries a [prompt](../model/diagnostic.md#prompts) (one question, up
 to four options, freeform allowed or not) is a standing question about the documents:
 which of two bounds holds, whether a lookalike is one concept, whether a generated
-choice is what the owner meant. The goal stands while the question is open and
-unanswered, and nothing but a human closes it. No session runs it. It keeps the report
-honest: a build with open questions is `converged, 2 blocked`, never silently done. See [answers](../model/diagnostic.md#answers).
+choice is what the owner meant. The goal stands while the question is open,
+unanswered and not declined. Only a person supplies an answer. If the underlying
+condition lapses, the goal disappears without an answer. No session runs the goal.
+It keeps the report honest: a build with open questions is `converged, 2 blocked`, never silently done. See [answers](../model/diagnostic.md#answers).
 
 - Class: compile. Blocked on a human: it never blocks convergence and rides in the
   verdict as a count.
@@ -73,9 +74,9 @@ What derives no goal of this kind:
 
 One goal per diagnostic. A session that finds the same condition again on subjects
 already carrying an open prompt does not file a second: `report_diagnostic` on the same
-rule and subjects resolves to the existing node, and `update_diagnostic` rewrites its
-prompt in place. A rewritten prompt on an unanswered diagnostic refreshes the goal's
-`change` without opening a second goal.
+rule and subjects updates the existing node with the revised prompt. Chat and writable
+raw MCP can also replace only the prompt with `update_diagnostic`. A rewritten prompt
+on an unanswered diagnostic refreshes the goal's `change` without opening a second goal.
 
 The goal exists exactly while the diagnostic is `open`, carries a prompt, has no
 answer, and is not declined. The condition lapsing clears it as much as an answer
@@ -89,17 +90,16 @@ A human answer lands on the diagnostic: an option chosen, or freeform text
 ([answers](../model/diagnostic.md#answers)). The `answer` journal entry
 ([journal](../graph.md#journal)) records the goal under `resolved_goals` with the
 chosen option's label, or the first line of the freeform reply, as its justification.
-The diagnostic now carries an answer, so the goal is gone. Nothing a session does closes it:
-`mark_goal_done` is never accepted for this kind, because no batch ever carries it, and
-`answer_diagnostic` is a chat tool absent from every goal toolset.
+Recording a human answer removes the goal. Resolving a lapsed diagnostic without an
+answer also removes the goal. No goal batch carries `answer`, so `mark_goal_done`
+cannot complete it. `answer_diagnostic` is available in chat outside goal toolsets.
 
-Applying the answer is not part of the gate. An `edit` option applies in the same entry
-(a dual write); an `answer` option or a freeform reply is applied by an answer session
-that follows (below). A session that fails leaves `answer.status: failed` on the node
-with the error; the goal does not derive again, because the compiler never re-asks a
-question a person already answered. The failure surfaces where questions surface
-([on status surfaces](#on-status-surfaces)), and running the reply again is a new
-answer session over the same recorded text.
+Applying the answer is separate from the gate. An `edit` option applies in the same
+entry (a dual write). An `answer` option or freeform reply follows the [reply routing](#reply).
+A standalone answer session failure leaves `answer.status: failed` and the error on
+the node. The recorded answer keeps the goal closed. The failure surfaces where
+questions surface ([on status surfaces](#on-status-surfaces)). Running the reply
+again uses a new answer session over the same recorded text.
 
 Declining is the other way out. Setting `triage` to `suppressed` or `wontfix` on the
 prompted diagnostic journals a `triage` entry, and a triaged prompt derives no goal: the
@@ -127,10 +127,9 @@ sees the diagnostic like any open diagnostic on a node it loads: the
 [loaded set](../context.md#the-loaded-set) lists open diagnostics on a loaded node with
 their rule, severity, and message, and marks one that awaits an answer. The
 `## Project` block counts the goals blocked on human answers, so a session knows the
-question exists and is not its to answer. A session never answers a prompt, and it
-never files a second one for the same condition: it may sharpen the question with
-`update_diagnostic`, or resolve the diagnostic when the quotes show the condition has
-lapsed.
+question exists and is not its to answer. A goal session never answers a prompt. It may
+sharpen the question by re-reporting the same diagnostic with `report_diagnostic`, or
+resolve a diagnostic it is allowed to judge when the quotes show the condition has lapsed.
 
 ## The human path
 
@@ -177,13 +176,14 @@ Choosing an `answer` option or replying freeform records the text on the node wi
 - In a chat session, the session's own agent acts on the reply with the chat serving's
   tools, then resolves the diagnostic (`resolve_diagnostic`) or refines its question
   and leaves it open (`update_diagnostic`).
-- Anywhere else (an LSP code action, the GUI panel, `jazyk answer`), jazyk spawns an
-  [answer session](../../frontends/acp.md#answer-sessions): the same shape as a worker
-  session, the `chat` serving injected, the prompt carrying the diagnostic, the
-  question, the reply, and the subjects in the loaded set, with the contract to act on
-  the reply and then resolve or re-prompt. It is not a goal batch: it runs between
-  build sessions under the store lock ([concurrency](../graph.md#concurrency)), carries
-  no goal tools, and the recorded answer is its cause.
+- A native reply uses a standalone [answer session](../../frontends/acp.md#answer-sessions)
+  when it has neither a chat handler nor
+  [accepted input to a named active conversation](../model/diagnostic.md#answers-during-a-conversation).
+  It has the same shape as a worker session with the `chat` serving injected. Its
+  prompt carries the diagnostic, question, reply and subjects in the loaded set.
+  The handler acts on the reply and resolves or re-prompts. It runs without a goal
+  batch or goal tools. Its writes follow the ordinary [commit rules](../graph.md#concurrency).
+  The recorded answer is its cause.
 - In a browser tab nothing runs in the background: the reply waits with `handling`,
   and the next build runs the answer session before its first batch
   ([the Inbox in a tab](../../frontends/wasm.md#the-inbox)).
@@ -191,8 +191,9 @@ Choosing an `answer` option or replying freeform records the text on the node wi
   mutations it staged; every goal those mutations open carries that generation as
   its cause, so [`jazyk ripple`](../../frontends/cli.md#jazyk-ripple) roots the cascade
   at the human's reply.
-- `answer.status` moves to `handled` when the session lands, or `failed` with the
-  error after one retry. Every frontend shows the same progress from the store.
+- A standalone answer session records `answer.status: handled` when it lands,
+  or `failed` with its session error. Every frontend reads the same progress from
+  the store.
 - A re-prompt is a new question: the refined prompt carries no answer yet, and a new
   `answer` goal derives for it.
 
@@ -204,6 +205,8 @@ Two replies have consequences the harness owns:
   with the ruling, and the requirement's row is the deliverable's debt; the bound test
   encodes the pinned value, and the row's verdict says whether the code caught up
   ([the cascade](../../consumers/gen.md#the-cascade)).
+
+Human Answer: Human Answer records a person’s reply to an eligible diagnostic prompt. The reply closes the blocked goal, and a separate handler may act on the recorded response.
 
 ## On status surfaces
 
@@ -236,11 +239,11 @@ No session tools. The human's tools: `answer_diagnostic({id, option?, text?})` i
 and the triage controls that decline a question. Every answer lands the same `answer`
 entry; every decline lands a `triage` entry.
 
-The tools that create the goal belong to sessions and workers:
-`report_diagnostic({rule, severity, subjects, message, reasoning, prompt?})` and
-`update_diagnostic({id, prompt})` in the judgment toolsets
-([write tools](../tools.md#write-tools)), `record_generation`'s invented choices
-([generation tools](../tools.md#generation-tools)), and the checks that attach prompts
+Judgment sessions attach or revise prompts through
+`report_diagnostic({rule, severity, subjects, message, reasoning, prompt?})`
+([write tools](../tools.md#write-tools)). Chat and writable raw MCP can replace only the
+prompt with `update_diagnostic({id, prompt})`. `record_generation` files invented
+choices ([generation tools](../tools.md#generation-tools)). Checks can attach prompts
 mechanically.
 
 `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.

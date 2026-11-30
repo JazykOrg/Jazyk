@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-format-handlers-4774~req:parsing-section-tree-aptz
+verdict: consistent
+statements:
+  req:parsing-format-handlers-4774: bb55d561662c7a57
+  req:parsing-section-tree-aptz: 6636fb4cf338e53b

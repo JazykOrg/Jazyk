@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-404-za41
+requirement: req:site-404-tsj7
+statement: Request a path with no site object. The response is HTTP 404 and the displayed page offers a link back.
+when: Request a path with no site object.
+then: The response is HTTP 404 and the displayed page offers a link back.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/pages/404
+  quote: '- Any path with no object renders `404.html` with status 404 and a link back.'

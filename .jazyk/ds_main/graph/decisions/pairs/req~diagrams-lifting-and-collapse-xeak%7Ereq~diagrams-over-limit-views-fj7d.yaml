@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-lifting-and-collapse-xeak~req:diagrams-over-limit-views-fj7d
+verdict: consistent
+statements:
+  req:diagrams-lifting-and-collapse-xeak: 39794338bfafa440
+  req:diagrams-over-limit-views-fj7d: 97e0fff559845bb3

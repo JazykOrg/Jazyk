@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-manual-releases-78t9
+statement: Npm publication follows GitHub, submits all platform packages before polling, and publishes the launcher only when all platforms are public and integrity-verified. Stable uses latest; prereleases use next and GitHub prerelease.
+entities:
+- ent:native-distribution
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: '`release-npm.yml` follows the GitHub Release. It publishes platform packages first and the launcher last. All platform packages are submitted before waiting for registry visibility. The launcher is submitted only after every platform is publicly available and its integrity matches. Stable versions use `latest`. Prereleases use `next` and a GitHub prerelease.'

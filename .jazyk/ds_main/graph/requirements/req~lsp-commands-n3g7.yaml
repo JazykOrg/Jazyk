@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-commands-n3g7
+statement: AnswerDiagnostic takes a diagnostic option or freeform text. DocumentSets lists sets and summaries; PreviewDocumentSet reports resolved paths, overlaps and affected sets without writing; SaveDocumentSet checks expected revision and applies the edit.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/commands
+  quote: '- `jazyk.answerDiagnostic`: answer a [diagnostic prompt](../compiler/model/diagnostic.md#prompts) with an option index or `text` (see the code actions under [capabilities](#capabilities)). - `jazyk.documentSets`: the project''s [document sets](../compiler/document-sets.md) and their summaries, the reply of `jazyk sets list`. - `jazyk.previewDocumentSet`: preview one set''s configuration edit (resolved paths, overlaps, affected sets) without writing. - `jazyk.saveDocumentSet`: apply that edit to `.jazyk/jazyk.toml`, with the same expected-revision check as the GUI.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-change-records-v7bq~req:graph-mutations-6e4y
+verdict: consistent
+statements:
+  req:graph-change-records-v7bq: c8ca9973913d8e69
+  req:graph-mutations-6e4y: 87d10f844b1f5c31

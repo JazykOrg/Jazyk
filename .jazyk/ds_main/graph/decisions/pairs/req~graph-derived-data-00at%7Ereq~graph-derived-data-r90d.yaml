@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-derived-data-00at~req:graph-derived-data-r90d
+verdict: consistent
+statements:
+  req:graph-derived-data-00at: 7b5115fcc922ca4f
+  req:graph-derived-data-r90d: 842395ab00bced2b

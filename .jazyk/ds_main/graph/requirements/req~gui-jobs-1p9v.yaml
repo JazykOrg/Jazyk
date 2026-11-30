@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-1p9v
+statement: Transcript reads by event number return the full event. Flushing every line lets clients retrieve running-job events by those same IDs.
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: '`elided: true`. `GET /api/trace/{stem}/{n}` returns event `n` of that transcript with nothing cut. Expanding a row in the activity panel is that fetch. A running job''s events are readable the same way, by the same number, because the file is flushed per line.'

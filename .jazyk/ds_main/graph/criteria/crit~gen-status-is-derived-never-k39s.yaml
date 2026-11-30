@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-status-is-derived-never-k39s
+requirement: req:gen-status-is-derived-never-kmx0
+statement: Given detailed status lists a row whose current test bytes are stale and a separate failing row, it reports their reasons and suggests an applicable repair only for the actionable stale row.
+given: Given detailed status lists a row whose current test bytes are stale and a separate failing row,
+then: it reports their reasons and suggests an applicable repair only for the actionable stale row.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-is-derived-never-stored
+  quote: |-
+    Every row a status surface lists carries its `reason` beside the status and a
+    `repair`: one sentence naming the command or goal that clears it (`jazyk gen <entity>`
+    for a re-bind and regeneration, `jazyk test <requirement>` for a rerun, nothing for a
+    `failing` row, which is a finding). `jazyk test --list` prints both.

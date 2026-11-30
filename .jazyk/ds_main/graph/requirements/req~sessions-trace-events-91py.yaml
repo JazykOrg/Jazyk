@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-trace-events-91py
+statement: Embedded inference traces encode request prefixes, tools, raw response, completion tokens and retry timing. External model traffic stays in the external agent’s logs.
+entities:
+- ent:session-trace
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/trace-events
+  quote: '- `llmRequest`, `llmResponse`, `llmRetry`: one model call, recorded by the [embedded agent''s](../frontends/acp.md#the-embedded-agent) endpoint client. The request carries the outgoing messages after `prefix`, the count of leading messages it repeats unchanged from the previous request of the same run, plus the tool names offered. The first request of a run carries the whole list (the prompt and the conversation so far), so a reader rebuilds every request from the run''s earlier ones. The response carries the raw assistant message, the elapsed milliseconds, and the completion tokens; a retry carries the attempt, the error, and how long the admitted host waits before trying again. Capability errors stop the session without switching tool formats. A session against an external agent carries none of these: that agent''s model traffic lives in its own logs.'

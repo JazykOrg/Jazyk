@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-change-records-6sc6
+statement: Ledger discrepancies derive bind for stale bindings, generate for changed entity facts or unimplemented rows, and verify for stale execution evidence.
+entities:
+- ent:dirty-set
+- ent:graph-store
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/change-records
+  quote: 'The ledger goals share one change kind, `ledger-stale`, which is derived and never stored: the ledger comparison runs at every derivation and yields a `ledger-stale` change wherever the ledger and the graph disagree, `detail.goal` naming the kind and `detail.reason` the [derived status](../consumers/gen.md#status-is-derived-never-stored) behind it: - `bind` on a requirement with no current row (`unbound`, `requirement-changed`, `artifact-gone`). - `generate` on an entity whose facts differ from the ledger (`facts-changed`) or one of whose requirements has an `unimplemented` row: the requirement is bound and nothing implements it, so the bound test is the acceptance gate ([the cascade](../consumers/gen.md#the-cascade)). - `verify` on a requirement whose row says action (`never-run`, `test-changed`, `code-changed`, `runner-failed`).'
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: '| `ledger-stale` | the [ledger](../consumers/gen.md#the-ledger) comparison: a requirement unbound, changed since it was bound, or its artifact gone; an entity whose facts differ from the ledger; a row whose derived status says action | `bind`, `generate`, `verify` |'

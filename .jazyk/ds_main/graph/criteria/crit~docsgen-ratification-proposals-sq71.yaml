@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-ratification-proposals-sq71
+requirement: req:docsgen-ratification-proposals-g4g0
+statement: Reconcile a manual sentence matching a pending fact’s natural key. The same fact gains its quote without requiring a compiler-authored edit.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/ratification-proposals
+  quote: 'The owner may also write the sentence by hand, anywhere: the next build''s `reconcile-section` refreshes the fact''s provenance to `quote` when the natural key matches. The compiler never writes a source document without an accepted proposal.'

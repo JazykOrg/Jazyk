@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:sweep
+name: Sweep
+definition: The Graph store runs a deterministic sweep to prune obsolete graph facts and settle affected diagnostics.
+parent: ent:graph-store
+mentions:
+- doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: 'Sweep: The Graph store runs a deterministic sweep to prune obsolete graph facts and settle affected diagnostics.'

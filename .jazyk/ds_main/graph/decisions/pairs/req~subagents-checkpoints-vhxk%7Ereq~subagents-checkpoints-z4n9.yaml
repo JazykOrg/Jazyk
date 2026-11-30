@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:subagents-checkpoints-vhxk~req:subagents-checkpoints-z4n9
+verdict: consistent
+statements:
+  req:subagents-checkpoints-vhxk: 9aabcb699fe65e05
+  req:subagents-checkpoints-z4n9: 5d071bc9c6653759

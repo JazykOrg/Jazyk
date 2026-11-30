@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-manual-releases-2xyz
+requirement: req:distribution-manual-releases-sw63
+statement: Inspect the local validation entry points for launcher, package, workflow and docs; inspect hosted release validation for Rust release-profile tests, WASM check and Go tests.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: Local validation covers launcher behavior, packages, workflow syntax and docs. Hosted validation runs native Rust tests in the release profile, the WASM check and Go helper tests.

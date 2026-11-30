@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-emitters-pf09
+statement: Sequence renders member messages using the selected edge, resolves interface receivers to providers, and uses a self-message without an edge. Authored fragments take precedence over stated transition alternatives.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`sequence`: the ordered member requirements as messages. A member''s message follows the edge the [message rule](./model/view.md#fields) picks (the subject''s edge first, then a dependency, then any): the sender is `a`, the receiver is `b`, and a receiver that is an «interface» resolves to its provider (the entity with a `realization` toward it). A member with no edges is a self-message on its first entity. «actor» participants render as `actor`. A member with a transition guard or trigger can draw an `alt` fragment labeled by that stated condition. Authored sequence fragments take precedence. No branch condition is invented.'

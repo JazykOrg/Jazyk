@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-the-catalog-t6ez
+requirement: req:reconciler-the-catalog-yd70
+statement: Given an entity pair has an eligible unresolved lookalike finding, dedupe-candidates derives as optional GC on that entity pair.
+given: Given an entity pair has an eligible unresolved lookalike finding,
+then: dedupe-candidates derives as optional GC on that entity pair.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-catalog
+  quote: '| [`declare-edges`](./goals/declare-edges.md) | gc | | O | requirement | `edges-missing` | | [`dedupe-candidates`](./goals/dedupe-candidates.md) | gc | | O | entity pair | `lookalike` | | [`consolidate-requirements`](./goals/consolidate-requirements.md) | gc | | O→M | requirement cluster | a near-identical requirement cluster meeting the size threshold | | [`curate-view`](./goals/curate-view.md) | gc | | O | view | `query-match` | | [`split-view`](./goals/split-view.md) | gc | | O→M | view | `threshold-crossed` (view limits) | | [`abstract-entity`](./goals/abstract-entity.md) | gc | | O→M | entity | `threshold-crossed` (entity limits, state limit; the [fan-out](#fan-out) form on a node or on `scope:<scope>`) |'

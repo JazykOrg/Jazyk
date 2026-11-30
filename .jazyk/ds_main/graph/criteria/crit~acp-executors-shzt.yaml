@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-executors-shzt
+requirement: req:acp-executors-1fm6
+statement: Set distinct values for all six executor selection inputs and remove each winning override in turn. Observe CLI, environment, kind, class, profile and embedded selection order.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/executors
+  quote: |-
+    Resolution per goal kind, first match wins: the `--agent` flag, `JAZYK_ACP_AGENT`,
+    `[executors].<kind>`, `[executors].<class>` (`compile` or `gc`), `[acp] agent`, the
+    built-in default (`embedded`). The flag and the variable name one agent for the whole
+    run and outrank the table, so a one-off run on another agent needs no settings edit.
+    The [control plane](../compiler/control-plane.md#executors) owns the resolution. The
+    rules it obeys:

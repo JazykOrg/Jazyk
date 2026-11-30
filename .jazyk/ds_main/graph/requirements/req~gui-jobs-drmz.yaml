@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-drmz
+statement: Trace metadata and outcomes each record the generation, linking a run to its journal changesets and ripple report.
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: The metadata line and the outcome line each record the store generation at that moment, so a run's committed changesets are exactly the journal entries between the two. The activity panel renders them inline with the trace, and the whole-build report (`GET /api/ripple?generation=` rooted at the first) is one click from the run.

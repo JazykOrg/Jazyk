@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-events-ynkk
+statement: Watch state changes carry compile and generation modes.
+entities:
+- ent:gui-event-stream
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: '`watch.state`: the workflow modes changed (compile or generation). Carries both.'

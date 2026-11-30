@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-bind-goal-q9f7
+statement: Binding searches existing entity files first and records implementation paths only where the criterion can inspect the actual artifact.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: '- Search the deliverable for an implementation, starting at the entity''s recorded files. Record the carrying files, or record none. Absence is a finding, not a failure. A file that only restates the statement (a page repeating the sentence, a comment, a heading) carries nothing: `files` lists the files a criterion test inspects, and stays empty when no such file exists, so the row reads `unimplemented` and generation opens instead of `failing`.'

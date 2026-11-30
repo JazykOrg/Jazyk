@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-executors-jptj~req:sessions-trace-events-scs7
+verdict: consistent
+statements:
+  req:acp-executors-jptj: 67fae30944da6e09
+  req:sessions-trace-events-scs7: e2b5e8532af4f5e9

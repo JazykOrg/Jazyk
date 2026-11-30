@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-c67v~req:control-plane-ykga
+verdict: consistent
+statements:
+  req:context-c67v: ec92c5a9194ea194
+  req:control-plane-ykga: 767d16e75386550a

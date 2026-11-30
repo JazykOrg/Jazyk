@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-sessions-151e
+statement: ACP workers get fresh context per goal batch and retry. Executor max_sessions controls concurrency, and commits synchronize parallel sessions.
+entities:
+- ent:acp-worker-sessions
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/sessions
+  quote: |-
+    Three session kinds, all the same protocol:
+
+    - Worker sessions: created by jazyk for one [goal batch](../compiler/reconciler.md#batching).
+      One [session](../compiler/sessions.md) per batch, so the session keeps a fresh,
+      focused context and a retry starts clean. Worker sessions run up to the
+      profile's `max_sessions` at once, and commits synchronize them
+      ([concurrent work](../compiler/control-plane.md#concurrent-work)).

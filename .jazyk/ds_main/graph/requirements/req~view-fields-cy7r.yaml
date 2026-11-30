@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-fields-cy7r
+statement: A view area identifies an entity or scope root and an extent of area or selection, with an optional document.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/fields
+  quote: '- `area` identifies `{target, extent, document?}`. The target is an entity or scope root. Extent is `area` or `selection`.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-into-acp-sessions-xktp
+statement: Serve-files exposes generation file and command tools for opted-in profiles. Verify workers receive read and list operations only.
+entities:
+- ent:mcp-transport
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: '`--serve-files`: adds the file and command tools ([generation tools](../compiler/goals/generate.md#tools)) for agents whose profile sets [`serve_files`](../compiler/project-settings.md#acp). Verify workers receive only file reads and listing. Agents with their own editor never get them.'

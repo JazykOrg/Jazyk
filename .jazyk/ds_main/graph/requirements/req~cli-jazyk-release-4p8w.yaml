@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-release-4p8w
+statement: Release reports newly approved gated work, stage-ready counts and a next command, or that auto mode had no gated work.
+entities:
+- ent:cli-compilation-and-release
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-release
+  quote: 'The output says what the release did: how many gated goals it approved, how many goals are ready now per stage (compile, bind, generate), and a `next:` line naming the command that runs them. In `auto` mode nothing is gated and the line says so.'

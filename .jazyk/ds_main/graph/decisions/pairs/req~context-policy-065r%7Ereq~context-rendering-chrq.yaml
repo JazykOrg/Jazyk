@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-policy-065r~req:context-rendering-chrq
+verdict: consistent
+statements:
+  req:context-policy-065r: 9682c117178336f2
+  req:context-rendering-chrq: f2194fad75976722

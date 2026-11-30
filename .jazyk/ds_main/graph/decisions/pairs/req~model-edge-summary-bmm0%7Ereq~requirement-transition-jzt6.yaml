@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:model-edge-summary-bmm0~req:requirement-transition-jzt6
+verdict: consistent
+statements:
+  req:model-edge-summary-bmm0: 65f7dd220162544b
+  req:requirement-transition-jzt6: 0054f621b1be2adb

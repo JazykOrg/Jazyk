@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-flip-detection-newa
+statement: Repeated identical conclusions stage no mutation. Flip checks and budgets bound alternations so fixed-point work can converge.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/flip-detection
+  quote: 'Flip detection and the budgets bound the alternation between the classes and the alternation of a child between parents. With them, idempotence makes convergence a fixed point rather than a loop: a session that re-derives an unchanged conclusion stages a no-op upsert, no mutation lands, no finding changes, and that branch of the cascade dies.'

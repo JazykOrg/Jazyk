@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-schemas-zmr4
+requirement: req:site-schemas-9xcb
+statement: Inspect a change that modifies a source schema and its generated JSON. Both appear in the same commit, with schema assets included in the site publication workflow.
+when: Inspect a change that modifies a source schema and its generated JSON.
+then: Both appear in the same commit, with schema assets included in the site publication workflow.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/schemas
+  quote: A schema change and its publication land in one commit, and the push publishes it.

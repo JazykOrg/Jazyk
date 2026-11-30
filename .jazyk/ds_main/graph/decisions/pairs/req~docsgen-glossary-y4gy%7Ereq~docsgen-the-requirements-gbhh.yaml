@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:docsgen-glossary-y4gy~req:docsgen-the-requirements-gbhh
+verdict: consistent
+statements:
+  req:docsgen-glossary-y4gy: c9ebbd4a26443b39
+  req:docsgen-the-requirements-gbhh: 5f3ea6d92579bc3c

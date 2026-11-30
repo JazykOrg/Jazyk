@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cases-checks-nn87
+requirement: req:cases-checks-z7a1
+statement: Given a benchmark merge leaves one of its two original requirements live with the required sources but lacks the absorbed ID redirect, requirementMerged fails.
+given: Given a benchmark merge leaves one of its two original requirements live with the required sources but lacks the absorbed ID redirect,
+then: requirementMerged fails.
+kind: positive
+source:
+  doc: docs/benchmark/cases.md
+  section: /cases/checks
+  quote: |-
+    - `requirementMerged {ids, sources}`: exactly one of the two distinct original
+      requirement IDs survives. The absorbed ID redirects to the survivor. The survivor
+      retains each listed `{section, quote}` source, and each quote locates verbatim in
+      its section, ignoring whitespace.

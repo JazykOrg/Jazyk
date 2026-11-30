@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-gate-tm2f
+statement: Apply edit options atomically on answer and route non-edit replies through conversation handling or an answer session. A failed standalone session records failed status and its error without reopening the answer goal. A rerun uses the saved reply.
+entities:
+- ent:human-answer
+- ent:session
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/gate
+  quote: |-
+    Applying the answer is separate from the gate. An `edit` option applies in the same
+    entry (a dual write). An `answer` option or freeform reply follows the [reply routing](#reply).
+    A standalone answer session failure leaves `answer.status: failed` and the error on
+    the node. The recorded answer keeps the goal closed. The failure surfaces where
+    questions surface ([on status surfaces](#on-status-surfaces)). Running the reply
+    again uses a new answer session over the same recorded text.

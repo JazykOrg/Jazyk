@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-additional-package-mrae
+requirement: req:distribution-additional-package-m8y5
+statement: Inspect the package and dry-run publish outputs from a staged standalone tree. Dependency publication precedes Jazyk, and published versions must match previously accepted bytes.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: '`scripts/release/source-package.py` prepares the standalone Cargo source tree. Run `cargo package` and `cargo publish --dry-run` in that tree before publication. Publish the patched compaction crate before Jazyk. Registry versions are immutable.'

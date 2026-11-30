@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-the-sweep-prng~req:jazyk-folder-requirement-source-4mcg
+verdict: consistent
+statements:
+  req:graph-the-sweep-prng: 0668ae3865faca7d
+  req:jazyk-folder-requirement-source-4mcg: 5a04ac846c136a15

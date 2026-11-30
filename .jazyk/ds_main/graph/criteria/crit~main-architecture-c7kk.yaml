@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-architecture-c7kk
+requirement: req:main-architecture-kbhe
+statement: Given parsing produces a changed section tree for a selected document, the reconciler receives that section evidence when deriving work.
+given: Given parsing produces a changed section tree for a selected document,
+then: the reconciler receives that section evidence when deriving work.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Parser --> Board;

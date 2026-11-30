@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-node-kinds-gzq6
+statement: A criterion records observable evidence that one requirement is met as one condition and its outcome with concrete values. A stated criterion can quote a test case or example, and a derived criterion carries a proposal.
+entities:
+- ent:semantic-graph
+- ent:jazyk
+sources:
+- doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: 'Criterion: the observable evidence one requirement is met, one condition and its outcome with concrete values, quoted from a test case or an example or derived with a proposal; what a test encodes.'
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: 'Four authored kinds live in the [graph store](./compiler/graph.md): entities, requirements (free-form [statements](./compiler/concepts/statements.md), with verbatim quotes for obligations extracted from prose), [criteria](./compiler/model/criterion.md) (the observable evidence one requirement is met), and [views](./compiler/model/view.md) (what one diagram includes).'

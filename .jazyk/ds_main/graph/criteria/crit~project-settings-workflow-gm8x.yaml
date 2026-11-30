@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-workflow-gm8x
+requirement: req:project-settings-workflow-5820
+statement: With no worker override, GUI release dispatch follows any. Selecting internal starts the local worker, while selecting agent with a live attached agent delegates to it.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/workflow
+  quote: '`worker`: who acts on a GUI release. `internal`, `agent`, or `any` (default). See [dispatch](./control-plane.md#dispatch).'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-connecting-to-a-local-jazyk-x98t
+requirement: req:gui-connecting-to-a-local-jazyk-1hnv
+statement: A connected local backend offers filesystem, jobs, LSP, agent execution and rendering beside the separately capable browser backend.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/serving/connecting-to-a-local-jazyk
+  quote: 'The page works without a server: the demos, browser projects, and folders need none. The server adds what a tab cannot do: every job kind, the language server, an agent, rendering, and the disk.'

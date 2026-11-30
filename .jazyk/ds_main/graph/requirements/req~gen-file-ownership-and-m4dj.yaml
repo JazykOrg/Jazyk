@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-m4dj
+statement: Generation steps can return multiple FILE blocks containing a main part and additional files.
+entities:
+- ent:file-ownership-and-conventions
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - A step may return several files, and the contract says so. Nearly a third of
+      generated replies carry more than one `FILE:` block, because a part that needs a
+      dependency manifest, an entry point, or a second module is a normal thing to write.
+      The first block is the entity's part; the rest are files the session wrote too.
+      Tolerating what the protocol forbade is how a `requirements.txt` header once
+      swallowed five files into one.

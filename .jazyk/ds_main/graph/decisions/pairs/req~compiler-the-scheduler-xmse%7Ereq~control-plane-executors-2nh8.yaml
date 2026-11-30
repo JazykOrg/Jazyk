@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-scheduler-xmse~req:control-plane-executors-2nh8
+verdict: consistent
+statements:
+  req:compiler-the-scheduler-xmse: cb29494db9fcd667
+  req:control-plane-executors-2nh8: 2f2ff91f5a20e7e7

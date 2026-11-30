@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-9wzj
+statement: Jazyk-managed sub-agents are available from the embedded agent and browser or hosted engine conversations. External ACP agents manage their own.
+entities:
+- ent:sub-agents
+- ent:jazyk
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents
+  quote: 'Two agents offer sub-agents: - The [embedded agent](./acp.md#the-embedded-agent) (`jazyk agent`), which the native [GUI chat](./gui.md#chat) runs. - The conversations of the [browser engine](./wasm.md#chat) and the [hosted runtime](../compiler/hosted-runtime.md). External agents (Claude Code, Codex, and other [ACP agents](./acp.md#agents)) use their own sub-agents. Jazyk starts none for them.'

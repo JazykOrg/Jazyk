@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-gate-tcym
+statement: A current generation must identify live implementation, including files carried by another entity when appropriate. Hash drift leaves the entity pending.
+entities:
+- ent:incremental-regeneration
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/gate
+  quote: '- `mark_goal_done({goal, justification})` is validated against the ledger entry. No record, or a stale `factHash`, is rejected naming the gate. A record whose files are all gone is rejected naming them; a record with no implementing file of its own stands when every requirement of the entity has a row naming an implementing file that exists (an actor whose statements the tool it uses implements writes nothing of its own), and is rejected naming the requirements that have none. Test artifacts and criteria files are not implementation. A `factHash` that moved mid-session is recorded but leaves the entity pending: the goal derives again with the new facts.'

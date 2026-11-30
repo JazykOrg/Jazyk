@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-agent-run-benchmarks-m7xa
+statement: The model parameter names the tested agent and defaults to the MCP client name.
+entities:
+- ent:agent-run-benchmarks
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: '`model` names the agent honestly (e.g. `claude-sonnet-4.6 (agent)`); the client name from `initialize` is the default.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-report-x9c2
+requirement: req:benchmark-report-mwz7
+statement: Given one applicable generation case scores below one, the codec does not receive the capable generation verdict.
+given: Given one applicable generation case scores below one,
+then: the codec does not receive the capable generation verdict.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: 'generation: `capable` when every generation-tier case scores 1, else `not-capable`.'

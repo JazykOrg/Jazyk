@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-toolsets-h1q0~req:tools-open-work-tools-adba
+verdict: consistent
+statements:
+  req:mcp-toolsets-h1q0: b008660144b4d0c8
+  req:tools-open-work-tools-adba: 02160328bbaca5a0

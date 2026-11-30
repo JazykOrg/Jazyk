@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-paseo-client-setup-6jcx~req:cli-jazyk-setup-d5ry
+verdict: consistent
+statements:
+  req:acp-paseo-client-setup-6jcx: 9ee2d46f7f95dff0
+  req:cli-jazyk-setup-d5ry: e29e1796fcf9a7c7

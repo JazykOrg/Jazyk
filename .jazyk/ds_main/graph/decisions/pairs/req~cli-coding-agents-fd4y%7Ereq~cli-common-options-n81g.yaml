@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-coding-agents-fd4y~req:cli-common-options-n81g
+verdict: consistent
+statements:
+  req:cli-coding-agents-fd4y: f56cb5b2547b26a1
+  req:cli-common-options-n81g: 02b3323c3c9bf0fa

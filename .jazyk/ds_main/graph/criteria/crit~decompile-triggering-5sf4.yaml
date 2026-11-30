@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-triggering-5sf4
+requirement: req:decompile-triggering-5sbd
+statement: An explicit decompile CLI invocation with no path selects the whole unclaimed set, and a scoped CLI or GUI invocation records only the chosen scope and dispatches through its configured worker path.
+kind: boundary
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/triggering
+  quote: |-
+    - `jazyk decompile [path...]` records the release for the named scope (default: the
+      whole unclaimed set) and runs or dispatches the goals
+      ([CLI](../frontends/cli.md#jazyk-decompile)).
+    - The GUI's decompile action records the same release and dispatches by the executor
+      preference, like compile and generate
+      ([workflow modes](../frontends/gui.md#workflow-modes)).

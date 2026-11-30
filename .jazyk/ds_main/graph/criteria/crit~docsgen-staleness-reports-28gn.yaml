@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-staleness-reports-28gn
+requirement: req:docsgen-staleness-reports-6j79
+statement: Generate staleness reports for a non-normative section with a justification shorter than twenty characters. The section is listed and the report is linked from the index.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/staleness-reports
+  quote: Below it, sections marked `non-normative` whose `note` is empty or under twenty characters are listed for re-review. See [coverage](../compiler/compilation.md#coverage). The index links it.

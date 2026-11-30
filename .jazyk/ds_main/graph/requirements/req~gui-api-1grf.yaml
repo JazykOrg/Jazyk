@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-1grf
+statement: '`GET /api/explain` reports a goal’s change record and blocking conditions, or the goal cone affected by a node or section change.'
+entities:
+- ent:gui-graph-inspection
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/explain?target=`: for a goal id, the change record that produced it, what its readiness says, and what blocks it; for a node id or a section reference, the cone of goals a change to it would open. The same rendering as `jazyk explain`.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-fan-out-tools-gtka
+requirement: req:abstract-entity-fan-out-tools-g454
+statement: An opened fan-out session can retrieve member requirement sources, inspect authored views and read applicable diagram suppressions without leaving the current batch.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/fan-out-tools
+  quote: 'Source tools: `add_requirement_source`, `remove_requirement_source`, `merge_requirements`. `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.'

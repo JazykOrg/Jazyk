@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-policy-bjym~req:statements-declarative-prose-32zv
+verdict: consistent
+statements:
+  req:context-policy-bjym: de6ad95d09833295
+  req:statements-declarative-prose-32zv: 1c90815ccc4b2f4c

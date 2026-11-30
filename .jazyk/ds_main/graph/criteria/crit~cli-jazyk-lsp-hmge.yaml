@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-lsp-hmge
+requirement: req:cli-jazyk-lsp-kjx3
+statement: Starting LSP with or without --stdio uses the same stdio transport.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-lsp
+  quote: '`--stdio` is accepted and changes nothing: LSP clients append it to name the transport (the VS Code client library does), and a server that refused it would crash on every start.'

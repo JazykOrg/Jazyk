@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-workers-and-open-f98t
+requirement: req:control-plane-workers-and-open-cxsx
+statement: An initialized lifecycle MCP client appears with its worker ID, kind, client name, PID, start and heartbeat. A fixture worker older than the 90-second stale cutoff disappears on the next board derivation while a fresh worker remains.
+kind: boundary
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/workers-and-open-work
+  quote: '`workers/<id>.yaml`: one file per attached worker session. `kind` (`internal`, `gui`, `agent`), `client` (the MCP client name when there is one), `pid`, `startedAt`, and `heartbeatAt`. A worker refreshes its heartbeat while alive; a file whose heartbeat is older than 90 seconds is stale and swept on the next board derivation. Registration happens at MCP `initialize` for the lifecycle servings, at job start in the GUI, and for the lifetime of a `jazyk compile`/`gen`/`test` run.'

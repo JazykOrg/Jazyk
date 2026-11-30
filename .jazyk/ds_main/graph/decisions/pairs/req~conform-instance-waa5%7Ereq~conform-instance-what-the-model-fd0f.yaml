@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:conform-instance-waa5~req:conform-instance-what-the-model-fd0f
+verdict: consistent
+statements:
+  req:conform-instance-waa5: cfb9bd4b22217a2d
+  req:conform-instance-what-the-model-fd0f: 1cc45abec27e5f4a

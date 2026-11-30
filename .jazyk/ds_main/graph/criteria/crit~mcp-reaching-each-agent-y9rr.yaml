@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-reaching-each-agent-y9rr
+requirement: req:mcp-reaching-each-agent-xe93
+statement: 'VS Code and Cursor setup summaries direct the user to Jazyk: Open Chat or ACP: Connect to Agent and select Jazyk.'
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup/reaching-each-agent
+  quote: '| the Jazyk agent, VS Code or Cursor | Command Palette: `Jazyk: Open Chat` (or `ACP: Connect to Agent`), select Jazyk |'

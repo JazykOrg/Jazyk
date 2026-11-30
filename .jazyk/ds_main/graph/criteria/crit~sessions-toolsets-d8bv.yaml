@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-toolsets-d8bv
+requirement: req:sessions-toolsets-472p
+statement: Given an ACP worker and standalone MCP worker open equivalent scheduled work, the same serving contract, prompt and tools apply with one resolved executor profile for the batch.
+given: Given an ACP worker and standalone MCP worker open equivalent scheduled work,
+then: the same serving contract, prompt and tools apply with one resolved executor profile for the batch.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/toolsets
+  quote: 'A batch resolves to exactly one executor: the scheduler never groups goals whose kinds resolve to different profiles ([executors](../frontends/acp.md#executors)). The same serving, prompt, and toolset serve an ACP worker session and an external agent that claims the batch over [MCP](../frontends/mcp.md#compilation-over-mcp) on its own.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-reaching-each-agent-t42e
+requirement: req:mcp-reaching-each-agent-6s2e
+statement: Zed setup summary directs the user to Agent panel settings and the Jazyk MCP server.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup/reaching-each-agent
+  quote: '| `zed` | the Agent panel settings, MCP servers: jazyk |'

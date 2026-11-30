@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-execution-99j7
+statement: GDK events feed traces, updates and usage. Hosts drain and bound queues so slow clients cannot block the compiler or build unlimited retained events.
+entities:
+- ent:embedded-agent-runtime
+- ent:compiler
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/execution
+  quote: GDK events feed existing traces, chat updates and usage events. Hosts drain event channels and bound retained events. A slow client cannot block the compiler or create an unbounded queue.

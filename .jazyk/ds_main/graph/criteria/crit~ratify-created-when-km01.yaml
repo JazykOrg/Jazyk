@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:ratify-created-when-km01
+requirement: req:ratify-created-when-8xch
+statement: Compare a pending derived requirement with an authored view and a derived state machine. The requirement retains Ratify until quoted or removed, while the projections do not require it.
+kind: positive
+source:
+  doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/created-when
+  quote: 'What derives no goal: - Views. Every view is authored, and its justification closes through its members; there is no sentence for a view to gain. - Per-node limit bumps (`limits` with decree provenance, [the limits registry](../graph.md#limits)): a compiler setting, not a fact about the subject. - Derived data (relationships, state machines): recomputed from quoted requirements. The goal exists exactly while the fact stands with non-quote provenance. Flipping the provenance to `quote`, or deleting the fact, ends it.'

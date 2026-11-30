@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-gate-6ng1~req:statements-wording-wchp
+verdict: consistent
+statements:
+  req:abstract-entity-gate-6ng1: d52b0a8cfadcfc05
+  req:statements-wording-wchp: 591fdd2d47980bd8

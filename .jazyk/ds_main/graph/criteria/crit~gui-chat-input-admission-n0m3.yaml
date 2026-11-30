@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-chat-input-admission-n0m3
+requirement: req:gui-chat-input-admission-eyrv
+statement: Chat admission takes messageId, expectedTurnId and text. Records preserve identity, sequence, state and delivery mode, and conflicting ID reuse refuses.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/chat-input-admission
+  quote: '`POST /api/chat/sessions/{id}/inputs` accepts `messageId`, `expectedTurnId`, and `text`. Inputs retain their identity, sequence, state, and delivery mode in snapshots and transcript events. An ID reused with different content fails.'

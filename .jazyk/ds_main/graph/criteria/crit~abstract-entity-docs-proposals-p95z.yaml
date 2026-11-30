@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-docs-proposals-p95z
+requirement: req:abstract-entity-docs-proposals-r3mn
+statement: Prepare a derived child from source-supported facts. Its definition uses domain wording, its reasoning names a candidate section, and the proposal targets an existing section selected from the facts’ primary sources.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/gate/docs-proposals
+  quote: '- The sentence is the sub-entity''s `definition`, written in the documents'' vocabulary as prose the author would keep: "The order service contains a pricing module that computes totals and applies discounts." Never graph jargon. - The harness chooses an existing target section using the sub-entity''s `derived.from` primary source locations ([the proposal](./ratify.md#the-proposal)). The session''s `reasoning` names its intended section for the reviewer.'

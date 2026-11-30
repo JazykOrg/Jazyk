@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-identifiers-y7hw
+statement: Relationship IDs use lexically ordered member entity slugs, and state-machine IDs use the subject slug.
+entities:
+- ent:graph-identifiers
+sources:
+- doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: 'Relationship: `rel:<slug-a>~<slug-b>`, the two member entity slugs in lexical order. Derived, recomputed on commit.'

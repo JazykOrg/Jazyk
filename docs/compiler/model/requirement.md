@@ -35,9 +35,11 @@ prescribing a syntax. See [statements](../concepts/statements.md).
   requirement with no sentence behind it yet. A requirement has exactly one of non-empty `sources` or
   `provenance`. See [provenance](../model.md#provenance).
 - `confidence` and `reasoning`.
-- `created` and `updated`: generation markers.
+- `created` and `updated`: generation markers in the in-memory graph.
+  [Persisted requirement files](../graph.md#node-files) store the ID under `id`
+  and omit these markers.
 
-E.g.:
+This example shows one entry in the in-memory requirement map.
 
 ```yaml
 req:shop-3:
@@ -112,6 +114,10 @@ interaction evidence without classifying the statement.
 
 - A requirement is one obligation, independent of the sentences that state it.
   Its immutable id survives statement edits, source attachment, and source removal.
+- The first source places the requirement in [document order](./view.md#membership).
+  When `update_requirement` replaces the sources in a document section, the
+  replacement takes the first matching slot. Sources in other sections keep their
+  relative order. A source for a new section appends to the list.
 - The quoted natural key is the punctuation-insensitive statement within its entity
   scopes. Source locations do not participate. Operators, signs, and decimals remain
   significant. An upsert unions sources on the matching requirement.
@@ -122,14 +128,23 @@ interaction evidence without classifying the statement.
 - Derived requirements key on the normalized statement within their sorted `from` set.
   Decreed requirements key on the normalized statement. Ratification preserves the id
   and replaces provenance with non-empty sources.
-- Statement hashes depend only on normalized obligation text. Source attachment,
-  removal, relocation, and quote formatting do not invalidate pair decisions,
-  criterion `statement_hash`, ledger `hashes.requirement`, or test names. Changing
-  the obligation invalidates them. Review fact hashes include all source locations.
+- Pair decisions hash the normalized requirement statement. The ledger
+  `hashes.requirement` hashes the exact statement text, and a legacy requirement
+  test name uses the requirement ID and a prefix of that exact hash. Source
+  attachment, removal, relocation, and quote formatting leave these values
+  unchanged when the statement stays the same. A change to the statement text
+  marks its derived criteria stale. Review fact hashes include all source locations.
 - `remove_requirement_source` removes exactly the named location. Reconciliation of
   section A removes only A's obsolete anchors. Removing the last source deletes the
   requirement and its criteria. Derived and decreed facts have no quote sources.
 - `merge_requirements` unions sources, entities and edges, reparents criteria,
   and redirects the loser to the survivor. Conflicting transitions require an explicit
-  reconciliation before merging. Ledger rows, views, diagnostics, derived references,
-  and pair decisions follow redirects. Changed obligation hashes retain no false pass.
+  reconciliation before merging. Ledger rows, views, diagnostics and derived references
+  follow redirects. Changed obligation hashes retain no false pass. [Pair decisions](../graph.md#change-records)
+  remain tied to their exact live endpoints. A merge preserves valid decisions already
+  recorded for the survivor. Decisions on the absorbed requirement expire.
+  A word-only `not_about` exclusion for either live id carries to the survivor
+  when the entity is outside the union of attached entities. Membership in that
+  union follows entity redirects. The merge removes the absorbed id from all
+  exclusion lists and clears the survivor's exclusion on attached entities. The
+  survivor appears at most once in each sorted list. Unrelated exclusions remain.

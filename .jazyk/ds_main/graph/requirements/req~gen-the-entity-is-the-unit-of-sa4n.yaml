@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-entity-is-the-unit-of-sa4n
+statement: Layout verification checks actual grouping and order. A missing requirement discovered during repair is reconciled through guarded graph work.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-entity-is-the-unit-of-generation
+  quote: |-
+    A layout test observes the specified grouping and order of the complete content.
+    A count and independent sentence matches do not establish which sentences share
+    a paragraph. When a repair exposes a missing graph obligation, it must be
+    reconciled through the guarded graph workflow, not hidden in an unrelated test.

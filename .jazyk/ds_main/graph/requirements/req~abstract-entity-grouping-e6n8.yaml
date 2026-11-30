@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-grouping-e6n8
+statement: Stage groups atomically and use reparent/dissolve for existing entities as appropriate. Keep lifting for coarse views. After commit, expose stable navigation and diagram views, reopen affected reviews and recalculate ancestor counts.
+entities:
+- ent:grouping
+- ent:diagram
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/grouping
+  quote: '- Stage each grouping with `group_entities`; move a child that belongs under an existing sibling with `update_entity` `parent`; dissolve a grouping that lost its reason with `dissolve_entity`. Higher levels carry no requirements of their own: lifting covers edges and flows ([lifting and collapse](../diagrams.md#lifting-and-collapse)). - After the commit, containment navigation exposes each grouping''s children. Authored diagrams keep their identities. Diagram review considers the changed area after semantic reviews settle. The ancestor''s goal is recomputed from the counts the commit leaves ([batching](#batching)).'

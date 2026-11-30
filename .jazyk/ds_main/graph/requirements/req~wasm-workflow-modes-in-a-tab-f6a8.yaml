@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-workflow-modes-in-a-tab-f6a8
+statement: Auto build debounces document saves and answers, waits for current work before running an outstanding build, and needs a usable model. Applying an edit option does not trigger new work.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/workflow-modes-in-a-tab
+  quote: '- `compile: auto`: the page starts a build a moment after a document save and after a recorded answer. Saves and answers in quick succession start one build. A trigger that arrives while a build runs waits, and the next build starts when that one ends. Without a model that builds nothing starts, and the work waits for the action button. - An applied `edit` option starts nothing: its dual write leaves no section to reread.'

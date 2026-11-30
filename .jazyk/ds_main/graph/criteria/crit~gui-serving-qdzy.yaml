@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-serving-qdzy
+requirement: req:gui-serving-6nr2
+statement: Request the page root and an unavailable GUI route from the local process. They return 404 without serving an editor page.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: A request to a path the API does not serve answers `404`. The server serves no page.

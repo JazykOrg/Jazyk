@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-what-it-shows-g7k7
+requirement: req:viewer-what-it-shows-8rsr
+statement: A small fixture with known entity, requirement, relationship, diagnostic severity and coverage counts renders those same counts in the header.
+kind: positive
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer/what-it-shows
+  quote: 'A header with the build stats: entity, requirement, and relationship counts, open [diagnostics](../compiler/model/diagnostic.md) by severity, and the coverage fraction.'

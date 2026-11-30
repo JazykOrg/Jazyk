@@ -1,0 +1,21 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-ratification-rgs2
+statement: An untouched draft with the submitted content hash carries an info unratified diagnostic. An author reviews through edits, and a changed content hash clears it.
+entities:
+- ent:decompilation
+- ent:diagnostic
+- ent:build
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/ratification
+  quote: |-
+    A decompiled statement is provisional until a human accepts it. The compiler attaches
+    an `unratified` [diagnostic](../compiler/model/diagnostic.md) (info severity) to every
+    document whose current content hash still equals its drafted hash: nobody has touched
+    it since the machine wrote it. Editing the document, even to accept it with a
+    one-line change, moves the hash and clears the diagnostic. The document is the review
+    surface, and reviewing it is editing it, the same loop as everything else.
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: '`unratified`: a [decompiled](../consumers/decompile.md#ratification) draft no human has edited since the draft landed (`info`). An edit to the document clears it.'

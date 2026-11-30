@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-drill-down-6zsr
+requirement: req:levels-drill-down-s3ex
+statement: Follow an entity reference from a diagram to its card. The card lists the area views and parent-context views that exist, and an entity with neither can have an empty list.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/drill-down
+  quote: Diagrams link to cards. Each card lists zero or more area and parent-context diagrams.

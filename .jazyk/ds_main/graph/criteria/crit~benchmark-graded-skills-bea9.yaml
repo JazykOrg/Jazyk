@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-bea9
+requirement: req:benchmark-graded-skills-xdha
+statement: Given a class-view case has one matching member and one instance that should stay out, grading requires the matching member and a documented exclusion for the instance.
+given: Given a class-view case has one matching member and one instance that should stay out,
+then: grading requires the matching member and a documented exclusion for the instance.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'View curation ([`curate-view`](../compiler/goals/curate-view.md)): a query match that belongs is confirmed and a stated instance is excluded from the class view with a note. See [curate-view](./cases/curate-view.md).'

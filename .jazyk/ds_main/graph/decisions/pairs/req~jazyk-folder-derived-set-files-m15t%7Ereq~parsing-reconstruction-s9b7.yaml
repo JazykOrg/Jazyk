@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-derived-set-files-m15t~req:parsing-reconstruction-s9b7
+verdict: consistent
+statements:
+  req:jazyk-folder-derived-set-files-m15t: 49d97a041ab7d3e5
+  req:parsing-reconstruction-s9b7: a972f63a6b3313ef

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-filesystem-mc0x
+requirement: req:wasm-filesystem-9rjp
+statement: Read the same board from several panels on one unchanged browser tree. Those requests share one board derivation.
+when: Read the same board from several panels on one unchanged browser tree.
+then: Those requests share one board derivation.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-seams/filesystem
+  quote: A page that opens a large project asks for the board several times over one unchanged tree (the sets, the project, the status, the documents). Each is derived once. The native engine reads a real file system that other processes change, so it never reuses a load.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:binary-documents-diagnostics-and-cyj3
+statement: Text edit suggestions never rewrite binary packages. Human DOCX editing uses format editor and binary save; PDF is read-only.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/binary-documents.md
+  section: /binary-documents/diagnostics-and-agents
+  quote: Text-based suggested edits must not rewrite binary packages. DOCX human edits go through the format editor and binary save endpoint. PDF remains read-only.

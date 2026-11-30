@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-worker-sessions-fj5m
+statement: ACP graph workers receive the assembled batch prompt and a packaged begin_goals acknowledgment. Bind and generation receive equivalent packages in their begin reply. jazyk preview prints the worker prompt.
+entities:
+- ent:acp-worker-sessions
+- ent:session
+- ent:generation
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/worker-sessions
+  quote: |-
+    Prompts with the batch's contract itself: the
+       [assembled session prompt](../compiler/sessions.md#the-prompt) (the agent
+       contract, the active skills, the project block, the goals block, the
+       [loaded set](../compiler/context.md#the-loaded-set), and the worker protocol line
+       naming the batch) travels as the session prompt (a prompt is what a model reads
+       best), and the serving's `begin_goals` answers with a short ack (`--packaged`).
+       Binding and generation packages ride the `begin_*` reply instead. The prompt
+       source is the same assembly either way; only the channel differs.
+       [`jazyk preview`](../compiler/sessions.md#preview) prints exactly the text this
+       step sends.

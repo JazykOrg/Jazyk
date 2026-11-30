@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-cascade-jqkg
+requirement: req:gen-the-cascade-ykze
+statement: Given a requirement is revised without changing its ID, the old binding becomes stale and generation evaluates its implementation and affected tests against the new statement.
+given: Given a requirement is revised without changing its ID,
+then: the old binding becomes stale and generation evaluates its implementation and affected tests against the new statement.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/the-cascade
+  quote: |-
+    Rewording a requirement flips its row to `stale-requirement`. Generation updates the
+    implementation and its affected tests against the current statement.

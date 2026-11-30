@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-dispatch-cyas
+statement: Control worker mode internal, agent or any selects GUI release dispatch. Agent delegates to an attached watcher and offers internal execution if absent. Internal starts a GUI job. Any prefers a live agent with internal fallback.
+entities:
+- ent:control-plane
+- ent:gui
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/dispatch
+  quote: '`worker` in `control.yaml` (`internal`, `agent`, or `any`, default `any`) resolves who acts on a release from the GUI: - `agent`: the GUI records the release and stops; the attached agent''s watcher does the work. No agent registered means the GUI says so and offers the internal run. - `internal`: the GUI runs its own job. - `any`: prefer a live registered agent, fall back to internal. Commits make the race harmless either way.'

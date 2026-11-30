@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-agent-run-benchmarks-859p
+statement: finish_case applies goal and done gates, commits sandbox changes and returns the deterministic score and first failed check.
+entities:
+- ent:agent-run-benchmarks
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: '`finish_case({summary?, verdict?, evidence?})`: run the goal''s gate and the `done` gates, apply the staged work to the sandbox, grade with the case''s deterministic checks, and return the score with the first failing check named.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-scheduling-7erw
+statement: The scheduler ranks batches with disjoint cones ahead of overlapping worker batches, and waits on its own in-flight overlaps.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: '- Prefer ready batches whose cones do not overlap a batch already open by any worker (`openBy`). Overlap is allowed when nothing else is ready: the first commit wins and the other session gets a [commit conflict](./graph.md#commit-conflicts). Avoiding overlap saves spend; commits keep it correct. - A batch that overlaps a batch this build has in flight waits for that session to end. Two batches overlap when they share a locality key (one document, one entity neighborhood) or when a goal target of one lies in the [cone](#cones) of a goal target of the other. Overlap with another worker''s open work only lowers a batch''s rank.'

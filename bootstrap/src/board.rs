@@ -70,6 +70,8 @@ pub struct Counts {
 #[derive(Clone, Debug)]
 pub struct Board {
     pub generation: u64,
+    // A computed board retains the loaded store's generation before document sync.
+    pub(crate) committed_generation: u64,
     pub goals: Vec<Goal>,
     pub readiness: BTreeMap<String, Ready>,
     pub gated: BTreeSet<String>,

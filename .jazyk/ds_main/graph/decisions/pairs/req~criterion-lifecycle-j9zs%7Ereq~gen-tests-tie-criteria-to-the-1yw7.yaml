@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-lifecycle-j9zs~req:gen-tests-tie-criteria-to-the-1yw7
+verdict: consistent
+statements:
+  req:criterion-lifecycle-j9zs: ca76c2b7f7f5c91a
+  req:gen-tests-tie-criteria-to-the-1yw7: 0f41a8f7c7b096e6

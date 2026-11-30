@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-c9bs
+statement: A graph-only fact edit is a decree and queues ratification. The reply identifies the generation and pending diagnostic.
+entities:
+- ent:gui-document-and-fact-editing
+- ent:diagnostic
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`{decree: true}` on a quote-provenanced fact, or any edit of a derived or decree fact: the edit lands graph-only with `decree` provenance and queues a [ratification proposal](../compiler/model/diagnostic.md#ratification-proposals). The reply names the generation and the `ratification-pending` diagnostic.'

@@ -1,0 +1,34 @@
+# Jazyk source: a document as the graph last reflected it, used to spot edits. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/source.json
+sections:
+  /:
+    title: docs/compiler/document-proof.md
+    kind: blob
+    order: 0
+    raw: |-
+      {
+        "path": "docs/compiler/document-proof.md",
+        "size": 5743,
+        "sha256": "61c50db059dd66f16413f2626b9dd43d204e98e694d8fc418bfb25139e7f7bd4",
+        "classification": {
+          "mode": "asset",
+          "sha256": "61c50db059dd66f16413f2626b9dd43d204e98e694d8fc418bfb25139e7f7bd4",
+          "reason": "This file records a completed standalone evaluation and its original fixture acceptance criteria. The integrated Binary Documents chapter defines current product obligations. Retain the evaluation bytes and incoming link as reference evidence."
+        },
+        "assetLinks": [
+          "binary-documents.md"
+        ],
+        "references": [
+          {
+            "doc": "docs/compiler/binary-documents.md",
+            "section": "/binary-documents",
+            "context": "# Binary documents\n\nNative Jazyk reads DOCX and text-bearing PDF documents. Original files remain the\nsource. No editable Markdown copy is created. Document sets select these files by\nthe same paths and globs as Markdown. The default native build includes the readers.\n\nThe DOCX reader extracts body paragraphs and table-cell text. The PDF reader uses\nPDFium and records page rectangles. The [proof](document-proof.md) records the\ntested profile. Headers, notes, numbering, tracked revisions, OCR, and complex PDF\nreading order are not certified. An unreadable projection produces a parse error.\nThe GUI can still show the original file and explain why compilation cannot read it.\n"
+          }
+        ]
+      }
+    hash: da1751282d76b5e7
+coverage:
+  /:
+    state: covered
+    note: req:binary-documents-4w00 cites this file for its completed reader evaluation and tested profile. The linked Binary Documents text carries the product requirement.
+    claimedBy: g1367

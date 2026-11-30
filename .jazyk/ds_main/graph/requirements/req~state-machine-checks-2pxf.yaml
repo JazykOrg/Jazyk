@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:state-machine-checks-2pxf
+statement: Deterministic machine checks surface questions for owners to decide in prose, including intended final states and unhandled event behavior.
+entities:
+- ent:state-machine
+sources:
+- doc: docs/compiler/model/state-machine.md
+  section: /state-machine/checks
+  quote: The checks are deterministic and file no judgment. Whether a dead end is final or a gap, and what an unhandled event should do, are questions for the document owner, asked through the diagnostic and answered in prose.

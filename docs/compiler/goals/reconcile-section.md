@@ -15,35 +15,39 @@ statements side by side.
   `g:reconcile-section:docs/orders.md#/orders/holds`.
 - Skill: [`extraction`](../skills/extraction.md).
 
+The shared batch prompt omits whole-file blob instructions when all reconcile
+targets are known non-blob sections. It retains them when any reconcile target
+is a blob or its kind cannot be determined.
+
 ## Created when
 
-Work is computed, never stored ([what needs building](../graph.md#what-needs-building)).
-The goal derives from two [change record](../graph.md#change-records) kinds on the
-section, both computed per derivation, and from one coverage state:
+The board derives reconciliation goals from section change records and coverage
+([what needs building](../graph.md#what-needs-building)):
 
-- `section-dirty`: a section on disk whose hash differs from its entry in the document's
-  [`sources/` file](../jazyk-folder.md#sourcesdoc-pathyaml), or that the file lacks:
-  added, or changed in title or body. An exact move is not dirty; references are
-  rewritten mechanically ([section diffing](../parsing.md#section-diffing)). `detail`
-  carries the diff between the two texts: the previous hash, the counts of lines
-  `added` and `removed`, and the lines themselves (`addedLines`, `removedLines`, blank
-  lines left out, twenty of each at most). `sources/` keeps the section's old text
-  until the goal resolves, so the diff is computed again, the same, by every derivation
-  until then.
+- `section-dirty`: intake finds a new section or compares the current section
+  hash against the prior [source record](../jazyk-folder.md#sourcesdoc-pathyaml).
+  An exact move carries references without adding dirtiness
+  ([section diffing](../parsing.md#section-diffing)). When a previous section exists,
+  intake records its hash and a bounded diff in `detail`. The record includes the
+  counts of lines `added` and `removed`, with up to twenty nonblank lines in each
+  of `addedLines` and `removedLines`. The source tree can hold the current text
+  before section coverage is recorded. Use the outstanding change record for the
+  diff and the coverage state to track unfinished reconciliation.
 - `anchor-stale`: a requirement `source` or an entity mention whose quote no longer
-  locates in the section on disk, including one a `place_anchor` moved here with a quote
-  that does not locate ([place-anchors](./place-anchors.md#gate)). An orphaned anchor
-  lands on the nearest surviving ancestor of its old section. `detail` lists the
-  anchors: the id, the `statement` or the entity name, the dead quote.
+  locates in the section on disk, or a requirement anchor pending reevaluation from
+  `place_anchor` ([place-anchors](./place-anchors.md#gate)). A pending anchor can
+  already have a quote that locates. Read it in context to decide whether the
+  requirement still holds. An orphaned anchor lands on the nearest surviving
+  ancestor of its old section. `detail.anchors` lists the anchor IDs.
 - Unprocessed coverage: a section with a body of its own whose coverage is
   `unprocessed` derives the goal ([coverage](../compilation.md#coverage)); its `change`
   is `{unprocessed: true}`.
 
-The commit that resolves the goal writes the section's text on disk into `sources/`, so
-the next derivation finds it settled. A goal's `cause` is the build's `edit` journal
-entry that first saw the section change, when this machine's journal holds one. This is what makes a fresh
-  store the same case as any other build, and what resumes a section an earlier session
-  left unmarked.
+Successful reconciliation records coverage for the current section and retires
+its outstanding change evidence. The source tree can already carry the current
+text from intake. A goal's `cause` is the build's `edit` journal entry that first
+saw the change, when this machine's journal holds one. An unmarked section still
+derives work on a fresh store or after an incomplete session.
 
 Several findings on one section fold into one goal whose `change` merges their details
 (the line lists join, a line the body no longer holds drops out of `addedLines`)
@@ -146,17 +150,22 @@ what the session has staged:
 
 - A coverage mark is staged or recorded: `covered`, or `non-normative` with a note
   ([coverage](../compilation.md#coverage)).
-- A `covered` claim has a requirement sourced from the section behind it, staged in this
-  session or already recorded, or, for a test-case or examples section, a criterion
-  sourced from it ([criterion](../model/criterion.md)).
+- A `covered` prose claim has a requirement or [criterion](../model/criterion.md)
+  sourced from the section, staged in the session or already recorded.
 - A `covered` claim accounts for every line the edit added (`addedLines` in the
   goal's `change`, still in the body, prose only: not a heading, a fence, or a line
   without a letter or digit). A line is accounted for when a quote staged in this
   session for the section overlaps it (the quote sits inside the line, or the line
-  inside the quote), or when the coverage note repeats the line, saying why it states
-  nothing. A requirement recorded before the edit never accounts for an added line:
-  that is the claim the gate exists to stop (`added-line-unaccounted`). A section
-  edited by adding "Written as separate paragraphs:" above three quoted paragraphs was
+  inside the quote). For a genuinely non-normative line, repeat the exact line in
+  the `set_coverage` note and explain why it imposes no obligation. For a normative
+  line, stage the quote in this session even when a prior placement already saved
+  it. If an attached quote covers the added text, stage the same `section` and
+  verbatim `quote` with `add_requirement_source` on the existing ID. This supplies
+  staged evidence and preserves the source list. Use
+  `update_requirement({id, statement})` if the statement needs revision, then call
+  `set_coverage({section, state: "covered"})`. A statement-only update supplies no
+  quote (`added-line-unaccounted`). A section edited by adding "Written as separate
+  paragraphs:" above three quoted paragraphs was
   once marked covered with the note "no new or changed sentences", and the deliverable
   kept one paragraph per sentence.
 - A `non-normative` note is not one of the three rejected reasons ("it states a fact,
@@ -166,30 +175,34 @@ what the session has staged:
 - Every stale anchor listed in the goal's `change` is addressed: re-recorded through
   `upsert_requirement` with a fresh verbatim quote (the natural key resolves to the
   anchor and updates it in place, [identity](../model/requirement.md#identity)), revised
-  through `update_requirement` carrying the new `statement` and `quote`, or deleted
-  with `delete_requirement`. A stale mention is refreshed by an `upsert_entity` carrying
-  a fresh `mention` in the section; a mention left dead is pruned by the sweep at
-  commit.
+  through `update_requirement` on the same `id`, or deleted with `delete_requirement`.
+  To replace a sole source in the target section, pass the exact `section` and
+  current verbatim `quote` to `update_requirement`. Include `statement` only when
+  it needs revision. This form replaces the requirement's sources in the named
+  section and preserves its sources elsewhere. For multiple sources in the
+  section, stage each retained exact quote with `add_requirement_source`. An
+  accepted completion clears reevaluation for the flagged sources that this section
+  owns. A separately flagged source in another section still owes reassessment.
+  If those sources support a revised statement, pair the quote calls with a
+  statement-only `update_requirement` on the same ID. A stale mention is refreshed by an
+  `upsert_entity` carrying a fresh `mention` in the section; a mention left dead is
+  pruned by the sweep at commit.
 - Every staged quote locates whitespace-insensitively in the section it names, and
   that section belongs to the document the quote claims (`wrong-document`).
 
 `mark_goal_done({goal, justification})` is validated against these and rejected naming
 the failing rule and the section. `done` runs the same gate over every goal in the
-batch ([validation gates](../graph.md#validation-gates)) and gives the model repair
-rounds; a batch that cannot be repaired finishes implicitly, and a goal left open after
-its one fresh session parks
-([resolving, failing, parking](../sessions.md#resolving-failing-parking)). The paths
-differ in what one bad claim can sink ([commit](../sessions.md#commit)):
+batch ([validation gates](../graph.md#validation-gates)) and returns the rule to repair.
+See [completion and parking](../sessions.md#resolving-failing-parking) and
+[commit](../sessions.md#commit).
 
-- An explicit `done` with a dishonest `covered` claim is sent back to repair it.
-- An implicit `done` (the session ended with mutations staged) drops the offending
-  coverage marks and commits the rest: the extracted requirements land, the miscovered
-  section stays `unprocessed`, and the goal derives again next build.
-- An untouched stale anchor keeps the goal open and commits nothing for its section: the
-  mutations staged against the section are dropped, the batch's other goals commit as
-  their own gates allow, and the goal gets one fresh session in the same build before it
-  parks. Stale anchors are a contract only the model can honor, and the harness never
-  commits around one.
+- A dishonest `covered` claim or an untouched stale anchor refuses completion.
+  The changeset remains staged for repair.
+- Ending an MCP session without `done` retains accepted staging for
+  [recovery](../../frontends/mcp.md#recoverable-changesets).
+- An explicit `done({checkpoint: true})` can save valid staged work and accepted outcomes
+  while other goals remain open. Coverage honesty, provenance, stale-anchor and
+  store integrity gates still apply.
 - `mark_goal_failed({goal, reason})` is for a section that cannot honestly be
   reconciled: its stale anchors match nothing it says and nothing it deletes, or its
   text contradicts itself sentence by sentence. A failed goal becomes a `goal-failed`
@@ -231,7 +244,7 @@ Computed by the harness and rendered under the goal block:
 The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
 agent contract, the active skills, the project block, the goals block, the loaded set.
 The goal block carries the contract paragraph from
-[`prompts/reconcile-section.md`](./prompts/reconcile-section.md): apply the extraction
+[`prompts/goals/reconcile-section.md.mustache`](./prompts/goals/reconcile-section.md.mustache): apply the extraction
 skill to every sentence, code block step, test case, and list item; record each
 obligation as one atomic `statement` in clear wording with its entities, edges,
 transition and a verbatim quote; leave an unchanged statement alone,

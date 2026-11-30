@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-merge-file-3axf
+statement: Jazyk merge-file acts as Git’s per-set file merge driver and writes merged fields over ours. Unparseable input produces conflict markers and a nonzero exit.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-merge-file
+  quote: '`jazyk merge-file <base> <ours> <theirs> <path>` is the git merge driver for set files, run by git, not by hand. It merges one committed file of a set field by field and writes the result over `<ours>`, exiting zero, or leaves conflict markers and exits non-zero when the file does not parse. The rules are in [merging through git](../compiler/jazyk-folder.md#merging-through-git).'

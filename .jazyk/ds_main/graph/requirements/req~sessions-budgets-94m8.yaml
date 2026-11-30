@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-budgets-94m8
+statement: Loaded graph context is 96000 characters including rendered skills.
+entities:
+- ent:session-prompt
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: '- Loaded graph context: 96000 characters, counting the loaded set and the skills rendered this session ([policy](./context.md#policy)).'

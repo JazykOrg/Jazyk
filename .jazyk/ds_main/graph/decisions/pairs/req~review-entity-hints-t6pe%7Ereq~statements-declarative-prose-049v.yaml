@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:review-entity-hints-t6pe~req:statements-declarative-prose-049v
+verdict: consistent
+statements:
+  req:review-entity-hints-t6pe: 25fe4cabe9b784b5
+  req:statements-declarative-prose-049v: c26ae93c513d9b5d

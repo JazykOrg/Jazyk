@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-grouping-js64~req:levels-naming-k01w
+verdict: consistent
+statements:
+  req:abstract-entity-grouping-js64: 18873ab8f3d63dc0
+  req:levels-naming-k01w: 82ad3148ab72964e

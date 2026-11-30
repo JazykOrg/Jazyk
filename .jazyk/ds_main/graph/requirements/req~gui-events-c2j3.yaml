@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-events-c2j3
+statement: On stream loss, the editor displays a banner and polls status. Reconnection refetches snapshots, while polling authorization refusal prompts for a fresh token.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: 'A dropped stream is shown, not hidden: the app banners the lost connection and falls back to polling the status endpoint until the stream heals. Reconnecting refetches every snapshot. When the drop turns out to be a rejected token (the polling answers `401`), the banner gives way to the token prompt.'

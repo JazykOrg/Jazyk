@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-executors-kjsg
+statement: An ACP profile executes each session. Per-kind or per-class executor settings override the common profile; the example uses built-in Claude for GC and Embedded for reconciliation.
+entities:
+- ent:scheduler
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/executors
+  quote: 'Who runs a session is the executor: an [ACP agent profile](../frontends/acp.md#agents). One global profile serves every kind, with overrides per goal kind or per goal class in the project''s [`[executors]`](./project-settings.md#executors) table, so extraction can run cheap while GC judgment runs on the strongest model available. E.g.: ```toml [acp] agent = "embedded" [executors] gc = "claude" reconcile-section = "embedded"'

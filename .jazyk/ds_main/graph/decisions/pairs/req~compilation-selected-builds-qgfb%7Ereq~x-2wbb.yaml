@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-selected-builds-qgfb~req:x-2wbb
+verdict: consistent
+statements:
+  req:compilation-selected-builds-qgfb: d2c4ef417d80d9fb
+  req:x-2wbb: 862ef545d35a8435

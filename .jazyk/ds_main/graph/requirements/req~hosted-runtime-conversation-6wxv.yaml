@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-conversation-6wxv
+statement: An owned job accepts afterN and advances next event past a durable watermark before appending workflow updates. Job-level admission persists between batches and closes at the whole job boundary, preserving undelivered input.
+entities:
+- ent:hosted-runtime
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/conversation-input-and-model-deltas
+  quote: An owned job accepts the same `afterN` event watermark as a conversational prompt. Before appending its workflow update, it advances the conversation's next event number past that watermark. The host supplies the durable event cursor when an older workspace snapshot may trail events from a failed prior worker. Admission remains open between worker batches. Ending a batch does not call `Execution.input_close`. The host closes admission when the whole job ends and preserves any undelivered input. A job without a conversation keeps its existing non-conversational execution.

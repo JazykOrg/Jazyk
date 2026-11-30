@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-node-files-k0g2
+statement: Node filenames encode colon as tilde, slash as plus, and other bytes according to the documented percent-escape rules.
+entities:
+- ent:graph-store-format
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: 'The file name is the file id: the node id with `:` written as `~` and `/` written as `+`. Lowercase ASCII letters, digits, `-`, `_`, and `.` stay as they are. Every other byte (an uppercase letter, a byte of a non-ASCII character, a literal `~`, `+`, or `%`, a leading `.`) is written `%XX` in uppercase hex.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-events-xc3b
+statement: Store lock events reflect locks acquired or released by local or external work. Generation events attach new journal entries as the counter advances.
+entities:
+- ent:gui-event-stream
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: '`store.lock`: the store lock appeared or disappeared. A build is starting or ending, in this process or any other. - `store.generation`: the generation counter moved. Carries the new journal entries, so the client sees each committed changeset as it lands, mid-build included.'

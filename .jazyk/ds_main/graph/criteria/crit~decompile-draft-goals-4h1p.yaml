@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-draft-goals-4h1p
+requirement: req:decompile-draft-goals-sj9t
+statement: Opening one inventory scope returns its unclaimed paths, bounded excerpts, applicable lint rules and the drafting instructions, and the scope matches one draft goal.
+kind: positive
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/draft-goals
+  quote: |-
+    Each inventory scope has one `draft-document` goal. Its package carries the
+    unclaimed paths, inventory excerpts, the project's
+    [lint rules](../compiler/project-settings.md#linting), and the embedded drafting
+    contract in `compiler/goals/prompts/decompile/decompile-contract.md`.

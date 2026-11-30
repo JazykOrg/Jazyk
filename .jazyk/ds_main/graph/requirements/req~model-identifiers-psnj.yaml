@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-identifiers-psnj
+statement: Diagnostic IDs hash the rule with sorted subjects.
+entities:
+- ent:graph-identifiers
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: 'Diagnostic: `diag:<rule>-<hash>`, the hash of the rule and the sorted subjects. E.g. `diag:contradiction-7hq2`.'

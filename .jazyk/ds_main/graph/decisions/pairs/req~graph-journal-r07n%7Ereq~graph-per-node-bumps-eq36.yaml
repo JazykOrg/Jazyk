@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-journal-r07n~req:graph-per-node-bumps-eq36
+verdict: consistent
+statements:
+  req:graph-journal-r07n: 7cbdd217ea85388f
+  req:graph-per-node-bumps-eq36: 7246afefd8d9a30d

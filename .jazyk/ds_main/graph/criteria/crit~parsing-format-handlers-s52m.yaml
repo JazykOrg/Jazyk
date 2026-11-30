@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-format-handlers-s52m
+requirement: req:parsing-format-handlers-ssdy
+statement: Given documents with upper-case Markdown, RST and AsciiDoc suffixes are selected, the corresponding prose handlers recognize them independent of suffix case.
+given: Given documents with upper-case Markdown, RST and AsciiDoc suffixes are selected,
+then: the corresponding prose handlers recognize them independent of suffix case.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/format-handlers
+  quote: |-
+    A handler claims a file by its format and produces the section tree.
+    - Markdown (`.md`, `.markdown`) is built in.
+    - reStructuredText (`.rst`, `.rest`) is built in on native and browser builds.
+      Its syntax parser preserves source text and derives section nesting from the
+      first-seen order of heading adornment styles.
+    - AsciiDoc (`.adoc`, `.asciidoc`, `.asc`) is built in on native and browser builds.
+      Extensions are case-insensitive. Its parser reads AsciiDoc syntax, not Markdown.

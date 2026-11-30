@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-gate-d6gn
+requirement: req:abstract-entity-gate-rp8p
+statement: Derive the same supported split twice against the same natural key. The second derivation reuses identity, while repeated reversal can surface an unstable-derivation finding for a human.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/gate
+  quote: 'Stability: a split re-derived on a later build lands on the same natural keys (the same names under the same parent), so the upserts are no-ops ([the natural key under containment](../concepts/identity.md#the-natural-key-under-containment)). A split that a compile review merges back and a later GC session re-derives is a flip between the classes: two flips of one natural key park the pair as `unstable-derivation`, blocked on a human ([flip detection](../reconciler.md#flip-detection)).'

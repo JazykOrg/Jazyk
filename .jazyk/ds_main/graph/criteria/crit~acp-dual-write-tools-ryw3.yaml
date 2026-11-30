@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-dual-write-tools-ryw3
+requirement: req:acp-dual-write-tools-7may
+statement: Perform a prose edit through an ACP client fixture and inspect the delivered file write and the tool-call diff suitable for buffer and review display.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/dual-write-tools
+  quote: |-
+    The prose edit surfaces to the ACP client as a file write plus a diff on the tool
+      call, so an IDE shows it in the buffer and the review UI. See
+      [doc edit delegation](#doc-edit-delegation) and [edit effects](#edit-effects).

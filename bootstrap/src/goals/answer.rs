@@ -2,6 +2,33 @@ use super::*;
 
 pub struct Answer;
 
+impl Answer {
+    pub(crate) fn is_live(store: &Store, id: &str) -> bool {
+        store.status.has_change(store::CHANGE_PROMPT_UNANSWERED, id)
+            && store
+                .graph
+                .diagnostics
+                .get(id)
+                .and_then(Self::unanswered_prompt)
+                .is_some()
+    }
+
+    fn unanswered_prompt(d: &Diagnostic) -> Option<&DiagnosticPrompt> {
+        if d.lifecycle != "open"
+            || d.answer.is_some()
+            || d.rule == "ratification-pending"
+            || matches!(d.triage.as_deref(), Some("suppressed") | Some("wontfix"))
+        {
+            return None;
+        }
+        // An info prompt is advice unless its rule is a decision.
+        if d.severity == "info" && d.rule != "decision" {
+            return None;
+        }
+        d.prompt.as_ref()
+    }
+}
+
 impl GoalKind for Answer {
     fn kind(&self) -> &'static str {
         "answer"
@@ -18,20 +45,9 @@ impl GoalKind for Answer {
             let Some(d) = store.graph.diagnostics.get(&rec.subject) else {
                 continue;
             };
-            let Some(p) = d.prompt.as_ref() else { continue };
-            if d.lifecycle != "open"
-                || d.answer.is_some()
-                || d.rule == "ratification-pending"
-                || matches!(d.triage.as_deref(), Some("suppressed") | Some("wontfix"))
-            {
+            let Some(p) = Self::unanswered_prompt(d) else {
                 continue;
-            }
-            // An observation's prompt is advice, not a standing question: an
-            // info-severity diagnostic (other than a decision, which exists to ask)
-            // derives no answer goal. Mirrors docs/compiler/goals/answer.md#created-when.
-            if d.severity == "info" && d.rule != "decision" {
-                continue;
-            }
+            };
             let change = json!({
                 "rule": d.rule,
                 "subjects": d.subjects,

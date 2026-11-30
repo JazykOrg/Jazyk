@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-nhby
+requirement: req:gui-np3j
+statement: Offer compatible and incompatible protocol responses and check that the editor evaluates each before adopting the connection.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api
+  quote: The [protocol version](./protocol.md) allows editor and engine releases to evolve independently. The client checks compatibility before adopting a connection.

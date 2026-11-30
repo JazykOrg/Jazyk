@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:conform-instance-created-when-fhrc
+requirement: req:conform-instance-created-when-1rwh
+statement: Change a type requirement that is relevant to a previously reviewed instance. Its saved type fact hash no longer matches and conformance reopens for that instance.
+kind: positive
+source:
+  doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal/created-when
+  quote: 'Work is computed, never stored ([what needs building](../graph.md#what-needs-building)). The goal derives for an instance whose fact hash, or whose type''s, differs from its [`conformance/` decision](../jazyk-folder.md#graphdecisionskindidyaml), or that has none. The finding is an `instance-changed` [change record](../graph.md#change-records), computed per derivation, `via` naming what differs: - `edges`: the `instantiation` edge or the requirement stating the example (a link added or removed, a value restated). - `attributes`: the instance''s values, or the type''s attribute names or types. - `entities`: the requirements on the type; the type''s statements constrain the values ("currency is one of EUR, USD"). - `recompute`: the type''s relationships, so a link''s backing changed ([recompute](../model/relationship.md#recompute)). - `parent`: the type''s generalizations; an instance conforms to the supertype''s attributes and relationships as well as its own.'

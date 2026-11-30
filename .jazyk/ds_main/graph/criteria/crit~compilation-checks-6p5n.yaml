@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-checks-6p5n
+requirement: req:compilation-checks-kd7b
+statement: Run jazyk check on a graph with an answered diagnostic and a new check failure. The new finding persists while the existing answer remains recorded.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: The checks are deterministic lint over the whole graph. They run at the end of every build and on [`jazyk check`](../frontends/cli.md#jazyk-check), file their findings as sticky diagnostics ([rules catalog](./model/diagnostic.md#rules-catalog)), and never re-ask a question a person already answered.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-sources-doc-path-ey13~req:jazyk-folder-what-is-committed-d8nw
+verdict: consistent
+statements:
+  req:jazyk-folder-sources-doc-path-ey13: 6ee1c117eab6450e
+  req:jazyk-folder-what-is-committed-d8nw: 1464c5c93de5ebff

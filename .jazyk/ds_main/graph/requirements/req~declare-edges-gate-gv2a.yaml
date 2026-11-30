@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:declare-edges-gate-gv2a
+statement: The declare-edges gate requires a typed staged edge with distinct endpoints drawn from the requirement entities, or a justified nonstructural verdict with no staged edges. Multiplicity accepts a wildcard, an integer count, or a range. Validate the final staged edges and leave provenance unchanged.
+entities:
+- ent:relationship
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/gate
+  quote: 'Edges declared, or a justification saying the statement is not structural. At `mark_goal_done`, `evidence` is `declared` or `not-structural` (bare or as `{verdict}`; anything else is `bad-evidence`), and the harness checks: - `declared`: a staged `update_requirement` on the target carries `edges` with at least one edge (`edges-unbacked` otherwise). Every edge has a `type`: an untyped edge is refused under this goal, because judging the type is the goal. `a` and `b` are distinct and among the requirement''s `entities`. If given, `cardinality` is `*`, a nonnegative integer count such as `1` or `4`, or a range such as `0..1`, `1..*`, or `2..3` ([validation gates](../graph.md#validation-gates)). The call passes neither `section` nor `quote`: those re-anchor the provenance to another sentence. The harness judges each requirement''s edges as the changeset will leave them: a later `update_requirement` on the same requirement replaces the edges an earlier one staged, so the repaired call clears the refusal and the superseded one is not judged again.'

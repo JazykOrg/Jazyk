@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-executors-zyft~req:agent-runtime-deployment-and-9wte
+verdict: consistent
+statements:
+  req:acp-executors-zyft: b6c1606515e8ba8c
+  req:agent-runtime-deployment-and-9wte: 0cb93936b5dd00ff

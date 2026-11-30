@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-3jpm~req:statements-wording-j14c
+verdict: consistent
+statements:
+  req:statements-3jpm: 752f20901ef0105b
+  req:statements-wording-j14c: 9fbd257577b09ae5

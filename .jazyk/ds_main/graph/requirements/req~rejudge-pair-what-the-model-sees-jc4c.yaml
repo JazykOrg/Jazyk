@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:rejudge-pair-what-the-model-sees-jc4c
+statement: Preview renders the batch prompt without executing it.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/what-the-model-sees
+  quote: '`jazyk preview <goal>` renders the prompt before it is spent ([preview](../sessions.md#preview)).'

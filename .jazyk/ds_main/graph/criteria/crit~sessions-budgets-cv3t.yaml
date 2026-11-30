@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-budgets-cv3t
+requirement: req:sessions-budgets-43qz
+statement: Given loaded content reaches the documented high-water mark, additional load or expand requires freeing context while read tools remain available.
+given: Given loaded content reaches the documented high-water mark,
+then: additional load or expand requires freeing context while read tools remain available.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: '- High-water mark: 0.9 of the context budget. Past it, `load` and `expand` are refused with a `context-full` error naming the unload candidates until something is unloaded; reads still answer ([policy](./context.md#policy)).'

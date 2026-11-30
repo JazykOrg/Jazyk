@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-rows-recorded-over-an-open-86fr
+statement: Bind and generation packages list each requirement's open unsuppressed error diagnostic ID, rule and message in openDiagnostics.
+entities:
+- ent:generation-ledger
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/rows-recorded-over-an-open-contradiction
+  quote: |-
+    - Every `generate` and `bind` package names the open error diagnostics on each of its
+      requirements (`openDiagnostics`: the id, the rule, the message; suppressed ones
+      excluded), so the session knows which statements are disputed before it writes a
+      line.

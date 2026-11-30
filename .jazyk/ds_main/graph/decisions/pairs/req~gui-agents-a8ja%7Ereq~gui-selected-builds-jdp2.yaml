@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-agents-a8ja~req:gui-selected-builds-jdp2
+verdict: consistent
+statements:
+  req:gui-agents-a8ja: e39d31aa153dc5fe
+  req:gui-selected-builds-jdp2: 41148e2acccca06d

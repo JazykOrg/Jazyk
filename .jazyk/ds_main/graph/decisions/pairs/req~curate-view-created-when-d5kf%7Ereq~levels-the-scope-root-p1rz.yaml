@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:curate-view-created-when-d5kf~req:levels-the-scope-root-p1rz
+verdict: consistent
+statements:
+  req:curate-view-created-when-d5kf: 8a3d87d16ef3cbd7
+  req:levels-the-scope-root-p1rz: 284388049142ebd3

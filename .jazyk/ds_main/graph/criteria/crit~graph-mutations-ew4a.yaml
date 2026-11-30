@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-mutations-ew4a
+requirement: req:graph-mutations-h110
+statement: Given a session reports a diagnostic, updates it and resolves it using diagnostic write tools, the finding can be read with its changed details and final resolved status.
+given: Given a session reports a diagnostic, updates it and resolves it using diagnostic write tools,
+then: the finding can be read with its changed details and final resolved status.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: Diagnostic tools report, update and resolve findings.

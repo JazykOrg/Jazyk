@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-init-124h
+requirement: req:cli-jazyk-init-g6rq
+statement: Initialization creates AGENTS.md if absent and writes its managed Jazyk section. Existing CLAUDE.md or GEMINI.md receives the AGENTS.md import.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-init
+  quote: Writes the [jazyk section of `AGENTS.md`](./agent-context.md#the-jazyk-section-of-agentsmd), creating the file when it is missing, and the `@AGENTS.md` import into an existing `CLAUDE.md` or `GEMINI.md`.

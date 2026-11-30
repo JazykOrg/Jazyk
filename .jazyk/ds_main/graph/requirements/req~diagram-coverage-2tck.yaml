@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagram-coverage-2tck
+statement: Mandatory diagram coverage blocks work only for the affected area. Optional advice does not block implementation, and explicit obligations cannot be silently suppressed.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/goals/diagram-coverage.md
+  section: /the-diagram-coverage-goal
+  quote: Mandatory review blocks only its area. Optional advice does not block implementation. Explicit obligations cannot be silently suppressed.

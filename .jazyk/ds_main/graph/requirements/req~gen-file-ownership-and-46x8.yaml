@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-46x8
+statement: Test paths inside artifacts run from the deliverable directory; rebinding repairs a test that assumes a redundant root prefix.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - Test contents follow the same convention, and the harness cannot rewrite them: a
+      bound test runs from the deliverable directory, so one that opens
+      `handbook/hiring.md` inside the `handbook` deliverable pins the doubled layout, and a
+      later generation that writes under the root copies its pages back down to pass it.
+      The [bind contract](../compiler/goals/prompts/generation/10-bind-contract.md.mustache) states the rule;
+      the repair for a test already bound that way is a re-bind.

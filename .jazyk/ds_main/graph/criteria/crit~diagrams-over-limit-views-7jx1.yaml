@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-over-limit-views-7jx1
+requirement: req:diagrams-over-limit-views-52xg
+statement: A structural fixture over its render bound retains authored collapses and next collapses the eligible member with the most hidden descendants. It stops once within bounds or when no eligible subtree remains.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/over-limit-views
+  quote: 'A structural view over a limit renders with auto-collapse: the renderer collapses the shown member with the most hidden descendants, then the next, until the view is within the limit or no subtree is left to collapse. Auto-collapse is render-time only. The view''s `collapse` field stays as authored; the durable answer belongs to `split-view`.'

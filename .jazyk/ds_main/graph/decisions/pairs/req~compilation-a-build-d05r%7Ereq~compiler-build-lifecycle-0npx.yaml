@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-a-build-d05r~req:compiler-build-lifecycle-0npx
+verdict: consistent
+statements:
+  req:compilation-a-build-d05r: d5e986d9e42e4bd1
+  req:compiler-build-lifecycle-0npx: 9afbd741774e55b6

@@ -549,6 +549,200 @@ fn via_names_the_view_list_and_a_types_change_reaches_instances_as_attributes() 
 }
 
 #[test]
+fn commits_refresh_derived_graph_and_rendered_views() {
+    let mut store = Store {
+        out: tmp(),
+        ..Default::default()
+    };
+    let order = "ent:order";
+    let payment = "ent:payment";
+    let charge = "ent:charge";
+    let first = "req:authorize";
+    let second = "req:capture";
+    let authored_view = "view:class/payments";
+    let query_view = "view:class/services";
+    let late_query_view = "view:class/current-services";
+    let authorize = "Order authorizes Payment.";
+    let capture = "Payment confirms Order.";
+    seed_doc(
+        &mut store,
+        "t.md",
+        &format!("# T\n\n{authorize} {capture}\n"),
+    );
+
+    let edge = |a: &str, b: &str, kind: &str| ReqEdge {
+        a: a.into(),
+        b: b.into(),
+        rel_type: Some(kind.into()),
+        cardinality: None,
+    };
+    let requirement =
+        |id: &str, quote: &str, edges: Vec<ReqEdge>, from: &str, to: &str| Op::CreateRequirement {
+            id: id.into(),
+            requirement: Requirement {
+                statement: quote.into(),
+                entities: vec![order.into(), payment.into()],
+                edges,
+                transition: Some(Transition {
+                    subject: order.into(),
+                    from: from.into(),
+                    to: to.into(),
+                    trigger: None,
+                    guard: None,
+                }),
+                sources: vec![mention("t.md", "/t", quote)],
+                ..Default::default()
+            },
+        };
+    let members = vec![order.to_string(), payment.to_string()];
+    let mut payment_entity = entity("Payment");
+    payment_entity.stereotype = Some("service".into());
+    let service_view = |id: &str, title: &str| Op::CreateView {
+        id: id.into(),
+        view: View {
+            kind: "class".into(),
+            title: title.into(),
+            query: Some(crate::model::ViewQuery {
+                stereotype: Some("service".into()),
+                ..Default::default()
+            }),
+            provenance: Some(derived(&[order])),
+            ..Default::default()
+        },
+    };
+    let applied = store.apply(
+        vec![
+            create(order, "Order"),
+            Op::CreateEntity {
+                id: payment.into(),
+                entity: payment_entity,
+            },
+            Op::CreateView {
+                id: authored_view.into(),
+                view: View {
+                    kind: "class".into(),
+                    title: "Payments".into(),
+                    members: members.clone(),
+                    provenance: Some(derived(&[order])),
+                    ..Default::default()
+                },
+            },
+            service_view(query_view, "Services"),
+        ],
+        &session(),
+    );
+    assert!(applied.skipped.is_empty(), "{:?}", applied.skipped);
+    let diagram = crate::layout::diagrams_dir(&store.out).join("class/payments.puml");
+    let before = std::fs::read_to_string(&diagram).unwrap();
+    assert!(store.graph.relationships.is_empty());
+    assert!(store.graph.state_machines.is_empty());
+    assert_eq!(store.graph.views[query_view].members, [payment]);
+
+    let mut service = entity("Charge");
+    service.stereotype = Some("service".into());
+    let applied = store.apply(
+        vec![
+            Op::CreateEntity {
+                id: charge.into(),
+                entity: service,
+            },
+            requirement(
+                first,
+                authorize,
+                vec![edge(order, payment, "dependency")],
+                "open",
+                "authorized",
+            ),
+            requirement(
+                second,
+                capture,
+                vec![edge(payment, order, "association")],
+                "authorized",
+                "paid",
+            ),
+        ],
+        &session(),
+    );
+    assert!(applied.skipped.is_empty(), "{:?}", applied.skipped);
+    assert_eq!(applied.applied, 3);
+    assert!(store.graph.requirements.contains_key(first));
+    let contributions = &store.graph.relationships["rel:order~payment"].contributions;
+    assert_eq!(contributions.len(), 2);
+    assert!(contributions
+        .iter()
+        .any(|c| c.a == order && c.b == payment && c.r#type == "dependency"));
+    assert!(contributions
+        .iter()
+        .any(|c| c.a == payment && c.b == order && c.r#type == "association"));
+    assert_eq!(store.graph.state_machines.len(), 1);
+    let machine = &store.graph.state_machines["sm:order"];
+    assert_eq!(machine.subject, order);
+    assert_eq!(machine.transitions.len(), 2);
+    assert!(machine
+        .transitions
+        .iter()
+        .any(|t| t.from == "open" && t.to == "authorized"));
+    assert!(machine
+        .transitions
+        .iter()
+        .any(|t| t.from == "authorized" && t.to == "paid"));
+    assert_eq!(store.graph.views[query_view].members, [payment, charge]);
+    let rendered = std::fs::read_to_string(&diagram).unwrap();
+    assert_ne!(rendered, before);
+    assert_eq!(store.graph.views[authored_view].members, members);
+
+    let applied = store.apply(
+        vec![
+            Op::UpdateRequirement {
+                id: second.into(),
+                statement: None,
+                entities: None,
+                edges: Some(vec![edge(payment, order, "instantiation")]),
+                transition: None,
+                source: None,
+                provenance: None,
+            },
+            service_view(late_query_view, "Current services"),
+        ],
+        &session(),
+    );
+    assert!(applied.skipped.is_empty(), "{:?}", applied.skipped);
+    let contributions = &store.graph.relationships["rel:order~payment"].contributions;
+    assert!(contributions.iter().any(|c| c.r#type == "instantiation"));
+    assert_eq!(store.graph.views[late_query_view].members, [charge]);
+    let revised = std::fs::read_to_string(&diagram).unwrap();
+    assert_ne!(revised, rendered);
+    assert_eq!(
+        Store::load(&store.out).graph.views[authored_view].members,
+        members
+    );
+
+    let applied = store.apply(
+        vec![Op::DeleteRequirement {
+            id: second.into(),
+            reason: "Capture requirement withdrawn".into(),
+        }],
+        &session(),
+    );
+    assert!(applied.skipped.is_empty(), "{:?}", applied.skipped);
+    let contributions = &store.graph.relationships["rel:order~payment"].contributions;
+    assert_eq!(contributions.len(), 1);
+    assert_eq!(contributions[0].requirements, [first]);
+    let transitions = &store.graph.state_machines["sm:order"].transitions;
+    assert_eq!(transitions.len(), 1);
+    assert_eq!(transitions[0].requirements, [first]);
+    assert_eq!(
+        store.graph.views[late_query_view].members,
+        [charge, payment]
+    );
+    assert_eq!(
+        Store::load(&store.out).graph.views[authored_view].members,
+        members
+    );
+    crate::vfs::remove_dir_all(&store.out).unwrap();
+}
+
+#[test]
 fn views_curate_delete_and_bump() {
     let mut s = Store {
         out: own_dir("views"),
@@ -813,4 +1007,131 @@ fn threshold_crossed_on_the_fifty_first_requirement_and_cleared_by_a_bump() {
         s.graph.entities["ent:order"].limits["requirements-per-entity"].value,
         70
     );
+}
+
+#[test]
+fn simultaneous_hard_thresholds_survive_reload_as_one_abstraction_goal() {
+    const ORDER: &str = "ent:order";
+    const CHILDREN: &str = crate::limits::CHILDREN_PER_ENTITY;
+    const REQUIREMENTS: &str = "requirements-per-entity";
+    let (child_soft, child_hard) = crate::limits::threshold(CHILDREN, None).unwrap();
+    let (req_soft, req_hard) = crate::limits::threshold(REQUIREMENTS, None).unwrap();
+    let mut s = Store {
+        out: tmp(),
+        ..Default::default()
+    };
+    let mut text = String::from("# T\nThe order owns its parts.\n");
+    let mut ops = vec![Op::CreateEntity {
+        id: ORDER.into(),
+        entity: stated("Order", "The order owns its parts.", None),
+    }];
+    for i in 0..=child_hard {
+        let name = format!("Part {i}");
+        let quote = format!("The order contains {name}.");
+        text.push_str(&quote);
+        text.push('\n');
+        ops.push(Op::CreateEntity {
+            id: format!("ent:part-{i}"),
+            entity: stated(&name, &quote, Some(ORDER)),
+        });
+    }
+    for i in 0..=req_hard {
+        let statement = format!("The order validates field {i}.");
+        text.push_str(&statement);
+        text.push('\n');
+        ops.push(Op::CreateRequirement {
+            id: format!("req:field-{i}"),
+            requirement: Requirement {
+                sources: vec![mention("t.md", "/t", &statement)],
+                statement,
+                entities: vec![ORDER.into()],
+                ..Default::default()
+            },
+        });
+    }
+    seed_doc(&mut s, "t.md", &text);
+
+    let crossings = |records: &[ChangeRecord]| {
+        let mut records: Vec<_> = records
+            .iter()
+            .filter(|c| c.kind == CHANGE_THRESHOLD_CROSSED && c.subject == ORDER)
+            .cloned()
+            .collect();
+        records.sort_by(|a, b| a.detail["limit"].as_str().cmp(&b.detail["limit"].as_str()));
+        records
+    };
+    let abstraction = |s: &Store| {
+        let goals = crate::goals::kind("abstract-entity")
+            .unwrap()
+            .derive_goals(s, &crate::gen::GenSettings::from_out(&s.out));
+        assert_eq!(goals.len(), 1, "{goals:?}");
+        let goal = &goals[0];
+        assert_eq!(goal.id, "g:abstract-entity:ent:order");
+        assert!(goal.mandatory);
+        goal.change.clone()
+    };
+
+    let report = s.apply(ops, &session());
+    assert!(report.skipped.is_empty(), "{:?}", report.skipped);
+    let emitted = crossings(&report.changes);
+    assert_eq!(emitted.len(), 2, "the commit emitted both crossings");
+
+    let mut s = Store::load(&s.out);
+    let persisted = crossings(&s.status.changes);
+    assert_eq!(persisted, emitted, "both emitted crossings survive reload");
+    let children = &persisted[0];
+    let requirements = &persisted[1];
+    assert_eq!(children.detail["limit"], CHILDREN);
+    assert_eq!(requirements.detail["limit"], REQUIREMENTS);
+    assert_ne!(children.id, requirements.id);
+    let combined = abstraction(&s);
+    assert_eq!(combined["fan_out"], child_hard + 1);
+    assert_eq!(
+        combined["limit"],
+        serde_json::json!({"soft": child_soft, "hard": child_hard})
+    );
+    assert_eq!(
+        combined["limits"],
+        serde_json::json!([{
+            "limit": REQUIREMENTS, "count": req_hard + 1,
+            "soft": req_soft, "hard": req_hard, "level": "hard"
+        }])
+    );
+
+    // Recreate the one-record state through the store API, keeping the graph intact.
+    s.clear_changes(std::slice::from_ref(&requirements.id));
+    let mut s = Store::load(&s.out);
+    assert_eq!(crossings(&s.status.changes), vec![children.clone()]);
+    let report = s.apply(vec![], &session());
+    assert!(report.skipped.is_empty(), "{:?}", report.skipped);
+    let regenerated = crossings(&report.changes);
+    assert_eq!(regenerated.len(), 1);
+    assert_eq!(regenerated[0].detail, requirements.detail);
+    assert_eq!(regenerated[0].generation, report.generation);
+    assert_ne!(regenerated[0].id, requirements.id);
+    let mut s = Store::load(&s.out);
+    assert_eq!(
+        crossings(&s.status.changes),
+        vec![children.clone(), regenerated[0].clone()]
+    );
+
+    let report = s.apply(
+        vec![Op::BumpLimit {
+            id: ORDER.into(),
+            limit: REQUIREMENTS.into(),
+            value: req_hard + 1,
+            provenance: Provenance::Decree {
+                author: "owner".into(),
+                at: "now".into(),
+                note: Some("The order owns these validations.".into()),
+            },
+        }],
+        &Commit::store("decree"),
+    );
+    assert_eq!(report.applied, 1, "{:?}", report.skipped);
+    let s = Store::load(&s.out);
+    assert_eq!(crossings(&s.status.changes), vec![children.clone()]);
+    let fan_out = abstraction(&s);
+    assert_eq!(fan_out["fan_out"], child_hard + 1);
+    assert!(fan_out.get("limits").is_none());
 }

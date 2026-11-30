@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-model-api-6a03
+statement: Responses items remain scoped to originating endpoint/model. Harness tool IDs are local and provider replay restores original IDs.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/model-api-selection
+  quote: They stay bound to the endpoint and model that produced them. The harness scopes tool ids locally and restores the original call ids on provider replay.

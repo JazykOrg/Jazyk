@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-remote-execution-b00c
+requirement: req:task-runtime-remote-execution-1vj9
+statement: Given a remote task runs from the local snapshot and the eligible input revision still matches when products return, the adapter promotes the retained products locally without replacing the hosted project's source.
+given: Given a remote task runs from the local snapshot and the eligible input revision still matches when products return,
+then: the adapter promotes the retained products locally without replacing the hosted project's source.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/remote-execution-from-a-local-engine
+  quote: The local snapshot is the run input; retained products return to the local project with revision checks. The Cloud project's source is not replaced. MCP and ACP use this adapter through the same runtime tools. No Cloud account is needed when no remote endpoint is selected. Remote failure never selects a local shell or another provider automatically.

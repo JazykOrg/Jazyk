@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-what-the-verdict-means-tjxj
+requirement: req:bind-what-the-verdict-means-m9h4
+statement: A current passing headline reports verified when every required criterion is bound and passing. The record_binding reply says the deliverable satisfies the statement. A passing headline alone cannot supply missing criterion evidence.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/what-the-verdict-means
+  quote: '- A passing headline with all required criteria bound and passing reads `verified` when the binding is current. The reply says the deliverable satisfies the statement. A passing headline cannot supply a missing criterion verdict.'

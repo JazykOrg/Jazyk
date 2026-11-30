@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-edit-effects-6p28~req:mcp-the-work-loop-c1pz
+verdict: consistent
+statements:
+  req:acp-edit-effects-6p28: 323c106ddc45e524
+  req:mcp-the-work-loop-c1pz: 84f8aa4cd3d3bb68

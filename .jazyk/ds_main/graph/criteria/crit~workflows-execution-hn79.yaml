@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:workflows-execution-hn79
+requirement: req:workflows-execution-72zw
+statement: A model transport error after a current binding or valid generation manifest has committed preserves success for that target. If the same error arrives before required work commits, the workflow stops before the next target and reports the error and the completed and failed counts without counting unattempted targets as failed.
+kind: boundary
+source:
+  doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: A ledger action checks what was committed before reporting a session error. A completed binding or valid generation manifest remains successful after a later model error. When required work did not land, a model or runtime error stops the action before the next target. The result retains that reason beside the completed and failed counts. Unattempted targets are not counted as failed.

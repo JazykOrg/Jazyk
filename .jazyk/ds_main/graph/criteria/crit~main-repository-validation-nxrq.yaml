@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-repository-validation-nxrq
+requirement: req:main-repository-validation-s2n0
+statement: A verification record with only successful local checks leaves hosted CI status unverified until matching hosted run evidence is available.
+kind: negative
+source:
+  doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Local validation is not evidence that a hosted run passed.

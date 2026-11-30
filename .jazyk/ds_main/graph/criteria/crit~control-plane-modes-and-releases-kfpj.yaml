@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-modes-and-releases-kfpj
+requirement: req:control-plane-modes-and-releases-mhwz
+statement: 'Inspect control.yaml after each isolated release: Compile stores selected document hashes, Generate stores the accepted graph generation, and Decompile stores the chosen scope IDs. Each operation preserves the other release entries.'
+kind: positive
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: '`released.compile`: a map of document to the content hash approved for reconciliation. `released.generate`: the graph generation number approved for generation and [binding](../consumers/bind.md). `released.decompile`: the list of scopes approved for [decompilation](../consumers/decompile.md#triggering).'

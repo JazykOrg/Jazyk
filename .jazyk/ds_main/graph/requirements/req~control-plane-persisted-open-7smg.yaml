@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-persisted-open-7smg
+statement: Save accepted staged mutations before replying. Central limits define TTL and heartbeat.
+entities:
+- ent:persisted-open-work
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/persisted-open-work
+  quote: Every accepted mutation is saved before the tool replies. TTL and heartbeat values belong in `limits.rs`.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-concurrent-work-jb2h
+statement: Overlapping builds share goals and serialize commits while retaining separate run and spend records. Shared build.yaml spend sums both.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/concurrent-work
+  quote: 'Two builds may run at once on one set: they share the board, race on commits, and each keeps its own run file. Each records its own spend in `local/build.yaml`, and the shared totals are their sum ([storage layout](./graph.md#storage-layout)).'

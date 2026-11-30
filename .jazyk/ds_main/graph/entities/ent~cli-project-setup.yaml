@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:cli-project-setup
+name: CLI project setup
+definition: CLI project setup initializes local configuration and manages the project and agent integrations selected by the user.
+parent: ent:cli
+mentions:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-setup
+  quote: 'CLI project setup: CLI project setup initializes local configuration and manages the project and agent integrations selected by the user.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-drill-down-ds9w
+requirement: req:diagrams-drill-down-reka
+statement: For a view with reachable containment levels, get_view and the selected GUI API expose their level targets and diagram lists. A valid level without a diagram has an empty diagram list.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/drill-down
+  quote: 'The view carries a `children` list beside its members, in `get_view` ([read tools](./tools.md#read-tools)) and in the GUI API: the containment levels reachable from its drawn entities. Each entry carries the target and zero or more authored diagram IDs.'

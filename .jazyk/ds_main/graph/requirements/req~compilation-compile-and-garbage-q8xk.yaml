@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-compile-and-garbage-q8xk
+statement: A GC goal becomes ready when the open or parked compile work blocking its target cone under GC gating has settled. Each cone can become ready independently.
+entities:
+- ent:garbage-collection-goal
+- ent:compile-goal
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: |-
+    [GC gating](./reconciler.md#gc-gating) ties the classes together. A GC goal becomes
+    ready when the open or parked compile work that blocks its cone has settled. Cones
+    become ready independently. The scheduler runs ready GC goals in their cone, often in the session that just finished the cone
+    ([bubbling](./reconciler.md#bubbling)). The trace prints one line per burst.

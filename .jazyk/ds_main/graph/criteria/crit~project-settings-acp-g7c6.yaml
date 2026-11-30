@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-acp-g7c6
+requirement: req:project-settings-acp-b02y
+statement: Resolve an ACP profile with different candidates at CLI, environment, project and global levels and select the first eligible candidate in that order. Without a profile the executor is embedded, and a matching per-kind or per-class override selects its configured profile.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/acp
+  quote: 'Like the LLM settings, agent profiles describe the machine as much as the project: the same `[acp]` table in the global config is the machine default, and values resolve per field, highest priority first: 1. CLI flag: `--agent`. 2. Environment variable: `JAZYK_ACP_AGENT` (a profile name). 3. Project `[acp]` in `jazyk.toml`. 4. Global config: `~/.jazyk/config.toml` (or `~/.jazyk.toml`). 5. Built-in default: `embedded`. The `[acp]` agent runs every session unless an [executor](#executors) override names another profile for the session''s goal kind or class.'

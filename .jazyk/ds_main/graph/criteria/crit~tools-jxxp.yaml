@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-jxxp
+requirement: req:tools-aa6w
+statement: Given a compiler worker with no open batch attempts an authored mutation, the serving refuses it and directs the worker toward begin_goals.
+given: Given a compiler worker with no open batch attempts an authored mutation,
+then: the serving refuses it and directs the worker toward begin_goals.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools
+  quote: |-
+    Read tools are public. Write tools stage into an
+    open changeset: a session's batch, an MCP batch claimed with `begin_goals`, or a raw
+    changeset per call in writable chat or under `jazyk mcp graph --write`. Chat also
+    accepts independent atomic transactions through `edit_graph`. A compiler worker
+    without an open batch is rejected toward `begin_goals`.

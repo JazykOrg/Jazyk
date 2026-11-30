@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-checkpoints-ssc5
+requirement: req:subagents-checkpoints-p757
+statement: Suspend an execution during parent and child turns. Each stops at its durable boundary without a reported terminal result.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/checkpoints
+  quote: A suspension stops every running turn at its next durable boundary. The parent and its sub-agents suspend together. A suspended turn reports no result.

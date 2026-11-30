@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-pluggable-workers-s9ry~req:generate-gate-v5f0
+verdict: consistent
+statements:
+  req:gen-pluggable-workers-s9ry: 333538c44495f37e
+  req:generate-gate-v5f0: 9fbfc3ffeb7bb9f9

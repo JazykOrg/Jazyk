@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-incremental-builds-0txx
+statement: Requirement changes recompute derived relationships and state machines at commit without a session. A diagram can render updated output from those facts while preserving its saved authored view membership.
+entities:
+- ent:derived-graph-data
+- ent:build
+- ent:diagram
+- ent:requirement
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: |-
+    on record. The recompute line describes derived relationships and state machines following the
+    requirement without a session. The renderer updates diagram output when the emitted
+    PlantUML changes or an output is missing. Authored view membership remains as saved. The `bind` line shows the

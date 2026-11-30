@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-serving-5fjg
+statement: Compiler sessions share one tool registry. Hosted and browser sessions use it in process. Native ACP workers receive injected MCP, defaulting to stdio for Jazyk's built-in agent, which does not advertise HTTP capability. Standalone agents can connect over stdio.
+entities:
+- ent:compiler
+- ent:mcp-server
+- ent:jazyk
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-serving
+  quote: |-
+    The serving exposes the same [tool registry](./tools.md) to every session. Hosted and
+    browser sessions call it in process. Native [ACP worker sessions](../frontends/acp.md#worker-sessions)
+    receive an injected MCP serving. Jazyk defaults to stdio for its built-in ACP agent,
+    which does not advertise HTTP capability. Standalone agents can connect to `jazyk mcp`
+    over stdio.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:task-runtime-results-and-s28b~req:task-runtime-runs-s9xp
+verdict: consistent
+statements:
+  req:task-runtime-results-and-s28b: 652d08f5cc330cdc
+  req:task-runtime-runs-s9xp: 283ee9abab4a2f85

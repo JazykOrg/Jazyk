@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-switching-agents-vmmc~req:compiler-division-of-labor-9ve1
+verdict: consistent
+statements:
+  req:acp-switching-agents-vmmc: 19f69cd4e3290365
+  req:compiler-division-of-labor-9ve1: 1ea089a0de3ddca1

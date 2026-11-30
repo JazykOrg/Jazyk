@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-convergence-c7yx
+statement: A build with only blocked work shows convergence together with the blocked count.
+entities:
+- ent:build-verdict
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: A build with open blocked goals is `converged, 2 blocked`, never silently done.

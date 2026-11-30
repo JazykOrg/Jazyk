@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-ratification-js69~req:docsgen-the-requirements-r5rj
+verdict: consistent
+statements:
+  req:diagnostic-ratification-js69: b675565bab13bc4b
+  req:docsgen-the-requirements-r5rj: 75c6553058ec685f

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decision-only-checkpoint-run-the-p3bp~req:decision-only-checkpoint-what-6kcy
+verdict: consistent
+statements:
+  req:decision-only-checkpoint-run-the-p3bp: d053db77acd1c2d4
+  req:decision-only-checkpoint-what-6kcy: 3c274aa541212f01

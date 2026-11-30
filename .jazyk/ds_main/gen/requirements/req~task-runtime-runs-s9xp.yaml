@@ -1,0 +1,38 @@
+id: req:task-runtime-runs-s9xp
+entity: ent:task-execution
+files:
+- bootstrap/src/session_recovery.rs
+test:
+  kind: programmatic
+  label: task_restart_reuses_destination_intention_run_receipt_and_original_deadline
+  artifact: bootstrap/src/hosted/tests/tasks.rs
+  name: hosted::tests::tasks::task_restart_reuses_destination_intention_run_receipt_and_original_deadline
+  run: cargo test --locked --lib hosted::tests::tasks::task_restart_reuses_destination_intention_run_receipt_and_original_deadline -- --exact
+  cwd: bootstrap
+tests:
+  crit:task-runtime-runs-5k7r:
+    test:
+      kind: programmatic
+      label: task_restart_reuses_destination_intention_run_receipt_and_original_deadline
+      artifact: bootstrap/src/hosted/tests/tasks.rs
+      name: hosted::tests::tasks::task_restart_reuses_destination_intention_run_receipt_and_original_deadline
+      run: cargo test --locked --lib hosted::tests::tasks::task_restart_reuses_destination_intention_run_receipt_and_original_deadline -- --exact
+      cwd: bootstrap
+    criterion_hash: e8c889afc0ad5d58
+    test_hash: 00a012be5be4a7b0
+    verdict: pass
+    last_run: 2026-11-30T17:09:29Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib hosted::tests::tasks::task_restart_reuses_destination_intention_run_receipt_and_original_deadline -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 72ed50ded000dfbe
+  test: 00a012be5be4a7b0
+  files: fef9eb7b16bf1c60
+verdict: pass
+lastRun: 2026-11-30T17:09:29Z
+exitCode: 0
+evidence: 'cargo test --locked --lib hosted::tests::tasks::task_restart_reuses_destination_intention_run_receipt_and_original_deadline -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../…'
+evidenceOrigin:
+  kind: engine-observed

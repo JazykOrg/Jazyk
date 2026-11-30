@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-what-the-model-sees-a8eb
+statement: Benchmark, native generation and external MCP share binding contract. Preview renders assembled prompt before execution.
+entities:
+- ent:binding
+- ent:benchmark
+- ent:generation
+sources:
+- doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/what-the-model-sees
+  quote: 'The [benchmark](../../benchmark/benchmark.md) grades this same prompt and these same replies: a case session assembles its prompt through the build''s path. [`jazyk gen`](../../consumers/gen.md#command) runs the same goal outside a full build for the named entities'' requirements, and an external agent on the `generate` serving claims the same package with `binding_tasks` and `begin_binding` ([generation over MCP](../../frontends/mcp.md#generation-and-verification-over-mcp)). `jazyk preview <goal>` shows the assembled prompt before it is spent.'

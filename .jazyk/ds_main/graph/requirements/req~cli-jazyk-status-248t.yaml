@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-status-248t
+statement: An external session without tokens is counted as unmeasured and never as zero spend. A journal with no measured session reports spend unknown.
+entities:
+- ent:cli-status-and-spend
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: 'A `session` entry without `tokens` (an external agent drove it, see the [journal](../compiler/graph.md#journal)) is unmeasured: it counts toward the sessions, the goals, and the `unmeasured` columns, never as zero tokens. The per goal, per requirement, and per criterion figures cover measured spend only, and a journal with no measured session says its spend is unknown instead of printing them.'

@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-the-embedded-agent-xj51
+statement: Embedded ACP initialization keeps Jazyk worker MCP serving on stdio. Session creation accepts HTTP MCP server entries.
+entities:
+- ent:acp-embedded-agent
+- ent:mcp-server
+- ent:jazyk
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: |-
+    `initialize` advertises the supported ACP and MCP capabilities. It does not
+      advertise MCP over HTTP, so jazyk's own sessions keep the stdio serving, but
+      `session/new` accepts HTTP entries.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-repository-validation-1jq7
+requirement: req:main-repository-validation-ypam
+statement: Static trigger evaluation matches a pull request that changes an engine input and a manual dispatch, and excludes a pull request with no matching engine CI path.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: The CI workflow runs for relevant pull requests and on manual dispatch.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-a-fresh-checkout-p3yv~req:graph-storage-layout-8097
+verdict: consistent
+statements:
+  req:graph-a-fresh-checkout-p3yv: a885e5921d254ef3
+  req:graph-storage-layout-8097: f0343d302a230b54

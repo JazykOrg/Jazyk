@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-s7hc
+statement: With a ledger, pinned-fact-drift reports pinned-looking code literals missing from all bound files and prompts for a persistent decision.
+entities:
+- ent:deterministic-checks
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: '`pinned-fact-drift`, when the [ledger](../consumers/gen.md#the-ledger) exists: a code-span literal in a requirement''s statement that looks pinned (a path, an identifier, a value: it carries a digit, dot, slash, dash, colon, or underscore) and appears in none of the requirement''s bound files. The docs say `us-east-1` and the code never mentions it: one of them is wrong, and no model is needed to notice. The diagnostic carries a [prompt](./model/diagnostic.md#prompts) (the docs are right and the code must change, or the value is stale here, or a freeform reply), and a human answer sticks.'

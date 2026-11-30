@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-requirement-source-locations-qcgg
+statement: Every live requirement source contributes diagnostics, navigation and traceability. Multi-sentence annotations cover the complete located quote.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/requirement-source-locations
+  quote: Diagnostic locations, navigation, and traceability include every source location of a requirement. Multi-sentence quotes use their full located range.

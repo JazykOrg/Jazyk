@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:section-69vg
+requirement: req:section-cyty
+statement: For a verbatim section quote whose differences from raw are whitespace only, source lookup still reports that section as its provenance location.
+kind: positive
+source:
+  doc: docs/compiler/model/section.md
+  section: /section
+  quote: 'Sections exist for three purposes: - Provenance. Entity mentions, requirement sources, and attribute quotes name a section, and their `quote` is located in the section''s `raw` by whitespace-insensitive string search. See [provenance](../model.md#provenance). - Reconstruction. Concatenating the `raw` of the heading kinds in tree order rebuilds the document. See [reconstruction](../parsing.md#reconstruction). - Navigation. "Show the documentation around this entity" resolves to its sections.'

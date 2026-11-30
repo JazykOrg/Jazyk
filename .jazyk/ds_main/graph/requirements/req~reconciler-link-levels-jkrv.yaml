@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-link-levels-jkrv
+statement: Root documents are level zero. An earlier level must have no open or parked extraction before the next level becomes ready. Unreachable documents run last.
+entities:
+- ent:readiness
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/link-levels
+  quote: '- The root documents are level 0. A document''s level is one more than the lowest level of any document linking to it. - The root documents run first, so the core vocabulary exists before anything else asks for it; then their children; then the next level. A document''s level is reached when every document in an earlier level has no open or parked tier 1 goal. - Documents unreachable by links run last, in path order.'

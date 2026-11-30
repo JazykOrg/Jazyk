@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-convergence-ppx6
+statement: Open or failed mandatory fan-out work prevents convergence. Optional fan-out is counted as advice.
+entities:
+- ent:build-verdict
+- ent:garbage-collection-goal
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: 'A mandatory [fan-out](./reconciler.md#fan-out) goal ([`abstract-entity`](./goals/abstract-entity.md) on a node, or on `scope:<scope>` for the top level) open or failed blocks `converged`: it is a mandatory GC goal, and the rule above already counts it. An optional fan-out goal rides under `optional`.'

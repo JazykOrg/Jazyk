@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-mcp-servers-tm0n
+statement: Configure stdio MCP with command, args and env, or streamable HTTP with URL and headers. Disabled entries are skipped. Secrets are supplied from environment references.
+entities:
+- ent:project-settings
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/mcp-servers
+  quote: '`command`, `args`, `env`: a stdio server. - `url`, `headers`: a streamable HTTP server. - `enabled = false` skips the entry. - Secrets belong in environment variables, referenced as `${VAR}`.'

@@ -493,7 +493,7 @@ impl Store {
 
     // The reconciler re-derives the board after a commit and records the goals the
     // commit opened on that generation's journal entry, under the lock.
-    pub fn record_opened_goals(&mut self, generation: u64, opened: Vec<OpenedGoal>) {
+    pub fn record_opened_goals(&self, generation: u64, opened: Vec<OpenedGoal>) {
         let _flock = FileLock::acquire(&self.out);
         let path = self.journal_path(generation);
         let Some(mut entry) = yaml_to::<JournalEntry>(&path) else {
@@ -534,7 +534,7 @@ impl Store {
         self.save_status();
     }
 
-    // Land a batch of records in status.yaml (superseding same-kind same-subject ones).
+    // Land a batch of records, superseding older records for the same findings.
     pub(super) fn commit_records(&mut self, batch: RecordBatch) -> Vec<ChangeRecord> {
         let records = batch.records;
         for r in &records {

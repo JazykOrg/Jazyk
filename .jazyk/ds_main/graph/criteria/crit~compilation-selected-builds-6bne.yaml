@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-selected-builds-6bne
+requirement: req:compilation-selected-builds-4cn8
+statement: Select `docs/orders.md` in a set containing other documents. The build parses and aligns the entire set and lands its dirty sections while executing goals only within the selection.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: The whole set still parses and aligns, and the dirty set lands for every document ([dirty set](./reconciler.md#dirty-set)). Only goal execution narrows.

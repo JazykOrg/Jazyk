@@ -1,0 +1,28 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-section-tree-z020
+requirement: req:parsing-section-tree-d04y
+statement: Given a parsed parent and child block are loaded again, the records expose title, kind, order, parent, raw and hash, with line positions rebuilt from ordered raw.
+given: Given a parsed parent and child block are loaded again,
+then: the records expose title, kind, order, parent, raw and hash, with line positions rebuilt from ordered raw.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/section-tree
+  quote: |-
+    Each section carries:
+
+    - `title`: the heading text, or a block's info string (`plantuml` for a bare fence
+      opening a diagram; empty for a bare code fence).
+    - `kind`: `preamble`, `root`, `heading`, `code-block`, or `diagram`.
+    - `order`: position among siblings.
+    - `parent`: the internal reference of the parent. The preamble, the root, and a later
+      top-level heading have none.
+    - `raw`: the verbatim source text. Concatenating the `raw` of the heading kinds
+      (`preamble`, `root`, `heading`) in tree order reconstructs the document; the block
+      kinds repeat text their parent already holds.
+    - `hash`: a content hash of `raw`, used for [diffing](#section-diffing) and
+      [alignment](./alignment.md).
+    - `lines`: the line range in the source file, for editor integration. A stored record
+      omits it; a load recomputes it from the `raw` texts in document order
+      ([storage layout](./graph.md#storage-layout)).

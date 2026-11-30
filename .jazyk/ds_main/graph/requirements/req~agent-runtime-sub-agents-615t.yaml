@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-sub-agents-615t
+statement: Hosted capsules retain per-child frames, opening records and completion results. Resume children still owed and report a missing record as failed. Interruption stops at durable boundaries without cancelling token or clearing obligations.
+entities:
+- ent:execution-checkpoint
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/sub-agents
+  quote: A hosted run checkpoints each running sub-agent turn in its own frame of the execution capsule. The run's continuation records each started turn's opening and each ended turn's result. A resumed run continues the turns it still waits for ([sub-agent checkpoints](../frontends/subagents.md#checkpoints)). A turn without a record is delivered as failed. - An interruption (a suspension or a checkpoint failure) does not cancel the run's token. Its sub-agents stop at their next durable boundary, and their turns stay owed to the run.

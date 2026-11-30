@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-qxpq
+statement: Document writes are limited to validated project inputs and exclude generated output and paths escaping the project. The next build journals sections changed by a save as edit work.
+entities:
+- ent:gui-document-and-fact-editing
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: 'Paths are validated: inside the project root, matching the docs glob, never inside the out directory, no traversal, no symlink escape. A path that matches the glob but does not exist yet creates a new document. A null or omitted `baseHash` is create-only: an exclusive filesystem create refuses an existing file with `409`, including a file created after the caller''s read or one whose bytes cannot be read as UTF-8. It never replaces that file. A save that changes sections is the root of a ripple: the next build journals it as an `edit` entry ([journal](../compiler/graph.md#journal)) and derives goals from it.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-home-1xvr
+statement: The example shows generated tests named for their requirements and condensed generated code.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/pages/home
+  quote: '- Tests: the generated tests that assert the criteria above, named for their requirements. - Code: the generated program, condensed.'

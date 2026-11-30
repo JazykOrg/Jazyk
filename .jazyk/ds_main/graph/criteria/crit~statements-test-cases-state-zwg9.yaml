@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-test-cases-state-zwg9
+requirement: req:statements-test-cases-state-ch1g
+statement: Reconcile a test case after the main document introduces the system under test. The requirement references that existing system entity as its subject.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/test-cases-state-obligations
+  quote: The case concerns the system under test. Its requirement references the same subject entity the main document introduced.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-edit-paths-kkgp
+statement: Retracting a decree deletes it and leaves entity review to reconciliation.
+entities:
+- ent:graph-provenance
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'Retracting deletes the decree and writes no review: the facts that remain were not what the person read, so `review-entity` derives.'

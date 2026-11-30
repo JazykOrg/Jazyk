@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:review-entity-created-when-8ehw
+statement: Build lookalike hints from the name index at derivation. High-confidence cross-document pairs also derive GC dedupe work, after entity review; a staged merge removes the pair.
+entities:
+- ent:entity-review
+sources:
+- doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/created-when
+  quote: 'Lookalike candidates are not stored: they are computed at derivation from the name index and rendered as hints. A cross-document lookalike whose score is high derives a `dedupe-candidates` GC goal as well ([dedupe-candidates](./dedupe-candidates.md)); the review runs first, because its cone is not quiet until it does, and a merge it stages removes the pair.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-workflow-hfqn
+statement: Compile and generate default to manual releases. Automatic watcher execution is opt-in. Explicit compile, gen and watch commands authorize their own work.
+entities:
+- ent:project-settings
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/workflow
+  quote: '`compile`, `generate`: `manual` (default) or `auto`. `manual` gates the work behind a [release](./control-plane.md#modes-and-releases): goals wait on the board, nothing acts until approved. `auto` lets a watcher act on changes as they land; it spends LLM budget, so it is opt-in. Explicit commands (`jazyk compile`, `jazyk gen`, `jazyk watch`) are their own approval and run under either mode.'

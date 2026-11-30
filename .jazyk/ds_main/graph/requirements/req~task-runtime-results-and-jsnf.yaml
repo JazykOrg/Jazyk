@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-results-and-jsnf
+statement: Import exact programmatic case verdicts into ledger, regardless of task name. Derive status from current tested hashes and evidence without inventing graph facts.
+entities:
+- ent:task-execution
+- ent:generation
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: Reports map exact case identities to existing criterion bindings. A task can produce reports regardless of its name or purpose. The harness imports programmatic verdicts into the generation ledger. Status is derived from verdicts and tested input hashes; execution never writes authored graph facts claiming a pass.

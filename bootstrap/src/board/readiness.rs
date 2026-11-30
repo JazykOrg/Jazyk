@@ -2,23 +2,30 @@
 // Mirrors docs/compiler/reconciler.md#readiness.
 use super::*;
 
+pub(super) fn mandatory_diagram_touches(goal: &Goal, target: &str) -> bool {
+    goal.kind == "diagram-coverage"
+        && goal.mandatory
+        && is_open(goal)
+        && (goal.change["target"].as_str() == Some(target)
+            || goal.change["candidates"].get(target).is_some()
+            || goal.change["entities"]
+                .as_array()
+                .is_some_and(|ids| ids.iter().any(|id| id.as_str() == Some(target))))
+}
+
 impl Board {
     // ---- readiness queries the kinds ask ----
 
     pub fn diagram_blocker(&self, target: &str) -> Option<String> {
         self.goals
             .iter()
-            .find(|g| {
-                g.kind == "diagram-coverage"
-                    && g.mandatory
-                    && is_open(g)
-                    && (g.change["target"].as_str() == Some(target)
-                        || g.change["candidates"].get(target).is_some()
-                        || g.change["entities"]
-                            .as_array()
-                            .is_some_and(|ids| ids.iter().any(|id| id.as_str() == Some(target))))
-            })
+            .find(|g| mandatory_diagram_touches(g, target))
             .map(|g| g.id.clone())
+    }
+
+    pub(crate) fn mandatory_abstraction_open_on(&self, target: &str) -> bool {
+        self.goal(&goals::goal_id("abstract-entity", target))
+            .is_some_and(|g| g.mandatory && is_open(g))
     }
 
     pub fn tier_open(&self, tier: u8) -> usize {

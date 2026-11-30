@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-yyt4
+statement: Stop removes queued follow-up jobs for the same set and suppresses automatic retry until the next explicit build. Saved document edits and workflow settings remain, and cancellation does not spend a failed-session attempt.
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: Stop clears queued follow-up jobs for the same document set and suppresses automatic builds and retries until an explicit Build. It does not change workflow settings or discard document edits. The next Build reads saved documents and derives remaining work from the retained graph. Cancellation does not consume a failed-session retry.

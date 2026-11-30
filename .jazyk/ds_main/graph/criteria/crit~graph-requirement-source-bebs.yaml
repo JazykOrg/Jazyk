@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-requirement-source-bebs
+requirement: req:graph-requirement-source-xh26
+statement: Given one of a requirement's source tuples changes while its statement is unchanged, the statement hash stays stable while the attached entity's persisted review fingerprint changes.
+given: Given one of a requirement's source tuples changes while its statement is unchanged,
+then: the statement hash stays stable while the attached entity's persisted review fingerprint changes.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/requirement-source-mutations
+  quote: Every source participates independently in alignment, stale-anchor checks, change records, and the sweep. A missing section removes only its sources. Statement hashes exclude sources; review fact hashes include them.

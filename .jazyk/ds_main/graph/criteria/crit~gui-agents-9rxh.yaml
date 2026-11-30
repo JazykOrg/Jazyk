@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-agents-9rxh
+requirement: req:gui-agents-xg4w
+statement: Stopping a child also stops running descendants. Deleting a chat removes descendant sessions after stopping any active ones.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/agents
+  quote: Stopping a sub-agent's session stops that sub-agent and its descendants. `DELETE /api/chat/sessions/{id}` deletes the conversation and every sub-agent session below it, stopping running ones first.

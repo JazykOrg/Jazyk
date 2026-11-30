@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-generation-and-verification-gewc~req:task-runtime-5z5v
+verdict: consistent
+statements:
+  req:mcp-generation-and-verification-gewc: 109c0b6b2c8ff375
+  req:task-runtime-5z5v: 84d2005da13db6b3

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-the-sweep-wc2d~req:graph-writes-and-unreadable-8jd5
+verdict: consistent
+statements:
+  req:graph-the-sweep-wc2d: 2afe8a29819c8023
+  req:graph-writes-and-unreadable-8jd5: e6fb84e4c72e894b

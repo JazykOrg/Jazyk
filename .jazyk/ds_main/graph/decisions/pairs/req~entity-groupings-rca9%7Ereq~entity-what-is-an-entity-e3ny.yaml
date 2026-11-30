@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:entity-groupings-rca9~req:entity-what-is-an-entity-e3ny
+verdict: consistent
+statements:
+  req:entity-groupings-rca9: d9986b0d053f5e0b
+  req:entity-what-is-an-entity-e3ny: 19e4f8b376ba2a7a

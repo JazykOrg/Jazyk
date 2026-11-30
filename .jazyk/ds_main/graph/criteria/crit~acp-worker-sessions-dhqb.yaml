@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-worker-sessions-dhqb
+requirement: req:acp-worker-sessions-gkyd
+statement: End a worker prompt with claimed progress inconsistent with durable state. The recorded outcome follows store and journal, and unfinished goals enter a fresh retry session.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/worker-sessions
+  quote: |-
+    Reads success from the store, never from the agent's word: the commit happened
+       inside the MCP serving under its own gates, so the runner attributes the journal
+       entries between the session's start and end generations to the batch, and every
+       goal in the batch must have been resolved (`mark_goal_done` accepted at commit)
+       or failed with a reason. A goal the session neither resolved nor failed parks
+       ([resolving, failing, parking](../compiler/sessions.md#resolving-failing-parking)).
+       A session whose batch did not land is a failed session, whatever the agent said.
+       A retry is a fresh session; its claim on the same batch is re-entrant, so its own
+       earlier attempt never blocks it.

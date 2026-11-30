@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-not-a-criterion-e8kk~req:derive-criteria-hints-fdte
+verdict: consistent
+statements:
+  req:criterion-not-a-criterion-e8kk: c2e47bccf7bf3808
+  req:derive-criteria-hints-fdte: e4fc5d6734efcacf

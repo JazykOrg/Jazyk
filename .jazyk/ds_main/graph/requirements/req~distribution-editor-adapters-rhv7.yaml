@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-editor-adapters-rhv7
+statement: A manual editor release publishes VS Code, JetBrains and Zed adapter artifacts plus update metadata and checksums under an editors version tag.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/editor-adapters
+  quote: A manually dispatched editor release publishes the VS Code VSIX, JetBrains plugin ZIP, Zed development source archive, `updatePlugins.xml`, and `SHA256SUMS` to a GitHub Release tagged `editors-v<version>`.

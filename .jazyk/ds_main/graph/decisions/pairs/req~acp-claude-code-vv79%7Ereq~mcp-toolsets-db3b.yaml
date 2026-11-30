@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-claude-code-vv79~req:mcp-toolsets-db3b
+verdict: consistent
+statements:
+  req:acp-claude-code-vv79: 9799459ae55b3cad
+  req:mcp-toolsets-db3b: 6c532baac3e15b8b

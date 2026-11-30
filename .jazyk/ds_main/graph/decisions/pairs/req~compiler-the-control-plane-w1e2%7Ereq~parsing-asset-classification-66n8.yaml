@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-control-plane-w1e2~req:parsing-asset-classification-66n8
+verdict: consistent
+statements:
+  req:compiler-the-control-plane-w1e2: 895f611a55f41c85
+  req:parsing-asset-classification-66n8: 91ee1a5e5a4486e9

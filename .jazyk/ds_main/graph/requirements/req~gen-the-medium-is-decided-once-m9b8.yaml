@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-medium-is-decided-once-m9b8
+statement: Medium selection considers the graph requirements, existing deliverable files and recorded run commands. Existing files and commands constrain the toolchain.
+entities:
+- ent:deliverable-build
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-medium-is-decided-once-before-anything-is-generated
+  quote: |-
+    - The input is the requirements that say what the deliverable is: the same graph every
+      session reads, budgeted like any [loaded set](../compiler/context.md#the-loaded-set).
+    - When the deliverable directory already holds files (a planted fixture, an earlier
+      run), the decision also reads the tree's file listing: an existing tree pins the
+      language and toolchain, and deciding from the statements alone applies only to an
+      empty deliverable.
+    - When the ledger already records run commands (tests bound before any entity
+      generated), the decision reads them too: recorded commands pin the toolchain the
+      same way an existing tree does.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:state-machine-checks-tqk4
+statement: Run deterministic machine checks on merged transitions at build completion and jazyk check. Diagnostics include the subject, update while their conditions hold and resolve when they clear.
+entities:
+- ent:state-machine
+sources:
+- doc: docs/compiler/model/state-machine.md
+  section: /state-machine/checks
+  quote: The machine checks run on every derived machine at the end of every build and on `jazyk check`. They read the merged arrows, so a restated transition never trips a check that its single statement would not. They file diagnostics with the subject entity among the `subjects`, update them in place while the condition holds, and resolve them when it clears. See [checks](../compilation.md#checks).

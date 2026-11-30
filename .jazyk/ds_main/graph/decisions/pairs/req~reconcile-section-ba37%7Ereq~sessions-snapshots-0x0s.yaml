@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconcile-section-ba37~req:sessions-snapshots-0x0s
+verdict: consistent
+statements:
+  req:reconcile-section-ba37: 4241d4e9ea6edcd4
+  req:sessions-snapshots-0x0s: a71d0a3d3cd85c7e

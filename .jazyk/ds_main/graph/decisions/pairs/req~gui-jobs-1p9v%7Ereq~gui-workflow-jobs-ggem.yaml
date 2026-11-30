@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-jobs-1p9v~req:gui-workflow-jobs-ggem
+verdict: consistent
+statements:
+  req:gui-jobs-1p9v: 76ae0c11d29a7d56
+  req:gui-workflow-jobs-ggem: 53ae5e74163cece2

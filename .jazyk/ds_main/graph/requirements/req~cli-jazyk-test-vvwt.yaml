@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-test-vvwt
+statement: Test audit rebuilds the ledger from artifact markers. Test exits zero when every targeted row is verified and one otherwise.
+entities:
+- ent:cli-generation-and-verification
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-test
+  quote: '`--audit` rebuilds the ledger from the artifact markers. Exit 0 when every targeted row is `verified`, 1 otherwise.'

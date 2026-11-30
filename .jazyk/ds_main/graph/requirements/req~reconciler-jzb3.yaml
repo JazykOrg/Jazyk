@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-jzb3
+statement: The reconciler deterministically compares current prose and graph to derive and schedule mandatory work. Models resolve, fail or park the assigned goals.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler
+  quote: 'The reconciler drives [compilation](./compilation.md). It compares the documents (desired state) against the graph (observed state), derives the goals that separate the two, and schedules [sessions](./sessions.md) until no mandatory goal remains. It is deterministic code. The model never decides what is stale, what work exists, or what runs next: it resolves, fails, or parks the goals it is handed ([division of labor](./compiler.md#division-of-labor)).'

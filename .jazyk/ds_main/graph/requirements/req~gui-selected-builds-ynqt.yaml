@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-selected-builds-ynqt
+statement: Selected jobs reject malformed selections, unknown paths and missing set IDs with 400. The job records the current selection, and clients only send it when advertised.
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/selected-builds
+  quote: A malformed list, an unknown path, or a selection without `setId` is refused with `400` and the reason. The job carries the selection in force as `kind.selection`. Older engines do not advertise the capability, so an editor must not send the field to them.

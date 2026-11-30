@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-answers-during-a-qj2v
+statement: An answer naming an active session records through the normal API and delivers to its ordered input without a second handler. Missing session or rejected admission uses standalone handling. Several independent answers may be accepted and freeform steering alone does not resolve a diagnostic.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/answers-during-a-conversation
+  quote: A question answer can name the active `sessionId`. The native frontend records the answer through the normal answer API, then sends its handling contract to that conversation as an ordered input. It does not spawn a second handler for the accepted input. Without a named active conversation the existing standalone answer workflow applies. Failed input admission falls back to that workflow. Several independent answers can be submitted while an earlier answer is handled. Freeform steering text never resolves a diagnostic by itself.

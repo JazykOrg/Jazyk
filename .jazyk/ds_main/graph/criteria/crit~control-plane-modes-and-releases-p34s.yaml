@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-modes-and-releases-p34s
+requirement: req:control-plane-modes-and-releases-qxb9
+statement: At generation zero in manual mode, query Bind and Generate before and after an explicit Generate release. Both stay gated for missing or legacy zero approval and become release-eligible after the explicit marker is recorded.
+kind: boundary
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: |-
+    At generation zero, the control file must also record an explicit
+      generation release in `released.generate_zero_approved`. A missing marker or a
+      legacy zero alone leaves manual work gated.

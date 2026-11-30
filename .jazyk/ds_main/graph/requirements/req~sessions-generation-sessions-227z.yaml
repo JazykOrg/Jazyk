@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-generation-sessions-227z
+statement: Unfinished generation stops before the next group and skips the final artifact build. Completed outputs persist and the result names the incomplete group, remaining targets and actual stop cause.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: An unfinished generation group after a normal turn end or the round limit stops the generation action before another group starts. Later groups must not consume partially written shared files. Completed records and writes remain available for the next invocation. The result names the first incomplete group, the targets still owed, and the observed session stop or gate failure in `error`. It does not convert an ordinary unfinished gate into a transport failure. `stopped` retains the runtime failure or the incomplete group reason. The final artifact build is skipped when generation has failed or stopped. Binding and review retain their own target rules.

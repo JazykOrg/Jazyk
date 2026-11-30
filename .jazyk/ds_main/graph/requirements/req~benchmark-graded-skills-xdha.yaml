@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-graded-skills-xdha
+statement: Structure grades accepting a matching member and documenting exclusion of an instance from a class view.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'View curation ([`curate-view`](../compiler/goals/curate-view.md)): a query match that belongs is confirmed and a stated instance is excluded from the class view with a note. See [curate-view](./cases/curate-view.md).'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-fan-out-60z9
+requirement: req:reconciler-fan-out-9prs
+statement: Given distinct positive between-cluster affinities and multiple merges that fit the size bound, the first merge joins the eligible pair with the largest total between-cluster weight.
+given: Given distinct positive between-cluster affinities and multiple merges that fit the size bound,
+then: the first merge joins the eligible pair with the largest total between-cluster weight.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/fan-out
+  quote: '- Greedy agglomeration: start with every child as a singleton cluster; repeatedly merge the pair of clusters with the highest total weight between them (the sum of `weight` over their member pairs); stop when the cluster count is at or under the soft threshold and every cluster has at least two members or is a singleton no other cluster touches (zero weight to every other cluster). A merge never produces a cluster larger than half the soft threshold (four at soft 9): a candidate is a cohesive subset the model can name, and two candidates the documents treat as one area merge in the session, so a level whose weights would fuse everything yields several candidates, never one tautological whole; a singleton no merge can take stays out of the output.'

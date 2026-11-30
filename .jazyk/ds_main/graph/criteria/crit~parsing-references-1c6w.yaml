@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-references-1c6w
+requirement: req:parsing-references-sfh3
+statement: Given Markdown contains a reference link with a title, an image and a code-span lookalike, only the document reference contributes a local document link, with query and fragment removed before matching.
+given: Given Markdown contains a reference link with a title, an image and a code-span lookalike,
+then: only the document reference contributes a local document link, with query and fragment removed before matching.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/references
+  quote: |-
+    Document links use the CommonMark parser, including reference links and optional
+      titles. Images, code spans, code blocks, and raw HTML are not document links.
+      Only relative targets with a [supported format](#format-handlers) are checked.
+      Extension matching is case-insensitive.
+      External URLs, anchor-only links, assets, absolute paths, and paths escaping the
+      project are ignored. Strip the query and fragment before decoding URL escapes.
+      Invalid UTF-8, control characters, backslashes, and URI schemes are rejected.

@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-what-is-committed-hp7r
+statement: Compile goals derive from committed state and current inputs. A live build tracks run-local progress in memory, local files or host records while Git retains committed history.
+entities:
+- ent:build-progress-records
+- ent:build
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/what-is-committed
+  quote: |-
+    History is what git is for. Work to do is never stored: every build computes it again
+    from the committed state and the documents on disk
+    ([what needs building](./graph.md#what-needs-building)). A build's own progress (the batch
+    it is on, what it parked, its spend) lives in memory, in the build's run file on a local
+    machine, or in the host's database when hosted, and is gone when the build ends.

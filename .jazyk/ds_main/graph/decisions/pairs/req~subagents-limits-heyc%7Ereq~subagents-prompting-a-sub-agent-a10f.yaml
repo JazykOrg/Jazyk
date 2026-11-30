@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:subagents-limits-heyc~req:subagents-prompting-a-sub-agent-a10f
+verdict: consistent
+statements:
+  req:subagents-limits-heyc: b6035f4cdb4eb005
+  req:subagents-prompting-a-sub-agent-a10f: 685b1e5a36a68432

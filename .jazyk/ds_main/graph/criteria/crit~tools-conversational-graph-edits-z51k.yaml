@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-conversational-graph-edits-z51k
+requirement: req:tools-conversational-graph-edits-ngkj
+statement: Authorized writable chat commits a graph edit without a compiler batch or release. Read-only review cannot write and authorized creation searches for existing facts first.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/conversational-graph-edits
+  quote: |-
+    Writable chat exposes the authored graph mutation tools for entities,
+    requirements, criteria, views, input classification, coverage, anchors, and
+    findings. A single call outside a goal batch commits immediately. No compiler
+    goal, `begin_goals`, or workflow release is needed. Reads and reviews remain
+    read-only requests. Within authorized work, the agent may make relevant graph
+    repairs without asking for a separate build. Search before creating nodes and
+    explain the edit's reason and downstream work.

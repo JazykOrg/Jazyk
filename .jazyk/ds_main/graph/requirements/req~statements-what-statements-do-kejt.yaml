@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-what-statements-do-kejt
+statement: Views hold diagram membership. Authored diagrams can open curation on later membership matches.
+entities:
+- ent:requirement
+- ent:diagram
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/what-statements-do-not-express
+  quote: 'Which flow or diagram a requirement appears in is view membership: diagrams are explicitly authored, and `curate-view` reviews later membership matches. A statement carries no view. See [membership](../model/view.md#membership) and [diagram review](../goals/diagram-coverage.md).'

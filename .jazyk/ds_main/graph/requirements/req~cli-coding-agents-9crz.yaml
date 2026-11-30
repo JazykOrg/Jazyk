@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-coding-agents-9crz
+statement: Paseo setup reloads the existing daemon and verifies the enabled provider without creating a daemon, opening Desktop or launching a prompt.
+entities:
+- ent:cli-launcher
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/coding-agents
+  quote: Setup reloads only that existing daemon with `paseo --home <home> reload`, then returns to the terminal after verifying that server's provider list contains enabled Jazyk. It does not invoke `paseo <project>`, open Desktop, or start a daemon.

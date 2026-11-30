@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-pages-bf8r
+statement: The website has one primary content page.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/pages
+  quote: One page.

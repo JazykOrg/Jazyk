@@ -1,0 +1,22 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-goal-tools-htb8
+requirement: req:tools-goal-tools-eg8d
+statement: Mark a goal done with adequate scoped evidence, then change its staged support before publication. Completion requires the justification and commit revalidates the evidence.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/goal-tools
+  quote: |-
+    `mark_goal_done({goal, justification, evidence?})`: claim one goal of the batch
+      resolved. `justification` is mandatory and concise, one or two sentences of why the
+      goal is complete; the journal records it and `jazyk ripple` shows it beside each
+      step. The serving validates the claim against the goal kind's gate when staged and
+      again at commit, and rejects a false one with the gate named (each gate is stated on
+      the kind's page under `goals/`). The ledger kinds read the landed ledger, never the
+      changeset: a [`bind`](./goals/bind.md#gate) claim needs a current row recorded by
+      `record_binding`, a [`generate`](./goals/generate.md#gate) claim a record with the
+      live `factHash`, existing files, and `run_tests` run since, a
+      [`verify`](./goals/verify.md#gate) claim a verdict standing on a current row; the
+      rejection (`bind-gate`, `generate-gate`, `verify-gate`) names what is missing and
+      the call that lands it.

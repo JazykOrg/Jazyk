@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-status-ncjy
+requirement: req:cli-jazyk-status-4b8a
+statement: The cost table displays cache columns only if at least one entry has cachedTokens. It counts agent-reported sessions separately while including their token totals.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: 'The `cached` figure and its share print only when some entry carries `cachedTokens`; a journal without one prints the line and the tables as before, without the cached column. A `session` entry the agent priced itself (`tokensSource: agent`) counts in the tokens like a measured one, and apart from it in the session counts: the line reads `38 sessions (35 measured, 1 agent-reported, 2 unmeasured)`, the agent-reported count printed only when there is one.'

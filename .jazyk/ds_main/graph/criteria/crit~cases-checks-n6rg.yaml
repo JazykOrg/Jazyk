@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cases-checks-n6rg
+requirement: req:cases-checks-w2nq
+statement: Given a derived grouping's provenance names a different member set than its actual direct children, the containment assertion fails.
+given: Given a derived grouping's provenance names a different member set than its actual direct children,
+then: the containment assertion fails.
+kind: positive
+source:
+  doc: docs/benchmark/cases.md
+  section: /cases/checks
+  quote: |-
+    Containment checks:
+
+    - `childCount {parent, min?, max?}`: the number of direct children of the entity, or
+      of parentless entities for `scope:<scope>`, is within bounds
+      ([levels](../compiler/concepts/levels.md#levels)).
+    - `parentIs {entity, parent}`: the entity's `parent` resolves to the named entity.
+    - `groupingOf {members, namePattern?}`: an entity with derived provenance exists whose
+      `from` names exactly the listed members and whose direct children are exactly them,

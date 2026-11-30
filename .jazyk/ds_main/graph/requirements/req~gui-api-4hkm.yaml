@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-4hkm
+statement: '`GET /api/settings` returns parsed explicit settings, defaults, hash and redacted text. The API key is reported as set or unset and masked in text.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/settings`: the [project settings](../compiler/project-settings.md) as parsed from `jazyk.toml`: which keys the file sets, the effective defaults for the rest, and the file hash. The API key is reported only as set or unset, never its value. - `GET /api/settings` also returns `text`: the settings file as written, for the editor''s text mode. A stored `llm.api_key` value reads as `"(stored)"`; the key never reaches the client.'

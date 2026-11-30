@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-the-product-7z0y
+requirement: req:wasm-the-product-c28f
+statement: Request an existing binary file through the browser text out-file route. The route refuses with status 501.
+when: Request an existing binary file through the browser text out-file route.
+then: The route refuses with status 501.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-product
+  quote: '- The [unclaimed report](../consumers/bind.md#the-unclaimed-report) (the Not described page), through `GET /api/workers`. - `GET /api/docsgen/{slug}`, `GET /api/out/list`, and `GET /api/out/file`: the generated pages and any other file under the out directory. The tab''s envelope carries JSON, so `/api/out/file` answers a text file''s text and refuses a binary file (a `.png`) with `501`. Every path is confined the way the server confines it: a path that leaves the deliverable or the out directory is `400`, a missing file is `404`.'

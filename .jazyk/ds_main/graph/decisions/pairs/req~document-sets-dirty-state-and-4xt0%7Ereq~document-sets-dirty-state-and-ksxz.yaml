@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-dirty-state-and-4xt0~req:document-sets-dirty-state-and-ksxz
+verdict: consistent
+statements:
+  req:document-sets-dirty-state-and-4xt0: 0af1832aba224a9f
+  req:document-sets-dirty-state-and-ksxz: 4ca773bee42a1605

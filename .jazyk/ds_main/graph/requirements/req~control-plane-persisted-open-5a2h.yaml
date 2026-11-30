@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-persisted-open-5a2h
+statement: Adoption atomically advances owner epoch and records both identities. Foreign active work cannot be discarded. Resume requires the owner receipt and discovery does not extend expiry.
+entities:
+- ent:persisted-open-work
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/persisted-open-work
+  quote: Adoption changes the owner epoch atomically and records both identities. Active foreign work cannot be discarded. Resume requires the current owner's receipt. Discovery never refreshes expiry.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-2jzh
+requirement: req:docsgen-m9kb
+statement: Generate documentation for an existing graph with supported views and pending source proposals. Derived output reflects those graph records without editing authored prose.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation
+  quote: Documentation generation feeds the graph back into the documentation. The compiler reads prose and builds a graph; this consumer reads the graph, through the [loaded set](../compiler/context.md#the-loaded-set) and the [read tools](../compiler/tools.md#read-tools), and produces pages, rendered diagrams, reports, and proposals that improve the prose.

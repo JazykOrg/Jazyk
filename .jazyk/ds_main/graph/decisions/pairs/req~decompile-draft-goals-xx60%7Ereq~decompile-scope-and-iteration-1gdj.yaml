@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decompile-draft-goals-xx60~req:decompile-scope-and-iteration-1gdj
+verdict: consistent
+statements:
+  req:decompile-draft-goals-xx60: 87379bfb16df1d59
+  req:decompile-scope-and-iteration-1gdj: 7f0832998bd9d099

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-the-bind-goal-n5xv~req:bind-tools-kahc
+verdict: consistent
+statements:
+  req:bind-the-bind-goal-n5xv: 3971e7b057ccadd8
+  req:bind-tools-kahc: 2c19d1ba0461784f

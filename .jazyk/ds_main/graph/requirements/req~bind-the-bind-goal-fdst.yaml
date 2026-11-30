@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-bind-goal-fdst
+statement: A bind goal targets one requirement with at least one criterion. Its loaded context includes requirement semantics, its quote, criteria, and its defining entity stub.
+entities:
+- ent:binding
+- ent:requirement
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: 'One requirement per goal, `g:bind:<requirement id>` ([the bind goal](../compiler/goals/bind.md)), ready once the requirement carries at least one [criterion](../compiler/model/criterion.md) ([tiers](../compiler/reconciler.md#tiers)). The goal''s loaded set is the requirement in full: its `statement`, edges, and transition, the verbatim quote, its criteria (id, kind, statement, quote or proposal), and its entity as a stub with its definition.'

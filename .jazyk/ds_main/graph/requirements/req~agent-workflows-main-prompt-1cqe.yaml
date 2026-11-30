@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-main-prompt-1cqe
+statement: Treat prose as intent and code as evidence. Keep repairs within requirements and update docs before an authorized behavior change. Do not invent intent.
+entities:
+- ent:conversational-policy
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/main-prompt
+  quote: Treat prose as intended behavior and implementation as observed behavior. - Keep code within requirements, or update the docs first for an authorized behavior change. Do not invent requirements to justify an implementation.

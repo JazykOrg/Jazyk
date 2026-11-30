@@ -1,0 +1,29 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:generation
+name: Generation
+not_about:
+- req:answer-reply-rk5h
+- req:answer-tools-hbz5
+- req:benchmark-agent-run-benchmarks-1wh9
+- req:benchmark-graded-skills-e15f
+- req:benchmark-report-mwz7
+- req:cli-jazyk-ripple-zt61
+- req:cli-jazyk-status-39s2
+- req:cli-jazyk-status-k81y
+- req:compilation-checks-e2z0
+- req:compilation-edit-paths-3bn7
+- req:compilation-edit-paths-z1qm
+- req:compiler-outputs-p6fx
+- req:compiler-the-store-rqnm
+- req:decision-only-checkpoint-prepare-c17j
+- req:decision-only-checkpoint-prepare-e1v2
+- req:decision-only-checkpoint-what-vjma
+- req:diagnostic-fields-gavm
+- req:distribution-additional-package-0581
+definition: Generation uses the semantic graph to produce a deliverable and its tests together.
+parent: ent:consumers
+mentions:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Gen[Generation];

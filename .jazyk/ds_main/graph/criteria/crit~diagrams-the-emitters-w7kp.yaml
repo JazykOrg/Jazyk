@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-w7kp
+requirement: req:diagrams-the-emitters-4y5h
+statement: A rendered graph element with a stereotype shows it in stereotype notation where that view kind uses a general element declaration.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: A `stereotype` renders as `<<stereotype>>` on the element that carries it.

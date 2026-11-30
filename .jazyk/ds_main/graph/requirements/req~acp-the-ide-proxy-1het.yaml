@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-the-ide-proxy-1het
+statement: Outside a project the proxy passes through plus applicable setup and help commands. Init adopts the project for proxy commands immediately and injects Jazyk tools when a subsequent session is created.
+entities:
+- ent:acp-ide-proxy
+- ent:session
+- ent:mcp-server
+- ent:jazyk
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-ide-proxy
+  quote: |-
+    Outside a jazyk project (no `jazyk.toml` above the session's `cwd`), the proxy is a
+      transparent passthrough plus `/help`, `/init`, `/login` and `/setup`. `/init` scaffolds a project and
+      the proxy adopts it immediately: the commands it runs itself work in the open
+      session, and because a session's tools are injected when it is created, the agent's
+      own jazyk tools arrive with the next session. The reply says so. The IDE's global
+      agent entry works everywhere; jazyk lights up only where a project exists.

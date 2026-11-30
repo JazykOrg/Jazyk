@@ -1,0 +1,23 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-verification-tools-tz9h
+statement: Record LLM verdicts with evidence and fact hash, preserving stale-row pending state. Multiple LLM tests require complete distinct matching criterion entries. Programmatic evidence is not replaced by judgment and file changes invalidate previous evidence.
+entities:
+- ent:generation-and-verification-over
+- ent:requirement
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/verification-tools
+  quote: |-
+    `record_verdict({requirement, verdict, factHash?, evidence?, criteria?})`: record a `pass` or
+      `fail` verdict with its evidence, rebaselining the test and files hashes. A stale
+      `factHash` is recorded but the row stays pending, the same protection
+      `record_generation` has. The `verify` goal's gate reads the landed verdict.
+      When multiple LLM criteria are bound, `criteria` is required. It contains one
+      `{criterion, verdict, factHash, evidence?}` entry for each LLM test. Copy the ids
+      and hashes from `criterionTests`. Duplicate, missing, stale, or programmatic
+      entries are rejected before any verdict changes. A single LLM headline retains
+      the short form. A programmatic headline with LLM criteria uses the explicit list.
+      The headline verdict summarizes the LLM entries; it cannot replace programmatic
+      evidence. Changing implementing files invalidates earlier criterion evidence.
+      A fresh verdict or report restores only the tests it actually judged.

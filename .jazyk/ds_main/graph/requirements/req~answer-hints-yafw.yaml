@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-hints-yafw
+statement: Human hints show question, options, freeform availability, replacement target/text, subjects and quotes, reasoning, cause and where to answer. Show both flip justifications for unstable-derivation.
+entities:
+- ent:compile-goal
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/hints
+  quote: 'Rendered for the human, on the goal card and in `jazyk explain`: - The question, each option with its label, and whether a freeform reply is accepted. For an `edit` option: the target document and section and the replacement text. - The subjects with their statements and verbatim quotes, and the filing session''s `reasoning`. For `unstable-derivation`: the two justifications side by side. - The cause: which commit filed the prompt, and the goal that commit was resolving. - Where to answer: the file (an LSP code action at the subject''s quote), the GUI questions panel, chat, or the terminal ([`jazyk answer`](../../frontends/cli.md#jazyk-answer)).'

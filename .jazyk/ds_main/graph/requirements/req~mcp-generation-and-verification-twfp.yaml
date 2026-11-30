@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-twfp
+statement: An owned generation batch delivers the complete generation contract in its opening prompt. Later begin calls retain current entity, facts, manifest and task data.
+entities:
+- ent:generation-and-verification-over
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: Owned worker batches carry the execution contract in their opening prompt. A batch containing generation also carries the complete generation contract there. Its `begin_generation` replies omit the repeated instructions and retain the current entity, facts, manifest and task data. Reopening another entity does not repeat the contract.

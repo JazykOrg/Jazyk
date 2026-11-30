@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:scopes-scope-and-containment-r08w
+requirement: req:scopes-scope-and-containment-8kh5
+statement: Browse a populated containment level before authoring a view. It remains navigable, and a package view can independently use the stated scope or containment subtree as its grouping.
+kind: positive
+source:
+  doc: docs/compiler/concepts/scopes.md
+  section: /scopes/scope-and-containment
+  quote: |-
+    Both axes supply diagram areas and navigation. Every nonempty containment level
+    is navigable without a diagram. A model chooses diagrams for the questions the
+    area raises. Package diagrams can group by scope or containment subtree. See
+    [authored views](../model/view.md) and [the emitters](../diagrams.md#the-emitters).

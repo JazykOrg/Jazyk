@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-a1se
+requirement: req:task-runtime-5z5v
+statement: Given two criteria have distinct report case identities within one reusable saved test task, both bindings can reference the same task while each selects its own verdict.
+given: Given two criteria have distinct report case identities within one reusable saved test task,
+then: both bindings can reference the same task while each selects its own verdict.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution
+  quote: A test task is a reusable project operation, such as `test`, `test-unit` or `test-browser`. A requirement or criterion identifies a test case, not a task or container. Related checks extend the existing suite and use its ordinary runner. Different toolchains, isolation needs or independently useful suites can justify separate tasks. The agent chooses the useful execution boundary.

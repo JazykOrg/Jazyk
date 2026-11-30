@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-ypcc
+requirement: req:mcp-toolsets-k9yq
+statement: Matcher repair authenticates the current worker attempt and compares the config revision under its lock. A replacement worker bears a different attempt token.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: An owned build can edit only when its unique attempt token matches its own run. A replacement build never inherits the previous attempt's token. The short configuration lock and `baseHash` comparison still protect replacement.

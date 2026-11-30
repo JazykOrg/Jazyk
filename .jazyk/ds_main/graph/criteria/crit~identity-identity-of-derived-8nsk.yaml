@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:identity-identity-of-derived-8nsk
+requirement: req:identity-identity-of-derived-pj3q
+statement: Given a relationship and a state machine are derived again and an authored diagram title changes, the derived IDs still follow their endpoints and subject, and the edited diagram keeps its existing ID.
+given: Given a relationship and a state machine are derived again and an authored diagram title changes,
+then: the derived IDs still follow their endpoints and subject, and the edited diagram keeps its existing ID.
+kind: positive
+source:
+  doc: docs/compiler/concepts/identity.md
+  section: /identity/identity-of-derived-data-and-goals
+  quote: |-
+    Relationships and state machines are recomputed on every commit. Their IDs are
+    functions of their inputs: `rel:<a>~<b>` from the entity pair and
+    `sm:<entity-slug>` from the subject. Recomputation reproduces the same ID.
+    Every diagram is authored and keeps its minted ID through edits and retitling.
+    See [derived data](../graph.md#derived-data) and [views](../model/view.md).

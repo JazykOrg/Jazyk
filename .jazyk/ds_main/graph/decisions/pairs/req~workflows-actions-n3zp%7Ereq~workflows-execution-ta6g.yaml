@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:workflows-actions-n3zp~req:workflows-execution-ta6g
+verdict: consistent
+statements:
+  req:workflows-actions-n3zp: fd5e8b518760d0e1
+  req:workflows-execution-ta6g: 82e193537d78eb07

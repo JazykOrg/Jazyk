@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-h2jp
+statement: '`POST /api/diagrams/edit` runs an allowed human diagram mutation using the shared validators and an atomic graph commit, without a model session.'
+entities:
+- ent:gui
+- ent:diagram
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`POST /api/diagrams/edit`: one explicit human diagram operation, with `tool` and `arguments`. The allowed tools are `upsert_view`, `update_view`, `delete_view`, `suppress_diagram_coverage`, and `unsuppress_diagram_coverage`. Creates, updates, and suppression require a nonempty human `decision`. Deletes and unsuppression require a reason. The endpoint uses the same tool validators and atomic graph commit as writable chat. It starts no model session.'

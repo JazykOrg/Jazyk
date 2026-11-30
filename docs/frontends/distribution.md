@@ -168,6 +168,8 @@ GitHub's latest-release URLs, checksums and all releases. These URLs advance on
 stable releases. Site deployment remains independent. See [CLI](cli.md),
 [GUI](gui.md) and [WASM](wasm.md) for execution surfaces.
 
+Native Distribution: Jazyk’s native installation and release channels package the native build as GitHub archives and the npm launcher distribution, with additional package-manager installations.
+
 ## Editor adapters
 
 A manually dispatched editor release publishes the VS Code VSIX, JetBrains plugin

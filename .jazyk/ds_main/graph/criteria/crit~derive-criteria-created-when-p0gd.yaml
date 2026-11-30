@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:derive-criteria-created-when-p0gd
+requirement: req:derive-criteria-created-when-f9m8
+statement: Use a set without source mapping and reconcile a section with a stated test case. It records the supported criterion, but other missing criteria produce no derivation goals and only informational findings.
+kind: positive
+source:
+  doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/created-when
+  quote: 'A set without source mapping derives none: stated criteria still enter through extraction, and the `criterion-missing` check reports the gaps as information ([checks](../compilation.md#checks)).'

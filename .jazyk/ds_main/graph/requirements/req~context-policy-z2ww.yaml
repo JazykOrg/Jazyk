@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-policy-z2ww
+statement: Immediate neighbor stubs show type-specific identity and summaries, while further neighbors show counts.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'Each neighbor as a stub: name, one definition line, the stereotype, and its own edge count for an entity; the statement and its entities for a requirement; the reference, title, and coverage state for a section; the kind, title, and member count for a view. - Neighbors'' neighbors as counts only (`5 edges loadable`).'

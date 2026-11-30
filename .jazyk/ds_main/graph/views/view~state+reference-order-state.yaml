@@ -1,0 +1,22 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:state/reference-order-state
+area:
+  target: ent:reference-output
+  extent: selection
+  document: docs/compiler/diagrams.md
+purpose: How do payment outcomes move the reference Order from its initial state?
+kind: state
+title: Reference Order state
+members:
+- ent:order
+provenance:
+  quote:
+    doc: docs/compiler/diagrams.md
+    section: /diagrams/the-emitters/diagram-3
+    quote: |-
+      @startuml
+      [*] --> placed
+      placed --> paid : payment succeeds
+      placed --> held : payment declined
+      @enduml

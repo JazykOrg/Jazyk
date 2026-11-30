@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-hosted-context-yw2d
+requirement: req:agent-context-hosted-context-pcpy
+statement: Host instructions and global skills are provided alongside project snapshot instructions. Assemble hosted conversation context. Host instructions retain labels and precede the project text, and host skills expose their names, descriptions and bodies.
+given: Host instructions and global skills are provided alongside project snapshot instructions.
+when: Assemble hosted conversation context.
+then: Host instructions retain labels and precede the project text, and host skills expose their names, descriptions and bodies.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/hosted-context
+  quote: 'The hosted profile builds the same layers from the workspace snapshot and from what the host supplies through `Execution.agent_context`: - `instructions`: the host''s global instruction texts, each with a label, placed before the project''s. - `skills`: global skills as name, description, and body.'

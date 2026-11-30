@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-the-prompt-0hd3
+statement: Initially loaded context is included with the status and skill index using the same rendering as the load tool.
+entities:
+- ent:session-prompt
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/the-prompt
+  quote: '5. `## Loaded (x of y chars; skills z besides, uncounted)`: the [status block](./context.md#rendering) of the loaded set, then the skill index line, then the rendered items of the initially loaded set, the same text `load` returns for each (section bodies with their diff marks, nodes in full with their edges and stubs). What the block says is loaded is in the prompt: a session starts working, never with a round of reads for text the harness already chose.'

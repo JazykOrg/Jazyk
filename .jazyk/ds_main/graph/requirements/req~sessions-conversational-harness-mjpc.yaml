@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-conversational-harness-mjpc
+statement: Completed and cancelled batch evidence is historical. Current steering governs ongoing work, and authorized document edits read and save current scoped prose; explanation requests preserve their scope.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/conversational-harness-context
+  quote: The current conversational contract distinguishes ongoing steering from completed work. Compiler packages and batch IDs from completed or cancelled earlier turns are historical evidence. They do not claim a batch or request more compiler work. An authorized prose edit reads the current file when needed, saves the scoped change, and reports the result. Status and rationale describe that action. The agent does not repeat harness instructions as an explanation of its task. A request for detailed reasoning retains its requested scope.

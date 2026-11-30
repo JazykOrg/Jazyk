@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-local-set-files-tcm3
+requirement: req:jazyk-folder-local-set-files-9f4r
+statement: Given the normal ACP socket path is too long for the platform, socket setup uses a per-user runtime or temporary location.
+given: Given the normal ACP socket path is too long for the platform,
+then: socket setup uses a per-user runtime or temporary location.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/local-set-files-jazyk-set-id-local
+  quote: |-
+    A socket path longer than the operating system allows (about 100 bytes) moves to the
+    user's runtime directory (`XDG_RUNTIME_DIR`) or temporary directory instead, under the
+    same name.

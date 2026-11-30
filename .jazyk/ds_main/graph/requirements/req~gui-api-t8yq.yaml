@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-t8yq
+statement: '`GET /api/board` reports derived goals, evidence, readiness, failures, parked reasons, active batches, scheduled batches, counts and verdict.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/board`: the [board](../compiler/reconciler.md#goal-derivation) as the reconciler derives it from disk: every open, blocked, parked, and failed goal with its kind, class, `mandatory`, target and unit, `change`, `cause`, `state`, hints, its [readiness](../compiler/reconciler.md#readiness) (ready, or the blocking reason as a sentence), for a parked goal the reason the build parked it (`parkedReason`, [parked and failed](../compiler/reconciler.md#parked-and-failed)), and the batch id when a running session holds it. The ready goals come grouped into the batches the scheduler would form ([batching](../compiler/reconciler.md#batching)), each with its id (`b<generation>-<n>`), so the board shows what the next session takes before it starts. Counts by class, kind, and state ride beside the list, and the verdict when the board is empty. The same board `jazyk status` counts and `goals({})` lists [over MCP](./mcp.md#compilation-over-mcp).'

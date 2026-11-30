@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-division-of-labor-sek3
+requirement: req:compiler-division-of-labor-xxbg
+statement: Given an exact anchor-bearing section is moved under a new reference, the deterministic section diff identifies the move and alignment relocates the source without waiting for model extraction.
+given: Given an exact anchor-bearing section is moved under a new reference,
+then: the deterministic section diff identifies the move and alignment relocates the source without waiting for model extraction.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: '[parsing](./parsing.md) and [alignment](./alignment.md) (section diffing and anchor relocation),'

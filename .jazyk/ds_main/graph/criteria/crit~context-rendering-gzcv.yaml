@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-rendering-gzcv
+requirement: req:context-rendering-6b7r
+statement: Loading an authored view preserves member order as stubs and emits one lifted line per displayed relationship group with direction, type and contribution count.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/rendering
+  quote: A view renders its members in order as stubs and the arrows among them as `a → b (type, n)` lines, lifted the same way the [diagram](./diagrams.md#lifting-and-collapse) draws them.

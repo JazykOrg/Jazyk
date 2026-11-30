@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-mirroring-into-ides-7dvg
+statement: The proxy emits namespaced session-list-change refresh notifications for capable clients and the GUI, which unsupported IDEs can ignore.
+entities:
+- ent:acp-ide-proxy
+- ent:gui
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-ide-proxy/mirroring-into-ides
+  quote: |-
+    `_jazyk/session_list_changed` is a custom notification (underscore-namespaced, so
+      clients that do not know it ignore it, per the protocol's extensibility rules)
+      telling a capable client to refresh its session list. The GUI honors it; plain IDEs
+      lose nothing.

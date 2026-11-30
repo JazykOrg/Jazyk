@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-graded-skills-hp6b
+statement: Structure grades directional whole-to-part composition and zero edges for unrelated pairs.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Edge declaration ([`declare-edges`](../compiler/goals/declare-edges.md)): a whole-part sentence yields directional `composition` edges from the whole to each part and none between the parts; a sentence that relates no pair stages nothing. See [declare-edges](./cases/declare-edges.md).'

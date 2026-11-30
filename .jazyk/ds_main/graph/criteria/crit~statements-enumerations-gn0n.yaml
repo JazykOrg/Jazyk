@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-enumerations-gn0n
+requirement: req:statements-enumerations-hyjt
+statement: A list names an actor and an operation on the subject. The actor is eligible to become an entity, while the named operation remains a requirement rather than an entity.
+given: A list names an actor and an operation on the subject.
+then: The actor is eligible to become an entity, while the named operation remains a requirement rather than an entity.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/enumerations
+  quote: 'List items are also where entities hide, under the same rule as everywhere: an item naming an actor, a component, or a sub-system that statements are about introduces that concept ("allows 3 roles: Admins, Warehouse Manager, Warehouse Staff" introduces three actor entities). An item naming an operation does not: `addProduct` states what the inventory system does, a requirement only, never an entity. A named stored field stays requirement detail until statements are about the field itself.'

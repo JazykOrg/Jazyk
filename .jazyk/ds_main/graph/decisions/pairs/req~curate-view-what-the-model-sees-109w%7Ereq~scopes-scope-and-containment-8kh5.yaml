@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:curate-view-what-the-model-sees-109w~req:scopes-scope-and-containment-8kh5
+verdict: consistent
+statements:
+  req:curate-view-what-the-model-sees-109w: 834b0b7e6e728f3d
+  req:scopes-scope-and-containment-8kh5: d3bb635ba4de22aa

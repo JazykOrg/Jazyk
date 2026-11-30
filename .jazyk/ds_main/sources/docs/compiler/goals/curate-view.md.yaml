@@ -1,0 +1,110 @@
+# Jazyk source: a document as the graph last reflected it, used to spot edits. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/source.json
+sections:
+  /the-curate-view-goal:
+    title: The curate-view goal
+    kind: root
+    order: 0
+    raw: |
+      # The curate-view goal
+
+      Review an authored structural diagram's query matches. The query already expands
+      membership at commit. The model keeps each matched entity or excludes it with a
+      reason. No query creates a diagram.
+
+      - Kind: `curate-view`. Class: GC. Optional.
+      - Unit: one view. ID: `g:curate-view:<view id>`.
+      - Ready when its compile cone has no open or parked work.
+    hash: 64f3bdaf5c144374
+  /the-curate-view-goal/created-when:
+    title: Created when
+    kind: heading
+    order: 0
+    parent: /the-curate-view-goal
+    raw: |
+      ## Created when
+
+      A `query-match` change names matches not recorded by the view's
+      `graph/decisions/curation/` decision. Each view has one goal covering its matches.
+      Completion records all current query matches, so only later matches ask again.
+      Interaction coverage is reviewed by [diagram-coverage](./diagram-coverage.md).
+    hash: 57ddf7aad1017ffe
+  /the-curate-view-goal/gate:
+    title: Gate
+    kind: heading
+    order: 1
+    parent: /the-curate-view-goal
+    raw: |
+      ## Gate
+
+      The model inspects the view's purpose, area and existing members before choosing.
+      Keep a match in membership or save an exclusion with a concrete reason. Queries
+      and exclusions retain their ordinary validation gates. Delete a diagram only
+      when its explanation no longer serves a purpose, with a reason.
+    hash: 3ca44c0013f93f9c
+  /the-curate-view-goal/hints:
+    title: Hints
+    kind: heading
+    order: 2
+    parent: /the-curate-view-goal
+    raw: |
+      ## Hints
+
+      Load the authored diagram and each query match. Existing relationships and source
+      references provide the evidence. Diagram guidance follows the target's kind.
+    hash: c9b72ce887987d21
+  /the-curate-view-goal/tools:
+    title: Tools
+    kind: heading
+    order: 4
+    parent: /the-curate-view-goal
+    raw: |-
+      ## Tools
+
+      Read with `load`, `expand`, `unload`, `graph_status`, `search`, `read_section`,
+      `get_entity`, `get_view`, `diagnostics`, `inspect_input`, `list_views` and
+      `list_diagram_suppressions`. Write through `upsert_view`,
+      `update_view`, and `delete_view`. `mark_goal_done` records a justified outcome;
+      `done` validates and commits the batch atomically. Suppression tools are available
+      only when the batch also includes diagram coverage work.
+
+      `mark_goal_failed` records a concrete failure. `load_skill` supplies diagram
+      guidance. `report_feedback` and `report_spend` record session observations.
+    hash: 4d398ddaf90773e4
+  /the-curate-view-goal/what-the-model-sees:
+    title: What the model sees
+    kind: heading
+    order: 3
+    parent: /the-curate-view-goal
+    raw: |
+      ## What the model sees
+
+      The session receives the diagram in full and matched entities in full. Load
+      related requirements and source sections on demand. Preserve authored grouping,
+      labels, annotations, relationship choices and links while curating membership.
+    hash: 70eed1604f49877e
+coverage:
+  /the-curate-view-goal:
+    state: covered
+    note: View curation goal behavior covered by verbatim sources for req:curate-view-6fwh, req:curate-view-mrqz.
+    claimedBy: g285
+  /the-curate-view-goal/created-when:
+    state: covered
+    note: View curation goal behavior covered by verbatim sources for req:curate-view-created-when-wv7m, req:curate-view-created-when-d5kf.
+    claimedBy: g285
+  /the-curate-view-goal/gate:
+    state: covered
+    note: View curation goal behavior covered by verbatim sources for req:curate-view-gate-3shm.
+    claimedBy: g285
+  /the-curate-view-goal/hints:
+    state: covered
+    note: View curation goal behavior covered by verbatim sources for req:curate-view-hints-rcys.
+    claimedBy: g287
+  /the-curate-view-goal/tools:
+    state: covered
+    note: View curation goal behavior covered by verbatim sources for req:curate-view-tools-08bv, req:curate-view-tools-xqcw.
+    claimedBy: g287
+  /the-curate-view-goal/what-the-model-sees:
+    state: covered
+    note: View curation goal behavior covered by verbatim sources for req:curate-view-what-the-model-sees-109w.
+    claimedBy: g287

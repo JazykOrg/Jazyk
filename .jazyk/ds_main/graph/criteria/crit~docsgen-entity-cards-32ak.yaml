@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-entity-cards-32ak
+requirement: req:docsgen-entity-cards-dzs4
+statement: Open the card for an entity with a parent, siblings, children and relationships. The card exposes navigation for those existing facts and associated flows.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/entity-cards
+  quote: Cards provide Sits in, In context, Inside, Relationships, Flows, Siblings, Children and More.

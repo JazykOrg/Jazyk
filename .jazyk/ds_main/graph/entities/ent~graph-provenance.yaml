@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:graph-provenance
+name: Graph Provenance
+definition: Graph provenance links facts to verbatim sources, upstream support or human decrees and records when those facts need ratification or repair.
+parent: ent:semantic-graph
+mentions:
+- doc: docs/compiler/model.md
+  section: /model/provenance
+  quote: 'Graph Provenance: Graph provenance links facts to verbatim sources, upstream support or human decrees and records when those facts need ratification or repair.'

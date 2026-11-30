@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-validation-and-errors-j86t
+requirement: req:tools-validation-and-errors-8p7k
+statement: Replacement does not trim edit bytes or guards. An empty payload can delete a matched slice, an empty guard never grants overwrite, and a replacement checks the explicit or previously observed hash.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/validation-and-errors
+  quote: |-
+    `write_text_file` preserves supplied `content`, `old_text` and `expectedHash`
+      before validation. File bytes and edit guards are literal data. Empty `content`
+      can delete a matched region. Empty `old_text` or `expectedHash` is refused, never
+      treated as permission for an unconditional overwrite. An omitted `expectedHash`
+      on a replacement takes the hash the serving last returned for that path
+      ([file tools](./goals/generate.md#file-and-command-tools)), never none.
+    - `write_document` preserves supplied `text` and `old_text` the same way.

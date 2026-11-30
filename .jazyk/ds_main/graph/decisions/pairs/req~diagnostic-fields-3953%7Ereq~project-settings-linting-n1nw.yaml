@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-fields-3953~req:project-settings-linting-n1nw
+verdict: consistent
+statements:
+  req:diagnostic-fields-3953: be46c423b2d6f28c
+  req:project-settings-linting-n1nw: cb29e49e0f7baccb

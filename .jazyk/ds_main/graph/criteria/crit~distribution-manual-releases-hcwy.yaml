@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-manual-releases-hcwy
+requirement: req:distribution-manual-releases-5p7b
+statement: Inspect workflow jobs for native target tests/builds, checksum-pinned PDFium, extracted archive and local npm smoke steps, and dependency cache retention on failure.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: The workflow tests and builds all targets, bundles pinned and checksummed PDFium, tests the extracted distributions and local npm installations, and prepares all archives and npm tarballs from those builds. Failed native jobs retain their dependency cache for a retry.

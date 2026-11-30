@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-rebuilds-and-refresh-tq29
+statement: Reload and republish open diagnostics when set generation counters or configuration hashes change. Clients watch current local/build.yaml and config; VS Code and Cursor also watch legacy flat markers. Stdio polls every two seconds as fallback.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/rebuilds-and-refresh
+  quote: Refresh is event-driven when clients send `workspace/didChangeWatchedFiles` for each set's `local/build.yaml` generation marker or for `.jazyk/jazyk.toml`. VS Code and Cursor also watch legacy flat `status.yaml` and `build.yaml` markers. The server compares the generation counters and configuration hash on each request. It reloads the graph only when they change and republishes diagnostics for open documents (see [concurrency](../compiler/graph.md#concurrency)). The stdio server also compares these markers every two seconds as a fallback.

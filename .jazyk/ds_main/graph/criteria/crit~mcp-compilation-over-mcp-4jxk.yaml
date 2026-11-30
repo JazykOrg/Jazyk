@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-4jxk
+requirement: req:mcp-compilation-over-mcp-rtmc
+statement: Once ready mandatory work is exhausted, MCP runs the deterministic checks and rendering and docsgen steps used to produce the verdict.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: When a commit leaves no open goal on the board (blocked and optional goals aside), the serving runs the deterministic tail itself ([checks](../compiler/compilation.md#checks), rendering, docsgen, verdict), because none of it needs a model.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-executors-1fm6~req:acp-executors-zyft
+verdict: consistent
+statements:
+  req:acp-executors-1fm6: 6b572f16da02b060
+  req:acp-executors-zyft: b6c1606515e8ba8c

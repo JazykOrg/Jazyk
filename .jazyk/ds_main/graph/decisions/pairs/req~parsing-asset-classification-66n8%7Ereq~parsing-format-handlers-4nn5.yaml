@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-asset-classification-66n8~req:parsing-format-handlers-4nn5
+verdict: consistent
+statements:
+  req:parsing-asset-classification-66n8: 91ee1a5e5a4486e9
+  req:parsing-format-handlers-4nn5: 25807a2a2c610c5c

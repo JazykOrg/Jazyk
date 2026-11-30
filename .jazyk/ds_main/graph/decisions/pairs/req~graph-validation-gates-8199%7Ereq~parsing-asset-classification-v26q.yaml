@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-validation-gates-8199~req:parsing-asset-classification-v26q
+verdict: consistent
+statements:
+  req:graph-validation-gates-8199: 32ac26ac19666a0c
+  req:parsing-asset-classification-v26q: 4d4929aadd2f7f25

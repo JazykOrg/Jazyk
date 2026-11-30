@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-mcp-graph-fccs~req:context-the-loaded-set-pshr
+verdict: consistent
+statements:
+  req:cli-jazyk-mcp-graph-fccs: c86b2278dd76f141
+  req:context-the-loaded-set-pshr: 38785859b1ce2f1f

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-store-4fnx
+statement: The graph store persists one YAML file per node, decisions, section coverage, a version marker, and a local journal.
+entities:
+- ent:semantic-graph
+- ent:graph-store
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-store
+  quote: 'The [graph store](./graph.md) is the persistent home of the graph: one YAML file per node under `graph/<kind>/`, the decisions under `graph/decisions/`, section trees and coverage under `sources/`, `store.yaml`, and the local journal.'

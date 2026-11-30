@@ -136,7 +136,7 @@ requirement quoted from the edit's section and an editable field, and its `value
 passes the same gates `update_requirement` runs on that field (a transition's subject
 among the requirement's entities, edge ends among them,
 entities that exist); facts apply in order, so a `transition` after an `entities`
-change is judged against the new list. A `contradiction` or a
+change is judged against the new list.
 A [criterion](./criterion.md) is a subject like any node: a test case that contradicts
 the rule it exercises is a `contradiction` with the requirement and the criterion as
 its two subjects. `duplicate-requirement` names both sides in `subjects`; one subject is refused, since
@@ -207,16 +207,15 @@ answer:
   opens no `rejudge-pair` goal for that pair. Every other goal it opens stays: pairs with the revised
   requirement's other neighbors, `review-entity`, `declare-edges`, `derive-criteria`,
   so a conflict the rewrite creates elsewhere is still caught.
-- Choosing an `answer` option or replying freeform records the text
-  (`status: handling`) and applies it in an answer session over
-  [ACP](../../frontends/acp.md#answer-sessions) (journal entry `answer`): in a chat
-  session the session's own agent acts on it with its tools; elsewhere jazyk spawns an
-  answer session. The answer session resolves the diagnostic (or updates its prompt and
-  leaves it open); `status` moves to `handled`, or `failed` with the error in
-  `error`. The retract
-  option of a ratification proposal is the exception: it is deterministic, and no model
-  runs; a retract the store refuses records no answer
-  ([retract](../goals/ratify.md#retract)).
+- Choosing an `answer` option or replying freeform journals an `answer` entry
+  and records the text with `status: handling`. The chat's agent handles the reply
+  with its tools. A native reply uses a standalone
+  [answer session](../../frontends/acp.md#answer-sessions) when it has neither a chat
+  handler nor [accepted input to a named active conversation](#answers-during-a-conversation).
+  The handler resolves the diagnostic or updates its prompt and leaves it open.
+  The standalone session records `handled` or `failed` with the failure in `error`.
+  The retract option of a ratification proposal runs deterministically without a model.
+  A refused retract records no answer ([retract](../goals/ratify.md#retract)).
 - An `answer` is a human record, like `triage`: the compiler never overwrites it, and
   a re-detected condition on a node that carries one is not re-asked. A rejected
   suggestion stays rejected across rebuilds.
@@ -268,7 +267,7 @@ answer:
 | sessions, chat | `decision` | info, warning, or error | a choice the documents leave open, the `prompt` carrying the question and its options; unanswered, it opens the blocked `answer` goal |
 | [`conform-instance`](../goals/conform-instance.md) sessions, checks | `nonconformant-instance` | warning | an instance that does not conform to its type: an attribute name the type does not declare (mechanical), a value or a link the type's statements rule out (judged) |
 | `review-entity` sessions, [docsgen](../../consumers/docsgen.md#plain-english-lint) | `lint` | configurable | a project lint rule violated |
-| [checks](../compilation.md#checks) | `unused-entity` | warning | an entity no requirement references |
+| [checks](../compilation.md#checks) | `unused-entity` | warning | an entity with no referencing requirements and no children |
 | checks | `unreachable-entity` | warning | an entity not reachable from the declared roots |
 | checks | `stale-provenance` | warning | a `quote` that fails to locate in its section |
 | checks | `unstable-extraction` | warning | a natural key deleted and recreated across recent builds |
@@ -276,7 +275,7 @@ answer:
 | checks | `section-too-large` | warning | a section body over 6000 chars; split it |
 | checks | `doc-too-large` | warning | a document over 40 sections; split it |
 | checks | `empty-file` | warning | a matched file with no content |
-| checks | `broken-link` | warning | a relative `.md` or `.markdown` link whose target file does not exist; subjects are the source document and normalized target, with current source locations in the message; links that escape the project root are ignored |
+| checks | `broken-link` | warning | a relative link to a missing document in a supported format. Subjects are the source document and normalized target, with current source locations in the message. The check ignores links that escape the project root |
 | checks | `pinned-fact-drift` | warning | a literal the docs pin (a path, id, or value in a code span) that the requirement's bound files never mention |
 | checks | `unjustified-fact` | error | a fact or rendered element whose provenance walk ends in neither a verbatim quote in a live section nor a `derived` or `decree` fact with live upstream nodes and an open ratification proposal |
 | checks | `containment-mismatch` | warning | a `composition` edge whose part sits in a different branch of the containment tree than its whole |
@@ -287,7 +286,7 @@ answer:
 | checks | `provider-missing` | warning | an interface-like entity something depends on with no `realization` toward it |
 | checks | `provider-ambiguous` | warning | an interface-like entity with more than one realizer |
 | [sessions](../sessions.md#resolving-failing-parking) | `goal-failed` | warning | a goal a session marked failed, with its reason; no goal of that kind derives on its target until its computed change differs or a person resolves it |
-| the store | `ratification-pending` | warning | a `derived` or `decree` fact with no sentence in the documents; the `prompt` proposes one |
+| the store | `ratification-pending` | info | a `derived` or `decree` fact with no sentence in the documents; the `prompt` proposes one |
 | [generation](../../consumers/gen.md), [`derive-criteria`](../goals/derive-criteria.md) sessions | `invented-choice` | error, warning, or info | a choice generation made that the documents leave open, graded by the scope of the invention: error when the invention is the product, warning for an unspecified behavior, suppressible info for an unspecified detail |
 | [decompilation](../../consumers/decompile.md#ratification) | `unratified` | info | a drafted document no human has edited since the draft landed |
 | [project settings](../project-settings.md) | lint rules | configurable | project-specific lint over the graph |
@@ -327,7 +326,7 @@ E.g.:
 ```yaml
 diag:ratification-pending-2:
   rule: ratification-pending
-  severity: warning
+  severity: info
   subjects: [ent:order-pricing]
   message: "ent:order-pricing is derived and no document states it."
   reasoning: "abstract-entity, g420: req:orders-3 and req:orders-9 share one concern, pricing, separable from the order itself."
@@ -353,9 +352,10 @@ The sentence and its target:
   because the statement is the proposal.
 - A decree on a fact that had a quote targets the fact's former source section, and
   `old_text` is the former quote: the edit overwrites the sentence.
-- A new fact targets the section that sources most of its `from` facts (a sub-entity: the
-  section that defines its parent; a decree with no upstream: the first mention of its
-  first entity), and `old_text` is empty: the sentence is appended to the section's body.
+- A new derived fact targets the section named by the most primary source locations of
+  its `from` facts. With no such location, use the subject's primary location, then the
+  first available location among its entities. A new decree uses the same fallback.
+  An insertion leaves `old_text` empty and appends the sentence to the section's body.
 - The target is always an existing section. An oversized section or document keeps its
   `section-too-large` or `doc-too-large` advice to split; the proposal never creates a
   document, and it follows the section wherever a split moves it.

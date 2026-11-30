@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-diagram-review-3xtx
+statement: A diagram suppression records baseline identities and semantic hashes and expires after threshold growth or churn, changed boundary or rule, or human unsuppression.
+entities:
+- ent:readiness
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/diagram-review
+  quote: A suppression stores its baseline candidate identities and semantic hashes. It expires at cumulative growth or churn of `max(1, ceil(baseline / 5))`, a changed boundary or rule, or human unsuppression.

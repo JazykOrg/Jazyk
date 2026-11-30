@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-phases-dkhr
+requirement: req:alignment-phases-fb95
+statement: Given two identical section candidates differ in locality and only one lies in the old document and parent, the exact matching pass consumes that candidate first and never matches it again.
+given: Given two identical section candidates differ in locality and only one lies in the old document and parent,
+then: the exact matching pass consumes that candidate first and never matches it again.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/phases
+  quote: |-
+    Each phase consumes its matches. A section is matched at most once.
+
+    1. Exact. An old and a new section with the same identity. Same reference →
+       `unchanged`. New reference → `moved`. When several candidates share an identity,
+       the pairing prefers the same document, then the same parent, then the nearest
+       sibling `order`, so two identical sections that both moved pair one to one.

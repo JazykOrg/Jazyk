@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-test-cases-state-ch1g
+statement: A test case concerns the system under test, and its requirement references the subject entity the main document introduced.
+entities:
+- ent:requirement
+- ent:entity
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/test-cases-state-obligations
+  quote: The case concerns the system under test. Its requirement references the same subject entity the main document introduced.

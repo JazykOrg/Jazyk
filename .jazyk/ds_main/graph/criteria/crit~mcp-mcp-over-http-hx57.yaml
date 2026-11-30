@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-mcp-over-http-hx57
+requirement: req:mcp-mcp-over-http-fs28
+statement: Standalone MCP and the IDE proxy connect over stdio. Embedded ACP serving uses stdio, while an eligible injected worker can receive HTTP.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/mcp-over-http
+  quote: 'The stdio serving is not going anywhere: standalone agents connect to `jazyk mcp` over stdio, the [IDE proxy](./acp.md#the-ide-proxy) injects a stdio entry, and the embedded agent advertises no HTTP capability. HTTP exists for the session path and only where the agent asks for it.'

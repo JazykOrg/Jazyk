@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:live-preview-7yh4
+requirement: req:live-preview-yezq
+statement: Publish preview sidecars across native ACP attempts. Observe session identity, bounded retention and cleanup between attempts; browser and hosted preview reads are direct and authored/exported artifacts exclude sidecars.
+kind: positive
+source:
+  doc: docs/compiler/live-preview.md
+  section: /live-compilation-preview
+  quote: |-
+    The native ACP bridge exchanges preview snapshots through a bounded sidecar
+      under the set's `derived/preview/` directory. Its filename is derived
+      from the session identity. Starting an attempt removes an old sidecar; finishing
+      removes it. It is neither authored source nor an exported project artifact.
+      Browser and hosted runners read the same preview directly in process.

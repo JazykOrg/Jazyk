@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-claude-transcript-forwarding-jjwy
+statement: For each downstream Claude session/new the IDE proxy defaults forwardSubagentText to true when absent and preserves explicit values and other Claude options. Negotiated adapter capabilities can independently emit tagged live updates.
+entities:
+- ent:acp-ide-proxy
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/claude-transcript-forwarding
+  quote: |-
+    The IDE proxy opts in to the flattened Claude sub-agent transcript on each
+    downstream `session/new` for the `claude` profile. It fills
+    `_meta.claudeCode.options.forwardSubagentText` with `true` when the option is
+    absent. Explicit values and other Claude options pass through. The Claude adapter
+    also honors its own negotiated transcript capabilities and can emit tagged live
+    updates independently of the session option.

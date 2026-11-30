@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-coverage-d6m0
+statement: The deterministic check flags non-normative text that uses stated obligation terms or definition-list bullets.
+entities:
+- ent:section-coverage
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/coverage
+  quote: 'Checks flag `non-normative` sections whose text still looks normative (`suspicious-non-normative`). "Looks normative" is a cheap deterministic signal: the body says `shall`, uses obligation verbs (supports, manages, handles, provides, requires, allows, stores, can be performed, is responsible), or holds definition-list bullets (`` - `name` - description ``).'

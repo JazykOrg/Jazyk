@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-dirty-set-7wsb
+requirement: req:reconciler-dirty-set-s9kp
+statement: Given a changed surviving section against a reflected source, its section-dirty record names the section, prior hash, added and removed counts, and corresponding changed lines.
+given: Given a changed surviving section against a reflected source,
+then: its section-dirty record names the section, prior hash, added and removed counts, and corresponding changed lines.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/dirty-set
+  quote: '- `section-dirty`: the subject is the section reference. `detail` carries the hash in `sources/` and the line diff against that body: the counts `added` and `removed` and the lines `addedLines` and `removedLines` ([created when](./goals/reconcile-section.md#created-when)). - `section-removed`: the subject is the reference the section had in `sources/`. `detail` lists the nodes anchored there. It derives no goal of its own; the sweep handles the nodes anchored there.'

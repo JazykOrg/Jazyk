@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-order-from-relationships-z00m
+requirement: req:gen-order-from-relationships-tp5m
+statement: Given an intergroup dependency cycle has edges of different strengths, generation breaks the cycle at the weakest contribution before continuing topological ordering.
+given: Given an intergroup dependency cycle has edges of different strengths,
+then: generation breaks the cycle at the weakest contribution before continuing topological ordering.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/order-from-relationships
+  quote: |-
+    Generation runs in topological order over the contributions: leaf entities (value
+    objects, interfaces) first, then the entities that compose, depend on, or realize them.
+    Between groups the order follows the lifted relationships between their members
+    ([lifting](../compiler/diagrams.md#lifting-and-collapse)). A cycle breaks at its weakest
+    contribution, then by id. Each session can reference already generated files through the
+    manifest.

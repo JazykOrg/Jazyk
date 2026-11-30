@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-doc-edit-delegation-6z9x~req:agent-workflows-file-paths-fx30
+verdict: consistent
+statements:
+  req:acp-doc-edit-delegation-6z9x: 9f891bf29a5b586f
+  req:agent-workflows-file-paths-fx30: 68e0a5d44d573dfd

@@ -17,7 +17,7 @@ including whole-file envelopes for opaque inputs.
 - Plain text (`.txt`) is built in and read by the Markdown handler. Plain prose parses
   as paragraphs; a line that happens to look like Markdown reads as Markdown.
 - Native builds also read [DOCX and PDF](./binary-documents.md), within the documented
-  extraction profile. The browser-only engine projects Markdown, AsciiDoc, and plain text.
+  extraction profile. The browser-only engine projects Markdown, AsciiDoc, reStructuredText, and plain text.
   Other files compile as opaque inputs.
 - Custom handlers per project are planned. The
   configuration format is specified in
@@ -206,9 +206,8 @@ as `parse-error`, retaining the previous section tree.
   the [reconciler's scheduling](./reconciler.md#scheduling) as the document link graph.
 - Document links use the CommonMark parser, including reference links and optional
   titles. Images, code spans, code blocks, and raw HTML are not document links.
-  Only relative targets in a format a [handler](#format-handlers) claims are checked
-  (`.md`, `.markdown`, `.txt`, and DOCX and PDF where the native readers are built),
-  matching the extension case-insensitively.
+  Only relative targets with a [supported format](#format-handlers) are checked.
+  Extension matching is case-insensitive.
   External URLs, anchor-only links, assets, absolute paths, and paths escaping the
   project are ignored. Strip the query and fragment before decoding URL escapes.
   Invalid UTF-8, control characters, backslashes, and URI schemes are rejected.

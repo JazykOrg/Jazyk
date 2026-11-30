@@ -19,6 +19,15 @@ Code blocks. Pseudo code, step lists, and algorithm sketches are claims about th
 
 Test cases and examples are criteria, not requirements. A case with concrete input and expected output, or an example sentence with values, is the evidence for a rule stated elsewhere: record it with `upsert_criterion` on the requirement it exercises (search the statements first; the rule is usually in the document's opening or the section the case names), quoting the case's lead-in line or the example sentence, with the values in the criterion's statement ("Given the input lines `321`, `654`, `453`, the sort utility outputs `321`, `453`, `654`."). When no requirement states the rule the case exercises, the case implies one: record the rule as a requirement quoting the same line, then the case as its criterion. The case's input and expected blocks are the criterion's data, and the section's `covered` mark covers them: a test-case section is covered when its case is a criterion, and it is never non-normative.
 
+Refreshing a quoted criterion. In a dirty section, call `upsert_criterion` with
+the existing requirement ID, criterion kind, and current criterion statement.
+Give the new exact `section` and verbatim `quote`. Confirm the returned
+criterion ID matches the existing one. Use `update_criterion` on that ID in the
+same batch if the criterion's wording or structured fields need revision. Pass
+source fields only to the upsert. Finish the section's ordinary coverage checks.
+See the [edit-documentation skill](./agent/edit-documentation.md#edit-documentation)
+for the equivalent chat transaction.
+
 Quotes. Copy the quote character for character from the section body loaded for you: for a list item, that one bullet line; for a step, that one line. Never paraphrase, merge, or reflow a quote. A quote that is not in the section is rejected. The sentences in this skill are illustrations, never content: extract only from the loaded bodies.
 
 Displayed prose. A blockquote or paragraph of page copy can contain several sentences. Record each source sentence as its own display requirement, quoting only that sentence verbatim. Do not quote the whole paragraph for one requirement, even when one UI element displays it. Keep the obligation on the page that displays the text. A hero displaying `Every requirement has a test.` has a display obligation. It does not assert that every requirement in this project already has a test. Reuse an existing display requirement that already carries that sentence. Quotes may span consecutive sentences when they jointly state one obligation.
@@ -61,7 +70,9 @@ When an enumeration selects opaque inputs, the membership quote includes the lin
 
 ## Obligation identity
 
-Search existing requirements before creating one. One obligation has one id and
-all supporting `sources`. Attach a matching source with `add_requirement_source`.
+Before creating a requirement, use `search` to find relevant entities by name or
+alias. `search` accepts entity and view kinds, not requirements. Use `get_entity`
+to inspect the entities' requirement IDs and statements. One obligation has one
+ID and all supporting `sources`. Attach a matching source with `add_requirement_source`.
 Quotes may span consecutive sentences within one section. Remove only obsolete
 locations. Merge duplicate obligations with `merge_requirements`, preserving sources.

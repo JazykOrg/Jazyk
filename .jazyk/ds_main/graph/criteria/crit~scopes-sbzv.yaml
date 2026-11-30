@@ -1,0 +1,24 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:scopes-sbzv
+requirement: req:scopes-5w7f
+statement: Given two documents refer to a same-named entity declared private in one of them, the private identity resolves only within its declaring document.
+given: Given two documents refer to a same-named entity declared private in one of them,
+then: the private identity resolves only within its declaring document.
+kind: positive
+source:
+  doc: docs/compiler/concepts/scopes.md
+  section: /scopes
+  quote: |-
+    Same-named mentions across documents usually name the same concept, but not always. Two
+    bounded contexts may both define `Order` and mean different things. A scope lets the
+    documentation itself say which same-named entities are one concept and which are
+    deliberately distinct.
+
+    Scope is a property of the [entity](../model/entity.md), captured from the documents
+    during reconciliation. It is not a project setting. Values:
+
+    - `public` (the default): the concept resolves across the whole project.
+    - `private`: the entity stays within its own document.
+    - a named context (e.g. `billing`, `fulfillment`): the entity resolves only against
+      entities in the same named context.

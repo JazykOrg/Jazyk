@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-agent-run-benchmarks-nrf3
+requirement: req:benchmark-agent-run-benchmarks-g5vv
+statement: Given a run has measured case outcomes, benchmark_report computes tier scores and workflow verdicts, appends its measured history and includes the verdict legend.
+given: Given a run has measured case outcomes,
+then: benchmark_report computes tier scores and workflow verdicts, appends its measured history and includes the verdict legend.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: '`benchmark_report({model})`: after the last case, compute tier scores and workflow verdicts, append the run to the [machine-wide history](#machine-wide-history), and return the report. `model` names the agent honestly (e.g. `claude-sonnet-4.6 (agent)`); the client name from `initialize` is the default. The reply carries a legend for the verdict scale (`not-capable < extraction < review` for compilation, `review` being the highest), so a driver reads the ordering without consulting these docs.'

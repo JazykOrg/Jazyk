@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-durable-execution-1jb9
+requirement: req:hosted-runtime-durable-execution-z5n6
+statement: Observe a transport dispatch carrying an internal request identity in runtime state. Verify host bookkeeping retains that identity while the provider-facing request omits its internal metadata.
+kind: negative
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/durable-execution
+  quote: The [shared runtime](./agent-runtime.md#checkpoints) defines model and tool receipts, MCP restoration and parent continuation. The private host owns storage, tenant policy, job reclaim and idempotent accounting reconciliation. Internal transport metadata identifies model requests and is removed before provider dispatch.

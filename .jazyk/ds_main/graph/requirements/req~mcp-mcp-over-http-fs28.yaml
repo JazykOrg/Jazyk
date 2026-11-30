@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-over-http-fs28
+statement: Standalone MCP and the IDE proxy use stdio. The embedded agent uses stdio, while HTTP is available to injected worker sessions whose clients request it.
+entities:
+- ent:mcp-transport
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-over-http
+  quote: 'The stdio serving is not going anywhere: standalone agents connect to `jazyk mcp` over stdio, the [IDE proxy](./acp.md#the-ide-proxy) injects a stdio entry, and the embedded agent advertises no HTTP capability. HTTP exists for the session path and only where the agent asks for it.'

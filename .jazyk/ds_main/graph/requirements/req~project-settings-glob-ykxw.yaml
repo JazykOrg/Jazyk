@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-glob-ykxw
+statement: Document glob evaluation is ordered and last match wins. Leading ! excludes, and matched files without handlers compile as opaque whole-file inputs.
+entities:
+- ent:document-set
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/docs/glob
+  quote: 'a set''s `docs` is an ordered list of glob patterns selecting the documentation files. A pattern starting with `!` excludes. Later patterns override earlier ones: a file is included when the last pattern to match it is an inclusion. A matched file with no [format handler](./parsing.md#format-handlers) compiles as an opaque whole-file input.'

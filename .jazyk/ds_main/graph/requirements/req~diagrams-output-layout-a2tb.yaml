@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-output-layout-a2tb
+statement: The set output directory is excluded from documentation input.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/output-layout
+  quote: The out directory is never docs input ([never-input paths](./project-settings.md#glob)).
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/diagrams-as-input
+  quote: Renderings under `<out>/derived/diagrams/` are never input. The out directory is excluded from the docs glob by construction, so a diagram the compiler drew cannot become a quote.

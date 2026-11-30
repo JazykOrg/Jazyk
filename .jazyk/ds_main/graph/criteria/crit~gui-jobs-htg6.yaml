@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-jobs-htg6
+requirement: req:gui-jobs-1p9v
+statement: A job transcript can fetch a complete event by its event number while the job runs because each line is flushed.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: '`elided: true`. `GET /api/trace/{stem}/{n}` returns event `n` of that transcript with nothing cut. Expanding a row in the activity panel is that fetch. A running job''s events are readable the same way, by the same number, because the file is flushed per line.'

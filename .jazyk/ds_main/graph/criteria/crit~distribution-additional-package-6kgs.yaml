@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-additional-package-6kgs
+requirement: req:distribution-additional-package-e1sc
+statement: Check the install instructions and manifests for the published tap and bucket and locked Cargo build with at least Rust 1.99.1 and native tools.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: 'Homebrew: `brew install jazykorg/tap/jazyk`. - Scoop: `scoop bucket add jazyk https://github.com/JazykOrg/scoop-bucket`, then `scoop install jazyk/jazyk`. - Cargo: `cargo install --locked jazyk` with Rust 1.99.1 or newer and the native compiler tools for the platform.'

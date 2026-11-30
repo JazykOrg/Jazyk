@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-transport-parity-6fat
+requirement: req:agent-workflows-transport-parity-7rhj
+statement: Read a project rule file containing a managed block and adjacent human instructions. The injected context strips the managed copy and retains human text; hosted parity uses the corresponding compiler revision.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/transport-parity
+  quote: The compiler strips the managed section when reading the project's instruction files, because that policy is already injected. Human rules remain intact. - Cloud must use a compiler revision containing these changes. A local rebuild does not update a deployed Cloud service.

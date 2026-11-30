@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-prompts-f2wv~req:model-node-kinds-9eym
+verdict: consistent
+statements:
+  req:diagnostic-prompts-f2wv: d008dc330938432f
+  req:model-node-kinds-9eym: ec4d572f5ebd6a17

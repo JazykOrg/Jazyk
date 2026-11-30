@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:binary-documents-document-api-pyqw
+statement: Validate package before writing. Serialize through project document lock and atomically replace while preserving permissions. New Unix files use 0644. Reject invalid or oversized data, escaped paths, symbolic links and nested projects.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/binary-documents.md
+  section: /binary-documents/document-api
+  quote: Validate the document package before writing. Serialize writes through a project document lock and replace an existing file atomically, keeping its permissions. A new file gets ordinary permissions (`0644` on Unix). Refuse malformed data, oversized files, path escapes, symlinks, and nested-project writes.

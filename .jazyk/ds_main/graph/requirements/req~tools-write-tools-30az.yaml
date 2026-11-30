@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-write-tools-30az
+statement: Updating a diagnostic prompt preserves human answer and triage. Model resolution refuses harness-owned bookkeeping.
+entities:
+- ent:mcp-write-tools
+- ent:compiler
+- ent:diagnostic
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `update_diagnostic({id, prompt})`: replace the prompt on an open diagnostic (pass
+      `null` to remove it). The finding itself is edited through `report_diagnostic`'s
+      natural-key upsert; this tool only maintains the question. Never touches a human-set
+      `answer` or `triage`.
+    - `resolve_diagnostic({id, reason})`. Refused on a harness-owned rule
+      (`goal-failed`, `ratification-pending`, `criterion-missing`, `unstable-*`), naming the
+      owner: a person or the build settles those (a `criterion-missing` clears when a
+      [`derive-criteria`](./goals/derive-criteria.md) goal lands a criterion) ([lifecycle](./model/diagnostic.md#lifecycle-and-triage)).

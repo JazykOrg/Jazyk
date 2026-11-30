@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-expansion-handles-d0ys
+requirement: req:context-expansion-handles-yt4n
+statement: After unloading a target, expanding one of its former handles returns unknown-handle and names the handles that are still open.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/policy/expansion-handles
+  quote: Handles are accepted by `expand`; a handle closes when its item unloads, and `expand` on a closed or unknown handle errors `unknown-handle` naming the open ones.

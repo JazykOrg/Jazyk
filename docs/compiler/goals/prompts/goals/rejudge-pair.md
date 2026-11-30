@@ -26,14 +26,18 @@ An open diagnostic on the pair whose condition has lapsed is resolved with resol
 
 A contradiction or duplicate found against a statement not paired here is filed all the same, provided the evidence is in quotes you have read.
 
-Use read_section or get_entity only when a quote alone cannot settle the verdict.
+In the package, `full` is a context label, not a promise of unabridged text. The package may shorten statements and source quotes. Use `load` with the requirement ID as `target` if you need the complete statement. Use `read_section` with the source's document-and-section `ref` to read the exact prose when an excerpt does not settle the verdict or when an edit needs verbatim text. Follow `nextLine` if the relevant passage is outside the returned page. Reuse the section text for other pairs that cite the same section.
 
-A wrong delete destroys information; a missed duplicate only leaves a finding for the next build; when in doubt, keep both and file.
+A wrong merge destroys information. When equivalence is uncertain, keep both.
 
 ## Completion gate
 
-The gate: mark_goal_done carries evidence {verdict: duplicate | contradiction | consistent} and, for duplicate and contradiction, carried_by naming what carried the verdict (the deleted side's id, or the id of the duplicate-requirement or contradiction diagnostic, e.g. {verdict: duplicate, carried_by: req:payment-9} or {verdict: contradiction, carried_by: diag:contradiction-3}); the staged work matches it (a delete or a duplicate-requirement diagnostic for duplicate, a contradiction diagnostic for contradiction, no open pair diagnostic or a staged resolve for consistent); a consistent pair is done with no mutation.
+Give a one- or two-sentence justification per pair, whether calling `mark_goal_done` or `settle_pairs`.
 
-A pair whose one side this session deletes (a same-document duplicate settled beside it) has nothing left to judge: settle it consistent with a justification naming the delete.
+`mark_goal_done` carries evidence with a `verdict`:
 
-When you hold verdicts for several pairs, settle them in one settle_pairs call, one entry per goal with verdict consistent, duplicate, contradiction (with severity and message, and the prompt when the repair is enumerable), or resolved (the pair's open diagnostic lapsed), each with its own one-sentence justification; the reply names any entry the gate refused while the rest land, and mark_goal_done still serves a single pair or a pair settled by delete_requirement.
+- `duplicate`: stage `merge_requirements` on the two requirements, preserving both sets of sources. A deletion or a diagnostic does not back this verdict.
+- `contradiction`: stage a contradiction diagnostic on the pair or reuse an open one on both requirements. Use `carried_by` to name an open contradiction that already covers the conflict and names one side.
+- `consistent`: leave the requirements unchanged. Resolve any open pair contradiction or duplicate diagnostic whose condition has lapsed.
+
+Settle several pairs in one `settle_pairs` call. Use one entry per goal, with verdict `consistent`, `duplicate`, `contradiction` (with severity and message, and a prompt when the repair is enumerable), or `resolved` (the pair's open diagnostic lapsed). A `duplicate` entry stages the merge and returns the survivor. The reply identifies refused entries while accepting the rest. For a single pair, you can also stage the supporting work and call `mark_goal_done`.

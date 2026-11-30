@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-registry-rsz8
+requirement: req:graph-the-registry-9tx4
+statement: Given an unoverridden machine's state count rises from 13 to 21, states-per-state-machine produces optional then mandatory abstraction on its subject.
+given: Given an unoverridden machine's state count rises from 13 to 21,
+then: states-per-state-machine produces optional then mandatory abstraction on its subject.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: '| `states-per-state-machine` | 12 | 20 | `abstract-entity` (on the subject) |'

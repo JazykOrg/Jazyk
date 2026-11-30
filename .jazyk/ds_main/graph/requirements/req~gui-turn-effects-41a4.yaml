@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-turn-effects-41a4
+statement: The editor shows the tool receipt beneath the reply so readers can compare the model account with recorded tool effects.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/turn-effects
+  quote: The editor shows the receipt under the reply, so a reply that claims an effect the receipt lacks is visible. The reply text is the model's account; the receipt is the record.

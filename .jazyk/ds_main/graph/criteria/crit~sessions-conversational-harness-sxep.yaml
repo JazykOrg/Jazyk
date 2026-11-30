@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-conversational-harness-sxep
+requirement: req:sessions-conversational-harness-mjpc
+statement: Given an earlier batch was cancelled and the user now authorizes a scoped prose change, the agent treats the prior batch as history and reads and saves the current authorized prose only.
+given: Given an earlier batch was cancelled and the user now authorizes a scoped prose change,
+then: the agent treats the prior batch as history and reads and saves the current authorized prose only.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/conversational-harness-context
+  quote: The current conversational contract distinguishes ongoing steering from completed work. Compiler packages and batch IDs from completed or cancelled earlier turns are historical evidence. They do not claim a batch or request more compiler work. An authorized prose edit reads the current file when needed, saves the scoped change, and reports the result. Status and rationale describe that action. The agent does not repeat harness instructions as an explanation of its task. A request for detailed reasoning retains its requested scope.

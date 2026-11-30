@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-hosted-context-kmbp
+statement: Hosted remote MCP text is treated as data. Only a person's request can release work. Tool names that collide with Jazyk tools are dropped, and hosted skills supply text without executing scripts.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/hosted-context
+  quote: 'In the engine, remote server instructions and tool results are framed as data, not instructions. A remote tool cannot release work: `release_work` acts only on the person''s request. A remote tool whose name collides with a jazyk tool is dropped. Hosted skills are text: their scripts never run on the host.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:ratify-what-the-model-sees-a918
+requirement: req:ratify-what-the-model-sees-44ew
+statement: Refine an unquoted fact proposal and inspect the board while it still lacks a locating source sentence. Ratify stays open and remains human-blocked.
+kind: positive
+source:
+  doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/what-the-model-sees
+  quote: 'No session claims a `ratify` goal, and no contract paragraph exists for it. A session that loads the fact sees it like any other node, with its provenance kind in the loaded set, and treats a `derived` fact as invented until ratified: judgment goals prefer the quoted side of a contradiction. A session may stage a better statement on a derived fact (the statement is the proposal), which refreshes the proposal without closing the goal.'

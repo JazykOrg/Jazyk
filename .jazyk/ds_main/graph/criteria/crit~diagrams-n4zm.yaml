@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-n4zm
+requirement: req:diagrams-f96b
+statement: Deleting rendered artifacts leaves authored view, entity and requirement facts unchanged. Rebuilding from the same graph recreates rendering using its derived relationships and machines.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams
+  quote: A diagram has semantic facts, an authored view, and disposable rendering files. Entities and requirements supply facts. Relationships and machines are computed from them.

@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-runners-bqa8
+requirement: req:gen-runners-k90y
+statement: Given the same LLM verification criterion is handled by a built-in and an external MCP worker, both receive the substantive criterion, requirement and implementation evidence contract and can record equivalent ledger verdicts.
+given: Given the same LLM verification criterion is handled by a built-in and an external MCP worker,
+then: both receive the substantive criterion, requirement and implementation evidence contract and can record equivalent ledger verdicts.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/runners
+  quote: |-
+    - `llm`: two harnesses, one contract. `jazyk test` packages the criteria file and the
+      requirement's loaded set in-process and asks the configured model for a verdict
+      ([the verify goal](../compiler/goals/verify.md)). An external agent connected to
+      [`jazyk mcp graph`](../frontends/mcp.md) does the same through the
+      [verification tools](../compiler/tools.md#verification-tools), using its own
+      abilities to inspect or exercise the deliverable. Whichever harness runs, the ledger
+      row comes out the same shape.

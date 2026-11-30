@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-the-embedded-agent-s4rf
+statement: jazyk agent serves the configured embedded GDK runtime over ACP stdio, uses client-supplied MCP servers, and loads project and user agent context for non-worker sessions.
+entities:
+- ent:acp-embedded-agent
+- ent:mcp-server
+- ent:agent-context
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: |-
+    `jazyk agent` exposes the shared [GDK runtime](../compiler/agent-runtime.md) over
+    ACP stdio. It uses the configured model, the MCP servers supplied by the client,
+    and, outside worker sessions, the project's and the user's
+    [agent context](./agent-context.md). It does not import the Goose application
+    facade.

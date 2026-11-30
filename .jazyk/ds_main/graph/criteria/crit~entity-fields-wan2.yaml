@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:entity-fields-wan2
+requirement: req:entity-fields-bk1g
+statement: Create same-named concepts in distinct scopes. Their definitions remain separate, and a concept without an explicit scope uses public.
+kind: positive
+source:
+  doc: docs/compiler/model/entity.md
+  section: /entity/fields
+  quote: '- `definition`: the one living definition, refined as documents are reconciled. It is never forked per document. - `scope`: keeps distinct same-name concepts apart; defaults to `public`. See [scopes](../concepts/scopes.md).'

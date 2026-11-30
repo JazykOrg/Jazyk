@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-6dr4
+statement: Duplicate severity is warning when quotes are shared and informational for cross-location signals. Consolidation retains the union of sources.
+entities:
+- ent:deterministic-checks
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: Any shared source quote is a warning. Repeated normalized statements at other locations produce an info. Near-identical statements across documents also produce an info. Both signals request consolidation into one requirement with the union of its sources.

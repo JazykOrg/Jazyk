@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-dirty-set-fkx4
+requirement: req:reconciler-dirty-set-9bfg
+statement: Given a section with its own body has unprocessed coverage and no separate finding, its reconcile-section goal still derives directly.
+given: Given a section with its own body has unprocessed coverage and no separate finding,
+then: its reconcile-section goal still derives directly.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/dirty-set
+  quote: 'Sections whose coverage is still `unprocessed` need no finding of their own: [coverage](./compilation.md#coverage) is graph state, and `reconcile-section` goals derive from it directly.'

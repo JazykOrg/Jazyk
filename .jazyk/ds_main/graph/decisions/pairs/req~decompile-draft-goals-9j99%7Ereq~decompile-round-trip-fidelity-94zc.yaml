@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decompile-draft-goals-9j99~req:decompile-round-trip-fidelity-94zc
+verdict: consistent
+statements:
+  req:decompile-draft-goals-9j99: bf81569eeccf5232
+  req:decompile-round-trip-fidelity-94zc: 06e567b2cdafa67b

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-mutations-e1z4
+statement: View operations create by kind and title, edit membership and presentation, and delete with reasons without recreation.
+entities:
+- ent:graph-mutations
+- ent:diagram
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: '`upsert_view` creates an authored diagram by kind and title. `update_view` edits its membership and presentation intent. `delete_view` requires a reason and never causes automatic recreation. See [view tools](./tools.md#view-tools).'

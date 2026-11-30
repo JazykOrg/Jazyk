@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-79c0
+requirement: req:mcp-compilation-over-mcp-6gz5
+statement: A graph mutation or goal claim requires an open compile batch and cannot escape its identity, provenance or scope gates.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: Write tools and goal tools outside an open batch are rejected toward `begin_goals`. Identity, provenance, and scope rules hold because they are the same code path.

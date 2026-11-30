@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-criteria-files-for-llm-tests-ng82
+requirement: req:gen-criteria-files-for-llm-tests-ak4j
+statement: Given an LLM criteria artifact can be resolved under both the set output and deliverable at the same recorded relative path, artifact lookup prefers the set output.
+given: Given an LLM criteria artifact can be resolved under both the set output and deliverable at the same recorded relative path,
+then: artifact lookup prefers the set output.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/criteria-files-for-llm-tests
+  quote: |-
+    The built-in worker writes it to `gen/criteria/crit-<slug>.md` in the out directory
+    (metadata, not deliverable). An external worker has no reason to know the out
+    directory and writes it where it writes everything else, under the deliverable. The
+    recorded artifact path resolves against both homes, the out directory first, so
+    neither reads as a gone artifact. Recording an identical manifest keeps existing
+    verdicts; only changed hashes reset a row.

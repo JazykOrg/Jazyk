@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:alignment-the-place-anchors-goal-8m0s
+statement: Place-anchors is tier zero and blocks affected document ingest while pending/parked. Zero proposals need no placement sessions, and GC keeps anchors named in pending proposals.
+entities:
+- ent:anchor-relocation
+- ent:compile-goal
+sources:
+- doc: docs/compiler/alignment.md
+  section: /alignment/the-place-anchors-goal
+  quote: |-
+    The `place-anchors` goals sit in [readiness tier 0](./reconciler.md#readiness), all
+    documents at once: placing anchors needs no vocabulary from the roots, and every ingest
+    session benefits from seeing the anchors in their new place. A document with pending
+    proposals blocks its own `reconcile-section` goals until the `place-anchors` goal
+    commits; a `place-anchors` goal this build parked parks the document's ingest with it. A build with
+    no proposals derives no `place-anchors` goal, so a no-op rebuild still makes zero LLM
+    calls. The store never reaps an anchor named by a pending proposal:
+    [garbage collection](./graph.md#garbage-collection) waits for the decision.

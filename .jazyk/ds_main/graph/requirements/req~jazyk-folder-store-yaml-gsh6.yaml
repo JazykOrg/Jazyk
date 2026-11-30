@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-store-yaml-gsh6
+statement: Store load checks the tracked set format version before reading graph data. Current format is version 7.
+entities:
+- ent:graph-store-format
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/committed-set-files-jazyk-set-id/store-yaml
+  quote: |-
+    The store version, the only thing a load checks before reading the rest
+    ([store version](./graph.md#store-version)).
+
+    ```yaml
+    # Jazyk store: the version of this set's files. Written by jazyk.
+    # yaml-language-server: $schema=https://jazyk.org/schemas/store.json
+    version: 7
+    ```

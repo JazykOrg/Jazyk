@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-document-set-chat-actions-0y2m
+requirement: req:wasm-document-set-chat-actions-8c4p
+statement: Read the document-set list from a Reader chat. All document sets are visible, with selection writes and compilation tools absent.
+when: Read the document-set list from a Reader chat.
+then: All document sets are visible, with selection writes and compilation tools absent.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/document-set-chat-actions
+  quote: A project chat lists all document sets. A writer can preview and save their selections and call `compile_document_sets`, which the `compile` skill lists ([skill-gated tools](./agent-workflows.md#skill-gated-tools)). Reader sessions keep read-only tools. The compile action accepts explicit set IDs or all dirty sets.

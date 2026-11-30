@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-instructions-75h6
+requirement: req:agent-context-instructions-5m2v
+statement: Project and global instructions contain allowed paths, a project symlink escaping its root, and an absolute import token. Discover instructions. Only real paths inside the relevant project or home boundary are read; escaping and absolute paths are not imported.
+given: Project and global instructions contain allowed paths, a project symlink escaping its root, and an absolute import token.
+when: Discover instructions.
+then: Only real paths inside the relevant project or home boundary are read; escaping and absolute paths are not imported.
+kind: negative
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/instructions
+  quote: '- An import stays inside its layer, checked on the real path after links resolve. A project file imports only from the project root; a `~/` path or a path leaving the root stays as written. `~/.jazyk/AGENTS.md` and its imports read only from the home directory. An absolute path is never an import.'

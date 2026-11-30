@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-jrc7
+statement: Jazyk maintains a managed section in project AGENTS.md that describes the project and its workflows to coding agents.
+entities:
+- ent:agent-context
+- ent:jazyk
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context
+  quote: Jazyk also keeps one section of the project's `AGENTS.md` current, so every other agent learns that the project is a jazyk project and how to work with it.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-budgets-and-thresholds-0y3x
+requirement: req:graph-budgets-and-thresholds-5hmf
+statement: Given a sub-agent wait omits its timeout or requests one above the maximum, the default is 60000 milliseconds and an explicit larger wait never exceeds 300000 milliseconds.
+given: Given a sub-agent wait omits its timeout or requests one above the maximum,
+then: the default is 60000 milliseconds and an explicit larger wait never exceeds 300000 milliseconds.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/budgets-and-thresholds
+  quote: 'The sub-agent limits are registry constants too: `AGENT_MAX_DEPTH` is 3, `AGENT_MAX_CHILDREN` is 4 running sub-agents per conversation, `AGENT_MAX_RUNNING` is 8 running sub-agents per agent process or engine, and `AGENT_WAIT_DEFAULT_MS` (60000) and `AGENT_WAIT_MAX_MS` (300000) bound a wait for sub-agents ([limits](../frontends/subagents.md#limits)).'

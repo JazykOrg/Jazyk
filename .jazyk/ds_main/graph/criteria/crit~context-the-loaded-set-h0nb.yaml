@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-the-loaded-set-h0nb
+requirement: req:context-the-loaded-set-82bd
+statement: Load and expand add requested context at their selected depth. Search hits, section reads, get_entity, get_view and diagnostic subjects enter as stubs.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: '`load` and `expand` calls, - a read''s subject, as a stub: `search` hits, the section `read_section` returned, the entity or view `get_entity` and `get_view` returned, the subjects of the diagnostics `diagnostics` listed.'

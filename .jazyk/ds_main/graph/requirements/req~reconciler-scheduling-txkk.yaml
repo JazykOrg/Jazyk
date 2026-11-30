@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-scheduling-txkk
+statement: External MCP compilation follows the same scheduling path and emits lifecycle trace events.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: A consumer that claims the next batch over MCP (`begin_goals`) and finishes it (`done`) walks the same path the internal loop walks ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)). The trace shows each step as `batchStart`, `sessionStart`, `goal`, and `gcBurst` events ([trace events](./sessions.md#trace-events)).

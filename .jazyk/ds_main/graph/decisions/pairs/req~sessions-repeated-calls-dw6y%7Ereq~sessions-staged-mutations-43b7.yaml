@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-repeated-calls-dw6y~req:sessions-staged-mutations-43b7
+verdict: consistent
+statements:
+  req:sessions-repeated-calls-dw6y: e5c270b1f3a7e2c5
+  req:sessions-staged-mutations-43b7: 06caf13ec860e690

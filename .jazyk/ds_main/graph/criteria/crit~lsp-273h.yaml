@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-273h
+requirement: req:lsp-rvaw
+statement: A jazyk/document request with a URI returns original binary bytes, read-only projected text and located diagnostics for the custom editor.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp
+  quote: '[Binary documents](../compiler/binary-documents.md#diagnostics-and-agents) use read-only text projections for ranges. `jazyk/document` accepts `uri` and returns original bytes, projection, and located diagnostics for a custom editor.'

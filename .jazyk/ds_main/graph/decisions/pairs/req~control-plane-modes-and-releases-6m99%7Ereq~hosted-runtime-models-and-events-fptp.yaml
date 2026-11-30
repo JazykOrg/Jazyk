@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-modes-and-releases-6m99~req:hosted-runtime-models-and-events-fptp
+verdict: consistent
+statements:
+  req:control-plane-modes-and-releases-6m99: 602869d3f038fb7b
+  req:hosted-runtime-models-and-events-fptp: 76fbfb991513c7cb

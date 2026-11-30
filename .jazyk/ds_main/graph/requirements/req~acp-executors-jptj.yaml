@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-executors-jptj
+statement: Per-kind and per-class token costs are kept in build.yaml. Session trace events and worker records identify the executor.
+entities:
+- ent:acp-worker-sessions
+- ent:build
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/executors
+  quote: |-
+    Per-kind and per-class token costs land in `build.yaml` (`costs.by_kind`,
+      `costs.by_class`), so the choice is informed by what each kind spends. The resolved
+      executor is recorded on the session's trace (`batchStart`, `sessionStart`) and on
+      the worker record the control plane writes for the session.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-conversational-harness-mjpc~req:sessions-live-input-and-progress-swe8
+verdict: consistent
+statements:
+  req:sessions-conversational-harness-mjpc: c951181c7fbb1c06
+  req:sessions-live-input-and-progress-swe8: e2003a540c11bc8e

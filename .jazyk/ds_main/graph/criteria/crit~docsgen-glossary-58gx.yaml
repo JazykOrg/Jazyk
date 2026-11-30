@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-glossary-58gx
+requirement: req:docsgen-glossary-n3j7
+statement: Follow a glossary link for a source section with punctuation in its title. Its fragment matches the heading anchor without including the full section path.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/glossary
+  quote: 'relative links into the source documents, anchored by GitHub''s slug of the heading text: `docs/main.md#/warehouse-erp/backend` links to `../../docs/main.md#backend`, since a GitHub anchor is the heading alone, never the path, and a heading `main.ts` anchors as `#maints`, punctuation dropped, where the section reference reads `main-ts`).'

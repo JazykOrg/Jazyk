@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-dirty-set-zmq0
+requirement: req:reconciler-dirty-set-83ce
+statement: Given the version policy archives an incompatible prior store, the replacement reconciliation sees an empty graph and every current section is dirty.
+given: Given the version policy archives an incompatible prior store,
+then: the replacement reconciliation sees an empty graph and every current section is dirty.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/dirty-set
+  quote: A store whose version does not match the binary is upgraded, refused, or archived by [store version](./graph.md#store-version); an archived one starts from an empty graph, which is an ordinary dirty set with every section dirty.

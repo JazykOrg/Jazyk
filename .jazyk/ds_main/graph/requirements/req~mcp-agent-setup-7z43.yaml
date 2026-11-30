@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-agent-setup-7z43
+statement: Agent setup row `cursor` detects Cursor's agent through Cursor installed and uses project file at `.cursor/mcp.json`.
+entities:
+- ent:mcp-agent-setup
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `cursor` | Cursor''s agent | Cursor installed | project file | `.cursor/mcp.json` |'

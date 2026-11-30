@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-requirement-source-jvtz
+requirement: req:jazyk-folder-requirement-source-4mcg
+statement: Given a version-six store with a quoted requirement and a current binding opens a writable version-seven build, upgrade preserves its requirement ID and binding and serializes the nonempty source list.
+given: Given a version-six store with a quoted requirement and a current binding opens a writable version-seven build,
+then: upgrade preserves its requirement ID and binding and serializes the nonempty source list.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/requirement-source-storage
+  quote: |-
+    Version 7 stores requirement `sources` as a non-empty list. Only version 6
+    upgrades in place. Earlier stores archive and rebuild.
+    An in-place upgrade preserves requirement IDs and ledger bindings.

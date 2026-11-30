@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-edit-paths-3wc2~req:reconciler-the-catalog-8n6m
+verdict: consistent
+statements:
+  req:compilation-edit-paths-3wc2: 786fc3db370d256a
+  req:reconciler-the-catalog-8n6m: d990027d2b1f9506

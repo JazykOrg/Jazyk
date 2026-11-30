@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-workspace-42nk
+requirement: req:hosted-runtime-workspace-4xhw
+statement: Run a Workspace request while another workspace is present, then let the request return. It can use only its private VFS and restores the prior calling-thread context without changing cwd.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/workspace-snapshots
+  quote: Every request installs a private virtual filesystem rooted at `/project` on its calling thread. Other threads and other workspaces cannot see it. All reads and writes stay under that root. The request restores its previous thread context on return and during panic unwinding. It does not change the process working directory.

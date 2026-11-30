@@ -4,7 +4,8 @@ used_by:
   - "bootstrap/src/bind.rs"
 ordering: "Binding payload family. The 1x prefix groups the contract, included workflow, and criterion note; it does not order tool calls."
 ---
-Each criterion needs a separate test declaration named by suggestedTestName.
+Each criterion needs a separate test declaration. Preserve a valid existing test's name
+and selector. Use suggestedTestName when writing a new test.
 
 A requirement without criteria uses one statement-level test.
 

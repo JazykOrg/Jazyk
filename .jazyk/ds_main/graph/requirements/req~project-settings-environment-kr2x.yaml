@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-environment-kr2x
+statement: JAZYK_PLANTUML selects an official renderer path for the process. Unset uses the in-process renderer.
+entities:
+- ent:renderer
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: '`JAZYK_PLANTUML`: path to the official PlantUML native binary, selecting it as the renderer behind the render seam for the process ([the renderer](./diagrams.md#the-renderer)). Unset, the in-process renderer draws every view.'

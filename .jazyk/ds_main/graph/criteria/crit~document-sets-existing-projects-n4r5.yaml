@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-existing-projects-n4r5
+requirement: req:document-sets-existing-projects-4t6j
+statement: Open a folder containing only legacy configuration. Verify setup leaves its files unchanged. Reset a configured set and verify only its selected store is archived while configuration and sibling sets remain.
+kind: boundary
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/existing-projects
+  quote: The runtime reads only `.jazyk/jazyk.toml`. It does not backfill old projects, convert root configs, or migrate graphs. Repository examples and bundled demos are converted manually. Opening an old folder leaves its files unchanged and shows setup until the user defines document sets. A graph reset archives only the selected set's store. Configuration and other sets remain in place.

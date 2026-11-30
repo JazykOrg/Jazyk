@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-the-requirements-dxkz
+requirement: req:docsgen-the-requirements-gbhh
+statement: Open an entity page with name, aliases, scope and definition populated. The header presents them with its immutable ID and card in the specified order.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: '- The header, in order: the name; one line with the id, aliases, `stereotype`, `scope`, and one link to the entity''s [card](#entity-cards); the `definition`;'

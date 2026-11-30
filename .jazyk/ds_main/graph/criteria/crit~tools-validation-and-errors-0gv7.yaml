@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-validation-and-errors-0gv7
+requirement: req:tools-validation-and-errors-jfqp
+statement: Explicit empty diagram replacements clear old collections. Nonempty membership replacement and delta modes are exclusive, empty members is filler with a nonempty delta, and clear_excluded acts before new entries.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/validation-and-errors
+  quote: |-
+    Diagram writes preserve explicitly empty membership, collapse, exclusion and
+      authored presentation lists. These lists express deliberate replacements. An
+      empty `members` beside nonempty membership deltas counts as absent; the deltas
+      determine that edit. Nonempty replacement and delta lists cannot be combined.
+      `update_view` uses `clear_excluded: true` to clear old exclusions before its
+      additive `exclude` entries are applied.

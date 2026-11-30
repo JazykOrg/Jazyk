@@ -1,0 +1,8 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:section-too-large-ez46
+rule: section-too-large
+severity: warning
+subjects:
+- docs/consumers/gen.md#/generation/file-ownership-and-conventions
+message: docs/consumers/gen.md#/generation/file-ownership-and-conventions is 11781 chars (cap 6000); split the section

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:protocol-discovery-rqkq
+requirement: req:protocol-discovery-c1k4
+statement: Call ping without a token and inspect graph state before and after. Metadata is returned without graph loading or migration, while protected routes still enforce authentication.
+kind: positive
+source:
+  doc: docs/frontends/protocol.md
+  section: /editor-protocol/discovery
+  quote: The ping reads metadata only. It does not load or migrate the graph. It remains available without the local session token. Other API routes retain their token checks.

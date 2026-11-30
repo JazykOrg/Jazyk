@@ -1,0 +1,9 @@
+# Jazyk decision: the nodes a curated view's query matched, reviewed. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/curation.json
+id: view:composite/jazyk-frontend-surfaces
+matched:
+- ent:cli
+- ent:gui
+- ent:language-server
+- ent:mcp-server
+- ent:viewer

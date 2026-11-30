@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-turn-effects-km3c
+statement: Each turn effect reports the tool, success and first supported target argument, plus the first error line for a failed or refused call.
+entities:
+- ent:gui-conversations
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/turn-effects
+  quote: 'Each entry has `tool`, `ok`, and `target` when the call named one (the first of `requirement`, `entity`, `criterion`, `id`, `task_id`, `run_id`, `path`, `goal`, `view` in its arguments). A refused or failed call has `ok: false` and its first line of error as `error`.'

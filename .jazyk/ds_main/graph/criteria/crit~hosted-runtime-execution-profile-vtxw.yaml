@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-execution-profile-vtxw
+requirement: req:hosted-runtime-execution-profile-2gqm
+statement: Stop a protected chat with pending tool calls and a full follow-up message. It restores the matching accepted history, retains the message and marks pending calls interrupted without dispatching them.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: Stopping a protected chat restores its accepted model history from the execution checkpoint before saving the conversation. Earlier human requests, assistant messages, and completed tool receipts remain available to the next turn. A follow-up human message is included in full even when the stopped history ends with an earlier human message. Unanswered tool calls receive interrupted outcomes. Stop does not invoke a model, dispatch a pending tool, or restore staged MCP mutations. The checkpoint frame must match the running conversation and its turn identity.

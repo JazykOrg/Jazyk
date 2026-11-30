@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-answer-sessions-q2fw~req:compiler-build-lifecycle-3brj
+verdict: consistent
+statements:
+  req:acp-answer-sessions-q2fw: f944104422431d7a
+  req:compiler-build-lifecycle-3brj: 5fd45bb293747570

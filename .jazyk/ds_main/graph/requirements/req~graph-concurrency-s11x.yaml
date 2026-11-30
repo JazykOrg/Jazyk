@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-concurrency-s11x
+statement: Native reads check commit activity and generation stability before accepting a snapshot. After ten seconds without a stable read, the store is read-only and returns store-busy.
+entities:
+- ent:graph-commit-protocol
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/concurrency
+  quote: Readers (e.g. the [MCP server](../frontends/mcp.md)) do not lock. A read counts when no commit is in progress at its start and at its end (the marker is present and a writer holds `.lock`) and the generation counter held still across it. Otherwise the reader waits and retries. A store that never holds still for ten seconds loads read-only with `store-busy`, never as a mix of two commits.

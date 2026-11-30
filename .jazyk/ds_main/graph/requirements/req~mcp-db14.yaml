@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-db14
+statement: Standalone and injected ACP MCP connections use the same tools and validation gates.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp
+  quote: 'The serving has two audiences: an agent that connects on its own (the standalone loops below), and an [ACP session](./acp.md) that gets the serving injected per session ([MCP into ACP sessions](#mcp-into-acp-sessions)). Same tools, same gates.'

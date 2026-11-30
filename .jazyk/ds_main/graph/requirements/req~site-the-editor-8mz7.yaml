@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-the-editor-8mz7
+statement: The GUI starts a local API and opens the hosted editor, preserving local storage authority without a Cloud account. The API and IDE remain independent engine features.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/the-editor
+  quote: '[`jazyk gui`](./frontends/gui.md#serving) starts a local API and opens jazyk.dev. The API and IDE interfaces remain independent engine features. The website move does not change the local project''s storage authority or require a Cloud account.'

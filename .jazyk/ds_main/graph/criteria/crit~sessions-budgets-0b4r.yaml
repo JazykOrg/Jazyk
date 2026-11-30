@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-budgets-0b4r
+requirement: req:sessions-budgets-4bkz
+statement: Given a worker reports provider input and output usage, the build includes that spend in its total and per-goal-kind cost records.
+given: Given a worker reports provider input and output usage,
+then: the build includes that spend in its total and per-goal-kind cost records.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: 'Every session''s token count lands in `build.yaml` under `costs` (`sessions`, `tokens`, `by_kind`, `by_class`), so the choice of executor per kind is informed by what each kind spends ([storage layout](./graph.md#storage-layout)). A session''s tokens are what the endpoint bills: the input and the output tokens of every model round, refused rounds included, read from the usage the response carries (its total, or its prompt plus completion tokens). A response without usage is billed by estimate, a quarter token per character sent and received.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-incremental-regeneration-gc94~req:generate-created-when-dk4z
+verdict: consistent
+statements:
+  req:gen-incremental-regeneration-gc94: 26327cd2c16c5d92
+  req:generate-created-when-dk4z: 216bd469c79a4c80

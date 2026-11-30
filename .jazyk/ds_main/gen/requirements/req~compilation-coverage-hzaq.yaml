@@ -1,0 +1,39 @@
+id: req:compilation-coverage-hzaq
+entity: ent:section-coverage
+files:
+- bootstrap/src/goals/reconcile_section.rs
+- bootstrap/src/store/apply.rs
+test:
+  kind: programmatic
+  label: fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate
+  artifact: bootstrap/src/store/tests/sync.rs
+  name: store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate
+  run: cargo test --locked --lib store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate -- --exact
+  cwd: bootstrap
+tests:
+  crit:compilation-coverage-5xfx:
+    test:
+      kind: programmatic
+      label: fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate
+      artifact: bootstrap/src/store/tests/sync.rs
+      name: store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate
+      run: cargo test --locked --lib store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate -- --exact
+      cwd: bootstrap
+    criterion_hash: 1d8f1491685c8381
+    test_hash: 35a79d025aee8c72
+    verdict: pass
+    last_run: 2026-11-30T17:09:14Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 955355c8ef28f20a
+  test: 35a79d025aee8c72
+  files: eb9cf9958bf7f413
+verdict: pass
+lastRun: 2026-11-30T17:09:14Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM…'
+evidenceOrigin:
+  kind: engine-observed

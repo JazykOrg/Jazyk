@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-referenced-assets-zqkw
+statement: Input references stay inside the allowed project. Block credentials, hidden internals, caches, nested projects and escaping links. External references are excluded.
+entities:
+- ent:referenced-assets
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    - References stay inside the selected project. Credentials, hidden files, Git and
+      compiler internals, nested projects and symlinks outside the project are blocked.
+      A public symlink into a nested project does not turn its files into parent inputs.
+      Cache trees such as `target` and `node_modules` cannot supply inputs. Recorded build
+      outputs there remain output references and their bytes are not read as inputs.
+      External URLs are not fetched and do not become local dependencies.

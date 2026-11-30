@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-capabilities-0he7
+statement: Full semantic tokens color whole-word, case-insensitive entity names and aliases using type with jazykEntity modifier; longest overlap wins independently of generated files. Document highlighting covers the located requirement and criterion quotes.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Semantic tokens (`full`): every whole-word, case-insensitive occurrence of an entity name or alias, the same occurrences completion offers, is one token, so themes color entity mentions. The legend has one token type, `type`, and one modifier, `jazykEntity`. The longest name wins where occurrences overlap. Unlike document links, a token needs no requirements document. Document links stay the navigation. - Document highlight: inside a requirement''s located quote, the whole quote highlights, with the located quotes of the requirement''s criteria in the same document.'

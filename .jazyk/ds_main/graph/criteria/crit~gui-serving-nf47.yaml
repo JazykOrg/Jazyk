@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-serving-nf47
+requirement: req:gui-serving-0vc6
+statement: Open two LSP WebSockets, then overfill one connection’s outbound queue. Observe separate server threads, capacity of 1,024 frames, dropped overflow, and one overflow log for the affected connection.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: The editor's WebSocket (`/lsp`) feeds one language server thread per connection through a bounded queue of 1024 frames. A frame arriving at a full queue is dropped, and the server logs the drop once per connection; the editor's next full text sync restores the state. A build notification that finds the queue full is dropped too, since the next one repaints the same documents.

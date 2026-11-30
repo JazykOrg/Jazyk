@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-section-tree-0bxw
+statement: Lists and blockquotes remain part of containing sections. Only supported format handlers introduce section kinds.
+entities:
+- ent:parser
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/section-tree
+  quote: |-
+    List items and blockquotes stay inside their section's body; no handler produces a
+    section for them. The closed list of kinds names only what a handler produces today,
+    and a handler that splits finer adds its kinds when it lands.

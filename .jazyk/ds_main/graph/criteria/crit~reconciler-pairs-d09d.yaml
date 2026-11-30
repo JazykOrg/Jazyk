@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-pairs-d09d
+requirement: req:reconciler-pairs-g7j2
+statement: Given an open duplicate-requirement diagnostic ties two requirements and one statement changes, the exact diagnosed pair returns for review and settlement records both current hashes.
+given: Given an open duplicate-requirement diagnostic ties two requirements and one statement changes,
+then: the exact diagnosed pair returns for review and settlement records both current hashes.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: 'Open `contradiction` and `duplicate-requirement` diagnostics are sticky pairs: a requirement also pairs with every partner such a diagnostic ties it to, so editing one side of a known pair always re-judges the other. A requirement''s candidates are its neighbors and sticky partners without a current `pairs/` decision. Resolving a pair writes the decision with both statement hashes (`verdict: consistent`, or `diagnosed` when the session filed a diagnostic on the pair), so the pair derives from neither side again until one statement changes.'

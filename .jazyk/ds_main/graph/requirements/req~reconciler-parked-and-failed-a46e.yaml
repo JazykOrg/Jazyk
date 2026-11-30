@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-parked-and-failed-a46e
+statement: Build progress and local run state preserve parked goals until later local compilation resumes. A parked goal still counts as open.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/parked-and-failed
+  quote: 'Parked is a build''s progress, failed is the graph''s. Neither is a stored work queue. - Parked goals live in the build that parked them ([a build''s progress](./graph.md#a-builds-progress)): in memory and in the build''s run file while it runs, then in the machine-local `local/run.yaml` when it ends, so the next `jazyk compile` on that machine resumes them, or in the host''s database for a hosted build paused and resumed. They count as open in the verdict meanwhile (`incomplete`). Another checkout, which has no `run.yaml`, derives the same goals again from the same findings. Unfinished work is never silent, and it needs no committed record.'

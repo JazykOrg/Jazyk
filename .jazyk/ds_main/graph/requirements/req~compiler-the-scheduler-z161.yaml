@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-scheduler-z161
+statement: A GC goal is ready once the open or parked compile work blocking its cone under the linked GC gating rule has settled. Compile and GC interleave in bursts.
+entities:
+- ent:scheduler
+- ent:garbage-collection-goal
+- ent:compile-goal
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-scheduler
+  quote: |-
+    A GC goal is ready
+    when the open or parked compile work that blocks its cone under
+    [GC gating](./reconciler.md#gc-gating) has settled. Compile and GC interleave in bursts. Sessions run concurrently,
+    synchronized only by their commits ([concurrent work](./control-plane.md#concurrent-work)).

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-the-trace-41h6
+requirement: req:wasm-the-trace-p7w5
+statement: A model streams content and reasoning around a native tool call. The page shows the deltas while tool arguments remain in the native tool-call channel.
+when: A model streams content and reasoning around a native tool call.
+then: The page shows the deltas while tool arguments remain in the native tool-call channel.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-trace
+  quote: The page can show answer and reasoning deltas while the harness awaits a complete validated model response. Tool arguments stay in the native tool-call channel.

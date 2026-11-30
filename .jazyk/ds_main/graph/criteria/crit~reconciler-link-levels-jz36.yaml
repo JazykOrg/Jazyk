@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-link-levels-jz36
+requirement: req:reconciler-link-levels-jkrv
+statement: Given root extraction is parked, a linked level-one document is dirty and another document is unreachable, level-one extraction waits for the root level and unreachable documents run after the reachable levels.
+given: Given root extraction is parked, a linked level-one document is dirty and another document is unreachable,
+then: level-one extraction waits for the root level and unreachable documents run after the reachable levels.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/link-levels
+  quote: '- The root documents are level 0. A document''s level is one more than the lowest level of any document linking to it. - The root documents run first, so the core vocabulary exists before anything else asks for it; then their children; then the next level. A document''s level is reached when every document in an earlier level has no open or parked tier 1 goal. - Documents unreachable by links run last, in path order.'

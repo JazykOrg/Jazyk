@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-emitters-0yeb
+statement: Deployment uses member artifacts and valued attributes as shared placement nodes. Curated membership supplies its topology.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`deployment`: the member entities as `artifact`s. Every attribute with a `value` on a member is a placement: the artifact sits inside a `node` labeled `<value> <name>` (`region = EU` → `node "EU region"`), and members sharing a placement share the node. A member without valued attributes is a bare artifact. Nothing synthesizes topology: the picture holds only what prose stated. There is no default deployment view; membership is curated, so what counts as a placement is the curator''s choice of members.'

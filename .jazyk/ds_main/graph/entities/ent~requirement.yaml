@@ -1,0 +1,35 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:requirement
+name: Requirement
+not_about:
+- req:abstract-entity-the-fan-out-x3kj
+- req:benchmark-deferred-cases-z59f
+- req:benchmark-graded-skills-sdjw
+- req:benchmark-offline-pair-ranking-n649
+- req:bind-47m2
+- req:bind-gate-7g28
+- req:bind-gqt2
+- req:bind-the-bind-goal-85q0
+- req:bind-the-bind-goal-r8er
+- req:bind-what-the-model-sees-82gv
+- req:cases-case-format-a590
+- req:cli-jazyk-test-5e9x
+- req:compilation-review-and-author-pw2j
+- req:context-axes-bzy5
+- req:context-axes-ce6k
+- req:context-tools-7et7
+- req:criterion-fields-93yh
+- req:criterion-what-a-good-criterion-61ja
+- req:declare-edges-hints-4e7d
+- req:decompile-the-self-check-35bc
+- req:dedupe-candidates-tools-fd7e
+- req:derive-criteria-created-when-mdvm
+- req:derive-criteria-gate-kbbt
+- req:diagnostic-answers-w7ay
+definition: A requirement is one atomic obligation about one or more entities, written as a free-form statement.
+parent: ent:semantic-graph
+mentions:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements
+  quote: A statement is the text of a [requirement](../model/requirement.md)

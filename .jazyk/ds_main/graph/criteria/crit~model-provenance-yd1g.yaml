@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-provenance-yd1g
+requirement: req:model-provenance-0as4
+statement: Add a requirement that refers to a derived entity, then record an explicit naming mention. Only the latter replaces its independent provenance with quote support.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/provenance
+  quote: 'Entity: `mentions` is the quote form, a list because a concept is mentioned in many places. An entity no document states carries `provenance` (`derived` or `decree`), whatever mentions its requirements add by reference. A mention that names the entity removes it: an `upsert_entity` whose `mention` names it, or an accepted ratification proposal. That is the flip to `quote`. See [entity fields](./model/entity.md#fields).'

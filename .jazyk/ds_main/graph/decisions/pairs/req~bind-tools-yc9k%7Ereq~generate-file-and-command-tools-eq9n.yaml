@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-tools-yc9k~req:generate-file-and-command-tools-eq9n
+verdict: consistent
+statements:
+  req:bind-tools-yc9k: 50dfa59599a9c85f
+  req:generate-file-and-command-tools-eq9n: 6588cccd0807e558

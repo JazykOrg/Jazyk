@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-04pe
+requirement: req:criterion-zkk6
+statement: For a stated failure path, inspect the criterion used to verify it. It identifies the concrete triggering input and an outcome the observer can check.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion
+  quote: 'A criterion is the observable evidence that one [requirement](./requirement.md) is met: a concrete input and its outcome, a boundary, the failure path, a measured threshold.'

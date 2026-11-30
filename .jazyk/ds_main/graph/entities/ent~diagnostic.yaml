@@ -1,0 +1,22 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:diagnostic
+name: Diagnostic
+not_about:
+- req:document-proof-evaluation-x1d3
+- req:gen-rows-recorded-over-an-open-1hh3
+- req:gen-rows-recorded-over-an-open-f4bf
+- req:lsp-commands-n3g7
+- req:mcp-the-work-loop-60bs
+- req:model-provenance-2jrh
+- req:reconciler-pairs-2fte
+- req:rejudge-pair-created-when-f4md
+- req:review-entity-gate-xkrb
+- req:review-entity-gate-yk8m
+- req:scopes-scope-in-the-natural-key-0nxy
+- req:workflows-execution-ape7
+parent: ent:semantic-graph
+mentions:
+- doc: docs/main.md
+  section: /jazyk/compiler
+  quote: as diagnostics along the way

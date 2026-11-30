@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-agent-run-benchmarks-8pqq
+requirement: req:benchmark-agent-run-benchmarks-8pm8
+statement: Given an agent case has a known number of tool calls, the report uses that count for rounds, records the runtime agent and leaves token use null.
+given: Given an agent case has a known number of tool calls,
+then: the report uses that count for rounds, records the runtime agent and leaves token use null.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: 'Grading is identical to an endpoint run with two substitutions, both recorded on the entry: the runtime is `agent` (the external-agent column), and rounds count the agent''s tool calls per case (tokens are unknowable from outside the agent and stay null).'

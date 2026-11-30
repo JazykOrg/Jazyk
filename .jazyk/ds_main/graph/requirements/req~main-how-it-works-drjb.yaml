@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-how-it-works-drjb
+statement: 'The semantic graph stores four authored kinds: entities, requirements, criteria, and views.'
+entities:
+- ent:jazyk
+- ent:semantic-graph
+- ent:entity
+sources:
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: 'Four authored kinds live in the [graph store](./compiler/graph.md): entities, requirements (free-form [statements](./compiler/concepts/statements.md), with verbatim quotes for obligations extracted from prose), [criteria](./compiler/model/criterion.md) (the observable evidence one requirement is met), and [views](./compiler/model/view.md) (what one diagram includes).'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-source-independent-tgrv~req:gen-requirement-source-locations-aa5c
+verdict: consistent
+statements:
+  req:criterion-source-independent-tgrv: 3afe694e9eb9adda
+  req:gen-requirement-source-locations-aa5c: e51e125dd9eb9034

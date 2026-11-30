@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-changesets-9z20
+statement: A crash, disconnect, stop, or exhausted session preserves the staged changeset. Explicit completion commits it and explicit abandonment discards it.
+entities:
+- ent:graph-store
+- ent:session
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/changesets
+  quote: A crash, disconnect, stopped session, or exhausted session preserves its changeset. Only explicit completion commits it. Explicit abandonment discards staged content.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-declarative-prose-zzeg
+requirement: req:statements-declarative-prose-fqyb
+statement: Extract an obligation that mentions a threshold only as a detail. The resulting statement keeps that threshold and extraction adds no separate entity for it.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: Anything else a statement merely mentions (a field, threshold, or value) stays requirement detail, carried in the statement text, until statements are about it directly.

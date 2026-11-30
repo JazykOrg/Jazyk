@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-local-tnjy~req:jazyk-folder-random-tmp-qwtq
+verdict: consistent
+statements:
+  req:jazyk-folder-local-tnjy: 68820402cab58a09
+  req:jazyk-folder-random-tmp-qwtq: 761ede75032eacf0

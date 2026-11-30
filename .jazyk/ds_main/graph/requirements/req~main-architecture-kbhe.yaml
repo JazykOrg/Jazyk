@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-architecture-kbhe
+statement: The parser supplies its result to the reconciler.
+entities:
+- ent:parser
+- ent:reconciler
+edges:
+- a: ent:parser
+  b: ent:reconciler
+  type: association
+sources:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Parser --> Board;

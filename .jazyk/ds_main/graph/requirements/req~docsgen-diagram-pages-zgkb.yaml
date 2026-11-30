@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-diagram-pages-zgkb
+statement: Each authored diagram gets a page with description, purpose, provenance, render status, member legend and detailed links.
+entities:
+- ent:documentation-generation
+- ent:diagram
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/diagram-pages
+  quote: A page exists for each authored diagram. It carries purpose, description, provenance, rendering, member legend and explicit links to detail or phases.

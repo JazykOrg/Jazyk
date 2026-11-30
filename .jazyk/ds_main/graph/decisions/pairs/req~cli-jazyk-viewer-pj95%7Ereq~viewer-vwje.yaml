@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-viewer-pj95~req:viewer-vwje
+verdict: consistent
+statements:
+  req:cli-jazyk-viewer-pj95: 632b96d81c8531b5
+  req:viewer-vwje: d93c4fdc6ccd9bca

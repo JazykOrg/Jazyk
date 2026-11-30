@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:levels-levels-eba8~req:reconciler-fan-out-3grm
+verdict: consistent
+statements:
+  req:levels-levels-eba8: 16abd8a4b99c2b7d
+  req:reconciler-fan-out-3grm: 0a77e563193104cf

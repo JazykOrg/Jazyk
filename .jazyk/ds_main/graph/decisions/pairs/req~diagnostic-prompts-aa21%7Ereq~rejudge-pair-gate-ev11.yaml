@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-prompts-aa21~req:rejudge-pair-gate-ev11
+verdict: consistent
+statements:
+  req:diagnostic-prompts-aa21: 1e8f2cb09a646fc7
+  req:rejudge-pair-gate-ev11: 55fb0427089f3192

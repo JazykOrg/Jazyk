@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-writes-and-unreadable-bk3q
+requirement: req:graph-writes-and-unreadable-r477
+statement: Given a commit is instrumented at filesystem boundaries, it replaces destination files from flushed sibling temporaries and syncs the directory before and after the final build-status replacement.
+given: Given a commit is instrumented at filesystem boundaries,
+then: it replaces destination files from flushed sibling temporaries and syncs the directory before and after the final build-status replacement.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/writes-and-unreadable-files
+  quote: Every file the store writes (a node file, a decision, a source, a journal entry, `local/build.yaml`) lands through a sibling temporary file renamed into place, so a reader or a crash never sees a half-written file. The temporary file is flushed to disk (`fsync`) before the rename, and the directories the renames landed in are flushed before and after `local/build.yaml` is written, so a crash never leaves an empty file or a commit point ahead of the files it covers.

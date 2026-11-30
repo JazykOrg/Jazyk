@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-dirty-state-and-5mnv
+requirement: req:document-sets-dirty-state-and-twbx
+statement: Open a project with two resolved sets and query their summaries and one graph. Project-level scheduling sees both summaries, while the graph request stays scoped to the chosen set.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/dirty-state-and-execution
+  quote: The reconciler continues to operate on one resolved set. Project orchestration opens stores as needed, assembles summaries, routes operations, and serializes jobs. Opening a project loads every definition and summary, not every graph into an agent prompt. Graph access stays explicit and subject to existing context budgets.

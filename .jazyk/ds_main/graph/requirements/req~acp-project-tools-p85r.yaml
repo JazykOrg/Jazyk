@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-project-tools-p85r
+statement: Only a human can remove manual compile or generation release gates. The settings tool returns needs-human and points to the applicable UI, command or TOML paths. Settings gate additions remain available and document-set selection has separate tools.
+entities:
+- ent:acp-agent
+- ent:mcp-server
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/project-tools
+  quote: |-
+    `auto` for `workflow.compile` or
+      `workflow.generate` lets work run with no release, so it needs a human: the tool
+      refuses it (`needs-human`) and the message names the human paths (the GUI's
+      workflow toggle, `/config workflow.compile auto` typed in chat, or `[workflow]` in
+      `jazyk.toml`). No tool call asks a human mid-call, so a model cannot carry that
+      approval. `manual` stays editable: it only adds a gate. Document-set selections use the document-set tools.

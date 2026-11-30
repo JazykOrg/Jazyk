@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-coverage-as-a-graph-query-xcpw
+requirement: req:gen-coverage-as-a-graph-query-vgvv
+statement: Given a deliverable contains an eligible file not named by any binding, the unclaimed report includes it and exposes the corresponding unattached measure.
+given: Given a deliverable contains an eligible file not named by any binding,
+then: the unclaimed report includes it and exposes the corresponding unattached measure.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/coverage-as-a-graph-query
+  quote: |-
+    The inverse query, deliverable files no binding names, is the
+    [unclaimed report](./bind.md#the-unclaimed-report), and its per-entity slice is the
+    `files` part of the [unattached remainder](#the-unattached-remainder).

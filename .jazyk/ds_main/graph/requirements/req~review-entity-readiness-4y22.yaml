@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:review-entity-readiness-4y22
+statement: Entity review waits for all open or parked tier-zero and tier-one work. Batch with neighboring review and pair work when local, ordering pair goals before review and including open lookalike reviews.
+entities:
+- ent:entity-review
+sources:
+- doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/readiness
+  quote: '- Tier 2: ready when no tier 0 or 1 goal is open or parked ([readiness](../reconciler.md#readiness)). The entity''s statements are final for this build before they are read as a whole. - Locality is the node neighborhood ([batching](../reconciler.md#batching)): the entity''s review batches with the `rejudge-pair` goals on its requirements and with the reviews of entities sharing requirements or relationships; pairs come first in the batch order. The review of a lookalike candidate batches with this one when it is open, so one session judges the merge from both sides.'

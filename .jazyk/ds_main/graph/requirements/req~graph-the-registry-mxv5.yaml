@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-registry-mxv5
+statement: Minimum derived grouping size is enforced by the sweep. Level views use standard structural member and edge limits.
+entities:
+- ent:structural-limits
+- ent:grouping
+- ent:containment-level
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: 'Minimum membership is not a limit row: a derived grouping with fewer than two children dissolves in [the sweep](#the-sweep). `members-per-structural-view` and `edges-per-view` bound every level view too, and an over-limit level view renders with its largest subtrees auto-collapsed like any other ([level views](./diagrams.md#level-views)).'

@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-generation-8yq7
+statement: An empty source selection disables criterion derivation, binding, generation and verification. Source patterns limit generation file tools, unclaimed discovery and decompilation; document files and standard excluded directories remain protected.
+entities:
+- ent:document-set
+- ent:jazyk
+- ent:decompilation
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/generation
+  quote: A set's `source` is the generation scope. An empty `source` disables `derive-criteria`, bind, generate, and verify work for the set ([project configuration](./document-sets.md#project-configuration)). The `source` patterns scope which files count as implementation for generation file tools, the [unclaimed report](../consumers/bind.md#the-unclaimed-report), and [decompilation](../consumers/decompile.md). Files any set claims as documents never count, and the standard exclusions apply (the out directory, hidden directories except the [allowed project scaffolding](./document-sets.md#matching-and-file-roles), `target`, and `node_modules`).

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-hints-cxb9
+requirement: req:bind-hints-60tz
+statement: When adding tests for an untested requirement and its criteria, the session uses the separate names suggested for them by begin_binding.
+kind: positive
+source:
+  doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/hints
+  quote: '- For new tests, use the names suggested by `begin_binding` for the requirement and its criteria. Keep existing tests'' recorded names and exact selectors ([traceability](../../consumers/gen.md#traceability)). - Whether the medium is decided. When it is not, this session decides it ([the medium](../../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)), because a test is written in the medium''s toolchain. - The call that resolves the kind: `begin_binding` with this requirement, then `record_binding`.'

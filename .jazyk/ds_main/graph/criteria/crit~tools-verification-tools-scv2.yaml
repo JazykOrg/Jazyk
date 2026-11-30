@@ -1,0 +1,25 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-verification-tools-scv2
+requirement: req:tools-verification-tools-d34q
+statement: Verification lists actionable ledger rows in deterministic order with distinct reasons for missing artifacts, stale evidence, and failed verdicts, excluding deleted requirement IDs.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/verification-tools
+  quote: |-
+    Verification runs the tests the ledger records and feeds verdicts back. Same worker
+    model: `jazyk test` is the built-in worker; any MCP agent is another. These tools write
+    only the ledger, never the graph.
+
+    - `verification_tasks({filter?, entity?})`: rows needing action, the targets of the
+      open [`verify`](./goals/verify.md) goals, with their derived
+      [status](../consumers/gen.md#status-is-derived-never-stored) and a `reason`
+      (`not-generated`, `artifact-gone`, `never-run`, `requirement-changed`,
+      `test-changed`, `code-changed`, `runner-failed`). A `failing` row is a finding for
+      the author, never a reason: it is listed again only when its test or files change
+      ([created when](./goals/verify.md#created-when)). Requirements the graph holds but the
+      ledger does not appear as `missing`, so ungenerated work is never silent. Rows whose
+      requirement left the graph are not listed: they are not work, and the next
+      `record_generation` [prunes them](../consumers/gen.md#deletion-prunes-the-ledger).
+      Deterministic; no model involved.

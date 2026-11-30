@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-emitters-fsvz
+statement: Membership is explicit members plus query matches minus exclusions. Missing members are skipped and retraced.
+entities:
+- ent:renderer
+- ent:diagram
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: Members are the view's explicit list plus its query's matches at the snapshot, minus `excluded` ([membership](./model/view.md#membership)). A listed member the graph no longer holds is skipped; the [`retrace`](./goals/retrace.md) goal repairs the view.

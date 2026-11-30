@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-verification-overlay-wqe3
+requirement: req:viewer-verification-overlay-y2dw
+statement: After a locally runnable requirement test records a changed result, a fresh viewer render reflects that new evidence status for its requirement.
+kind: positive
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer/verification-overlay
+  quote: The overlay is read-only and deterministic. Rerunning `jazyk test` and re-rendering the viewer is the whole refresh loop.

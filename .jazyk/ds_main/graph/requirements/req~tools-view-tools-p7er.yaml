@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-view-tools-p7er
+statement: View update replaces supplied fields or applies membership deltas. Empty collections clear prior state, except empty members counts as omitted with a nonempty membership delta. Nonempty replacement and nonempty membership deltas are mutually exclusive. Clear_excluded clears prior exclusions before exclude entries are applied, and omitted fields remain unchanged.
+entities:
+- ent:mcp-write-tools
+- ent:diagram
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/view-tools
+  quote: |-
+    `update_view({id, title?, members?, add_members?, remove_members?, query?,
+      collapse?, exclude?, clear_excluded?, purpose?, description?, area?, relationships?, labels?,
+      notes?, groups?, layout?, fragments?, links?, reasoning})` edits the authored
+      definition. Empty lists clear collections. An empty `members` with a nonempty
+      `add_members` or `remove_members` counts as omitted. A nonempty `members` with
+      either nonempty delta is refused. `clear_excluded: true` clears prior exclusions
+      before applying `exclude`, so an empty list can remove all exclusions. Omitted
+      fields remain unchanged.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-scheduling-6y3b
+statement: After a session ends, a build derives fresh goals and fills available slots. Unresolved goals spend a retry when the batch fails to commit.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: '- When a session ends, re-derive the board and fill the free slots. - A session that ends without landing its batch, a commit conflict it did not repair included, follows the [retry rule](#parked-and-failed): goals another commit resolved count as resolved, and the rest spend one of their four attempts.'

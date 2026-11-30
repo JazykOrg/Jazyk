@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-policy-rexx
+requirement: req:context-policy-ywbt
+statement: A dirty section load exposes body, coverage and attached facts, prefixes added lines with plus, and lists removed lines below the body.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'For a section: the body (`raw`), the coverage state, the requirements sourced from it, and the entities it mentions; a dirty section renders with the diff its `section-dirty` records carry marked: each added line prefixed `+ `, the removed lines listed under the body.'

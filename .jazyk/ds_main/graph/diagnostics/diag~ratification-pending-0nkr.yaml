@@ -1,0 +1,26 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-0nkr
+rule: ratification-pending
+severity: info
+subjects:
+- ent:validation-gates
+message: ent:validation-gates is derived and no document states it.
+reasoning: The Graph store checks graph mutations and goal outcomes at staging and commit through validation gates. The exact Graph store-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:graph-store, req:graph-validation-gates-080n, req:graph-validation-gates-1xzg, req:graph-validation-gates-2cs3, req:graph-validation-gates-680s, req:graph-validation-gates-8199, req:graph-validation-gates-8gck, req:graph-validation-gates-9ktq, req:graph-validation-gates-b453, req:graph-validation-gates-bgev, req:graph-validation-gates-dkw5, req:graph-validation-gates-dn4h, req:graph-validation-gates-dnhe, req:graph-validation-gates-e2ra, req:graph-validation-gates-j82t, req:graph-validation-gates-k5t5, req:graph-validation-gates-k974, req:graph-validation-gates-kzww, req:graph-validation-gates-nn6s, req:graph-validation-gates-pq7r, req:graph-validation-gates-q90g, req:graph-validation-gates-qx7e, req:graph-validation-gates-th1m, req:graph-validation-gates-vsbm)
+lifecycle: resolved
+prompt:
+  question: 'Should docs/compiler/graph.md state it? "Validation gates: The Graph store checks graph mutations and goal outcomes at staging and commit through validation gates."'
+  options:
+  - label: Insert into docs/compiler/graph.md /graph-store/validation-gates
+    edit:
+      doc: docs/compiler/graph.md
+      section: /graph-store/validation-gates
+      old_text: ''
+      new_text: 'Validation gates: The Graph store checks graph mutations and goal outcomes at staging and commit through validation gates.'
+  - label: Retract
+    answer: retract
+  freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/graph.md /graph-store/validation-gates
+  status: applied

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-skill-gated-f826
+requirement: req:agent-workflows-skill-gated-ep07
+statement: Inspect policy, instructions, catalogs and tool descriptions before and after opening a skill. General text names only core tools and skill content names only core or its own tools.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/skill-gated-tools
+  quote: A text names only tools its reader can see. The main policy, the serving instructions, the skill catalog and the core tool descriptions name core tools. They reach a locked workflow through its skill. A skill body, and the description of every tool listed after reading only that skill, name core tools and that skill's tools.

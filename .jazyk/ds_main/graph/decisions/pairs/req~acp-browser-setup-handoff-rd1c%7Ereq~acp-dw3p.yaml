@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-browser-setup-handoff-rd1c~req:acp-dw3p
+verdict: consistent
+statements:
+  req:acp-browser-setup-handoff-rd1c: 15ffcd20126f8cb3
+  req:acp-dw3p: 80502429b288a3e2

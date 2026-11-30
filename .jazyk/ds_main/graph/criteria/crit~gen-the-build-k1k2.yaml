@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-build-k1k2
+requirement: req:gen-the-build-rtzm
+statement: Given a later goal adds a part to a built deliverable, its package includes the shared build entry point and the session extends that entry to assemble the new part.
+given: Given a later goal adds a part to a built deliverable,
+then: its package includes the shared build entry point and the session extends that entry to assemble the new part.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-build
+  quote: |-
+    - What the build runs is a [support file](#file-ownership-and-conventions), never an
+      entity's own file. One artifact is assembled from every entity's part, and an entry
+      point owned by the entity that happened to generate first would freeze the artifact
+      at that entity's part: no later session may write into it. So the entry belongs to the
+      deliverable, its current content travels in every goal package, and each session
+      returns it updated so the artifact includes its part too. The convention the entry
+      uses to include a part (a function it calls, a list it reads) is the generator's,
+      visible to every later session in the entry itself.

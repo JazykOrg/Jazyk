@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-project-2j37
+statement: Compiler document and source wildcards skip listed agent context filenames; exact path rules may select them.
+entities:
+- ent:document-set
+- ent:agent-context
+- ent:compiler
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: 'Agent instruction files (`AGENTS.md`, `AGENTS.override.md`, `CLAUDE.md`, `CLAUDE.local.md`, `GEMINI.md`, in any folder) are matched only by a pattern that names the file without a wildcard, e.g. `docs/AGENTS.md`. Wildcard patterns in `docs` and `source` skip them: they are instructions to agents ([agent context](../frontends/agent-context.md#not-compiler-input)), not prose about the project or its deliverable.'
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/the-jazyk-section-of-agents-md/not-compiler-input
+  quote: Agent instruction files (`AGENTS.md`, `AGENTS.override.md`, `CLAUDE.md`, `CLAUDE.local.md`, `GEMINI.md`) are matched only by a document set pattern that names the file without a wildcard. A `**/*.md` set does not compile them ([document sets](../compiler/document-sets.md#project-configuration)).

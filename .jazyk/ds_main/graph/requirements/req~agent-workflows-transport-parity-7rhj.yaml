@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-transport-parity-7rhj
+statement: The compiler strips its managed block when reading project rule files to avoid duplicate injection and preserves human instructions. Hosted updates require the corresponding Cloud compiler revision.
+entities:
+- ent:acp-agent
+- ent:compiler
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/transport-parity
+  quote: The compiler strips the managed section when reading the project's instruction files, because that policy is already injected. Human rules remain intact. - Cloud must use a compiler revision containing these changes. A local rebuild does not update a deployed Cloud service.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-agent-setup-202y~req:mcp-agent-setup-35hk
+verdict: consistent
+statements:
+  req:mcp-agent-setup-202y: 7c9c3b8c1dae1ab9
+  req:mcp-agent-setup-35hk: affb3cb0c8e1eec3

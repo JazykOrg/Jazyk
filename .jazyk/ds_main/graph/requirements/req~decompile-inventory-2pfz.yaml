@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-inventory-2pfz
+statement: Drafting sessions inspect inventory and source for module boundaries, public interfaces, and entry points. Tests are the primary observed evidence.
+entities:
+- ent:decompilation
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/inventory
+  quote: |-
+    The drafting session inspects the inventory and source files for module boundaries,
+    public interfaces, and entry points. Test names and their assertions supply the
+    primary evidence of observed behavior.

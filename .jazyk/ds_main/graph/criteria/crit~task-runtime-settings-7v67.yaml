@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-settings-7v67
+requirement: req:task-runtime-settings-bkqe
+statement: Given a saved task declares a traversal path as a product pattern, task validation rejects it and reports the task, field and pattern rather than staging the task.
+given: Given a saved task declares a traversal path as a product pattern,
+then: task validation rejects it and reports the task, field and pattern rather than staging the task.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/settings
+  quote: Protected compiler state, secrets, unsafe symlinks, traversal paths, device files, and conflicting classifications are refused. Cache never overwrites input. Use `cwd = "."` for the project root. An identical pattern cannot appear twice, including across `products`, `cache`, and `reports`. Put test report patterns in `reports`. Validation errors name the offending task, field, and pattern, including both fields when a pattern is repeated.

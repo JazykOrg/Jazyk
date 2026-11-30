@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-opaque-inputs-w0z5
+requirement: req:alignment-opaque-inputs-5rgk
+statement: Given an opaque input at a stable reference changes its envelope hash, alignment detects the change and still rejects a generated-envelope excerpt as a quote home.
+given: Given an opaque input at a stable reference changes its envelope hash,
+then: alignment detects the change and still rejects a generated-envelope excerpt as a quote home.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment/opaque-inputs
+  quote: |-
+    A blob participates in change detection by its envelope hash and stable file
+    reference. Alignment never searches its generated context as a quote home or
+    matches its contents as prose. A referring sentence remains anchored in its
+    authored document even when repeated in an input envelope.

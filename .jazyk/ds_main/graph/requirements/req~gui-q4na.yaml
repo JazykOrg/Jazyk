@@ -1,0 +1,26 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-q4na
+statement: A project opens every document set. Graph operations address a set while project file operations share physical files and expose their memberships.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api
+  quote: A project opens all [document sets](../compiler/document-sets.md). Graph operations address one set explicitly. Each set owns `.jazyk/<set-id>/`; project file operations share the physical files and report every membership. The document-set contract defines configuration, aggregate reads, management commands, and grouped compilation.
+- doc: docs/frontends/mcp.md
+  section: /mcp
+  quote: A project opens all [document sets](../compiler/document-sets.md). Graph operations address one set explicitly. Each set owns `.jazyk/<set-id>/`; project file operations share the physical files and report every membership.
+- doc: docs/frontends/cli.md
+  section: /cli
+  quote: A project opens all [document sets](../compiler/document-sets.md). Graph operations address one set explicitly. Each set owns `.jazyk/<set-id>/`; project file operations share the physical files and report every membership.
+- doc: docs/frontends/acp.md
+  section: /acp
+  quote: |-
+    A project opens all [document sets](../compiler/document-sets.md). Graph operations address one set
+    explicitly. Each set owns `.jazyk/<set-id>/`; project file operations share the
+    physical files and report every membership. The document-set contract defines
+    configuration, aggregate reads, management commands, and grouped compilation.
+- doc: docs/compiler/control-plane.md
+  section: /control-plane
+  quote: A project opens all [document sets](./document-sets.md). Graph operations address one set explicitly. Each set owns `.jazyk/<set-id>/`; project file operations share the physical files and report every membership.

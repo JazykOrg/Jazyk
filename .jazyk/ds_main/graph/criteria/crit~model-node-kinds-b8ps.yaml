@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-node-kinds-b8ps
+requirement: req:model-node-kinds-qme5
+statement: Open a use-case view and a sequence view over the same documented requirements. Ordering supplies the use-case flow and the requirements’ entities supply the participants.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: 'A use case is a view: an ordered set of requirements (the flow) whose entities give the participants. An interaction is the same members in a `sequence` view.'

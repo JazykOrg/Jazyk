@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:judgment-disposition-of-an-xf94~req:place-anchors-gate-xgad
+verdict: consistent
+statements:
+  req:judgment-disposition-of-an-xf94: b2cc017cd75b4979
+  req:place-anchors-gate-xgad: 1c8549b4d9639f9c

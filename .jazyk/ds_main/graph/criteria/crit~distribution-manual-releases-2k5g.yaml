@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-manual-releases-2k5g
+requirement: req:distribution-manual-releases-2s1e
+statement: Compare the manifest commit, version and hashes with the archive and package artifacts. Publication consumes those exact validated bytes.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: A manifest records the source commit, version and hashes. Publishing consumes those artifacts without rebuilding.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-workers-and-open-meag~req:workflows-execution-ape7
+verdict: consistent
+statements:
+  req:control-plane-workers-and-open-meag: d67062e744f20553
+  req:workflows-execution-ape7: edd5cfff0f5208ba

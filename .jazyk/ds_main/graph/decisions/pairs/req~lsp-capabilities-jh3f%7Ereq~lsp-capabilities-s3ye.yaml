@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:lsp-capabilities-jh3f~req:lsp-capabilities-s3ye
+verdict: consistent
+statements:
+  req:lsp-capabilities-jh3f: ec1eeec9a76bc265
+  req:lsp-capabilities-s3ye: f24b89de9295a11b

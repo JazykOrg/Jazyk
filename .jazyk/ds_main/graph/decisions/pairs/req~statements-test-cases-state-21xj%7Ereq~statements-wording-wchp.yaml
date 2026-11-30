@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-test-cases-state-21xj~req:statements-wording-wchp
+verdict: consistent
+statements:
+  req:statements-test-cases-state-21xj: f44ec4d819393ee5
+  req:statements-wording-wchp: 591fdd2d47980bd8

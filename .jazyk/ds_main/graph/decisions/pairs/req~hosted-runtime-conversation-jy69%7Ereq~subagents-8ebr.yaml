@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-conversation-jy69~req:subagents-8ebr
+verdict: consistent
+statements:
+  req:hosted-runtime-conversation-jy69: 33d5ca77be532b47
+  req:subagents-8ebr: a5045ce92fa95850

@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:deterministic-grading
+name: Deterministic grading
+definition: Deterministic grading evaluates observed sandbox evidence against the case assertions after the session finishes.
+parent: ent:benchmark
+mentions:
+- doc: docs/benchmark/cases.md
+  section: /cases/checks
+  quote: 'Deterministic grading: Deterministic grading evaluates observed sandbox evidence against the case assertions after the session finishes.'

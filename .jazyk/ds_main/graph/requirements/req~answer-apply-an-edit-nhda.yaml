@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-apply-an-edit-nhda
+statement: A changed requirement opens pair judgment and binding as usual. An accepted invented-choice sentence becomes documented input for later extraction.
+entities:
+- ent:jazyk
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/the-human-path/apply-an-edit
+  quote: 'Downstream goals derive from the graph change as usual: a revised requirement opens [`rejudge-pair`](./rejudge-pair.md) on its neighbors and [`bind`](./bind.md) on its row. An `invented-choice` accepted this way writes the choice into the documents, and the next build extracts it as a requirement, so the invention becomes specified.'

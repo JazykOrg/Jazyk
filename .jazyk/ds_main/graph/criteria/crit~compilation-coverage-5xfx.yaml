@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-coverage-5xfx
+requirement: req:compilation-coverage-hzaq
+statement: After a model claims covered for a section, inspect the persisted coverage. It records the assertion that the section is reflected in the graph.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/coverage
+  quote: '`covered`: the model claimed it; its content is reflected in the graph.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-grouping-by-component-1c3b~req:gen-the-entity-is-the-unit-of-mjy9
+verdict: consistent
+statements:
+  req:gen-grouping-by-component-1c3b: 31510c223dab12b0
+  req:gen-the-entity-is-the-unit-of-mjy9: 7ad0e30ab2426027

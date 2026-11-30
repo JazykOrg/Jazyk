@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-claude-md-and-qpnp
+statement: Refresh managed imports according to the shared AGENTS.md lifecycle and opt-outs, writing through an AGENTS.md symlink and restoring deleted managed imports when opted in.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/the-jazyk-section-of-agents-md/claude-md-and-gemini-md
+  quote: '- The import follows the section''s lifecycle: a missing import is appended and an existing import is refreshed. Deleting it does not opt out. - An `AGENTS.md` that is a link (e.g. to `CLAUDE.md`) is written through the link, so it stays a link. - The same opt-outs apply.'

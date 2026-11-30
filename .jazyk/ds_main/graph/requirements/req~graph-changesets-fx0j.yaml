@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-changesets-fx0j
+statement: Diagram files refresh at commit, and requirements documents regenerate at the build tail.
+entities:
+- ent:graph-store
+- ent:renderer
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/changesets
+  quote: 'the renderer rewrites `derived/diagrams/` ([rendering](./diagrams.md#rendering)). Docsgen is not part of a commit: the requirements documents regenerate in the build tail ([a build](./compilation.md#a-build)).'

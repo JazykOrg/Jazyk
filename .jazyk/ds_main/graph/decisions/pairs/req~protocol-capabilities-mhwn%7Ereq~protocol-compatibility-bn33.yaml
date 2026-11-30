@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:protocol-capabilities-mhwn~req:protocol-compatibility-bn33
+verdict: consistent
+statements:
+  req:protocol-capabilities-mhwn: 2624e3fde5fd6c6c
+  req:protocol-compatibility-bn33: 9c396bab3d7f2218

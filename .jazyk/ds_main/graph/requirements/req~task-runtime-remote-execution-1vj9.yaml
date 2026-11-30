@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-remote-execution-1vj9
+statement: Send local snapshot and return products under revision checks. Hosted source remains intact. MCP and ACP share the adapter; local execution needs no account and remote failure never silently changes backend.
+entities:
+- ent:task-execution
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/remote-execution-from-a-local-engine
+  quote: The local snapshot is the run input; retained products return to the local project with revision checks. The Cloud project's source is not replaced. MCP and ACP use this adapter through the same runtime tools. No Cloud account is needed when no remote endpoint is selected. Remote failure never selects a local shell or another provider automatically.

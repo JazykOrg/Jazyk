@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:main-how-it-works-7mrc~req:main-how-it-works-fy13
+verdict: consistent
+statements:
+  req:main-how-it-works-7mrc: dc71dfbd5678d1f1
+  req:main-how-it-works-fy13: 1ccb263dafc56f42

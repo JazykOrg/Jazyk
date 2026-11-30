@@ -1,0 +1,23 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-recx
+statement: Binding replies and verification_tasks with filter all expose evidenceProvenance separately for the headline and criteria. Report runtime-sealed with runId and inputDigest for validated receipts, caller-reported for a caller verdict, engine-observed for Jazyk verification or task report import, and untracked for verdicts without a persisted origin.
+entities:
+- ent:generation-ledger
+- ent:binding
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: |-
+    Binding replies and `verification_tasks(filter: "all")` expose
+    `evidenceProvenance` for the headline and each criterion. Each entry
+    reports its `kind`:
+
+    - `runtime-sealed` identifies a validated binding receipt with `runId`
+      and `inputDigest`.
+    - `caller-reported` identifies a verdict supplied by a tool caller.
+    - `engine-observed` identifies a verdict produced by Jazyk's verification
+      or task report import under its existing execution contract.
+    - `untracked` indicates no persisted origin for the verdict, including
+      older rows.

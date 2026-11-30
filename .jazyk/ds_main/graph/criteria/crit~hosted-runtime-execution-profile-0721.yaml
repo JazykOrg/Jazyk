@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-execution-profile-0721
+requirement: req:hosted-runtime-execution-profile-xazs
+statement: Attempt programmatic verification in a Workspace whose execution has no injected task runtime. The row remains pending CI, without a manufactured outcome or running a host command.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: An injected task runtime runs saved finite tasks in isolated containers. Programmatic tests and builds use `task:<id>` and the same report and product import rules as local execution. Without an injected runtime, programmatic rows remain in `pendingCi` without a pass or fail. LLM verification uses the supplied model transport and files in the snapshot. `POST /api/jobs` supports `compile`, `gen`, `verify`, and `audit`. Source and test generation edit virtual files through the same tool gates. See [task runtimes](./task-runtime.md).

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-v2a5
+statement: Every MCP compilation batch retains its own open changeset across calls. Batch selection follows the control plane contract.
+entities:
+- ent:compilation-over-mcp
+- ent:control-plane
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: Each goal batch retains its own open changeset between calls. The [control plane](#the-control-plane-over-mcp) defines how a call chooses its batch when several are open. The compile lifecycle uses the following tools.

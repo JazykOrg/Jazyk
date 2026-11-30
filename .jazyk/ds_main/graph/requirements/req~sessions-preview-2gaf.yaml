@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-preview-2gaf
+statement: Session transcripts retain per-round prompt rendering. Preview for ratify and answer presents human obligations in place of a worker prompt.
+entities:
+- ent:session-trace
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/preview
+  quote: The transcript records the same rendering per round, so post-hoc review sees what the model saw, verbatim. `ratify` and `answer` goals have no session; for those, preview prints what the human owes instead of a prompt.

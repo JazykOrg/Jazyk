@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-coding-agent-selection-xbzs
+requirement: req:gui-coding-agent-selection-fjsx
+statement: The local inference credential is short-lived and inference-only, issued after browser authorization of the one-time challenge. The binary receives neither account cookies nor GitHub or provider credentials.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: Cloud inference for a local project runs through the binary. The browser authorizes a one-time challenge with its signed-in account. The binary exchanges its private proof for a short-lived inference credential. It never receives the account cookie, GitHub token, or provider key. The credential expires and is invalid when the issuing browser session expires or signs out. Its only authority is model inference.

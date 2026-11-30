@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-the-fan-out-bvsy
+statement: An oversized child level is grouped under the same node rather than split into node details. Create stable named grouping entities with derived provenance from members, a definition, the shared former parent, and no mentions.
+entities:
+- ent:grouping
+- ent:containment-level
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant
+  quote: A level is a node's direct children ([levels](../concepts/levels.md#levels)); the top level of a scope is its parentless entities ([the scope root](../concepts/levels.md#the-scope-root)). When a level outgrows the `children-per-entity` limit, the goal derives on the node that holds it with the `fan-out` change, and the session groups the children into groupings under the node ([groupings](../concepts/levels.md#groupings)). The caps variant splits one node downward; the fan-out variant builds the level above its members. Both add structure with derived provenance and leave the ratification loop to push it into prose. A grouping is an entity with derived provenance from its members, a definition, the members' former parent as its parent, and no mentions; it persists across rebuilds, and only a crossed limit reopens it.

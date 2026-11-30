@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-a-build-abvj
+requirement: req:compilation-a-build-qdnp
+statement: Request Stop during an active build. It stops without a goal-failed outcome or a diagnostic about cancellation.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: Stop is not a failed session and creates no cancellation diagnostic.

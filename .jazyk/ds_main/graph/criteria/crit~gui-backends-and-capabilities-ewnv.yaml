@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-backends-and-capabilities-ewnv
+requirement: req:gui-backends-and-capabilities-vfrs
+statement: Capabilities describes model configuration or load state and tier. A built-in browser model is reader-tier and endpoint or server models are build-tier.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/backends-and-capabilities
+  quote: '`model`: `configured`, `in-page` (a model loaded in the tab), `loadable` (the tab can load one, on request), `needs-key`, or `none`. - `modelTier`: the loaded model''s tier, `build`, `chat`, or `reader` ([model sources](./wasm.md#model-sources)), or `null` with no model; an endpoint and the server''s model count as `build`, the browser''s built-in model as `reader`.'

@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:generation-and-verification-over
+name: Generation and verification over MCP
+definition: Generation and verification over MCP expose the binding, delivery and verification evidence workflows supported by each serving.
+parent: ent:mcp-server
+mentions:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: 'Generation and verification over MCP: Generation and verification over MCP expose the binding, delivery and verification evidence workflows supported by each serving.'

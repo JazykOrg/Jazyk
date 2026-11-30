@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-dual-write-tools-hh1z
+statement: Chat retraction removes the selected sentence and source in one changeset. Multiple sources require a section and an exact quote when that section has several sources. Retain the requirement while other sources remain. Removing its last quote deletes it and records dependent retrace work.
+entities:
+- ent:acp-agent
+- ent:requirement
+- ent:section
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/dual-write-tools
+  quote: |-
+    - `retract_requirement({id, reason, section?, quote?})` removes the selected
+      sentence and source in one changeset. A requirement with multiple sources needs
+      a `section` (`doc#section`). Give the exact `quote` when that section has several sources.
+      Other locations stay attached. Removing the last source from a quoted requirement deletes the
+      requirement. The deletion writes its
+      [change records](../compiler/graph.md#change-records), so a referencing view or
+      instance gets a `retrace` goal on the next build.

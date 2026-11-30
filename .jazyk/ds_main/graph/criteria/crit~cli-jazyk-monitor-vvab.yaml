@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-monitor-vvab
+requirement: req:cli-jazyk-monitor-2334
+statement: Monitor --once stays silent while no goal is ready, then prints exactly one notice for available work and exits 0.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-monitor
+  quote: 'One shot: `--once` blocks silently until the board holds a ready goal, prints that one notice, and exits 0.'

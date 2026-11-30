@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:rejudge-pair-readiness-ekz9
+statement: Pair judgment waits for tier zero and one to settle. Batch related pairs before nearby entity reviews and share already loaded requirement context.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/readiness
+  quote: '- Tier 2: ready when no tier 0 or 1 goal is open or parked ([readiness](../reconciler.md#readiness)). Both sides'' sections are settled before the statements are judged; a statement still being extracted is not worth judging. - Locality is the node neighborhood ([batching](../reconciler.md#batching)): a changed requirement''s pair goals batch together, and with the `review-entity` goals of the entities they share when the budget allows, pairs first in the batch order so the entity review sees the pairs'' verdicts. A changed requirement loaded once serves all its pairs.'

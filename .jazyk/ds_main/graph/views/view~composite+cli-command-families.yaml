@@ -1,0 +1,25 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:composite/cli-command-families
+area:
+  target: ent:cli
+  extent: area
+purpose: Where do project setup, compilation, deliverable work, inspection, and status commands belong?
+kind: composite
+title: CLI command families
+members:
+- ent:cli
+- ent:cli-compilation-and-release
+- ent:cli-generation-and-verification
+- ent:cli-graph-inspection
+- ent:cli-launcher
+- ent:cli-project-setup
+- ent:cli-status-and-spend
+query:
+  parent: ent:cli
+  depth: 1
+provenance:
+  derived:
+    from:
+    - ent:cli
+    reasoning: The CLI reference describes the launcher and setup separately from compilation and release, generation and verification, graph inspection, and status and spend. The view presents these as command families.

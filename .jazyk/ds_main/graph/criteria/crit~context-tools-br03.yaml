@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-tools-br03
+requirement: req:context-tools-3yey
+statement: With named expansion handles, jazyk context expands them before printing the same rendered target content that load returns.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/tools
+  quote: Outside a session, [`jazyk context <target>`](../frontends/cli.md#jazyk-context) prints exactly what `load` renders for a target, with `--expand` following named handles first. It is the debug window into the loaded set.

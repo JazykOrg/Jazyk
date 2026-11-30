@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-incremental-builds-00qv
+requirement: req:compilation-incremental-builds-qfva
+statement: Build twice with identical settled inputs. The second pass derives no work and makes no model calls.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: 'There is no separate incremental mode: - Nothing changed → empty dirty set → zero goals, zero LLM calls.'

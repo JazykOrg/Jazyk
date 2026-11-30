@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-enumerations-wtqt~req:statements-the-subject-is-ak72
+verdict: consistent
+statements:
+  req:statements-enumerations-wtqt: cded008aa6114413
+  req:statements-the-subject-is-ak72: 7a62c461707acedc

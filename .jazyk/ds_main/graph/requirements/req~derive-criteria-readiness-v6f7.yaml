@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:derive-criteria-readiness-v6f7
+statement: Criterion derivation is tier 4. It waits for open or parked tier 0–2 work and mandatory diagram review in the entity area. Binding waits for at least one criterion and completion of the entity's derivation goal.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/readiness
+  quote: Tier 4 shares the ledger tier. Open or parked work in tiers 0, 1, or 2 must settle first. Mandatory diagram review for the entity's area also blocks the goal. `bind` on a requirement waits for at least one criterion on it and for its entity's `derive-criteria` work to finish. See [tiers](../reconciler.md#tiers).

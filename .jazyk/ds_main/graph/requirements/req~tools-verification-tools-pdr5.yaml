@@ -1,0 +1,23 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-verification-tools-pdr5
+statement: Shared tasks run once and import case evidence; hosted legacy commands remain pending. Suite failures are bounded to 20 whole identities and 32 KiB, count omissions and infer no owners. Unbound rows are explicit skips.
+entities:
+- ent:generation-and-verification-over
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/verification-tools
+  quote: |-
+    Shared `task:<id>` references execute once per selection, after the build. Mixed
+      selections also run their legacy commands locally; hosted responses list those
+      commands as pending. Task criteria reuse the imported case evidence.
+      The reply separates selected ledger verdicts from `suite` counts across the
+      already executed tasks. `suite.failures` includes at most 20 exact failed case
+      identities and their run, task and report, within 32 KiB. Oversized or excess
+      entries remain counted in `omittedFailures`; included identities are never
+      truncated. No requirement or entity owner is inferred for a case. A selected
+      pass does not imply the entire suite passed. This summary starts no extra run
+      and changes no verdict, gate or goal.
+      An explicitly selected unbound requirement is returned as skipped with binding
+      guidance. An empty execution cannot be reported as passing that requirement.

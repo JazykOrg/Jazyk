@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagram-coverage-source-diagrams-wp8q
+statement: After semantic extraction of source PlantUML, diagram review authors a quote-backed view. Extraction uses existing semantic tools; heuristic suppression cannot waive this source obligation.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/goals/diagram-coverage.md
+  section: /the-diagram-coverage-goal/source-diagrams
+  quote: A source PlantUML section opens a source-backed diagram obligation after semantic extraction. Diagram-review tools author its quoted view. Extraction itself keeps its existing semantic tools. A heuristic suppression cannot waive this obligation.

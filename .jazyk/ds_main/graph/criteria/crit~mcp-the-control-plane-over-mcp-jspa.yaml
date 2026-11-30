@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-the-control-plane-over-mcp-jspa
+requirement: req:mcp-the-control-plane-over-mcp-84wx
+statement: With multiple open compile batches, a change call identifies its batch explicitly. Omitting it returns batch-required and lists the open batch IDs.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/the-control-plane-over-mcp
+  quote: A serving holds any number of open batches. With one open, the write tools, `mark_goal_done`, `done`, and `abandon_goals` act on it. With several, they take `batch`, the id `begin_goals` returned; a call without it is refused with `batch-required` listing the open ids.

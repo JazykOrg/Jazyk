@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-protocol-versions-xsa5~req:mcp-watching-edits-rk48
+verdict: consistent
+statements:
+  req:acp-protocol-versions-xsa5: 92896f3bea458d15
+  req:mcp-watching-edits-rk48: b96158d7bb7f2277

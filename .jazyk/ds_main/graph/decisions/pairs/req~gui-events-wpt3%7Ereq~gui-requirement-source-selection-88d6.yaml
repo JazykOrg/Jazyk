@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-events-wpt3~req:gui-requirement-source-selection-88d6
+verdict: consistent
+statements:
+  req:gui-events-wpt3: 94227ec1cb99289d
+  req:gui-requirement-source-selection-88d6: e45edca17573079d

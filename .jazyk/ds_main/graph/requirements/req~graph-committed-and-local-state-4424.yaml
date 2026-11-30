@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-committed-and-local-state-4424
+statement: Noncommitted writes stay in local or derived. Generated ignore rules encode the split and attributes name the merge driver.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/committed-and-local-state
+  quote: A command that writes anything else under a set directory writes it under `local/` or `derived/`. The generated `.jazyk/.gitignore` states this split ([persistence and identity](./document-sets.md#persistence-and-identity)), and `.gitattributes` names the merge driver for the committed files ([merging through git](./jazyk-folder.md#merging-through-git)).

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:binary-documents-document-api-nmb5
+requirement: req:binary-documents-document-api-jw2t
+statement: Read an in-project binary document whose projection fails. Verify the original base64 decodes to the saved bytes, projection is null, and the response includes extractionError and the byte revision.
+kind: negative
+source:
+  doc: docs/compiler/binary-documents.md
+  section: /binary-documents/document-api
+  quote: '`GET /api/docs/document?path=...` returns original bytes as `base64`, `format`, byte `revision`, `writable`, `projection`, and `diagnostics`. A failed extraction returns `projection: null` and `extractionError` alongside the original bytes. The path must name a DOCX or PDF within the open project.'

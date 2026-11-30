@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-fields-ckrb
+requirement: req:criterion-fields-z1dn
+statement: Attach a criterion whose entire condition and outcome appear in a different section or document. The saved source locates the exact passage and the criterion adds no unstated value.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/fields
+  quote: Reusing the owning requirement's quote is valid when it supports the whole criterion without adding an obligation or choosing an unstated value. The quote is verbatim, located whitespace-insensitively, and may sit in another section or document than the requirement's.

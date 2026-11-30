@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-mutations-c16c~req:identity-the-natural-key-under-a8w5
+verdict: consistent
+statements:
+  req:graph-mutations-c16c: 6051137e6497c196
+  req:identity-the-natural-key-under-a8w5: 1c43585dc7b0cdf4

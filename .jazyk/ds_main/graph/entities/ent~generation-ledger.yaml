@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:generation-ledger
+name: Generation ledger
+definition: The generation ledger records the deliverable evidence for each entity, requirement and criterion and derives status from current facts and files.
+parent: ent:generation
+mentions:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-is-derived-never-stored
+  quote: 'Generation ledger: The generation ledger records the deliverable evidence for each entity, requirement and criterion and derives status from current facts and files.'

@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-session-store-tqqs
+requirement: req:acp-session-store-cjvy
+statement: Load a recorded conversation and capture protocol ordering. Recorded human and agent updates arrive before the load response marks replay complete.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/sessions/session-store
+  quote: |-
+    `session/load` replays the conversation as `user_message_chunk` and the agent's own
+      recorded updates, then answers, because the response is the protocol's
+      end-of-replay signal.

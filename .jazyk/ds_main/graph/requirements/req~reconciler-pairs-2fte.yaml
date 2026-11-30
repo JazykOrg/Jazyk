@@ -1,0 +1,43 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-pairs-2fte
+statement: A diagnostic edit answer records its pair judgment. A pair leaving the board without resolution writes no decision. An accepted exact-pair verdict survives ranking changes and is reusable while both live IDs and statement hashes match. A revision opening review invalidates decisions even while unranked. Merge retains matching survivor-neighbor decisions and never transfers absorbed-side judgments.
+entities:
+- ent:requirement-pairs
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: |-
+    An `edit` option's answer on a pair's diagnostic is
+    that pair's judgment and writes the decision the same way
+    ([answers](./model/diagnostic.md#answers)). A goal that leaves the board without a
+    resolution (a pair waiting under the cap below, a side deleted by another goal) writes
+    no decision. An accepted verdict is written for its exact pair even if the pair
+    leaves the ranking before the commit. A recorded verdict stays reusable when the
+    pair returns to the ranking and both live IDs and statement hashes still match.
+    A requirement revision that opens re-review invalidates its decisions even
+    while its pairs are outside the ranking.
+    A merge reuses a matching decision already recorded for the survivor and its
+    neighbor. A judgment that only named the absorbed requirement cannot settle a
+    pair with the survivor, even when both requirements had the same statement.
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: |-
+    An accepted pair judgment writes the exact pair's verdict even if the pair
+    leaves the current ranking by commit time. Ranking changes only affect which
+    pairs are offered for review. A decision expires when either endpoint is
+    missing, redirected, or revised for review, or its statement hash no longer
+    matches.
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: |-
+    A requirement merge leaves decisions between other requirements intact.
+    Decisions on the survivor remain valid when both endpoint statements still
+    match. A decision on the absorbed requirement is never retargeted to the
+    survivor. The resulting pair needs its own judgment if eligible.
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/identity
+  quote: |-
+    [Pair decisions](../graph.md#change-records)
+      remain tied to their exact live endpoints. A merge preserves valid decisions already
+      recorded for the survivor. Decisions on the absorbed requirement expire.

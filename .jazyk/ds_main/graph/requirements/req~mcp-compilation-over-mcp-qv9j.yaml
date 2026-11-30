@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-qv9j
+statement: When an inline limit omits a skill, `load_skill` delivers its content before delivery is recorded.
+entities:
+- ent:compilation-over-mcp
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: A skill omitted because of the inline limit is not delivered. `load_skill` delivers it before the serving labels it as delivered earlier.

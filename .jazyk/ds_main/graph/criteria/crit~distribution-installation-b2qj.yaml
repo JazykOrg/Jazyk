@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-installation-b2qj
+requirement: req:distribution-installation-w8pw
+statement: Check each selected execution backend against its documented prerequisites, including sh on PATH for Windows local build and test commands.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/installation
+  quote: Optional execution backends such as Docker retain their installation requirements. Executing local build and test commands on Windows requires `sh` on `PATH`, such as Git for Windows.

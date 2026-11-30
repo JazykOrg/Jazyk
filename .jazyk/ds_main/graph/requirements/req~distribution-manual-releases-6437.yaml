@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-manual-releases-6437
+statement: Release smoke checks run PDF loading and diagram rendering without model calls in extracted and cached distributions. After publication validate clean public npm and archive installs.
+entities:
+- ent:native-distribution
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: Smoke checks cover PDF loading and diagram rendering without model calls, both in an extracted archive and in the launcher download cache. After publication, verify clean npm and archive installations from public URLs.

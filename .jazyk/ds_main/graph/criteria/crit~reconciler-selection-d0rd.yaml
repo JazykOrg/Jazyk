@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-selection-d0rd
+requirement: req:reconciler-selection-ree9
+statement: Given a selected build has one ready goal and an unrelated unselected dirty section, the unselected section does not hold the selected goal, form a batch or consume retries.
+given: Given a selected build has one ready goal and an unrelated unselected dirty section,
+then: the unselected section does not hold the selected goal, form a batch or consume retries.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/selection
+  quote: 'A [selected build](./compilation.md#selected-builds) computes readiness over its selected goals alone. Tier counts, link levels, alignment, and GC cones count only goals in the selection, so a dirty section outside it holds no selected goal. A goal outside the selection is never ready: its readiness reads `outside the selection` and it forms no batch. Its state does not change, so it is neither parked nor failed by the build. A session cap that parks the remaining work parks only selected goals.'

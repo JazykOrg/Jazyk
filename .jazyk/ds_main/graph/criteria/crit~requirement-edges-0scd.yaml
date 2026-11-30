@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:requirement-edges-0scd
+requirement: req:requirement-edges-1z9v
+statement: Stage an edge whose target is absent from the requirement entity list. Validation refuses it; a supported declared edge between listed entities contributes to the recomputed relationship.
+kind: positive
+source:
+  doc: docs/compiler/model/requirement.md
+  section: /requirement/edges
+  quote: 'Only entities listed in `entities` may appear as `a` or `b` (a gate). Requirements are the only source of edges: a diagram arrow or a structural sentence ("A is part of B") is captured as a requirement, which yields the edge, so every arrow is backed by a statement and provenanced through it. On every commit the store recomputes relationships from all edges. See [recompute](./relationship.md#recompute).'

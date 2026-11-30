@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-compile-sfjj
+requirement: req:cli-jazyk-compile-sn00
+statement: Given a project with ready goals derived from current documentation, graph, ledger and change records, compile batches those goals and runs sessions until convergence.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: '[reconciler](../compiler/reconciler.md) derives the goal board from the documents, the graph, the ledger, and the [change records](../compiler/graph.md#change-records); the scheduler [batches](../compiler/reconciler.md#batching) ready goals; and [sessions](../compiler/sessions.md) resolve them until the board [converges](../compiler/compilation.md#convergence).'

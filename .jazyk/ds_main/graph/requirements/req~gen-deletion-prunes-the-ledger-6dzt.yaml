@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-deletion-prunes-the-ledger-6dzt
+statement: A removed requirement's row stays missing until pruned. It has no verify goal or repair, and run_tests skips it. Audit also prunes it.
+entities:
+- ent:generation-ledger
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/deletion-prunes-the-ledger
+  quote: |-
+    - Until a record runs, such a row reads `missing` with reason `requirement-gone`, and
+      no `verify` goal derives from it: it is not work, and no repair applies to it.
+      `run_tests` skips it the same way. `jazyk test --audit` prunes it too.

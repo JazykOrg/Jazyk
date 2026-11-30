@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-the-loaded-set-4aa8
+requirement: req:context-the-loaded-set-qvwx
+statement: The opening prompt and transcript include the full Loaded status. Mutation replies record the condensed changed status, while graph_status renders all items.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: The status block renders in the [session prompt](./sessions.md#the-prompt) as the `## Loaded` block, condensed on a mutating tool reply when the set changed since the last reply (one line saying it is unchanged otherwise, since twenty-six updates echoing the same two thousand characters is repetition, not information), and in full on `graph_status`. The transcript records each rendering, so what the model saw is on record.

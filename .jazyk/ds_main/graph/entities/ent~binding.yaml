@@ -1,0 +1,14 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:binding
+name: Binding
+not_about:
+- req:cases-checks-cj69
+- req:decompile-the-self-check-35bc
+- req:generate-tools-6r5n
+- req:mcp-toolsets-4nj0
+- req:mcp-toolsets-db3b
+mentions:
+- doc: docs/consumers/bind.md
+  section: /binding
+  quote: 'A binding ties one requirement to the deliverable: the files that carry it (possibly none), the tests that judge its criteria, and the recorded verdicts.'

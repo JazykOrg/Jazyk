@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-capabilities-gs1m
+requirement: req:lsp-capabilities-65qa
+statement: Hover within a locating requirement quote highlights its full span and shows the requirement ID, statement, status, source, criteria and recorded verdict links. When applicable, it shows the smallest containing authored flow.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Hover inside a requirement''s located quote: the requirement card, three parts, each part linked. The hover range is the located quote, so the whole statement highlights. - The requirement: the ID, `statement`, [status word](../consumers/gen.md#status-words), located source links, and acceptance criteria. The card links each recorded criterion test and shows its verdict. A link opens the requirement''s heading in its entity''s requirements document at `<out>/derived/docsgen/<slug>.md`. When a flow view lists the requirement as a member, the image of the smallest such view sits above the card by the same rule as for entities, so the step shows in its flow.'

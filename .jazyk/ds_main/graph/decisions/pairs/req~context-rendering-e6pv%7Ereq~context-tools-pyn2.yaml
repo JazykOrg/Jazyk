@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-rendering-e6pv~req:context-tools-pyn2
+verdict: consistent
+statements:
+  req:context-rendering-e6pv: 8c96def54e407694
+  req:context-tools-pyn2: 303096ef99757099

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:verify-what-the-model-sees-g23j
+requirement: req:verify-what-the-model-sees-ksfm
+statement: Inspect a criterion test prepared during Bind. Verify uses its LLM setup file as the artifact that states what to inspect and judge.
+kind: positive
+source:
+  doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/what-the-model-sees
+  quote: The criteria file was written at generation or binding time; it is the requirement's own test artifact ([criteria files](../../consumers/gen.md#criteria-files-for-llm-tests)).

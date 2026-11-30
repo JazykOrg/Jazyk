@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-incremental-builds-v2dj
+requirement: req:compilation-incremental-builds-x5jc
+statement: Run one recorded programmatic verification command. Its verdict is journaled without opening a model session.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: 'The verify line is a journal entry without a session: a programmatic row runs its command and records the verdict, and only the four goals that needed a model cost tokens.'

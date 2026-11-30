@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-chat-m966
+requirement: req:wasm-chat-y70w
+statement: Enter ACP-style slash text in browser chat. The input reaches the model as ordinary text rather than dispatching an ACP slash command.
+when: Enter ACP-style slash text in browser chat.
+then: The input reaches the model as ordinary text rather than dispatching an ACP slash command.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/chat
+  quote: '- The binding, generation, and verification lifecycles are not served: each needs a shell. The compilation lifecycle stays. Fewer tools is also a shorter prompt, since native tool schemas still contribute to the model context. - No [slash commands](./acp.md#slash-commands): the catalog lives in `acp`, which is gated off the wasm build. The list answers empty, and a prompt that starts with `/` reaches the model as text.'

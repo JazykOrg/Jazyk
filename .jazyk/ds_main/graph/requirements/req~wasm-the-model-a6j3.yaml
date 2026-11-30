@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-the-model-a6j3
+statement: Browser checkpoints restore a full saved state or interruption. Uncertain effects are not replayed, and a closed tab has no background compiler.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-model
+  quote: Browser storage and effects use the same logical checkpoint contract as other hosts. Reload restores complete saved state or reports interruption. An uncertain external effect is never silently replayed. Closing a tab does not create a background compilation service.

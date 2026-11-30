@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-preview-nvq0
+requirement: req:sessions-preview-2gaf
+statement: Given a user previews an answer or ratify goal, the preview surfaces the human decision obligation in place of a runnable worker prompt.
+given: Given a user previews an answer or ratify goal,
+then: the preview surfaces the human decision obligation in place of a runnable worker prompt.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/preview
+  quote: The transcript records the same rendering per round, so post-hoc review sees what the model saw, verbatim. `ratify` and `answer` goals have no session; for those, preview prints what the human owes instead of a prompt.

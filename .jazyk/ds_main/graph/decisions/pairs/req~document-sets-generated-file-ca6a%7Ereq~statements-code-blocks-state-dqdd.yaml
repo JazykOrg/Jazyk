@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-generated-file-ca6a~req:statements-code-blocks-state-dqdd
+verdict: consistent
+statements:
+  req:document-sets-generated-file-ca6a: 6883c68d6d8d51be
+  req:statements-code-blocks-state-dqdd: 88a57a07a05b36ed

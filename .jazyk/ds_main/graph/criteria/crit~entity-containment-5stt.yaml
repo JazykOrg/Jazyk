@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:entity-containment-5stt
+requirement: req:entity-containment-vrpa
+statement: Open a diagram member with children. Its viewer card links to the corresponding level and lists applicable authored diagrams.
+kind: positive
+source:
+  doc: docs/compiler/model/entity.md
+  section: /entity/containment
+  quote: '- Consumers read the tree. Generation groups by container where containment exists. Authored package, component, and composite views draw containment. Generated [level pages](../../consumers/docsgen.md#level-pages) cover every node with children. Diagram navigation links to entity cards, which list level links and relevant authored diagrams. See [generation](../../consumers/gen.md), [view kinds](./view.md#kinds), and [drill-down](../concepts/levels.md#drill-down).'

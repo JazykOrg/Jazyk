@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-gqt2~req:bind-readiness-fntg
+verdict: consistent
+statements:
+  req:bind-gqt2: bd5eb921c3fe2eb1
+  req:bind-readiness-fntg: 2328c2e93a7047ec

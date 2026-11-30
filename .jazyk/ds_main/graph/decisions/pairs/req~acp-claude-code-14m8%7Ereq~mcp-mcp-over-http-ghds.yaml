@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-claude-code-14m8~req:mcp-mcp-over-http-ghds
+verdict: consistent
+statements:
+  req:acp-claude-code-14m8: 1e191201342546cf
+  req:mcp-mcp-over-http-ghds: 398279ccc29a188c

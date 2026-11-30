@@ -1,0 +1,26 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-t7e9
+rule: ratification-pending
+severity: info
+subjects:
+- ent:section-coverage
+message: ent:section-coverage is derived and no document states it.
+reasoning: Section coverage records which source bodies are reflected in the graph and identifies those that still need reconciliation. The exact Semantic Graph-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:semantic-graph, req:compilation-coverage-b91a, req:compilation-coverage-d6m0, req:compilation-coverage-hd53, req:compilation-coverage-hzaq, req:compilation-coverage-r3he, req:compilation-coverage-trtf, req:compilation-coverage-vypw, req:compilation-coverage-ywtj, req:compilation-multi-location-czk2)
+lifecycle: resolved
+prompt:
+  question: 'Should docs/compiler/compilation.md state it? "Section Coverage: Section coverage records which source bodies are reflected in the graph and identifies those that still need reconciliation."'
+  options:
+  - label: Insert into docs/compiler/compilation.md /compilation/coverage
+    edit:
+      doc: docs/compiler/compilation.md
+      section: /compilation/coverage
+      old_text: ''
+      new_text: 'Section Coverage: Section coverage records which source bodies are reflected in the graph and identifies those that still need reconciliation.'
+  - label: Retract
+    answer: retract
+  freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/compilation.md /compilation/coverage
+  status: applied

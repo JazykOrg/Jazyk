@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:lsp-opening-agent-chat-1qxy~req:lsp-rebuilds-and-refresh-khh7
+verdict: consistent
+statements:
+  req:lsp-opening-agent-chat-1qxy: b90d6f8710a469a0
+  req:lsp-rebuilds-and-refresh-khh7: bfb1aef1c9a4574f

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-node-kinds-tbbf
+statement: Relationship nodes derive from requirement edges and group by direction and type. Each transition subject has one derived state machine.
+entities:
+- ent:derived-graph-data
+- ent:state-machine
+sources:
+- doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: 'Relationship: the typed connections between two entities, grouped per direction and type, recomputed from requirement `edges`. - State machine: one per entity that a `transition` names as subject, recomputed from those transitions.'

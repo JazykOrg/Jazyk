@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:split-view-tools-7xh8
+requirement: req:split-view-tools-f4qh
+statement: A split-view session exposes view writes and feedback, and refuses edits to entity or requirement facts. A permitted delete can remove only an empty newly curated subview in its scope.
+kind: negative
+source:
+  doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal/tools
+  quote: 'The `split-view` [toolset](../tools.md#toolsets): the [read tools](../tools.md#read-tools) (`load`, `expand`, `unload`, `graph_status`, `search`, `read_section`, `get_entity`, `get_view`, `diagnostics`), the [goal tools](../tools.md#goal-tools) (`mark_goal_done`, `mark_goal_failed`, `load_skill`, `done`), the [view tools](../tools.md#view-tools) (`upsert_view`, `update_view`, `delete_view`), and [`report_feedback`](../tools.md#feedback-tool). No entity or requirement tools: a split never edits a fact, and a pressure that is the entity''s fails toward `abstract-entity`. `delete_view` serves one case: a curated sub-view this session created and left empty. See [write tools](../tools.md#write-tools).'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:docsgen-diagram-pages-zgkb~req:docsgen-navigation-without-kvwf
+verdict: consistent
+statements:
+  req:docsgen-diagram-pages-zgkb: e29c1ce8d4df825d
+  req:docsgen-navigation-without-kvwf: 8b7c04a8bf7724bb

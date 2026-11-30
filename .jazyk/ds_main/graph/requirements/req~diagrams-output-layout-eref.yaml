@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-output-layout-eref
+statement: Diagram files use the view ID without its view prefix and preserve kind and slug.
+entities:
+- ent:renderer
+- ent:diagram
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/output-layout
+  quote: 'The path is the view id with the `view:` prefix removed: `view:usecase/checkout` renders to `diagrams/usecase/checkout.puml`. The `<kind>` directory is the id''s kind segment as [identifiers](./model/view.md#identity) spell it.'

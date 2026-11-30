@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-filesystem-9rjp
+statement: Several browser panels can share one board derivation per unchanged tree. Native real filesystem loads are uncached because other processes can write.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-seams/filesystem
+  quote: A page that opens a large project asks for the board several times over one unchanged tree (the sets, the project, the status, the documents). Each is derived once. The native engine reads a real file system that other processes change, so it never reuses a load.

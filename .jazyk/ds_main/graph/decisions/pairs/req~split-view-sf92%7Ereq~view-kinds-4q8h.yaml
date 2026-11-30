@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:split-view-sf92~req:view-kinds-4q8h
+verdict: consistent
+statements:
+  req:split-view-sf92: 461ac5e3727852ed
+  req:view-kinds-4q8h: b070a7b72b405f71

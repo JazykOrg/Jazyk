@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-ntem
+requirement: req:gui-api-m2gv
+statement: Settings text save uses base hash, preserves masked existing secrets and returns 400 for invalid settings or 409 for stale revision.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`PUT /api/settings` with `{baseHash, text}`: write the settings file as given. The text must parse and describe valid document sets, else 400. An `llm.api_key` still reading `"(stored)"` keeps the stored key. A stale `baseHash` is 409.'

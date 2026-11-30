@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-storage-layout-g1kb~req:jazyk-folder-layout-g2hb
+verdict: consistent
+statements:
+  req:graph-storage-layout-g1kb: 7e0d9c9d6d9911df
+  req:jazyk-folder-layout-g2hb: 48abdaa20175729b

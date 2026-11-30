@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-validation-and-errors-s225
+statement: Ledger recording keeps row-conflict guards. Graph done reports rebase overwrites, while lock contention, scoped completion and wrong-toolset refusals identify retry or ownership paths.
+entities:
+- ent:mcp-write-tools
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/validation-and-errors
+  quote: |-
+    A ledger `record_*` retains its row-conflict guards. Staged graph `done` reports
+      field overwrites as successful commit data, not a conflict refusal.
+    - `store-busy`: the commit lock stayed held past `STORE_LOCK_WAIT`; nothing changed,
+      retry ([concurrency](./graph.md#concurrency)).
+    - `session-complete`: a write tool, goal tool, `done`, `abandon_goals`, or
+      `begin_goals` on a scoped serving whose batch already committed; the error names the
+      batch and says to end the turn ([`--only`](../frontends/mcp.md#mcp-into-acp-sessions)).
+    - A compiler write or goal tool outside an open worker batch: rejected toward
+      `begin_goals`. Conversational graph writes need no batch.
+    - A tool outside a worker batch's toolset is not served; a cached write still
+      reaches the `wrong-toolset` gate. Chat exposes `edit_graph` for independent edits.

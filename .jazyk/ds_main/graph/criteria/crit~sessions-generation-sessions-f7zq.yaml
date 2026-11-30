@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-generation-sessions-f7zq
+requirement: req:sessions-generation-sessions-fexf
+statement: Given the worker writes a valid durable ledger row before a later model failure, the target remains completed rather than being recounted as failed for that later error.
+given: Given the worker writes a valid durable ledger row before a later model failure,
+then: the target remains completed rather than being recounted as failed for that later error.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: Ledger workers judge the committed row or manifest before the session's stop. A current binding or a fresh, valid generation manifest remains completed when a later model call fails. An unfinished ledger goal retains the model or runtime error and stops the action before another target is attempted. The error reaches the action result and the endpoint breaker. It does not become a missing-row error for every remaining target. A normal turn end, the round limit, cancellation, and recovery suspension retain their distinct outcomes. A model transport error during review stops further judgments without recording invented verdicts.

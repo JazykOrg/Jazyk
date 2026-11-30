@@ -1,0 +1,42 @@
+id: flow:ent:document-set:docs/compiler/goals/declare-edges.md
+boundary:
+  target: ent:document-set
+  parent: ent:jazyk
+  scope: public
+  rule:
+    version: 1
+    family: flow
+    soft: 3
+    hard: 11
+target: ent:document-set
+family: flow
+candidates:
+  req:declare-edges-9de7: 9f7d67aa4e993440
+  req:declare-edges-created-when-bts4: 4858db9a2b58563f
+  req:declare-edges-created-when-cxs1: 832d3998b873c2ca
+  req:declare-edges-gate-5t03: 7f0d6c70758ef892
+  req:declare-edges-gate-70qb: 86a26186bbc6018b
+  req:declare-edges-gate-gv2a: 235113f7ae0f072e
+  req:declare-edges-judging-the-type-mehj: 92139313e39458cf
+  req:declare-edges-sxpk: accd0339f90a073b
+kinds:
+- activity
+- sequence
+- communication
+count: 8
+soft: 3
+hard: 11
+reason: The eight Declare Edges requirements describe admission, edge validation, nonstructural decisions, failure, and commit within the semantic graph. They establish no interaction across the document set boundary and would repeat the same internal procedure at a broader level.
+ruleVersion: 1
+provenance:
+  derived:
+    from:
+    - req:declare-edges-9de7
+    - req:declare-edges-created-when-bts4
+    - req:declare-edges-created-when-cxs1
+    - req:declare-edges-gate-5t03
+    - req:declare-edges-gate-70qb
+    - req:declare-edges-gate-gv2a
+    - req:declare-edges-judging-the-type-mehj
+    - req:declare-edges-sxpk
+    reasoning: The eight Declare Edges requirements describe admission, edge validation, nonstructural decisions, failure, and commit within the semantic graph. They establish no interaction across the document set boundary and would repeat the same internal procedure at a broader level.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-current-chat-instructions-c0ar
+requirement: req:wasm-current-chat-instructions-tj4j
+statement: Reopen chat on the next turn with changed serving instructions. The turn uses the new active system contract, while history retains the human text and actual exchanges.
+when: Reopen chat on the next turn with changed serving instructions.
+then: The turn uses the new active system contract, while history retains the human text and actual exchanges.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/steering-and-conversation-recovery/current-chat-instructions
+  quote: The embedded loop assembles the current chat contract into its system message for each turn. Persistent history stores human text and actual model/tool exchanges, not repeated serving contracts. Hosted reopening and browser refresh use the same contract. Recognized legacy generated prefixes are removed only when recorded human text proves the remainder. Compiler packages from completed or cancelled earlier turns stay as evidence and do not authorize a new batch.

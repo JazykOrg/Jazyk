@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-jobs-2n0k
+requirement: req:gui-jobs-yk0h
+statement: POST each supported native job kind with valid arguments and check that the API queues it and returns its job ID.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'The local API server runs builds and workers itself. `POST /api/jobs` with `{kind: build | compile | gen | verify | audit | decompile | benchmark}` (plus targets and `force` where the kind takes them) queues a job and returns its id.'

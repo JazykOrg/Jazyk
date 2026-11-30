@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-compile-98ta
+requirement: req:cli-jazyk-compile-5ht2
+statement: Compile exits 0 for convergence even with blocked or optional counts, 1 for incomplete mandatory work or checks, and 2 for invalid usage.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: 'Exit codes: `0` on `converged` (the blocked and optional counts do not change it), `1` on `incomplete` (an open or failed mandatory goal, parked work, or a failing check), `2` on a usage error (see [help](#help)).'

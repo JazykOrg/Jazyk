@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-identifiers-6dcr
+requirement: req:model-identifiers-psnj
+statement: Report a diagnostic twice with the same rule and reversed subject order. Both reports resolve to the same diagnostic identity.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: 'Diagnostic: `diag:<rule>-<hash>`, the hash of the rule and the sorted subjects. E.g. `diag:contradiction-7hq2`.'

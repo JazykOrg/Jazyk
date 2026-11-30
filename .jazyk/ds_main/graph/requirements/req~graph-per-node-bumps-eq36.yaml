@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-per-node-bumps-eq36
+statement: A limit bump records a decreed soft threshold on the node and journals it.
+entities:
+- ent:structural-limits
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits/per-node-bumps
+  quote: 'Dismissing a limit goal is a graph write, not goal state. `bump_limit` sets `limits: {<limit>: n}` on the node, with decree provenance recorded in the journal (`kind: decree`).'
+- doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: '`bump_limit` sets `limits.<limit>` on one entity or view to a value, recorded with decree provenance in the journal. See [per-node bumps](#per-node-bumps).'

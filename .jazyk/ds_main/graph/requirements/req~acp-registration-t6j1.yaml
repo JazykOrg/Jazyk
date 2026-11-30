@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-registration-t6j1
+statement: ACP registration records agent name, command and arguments globally. jazyk acp install and init provide setup, and each session cwd resolves its own project.
+entities:
+- ent:acp-registration
+- ent:cli
+- ent:session
+- ent:jazyk
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/registration
+  quote: |-
+    Every ACP client spawns its agent as a child process over stdio, so a registration is
+    always the same three facts: a name, a command, and its arguments.
+    `jazyk acp install --ide <client>` writes them where that client keeps them, and
+    [`jazyk init`](./cli.md#jazyk-init) offers the same step.
+
+    Clients register agents globally, not per project (Zed and JetBrains both, by
+    design). Per-project behavior comes from the protocol instead: every session names
+    its `cwd`, and the proxy resolves the project from there, so one global entry serves
+    every project and stays inert outside them.

@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-change-records-mv1n
+requirement: req:graph-change-records-cjw1
+statement: Given a subject has simultaneous crossings for two limits and only one count returns under its threshold, clearing that limit record preserves the record of the other crossing.
+given: Given a subject has simultaneous crossings for two limits and only one count returns under its threshold,
+then: clearing that limit record preserves the record of the other crossing.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: |-
+    Each `threshold-crossed` record names one limit on its subject. The limit is part
+    of the record identity. Refreshing or clearing one crossing leaves the records
+    for the subject's other limits intact.

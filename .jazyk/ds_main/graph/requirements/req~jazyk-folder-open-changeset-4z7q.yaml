@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-open-changeset-4z7q
+statement: Project the latest full work event in the manifest, with its owner epoch, opening generation, heartbeat and expiry. Store accepted staged calls and lifecycle events in the event log and the lifecycle audit separately. Keep runtime snapshots and these records local and out of Git and source and delivery exports. Expiry unlocks the work and retains its payload. Explicit discard removes staged payload and leaves a small lifecycle audit receipt.
+entities:
+- ent:graph-store
+- ent:mcp-server
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/open-changeset-records
+  quote: |-
+    `local/open/<work-id>/manifest.yaml` projects the latest full event, including the
+    owner epoch, opening generation, heartbeat and expiry. `events.jsonl` records
+    accepted staged calls and lifecycle events. `local/journal/open-work.jsonl` records
+    the lifecycle audit. Runtime snapshots remain local. These
+    records never enter Git or source/delivery exports. Expiry unlocks work and never
+    deletes it. Explicit discard removes staged payload and retains a small lifecycle
+    audit receipt.

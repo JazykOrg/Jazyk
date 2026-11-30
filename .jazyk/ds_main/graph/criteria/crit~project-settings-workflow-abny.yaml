@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-workflow-abny
+requirement: req:project-settings-workflow-hfqn
+statement: With default config, a passive edit derives gated compile work and no automatic execution or generation. An explicit Compile, Gen, or Watch command authorizes its own bounded work, and continual automatic watcher execution requires opt-in.
+kind: negative
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/workflow
+  quote: '`compile`, `generate`: `manual` (default) or `auto`. `manual` gates the work behind a [release](./control-plane.md#modes-and-releases): goals wait on the board, nothing acts until approved. `auto` lets a watcher act on changes as they land; it spends LLM budget, so it is opt-in. Explicit commands (`jazyk compile`, `jazyk gen`, `jazyk watch`) are their own approval and run under either mode.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-node-kinds-mx8q
+requirement: req:model-node-kinds-tbbf
+statement: Commit requirement edges in both directions and transitions for one subject. Relationship contributions retain direction and type, while one machine combines that subject’s transitions.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: 'Relationship: the typed connections between two entities, grouped per direction and type, recomputed from requirement `edges`. - State machine: one per entity that a `transition` names as subject, recomputed from those transitions.'

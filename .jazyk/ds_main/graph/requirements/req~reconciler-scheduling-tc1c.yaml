@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-scheduling-tc1c
+statement: One build loop runs up to its configured concurrent sessions with one batch per session.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: One build runs one loop. It keeps up to `max_sessions` sessions running, each with one batch ([concurrent work](./control-plane.md#concurrent-work)); with `max_sessions = 1` the loop is the sequential one below.

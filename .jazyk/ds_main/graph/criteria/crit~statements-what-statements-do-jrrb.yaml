@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-what-statements-do-jrrb
+requirement: req:statements-what-statements-do-xnhe
+statement: Inspect an entity linked from a requirement. The entity retains its own definition and the separate requirement refers to its ID.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/what-statements-do-not-express
+  quote: Entities are separate nodes that requirements reference. A statement never stands in for an entity's `definition`. See [entity](../model/entity.md).

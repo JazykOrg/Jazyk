@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-compile-and-garbage-scg4
+requirement: req:compilation-compile-and-garbage-95bt
+statement: After a GC merge changes a survivor and its requirement neighbors, a fresh board reports the resulting current compile review and pair work with causes from the GC checkpoint.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: 'GC mutations can reopen compile goals: a split entity changes the facts of the new parents and children, so their reviews lapse, and the statements it moved meet new neighbors without a pair decision, so the next derivation finds compile work in that cone and the loop returns to it.'

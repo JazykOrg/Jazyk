@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:identity-operations-preserve-rf3m
+requirement: req:identity-operations-preserve-cdfa
+statement: Given a previously triaged diagnostic is detected again for the same finding on a rebuild, it retains its diagnostic identity and triage.
+given: Given a previously triaged diagnostic is detected again for the same finding on a rebuild,
+then: it retains its diagnostic identity and triage.
+kind: positive
+source:
+  doc: docs/compiler/concepts/identity.md
+  section: /identity/operations-preserve-identity
+  quote: |-
+    Diagnostics keep their ids the same way. A triage decision made against
+      `diag:contradiction-1` survives every rebuild.

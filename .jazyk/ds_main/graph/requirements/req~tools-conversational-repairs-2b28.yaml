@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-conversational-repairs-2b28
+statement: Scope source repair to its recorded owning component, open generation before writing and record changed files and affected tests afterward.
+entities:
+- ent:conversational-mcp-tools
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/conversational-repairs
+  quote: |-
+    A source read reports its recorded owner and the `begin_generation` call needed
+    before repair when the current session does not already own that component group. The agent claims that entity before writing and records generation
+    after the requested files and their directly affected tests are repaired. Recording
+    ends the claim. A narrow repair does not authorize unrelated goals or deployment.

@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-hg7a
+statement: Generation manifests identify implementing files for each requirement. An entity may list no files when other files already cover every requirement with recorded rows.
+entities:
+- ent:file-ownership-and-conventions
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - A record names the files that realize the entity's requirements. `record_generation`
+      rejects a manifest whose `files` name no implementing file (test artifacts, criteria
+      files, and build outputs are not implementation) while a requirement of the entity
+      has no row naming one, and the rejection names those requirements: the session
+      writes the entity's part, or names the file that carries a requirement on that
+      requirement's row. An entity whose every requirement is carried by other entities'
+      files (an actor whose statements the tool it uses implements) records `files: []`.
+      The organization handbook once recorded `files: []` for fourteen entities whose page
+      another group had recorded first, and every one of their rows failed for want of an
+      implementing file.

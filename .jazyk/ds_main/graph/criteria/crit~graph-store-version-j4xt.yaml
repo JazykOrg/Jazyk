@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-store-version-j4xt
+requirement: req:graph-store-version-t0t2
+statement: Given a non-build command opens a recognized obsolete store, it reports store-version and leaves the store in place and read-only.
+given: Given a non-build command opens a recognized obsolete store,
+then: it reports store-version and leaves the store in place and read-only.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/store-version
+  quote: 'Outside a build, such a store reads as empty and read-only: a writer refuses with `store-version` until a build archives it.'

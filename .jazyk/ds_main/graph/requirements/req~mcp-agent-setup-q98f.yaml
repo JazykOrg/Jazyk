@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-agent-setup-q98f
+statement: Agent setup uses a global file only when no project file applies. The user is asked before writing and sees its location. A global MCP entry can serve each project.
+entities:
+- ent:mcp-agent-setup
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: 'Global file: the agent''s user config, for an agent with no project config. It asks before writing and names the file. `jazyk mcp` started outside a project serves the same tools, so one global entry works for every project.'

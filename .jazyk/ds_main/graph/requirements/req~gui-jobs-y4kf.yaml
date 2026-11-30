@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-y4kf
+statement: The GUI streams job progress using the same trace event types as CLI compilation, including batch, session, goal, GC and tool events.
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'Job progress streams as [trace events](../compiler/sessions.md#trace-events) over the event stream, the same events the `compile` command renders as its live trace: `batchStart`, `sessionStart`, `sessionDone`, `sessionFailed`, `gcBurst`, the `goal` events with cause and justification, and the tool rows.'

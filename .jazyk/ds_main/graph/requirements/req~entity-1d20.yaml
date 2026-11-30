@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:entity-1d20
+statement: An entity represents one domain concept with one evolving definition shared across all documents.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/model/entity.md
+  section: /entity
+  quote: 'An entity is a domain concept. Each entity carries one living `definition` that the compiler refines as documents are reconciled. One concept, one node: there is never a per-document copy of an entity.'

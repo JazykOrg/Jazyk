@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-input-processing-decisions-ev1k~req:graph-what-needs-building-jeh6
+verdict: consistent
+statements:
+  req:graph-input-processing-decisions-ev1k: a419ecc380904f30
+  req:graph-what-needs-building-jeh6: 4b7645a2e4eacb96

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-fan-out-q4jq
+requirement: req:reconciler-fan-out-y7xc
+statement: Given multiple eligible grouping merges tie on weight, the merge with the first sorted pair of IDs wins the tie.
+given: Given multiple eligible grouping merges tie on weight,
+then: the merge with the first sorted pair of IDs wins the tie.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/fan-out
+  quote: '- Ties break by id: among merges of equal weight, the pair whose ids sort first. - Output: each cluster as an ordered id list with its internal weight, largest first, capped at the soft threshold of clusters and at 12 ids per cluster (the rest summarized as a count).'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-anatomy-k5y1~req:sessions-preview-2gaf
+verdict: consistent
+statements:
+  req:sessions-anatomy-k5y1: a48b26b3a181c513
+  req:sessions-preview-2gaf: 4057afb476d7fb9c

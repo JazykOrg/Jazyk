@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-architecture-fw6y
+requirement: req:main-architecture-ajew
+statement: Render an authored view containing graph relationships. Its displayed content reflects the view and relationships read from the graph store.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Store --> Renderer;

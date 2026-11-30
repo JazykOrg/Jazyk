@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-diagram-review-853m
+statement: A failed review is distinct from suppression. Explicit source and human diagram obligations are ineligible for heuristic suppression.
+entities:
+- ent:readiness
+- ent:diagram
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/diagram-review
+  quote: A failed review is not suppression. Explicit source or human diagram obligations cannot be suppressed heuristically.

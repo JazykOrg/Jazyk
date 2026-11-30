@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-decompile-1dfs
+requirement: req:cli-jazyk-decompile-dsg8
+statement: When an attached agent is preferred it drafts decompilation, otherwise a built-in read-only worker drafts each scope. Its resulting document remains marked unratified until edited.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-decompile
+  quote: with an agent attached and preferred by the [dispatch](../compiler/control-plane.md#dispatch) preference, the agent's watcher does the drafting, otherwise the built-in worker runs each scope as one draft session with read-only file tools over the deliverable. Drafts land in the docs tree carrying `unratified` diagnostics until edited ([ratification](../consumers/decompile.md#ratification)).

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-file-ownership-and-hg7a~req:gen-status-is-derived-never-kmx0
+verdict: consistent
+statements:
+  req:gen-file-ownership-and-hg7a: cb5b01e7815ad964
+  req:gen-status-is-derived-never-kmx0: dd3e271e0186f903

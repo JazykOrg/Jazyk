@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-mtq1
+requirement: req:bind-9t1m
+statement: After saving Source paths using the revision returned by list_document_sets, the set keeps its existing ID and Documents and the next board can derive criteria work.
+kind: positive
+source:
+  doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal
+  quote: A document set with no `source` selection waits for source mapping before criteria or binding. `list_document_sets` exposes the selection and configuration hash; `update_document_set` saves the generated implementation and test paths without changing the set's identity or documents. The next board derives criteria work.

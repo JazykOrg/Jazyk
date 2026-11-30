@@ -26,7 +26,9 @@ installed agent CLIs and ACP clients such as Paseo. Rows show names only. One
 line below the menu describes the highlighted action and the files it will configure. Moving the cursor updates that line. Earlier choices remain in
 terminal scrollback; there is no selected-items panel.
 
-Inside a project, the launcher prints the status first. Outside a project, a
+Inside a project, the launcher prints the status first unless `--setup` is set.
+`--setup` opens the choices without reading the graph. Run `jazyk status` for the
+full project summary. Outside a project, a
 native target initializes the current folder without compilation. Jazyk Web can
 open without initialization. The home directory and filesystem root are refused
 as initialization targets.
@@ -94,6 +96,8 @@ Setup preserves other entries and comments. Repeated setup is idempotent.
 Missing programs and failed configuration writes exit nonzero and name the
 problem. The launched CLI's exit code is the launcher's exit code.
 
+CLI launcher: The CLI launcher presents entry points for Jazyk Web, installed IDEs, and coding agents and opens the selected target.
+
 ### jazyk setup
 
 `jazyk setup [ide] [--list] [--remove NAMES]` checks, adds, and removes
@@ -134,6 +138,8 @@ entry. The Jazyk agent's registration is global, so removing it removes it from 
 IDE for every project; the ACP Client extension stays installed. A guided step is
 removed by hand: the line names where. Exit `0` when the command did what it asked,
 `1` when a file could not be read or written, `2` on a usage error.
+
+CLI project setup: CLI project setup initializes local configuration and manages the project and agent integrations selected by the user.
 
 ### jazyk init
 
@@ -271,6 +277,8 @@ makes no LLM call ([incremental builds](../compiler/compilation.md#incremental-b
 Exit codes: `0` on `converged` (the blocked and optional counts do not change it),
 `1` on `incomplete` (an open or failed mandatory goal, parked work, or a failing
 check), `2` on a usage error (see [help](#help)).
+
+CLI compilation and release: CLI compilation and release commands build, check, or watch selected document sets and approve work when a release is required.
 
 ### jazyk check
 
@@ -456,6 +464,8 @@ store at the working directory. The lines, in order:
   way `compile` derives it, so on a tree with pending edits `status` shows the goals
   the next build will run,
 - [coverage](../compiler/compilation.md#coverage) percentage,
+- the [interaction coverage](../consumers/gen.md#coverage-as-a-graph-query) count of
+  entities with no interaction evidence,
 - open diagnostics by severity, ratification proposals excluded,
 - the ratification proposals awaiting an answer, as one count, when any stand
   ([ratification proposals](../compiler/model/diagnostic.md#ratification-proposals)),
@@ -490,6 +500,7 @@ store: version 2, generation 413
 verdict: converged, 2 blocked, 1 optional advised
 board: 0 open (0 compile, 0 gc), 2 blocked, 0 parked, 0 failed, 1 optional
 coverage: 96% (185 of 193 sections)
+entities with no interaction evidence: 3
 diagnostics: 1 error, 4 warnings
 proposals: 12 await ratification (`jazyk answer` lists them)
 shape: 3 / 11 / 42 nodes per depth; fan-out 2-9: 12, 10-15: 2, over 15: 0
@@ -504,7 +515,8 @@ next: 2 goal(s) wait on a human: `jazyk answer g:ratify:ent:funds` lists the opt
 
 `--json` prints one JSON object with the same fields (`root`, `out`, `version`,
 `generation`, `verdict`, `board` with its counts including `ready` and `gated`,
-`coverage`, `diagnostics`, `medium`, `shape`, `cost`, `unattached`, `unclaimed`,
+`coverage`, `entitiesWithoutInteractionEvidence`, `diagnostics`, `medium`, `shape`,
+`cost`, `unattached`, `unclaimed`,
 `next`) for scripts. Exit `0`.
 
 `jazyk status --costs` prints the cost report instead of the status lines: what the
@@ -581,6 +593,8 @@ over the measured sessions, `0` when none reported any), `by_kind` and `by_docum
 (each a list of `{name, goals, tokens, cached, unmeasured}`, heaviest first),
 `requirements`, `criteria`, `per_requirement`, `per_criterion`. A figure no session
 measured is `null` (and `-` in the text), never `0`. Exit `0`.
+
+CLI status and spend: CLI status and spend commands report set readiness, run activity, and recorded usage and can add an external session’s unstamped usage.
 
 ### jazyk version
 
@@ -716,6 +730,9 @@ sessions that resolved them, each with its cause and its one-line justification.
 a rendering over the [journal](../compiler/graph.md#journal); nothing is stored for it.
 Without a root it walks the last build: the cascade rooted at the generation the build
 opened with, the whole-build report.
+Bare `jazyk ripple` also reports the number of entities with no
+[interaction evidence](../consumers/gen.md#coverage-as-a-graph-query) in the current
+graph for the selected set.
 
 - For a target (a node id): the last cascade that touched it, from the human edit at
   its root through the generations that followed. A cascade is rooted at an entry that
@@ -768,6 +785,8 @@ none says so.
 Exit codes: `0`; `1` when the root is unknown (no journal entry touched the target, no
 such generation, no `edit` entry for the document) or the journal is empty.
 
+CLI graph inspection: CLI graph inspection exposes planned session context, graph search, and committed causal history.
+
 ### jazyk context
 
 `jazyk context <target> [--depth N] [--expand HANDLE...]` prints what the
@@ -809,24 +828,29 @@ agent chooses their order and reuses existing bindings. Implementation is writte
 manifest in the [ledger](../consumers/gen.md#the-ledger). With no arguments it covers
 every entity that has at least one requirement, leaf entities first, grouped by
 component where containment gives one, skipping entities whose facts are unchanged
-(`--force` regenerates everything). Dense entities generate in parts. The layout and
-run commands are the generator's choices, derived from the documents; the
-[medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)
-is decided once per deliverable, before the first session. When that medium must be
-built, the run ends by running [the build](../consumers/gen.md#the-build) and says what
-it produced, or what it said when it failed. A choice the documents do not settle is
+(`--force` regenerates everything). Dense entities generate in parts. The layout and run commands are the generator's choices, derived from the documents.
+The [medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)
+is decided once per deliverable, before the first session. For a buildable medium,
+the run invokes [the build](../consumers/gen.md#the-build) after generation completes.
+It reports what it produced or why the build failed. Incomplete or stopped generation
+skips the final artifact build. A choice the documents do not settle is
 recorded as an `invented-choice` diagnostic graded by the scope of the invention.
 `jazyk codegen` and `jazyk testgen` print a pointer to `jazyk gen` and exit `2`
 without running anything.
+
+CLI generation and verification: CLI generation and verification commands run the selected deliverable’s ledger work and report its implementation and verification status.
 
 ### jazyk test
 
 `jazyk test [target...]` runs [verification](../consumers/gen.md#runners): the
 [`verify`](../compiler/goals/verify.md) goals. With no arguments it processes every
 runnable ledger row; entity ids select their requirements' rows; requirement ids select
-rows directly. `programmatic` rows execute their recorded command (exit 0 is a pass);
-`llm` rows run the in-process harness, judging the criteria against the requirement's
-`statement`. `--kind programmatic|llm` filters; `--force` also reruns `verified` rows;
+rows directly. Legacy `programmatic` tests run their recorded command and pass on
+exit 0. A `programmatic` test that references a saved task uses the result of its
+uniquely matched JUnit case from a complete collection. Skipped, missing, ambiguous,
+or uncollected cases remain unverified. `llm` rows run the in-process harness,
+judging the criteria against the requirement's `statement`. `--kind programmatic|llm`
+filters; `--force` also reruns `verified` rows;
 `--list` prints the derived status table (one row per requirement: id, `statement`,
 status, and for a row that is not `verified` the reason and the repair the ledger
 names, e.g. `stale-test  the test file changed  rerun: jazyk test req:orders-6`)
@@ -864,7 +888,8 @@ The same render runs after every committed changeset. See
 ### jazyk viewer
 
 `jazyk viewer [--out FILE]` renders the graph into one self-contained HTML file
-(default `<out>/derived/graph.html`). See [viewer](./viewer.md).
+(default `<out>/derived/graph.html`). An `--out` value ending in `.html` names the
+report file. Other values select the store output directory. See [viewer](./viewer.md).
 
 ### jazyk gui
 
@@ -887,7 +912,8 @@ Start the [MCP server](./mcp.md) on stdio. Read tools by default; `--write` adds
 [write tools](../compiler/tools.md#write-tools). `jazyk mcp <toolsets>` serves the
 other [toolsets](./mcp.md#toolsets): `compile` claims goal batches
 ([compilation over MCP](./mcp.md#compilation-over-mcp)), `generate`, `verify`,
-`decompile`, `benchmark`, `chat`; `all` is `compile,generate,verify,decompile,chat`,
+`decompile`, `benchmark`, `chat`, and the dedicated task toolset `runtime`.
+`all` is `compile,generate,verify,decompile,chat`,
 the entry `jazyk init` writes. A chat serving lists a core catalog and adds a
 workflow's tools when its skill is read; `--all-tools` lists every tool at once
 ([skill-gated tools](./agent-workflows.md#skill-gated-tools)).

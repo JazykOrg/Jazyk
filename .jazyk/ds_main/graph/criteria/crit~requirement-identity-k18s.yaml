@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:requirement-identity-k18s
+requirement: req:requirement-identity-f232
+statement: Merge two requirements where an attached entity and an unrelated entity carry word exclusions. The attached entity loses the exclusion, and the other keeps the survivor once while unrelated exclusions remain.
+kind: positive
+source:
+  doc: docs/compiler/model/requirement.md
+  section: /requirement/identity
+  quote: |-
+    A word-only `not_about` exclusion for either live id carries to the survivor
+      when the entity is outside the union of attached entities. Membership in that
+      union follows entity redirects. The merge removes the absorbed id from all
+      exclusion lists and clears the survivor's exclusion on attached entities. The
+      survivor appears at most once in each sorted list. Unrelated exclusions remain.

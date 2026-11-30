@@ -1,0 +1,38 @@
+id: req:task-runtime-cancellation-and-6a0z
+entity: ent:task-execution
+files:
+- runtime-worker/main.go
+test:
+  kind: programmatic
+  label: TestOversizedCacheCannotHideProductsOrInputChanges
+  artifact: runtime-worker/main_test.go
+  name: TestOversizedCacheCannotHideProductsOrInputChanges
+  run: go test -count=1 -run '^TestOversizedCacheCannotHideProductsOrInputChanges$' .
+  cwd: runtime-worker
+tests:
+  crit:task-runtime-cancellation-and-2d9r:
+    test:
+      kind: programmatic
+      label: TestOversizedCacheCannotHideProductsOrInputChanges
+      artifact: runtime-worker/main_test.go
+      name: TestOversizedCacheCannotHideProductsOrInputChanges
+      run: go test -count=1 -run '^TestOversizedCacheCannotHideProductsOrInputChanges$' .
+      cwd: runtime-worker
+    criterion_hash: 1049351ace054806
+    test_hash: 74390330053ee396
+    verdict: pass
+    last_run: 2026-11-30T17:09:23Z
+    exit_code: 0
+    evidence: "go test -count=1 -run '^TestOversizedCacheCannotHideProductsOrInputChanges$' .: ok  \tjazyk.org/runtime-worker\t0.020s"
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: b001c6bae5771895
+  test: 74390330053ee396
+  files: 652cb04549679a07
+verdict: pass
+lastRun: 2026-11-30T17:09:23Z
+exitCode: 0
+evidence: "go test -count=1 -run '^TestOversizedCacheCannotHideProductsOrInputChanges$' .: ok  \tjazyk.org/runtime-worker\t0.020s"
+evidenceOrigin:
+  kind: engine-observed

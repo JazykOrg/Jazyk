@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-division-of-labor-aj2h
+statement: The harness derives dirty change records from documents, current graph, decisions, and sources.
+entities:
+- ent:reconciler
+- ent:change-records
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: 'dirtiness: the [dirty set](./reconciler.md#dirty-set) and the [change records](./graph.md#change-records) every derivation computes from the documents, the graph, its decisions, and its sources,'

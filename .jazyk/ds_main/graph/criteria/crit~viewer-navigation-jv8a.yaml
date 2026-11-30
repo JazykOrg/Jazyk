@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-navigation-jv8a
+requirement: req:viewer-navigation-rjxv
+statement: Render fixtures for error, warning, info and no diagnostic. Their chips resolve respectively to red, amber, blue and gray styles.
+kind: positive
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer/navigation
+  quote: 'Severity chips color-code diagnostics: red for `error`, amber for `warning`, blue for `info`, grey for `none`.'

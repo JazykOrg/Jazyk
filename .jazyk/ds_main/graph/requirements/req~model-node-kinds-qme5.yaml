@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-node-kinds-qme5
+statement: A use case is an ordered flow view over requirements and their participants. A sequence view can express an interaction over the same members.
+entities:
+- ent:semantic-graph
+- ent:diagram
+sources:
+- doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: 'A use case is a view: an ordered set of requirements (the flow) whose entities give the participants. An interaction is the same members in a `sequence` view.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-4he0
+requirement: req:compilation-edit-paths-ndwx
+statement: Record a new fact without prose and inspect the changeset. The source stays unchanged, the fact carries decree provenance, and dependent work can derive normally.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'Edit a derived fact, or add a fact with no prose behind it: a decree. The changeset lands graph-only with `decree` provenance (journal entry `decree`). Downstream goals derive normally.'

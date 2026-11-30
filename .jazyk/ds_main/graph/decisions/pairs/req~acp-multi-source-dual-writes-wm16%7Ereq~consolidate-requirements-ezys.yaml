@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-multi-source-dual-writes-wm16~req:consolidate-requirements-ezys
+verdict: consistent
+statements:
+  req:acp-multi-source-dual-writes-wm16: f42c4ac0ad2b4818
+  req:consolidate-requirements-ezys: 30476fe2ac2ccd61

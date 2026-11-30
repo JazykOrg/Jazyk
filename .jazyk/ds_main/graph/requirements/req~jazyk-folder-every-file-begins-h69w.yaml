@@ -1,0 +1,23 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-every-file-begins-h69w
+statement: Jazyk YAML headers state file kind and attach its published schema URL. Fixed header lines omit per-record metadata and the loader ignores them as comments.
+entities:
+- ent:graph-store-format
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/every-file-begins-with-what-it-is
+  quote: |-
+    Every YAML file Jazyk writes starts with two comment lines: one plain sentence saying
+    what the file is and that Jazyk writes it, and a schema line an editor's YAML support
+    follows for completion and validation. The lines are fixed per kind of file. They never
+    name an id, a date, or a count, so they never change and never conflict. A load skips
+    them like any YAML comment. E.g.:
+
+    ```yaml
+    # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+    # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+    id: req:shop-orders-4k7q
+    ```
+
+    Each schema URL is published on jazyk.org ([schemas](../site.md#schemas)).

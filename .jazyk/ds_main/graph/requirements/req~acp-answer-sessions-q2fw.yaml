@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-answer-sessions-q2fw
+statement: A recorded human reply closes the answer goal. A browser tab runs the handling session in its next build.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:build
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/answer-sessions
+  quote: |-
+    Recording a human reply resolves the `answer` goal.
+    A browser tab runs the handling session in its next build
+    ([the Inbox in a tab](./wasm.md#the-inbox)).

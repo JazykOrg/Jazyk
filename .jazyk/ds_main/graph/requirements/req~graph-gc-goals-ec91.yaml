@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-gc-goals-ec91
+statement: GC mutations open compile work like other commits, and flip detection bounds repeated natural-key and reparent alternation.
+entities:
+- ent:garbage-collection-goal
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/gc-goals
+  quote: 'GC mutations are ordinary changesets: they open compile goals like any other commit, and [flip detection](./reconciler.md#flip-detection) bounds the alternation: a natural key flipping between the classes, or a child reparented back and forth between the same two parents (the reparent flip, which `group_entities`, `dissolve_entity`, and the sweep''s dissolve can all cause).'

@@ -1,0 +1,26 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-9y2b
+rule: ratification-pending
+severity: info
+subjects:
+- ent:mcp-transport
+message: ent:mcp-transport is derived and no document states it.
+reasoning: MCP transport carries tool calls over stdio or HTTP and defines how Jazyk supplies a serving to ACP sessions. The exact MCP Server-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:mcp-server, req:mcp-mcp-into-acp-sessions-199r, req:mcp-mcp-into-acp-sessions-4y97, req:mcp-mcp-into-acp-sessions-5c6j, req:mcp-mcp-into-acp-sessions-5mn9, req:mcp-mcp-into-acp-sessions-6yt6, req:mcp-mcp-into-acp-sessions-82ez, req:mcp-mcp-into-acp-sessions-bb1a, req:mcp-mcp-into-acp-sessions-eg9t, req:mcp-mcp-into-acp-sessions-jrej, req:mcp-mcp-into-acp-sessions-knk6, req:mcp-mcp-into-acp-sessions-qrw6, req:mcp-mcp-into-acp-sessions-ryjd, req:mcp-mcp-into-acp-sessions-sw8p, req:mcp-mcp-into-acp-sessions-vw0s, req:mcp-mcp-into-acp-sessions-x3tr, req:mcp-mcp-into-acp-sessions-xktp, req:mcp-mcp-over-http-111v, req:mcp-mcp-over-http-3enr, req:mcp-mcp-over-http-91x5, req:mcp-mcp-over-http-fs28, req:mcp-mcp-over-http-ghds, req:mcp-mcp-over-http-h0qf, req:mcp-mcp-over-http-t7at, req:mcp-mcp-over-http-vhmw, req:mcp-mcp-over-http-wr8a, req:mcp-mcp-over-http-xpk7)
+lifecycle: resolved
+prompt:
+  question: 'Should docs/frontends/mcp.md state it? "MCP transport: MCP transport carries tool calls over stdio or HTTP and defines how Jazyk supplies a serving to ACP sessions."'
+  options:
+  - label: Insert into docs/frontends/mcp.md /mcp/mcp-into-acp-sessions
+    edit:
+      doc: docs/frontends/mcp.md
+      section: /mcp/mcp-into-acp-sessions
+      old_text: ''
+      new_text: 'MCP transport: MCP transport carries tool calls over stdio or HTTP and defines how Jazyk supplies a serving to ACP sessions.'
+  - label: Retract
+    answer: retract
+  freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/frontends/mcp.md /mcp/mcp-into-acp-sessions
+  status: applied

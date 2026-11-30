@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-merging-through-git-6kw6
+requirement: req:jazyk-folder-merging-through-git-jpwx
+statement: Given a checkout contains a store version newer than the local engine, the engine refuses to write to that store.
+given: Given a checkout contains a store version newer than the local engine,
+then: the engine refuses to write to that store.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/merging-through-git
+  quote: |-
+    Two rules keep places from fighting:
+
+    - Compile a given document change in one place, then pull it everywhere else. Two places
+      compiling the same edit reach the same ids but write different model text
+      (`reasoning`, `definition`), and every such node becomes an overlap.
+    - Run the same store version everywhere. A binary that finds a store newer than its own
+      refuses to write and asks for an upgrade; it never archives it
+      ([store version](./graph.md#store-version)).

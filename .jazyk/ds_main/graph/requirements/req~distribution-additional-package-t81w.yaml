@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-additional-package-t81w
+statement: Cargo publishes the patched compaction dependency under jazyk-goose-context-management and Apache-2.0 license. The executable remains jazyk.
+entities:
+- ent:native-distribution
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: The patched compaction dependency is published as `jazyk-goose-context-management` under its Apache-2.0 license. The installed command remains `jazyk`.

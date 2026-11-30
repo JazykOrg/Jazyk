@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-write-tools-xprv
+requirement: req:tools-write-tools-bt3k
+statement: Entity merging redirects the absorbed identity, rewires references and unions supported data while refusing a containment cycle.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `merge_entities({keep, absorb, reason})`: the store rewires every reference
+      (requirement `entities`, `edges`, `transition.subject`, entity `parent`, view
+      `members`, `excluded`, `collapse`, diagnostic `subjects`, provenance `from`),
+      unions aliases, mentions, and attributes, and leaves a redirect. A merge that would
+      make the survivor its own ancestor is rejected. See [mutations](./graph.md#mutations).

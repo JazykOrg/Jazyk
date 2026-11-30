@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-storage-layout-a20d
+statement: Source records omit line numbers and whole-file hashes. Loading computes lines from raw bodies, and local build state holds the last reconciled file hash.
+entities:
+- ent:document-set
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: A record holds no line numbers and no whole-file hash, so an edit to one section changes only that section's entry. A load recomputes each section's `lines` from the `raw` texts in document order. The content hash of the source file at last reconcile is local, in `local/build.yaml`.

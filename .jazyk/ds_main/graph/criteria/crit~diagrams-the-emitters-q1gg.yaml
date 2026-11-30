@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-q1gg
+requirement: req:diagrams-the-emitters-ddzx
+statement: Calling each supported emitter twice with an identical snapshot and view gives byte-identical PlantUML without an external renderer or machine-specific input.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: 'One emitter per view kind. Each is a pure function of the store snapshot and the view: no LLM, no state, no reads outside the snapshot.'

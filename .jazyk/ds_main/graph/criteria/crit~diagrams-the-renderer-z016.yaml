@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-renderer-z016
+requirement: req:diagrams-the-renderer-7n6b
+statement: Rendering a view with no members emits a single explanatory rectangle and no invented graph member.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-renderer
+  quote: 'The crate rejects a diagram with no elements, so a view with no members renders as one `rectangle "<title>: no members"`.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-events-xgn7
+statement: Job SSE events expose queued, started, trace and finished states. The trace event wraps a single structured trace entry.
+entities:
+- ent:gui-event-stream
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: '`job.queued`, `job.started`, `job.trace`, `job.finished`: the job lifecycle. `job.trace` wraps one structured trace event.'

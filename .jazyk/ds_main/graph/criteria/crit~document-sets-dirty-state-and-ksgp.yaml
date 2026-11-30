@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-dirty-state-and-ksgp
+requirement: req:document-sets-dirty-state-and-jktp
+statement: Cancel a grouped compile with one running and another queued set. It stops the current action, skips the queued one, and preserves earlier committed progress.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/dirty-state-and-execution
+  quote: Starting the same set twice coalesces pending work by set ID. Different sets must not coalesce as one single-project job. Cancellation stops the current set through existing cancellation and removes the remaining children. Already committed work survives. A failed or human-blocked set does not prevent later independent sets from running. A project-wide failure, e.g. lost folder access, stops the group.

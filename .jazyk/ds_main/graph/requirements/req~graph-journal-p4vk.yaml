@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-journal-p4vk
+statement: Sweep and diagnostic settlement are journaled, and checks take their own generation.
+entities:
+- ent:journal
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: '`gc`: the [sweep](#the-sweep)''s deletions and dissolutions, when it did either. - `settle-diagnostics`: diagnostics the store resolved because their subjects are gone. - `checks`: the deterministic checks'' findings and the diagnostics they settled, once per check run, under a generation of its own ([checks](./compilation.md#checks)).'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-budgets-and-thresholds-a4bj
+statement: At most eight open pair judgments may involve one requirement. Remaining pairs wait by score.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits/budgets-and-thresholds
+  quote: 'The pair degree cap is a registry constant of the same kind: `pairs-per-requirement` is 8, the most open `rejudge-pair` goals one requirement takes part in at once, the rest waiting by score ([pairs](./reconciler.md#pairs)).'

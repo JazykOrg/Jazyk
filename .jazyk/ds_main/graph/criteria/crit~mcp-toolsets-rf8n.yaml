@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-rf8n
+requirement: req:mcp-toolsets-gg8v
+statement: A compilation session uses its prompt-named done tool to close the scoped work.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: 'On a compile serving, `done` is the one finishing call: the session prompt says `done`, so the model never translates a verb.'

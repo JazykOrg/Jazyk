@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-control-plane-w7w0
+statement: Commits serialize publication. Later commits replay on current graph state, preserve disjoint fields, and report overwrites.
+entities:
+- ent:semantic-graph
+- ent:build
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-control-plane
+  quote: Commits serialize publication. Later commits replay against the current graph, preserve disjoint fields, and report overwrites ([workers and open work](./control-plane.md#workers-and-open-work)).

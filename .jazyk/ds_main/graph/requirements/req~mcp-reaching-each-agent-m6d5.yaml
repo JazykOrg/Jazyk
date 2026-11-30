@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-reaching-each-agent-m6d5
+statement: 'The setup summary directs the Jazyk agent, JetBrains to the AI Chat window, the agent selector at the bottom: Jazyk.'
+entities:
+- ent:mcp-agent-setup
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup/reaching-each-agent
+  quote: '| the Jazyk agent, JetBrains | the AI Chat window, the agent selector at the bottom: Jazyk |'

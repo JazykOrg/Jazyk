@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-criteria-files-for-llm-tests-ak4j~req:gen-incremental-regeneration-gc94
+verdict: consistent
+statements:
+  req:gen-criteria-files-for-llm-tests-ak4j: 4993d7ffc81ab597
+  req:gen-incremental-regeneration-gc94: 26327cd2c16c5d92

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-sessions-151e~req:acp-worker-sessions-fj5m
+verdict: consistent
+statements:
+  req:acp-sessions-151e: 01df6f9d9f04a694
+  req:acp-worker-sessions-fj5m: 1c4843c6b992a75f

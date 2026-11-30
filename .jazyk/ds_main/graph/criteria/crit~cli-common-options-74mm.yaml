@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-common-options-74mm
+requirement: req:cli-common-options-shax
+statement: A valid --set and --out select the named set’s output directory. Supplying --out without --set or directing it into project metadata or another set’s store is refused.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/common-options
+  quote: '`--out DIR`: the out directory (default `.jazyk/<set-id>/`). It requires `--set` and never names project metadata or another set''s store.'

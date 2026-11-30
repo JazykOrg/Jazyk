@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:requirement-identity-znba
+statement: Derived requirement keys use normalized statement and sorted source lineage. Decreed keys use normalized statement. Ratification replaces unquoted provenance with quote sources while preserving ID.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/identity
+  quote: '- Derived requirements key on the normalized statement within their sorted `from` set. Decreed requirements key on the normalized statement. Ratification preserves the id and replaces provenance with non-empty sources.'

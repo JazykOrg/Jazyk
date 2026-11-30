@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-rendering-pfxh
+requirement: req:context-rendering-e6pv
+statement: A full status lists all loaded items. After a single mutation, condensed status retains the header and reports only changed items, handles or staged markers.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/rendering
+  quote: The full form lists every item; the condensed form, rendered on every mutating reply, keeps the header and lists only the lines that changed since the last rendering (a new stub, a `staged:` note, a freed handle).

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-derived-data-fd68
+requirement: req:graph-derived-data-7evd
+statement: Given the renderer handles committed authored views, it produces PlantUML and SVG in derived output without saving graph facts.
+given: Given the renderer handles committed authored views,
+then: it produces PlantUML and SVG in derived output without saving graph facts.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/derived-data
+  quote: 'Renderings under `derived/diagrams/` are derived too, one step further out: the renderer reads the committed views and facts and writes `.puml` and `.svg`, and stores nothing back.'

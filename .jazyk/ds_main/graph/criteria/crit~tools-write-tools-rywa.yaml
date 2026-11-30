@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-write-tools-rywa
+requirement: req:tools-write-tools-0fet
+statement: Criterion update preserves its identity and owner. A derived criterion can accept a live quote and resolve ratification, while quoted criteria use upsert to attach new evidence; unsupported criteria can be removed with reason.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `update_criterion({id, statement?, kind?, measure?, given?, when?, then?, entities?, section?, quote?})`:
+      a wording or kind repair; the id and the owner stay. Pass `section` and `quote`
+      together to link a pending derived criterion to existing supporting prose without
+      editing that prose. The quote must locate verbatim. This clears derived provenance
+      and resolves its ratification proposal (or removes that member from a shared
+      proposal). Already quoted criteria must be re-sourced through `upsert_criterion`.
+    - `delete_criterion({id, reason})`: a criterion the documents no longer support.

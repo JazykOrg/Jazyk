@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:place-anchors-created-when-hzp3~req:place-anchors-readiness-pe19
+verdict: consistent
+statements:
+  req:place-anchors-created-when-hzp3: a0be5576e1f79174
+  req:place-anchors-readiness-pe19: 14e04ed84c918600

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-7tj4
+requirement: req:mcp-toolsets-x09x
+statement: During active compilation, edit_graph requires a distinct authorized request for an independent transaction. It remains worker-scoped and may leave the open batch stale.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`edit_graph` groups related edits into an independent atomic transaction without claiming goals or releasing compilation. It remains available for a separate user request while a batch is open; a committed change makes that batch stale. Scoped workers keep their goal restrictions.'

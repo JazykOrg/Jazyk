@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-over-http-91x5
+statement: Streamable HTTP handles JSON-RPC POST requests on one endpoint. Requests return JSON with 200, notifications return an empty 202, and batch requests return response arrays.
+entities:
+- ent:mcp-transport
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-over-http
+  quote: It speaks JSON-RPC 2.0 over `POST` to the one endpoint, the MCP streamable HTTP transport (protocol version `2025-03-26`; the `initialize` reply negotiates the version as the stdio serving does). A request answers `200` with `application/json` carrying the one response object; a notification answers `202` with no body; a batch array answers an array.

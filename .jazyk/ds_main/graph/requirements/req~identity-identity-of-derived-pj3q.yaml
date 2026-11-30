@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:identity-identity-of-derived-pj3q
+statement: Derived relationships and state machines regenerate stable deterministic IDs from entity pairs and subjects. Authored diagram IDs persist through edits or retitling.
+entities:
+- ent:graph-store
+- ent:diagram
+sources:
+- doc: docs/compiler/concepts/identity.md
+  section: /identity/identity-of-derived-data-and-goals
+  quote: |-
+    Relationships and state machines are recomputed on every commit. Their IDs are
+    functions of their inputs: `rel:<a>~<b>` from the entity pair and
+    `sm:<entity-slug>` from the subject. Recomputation reproduces the same ID.
+    Every diagram is authored and keeps its minted ID through edits and retitling.
+    See [derived data](../graph.md#derived-data) and [views](../model/view.md).

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-how-it-works-4tvf
+statement: Entities nest in one containment tree.
+entities:
+- ent:jazyk
+- ent:entity
+sources:
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: Entities nest in one containment tree, levels may have authored diagrams, and digging into an entity shows the level below it ([levels](./compiler/concepts/levels.md)).

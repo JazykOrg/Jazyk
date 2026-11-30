@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-node-files-2b6s
+statement: Entity files omit mentions equivalent to requirement sources. Load adds them in root-link, document path, then section order.
+entities:
+- ent:graph-store-format
+- ent:entity
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: 'An entity''s `mentions` omit every mention that equals the `source` of a requirement referencing the entity ([derived data](#derived-data)). A load adds those sources back, after the written mentions, in document order: by [link level](./reconciler.md#link-levels) from the stamped `roots` (roots first), then by document path, then by position in the document. So the first of them is the most upstream place a requirement names the entity, and every checkout orders them the same way.'

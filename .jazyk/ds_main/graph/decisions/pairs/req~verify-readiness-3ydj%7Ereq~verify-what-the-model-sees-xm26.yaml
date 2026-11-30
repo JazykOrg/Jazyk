@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:verify-readiness-3ydj~req:verify-what-the-model-sees-xm26
+verdict: consistent
+statements:
+  req:verify-readiness-3ydj: da78724590664d00
+  req:verify-what-the-model-sees-xm26: 54c3a0597edd035f

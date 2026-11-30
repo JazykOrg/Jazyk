@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:workflows-execution-1qw4
+requirement: req:workflows-execution-6pwx
+statement: When an incomplete compile has saved unfinished work, its report includes the work ID, batch name, saved mutation and goal counts, and the error points to project-chat recovery. If the registry lookup fails, the report records the lookup error without saying the staged work was lost.
+kind: positive
+source:
+  doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: It directs the user to those blockers instead of asking them to run the compile that just failed. When saved unfinished attempts exist, the report lists their work IDs, batch names, mutation counts, and goal counts under `unfinishedWork`. The error states that this work is saved for recovery in project chat and is not committed. A record lookup failure is reported without claiming that work was lost.

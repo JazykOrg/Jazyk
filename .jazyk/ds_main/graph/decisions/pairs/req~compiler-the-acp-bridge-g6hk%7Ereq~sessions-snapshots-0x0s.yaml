@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-acp-bridge-g6hk~req:sessions-snapshots-0x0s
+verdict: consistent
+statements:
+  req:compiler-the-acp-bridge-g6hk: 2f72ec312b8c71ee
+  req:sessions-snapshots-0x0s: a71d0a3d3cd85c7e

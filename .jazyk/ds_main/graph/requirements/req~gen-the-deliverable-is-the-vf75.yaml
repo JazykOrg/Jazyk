@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-deliverable-is-the-vf75
+statement: For a written medium, the generated files are the deliverable. For a built medium, generation records inputs and build steps, and tests inspect the produced artifact.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-deliverable-is-the-artifact-never-a-description-of-it
+  quote: |-
+    - When the medium is text the requirements describe directly (source code, a manuscript,
+      a configuration), the generated files are the deliverable.
+    - When the medium is a format a tool must produce (a slide deck, a PDF, a rendered site,
+      a compiled binary, an image), the generated files are the source that produces it,
+      plus [the build](#the-build) that produces it. The produced artifact is the
+      deliverable, and it is what the tests inspect.

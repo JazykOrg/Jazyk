@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-the-self-check-35bc
+statement: A failing binding of a decompiled requirement is a draft diagnostic and points to incorrect observation or unstable behavior.
+entities:
+- ent:decompilation
+- ent:diagnostic
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/the-self-check
+  quote: |-
+    Any `failing` binding on a decompiled requirement
+    means the draft misdescribed the code (or found flaky behavior), and it surfaces as a
+    diagnostic on the draft, not as generation work. Decompilation ships with its own lie
+    detector.

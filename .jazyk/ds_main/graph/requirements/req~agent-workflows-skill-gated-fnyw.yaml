@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-skill-gated-fnyw
+statement: Unlock task tools together, run_tests with verification, and graph mutations with edit_graph and edit_fact.
+entities:
+- ent:conversational-policy
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/skill-gated-tools
+  quote: 'Related tools travel together: the task tools as one group, `run_tests` with the verification tools, the graph write tools with `edit_graph` and `edit_fact`.'

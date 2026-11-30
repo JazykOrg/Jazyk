@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-the-bind-goal-1v40
+requirement: req:bind-the-bind-goal-r8er
+statement: A legacy requirement-level suggestion contains the requirement identity and a hash of the requirement statement.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: '[falsifiable](./gen.md#tests-tie-criteria-to-the-deliverable). The suggested name for a criterion test embeds its criterion id and the hash of its `statement`. A legacy statement-level test suggestion uses the requirement id and statement hash ([traceability](./gen.md#traceability)).'

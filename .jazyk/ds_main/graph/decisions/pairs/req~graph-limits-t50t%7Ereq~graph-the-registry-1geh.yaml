@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-limits-t50t~req:graph-the-registry-1geh
+verdict: consistent
+statements:
+  req:graph-limits-t50t: 44d33420b537cec3
+  req:graph-the-registry-1geh: 53b2847d99cab3ca

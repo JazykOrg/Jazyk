@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-exact-pair-review-scope-twz3
+requirement: req:mcp-exact-pair-review-scope-6ysn
+statement: An unscoped compile or chat preview accepts canonical pair goal IDs and returns a fingerprint per goal plus endpoint evidence deduplicated across goals.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    An unscoped compile or chat serving accepts `goals({reviewPairs: [...]})` with
+    one or more canonical `rejudge-pair` goal IDs. The read returns `reviewScope`,
+    an array of `{goal, fingerprint}` entries, and `reviewEndpoints`, the evidence
+    dictionary.

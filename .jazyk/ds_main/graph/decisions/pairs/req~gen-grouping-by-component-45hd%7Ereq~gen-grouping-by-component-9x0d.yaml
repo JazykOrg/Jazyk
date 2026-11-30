@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-grouping-by-component-45hd~req:gen-grouping-by-component-9x0d
+verdict: consistent
+statements:
+  req:gen-grouping-by-component-45hd: 16fcf073166cb2c3
+  req:gen-grouping-by-component-9x0d: 1b385847a5217f84

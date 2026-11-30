@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-bp4s
+statement: '`GET /api/status` reports the store version, generation, verdict, costs, active runs and parked goals, node and diagnostic counts, coverage and board counts.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/status`: `store.yaml` and `local/build.yaml` (the store version, the generation, the [verdict](../compiler/compilation.md#convergence) with its counts, the costs), the running build''s `parked` goals each with its `reason` (none when no build runs), the open `goal-failed` diagnostics, `runs` (every running build of the set from its [run file](../compiler/graph.md#a-builds-progress): its command, sessions, spend, batches in flight, and parked goals), plus node counts, the coverage fraction, open diagnostics by severity, and the board counts. The same summary as `jazyk status`.'

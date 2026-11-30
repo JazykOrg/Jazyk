@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconcile-section-concept-mxct
+statement: Search and attach equivalent sources to existing obligations. Remove only a vanished source and delete a requirement only when no source remains. Coverage accounts for all current origins.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/concept-extraction
+  quote: |-
+    Search existing requirements before creating one. Attach a source to the matching
+    obligation, even when another section or document states it. A vanished sentence
+    removes only the source in this section with `remove_requirement_source`. Delete
+    the requirement only after its last source is gone. Coverage and stale-anchor
+    justification inspect every source in the reconciled section.
+
+    Source tools: `add_requirement_source`, `remove_requirement_source`, `merge_requirements`.
+
+    `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.

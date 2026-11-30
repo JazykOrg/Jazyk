@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-open-changeset-y8kd
+requirement: req:jazyk-folder-open-changeset-jt71
+statement: Given a fresh MCP batch opens and then accepts its first staged operation, its local work log starts with one sequence-zero event and appends the accepted operation in a later full event.
+given: Given a fresh MCP batch opens and then accepts its first staged operation,
+then: its local work log starts with one sequence-zero event and appends the accepted operation in a later full event.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/open-changeset-records
+  quote: |-
+    A fresh MCP opening persists one full event at sequence `0`. It carries the
+    receipt, opening snapshot and staged state. Resume restores ownership from the
+    event receipt. Later accepted staged calls append full events. Work with no
+    staged targets has no overlap warnings or conflict notices.

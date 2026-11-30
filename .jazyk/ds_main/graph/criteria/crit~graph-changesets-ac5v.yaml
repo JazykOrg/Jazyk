@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-changesets-ac5v
+requirement: req:graph-changesets-fx0j
+statement: Given a commit changes an authored view during a build, the diagram files are refreshed with the commit and the requirements document is regenerated in the build tail.
+given: Given a commit changes an authored view during a build,
+then: the diagram files are refreshed with the commit and the requirements document is regenerated in the build tail.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/changesets
+  quote: 'the renderer rewrites `derived/diagrams/` ([rendering](./diagrams.md#rendering)). Docsgen is not part of a commit: the requirements documents regenerate in the build tail ([a build](./compilation.md#a-build)).'

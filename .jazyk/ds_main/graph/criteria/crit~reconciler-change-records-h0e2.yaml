@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-change-records-h0e2
+requirement: req:reconciler-change-records-nmmb
+statement: Given two threshold-crossed findings on different limits map to the same goal kind and target, derivation emits one goal whose change includes both details.
+given: Given two threshold-crossed findings on different limits map to the same goal kind and target,
+then: derivation emits one goal whose change includes both details.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/change-records
+  quote: |-
+    - One finding per kind and subject, with one `threshold-crossed` finding per limit on
+      the subject. Several findings on one target with the same goal kind fold into one
+      goal whose `change` merges their details.

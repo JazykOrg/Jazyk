@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-the-model-ewjz
+requirement: req:wasm-the-model-a6j3
+statement: Reload a browser checkpoint whose external effect is uncertain. Recovery reports the interruption without silently replaying the effect.
+when: Reload a browser checkpoint whose external effect is uncertain.
+then: Recovery reports the interruption without silently replaying the effect.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-model
+  quote: Browser storage and effects use the same logical checkpoint contract as other hosts. Reload restores complete saved state or reports interruption. An uncertain external effect is never silently replayed. Closing a tab does not create a background compilation service.

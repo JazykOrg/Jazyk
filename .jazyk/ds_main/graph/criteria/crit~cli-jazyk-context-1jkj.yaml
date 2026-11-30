@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-context-1jkj
+requirement: req:cli-jazyk-context-9g3n
+statement: CLI context accepts entity, requirement, view and section references. With --expand it follows the supplied handles before printing.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-context
+  quote: '`--expand` follows the named handles before printing, as `expand` would. `<target>` is any node id (entity, requirement, view) or a section reference.'

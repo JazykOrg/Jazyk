@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-the-embedded-agent-nvtg
+requirement: req:acp-the-embedded-agent-81pq
+statement: Inspect embedded session payload and injected MCP package. The generic prompt comes from Jazyk, the domain tool definitions and instructions come from MCP, and IDE editing uses the workspace delegation path.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: |-
+    The generic [agent prompt](../compiler/goals/prompts/runtime/embedded-agent.md) remains a
+    Jazyk payload. MCP supplies the domain prompt and tools. IDE-mediated edits still
+    pass through the existing proxy and workspace contract.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-provenance-4f20
+requirement: req:model-provenance-071y
+statement: Check a fact whose provenance no longer reaches a live quote or live supported pending proposal. The provenance check reports unjustified-fact for that fact.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/provenance
+  quote: 'Justification closure is a check: walking provenance upward from any fact or rendered element ends in a verbatim quote in a live section, or in a `derived` or `decree` fact with live upstream nodes and an open ratification proposal. Anything else is `unjustified-fact`.'

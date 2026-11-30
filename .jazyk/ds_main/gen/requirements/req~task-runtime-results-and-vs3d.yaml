@@ -1,0 +1,37 @@
+id: req:task-runtime-results-and-vs3d
+entity: ent:task-execution
+files: []
+test:
+  kind: programmatic
+  label: worker_status_keeps_exact_evidence_without_repeated_task_definitions
+  artifact: bootstrap/src/task_runtime.rs
+  name: task_runtime::tests::worker_status_keeps_exact_evidence_without_repeated_task_definitions
+  run: cargo test --locked --lib task_runtime::tests::worker_status_keeps_exact_evidence_without_repeated_task_definitions -- --exact
+  cwd: bootstrap
+tests:
+  crit:task-runtime-results-and-e2yc:
+    test:
+      kind: programmatic
+      label: worker_status_keeps_exact_evidence_without_repeated_task_definitions
+      artifact: bootstrap/src/task_runtime.rs
+      name: task_runtime::tests::worker_status_keeps_exact_evidence_without_repeated_task_definitions
+      run: cargo test --locked --lib task_runtime::tests::worker_status_keeps_exact_evidence_without_repeated_task_definitions -- --exact
+      cwd: bootstrap
+    criterion_hash: ffa074f67e5ce5c0
+    test_hash: 21ac7da9641bcfb5
+    verdict: pass
+    last_run: 2026-11-30T17:09:27Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib task_runtime::tests::worker_status_keeps_exact_evidence_without_repeated_task_definitions -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libL…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 99f9ba2d05186052
+  test: 21ac7da9641bcfb5
+  files: 30406ea523c53def
+verdict: pass
+lastRun: 2026-11-30T17:09:27Z
+exitCode: 0
+evidence: 'cargo test --locked --lib task_runtime::tests::worker_status_keeps_exact_evidence_without_repeated_task_definitions -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libL…'
+evidenceOrigin:
+  kind: engine-observed

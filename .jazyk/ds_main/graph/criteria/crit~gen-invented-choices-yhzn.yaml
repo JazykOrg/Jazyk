@@ -1,0 +1,26 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-invented-choices-yhzn
+requirement: req:gen-invented-choices-j70f
+statement: Given an invented-choice prompt is answered by accepting its prose edit, the new prose enters normal reconciliation and supports quoted facts on the next build.
+given: Given an invented-choice prompt is answered by accepting its prose edit,
+then: the new prose enters normal reconciliation and supports quoted facts on the next build.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/invented-choices
+  quote: |-
+    Each diagnostic carries a `prompt` in the shape of a
+    [ratification proposal](./docsgen.md#ratification-proposals): the question, an `edit`
+    option with the sentence that would make the documents state the choice (targeting the
+    requirement's source section when the choice fills in a requirement, otherwise the
+    section the proposal's target rule picks for the entity), and an `answer` option to keep
+    the choice unstated. An unanswered prompt is a `prompt-unanswered` change, so a blocked
+    [`answer` goal](../compiler/goals/answer.md) rides in the verdict's `blocked` count
+    until a human decides; the deliverable never waits for it. Accepting the edit writes the
+    prose; the next build extracts the statement with quote provenance, the requirement
+    binds, and the choice stops being invented. Keeping it unstated records the answer and
+    resolves the diagnostic. Re-recording an entity overwrites its invented set: a choice the
+    new manifest omits resolves, so a regeneration under better documents clears its own
+    debt, and a choice it repeats keeps its diagnostic, so triage and answers survive
+    regeneration.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-node-files-0wva~req:graph-the-generation-zvd7
+verdict: consistent
+statements:
+  req:graph-node-files-0wva: c6cf1e4d313c7921
+  req:graph-the-generation-zvd7: 4ac43361f0474345

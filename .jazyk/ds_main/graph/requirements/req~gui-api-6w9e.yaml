@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-6w9e
+statement: Project file reads enforce project path protections, redact API key values, and report invalid or missing paths and nontext handling with the specified status codes.
+entities:
+- ent:gui-project-files
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/project/file?path=`: one file under the project directory, as its bytes (in a tab, as text; a file that is not text is 501). A path that leaves the project directory is 400, a path that names nothing 404. A `.env` file is 400, like a skipped folder. A `jazyk.toml` is served with every `api_key` value replaced by `<redacted>`: the key is never served, the same rule as `GET /api/project` and `GET /api/settings`.'

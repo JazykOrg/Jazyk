@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-format-handlers-ssdy~req:parsing-references-cx9e
+verdict: consistent
+statements:
+  req:parsing-format-handlers-ssdy: 9df7d975e8dc474a
+  req:parsing-references-cx9e: abf51bd89c9873c5

@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-validation-and-errors-w30c
+statement: Normalize tool arguments before validation and repeat detection by stripping empty filler at any depth. Keep top-level null and apply the documented exceptions for literal inputs and explicit replacements.
+entities:
+- ent:mcp-write-tools
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/validation-and-errors
+  quote: |-
+    Every call normalizes its arguments once, before validation or the repeated-call
+      guard. Empty filler is removed at any depth, so calls that differ only in filler
+      compare equally. The exceptions below preserve literal data and deliberate edits.
+      A top-level `null` stays, since some tools read it as "remove".

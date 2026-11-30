@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-api-z818~req:gui-workflow-jobs-t1rk
+verdict: consistent
+statements:
+  req:gui-api-z818: b6db188ffbdc1620
+  req:gui-workflow-jobs-t1rk: ec7427e1c5279aa7

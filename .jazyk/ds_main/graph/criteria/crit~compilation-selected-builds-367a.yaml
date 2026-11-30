@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-selected-builds-367a
+requirement: req:compilation-selected-builds-hp82
+statement: Preview selected work in the editor board before running it. The same submitted path and optional line range narrow goal execution through `jazyk compile --select` and compile or workflow jobs.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: A selection takes effect in [`jazyk compile --select`](../frontends/cli.md#jazyk-compile), in compile and workflow jobs ([selected builds](../frontends/gui.md#selected-builds)), and in the selected board the editor reads before it runs one.

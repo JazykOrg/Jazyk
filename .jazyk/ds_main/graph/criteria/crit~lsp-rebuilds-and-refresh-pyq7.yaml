@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-rebuilds-and-refresh-pyq7
+requirement: req:lsp-rebuilds-and-refresh-khh7
+statement: Pending-goal information reaches IDE chat through the ACP proxy; the LSP builds only on an explicit jazyk.compile command.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/rebuilds-and-refresh
+  quote: The server compiles only when a person runs the [`jazyk.compile`](#commands) command; otherwise builds run when the owner triggers them elsewhere (`jazyk compile`, `jazyk watch`, the GUI, or `/compile` in an IDE chat). What the LSP knows about pending goals reaches the IDE's chat surface through the [proxy](./acp.md#lsp-and-the-proxy), not through the LSP itself.

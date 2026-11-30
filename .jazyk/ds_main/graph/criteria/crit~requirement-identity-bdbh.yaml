@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:requirement-identity-bdbh
+requirement: req:requirement-identity-znba
+statement: Accept the exact source proposal for a derived requirement. Its immutable ID remains and its formerly independent provenance becomes quote sources.
+kind: positive
+source:
+  doc: docs/compiler/model/requirement.md
+  section: /requirement/identity
+  quote: '- Derived requirements key on the normalized statement within their sorted `from` set. Decreed requirements key on the normalized statement. Ratification preserves the id and replaces provenance with non-empty sources.'

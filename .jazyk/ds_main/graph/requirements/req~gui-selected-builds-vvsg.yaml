@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-selected-builds-vvsg
+statement: A steered request returns the existing job ID and steered true. Stop cancels that job and all its selections.
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/selected-builds
+  quote: 'The reply to a steered request is the existing job''s id with `steered: true`. Stop cancels the job with every selection it took.'

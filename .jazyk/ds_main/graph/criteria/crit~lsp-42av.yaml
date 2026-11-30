@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-42av
+requirement: req:lsp-e4vs
+statement: File navigation round-trips Unicode, spaces, URI delimiters and Windows drive-letter paths. A non-file URI yields no local document, and verbatim Windows prefixes resolve to the same file.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp
+  quote: Native document links use standard file URLs. Drive letters, Unicode, spaces and URI delimiters round-trip through the URL library. A non-file URI does not name a local document. Windows verbatim path prefixes and drive-letter URLs identify the same project files.

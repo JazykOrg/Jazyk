@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-provenance-trzv
+statement: Views may have derived provenance for model choices, decrees for human choices, or quote provenance from source diagrams. Views justify through members and do not open ratification goals.
+entities:
+- ent:graph-provenance
+- ent:diagram
+sources:
+- doc: docs/compiler/model.md
+  section: /model/provenance
+  quote: 'View: `provenance` is `derived` for model choices, `decree` for human choices, and `quote` for a view authored from a source diagram block. Views are projections. They do not open ratification goals. Their justification closes through their members.'
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/fields
+  quote: '- `provenance` is mandatory. Model choices use derived sources and reasoning; human choices use decree; source diagram blocks use verbatim quote provenance.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-generation-sessions-jzpw
+statement: 'Ledger sessions get their kind’s record and test tools. Serve-files profiles expose only the authorized file capabilities: verify reads, bind writes tests and criteria.'
+entities:
+- ent:session-execution
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: 'The [`bind`](./goals/bind.md), [`generate`](./goals/generate.md), and [`verify`](./goals/verify.md) goals work on the deliverable, so their sessions are served more than the graph tools and finish through the ledger: - The toolset adds the kind''s ledger tools, `record_binding`, `record_generation`, `record_verdict`, and `run_tests` ([binding](./tools.md#binding-tools), [generation](./tools.md#generation-tools), [verification](./tools.md#verification-tools)), and the [file tools](./goals/generate.md#file-and-command-tools) `read_text_file`, `write_text_file`, `list_files`, and `search_files`. - The file tools are served when the agent''s profile sets [`serve_files`](./project-settings.md#acp): the [embedded agent](../frontends/acp.md#the-embedded-agent) has no editor or shell, a coding agent brings its own. A `verify` session gets the read-only subset, no `write_text_file`; a `bind` session writes test and criteria files only.'

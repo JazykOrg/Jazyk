@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-c67v
+statement: The shared context engine serves compiler sessions, MCP, LSP, CLI context, and the GUI loaded-set panel.
+entities:
+- ent:context-engine
+- ent:cli
+- ent:gui
+sources:
+- doc: docs/compiler/context.md
+  section: /context
+  quote: 'One engine serves every consumer: [sessions](./sessions.md) during compilation, the [MCP servings](../frontends/mcp.md) for external agents, the [LSP](../frontends/lsp.md) for hover and navigation, the [`jazyk context`](../frontends/cli.md#jazyk-context) command, and the GUI''s loaded-set panel.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-instructions-5m2v
+statement: Check real paths after resolving links and limit imports to their own layer. A project import stays within the project; a global import stays within the home directory. Absolute input paths are excluded.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/instructions
+  quote: '- An import stays inside its layer, checked on the real path after links resolve. A project file imports only from the project root; a `~/` path or a path leaving the root stays as written. `~/.jazyk/AGENTS.md` and its imports read only from the home directory. An absolute path is never an import.'

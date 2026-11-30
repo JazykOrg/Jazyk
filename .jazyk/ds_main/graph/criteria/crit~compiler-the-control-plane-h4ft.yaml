@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-control-plane-h4ft
+requirement: req:compiler-the-control-plane-w7w0
+statement: Publish two changesets that edit different fields and two that edit the same field. Disjoint field edits survive replay, and the overlapping replay reports an overwrite.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-control-plane
+  quote: Commits serialize publication. Later commits replay against the current graph, preserve disjoint fields, and report overwrites ([workers and open work](./control-plane.md#workers-and-open-work)).

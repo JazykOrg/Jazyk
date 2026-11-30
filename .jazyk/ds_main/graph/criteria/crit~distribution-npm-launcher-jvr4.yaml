@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-npm-launcher-jvr4
+requirement: req:distribution-npm-launcher-3qtd
+statement: With download base and native cache overrides set, inspect resolved download URL and Unix XDG_CACHE_HOME and Windows LOCALAPPDATA paths.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/npm-launcher
+  quote: '`JAZYK_DOWNLOAD_BASE` overrides the release download base. `XDG_CACHE_HOME` controls the Unix cache root. Windows uses `LOCALAPPDATA` when available.'

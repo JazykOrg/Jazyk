@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-the-registry-e5q9
+requirement: req:reconciler-the-registry-8ta0
+statement: Given the compiler registry is inspected in the built binary's source, each registered goal kind resolves to one implementation of the shared Rust trait.
+given: Given the compiler registry is inspected in the built binary's source,
+then: each registered goal kind resolves to one implementation of the shared Rust trait.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-registry
+  quote: 'One Rust trait, one static registry compiled into the binary, one implementation per kind. The trait surface is small because the store, gates, context engine, journal, trace, and control plane are generic underneath it:'

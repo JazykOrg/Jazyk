@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-tools-v8ga
+requirement: req:context-tools-j593
+statement: Loading a scope root returns parentless entity stubs labeled with their most-mentioned documents, and each relationship among those members appears once.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/tools
+  quote: '`load({target, depth?})`: load a target and its immediate neighborhood. The target is any node id (entity, requirement, criterion, view, diagnostic), a section reference, `alignment:<document>` for pending section changes and anchor proposals, or `scope:<scope>`, the top level of a scope, which loads its parentless entities as stubs ([the scope root](./concepts/levels.md#the-scope-root)), each with the document it is mentioned in most (`[doc <path>]`) and, under them, the relationships among the members one line each, so a fan-out over the level reads what every member relates to without a `get_entity` per member.'

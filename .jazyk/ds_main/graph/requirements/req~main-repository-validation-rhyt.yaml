@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-repository-validation-rhyt
+statement: Build the release binary after binary changes to refresh the owner’s local binary.
+entities:
+- ent:repository-validation
+sources:
+- doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: After any binary change, finish with `cargo build --locked --release` to refresh the owner's local binary.

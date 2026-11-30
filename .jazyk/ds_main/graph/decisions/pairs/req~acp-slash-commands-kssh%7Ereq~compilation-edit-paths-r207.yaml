@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-slash-commands-kssh~req:compilation-edit-paths-r207
+verdict: consistent
+statements:
+  req:acp-slash-commands-kssh: b80683f7af6738c6
+  req:compilation-edit-paths-r207: 97b3caa2e97b9808

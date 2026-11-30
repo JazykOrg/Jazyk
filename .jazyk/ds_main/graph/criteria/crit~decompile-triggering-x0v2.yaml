@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-triggering-x0v2
+requirement: req:decompile-triggering-v3xg
+statement: An attached decompile MCP client lists released tasks, opens the selected scope with begin_decompile, and receives a successful write result for its valid submit_draft.
+kind: positive
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/triggering
+  quote: |-
+    An attached agent works the goals over `jazyk mcp decompile`
+    ([toolsets](../frontends/mcp.md#toolsets)): `decompile_tasks` lists the released scopes,
+    `begin_decompile` hands over the package, `submit_draft` lands the document
+    ([decompilation tools](../compiler/tools.md#decompilation-tools)).

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:declare-edges-created-when-27v9
+statement: Extraction asks for edges with the statement. Declare-edges is a fallback for missing declarations.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/created-when
+  quote: '- A requirement extracted with its edges in the same call never derives the goal. The [extraction skill](../skills/extraction.md) asks for edges beside every statement, so this goal is the net for what extraction left implicit, not the normal path.'

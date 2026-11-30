@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:derive-criteria-gate-zpcg
+requirement: req:derive-criteria-gate-45ha
+statement: Try complete without a criterion and with only a restatement. The gate rejects those claims, while stated-only can succeed with qualifying existing source evidence and no new criterion.
+kind: negative
+source:
+  doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/gate
+  quote: '- `complete`: at least one criterion is staged or recorded on the requirement (`criterion-missing` otherwise), and no staged criterion has the same normalized text as the requirement''s statement (`criterion-restates` otherwise). - `stated-only`: the documents'' own criteria cover the requirement and the session added none; at least one criterion exists (`criterion-missing` otherwise).'

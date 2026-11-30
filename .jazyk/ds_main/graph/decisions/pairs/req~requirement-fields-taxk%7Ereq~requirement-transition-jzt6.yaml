@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:requirement-fields-taxk~req:requirement-transition-jzt6
+verdict: consistent
+statements:
+  req:requirement-fields-taxk: eaf04bc5206dd33e
+  req:requirement-transition-jzt6: 0054f621b1be2adb

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-commit-conflicts-pqb8~req:identity-identity-of-derived-0h4d
+verdict: consistent
+statements:
+  req:graph-commit-conflicts-pqb8: 0241888df88e5fa3
+  req:identity-identity-of-derived-0h4d: 0fa37e4b1b404a62

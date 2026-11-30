@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-trust-1d7n
+requirement: req:agent-context-trust-0zkp
+statement: One project server entry is trusted. Edit that entry, restore trust explicitly and revoke the project trust. The modified entry is untrusted until approved again, and revocation removes the project's trust.
+given: One project server entry is trusted.
+when: Edit that entry, restore trust explicitly and revoke the project trust.
+then: The modified entry is untrusted until approved again, and revocation removes the project's trust.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/mcp-servers/trust
+  quote: '- Each server is trusted by a hash of its entry. An edited entry is untrusted again until the next `jazyk setup trust`. - `jazyk setup --remove trust` revokes the project''s trust.'

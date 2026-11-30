@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-kinds-4j63
+requirement: req:view-kinds-1y2g
+statement: Render a sequence view over two ordered requirement messages with a shared endpoint. It shows one message per requirement and lists the union of participants once.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `sequence` | requirements (ordered) | one message per member from its initiator to its receiver; the participants are the union | flow, participants |'

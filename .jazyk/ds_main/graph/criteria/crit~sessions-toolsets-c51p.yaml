@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-toolsets-c51p
+requirement: req:sessions-toolsets-t0px
+statement: Given a verify profile enables serve-files, its worker receives read-only file tools and cannot make file writes through that serving.
+given: Given a verify profile enables serve-files,
+then: its worker receives read-only file tools and cannot make file writes through that serving.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/toolsets
+  quote: When the executor's profile sets `serve_files` ([generation sessions](#generation-sessions)), a `bind` or `generate` batch adds the [file tools](./goals/generate.md#file-and-command-tools) `read_text_file`, `write_text_file`, `list_files`, and `search_files`, and a `verify` batch adds only the read-only `read_text_file`, `list_files`, and `search_files` ([verify tools](./goals/verify.md#tools)). A tool outside the batch's toolset is not served, so the model cannot call it.

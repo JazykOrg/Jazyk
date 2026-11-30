@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-the-embedded-agent-vfbt
+requirement: req:acp-the-embedded-agent-xj51
+statement: Capture embedded worker initialization and verify its MCP defaults to stdio. Create a fixture session with an HTTP MCP entry and inspect its accepted connection.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: |-
+    `initialize` advertises the supported ACP and MCP capabilities. It does not
+      advertise MCP over HTTP, so jazyk's own sessions keep the stdio serving, but
+      `session/new` accepts HTTP entries.

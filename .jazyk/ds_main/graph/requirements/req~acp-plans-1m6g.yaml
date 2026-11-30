@@ -1,0 +1,24 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-plans-1m6g
+statement: Build progress streams one ACP plan row per scheduled batch. Status advances pending to in progress to completed, plan replacement includes current projection and blocked reasons, and IDE/GUI consume the same plan.
+entities:
+- ent:acp-agent
+- ent:gui
+- ent:build
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/plans
+  quote: |-
+    Build progress is an ACP plan. The runner publishes one plan entry per goal batch,
+    keyed by the batch id and titled by the batch's locality and goal kinds ("reconcile
+    docs/cli.md (3 sections)", "rejudge req:order-3 ~ req:cart-2", "abstract ent:order",
+    "generate ent:order", "verify req:order-3"), and flips each entry `pending` →
+    `in_progress` → `completed` as the build advances. The pending entries are the
+    batches the scheduler projects from the current board; every commit re-derives the
+    board, and the plan is republished whole with the projection re-formed, per the
+    protocol's replace semantics. A blocked goal appears as its own pending entry
+    carrying the reason ("blocked: awaiting answer on diag:contradiction-2"), so a plan
+    that ends with blocked entries is the same statement the verdict makes. The GUI
+    renders the plan as a live checklist; an IDE that triggered the build through
+    `/compile` sees the same plan inside its prompt.

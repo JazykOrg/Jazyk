@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-dmnd
+statement: The GitHub and npm native channels distribute the same build. npm supplies a Node launcher.
+entities:
+- ent:native-distribution
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution
+  quote: The native channels contain the same native build. The npm package is a Node launcher.

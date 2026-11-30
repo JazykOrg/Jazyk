@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-readme-md-gbhj~req:jazyk-folder-what-is-committed-hp7r
+verdict: consistent
+statements:
+  req:jazyk-folder-readme-md-gbhj: d93746fd593e7fc4
+  req:jazyk-folder-what-is-committed-hp7r: 71cbc698bd402429

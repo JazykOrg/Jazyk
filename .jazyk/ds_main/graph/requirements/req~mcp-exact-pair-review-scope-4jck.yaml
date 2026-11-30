@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-exact-pair-review-scope-4jck
+statement: An evidence fingerprint is independent of generation, batch numbering and unrelated packing. It covers both endpoint facts, full quotes, redirects, referenced entities and open judged findings.
+entities:
+- ent:compilation-over-mcp
+- ent:compile-goal
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    Batch numbering, store generation and unrelated packing changes have no bearing
+    on the evidence fingerprints. A fingerprint covers both endpoint facts,
+    including full source quotes, redirect targets, referenced entity context and
+    open judged diagnostics on either side.

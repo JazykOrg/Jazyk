@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-claude-code-c90c
+statement: Claude ACP requires a locally authenticated Claude Code account. CLAUDE_CODE_EXECUTABLE selects a specific Claude binary.
+entities:
+- ent:acp-agent-profiles
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/agents/claude-code
+  quote: |-
+    It needs a logged-in Claude Code on the machine (the adapter's auth method is the
+      terminal login). `CLAUDE_CODE_EXECUTABLE` in the profile's `env` points it at a
+      specific `claude` binary.

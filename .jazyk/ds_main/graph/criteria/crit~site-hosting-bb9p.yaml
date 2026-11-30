@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-hosting-bb9p
+requirement: req:site-hosting-0fkx
+statement: Read the public site bucket policy and compare direct and distribution reads. The us-east-1 bucket blocks public access, uses CloudFront origin access control and refuses a direct fetch with 403.
+when: Read the public site bucket policy and compare direct and distribution reads.
+then: The us-east-1 bucket blocks public access, uses CloudFront origin access control and refuses a direct fetch with 403.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/hosting
+  quote: '- The bucket is `jazyk.org` in us-east-1 with public access blocked. Only the CloudFront distribution reads it, through an origin access control; a direct request to the bucket returns 403.'

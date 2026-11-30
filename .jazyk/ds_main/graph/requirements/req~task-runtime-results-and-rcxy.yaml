@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-results-and-rcxy
+statement: Product matches never grant writes to docs, protected paths or nested projects. Outside product edits remain reviewable and valid retained artifacts may be replaced later without becoming Source.
+entities:
+- ent:task-execution
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: Product selection does not grant writes to Documents, protected paths, or nested projects. Submitted input changes outside `products` stay reviewable. Public artifacts such as `target/*.jar` can be retained and replaced by a later run without becoming Source.

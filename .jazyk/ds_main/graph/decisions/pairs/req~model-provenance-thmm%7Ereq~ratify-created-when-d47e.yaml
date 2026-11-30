@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:model-provenance-thmm~req:ratify-created-when-d47e
+verdict: consistent
+statements:
+  req:model-provenance-thmm: a6cb386f8e3d289d
+  req:ratify-created-when-d47e: 6cfbe1bb29b6184d

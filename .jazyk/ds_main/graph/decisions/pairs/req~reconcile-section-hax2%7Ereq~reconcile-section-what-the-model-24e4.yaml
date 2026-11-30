@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconcile-section-hax2~req:reconcile-section-what-the-model-24e4
+verdict: consistent
+statements:
+  req:reconcile-section-hax2: b61d1458de57daac
+  req:reconcile-section-what-the-model-24e4: 3ea7e0eb7e264859

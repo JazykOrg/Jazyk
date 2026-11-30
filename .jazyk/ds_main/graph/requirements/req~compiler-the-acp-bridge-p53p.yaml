@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-acp-bridge-p53p
+statement: Native unscoped builds drive worker sessions through ACP as the client of the configured external or embedded agent.
+entities:
+- ent:session
+- ent:acp-agent
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-acp-bridge
+  quote: |-
+    Native unscoped builds run worker sessions over the
+    [ACP bridge](../frontends/acp.md#worker-sessions). Jazyk is the ACP client of the
+    configured external agent or [embedded agent](../frontends/acp.md#the-embedded-agent).

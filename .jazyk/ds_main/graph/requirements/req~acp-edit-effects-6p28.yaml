@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-edit-effects-6p28
+statement: Chat changes from dual-write tools, edit_fact and write_document expose structured committed effects.
+entities:
+- ent:acp-agent
+- ent:mcp-server
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/edit-effects
+  quote: |-
+    Every chat tool reply that commits a change carries `effects`: what the call
+    changed, in one structured record. The dual-write tools, `edit_fact`, and
+    `write_document` carry it.

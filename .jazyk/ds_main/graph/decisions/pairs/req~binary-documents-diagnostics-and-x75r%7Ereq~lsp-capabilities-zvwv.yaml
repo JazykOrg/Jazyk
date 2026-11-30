@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:binary-documents-diagnostics-and-x75r~req:lsp-capabilities-zvwv
+verdict: consistent
+statements:
+  req:binary-documents-diagnostics-and-x75r: 8304226d5bf3ef37
+  req:lsp-capabilities-zvwv: d56daa032787db2f

@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-bubbling-3d89
+statement: Previewed goals can join their current session under shared locality, tool, executor and budget limits. The commit records their opening and resolution.
+entities:
+- ent:batching
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/bubbling
+  quote: '- A previewed goal joins the running session when it lies in the batch''s locality, the session''s toolset covers its kind, its kind resolves to the session''s executor, and the remaining budget fits it: the reply lists it as available, the session resolves it with `mark_goal_done` like any goal in the batch, and the commit records it as opened and resolved in one generation. This is how a GC burst often lands in the session that just settled the cone: the staged resolution of the cone''s last compile goal previews the GC goal as ready.'
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/batching
+  quote: Formed is not the same as carried. A batch is formed of one class and one tier; the session that runs it may resolve more. A previewed goal of either class joins the running session under the join conditions of [bubbling](#bubbling) (it lies in the batch's locality, the session's toolset covers its kind, its kind resolves to the same executor, the remaining budget fits it), so a compile session can end by resolving the GC goal its own commit made ready.

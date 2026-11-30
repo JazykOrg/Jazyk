@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:dedupe-candidates-c7k3~req:hosted-runtime-durable-execution-3xhe
+verdict: consistent
+statements:
+  req:dedupe-candidates-c7k3: e2b6dc2adfaa7f9b
+  req:hosted-runtime-durable-execution-3xhe: 4f866d879b82c89c

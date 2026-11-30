@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:live-preview-k9vs
+statement: Tool trace activity uses structured arguments and accepted results. A rejected call does not claim success and raw tool data remain inspectable.
+entities:
+- ent:session-trace
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/live-preview.md
+  section: /live-compilation-preview
+  quote: |-
+    Tool trace events carry a short `activity` derived from structured arguments
+      and accepted results. E.g. `Person created` requires a successful result with
+      `created: true`. Rejected calls never receive successful wording. Raw tool names,
+      arguments, and results remain available for inspection.

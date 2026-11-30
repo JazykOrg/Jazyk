@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-lifecycle-5p6x
+requirement: req:criterion-lifecycle-dtgx
+statement: Reconcile a test-case section with a stated value and expected outcome. Its criterion belongs to the tested requirement, retains the value, and supports marking that section covered.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/lifecycle
+  quote: 'Extraction records stated criteria beside the requirements they exercise ([reconcile-section](../goals/reconcile-section.md)): a test case''s lead-in with its values, an example sentence, a threshold bullet. A test-case section is covered when its case is a criterion of the requirement under test.'

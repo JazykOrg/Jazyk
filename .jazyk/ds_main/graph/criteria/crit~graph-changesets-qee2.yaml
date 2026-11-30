@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-changesets-qee2
+requirement: req:graph-changesets-w0cy
+statement: Given a commit changes graph incidence enough to cross a threshold and leaves obsolete state eligible for deterministic pruning, the store recomputes derived data, sweeps obsolete state and records the crossing.
+given: Given a commit changes graph incidence enough to cross a threshold and leaves obsolete state eligible for deterministic pruning,
+then: the store recomputes derived data, sweeps obsolete state and records the crossing.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/changesets
+  quote: '[derived data](#derived-data) is recomputed, - the [garbage collection sweep](#the-sweep) runs, - limit counts are taken and compared to thresholds,'

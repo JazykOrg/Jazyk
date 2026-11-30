@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-compile-zmyz~req:compiler-build-lifecycle-3n40
+verdict: consistent
+statements:
+  req:cli-jazyk-compile-zmyz: 423c4d098d9362fd
+  req:compiler-build-lifecycle-3n40: 367d0bbe23a27222

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-what-the-model-sees-82gv~req:mcp-generation-and-verification-ekra
+verdict: consistent
+statements:
+  req:bind-what-the-model-sees-82gv: 9f03bb0e255d1f95
+  req:mcp-generation-and-verification-ekra: efb2bfcd3c285bba

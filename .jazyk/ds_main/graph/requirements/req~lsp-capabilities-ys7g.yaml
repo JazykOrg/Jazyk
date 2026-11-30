@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-capabilities-ys7g
+statement: Requirement code links relocate recorded sites and mark moved or lost anchors; manifest files without sites link to the file. Test links carry artifact and verdict evidence.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- The code: the requirement''s implementing [sites](../consumers/gen.md#traceability), each linking to its file at the line the site relocates to, marked when the site moved or was lost. A manifest file that carries no site links to the file itself. - The test: the kind and label, a link to the artifact at the line the test name sits on, the derived [status](../consumers/gen.md#status-is-derived-never-stored) and its reason with the last run time and the run command, and the evidence tail from the last verdict.'

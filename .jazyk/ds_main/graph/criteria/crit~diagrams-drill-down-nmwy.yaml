@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-drill-down-nmwy
+requirement: req:diagrams-drill-down-hq54
+statement: Following a diagram member with child metadata opens its containment context and updates the breadcrumb from graph facts.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/drill-down
+  quote: The [GUI](../frontends/gui.md#map) draws from the graph, not from the files. It shows the containment tree beside the diagram panel and a breadcrumb over it, and follows `children` to open the level below a clicked member.

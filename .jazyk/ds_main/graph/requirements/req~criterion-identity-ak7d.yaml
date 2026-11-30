@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-identity-ak7d
+statement: Criterion upserts match owning requirement and punctuation-insensitive statement, so retries reuse the same node.
+entities:
+- ent:criterion
+- ent:requirement
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/identity
+  quote: The natural key is the owning requirement plus the punctuation-insensitive `statement`, so a retried upsert lands on the same node and a reworded sentence refreshes it in place ([mutations](../graph.md#mutations)).

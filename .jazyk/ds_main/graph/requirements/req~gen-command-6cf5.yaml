@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-command-6cf5
+statement: The built-in gen command works through ready generation goals in topological group order and develops source and tests together.
+entities:
+- ent:incremental-regeneration
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/command
+  quote: |-
+    `jazyk gen [entity...]` runs the built-in generation worker. See
+    [CLI](../frontends/cli.md#jazyk-gen).
+
+    - With no arguments it works every `generate` goal on the board, in topological order
+      over the relationship contributions, group by group. The session develops source
+      and tests together. A separate binding pass is optional.

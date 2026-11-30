@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-deliverable-dcfa
+statement: Documentation uses the configured docs selection. Generation metadata lives outside it. Built-in LLM criteria files live under gen/criteria in the set output; external criteria paths may be under the deliverable and resolve against both locations. Criteria files are excluded from doc input.
+entities:
+- ent:generation
+- ent:documentation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-deliverable
+  quote: '- The set''s docs patterns select its documentation ([docs settings](../compiler/project-settings.md#docs)). Generation metadata is not documentation: the ledger stays in the out directory, and an `llm` row''s criteria file lives under `<out>/gen/criteria/` when the built-in worker writes it, or under the deliverable when an external worker writes it with its own file tools. The recorded path resolves against both, and a criteria file under the deliverable is never doc input, whatever the glob says.'

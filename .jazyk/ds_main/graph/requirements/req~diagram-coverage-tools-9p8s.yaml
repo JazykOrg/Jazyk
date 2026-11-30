@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagram-coverage-tools-9p8s
+statement: Diagram coverage sessions read graph and authored views, manage views and suppressions, load skills, complete or fail the batch, and report feedback and spend.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/goals/diagram-coverage.md
+  section: /the-diagram-coverage-goal/tools
+  quote: Read with `load`, `expand`, `unload`, `graph_status`, `search`, `read_section`, `get_entity`, `get_view`, `diagnostics`, `list_views`, and `list_diagram_suppressions`. Save with `upsert_view`, `update_view`, `delete_view`, `suppress_diagram_coverage`, and `unsuppress_diagram_coverage`. Complete or fail with `mark_goal_done`, `mark_goal_failed`, and `done`; `load_skill` loads guidance. `report_feedback` and `report_spend` record session observations.

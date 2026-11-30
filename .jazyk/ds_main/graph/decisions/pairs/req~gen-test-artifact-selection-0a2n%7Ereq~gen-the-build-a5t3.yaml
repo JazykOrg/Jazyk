@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-test-artifact-selection-0a2n~req:gen-the-build-a5t3
+verdict: consistent
+statements:
+  req:gen-test-artifact-selection-0a2n: 410bd5fda86c2907
+  req:gen-the-build-a5t3: 5a90d9677f47ad1d

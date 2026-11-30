@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-skills-agn6
+statement: Declare-edges loads the focused edges skill while other extraction work loads extraction.
+entities:
+- ent:session-prompt
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/skills
+  quote: '`declare-edges` activates `edges`, the edge and stability rules from extraction. Other extraction work keeps the full `extraction` skill. The focused payload does not change the edge rules or the goal contract.'

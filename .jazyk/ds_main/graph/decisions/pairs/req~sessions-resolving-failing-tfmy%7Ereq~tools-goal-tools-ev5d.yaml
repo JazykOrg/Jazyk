@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-resolving-failing-tfmy~req:tools-goal-tools-ev5d
+verdict: consistent
+statements:
+  req:sessions-resolving-failing-tfmy: 1fa0b4f5f0fcc360
+  req:tools-goal-tools-ev5d: 0a1e38d20a11cf11

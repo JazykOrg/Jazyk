@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-deferred-cases-dnjy
+statement: No benchmark case grades edge cardinality.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/deferred-cases
+  quote: Every other kind in the [goal catalog](../compiler/reconciler.md#goal-derivation) (`place-anchors`, `retrace`, `conform-instance`, and the caps variant of `abstract-entity`) has no case, and no case grades edge cardinality.

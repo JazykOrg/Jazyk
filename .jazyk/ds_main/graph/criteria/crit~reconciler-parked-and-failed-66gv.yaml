@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-parked-and-failed-66gv
+requirement: req:reconciler-parked-and-failed-8a1r
+statement: Given a resolved goal reopens on the same change evidence for a second cycle, it parks, while a different change has a fresh reopen count.
+given: Given a resolved goal reopens on the same change evidence for a second cycle,
+then: it parks, while a different change has a fresh reopen count.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/parked-and-failed
+  quote: '- Parked also means "the same work came back". A finding the commit leaves standing deterministically (a `threshold-crossed` count still over its limit, a `ledger-stale` row the ledger still disagrees on) derives again when the measured condition still holds, so a goal a session just resolved derives again under the same id with the same `change`. The build counts these cycles per goal id and `change` across its sessions: a goal resolved and re-opened with the same `change` for the second time in one build parks without spending the remaining unfinished-goal attempts, and the trace names the cycle (`reopened-after-resolve`, with the count). A goal re-opened with a different `change` is new work under an old id, not a cycle: its count starts over. The count is the `REOPEN_CYCLES` constant of the registry ([budgets](./graph.md#budgets-and-thresholds)), two. Without it only the build cap ends the loop (a session marks done, the board re-opens the identical goal, repeat), and one goal spends the whole build''s budget.'

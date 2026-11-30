@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-requirement-g7q7
+requirement: req:reconciler-requirement-rt83
+statement: Given a near-identical requirement cluster has open blocking compile work in its cone, the consolidate-requirements GC goal waits until that compile cone settles.
+given: Given a near-identical requirement cluster has open blocking compile work in its cone,
+then: the consolidate-requirements GC goal waits until that compile cone settles.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/requirement-consolidation
+  quote: The [consolidate-requirements](./goals/consolidate-requirements.md) GC goal handles near-identical clusters after their compile cone settles.

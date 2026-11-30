@@ -1,0 +1,26 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-input-processing-decisions-ev1k
+statement: Committed input decisions store asset or document mode keyed by project-relative path with classification hash and reason.
+entities:
+- ent:graph-mutations
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/input-processing-decisions
+  quote: '`graph/decisions/inputs/` stores model-owned `asset` or `document` classifications. These are committed decisions, keyed by the project-relative file path. Each has `mode`, `sha256`, and `reason`.'
+- doc: docs/compiler/parsing.md
+  section: /parsing/asset-classification
+  quote: |-
+    A model may classify any selected input as an asset with `classify_input`.
+    An asset remains in the document set at its existing path. Classification is a
+    persistent compiler decision, not a configuration rule or a semantic node kind.
+    The decision records the path, processing mode (`asset` or `document`), original
+    byte SHA-256, and a specific reason under `graph/decisions/inputs/`.
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/input-processing-decisions
+  quote: |-
+    `graph/decisions/inputs/<file id>.yaml` records a selected file's processing mode,
+    classification reason, and original byte SHA-256. The `id` is the project-relative
+    input path. These decisions are committed compiler state. A changed byte hash
+    invalidates reconciliation, not the processing mode. No user configuration is
+    required. See [asset classification](parsing.md#asset-classification).

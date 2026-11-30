@@ -1,0 +1,38 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:build
+name: Build
+not_about:
+- req:agent-workflows-requests-and-9z15
+- req:agent-workflows-validation-1922
+- req:benchmark-runs-3ts4
+- req:benchmark-runs-8vrx
+- req:benchmark-v2ff
+- req:bind-the-unclaimed-report-1q4e
+- req:cases-execution-z0g8
+- req:cli-jazyk-acp-8rg5
+- req:cli-jazyk-gen-9jfz
+- req:cli-jazyk-status-6hm7
+- req:cli-jazyk-status-7s1j
+- req:cli-jazyk-status-k81y
+- req:cli-jazyk-status-nsam
+- req:cli-jazyk-version-9gj9
+- req:cli-jazyk-watch-jcbw
+- req:compiler-the-scheduler-xmse
+- req:compiler-the-store-1z6c
+- req:conform-instance-created-when-pt8t
+- req:control-plane-workers-and-open-meag
+- req:decision-only-checkpoint-prepare-c17j
+- req:distribution-dmnd
+- req:distribution-editor-adapters-njkw
+- req:distribution-versions-spyx
+- req:distribution-versions-tcxe
+- req:gen-coverage-as-a-graph-query-btv4
+- req:gen-file-ownership-and-b8ea
+- req:gen-file-ownership-and-gswn
+definition: A build reconciles a document set by deriving and scheduling goals, validating session changes and recording the resulting convergence verdict.
+parent: ent:compiler
+mentions:
+- doc: docs/compiler/compilation.md
+  section: /compilation
+  quote: A build brings the [graph](./model.md) in line with the documents

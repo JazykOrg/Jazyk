@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-commit-conflicts-jv02~req:jazyk-folder-open-changeset-ffas
+verdict: consistent
+statements:
+  req:graph-commit-conflicts-jv02: 82404485d8474a4e
+  req:jazyk-folder-open-changeset-ffas: 0be01da6e1354fe7

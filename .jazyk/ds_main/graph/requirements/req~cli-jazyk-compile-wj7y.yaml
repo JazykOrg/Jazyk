@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-compile-wj7y
+statement: Default CLI trace includes session lifecycle, condensed calls and results, reported reasoning, resolved or failed goals and endpoint retry or capability errors.
+entities:
+- ent:cli-compilation-and-release
+- ent:session
+- ent:session-trace
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: 'Default: the session lifecycle lines (`batchStart`, `sessionStart`, `sessionDone`, `sessionFailed`), one line per session round showing the tool calls with condensed arguments, the condensed results, and the model''s reasoning text, and one line per goal resolved (with its justification) or failed (with its reason). See [trace events](../compiler/sessions.md#trace-events). Endpoint trouble prints here too: admitted retries, rate-limit waits and capability errors are trace events, so every frontend sees them.'

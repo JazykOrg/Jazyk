@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-schemas-2202
+requirement: req:site-schemas-40cp
+statement: Compare a source YAML schema identifier with its publication mapping. The site serves that schema at its declared identifier URL.
+when: Compare a source YAML schema identifier with its publication mapping.
+then: The site serves that schema at its declared identifier URL.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/schemas
+  quote: 'Every JSON Schema in `docs/` is served at the URL its `$id` names, so an editor or a validator that follows the `$id` reads the current schema:'

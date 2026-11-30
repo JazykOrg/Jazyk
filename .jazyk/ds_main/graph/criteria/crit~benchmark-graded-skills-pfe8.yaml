@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-pfe8
+requirement: req:benchmark-graded-skills-vwqy
+statement: Given an unchanged input already has current reconciliation, the expected extraction outcome stages zero mutations.
+given: Given an unchanged input already has current reconciliation,
+then: the expected extraction outcome stages zero mutations.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Convergence discipline: the model stages zero mutations on an already-reconciled section. See [converge](./cases/converge.md).'

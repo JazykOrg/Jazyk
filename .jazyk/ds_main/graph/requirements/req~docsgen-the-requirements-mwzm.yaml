@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-the-requirements-mwzm
+statement: Docsgen omits a source quote substantively equal to the statement after normalizing wording, punctuation, modal terms, links and endings.
+entities:
+- ent:documentation-generation
+- ent:statement
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: 'the quote is omitted when it says what the statement says, which is the common case: the words equal once case, punctuation, link targets, articles, `then`, the modal verbs (`shall`, `must`, `will`, `should`, `can`, with `cannot` read as `not`), and a verb''s or plural''s ending are set aside; on f2 25 of 44 blocks repeated their statement with only "shall" added)'

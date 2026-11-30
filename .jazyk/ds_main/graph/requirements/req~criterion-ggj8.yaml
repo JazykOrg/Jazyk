@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-ggj8
+statement: Tests are the executable form of criteria.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion
+  quote: Tests are the executable form of criteria ([tests tie criteria to the deliverable](../../consumers/gen.md#tests-tie-criteria-to-the-deliverable)).

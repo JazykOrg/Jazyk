@@ -6,6 +6,7 @@ mod chat;
 mod graph_edits;
 mod lifecycle;
 mod project;
+mod review_scope;
 mod transport;
 mod workers;
 

@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-the-fan-out-gate-x0aq
+statement: Use domain-recognizable boundaries and stable grouping natural keys. Repeated parent flip parks for review.
+entities:
+- ent:grouping
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/the-fan-out-gate
+  quote: 'What the gate does not check: whether the domain would recognize the grouping, its name, or its boundary. The [abstraction skill](../skills/abstraction.md) carries that judgment. The justification is one or two sentences naming the groupings and why the domain would recognize them. Stability: a grouping re-derived on a later build lands on the same natural key (the same name under the same parent), so the upsert is a no-op. A child that moves between the same two parents across generations is a reparent flip: the second move parks like a cross-class flip ([flip detection](../reconciler.md#flip-detection)).'
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: 'Reparents are watched like any other alternation: a child that moves between the same two parents across generations parks the second move.'

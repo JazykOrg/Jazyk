@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:workflows-execution-wqb7
+requirement: req:workflows-execution-jv9e
+statement: A Test binding whose source selection changed causes the selected workflow Test action to fail, leaves the binding and files byte-identical, and prevents the next action. The report identifies source-selection-changed and the failed check contributes no successful delivery evidence.
+kind: negative
+source:
+  doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: Failure or cancellation stops subsequent actions. A failed check never counts as successful publication evidence. Unselected mandatory goals remain visible on the board. Finishing a selected workflow does not imply whole-project convergence. A test skipped because its binding left current Source (`source-selection-changed`) fails the test action and stops subsequent actions. Re-bind before testing again. The skipped row and its files remain unchanged.

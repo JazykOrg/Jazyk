@@ -1,0 +1,15 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:criterion
+name: Criterion
+not_about:
+- req:bind-readiness-ycaw
+- req:bind-the-bind-goal-7kbg
+- req:bind-the-bind-goal-85q0
+- req:bind-the-bind-goal-fdst
+- req:bind-the-bind-goal-q9f7
+parent: ent:semantic-graph
+mentions:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion
+  quote: 'A criterion is the observable evidence that one [requirement](./requirement.md) is met:'

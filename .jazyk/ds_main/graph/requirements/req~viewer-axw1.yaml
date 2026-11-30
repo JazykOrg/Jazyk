@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:viewer-axw1
+statement: The viewer renders a standalone offline HTML file with no external assets and defaults to the derived graph.html file.
+entities:
+- ent:viewer
+sources:
+- doc: docs/frontends/viewer.md
+  section: /viewer
+  quote: '`jazyk viewer [--out FILE]` renders the [graph store](../compiler/graph.md) into one self-contained HTML file, by default `<out>/derived/graph.html`, beside the renderings it links. No server, no external assets. The file works offline and can be attached to a review or a ticket as-is.'

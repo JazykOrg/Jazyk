@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-what-the-verdict-means-m2n2
+requirement: req:bind-what-the-verdict-means-gtyy
+statement: For criteria-failing-after-generation, the record_binding reply reports failing and points to the failing-binding finding. Its note says generation already ran even if the binding row names no implementing files.
+kind: boundary
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/what-the-verdict-means
+  quote: '- The `record_binding` reply reports the derived `status`, `reason`, and `note`. For `partial` with implementing files and mixed criterion verdicts, its note identifies generation work for the failing criteria. For `criteria-failing-after-generation`, the note says generation already ran and directs the author to the `failing-binding` finding. This note also applies to a binding that names no implementing files.'

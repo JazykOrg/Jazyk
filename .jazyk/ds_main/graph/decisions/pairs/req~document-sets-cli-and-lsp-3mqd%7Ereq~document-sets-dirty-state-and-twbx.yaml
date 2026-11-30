@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-cli-and-lsp-3mqd~req:document-sets-dirty-state-and-twbx
+verdict: consistent
+statements:
+  req:document-sets-cli-and-lsp-3mqd: d3feff38408b853d
+  req:document-sets-dirty-state-and-twbx: 67d59c08073c3bfd

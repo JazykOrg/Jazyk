@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-the-registry-6pn7
+requirement: req:reconciler-the-registry-72ws
+statement: Given the same store and generation settings are evaluated twice with the same unsatisfied readiness dependency, the kind derives the same goal and gives a readable reason it remains blocked.
+given: Given the same store and generation settings are evaluated twice with the same unsatisfied readiness dependency,
+then: the kind derives the same goal and gives a readable reason it remains blocked.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-registry
+  quote: '- `derive_goals(store, gen) -> Vec<Goal>`: this kind''s goals from the store, including its findings, and the generation settings. Derivation is deterministic and idempotent. - `ready(goal, board) -> Ready | Blocked(reason)`: the [readiness](#readiness) rule, the reason rendered as a sentence because every surface shows it.'

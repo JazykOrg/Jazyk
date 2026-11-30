@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-workspace-h21y~req:hosted-runtime-workspace-zc4q
+verdict: consistent
+statements:
+  req:hosted-runtime-workspace-h21y: 457b7378e9522549
+  req:hosted-runtime-workspace-zc4q: 58608b50be14e523

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-authored-intent-xhrk~req:diagrams-drill-down-gdd9
+verdict: consistent
+statements:
+  req:diagrams-authored-intent-xhrk: 38900d8e640d5156
+  req:diagrams-drill-down-gdd9: ba4d20641d7f6a5a

@@ -1,0 +1,24 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-session-store-dhxm
+requirement: req:acp-session-store-vj1g
+statement: Given an IDE and GUI open conversations for the same selected set, both use per-set external JSON-lines conversation storage, with session metadata before the conversation records.
+given: Given an IDE and GUI open conversations for the same selected set,
+then: both use per-set external JSON-lines conversation storage, with session metadata before the conversation records.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/sessions/session-store
+  quote: |-
+    A conversation about a project is part of that project's working state, so it is kept
+    with it: one JSON-lines file per chat session under `<set-id>/sessions/` in the project's
+    [log directory](../compiler/jazyk-folder.md#logs), a metadata line
+    first (id, cwd, agent, start) and then one record per thing said. Both frontends write
+    it, so a conversation started in an IDE and one started in the GUI pane are the same
+    kind of object in the same place.
+
+    Most agents keep sessions globally under their own home directory, keyed by the
+    working directory (`~/.claude/projects/<munged cwd>/`, `~/.codex/sessions/`, a SQLite
+    table with a directory column). Jazyk keeps them per project too, in the project's own
+    log directory beside its traces and feedback, never in the repository: a conversation
+    is private to whoever had it, and it would conflict at every merge.

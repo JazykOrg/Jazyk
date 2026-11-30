@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-recoverable-changesets-a5q0
+statement: The owner resumes using workId and ownerToken. Open-work discovery exposes persisted batches, and expired batches can be explicitly adopted or discarded.
+entities:
+- ent:mcp-work-loop
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/recoverable-changesets
+  quote: The owner resumes with `begin_goals({workId, ownerToken})`. Discovery exposes `open_work` and `read_open_work`. Expired work is explicitly adopted or discarded; active foreign work cannot be discarded.

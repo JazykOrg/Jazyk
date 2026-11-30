@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-avpv~req:gen-dense-entities-generate-in-79mm
+verdict: consistent
+statements:
+  req:gen-avpv: 6d7205fb09b07652
+  req:gen-dense-entities-generate-in-79mm: 1011fc01b6621157

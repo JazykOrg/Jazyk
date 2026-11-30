@@ -1,0 +1,21 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-chat-tools-tv0t
+requirement: req:tools-chat-tools-skyd
+statement: Changing one source atomically updates its prose, quote and optional statement, preserves other sources, and absorbs current hashes. An ambiguous anchor or stale quote refuses with disambiguation or current section evidence.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/chat-tools
+  quote: |-
+    Dual-write tools (see [ACP](../frontends/acp.md#dual-write-tools) and
+    [edit paths](./compilation.md#edit-paths)): a quote-provenanced fact lives in the prose,
+    so a chat edit moves the prose and the graph together, or not at all:
+
+    - `revise_requirement({id, new_text, statement?, section?, quote?})` replaces the
+      selected verbatim source and its prose in one changeset. A requirement with
+      multiple sources needs a `section` (`doc#section`). Give the exact `quote` when that section
+      has several sources. Other locations stay attached. The update stores `new_text` as the
+      selected source quote and updates the statement when supplied. The document's
+      stored hashes absorb the edit ([mutations](./graph.md#mutations)). A stale
+      quote is refused with the current section text as repair guidance.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-axes-78q1
+requirement: req:context-axes-bzy5
+statement: An entity’s related axis includes its derived relationship contribution groups, including instantiation, and its state machine when applicable. A requirement’s related axis includes the relationship produced by each edge it contributes.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/axes
+  quote: '`related`: the derived data. From an entity, its relationships (every contribution group, `instantiation` included) with the entity on the other end, and its state machine when it is the subject. From a requirement, the relationship each of its edges contributes to.'

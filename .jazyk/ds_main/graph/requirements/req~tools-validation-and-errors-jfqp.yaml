@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-validation-and-errors-jfqp
+statement: Explicit empty diagram lists express replacement. Delta and replacement forms are mutually exclusive except empty filler, and clear_excluded clears before add.
+entities:
+- ent:mcp-write-tools
+- ent:diagram
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/validation-and-errors
+  quote: |-
+    Diagram writes preserve explicitly empty membership, collapse, exclusion and
+      authored presentation lists. These lists express deliberate replacements. An
+      empty `members` beside nonempty membership deltas counts as absent; the deltas
+      determine that edit. Nonempty replacement and delta lists cannot be combined.
+      `update_view` uses `clear_excluded: true` to clear old exclusions before its
+      additive `exclude` entries are applied.

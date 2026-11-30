@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-trace-events-fwrd
+statement: Model text distinguishes final reply and reasoning. Chunks retain whitespace, stream the first delta, coalesce in-process output to 2000 bytes or 250 ms, and flush before tool or completion events.
+entities:
+- ent:session-trace
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/trace-events
+  quote: '- `modelText`: prose or reasoning the model produced. A chunk of the model''s reply carries `reply: true`; a chunk of reasoning omits the field. One chunk never mixes the two. Streamed chunks retain their exact whitespace, including chunks containing only spaces or newlines. Consumers concatenate adjacent chunks of the same kind without inserting or removing characters, and never join reasoning to a reply. In-process workers coalesce text into chunks of at most 2,000 bytes or flush after 250 milliseconds while deltas arrive. The first delta is visible immediately. Pending text flushes before tool events, usage and session completion. Coalescing never drops text.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-layers-bpkf
+statement: Conversational sessions receive all available layers. Goal workers use built-in context only, while external agents may independently read project AGENTS.md.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/layers
+  quote: '- Conversational sessions get every layer. Worker sessions ([worker sessions](./acp.md#worker-sessions)) get only the built-in layer: a goal batch''s prompt, gates, and cost must not change because a project edited its instruction files. An external agent that reads `AGENTS.md` on its own still reads it in a worker session, so the [jazyk section](#the-jazyk-section-of-agentsmd) is written to hold there too.'

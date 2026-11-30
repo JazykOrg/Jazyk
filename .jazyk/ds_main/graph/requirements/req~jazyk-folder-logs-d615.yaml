@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-logs-d615
+statement: Browser logs use page storage. Hosted logs use host records in place of local filesystem log files.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/logs
+  quote: |-
+    In the browser, in the page's storage ([wasm](../frontends/wasm.md)). The engine
+      writes no log files there: its in-memory workspace has no host log directory.
+    - Hosted, through the host's record store ([host records](./hosted-runtime.md#host-records)).

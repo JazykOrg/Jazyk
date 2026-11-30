@@ -11,6 +11,8 @@ point. The [reconciler](./reconciler.md) computes what is stale and orders the w
 this file describes what a build does with it, from dirty set to verdict. The
 [control plane](./control-plane.md) decides whether anyone may act on the work at all.
 
+The compiler runs builds that reconcile a document set and bring its graph, diagrams, deliverables and tests into agreement.
+
 ## A build
 
 ```
@@ -120,6 +122,8 @@ A selection takes effect in [`jazyk compile --select`](../frontends/cli.md#jazyk
 in compile and workflow jobs ([selected builds](../frontends/gui.md#selected-builds)), and
 in the selected board the editor reads before it runs one.
 
+A build may contain a build selection that identifies the part of one document set whose goals the build runs.
+
 ## Compile and garbage collection
 
 Goals come in two classes, and a build interleaves them in bursts.
@@ -137,10 +141,9 @@ GC also names the store's deterministic sweep at commit (orphaned facts deleted,
 tombstone redirects left, stranded diagnostics settled): the sweep is the mechanical
 half, the GC goals the judgment half ([garbage collection](./graph.md#garbage-collection)).
 
-One rule ties the classes together: a GC goal becomes ready only when no compile goal is
-open in its target's [cone](./reconciler.md#cones). Nothing waits for a global phase. As
-each cone's compile goals settle, its GC goals become ready and the scheduler runs them
-right there, often in the session that just finished the cone
+[GC gating](./reconciler.md#gc-gating) ties the classes together. A GC goal becomes
+ready when the open or parked compile work that blocks its cone has settled. Cones
+become ready independently. The scheduler runs ready GC goals in their cone, often in the session that just finished the cone
 ([bubbling](./reconciler.md#bubbling)). The trace prints one line per burst. E.g.:
 
 ```
@@ -282,8 +285,8 @@ Every check run journals a `checks` entry under its own generation.
 - Document quality, prose problems a human can fix, surfaced where the human writes
   ([LSP](../frontends/lsp.md) shows them inline): `section-too-large` (a body over 6000
   chars), `doc-too-large` (over 40 sections), `empty-file` (a matched file with no
-  content), `broken-link` (a relative Markdown document link whose target file does
-  not exist). Link checks read current matched documents through the filesystem
+  content), `broken-link` (a relative link to a missing document in a supported format).
+  Link checks read current matched documents through the filesystem
   abstraction, including documents never compiled. A document's entry in `sources/` does
   not make a deleted file exist. Each missing source-target pair has one sticky
   warning. Its message names the source location and target and asks the author to
@@ -306,8 +309,10 @@ Every check run journals a `checks` entry under its own generation.
   provenance walk does not end in a verbatim quote in a live section, or in `derived`
   or `decree` provenance with live upstream nodes and an open ratification proposal
   ([provenance](./model.md#provenance)).
-- Containment consistency: `containment-mismatch` when a `composition` edge and the
-  `parent` field disagree ([containment](./model/entity.md#containment)).
+- Containment consistency: `containment-mismatch` when the part of a `composition` edge
+  has a `parent` in a different containment branch from the whole. The part may have no
+  parent. Otherwise, its parent and the whole must be the same entity or one must
+  contain the other ([containment](./model/entity.md#containment)).
 - `level-shape` checks hard fan-out and derived groupings with fewer than two
   children. It never checks for a diagram. Missing diagram coverage becomes
   review work, not a structural consistency error.
@@ -332,18 +337,17 @@ staying wedged. [The sweep](./graph.md#the-sweep) also resolves legacy
 `uncovered-section` markers, including those for sections still awaiting processing.
 Unfinished work files no diagnostic: it is open work, and the verdict counts it.
 
+Deterministic Checks: Deterministic checks inspect reflected sources, the graph and relevant ledger evidence and report findings before the build verdict.
+
 ## Convergence
 
-The build is done when both goal classes derive empty of open mandatory goals, no
-`goal-failed` diagnostic is open, and the checks are clean: every finding is recorded as a diagnostic or a goal, and no
-section with a body of its own is left `unprocessed`. Idempotence is what makes this a
-fixed point rather than a loop: a session that re-derives an unchanged conclusion stages
-a no-op upsert, no mutation lands, and that branch of the cascade dies.
+The build runs deterministic checks before deriving its verdict. The checks record
+findings as diagnostics, and unprocessed sections remain reconciliation work.
+Idempotent upserts leave unchanged conclusions in place without opening another cascade.
 
 The verdict in `local/build.yaml` is `verdict: {state, open, failed, blocked, optional}`:
 
-- `converged` when no open or failed mandatory goal of either class remains and the
-  checks are clean. The counts ride with it: `blocked` (goals waiting on a human:
+- `converged` when no open or failed mandatory goal of either class remains. The counts ride with it: `blocked` (goals waiting on a human:
   unanswered prompts, ratification proposals, gated releases) and `optional` (standing
   advice). Printed as `converged, 2 blocked, 1 optional advised`.
 - `incomplete` otherwise, with `open` (open mandatory goals, those this build parked
@@ -399,6 +403,8 @@ or a flat list, before anyone opens a diagram. E.g.:
 shape: 3 / 9 / 31 / 118 nodes per depth; fan-out 2-9: 14, 10-15: 2, over 15: 0
 ```
 
+Build Verdict: The build verdict records convergence or incompleteness, distinguishes mandatory work from blocked and optional work, and reports whether the result was saved.
+
 ## Coverage
 
 Every section carries a coverage state in the store, except a `code-block` section,
@@ -421,6 +427,8 @@ deterministic signal: the body says `shall`, uses obligation verbs (supports, ma
 handles, provides, requires, allows, stores, can be performed, is responsible), or
 holds definition-list bullets (`` - `name` - description ``).
 
+Section Coverage: Section coverage records which source bodies are reflected in the graph and identifies those that still need reconciliation.
+
 ## Incremental builds
 
 There is no separate incremental mode:
@@ -429,8 +437,10 @@ There is no separate incremental mode:
 - A cosmetic edit → one `reconcile-section` session that stages no mutations → graph
   unchanged, nothing written but the section's new text in `sources/`, nothing
   downstream.
-- A section moved, split, or merged → a `place-anchors` session decides its anchors,
-  then `reconcile-section` re-judges only the ones whose quotes no longer locate.
+- Exact moves preserve source locations mechanically.
+  An uncertain move with placement candidates opens `place-anchors`.
+  Reconciliation reviews quotes that no longer locate and sources flagged for reevaluation,
+  including a still-locating quote.
 - A real edit → sessions for that section, then for the goals its commit opens. The rest
   of the graph is not visited: a change reaches exactly its cone, never the pyramid.
 
@@ -442,18 +452,19 @@ renders it:
 ```
 edit g87 docs/orders.md#/orders/holds (human)
 └─ reconcile-section docs/orders.md#/orders/holds g88: req:orders-6 revised (quote, statement, transition guard)
-   │  recomputed at commit: sm:order (held→expired guard), view:sequence/holds
+   │  recomputed at commit: relationships and machines of orders
    ├─ rejudge-pair req:orders-6~req:payment-9 g89: consistent
    └─ bind req:orders-6 g90: row stale (requirement-changed), test rewritten, no file implements 30 days → unimplemented
       └─ generate ent:order g91: files rewritten
          └─ verify req:orders-6 g92: pass
 gc: no goals derived
-converged: 4 sessions, 2 recomputes, 29k tokens
+converged: 4 sessions, 1 recomputes, 29k tokens
 ```
 
 Every line is a journal entry; every indent is a goal with its cause and justification
-on record. The recompute line is the payoff of derived data: the state machine and the
-sequence view followed the requirement without a session. The `bind` line shows the
+on record. The recompute line describes derived relationships and state machines following the
+requirement without a session. The renderer updates diagram output when the emitted
+PlantUML changes or an output is missing. Authored view membership remains as saved. The `bind` line shows the
 cascade's rule: the re-bind reruns the test, and only an `unimplemented` row (a `fail`
 with no implementing file) opens `generate`. The verify line is a journal entry without
 a session: a programmatic row runs its command and records the verdict, and only the

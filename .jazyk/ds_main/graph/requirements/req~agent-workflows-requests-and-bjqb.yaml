@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-requests-and-bjqb
+statement: For mixed authorized work order docs, graph, code and evidence. Explain missing tool, configuration or credential prerequisites without bypassing them. Surface ambiguity for a concrete decision.
+entities:
+- ent:conversational-policy
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/requests-and-responses
+  quote: '| Mixed request | Relevant skills | Order docs → graph → code → evidence where those changes are requested and authorized. | | Missing tools, configuration, or credentials | Relevant skill | Explain the concrete missing prerequisite once. Do not bypass it. | | Ambiguous or contradictory requirements | `edit-documentation` | Surface the conflict and request a concrete decision before choosing behavior. |'

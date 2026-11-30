@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-gate-njnq
+requirement: req:generate-gate-bs7t
+statement: Given the recorded programmatic selector ends in a qualification separator with no test name, manifest validation refuses it before product mutation.
+given: Given the recorded programmatic selector ends in a qualification separator with no test name,
+then: manifest validation refuses it before product mutation.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/gate
+  quote: '- `record_generation` applies the shape gates, all before any side effect: a row with no `requirement` is rejected naming its artifact or test name (a local model once recorded three tests without it, read `tests: 0` in the reply, and spent the rest of its rounds binding each requirement by hand); a programmatic row with an empty `artifact` or `run` is rejected naming the row; a row whose artifact does not exist, or a programmatic row whose artifact does not contain the declared test name (its last path segment: `tests::req_x`, the name a Rust runner addresses inside `mod tests`, is found by `req_x`), is rejected naming the row. A JUnit selector such as `Suite::req_x` follows the same rule during generation, binding, and later binding checks. A selector ending in `::` is invalid.'

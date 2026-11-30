@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:ratify-retract-yt72~req:task-runtime-unused-session-mvge
+verdict: consistent
+statements:
+  req:ratify-retract-yt72: c9614301f1b73b9e
+  req:task-runtime-unused-session-mvge: 2d09bb3ea79aeab0

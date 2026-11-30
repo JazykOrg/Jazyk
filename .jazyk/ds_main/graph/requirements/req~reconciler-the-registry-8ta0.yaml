@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-the-registry-8ta0
+statement: A static Rust trait registry supplies one implementation per goal kind.
+entities:
+- ent:goal-derivation
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-registry
+  quote: 'One Rust trait, one static registry compiled into the binary, one implementation per kind. The trait surface is small because the store, gates, context engine, journal, trace, and control plane are generic underneath it:'

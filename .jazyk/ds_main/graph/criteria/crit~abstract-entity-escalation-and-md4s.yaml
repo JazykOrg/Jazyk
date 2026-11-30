@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-escalation-and-md4s
+requirement: req:abstract-entity-escalation-and-9f8t
+statement: Apply a human limit bump and compare the new soft and hard threshold. The registry gap is retained and a project configuration value cannot enact the bump.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/created-when/escalation-and-dismissal
+  quote: '- Dismissal is a graph write, never goal state. A human raises the entity''s own limit with `bump_limit`, recorded with decree provenance in the journal (`kind: decree`, [journal](../graph.md#journal)). The goal derives only when the count crosses `n`, and escalates when it crosses `n` plus the registry''s distance between soft and hard. No session can bump: the tool is a human path (the [GUI board](../../frontends/gui.md#board), chat), and a session that finds the count honest fails the goal recommending the bump, so the recommendation surfaces on the entity. - Nothing tunes limits in `jazyk.toml`. The registry is built into the binary, and bumps are per node.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-lsp-and-the-proxy-br4f~req:acp-the-ide-proxy-j2av
+verdict: consistent
+statements:
+  req:acp-lsp-and-the-proxy-br4f: 9df7c3c852b3a272
+  req:acp-the-ide-proxy-j2av: 3f589b42bd4548b0

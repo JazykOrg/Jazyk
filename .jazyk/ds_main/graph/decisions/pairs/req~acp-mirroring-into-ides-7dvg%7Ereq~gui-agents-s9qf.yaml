@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-mirroring-into-ides-7dvg~req:gui-agents-s9qf
+verdict: consistent
+statements:
+  req:acp-mirroring-into-ides-7dvg: 736a5190ed8be1cc
+  req:gui-agents-s9qf: 561d5842d581d9b8

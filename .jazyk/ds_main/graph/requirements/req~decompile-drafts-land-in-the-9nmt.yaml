@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-drafts-land-in-the-9nmt
+statement: Replace a prior draft only when current file bytes match its submitted content hash. Refuse changes to existing authored or edited documentation and report the path.
+entities:
+- ent:decompilation
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/drafts-land-in-the-docs-tree
+  quote: |-
+    A draft never overwrites a document a person wrote or edited. A path that already
+    exists is accepted only when the file on disk is an unedited draft (its content hash
+    still equals the hash recorded at submission), so a scope drafted again replaces its
+    own earlier draft and nothing else; any other existing file is rejected naming the
+    path, and the session picks another.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-review-and-author-x1eq
+requirement: req:compilation-review-and-author-86k8
+statement: An existing diagram with newly matched members, an over-limit view or a lost referenced member shows the corresponding curation, split or retrace work on the board.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/review-and-author-diagrams
+  quote: Existing diagrams still receive curation, split and retrace work.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-46mn
+statement: Kind-specific contracts, gates, hints and skills enter one shared session prompt. The model only acts on assigned goals.
+entities:
+- ent:session-prompt
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions
+  quote: 'One agent, many goal kinds. Variety lives in the goal kinds, which are data: a contract paragraph, a gate, hints, a skill. The session prompt is one fixed contract, and everything kind-specific arrives inside it as data. The model never creates, routes, or prioritizes goals. It resolves them, fails them, or leaves them for the next session.'

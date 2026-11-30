@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:derive-criteria-gate-kbbt~req:verify-the-one-shot-form-kf55
+verdict: consistent
+statements:
+  req:derive-criteria-gate-kbbt: 41b6cbcf2bcbf358
+  req:verify-the-one-shot-form-kf55: e750cc18ca7f8b54

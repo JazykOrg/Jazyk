@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-mt32
+requirement: req:sessions-5afv
+statement: Given a third-party ACP worker runs a Jazyk batch, Jazyk supplies its batch, prompt and gated tools and controls publication, while the agent runs its own model loop.
+given: Given a third-party ACP worker runs a Jazyk batch,
+then: Jazyk supplies its batch, prompt and gated tools and controls publication, while the agent runs its own model loop.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions
+  quote: Jazyk owns the batch, the prompt, the tools, the gates, and the commit; the agent owns the model and the loop that drives it.

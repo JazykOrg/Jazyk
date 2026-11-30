@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-runs-5k7r
+requirement: req:task-runtime-runs-s9xp
+statement: Given the same operation ID is submitted again with an identical frozen request, it returns the original durable run ID instead of running a second command.
+given: Given the same operation ID is submitted again with an identical frozen request,
+then: it returns the original durable run ID instead of running a second command.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs
+  quote: Submission freezes the task and project input. It returns a durable run ID. The host executes one command in a fresh isolated environment, captures bounded results, and destroys the environment. No interactive shell, appended command, or deadline extension exists. A retry is a new run. Repeated operation IDs return the original run and cannot dispatch twice.

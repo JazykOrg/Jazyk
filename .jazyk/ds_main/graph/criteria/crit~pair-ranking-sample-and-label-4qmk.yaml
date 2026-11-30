@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pair-ranking-sample-and-label-4qmk
+requirement: req:pair-ranking-sample-and-label-g22h
+statement: Given candidate sampling repeats over identical strata with the same seed and cutoffs, it returns the same selected IDs across score, locality and document-relation strata.
+given: Given candidate sampling repeats over identical strata with the same seed and cutoffs,
+then: it returns the same selected IDs across score, locality and document-relation strata.
+kind: positive
+source:
+  doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/sample-and-label
+  quote: |-
+    Run from the repository root. `sample` selects up to `--per-stratum` pairs from
+    each populated combination of score band, locality, and document relation. For
+    the same pair IDs and seed, selections repeat regardless of input row order.
+    Repeated `--score-cut` values are inclusive lower bounds for new bands. The
+    defaults are `4` and `8`. Use the same cuts when evaluating the sample.

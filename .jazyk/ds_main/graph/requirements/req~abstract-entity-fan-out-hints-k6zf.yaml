@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-fan-out-hints-k6zf
+statement: Show existing groups and stated namesake concepts so matching children can join rather than duplicate them. Provide abstraction skill and grouping, reparenting and dissolve tools.
+entities:
+- ent:grouping
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/fan-out-hints
+  quote: '- `grouping <ent> (<n> children)`: every existing grouping under the node, so a child that belongs in one is moved there, never regrouped beside it. - `namesake <ent> (<document> is headed <title>; <n> other member(s) of the level from it)`: a member whose name is the heading of the document that names it and other members of the level. A stated entity that carries the area''s name is the level''s node for that document''s entities: they move under it with `update_entity` `parent`, and no twin grouping is minted (a name is judged like an entity name, and a node is both a thing and the frame of the level below it, the way a service is a component and the parent of its modules). - `skill abstraction`. - `group_entities`, `update_entity`, `dissolve_entity`: the tools that resolve the variant.'

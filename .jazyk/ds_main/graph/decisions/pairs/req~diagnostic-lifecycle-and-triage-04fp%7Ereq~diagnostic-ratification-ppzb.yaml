@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-lifecycle-and-triage-04fp~req:diagnostic-ratification-ppzb
+verdict: consistent
+statements:
+  req:diagnostic-lifecycle-and-triage-04fp: 2d22818d6fba6575
+  req:diagnostic-ratification-ppzb: a5f5fb3d98a23162

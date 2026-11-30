@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-what-the-verdict-means-brvc~req:compilation-checks-asxt
+verdict: consistent
+statements:
+  req:bind-what-the-verdict-means-brvc: 7daa79ca3327cb2f
+  req:compilation-checks-asxt: 7c61a5295f47dfaa

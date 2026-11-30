@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-ratification-my2c~req:model-provenance-0as4
+verdict: consistent
+statements:
+  req:diagnostic-ratification-my2c: 8d2540a77c7b6f83
+  req:model-provenance-0as4: 5591efdf65119dce

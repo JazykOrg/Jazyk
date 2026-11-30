@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-vrh1
+statement: Entity parent fields represent the single containment tree used by levels.
+entities:
+- ent:containment-level
+- ent:entity
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels
+  quote: This is the top half of the containment tree, not a second structure. The tree is the `parent` field on entities ([containment](../model/entity.md#containment)).

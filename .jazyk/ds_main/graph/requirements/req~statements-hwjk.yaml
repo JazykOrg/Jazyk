@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-hwjk
+statement: A statement expresses one obligation on the subject in a free-form sentence.
+entities:
+- ent:statement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements
+  quote: 'A statement is the text of a [requirement](../model/requirement.md): one obligation the documents place on the subject, written as a free-form sentence.'
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: One obligation. One statement carries one obligation. A sentence carrying several becomes several requirements sharing the quote (see [granularity](#granularity)); a statement is never a paragraph.

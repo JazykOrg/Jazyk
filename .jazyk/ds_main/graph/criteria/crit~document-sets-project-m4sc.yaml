@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-project-m4sc
+requirement: req:document-sets-project-tnwe
+statement: Open a valid project with an empty sets list and then attempt duplicate normalized names. The empty list is valid and duplicate names are rejected.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: '`[[sets]]` is the only document-set form, including projects with one set. An empty set list is a configured project with no documents assigned. - `id` is immutable and unique. `name` is required and unique within the project after trimming and case folding. Names can contain spaces and Unicode.'

@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-dual-write-tools-0w3q
+statement: Chat insertion adds exact quoted prose at a located after_quote or section end and commits the requirement atomically. It references existing entities.
+entities:
+- ent:acp-agent
+- ent:requirement
+- ent:section
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/dual-write-tools
+  quote: |-
+    `add_requirement({doc, section, after_quote?, text, statement, entities})`:
+      inserts `text` into the section (after the located `after_quote`, or at the
+      section's end) and creates the requirement with `text` as its quote, one changeset.
+      The entities must exist; search before naming them.

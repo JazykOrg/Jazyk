@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-gen-72z9
+requirement: req:cli-jazyk-gen-sd64
+statement: With no entity selector, gen traverses requirement-bearing entities leaf-first within available component groupings, skips unchanged facts unless forced, and processes dense entities in parts.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-gen
+  quote: With no arguments it covers every entity that has at least one requirement, leaf entities first, grouped by component where containment gives one, skipping entities whose facts are unchanged (`--force` regenerates everything). Dense entities generate in parts.

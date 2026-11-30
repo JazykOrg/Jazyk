@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-restructuredtext-section-nwn7
+statement: The pinned Pest reStructuredText grammar creates headings from distinct adornments in first-seen order, ignoring heading-like code, literal, raw and comment content. Verbatim text supports code and diagram children.
+entities:
+- ent:parser
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/restructuredtext-section-tree
+  quote: |-
+    The reStructuredText handler uses the pinned `rst_parser` grammar with Pest.
+    Underlined headings and headings with matching overlines and underlines produce
+    root and heading sections. Each first-seen adornment style defines a level. The
+    same adornment character with and without an overline defines distinct styles.
+    Literal blocks, code directives, comments, and raw directives cannot create
+    headings. Source stays verbatim. Code directives and literal blocks produce
+    `code-block` children. PlantUML code directives produce `diagram` children.
+    Lists, tables, fields, and admonitions stay in the containing section.

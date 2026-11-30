@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-on-status-surfaces-fmv2~req:control-plane-concurrent-work-b0mx
+verdict: consistent
+statements:
+  req:answer-on-status-surfaces-fmv2: aa3b552722ee7b8f
+  req:control-plane-concurrent-work-b0mx: a1e750322ba23c2e

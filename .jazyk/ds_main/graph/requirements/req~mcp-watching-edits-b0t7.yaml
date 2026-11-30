@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-watching-edits-b0t7
+statement: Browser servings report no edits, and ephemeral worker servings omit file watching, recent edits and change waiting.
+entities:
+- ent:mcp-work-loop
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop/watching-edits
+  quote: 'The browser engine reports no edits and answers `watching: false`. An `--ephemeral` serving neither watches nor serves `recent_edits`, as with `await_changes`.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-environment-nbst
+requirement: req:project-settings-environment-x1hf
+statement: With no tuning the model dispatch uses temperature zero. A defined JAZYK_TEMPERATURE overrides a conflicting project value, and a negative value omits the parameter.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: '`JAZYK_TEMPERATURE`: overrides `temperature` (default 0). A negative value omits the field for models that only accept their default.'

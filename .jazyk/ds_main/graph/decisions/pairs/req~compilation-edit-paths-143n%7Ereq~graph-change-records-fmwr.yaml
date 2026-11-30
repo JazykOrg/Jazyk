@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-edit-paths-143n~req:graph-change-records-fmwr
+verdict: consistent
+statements:
+  req:compilation-edit-paths-143n: 0614c94d00a96ed6
+  req:graph-change-records-fmwr: 52ad1a014a9ea7a5

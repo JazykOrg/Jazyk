@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-project-e280
+statement: The canonical project file is .jazyk/jazyk.toml, with paths based at the project folder. Machine config is separate. Configuration version 1 is independent of graph and editor versions.
+entities:
+- ent:project-settings
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: '`.jazyk/jazyk.toml` describes the whole project. Its parent `.jazyk` directory is metadata, never the project root. All document, source, root, handler, and tool paths resolve from the project folder. Machine settings stay in `~/.jazyk/config.toml`; that file never marks a project. - `version = 1` versions the new configuration schema, independently of graph and editor protocol versions.'

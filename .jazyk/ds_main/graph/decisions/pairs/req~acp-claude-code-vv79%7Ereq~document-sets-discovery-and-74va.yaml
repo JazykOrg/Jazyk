@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-claude-code-vv79~req:document-sets-discovery-and-74va
+verdict: consistent
+statements:
+  req:acp-claude-code-vv79: 9799459ae55b3cad
+  req:document-sets-discovery-and-74va: ef82f478f91424f0

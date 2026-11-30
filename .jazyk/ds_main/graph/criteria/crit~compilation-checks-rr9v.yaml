@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-checks-rr9v
+requirement: req:compilation-checks-ezrc
+statement: Edit a document link in an open editor without compiling. The source reader or LSP reports live missing-link evidence using the shared resolver.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: Source reads and LSP also expose current link findings without a build or model call, using the same [parser and target resolution](./parsing.md#references).

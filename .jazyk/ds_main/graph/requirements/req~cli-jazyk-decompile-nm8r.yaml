@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-decompile-nm8r
+statement: CLI decompile drafts prose for paths or, by default, unclaimed deliverable files and records release approval for the selected scope.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-decompile
+  quote: '`jazyk decompile [path...]` runs [decompilation](../consumers/decompile.md): draft documents describing what the code under the named scopes does (default: the whole [unclaimed report](../consumers/bind.md#the-unclaimed-report)). The command records the decompile release for its scopes;'

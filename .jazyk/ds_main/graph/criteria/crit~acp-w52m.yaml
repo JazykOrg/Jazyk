@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-w52m
+requirement: req:acp-dw3p
+statement: Configure a profile and applicable overrides, then inspect selected agents for compilation, binding, generation, verification judgment and chat.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp
+  quote: |-
+    Native compilation, [binding](../consumers/bind.md), [generation](../consumers/gen.md),
+    verification judgment, and ACP chat use sessions with a configured agent. The
+    `[acp]` profile or an [executor](#executors) override selects the agent.

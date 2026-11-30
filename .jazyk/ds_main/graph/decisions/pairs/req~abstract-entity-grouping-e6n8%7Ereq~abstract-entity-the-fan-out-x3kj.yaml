@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-grouping-e6n8~req:abstract-entity-the-fan-out-x3kj
+verdict: consistent
+statements:
+  req:abstract-entity-grouping-e6n8: 86bc4063522c75a3
+  req:abstract-entity-the-fan-out-x3kj: d33d986a5340eae8

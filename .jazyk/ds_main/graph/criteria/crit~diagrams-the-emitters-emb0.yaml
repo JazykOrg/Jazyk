@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-emb0
+requirement: req:diagrams-the-emitters-1yzz
+statement: Every supported emitter places its output between one @startuml opening and one @enduml closing line.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: The file opens with `@startuml` and closes with `@enduml`.

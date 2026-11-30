@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-main-prompt-0vhh
+statement: Inspect current state, preserve unrelated work, use current hashes, and resolve file links from their containing document.
+entities:
+- ent:conversational-policy
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/main-prompt
+  quote: Inspect current evidence, preserve unrelated work, and use current hashes. - Resolve document links from the containing file, then pass project-relative paths to project file tools. Check the path before declaring a file missing.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:distribution-versions-05cr~req:graph-store-version-dsjp
+verdict: consistent
+statements:
+  req:distribution-versions-05cr: e1a13f33cec4d47a
+  req:graph-store-version-dsjp: ec12a2c2834a3e3c

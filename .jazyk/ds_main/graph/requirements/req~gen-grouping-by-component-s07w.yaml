@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-grouping-by-component-s07w
+statement: A system is a containment root with children. Each direct child of that system is a component group root and the group includes every descendant.
+entities:
+- ent:incremental-regeneration
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-entity-is-the-unit-of-generation/grouping-by-component
+  quote: |-
+    - A system is a containment root with at least one child. Its
+      [level view](../compiler/model/view.md#membership) is authored separately.
+      A group root is a direct child of a system, whatever stereotype the documents
+      gave it. A group is its root plus every descendant through `parent`.

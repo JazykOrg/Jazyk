@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:viewer-what-it-shows-8rsr~req:viewer-what-it-shows-a9vr
+verdict: consistent
+statements:
+  req:viewer-what-it-shows-8rsr: 405fab15adfc6f73
+  req:viewer-what-it-shows-a9vr: e5868963e5f39b47

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-division-of-labor-pckn~req:model-node-kinds-tbbf
+verdict: consistent
+statements:
+  req:compiler-division-of-labor-pckn: f857777cfcbd539f
+  req:model-node-kinds-tbbf: f85951b28221604f

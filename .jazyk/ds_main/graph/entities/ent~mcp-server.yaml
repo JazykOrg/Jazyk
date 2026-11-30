@@ -1,0 +1,43 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:mcp-server
+name: MCP Server
+parent: ent:frontends
+mentions:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: MCP[MCP Server];
+- doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    `review-scope-mismatch` reports
+    `mismatches` by goal with a machine-readable `reason`. For a partial preview,
+    the individually eligible entries must fit together in one scheduler batch and
+    within the serving's initial context budget, including loaded context, skills,
+    and endpoint evidence. A fitting subset is returned as `validScope` with
+    `reviewEndpoints` for those pairs, once per endpoint. The client can explicitly
+    submit that subset as `reviewScope` without a second preview.
+
+    If the eligible subset fails either fit check, the partial preview returns an
+    empty `validScope` and the eligible IDs and fingerprints in `eligibleScope`.
+    It reports `scope-does-not-fit` for those entries at their original request
+    indices alongside the original per-entry reasons, in request order. The reply
+    omits `reviewEndpoints`. The client explicitly chooses a smaller `reviewScope`
+    from `eligibleScope`. An all-invalid preview also omits `reviewEndpoints`.
+
+    Opening checks readiness, fingerprints, and fit again. An opening with
+    per-entry mismatches returns the entries that passed individual validation in
+    `validScope`. A stale entry needs a fresh `goals({reviewPairs: [...]})` read.
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: The reply is `{committed, next}`, `next` naming the next ready batch by id with its goals, and a `ratificationNote` when the commit landed derived facts, saying how many ratify goals they opened and that they wait on a human (a session once watched the blocked count climb from 17 to 46 across three criteria batches with no word why).
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: |-
+    Ordinary structured opening rows for
+      these two kinds also carry `change` from the goal on the opening snapshot. A
+      `place-anchors` row includes `alignmentProposals` for its target document. Each
+      proposal has `anchor`, `from`, `quote`, `excerpt`, and `candidates`. At the
+      proposal level, `quote` is the saved anchor quote and `excerpt` is context from
+      the saved section text. A candidate has `section`, `similarity`, `quoteLocates`,
+      `excerpt`, and optional `nearest`.

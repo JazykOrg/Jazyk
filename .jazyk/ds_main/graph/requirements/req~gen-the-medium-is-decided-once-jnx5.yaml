@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-medium-is-decided-once-jnx5
+statement: Goal packages carry the settled medium. Built media generation writes source inputs. Force regeneration retains the medium decision.
+entities:
+- ent:deliverable-build
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-medium-is-decided-once-before-anything-is-generated
+  quote: |-
+    - Every goal package carries the decision, and every goal's instructions state it as a
+      fact rather than asking again. A session that generates under `produced: built` writes
+      source, never the artifact itself and never prose about it.
+    - The decision is made once and reused, like the toolchain and the build. It is
+      re-decided only when nothing is generated: a ledger with no entities decides again,
+      so wiping the deliverable is how a project changes its mind. `--force` regenerates
+      against the recorded decision.

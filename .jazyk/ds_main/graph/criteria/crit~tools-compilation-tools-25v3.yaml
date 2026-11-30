@@ -1,0 +1,22 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-compilation-tools-25v3
+requirement: req:tools-compilation-tools-n1hk
+statement: Compare compact Goals with full true on a board that has pending and gated work. The full result exposes all goal records with evidence and causes and includes the current generation’s batch IDs.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/compilation-tools
+  quote: |-
+    `goals({full?})` returns the board. The default compact reply summarizes counts,
+      ready batches, and blocked goals. `full: true` lists every goal with its kind,
+      class (`compile` or `gc`), `mandatory`, target, unit, `change`, `cause`, state, hints, and
+      [readiness](./reconciler.md#readiness) (`ready`, or the blocking reason as a
+      sentence), plus `gated` and `openBy` from the
+      [control plane](./control-plane.md). The reply groups the ready goals into the
+      batches the scheduler would form, each under its id. A batch id is
+      `b<generation>-<n>`: the generation the board derives from and the batch's index
+      within it. Batch ids are derived with the board, so a commit re-derives both and an
+      id from an earlier generation names nothing. When no goal is open the reply carries
+      the build [verdict](./compilation.md#convergence) with its counts instead; nothing
+      to do is an answer.

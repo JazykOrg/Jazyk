@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-node-kinds-bbhn
+requirement: req:model-node-kinds-nckp
+statement: Load an authored software concept and an authored non-software concept with different warranted stereotypes. Both use the same graph entity kind without a fixed stereotype enumeration.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: The graph is medium-neutral. Nothing enumerates stereotypes, and the same kinds read a software system, a slide deck, an organization, or a novel. The model adapts to what it reads.

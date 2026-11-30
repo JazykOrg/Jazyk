@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-the-scope-root-p1rz
+statement: An authored structural view can address a scope root by area or query parent. The scope root remains navigable without an authored view.
+entities:
+- ent:containment-level
+- ent:diagram
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/the-scope-root
+  quote: |-
+    An authored structural view can use `scope:<scope>` as its area or query parent.
+      The scope root stays navigable before a view is authored.
+      See [level views](../diagrams.md#level-views).

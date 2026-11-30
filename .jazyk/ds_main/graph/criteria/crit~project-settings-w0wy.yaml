@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-w0wy
+requirement: req:project-settings-64g7
+statement: Supply a project configuration that attempts to override an engine structural limit. Verify the effective limit still comes from the binary registry.
+kind: negative
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings
+  quote: Limits and budgets stay in the binary's [limits registry](./graph.md#limits).

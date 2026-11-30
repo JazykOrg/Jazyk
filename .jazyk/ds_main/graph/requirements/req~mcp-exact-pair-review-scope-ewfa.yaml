@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-exact-pair-review-scope-ewfa
+statement: Successful opening durably registers the exact recoverable goal set before returning its receipt, can then persist pending document alignment, and uses the ordinary pair tools and gates.
+entities:
+- ent:compilation-over-mcp
+- ent:compile-goal
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    The opening persists the exact goal set as recoverable work
+    before returning its receipt. A successful opening can then persist pending
+    document alignment. The work uses the ordinary pair tools and gates.

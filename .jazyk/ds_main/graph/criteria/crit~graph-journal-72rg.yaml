@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-journal-72rg
+requirement: req:graph-journal-86kp
+statement: Given someone accepts ratification, the ratify journal records inserted prose, updated quote provenance and the resolved diagnostic.
+given: Given someone accepts ratification,
+then: the ratify journal records inserted prose, updated quote provenance and the resolved diagnostic.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: '`ratify`: a ratification proposal accepted. The proposed sentence lands in the document, the fact''s provenance flips to `quote` on that sentence, and the new hashes are absorbed like a dual write.'

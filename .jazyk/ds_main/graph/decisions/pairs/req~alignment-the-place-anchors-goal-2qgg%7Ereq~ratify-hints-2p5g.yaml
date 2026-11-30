@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-the-place-anchors-goal-2qgg~req:ratify-hints-2p5g
+verdict: consistent
+statements:
+  req:alignment-the-place-anchors-goal-2qgg: 51bf2d6e23e1e371
+  req:ratify-hints-2p5g: 295ad0020f085598

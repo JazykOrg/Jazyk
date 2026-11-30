@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-groupings-nm54
+statement: The grouping tools group_entities and dissolve_entity validate at staging, and update_entity with parent moves an individual child.
+entities:
+- ent:grouping
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: A grouping is created and removed through two write tools in the graph group, `group_entities` and `dissolve_entity`, both gated at staging ([write tools](../tools.md#write-tools)). `update_entity` with `parent` stays the path for moving one child.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-chat-t5qt
+statement: Writer chat can spawn asynchronous subagents on the worker's single thread with separate chat serving and tree metadata. Subagent commits serialize and parent waits for results. Readers cannot spawn subagents.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/chat
+  quote: '- A conversation can start [sub-agents](./subagents.md) with the agent tools. A `reader`-tier conversation cannot. Each sub-agent is a conversation of the worker with its own `chat` serving and the tree fields (`parentId`, `rootId`, `depth`, `task`, `write`). It runs as an asynchronous task on the worker''s one thread, interleaved with its parent and its siblings. They mostly await the page''s model, so they progress together, and their commits are serial by construction. The parent''s prompt request answers once the parent''s turn ends, which is after every sub-agent it started has reported.'

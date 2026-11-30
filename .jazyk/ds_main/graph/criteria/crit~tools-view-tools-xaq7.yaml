@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-view-tools-xaq7
+requirement: req:tools-view-tools-e80y
+statement: Filtered view reads page within bounds. Suppression requires exact current area hash and a reason, cannot waive sourced diagram work, and can be explicitly removed.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/view-tools
+  quote: |-
+    `list_views({entity?, area?, kind?, offset?, limit?})` returns bounded summaries
+      and definitions. Entity matching includes participation and area context.
+    - `list_diagram_suppressions({})` reads active or expired decisions and measures.
+    - `suppress_diagram_coverage({id, reason, expectedAreaHash})` stages a reasoned
+      decision for a heuristic finding. Source-backed obligations cannot be waived.
+    - `unsuppress_diagram_coverage({id, reason})` removes the decision.

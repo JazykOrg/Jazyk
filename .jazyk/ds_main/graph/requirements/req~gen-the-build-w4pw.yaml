@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-build-w4pw
+statement: A built-medium package includes up to 4,000 characters of readable text per saved part plus a truncation marker where needed, excluding recorded headline and criterion test artifacts. When the stepwise pipeline can identify and read the build entry, it looks for the file stems of the current product and saved parts, excluding the entry and recorded test artifacts. A missing stem requests one corrective manifest reply.
+entities:
+- ent:deliverable-build
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-build
+  quote: |-
+    - Under a built medium, the goal package adds readable text from previously generated
+      part files to their paths and statements. It includes up to 4,000 characters per file
+      and adds a truncation marker when it shortens the content. Files identified by the
+      ledger as headline or criterion test artifacts do not supply part content.
+    - The stepwise pipeline checks a built medium's entry when it can identify the path and
+      read the content. It looks for the file stem of the current product and each recorded
+      part, excluding the entry itself and ledger test artifacts. A missing stem requests one
+      corrective manifest reply.

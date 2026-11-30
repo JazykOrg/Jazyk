@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-api-and-agents-y31w~req:hosted-runtime-host-records-ccrq
+verdict: consistent
+statements:
+  req:document-sets-api-and-agents-y31w: e8b611233ec8b99d
+  req:hosted-runtime-host-records-ccrq: f5a840b331660072

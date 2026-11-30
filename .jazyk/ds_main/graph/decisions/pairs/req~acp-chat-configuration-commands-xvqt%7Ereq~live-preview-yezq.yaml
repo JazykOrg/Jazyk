@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-chat-configuration-commands-xvqt~req:live-preview-yezq
+verdict: consistent
+statements:
+  req:acp-chat-configuration-commands-xvqt: 9cb9397106f7dec8
+  req:live-preview-yezq: 601e1c3802ef9abe

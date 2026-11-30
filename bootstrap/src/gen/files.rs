@@ -173,13 +173,17 @@ pub fn hash_file(path: &Path) -> String {
 
 // Hash over a row's manifest files, sorted, concatenated. Deliverable-relative paths.
 pub fn hash_files(gs: &GenSettings, files: &[String]) -> String {
+    hash_files_with(files, |path| hash_file(&gs.deliverable.join(path)))
+}
+
+pub(crate) fn hash_files_with(files: &[String], mut hash: impl FnMut(&str) -> String) -> String {
     let mut sorted: Vec<&String> = files.iter().collect();
     sorted.sort();
     let mut acc = String::new();
     for f in sorted {
         acc.push_str(f);
         acc.push('|');
-        acc.push_str(&hash_file(&gs.deliverable.join(f)));
+        acc.push_str(&hash(f));
         acc.push('|');
     }
     hash_hex(&acc)
@@ -401,6 +405,14 @@ pub fn test_artifacts(ledger: &Ledger) -> std::collections::BTreeSet<String> {
     }
     out.remove("");
     out
+}
+
+pub(super) fn normalized_test_artifacts(ledger: &Ledger) -> std::collections::BTreeSet<String> {
+    test_artifacts(ledger)
+        .iter()
+        .map(|path| norm_rel(path))
+        .filter(|path| !path.is_empty())
+        .collect()
 }
 
 // The entity outside `id`'s component group that records `path`, by slug. Members

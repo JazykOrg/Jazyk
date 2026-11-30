@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-exact-pair-review-scope-nd1b~req:mcp-the-control-plane-over-mcp-4rpb
+verdict: consistent
+statements:
+  req:mcp-exact-pair-review-scope-nd1b: 41b6dddfd6fbabf4
+  req:mcp-the-control-plane-over-mcp-4rpb: d6936d8a8a365b40

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-division-of-labor-rqkc~req:diagnostic-rules-catalog-cb0e
+verdict: consistent
+statements:
+  req:compiler-division-of-labor-rqkc: af1dc38b173e85e1
+  req:diagnostic-rules-catalog-cb0e: 0342a35b030a42fb

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagram-coverage-tools-hje7
+requirement: req:diagram-coverage-tools-x2n4
+statement: Calling inspect_input on the exact referenced asset returns that input’s identity and source sections so the view decision can refer to a concrete source.
+kind: positive
+source:
+  doc: docs/compiler/goals/diagram-coverage.md
+  section: /the-diagram-coverage-goal/tools
+  quote: '`inspect_input` reads the identity and source sections of referenced input.'

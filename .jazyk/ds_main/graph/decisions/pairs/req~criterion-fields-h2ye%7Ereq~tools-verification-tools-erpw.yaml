@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-fields-h2ye~req:tools-verification-tools-erpw
+verdict: consistent
+statements:
+  req:criterion-fields-h2ye: 8b0571bfcb8bf15c
+  req:tools-verification-tools-erpw: 11aa664ae7b14604

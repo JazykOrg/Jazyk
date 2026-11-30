@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-naming-8kv2
+requirement: req:levels-naming-gtnn
+statement: A peer with a shared word but a distinct responsibility remains a peer. A matching area named in the root heading or a compatible existing sibling can receive the intended members without absorbing it.
+kind: boundary
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/naming
+  quote: A peer that carries an area's word is not the area. A Billing Handler handles billing and sits beside the billing classes as a member of the same level; it is never their container. The level's node for a document's entities is the entity the document is about, the one its root heading names (the `namesake` hint), and nothing else. When the `near-duplicate` gate refuses an area's name against such a peer, the grouping takes the heading's name or a qualified one, and the peer stays a member of its own heading's grouping. A sibling that already holds children is the area and takes the members.

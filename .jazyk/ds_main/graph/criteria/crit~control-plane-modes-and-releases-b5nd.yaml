@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-modes-and-releases-b5nd
+requirement: req:control-plane-modes-and-releases-6m99
+statement: A model-issued settings call to set a workflow mode to auto is refused with persisted settings unchanged. A separate explicit human change records auto across later work.
+kind: negative
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: Switching a mode to `auto` is a standing approval of all future work, so only a human makes it (the GUI toggle, a CLI flag, `/config` typed in chat, or the project file); `update_project_settings` refuses `auto` from a model ([project tools](../frontends/acp.md#project-tools)).

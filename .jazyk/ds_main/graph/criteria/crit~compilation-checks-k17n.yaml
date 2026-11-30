@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-checks-k17n
+requirement: req:compilation-checks-3hec
+statement: Check an instance carrying an undeclared attribute name. The mechanical check reports that name without substituting for interpretation of example values or links.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'Conformance, the mechanical part: `nonconformant-instance` when an instance carries an attribute name its type does not declare. Value and link conformance is [`conform-instance`](./goals/conform-instance.md)''s judgment.'

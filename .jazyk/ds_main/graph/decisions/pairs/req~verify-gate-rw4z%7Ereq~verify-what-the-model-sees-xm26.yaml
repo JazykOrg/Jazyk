@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:verify-gate-rw4z~req:verify-what-the-model-sees-xm26
+verdict: consistent
+statements:
+  req:verify-gate-rw4z: 28e3993c8bd8072a
+  req:verify-what-the-model-sees-xm26: 54c3a0597edd035f

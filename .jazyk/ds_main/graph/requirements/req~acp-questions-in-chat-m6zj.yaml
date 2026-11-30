@@ -1,0 +1,21 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-questions-in-chat-m6zj
+statement: Chat records human replies with answer_diagnostic. Accepted edit options apply deterministically before return, including ratification prose, quote provenance and journal effects.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:mcp-server
+- ent:diagnostic
+- ent:ratification
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/questions-in-chat
+  quote: |-
+    A person answers in plain chat ("apply the first option on diag:contradiction-2",
+      or a freeform reply). The session's agent records it with `answer_diagnostic`:
+      - an `edit` option applies deterministically inside the serving (dual write,
+        diagnostic resolved) before the tool returns; no model judgment touches it. A
+        ratification proposal's `edit` option is this path: the proposed sentence lands
+        in the document and the fact's provenance flips to `quote` in the same
+        changeset, which journals a `ratify` entry and resolves the `ratify` goal.

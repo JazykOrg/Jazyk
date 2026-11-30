@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cases-fkja
+requirement: req:cases-ancr
+statement: Given a case definition is read from its Markdown YAML fence, it supplies a goal, fixture and deterministic assertions in the case schema.
+given: Given a case definition is read from its Markdown YAML fence,
+then: it supplies a goal, fixture and deterministic assertions in the case schema.
+kind: positive
+source:
+  doc: docs/benchmark/cases.md
+  section: /cases
+  quote: |-
+    A case is one predefined test: a fixture, one goal to resolve in one session, and
+    deterministic assertions about what the session did. Each case lives under
+    [`cases/`](./cases) as a markdown file: an H1, a paragraph stating the skill it grades,
+    and a fenced `yaml` block holding the case definition per
+    [`case.schema.yaml`](./case.schema.yaml). A file may hold more than one `yaml` block;
+    each block is one case.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:rejudge-pair-readiness-z8my
+requirement: req:rejudge-pair-readiness-td8k
+statement: Correct a drifted statement without changing its source location. A fresh pair derives with its new hash and cause and can be settled without another text edit.
+kind: positive
+source:
+  doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/readiness
+  quote: '- A statement the session repairs before judging (`update_requirement` on a drifted `statement`) changes its statement hash, so the pair derives again with the new cause ([bubbling](../reconciler.md#bubbling)). The second judgment stages nothing, and the cascade ends there: that is the fixed point.'

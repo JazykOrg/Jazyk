@@ -1,0 +1,11 @@
+# Jazyk decision: the nodes a curated view's query matched, reviewed. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/curation.json
+id: view:composite/deliverable-generation-and
+matched:
+- ent:deliverable-build
+- ent:file-ownership-and-conventions
+- ent:generation-ledger
+- ent:incremental-regeneration
+- ent:invented-choices
+- ent:referenced-assets
+- ent:test-runners

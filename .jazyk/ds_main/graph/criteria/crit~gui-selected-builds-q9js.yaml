@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-selected-builds-q9js
+requirement: req:gui-selected-builds-vvsg
+statement: Steer an existing selected job. The response contains its existing ID and steered true, and Stop cancels that job together with its selections.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/selected-builds
+  quote: 'The reply to a steered request is the existing job''s id with `steered: true`. Stop cancels the job with every selection it took.'

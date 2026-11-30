@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:verify-gate-e1aw~req:verify-readiness-9vga
+verdict: consistent
+statements:
+  req:verify-gate-e1aw: 65a08b790bd7966a
+  req:verify-readiness-9vga: d43feba3d533a34c

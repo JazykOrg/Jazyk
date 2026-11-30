@@ -1,0 +1,38 @@
+id: req:compilation-coverage-r3he
+entity: ent:section-coverage
+files:
+- bootstrap/src/goals/reconcile_section.rs
+test:
+  kind: programmatic
+  label: unprocessed_section_counts_toward_coverage_without_a_warning
+  artifact: bootstrap/src/cli/inspect_tests.rs
+  name: cli::inspect_tests::unprocessed_section_counts_toward_coverage_without_a_warning
+  run: cargo test --locked --lib cli::inspect_tests::unprocessed_section_counts_toward_coverage_without_a_warning -- --exact
+  cwd: bootstrap
+tests:
+  crit:compilation-coverage-x658:
+    test:
+      kind: programmatic
+      label: unprocessed_section_counts_toward_coverage_without_a_warning
+      artifact: bootstrap/src/cli/inspect_tests.rs
+      name: cli::inspect_tests::unprocessed_section_counts_toward_coverage_without_a_warning
+      run: cargo test --locked --lib cli::inspect_tests::unprocessed_section_counts_toward_coverage_without_a_warning -- --exact
+      cwd: bootstrap
+    criterion_hash: 9f8386e4b9a5f249
+    test_hash: 80e51dc8cd981902
+    verdict: pass
+    last_run: 2026-11-30T17:09:14Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib cli::inspect_tests::unprocessed_section_counts_toward_coverage_without_a_warning -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 161f942338a5d285
+  test: 80e51dc8cd981902
+  files: bd93479e2a49ed4c
+verdict: pass
+lastRun: 2026-11-30T17:09:14Z
+exitCode: 0
+evidence: 'cargo test --locked --lib cli::inspect_tests::unprocessed_section_counts_toward_coverage_without_a_warning -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib…'
+evidenceOrigin:
+  kind: engine-observed

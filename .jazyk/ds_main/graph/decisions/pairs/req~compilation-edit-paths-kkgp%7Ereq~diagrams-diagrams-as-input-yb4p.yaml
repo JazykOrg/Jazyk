@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-edit-paths-kkgp~req:diagrams-diagrams-as-input-yb4p
+verdict: consistent
+statements:
+  req:compilation-edit-paths-kkgp: 8fcfd4d56925af7a
+  req:diagrams-diagrams-as-input-yb4p: 332084b2698e7ff3

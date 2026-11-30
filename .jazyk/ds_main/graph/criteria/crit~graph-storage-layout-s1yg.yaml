@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-storage-layout-s1yg
+requirement: req:graph-storage-layout-2n1q
+statement: Given a session records a transcript and a replay snapshot, their storage locations are outside the project.
+given: Given a session records a transcript and a replay snapshot,
+then: their storage locations are outside the project.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: Logs (transcripts, chats, feedback, replay snapshots) are not in the project at all ([logs](./jazyk-folder.md#logs)).

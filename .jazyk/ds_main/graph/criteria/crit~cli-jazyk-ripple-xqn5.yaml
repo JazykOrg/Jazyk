@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-ripple-xqn5
+requirement: req:cli-jazyk-ripple-kg0d
+statement: Ripple shows journal entries and their indented goal causes and justifications, notes derived data recomputation, lists parked or failed reasons after the tree, and exits 1 for an unknown root or empty journal.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-ripple
+  quote: 'Every line is a journal entry; every indent is a goal with its cause and justification on record. The `recomputed at commit` line is [derived data](../compiler/graph.md#derived-data) following the requirement without a session. Parked and failed goals print after the tree with their reasons; a build with none says so. Exit codes: `0`; `1` when the root is unknown (no journal entry touched the target, no such generation, no `edit` entry for the document) or the journal is empty.'

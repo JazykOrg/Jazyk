@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-reads-and-locking-k4e5~req:mcp-the-control-plane-over-mcp-4rpb
+verdict: consistent
+statements:
+  req:mcp-reads-and-locking-k4e5: 91057d98c4b963e1
+  req:mcp-the-control-plane-over-mcp-4rpb: d6936d8a8a365b40

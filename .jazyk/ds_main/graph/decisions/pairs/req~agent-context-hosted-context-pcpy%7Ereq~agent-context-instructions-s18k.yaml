@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-context-hosted-context-pcpy~req:agent-context-instructions-s18k
+verdict: consistent
+statements:
+  req:agent-context-hosted-context-pcpy: b049eacb9d88c5c2
+  req:agent-context-instructions-s18k: 8bcdeb5207173abf

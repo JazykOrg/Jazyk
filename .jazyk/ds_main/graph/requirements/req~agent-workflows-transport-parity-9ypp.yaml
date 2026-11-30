@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-transport-parity-9ypp
+statement: Managed AGENTS rendering puts its maintenance comment directly after the opening marker. MCP initialization uses the same policy plus serving scope and restrictions.
+entities:
+- ent:conversational-policy
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/transport-parity
+  quote: '`agents_md` renders the shared policy and adds a Markdown maintenance comment immediately after `<!-- JAZYK:BEGIN -->`. - MCP initializes with the same policy. Its capability context identifies served toolsets and restrictions. A reader or browser serving does not gain writes, shell access, or generation by reading a skill.'

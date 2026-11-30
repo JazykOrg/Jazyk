@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:derive-criteria-created-when-zp2x~req:tools-write-tools-dycv
+verdict: consistent
+statements:
+  req:derive-criteria-created-when-zp2x: 55a3e5497930614b
+  req:tools-write-tools-dycv: f6569a430ad7e7ab

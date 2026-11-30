@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-kz7v
+statement: Diagnostic triage accepts acknowledged, suppressed and wontfix or null to clear. It records a journaled triage changeset.
+entities:
+- ent:gui
+- ent:diagnostic
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`POST /api/diagnostics/{id}/triage` with `{triage}`: set the human [triage state](../compiler/model/diagnostic.md#lifecycle-and-triage) (`acknowledged`, `suppressed`, `wontfix`, or null to clear). The write commits through the store as a journaled changeset (`kind: triage`).'

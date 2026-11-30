@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-the-catalog-g05b
+requirement: req:reconciler-the-catalog-gqhv
+statement: Given a document has unresolved alignment proposals and a section with unprocessed coverage, the board classifies document placement in tier zero and section reconciliation in tier one.
+given: Given a document has unresolved alignment proposals and a section with unprocessed coverage,
+then: the board classifies document placement in tier zero and section reconciliation in tier one.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-catalog
+  quote: '| [`place-anchors`](./goals/place-anchors.md) | compile | 0 | M | document | `alignment-pending` | | [`reconcile-section`](./goals/reconcile-section.md) | compile | 1 | M | section | `section-dirty`, `anchor-stale`, `unprocessed` coverage |'

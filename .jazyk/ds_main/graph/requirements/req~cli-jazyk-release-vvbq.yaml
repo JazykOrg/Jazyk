@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-release-vvbq
+statement: CLI release approves current compile or generation work, both when no stage is supplied, without executing it. The attached worker can wake on approval.
+entities:
+- ent:cli-compilation-and-release
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-release
+  quote: '`jazyk release [compile|generate]` records a [release](../compiler/control-plane.md#modes-and-releases): approve the pending changes for the named stage (both when unnamed) without running anything. The watchers wake, whichever worker is attached does the work. This is the scriptable form of the GUI''s release button.'

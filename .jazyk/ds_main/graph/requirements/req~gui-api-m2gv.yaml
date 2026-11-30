@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-m2gv
+statement: '`PUT /api/settings` accepts valid settings text with its base hash, keeps the existing secret when masked, rejects invalid configuration with 400 and rejects stale writes with 409.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`PUT /api/settings` with `{baseHash, text}`: write the settings file as given. The text must parse and describe valid document sets, else 400. An `llm.api_key` still reading `"(stored)"` keeps the stored key. A stale `baseHash` is 409.'

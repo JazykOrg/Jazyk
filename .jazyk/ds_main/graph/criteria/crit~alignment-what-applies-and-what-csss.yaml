@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-what-applies-and-what-csss
+requirement: req:alignment-what-applies-and-what-173b
+statement: Given a section is renamed in place without changing its body and a body quote has no pending placement, the quote moves to the new reference in the align record and the section is dirty without inherited coverage.
+given: A section is renamed in place without changing its body, and a body quote has no pending placement.
+then: The quote moves to the new reference in the align record and the section is dirty without inherited coverage.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
+  quote: |-
+    A rename moves anchors without a pending placement to the new reference and
+      journals the rewrite in the same `align` entry. An anchor with a pending
+      placement keeps its previous source until the placement is decided. A quote
+      from the unchanged body still locates. A quote taken from the old heading
+      surfaces as a stale anchor. The renamed section is dirty (`section-dirty`,
+      outcome `edited`) and the `reconcile-section` session marks coverage again.

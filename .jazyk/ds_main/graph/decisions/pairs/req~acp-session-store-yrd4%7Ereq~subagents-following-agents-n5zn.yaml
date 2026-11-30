@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-session-store-yrd4~req:subagents-following-agents-n5zn
+verdict: consistent
+statements:
+  req:acp-session-store-yrd4: 60d3151b94ba8e86
+  req:subagents-following-agents-n5zn: 37e6ff0d267efa02

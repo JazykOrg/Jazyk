@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-status-is-derived-never-kmx0~req:gen-status-is-derived-never-sfv6
+verdict: consistent
+statements:
+  req:gen-status-is-derived-never-kmx0: dd3e271e0186f903
+  req:gen-status-is-derived-never-sfv6: 8ae93c2b8a9fe6ab

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:entity-containment-0dkv
+statement: A whole-part statement records composition from whole to part and a corresponding parent. The part parent must be comparable to the whole or absent; cross-branch contributions open containment-mismatch.
+entities:
+- ent:entity
+- ent:statement
+sources:
+- doc: docs/compiler/model/entity.md
+  section: /entity/containment
+  quote: '- Composition consistency. Where the documents state a whole-part, the statement yields a `composition` edge (the whole as `a`, the part as `b`) and the session sets `parent` on the part to match. A `composition` never crosses the tree sideways: for every `composition` contribution, the part''s `parent` and the whole are comparable, meaning one contains the other or they are the same node. A part with no `parent` is always consistent. A part and a whole in separate branches draw `containment-mismatch`. E.g. `ent:order-item` (parent `ent:order-service`) composed into `ent:shopping-cart` (parent `ent:order-service`) is consistent; the same part under `ent:inventory-service` is a mismatch. See [checks](../compilation.md#checks).'

@@ -1,0 +1,26 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-kx3b
+rule: ratification-pending
+severity: info
+subjects:
+- ent:build-verdict
+message: ent:build-verdict is derived and no document states it.
+reasoning: This is the documented responsibility in docs/compiler/compilation.md. The build verdict records convergence or incompleteness, distinguishes mandatory work from blocked and optional work, and reports whether the result was saved. Move only the exact listed Build-led statements, preserving all other existing roles. (from ent:build, req:compilation-a-build-hksd, req:compilation-checks-g16e, req:compilation-convergence-0j77, req:compilation-convergence-38jy, req:compilation-convergence-b800, req:compilation-convergence-c6tp, req:compilation-convergence-c7yx, req:compilation-convergence-e471, req:compilation-convergence-ppx6, req:compilation-convergence-texd, req:compilation-convergence-way4, req:compiler-build-lifecycle-3brj, req:compiler-pk3j)
+lifecycle: resolved
+prompt:
+  question: 'Should docs/compiler/compilation.md state it? "Build Verdict: The build verdict records convergence or incompleteness, distinguishes mandatory work from blocked and optional work, and reports whether the result was saved."'
+  options:
+  - label: Insert into docs/compiler/compilation.md /compilation/convergence
+    edit:
+      doc: docs/compiler/compilation.md
+      section: /compilation/convergence
+      old_text: ''
+      new_text: 'Build Verdict: The build verdict records convergence or incompleteness, distinguishes mandatory work from blocked and optional work, and reports whether the result was saved.'
+  - label: Retract
+    answer: retract
+  freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/compilation.md /compilation/convergence
+  status: applied

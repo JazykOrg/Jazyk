@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:split-view-tools-k61c~req:task-runtime-results-and-a45g
+verdict: consistent
+statements:
+  req:split-view-tools-k61c: b0c1d165f952b02e
+  req:task-runtime-results-and-a45g: 3f964cd0565353aa

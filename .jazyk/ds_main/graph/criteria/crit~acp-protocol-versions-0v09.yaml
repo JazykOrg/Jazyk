@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-protocol-versions-0v09
+requirement: req:acp-protocol-versions-xsa5
+statement: Exercise distinct ACP connections and roles with different supported versions. Verify per-connection negotiation and the proxy's version-1 delegation and disk fallback when IDE writes are unavailable.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/protocol-versions
+  quote: |-
+    The wire version is negotiated per connection in `initialize`, in both roles. Today's
+    agents and IDEs answer version 1; version 2 engages per peer as peers ship it. The
+    one version 1 convenience in use is the upstream file write in
+    [doc edit delegation](#doc-edit-delegation), which degrades to a direct disk write.

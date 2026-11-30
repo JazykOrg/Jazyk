@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-the-bind-goal-k1xb~req:tools-verification-tools-erpw
+verdict: consistent
+statements:
+  req:bind-the-bind-goal-k1xb: eb1c226e89489816
+  req:tools-verification-tools-erpw: 11aa664ae7b14604

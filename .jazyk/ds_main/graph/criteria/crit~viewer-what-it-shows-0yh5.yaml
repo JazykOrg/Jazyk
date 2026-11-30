@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-what-it-shows-0yh5
+requirement: req:viewer-what-it-shows-030h
+statement: A fixed two-scope graph displays one containment tree root per scope and those roots and descendant entities expose links to their levels and relevant view cards.
+kind: positive
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer/what-it-shows
+  quote: 'The tree: the containment tree the `parent` field makes ([levels](../compiler/concepts/levels.md#levels)), one root per scope ([the scope root](../compiler/concepts/levels.md#the-scope-root)), printed with indentation. Each node prints its name, its child count when it has a level (a link to the node''s level section), and the ids of its [level views](../compiler/diagrams.md#level-views) (the structural view and the flow views per level), each id linked to its view card. The scope root prints as `scope:<scope>` with its own level view ids. This is the terminal viewer''s drill-down ([drill-down](../compiler/concepts/levels.md#drill-down)): reading down the tree is reading down the levels.'

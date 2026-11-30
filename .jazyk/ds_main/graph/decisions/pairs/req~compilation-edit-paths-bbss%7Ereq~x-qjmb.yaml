@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-edit-paths-bbss~req:x-qjmb
+verdict: consistent
+statements:
+  req:compilation-edit-paths-bbss: 2e6cbd804421805c
+  req:x-qjmb: 343abb06658380cd

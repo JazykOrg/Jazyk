@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:pm-graph-to-tracker-items-z2rn~req:pm-stable-ids-are-the-mcfh
+verdict: consistent
+statements:
+  req:pm-graph-to-tracker-items-z2rn: 877a9fe714e79683
+  req:pm-stable-ids-are-the-mcfh: 7c7590e7c0b5ca73

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-gate-yqp0
+statement: A human option or freeform reply removes the Answer goal and journals its label or first line as justification. An eligible lapsed diagnostic can resolve without recording an answer, which also removes the goal. No goal batch carries Answer or completes it with mark_goal_done. Chat exposes answer_diagnostic outside goal toolsets.
+entities:
+- ent:compile-goal
+- ent:diagnostic
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/gate
+  quote: 'A human answer lands on the diagnostic: an option chosen, or freeform text ([answers](../model/diagnostic.md#answers)). The `answer` journal entry ([journal](../graph.md#journal)) records the goal under `resolved_goals` with the chosen option''s label, or the first line of the freeform reply, as its justification. Recording a human answer removes the goal. Resolving a lapsed diagnostic without an answer also removes the goal. No goal batch carries `answer`, so `mark_goal_done` cannot complete it. `answer_diagnostic` is available in chat outside goal toolsets.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-flip-detection-v350
+requirement: req:reconciler-flip-detection-kn41
+statement: Given a GC commit adds a derived entity, a compile commit merges it away, and a later GC commit recreates the same natural key, the check parks the responsible goals and records both justifications in a blocking unstable-derivation diagnostic.
+given: Given a GC commit adds a derived entity, a compile commit merges it away, and a later GC commit recreates the same natural key,
+then: the check parks the responsible goals and records both justifications in a blocking unstable-derivation diagnostic.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/flip-detection
+  quote: '- A flip between the classes is a GC commit undoing what a compile commit established on a key, or the reverse: `abstract-entity` introduces `ent:order-pricing` with derived provenance, `review-entity` merges it back into `ent:order`, `abstract-entity` derives again and re-creates it. The check replays the journal''s `session` entries into a per-key event list: entity creates, deletes, merges, and decree retractions, each stamped with its generation, the class of the session''s resolved goal, and that goal''s justification from `resolved_goals`. Two flips of one natural key between the classes stop the pair: both goals park for the rest of the build, and one `unstable-derivation` diagnostic is filed on the key''s surviving node with both justifications side by side (the latest from each direction). The diagnostic carries a [prompt](./model/diagnostic.md#prompts): keep the split, keep the merge, or a freeform ruling. While the diagnostic is open, the derivation renders both goals `blocked on human: unstable-derivation ruling` in every build, so no batch takes them. Answering it records the ruling as graph state and the next build resumes the chosen direction.'

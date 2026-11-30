@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-store-cy2p
+requirement: req:compiler-the-store-1z6c
+statement: Open a store with the immediately preceding, a newer, and an older version. The preceding store upgrades in place, the newer store is read-only, and the older store is archived before starting empty.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-store
+  quote: An out directory of another version is upgraded in place when it is the one previous version, refused read-only when it is newer than the binary, and otherwise archived under `.jazyk/local/archive/` with the build starting from the empty graph.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-change-records-nmmb~req:reconciler-fan-out-f2sg
+verdict: consistent
+statements:
+  req:reconciler-change-records-nmmb: 13cde6e924bcfd59
+  req:reconciler-fan-out-f2sg: 1b2887b81cdb2f7a

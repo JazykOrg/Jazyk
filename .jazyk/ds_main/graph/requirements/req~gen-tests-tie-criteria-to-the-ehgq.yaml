@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-tests-tie-criteria-to-the-ehgq
+statement: A programmatic artifact path identifies test source containing the selected case. Report paths use the saved task report globs. Repair missing selectors or source and record the requirement explicitly.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    A programmatic test row's `artifact` names the test source, such as
+    `tests/test_greeter.py`, relative to the deliverable. It contains the declared test
+    name. The generated JUnit XML belongs in the task's `reports` globs, not in that
+    field. Do not write report cases to satisfy a manifest gate. A missing test name is
+    a source or selector mismatch to repair, not a reason to change the test to `llm`.
+    Every generation test row also names its `requirement` explicitly.

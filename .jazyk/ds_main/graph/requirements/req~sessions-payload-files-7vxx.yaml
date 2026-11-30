@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-payload-files-7vxx
+statement: Unescaped placeholders render once, preserving literal JSON and inserted template syntax. Mustache payloads support comments and file-relative includes.
+entities:
+- ent:session-prompt
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/payload-files
+  quote: '- A placeholder is `{{{name}}}` (unescaped Mustache). Rendering is one pass, so a quoted value that holds template syntax is never filled again. JSON braces remain literal. `.md.mustache` files support comments and file-relative partials.'

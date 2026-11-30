@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:protocol-conversation-input-2rwv
+requirement: req:protocol-conversation-input-msnc
+statement: Inspect admission and delivery receipts for queued, delivered, failed, cancelled and delivery_unknown cases and verify the delivery mode is steer or next_turn where applicable.
+kind: positive
+source:
+  doc: docs/frontends/protocol.md
+  section: /editor-protocol/conversation-input-compatibility
+  quote: Input states are `queued`, `delivered`, `failed`, `cancelled`, or `delivery_unknown`. `deliveryMode` is `steer` or `next_turn`.

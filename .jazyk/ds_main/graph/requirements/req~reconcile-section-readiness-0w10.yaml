@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconcile-section-readiness-0w10
+statement: Reconcile readiness awaits alignment and preceding linked-document levels. Unreachable documents follow the rooted input graph.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/readiness
+  quote: |-
+    Tier 1: ready when no tier 0 goal is open or parked, the document carries no
+      `alignment-pending` record, and the document's link level is reached
+      ([readiness](../reconciler.md#readiness)). Link levels run breadth-first over the
+      document link graph from the [roots](../project-settings.md#roots): a root document's
+      sections run before the documents it links to, so the entity a parent introduced for a
+      part exists before the part's sections ask what "the system" means
+      ([incoming links](#incoming-links)). Documents unreachable by links run
+      last, in path order.

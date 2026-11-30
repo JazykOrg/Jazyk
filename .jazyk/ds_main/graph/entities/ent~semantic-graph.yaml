@@ -1,0 +1,11 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:semantic-graph
+name: Semantic graph
+not_about:
+- req:pm-gwk0
+parent: ent:document-set
+mentions:
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: '[semantic graph](./compiler/model.md)'

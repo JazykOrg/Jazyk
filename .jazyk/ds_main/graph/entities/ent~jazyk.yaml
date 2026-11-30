@@ -1,0 +1,58 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:jazyk
+name: Jazyk
+not_about:
+- req:agent-context-hosted-context-kmbp
+- req:agent-context-hosted-context-xdz4
+- req:agent-context-instructions-s18k
+- req:agent-context-mcp-servers-dnmj
+- req:agent-context-not-picked-up-q62a
+- req:cli-help-wkx9
+- req:cli-ide-agents-3n0k
+- req:cli-jazyk-gkq7
+- req:cli-jazyk-k8r8
+- req:cli-jazyk-merge-file-3axf
+- req:cli-jazyk-p461
+- req:cli-jazyk-setup-d5ry
+- req:cli-jazyk-setup-fw4s
+- req:cli-jazyk-status-j2gx
+- req:cli-jazyk-vvky
+- req:compilation-checks-kd7b
+- req:decision-only-checkpoint-7vgt
+- req:distribution-additional-package-fn6r
+- req:distribution-versions-spyx
+- req:document-sets-cli-and-lsp-yb21
+- req:document-sets-persistence-and-8qvc
+- req:jazyk-folder-every-file-begins-h69w
+- req:jazyk-folder-gitattributes-zap6
+- req:jazyk-folder-layout-8h8j
+- req:lsp-editor-setup-6sev
+- req:lsp-opening-agent-chat-1qxy
+- req:mcp-reaching-each-agent-22w5
+- req:mcp-reaching-each-agent-391j
+- req:mcp-reaching-each-agent-4gea
+- req:mcp-reaching-each-agent-6cfk
+- req:mcp-reaching-each-agent-6s2e
+- req:mcp-reaching-each-agent-fxpy
+- req:mcp-reaching-each-agent-m6d5
+- req:mcp-reaching-each-agent-mbpb
+- req:mcp-reaching-each-agent-qrz7
+- req:mcp-reaching-each-agent-tdk5
+- req:mcp-reaching-each-agent-tvha
+- req:mcp-reaching-each-agent-xe93
+- req:mcp-reaching-each-agent-y16b
+- req:mcp-the-work-loop-e0wx
+- req:pm-release-diffs-from-the-0brz
+- req:project-settings-glob-aq8x
+- req:site-home-z3dx
+- req:site-the-editor-2ye9
+- req:site-the-editor-y5g6
+- req:site-tnnn
+- req:subagents-52ay
+- req:subagents-agent-tools-5bcc
+stereotype: system
+mentions:
+- doc: docs/main.md
+  section: /jazyk
+  quote: '[jazyk.org](https://jazyk.org)'

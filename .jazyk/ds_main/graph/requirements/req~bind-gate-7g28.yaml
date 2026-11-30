@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-gate-7g28
+statement: To resolve binding, record_binding must record a current ledger row whose requirement hash matches the live statement. The test artifact must exist and contain the declared test name, or the criteria file must exist for an LLM row. Implementing files and deliverable test artifacts must remain in current Source. Internal criteria remain metadata.
+entities:
+- ent:binding
+sources:
+- doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/gate
+  quote: 'A ledger row recorded for the requirement by `record_binding` and current: the row''s `hashes.requirement` equals the live statement hash, and the test artifact exists and contains the declared test name (for an `llm` row, the criteria file exists). The harness also checks current Source membership for implementing files and deliverable test artifacts. Internal criteria remain metadata. The harness checks the ledger, not the model''s word:'

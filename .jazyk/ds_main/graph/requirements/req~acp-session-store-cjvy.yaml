@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-session-store-cjvy
+statement: ACP session/load sends recorded user messages and agent updates before its response signals the replay finished.
+entities:
+- ent:acp-conversation-replay-and
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/sessions/session-store
+  quote: |-
+    `session/load` replays the conversation as `user_message_chunk` and the agent's own
+      recorded updates, then answers, because the response is the protocol's
+      end-of-replay signal.

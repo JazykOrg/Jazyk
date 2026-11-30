@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:task-runtime-results-and-nrx9~req:task-runtime-tools-and-access-693y
+verdict: consistent
+statements:
+  req:task-runtime-results-and-nrx9: 059a93f60bde7b72
+  req:task-runtime-tools-and-access-693y: 78895906343dbe14

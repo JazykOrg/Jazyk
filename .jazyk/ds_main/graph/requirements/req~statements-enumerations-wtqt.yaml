@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-enumerations-wtqt
+statement: Extract a separate requirement for a lead-in prescribing layout, preserving count, order, and content before marking coverage.
+entities:
+- ent:extraction
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/enumerations
+  quote: A lead-in prescribing layout, such as "Written as separate paragraphs:", carries a separate obligation. Its statement retains the count, order and content of each source block. Quoting its individual sentences does not preserve grouping. The layout lead-in is checked independently before coverage is marked.

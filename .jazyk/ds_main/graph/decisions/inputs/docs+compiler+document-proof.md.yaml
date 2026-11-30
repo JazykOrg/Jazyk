@@ -1,0 +1,6 @@
+# Input processing decision. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/input.json
+id: docs/compiler/document-proof.md
+mode: asset
+sha256: 61c50db059dd66f16413f2626b9dd43d204e98e694d8fc418bfb25139e7f7bd4
+reason: This file records a completed standalone evaluation and its original fixture acceptance criteria. The integrated Binary Documents chapter defines current product obligations. Retain the evaluation bytes and incoming link as reference evidence.

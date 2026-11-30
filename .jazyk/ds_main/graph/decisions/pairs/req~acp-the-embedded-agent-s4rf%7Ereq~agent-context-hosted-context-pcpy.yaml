@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-the-embedded-agent-s4rf~req:agent-context-hosted-context-pcpy
+verdict: consistent
+statements:
+  req:acp-the-embedded-agent-s4rf: 71716dae50dff3bd
+  req:agent-context-hosted-context-pcpy: b049eacb9d88c5c2

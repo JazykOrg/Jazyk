@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-fields-tx6d
+requirement: req:criterion-fields-e24m
+statement: Compare two criteria on the same owner, one with an explicit entity list and one without. They resolve respectively to the supplied subjects and the owner’s subjects.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/fields
+  quote: '`entities`: the entity ids the criterion is about, when they differ from the requirement''s.'

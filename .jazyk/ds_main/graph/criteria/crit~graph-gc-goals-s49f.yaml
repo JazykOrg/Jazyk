@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-gc-goals-s49f
+requirement: req:graph-gc-goals-h7wh
+statement: Board fixtures surface declaration, deduplication, curation, split and abstraction work. The pressured work waits when a qualifying compile goal is still open in its cone.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/gc-goals
+  quote: |-
+    The judgment half restructures: decoupling, splitting, combining. The kinds are
+    [`declare-edges`](./goals/declare-edges.md), [`dedupe-candidates`](./goals/dedupe-candidates.md),
+    [`curate-view`](./goals/curate-view.md), [`split-view`](./goals/split-view.md), and
+    [`abstract-entity`](./goals/abstract-entity.md). A GC goal becomes ready when the open or
+    parked compile work blocking its cone under [GC gating](./reconciler.md#gc-gating)
+    has settled. The build interleaves the classes in bursts
+    ([compile and garbage collection](./compilation.md#compile-and-garbage-collection),
+    [readiness](./reconciler.md#readiness)).

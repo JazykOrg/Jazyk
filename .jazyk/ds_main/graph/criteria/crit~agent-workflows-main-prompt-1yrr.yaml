@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-main-prompt-1yrr
+requirement: req:agent-workflows-main-prompt-0vhh
+statement: Review a workspace change trace for current-state inspection, guarded hashes, preservation of unrelated work and file links resolved relative to their documents.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/main-prompt
+  quote: Inspect current evidence, preserve unrelated work, and use current hashes. - Resolve document links from the containing file, then pass project-relative paths to project file tools. Check the path before declaring a file missing.

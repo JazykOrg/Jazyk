@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-architecture-zvk0
+statement: Sessions use tools to query or mutate the graph store.
+entities:
+- ent:session
+- ent:semantic-graph
+edges:
+- a: ent:session
+  b: ent:semantic-graph
+  type: association
+sources:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Sessions -- "tools" --> Store;

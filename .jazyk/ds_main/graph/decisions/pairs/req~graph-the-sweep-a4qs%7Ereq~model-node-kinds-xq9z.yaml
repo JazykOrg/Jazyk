@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-the-sweep-a4qs~req:model-node-kinds-xq9z
+verdict: consistent
+statements:
+  req:graph-the-sweep-a4qs: 900bd5bb71e0cc15
+  req:model-node-kinds-xq9z: 4b23cf7bfadd0f7a

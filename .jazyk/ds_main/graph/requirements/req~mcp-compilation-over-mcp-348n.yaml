@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-348n
+statement: A stale `begin_goals` batch ID is refused together with the current batches so the caller can pick again.
+entities:
+- ent:compilation-over-mcp
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: A `batch` the current board does not hold is refused, and the reply carries the current batches so the agent picks again without a second `goals` call.

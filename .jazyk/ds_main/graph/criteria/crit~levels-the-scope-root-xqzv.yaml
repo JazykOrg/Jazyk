@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-the-scope-root-xqzv
+requirement: req:levels-the-scope-root-p1rz
+statement: For a populated scope with no view, navigate its root. After authoring a structural view using the root as area or query parent, the same root remains navigable and the view resolves there.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/the-scope-root
+  quote: |-
+    An authored structural view can use `scope:<scope>` as its area or query parent.
+      The scope root stays navigable before a view is authored.
+      See [level views](../diagrams.md#level-views).

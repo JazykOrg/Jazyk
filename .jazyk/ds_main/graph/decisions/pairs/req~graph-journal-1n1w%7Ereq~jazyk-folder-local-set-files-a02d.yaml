@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-journal-1n1w~req:jazyk-folder-local-set-files-a02d
+verdict: consistent
+statements:
+  req:graph-journal-1n1w: 3d1e8916c4ef30e9
+  req:jazyk-folder-local-set-files-a02d: 9314afdcba7aba5f

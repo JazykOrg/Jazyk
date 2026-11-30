@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-declarative-prose-fqyb
+statement: Fields, values and thresholds mentioned incidentally remain statement details until statements describe them directly.
+entities:
+- ent:statement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: Anything else a statement merely mentions (a field, threshold, or value) stays requirement detail, carried in the statement text, until statements are about it directly.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-modes-and-releases-te4h
+requirement: req:control-plane-modes-and-releases-s2wk
+statement: Before manual approval, a gated goal appears in board and monitor with its release blocker, increments the blocked count, and begin_goals returns awaiting-release without opening a new owner. This gated goal does not hold a garbage-collection cone.
+kind: negative
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: 'Gated work is visible everywhere but actionable nowhere: the board renders the block with the release that would lift it, `begin_goals` refuses a blocked goal with an `awaiting-release` error naming that release, and the notices `monitor` prints say "awaiting release" instead of prompting the agent to begin. Blocked goals count in the [verdict](./compilation.md#convergence) as `blocked` and never hold a [cone](./reconciler.md#cones).'

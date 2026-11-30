@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-symlink-snapshots-s8hq~req:hosted-runtime-symlink-snapshots-ts2f
+verdict: consistent
+statements:
+  req:hosted-runtime-symlink-snapshots-s8hq: 74efc6d2052309a7
+  req:hosted-runtime-symlink-snapshots-ts2f: b811af825ed03d82

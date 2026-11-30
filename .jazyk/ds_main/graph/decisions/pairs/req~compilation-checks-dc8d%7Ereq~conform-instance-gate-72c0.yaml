@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-checks-dc8d~req:conform-instance-gate-72c0
+verdict: consistent
+statements:
+  req:compilation-checks-dc8d: 28533b7fe5c799cf
+  req:conform-instance-gate-72c0: 97bc704969a21b67

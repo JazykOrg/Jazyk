@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-spend-z64g
+requirement: req:cli-jazyk-spend-h4t0
+statement: Spend writes tokens and any supplied cachedTokens with tokensSource set to agent. Status costs displays that usage apart from measured token spend.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-spend
+  quote: 'The entry takes `tokens`, `cachedTokens` when given, and `tokensSource: agent` ([journal](../compiler/graph.md#journal)), so `jazyk status --costs` counts the session as agent-reported, apart from measured spend.'

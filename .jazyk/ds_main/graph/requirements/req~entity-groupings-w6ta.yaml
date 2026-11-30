@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:entity-groupings-w6ta
+statement: A grouping owns no requirements; render its members' effects through lifting into authored views that show it.
+entities:
+- ent:entity
+- ent:grouping
+sources:
+- doc: docs/compiler/model/entity.md
+  section: /entity/groupings
+  quote: '- A grouping carries no requirements of its own. Lifting carries members'' edges and flows into [authored views](./view.md) that show the grouping. See [lifting and collapse](../diagrams.md#lifting-and-collapse).'

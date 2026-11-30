@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-checks-kd7b~req:diagnostic-prompts-f2wv
+verdict: consistent
+statements:
+  req:compilation-checks-kd7b: 9e1d91fd0384b264
+  req:diagnostic-prompts-f2wv: d008dc330938432f

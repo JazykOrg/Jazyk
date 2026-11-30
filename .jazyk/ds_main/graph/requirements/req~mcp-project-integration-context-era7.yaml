@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-project-integration-context-era7
+statement: Browser-only contexts indicate missing GitHub integration. Metadata access failure is reported as unavailable.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/project-integration-context
+  quote: Browser-only projects report that no GitHub integration is attached. A metadata failure is reported as unavailable, never as proof that the project is unlinked.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-jobs-75d2
+requirement: req:gui-jobs-y4kf
+statement: Capture a GUI compilation stream and compare its event kinds with the CLI trace, including batch, session, goal cause and justification, GC and tool events when exercised.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'Job progress streams as [trace events](../compiler/sessions.md#trace-events) over the event stream, the same events the `compile` command renders as its live trace: `batchStart`, `sessionStart`, `sessionDone`, `sessionFailed`, `gcBurst`, the `goal` events with cause and justification, and the tool rows.'

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-cb3z
+statement: A build reconciles documentation and graph and aligns diagrams, deliverables and tests to the graph.
+entities:
+- ent:build
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation
+  quote: 'A build brings the [graph](./model.md) in line with the documents and the rest of the system in line with the graph: docs, graph, diagrams, deliverable, and tests as one fixed point.'

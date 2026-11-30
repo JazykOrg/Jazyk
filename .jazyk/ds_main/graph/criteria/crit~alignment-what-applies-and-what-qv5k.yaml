@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-what-applies-and-what-qv5k
+requirement: req:alignment-what-applies-and-what-t6gh
+statement: Given a requirement with two source locations loses one section without a pending placement for it, the sweep removes that vanished source and retains the requirement and its other source.
+given: Given a requirement with two source locations loses one section without a pending placement for it,
+then: the sweep removes that vanished source and retains the requirement and its other source.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
+  quote: |-
+    - A homeless anchor with no candidate stays stale while its old section exists.
+      A pending placement protects its exact source location. When the section is gone
+      and no placement is pending for that location, the [sweep](./graph.md#the-sweep)
+      removes the location. The requirement survives while it has another source or
+      independent provenance. Reconcile replacement prose against the surviving facts.

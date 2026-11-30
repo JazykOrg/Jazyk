@@ -1,7 +1,7 @@
 use super::scene::{frame, is_below, structure, title_line, Scene};
 use super::text::{
-    alias_of, arrow_line, arrow_line_with, arrow_lines, attribute_line, bracketed, declare,
-    document, empty_diagram, identifier, link_suffix, notation, oneline, quoted, with_body,
+    alias_of, arrow_line, arrow_line_with, arrow_lines, attribute_line, declare, document,
+    empty_diagram, identifier, link_suffix, notation, oneline, quoted, quoted_part, with_body,
 };
 use crate::derive::instance_types;
 use std::collections::{BTreeMap, BTreeSet};
@@ -181,23 +181,21 @@ pub(super) fn emit_composite(scene: &Scene) -> String {
         alias_of(&boundary),
         link_suffix(&boundary)
     ));
+    // Explicit component declarations keep a connector-free composite in the
+    // component parser, which draws its parts inside the boundary.
+    let declare_member = |id: &String| {
+        format!(
+            "component {} as {}{}",
+            quoted_part(&scene.name(id)),
+            alias_of(id),
+            link_suffix(id)
+        )
+    };
     for p in &parts {
-        out.push(format!(
-            "  {} as {}{}",
-            bracketed(&scene.name(p)),
-            alias_of(p),
-            link_suffix(p)
-        ));
+        out.push(format!("  {}", declare_member(p)));
     }
     out.push("}".to_string());
-    for o in &outside {
-        out.push(format!(
-            "{} as {}{}",
-            bracketed(&scene.name(o)),
-            alias_of(o),
-            link_suffix(o)
-        ));
-    }
+    out.extend(outside.into_iter().map(declare_member));
     for a in &f.st.arrows {
         if a.a == boundary || a.b == boundary {
             continue;

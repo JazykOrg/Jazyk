@@ -1,0 +1,26 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-build-g4az
+requirement: req:gen-the-build-1hyb
+statement: Given a deliverable selects a built medium, its build record names one command, its deliverable-relative working directory and the promised output paths.
+given: Given a deliverable selects a built medium,
+then: its build record names one command, its deliverable-relative working directory and the promised output paths.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-build
+  quote: |-
+    A deliverable whose medium must be produced by a tool records one build command:
+
+    ```yaml
+    build:
+      run: python build_deck.py
+      cwd: .
+      produces:
+      - jazyk.pptx
+    ```
+
+    - The command runs from the deliverable directory, `cwd` relative to it.
+    - `produces` lists the artifact paths the command creates, relative to the deliverable.
+      They are the deliverable's real output; the ledger keeps them so a reader knows what
+      the run was supposed to make.

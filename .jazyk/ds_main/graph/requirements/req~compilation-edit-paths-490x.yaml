@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-edit-paths-490x
+statement: Derived relationships, state machines, and query membership recompute after deletion.
+entities:
+- ent:derived-graph-data
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: Derived data (relationships, state machines, query membership) simply recomputes.

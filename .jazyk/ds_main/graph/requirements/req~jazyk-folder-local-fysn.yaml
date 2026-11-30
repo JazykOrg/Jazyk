@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-local-fysn
+statement: Project-local GUI job cancellation records stop intent and automatic-run suppression until explicit Build.
+entities:
+- ent:graph-store
+- ent:gui
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/project-files-jazyk/local
+  quote: |-
+    `job-cancellation/<job>` | The stop flag of a GUI job, read by the task runs it owns ([jobs](../frontends/gui.md#jobs)). | text |
+    | `jobs-stopped` | Automatic builds stopped for a GUI that serves the whole project, until an explicit Build ([jobs](../frontends/gui.md#jobs)). | text |

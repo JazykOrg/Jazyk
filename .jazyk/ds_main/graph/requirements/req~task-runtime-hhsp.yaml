@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-hhsp
+statement: run_task takes task ID, revision and operation key, with optional size, timeout and wait. Saved commands and runners select tests; reject per-run arguments or environment overrides.
+entities:
+- ent:task-execution
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution
+  quote: '`run_task` accepts `task_id`, `expected_revision`, `operation_key`, and optional `size`, `timeout_seconds`, and `wait`. It has no per-run arguments or environment override. Test selection belongs to the saved command and runner today. Do not invent an `args`, `inputs` or `env` field, clone a task per criterion to simulate one, or rewrite a task between criteria when its normal suite already covers them.'

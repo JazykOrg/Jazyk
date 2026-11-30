@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-division-of-labor-j6xn
+statement: The harness owns budgets and assigns and journals goal causes.
+entities:
+- ent:compiler
+- ent:session
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: '[budgets](./sessions.md#budgets) and causality (the [journal](./graph.md#journal), the cause on every goal),'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-fan-out-spe2
+requirement: req:reconciler-fan-out-f2sg
+statement: Given a node exceeds both its child and requirement limits, its one abstraction goal includes the child count, active soft and hard thresholds, and fan-out candidates alongside the other limit evidence.
+given: Given a node exceeds both its child and requirement limits,
+then: its one abstraction goal includes the child count, active soft and hard thresholds, and fan-out candidates alongside the other limit evidence.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/fan-out
+  quote: '- The goal is `g:abstract-entity:<ent>` or `g:abstract-entity:scope:<scope>`. Its `change` is `{fan_out: n, limit: {soft, hard}, candidates: [[id, ...], ...]}`: the count, the thresholds in force, and the coupling partitions the hint computer proposes. A finding for another limit on the same node folds into the same goal, as findings do ([change records](#change-records)).'

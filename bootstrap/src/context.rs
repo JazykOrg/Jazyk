@@ -1283,19 +1283,11 @@ impl LoadedSet {
         }
         // A dirty section renders with the diff against its last reconciled body
         // marked. Mirrors docs/compiler/context.md#policy.
-        let dirty = store
-            .status
-            .changes
-            .iter()
-            .any(|c| c.kind == "section-dirty" && c.subject == target);
-        let recorded = if dirty {
-            crate::goals::section_diff(store, doc, sec)
-        } else {
-            None
-        };
+        let dirty = crate::goals::section_dirty_detail(store, doc, sec);
+        let recorded = dirty.as_ref().and_then(crate::goals::dirty_detail_lines);
         let body = if let Some((added, removed)) = recorded {
             mark_recorded_diff(&s.raw, &added, &removed)
-        } else if dirty {
+        } else if dirty.is_some() {
             match self.previous_body(store, doc, sec) {
                 Some(prev) if prev != s.raw => mark_diff(&prev, &s.raw),
                 Some(_) => s.raw.clone(),

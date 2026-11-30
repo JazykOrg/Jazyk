@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-cancellation-k4pb
+requirement: req:subagents-cancellation-2gn7
+statement: Cancel a child with descendants while its parent remains active. Also exercise parent error and exhausted rounds and observe cancellation cascade.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/cancellation
+  quote: '`cancel_agent` stops one sub-agent and its descendants. Its parent keeps running and receives the `cancelled` result. - A turn that ends in an error or at its round budget stops its sub-agents the same way.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:binary-documents-d80w~req:gui-chat-input-admission-4bqk
+verdict: consistent
+statements:
+  req:binary-documents-d80w: 59e85305b7b9d23a
+  req:gui-chat-input-admission-4bqk: 7cfcfffc64c0cb04

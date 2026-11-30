@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-repeated-calls-1p4p
+requirement: req:sessions-repeated-calls-nnsm
+statement: Given a target has been loaded repeatedly at differing depths under the same resolved ID, those loads count toward the same repeat limit, and unloading clears it.
+given: Given a target has been loaded repeatedly at differing depths under the same resolved ID,
+then: those loads count toward the same repeat limit, and unloading clears it.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/repeated-calls
+  quote: 'A `load` of a target that is already loaded counts as a repeat whatever its `depth`: the way to see more of a loaded node is `expand` on its handles. Its identity is the node the target resolves to, so an alias and its id are one call, and a refused `load` (the target never loaded) does not count. An `unload` clears the `load` count for its target: re-loading a node evicted for budget is legitimate, and its render is fresh.'

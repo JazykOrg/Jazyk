@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-settings-hfqp
+requirement: req:task-runtime-settings-fvh0
+statement: Given a project already has 100 valid tasks, validation rejects an additional task even though its ID is otherwise valid and unique.
+given: Given a project already has 100 valid tasks,
+then: validation rejects an additional task even though its ID is otherwise valid and unique.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/settings
+  quote: IDs contain up to 60 ASCII letters, digits, underscores, and hyphens. A project supports 100 tasks. Names, descriptions, commands, and environment values are bounded. Unknown fields and duplicate IDs are rejected.

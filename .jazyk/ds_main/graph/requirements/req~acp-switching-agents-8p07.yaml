@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-switching-agents-8p07
+statement: Chat provider configuration is independent of compiler LLM settings. Without a configured provider, the Setup choice allows only provider configuration and picker changes.
+entities:
+- ent:session
+- ent:acp-agent
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/agents/switching-agents
+  quote: |-
+    Chat provider setup is separate from compiler `[llm]` defaults. A fresh chat with
+    no explicitly configured chat provider selects `[Configure]`. It does not expose the
+    compiler's Ollama or LocalRouter models as chat choices. This choice only supports
+    provider configuration and picker changes; it cannot run project commands or
+    forward work to a model.

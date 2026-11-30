@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-policy-77gz
+statement: Diagnostic loads show fields and subject stubs. Edges are grouped and counted by axis.
+entities:
+- ent:loaded-set
+- ent:diagnostic
+sources:
+- doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'For a diagnostic: its fields and its subjects as stubs. - `A`''s edges: every reference `A` stores or is stored on, by [axis](#axes), with a count per axis.'

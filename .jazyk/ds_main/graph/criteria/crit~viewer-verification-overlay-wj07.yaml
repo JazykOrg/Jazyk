@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-verification-overlay-wj07
+requirement: req:viewer-verification-overlay-6hp4
+statement: A requirement with current ledger evidence displays its derived verification state, test kind, run command, and latest evidence on the requirement card.
+kind: positive
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer/verification-overlay
+  quote: Each requirement card carries a status chip (`verified`, `failing`, `stale-requirement`, `stale-test`, `stale-code`, `unverified`, `missing`) with the test kind, the recorded run command, and the last evidence line.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-agent-setup-jwsz
+statement: Project setup merges an agent entry in place, keeping unrelated entries, comments and format and correcting a stale Jazyk entry.
+entities:
+- ent:mcp-agent-setup
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: 'Project file: the agent''s project config in the repository. Merged in place, keeping comments, formatting, and other entries; a stale `jazyk` entry is corrected where it is.'

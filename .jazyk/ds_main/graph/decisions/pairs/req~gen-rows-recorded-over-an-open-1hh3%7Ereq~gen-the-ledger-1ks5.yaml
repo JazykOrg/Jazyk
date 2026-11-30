@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-rows-recorded-over-an-open-1hh3~req:gen-the-ledger-1ks5
+verdict: consistent
+statements:
+  req:gen-rows-recorded-over-an-open-1hh3: 5bc633596801f056
+  req:gen-the-ledger-1ks5: 5b9263a23cd2e456

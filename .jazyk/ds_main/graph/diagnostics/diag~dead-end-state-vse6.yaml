@@ -1,0 +1,8 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:dead-end-state-vse6
+rule: dead-end-state
+severity: info
+subjects:
+- ent:order
+message: 'ent:order: paid, held has no outgoing transition (the final state, or a requirements gap)'

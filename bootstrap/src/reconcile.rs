@@ -59,9 +59,16 @@ fn finding(rule: &str, subject: &str, severity: &str, message: String) -> Findin
 // Inventory selected files and project supported prose. Unreadable inputs retain
 // their last tree; readiness still sees the read failure in the current inventory.
 pub fn parse_all(proj: &Project) -> (ParsedDocs, BTreeMap<String, Vec<String>>) {
+    parse_scanned(proj, crate::input::scan(proj))
+}
+
+pub(crate) fn parse_scanned(
+    proj: &Project,
+    inputs: BTreeMap<String, crate::input::Input>,
+) -> (ParsedDocs, BTreeMap<String, Vec<String>>) {
     let mut parsed = BTreeMap::new();
     let mut links = BTreeMap::new();
-    for (rel, input) in crate::input::scan(proj) {
+    for (rel, input) in inputs {
         match input {
             Ok((hash, sections)) => {
                 let text = crate::input::projection_text(&sections);

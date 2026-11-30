@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-running-a-subset-53cp
+requirement: req:benchmark-running-a-subset-abkt
+statement: Given a single known case is run through the filter, the report prints its outcome without awarding a full capability grade or adding a history entry.
+given: Given a single known case is run through the filter,
+then: the report prints its outcome without awarding a full capability grade or adding a history entry.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/running-a-subset
+  quote: Verdicts still print but a filtered run is never a capability grade; the history entry is skipped.

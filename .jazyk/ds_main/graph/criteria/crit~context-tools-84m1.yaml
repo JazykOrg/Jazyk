@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-tools-84m1
+requirement: req:context-tools-3zvs
+statement: Passing a literal instruction placeholder fails with bad-target, identifies the placeholder, suggests search and reports at most the first eight known documents plus the remaining count.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/tools
+  quote: A target the graph does not hold refuses with `bad-target`. The refusal lists the documents the project holds (the first eight, and how many more), points at `search` for node ids, and names the instructions' own placeholders (`doc.md`, `doc.md#/ref`, `ent:...`) as placeholders when the call sent one verbatim, since a small model once loaded `doc.md` as if it were a document.

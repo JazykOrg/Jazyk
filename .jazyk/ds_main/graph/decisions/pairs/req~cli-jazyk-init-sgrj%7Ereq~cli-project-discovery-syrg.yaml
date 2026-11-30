@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-init-sgrj~req:cli-project-discovery-syrg
+verdict: consistent
+statements:
+  req:cli-jazyk-init-sgrj: 690f408f433df2d2
+  req:cli-project-discovery-syrg: 3dc5e9b51d327ef3

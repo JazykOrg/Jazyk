@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-groupings-9d5h
+requirement: req:levels-groupings-54gm
+statement: An accepted grouping proposal uses its parent document when present or the project root document otherwise. After explicit acceptance the group keeps its ID and uses the exact added sentence as provenance.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: 'A grouping is invented until ratified. Its ratification proposal phrases it as prose for the document that owns its parent, or for the front door when the grouping is top-level: the compiler proposes the architecture chapter the documents never wrote. Accepting the proposal flips the grouping to quote provenance, and it becomes a stated entity. See'

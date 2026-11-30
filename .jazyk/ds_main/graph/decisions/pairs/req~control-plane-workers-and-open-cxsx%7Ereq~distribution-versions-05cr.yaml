@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-workers-and-open-cxsx~req:distribution-versions-05cr
+verdict: consistent
+statements:
+  req:control-plane-workers-and-open-cxsx: 517c64461bac33b6
+  req:distribution-versions-05cr: e1a13f33cec4d47a

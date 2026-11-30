@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-fkks
+statement: Binding packages contain the requirement statement and quote. A ledger without a medium yields a medium note and requires recording the selected medium before writes.
+entities:
+- ent:generation-and-verification-over
+- ent:binding
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: The binding package carries the requirement's `statement` and `quote`. A package whose ledger holds no medium carries `mediumNote`, and `record_medium` records the agent's decision before anything is written ([the medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)).

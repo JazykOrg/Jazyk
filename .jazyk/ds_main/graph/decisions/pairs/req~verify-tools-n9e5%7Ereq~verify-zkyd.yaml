@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:verify-tools-n9e5~req:verify-zkyd
+verdict: consistent
+statements:
+  req:verify-tools-n9e5: 66af2493612a4fd6
+  req:verify-zkyd: 5559e0dffbf9d7e1

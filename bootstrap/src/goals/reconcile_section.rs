@@ -241,21 +241,23 @@ fn doc_hint_lines(
 
 // Whether a stale anchor still owes work: its quote fails to locate or it is flagged
 // for re-evaluation. A deleted anchor owes nothing.
-fn anchor_stale(store: &Store, id: &str) -> bool {
-    if store.status.reevaluate.iter().any(|x| x == id) {
-        return true;
-    }
+fn anchor_stale(store: &Store, id: &str, doc: &str, owner: &str) -> bool {
+    let in_section = |src: &SourceRef| {
+        src.doc == doc
+            && (owning_section(store, doc, &src.section) == owner
+                || store.surviving_section(doc, &src.section) == format!("{doc}#{owner}"))
+    };
     if let Some(r) = store.graph.requirements.get(id) {
-        return r
-            .sources
-            .iter()
-            .any(|q| !store.quote_locates(&q.doc, &q.section, &q.quote));
+        return r.sources.iter().any(|src| {
+            in_section(src)
+                && (store.source_needs_reevaluation(id, src)
+                    || !store.quote_locates(&src.doc, &src.section, &src.quote))
+        });
     }
     if let Some(e) = store.graph.entities.get(id) {
-        return e
-            .mentions
-            .iter()
-            .any(|m| !store.quote_locates(&m.doc, &m.section, &m.quote));
+        return e.mentions.iter().any(|src| {
+            in_section(src) && !store.quote_locates(&src.doc, &src.section, &src.quote)
+        });
     }
     false
 }
@@ -533,7 +535,10 @@ fn prose_text(line: &str) -> String {
 // The diff a section's records carry, folded: (added lines still in the body, removed
 // lines). None when no record carries line lists (a record written before they did).
 pub fn section_diff(store: &Store, doc: &str, section: &str) -> Option<(Vec<String>, Vec<String>)> {
-    let d = section_dirty_detail(store, doc, section)?;
+    dirty_detail_lines(&section_dirty_detail(store, doc, section)?)
+}
+
+pub(crate) fn dirty_detail_lines(d: &Value) -> Option<(Vec<String>, Vec<String>)> {
     if d.get("addedLines").is_none() && d.get("removedLines").is_none() {
         return None;
     }
@@ -547,30 +552,45 @@ pub fn section_added_lines(store: &Store, doc: &str, section: &str) -> Vec<Strin
         .unwrap_or_default()
 }
 
-fn section_dirty_detail(store: &Store, doc: &str, section: &str) -> Option<Value> {
-    let full = format!("{}#{}", doc, section);
-    let body = store
-        .docs
-        .get(doc)
-        .and_then(|r| r.sections.get(section))
-        .map(|s| s.raw.as_str())
-        .unwrap_or("");
-    let claimed = store
-        .docs
-        .get(doc)
-        .and_then(|r| r.coverage.get(section))
-        .map(|c| c.claimed_by.clone());
+// A block's dirt follows its owner's coverage. The record subject is its
+// location in the current section tree. The detail preserves the diff payload.
+pub(crate) fn dirty_record_owner<'a>(
+    store: &'a Store,
+    rec: &ChangeRecord,
+) -> Option<(String, String, &'a Section)> {
+    let (doc, section) = split_section_ref(&rec.subject)?;
+    let record = store.docs.get(&doc)?;
+    record.sections.get(&section)?;
+    let owner = owning_section(store, &doc, &section);
+    let body = record.sections.get(&owner)?;
+    if record
+        .coverage
+        .get(&owner)
+        .is_some_and(|c| claimed_after(&c.claimed_by, rec.generation))
+    {
+        return None;
+    }
+    Some((doc, owner, body))
+}
+
+pub(crate) fn section_dirty_detail(store: &Store, doc: &str, section: &str) -> Option<Value> {
+    let body = store.docs.get(doc)?.sections.get(section)?;
+    let prefix = format!("{doc}#");
+    // A direct read of a block renders its own text and diff. Reading the
+    // reconcile owner includes every dirty record that contributes to its goal.
+    let block = body.kind == "code-block";
     let mut acc: Option<Value> = None;
     for rec in records_of(store, &[store::CHANGE_SECTION_DIRTY]) {
-        // A record a later coverage claim already answered is spent, as in derivation.
-        if claimed
-            .as_ref()
-            .is_some_and(|c| claimed_after(c, rec.generation))
-        {
+        let Some(subject) = rec.subject.strip_prefix(&prefix) else {
+            continue;
+        };
+        if block && subject != section {
             continue;
         }
-        if rec.subject == full {
-            acc = Some(fold_dirty_detail(acc, &rec.detail, body));
+        if let Some((_, owner, _)) = dirty_record_owner(store, rec) {
+            if block || owner == section {
+                acc = Some(fold_dirty_detail(acc, &rec.detail, &body.raw));
+            }
         }
     }
     acc
@@ -589,41 +609,16 @@ impl GoalKind for ReconcileSection {
     fn derive_goals(&self, store: &Store, _gen: &GenSettings) -> Vec<Goal> {
         let mut work: BTreeMap<String, SectionWork> = BTreeMap::new();
         for rec in records_of(store, &[store::CHANGE_SECTION_DIRTY]) {
-            let Some((doc, sec)) = split_section_ref(&rec.subject) else {
+            let Some((doc, sec, body)) = dirty_record_owner(store, rec) else {
                 continue;
             };
-            let Some(record) = store.docs.get(&doc) else {
-                continue;
-            };
-            if !record.sections.contains_key(&sec) {
-                continue;
-            }
-            // A fenced block's dirt is its holding section's: the block owns no goal.
-            // Mirrors docs/compiler/parsing.md#section-tree.
-            let sec = owning_section(store, &doc, &sec);
             // A bare heading has nothing to extract and nothing to mark.
             // Mirrors docs/compiler/goals/reconcile-section.md#created-when.
-            if record
-                .sections
-                .get(&sec)
-                .is_some_and(|s| !section_has_body(s))
-            {
+            if !section_has_body(body) {
                 continue;
             }
-            if record
-                .coverage
-                .get(&sec)
-                .is_some_and(|c| claimed_after(&c.claimed_by, rec.generation))
-            {
-                continue;
-            }
-            let body = record
-                .sections
-                .get(&sec)
-                .map(|s| s.raw.as_str())
-                .unwrap_or("");
             let w = work.entry(format!("{}#{}", doc, sec)).or_default();
-            w.dirty = Some(fold_dirty_detail(w.dirty.take(), &rec.detail, body));
+            w.dirty = Some(fold_dirty_detail(w.dirty.take(), &rec.detail, &body.raw));
             w.causes.push(rec.cause());
         }
         for rec in records_of(store, &[store::CHANGE_ANCHOR_STALE]) {
@@ -637,14 +632,14 @@ impl GoalKind for ReconcileSection {
             {
                 continue;
             }
+            let sec = owning_section(store, &doc, &sec);
             let anchors: Vec<String> = str_list(&rec.detail["anchors"])
                 .into_iter()
-                .filter(|a| anchor_stale(store, a))
+                .filter(|a| anchor_stale(store, a, &doc, &sec))
                 .collect();
             if anchors.is_empty() {
                 continue;
             }
-            let sec = owning_section(store, &doc, &sec);
             let w = work.entry(format!("{}#{}", doc, sec)).or_default();
             w.stale.extend(anchors);
             w.causes.push(rec.cause());
@@ -663,7 +658,7 @@ impl GoalKind for ReconcileSection {
                     .filter(|source| source.doc == *doc)
                 {
                     if store.quote_locates(&src.doc, &src.section, &src.quote)
-                        && !store.status.reevaluate.contains(&rid)
+                        && !store.source_needs_reevaluation(&rid, src)
                     {
                         continue;
                     }
@@ -770,8 +765,13 @@ impl GoalKind for ReconcileSection {
                             truncate(
                                 r.sources
                                     .iter()
-                                    .find(|s| s.doc == doc
-                                        && owning_section(store, &s.doc, &s.section) == sec_ref)
+                                    .find(|s| {
+                                        s.doc == doc
+                                            && owning_section(store, &s.doc, &s.section) == sec_ref
+                                            && (store.source_needs_reevaluation(a, s)
+                                                || !store
+                                                    .quote_locates(&s.doc, &s.section, &s.quote))
+                                    })
                                     .map(|s| s.quote.as_str())
                                     .unwrap_or(""),
                                 60
@@ -1105,7 +1105,7 @@ impl GoalKind for ReconcileSection {
     fn prompt(&self) -> &'static str {
         include_str!(concat!(
             env!("OUT_DIR"),
-            "/payloads/goals/prompts/goals/reconcile-section.md"
+            "/payloads/goals/prompts/goals/reconcile-section.md.mustache"
         ))
     }
 }

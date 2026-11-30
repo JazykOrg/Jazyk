@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-project-discovery-hh1h
+requirement: req:cli-project-discovery-syrg
+statement: CLI finds the nearest project configuration upward. An ancestor redirect ends discovery and leaves execution ad hoc in the working directory.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/project-discovery
+  quote: 'The CLI walks up from the working directory to the nearest `jazyk.toml` and treats that directory as the project root. A [redirect](../compiler/project-settings.md#redirect) found above the working directory is a boundary, not a capture: discovery stops there and the command runs ad hoc at the working directory.'

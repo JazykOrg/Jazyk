@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:benchmark-result-retention
+name: Benchmark result retention
+definition: Benchmark result retention records measured results in run-local reports and machine-wide history and preserves the case definitions needed for comparison.
+parent: ent:benchmark
+mentions:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/machine-wide-history
+  quote: 'Benchmark result retention: Benchmark result retention records measured results in run-local reports and machine-wide history and preserves the case definitions needed for comparison.'

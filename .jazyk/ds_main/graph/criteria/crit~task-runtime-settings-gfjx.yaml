@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-settings-gfjx
+requirement: req:task-runtime-settings-jhxj
+statement: Given a successful run creates a new matched product and an unmatched new file, only the matched output is retained as a product.
+given: Given a successful run creates a new matched product and an unmatched new file,
+then: only the matched output is retained as a product.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/settings
+  quote: File globs are project-relative. `products` retain generated outputs. `cache` marks disposable files restored before execution and saved only after command success. `reports` identifies JUnit results. These fields default to empty. Logs and changes to existing eligible project files are retained independently. New unmatched files are transient.

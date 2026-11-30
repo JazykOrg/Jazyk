@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-entity-is-the-unit-of-mjy9
+statement: An entity derives one generation goal. Its loaded set contains the entity, containment, requirements, edges, transitions, derived relationships and its derived machine when present.
+entities:
+- ent:generation
+- ent:loaded-set
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-entity-is-the-unit-of-generation
+  quote: |-
+    Each [entity](../compiler/model/entity.md) is one `generate` goal. The goal's loaded set
+    is the entity in full: its `definition`, `stereotype`, `attributes`, its `parent` and
+    children, its requirements across all documents with their edges, and
+    transitions, its derived relationships, and its state machine when one derives
+    ([the loaded set](../compiler/context.md#the-loaded-set)). Nothing outside the loaded
+    set leaks in, so each goal is small, repeatable, and auditable.

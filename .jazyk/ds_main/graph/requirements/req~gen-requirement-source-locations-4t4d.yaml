@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-requirement-source-locations-4t4d
+statement: Requirement merges follow redirects and preserve ledger evidence matching the surviving obligation.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/requirement-source-locations
+  quote: A merge follows redirects and preserves only evidence matching the surviving obligation.

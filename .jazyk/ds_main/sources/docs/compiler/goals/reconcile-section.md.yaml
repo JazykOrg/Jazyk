@@ -1,0 +1,533 @@
+# Jazyk source: a document as the graph last reflected it, used to spot edits. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/source.json
+sections:
+  /the-reconcile-section-goal:
+    title: The reconcile-section goal
+    kind: root
+    order: 0
+    raw: |
+      # The reconcile-section goal
+
+      `reconcile-section` brings the graph in line with one section whose text changed, whose
+      anchors went stale, or that was never processed. The session reads the section body
+      with its diff marked, extracts the statements the section makes and the entities they
+      need, updates what drifted, addresses every stale anchor, and marks the section
+      `covered` or `non-normative`. It records the facts as stated, even when sections
+      disagree: judging is the job of the [`rejudge-pair`](./rejudge-pair.md) and
+      [`review-entity`](./review-entity.md) goals that follow, and `report_diagnostic` is not
+      in this toolset. A conflict noticed here is not lost; the judgment goals see the
+      statements side by side.
+
+      - Class: compile. Mandatory. Readiness tier 1.
+      - Unit: one section. Goal id `g:reconcile-section:<doc>#/<ref>`, e.g.
+        `g:reconcile-section:docs/orders.md#/orders/holds`.
+      - Skill: [`extraction`](../skills/extraction.md).
+
+      The shared batch prompt omits whole-file blob instructions when all reconcile
+      targets are known non-blob sections. It retains them when any reconcile target
+      is a blob or its kind cannot be determined.
+    hash: efb08c6efe6c491b
+  /the-reconcile-section-goal/concept-extraction:
+    title: Concept extraction
+    kind: heading
+    order: 8
+    parent: /the-reconcile-section-goal
+    raw: |-
+      ## Concept extraction
+
+      Search existing requirements before creating one. Attach a source to the matching
+      obligation, even when another section or document states it. A vanished sentence
+      removes only the source in this section with `remove_requirement_source`. Delete
+      the requirement only after its last source is gone. Coverage and stale-anchor
+      justification inspect every source in the reconciled section.
+
+      Source tools: `add_requirement_source`, `remove_requirement_source`, `merge_requirements`.
+
+      `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.
+    hash: 53d7123b8144441d
+  /the-reconcile-section-goal/created-when:
+    title: Created when
+    kind: heading
+    order: 0
+    parent: /the-reconcile-section-goal
+    raw: |
+      ## Created when
+
+      The board derives reconciliation goals from section change records and coverage
+      ([what needs building](../graph.md#what-needs-building)):
+
+      - `section-dirty`: intake finds a new section or compares the current section
+        hash against the prior [source record](../jazyk-folder.md#sourcesdoc-pathyaml).
+        An exact move carries references without adding dirtiness
+        ([section diffing](../parsing.md#section-diffing)). When a previous section exists,
+        intake records its hash and a bounded diff in `detail`. The record includes the
+        counts of lines `added` and `removed`, with up to twenty nonblank lines in each
+        of `addedLines` and `removedLines`. The source tree can hold the current text
+        before section coverage is recorded. Use the outstanding change record for the
+        diff and the coverage state to track unfinished reconciliation.
+      - `anchor-stale`: a requirement `source` or an entity mention whose quote no longer
+        locates in the section on disk, or a requirement anchor pending reevaluation from
+        `place_anchor` ([place-anchors](./place-anchors.md#gate)). A pending anchor can
+        already have a quote that locates. Read it in context to decide whether the
+        requirement still holds. An orphaned anchor lands on the nearest surviving
+        ancestor of its old section. `detail.anchors` lists the anchor IDs.
+      - Unprocessed coverage: a section with a body of its own whose coverage is
+        `unprocessed` derives the goal ([coverage](../compilation.md#coverage)); its `change`
+        is `{unprocessed: true}`.
+
+      Successful reconciliation records coverage for the current section and retires
+      its outstanding change evidence. The source tree can already carry the current
+      text from intake. A goal's `cause` is the build's `edit` journal entry that first
+      saw the change, when this machine's journal holds one. An unmarked section still
+      derives work on a fresh store or after an incomplete session.
+
+      Several findings on one section fold into one goal whose `change` merges their details
+      (the line lists join, a line the body no longer holds drops out of `addedLines`)
+      ([change records](../reconciler.md#change-records)).
+      A section without a body of its own (a bare heading, a document title whose content
+      sits in child sections) derives no goal from its dirt or from unprocessed coverage:
+      there is nothing to extract and nothing to mark, and the coverage meter does not count
+      it ([coverage](../compilation.md#coverage)). A stale anchor orphaned onto such a
+      heading still rides there, since the anchor is the work. A fresh build once handed three such
+      headings to a session, which had to guess between `covered` and `non-normative` for
+      text that was not there.
+      A section whose own body did not change is not dirty when its parent heading changed:
+      a heading rename that moves children is an exact move. A section removed from the
+      document derives nothing here: the sweep kills the quotes anchored in it
+      ([garbage collection](../graph.md#garbage-collection)), and what those facts held up
+      surfaces as [`retrace`](./retrace.md) goals.
+
+      E.g.:
+
+      ```yaml
+      - kind: section-dirty
+        subject: docs/orders.md#/orders/holds
+        via: section
+        detail:
+          doc: docs/orders.md
+          section: /orders/holds
+          previous: 8f3a1c
+          added: 1
+          removed: 1
+          addedLines: [Held orders expire after 14 days.]
+          removedLines: [Held orders expire after 21 days.]
+      ```
+    hash: 4aad11be42a2ffc7
+  /the-reconcile-section-goal/created-when/code-block-1:
+    title: yaml
+    kind: code-block
+    order: 0
+    parent: /the-reconcile-section-goal/created-when
+    raw: |-
+      ```yaml
+      - kind: section-dirty
+        subject: docs/orders.md#/orders/holds
+        via: section
+        detail:
+          doc: docs/orders.md
+          section: /orders/holds
+          previous: 8f3a1c
+          added: 1
+          removed: 1
+          addedLines: [Held orders expire after 14 days.]
+          removedLines: [Held orders expire after 21 days.]
+      ```
+    hash: 1cf66ce929dba541
+  /the-reconcile-section-goal/gate:
+    title: Gate
+    kind: heading
+    order: 3
+    parent: /the-reconcile-section-goal
+    raw: |
+      ## Gate
+
+      The gate holds when all of the following are true for the section, over the store plus
+      what the session has staged:
+
+      - A coverage mark is staged or recorded: `covered`, or `non-normative` with a note
+        ([coverage](../compilation.md#coverage)).
+      - A `covered` prose claim has a requirement or [criterion](../model/criterion.md)
+        sourced from the section, staged in the session or already recorded.
+      - A `covered` claim accounts for every line the edit added (`addedLines` in the
+        goal's `change`, still in the body, prose only: not a heading, a fence, or a line
+        without a letter or digit). A line is accounted for when a quote staged in this
+        session for the section overlaps it (the quote sits inside the line, or the line
+        inside the quote). For a genuinely non-normative line, repeat the exact line in
+        the `set_coverage` note and explain why it imposes no obligation. For a normative
+        line, stage the quote in this session even when a prior placement already saved
+        it. If an attached quote covers the added text, stage the same `section` and
+        verbatim `quote` with `add_requirement_source` on the existing ID. This supplies
+        staged evidence and preserves the source list. Use
+        `update_requirement({id, statement})` if the statement needs revision, then call
+        `set_coverage({section, state: "covered"})`. A statement-only update supplies no
+        quote (`added-line-unaccounted`). A section edited by adding "Written as separate
+        paragraphs:" above three quoted paragraphs was
+        once marked covered with the note "no new or changed sentences", and the deliverable
+        kept one paragraph per sentence.
+      - A `non-normative` note is not one of the three rejected reasons ("it states a fact,
+        not a requirement", "it describes content or appearance, not behavior", "it is not a
+        requirement on the system"). The `suspicious-non-normative` check judges the rest
+        after the build.
+      - Every stale anchor listed in the goal's `change` is addressed: re-recorded through
+        `upsert_requirement` with a fresh verbatim quote (the natural key resolves to the
+        anchor and updates it in place, [identity](../model/requirement.md#identity)), revised
+        through `update_requirement` on the same `id`, or deleted with `delete_requirement`.
+        To replace a sole source in the target section, pass the exact `section` and
+        current verbatim `quote` to `update_requirement`. Include `statement` only when
+        it needs revision. This form replaces the requirement's sources in the named
+        section and preserves its sources elsewhere. For multiple sources in the
+        section, stage each retained exact quote with `add_requirement_source`. An
+        accepted completion clears reevaluation for the flagged sources that this section
+        owns. A separately flagged source in another section still owes reassessment.
+        If those sources support a revised statement, pair the quote calls with a
+        statement-only `update_requirement` on the same ID. A stale mention is refreshed by an
+        `upsert_entity` carrying a fresh `mention` in the section; a mention left dead is
+        pruned by the sweep at commit.
+      - Every staged quote locates whitespace-insensitively in the section it names, and
+        that section belongs to the document the quote claims (`wrong-document`).
+
+      `mark_goal_done({goal, justification})` is validated against these and rejected naming
+      the failing rule and the section. `done` runs the same gate over every goal in the
+      batch ([validation gates](../graph.md#validation-gates)) and returns the rule to repair.
+      See [completion and parking](../sessions.md#resolving-failing-parking) and
+      [commit](../sessions.md#commit).
+
+      - A dishonest `covered` claim or an untouched stale anchor refuses completion.
+        The changeset remains staged for repair.
+      - Ending an MCP session without `done` retains accepted staging for
+        [recovery](../../frontends/mcp.md#recoverable-changesets).
+      - An explicit `done({checkpoint: true})` can save valid staged work and accepted outcomes
+        while other goals remain open. Coverage honesty, provenance, stale-anchor and
+        store integrity gates still apply.
+      - `mark_goal_failed({goal, reason})` is for a section that cannot honestly be
+        reconciled: its stale anchors match nothing it says and nothing it deletes, or its
+        text contradicts itself sentence by sentence. A failed goal becomes a `goal-failed`
+        [diagnostic](../model/diagnostic.md) on the section. It blocks convergence and does not hold tier 2
+        ([readiness](../reconciler.md#readiness)).
+
+      Extraction order inside the goal is deliberate: requirements first, entities only as
+      requirements need them. An entity that no statement needs is noise
+      ([what is an entity](../model/entity.md#what-is-an-entity)).
+    hash: 62665ceccdf65826
+  /the-reconcile-section-goal/hints:
+    title: Hints
+    kind: heading
+    order: 4
+    parent: /the-reconcile-section-goal
+    raw: |
+      ## Hints
+
+      Computed by the harness and rendered under the goal block:
+
+      - The diff summary from the record: lines added and removed; or `unprocessed`.
+      - The count of requirements already sourced from the section, with the note that an
+        unchanged statement is a no-op, not a re-extraction.
+      - Each stale anchor: the id, its `statement` or the entity's name, and the dead quote.
+      - The subject: `primarySubject: ent:<slug>` when the loaded set resolves exactly one
+        entity another document introduced for this document, `candidateSubjects` when
+        several, so the session never guesses what "the system" means
+        ([incoming links](#incoming-links)). An introduced entity counts only when this
+        document names it (its name or an alias in the text) or is titled with its name: a
+        settings document linked from a scene's setting is not about the Scene, and the
+        hint says so instead (`linked from N other document(s); none of their entities is
+        named here`).
+      - The known entities named in the document (name and id, eight at most, then a
+        count), or a line saying none is, with `search` before creating; on an empty graph
+        the line says to create without a search, since the search round is a guaranteed
+        miss.
+      - `load docs/<doc>#/<ref>` when the body is not loaded in full.
+      - For a code-block section, its line count: coverage needs a requirement per behavioral
+        step ([code blocks](../concepts/statements.md#code-blocks-state-obligations)).
+      - `skill extraction`, and the tools that resolve the kind: `upsert_requirement`, then
+        `set_coverage` exactly once.
+    hash: 187415950c55bef4
+  /the-reconcile-section-goal/incoming-links:
+    title: Incoming links
+    kind: heading
+    order: 2
+    parent: /the-reconcile-section-goal
+    raw: |
+      ## Incoming links
+
+      A document set describes one subject by splitting it across files. A parent lists its
+      parts and links to a file per part; the file details the part. The link is what says
+      which entity the file is about, and the parent's session has already recorded it: the
+      list item yielded a requirement, and that requirement introduced the part's entity
+      ([enumerations](../concepts/statements.md#enumerations)). A link introduces an entity
+      only when the sentence carrying it names that entity (its name or an alias in the
+      quote): `[User Management](./user.md)` introduces User Management, while a scene's
+      `setting: the upstairs room` line linking to `settings.md` introduces no Scene, since
+      the sentence's own entity is not what the linked page is about.
+
+      So the loaded set for a section names every incoming link the graph already resolved:
+
+      ```
+      ## Linked from
+      - docs/slides.md#/slides "[Introduction](./slide-intro.md)" introduced ent:introduction (Introduction)
+
+      primarySubject: ent:introduction (Introduction)
+      ```
+
+      The block always resolves the subject question, so the session never guesses what "the
+      system" means:
+
+      - One introduced entity: `primarySubject: ent:introduction`. The session reads "the
+        system", "this", and "it" as that entity, and its requirements reference it instead
+        of minting a second one under the document's own heading.
+      - Several introduced entities: `candidateSubjects` lists them, and the statement's own
+        section decides which one it constrains. "The system" in a detail document still
+        means the part being detailed, never the containing application.
+
+      Without the block, a file linked as a part yields requirements tied to nothing the
+      parent knows, the part's entity keeps only the parent's one-line mention, and
+      [generation](../../consumers/gen.md) sees an entity with a name and no content.
+
+      A link is resolved by locating the target document in the verbatim quote of an existing
+      entity mention or requirement `source`, so the binding is deterministic and needs no
+      model judgment. Links the graph has not resolved are not listed: the link levels run a
+      parent's sections before the documents it links to
+      ([readiness](../reconciler.md#readiness)), so by the time the part's session runs, the
+      parent's requirement exists. The block is capped at twelve links.
+    hash: abfdfdc3203096e6
+  /the-reconcile-section-goal/incoming-links/code-block-1:
+    title: ''
+    kind: code-block
+    order: 0
+    parent: /the-reconcile-section-goal/incoming-links
+    raw: |-
+      ```
+      ## Linked from
+      - docs/slides.md#/slides "[Introduction](./slide-intro.md)" introduced ent:introduction (Introduction)
+
+      primarySubject: ent:introduction (Introduction)
+      ```
+    hash: 3af6e9ee0ba5f0b0
+  /the-reconcile-section-goal/readiness:
+    title: Readiness
+    kind: heading
+    order: 1
+    parent: /the-reconcile-section-goal
+    raw: |
+      ## Readiness
+
+      - Tier 1: ready when no tier 0 goal is open or parked, the document carries no
+        `alignment-pending` record, and the document's link level is reached
+        ([readiness](../reconciler.md#readiness)). Link levels run breadth-first over the
+        document link graph from the [roots](../project-settings.md#roots): a root document's
+        sections run before the documents it links to, so the entity a parent introduced for a
+        part exists before the part's sections ask what "the system" means
+        ([incoming links](#incoming-links)). Documents unreachable by links run
+        last, in path order.
+      - Locality is the document ([batching](../reconciler.md#batching)): one document's
+        goals batch in document order, adjacent sections together, filling until the context
+        budget says stop. A section whose body alone exceeds its share loads truncated with
+        `read_section` pointers. The session budget grants at least eight rounds per section
+        in the batch ([budgets](../sessions.md#budgets)).
+      - A goal a commit opens on the same document (an `anchor-stale` written by a
+        `place_anchor` on a section the batch did not hold) joins the running session when it
+        fits the locality and the budget, otherwise a later batch
+        ([bubbling](../reconciler.md#bubbling)).
+    hash: db655836f0b84438
+  /the-reconcile-section-goal/tools:
+    title: Tools
+    kind: heading
+    order: 6
+    parent: /the-reconcile-section-goal
+    raw: |
+      ## Tools
+
+      `inspect_input` reads a selected file's byte identity and processing decision without parsing it.
+
+      The `reconcile-section` toolset ([toolsets](../tools.md#toolsets)):
+
+      - The [read tools](../tools.md#read-tools): `load`, `expand`, `unload`, `graph_status`,
+        `search`, `read_section`, `get_entity`, `get_view`, `diagnostics`.
+      - The [goal tools](../tools.md#goal-tools): `mark_goal_done`, `mark_goal_failed`,
+        `load_skill`, `done`.
+      - Entity tools: `upsert_entity` (with `mention`, `stereotype`, `parent`, `attributes`
+        where the section states them), `update_entity` (`add_aliases` for a wording found
+        under another name), `retract_entity_mention` (an independent incorrect mention),
+        `delete_entity`.
+      - Requirement tools: `upsert_requirement` (statement, entities, section, quote, edges,
+        transition), `update_requirement`, `delete_requirement`.
+      - Criterion tools: `upsert_criterion` (the stated criteria: a test case's lead-in, an
+        example sentence, a threshold bullet, each on the requirement it exercises),
+        `update_criterion`, `delete_criterion` ([criterion](../model/criterion.md)).
+      - `set_coverage({section, state, note?})`, once per section, after its extraction.
+      - [`report_feedback`](../tools.md#feedback-tool).
+
+      Deliberately absent: `report_diagnostic` (extraction records, judgment judges),
+      `merge_entities` (a lookalike met here becomes an alias on the existing entity or a
+      finding for `review-entity`), the view tools (diagrams are reviewed after semantic facts are
+      written; curation is [GC](../graph.md#garbage-collection)), `place_anchor` and
+      `orphan_anchor` (alignment's, decided before this goal is ready).
+
+      The stale anchor contract has three outcomes, and the gate accepts nothing else: the
+      fact still stands and the session re-records it with a fresh verbatim quote; the fact
+      changed and the session revises it with the new `statement` and `quote`; the fact is
+      gone and the session deletes it. A revised statement opens `rejudge-pair` goals at
+      commit, and a deleted one opens `retrace` goals on what pointed at it; the tool reply
+      previews both ([bubbling](../reconciler.md#bubbling)).
+    hash: 8f9b39b6cfa5bd3b
+  /the-reconcile-section-goal/what-the-model-sees:
+    title: What the model sees
+    kind: heading
+    order: 5
+    parent: /the-reconcile-section-goal
+    raw: |
+      ## What the model sees
+
+      The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
+      agent contract, the active skills, the project block, the goals block, the loaded set.
+      The goal block carries the contract paragraph from
+      [`prompts/goals/reconcile-section.md.mustache`](./prompts/goals/reconcile-section.md.mustache): apply the extraction
+      skill to every sentence, code block step, test case, and list item; record each
+      obligation as one atomic `statement` in clear wording with its entities, edges,
+      transition and a verbatim quote; leave an unchanged statement alone,
+      re-record a changed one, delete one the section stopped making; honor every stale
+      anchor; search before creating an entity and read "the system" as the entity another
+      document introduced, never minting a sibling for the document's own subject; record
+      the facts as stated; account for each normative sentence by the requirement id that
+      carries it; set coverage exactly once, with the three rejected reasons named; stage nothing when the section already yielded everything
+      it states. Then the change in one line, the gate in one line, and the hints.
+
+      The `extraction` skill is active from the first round: the kind names it, and loading a
+      section brings it anyway ([skills](../sessions.md#skills)). The skill carries the
+      sentence test, granularity, enumerations, code blocks, test cases, quotes, entities,
+      edges, transitions, attributes, stability, and coverage honesty; the doctrine
+      behind it is [statements](../concepts/statements.md).
+
+      The initially loaded set for the batch holds, per section:
+
+      - The section body, whole, with the diff marked from the record (each added line
+        prefixed `+ `, the removed lines listed under it), or truncated with `read_section` pointers when it exceeds its share
+        of the budget; its parent chain as titles, for orientation.
+      - Under the body, the requirements already sourced from the section: id, `statement`,
+        quote, entities, edges and transition. An unchanged statement is a no-op, and a
+        coverage claim sees what the section already yielded.
+      - The stale anchors, each with its statement or entity name, its dead quote, and its
+        former section.
+      - The linked-from block: mentions and requirement quotes in other documents whose links
+        resolve to this document, capped at twelve, and the `primarySubject` or
+        `candidateSubjects` line ([incoming links](#incoming-links)).
+      - The known entities: those mentioned in the document first, then the rest of the graph
+        as a count with a `search` pointer; each a stub (name, one definition line,
+        stereotype) ([policy](../context.md#policy)).
+
+      E.g.:
+
+      ```
+      ## Goals
+      - [g:reconcile-section:docs/orders.md#/orders/holds] mandatory
+        [contract paragraph]
+        Change: 1 line added, 1 removed (edit g412); 1 stale anchor.
+        Gate: coverage mark staged or recorded; stale anchors addressed; every quote locates;
+        every added line accounted for.
+        Hints: 3 requirements already sourced; stale req:orders-6 "held orders expire after
+        21 days"; primarySubject: ent:order (Order); 14 known entities, search before create;
+        skill extraction
+
+      ## Loaded (9.8k of 24k chars)
+      - docs/orders.md#/orders/holds   section body, with the diff marked; 3 requirements sourced
+      - linked from docs/main.md#/systems   "[Orders](./orders.md)" introduced ent:order
+      - ent:order    stub (definition only)   [7 requirements loadable: h:ent:order:requirements]
+      - ent:hold, ent:payment   stubs
+      skills: extraction (active); judgment, flow-views, structural-views, abstraction, conformance (load_skill)
+      ```
+
+      `jazyk preview <goal>` renders the prompt before it is spent
+      ([preview](../sessions.md#preview)).
+    hash: fe4d5951c0fc3069
+  /the-reconcile-section-goal/what-the-model-sees/code-block-1:
+    title: ''
+    kind: code-block
+    order: 0
+    parent: /the-reconcile-section-goal/what-the-model-sees
+    raw: |-
+      ```
+      ## Goals
+      - [g:reconcile-section:docs/orders.md#/orders/holds] mandatory
+        [contract paragraph]
+        Change: 1 line added, 1 removed (edit g412); 1 stale anchor.
+        Gate: coverage mark staged or recorded; stale anchors addressed; every quote locates;
+        every added line accounted for.
+        Hints: 3 requirements already sourced; stale req:orders-6 "held orders expire after
+        21 days"; primarySubject: ent:order (Order); 14 known entities, search before create;
+        skill extraction
+
+      ## Loaded (9.8k of 24k chars)
+      - docs/orders.md#/orders/holds   section body, with the diff marked; 3 requirements sourced
+      - linked from docs/main.md#/systems   "[Orders](./orders.md)" introduced ent:order
+      - ent:order    stub (definition only)   [7 requirements loadable: h:ent:order:requirements]
+      - ent:hold, ent:payment   stubs
+      skills: extraction (active); judgment, flow-views, structural-views, abstraction, conformance (load_skill)
+      ```
+    hash: f8513bc909c75838
+  /the-reconcile-section-goal/whole-file-inputs:
+    title: Whole-file inputs
+    kind: heading
+    order: 7
+    parent: /the-reconcile-section-goal
+    raw: |
+      ## Whole-file inputs
+
+      An opaque input has one `blob` section at `/`. Its envelope contains byte identity
+      and incoming document context. The session decides its role as a whole file.
+      `covered` requires an existing or staged requirement whose quoted reference names that input,
+      and a coverage note naming the requirement ID. The envelope cannot source a quote.
+      A blob session may re-anchor an existing requirement within its original referring
+      section when the replacement quote selects this blob. Other cross-document
+      requirement writes remain rejected. A list reference quote includes the linked
+      item as well as its lead-in when the lead-in alone does not select the input.
+      Invalid blob coverage is rejected before staging, so a failed goal can be saved
+      without retaining an unsupported coverage claim. An explicitly failed goal may
+      finish without marking its sections. Its failure remains visible and blocks
+      convergence. Staged coverage claims still pass their normal validation.
+      The blob follows prose documents in ingest order and waits for referring documents. Its coverage is invalidated when its bytes
+      or referring section context changes. A `non-normative` mark requires a specific
+      reason and is rejected while a requirement references the input. Delivery remains
+      [referenced-asset generation](../../consumers/gen.md#referenced-assets).
+
+      `classify_input` selects whole-file asset processing or normal document parsing. See [asset classification](../parsing.md#asset-classification).
+    hash: f41ab69e40db89ae
+coverage:
+  /the-reconcile-section-goal:
+    state: covered
+    note: The exact added paragraph is quoted by one requirement for when the shared prompt includes whole-file blob instructions.
+    claimedBy: g729
+  /the-reconcile-section-goal/concept-extraction:
+    state: covered
+    note: Quoted requirements req:reconcile-section-concept-mxct cover the section’s stated behavior.
+    claimedBy: g379
+  /the-reconcile-section-goal/created-when:
+    state: covered
+    note: Existing requirements quote the added lines and reflect the revised guard.
+    claimedBy: g754
+  /the-reconcile-section-goal/gate:
+    state: covered
+    note: The exact current quotes account for the scoped pending reevaluation and independent ownership of sibling sources.
+    claimedBy: g37
+  /the-reconcile-section-goal/hints:
+    state: covered
+    note: Quoted requirements req:reconcile-section-hints-fkz3 cover the section’s stated behavior.
+    claimedBy: g373
+  /the-reconcile-section-goal/incoming-links:
+    state: covered
+    note: Quoted requirements req:reconcile-section-incoming-links-yfdp, req:reconcile-section-incoming-links-sa8k cover the section’s stated behavior.
+    claimedBy: g373
+  /the-reconcile-section-goal/readiness:
+    state: covered
+    note: Quoted requirements req:reconcile-section-readiness-0w10, req:reconcile-section-readiness-p4tz cover the section’s stated behavior.
+    claimedBy: g369
+  /the-reconcile-section-goal/tools:
+    state: covered
+    note: Quoted requirements req:reconcile-section-tools-rnjp, req:reconcile-section-tools-a9dv cover the section’s stated behavior.
+    claimedBy: g375
+  /the-reconcile-section-goal/what-the-model-sees:
+    state: covered
+    note: The corrected link target and display label occur within the exact quote. The surrounding prompt contract retains its existing meaning.
+    claimedBy: g864
+  /the-reconcile-section-goal/whole-file-inputs:
+    state: covered
+    note: Quoted requirements req:reconcile-section-whole-file-b5mw, req:reconcile-section-whole-file-5a1b cover the section’s stated behavior.
+    claimedBy: g375

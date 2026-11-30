@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:answer-gate-bsm2
+requirement: req:answer-gate-tswj
+statement: Suppressing or marking a question wontfix journals a decline, keeps its finding and prompt, and prevents re-asking on redetection. Merely acknowledging the same question leaves its goal open.
+kind: boundary
+source:
+  doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/gate
+  quote: 'Declining is the other way out. Setting `triage` to `suppressed` or `wontfix` on the prompted diagnostic journals a `triage` entry, and a triaged prompt derives no goal: the prompt stays on the node unanswered, the finding stands, and the compiler never asks again. `acknowledged` says seen, not declined: the goal stands.'

@@ -1,0 +1,30 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:containment-level
+name: Containment level
+aliases:
+- Level
+not_about:
+- req:abstract-entity-the-fan-out-x3kj
+- req:binary-documents-projection-wzk2
+- req:bind-the-bind-goal-r8er
+- req:cli-jazyk-docsgen-f49h
+- req:decompile-inventory-1b3g
+- req:diagrams-drill-down-gdd9
+- req:diagrams-lifting-and-collapse-ccnd
+- req:docsgen-entity-cards-1yr3
+- req:docsgen-the-requirements-28f0
+- req:entity-containment-vrpa
+- req:graph-concurrency-ppsv
+- req:gui-api-jhy6
+- req:gui-api-yz30
+- req:project-settings-environment-vmnf
+- req:reconciler-link-levels-jkrv
+- req:reconciler-tiers-1avx
+- req:site-home-eh9f
+- req:subagents-the-agent-tree-7fxd
+parent: ent:entity
+mentions:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/levels
+  quote: A level is a node's set of direct children.

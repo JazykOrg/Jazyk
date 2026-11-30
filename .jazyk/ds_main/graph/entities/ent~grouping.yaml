@@ -1,0 +1,14 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:grouping
+name: Grouping
+not_about:
+- req:diagrams-authored-intent-c6hp
+- req:gen-the-entity-is-the-unit-of-sa4n
+- req:pm-graph-to-tracker-items-mbem
+definition: An entity that holds a containment level by grouping children under a shared parent.
+parent: ent:entity
+mentions:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: A grouping is an entity that exists to hold a level.

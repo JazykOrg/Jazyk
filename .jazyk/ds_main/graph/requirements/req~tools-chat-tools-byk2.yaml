@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-chat-tools-byk2
+statement: Human diagnostic edit options apply atomically and may ratify quoted support. Other answers return a handling contract after storing the user response.
+entities:
+- ent:conversational-mcp-tools
+- ent:acp-agent
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/chat-tools
+  quote: |-
+    `answer_diagnostic({id, option?, text?})`: record a human answer the agent relays
+      from conversation. An `edit` option applies as a dual write and resolves the finding
+      before the tool returns (a ratification proposal's `edit` option also flips the
+      fact's provenance to `quote` in the same changeset); an `answer` option or `text`
+      records the reply and the tool's response carries the handling contract back to the
+      calling agent. See [questions in chat](../frontends/acp.md#questions-in-chat) and
+      the [`answer`](./goals/answer.md) goal.

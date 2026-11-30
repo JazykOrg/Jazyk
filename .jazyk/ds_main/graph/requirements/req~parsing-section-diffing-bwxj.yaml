@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-section-diffing-bwxj
+statement: Edited/moved/split/merged/removed sections produce relocation proposals or stale anchors, decided by place-anchors. Alignment supplies the dirty set.
+entities:
+- ent:parser
+- ent:compiler
+- ent:dirty-set
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/section-diffing
+  quote: |-
+    a section that was edited, moved and edited, split, merged, or removed has its anchors
+      relocated to their best candidate as a proposal, decided by the
+      [`place-anchors` goal](./goals/place-anchors.md); an anchor with no candidate becomes a
+      stale anchor.
+
+    The alignment result is the sole source of the [dirty set](./reconciler.md#dirty-set).

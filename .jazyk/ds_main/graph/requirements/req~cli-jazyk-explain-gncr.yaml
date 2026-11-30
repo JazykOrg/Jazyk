@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-explain-gncr
+statement: Explaining a goal reports its change record and cause, class and mandatory state, readiness and blockers, hints and any parked reason.
+entities:
+- ent:cli-graph-inspection
+- ent:readiness
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-explain
+  quote: 'For a goal: the change record that produced it (kind, subject, `via`, the detail), its cause (generation, mutation, the edge or computation), its class and whether it is mandatory, its [readiness](../compiler/reconciler.md#readiness) (the tier, ready or the reason it waits, rendered as a sentence), what blocks it, its hints, and for a [parked](../compiler/reconciler.md#parked-and-failed) goal a `parked:` line with the reason the build parked it'

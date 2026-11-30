@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-mutations-c16c
+statement: Entity upsert matches by name and scope and includes parent when it is supplied. Without a supplied parent, a unique match by name and scope resolves regardless of its parent. If several entities match, the store rejects the call, lists the candidates and asks the caller to supply a parent.
+entities:
+- ent:graph-mutations
+- ent:entity
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: Upserts key on a natural key, not an id. For entities the natural key is `name` plus `scope`, and `parent` joins the key when the caller supplies it. An upsert without `parent` matches when exactly one entity with that name and scope exists, whatever its parent; several matches is an error naming the candidates and asking for `parent`. See [the natural key under containment](./concepts/identity.md#the-natural-key-under-containment).
+- doc: docs/compiler/model/entity.md
+  section: /entity/identity
+  quote: '- The natural key is `name` plus `scope`, and `parent` joins the key when the caller supplies it. `upsert_entity` keys on it, so a retried create lands on the existing node instead of duplicating it. An upsert without `parent` matches when exactly one entity with that name and scope exists, whatever its parent. Several matches is an error naming the candidates and asking for `parent`. A wrong merge is the failure to avoid. See [the natural key under containment](../concepts/identity.md#the-natural-key-under-containment) and [mutations](../graph.md#mutations).'
+- doc: docs/compiler/concepts/identity.md
+  section: /identity/the-natural-key-under-containment
+  quote: |-
+    An upsert without `parent` matches when exactly one entity with that `name` and
+      `scope` exists, whatever its `parent`.
+    - When several exist, the store rejects the call with an error naming the candidates
+      and asking for `parent`. The caller answers by naming the parent it means. See
+      [validation gates](../graph.md#validation-gates).

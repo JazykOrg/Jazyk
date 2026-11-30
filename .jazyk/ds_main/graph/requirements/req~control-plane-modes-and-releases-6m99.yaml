@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-modes-and-releases-6m99
+statement: Automatic mode is standing human approval. Project settings tools refuse automatic mode requests from a model.
+entities:
+- ent:control-plane
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: Switching a mode to `auto` is a standing approval of all future work, so only a human makes it (the GUI toggle, a CLI flag, `/config` typed in chat, or the project file); `update_project_settings` refuses `auto` from a model ([project tools](../frontends/acp.md#project-tools)).

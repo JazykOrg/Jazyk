@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-review-and-author-cknz~req:sessions-anatomy-k5y1
+verdict: consistent
+statements:
+  req:compilation-review-and-author-cknz: 9935460b76ed667a
+  req:sessions-anatomy-k5y1: a48b26b3a181c513

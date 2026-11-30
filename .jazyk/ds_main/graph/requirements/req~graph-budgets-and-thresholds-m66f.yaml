@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-budgets-and-thresholds-m66f
+statement: Alignment thresholds are 0.5 for moves and 0.6 for splits, with at most three candidates per anchor.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits/budgets-and-thresholds
+  quote: the alignment thresholds (move 0.5, split 0.6) and the alignment candidate cap (`alignment-candidates`, three per anchor) are registry constants too, not settings.

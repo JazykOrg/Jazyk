@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-what-applies-and-what-t6gh~req:tools-write-tools-yk8h
+verdict: consistent
+statements:
+  req:alignment-what-applies-and-what-t6gh: c2d159fc59c38a6a
+  req:tools-write-tools-yk8h: 3230dde6d4cecf81

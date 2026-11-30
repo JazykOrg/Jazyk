@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-commit-conflicts-yedv~req:graph-concurrency-ppsv
+verdict: consistent
+statements:
+  req:graph-commit-conflicts-yedv: 34e74fb2e346193c
+  req:graph-concurrency-ppsv: 5368b27c705bff0c

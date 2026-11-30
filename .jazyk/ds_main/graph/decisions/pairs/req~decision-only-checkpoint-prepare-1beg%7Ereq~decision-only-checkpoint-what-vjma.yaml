@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decision-only-checkpoint-prepare-1beg~req:decision-only-checkpoint-what-vjma
+verdict: consistent
+statements:
+  req:decision-only-checkpoint-prepare-1beg: 80dbab43f0c0fdda
+  req:decision-only-checkpoint-what-vjma: a71086c8d00e73f3

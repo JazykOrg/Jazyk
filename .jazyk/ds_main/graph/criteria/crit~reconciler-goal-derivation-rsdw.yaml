@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-goal-derivation-rsdw
+requirement: req:reconciler-goal-derivation-79py
+statement: Given one derivation serves several goals with a shared containment cone, it builds the containment and referrer indices once and reuses them across those goals without persisting the indices.
+given: Given one derivation serves several goals with a shared containment cone,
+then: it builds the containment and referrer indices once and reuses them across those goals without persisting the indices.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation
+  quote: A derivation builds its [derived indices](./graph.md#derived-data) (document order, parent to children, entity to requirements, the referrer index of the cone walk) once from the store and reads them for every goal; it stores none of them.

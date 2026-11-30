@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:entity-what-is-an-entity-s9t5
+requirement: req:entity-what-is-an-entity-jznn
+statement: Reconcile a source example with a typed instance and attribute value. The instance stores the value and points to its type through a requirement-derived instantiation edge.
+kind: positive
+source:
+  doc: docs/compiler/model/entity.md
+  section: /entity/what-is-an-entity
+  quote: 'Instances are entities too. "Ana, a gold-tier customer, keeps 3 items in her cart" mints `ent:ana` with `tier: gold` on its `attributes`, tied to `ent:customer` by an `instantiation` edge on the requirement that states it. Conformance stays checkable: the [`conform-instance` goal](../goals/conform-instance.md) judges values and links against the type, and the mechanical part (every attribute name on the instance exists on the type or one of its generalizations) is the `nonconformant-instance` check.'

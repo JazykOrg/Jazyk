@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-into-acp-sessions-ryjd
+statement: Initialize echoes a supported requested MCP protocol, uses the latest supported protocol for unsupported requests and uses 2024-11-05 if absent.
+entities:
+- ent:mcp-transport
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: The `initialize` reply answers the client's requested `protocolVersion` when the serving supports it (`2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`), and its latest supported version otherwise, so a client never reads support for a version the serving does not speak. A request without a version gets `2024-11-05`.

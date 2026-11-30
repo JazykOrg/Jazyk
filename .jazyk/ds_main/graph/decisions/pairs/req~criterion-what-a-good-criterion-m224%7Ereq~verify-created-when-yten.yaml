@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-what-a-good-criterion-m224~req:verify-created-when-yten
+verdict: consistent
+statements:
+  req:criterion-what-a-good-criterion-m224: 4e16a3d3c1185580
+  req:verify-created-when-yten: 17dc77bacad3b2d5

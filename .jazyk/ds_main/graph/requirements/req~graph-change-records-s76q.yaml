@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-change-records-s76q
+statement: On rebase record a review verdict only when both endpoint statements still match the review snapshot.
+entities:
+- ent:change-records
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: |-
+    A rebased review only writes a verdict when both endpoint statements still
+    match the review's snapshot.

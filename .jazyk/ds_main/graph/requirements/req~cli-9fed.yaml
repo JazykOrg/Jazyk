@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-9fed
+statement: The CLI runs builds, inspects goal boards and hosts other Jazyk frontends.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli
+  quote: The CLI is the command line frontend over the [compiler](../compiler/compiler.md). It runs the build, inspects the [graph store](../compiler/graph.md) and the [goal board](../compiler/reconciler.md#goal-derivation), and hosts the other frontends.

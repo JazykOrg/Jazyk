@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-skill-gated-3kbs
+statement: Listing gates and authorization are separate. A served but unlisted tool can answer a direct call under normal gates, while embedded agents refuse unlisted dispatch and direct the model to skills.
+entities:
+- ent:conversational-policy
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/skill-gated-tools
+  quote: Gating changes what is listed, not what is authorized. A served tool that is not listed still answers a direct call under its usual gates. The embedded agent refuses a call to an unlisted tool before dispatch and names the skill tools as the way to list it.

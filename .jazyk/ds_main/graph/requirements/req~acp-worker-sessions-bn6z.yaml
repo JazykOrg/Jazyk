@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-worker-sessions-bn6z
+statement: The runner reminds an unfinished ACP worker once in the same session when its prompt ends normally and the watchdog did not fire. A second prose ending fails the session.
+entities:
+- ent:acp-worker-sessions
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/worker-sessions
+  quote: |-
+    Reminds once when the prompt ends in prose: an agent that answers without tool
+       calls ends its prompt by design, so when the prompt ends, the batch has not
+       committed, and the watchdog did not fire, the runner sends one follow-up prompt in
+       the same session ("the goals are not resolved; continue with tool calls, finish
+       with `done`"). The agent stays generic; the client owns the reminder. One reminder
+       per batch; a second prose ending is a failed session.

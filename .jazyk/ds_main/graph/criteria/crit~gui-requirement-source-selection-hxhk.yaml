@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-requirement-source-selection-hxhk
+requirement: req:gui-requirement-source-selection-88d6
+statement: Select a single anchor on a two-source requirement and apply a valid source edit. The selected source is revalidated and edited, the second location is preserved, and decree requires its own operation.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/requirement-source-selection
+  quote: Acceptance revalidates the selected source and changes only its prose anchor. Other locations remain attached. A graph-only decree remains an explicit separate choice.

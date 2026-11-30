@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-graded-skills-0t0h
+statement: Lookalike pair judgment grades true aliases merging and superficial word matches staying distinct.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Lookalike pair judgment (one [`dedupe-candidates`](../compiler/goals/dedupe-candidates.md) goal): one concept under two names merges with the absorbed name kept as an alias, and two entities that share a word and nothing else stay apart. See [dedupe-candidates](./cases/dedupe-candidates.md).'

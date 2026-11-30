@@ -34,7 +34,6 @@ A file that only restates the statement (a page repeating the sentence, a commen
 it: list the files a criterion test inspects, and none when no such file exists, so the row reads
 unimplemented and generation opens rather than failing. 
 
-<!-- Existing tests identify statements by hash across id changes. The binding contract therefore searches before creating another test. -->
 ## Reuse an existing test
 
 Search for an existing test that judges
@@ -53,12 +52,10 @@ a framework name) is reading a description, not driving, even when the value liv
 
 Record files as none when nothing the rewritten test drives exists yet.
 
-A test carrying this statement's hash (in its name or its marker comment) under another requirement
-id is this requirement's test, since ids renumber between compiles while the hash follows the
-statement: rename it to the suggested name and bind to it, never write a second one beside it.
-
-A test named with this id but another hash belongs to whatever statement that hash names now, not to
-this one. 
+Requirement IDs are stable within a graph. Use IDs, slugs, and statement hashes as discovery
+hints, not proof of coverage. Inspect what each candidate test exercises and asserts before
+binding it. Keep a valid existing test's name and exact selector. Do not rename it to match
+the suggested name or write a duplicate.
 
 ## Write missing tests
 
@@ -111,8 +108,6 @@ server opens.
 
 A response field the product reports about itself (`framework: 'Express'` from a health endpoint) is
 a description the code writes, not evidence it runs Express.
-
-Use the suggested test name.
 
 Artifact and criteria paths are relative to the deliverable directory.
 

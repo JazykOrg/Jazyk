@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:local-gui-serving
+name: Local GUI serving
+definition: Local GUI serving binds the editor API on loopback and enforces its host, origin and session-token rules.
+parent: ent:gui
+mentions:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: 'Local GUI serving: Local GUI serving binds the editor API on loopback and enforces its host, origin and session-token rules.'

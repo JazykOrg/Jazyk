@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-levels-eba8
+statement: The harness computes coupling partitions deterministically from derived relationships. Model judgment names groups and accepts, adjusts, or declines partitions with reasons.
+entities:
+- ent:containment-level
+- ent:grouping
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/levels
+  quote: The harness computes coupling; the model names and judges. Coupling hints are deterministic partitions over the derived relationship graph. The model may accept a partition, adjust it with reasons, or decline with a reason. The harness never names a grouping; the model never counts.

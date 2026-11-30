@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-policy-t4b2~req:context-the-loaded-set-0a3m
+verdict: consistent
+statements:
+  req:context-policy-t4b2: f95a463309f24644
+  req:context-the-loaded-set-0a3m: 9266d367f7dd5879

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-runs-dqeb
+requirement: req:task-runtime-runs-dc95
+statement: Given an approved customer image does not contain Python or a provider SDK, the initialization container supplies the standalone static Linux helper for task execution.
+given: Given an approved customer image does not contain Python or a provider SDK,
+then: the initialization container supplies the standalone static Linux helper for task execution.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs
+  quote: The runtime helper is an independent static Linux executable. An initialization container supplies it to the selected image; customer images need no Python, curl, or provider SDK. The helper is built from `runtime-worker/` with the Go toolchain. Its container image can be built locally without a Cloud account.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:dedupe-candidates-gate-ffx2
+requirement: req:dedupe-candidates-gate-cbbp
+statement: A merged outcome without a matching staged merge and reason is refused. With matching evidence and valid containment, the checkpoint preserves both sides’ references, aliases, mentions and attributes on the survivor and redirects the absorbed ID. A cycle-producing merge is refused.
+kind: boundary
+source:
+  doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/gate
+  quote: 'Merged, or kept with reasoning. At `mark_goal_done`, `evidence` is `merged` or `separate` (bare or as `{verdict}`; anything else is `bad-evidence`), and the harness checks: - `merged`: a staged `merge_entities` names the pair, `keep` and `absorb` in either order, with a `reason` (`merge-unbacked` otherwise). The store rewires every reference, unions aliases, mentions, and attributes, and leaves a redirect from the absorbed id ([mutations](../graph.md#mutations)). A merge that would make the survivor its own ancestor is rejected at staging.'

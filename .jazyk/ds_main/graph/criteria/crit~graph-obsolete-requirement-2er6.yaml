@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-obsolete-requirement-2er6
+requirement: req:graph-obsolete-requirement-jy72
+statement: Given an otherwise current version-seven requirement shard still contains obsolete facets, it loads without adopting those fields and a subsequent save omits them while leaving store version unchanged.
+given: Given an otherwise current version-seven requirement shard still contains obsolete facets,
+then: it loads without adopting those fields and a subsequent save omits them while leaving store version unchanged.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/obsolete-requirement-fields
+  quote: Requirement files may carry an obsolete `facets` field. The loader ignores it. The next save omits it. No store version changes for this removal. Store version 7 still upgrades only version 6; earlier stores retain the archive policy.

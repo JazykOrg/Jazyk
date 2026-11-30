@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:curate-view-what-the-model-sees-c99s
+requirement: req:curate-view-what-the-model-sees-109w
+statement: After a curation changes only membership, the existing authored labels, groups, notes, relationship selection and view links persist. Its opening makes matched entities and their source evidence discoverable.
+kind: positive
+source:
+  doc: docs/compiler/goals/curate-view.md
+  section: /the-curate-view-goal/what-the-model-sees
+  quote: The session receives the diagram in full and matched entities in full. Load related requirements and source sections on demand. Preserve authored grouping, labels, annotations, relationship choices and links while curating membership.

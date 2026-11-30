@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-diagram-decisions-7pgp~req:place-anchors-source-identity-ctga
+verdict: consistent
+statements:
+  req:jazyk-folder-diagram-decisions-7pgp: 8130b0b588912e32
+  req:place-anchors-source-identity-ctga: 890b29d1b5996ab7

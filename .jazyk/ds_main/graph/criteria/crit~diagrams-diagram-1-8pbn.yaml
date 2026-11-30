@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-diagram-1-8pbn
+requirement: req:diagrams-diagram-1-gsbt
+statement: The reference shop class output places the composition diamond at Shopping Cart and the 1..* multiplicity at Order Item.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-1
+  quote: Cart *-- "1..*" Item

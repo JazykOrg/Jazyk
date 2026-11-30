@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-agents-s9qf
+statement: The agents event sends the complete list whenever an agent appears, changes state or leaves.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/agents
+  quote: 'The `agents` event carries the whole list, `{agents: [row]}`, whenever a row appears, changes state, or leaves.'
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: '`agents`: the [agent list](#agents) changed. Carries every row.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-events-351w
+statement: Chat SSE events report session updates, pending permission and session list changes.
+entities:
+- ent:gui-event-stream
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: '`chat.update`, `chat.permission`, `chat.sessions`: the [chat pane](#chat). One session update, one pending permission request, or a session list change.'

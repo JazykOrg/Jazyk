@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-declarative-prose-xe0k
+statement: Search for the described subject before minting it. If a grammatical subject cannot be an entity, attach the requirement to its owner in scope.
+entities:
+- ent:requirement
+- ent:entity
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: 'The subject is always an entity: mint it when search finds nothing that means the same concept. One exception: when the grammatical subject is barred from being an entity (a flag, a path, a command, a value), the requirement attaches to the owning entity in scope instead ("The flags `--verbose` and `--quiet` control logging" is a requirement on the CLI).'

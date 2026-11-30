@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-the-embedded-agent-xj51~req:mcp-mcp-over-http-h0qf
+verdict: consistent
+statements:
+  req:acp-the-embedded-agent-xj51: 42fcb1e34bfa9143
+  req:mcp-mcp-over-http-h0qf: 9d5c75a2d4b83654

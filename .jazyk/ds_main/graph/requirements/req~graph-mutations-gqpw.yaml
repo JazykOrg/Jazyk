@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-mutations-gqpw
+statement: Entity operations upsert, update, delete, merge, group, dissolve and retract independently sourced mentions.
+entities:
+- ent:graph-mutations
+- ent:entity
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: Entity tools create, update, delete, merge, group, and dissolve entities. `retract_entity_mention` removes an independently sourced mention.

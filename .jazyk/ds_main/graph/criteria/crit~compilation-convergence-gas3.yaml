@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-convergence-gas3
+requirement: req:compilation-convergence-3384
+statement: Inspect costs for a build with several goal kinds. The report counts sessions and tokens by kind and class, while Ripple associates its cost and causal history.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: 'Costs ride there too: `costs {sessions, tokens, by_kind, by_class}`, and [`jazyk ripple <generation>`](../frontends/cli.md#jazyk-ripple) renders the whole build''s causality with cost beside it.'

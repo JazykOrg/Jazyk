@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-traceability-hhr8
+requirement: req:gen-traceability-dwdg
+statement: Given a recorded site head occurs in two current locations after whitespace-only edits, relocation selects the closest matching occurrence rather than requiring syntax parsing or an exact old line number.
+given: Given a recorded site head occurs in two current locations after whitespace-only edits,
+then: relocation selects the closest matching occurrence rather than requiring syntax parsing or an exact old line number.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/traceability
+  quote: |-
+    Sites relocate defensively. A renderer locates a site by matching `head` against the
+    current file, whitespace-insensitively. More than one match: the occurrence nearest the
+    recorded line wins. No match: the site is `lost` and shown as such, never guessed.
+    Anchoring never parses the medium (no function names, no language syntax), so it works
+    for code, prose, or any other deliverable. Hand edits that move a site heal on the next
+    match; staleness stays a [hash comparison](#status-is-derived-never-stored), never an
+    anchor judgment.

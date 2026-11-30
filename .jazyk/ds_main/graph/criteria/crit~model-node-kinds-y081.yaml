@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-node-kinds-y081
+requirement: req:model-node-kinds-2bty
+statement: Model a component providing an interface. The component and interface are entity records, the operation attaches to the interface and the providing edge is a realization toward it.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: A component is an entity (stereotype `service`, `container`, whatever the model judges the medium calls it), contained through `parent`, with its contracts as relationships. Its requirements attach directly to it. - An interface is an entity (stereotype `interface`). Its operations are requirements on it. Provided is a `realization` toward it.

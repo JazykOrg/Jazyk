@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-claude-md-and-0kkq
+statement: Treat an existing import resolving to AGENTS.md outside code, a symbolic link to it or the same file as already covered. Leave missing Claude and Gemini files absent.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/the-jazyk-section-of-agents-md/claude-md-and-gemini-md
+  quote: '- An existing import (`@AGENTS.md`, `@./AGENTS.md`, or any path resolving to it) counts, outside code. - A file that is a symbolic link to `AGENTS.md`, or the same file, is left alone. - No file is created: an agent that finds no `CLAUDE.md` reads `AGENTS.md`.'

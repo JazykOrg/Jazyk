@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-runs-gz6w
+statement: Benchmark fixtures store graph and ledger state under .jazyk/ds_main and use the sandbox project root as the deliverable for generated files.
+entities:
+- ent:benchmark-sandbox-execution
+- ent:semantic-graph
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/runs
+  quote: |-
+    Its
+      graph and ledger live under `.jazyk/ds_main`, and generated files live under
+      the sandbox project root, which is the
+      deliverable.
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: Runtime fixtures use the sandbox project root as their deliverable, matching document sets. The worker and report importer resolve the same artifact paths and source selection. Private graph state stays under `.jazyk/ds_main`.

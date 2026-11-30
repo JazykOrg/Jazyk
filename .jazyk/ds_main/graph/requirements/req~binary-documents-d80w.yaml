@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:binary-documents-d80w
+statement: An unreadable binary projection emits a parse error; GUI can show the original with the extraction failure.
+entities:
+- ent:jazyk
+- ent:gui
+sources:
+- doc: docs/compiler/binary-documents.md
+  section: /binary-documents
+  quote: An unreadable projection produces a parse error. The GUI can still show the original file and explain why compilation cannot read it.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-coverage-5tfq
+requirement: req:compilation-coverage-hd53
+statement: Compare a bare heading with a one-line preamble. The heading alone owes no body mark, while the preamble text still owes coverage.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/coverage
+  quote: 'A section owes a mark when it has a body of its own: a heading section''s body is its text after the heading line, a `preamble`''s body is its whole text ([section tree](./parsing.md#section-tree)), so a one-line preamble owes its mark.'

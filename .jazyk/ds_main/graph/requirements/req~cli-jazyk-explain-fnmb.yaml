@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-explain-fnmb
+statement: Explaining a waiting pair reports its score, saturated sides and supporting records. Preview reports that wait without a prompt.
+entities:
+- ent:cli-graph-inspection
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-explain
+  quote: 'For a pair waiting under the degree cap ([pairs](../compiler/reconciler.md#pairs)), named by its goal id or its target: that it waits, its score, which side holds `pairs-per-requirement` open pairs, and the records it stands on. `preview` on such a pair prints the same line and no prompt, since no session runs for it yet.'

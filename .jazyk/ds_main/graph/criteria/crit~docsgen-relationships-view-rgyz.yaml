@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-relationships-view-rgyz
+requirement: req:docsgen-relationships-view-j3cw
+statement: Generate an index with one authored diagram and an unrelated inferred possibility. The list identifies the authored view’s kind, purpose, membership count and output links.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/relationships-view
+  quote: It lists authored diagrams with kind, purpose, member counts and output links. A scope with no diagrams still lists its entities and relationships. Counts and links come from stored view nodes, never from default ID conventions.

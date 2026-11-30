@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-discovery-and-mxqj
+statement: CLI discovers nearest .jazyk/jazyk.toml. GUI uses chosen folder and offers its ancestor project, while explicit nested projects are allowed. LSP tracks each workspace and detects first config.
+entities:
+- ent:project-settings
+- ent:cli
+- ent:gui
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/discovery-and-opening
+  quote: CLI discovery walks up to the nearest `.jazyk/jazyk.toml`. - GUI folder opening uses the selected folder as its boundary. If it belongs to an ancestor project, offer that project explicitly instead of silently showing files outside the selected folder. An explicitly created nested project is allowed. - LSP supports each declared workspace folder and its discovered project. It also reacts when a new config is saved in an initially unconfigured workspace.

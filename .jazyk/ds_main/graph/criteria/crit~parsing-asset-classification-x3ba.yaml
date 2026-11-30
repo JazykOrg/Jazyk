@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-asset-classification-x3ba
+requirement: req:parsing-asset-classification-v26q
+statement: Given a document is validly reclassified to asset after staging the needed quote relocations, classification replaces its section tree and clears old coverage without orphaning relocated facts.
+given: Given a document is validly reclassified to asset after staging the needed quote relocations,
+then: classification replaces its section tree and clears old coverage without orphaning relocated facts.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/asset-classification
+  quote: |-
+    Classification replaces the section tree and clears its coverage. The replacement
+    sections need reconciliation. Before changing a document to an asset, relocate or
+    retract every fact quoting that document. These mutations can share the
+    classification changeset. Requirement-derived entity mentions follow the live
+    requirements. A retracted or relocated requirement leaves no cached quote that
+    blocks classification. The commit applies classification after the fact
+    mutations and rejects a change that would strand quoted provenance. Classification never deletes facts implicitly.

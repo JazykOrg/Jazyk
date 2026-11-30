@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagram-coverage-evidence-for-gw0a~req:diagrams-diagrams-as-input-yb4p
+verdict: consistent
+statements:
+  req:diagram-coverage-evidence-for-gw0a: 2773741ba27232d0
+  req:diagrams-diagrams-as-input-yb4p: 332084b2698e7ff3

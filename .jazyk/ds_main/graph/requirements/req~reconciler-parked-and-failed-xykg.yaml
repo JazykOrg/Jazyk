@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-parked-and-failed-xykg
+statement: Ledger goals disappear when ledger evidence no longer derives them. Their failure diagnostics then resolve.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/parked-and-failed
+  quote: '- A ledger goal (`bind`, `generate`, `verify`) the ledger no longer derives is simply gone, parked or not: the ledger judges what landed, so a verify goal parked mid-run whose row reads verified since has nothing to resume. A `goal-failed` diagnostic on a ledger goal resolves the same way when the ledger no longer derives it.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-division-of-labor-6864
+requirement: req:compiler-division-of-labor-3kcv
+statement: Given affected disk inputs produce eligible goals at two readiness levels, the harness derives both and forms work from the earlier eligible level before the later one.
+given: Given affected disk inputs produce eligible goals at two readiness levels,
+then: the harness derives both and forms work from the earlier eligible level before the later one.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: '[goal derivation](./reconciler.md#goal-derivation), [readiness](./reconciler.md#readiness), and [batching](./reconciler.md#batching): what work exists, in what order, in which session,'

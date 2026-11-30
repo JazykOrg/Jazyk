@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-answer-sessions-wvdc~req:acp-claude-transcript-forwarding-w245
+verdict: consistent
+statements:
+  req:acp-answer-sessions-wvdc: 20b155e1fb3f22c9
+  req:acp-claude-transcript-forwarding-w245: 3eafe67bf6ba376a

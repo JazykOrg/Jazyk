@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-build-2k1g
+requirement: req:gen-the-build-c648
+statement: Given the first session establishes the deliverable build, a later session receives the same build record.
+given: Given the first session establishes the deliverable build,
+then: a later session receives the same build record.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-build
+  quote: |-
+    - The build is per deliverable, not per entity. The first session that needs one records
+      it; every later session receives it in its package and reuses it, the same way run
+      commands establish one toolchain.

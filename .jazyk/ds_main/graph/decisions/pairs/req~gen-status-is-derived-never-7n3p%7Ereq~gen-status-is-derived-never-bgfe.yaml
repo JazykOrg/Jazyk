@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-status-is-derived-never-7n3p~req:gen-status-is-derived-never-bgfe
+verdict: consistent
+statements:
+  req:gen-status-is-derived-never-7n3p: fd713bffe573ef92
+  req:gen-status-is-derived-never-bgfe: 484d4d3231a19f70

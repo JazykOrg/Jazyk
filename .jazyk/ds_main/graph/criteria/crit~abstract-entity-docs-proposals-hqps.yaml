@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-docs-proposals-hqps
+requirement: req:abstract-entity-docs-proposals-ycpp
+statement: Create two distinct derived facts under a parent and inspect pending proposals. Each has its own proposal; any optional whole-part fact explicitly records supported composition.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/gate/docs-proposals
+  quote: '- One proposal per fact. A parent that gains three parts is three definitions, or one derived requirement naming the three. The session may stage that requirement: `upsert_requirement` with `provenance: {derived: {from, reasoning}}` in place of `section` and `quote`, `from` the target and the parts, `reasoning` the cohesion the split follows, `statement` the whole-part sentence ("The order service consists of the cart module, the pricing module, and the fulfillment module."), `entities` the target and the parts, one `composition` edge from the target to each part ([write tools](../tools.md#write-tools)). Accepted, it becomes the quoted sentence that states the containment, and `parent` agrees with a stated composition from then on ([containment](../model/entity.md#containment)).'

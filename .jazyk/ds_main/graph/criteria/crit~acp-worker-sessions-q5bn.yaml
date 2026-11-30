@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-worker-sessions-q5bn
+requirement: req:acp-worker-sessions-9gn2
+statement: Inspect the 1,800-second default timeout and exercise shorter fixture timeouts at handshake, session creation and close. Cancellation first resolves permissions, fences late calls and leaves staged work eligible for recovery after attachment expiry.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/worker-sessions
+  quote: |-
+    A session that goes silent is cancelled after an idle timeout (`JAZYK_ACP_IDLE_TIMEOUT`,
+    default 1800 seconds). Cancellation follows the protocol: pending permission requests
+    are answered `cancelled`, then `session/cancel` goes out. The stop fence releases the
+    live attachment and retains staged work. A lost agent's heartbeat expires so retained
+    work can be recovered. The same timeout bounds the calls the host waits on
+    synchronously: an agent that does not answer `initialize`, `session/new`, or
+    `session/close` within it fails that call with a message naming the wait, instead of
+    holding the build. The session's own task on the host waits for the `session/close`
+    answer under the same timeout and then drops the session, so a wedged agent holds no
+    session on the host after the caller has moved on.

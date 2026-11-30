@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-ratification-proposals-m0vy
+requirement: req:docsgen-ratification-proposals-qk6s
+statement: Generate a replacement proposal for a decree on a previously quoted fact. It names the former quote and existing section as its edit target.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/ratification-proposals
+  quote: 'A decree that replaced a quoted fact targets the fact''s former source section, and `old_text` is the former quote, so the accepted sentence overwrites the one it overrules. The target is always an existing section: an oversized section or document keeps its `section-too-large` or `doc-too-large` advice to split, and the proposal follows the section wherever a split moves it.'

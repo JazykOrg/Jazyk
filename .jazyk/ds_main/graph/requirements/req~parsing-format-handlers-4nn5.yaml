@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-format-handlers-4nn5
+statement: Input byte changes or referring prose changes reopen blob ingest. Referrers run first, unchanged inputs derive no new work, and selected bytes fence approvals and readiness.
+entities:
+- ent:parser
+- ent:compiler
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/format-handlers
+  quote: |-
+    Byte changes reopen compilation. Changes to a referring section also reopen
+      blob compilation. The blob follows its referring documents in ingest order.
+      Unchanged inputs derive no new work. Selected input bytes participate in compile
+      approvals and downstream readiness, even when no requirement references them.

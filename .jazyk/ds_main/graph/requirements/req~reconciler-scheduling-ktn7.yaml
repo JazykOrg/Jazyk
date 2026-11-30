@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-scheduling-ktn7
+statement: The scheduler enforces a tier barrier across in-flight batches, keeping alignment and extraction ahead of judgment.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: '- Open batches only from the highest ready tier. While a batch the loop opened from a lower tier is in flight, open nothing from a higher tier: the barrier keeps alignment before ingest and ingest before judgment.'

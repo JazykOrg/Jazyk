@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-enumerations-hyjt~req:statements-granularity-85sv
+verdict: consistent
+statements:
+  req:statements-enumerations-hyjt: ef2e399dec9347fe
+  req:statements-granularity-85sv: e4ae62e43a094349

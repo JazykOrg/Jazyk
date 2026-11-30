@@ -1,0 +1,24 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-zbpj
+requirement: req:alignment-v2cg
+statement: Given an exact moved section still states the same requirement, alignment relocates its provenance before ingestion and preserves the requirement ID.
+given: Given an exact moved section still states the same requirement,
+then: alignment relocates its provenance before ingestion and preserves the requirement ID.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment
+  quote: |-
+    Alignment is the step between [parsing](./parsing.md) and the
+    [dirty set](./reconciler.md#dirty-set). It matches the fresh section trees against the
+    stored ones, classifies every change, and carries each anchored node (a requirement's
+    `source`, an entity's `mentions`) to the section that now holds its text. It runs in two
+    passes: a deterministic pass that applies what is certain and proposes the rest, and a
+    [`place-anchors` goal](./goals/place-anchors.md) that decides the proposals. Only then does
+    [ingest](./compilation.md#a-build) run.
+
+    Without alignment, a section that moved and changed one word is a removal plus an
+    addition: every statement sourced from it becomes a stale anchor, and the
+    `reconcile-section` goal must re-record each one from scratch. Alignment keeps the ids,
+    keeps the provenance, and tells the session what actually happened.

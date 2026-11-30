@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:binary-documents-zp1q
+requirement: req:binary-documents-ng7a
+statement: Given an ordinary native build and a selected text-bearing PDF input, the parser reads the original PDF and does not emit an editable Markdown source copy.
+given: Given an ordinary native build and a selected text-bearing PDF input,
+then: the parser reads the original PDF and does not emit an editable Markdown source copy.
+kind: positive
+source:
+  doc: docs/compiler/binary-documents.md
+  section: /binary-documents
+  quote: Native Jazyk reads DOCX and text-bearing PDF documents. Original files remain the source. No editable Markdown copy is created. Document sets select these files by the same paths and globs as Markdown. The default native build includes the readers.

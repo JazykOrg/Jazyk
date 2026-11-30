@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-symlink-snapshots-ts2f~req:task-runtime-asset-symlinks-in-1ph4
+verdict: consistent
+statements:
+  req:hosted-runtime-symlink-snapshots-ts2f: b811af825ed03d82
+  req:task-runtime-asset-symlinks-in-1ph4: ea0e4d67ebef2fd1

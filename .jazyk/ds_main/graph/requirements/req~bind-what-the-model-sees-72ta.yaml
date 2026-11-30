@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-what-the-model-sees-72ta
+statement: A bind goal session carries task execution contract in its opening. Begin binding returns its full binding instructions without duplicating execution contract; standalone serving returns both.
+entities:
+- ent:binding
+- ent:task-execution
+- ent:session
+sources:
+- doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/what-the-model-sees
+  quote: 'The binding contract rides the tool reply, not the prompt, because the model must interleave jazyk''s package with its own file and shell work ([generation sessions](../sessions.md#generation-sessions)): A session whose batch holds a `bind` goal already carries the task execution contract in its opening prompt. Every session form assembles it the same way: an owned worker batch, a benchmark case, a snippet, a replay. Its `begin_binding` reply carries the full binding contract without repeating that execution contract. A standalone serving carries both contracts in the reply. The binding rules and package fields stay the same.'

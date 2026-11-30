@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-control-plane-w1e2~req:control-plane-modes-and-releases-7j3h
+verdict: consistent
+statements:
+  req:compiler-the-control-plane-w1e2: 895f611a55f41c85
+  req:control-plane-modes-and-releases-7j3h: a465975ca3b33889

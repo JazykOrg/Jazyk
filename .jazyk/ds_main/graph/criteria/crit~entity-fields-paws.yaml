@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:entity-fields-paws
+requirement: req:entity-fields-1jkp
+statement: Record a supported separation of similarly named entities, then rederive against the same score. The separation rationale remains and matching dedupe work stays closed.
+kind: positive
+source:
+  doc: docs/compiler/model/entity.md
+  section: /entity/fields
+  quote: '- `name`: the primary handle. `aliases`: alternate names seen in the documents. - `distinct_from`: the entities a `note` told this one apart from at creation, the lookalike''s id mapped to the note (`ent:payment-method: "a Payment is the settlement itself, a Payment Method is what a Checkout charges"`). The note that let the name through the near-duplicate gate is the separate verdict on that pair, so the lookalike index never opens [`dedupe-candidates`](../goals/dedupe-candidates.md) on it again.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-api-e40z~req:protocol-conversation-input-e0sv
+verdict: consistent
+statements:
+  req:gui-api-e40z: 890184ca6a1289ef
+  req:protocol-conversation-input-e0sv: 46b71d4b1324fc44

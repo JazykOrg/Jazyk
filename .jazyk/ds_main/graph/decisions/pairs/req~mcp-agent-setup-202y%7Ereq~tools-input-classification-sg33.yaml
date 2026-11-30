@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-agent-setup-202y~req:tools-input-classification-sg33
+verdict: consistent
+statements:
+  req:mcp-agent-setup-202y: 7c9c3b8c1dae1ab9
+  req:tools-input-classification-sg33: 8e6af3bfc7103a46

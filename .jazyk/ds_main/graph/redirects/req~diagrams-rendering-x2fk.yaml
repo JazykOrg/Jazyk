@@ -1,0 +1,4 @@
+# Jazyk redirect: an id merged into another. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/redirect.json
+id: req:diagrams-rendering-x2fk
+to: req:diagrams-output-layout-mb4a

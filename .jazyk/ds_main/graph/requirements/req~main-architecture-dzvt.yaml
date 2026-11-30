@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-architecture-dzvt
+statement: Changes to the graph store feed goal re-derivation.
+entities:
+- ent:semantic-graph
+- ent:reconciler
+edges:
+- a: ent:semantic-graph
+  b: ent:reconciler
+  type: association
+sources:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Store -- "re-derive" --> Board;

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-5zvn
+requirement: req:mcp-compilation-over-mcp-348n
+statement: Opening by an expired scheduler batch ID returns a refusal and current batches so the caller can choose again.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: A `batch` the current board does not hold is refused, and the reply carries the current batches so the agent picks again without a second `goals` call.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-execution-jn0w
+statement: The worker receives the same neutral prompt across agents. Begin goals acknowledges an already-open scoped batch.
+entities:
+- ent:session-execution
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/execution
+  quote: '- The assembled prompt travels as the session prompt. It is agent-neutral: the contract, the goals, the loaded graph, and the protocol line, the same text for every agent. `begin_goals` for the batch answers with a short acknowledgement; the serving already holds the batch.'

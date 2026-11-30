@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:identity-identity-of-derived-494v
+requirement: req:identity-identity-of-derived-0h4d
+statement: Given the same kind and target retain the same triggering change across two local generations, the derived goal continues under the same ID without a stored goal row.
+given: Given the same kind and target retain the same triggering change across two local generations,
+then: the derived goal continues under the same ID without a stored goal row.
+kind: positive
+source:
+  doc: docs/compiler/concepts/identity.md
+  section: /identity/identity-of-derived-data-and-goals
+  quote: |-
+    Goals are derived and never stored. `g:<kind>:<target>` names one, and its `change`
+    record is its identity across re-derivations: the board recomputed from disk matches a
+    goal to its predecessor by the change, and a goal whose change record is gone is gone.
+    See [goal derivation](../reconciler.md#goal-derivation).

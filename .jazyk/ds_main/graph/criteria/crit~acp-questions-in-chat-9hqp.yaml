@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-questions-in-chat-9hqp
+requirement: req:acp-questions-in-chat-1b6g
+statement: Create or update a diagnostic for an open design choice and inspect its decision prompt in both chat and LSP.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/questions-in-chat
+  quote: |-
+    The agent can also author and edit questions: `report_diagnostic` accepts a
+      `prompt` (the `decision` rule is the shape for a design choice the documents leave
+      open), and `update_diagnostic` sets a new one on an existing finding. A question the
+      agent sharpens in chat is the same question the LSP shows inline in the file.

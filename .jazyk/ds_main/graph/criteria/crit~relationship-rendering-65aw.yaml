@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:relationship-rendering-65aw
+requirement: req:relationship-rendering-n2r2
+statement: Inspect a displayed lifted arrow with several underlying contributions. Its explanation identifies the concrete contributor requirements and quotes, and the render adds no graph node.
+when: Inspect a displayed lifted arrow with several underlying contributions.
+then: Its explanation identifies the concrete contributor requirements and quotes, and the render adds no graph node.
+kind: positive
+source:
+  doc: docs/compiler/model/relationship.md
+  section: /relationship/rendering
+  quote: '- A lifted arrow''s justification is the set of concrete contributions beneath it. Clicking it in the GUI lists them, each walking to its requirement and quote. Lifting stores nothing, so it cannot drift. - Arrows count toward `edges-per-view` (40 soft, 60 hard, resolved by [`split-view`](../goals/split-view.md)). A view never silently omits an arrow.'

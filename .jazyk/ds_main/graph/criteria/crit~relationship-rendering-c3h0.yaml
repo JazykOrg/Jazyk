@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:relationship-rendering-c3h0
+requirement: req:relationship-rendering-zsqs
+statement: Render a view hiding descendants whose ranked groups lift to the same shown ordered pair. The output has one arrow of the strongest ranked type with its contributing-edge count, excluding instantiation.
+when: Render a view hiding descendants whose ranked groups lift to the same shown ordered pair.
+then: The output has one arrow of the strongest ranked type with its contributing-edge count, excluding instantiation.
+kind: positive
+source:
+  doc: docs/compiler/model/relationship.md
+  section: /relationship/rendering
+  quote: '- Lifting: when a view hides a descendant, a relationship touching it lifts to the nearest shown ancestor. Groups that lift onto the same shown pair and direction collapse to one arrow, drawn in the strongest ranked type among them with an ASCII count label (`: 3 edges`). An `instantiation` group never joins a collapse: it keeps its own group and draws no arrow. - Collapse: a member listed in the view''s `collapse` hides its subtree. The same aggregation applies.'

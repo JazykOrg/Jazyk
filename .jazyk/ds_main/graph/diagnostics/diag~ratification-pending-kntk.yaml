@@ -1,0 +1,26 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-kntk
+rule: ratification-pending
+severity: info
+subjects:
+- ent:deterministic-checks
+message: ent:deterministic-checks is derived and no document states it.
+reasoning: This is the documented responsibility in docs/compiler/compilation.md. Deterministic checks inspect reflected sources, the graph and relevant ledger evidence and report findings before the build verdict. Move only the exact listed Build-led statements, preserving all other existing roles. (from ent:build, req:compilation-checks-2h4b, req:compilation-checks-3b4s, req:compilation-checks-3hec, req:compilation-checks-3vp1, req:compilation-checks-6dr4, req:compilation-checks-6m74, req:compilation-checks-7d9m, req:compilation-checks-asxt, req:compilation-checks-dc8d, req:compilation-checks-e2z0, req:compilation-checks-fpqe, req:compilation-checks-fq08, req:compilation-checks-hw9z, req:compilation-checks-kd7b, req:compilation-checks-nqaq, req:compilation-checks-rteb, req:compilation-checks-s7hc, req:compilation-checks-s8fa, req:compilation-checks-ss9k, req:compilation-checks-t38y, req:compilation-checks-tqxy, req:compilation-checks-w4kw)
+lifecycle: resolved
+prompt:
+  question: 'Should docs/compiler/compilation.md state it? "Deterministic Checks: Deterministic checks inspect reflected sources, the graph and relevant ledger evidence and report findings before the build verdict."'
+  options:
+  - label: Insert into docs/compiler/compilation.md /compilation/checks
+    edit:
+      doc: docs/compiler/compilation.md
+      section: /compilation/checks
+      old_text: ''
+      new_text: 'Deterministic Checks: Deterministic checks inspect reflected sources, the graph and relevant ledger evidence and report findings before the build verdict.'
+  - label: Retract
+    answer: retract
+  freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/compilation.md /compilation/checks
+  status: applied

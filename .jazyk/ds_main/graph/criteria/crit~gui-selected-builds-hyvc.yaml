@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-selected-builds-hyvc
+requirement: req:gui-selected-builds-ynqt
+statement: Submit malformed selections, unknown paths and missing set IDs and check for 400. For an accepted selection inspect the job record, and check that the editor sends the field only when advertised.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/selected-builds
+  quote: A malformed list, an unknown path, or a selection without `setId` is refused with `400` and the reason. The job carries the selection in force as `kind.selection`. Older engines do not advertise the capability, so an editor must not send the field to them.

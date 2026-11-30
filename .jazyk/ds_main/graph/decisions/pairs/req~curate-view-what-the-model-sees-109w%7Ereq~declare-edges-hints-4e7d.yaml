@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:curate-view-what-the-model-sees-109w~req:declare-edges-hints-4e7d
+verdict: consistent
+statements:
+  req:curate-view-what-the-model-sees-109w: 834b0b7e6e728f3d
+  req:declare-edges-hints-4e7d: 681a90c9e0cfe65e

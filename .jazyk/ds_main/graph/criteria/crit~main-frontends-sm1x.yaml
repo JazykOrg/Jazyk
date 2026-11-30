@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-frontends-sm1x
+requirement: req:main-frontends-43av
+statement: An integration using a Jazyk frontend can access the project graph through the frontend.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/frontends
+  quote: Frontends embed the compiler and expose the graph to different consumers.

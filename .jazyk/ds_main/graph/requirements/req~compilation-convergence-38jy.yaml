@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-convergence-38jy
+statement: The build runs deterministic checks before its verdict. Checks file diagnostics and unprocessed sections remain reconciliation work.
+entities:
+- ent:build-verdict
+- ent:diagnostic
+- ent:build
+- ent:deterministic-checks
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: The build runs deterministic checks before deriving its verdict. The checks record findings as diagnostics, and unprocessed sections remain reconciliation work.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:split-view-what-the-gate-does-a54b
+requirement: req:split-view-what-the-gate-does-nedp
+statement: A split follows an authored break or explains why the owning containment level needs abstraction or a human bump. A failed mandatory split remains a convergence blocker.
+kind: quality
+source:
+  doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal/gate/what-the-gate-does-not-check
+  quote: 'Which structure the split follows. The skill carries the rule: split along what the documents state (a child container, a scope, a stereotype, a heading, a "then", a handoff to another initiator), never along a structure they do not state, and never a flow the documents present as one. When the members have no containment or stated break to split along, the pressure is the container''s, not the view''s: the goal fails naming the entity, and [`abstract-entity`](./abstract-entity.md) on it is the resolution. When the count is honest and every split would invent structure, the goal fails recommending the bump. A failed mandatory goal blocks convergence and surfaces on the view ([parked and failed](../reconciler.md#parked-and-failed)).'

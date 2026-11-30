@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-the-bind-goal-fdst~req:statements-wording-j14c
+verdict: consistent
+statements:
+  req:bind-the-bind-goal-fdst: f19b9dac6cbc4a22
+  req:statements-wording-j14c: 9fbd257577b09ae5

@@ -45,9 +45,9 @@ writes when it notices the deliverable or a test changed
 
 ## Readiness
 
-- Tier 3, after binding and generation: ready when no goal of tiers 0 to 2 is open or
-  parked anywhere on the board ([tiers](../reconciler.md#tiers)) and no `bind` or
-  `generate` goal is open on the requirement or its entity
+- Tier 4 waits for open or parked work in tiers 0, 1, and 2 and mandatory diagram
+  review for the entity's area ([tiers](../reconciler.md#tiers)). Verification also waits
+  for binding on the requirement or its entity and generation on the entity
   ([readiness](../reconciler.md#readiness)).
 - Never gated by a release: verification writes nothing into the deliverable.
 - Batches group by run: every ready programmatic row in a burst runs as one

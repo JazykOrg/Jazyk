@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-dual-write-tools-2fwy
+requirement: req:acp-dual-write-tools-cwvh
+statement: Revise a selected source in a multisource requirement. Verify exact selection, optional statement revision, retained unselected sources, refreshed document hash and resulting downstream work in one commit.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/dual-write-tools
+  quote: |-
+    - `revise_requirement({id, new_text, statement?, section?, quote?})` replaces
+      the selected sentence and source quote in one atomic changeset. It updates the
+      statement when supplied. A requirement with multiple sources needs a
+      `section` (`doc#section`). Give the exact `quote` when that section has several sources.
+      Other locations stay attached. The commit updates the stored document hash. Downstream goals
+      (`rejudge-pair`, `bind`) derive from the graph change.

@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-switching-agents-kms5
+requirement: req:acp-switching-agents-8p07
+statement: Given no chat provider is configured but compiler LLM settings exist, the Setup choice exposes chat-provider configuration and picker changes without using compiler settings to start chat.
+given: Given no chat provider is configured but compiler LLM settings exist,
+then: the Setup choice exposes chat-provider configuration and picker changes without using compiler settings to start chat.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/agents/switching-agents
+  quote: |-
+    Chat provider setup is separate from compiler `[llm]` defaults. A fresh chat with
+    no explicitly configured chat provider selects `[Configure]`. It does not expose the
+    compiler's Ollama or LocalRouter models as chat choices. This choice only supports
+    provider configuration and picker changes; it cannot run project commands or
+    forward work to a model.

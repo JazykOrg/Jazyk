@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-api-and-agents-nrb8~req:document-sets-project-ypkp
+verdict: consistent
+statements:
+  req:document-sets-api-and-agents-nrb8: 57137594016f959f
+  req:document-sets-project-ypkp: 1b21c539d46200ad

@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-slash-commands-kssh
+statement: ACP build tool rows use namespaced IDs, action-oriented titles, raw arguments and completed result or rule failure updates.
+entities:
+- ent:acp-chat-commands-and-updates
+- ent:session
+- ent:build
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/slash-commands
+  quote: |-
+    Each graph tool call flows as `tool_call` titled by the decision, not the tool
+      name: `add entity store`, `coverage /tiny covered`. When the result settles what
+      happened, the completed `tool_call_update` retitles the row (`added entity
+      ent:store` against `updated entity ent:store`) and carries the output; a failed
+      call carries the violated rule. The raw arguments ride as the row's input. Ids are
+      namespaced per session (`jazyk:<label>:<n>`), so a chat session's own calls never
+      collide with the build's in the client's tool-call table.

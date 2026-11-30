@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-durable-execution-3xhe~req:split-view-what-the-gate-does-1x6c
+verdict: consistent
+statements:
+  req:hosted-runtime-durable-execution-3xhe: 4f866d879b82c89c
+  req:split-view-what-the-gate-does-1x6c: ff4513c994302337

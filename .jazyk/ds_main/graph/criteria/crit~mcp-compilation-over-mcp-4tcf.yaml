@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-4tcf
+requirement: req:mcp-compilation-over-mcp-e8d2
+statement: MCP mutations are staged in the selected batch and obey the same locality and mutation gates as in-process sessions.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: The write tools stage into the changeset, validated by the same [gates](../compiler/graph.md#validation-gates) a session faces, scoped to the batch's locality the same way.

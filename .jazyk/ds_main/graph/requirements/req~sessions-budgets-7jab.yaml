@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-budgets-7jab
+statement: Model context is 131072 tokens. Reserve up to a default 65536 tokens of output and compact at 80 percent of the remaining input budget.
+entities:
+- ent:session-execution
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: '- Model context: 131072 tokens, separate from the character budget of the loaded graph. Reserve the requested output allowance before deciding to compact history. The default output allowance is 65536 tokens, including reasoning. Provider ceilings and explicit lower settings still apply. Compaction starts at 80 percent of the remaining input allowance.'

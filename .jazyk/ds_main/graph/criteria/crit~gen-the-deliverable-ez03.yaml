@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-deliverable-ez03
+requirement: req:gen-the-deliverable-63m6
+statement: Given the selected document set has an empty Source selection, the board does not derive generation work for that set.
+given: Given the selected document set has an empty Source selection,
+then: the board does not derive generation work for that set.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-deliverable
+  quote: '- An empty `source` leaves the set without a generation scope.'

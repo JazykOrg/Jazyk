@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-answers-nx9g
+requirement: req:diagnostic-answers-m2w5
+statement: After recording a human answer, re-detection of the same rule and subjects preserves that answer and does not reopen a human question for it.
+kind: negative
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/answers
+  quote: '- An `answer` is a human record, like `triage`: the compiler never overwrites it, and a re-detected condition on a node that carries one is not re-asked. A rejected suggestion stays rejected across rebuilds.'

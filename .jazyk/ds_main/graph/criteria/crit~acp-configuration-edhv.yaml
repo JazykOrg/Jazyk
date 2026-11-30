@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-configuration-edhv
+requirement: req:acp-configuration-9zzm
+statement: Give CLI, environment, project and global distinct ACP settings and inspect resolution under inheritance and goal kind or class executor selection.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/configuration
+  quote: |-
+    The `[acp]` section of `jazyk.toml`, the global `~/.jazyk/config.toml`, the
+    `JAZYK_ACP_AGENT` environment variable, and the `--agent` flag resolve per field like
+    the [LLM settings](../compiler/project-settings.md#llm) do. The `[executors]`
+    section overrides the profile per goal kind or class ([executors](#executors)). See
+    [project settings](../compiler/project-settings.md#acp).

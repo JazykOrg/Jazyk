@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-ripple-g8m2
+statement: Ripple prints one line for one resolved goal and a named, counted group with indented target and justification rows for a multi-goal batch.
+entities:
+- ent:cli-graph-inspection
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-ripple
+  quote: 'A session that resolved one goal prints as one line, as above. A batch that resolved several prints a header naming the kinds and the count, then one line per goal with its target and its justification, indented under it:'

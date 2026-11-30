@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-mutations-2203
+requirement: req:graph-mutations-b32r
+statement: Given two candidate requirements differ in capitalization and ordinary punctuation but another reverses their comparison operator, normalization matches the first two and distinguishes the changed operator.
+given: Given two candidate requirements differ in capitalization and ordinary punctuation but another reverses their comparison operator,
+then: normalization matches the first two and distinguishes the changed operator.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: For requirements the natural key is entity scopes plus the punctuation-insensitive `statement`, so a punctuation or spacing edit to a sentence matches its existing requirement and refreshes the `statement` and `quote` in place. Punctuation-insensitive means case, spacing, and punctuation fall away; a comparison operator, a sign, and a decimal point stay, so `under 30 s` and `under 3.0 s`, or `> 30` and `< 30`, are different statements. A derived requirement keys on its punctuation-insensitive `statement` within its `from` set; a decreed one keys on the statement alone.

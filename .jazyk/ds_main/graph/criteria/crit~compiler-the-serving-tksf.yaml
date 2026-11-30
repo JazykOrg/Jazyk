@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-serving-tksf
+requirement: req:compiler-the-serving-5fjg
+statement: Given a native worker uses Jazyk's built-in ACP profile with no advertised HTTP capability, the injected MCP serving uses stdio and exposes the shared compiler tool registry.
+given: Given a native worker uses Jazyk's built-in ACP profile with no advertised HTTP capability,
+then: the injected MCP serving uses stdio and exposes the shared compiler tool registry.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-serving
+  quote: |-
+    The serving exposes the same [tool registry](./tools.md) to every session. Hosted and
+    browser sessions call it in process. Native [ACP worker sessions](../frontends/acp.md#worker-sessions)
+    receive an injected MCP serving. Jazyk defaults to stdio for its built-in ACP agent,
+    which does not advertise HTTP capability. Standalone agents can connect to `jazyk mcp`
+    over stdio.

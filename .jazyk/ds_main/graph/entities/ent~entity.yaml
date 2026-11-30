@@ -1,0 +1,52 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:entity
+name: Entity
+not_about:
+- req:benchmark-graded-skills-ksqe
+- req:bind-hints-b3ra
+- req:bind-the-bind-goal-fdst
+- req:bind-the-bind-goal-q9f7
+- req:bind-what-the-model-sees-82gv
+- req:bind-when-binding-runs-wec7
+- req:cases-case-format-a590
+- req:cases-derived-goals-twy1
+- req:cli-jazyk-docsgen-f49h
+- req:cli-jazyk-status-k5ba
+- req:compilation-checks-fq08
+- req:compiler-outputs-zdxn
+- req:context-axes-ce6k
+- req:declare-edges-9de7
+- req:declare-edges-batching-6dcn
+- req:declare-edges-created-when-cxs1
+- req:declare-edges-gate-x2cp
+- req:declare-edges-sxpk
+- req:declare-edges-what-the-model-gye2
+- req:dedupe-candidates-c7k3
+- req:dedupe-candidates-ps10
+- req:dedupe-candidates-the-lookalike-ta54
+- req:dedupe-candidates-tools-fd7e
+- req:dedupe-candidates-verdicts-are-4kc8
+- req:derive-criteria-created-when-zp2x
+- req:derive-criteria-readiness-v6f7
+- req:derive-criteria-what-the-model-w66v
+- req:diagnostic-rules-catalog-3r9f
+- req:diagrams-authored-intent-c6hp
+- req:diagrams-drill-down-gdd9
+- req:diagrams-drill-down-pvej
+- req:diagrams-lifting-and-collapse-ccnd
+- req:diagrams-the-emitters-5w9m
+- req:docsgen-diagrams-on-entity-pages-gzam
+- req:docsgen-glossary-y4gy
+- req:docsgen-navigation-without-rd0w
+- req:docsgen-plain-english-lint-q2a9
+- req:docsgen-ratification-proposals-12en
+- req:docsgen-ratification-proposals-571e
+- req:docsgen-ratification-proposals-tf6c
+- req:gen-coverage-as-a-graph-query-vgvv
+definition: An entity is a graph node for one domain concept. It carries the concept’s living definition and records its source mentions, attributes and containment where documented.
+parent: ent:semantic-graph
+mentions:
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: Entities nest in one containment tree

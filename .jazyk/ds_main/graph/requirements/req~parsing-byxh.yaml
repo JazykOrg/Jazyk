@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-byxh
+statement: Deterministic, format-specific parsing projects source files into graph section trees and whole-file envelopes for subsequent compiler stages.
+entities:
+- ent:parser
+- ent:graph-store
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing
+  quote: |-
+    Parsing turns a source document into a section tree. It is deterministic, format-specific
+    code. No LLM is involved. Parsing is the only stage that reads source files; everything
+    downstream works on sections in the [graph store](./graph.md#storage-layout),
+    including whole-file envelopes for opaque inputs.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-bind-goal-6fkx
+statement: The bind gate checks that the recorded row matches the live requirement hash and carries current test artifacts with declared names or valid criteria-file YAML.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: '`record_binding` is the gate. The goal resolves when a current row is recorded (its `hashes.requirement` equals the live statement hash, and the test artifact exists and contains the declared name; for an `llm` row, the criteria file has valid YAML IDs, a current statement hash, and a verdict contract),'

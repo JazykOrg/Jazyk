@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:review-entity-hints-5dy0
+statement: Review hints include changed requirements and fields, likely name variants, and related but distinct concepts. A shared word alone proves nothing.
+entities:
+- ent:entity-review
+sources:
+- doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/hints
+  quote: 'Computed by the harness and rendered under the goal block: - The changed requirements (ids and statements) and the fields that changed since the last review, from the finding''s `detail`. - Lookalike candidates from the name index, partitioned: name-similar (`ent:<slug> (<name>): <definition>`, a variant or a synonym, a merge when they are one concept), and related but separate (a name that extends this one or that this one extends: a field, a part, a child concept, never a merge suggestion by default). A shared word proves nothing.'

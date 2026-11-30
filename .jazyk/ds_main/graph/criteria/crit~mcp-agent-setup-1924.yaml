@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-1924
+requirement: req:mcp-agent-setup-pf4x
+statement: Detection considers installed extension and JetBrains plugin directories, including bundled plugins. CLI detection applies across IDEs; extension detection applies only to its IDE.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: Extensions are looked up in the IDE's extension folder (`~/.vscode/extensions`, `~/.cursor/extensions`); JetBrains plugins in the IDE's user plugin folder and in its bundled plugins. An agent detected through its program counts in every IDE; one detected through an extension or plugin counts in the IDE that has it.

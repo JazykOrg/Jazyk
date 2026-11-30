@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-browser-setup-handoff-hzj2
+statement: Endpoint setup supplies a browser URL and posts form fields through navigation to a one-use local callback nonce independent of project APIs. The add command can omit a name.
+entities:
+- ent:acp-chat-provider-setup
+- ent:session
+- ent:gui
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/browser-setup-handoff
+  quote: |-
+    Chat replies include the setup URL. Endpoint setup opens a hosted form that collects the endpoint name, URL, model
+    and key. It submits by browser navigation to a one-use local callback, with no
+    localhost fetch. The callback nonce grants no access to the project API. `/jazyk openai add` needs no argument.

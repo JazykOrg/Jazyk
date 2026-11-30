@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-gate-6ng1
+statement: Re-point detail without dropping unrelated entity references. State splits move transition subjects and preserve all original states across resulting machines. The original target survives and every requirement retains an entity.
+entities:
+- ent:entity
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/gate
+  quote: '- A re-point is a swap, checked as staged: `entities` replaces the target with the sub-entity and keeps every other entity the statement names (`entities-dropped` otherwise, the refusal carrying the list to send). A statement about the Session and the Database that moves to the data model still names the Session and the Database. - For the state limit: each staged sub-entity is the `transition.subject` of at least one re-pointed transition statement, and no state is merged away: the union of the states across the target''s machine and the sub-entities'' machines after the split is the union before it ([derivation](../model/state-machine.md#derivation)). - The target survives: no `delete_entity` or `merge_entities` on it, and no requirement loses its last entity.'

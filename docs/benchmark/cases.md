@@ -87,6 +87,8 @@ Cases exist for twelve goal kinds: the four the landing graded first
   A case with `steps` is a replay: `jazyk benchmark` skips it and `jazyk replay` runs
   it.
 
+Benchmark case format: The benchmark case format declares named fixtures, goals, assertions and case selectors.
+
 ## Checks
 
 Every check is one object with one key. An entity is named by id or by exact name or
@@ -105,6 +107,10 @@ Graph checks:
   tombstoned or redirected.
 - `requirementExists {statementPattern, entity?}`: a requirement whose `statement`
   matches the pattern exists, referencing the entity when one is named.
+- `requirementMerged {ids, sources}`: exactly one of the two distinct original
+  requirement IDs survives. The absorbed ID redirects to the survivor. The survivor
+  retains each listed `{section, quote}` source, and each quote locates verbatim in
+  its section, ignoring whitespace.
 - `criteriaMatching {pattern, requirement?, min?, max?}`: the number of criteria whose
   own statement matches the pattern (of one requirement, when named) is within bounds.
   `max: 0` over a pattern names a kind of criterion that must not appear.
@@ -197,20 +203,25 @@ point), which no test the model writes grades:
   modules that are not tests says the deliverable has one entry point and no duplicate
   of it. See [gen-node](./cases/gen-node.md).
 
+Deterministic grading: Deterministic grading evaluates observed sandbox evidence against the case assertions after the session finishes.
+
 ## Execution
 
 - Each case runs in a fresh sandbox store seeded from `given`. The project graph is
   never touched.
-- The harness runs exactly one session holding one goal: `goal.kind` on
-  `goal.target`, with the kind's [toolset](../compiler/tools.md#toolsets), the
-  session [budgets](../compiler/sessions.md#budgets), and the
-  [validation gates](../compiler/graph.md#validation-gates). The session prompt is
-  the one a build assembles ([the prompt](../compiler/sessions.md#the-prompt)); the
-  goal's gate runs at `mark_goal_done` and at `done` exactly as in a build
+- For a regular benchmark turn the harness runs one session for `goal.kind` on
+  `goal.target`. It assembles the build's
+  [prompt](../compiler/sessions.md#the-prompt),
+  [toolset](../compiler/tools.md#toolsets) and
+  [budgets](../compiler/sessions.md#budgets). The
+  [goal gate](../compiler/graph.md#validation-gates) runs at `mark_goal_done` and
+  `done` as in a build
   ([resolving, failing, parking](../compiler/sessions.md#resolving-failing-parking)).
-- Checks run after the session commits. An aborted session fails the case with the
-  abort reason; its checks are skipped and count as failed. A goal marked failed fails
-  the case the same way, with the model's reason. See [runs](./benchmark.md#runs).
+  A `verify` benchmark runs the LLM judge against a planted ledger row.
+- Checks run after accepted execution and after any staged graph mutations have
+  committed. An aborted session fails the case with the abort reason. A goal
+  marked failed fails the case with the model's reason. In both outcomes the
+  checks are skipped and count as failed. See [runs](./benchmark.md#runs).
 
 ### Derived goals
 

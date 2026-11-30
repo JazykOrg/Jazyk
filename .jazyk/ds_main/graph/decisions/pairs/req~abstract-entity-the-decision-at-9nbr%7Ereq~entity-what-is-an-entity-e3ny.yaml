@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-the-decision-at-9nbr~req:entity-what-is-an-entity-e3ny
+verdict: consistent
+statements:
+  req:abstract-entity-the-decision-at-9nbr: 3ce994992ecc738a
+  req:entity-what-is-an-entity-e3ny: 19e4f8b376ba2a7a

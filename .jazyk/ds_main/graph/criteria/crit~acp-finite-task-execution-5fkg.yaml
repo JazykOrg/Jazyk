@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-finite-task-execution-5fkg
+requirement: req:acp-finite-task-execution-z3en
+statement: Inspect task tools before compilation and run tasks in separate fixture sessions. Check owner fencing across prompts, durable stop intent before downstream cancellation, and eligible observer import after disconnect.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/finite-task-execution
+  quote: |-
+    The native IDE proxy injects the shared task tools into its chat serving. Tasks
+    can run before graph compilation. Each session owns a separate cancellation fence.
+    `session/cancel` persists stop intent for its child runs before forwarding the
+    notification to the downstream agent. A later prompt does not revive cancelled runs.
+    Independent runs and other sessions remain separate. Remote observers carry the
+    same ownership and finish importing eligible products after the client disconnects.

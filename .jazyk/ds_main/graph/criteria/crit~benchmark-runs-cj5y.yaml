@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-runs-cj5y
+requirement: req:benchmark-runs-f7ms
+statement: Given case grading uses the fixture's intended valid solution, there is no fixture-internal impossible prerequisite preventing its expected assertions from passing.
+given: Given case grading uses the fixture's intended valid solution,
+then: there is no fixture-internal impossible prerequisite preventing its expected assertions from passing.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/runs
+  quote: Every fixture is resolvable by design, so a failure claim measures the model, not the fixture.

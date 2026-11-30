@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-node-kinds-sqm6
+requirement: req:model-node-kinds-6rxe
+statement: Inspect an authored domain concept after assigning its definition, stereotype, attributes and container. The entity record carries these values and uses one explicit parent.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: 'Entity: a domain concept with one living `definition`, a free-form `stereotype`, a `parent` in one containment tree, and `attributes`.'

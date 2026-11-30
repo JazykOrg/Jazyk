@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-plain-english-lint-8bg0
+statement: Generated source links account for set-directory depth when reaching project files. Links within derived output remain relative to their own set.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/plain-english-lint
+  quote: Generated source links account for the document set directory. A page directly under `.jazyk/<set-id>/docsgen/` reaches project files with `../../../`. Links within the same graph output remain relative to that set's store.

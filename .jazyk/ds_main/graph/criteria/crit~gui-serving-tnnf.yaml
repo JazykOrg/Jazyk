@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-serving-tnnf
+requirement: req:gui-serving-tj6b
+statement: Try Host headers using the loopback host names and bound port, an absent Host, and other host names. Check acceptance for the permitted cases and 403 outside them.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: 'Every request must name the server by a loopback host: its `Host` header is `127.0.0.1`, `localhost`, or `[::1]` with the bound port. Any other `Host` is refused with `403`, token or not. A request without `Host` (an HTTP/1.0 tool) passes.'

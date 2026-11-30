@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-escalation-h1nr
+statement: A session that spends no tokens consumes none of the goal’s attempts.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/escalation
+  quote: 'A session that failed without spending a token never counts as its goals'' attempt: the model never saw them, so their four attempts stay theirs. A novel build under an exhausted quota had parked goals on attempts no model made, 302 in its last minutes.'

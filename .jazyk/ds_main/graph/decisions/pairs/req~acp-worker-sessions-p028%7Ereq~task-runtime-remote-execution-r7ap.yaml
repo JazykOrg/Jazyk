@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-worker-sessions-p028~req:task-runtime-remote-execution-r7ap
+verdict: consistent
+statements:
+  req:acp-worker-sessions-p028: 1965cb5779ccaffe
+  req:task-runtime-remote-execution-r7ap: 81b29b5ec44053d8

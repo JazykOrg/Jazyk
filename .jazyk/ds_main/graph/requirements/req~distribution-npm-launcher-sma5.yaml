@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-npm-launcher-sma5
+statement: Windows extraction uses System32/tar.exe. Platform package metadata declares OS, CPU and Linux libc, and optional dependencies match the launcher version exactly.
+entities:
+- ent:native-distribution
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/npm-launcher
+  quote: Windows extraction uses the built-in `System32/tar.exe`, independent of a Git Bash installation. Platform packages declare `os`, `cpu`, and Linux `libc`. All optional dependencies use the exact launcher version.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-derivation-sqr2
+requirement: req:state-machine-derivation-6jcs
+statement: A requirement transition names a subject absent from its entities. The transition is refused by the gate.
+when: A requirement transition names a subject absent from its entities.
+then: The transition is refused by the gate.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/derivation
+  quote: '- Every requirement whose `transition.subject` is the entity contributes one transition. The gates guarantee the subject is listed in the requirement''s `entities` and exists.'

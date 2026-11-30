@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:requirement-identity-a8gt~req:statements-declarative-prose-hekf
+verdict: consistent
+statements:
+  req:requirement-identity-a8gt: aecbc860ff96dea1
+  req:statements-declarative-prose-hekf: d052dcec623f2c66

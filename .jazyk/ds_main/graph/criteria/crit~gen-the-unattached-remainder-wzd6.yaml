@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-unattached-remainder-wzd6
+requirement: req:gen-the-unattached-remainder-wse3
+statement: Given an owned implementation file has no traceability markers, recording reports markerless and does not use its raw ratio as informative site evidence.
+given: Given an owned implementation file has no traceability markers,
+then: recording reports markerless and does not use its raw ratio as informative site evidence.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/invented-choices/the-unattached-remainder
+  quote: |-
+    - `markerless`: no site anchors any line of the owned files. The medium carries no
+      traceability markers (a Markdown handbook, a slide deck), so every line reads as
+      unattached and the ratio says nothing; the `record_generation` reply's note says so
+      instead of reporting an invented remainder of one.

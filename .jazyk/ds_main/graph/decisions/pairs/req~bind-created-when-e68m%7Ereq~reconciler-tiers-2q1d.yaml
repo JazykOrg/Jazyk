@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-created-when-e68m~req:reconciler-tiers-2q1d
+verdict: consistent
+statements:
+  req:bind-created-when-e68m: 7ccc52ca17b25e61
+  req:reconciler-tiers-2q1d: d2f6e67f2feb6049

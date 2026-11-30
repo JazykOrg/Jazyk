@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-a-test-that-could-not-run-xhfw
+requirement: req:gen-a-test-that-could-not-run-8gj6
+statement: Given a selected programmatic test executes to completion and returns an ordinary failing status, verification records the reported fail verdict rather than classifying the exit as a launch failure.
+given: Given a selected programmatic test executes to completion and returns an ordinary failing status,
+then: verification records the reported fail verdict rather than classifying the exit as a launch failure.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/runners/a-test-that-could-not-run-says-nothing
+  quote: |-
+    Anything else is a real verdict. A row that fails on its own assertion, beside rows
+    that pass, is exactly what verification is for.

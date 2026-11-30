@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:protocol-compatibility-7qbn~req:protocol-discovery-3vht
+verdict: consistent
+statements:
+  req:protocol-compatibility-7qbn: 59a398288432621e
+  req:protocol-discovery-3vht: 4cb2156453b18120

@@ -1,0 +1,28 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:review-entity-created-when-wjr5
+requirement: req:review-entity-created-when-q54n
+statement: Commit a supported entity review repair and reload. Its saved review uses the final fact hash and the operation does not reopen itself.
+kind: positive
+source:
+  doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/created-when
+  quote: |-
+    Resolving the goal writes the entity's decision to
+    `graph/decisions/reviews/<entity>.yaml`. The decision records the result's fact hash,
+    so the session's own repairs do not reopen the goal.
+
+    ```yaml
+    # Jazyk decision: an entity reviewed against its requirements. Written by jazyk.
+    # yaml-language-server: $schema=https://jazyk.org/schemas/review.json
+    id: ent:order
+    facts: 554cea9f27e74ea7
+    ```
+
+    Mutations on other entities (a neighbor added to a statement's `entities`) change their
+    own hashes as usual. A `dual-write` commit and an accepting `ratify` commit write the
+    review decision of each entity they touch: a human edit is the review, and the mention
+    the landed sentence adds is the quote the person confirmed
+    ([edit paths](../compilation.md#edit-paths)). A revised statement still changes its pair
+    decisions' hashes, so its pairs are judged; a retract changes the entity's hash as
+    usual.

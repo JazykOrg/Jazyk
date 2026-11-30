@@ -1,0 +1,11 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:document-set
+name: Document set
+not_about:
+- req:decision-only-checkpoint-prepare-c17j
+- req:gui-api-z818
+- req:gui-workflow-jobs-t1rk
+- req:jazyk-folder-open-changeset-8etn
+definition: A document set is a named project scope with its own graph, ledger, diagnostics, diagrams and compile state.
+parent: ent:jazyk

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-how-it-works-fp7r
+requirement: req:main-how-it-works-cc1f
+statement: Render a saved authored view selecting a known member set. Verify the resulting diagram includes the selected members and reflects a subsequent saved selection edit.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: 'Four authored kinds live in the [graph store](./compiler/graph.md): entities, requirements (free-form [statements](./compiler/concepts/statements.md), with verbatim quotes for obligations extracted from prose), [criteria](./compiler/model/criterion.md) (the observable evidence one requirement is met), and [views](./compiler/model/view.md) (what one diagram includes).'

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-change-records-mwj9
+statement: A failing implementation row is a diagnostic. Unprocessed body coverage independently derives section reconciliation.
+entities:
+- ent:dirty-set
+- ent:diagnostic
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/change-records
+  quote: 'A `failing` row (a `fail` verdict on implementing files) is a finding for the author, a diagnostic and never a goal. `reconcile-section` also derives from coverage: every section with a body of its own whose coverage is `unprocessed`.'

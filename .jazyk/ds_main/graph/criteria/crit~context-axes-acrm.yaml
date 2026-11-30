@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-axes-acrm
+requirement: req:context-axes-ce6k
+statement: A view’s members axis returns its ordered members, exclusions and collapse list. From an entity or requirement it returns the views containing that target.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/axes
+  quote: '`members`: from a view, its members in order, its exclusions, and its collapse list. From an entity or requirement, the views that include it.'

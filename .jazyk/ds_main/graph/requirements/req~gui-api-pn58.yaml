@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-pn58
+statement: '`GET /api/overview` reports the status rollup with verification counts and leaves board counts out.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/overview`: the same summary without the board counts, plus verification counts by [derived status](../consumers/gen.md#status-is-derived-never-stored). The viewer-style rollup, served live.'

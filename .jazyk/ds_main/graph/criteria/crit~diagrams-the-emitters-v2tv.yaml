@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-v2tv
+requirement: req:diagrams-the-emitters-37kz
+statement: For one measured timing lane, output includes its machine’s initial state and first measured result at the criterion bound. The unmeasured lane has no state marks at a fabricated time.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`timing`: measured criteria of the member requirements or the subject''s requirements, and the member entities that have a derived machine. The `title` is the first such requirement''s statement and id. Each entity is a `robust` lane: `@0` its initial state, `@<measure>` the state after the machine''s first transition out of the initial state. The lane shows only what the measure governs. A timing view is always curated; over a subject with no time measure the lane draws with no marks.'

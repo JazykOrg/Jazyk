@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:identity-the-natural-key-under-xekj
+statement: Flip detection watches natural keys that disappear and reappear or alternate compile/GC shapes and reports unstable extraction or derivation.
+entities:
+- ent:graph-store
+- ent:compiler
+sources:
+- doc: docs/compiler/concepts/identity.md
+  section: /identity/the-natural-key-under-containment
+  quote: |-
+    The natural key is also what flip detection watches: a key deleted and recreated across
+    builds is `unstable-extraction`, and a key that compile and GC goals flip between two
+    shapes is `unstable-derivation`. See [flip detection](../reconciler.md#flip-detection).

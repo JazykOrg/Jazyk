@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:lsp-multiple-anchors-of-one-p60y~req:lsp-rvaw
+verdict: consistent
+statements:
+  req:lsp-multiple-anchors-of-one-p60y: 57d1fda7c8cf4c1b
+  req:lsp-rvaw: 680d3e4ec7f819cc

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:verify-hints-cwct
+requirement: req:verify-hints-ah6z
+statement: Open a verification package for a programmatic row with a prior result and an associated build. The hints expose the last evidence, configured command and cwd, and build prerequisite.
+kind: positive
+source:
+  doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/hints
+  quote: '- The reason and the previous verdict with its evidence. - For a programmatic row: the run command and `cwd`. For an `llm` row: the criteria file path and the implementing files. - The build when one exists. - The call that resolves the kind: `begin_verification` with this requirement, then `record_verdict`.'

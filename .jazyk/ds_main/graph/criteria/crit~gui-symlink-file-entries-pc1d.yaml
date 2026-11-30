@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-symlink-file-entries-pc1d
+requirement: req:gui-symlink-file-entries-sfw6
+statement: List a valid link and a dangling one, read the valid link, then delete it. The list distinguishes both, the read yields target bytes, and the target survives deletion.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/symlink-file-entries
+  quote: '`GET /api/project/files` includes `entryType: symlink` and `symlinkTarget` for links, including dangling links. File reads resolve target bytes. Deleting a file link removes the link, including a dangling link, and never deletes its target.'

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-the-subject-is-9rsx
+statement: Artifact requirements include delivery medium and format.
+entities:
+- ent:extraction
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/the-subject-is-whatever-the-documents-describe
+  quote: Format and medium. "All slides are under the Microsoft PowerPoint file format" yields "The slides are delivered in the Microsoft PowerPoint file format."

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:split-view-gate-e1ac
+statement: Original members must remain in the parent, structural collapse, staged child views or attributed exclusion. All original relationship contributions remain drawn on parent or a child. Each sub-view is linked and within limits.
+entities:
+- ent:diagram
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal/gate
+  quote: 'No member lost: every node the view listed before the session is still in its `members`, or hidden under a member the view collapses (structural kinds), or a member of a sub-view staged in this session, or listed in the view''s `excluded` with a note naming the view that holds it. - No arrow dropped: every relationship contribution among the original members is drawn in the view after lifting (direct, or inside a lifted arrow on a collapsed member), or drawn in a staged sub-view whose members hold both ends ([lifting and collapse](../diagrams.md#lifting-and-collapse)). - Every staged sub-view is linked to the view ([linking](#linking-sub-views)), and every sub-view is itself within its limits.'

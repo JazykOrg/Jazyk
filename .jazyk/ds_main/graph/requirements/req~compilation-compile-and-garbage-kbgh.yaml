@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-compile-and-garbage-kbgh
+statement: GC addresses excessive requirements, fan-out, and view membership, plus duplicates, missing edges, and view curation.
+entities:
+- ent:garbage-collection-goal
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: An entity over its requirement cap, a level over its fan-out ([fan-out](./reconciler.md#fan-out)), a view over its member cap, lookalike duplicates, missing edges, view curation.

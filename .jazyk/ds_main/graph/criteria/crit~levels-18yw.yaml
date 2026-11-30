@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-18yw
+requirement: req:levels-yx10
+statement: With a level beyond its active fan-out limit, derive structural garbage collection. When a derived grouping becomes undersized, the corresponding dissolve action becomes applicable.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels
+  quote: A level that grows too large draws garbage collection to regroup or split it; a grouping that shrinks too small dissolves.

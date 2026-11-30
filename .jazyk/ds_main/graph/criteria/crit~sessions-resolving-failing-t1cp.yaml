@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-resolving-failing-t1cp
+requirement: req:sessions-resolving-failing-yjtp
+statement: Given a staged mutation previews a goal within the current batch locality and the serving's tool and remaining budget, the preview exposes that goal as eligible to join the session.
+given: Given a staged mutation previews a goal within the current batch locality and the serving's tool and remaining budget,
+then: the preview exposes that goal as eligible to join the session.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/resolving-failing-parking
+  quote: 'A goal a staged mutation opens joins the running session when it lies in the batch''s locality, the toolset covers its kind, and the remaining budget fits it; the reply lists it, and the session resolves it like any goal in the batch ([bubbling](./reconciler.md#bubbling)). Dismissing a limit goal is a graph write, not goal state: the node''s own limit is raised with decree provenance ([per-node bumps](./graph.md#per-node-bumps)).'

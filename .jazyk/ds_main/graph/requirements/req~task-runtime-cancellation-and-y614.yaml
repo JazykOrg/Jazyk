@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-cancellation-and-y614
+statement: Cancel any active execution stage idempotently without usage requirement. Stop intent blocks dispatch and promotion. Signal process tree then terminate after grace; fixed deadline survives disconnect and detached children cannot retain the run.
+entities:
+- ent:task-execution
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/cancellation-and-limits
+  quote: Cancel is available while queued, provisioning, executing, collecting, or stopping. It is idempotent and does not require remaining usage. Stop intent prevents queued dispatch and further promotion. A supervisor signals the process tree, then forcibly terminates the environment after a bounded grace period. A detached child cannot keep the run alive. API/client disconnection does not remove the fixed deadline.

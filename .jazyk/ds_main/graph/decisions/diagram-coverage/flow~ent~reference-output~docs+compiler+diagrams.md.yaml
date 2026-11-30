@@ -1,0 +1,34 @@
+id: flow:ent:reference-output:docs/compiler/diagrams.md
+boundary:
+  target: ent:reference-output
+  parent: ent:renderer
+  scope: public
+  rule:
+    version: 1
+    family: flow
+    soft: 3
+    hard: 11
+target: ent:reference-output
+family: flow
+candidates:
+  req:diagrams-diagram-2-g3vs: e1d60ab9d2d8b79d
+  req:diagrams-diagram-2-yab1: e8dba085bf57e4ba
+  req:diagrams-diagram-3-b4cs: 3f27e7e75cca1eb1
+  req:diagrams-diagram-3-zw5c: cc46f6a2d4829285
+kinds:
+- activity
+- sequence
+- communication
+count: 4
+soft: 3
+hard: 11
+reason: The two reference component links describe service dependencies. The other two requirements describe alternate Order state transitions. The existing quoted component and state views explain their respective facts, and the sources give no flow combining them.
+ruleVersion: 1
+provenance:
+  derived:
+    from:
+    - req:diagrams-diagram-2-g3vs
+    - req:diagrams-diagram-2-yab1
+    - req:diagrams-diagram-3-b4cs
+    - req:diagrams-diagram-3-zw5c
+    reasoning: The two reference component links describe service dependencies. The other two requirements describe alternate Order state transitions. The existing quoted component and state views explain their respective facts, and the sources give no flow combining them.

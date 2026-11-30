@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:alignment-phases-fb95
+statement: One-to-one alignment first matches exact identities. Matching reference stays unchanged; new reference moves. Ambiguities prioritize same document, parent and nearer sibling order.
+entities:
+- ent:parser
+- ent:graph-store
+sources:
+- doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/phases
+  quote: |-
+    Each phase consumes its matches. A section is matched at most once.
+
+    1. Exact. An old and a new section with the same identity. Same reference →
+       `unchanged`. New reference → `moved`. When several candidates share an identity,
+       the pairing prefers the same document, then the same parent, then the nearest
+       sibling `order`, so two identical sections that both moved pair one to one.

@@ -89,6 +89,65 @@ fn a_clean_store_derives_zero_goals() {
 }
 
 #[test]
+fn source_diagram_waits_for_release_gated_extraction() {
+    let mut store = settled_store();
+    let text = "```plantuml\n@startuml\nCart --> Item\n@enduml\n```\n";
+    let sections = crate::md::parse_sections(text);
+    let section = sections
+        .iter()
+        .find(|(_, section)| section.kind == "diagram")
+        .map(|(reference, _)| reference.clone())
+        .expect("PlantUML section");
+    let doc = "diagram.md";
+    let hash = hash_hex(text);
+    let mark = Coverage {
+        state: "non-normative".into(),
+        note: Some("Illustrates existing obligations".into()),
+        claimed_by: Some("g3".into()),
+    };
+    let coverage = sections
+        .keys()
+        .filter(|reference| *reference != &section)
+        .map(|reference| (reference.clone(), mark.clone()))
+        .collect();
+    store.docs.insert(
+        doc.into(),
+        DocRecord {
+            content_hash: hash.clone(),
+            sections,
+            coverage,
+        },
+    );
+    let extraction = format!("g:reconcile-section:{doc}#{section}");
+    let diagram = format!("g:diagram-coverage:source:{doc}#{section}");
+    let project = project_for(&store);
+    let mut control = Control {
+        compile: "manual".into(),
+        ..control_auto()
+    };
+
+    let board = Board::derive(&store, &project, &control);
+    assert!(board.gated.contains(&extraction));
+    assert!(board.goal(&diagram).expect("source review").mandatory);
+    assert!(!board.is_ready(&diagram));
+
+    control.released.compile.insert(doc.into(), hash);
+    let board = Board::derive(&store, &project, &control);
+    assert!(board.is_ready(&extraction));
+    assert!(!board.is_ready(&diagram));
+
+    store
+        .docs
+        .get_mut(doc)
+        .unwrap()
+        .coverage
+        .insert(section, mark);
+    let board = Board::derive(&store, &project, &control);
+    assert!(board.goal(&extraction).is_none());
+    assert!(board.is_ready(&diagram));
+}
+
+#[test]
 fn goals_keep_their_identity_across_two_derivations_of_one_record() {
     let mut s = settled_store();
     record(

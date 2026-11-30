@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-generation-sessions-mkrc
+statement: Compaction checkpoints its new size. Another compaction over the limit requires growth of one fifth the context budget.
+entities:
+- ent:session-prompt
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: The post-compaction size is checkpointed. When the preserved context still exceeds the compaction threshold, another compaction requires growth of one fifth of the context budget. Reopening the same package cannot consume the request budget in repeated compactions.

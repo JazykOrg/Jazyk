@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-worker-sessions-gkyd~req:graph-a-fresh-checkout-p4sz
+verdict: consistent
+statements:
+  req:acp-worker-sessions-gkyd: 768a0feae4882363
+  req:graph-a-fresh-checkout-p4sz: dc2ed74c4f4fbbe1

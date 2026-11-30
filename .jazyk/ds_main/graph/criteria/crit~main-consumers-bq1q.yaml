@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-consumers-bq1q
+requirement: req:main-consumers-m3md
+statement: Invoke a downstream consumer for an entity with saved graph requirements. It uses those facts as inputs instead of requiring them to be extracted again.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/consumers
+  quote: Consumers work from the graph to do useful work downstream.

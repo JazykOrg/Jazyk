@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-incremental-regeneration-gc94
+statement: Force bypasses unchanged generation skips. Recording removes old owned files omitted from the new manifest after snapshotting, while preserving shared files, support, other test artifacts, and files outside current Source.
+entities:
+- ent:incremental-regeneration
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/incremental-regeneration
+  quote: |-
+    `--force` regenerates everything. A regeneration overwrites the entity's recorded file
+    set: files the previous generation recorded that the new manifest omits are removed
+    from the deliverable (snapshotted first, see below), so a test file under a new name
+    does not leave its predecessor behind. `record_generation` does the removal, whichever
+    worker records, and names the removed files in its reply; a file another entity also
+    records, a support file, or another row's test artifact is never removed. A file
+    outside current Source, including any set's Documents, is never removed by
+    predecessor cleanup.

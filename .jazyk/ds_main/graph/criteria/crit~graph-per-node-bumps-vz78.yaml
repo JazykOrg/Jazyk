@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-per-node-bumps-vz78
+requirement: req:graph-per-node-bumps-eq36
+statement: Given a person bumps a node's soft limit, the node stores the threshold as a decree and the journal records the change.
+given: Given a person bumps a node's soft limit,
+then: the node stores the threshold as a decree and the journal records the change.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/per-node-bumps
+  quote: 'Dismissing a limit goal is a graph write, not goal state. `bump_limit` sets `limits: {<limit>: n}` on the node, with decree provenance recorded in the journal (`kind: decree`).'

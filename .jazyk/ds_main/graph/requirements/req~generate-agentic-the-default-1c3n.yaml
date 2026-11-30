@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-agentic-the-default-1c3n
+statement: Begin generation returns its entity scope, fact hash, medium, build, changes, ownership groups, shared files, existing tests, criterion names, diagnostics and neighborhood.
+entities:
+- ent:generation
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/what-the-model-sees/agentic-the-default
+  quote: '1. `begin_generation({entity})` answers with the package (and the contract as `instructions` on a standalone serving): ```text entity, name, deliverable the target and where its files go factHash passed back on record_generation medium already decided; never re-decided build the recorded build (reuse and extend, never a second) runCommands the established toolchain; reuse it changed requirement ids added, removed, or reworded generatedFiles other entities'' files with what each holds; never write to them outside sharedWith sharedWith the entity''s component group: members whose files it may write and record too supportFiles the deliverable-wide files any session may rewrite buildEntry, buildError the build''s entry with its content; the standing failure, if any boundTests existing tests, one per criterion under criteriaTests; reuse valid checks, correct undocumented implementation assumptions, record fresh evidence ownershipNote a row already passing under another entity''s files is carried there: list it unchanged, record no file for it; a requirement another group''s file carries names that file on its row''s `files`; an entity whose rows are all carried records files: []; a group member''s file is shared requirementGroups each requirement with its statement, quote, openDiagnostics, criteria (id, statement, suggestedTestName) and testName (for a requirement with no criteria) contradicted, mediumWarning the disputed requirements; the medium''s standing divergence context the entity''s neighborhood (../context.md#rendering)'

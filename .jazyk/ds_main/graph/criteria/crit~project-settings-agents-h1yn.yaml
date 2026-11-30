@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-agents-h1yn
+requirement: req:project-settings-agents-gd7p
+statement: With `agents.block` omitted, inspect the managed Jazyk section in `AGENTS.md` and its imports in `CLAUDE.md` and `GEMINI.md`. All three are maintained.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/agents
+  quote: '`block` (default `true`): keep the [jazyk section of `AGENTS.md`](../frontends/agent-context.md#the-jazyk-section-of-agentsmd) and the `CLAUDE.md` and `GEMINI.md` imports. `false` stops every create and update. This is the only opt-out. Deleting a file or section does not opt out. Nothing already written is removed.'

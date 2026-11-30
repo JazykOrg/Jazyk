@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-s23v
+requirement: req:compilation-edit-paths-bbss
+statement: Inspect decompilation candidates for an unclaimed deliverable file. The candidate draft derives from the unclaimed report.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: The [unclaimed report](../consumers/bind.md#the-unclaimed-report) feeds decompile drafts.

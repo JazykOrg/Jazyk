@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-the-work-loop-fk9s
+requirement: req:mcp-the-work-loop-p1kb
+statement: Compile-only serving refuses ledger batches; bind and generate require generation tools, while verify requires verification tools.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: A compile-only serving refuses a ledger batch whose tools it does not serve. Bind and Generate use a generation serving. Verify uses a verification serving.

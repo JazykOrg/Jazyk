@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-coverage-d6m0~req:compilation-coverage-hd53
+verdict: consistent
+statements:
+  req:compilation-coverage-d6m0: f638f8ac3f118ec5
+  req:compilation-coverage-hd53: 704e1783fe1741c2

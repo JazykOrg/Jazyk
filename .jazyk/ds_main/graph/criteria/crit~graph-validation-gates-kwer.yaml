@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-validation-gates-kwer
+requirement: req:graph-validation-gates-dkw5
+statement: Given place_anchor uses a proposed anchor but supplies a replacement quote missing from the target section, the placement call refuses that replacement.
+given: Given place_anchor uses a proposed anchor but supplies a replacement quote missing from the target section,
+then: the placement call refuses that replacement.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: '`place_anchor` and `orphan_anchor` accept only the ids in the session''s proposals, and a `quote` passed to `place_anchor` must locate in the target section.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-krxx
+requirement: req:cli-jazyk-etfz
+statement: On a terminal, bare jazyk waits for confirmation with the available remembered target highlighted under Recent, naming its agent for an IDE. Enter opens that target. Setup omits Recent and asks for an IDE agent again.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk
+  quote: Bare `jazyk` opens the launcher and waits for confirmation. When the last target is available, the launcher highlights it under Recent. A remembered IDE shows its agent, for example `Zed with Claude Code`. Enter opens the highlighted target. `jazyk --setup` opens the menu without Recent and asks for the IDE agent again.

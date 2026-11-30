@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-committed-and-local-state-w33r
+statement: Committed set state contains the version, graph including open and resolved diagnostics, decisions, sources and ledger.
+entities:
+- ent:graph-store-format
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/committed-and-local-state
+  quote: 'Committed, per set: the top level of the set directory. `store.yaml`, the graph (diagnostics open and resolved, so a judgment stays sticky across checkouts), its decisions, `sources/`, and `gen/` ([the ledger](../consumers/gen.md#the-ledger)). The current state only: no work queue, no history.'
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: 'Its top level holds committed state only: `store.yaml`, the graph (`graph/entities/`, `requirements/`, `criteria/`, `views/`, `diagnostics/`, `redirects/`), its decisions (`graph/decisions/`), the sources (`sources/`), and the ledger (`gen/`).'

@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-build-rtzm
+statement: The shared build entry point is owned by the deliverable. It is distributed in goal packages and each relevant session updates it to assemble its part.
+entities:
+- ent:deliverable-build
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-build
+  quote: |-
+    - What the build runs is a [support file](#file-ownership-and-conventions), never an
+      entity's own file. One artifact is assembled from every entity's part, and an entry
+      point owned by the entity that happened to generate first would freeze the artifact
+      at that entity's part: no later session may write into it. So the entry belongs to the
+      deliverable, its current content travels in every goal package, and each session
+      returns it updated so the artifact includes its part too. The convention the entry
+      uses to include a part (a function it calls, a list it reads) is the generator's,
+      visible to every later session in the entry itself.

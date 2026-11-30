@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-naming-cyw0
+requirement: req:levels-naming-k01w
+statement: When no heading or source supports a proposed split, the staged result records why the boundary is a choice and leaves a ratification for the owner.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/naming
+  quote: 'A split the documents do not suggest is a choice. A model, view, controller split is an example: the documents may never mention it. The model states it as a choice in its reasoning, and the ratification proposal carries the choice to the owner, who writes it into the documents or declines it.'

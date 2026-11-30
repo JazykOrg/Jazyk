@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-tiers-2q1d
+statement: Binding waits for criterion evidence and no outstanding derivation for its owner. Generation waits for criteria and may precede binding, with explicit binding available.
+entities:
+- ent:readiness
+- ent:binding
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/tiers
+  quote: '- Within tier 4, `bind` on a requirement waits until the requirement carries at least one [criterion](./model/criterion.md) and its entity owes no `derive-criteria` (the evidence must exist before a test encodes it; the goal is `blocked {on: criteria}`), `generate` waits for its entity''s `derive-criteria`, but not for `bind`. A generation batch starts before binding-only work in the same locality, so source and tests can develop together. Explicit binding remains available.'

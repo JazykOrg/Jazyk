@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decompile-draft-goals-sj9t~req:decompile-inventory-b2jx
+verdict: consistent
+statements:
+  req:decompile-draft-goals-sj9t: affd841aef93864c
+  req:decompile-inventory-b2jx: 44ffe8fded7e5871

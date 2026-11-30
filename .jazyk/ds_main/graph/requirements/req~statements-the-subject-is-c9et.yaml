@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-the-subject-is-c9et
+statement: Artifact requirements include stated colors, fonts, sizes, measures, values, and wording.
+entities:
+- ent:extraction
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/the-subject-is-whatever-the-documents-describe
+  quote: 'Appearance and material facts. A stated value, color, font, size, measurement, or wording is an obligation on the thing it describes. "The primary color is #248555" yields "The slides use #248555 as the primary color." A stated fact is never "just a fact"; the document states it because the artifact must match it.'

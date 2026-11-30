@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-generation-makes-bound-ep8k
+requirement: req:bind-generation-makes-bound-6s8d
+statement: An entity with one requirement row reading unimplemented derives generate work even without a newly changed entity fact.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/generation-makes-bound-tests-pass
+  quote: '- Binding owns the tests. Generation owns the product. - The `generate` goals derive from bindings: an entity is generation work when its facts moved, or when any of its requirements'' rows is `unimplemented`.'

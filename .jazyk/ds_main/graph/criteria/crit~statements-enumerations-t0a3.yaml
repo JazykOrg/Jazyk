@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-enumerations-t0a3
+requirement: req:statements-enumerations-cqpc
+statement: Read the statement produced for an obligation naming a literal operation. The identifier and its code formatting survive extraction so binding can locate it.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/enumerations
+  quote: When a statement names an operation, command, field, or value by a literal identifier, the statement keeps that identifier verbatim, backticks included. Downstream binding searches code by the statement text, so a paraphrase that drops the name ("adds a new product") breaks the link to the code.

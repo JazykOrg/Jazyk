@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-execution-profile-2gqm
+statement: Stopping protected chat restores accepted checkpoint model history and preserves earlier inputs, assistant/tool results and full follow-up text. Mark pending calls interrupted. Never invoke a model, dispatch pending tools or restore staged mutations; checkpoint must match turn identity.
+entities:
+- ent:hosted-runtime
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: Stopping a protected chat restores its accepted model history from the execution checkpoint before saving the conversation. Earlier human requests, assistant messages, and completed tool receipts remain available to the next turn. A follow-up human message is included in full even when the stopped history ends with an earlier human message. Unanswered tool calls receive interrupted outcomes. Stop does not invoke a model, dispatch a pending tool, or restore staged MCP mutations. The checkpoint frame must match the running conversation and its turn identity.

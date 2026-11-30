@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-link-levels-jkrv~req:reconciler-tiers-1cm5
+verdict: consistent
+statements:
+  req:reconciler-link-levels-jkrv: e48f4fdd7e82b7b5
+  req:reconciler-tiers-1cm5: 26f7694e758048ce

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-change-records-n15m
+statement: A finding whose underlying condition clears needs no session.
+entities:
+- ent:dirty-set
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/change-records
+  quote: '- A finding whose evidence lapses on its own goes without a session: a `threshold-crossed` count falls back under its threshold, a requirement gains edges by any path.'

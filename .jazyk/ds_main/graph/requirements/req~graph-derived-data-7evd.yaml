@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-derived-data-7evd
+statement: Rendering reads committed views and facts, writes PlantUML and SVG under derived output, and writes no graph facts.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/derived-data
+  quote: 'Renderings under `derived/diagrams/` are derived too, one step further out: the renderer reads the committed views and facts and writes `.puml` and `.svg`, and stores nothing back.'

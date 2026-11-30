@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:place-anchors-hints-swnh
+statement: Placement hints include change kinds and similarity, each proposal’s best match and quote location, context loads, placement and orphan actions.
+entities:
+- ent:compile-goal
+sources:
+- doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/hints
+  quote: |-
+    Computed by the harness and rendered under the goal block:
+
+    - The proposal count and the section changes that explain them: `moved`, `split`,
+      `merged`, `edited`, `deleted`, each with its similarity
+      ([phases](../alignment.md#phases)).
+    - Per proposal: the anchor's kind (requirement or mention), the candidate count, and
+      whether the stored quote locates in the best candidate. `quote locates: yes` means
+      placing as-is is the likely outcome; `no` means the wording changed and
+      `reevaluate: true` or a fresh quote is likely.
+    - `load docs/<doc>#/<ref>` for a candidate section whose body is not in the loaded
+      set.
+    - The tools that resolve the kind: `place_anchor` with `reevaluate`, `orphan_anchor`.

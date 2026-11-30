@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-persisted-open-jg64
+requirement: req:control-plane-persisted-open-5z65
+statement: While a persisted worker has a staged target, the work record exposes a soft-lock hint for that target. After the worker detaches and the lease expires, the record remains inspectable with no active lock hint and may be explicitly adopted or discarded.
+kind: boundary
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/persisted-open-work
+  quote: Live work derives informational soft locks on its staged targets. Heartbeats stop when execution detaches. Expired records remain inspectable, unlocked and available for explicit adoption or discard.

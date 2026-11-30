@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-recoverable-changesets-6rzh
+statement: Disjoint staged fields merge, overlapping fields use the latest accepted writer under integrity gates, and done reports structured overwrites and sends notices to affected work.
+entities:
+- ent:mcp-work-loop
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/recoverable-changesets
+  quote: Disjoint fields merge and the later writer wins overlapping fields, subject to integrity gates. `done` returns structured overwrite details. Other affected open work receives notices on its next reply and at completion.

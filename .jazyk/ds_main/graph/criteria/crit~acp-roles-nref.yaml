@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-roles-nref
+requirement: req:acp-roles-skmy
+statement: Observe one downstream connection shared across eligible worker, chat and follow sessions in a build process. Inspect worker concurrency against the profile cap and verify parallel commit synchronization.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/roles
+  quote: |-
+    An ACP build process holds one connection per downstream agent it drives, with
+    several sessions open on it: worker sessions up to the profile's `max_sessions`,
+    chat and follow sessions beside them. Nothing arbitrates between processes: a CLI run
+    beside a GUI works the same board, and commits synchronize them
+    ([concurrent work](../compiler/control-plane.md#concurrent-work)).

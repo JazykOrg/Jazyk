@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-exact-pair-review-scope-m5ta
+requirement: req:mcp-exact-pair-review-scope-wxtn
+statement: Exact opening provides normal instructions and identifies each pair's endpoints, with each full statement and verbatim quote tuple represented only once or marked missing or redirected.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    An opening also returns the regular batch instructions. The endpoint dictionary
+    replaces the endpoint copies in the instructions' loaded context. Each entry in
+    `reviewScope` refers to its endpoints
+    through the pair target in its goal ID. `reviewEndpoints` holds each endpoint
+    once, with its full statement and verbatim quotes, or a missing or redirected
+    endpoint marker.

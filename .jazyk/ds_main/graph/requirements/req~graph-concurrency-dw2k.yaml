@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-concurrency-dw2k
+statement: Native commits serialize via an advisory OS lock released on exit. Lock acquisition times out with retryable store-busy and long holds are reported.
+entities:
+- ent:graph-commit-protocol
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/concurrency
+  quote: Writers take `.lock`, an advisory lock the operating system releases when its holder exits, so a crashed writer never leaves a stale lock and a waiter never overrides a live one. One changeset commits at a time. The lock is held only while one commit applies. A waiter waits at most `STORE_LOCK_WAIT` (30 seconds), then the write fails with `store-busy`, which is retryable and changes nothing. A commit holding the lock past `STORE_LOCK_HOLD` (60 seconds) is reported on stderr.

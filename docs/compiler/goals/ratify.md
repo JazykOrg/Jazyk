@@ -11,8 +11,8 @@ build with open ratifications is `converged, 2 blocked`, never silently done. Se
 - Class: compile. Readiness tier 4 ([the catalog](../reconciler.md#the-catalog),
   [readiness](../reconciler.md#readiness)). Blocked on a human: it is never ready for
   a session, it never blocks convergence, and it rides in the verdict as a count.
-- Unit: one fact: an entity, a requirement, or an attribute. Goal id
-  `g:ratify:<node id>`; an attribute's goal targets its entity and names the
+- Unit: a pending entity, requirement, criterion, or attribute. Goal id
+  `g:ratify:<node id>`. An attribute's goal targets its entity and names the
   attribute in `change`.
 - Skill: none. No contract paragraph: `prompts/` carries no `ratify.md`.
 
@@ -172,6 +172,8 @@ regained the children. The next build re-derives
 whatever the documents still support. A retract the store refuses lands nothing: the
 changeset is all or nothing, no answer is recorded on the proposal, and the refusal
 is the reply, so the proposal stays answerable once the reason is gone.
+
+Ratification: Ratification applies to derived and decreed graph facts. It can accept exact quoted support or retract the proposal in a deterministic changeset.
 
 ### Write the sentence by hand
 

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconcile-section-tools-rnjp~req:tools-toolsets-0tkg
+verdict: consistent
+statements:
+  req:reconcile-section-tools-rnjp: b5fec06a29cdc7ab
+  req:tools-toolsets-0tkg: b54c2abc2b3df509

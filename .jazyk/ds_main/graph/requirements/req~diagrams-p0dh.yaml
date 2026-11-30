@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-p0dh
+statement: Authored views capture questions, membership, and presentation intent. Renderer owns geometry.
+entities:
+- ent:diagram
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams
+  quote: A view records the question, membership and presentation intent chosen by a session or human. Geometry remains renderer-owned.

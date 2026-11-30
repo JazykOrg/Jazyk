@@ -32,7 +32,7 @@ single line. The trace keeps its condensed one-line summaries beside the full pa
 
 ## Read tools
 
-Every serving carries the read tools. The first four maintain the
+Graph-facing servings carry the graph read tools. The first four maintain the
 [loaded set](./context.md#the-loaded-set); the rest are lookups whose subject joins the
 loaded set as a stub.
 
@@ -105,6 +105,8 @@ loaded set as a stub.
   three judgment findings. This is the read surface for
   document health; without it an agent can only learn diagnostic state by reading the
   out directory off disk.
+
+MCP read tools: MCP read tools retrieve scoped graph and input evidence without staging graph mutations.
 
 ## Write tools
 
@@ -224,16 +226,16 @@ midway stages neither the grouping nor any reparent).
   anchor stale, and the target section's
   [`reconcile-section`](./goals/reconcile-section.md) goal lists it; a target section
   whose text differs from `sources/` reconciles anyway, moved statements included.
-  `reevaluate: true` drops the target section's hash in `sources/`, so its
-  `reconcile-section` goal derives and re-reads the anchor even when the quote locates;
-  nothing else records it. The `id` must be one of
-  the batch's proposals (`unknown-anchor` otherwise).
+  `reevaluate: true` records pending reevaluation. The target
+  `reconcile-section` goal re-reads the anchor even when the quote locates.
+  The `id` must be one of the batch's proposals (`unknown-anchor` otherwise).
 - `orphan_anchor({id})`: leave one proposed anchor homeless; it stays a stale anchor
   on its old document while that section still exists, for the
   [`reconcile-section`](./goals/reconcile-section.md) goal there to re-record or
-  delete. An anchor whose section is gone has nothing to stay on: the
-  [sweep](./graph.md#the-sweep) behind the commit deletes a requirement anchor
-  (`requirement-deleted`, journaled) and prunes a mention anchor. Same `id` rule.
+  delete. The [sweep](./graph.md#the-sweep) behind the commit removes a vanished source
+  location once no pending placement protects it. It records `requirement-deleted`
+  only when no other source or independent provenance remains. The sweep also
+  prunes vanished mention anchors. Same `id` rule.
 - `report_diagnostic({rule, severity, subjects, message, reasoning?, prompt?})`. `rule`
   is one of the judged rules: `contradiction`, `duplicate-entity`,
   `duplicate-requirement`, `missing-link`, `ambiguity`, `lint` for violations of the
@@ -253,8 +255,8 @@ midway stages neither the grouping nor any reparent).
   on the field. A diagnostic with an
   unanswered prompt opens the blocked [`answer`](./goals/answer.md) goal. The reply
   carries the finding's `id` (a re-report answers with the id it updates), and the
-  session's own staged findings are visible to `diagnostics`, `update_diagnostic`,
-  and `resolve_diagnostic`.
+  session's own staged findings are visible to `diagnostics` and `resolve_diagnostic`,
+  and to `update_diagnostic` on servings that expose it.
 - `update_diagnostic({id, prompt})`: replace the prompt on an open diagnostic (pass
   `null` to remove it). The finding itself is edited through `report_diagnostic`'s
   natural-key upsert; this tool only maintains the question. Never touches a human-set
@@ -270,12 +272,12 @@ midway stages neither the grouping nor any reparent).
   statement contradict each other, and the statement is the evidence. The rejection
   names the statements and asks for `covered`. A repeated call for the same section
   within one session replaces the earlier mark: a changeset carries at most one
-  coverage mark per section. A `covered` claim requires a requirement sourced from
-  that section; the `done` gate enforces it ([coverage](./compilation.md#coverage)).
-  A section reference naming a fenced block (`docs/steps.md#/steps/code-block-1`)
-  resolves to the section holding the block, in this tool and in every other: a block
-  owns no mark and derives no goal, its parent keeps the whole body, so the step
-  quotes anchor there and the parent's one mark covers the block
+  coverage mark per section. For prose, a `covered` claim requires a requirement
+  or criterion sourced from that section. The `done` gate enforces it
+  ([coverage](./compilation.md#coverage)).
+  A `code-block` reference (`docs/steps.md#/steps/code-block-1`) resolves to the
+  containing section. Its parent's one mark covers the block. A source diagram
+  keeps its own section reference and goal
   ([section tree](./parsing.md#section-tree)).
 
 There is no write tool for relationships or state machines. They are
@@ -301,6 +303,8 @@ There is no write tool for relationships or state machines. They are
   and resolves its ratification proposal (or removes that member from a shared
   proposal). Already quoted criteria must be re-sourced through `upsert_criterion`.
 - `delete_criterion({id, reason})`: a criterion the documents no longer support.
+
+MCP write tools: MCP write tools stage, validate and commit changes to authored graph facts and their provenance.
 
 ### Grouping tools
 
@@ -357,9 +361,11 @@ editable and deletable. Mutations stage behind the normal session gates.
 - `update_view({id, title?, members?, add_members?, remove_members?, query?,
   collapse?, exclude?, clear_excluded?, purpose?, description?, area?, relationships?, labels?,
   notes?, groups?, layout?, fragments?, links?, reasoning})` edits the authored
-  definition. Empty lists clear collections. Replacement and membership deltas
-  cannot be combined. `clear_excluded: true` clears prior exclusions before applying
-  `exclude`, so an empty list can remove all exclusions. Omitted fields remain unchanged.
+  definition. Empty lists clear collections. An empty `members` with a nonempty
+  `add_members` or `remove_members` counts as omitted. A nonempty `members` with
+  either nonempty delta is refused. `clear_excluded: true` clears prior exclusions
+  before applying `exclude`, so an empty list can remove all exclusions. Omitted
+  fields remain unchanged.
 - `delete_view({id, reason})` deletes the definition and its rendering, never its
   semantic facts. No recomputation recreates it.
 - `list_views({entity?, area?, kind?, offset?, limit?})` returns bounded summaries
@@ -427,11 +433,9 @@ graph mutation ([resolving, failing, parking](./sessions.md#resolving-failing-pa
   pair's verdict and does what the single calls it stands for would do, under the
   same gates:
   - `consistent`: stages nothing, marks the goal done with the justification.
-  - `duplicate`: stages a `duplicate-requirement` diagnostic on the pair (severity
-    `info`, `message` when given, else a line saying both are kept), then marks. The
-    same-document delete stays on `delete_requirement` plus `mark_goal_done`: a
-    delete deserves its own call and reason, and a `duplicate` entry whose two sides
-    quote one document is refused (`same-document-duplicate`) naming that route.
+  - `duplicate`: stages a requirement merge and marks the goal. The first side
+    survives; the merge preserves source locations from both sides. The same rule
+    applies to pairs from one document or several documents.
   - `contradiction`: stages a `contradiction` diagnostic on the pair with the entry's
     `severity` (`error` or `warning`, required), `message` (required), `reasoning`,
     and `prompt`, then marks; when an open `contradiction` already names both sides
@@ -444,7 +448,8 @@ graph mutation ([resolving, failing, parking](./sessions.md#resolving-failing-pa
     resolve is a `report_diagnostic` call.
 
   The reply lists one result per entry, in order: the goal, the verdict, and the
-  diagnostic id it staged or resolved, or the violated rule and the repair. An entry
+  diagnostic ID it staged or resolved, the surviving requirement ID for a merge,
+  or the violated rule and the repair. An entry
   the gate refuses stops nothing: the other entries land, and a refused entry leaves
   nothing staged. Nothing outside the batch's own goals is accepted, and a goal of
   another kind is refused (`wrong-kind`). Each accepted entry records one resolution
@@ -463,8 +468,8 @@ graph mutation ([resolving, failing, parking](./sessions.md#resolving-failing-pa
   `TODO`, under twelve characters) is refused as `bad-reason`, since a failed
   mandatory goal blocks convergence and one once landed by a slip. The commit files a
   `goal-failed` [diagnostic](./model/diagnostic.md) on the goal's target with the
-  reason, so the failure surfaces on the thing itself everywhere it renders, and no
-  goal derives on that target while it is open. A failed mandatory goal blocks
+  reason, so the failure surfaces on the thing itself everywhere it renders. The
+  failed goal stays closed while the diagnostic applies. A failed mandatory goal blocks
   convergence; a failed optional goal is recorded and stands
   ([parked and failed](./reconciler.md#parked-and-failed)).
 - `load_skill({name})` or `load_skill({names: [...]})`: load one or several
@@ -506,21 +511,23 @@ Dual-write tools (see [ACP](../frontends/acp.md#dual-write-tools) and
 [edit paths](./compilation.md#edit-paths)): a quote-provenanced fact lives in the prose,
 so a chat edit moves the prose and the graph together, or not at all:
 
-- `revise_requirement({id, new_text, statement?})`: locate the requirement's verbatim
-  quote in its source section, stage an `edit_doc_prose` replacing it with `new_text`,
-  and stage the requirement update (`quote: new_text`, plus `statement` when given) in
-  the same changeset. Commits atomically; the document's stored hashes absorb the edit
-  ([mutations](./graph.md#mutations)), so the edit does not dirty the document it just
-  changed. A quote that no longer locates is rejected with the section's current text
-  as repair guidance.
+- `revise_requirement({id, new_text, statement?, section?, quote?})` replaces the
+  selected verbatim source and its prose in one changeset. A requirement with
+  multiple sources needs a `section` (`doc#section`). Give the exact `quote` when that section
+  has several sources. Other locations stay attached. The update stores `new_text` as the
+  selected source quote and updates the statement when supplied. The document's
+  stored hashes absorb the edit ([mutations](./graph.md#mutations)). A stale
+  quote is refused with the current section text as repair guidance.
 - `add_requirement({doc, section, after_quote?, text, statement, entities})`: insert
   `text` into the section (after the located `after_quote`, or at the section's end)
   and stage the requirement sourced from it. The entities must exist; search before
   naming them.
-- `retract_requirement({id, reason})`: remove the requirement's sentence from the prose
-  and delete the requirement, one changeset. `retrace` derives where a view or instance
-  referenced it.
-- `edit_fact({id, field, value, note?, source?})`: set one authored field on one node
+- `retract_requirement({id, reason, section?, quote?})` removes the selected
+  sentence and source in one changeset. A requirement with multiple sources needs
+  a `section` (`doc#section`). Give the exact `quote` when that section has several sources.
+  Other locations stay attached. Removing the last source from a quoted requirement deletes it.
+  `retrace` derives where a view or instance referenced the deleted requirement.
+- `edit_fact({id, field, value, note?, source?, provenance?, decision?})`: set one authored field on one node
   (`statement`, `edges`, `transition`, `definition`, `stereotype`, `parent`,
   an attribute's `type` or `value` as `attributes.<name>.type` or
   `attributes.<name>.value`, a view's `members`). When the fact is
@@ -528,12 +535,12 @@ so a chat edit moves the prose and the graph together, or not at all:
   call carries the accepted sentence as `note`: the serving locates the quote and
   commits the prose replacement with the graph mutation as one dual write. A
   requirement with several sources requires the exact `source: {doc, section, quote}`.
-  The rewrite replaces only that source. Other sources remain attached. Without an
-  accepted sentence, or on a derived or decreed fact, the edit lands graph-only with
-  `decree` provenance (`note` becomes the decree's note), the decreed fact is a
-  `provenance-pending` finding, and the blocked [`ratify`](./goals/ratify.md) goal derives
-  with its [ratification proposal](./model/diagnostic.md#ratification-proposals). The
-  compiler never rewrites a source document without an accepted sentence. Ids,
+  The rewrite replaces only that source. Other sources remain attached. A graph-only
+  edit requires exactly one of derived `provenance` or an explicit human `decision`.
+  Model judgment uses derived provenance. A human decision records a decree.
+  The edit carries a [ratification proposal](./model/diagnostic.md#ratification-proposals)
+  and derives the blocked [`ratify`](./goals/ratify.md) goal. The compiler rewrites
+  prose only after the person accepts the sentence. Ids,
   `created`, `updated`, `mentions`, and provenance itself are never edited directly.
 - `retract_decree({id, reason})`: undo one decree. A node created by decree is deleted;
   a field decreed over a quoted fact returns to the prior value and source the decree's
@@ -562,6 +569,8 @@ Project tools (see [ACP](../frontends/acp.md#project-tools)):
   and model settings are not editable. `auto` for `workflow.compile` or
   `workflow.generate` is refused (`needs-human`): only a human switches a mode to
   `auto` ([control plane](./control-plane.md#modes-and-releases)).
+
+Conversational MCP tools: Conversational MCP tools apply authorized document and graph edits with preserved provenance and scoped repair.
 
 ## Agent tools
 
@@ -645,8 +654,9 @@ Compilation over MCP is goal-based: the agent claims goal batches from
 changeset exactly as an in-process session does. Several batches may be open per
 serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
 
-- `goals({})`: the board: every goal with its kind, class (`compile` or `gc`),
-  `mandatory`, target, unit, `change`, `cause`, state, hints, and
+- `goals({full?})` returns the board. The default compact reply summarizes counts,
+  ready batches, and blocked goals. `full: true` lists every goal with its kind,
+  class (`compile` or `gc`), `mandatory`, target, unit, `change`, `cause`, state, hints, and
   [readiness](./reconciler.md#readiness) (`ready`, or the blocking reason as a
   sentence), plus `gated` and `openBy` from the
   [control plane](./control-plane.md). The reply groups the ready goals into the
@@ -656,10 +666,10 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   id from an earlier generation names nothing. When no goal is open the reply carries
   the build [verdict](./compilation.md#convergence) with its counts instead; nothing
   to do is an answer.
-- `begin_goals({batch?, goals?, full?})`: claim the named batch (`batch`, an id from
-  the `goals` reply), or the named goals as one batch (`goals`, when they share a
-  locality and their kinds' executors agree), or with neither the next ready batch
-  (the highest ready tier, one locality, filled to the context budget:
+- `begin_goals({batch?, goals?, full?})` claims the named batch (`batch`, an ID from
+  the `goals` reply) or the scheduled batch containing all named `goals`. The reply
+  includes every goal in that batch. With neither selector it takes the next ready
+  batch (the highest ready tier, one locality, filled to the context budget:
   [batching](./reconciler.md#batching)). A `batch` the current board does not hold is
   refused, and the reply carries the current batches so the agent picks again without
   a second `goals` call. The claim reloads the store, syncs section trees in memory,
@@ -673,6 +683,8 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   `awaiting-release`. In a session's serving, which already holds its batch, the
   protocol line's `begin_goals({batch})` names that batch and answers with a short
   acknowledgement ([execution](./sessions.md#execution)).
+  [Exact pair review scope](../frontends/mcp.md#exact-pair-review-scope) opens a
+  caller-selected set of pair goals with verified evidence fingerprints.
 - `done({summary, beginNext?})`: the same tool as in [goal tools](#goal-tools): run the
   batch gates, commit atomically, write the journal entry with `resolved_goals` and
   `opened_goals`, re-derive the board, and return `{committed, next}` naming the next
@@ -727,8 +739,9 @@ session with an explicit deliverable directory keeps paths relative to that dire
   [medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)
   and build. Layout, file names, and run commands are the worker's choices, recorded
   in the manifest; the medium is not, it is already decided, or the package carries
-  `mediumNote` asking the worker to decide it first with `record_medium`. Stateless on
-  the server: beginning claims nothing and holds nothing; the first recording wins.
+  `mediumNote` asking the worker to decide it first with `record_medium`. Opening
+  records the current entity for this serving and makes the worker visible. Other
+  workers can open the same entity. A conflicting later recording is refused.
   An owned generation batch receives the full generation and execution contracts
   in its opening prompt. Its replies omit those repeated instructions, including
   when the worker reopens a different entity. The current package data remains.
@@ -777,9 +790,9 @@ tools; jazyk holds the ledger. These tools never mutate the graph.
 - `binding_tasks({entity?})` (rows sorted by entity with a `byEntity` count, since generation
   works per entity and a session once bound an entity's rows by hand to make its task
   useful): requirements owing a binding, the targets of the open
-  [`bind`](./goals/bind.md) goals, with a `reason` (`unbound`, `requirement-changed`,
-  `artifact-gone`). Deterministic; no model involved.
-- `begin_binding({requirement})`: the package for one requirement: the instructions
+  [`bind`](./goals/bind.md) goals, with a deterministic `reason` from
+  [when binding runs](../consumers/bind.md#when-binding-runs).
+- `begin_binding({requirement, deferInstructions?})`: the package for one requirement: the instructions
   (the [bind contract](../consumers/bind.md#the-bind-goal): search before write, both
   directions get a test, the two test kinds, falsifiability, the naming scheme), the
   statement, quote, and hash, the loaded set, the deliverable directory, the decided
@@ -790,7 +803,16 @@ tools; jazyk holds the ledger. These tools never mutate the graph.
   An owned worker batch receives the execution contract in its opening prompt, so
   this reply carries only the full binding contract. A standalone serving carries
   both contracts.
-  Stateless on the server; the first recording wins.
+  Opening records the current requirement for this serving and makes the worker
+  visible. Other workers can open the same requirement. A conflicting later
+  recording is refused.
+- MCP callers can set `deferInstructions: true` to receive `instructionSkill`
+  in place of inline instructions. Reuse the bind skill body only when its
+  `contentHash` matches. Fetch it with the returned `read_jazyk_skill` call
+  when the body is missing or its digest has changed. A new worker or a worker
+  resuming without that body fetches it before acting. Per-requirement evidence
+  and gates are the same in either response. Saved-task guidance is available
+  separately through the `execute-task` skill.
 - `record_binding({requirement, files, tests?, test?, verdict?, evidence?})`: record the
   row: the implementing files (an empty list is a finding), one test per
   [criterion](./model/criterion.md) under `tests`
@@ -893,17 +915,16 @@ quote not found in docs/cli.md#/cli/commands; copy the sentence verbatim from th
 ```
 
 Errors are part of the tool design. They are written for a model that will read them and
-try again. Resolution is lenient toward intent, and that includes shape: an optional
-argument that is empty (an empty string, an empty list, or an object whose fields are
-all empty) counts as absent. An all-empty item inside a list argument is dropped the
-same way. A model that fills every schema field with empty values makes the same call
-as one that omits them. Some endpoints hand the model every schema field as required,
-and a model then fills the ones it means to omit.
+try again. An empty optional string, list, or all-empty object counts as absent
+unless the tool preserves it as literal input or an explicit replacement below.
+An all-empty item inside a list is dropped as filler. Calls that differ only in
+filler are equivalent. Some endpoints require every schema field, so a model
+supplies empty values for fields it means to omit.
 
-- The arguments are normalized once, where every call enters, before any gate or the
-  repeated-call guard reads them: empty values go at any depth, so two calls that
-  differ only in filler are the same call. A top-level `null` stays, since some tools
-  read it as "remove".
+- Every call normalizes its arguments once, before validation or the repeated-call
+  guard. Empty filler is removed at any depth, so calls that differ only in filler
+  compare equally. The exceptions below preserve literal data and deliberate edits.
+  A top-level `null` stays, since some tools read it as "remove".
 - `write_text_file` preserves supplied `content`, `old_text` and `expectedHash`
   before validation. File bytes and edit guards are literal data. Empty `content`
   can delete a matched region. Empty `old_text` or `expectedHash` is refused, never
@@ -1020,8 +1041,8 @@ GC goals:
   (`decision`, for structure the documents cannot yet support). No deletes, no
   merges, no `delete_view`; a dissolve leaves a redirect, it is not a delete.
 
-Servings (`jazyk mcp <toolsets>`, see [MCP](../frontends/mcp.md#toolsets)); every
-serving carries the read tools, `report_feedback`, `report_spend`, `await_changes`
+Graph-facing servings (`jazyk mcp <toolsets>`, see [MCP](../frontends/mcp.md#toolsets))
+carry the read tools, `report_feedback`, `report_spend`, `await_changes`
 ([the work loop](../frontends/mcp.md#the-work-loop)), and `recent_edits`
 ([watching edits](../frontends/mcp.md#watching-edits)):
 
@@ -1043,7 +1064,7 @@ serving carries the read tools, `report_feedback`, `report_spend`, `await_change
   tools, and the [task runtime tools](#task-runtime-tools), each graph write
   committing as its own changeset, so the next build derives the goals the write
   opened.
-- `jazyk mcp runtime`: the [task runtime tools](#task-runtime-tools).
+- `jazyk mcp runtime` by itself serves the [task runtime tools](#task-runtime-tools).
 - `jazyk mcp all`: `compile`, `generate`, `verify`, `decompile`, and `chat` in one
   serving ([MCP](../frontends/mcp.md#toolsets)).
 - `jazyk mcp chat`: the compilation, binding, generation, and verification lifecycles,
@@ -1113,11 +1134,13 @@ commit saves none of the transaction's graph mutations.
 
 Ordinary calls in an open compiler batch keep staging under its scope and gates.
 `edit_graph` is an explicit independent chat transaction, even when a batch is
-open. It does not claim or resolve that batch's goals. A successful independent
-commit reports that the batch snapshot is stale. The batch must reload and
-restage before committing. The same stale-generation check applies when another
-chat or worker commits to the set. A scoped compiler worker cannot use `edit_graph` to
-escape its goal assignment. Read-only servings cannot mutate through either path.
+open. It leaves that batch's goals and staged mutations intact. A successful
+independent commit reports that the batch will rebase. On `done`, the batch
+replays against the latest generation and reports any overwritten fields.
+The usual integrity and completion gates can refuse the replay and name what
+needs repair. The same rules apply when another chat or worker commits to the
+set. A scoped compiler worker remains within its goal assignment. Read-only
+servings permit only reads.
 
 Document parsing for a chat edit is local and uses no model. Source alignment and
 its journal entries persist only with a successful graph transaction, so quotes
@@ -1191,7 +1214,7 @@ with relative targets. No separate project file records link targets.
 `upsert_requirement` accepts a section and quote and unions that source on its
 natural-key match. `add_requirement_source` accepts `id`, `section`, and `quote`.
 `remove_requirement_source` accepts `id`, `section`, `quote`, and `reason`.
-`merge_requirements` accepts `survivor`, `loser`, and `reason`. Source attachment
+`merge_requirements` accepts `keep`, `absorb`, and `reason`. Source attachment
 and removal preserve obligation hashes. A duplicate pair verdict merges its sides.
 
 ## Authored diagram operations

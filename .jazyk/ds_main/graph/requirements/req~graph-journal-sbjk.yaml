@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-journal-sbjk
+statement: Journal edit and alignment entries record changed sections, exact moves, and pending proposals.
+entities:
+- ent:journal
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: '`edit`: a human save that dirtied sections. Written at the start of a build when the parse finds changes, one mutation per dirtied or removed section, so the root of every ripple is itself a generation. Carries `dirtied`. - `align`: alignment''s mechanical moves and the proposals it left pending, once per build.'

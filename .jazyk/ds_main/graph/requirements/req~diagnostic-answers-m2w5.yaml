@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-answers-m2w5
+statement: Human answers remain on diagnostic nodes. Redetection cannot overwrite them or re-ask the answered question.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/answers
+  quote: '- An `answer` is a human record, like `triage`: the compiler never overwrites it, and a re-detected condition on a node that carries one is not re-asked. A rejected suggestion stays rejected across rebuilds.'

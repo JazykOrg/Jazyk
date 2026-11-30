@@ -35,18 +35,19 @@ paths resolve from the project folder. Machine settings stay in
   explicit globs; it does not impose a folder layout.
 - Project-level `[llm]`, `[acp]`, `[executors]`, `[workflow]`, and `[gen]` supply shared
   defaults, with corresponding `[sets.llm]`, `[sets.acp]`, etc. overrides. Linting
-  uses `[linting.rules]` and `[sets.linting.rules]`; format handlers use
-  `[handlers.<name>]` and `[sets.handlers.<name>]`. This keeps the `docs` path array
-  separate from settings tables. Omitted values inherit; arrays replace as a whole
-  and an empty array clears an inherited array. Named handler/agent entries merge
-  by key, with an explicit disabled flag to remove an inherited entry.
+  uses `[linting.rules]` and `[sets.linting.rules]`. This keeps the `docs` path array
+  separate from settings tables. Omitted values inherit. Arrays replace as a whole,
+  and an empty array clears an inherited array. Named agents merge by key, with an
+  explicit disabled flag to remove an inherited entry.
+- Planned [custom format handlers](./project-settings.md#handlers) use `[handlers.<name>]`
+  and `[sets.handlers.<name>]`. The proposed handler entries use the same named-entry
+  merge and disable rules.
 - Model resolution keeps CLI → environment → set → project → global → default.
   Secrets remain outside committed configuration.
 
-The example uses the minimum keys. The schema must also retain existing generation,
-lint, handler, executor, and workflow capabilities under a resolved set. For this
-release the deliverable root is the project folder; `source` selects its allowed
-paths. An empty source selection disables bind/generate/verify work. Choosing
+The example uses the minimum keys. A resolved set retains generation, lint, executor,
+and workflow settings. The schema reserves the planned custom handler configuration.
+The deliverable root is the project folder. `source` selects its allowed paths. An empty source selection disables bind/generate/verify work. Choosing
 source does not release generation. Existing manual workflow gates still apply.
 The old `[gen] deliverable` and `code` path settings are replaced by `source`.
 `[gen] worker` remains. Required manifests or support files outside selected paths

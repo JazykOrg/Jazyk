@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-deployment-and-0dhv
+statement: Validate ownership and execution sequence at model dispatch, task submission and checkpoint writes; stale owners cannot start work.
+entities:
+- ent:execution-checkpoint
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/deployment-and-stop
+  quote: Model dispatch, task submission and checkpoint writes validate ownership and execution sequence. A stale owner cannot claim new work.

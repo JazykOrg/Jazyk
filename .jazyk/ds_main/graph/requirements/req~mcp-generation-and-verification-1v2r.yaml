@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-1v2r
+statement: A standalone native begin_binding opens an exact existing-evidence cohort for one owner when supplied only entity and 1 to 20 distinct canonical ready requirement IDs led by that owner on the current committed graph. Refuse the entire roster with mismatches if any row is inadmissible. On success return the exact rows in request order with one bind skill reference and shared deliverable, source and test conventions. Opening the cohort grants no file-writing lease.
+entities:
+- ent:binding
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: |-
+    To review an exact binding cohort on a standalone native serving, call
+    `begin_binding` with `entity` and `requirements` (1–20 distinct canonical
+    requirement IDs). All rows must be ready Bind goals led by that owner on the
+    current committed graph. Send this selector alone. If any row fails admission,
+    the call returns the mismatches and opens no cohort. Success returns the rows
+    in request order, one bind skill reference, and common deliverable, source and
+    test conventions under `shared`. This opening is for existing evidence and
+    does not acquire a file-writing lease.

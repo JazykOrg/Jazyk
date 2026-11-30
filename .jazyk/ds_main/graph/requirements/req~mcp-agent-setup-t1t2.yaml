@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-agent-setup-t1t2
+statement: Agent setup row `droid` detects Factory Droid through `droid` on `PATH` and uses project file at `.factory/mcp.json`.
+entities:
+- ent:mcp-agent-setup
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `droid` | Factory Droid | `droid` on `PATH` | project file | `.factory/mcp.json` |'

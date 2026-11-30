@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-v0da~req:document-sets-api-and-agents-nrb8
+verdict: consistent
+statements:
+  req:compiler-v0da: 2b7532e823f6f839
+  req:document-sets-api-and-agents-nrb8: 57137594016f959f

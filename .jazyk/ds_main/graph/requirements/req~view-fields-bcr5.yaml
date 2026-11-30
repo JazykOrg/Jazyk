@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-fields-bcr5
+statement: View membership is ordered, supports structural queries and stores reasoned exclusions and shown collapse ancestors.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/fields
+  quote: '- `members` is ordered. `query` expands structural membership. `excluded` names omitted members with reasons. `collapse` names shown ancestors hiding detail.'

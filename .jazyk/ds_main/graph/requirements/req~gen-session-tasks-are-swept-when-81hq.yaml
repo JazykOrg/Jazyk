@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-session-tasks-are-swept-when-81hq
+statement: A session task stays owned only while the definition matches its ledger hash. Author-controlled tasks never enter the sweep.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/session-tasks-are-swept-when-unused
+  quote: |-
+    A task is session-owned while its current definition matches the recorded hash.
+    Every other task is the author's: one written in `.jazyk/jazyk.toml`, saved from the
+    editor, added in a chat, saved before ownership was recorded, or a session task the
+    author has since edited or written again. The sweep never touches an author's task.

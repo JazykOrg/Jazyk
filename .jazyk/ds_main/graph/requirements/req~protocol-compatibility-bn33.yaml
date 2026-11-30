@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:protocol-compatibility-bn33
+statement: HTTP and WASM retain their own authorization, persistence and capability rules under the shared protocol.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/protocol.md
+  section: /editor-protocol/compatibility
+  quote: The [local API](gui.md) and the [WebAssembly engine](wasm.md) define the transports. The protocol does not replace their authorization, persistence, or capability contracts.

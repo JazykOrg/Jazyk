@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-mcp-into-acp-sessions-d222
+requirement: req:mcp-mcp-into-acp-sessions-bb1a
+statement: A matching running build token authorizes the worker batch; packaged mode acknowledges begin without sending the prompt again.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: '`--build-token <id>`: the serving is part of the running internal build. The release gate does not apply to its batch: the build''s command is its approval. - `--packaged`: the bridge already delivered the [assembled prompt](../compiler/sessions.md#the-prompt) as the session prompt; `begin_goals` answers with a short ack instead of repeating it.'

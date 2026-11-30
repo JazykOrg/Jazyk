@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-a-build-5mw6
+statement: After a commit the board rederives and the trace and GUI report fresh progress counts.
+entities:
+- ent:build
+- ent:gui
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: The board re-derives; the live trace and the [GUI board](../frontends/gui.md#board) show counts ticking down.

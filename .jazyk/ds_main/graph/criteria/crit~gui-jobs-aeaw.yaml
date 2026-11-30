@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-jobs-aeaw
+requirement: req:gui-jobs-pw59
+statement: Stopping a job reports cancelRequested during cleanup and cancelled afterward. A late reply cannot change the job when its provider operation could not be cancelled.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: The job reports `cancelRequested` while stopping and `cancelled` after cleanup. The provider request is cancelled where supported; otherwise its eventual reply is ignored.

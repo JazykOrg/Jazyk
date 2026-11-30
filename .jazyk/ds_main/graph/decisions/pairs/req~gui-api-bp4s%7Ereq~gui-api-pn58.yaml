@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-api-bp4s~req:gui-api-pn58
+verdict: consistent
+statements:
+  req:gui-api-bp4s: f9413dacd8d153af
+  req:gui-api-pn58: 86f85d065a75c941

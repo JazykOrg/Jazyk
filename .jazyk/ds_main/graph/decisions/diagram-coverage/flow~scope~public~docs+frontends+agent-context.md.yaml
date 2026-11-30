@@ -1,0 +1,110 @@
+id: flow:scope:public:docs/frontends/agent-context.md
+boundary:
+  target: scope:public
+  parent: null
+  scope: null
+  rule:
+    version: 1
+    family: flow
+    soft: 3
+    hard: 11
+target: scope:public
+family: flow
+candidates:
+  req:agent-context-btxd: 943d2a0c4852f4a0
+  req:agent-context-claude-md-and-0kkq: f40dc3cba3321679
+  req:agent-context-claude-md-and-hgzg: 6dc1f74815b4ca79
+  req:agent-context-claude-md-and-qpnp: dd88d9854767d420
+  req:agent-context-hosted-context-6spz: c0f828c6d497bef7
+  req:agent-context-hosted-context-gh3n: d4767325d600e4c7
+  req:agent-context-hosted-context-kmbp: 3c4984117c4bdbc3
+  req:agent-context-hosted-context-pcpy: bfd8dd1e449f56d4
+  req:agent-context-hosted-context-q9t0: 881a4e5a3893d534
+  req:agent-context-hosted-context-xdz4: b3c28cd859803667
+  req:agent-context-hosted-context-zbcf: 4af159fd792ecbca
+  req:agent-context-instructions-4063: 951d1a1ef444c568
+  req:agent-context-instructions-5m2v: 7eb36a86901436c0
+  req:agent-context-instructions-7870: f935b32572d0dd5e
+  req:agent-context-instructions-knd6: 800fe044111383c6
+  req:agent-context-instructions-s18k: 1e46e02f950c350a
+  req:agent-context-instructions-sw41: 7b328a77c2ce0b16
+  req:agent-context-jrc7: 6418380c3dd308df
+  req:agent-context-layers-bpkf: a41cb0ee2528cf99
+  req:agent-context-layers-q21r: 7e180db7b41d4b0e
+  req:agent-context-layers-vjdz: 8d599b64fdc07d2c
+  req:agent-context-mcp-servers-7vqn: 6f72e950b09e3ad3
+  req:agent-context-mcp-servers-971w: 253573c9a7e089cb
+  req:agent-context-mcp-servers-dnmj: fa817ec8dec6f535
+  req:agent-context-mcp-servers-e5k7: 65b523dc05ac8510
+  req:agent-context-mcp-servers-rapp: ef7d9dda9f272c1a
+  req:agent-context-not-compiler-input-5e3n: 6de689d5afa79451
+  req:agent-context-not-picked-up-q62a: d78dd5d4fdf20dce
+  req:agent-context-opting-out-ffc9: 77739e55a8ae4715
+  req:agent-context-opting-out-ss94: 19ca17f61ebcc481
+  req:agent-context-skills-f84t: 664020ff126e54a9
+  req:agent-context-skills-qgfm: 536910f8e390e53e
+  req:agent-context-skills-v3r0: 024e0865d7869d15
+  req:agent-context-the-jazyk-section-131x: 4a92b5d06730f4da
+  req:agent-context-the-jazyk-section-fgfh: 7ddfbbdf2d31091a
+  req:agent-context-trust-0zkp: 587ba3cbf8afac04
+  req:agent-context-trust-2exn: e3df05d014a2b174
+  req:agent-context-trust-cm01: 25386076160b4324
+  req:agent-context-trust-hmg9: 452d540680d74094
+  req:agent-context-when-it-is-written-8b9d: 808c6d784e903172
+  req:agent-context-when-it-is-written-8xcg: 95d9e13578f4e7eb
+  req:agent-context-when-it-is-written-tjww: 18abc5c8e07632c7
+kinds:
+- activity
+- sequence
+- communication
+count: 42
+soft: 3
+hard: 11
+reason: Native conversation assembly, managed instruction refresh, and hosted tool admission have different starting events and decisions. Other candidates verify independent precedence, path containment, caps, and visibility rules. The passages do not connect these separate observations into one flow covering this document-wide roster.
+ruleVersion: 1
+provenance:
+  derived:
+    from:
+    - req:agent-context-btxd
+    - req:agent-context-claude-md-and-0kkq
+    - req:agent-context-claude-md-and-hgzg
+    - req:agent-context-claude-md-and-qpnp
+    - req:agent-context-hosted-context-6spz
+    - req:agent-context-hosted-context-gh3n
+    - req:agent-context-hosted-context-kmbp
+    - req:agent-context-hosted-context-pcpy
+    - req:agent-context-hosted-context-q9t0
+    - req:agent-context-hosted-context-xdz4
+    - req:agent-context-hosted-context-zbcf
+    - req:agent-context-instructions-4063
+    - req:agent-context-instructions-5m2v
+    - req:agent-context-instructions-7870
+    - req:agent-context-instructions-knd6
+    - req:agent-context-instructions-s18k
+    - req:agent-context-instructions-sw41
+    - req:agent-context-jrc7
+    - req:agent-context-layers-bpkf
+    - req:agent-context-layers-q21r
+    - req:agent-context-layers-vjdz
+    - req:agent-context-mcp-servers-7vqn
+    - req:agent-context-mcp-servers-971w
+    - req:agent-context-mcp-servers-dnmj
+    - req:agent-context-mcp-servers-e5k7
+    - req:agent-context-mcp-servers-rapp
+    - req:agent-context-not-compiler-input-5e3n
+    - req:agent-context-not-picked-up-q62a
+    - req:agent-context-opting-out-ffc9
+    - req:agent-context-opting-out-ss94
+    - req:agent-context-skills-f84t
+    - req:agent-context-skills-qgfm
+    - req:agent-context-skills-v3r0
+    - req:agent-context-the-jazyk-section-131x
+    - req:agent-context-the-jazyk-section-fgfh
+    - req:agent-context-trust-0zkp
+    - req:agent-context-trust-2exn
+    - req:agent-context-trust-cm01
+    - req:agent-context-trust-hmg9
+    - req:agent-context-when-it-is-written-8b9d
+    - req:agent-context-when-it-is-written-8xcg
+    - req:agent-context-when-it-is-written-tjww
+    reasoning: Native conversation assembly, managed instruction refresh, and hosted tool admission have different starting events and decisions. Other candidates verify independent precedence, path containment, caps, and visibility rules. The passages do not connect these separate observations into one flow covering this document-wide roster.

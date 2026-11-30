@@ -6,19 +6,19 @@ directly, and there is no write tool for it. On every commit the store recompute
 subject's machine from the transitions, exactly as relationships are recomputed from
 edges. See [derived data](../graph.md#derived-data).
 
-The shape, stored in `graph/state-machines.yaml`:
+Each machine is stored in `derived/graph/state-machines/<id>.yaml`.
 
 ```yaml
-sm:order:
-  subject: ent:order
-  states: [placed, paid, held]
-  initial: placed
-  transitions:
-    - {from: placed, to: paid, trigger: payment succeeds, requirements: [req:shop-7, req:shop-12]}
-    - {from: placed, to: held, trigger: payment declined, requirements: [req:shop-8]}
+id: sm:order
+subject: ent:order
+states: [placed, paid, held]
+initial: placed
+transitions:
+  - {from: placed, to: paid, trigger: payment succeeds, requirements: [req:shop-7, req:shop-12]}
+  - {from: placed, to: held, trigger: payment declined, requirements: [req:shop-8]}
 ```
 
-- The map key is the id: `sm:<entity-slug>`, the subject's slug. See
+- `id`: `sm:<entity-slug>`, using the subject's slug. See
   [identifiers](../model.md#identifiers).
 - `subject`: the entity whose lifecycle this is.
 - `states`: the union of the names the transitions use.
@@ -49,9 +49,8 @@ On every commit, after the changeset lands:
   With none or several, `initial` is absent.
 - Arrows are ordered by their lowest requirement id and `requirements` within an arrow
   by id, so the file diffs cleanly.
-- A machine whose last transition disappears is removed. Nothing retraces it: the default
-  `state` view that renders it is removed at the same commit, and a curated `state` or
-  `timing` view over the subject renders without it.
+- A machine whose last transition disappears is removed during recomputation.
+  An authored `state` or `timing` view remains and renders without the machine.
 - A machine over `states-per-state-machine` (12 soft, 20 hard) is the
   `threshold-crossed` change and opens [`abstract-entity`](../goals/abstract-entity.md)
   on the subject, since the machine derives from the subject's requirements. A bump in
@@ -104,12 +103,11 @@ through the diagnostic and answered in prose.
 - The `state` view kind renders the machine: `[*] --> <initial>` when the machine has an
   initial state, then one arrow per transition from `from` to `to`, labeled with the
   trigger and the guard in brackets. A machine with no initial state draws no `[*]` arrow.
-  One `state` view derives per machine by default. See
+  An authored `state` view selects the machine to render. See
   [authored diagrams](./view.md#membership).
-- The `timing` view kind reads the machine plus the subject's `quality` requirements that
-  carry a time `measure`: the lane shows the states the measure governs. Timing views are
-  curated, never default; one over a subject with no time measure draws the lane with no
-  marks. See [kinds](./view.md#kinds).
+- An authored `timing` view draws the machine as a lane. It takes the first
+  criterion `measure` on a requirement in the view or referring to a view entity.
+  Without a measure, the lane has no marks. See [kinds](./view.md#kinds).
 - The `activity` view kind reads transitions among its members for branch labels.
 
 E.g. the machine above renders as:

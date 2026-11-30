@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-what-it-shows-r1w0
+requirement: req:viewer-what-it-shows-75am
+statement: An inline SVG retains its viewBox, shrinks to fit available width without enlarging, and its entity links target corresponding cards in the same page.
+kind: boundary
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer/what-it-shows
+  quote: the `viewBox` kept and the hard `width` and `height` dropped (the attributes and the same declarations in the root `style`), the rendering's own width kept as the figure's maximum so a small diagram scales down to the card and never up. Every [drill-down](../compiler/diagrams.md#drill-down) link from `../../docsgen/entities/<slug>.md` is rewritten to the entity's card anchor in the file. A relative link to another rendering is rewritten to that view's card. If the `.svg` is missing, the card keeps its diagram details without the image. The file stays self-contained and viewable offline.

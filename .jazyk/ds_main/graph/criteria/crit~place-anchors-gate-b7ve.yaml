@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:place-anchors-gate-b7ve
+requirement: req:place-anchors-gate-xgad
+statement: Fail a document placement whose candidates do not support an honest choice. The failure diagnostic and stale provenance remain inspectable.
+kind: positive
+source:
+  doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/gate
+  quote: |-
+    `mark_goal_failed({goal, reason})` is for a document whose candidates make no sense
+      together (the text was replaced wholesale). A failed goal becomes a `goal-failed`
+      [diagnostic](../model/diagnostic.md) on the document; the anchors stay where they were, their quotes do not
+      locate, and the `stale-provenance` [check](../compilation.md#checks) reports them
+      until a human edits the document or a later session decides.

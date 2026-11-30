@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-replay-jn9n
+requirement: req:cli-jazyk-replay-h3he
+statement: Replay extract selects the named session from the JSON-lines trace, writes a replay to stdout and uses that session’s recorded outcomes as expected results.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-replay
+  quote: '`jazyk replay extract <trace.jsonl> <label>` writes a replay for one session of a trace to stdout, the recorded outcomes as its expectations, for the author to trim and correct.'

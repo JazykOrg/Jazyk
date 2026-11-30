@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-qvrc
+requirement: req:mcp-compilation-over-mcp-cg2d
+statement: When Source is absent, binding and generation discovery reports setup work and points an explicit generation request to set configuration and criterion reconciliation.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: Binding and generation discovery report a missing document-set `source` selection as setup work. They direct an explicitly requested generation workflow to `list_document_sets`, then `update_document_set` with its configuration hash, then the newly derived criteria goals. An empty source selection is not a finished deliverable or a request for a nonexistent criteria batch.

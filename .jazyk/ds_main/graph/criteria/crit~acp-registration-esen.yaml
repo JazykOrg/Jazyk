@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-registration-esen
+requirement: req:acp-registration-vrvz
+statement: Locate the setup snippets for Neovim, Emacs, Obsidian and marimo and inspect them for the documented Jazyk registration instructions.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/registration
+  quote: Jazyk prints setup snippets for `neovim`, `emacs`, `obsidian`, and `marimo`.

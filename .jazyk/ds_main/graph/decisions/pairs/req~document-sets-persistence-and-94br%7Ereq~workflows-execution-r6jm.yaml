@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-persistence-and-94br~req:workflows-execution-r6jm
+verdict: consistent
+statements:
+  req:document-sets-persistence-and-94br: 2f40ae98d84cc973
+  req:workflows-execution-r6jm: c7c7ae1806574596

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-the-registry-ym58
+requirement: req:reconciler-the-registry-rj3p
+statement: Given an accepted graph mutation makes a finding true, the harness derives its work from graph state without any tool enqueue operation.
+given: Given an accepted graph mutation makes a finding true,
+then: the harness derives its work from graph state without any tool enqueue operation.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-registry
+  quote: 'Adding a capability is one module: a kind, its gate, its hint computer, its skill. No tool enqueues work: the model writes graph state, the harness derives the goals.'

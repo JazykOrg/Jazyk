@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-claude-code-b6fr
+requirement: req:acp-claude-code-14m8
+statement: Feed Claude-style HTTP and SSE advertised capabilities and inspect worker MCP transport. With JAZYK_ACP_MCP set to stdio the selected transport is stdio.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/agents/claude-code
+  quote: |-
+    Its `initialize` reply advertises `mcpCapabilities: {http: true, sse: true}`, so
+      worker sessions on this profile get the serving over
+      [MCP over HTTP](./mcp.md#mcp-over-http). With the variable cleared the adapter
+      creates sessions over either transport; `JAZYK_ACP_MCP=stdio` pins the other.

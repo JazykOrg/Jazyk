@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:review-entity-gate-9rc4
+statement: Each listed composition part needs corrected parent, corrected edge, or a meaningful reason to remain as is.
+entities:
+- ent:entity-review
+sources:
+- doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/gate
+  quote: '- Every part the composition hint listed has an entry under `parts` (`part-unjudged`): `{id: <the part>, verdict: parented | edge-fixed | kept, reason?}`. `parented` requires the part''s `parent` to be the stated whole, or under it, once the staged work applies; `edge-fixed` requires a staged `update_requirement` whose `edges` drop the listed composition (a reversed edge corrected) (`part-unbacked` otherwise); `kept` requires a `reason`, the generic rule-carrier the [judgment skill](../skills/judgment.md) keeps parentless (`reason-required`). A local model reviewing an entity checked exactly what the evidence named and left the prompt''s other duties undone, so each duty the hints make concrete is a verdict the evidence names.'

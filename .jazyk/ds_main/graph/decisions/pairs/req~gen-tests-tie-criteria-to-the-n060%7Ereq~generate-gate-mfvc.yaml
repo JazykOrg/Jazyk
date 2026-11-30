@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-tests-tie-criteria-to-the-n060~req:generate-gate-mfvc
+verdict: consistent
+statements:
+  req:gen-tests-tie-criteria-to-the-n060: 7c3695938b872394
+  req:generate-gate-mfvc: 127c4805c211874c

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-dnhe
+statement: Invalid mutations are refused at staging with their rule and repair guidance.
+entities:
+- ent:validation-gates
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: The store validates every mutation when it is staged and rejects invalid ones. A rejection names the violated rule and how to repair the call, because the caller is a model that will retry.

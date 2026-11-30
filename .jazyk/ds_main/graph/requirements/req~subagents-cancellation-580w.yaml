@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-cancellation-580w
+statement: Deleting a conversation first stops running descendants, then removes the tree and transcripts. If the parent still awaits a deleted turn, it gets failure.
+entities:
+- ent:sub-agents
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/cancellation
+  quote: 'Deleting a conversation deletes its sub-agents and their descendants, with their transcripts. Running ones stop first. A deleted sub-agent leaves the tree: its parent''s agent tools no longer name it, and a turn the parent still waited for is delivered as failed.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-a-fresh-checkout-dg7s~req:graph-mutations-9154
+verdict: consistent
+statements:
+  req:graph-a-fresh-checkout-dg7s: 050b9624d8c52e1d
+  req:graph-mutations-9154: af60e2f60b1fed14

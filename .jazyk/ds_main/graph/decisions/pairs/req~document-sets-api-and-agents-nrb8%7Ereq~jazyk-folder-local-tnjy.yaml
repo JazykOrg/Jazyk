@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-api-and-agents-nrb8~req:jazyk-folder-local-tnjy
+verdict: consistent
+statements:
+  req:document-sets-api-and-agents-nrb8: 57137594016f959f
+  req:jazyk-folder-local-tnjy: 68820402cab58a09

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-main-prompt-bdsp
+statement: Follow current authorized scope. Deliverable builds include needed reconciliation, implementation and local verification. Report blockers, keep independent work moving, and honor separate costs, human decisions and publication gates.
+entities:
+- ent:conversational-policy
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/main-prompt
+  quote: Follow the current request and preserve its scope and authorization. - A request to build a deliverable includes the necessary documentation reconciliation, implementation, and local verification within that scope. Carry the request through those stages. Report concrete blockers and continue independent work. Honor separate cost, human decision, and publication gates.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-docs-proposals-sq0a
+statement: Ratification proposals wait for human review. Retraction returns requirements and mentions; matching authored prose can ratify the pending natural key.
+entities:
+- ent:entity-abstraction
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/gate/docs-proposals
+  quote: '- The proposals stand as `blocked` counts. Until ratified, the sub-entities are `derived`: invented until the documents say so. Retracting one moves its requirements and mentions back to its parent ([retract](./ratify.md#retract)); the owner may also write the sentence by hand, and the next `reconcile-section` lands on the pending fact under its natural key ([write the sentence by hand](./ratify.md#write-the-sentence-by-hand)).'

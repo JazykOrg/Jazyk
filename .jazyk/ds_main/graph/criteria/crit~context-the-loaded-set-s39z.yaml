@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-the-loaded-set-s39z
+requirement: req:context-the-loaded-set-tbpe
+statement: Continued loading without unloading eventually produces a high-water refusal. Unloading an item reduces the accounted context and permits further loads when there is room.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: 'What leaves it: `unload`. Nothing else shrinks the set; a session that loads freely and never unloads reaches the high-water mark and is told so.'

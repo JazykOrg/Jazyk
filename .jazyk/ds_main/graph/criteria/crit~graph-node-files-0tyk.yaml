@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-node-files-0tyk
+requirement: req:graph-node-files-amvs
+statement: Given committed graph state contains an entity and a requirement, each node has its own YAML file in its kind directory.
+given: Given committed graph state contains an entity and a requirement,
+then: each node has its own YAML file in its kind directory.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: Every node of the graph is one file under `graph/<kind>/`, so two branches that change different nodes touch different files and git merges them without a conflict.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-status-bemk
+requirement: req:cli-jazyk-status-6hm7
+statement: Status --costs reads the journal and graph without writes, model calls or board derivation. The range covers all builds since the store began.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: '`jazyk status --costs` prints the cost report instead of the status lines: what the whole journal spent, so a change to a contract or a skill can be judged on cost as well as on quality. It reads the [journal](../compiler/graph.md#journal) and the graph and nothing else: no board, no LLM call, no write. The journal spans every build since the store began (an [archive](../compiler/graph.md#store-version) starts it over), so the report covers every build, where `costs` in `build.yaml` covers the last one.'

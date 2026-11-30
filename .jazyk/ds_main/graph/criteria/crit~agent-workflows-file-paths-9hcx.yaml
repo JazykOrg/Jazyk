@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-file-paths-9hcx
+requirement: req:agent-workflows-file-paths-245j
+statement: Resolve links including relative, fragment-only and external routes. Verify normalized paths are rooted as specified and non-path URL parts are removed before any file read.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/file-paths
+  quote: Project file tools such as `read_document` and `inspect_input` take paths from that root. Markdown links resolve from the directory containing the document. Resolve `.` and `..`, remove URL fragments and queries for a file read, and pass the resulting project-relative path. A fragment-only link stays in the same file. External URLs and site routes require their own URL context. Do not treat them as project file paths. A tool that documents another base, such as a deliverable directory, keeps that base.

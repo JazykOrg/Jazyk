@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-declining-csv3~req:compilation-convergence-mhdj
+verdict: consistent
+statements:
+  req:abstract-entity-declining-csv3: 4629318b234bb626
+  req:compilation-convergence-mhdj: 291b8ef6425621cb

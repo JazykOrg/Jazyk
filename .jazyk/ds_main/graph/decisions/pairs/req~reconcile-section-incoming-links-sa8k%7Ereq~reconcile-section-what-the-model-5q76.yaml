@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconcile-section-incoming-links-sa8k~req:reconcile-section-what-the-model-5q76
+verdict: consistent
+statements:
+  req:reconcile-section-incoming-links-sa8k: ae9f5826c03f6fb0
+  req:reconcile-section-what-the-model-5q76: 831c54d7ae11c3c9

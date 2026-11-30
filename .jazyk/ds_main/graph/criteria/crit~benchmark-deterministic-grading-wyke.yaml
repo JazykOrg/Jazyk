@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-deterministic-grading-wyke
+requirement: req:benchmark-deterministic-grading-pcbb
+statement: Given a fixture declares a graph-state assertion and a recorded-verdict assertion, the checker evaluates each against its corresponding deterministic sandbox evidence.
+given: Given a fixture declares a graph-state assertion and a recorded-verdict assertion,
+then: the checker evaluates each against its corresponding deterministic sandbox evidence.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/deterministic-grading
+  quote: 'Every check is deterministic code over the staged mutations and the resulting sandbox state: the graph for compilation cases, the ledger, the files on disk, and the exit codes of recorded commands for generation cases, the recorded verdict for verification cases.'

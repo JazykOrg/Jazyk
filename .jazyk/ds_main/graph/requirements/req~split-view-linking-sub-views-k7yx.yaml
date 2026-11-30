@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:split-view-linking-sub-views-k7yx
+statement: Upsert named subviews of same kind or overview with query or members and derived provenance from parent and members. Views do not require ratification.
+entities:
+- ent:diagram
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal/gate/linking-sub-views
+  quote: 'A sub-view is linked to its parent view in one of three ways, each one the harness can check: - Through `collapse`, the structural way: the parent collapses an entity, and the sub-view is the view of the same kind whose `query.parent` is that entity or whose members are all its descendants. The rendered collapsed node links to the entity card. The card''s `Inside` section shows the authored diagram for that level when one exists ([lifting and collapse](../diagrams.md#lifting-and-collapse)). - Through an `overview`, the flow way: the flow is split by phase into sub-views (a sequence view per phase, and a use-case view per phase for the use-case twin), and an `overview` view with the parent''s title lists one member per phase in phase order. The overview emitter references the sequence view containing each member ([view kinds](../model/view.md#kinds)). The parent view keeps one member per phase, the phase''s first step, so it reads as the coarse flow and stays within the limit. - Through `excluded`, for kinds with neither containment nor flow (object, deployment): the members moved to a sub-view are excluded from the parent with a note naming the sub-view id. A sub-view is `upsert_view` with the parent''s kind (or `overview`), a title naming what it details (`Commerce: Order Service`, `Checkout: Payment`), and a `query` or a member list. It carries derived provenance from the parent view and its members ([view fields](../model/view.md#fields)); views are not ratified, since a view has no sentence to gain.'

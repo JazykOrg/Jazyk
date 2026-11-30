@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-derivation-nm4d
+requirement: req:state-machine-derivation-txvc
+statement: A contribution omits the event cue while a matching placed-to-held arrow names payment declined. The single merged arrow retains payment declined and both requirement IDs.
+when: A contribution omits the event cue while a matching placed-to-held arrow names payment declined.
+then: The single merged arrow retains payment declined and both requirement IDs.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/derivation
+  quote: '- A restated transition draws one arrow. Two contributions merge when their `from` and `to` are the same states, their triggers agree, and their guards agree. Two triggers agree when they are equal after normalization or when only one contribution names one; guards agree the same way. The merged arrow carries the trigger and the guard its contributions name, in the first spelling in document order, and lists every contributing requirement in `requirements`, the way a [relationship](./relationship.md#fields) groups its contributions. Two distinct triggers, or two distinct guards, stay two arrows: the model wrote them to distinguish the transitions.'

@@ -1,0 +1,13 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:frontends
+name: Frontends
+not_about:
+- req:cli-9fed
+- req:gen-incremental-regeneration-ncbf
+definition: Compiler integration surfaces that expose the Jazyk graph to tools and users.
+parent: ent:jazyk
+mentions:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: 'Frontends: Compiler integration surfaces that expose the Jazyk graph to tools and users.'

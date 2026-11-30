@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-explain-n9ec
+requirement: req:cli-jazyk-explain-fnmb
+statement: Explaining a capped waiting pair shows its score, saturated endpoints and evidence. Preview prints the same wait without assembling a session prompt.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-explain
+  quote: 'For a pair waiting under the degree cap ([pairs](../compiler/reconciler.md#pairs)), named by its goal id or its target: that it waits, its score, which side holds `pairs-per-requirement` open pairs, and the records it stands on. `preview` on such a pair prints the same line and no prompt, since no session runs for it yet.'

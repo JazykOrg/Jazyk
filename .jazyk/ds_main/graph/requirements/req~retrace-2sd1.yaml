@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:retrace-2sd1
+statement: One mandatory tier-two retrace targets each impacted authored node. Its skill follows the target kind and lost reference.
+entities:
+- ent:compile-goal
+sources:
+- doc: docs/compiler/goals/retrace.md
+  section: /the-retrace-goal
+  quote: |-
+    Class: compile. Mandatory. Readiness tier 2.
+    - Unit: one node: a curated view, an entity (an instance included), or a requirement
+      with derived provenance. Goal id `g:retrace:<node id>`, e.g.
+      `g:retrace:view:usecase/holds`.
+    - Skill: by the target's kind. A flow view brings [`flow-views`](../skills/flow-views.md);
+      a structural view brings [`structural-views`](../skills/structural-views.md); an
+      instance brings [`conformance`](../skills/conformance.md); a derived entity or a
+      requirement with derived provenance brings [`abstraction`](../skills/abstraction.md)
+      (the `from` re-derivation); an entity whose only loss is an attribute's anchor brings
+      none, the contract paragraph says what to keep.

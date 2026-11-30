@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-navigation-without-6wpv
+requirement: req:docsgen-navigation-without-rd0w
+statement: Open a populated scope without any diagram files. Its level pages and cards still reach parent, child and relationship facts.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/navigation-without-diagrams
+  quote: Containment pages and entity cards exist independently of diagrams. Every nonempty level has navigation, including single-child levels. Diagram sections list only actual authored nodes. Empty diagram lists retain parent, children and relationship links.

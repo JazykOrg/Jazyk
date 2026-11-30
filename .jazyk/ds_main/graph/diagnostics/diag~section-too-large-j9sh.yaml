@@ -1,0 +1,8 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:section-too-large-j9sh
+rule: section-too-large
+severity: warning
+subjects:
+- docs/frontends/gui.md#/local-editor-api/serving
+message: docs/frontends/gui.md#/local-editor-api/serving is 6296 chars (cap 6000); split the section

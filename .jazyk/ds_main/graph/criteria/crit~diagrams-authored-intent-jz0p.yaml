@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-authored-intent-jz0p
+requirement: req:diagrams-authored-intent-k2nj
+statement: The saved sequence places each member message once in authored order and preserves the exact referenced guard and requirement. Its explicit detail and phase links resolve to their stored view IDs.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/authored-intent
+  quote: Sequence fragments cite member requirements and sourced guards; each message occurs once. Explicit detail and phase links connect diagrams without matching titles.

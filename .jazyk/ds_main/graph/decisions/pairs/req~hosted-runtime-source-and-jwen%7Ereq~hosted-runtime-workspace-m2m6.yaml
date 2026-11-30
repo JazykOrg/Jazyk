@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-source-and-jwen~req:hosted-runtime-workspace-m2m6
+verdict: consistent
+statements:
+  req:hosted-runtime-source-and-jwen: 02e1ce0fa299886e
+  req:hosted-runtime-workspace-m2m6: 89f98b25221e5b88

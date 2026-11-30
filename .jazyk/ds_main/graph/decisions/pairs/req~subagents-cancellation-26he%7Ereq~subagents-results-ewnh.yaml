@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:subagents-cancellation-26he~req:subagents-results-ewnh
+verdict: consistent
+statements:
+  req:subagents-cancellation-26he: 04cfc8277fd16b72
+  req:subagents-results-ewnh: 815029af9feb2c40

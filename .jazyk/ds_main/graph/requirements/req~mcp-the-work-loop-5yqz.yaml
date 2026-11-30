@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-the-work-loop-5yqz
+statement: An explicit verification filter queries evidence by derived status, including rows without verify goals. An unfiltered query queries board readiness.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: An explicit verification `filter` lists ledger rows by derived status, including findings without an open verify goal. These rows describe evidence, not readiness. Omit `filter` to inspect the board and its `readyCount`.

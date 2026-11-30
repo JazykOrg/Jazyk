@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-dual-write-tools-cwvh
+statement: Chat revision replaces the selected prose and quote in one changeset and updates the statement when supplied. Multiple sources require a section, plus the exact old quote when that section contains several. Unselected sources remain attached. The same commit updates the stored document hash, and downstream goals derive from the graph change.
+entities:
+- ent:acp-agent
+- ent:requirement
+- ent:section
+- ent:statement
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/dual-write-tools
+  quote: |-
+    - `revise_requirement({id, new_text, statement?, section?, quote?})` replaces
+      the selected sentence and source quote in one atomic changeset. It updates the
+      statement when supplied. A requirement with multiple sources needs a
+      `section` (`doc#section`). Give the exact `quote` when that section has several sources.
+      Other locations stay attached. The commit updates the stored document hash. Downstream goals
+      (`rejudge-pair`, `bind`) derive from the graph change.

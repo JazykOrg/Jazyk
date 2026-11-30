@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-a-build-vwtv
+statement: Build progress persists in the run file until the next build resumes or replaces it.
+entities:
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: The build's progress (what it parked and why) stays in its run file until the next build resumes or replaces it ([a build's progress](./graph.md#a-builds-progress)).

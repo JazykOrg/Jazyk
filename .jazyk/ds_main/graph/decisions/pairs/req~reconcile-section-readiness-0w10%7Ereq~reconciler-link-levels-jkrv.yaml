@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconcile-section-readiness-0w10~req:reconciler-link-levels-jkrv
+verdict: consistent
+statements:
+  req:reconcile-section-readiness-0w10: ce61441fbd5b222d
+  req:reconciler-link-levels-jkrv: e48f4fdd7e82b7b5

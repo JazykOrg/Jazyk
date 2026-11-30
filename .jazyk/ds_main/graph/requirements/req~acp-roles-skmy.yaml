@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-roles-skmy
+statement: An ACP build process shares one connection for each downstream agent across worker, chat, and follow sessions. The profile caps worker sessions and graph commits synchronize concurrent processes.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:build
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/roles
+  quote: |-
+    An ACP build process holds one connection per downstream agent it drives, with
+    several sessions open on it: worker sessions up to the profile's `max_sessions`,
+    chat and follow sessions beside them. Nothing arbitrates between processes: a CLI run
+    beside a GUI works the same board, and commits synchronize them
+    ([concurrent work](../compiler/control-plane.md#concurrent-work)).

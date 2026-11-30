@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pm-release-diffs-from-the-g25e
+requirement: req:pm-release-diffs-from-the-jfpg
+statement: Diffing two chosen builds uses only the intervening committed generations and returns their mutations, resolution justifications and opened goal causes in generation order.
+kind: positive
+source:
+  doc: docs/consumers/pm.md
+  section: /project-management/release-diffs-from-the-journal
+  quote: |-
+    The [journal](../compiler/graph.md#journal) records every committed changeset, one entry
+    per generation: the mutations, the goals the changeset resolved (`resolved_goals`, each
+    with its one-line justification), and the goals it opened (`opened_goals`, each with its
+    cause). The journal entries between two builds are the release diff:

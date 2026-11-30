@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-dense-entities-generate-in-skfq
+requirement: req:gen-dense-entities-generate-in-4qtq
+statement: Given an entity has 21 generation requirements assigned to it, generation divides the work into two parts under the 20-requirement per-part limit.
+given: Given an entity has 21 generation requirements assigned to it,
+then: generation divides the work into two parts under the 20-requirement per-part limit.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/dense-entities-generate-in-parts
+  quote: |-
+    The group size is 20 requirements per part (the `{GROUP}` placeholder of the generation
+    contract). The `requirements-per-entity` limit (soft 50, hard 80) opens an
+    `abstract-entity` goal on an entity that grows past it
+    ([the limits registry](../compiler/graph.md#limits),
+    [the abstract-entity goal](../compiler/goals/abstract-entity.md)), so splitting the
+    entity into a containment subtree, and proposing that structure to the documents, stays
+    a choice made in the graph, not an emergency at generation time.

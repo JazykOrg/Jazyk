@@ -6,7 +6,7 @@ physical files and report every membership. The document-set contract defines
 configuration, aggregate reads, management commands, and grouped compilation.
 
 A binding ties one requirement to the deliverable: the files that carry it (possibly
-none), the test that judges it, and the last verdict. The binding is the requirement's
+none), the tests that judge its criteria, and the recorded verdicts. The binding is the requirement's
 row in the [ledger](./gen.md#the-ledger); this page defines how rows are born.
 
 Binding can run inside generation or as an explicit action over existing source.
@@ -33,9 +33,9 @@ toolchain and command style to reuse, never an assertion style, and a
 `testConventionsNote` says so, since an earlier row's test that read a descriptive object
 literal once read as the convention to follow), the
 open error diagnostics naming the requirement, and `existingTests`: the deliverable
-files that already name this requirement by id, by test-name slug, or by statement
-hash, so a test left under an earlier id or hash is found by the harness rather than
-reconstructed by hand ([binding tools](../compiler/tools.md#binding-tools)). Every path
+files matching the requirement id, test-name slug, or statement hash, or a criterion
+id or criterion statement hash. This finds a test recorded under an earlier id or hash
+for reuse ([binding tools](../compiler/tools.md#binding-tools)). Every path
 in the package and in the recorded binding (`existingTests`, `files`, a test's
 `artifact`) is relative to the deliverable directory, and a `pathsNote` says so. The
 steps:
@@ -73,11 +73,11 @@ steps:
   files and a project suite across requirements. For `run = "task:<id>"`, every
   entry can name the same saved task. Its `name` selects its exact JUnit case, so
   one suite run still judges each criterion independently. Only a legacy command
-  whose exit code supplies the verdict must select its own case. A test carrying this statement's hash in its name or marker
-  under another requirement id is this requirement's test (ids renumber between
-  compiles, the hash follows the statement): rename it to the suggested name and bind
-  to it. A test named with this id but another hash belongs to the statement that hash
-  names now.
+  whose exit code supplies the verdict must select its own case.
+  Requirement IDs remain stable within a graph. IDs and statement hashes locate
+  candidate tests. Inspect each candidate against the current criterion.
+  Keep a valid existing test's name and runner selector. Use the suggested name
+  for a newly written test.
 - When a criterion has no test, write one. Both directions get one:
   - Implementation found: the test pins the observed behavior against the criterion.
     It should pass.
@@ -116,8 +116,9 @@ previews what the row opens ([bubbling](../compiler/reconciler.md#bubbling)): an
 The test follows the same contract as generation's tests: the
 [criteria supply the test shape](./gen.md#tests-tie-criteria-to-the-deliverable),
 the two kinds are `programmatic` and `llm`, the test must be
-[falsifiable](./gen.md#tests-tie-criteria-to-the-deliverable), and the name embeds
-the requirement id and the hash of its `statement`
+[falsifiable](./gen.md#tests-tie-criteria-to-the-deliverable). The suggested name
+for a criterion test embeds its criterion id and the hash of its `statement`.
+A legacy statement-level test suggestion uses the requirement id and statement hash
 ([traceability](./gen.md#traceability)). When no falsifiable programmatic assertion
 exists, the kind is `llm` and the artifact is a
 [criteria file](./gen.md#criteria-files-for-llm-tests). A deliverable with no
@@ -140,20 +141,21 @@ the verdict judges one side of a dispute, and the record says which.
 The bound row's [derived status](./gen.md#status-is-derived-never-stored) classifies
 the requirement:
 
-- Test passes → `verified`. The documentation described behavior the deliverable
-  already has.
-- Test fails and the binding names no implementing files → `unimplemented`. New
-  functionality: the requirement's entity gains a `generate` goal
-  ([incremental regeneration](./gen.md#incremental-regeneration)), and the bound test is
-  what generation must make pass.
-- Implementing files named and the criterion tests split, some passing and some
-  failing → `partial`: implemented in part, the failing criteria are generation work
-  like an `unimplemented` row. Once a generation over the current facts has landed
-  and a criterion is still red, both read `failing`: generation had its turn
-  ([status](./gen.md#status-is-derived-never-stored)), and the `record_binding` reply's
-  note says so rather than claiming implementing files exist, since a binder that
-  recorded an empty file list after a generation read the contradiction note and
-  asked whether the entity's files had overridden its list.
+- A passing headline with all required criteria bound and passing reads
+  `verified` when the binding is current. The reply says the deliverable
+  satisfies the statement. A passing headline cannot supply a missing
+  criterion verdict.
+- Before generation over the current facts, a failing current binding with no
+  implementing files reads `unimplemented`. The requirement's entity gains a
+  `generate` goal ([incremental regeneration](./gen.md#incremental-regeneration)),
+  and the bound test is its acceptance gate. After generation over current facts,
+  a remaining failure reads `failing` even if the binding names no files.
+- The `record_binding` reply reports the derived `status`, `reason`, and `note`.
+  For `partial` with implementing files and mixed criterion verdicts, its note
+  identifies generation work for the failing criteria. For
+  `criteria-failing-after-generation`, the note says generation already ran and
+  directs the author to the `failing-binding` finding. This note also applies to
+  a binding that names no implementing files.
 - Test fails and the binding names implementing files → `failing`. The deliverable
   contradicts the statement. That is a
   [diagnostic](../compiler/model/diagnostic.md) for the author (the docs are wrong,
@@ -179,9 +181,11 @@ by name; the board notices the gap, with the reason in the finding's `detail`:
   is (an adopted project).
 - `requirement-changed`: the `statement` hash moved. The requirement was reworded, so
   the recorded test judges a sentence the graph does not hold.
-- `artifact-gone`: the test artifact is gone from disk, or a programmatic artifact no
-  longer contains the declared test name (the test was renamed or deleted by hand).
-  Nothing judges the requirement, so the session searches for the test again.
+- `criterion-unbound`: the requirement has a criterion without a recorded test.
+- `criterion-changed`: a criterion's statement hash differs from the hash saved with its test.
+- `artifact-gone`: the saved test artifact is missing or fails its artifact checks.
+  A programmatic check can fail when its declared test name is absent. An LLM test
+  can fail criteria-file validation. The session searches for usable test evidence.
 - `source-selection-changed`: a recorded implementing file or deliverable test
   artifact left this set's current Source selection, including a file assigned to
   Documents by another set. Re-bind to allowed files or record no implementation.
@@ -258,7 +262,7 @@ by no binding are unclaimed: behavior the code carries that no requirement descr
 
 ## Portable file names
 
-Test candidates use document-relative paths with `/` separators on every native
+Test candidates use deliverable-relative paths with `/` separators on every native
 platform. Native filesystem separators do not enter their serialized file names.
 
 ## Requirement locations

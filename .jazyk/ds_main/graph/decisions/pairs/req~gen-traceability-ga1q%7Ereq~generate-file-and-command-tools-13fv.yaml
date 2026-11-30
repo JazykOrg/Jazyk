@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-traceability-ga1q~req:generate-file-and-command-tools-13fv
+verdict: consistent
+statements:
+  req:gen-traceability-ga1q: 0da3c9385cea2e32
+  req:generate-file-and-command-tools-13fv: fe025c258d989131

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-status-qtsa~req:entity-groupings-rca9
+verdict: consistent
+statements:
+  req:cli-jazyk-status-qtsa: 10f7081167e79880
+  req:entity-groupings-rca9: d9986b0d053f5e0b

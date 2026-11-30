@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-mhc4
+requirement: req:benchmark-graded-skills-2pve
+statement: Given a generated programmatic test passes the original product but still passes after the planted break, the generation grading check fails that test evidence.
+given: Given a generated programmatic test passes the original product but still passes after the planted break,
+then: the generation grading check fails that test evidence.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Test falsifiability: each recorded programmatic command passes as recorded, and fails after the harness plants a break (a mandated exact value replaced in the product). A test that passes either way scores nothing. See [gen-basic](./cases/gen-basic.md).'

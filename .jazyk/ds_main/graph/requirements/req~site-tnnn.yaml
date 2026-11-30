@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-tnnn
+statement: The public Jazyk website is hosted at jazyk.org.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site
+  quote: The public site for the project is hosted at [jazyk.org](https://jazyk.org).

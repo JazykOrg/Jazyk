@@ -1,0 +1,22 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-phases-9f1k
+requirement: req:alignment-phases-tyea
+statement: Given an old section is divided into several candidate new parts, the split pass evaluates their one-sided coverage before moves, enforcing the 0.6 total, 0.3 per-part containment and 0.2 additional coverage limits.
+given: Given an old section is divided into several candidate new parts,
+then: the split pass evaluates their one-sided coverage before moves, enforcing the 0.6 total, 0.3 per-part containment and 0.2 additional coverage limits.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/phases
+  quote: |-
+    Fuzzy, over what remains. Splits and merges come first because they are one-sided
+       containments, and a half would otherwise pair with its whole as a move:
+       - `split`: one old section whose shingles are covered at or above the split
+         threshold (`0.6`) by two or more new sections (remaining or
+         `edited`). Parts are taken by descending containment in the old, each at least
+         `0.3` contained, and each further part must add at least `0.2` of the old's
+         shingles the earlier parts did not cover (the guard that keeps a moved section
+         with a loosely similar neighbor from reading as a split),
+       - `merged`: the mirror, one new section covered by two or more old sections under
+         the same rules,

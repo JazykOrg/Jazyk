@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-the-deterministic-pass-2yvv~req:compiler-build-lifecycle-0npx
+verdict: consistent
+statements:
+  req:alignment-the-deterministic-pass-2yvv: 933f4428db2f8083
+  req:compiler-build-lifecycle-0npx: 9afbd741774e55b6

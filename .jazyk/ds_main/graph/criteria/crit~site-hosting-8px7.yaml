@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-hosting-8px7
+requirement: req:site-hosting-0xhx
+statement: Inspect the deployment workflow configuration. Manual dispatch and matching master changes run site/deploy.sh using an IAM role obtained through OIDC.
+when: Inspect the deployment workflow configuration.
+then: Manual dispatch and matching master changes run site/deploy.sh using an IAM role obtained through OIDC.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/hosting
+  quote: The GitHub Actions workflow runs the same script on pushes to `master` that touch `site/` or the workflow file, and on manual dispatch. It assumes an IAM role through OpenID Connect; no long-lived key is stored in GitHub.

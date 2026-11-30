@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-gj28
+statement: When a verdict is replaced or cleared, record or clear its provenance accordingly. An unchanged binding retains a kept verdict and its origin together. Do not infer origin from evidence text or selectors. Track provenance independently of verdict freshness and verified status.
+entities:
+- ent:generation-ledger
+- ent:binding
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: |-
+    Jazyk records the origin when it replaces a verdict and clears the origin
+    when it discards that verdict. It carries the origin with a verdict kept
+    across an unchanged binding. Evidence text and selectors do not determine
+    origin. Verdict freshness and `verified` retain their existing rules.

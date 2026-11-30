@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-enumerations-cqpc~req:statements-wording-dbms
+verdict: consistent
+statements:
+  req:statements-enumerations-cqpc: 6127925198d66f68
+  req:statements-wording-dbms: 298739847096b7e7

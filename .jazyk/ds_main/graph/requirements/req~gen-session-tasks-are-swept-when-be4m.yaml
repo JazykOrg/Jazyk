@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-session-tasks-are-swept-when-be4m
+statement: Unused owned tasks sweep after standalone build or completed workflow job, with no sweep on cancelled builds, individual workflow compile actions or intermediate checkpoints.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/session-tasks-are-swept-when-unused
+  quote: |-
+    The sweep runs once at the end of a build: when a standalone
+    compile closes, or when a workflow job ends done or failed. A cancelled build does not
+    sweep. A workflow's `compile`
+    action does not sweep, so a later `task` action in the same workflow still finds its
+    task. The sweep never runs inside a session or at a batch's `done`, so a task added
+    for a binding still in progress survives until the build ends.

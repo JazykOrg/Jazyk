@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-convergence-3vxk
+requirement: req:compilation-convergence-c7yx
+statement: Finish a build with only human-blocked work left. The verdict reports convergence together with the blocked count.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: A build with open blocked goals is `converged, 2 blocked`, never silently done.

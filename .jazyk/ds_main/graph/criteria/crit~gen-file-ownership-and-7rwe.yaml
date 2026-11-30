@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-file-ownership-and-7rwe
+requirement: req:gen-file-ownership-and-4bfs
+statement: Given shared support promotion encounters an implementation path with an existing owner, it preserves the owned implementation rather than overwriting it as support.
+given: Given shared support promotion encounters an implementation path with an existing owner,
+then: it preserves the owned implementation rather than overwriting it as support.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - A pipeline manifest step never silently overwrites an owned file with support
+      content, this goal's own product and tests included. Reclassifying a real existing
+      composition point uses the explicit preserve-first record above.

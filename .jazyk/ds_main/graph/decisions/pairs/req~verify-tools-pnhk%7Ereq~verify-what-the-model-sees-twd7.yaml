@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:verify-tools-pnhk~req:verify-what-the-model-sees-twd7
+verdict: consistent
+statements:
+  req:verify-tools-pnhk: 69a24d0058a4a8d6
+  req:verify-what-the-model-sees-twd7: fce24c740efd7fde

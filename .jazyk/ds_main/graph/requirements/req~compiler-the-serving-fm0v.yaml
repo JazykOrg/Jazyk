@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-serving-fm0v
+statement: The serving maintains loaded context, reports it per round, and validates each staged mutation.
+entities:
+- ent:mcp-server
+- ent:session
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-serving
+  quote: The serving maintains the [loaded set](./context.md#the-loaded-set) and renders its status into every round, stages mutations and validates them as staged ([staged mutations](./sessions.md#staged-mutations)),

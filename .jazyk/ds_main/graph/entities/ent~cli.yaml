@@ -1,0 +1,22 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:cli
+name: CLI
+not_about:
+- req:acp-project-tools-x2qk
+- req:cli-coding-agents-pfrv
+- req:cli-coding-agents-wjrb
+- req:cli-coding-agents-yy70
+- req:cli-jazyk-compile-drqg
+- req:document-sets-project-4fpf
+- req:hosted-runtime-2zar
+- req:mcp-agent-setup-jfkx
+- req:mcp-agent-setup-k7tm
+- req:mcp-agent-setup-rr2h
+- req:mcp-agent-setup-xcaw
+- req:mcp-the-control-plane-over-mcp-yb9c
+parent: ent:frontends
+mentions:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: CLI[CLI];

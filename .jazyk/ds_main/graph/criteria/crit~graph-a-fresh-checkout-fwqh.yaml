@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-a-fresh-checkout-fwqh
+requirement: req:graph-a-fresh-checkout-jdgm
+statement: Given a checkout contains authored requirements and their sources but no rendered derived output, load reconstructs relationships and reference-derived mentions, and the build tail writes the derived output.
+given: Given a checkout contains authored requirements and their sources but no rendered derived output,
+then: load reconstructs relationships and reference-derived mentions, and the build tail writes the derived output.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/a-fresh-checkout
+  quote: The derived kinds and the by-reference mentions are recomputed at load. `derived/` is rewritten at the next build's tail.

@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-layout-jp6m
+requirement: req:jazyk-folder-layout-g2hb
+statement: Given a decision belongs to an ordered pair of graph IDs, its shard name joins the escaped IDs in canonical order.
+given: Given a decision belongs to an ordered pair of graph IDs,
+then: its shard name joins the escaped IDs in canonical order.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/layout
+  quote: |-
+    `<id>`, `<pair>`, and `<doc path>` are [file ids](./graph.md#node-files): `:` written `~`,
+    `/` written `+`, other bytes `%XX`. A pair is the two ids joined by `~`, smaller first.

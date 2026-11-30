@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-file-and-command-tools-78yy
+requirement: req:generate-file-and-command-tools-eq9n
+statement: Given an external worker profile does not opt in to served file commands, its MCP opening leaves those tools unavailable and the agent can use its own editor and shell.
+given: Given an external worker profile does not opt in to served file commands,
+then: its MCP opening leaves those tools unavailable and the agent can use its own editor and shell.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/tools/file-and-command-tools
+  quote: 'Generation, binding, and verification sessions edit and inspect the deliverable ([generation sessions](../sessions.md#generation-sessions)), so their toolsets add file and command tools sandboxed to the deliverable directory. They are served into a session only when the agent''s profile sets `serve_files`: a coding agent brings its own editor and shell ([MCP into sessions](../../frontends/mcp.md#mcp-into-acp-sessions)); the [embedded agent](../../frontends/acp.md#the-embedded-agent) has none, so jazyk serves these:'

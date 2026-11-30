@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-api-da6e~req:gui-diagnostic-locations-x6kk
+verdict: consistent
+statements:
+  req:gui-api-da6e: d22a6b977e28e622
+  req:gui-diagnostic-locations-x6kk: 364ece8b52620e2a

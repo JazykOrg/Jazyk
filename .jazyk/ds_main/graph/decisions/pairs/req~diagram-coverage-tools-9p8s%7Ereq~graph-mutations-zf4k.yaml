@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagram-coverage-tools-9p8s~req:graph-mutations-zf4k
+verdict: consistent
+statements:
+  req:diagram-coverage-tools-9p8s: 64626f875167a829
+  req:graph-mutations-zf4k: c9bbae9cded6c412

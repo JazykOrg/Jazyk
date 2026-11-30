@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:build-progress-records
+name: Build progress records
+definition: Build progress records retain generation, run status, costs and active work across overlapping builds and resume.
+parent: ent:graph-store
+mentions:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/a-build-s-progress
+  quote: 'Build progress records: Build progress records retain generation, run status, costs and active work across overlapping builds and resume.'

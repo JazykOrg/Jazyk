@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-executors-b0tq
+requirement: req:control-plane-executors-2nh8
+statement: Two ready goal kinds resolve to different executor profiles. They never share a batch, and each resulting session's resolved profile appears in its trace and worker record.
+given: Two ready goal kinds resolve to different executor profiles.
+then: They never share a batch, and each resulting session's resolved profile appears in its trace and worker record.
+kind: positive
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/executors
+  quote: The scheduler resolves the executor per kind before it batches. Goals whose kinds resolve to different executors never share a batch ([batching](./reconciler.md#batching)), so every batch has exactly one executor. The resolved profile is recorded on the session's trace and its worker file, and per-kind cost accounting in `build.yaml` (`costs.by_kind`, `costs.by_class`) is what makes the choice informed.

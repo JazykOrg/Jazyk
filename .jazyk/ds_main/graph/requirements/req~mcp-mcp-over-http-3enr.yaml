@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-over-http-3enr
+statement: A worker HTTP server binds loopback to an operating-system-selected port for one session, and the ACP session/new entry provides its endpoint and headers.
+entities:
+- ent:mcp-transport
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-over-http
+  quote: 'One server per session, for the session''s lifetime. It binds `127.0.0.1` on a port the operating system picks, and the `session/new` entry is an `http` MCP server: `{type: "http", name: "jazyk", url: "http://127.0.0.1:<port>/mcp", headers: [...]}`.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-mutations-9fd1
+statement: Staged facts require one quote, live derivation with reasoning, or human decree. Attributes can inherit their call quote and deletes journal a reason.
+entities:
+- ent:graph-mutations
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: 'Every staged create carries exactly one [provenance](./model.md#provenance): a located quote (the `mention` of an entity, the `source` of a requirement, the `provenance` of an attribute), a derivation (`from` naming live nodes, with `reasoning`), or a decree (author, time, note). A session can stage quotes and derivations; only a human path stages a decree. Nothing enters the graph without provenance. - An attribute staged without its own provenance takes the quote of the call that carries it. - Deletes require a `reason`, which is recorded in the journal.'

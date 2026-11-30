@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-main-prompt-hnzm
+requirement: req:agent-workflows-main-prompt-p5qr
+statement: Review a status report with passing local tests and unpublished work. The report separates actual edits, evidence, pending sync and publication.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/main-prompt
+  quote: Report saved changes, evidence, remaining synchronization, and publication separately. A test pass does not establish coverage or deployment.

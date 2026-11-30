@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-zzkm
+requirement: req:compilation-edit-paths-23eq
+statement: Create a graph-only decree. The board shows a human-blocked Ratify goal with a pending diagnostic edit option that previews its prose insertion.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'Upward, the decreed fact is a `provenance-pending` finding, and a [`ratify`](./goals/ratify.md) goal derives, blocked on a human: docsgen renders the sentence the docs should gain as a `ratification-pending` diagnostic whose prompt''s `edit` option inserts it ([ratification proposals](./model/diagnostic.md#ratification-proposals)).'

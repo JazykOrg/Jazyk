@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-deqj
+requirement: req:diagrams-the-emitters-m8xn
+statement: An authored state view for one subject chooses that subject’s machine and emits its initial state and its labeled transitions.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`state`: the derived state machine of the view''s subject entity: `[*] -->` the initial state, one `from --> to : trigger [guard]` line per transition. An authored state view selects the entity whose machine it shows ([derivation](./model/state-machine.md#derivation)). E.g.:'

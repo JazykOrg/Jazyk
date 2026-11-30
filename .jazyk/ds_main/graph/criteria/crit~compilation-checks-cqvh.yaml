@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-checks-cqvh
+requirement: req:compilation-checks-e2z0
+statement: Run deterministic checks that produce a recorded change. Its journal generation identifies checks rather than borrowing the prior session’s generation.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: Every check run journals a `checks` entry under its own generation.

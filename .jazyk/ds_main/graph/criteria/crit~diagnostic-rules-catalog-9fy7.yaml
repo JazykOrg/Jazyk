@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-rules-catalog-9fy7
+requirement: req:diagnostic-rules-catalog-efh5
+statement: Controlled state-machine cases report unreachable state, dead end, competing transition and missing handler evidence. Separate provider cases report no or multiple implementations for an interface.
+kind: positive
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/rules-catalog
+  quote: '| checks | `unreachable-state` | warning | a state no path from the initial state reaches | | checks | `dead-end-state` | info | a state with no outgoing transition: the final state, or a requirements gap | | checks | `nondeterministic-transition` | warning | two transitions out of one state on one trigger with overlapping guards | | checks | `unhandled-event` | info | a state and a trigger the subject''s requirements name with no transition out of that state on that trigger; silent under two transitions | | checks | `provider-missing` | warning | an interface-like entity something depends on with no `realization` toward it | | checks | `provider-ambiguous` | warning | an interface-like entity with more than one realizer |'

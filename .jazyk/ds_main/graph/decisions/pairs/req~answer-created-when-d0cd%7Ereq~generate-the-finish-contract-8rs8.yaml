@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-created-when-d0cd~req:generate-the-finish-contract-8rs8
+verdict: consistent
+statements:
+  req:answer-created-when-d0cd: a9c5d21ec74fb523
+  req:generate-the-finish-contract-8rs8: 3ea62acc85b738c3

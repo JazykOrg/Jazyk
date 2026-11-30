@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-referenced-assets-c3hy
+requirement: req:gen-referenced-assets-9ssf
+statement: Given a quoted link points to recorded generated output or a declared build product, that reference is treated as an output and does not contribute to the input asset hash.
+given: Given a quoted link points to recorded generated output or a declared build product,
+then: that reference is treated as an output and does not contribute to the input asset hash.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    - A format handled as a document remains a document link. A non-document path in
+      the current set's Source, or a recorded generated file or build output, is an
+      output reference. Output references do not contribute input hashes. This keeps
+      links to generated pages and assets from reopening generation after its own writes.

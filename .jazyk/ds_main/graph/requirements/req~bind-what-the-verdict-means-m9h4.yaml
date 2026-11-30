@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-what-the-verdict-means-m9h4
+statement: The record_binding reply for a current passing binding with complete passing criterion evidence reports verified and says the deliverable satisfies the statement. A current failing binding with no implementing files opens generation with the bound test as its acceptance gate only before generation over the current facts. A remaining failure after that generation reads failing.
+entities:
+- ent:binding
+- ent:generation
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/what-the-verdict-means
+  quote: '- A passing headline with all required criteria bound and passing reads `verified` when the binding is current. The reply says the deliverable satisfies the statement. A passing headline cannot supply a missing criterion verdict. - Before generation over the current facts, a failing current binding with no implementing files reads `unimplemented`. The requirement''s entity gains a `generate` goal ([incremental regeneration](./gen.md#incremental-regeneration)), and the bound test is its acceptance gate. After generation over current facts, a remaining failure reads `failing` even if the binding names no files.'

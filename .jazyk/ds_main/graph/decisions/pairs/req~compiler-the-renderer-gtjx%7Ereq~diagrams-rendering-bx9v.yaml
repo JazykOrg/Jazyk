@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-renderer-gtjx~req:diagrams-rendering-bx9v
+verdict: consistent
+statements:
+  req:compiler-the-renderer-gtjx: 9f74604eed336fc0
+  req:diagrams-rendering-bx9v: b59b8d839d697f76

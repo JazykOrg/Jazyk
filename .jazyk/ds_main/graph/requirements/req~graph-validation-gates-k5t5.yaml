@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-k5t5
+statement: Done checks each goal’s gate. Alignment decides every proposal, and reconciliation verifies exact quotes, stale anchors and target-specific coverage.
+entities:
+- ent:validation-gates
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: Batch-level gates run once more when the session calls `done`, per goal kind. In a `place-anchors` session, every proposal is decided (`undecided-proposal`). In a `reconcile-section` session, all quotes still locate, coverage claims only touch the batch's target sections, every stale anchor in the batch is addressed (its quote locates again, or a staged mutation re-records it under its natural key, revises it, or deletes it), every dirty section carries a coverage mark (staged or already recorded; enforced for the explicit `done` only, see [budgets](./sessions.md#budgets)), and a `covered` claim is honest.

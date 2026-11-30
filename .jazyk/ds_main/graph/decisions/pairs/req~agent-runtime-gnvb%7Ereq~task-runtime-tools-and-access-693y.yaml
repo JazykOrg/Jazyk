@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-gnvb~req:task-runtime-tools-and-access-693y
+verdict: consistent
+statements:
+  req:agent-runtime-gnvb: b5f124163134f90c
+  req:task-runtime-tools-and-access-693y: 78895906343dbe14

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-storage-layout-2n1q
+statement: Transcripts, chats, feedback and replay snapshots live outside the project.
+entities:
+- ent:graph-store
+- ent:session
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: Logs (transcripts, chats, feedback, replay snapshots) are not in the project at all ([logs](./jazyk-folder.md#logs)).

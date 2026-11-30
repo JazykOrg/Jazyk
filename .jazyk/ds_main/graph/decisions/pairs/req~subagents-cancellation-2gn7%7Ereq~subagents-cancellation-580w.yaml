@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:subagents-cancellation-2gn7~req:subagents-cancellation-580w
+verdict: consistent
+statements:
+  req:subagents-cancellation-2gn7: a01eb46b14368219
+  req:subagents-cancellation-580w: 232625863997471f

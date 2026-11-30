@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-change-records-sgve~req:reconciler-pairs-2fte
+verdict: consistent
+statements:
+  req:graph-change-records-sgve: 408757ef3c0dc0d3
+  req:reconciler-pairs-2fte: 978ca286ea63957a

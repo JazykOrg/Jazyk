@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-registration-w153~req:cli-ide-agents-fsmr
+verdict: consistent
+statements:
+  req:acp-registration-w153: 59e1178dd8199a7a
+  req:cli-ide-agents-fsmr: cb6e820d9eb8d3c4

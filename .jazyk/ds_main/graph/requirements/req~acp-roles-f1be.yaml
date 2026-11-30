@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-roles-f1be
+statement: As an ACP client for native automated work and GUI ACP chat, Jazyk starts the downstream agent subprocess, creates sessions, sends prompts, and consumes updates.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:gui
+- ent:jazyk
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/roles
+  quote: |-
+    Jazyk takes both protocol roles, depending on the direction:
+
+    - Client of the downstream agent. For native automated work and ACP chat in the GUI,
+      jazyk spawns the configured agent as a subprocess and drives it. It creates
+      sessions, sends prompts, and consumes the update stream. ACP agents cannot create
+      sessions or send prompts, so the automated path must own the client side.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-answers-w7ay
+statement: An answer about a two-requirement pair records its post-edit decision hashes and suppresses re-judgment of that pair while preserving other downstream goals.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/answers
+  quote: '- The answer is the judgment of the pair the diagnostic concerned. When its subjects are two requirements (a `contradiction`, a `duplicate-requirement`), the commit writes the pair''s decision under `graph/decisions/pairs/` with both statements'' hashes after the edit ([what needs building](../graph.md#what-needs-building)). The rewrite opens no `rejudge-pair` goal for that pair. Every other goal it opens stays: pairs with the revised requirement''s other neighbors, `review-entity`, `declare-edges`, `derive-criteria`, so a conflict the rewrite creates elsewhere is still caught.'

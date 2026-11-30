@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-groupings-ehe1
+statement: Quoted entities can act as groupings and dissolve_entity refuses them with stated-entity.
+entities:
+- ent:grouping
+- ent:entity
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: 'An entity the documents state (quote provenance) can hold children too. It is a grouping in role, not in provenance. The dissolve rule never touches it, and `dissolve_entity` refuses it with `stated-entity`: revise the documents instead.'

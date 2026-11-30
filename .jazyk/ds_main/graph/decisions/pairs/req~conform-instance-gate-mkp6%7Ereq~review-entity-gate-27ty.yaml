@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:conform-instance-gate-mkp6~req:review-entity-gate-27ty
+verdict: consistent
+statements:
+  req:conform-instance-gate-mkp6: 0be4eb0c6e67d6c8
+  req:review-entity-gate-27ty: c1c2c8c71a8f76f7

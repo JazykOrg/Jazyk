@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:declare-edges-judging-the-type-msd3
+requirement: req:declare-edges-judging-the-type-0qeg
+statement: Judge a sentence that states both a call to an endpoint and a dependency on the endpoint owner. Declare the two supported dependencies from the caller, using only entities on the requirement.
+when: Judge a sentence that states both a call to an endpoint and a dependency on the endpoint owner.
+then: Declare the two supported dependencies from the caller, using only entities on the requirement.
+kind: positive
+source:
+  doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/what-the-model-sees/judging-the-type
+  quote: '- Directional and typed, from the sentence: the whole is `a` of a `composition`, the realizer `a` of a `realization`, the instance `a` of an `instantiation`, the dependent `a` of a `dependency`, the specific `a` of a `generalization`; `association` for a plain link, `aggregation` for a shared part ([types](../model/relationship.md#types)). - Several arrows from one sentence: "A calls B''s endpoint" is `A→endpoint` and `A→B`, both `dependency`. Both ends of every edge stay in `entities`.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-the-fan-out-gate-70ag
+requirement: req:abstract-entity-the-fan-out-gate-dfws
+statement: For valid member evidence, a mandatory fan-out completion reaches its hard bound and an optional completion reaches its effective soft bound. A proposed group with one member or inconsistent provenance fails the gate even if its projected count would fit.
+kind: boundary
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/the-fan-out-gate
+  quote: 'At `mark_goal_done` the harness checks over the staged state: - The node''s direct children count is at or under the hard threshold when the goal is mandatory, or at or under the soft threshold (or the node''s bump) when it is optional. - Every grouping the session created has at least two children, a non-empty `definition`, derived provenance whose `from` names exactly its members, and the node as its `parent` ([provenance](../model.md#provenance)). A grouping never crosses levels: its members share one current parent, and it takes that parent.'

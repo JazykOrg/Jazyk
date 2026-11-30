@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-matching-and-file-e2en
+requirement: req:document-sets-matching-and-file-73h1
+statement: Edit a document selected in two sets. Both become dirty, and preview treats the compilation cost as separate by set.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: A document can belong to several sets. Preview lists these overlaps and explains that compilation and cost occur separately. Saving deliberately retains them. Editing that file dirties every claiming set. - Source overlaps are normal. A source badge states scope, not proof that a requirement implements or owns the file. The ledger remains that evidence.

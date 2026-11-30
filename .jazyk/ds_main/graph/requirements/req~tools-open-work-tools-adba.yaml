@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-open-work-tools-adba
+statement: Open-work tools discover/filter persisted batches, read staging, adopt expired work by epoch, or explicitly discard own or expired work.
+entities:
+- ent:mcp-work-loop
+- ent:compile-goal
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/open-work-tools
+  quote: |-
+    `open_work({node?, goal?, state?, cursor?, limit?})` lists persisted work.
+    `read_open_work({id})` returns its manifest and staged mutations.
+    `adopt_open_work({id, expectedEpoch, reason})` transfers expired work explicitly.
+    `discard_open_work({id, expectedEpoch, reason})` discards own or expired work.

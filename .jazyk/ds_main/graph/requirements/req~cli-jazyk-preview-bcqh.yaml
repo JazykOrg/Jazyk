@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-preview-bcqh
+statement: A ready preview names its real batch ID and current workflow mode. A not-ready goal prints its blocker and uses a placeholder batch ID until scheduled.
+entities:
+- ent:cli-graph-inspection
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-preview
+  quote: 'The prompt is the one the next session receives, batch id included: the protocol line names the id the board minted for that batch, the same id `begin_goals` accepts, and the project block carries the control plane''s mode, never a constant. A goal that is not ready yet renders all the same, with a `not ready:` line and the readiness reason above the prompt, so its session can be inspected before its tier arrives; since the scheduler has not formed its batch, the protocol line carries a placeholder id (`b<generation>-?`) and the `not ready:` line says so.'

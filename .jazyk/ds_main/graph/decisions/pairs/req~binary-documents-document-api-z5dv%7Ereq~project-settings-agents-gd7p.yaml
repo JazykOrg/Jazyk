@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:binary-documents-document-api-z5dv~req:project-settings-agents-gd7p
+verdict: consistent
+statements:
+  req:binary-documents-document-api-z5dv: 22dd29a71e4915a8
+  req:project-settings-agents-gd7p: 125d62a048ed3a8b

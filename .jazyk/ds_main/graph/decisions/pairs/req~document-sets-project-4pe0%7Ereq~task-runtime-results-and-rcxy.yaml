@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-project-4pe0~req:task-runtime-results-and-rcxy
+verdict: consistent
+statements:
+  req:document-sets-project-4pe0: be4e32fd488bb0d4
+  req:task-runtime-results-and-rcxy: 68042164405e2632

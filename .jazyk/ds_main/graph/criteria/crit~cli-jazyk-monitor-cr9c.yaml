@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-monitor-cr9c
+requirement: req:cli-jazyk-monitor-mz3z
+statement: Each relevant compiler state change causes monitor to emit a flushed notice with ready goals and their opening tool, without executing work. Its JSON mode emits one object per line.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-monitor
+  quote: '`jazyk monitor [--json] [--once]` watches the same surfaces `watch` does but performs nothing: on every state change it prints the ready goals on the [board](../compiler/reconciler.md#readiness) and which MCP tool claims them, then goes quiet until the next change. One block per notice; `--json` prints one JSON object per line instead. Output is flushed per notice, so a pipe reads events as they happen.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-skills-y9dy
+requirement: req:sessions-skills-ma61
+statement: Given a standalone ledger unit has loaded graph context and the graph generation changes, the serving clears stale context and rebuilds its sources rather than retaining the previous graph view.
+given: Given a standalone ledger unit has loaded graph context and the graph generation changes,
+then: the serving clears stale context and rebuilds its sources rather than retaining the previous graph view.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/skills
+  quote: '- Auto-load: in a session with no fixed goals (a serving), the first node of a kind loaded brings the kind''s skill, once. Standalone MCP calls carry their loaded set and skill activation state between calls in the same ledger unit. Expanding and unloading operate on that retained set. A new graph generation clears the loaded set so its status cannot describe stale facts as current. Already rendered skill bodies remain available without another rendering. Source caches are rebuilt from the current snapshot. The protected MCP checkpoint retains this state; older checkpoints without it start with an empty working set.'

@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-1wrj
+statement: The wasm32 compiler library shares graph, reconciler, board, goals, tools and MCP serving with native execution. This repository owns the portable engine and its JavaScript bridge.
+entities:
+- ent:browser-backend
+- ent:reconciler
+- ent:compiler
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend
+  quote: The compiler library builds for `wasm32-unknown-unknown`. It uses the same graph, reconciler, board, goals, tools, and [MCP serving](./mcp.md) as the native engine. The portable engine and its JavaScript bridge source remain in this repository. The complete jazyk.dev application, persistence adapters, model-source chooser, fixtures, and PWA build live in the separate [Jazyk Cloud browser application](https://github.com/JazykOrg/jazyk-cloud/blob/master/docs/editor/browser.md).

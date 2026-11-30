@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-machine-wide-history-5nab
+requirement: req:benchmark-machine-wide-history-yh75
+statement: Given a user opens the GUI benchmark tab, the tab offers endpoint configuration, model selection, a run action and grade comparison.
+given: Given a user opens the GUI benchmark tab,
+then: the tab offers endpoint configuration, model selection, a run action and grade comparison.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/machine-wide-history
+  quote: 'The comparison surface is the [GUI benchmarks tab](../frontends/gui.md#benchmarks): configure the endpoint, pick a model, kick off a run, and compare grades across models and codecs.'

@@ -122,7 +122,10 @@ impl Store {
         commit: &Commit,
         parsed: Option<&crate::reconcile::ParsedDocs>,
     ) -> CommitReport {
+        let lock_wait = crate::sys::CheckpointTrace::phase("store_lock_wait");
         let _flock = FileLock::acquire(&self.out);
+        drop(lock_wait);
+        let _lock_held = crate::sys::CheckpointTrace::phase("store_lock_held");
         // A staged changeset always replays on the current store under the mutex.
         // Snapshot-only status writers retain their separate store-moved protection.
         if commit.base.is_some() && read_generation(&self.out) != self.status.generation {
@@ -175,9 +178,21 @@ impl Store {
         let recovery_before = self.clone();
         let before_fields = super::rebase::facts(self);
         let snapshot = commit.all_or_nothing.then(|| self.clone());
+        self.scope_legacy_reevaluation();
         let sync_entries = parsed
             .map(|parsed| self.sync_docs_for_commit(parsed))
             .unwrap_or_default();
+        // A dual write can rebase after another answer or triage. Journal only
+        // goals still live in the store where the answer actually lands.
+        if current_commit.kind == "answer" {
+            current_commit.resolved.retain(|resolution| {
+                resolution
+                    .goal
+                    .strip_prefix("g:answer:")
+                    .is_some_and(|id| crate::goals::Answer::is_live(self, id))
+            });
+        }
+        let commit = &current_commit;
         let generation = self.status.generation + 1;
         let build = format!("g{}", generation);
         let mut remap: BTreeMap<String, String> = BTreeMap::new();
@@ -1114,12 +1129,21 @@ impl Store {
                     }
 
                     if let Some(s) = &source {
-                        // Same rule as the create fold: a re-anchored quote that
-                        // changed in substance marks the statement revised. A quote
-                        // landing on a derived or decreed fact makes it quoted.
-                        r.sources
-                            .retain(|old| old.doc != s.doc || old.section != s.section);
-                        r.sources.push(s.clone());
+                        // Replace the section's anchors at its first slot so other
+                        // sections keep their order. The quote supersedes derived
+                        // or decree provenance.
+                        let mut replacement = Some(s.clone());
+                        r.sources.retain_mut(|old| {
+                            if old.doc != s.doc || old.section != s.section {
+                                return true;
+                            }
+                            let Some(source) = replacement.take() else {
+                                return false;
+                            };
+                            *old = source;
+                            true
+                        });
+                        r.sources.extend(replacement);
                         r.provenance = None;
                     } else if let Some(p) = &provenance {
                         // A decree or derivation over the fact: the quote gives way.
@@ -1208,6 +1232,18 @@ impl Store {
                 }
                 Op::RemoveRequirementSource { id, source, reason } => {
                     let id = resolve(&remap, self, &id);
+                    if commit.kind == "dual-write"
+                        && !self
+                            .graph
+                            .requirements
+                            .get(&id)
+                            .is_some_and(|requirement| requirement.sources.contains(&source))
+                    {
+                        skipped.push(format!(
+                            "remove_requirement_source {id}: selected source changed"
+                        ));
+                        continue;
+                    }
                     if let Some(r) = self.graph.requirements.get_mut(&id) {
                         if !r.sources.contains(&source) {
                             continue;
@@ -1363,7 +1399,24 @@ impl Store {
                     for v in self.graph.views.values_mut() {
                         rewire_provenance(&mut v.provenance);
                     }
-                    for e in self.graph.entities.values_mut() {
+                    // An attachment overrides a word-only exclusion on either
+                    // merged id. Mirrors docs/compiler/model/requirement.md#identity.
+                    let attached_entities: BTreeSet<_> = self.graph.requirements[&keep]
+                        .entities
+                        .iter()
+                        .map(|id| Self::resolve_redirect(&self.graph.redirects, id))
+                        .collect();
+                    for (id, e) in &mut self.graph.entities {
+                        let mut had_exclusion = false;
+                        e.not_about.retain(|rid| {
+                            let merged = rid == &keep || rid == &absorb;
+                            had_exclusion |= merged;
+                            !merged
+                        });
+                        if had_exclusion && !attached_entities.contains(id.as_str()) {
+                            e.not_about.push(keep.clone());
+                            e.not_about.sort();
+                        }
                         rewire_provenance(&mut e.provenance);
                         for attr in &mut e.attributes {
                             if let Provenance::Derived { from, .. } = &mut attr.provenance {
@@ -1371,6 +1424,9 @@ impl Store {
                                 dedup_keep_order(from);
                             }
                         }
+                    }
+                    for entry in &mut self.status.reevaluate_sources {
+                        rewire(&mut entry.requirement);
                     }
                     self.redirect(&absorb, &keep);
                     remap.insert(absorb.clone(), keep.clone());
@@ -2283,9 +2339,19 @@ impl Store {
                         }
                         // Flagged, or placed under a quote that does not locate: the
                         // reconcile session owes this anchor a decision.
-                        if reevaluate || !locates {
-                            if !self.status.reevaluate.contains(&rid) {
-                                self.status.reevaluate.push(rid.clone());
+                        let pending = &mut self.status.reevaluate_sources;
+                        let was_flagged = pending
+                            .iter()
+                            .any(|entry| entry.requirement == rid && entry.source == old_source);
+                        pending
+                            .retain(|entry| entry.requirement != rid || entry.source != old_source);
+                        if reevaluate || !locates || was_flagged {
+                            let entry = SourceReevaluation {
+                                requirement: rid.clone(),
+                                source: to.clone(),
+                            };
+                            if !pending.contains(&entry) {
+                                pending.push(entry);
                             }
                             dirt.stale_anchors.push((
                                 format!("{}#{}", to.doc, to.section),
@@ -2792,14 +2858,6 @@ impl Store {
             });
         }
         self.status.alignment.retain(|b| !b.proposals.is_empty());
-        // An anchor under re-evaluation is addressed by an update, delete, or re-record
-        // on its id, or by the reconcile-section goal of its section.
-        let addressed: BTreeSet<String> = dirt
-            .named_reqs
-            .keys()
-            .chain(dirt.deleted.keys())
-            .cloned()
-            .collect();
         let resolved_targets: Vec<(&str, &str)> = commit
             .resolved
             .iter()
@@ -2814,19 +2872,28 @@ impl Store {
                 self.status.alignment.retain(|b| b.doc != *target);
             }
         }
-        let reqs = &self.graph.requirements;
-        self.status.reevaluate.retain(|rid| {
-            if addressed.contains(rid) {
-                return false;
-            }
-            let Some(src) = reqs.get(rid).and_then(|r| r.sources.first()) else {
-                return false;
-            };
-            !resolved_targets.iter().any(|(kind, target)| {
-                *kind == "reconcile-section"
-                    && (*target == src.doc || *target == format!("{}#{}", src.doc, src.section))
+        // The reconcile gate checks each owed source against the owning section.
+        // Keep the remaining flags even if another section updated the same id.
+        self.status.reevaluate_sources = std::mem::take(&mut self.status.reevaluate_sources)
+            .into_iter()
+            .filter(|entry| {
+                let src = &entry.source;
+                self.graph
+                    .requirements
+                    .get(&entry.requirement)
+                    .is_some_and(|req| req.sources.contains(src))
+                    && !resolved_targets.iter().any(|(kind, target)| {
+                        *kind == "reconcile-section"
+                            && (*target == src.doc
+                                || *target
+                                    == format!(
+                                        "{}#{}",
+                                        src.doc,
+                                        crate::goals::owning_section(self, &src.doc, &src.section)
+                                    ))
+                    })
             })
-        });
+            .collect();
 
         self.status.generation = generation;
         if commit.kind == "session" {
@@ -2911,6 +2978,7 @@ impl Store {
         entry.actor = commit.actor.clone();
         entry.field_changes = field_changes;
         entry.overwrites = overwrites;
+        let publication = crate::sys::CheckpointTrace::phase("publication");
         let _commit_marker = CommitMarker::begin(&self.out);
         if commit.work_id.is_some() {
             if let Err(error) = self.prepare_redo(&entry) {
@@ -2932,6 +3000,7 @@ impl Store {
         self.write_journal(&entry);
         self.persist();
         if commit.work_id.is_some() {
+            let _verify = crate::sys::CheckpointTrace::phase("publication_verify");
             if let Err(error) = self.verify_publication() {
                 return CommitReport {
                     applied: 0,
@@ -2948,6 +3017,7 @@ impl Store {
             crate::vfs::remove_file(super::recovery::redo_path(&self.out)).ok();
         }
         drop(_commit_marker);
+        drop(publication);
         // The renderer redraws the views the commit touched; a view whose emitted
         // `.puml` matches the file on disk is skipped.
         // Mirrors docs/compiler/diagrams.md#rendering.

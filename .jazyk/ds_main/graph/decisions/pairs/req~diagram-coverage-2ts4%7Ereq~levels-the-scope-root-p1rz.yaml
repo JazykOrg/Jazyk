@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagram-coverage-2ts4~req:levels-the-scope-root-p1rz
+verdict: consistent
+statements:
+  req:diagram-coverage-2ts4: 1c7f44b8d36e2828
+  req:levels-the-scope-root-p1rz: 284388049142ebd3

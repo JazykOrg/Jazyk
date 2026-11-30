@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-checkpoints-3m7k
+requirement: req:subagents-checkpoints-jjb6
+statement: Restore a parent with pending child frame, child opening and completed child results. Inspect resumed turns and reuse of recorded model responses and results.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/checkpoints
+  quote: 'A resumed parent continues each turn it still waits for: from the turn''s frame, or from its opening when the turn saved no frame. A turn that had ended reports its recorded result. Saved model responses are reused, not requested again.'

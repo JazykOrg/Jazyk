@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-kinds-7g67
+statement: Flow message ends are a and b from the chosen edge. A unique interface realizer receives the message, several produce provider-ambiguous, and an edgeless member sends to its first entity.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '- A member''s message follows one of its edges. The initiator is `a`. The receiver is `b`, resolved through `realization` when `b` is an «interface»: the one entity realizing it is the receiver. Several realizers draw `provider-ambiguous`. A member with no edges is a self-message on its first listed entity.'

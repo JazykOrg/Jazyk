@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-obsolete-requirement-jy72
+statement: The loader ignores the obsolete `facets` field in requirement files. The next save omits that field without changing the store version. Store version 7 upgrades only version 6, and earlier stores retain the archive policy.
+entities:
+- ent:graph-store-format
+- ent:requirement
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/obsolete-requirement-fields
+  quote: Requirement files may carry an obsolete `facets` field. The loader ignores it. The next save omits it. No store version changes for this removal. Store version 7 still upgrades only version 6; earlier stores retain the archive policy.
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/obsolete-requirement-fields
+  quote: |-
+    Requirement files may carry an obsolete `facets` field. The loader ignores it.
+    The next save omits it. No store version changes for this removal. Store version
+    7 still upgrades only version 6; earlier stores retain the archive policy.

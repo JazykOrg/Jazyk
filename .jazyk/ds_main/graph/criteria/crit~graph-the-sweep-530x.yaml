@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-sweep-530x
+requirement: req:graph-the-sweep-ectg
+statement: Given an entity has no mentions, requirement references, attributes, children or independent provenance, the sweep removes its node and leaves a tombstone.
+given: Given an entity has no mentions, requirement references, attributes, children or independent provenance,
+then: the sweep removes its node and leaves a tombstone.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: An entity with zero mentions, zero requirements, zero attributes, zero children, and no derived or decree provenance is deleted, with a tombstone redirect.

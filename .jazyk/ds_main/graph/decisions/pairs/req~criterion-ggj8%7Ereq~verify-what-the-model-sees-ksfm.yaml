@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-ggj8~req:verify-what-the-model-sees-ksfm
+verdict: consistent
+statements:
+  req:criterion-ggj8: 6c0f2b00b31b59b8
+  req:verify-what-the-model-sees-ksfm: 9262a3fa2ff8c5fe

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-svhh
+requirement: req:bind-5nh2
+statement: A requirement freshly extracted from prose enters the graph without an implementation binding, even when generation has not started.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding
+  quote: Binding can run inside generation or as an explicit action over existing source. It is not a mandatory phase before implementation. A requirement enters the graph knowing nothing about the deliverable.

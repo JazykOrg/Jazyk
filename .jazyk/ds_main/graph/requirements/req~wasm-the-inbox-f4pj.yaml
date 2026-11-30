@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-the-inbox-f4pj
+statement: Record free-form or answer options in handling state. Tab answers enqueue for the next build and expose pending count; auto mode starts it and no model leaves handling queued.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-inbox
+  quote: '- An `answer` option or a freeform reply records the text with `answer.status: handling`. A tab runs nothing in the background, so no [answer session](./acp.md#answer-sessions) starts on the reply. The reply says so. The recorded answer is build work: the card says `Queued for the next build` with a `Build now` action, and the [action button](./gui.md#the-action-button) counts it (`Build · 1 answer` when nothing else waits). With `compile: auto` the page starts that build itself ([workflow modes in a tab](#workflow-modes-in-a-tab)).'

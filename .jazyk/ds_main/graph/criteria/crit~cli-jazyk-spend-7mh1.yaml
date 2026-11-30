@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-spend-7mh1
+requirement: req:cli-jazyk-spend-0x7q
+statement: Spend exits 0 after recording usage, 1 when an entry is missing, is not a session or already records usage, and 2 on invalid arguments.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-spend
+  quote: 'Exit codes: `0`; `1` when the entry is missing, is not a session, or already carries a figure; `2` on a bad argument.'

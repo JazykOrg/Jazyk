@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-er6r
+statement: MCP binding and generation return packages without a staged graph batch. `record_binding` writes the row and `record_generation` writes the manifest after the worker uses its file tools.
+entities:
+- ent:generation-and-verification-over
+- ent:binding
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: 'Binding and generation keep no staged graph batch: `begin_binding` and `begin_generation` return the package, the agent searches, edits files, and runs commands with its own tools, `record_binding` records the row and `record_generation` the manifest.'

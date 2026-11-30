@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-explain-vnya
+requirement: req:cli-jazyk-explain-qyxs
+statement: Running explain reads the board, graph and change records without altering project bytes or requesting a model.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-explain
+  quote: '`jazyk explain [goal|target]` is a rendering over derivable state: the board, the change records, and the graph. It makes no LLM call and writes nothing.'

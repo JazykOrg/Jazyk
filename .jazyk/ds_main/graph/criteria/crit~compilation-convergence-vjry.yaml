@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-convergence-vjry
+requirement: req:compilation-convergence-c6tp
+statement: Cause the verdict save to be refused. The result reports unsaved with the refusal reason and does not report successful convergence.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: 'A build whose verdict write is refused ([concurrency](./graph.md#concurrency)) reports `unsaved` with the reason and is not converged, whatever its verdict: the verdict never reached `local/build.yaml`. Printed as `converged (not saved: store-moved: ...)`.'

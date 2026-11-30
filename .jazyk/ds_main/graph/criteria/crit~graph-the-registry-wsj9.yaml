@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-registry-wsj9
+requirement: req:graph-the-registry-m1ez
+statement: Given an unoverridden structural view has 21 listed members and then 31, members-per-structural-view opens optional then mandatory split-view work.
+given: Given an unoverridden structural view has 21 listed members and then 31,
+then: members-per-structural-view opens optional then mandatory split-view work.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: '| `members-per-structural-view` | 20 | 30 | `split-view` |'

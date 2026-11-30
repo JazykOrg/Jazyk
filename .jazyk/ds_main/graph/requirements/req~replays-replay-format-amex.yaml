@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:replays-replay-format-amex
+statement: Replay files use Markdown H1 and scenario description with fenced YAML case schema blocks. Case fields supply named fixture, goal, prompt and loaded set.
+entities:
+- ent:replays
+sources:
+- doc: docs/benchmark/replays.md
+  section: /replays/replay-format
+  quote: 'A replay file is a markdown file under [`replays/`](./replays) with an H1, a paragraph naming the finding it holds, and one or more fenced `yaml` blocks per [`case.schema.yaml`](./case.schema.yaml). A replay is a case with `steps`: - `name`, `description`, `goal`, `given`: as a [case](./cases.md#case-format). The fixture seeds the same sandbox, the goal derives or assembles the same way, and the session opens with the same prompt and the same loaded set a build''s session would.'

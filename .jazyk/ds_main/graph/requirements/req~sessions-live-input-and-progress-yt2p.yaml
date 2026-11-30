@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-live-input-and-progress-yt2p
+statement: Embedded steering inserts ordered human inputs at safe boundaries, maintaining existing budgets and gates. Delivery is recorded after input enters history.
+entities:
+- ent:session-execution
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/live-input-and-progress
+  quote: The embedded loop accepts ordered human inputs at safe boundaries. Steering keeps cumulative round and failure budgets. It never grants permission or bypasses a gate. The host records delivery only after history insertion.

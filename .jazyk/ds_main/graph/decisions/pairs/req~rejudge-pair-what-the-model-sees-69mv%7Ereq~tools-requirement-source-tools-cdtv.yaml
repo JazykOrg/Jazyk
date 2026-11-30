@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:rejudge-pair-what-the-model-sees-69mv~req:tools-requirement-source-tools-cdtv
+verdict: consistent
+statements:
+  req:rejudge-pair-what-the-model-sees-69mv: 886a11cd16efd9d2
+  req:tools-requirement-source-tools-cdtv: f8be8e461b1a7401

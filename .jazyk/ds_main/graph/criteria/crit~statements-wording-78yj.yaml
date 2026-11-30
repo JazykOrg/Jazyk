@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-wording-78yj
+requirement: req:statements-wording-wn81
+statement: Review extraction of a stated obligation and a navigation sentence. The obligation admits an observable check that would fail if unmet, while navigation is treated as context.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: Testable. A reader can name the check that fails when the obligation is not met. If no such check exists, the sentence is background or navigation, not a statement.

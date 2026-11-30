@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:binary-documents-diagnostics-and-hka6
+requirement: req:binary-documents-diagnostics-and-a6qk
+statement: Read a project-relative DOCX or PDF through MCP read_document. Verify the result includes compiler text, source locations and diagnostics and carries no base64 bytes.
+kind: positive
+source:
+  doc: docs/compiler/binary-documents.md
+  section: /binary-documents/diagnostics-and-agents
+  quote: ACP workers and graph tools consume the sections produced by the native reader. `jazyk document-read FILE` exposes the projection for command-line consumers. The project MCP tool `read_document` accepts a relative `path` and returns compiler text, source locations, and diagnostics without binary base64. ACP clients using the project tools can read a DOCX or PDF before compiling it.

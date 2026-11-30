@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-change-records-behh
+requirement: req:reconciler-change-records-mwj9
+statement: Given a failing implementation row and an independent section whose own body remains unprocessed, the row appears as a diagnostic while the section independently derives reconcile-section.
+given: Given a failing implementation row and an independent section whose own body remains unprocessed,
+then: the row appears as a diagnostic while the section independently derives reconcile-section.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/change-records
+  quote: 'A `failing` row (a `fail` verdict on implementing files) is a finding for the author, a diagnostic and never a goal. `reconcile-section` also derives from coverage: every section with a body of its own whose coverage is `unprocessed`.'

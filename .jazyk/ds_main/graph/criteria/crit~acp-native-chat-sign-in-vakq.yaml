@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-native-chat-sign-in-vakq
+requirement: req:acp-native-chat-sign-in-pt3c
+statement: Change the chat provider in setup during a conversation and inspect the next message route. Expired grants offer browser sign-in, an explicit endpoint can serve chat without a grant, and compiler endpoint settings alone do not configure chat.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/native-chat-sign-in
+  quote: |-
+    The next message in the existing IDE chat uses the saved provider. Expired Cloud
+    grants open browser sign-in on the next message. Explicit chat CLI or environment
+    endpoint configuration continues to work without Cloud sign-in. Project and global compiler endpoints do not opt chat into inference.

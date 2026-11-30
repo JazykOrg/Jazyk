@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-sub-agents-p44g~req:subagents-where-sub-agents-run-j2qq
+verdict: consistent
+statements:
+  req:agent-runtime-sub-agents-p44g: 73624fbfd97ed3ed
+  req:subagents-where-sub-agents-run-j2qq: 08c93b0bee741a65

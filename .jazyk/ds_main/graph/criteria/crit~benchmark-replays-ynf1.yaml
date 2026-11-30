@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-replays-ynf1
+requirement: req:benchmark-replays-1bdq
+statement: Given a session trace is provided to jazyk replay extract, the command extracts a replay candidate from the trace.
+given: Given a session trace is provided to jazyk replay extract,
+then: the command extracts a replay candidate from the trace.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/replays
+  quote: '`jazyk replay extract` writes one from any session''s trace.'

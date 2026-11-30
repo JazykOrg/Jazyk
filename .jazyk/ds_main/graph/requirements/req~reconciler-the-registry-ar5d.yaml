@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-the-registry-ar5d
+statement: Goal kinds select initial context and their tool registry slice.
+entities:
+- ent:goal-derivation
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-registry
+  quote: '- `pack(store, batch)`: a batch''s initially [loaded set](./context.md#the-loaded-set). - `toolset()`: the kind''s slice of the one [tool registry](./tools.md#toolsets).'

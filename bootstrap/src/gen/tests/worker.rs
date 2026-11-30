@@ -810,12 +810,22 @@ fn fresh_generation_records_criterion_tests_without_binding_and_keeps_them_unjud
     let mut ledger = Ledger::load(&out);
     let row = ledger.requirements.get_mut("req:shop-1").unwrap();
     row.verdict = "pass".into();
+    row.evidence_origin = Some(EvidenceOrigin::CallerReported);
     row.last_run = Some("previous".into());
     for test in row.tests.values_mut() {
         test.verdict = "pass".into();
+        test.evidence_origin = Some(EvidenceOrigin::CallerReported);
         test.last_run = Some("previous".into());
     }
     ledger.save(&out).unwrap();
+    mark(&store, "ent:cart", None, &manifest, &gs).unwrap();
+    let unchanged = Ledger::load(&out);
+    let row = &unchanged.requirements["req:shop-1"];
+    assert_eq!(row.evidence_origin, Some(EvidenceOrigin::CallerReported));
+    assert!(row
+        .tests
+        .values()
+        .all(|test| test.evidence_origin == row.evidence_origin));
     for declaration in manifest["tests"].as_array_mut().unwrap() {
         declaration["run"] = json!("task:shared-suite");
     }
@@ -823,12 +833,14 @@ fn fresh_generation_records_criterion_tests_without_binding_and_keeps_them_unjud
     let ledger = Ledger::load(&out);
     let row = &ledger.requirements["req:shop-1"];
     assert_eq!(row.verdict, "none");
+    assert!(row.evidence_origin.is_none());
     assert!(row
         .tests
         .values()
         .all(|test| test.test.run == "task:shared-suite"
             && test.verdict == "none"
-            && test.last_run.is_none()));
+            && test.last_run.is_none()
+            && test.evidence_origin.is_none()));
     assert!(gate(&store, &gs, "ent:cart", true).is_err());
     crate::vfs::remove_dir_all(&out).unwrap();
 }

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-nm82
+requirement: req:benchmark-graded-skills-p9ka
+statement: Given a view-split fixture specifies authored boundaries, grading checks that the split follows those boundaries and preserves the original membership.
+given: Given a view-split fixture specifies authored boundaries,
+then: grading checks that the split follows those boundaries and preserves the original membership.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'View splitting ([`split-view`](../compiler/goals/split-view.md)): a sequence view over its participant limit is split along the section boundary the documents state, a sub-view exists, the original is within its limit, and every original member is accounted for. See [split-view](./cases/split-view.md).'

@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-tests-tie-criteria-to-the-2ec9
+requirement: req:gen-tests-tie-criteria-to-the-pwbf
+statement: Given a reused programmatic binding is rerouted to a different saved task, previous evidence clears and the replacement route must match the existing exact JUnit selector.
+given: Given a reused programmatic binding is rerouted to a different saved task,
+then: previous evidence clears and the replacement route must match the existing exact JUnit selector.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    `record_generation` accepts `manifest.tests` entries with `requirement` and
+    `criterion` for each criterion test. A requirement with no criteria uses a
+    requirement-level entry without `criterion`. Existing criterion entries may be
+    reused unchanged. New or changed test declarations start with verdict `none`. A
+    current test keeps its artifact, selector, and kind when reused. Its assertions may
+    be corrected against the documented obligation. Changed test bytes clear the
+    previous evidence. Its `run` and `cwd` may move to a shared saved suite task. That routing change clears its evidence and
+    must produce the same exact JUnit selector before the test can pass again.

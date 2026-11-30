@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-runs-ey6g
+statement: run_task normally returns immediately. wait true polls without inference until terminal status, task timeout plus 600 seconds, cancel/suspend, or poll failure. Reply retains run and last status plus wait_error when appropriate; later use wait_run. Stop cancels, suspension preserves deadline and leaves run active.
+entities:
+- ent:task-execution
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs
+  quote: 'By default `run_task` returns the run ID immediately. With `wait = true`, the host waits for the run in code and returns its terminal status in the same reply. Waiting makes no model inference per state change. It ends early, with the current non-terminal status, when the owning operation is cancelled, the worker is asked to suspend, or the wait outlasts the task timeout plus 600 seconds. Cancellation also stops the run. Suspension leaves the run running. A poll that fails, including a hosted poll interrupted by suspension or cancellation, ends the wait the same way: the reply keeps the run ID and its last status and adds `wait_error`. A non-terminal reply means: continue with `wait_run`. The reply is an ordinary tool result, so a suspended worker resumes after it without an uncertain pending call. Waiting adds no saved state and does not change the run''s fixed deadline.'

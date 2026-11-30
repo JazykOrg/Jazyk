@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-registry-j8js
+statement: Registry rows name soft and hard thresholds and the resolving goal. State-machine limits derive abstraction on the subject.
+entities:
+- ent:structural-limits
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: A new limit joins the table with both thresholds and the goal that resolves it. A state machine over its cap opens `abstract-entity` on its subject, because the machine derives from the subject's requirements.

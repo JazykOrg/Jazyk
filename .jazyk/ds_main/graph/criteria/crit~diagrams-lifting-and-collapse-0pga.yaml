@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-lifting-and-collapse-0pga
+requirement: req:diagrams-lifting-and-collapse-ccnd
+statement: A collapsed structural node has navigation to its entity card and child level. An applicable authored overview reference links to its sequence rendering.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/lifting-and-collapse
+  quote: Views nest. A collapsed node carries the same PlantUML link every rendered entity carries, the link to its card (`[[../../docsgen/entities/<slug>.md]]`, [drill-down](#drill-down)); the card's `Inside` section is the level the collapse hid. A view carries no link to another rendering, the `overview` kind's `:ref:` steps to the sequence views they reference being the one exception.

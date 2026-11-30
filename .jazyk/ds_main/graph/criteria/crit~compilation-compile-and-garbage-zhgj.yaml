@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-compile-and-garbage-zhgj
+requirement: req:compilation-compile-and-garbage-3bed
+statement: Complete a compile burst that leaves a GC target cone ready. The next build cycle can interleave GC rather than waiting for all unrelated compile work to end.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: Goals come in two classes, and a build interleaves them in bursts.

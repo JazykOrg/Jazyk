@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-agent-run-benchmarks-xf70
+requirement: req:benchmark-agent-run-benchmarks-859p
+statement: Given an ordinary case finishes with a failed deterministic check after valid staging, finish_case applies its goal and done gates and reports the deterministic score and first failed check.
+given: Given an ordinary case finishes with a failed deterministic check after valid staging,
+then: finish_case applies its goal and done gates and reports the deterministic score and first failed check.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: '`finish_case({summary?, verdict?, evidence?})`: run the goal''s gate and the `done` gates, apply the staged work to the sandbox, grade with the case''s deterministic checks, and return the score with the first failing check named.'

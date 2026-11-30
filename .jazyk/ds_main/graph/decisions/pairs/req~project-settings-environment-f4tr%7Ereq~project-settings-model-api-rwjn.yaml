@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:project-settings-environment-f4tr~req:project-settings-model-api-rwjn
+verdict: consistent
+statements:
+  req:project-settings-environment-f4tr: b5c77002e7497bf7
+  req:project-settings-model-api-rwjn: 5d8943cf653338fc

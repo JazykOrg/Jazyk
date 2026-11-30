@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-choosing-a-model-hr1v
+requirement: req:acp-choosing-a-model-f5cc
+statement: Use a provider fixture with a model list, then an unavailable list, and a downstream agent with named model IDs. Inspect proxy choices and fallback, preservation of other config fields, and absence of prompt calls during discovery.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/choosing-a-model
+  quote: |-
+    The IDE proxy offers the unified [chat choices](#switching-agents). Endpoint models
+    come from that explicitly configured chat endpoint's `/models` listing, with the
+    configured model as fallback. ACP agent models appear after selecting that agent,
+    using the actual model IDs it reports. Discovery sends no prompts. Other options,
+    including permission modes, remain owned by the current downstream agent.

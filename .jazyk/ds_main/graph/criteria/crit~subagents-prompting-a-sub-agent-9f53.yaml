@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-prompting-a-sub-agent-9f53
+requirement: req:subagents-prompting-a-sub-agent-k050
+statement: With an already waiting person-started result, close a parent normally and compare stop, failure and budget exits. Normal closure handles the result first; abnormal exits save it for the conversation.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/prompting-a-sub-agent
+  quote: A running parent's turn does not end while such a result waits for it. A turn that ends anyway (a stop, an error, a round limit) records the waiting result in the conversation like an idle parent, so a result waits outside the conversation's history only while its parent's turn runs.

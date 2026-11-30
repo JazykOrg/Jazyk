@@ -83,6 +83,60 @@ fn a_reader_waits_for_a_commit_in_progress() {
     assert!(!crate::layout::committing_file(&out).vexists());
 }
 
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn committed_redirects_follow_the_new_generation_after_a_commit() {
+    let out = own_dir("redirect-reader-wait");
+    let mut store = Store {
+        out: out.clone(),
+        ..Default::default()
+    };
+    assert_eq!(
+        store.apply(vec![create("ent:a", "A")], &session()).applied,
+        1
+    );
+    assert!(Store::committed_redirects(&out).is_empty());
+
+    let held = FileLock::acquire(&out);
+    crate::vfs::write(crate::layout::committing_file(&out), "1").unwrap();
+    store.graph.redirects.insert("ent:b".into(), "ent:a".into());
+    store.status.generation += 1;
+    store.save_nodes();
+    let reader = {
+        let out = out.clone();
+        std::thread::spawn(move || Store::committed_redirects(&out))
+    };
+    std::thread::sleep(std::time::Duration::from_millis(100));
+    assert!(!reader.is_finished(), "read an uncommitted redirect");
+    store.save_status_files();
+    crate::vfs::remove_file(crate::layout::committing_file(&out)).unwrap();
+    drop(held);
+
+    let redirects = reader.join().unwrap();
+    assert_eq!(Store::resolve_redirect(&redirects, "ent:b"), "ent:a");
+    assert_eq!(Store::committed_redirects(&out), redirects);
+}
+
+#[test]
+fn committed_redirects_ignore_unsupported_store_versions() {
+    let out = own_dir("redirect-reader-newer");
+    let mut store = Store {
+        out: out.clone(),
+        ..Default::default()
+    };
+    store.graph.redirects.insert("ent:b".into(), "ent:a".into());
+    store.save_nodes();
+    store.save_status_files();
+    assert_eq!(Store::committed_redirects(&out), store.graph.redirects);
+
+    crate::vfs::write(
+        crate::layout::store_file(&out),
+        format!("version: {}\n", STORE_VERSION + 1),
+    )
+    .unwrap();
+    assert!(Store::committed_redirects(&out).is_empty());
+}
+
 // A store that never holds still within the wait loads read-only with `store-busy`
 // instead of a mix of two commits. Mirrors docs/compiler/graph.md#concurrency.
 #[cfg(not(target_arch = "wasm32"))]

@@ -223,6 +223,21 @@ fn tool_payload() -> Value {
 }
 
 impl Skill {
+    pub(crate) fn content(&self) -> &str {
+        if self.name == "bind" {
+            static CONTENT: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+            CONTENT.get_or_init(|| {
+                format!(
+                    "{}\n\n{}",
+                    self.prepared.trim_end(),
+                    crate::bind::contract()
+                )
+            })
+        } else {
+            self.prepared
+        }
+    }
+
     fn metadata(&self) -> Result<Value, String> {
         let (mut metadata, _) = crate::agent_context::front_matter(self.body)
             .ok_or_else(|| format!("invalid built-in skill front matter: {}", self.source))?;
@@ -254,8 +269,18 @@ pub fn read(name: &str) -> Result<Value, String> {
         )
     })?;
     let mut reply = skill.metadata()?;
-    reply["body"] = json!(skill.prepared);
+    reply["body"] = json!(skill.content());
+    reply["contentHash"] = json!(crate::model::hash_hex(skill.content()));
     Ok(reply)
+}
+
+pub(crate) fn bind_reference() -> Value {
+    let skill = SKILLS.iter().find(|s| s.name == "bind").unwrap();
+    json!({
+        "name": skill.name,
+        "contentHash": crate::model::hash_hex(skill.content()),
+        "fetch": {"name": "read_jazyk_skill", "arguments": {"name": skill.name}},
+    })
 }
 
 pub fn tools() -> Vec<Value> {
@@ -281,7 +306,7 @@ mod tests {
         assert_eq!(names.len(), SKILLS.len());
         for skill in SKILLS {
             let reply = read(skill.name).unwrap();
-            assert_eq!(reply["body"], skill.prepared);
+            assert_eq!(reply["body"], skill.content());
             assert!(crate::agent_context::front_matter(skill.body)
                 .unwrap()
                 .1

@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:place-anchors-created-when-2dn9
+statement: The board derives place-anchors from current pending alignment proposals. Intake records the evidence for anchors with candidates that need a decision, and later edits refresh those candidates. The alignment-pending finding counts proposals and the goal change carries them.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/created-when
+  quote: |-
+    The board derives placement goals from pending alignment evidence
+    ([what needs building](../graph.md#what-needs-building)). Alignment compares the
+    stored sections with the current document and records a proposal when an anchor
+    still has candidates but needs a decision. Store evidence in
+    [`graph/alignment.yaml`](../jazyk-folder.md#graphalignmentyaml). Later edits
+    refresh candidates from the current sections. The `alignment-pending` finding
+    counts the proposals, and the goal's `change` carries the proposals for its
+    document. An anchor with no candidate follows the ordinary stale-source rules.

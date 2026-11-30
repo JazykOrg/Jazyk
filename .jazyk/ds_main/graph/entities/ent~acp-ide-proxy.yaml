@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:acp-ide-proxy
+name: ACP IDE proxy
+definition: The ACP IDE proxy bridges editor clients and configured agents, forwarding updates and delegating session-scoped Jazyk operations and file edits.
+parent: ent:acp-agent
+mentions:
+- doc: docs/frontends/acp.md
+  section: /acp/the-ide-proxy
+  quote: 'ACP IDE proxy: The ACP IDE proxy bridges editor clients and configured agents, forwarding updates and delegating session-scoped Jazyk operations and file edits.'

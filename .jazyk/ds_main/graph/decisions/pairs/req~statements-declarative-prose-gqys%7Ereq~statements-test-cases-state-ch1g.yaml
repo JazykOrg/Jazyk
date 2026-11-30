@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-declarative-prose-gqys~req:statements-test-cases-state-ch1g
+verdict: consistent
+statements:
+  req:statements-declarative-prose-gqys: 2793e4ecf50e946d
+  req:statements-test-cases-state-ch1g: 78ce4d4583c2648f

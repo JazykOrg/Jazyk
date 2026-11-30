@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-file-ownership-and-hf2r~req:gen-the-unattached-remainder-0hjm
+verdict: consistent
+statements:
+  req:gen-file-ownership-and-hf2r: c7ace45b23f0101e
+  req:gen-the-unattached-remainder-0hjm: e62902f9b81f2965

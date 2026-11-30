@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-agent-run-benchmarks-2rq1
+requirement: req:benchmark-agent-run-benchmarks-0edn
+statement: Given a benchmark run has a pending and a completed case, benchmark_cases lists each name, tier, task and state with the aggregate run progress.
+given: Given a benchmark run has a pending and a completed case,
+then: benchmark_cases lists each name, tier, task and state with the aggregate run progress.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: '`benchmark_cases()`: the case list, one line per case (its name, tier, task, and state: pending, scored, open), and the run''s progress.'

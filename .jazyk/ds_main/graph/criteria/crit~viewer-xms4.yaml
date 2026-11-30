@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-xms4
+requirement: req:viewer-axw1
+statement: With default paths the viewer writes one graph.html in the derived output. Opening that file offline renders navigation and diagrams without requesting remote assets.
+kind: positive
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer
+  quote: '`jazyk viewer [--out FILE]` renders the [graph store](../compiler/graph.md) into one self-contained HTML file, by default `<out>/derived/graph.html`, beside the renderings it links. No server, no external assets. The file works offline and can be attached to a review or a ticket as-is.'

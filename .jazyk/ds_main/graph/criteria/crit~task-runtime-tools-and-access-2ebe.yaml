@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-tools-and-access-2ebe
+requirement: req:task-runtime-tools-and-access-agp1
+statement: Given a portable workspace has no attached execution adapter, task discovery still returns configured tasks and execution reports unavailable without making a runtime allocation.
+given: Given a portable workspace has no attached execution adapter,
+then: task discovery still returns configured tasks and execution reports unavailable without making a runtime allocation.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/tools-and-access
+  quote: A host without an attached runtime reports execution unavailable. Discovery does not panic when a portable workspace has no execution adapter. Cloud, local MCP, and ACP use `task_context`, `update_tasks`, `run_task`, `inspect_run`, `wait_run`, `cancel_run`, `read_run_log`, `search_run_log`, and `read_run_changes`. Tool availability does not depend on native file-tool support. Task definitions and execution do not require a compiled graph or a selected document set. Read-only clients cannot edit or execute. Client transport does not choose the execution location. All reads are bounded and historical reads allocate no runtime.

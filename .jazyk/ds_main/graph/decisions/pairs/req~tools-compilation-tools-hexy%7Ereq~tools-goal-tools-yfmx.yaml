@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-compilation-tools-hexy~req:tools-goal-tools-yfmx
+verdict: consistent
+statements:
+  req:tools-compilation-tools-hexy: e928cd71538debea
+  req:tools-goal-tools-yfmx: 3ab87ba87ea4bcf5

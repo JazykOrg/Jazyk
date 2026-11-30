@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-gate-tswj
+statement: Suppressed or wontfix triage journals a decline without removing prompt/finding and blocks repeated asking. Acknowledged leaves the goal open.
+entities:
+- ent:diagnostic
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/gate
+  quote: 'Declining is the other way out. Setting `triage` to `suppressed` or `wontfix` on the prompted diagnostic journals a `triage` entry, and a triaged prompt derives no goal: the prompt stays on the node unanswered, the finding stands, and the compiler never asks again. `acknowledged` says seen, not declined: the goal stands.'

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-snippets-from-a-real-map5
+statement: The force flag runs a blocked snippet goal and records the skipped readiness constraints.
+entities:
+- ent:benchmark
+- ent:readiness
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: '`--force` runs a blocked goal anyway, printing what it skipped past: readiness is scheduling, not a precondition of the session, and a GC goal whose cone holds thirty review goals is worth iterating on before those close (the snippet records that the run was forced).'

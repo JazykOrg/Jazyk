@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-mcp-graph-phf4
+statement: CLI MCP chat lists workflow tools when their skills are activated, and all-tools exposes every served tool immediately.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-mcp-graph
+  quote: A chat serving lists a core catalog and adds a workflow's tools when its skill is read; `--all-tools` lists every tool at once ([skill-gated tools](./agent-workflows.md#skill-gated-tools)).

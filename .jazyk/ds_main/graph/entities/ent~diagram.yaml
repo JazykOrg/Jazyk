@@ -1,0 +1,25 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:diagram
+name: Diagram
+not_about:
+- req:abstract-entity-after-the-split-ghxk
+- req:abstract-entity-when-it-derives-935d
+- req:bind-readiness-ycaw
+- req:cli-jazyk-docsgen-f49h
+- req:compilation-a-build-40dv
+- req:compilation-review-and-author-pw2j
+- req:derive-criteria-readiness-v6f7
+- req:distribution-manual-releases-6437
+- req:docsgen-level-pages-261n
+- req:docsgen-navigation-without-rd0w
+- req:generate-readiness-7p4t
+- req:gui-api-sps0
+- req:levels-levels-af6b
+- req:lsp-capabilities-dtsb
+- req:verify-readiness-3ydj
+parent: ent:document-set
+mentions:
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: Diagrams are projections.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-storage-layout-ht28
+requirement: req:graph-storage-layout-5xya
+statement: Given the store metadata is saved twice with the same state, its YAML begins with kind and schema comments and uses the same key order.
+given: Given the store metadata is saved twice with the same state,
+then: its YAML begins with kind and schema comments and uses the same key order.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: All files are YAML, keys in a fixed order and maps sorted by key, so builds diff cleanly in git. Every file the store writes starts with two fixed comment lines naming its kind and its schema ([every file begins with what it is](./jazyk-folder.md#every-file-begins-with-what-it-is)).

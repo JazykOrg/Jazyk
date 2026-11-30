@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-executors-6cks
+statement: When GC becomes ready, it joins an existing session only on the same executor. Other profiles schedule a separate session.
+entities:
+- ent:acp-worker-sessions
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/executors
+  quote: |-
+    A GC goal whose cone settles joins the running session only when its executor is
+      the session's agent. Otherwise it waits for its own session, which the scheduler
+      creates as the next burst.

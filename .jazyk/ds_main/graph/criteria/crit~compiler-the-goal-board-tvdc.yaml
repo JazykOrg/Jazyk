@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-goal-board-tvdc
+requirement: req:compiler-the-goal-board-t6n5
+statement: Given a fresh process opens disk inputs with a current graph and a ledger row requiring work, it derives the corresponding goal from those inputs without requiring a saved board.
+given: Given a fresh process opens disk inputs with a current graph and a ledger row requiring work,
+then: it derives the corresponding goal from those inputs without requiring a saved board.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-goal-board
+  quote: 'The board is the set of goals derived from disk: the documents, the graph, its decisions and sources, and the ledger. It is never stored.'

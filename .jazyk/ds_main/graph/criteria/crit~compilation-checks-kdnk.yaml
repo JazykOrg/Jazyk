@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-checks-kdnk
+requirement: req:compilation-checks-asxt
+statement: Leave a criterion red after generation over current facts. A check reports failing-binding instead of treating it solely as new generation work.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: '`failing-binding`: a ledger row whose implementing files exist and whose tests fail, the deliverable contradicting the statement, or whose criterion tests stay red after a generation over the current facts ([what the verdict means](../consumers/bind.md#what-the-verdict-means)).'

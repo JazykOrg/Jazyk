@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-what-the-model-sees-drsf
+statement: Select agentic or pipeline generation through gen.worker.
+entities:
+- ent:generation
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/what-the-model-sees
+  quote: Two worker modes, selected by [`gen.worker`](../project-settings.md#generation).

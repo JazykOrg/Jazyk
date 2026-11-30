@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-rnbk
+statement: Inspect current task context and dependency and runner configuration before defining tasks. Prefer fresh JUnit discovery and shared tasks. One run_tests call executes a shared task once; later calls use fresh runs.
+entities:
+- ent:task-execution
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution
+  quote: Before defining a task, inspect `task_context`, the dependency and runner configuration, and existing test commands. Prefer a stable command that discovers the suite and emits fresh JUnit cases. Each binding selects its own case from that report. Adding a criterion does not require editing the saved task. A single `run_tests` call can select several requirements or entities and runs each shared task once. A later call starts a new run, even when the task is unchanged.

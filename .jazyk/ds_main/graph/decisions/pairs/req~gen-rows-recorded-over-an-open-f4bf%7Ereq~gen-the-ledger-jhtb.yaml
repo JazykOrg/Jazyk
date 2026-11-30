@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-rows-recorded-over-an-open-f4bf~req:gen-the-ledger-jhtb
+verdict: consistent
+statements:
+  req:gen-rows-recorded-over-an-open-f4bf: 83e5d903f118dc67
+  req:gen-the-ledger-jhtb: 7c043071aee90c3c

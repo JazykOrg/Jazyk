@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-diagram-1-3edz
+statement: The reference class diagram associates Customer with Shopping Cart.
+entities:
+- ent:customer
+- ent:shopping-cart
+edges:
+- a: ent:customer
+  b: ent:shopping-cart
+  type: association
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-1
+  quote: Customer -- Cart

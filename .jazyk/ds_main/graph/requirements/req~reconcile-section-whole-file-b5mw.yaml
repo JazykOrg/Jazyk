@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconcile-section-whole-file-b5mw
+statement: A selected opaque input supplies one envelope and derives independent coverage. Quote original referring prose, associate a requirement selecting the exact input, and allow only targeted cross-document source repair.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/whole-file-inputs
+  quote: |-
+    An opaque input has one `blob` section at `/`. Its envelope contains byte identity
+    and incoming document context. The session decides its role as a whole file.
+    `covered` requires an existing or staged requirement whose quoted reference names that input,
+    and a coverage note naming the requirement ID. The envelope cannot source a quote.
+    A blob session may re-anchor an existing requirement within its original referring
+    section when the replacement quote selects this blob. Other cross-document
+    requirement writes remain rejected. A list reference quote includes the linked
+    item as well as its lead-in when the lead-in alone does not select the input.

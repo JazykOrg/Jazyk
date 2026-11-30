@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-selected-builds-e9h8
+requirement: req:gui-selected-builds-h995
+statement: Submit two compatible selected requests with the same kind, set and steps while queued. Inspect their combined selection, then submit an unselected request and observe whole-set widening.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/selected-builds
+  quote: A queued job of the same kind, set, and steps takes the new items into its selection. A request without a selection widens it to the whole set.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-groupings-v7za
+statement: A session can lower fan-out by moving a child under a suitable sibling with a reason.
+entities:
+- ent:grouping
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: A session may also lower fan-out by moving a child under an existing sibling that already contains it conceptually, with a reason.

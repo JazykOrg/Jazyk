@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:split-view-batching-bgcq~req:split-view-created-when-791y
+verdict: consistent
+statements:
+  req:split-view-batching-bgcq: 1c111a5f6b682eea
+  req:split-view-created-when-791y: a17e1e1a1ef3399a

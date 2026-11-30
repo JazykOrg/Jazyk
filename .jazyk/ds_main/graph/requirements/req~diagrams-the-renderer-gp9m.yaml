@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-renderer-gp9m
+statement: All SVG renderer calls use render_svg regardless of implementation.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-renderer
+  quote: 'The seam is one function: ``` render::render_svg(puml: &str) -> Result<String, RenderError> ``` Every caller (the commit and `.png` on request) goes through it, and nothing else in the binary knows which implementation sits behind it.'

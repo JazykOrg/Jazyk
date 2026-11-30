@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-round-trip-fidelity-94zc
+statement: Round-trip fidelity measures reproduced behavior by running the original and regenerated suites. Compare draft prose against human-authored documents when they are available.
+entities:
+- ent:decompilation
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/round-trip-fidelity
+  quote: |-
+    Decompilation closes a measurable loop: decompile a project, compile the drafts,
+    generate from the graph, and run both test suites. The distance between the original
+    code and the regenerated code, judged by the tests, is a fidelity score for the whole
+    chain. A codebase whose docs already exist by hand is ground truth: decompile it into
+    a scratch project and diff the drafts against the human documents.

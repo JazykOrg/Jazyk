@@ -45,7 +45,7 @@ source = ["src/**", "tests/**"]
 ```
 
 - An empty `source` leaves the set without a generation scope.
-- The project root is excluded from doc input; the docs glob whitelists paths back in
+- The set's docs patterns select its documentation
   ([docs settings](../compiler/project-settings.md#docs)). Generation metadata is not
   documentation: the ledger stays in the out directory, and an `llm` row's criteria
   file lives under `<out>/gen/criteria/` when the built-in worker writes it, or under
@@ -181,16 +181,14 @@ build:
   returns it updated so the artifact includes its part too. The convention the entry
   uses to include a part (a function it calls, a list it reads) is the generator's,
   visible to every later session in the entry itself.
-- A session that rewrites the entry sees what it is calling. Under a built medium the
-  package carries the other entities' part files with their content, not just their
-  paths and the statements they hold: an entry is a call site, and a call site needs
-  the name of the thing it calls. Without it a session guesses, and the build dies on a
-  function that does not exist.
-- The entry is checked against the parts, not trusted: every generated file the parts
-  live in must be named in it. An entry that re-implements a part instead of calling
-  it, or that quietly drops one, gets the same corrective retry a contradicted
-  manifest gets. This is the one composition rule the harness can enforce without
-  knowing the medium: whether the entry mentions the files at all.
+- Under a built medium, the goal package adds readable text from previously generated
+  part files to their paths and statements. It includes up to 4,000 characters per file
+  and adds a truncation marker when it shortens the content. Files identified by the
+  ledger as headline or criterion test artifacts do not supply part content.
+- The stepwise pipeline checks a built medium's entry when it can identify the path and
+  read the content. It looks for the file stem of the current product and each recorded
+  part, excluding the entry itself and ledger test artifacts. A missing stem requests one
+  corrective manifest reply.
 - A generation run whose selected groups all complete ends by running the build. A built deliverable is not generated
   until the artifact exists, so `jazyk gen` produces it as its last step and reports
   it; a failure there is recorded like any other, which is what the next run reads.
@@ -216,6 +214,8 @@ build:
 
 The build is a fact the generator derives from the requirements, like every other
 choice about form. Jazyk holds no list of media and no template per format.
+
+Deliverable build: The deliverable build records the selected medium and assembles and checks its promised artifact when that medium requires a build.
 
 ## The entity is the unit of generation
 
@@ -254,11 +254,10 @@ component and its subtree generate as one group, in one session, so the parts of
 component are written together under one set of conventions. The group is derived from
 the graph at batch time, never stored:
 
-- A system is a containment root with at least one child; with two or more it holds a
-  level view of its own, `view:component/<system-slug>`
-  ([level views](../compiler/model/view.md#membership)). A group root is a direct
-  child of a system: the «service»-like tier of the tree, whatever stereotype the
-  documents gave it. A group is its root plus every descendant through `parent`.
+- A system is a containment root with at least one child. Its
+  [level view](../compiler/model/view.md#membership) is authored separately.
+  A group root is a direct child of a system, whatever stereotype the documents
+  gave it. A group is its root plus every descendant through `parent`.
 - Every other entity generates alone: the system itself, for the requirements that name
   it directly, and a parentless entity without children.
 - The `generate` goal stays per entity. The scheduler batches the ready goals of one
@@ -332,10 +331,10 @@ manifest.
   graph already knows. So the entry per entity is its `files` and what each set
   `holds`, and the session composing them reads or imports those paths knowing what they
   contain.
-- One toolchain per deliverable. The first session establishes it (the language, the test
-  runner, the build files); every later session reuses it. The goal package carries the
-  run commands already recorded in the ledger, so a worker sees the established
-  conventions and never introduces a second test runner.
+- One toolchain per deliverable. The first generation or binding session that needs
+  the medium establishes its toolchain. Later sessions reuse the settled choice.
+  Generation packages carry the ledger's run commands, so a worker follows the
+  existing test runner and build conventions.
 - A recorded run command must execute from the deliverable directory as recorded. When
   it needs a build or configuration file no session has written yet (a `package.json`, a
   `Cargo.toml`), the session returns that file as a support file. Recording a command
@@ -427,21 +426,28 @@ manifest.
 - The manifest must agree with the artifacts. The harness scans the tests artifact for
   the suggested test names and hands the found list to the manifest step. A manifest
   that contradicts the artifact (a declared programmatic test whose name is absent
-  from it, or a present test left undeclared) gets one corrective retry; rows still
-  wrong after the retry fall back to `llm` with a criteria file.
+  from it, or a present test left undeclared) gets one corrective manifest retry.
+  A missing or invalid test row after the retry fails generation with the
+  requirement ID and repair detail. Use an explicit `llm` row only for behavior
+  that requires judgment. A known executable test or an existing programmatic
+  declaration cannot change to `llm` during the retry.
 - The suggested test name is a suggestion. What the harness requires is that the name
   the manifest declares for a requirement is really in the tests artifact and that the
   command selects it; a generator that named its test its own way has still written a
   test, and the ledger records the name it used. Only a declared name that appears
   nowhere in the artifact is a contradiction.
-- A programmatic run command must invoke the tests artifact and select the test: a
-  command that names neither the tests artifact nor the test name runs the product,
-  not the test, and is invalid. Same corrective retry, same `llm` fallback.
+- A programmatic run command must execute its recorded test. The pipeline checks
+  for a literal reference to the artifact path, its file name, or the test name.
+  A command missing these signals gets one corrective manifest retry. If the
+  command remains invalid, generation fails and names the requirement, test
+  artifact, and declared selector.
 - Recording enforces the shape for every worker: `record_generation` rejects a
   programmatic row whose `artifact` or `run` is empty, naming the row and the missing
   field. An empty artifact resolves to the deliverable directory itself and fails at
   run time with a path that explains nothing; the rejection at record time says what
   to fix.
+
+File ownership and conventions: Generation uses file ownership and conventions to preserve exclusive implementation paths, shared support and safe file operations.
 
 ## Dense entities generate in parts
 
@@ -477,17 +483,13 @@ Each [criterion](../compiler/model/criterion.md) derives a test, keyed by the cr
 id; the requirement it belongs to is the row that groups them, and the requirement
 verifies when every criterion's test is green. Tests are written during generation
 or explicit [binding](./bind.md). A failing test names the
-criterion it verifies and the requirement above it, and a changed criterion invalidates
-exactly the test keyed to it, while a changed requirement statement leaves its derived
-criteria stale (their `statement_hash` no longer matches,
-[criterion fields](../compiler/model/criterion.md#fields)) and reaches the tests through
-them. Both are computed by the ledger comparison, never recorded
-([what needs building](../compiler/graph.md#what-needs-building)). A requirement with no criterion
-is not bound: `bind` waits on `derive-criteria`
-([tiers](../compiler/reconciler.md#tiers)). A requirement several entities
-share (an actor's statement about the tool it uses lists both) has one row and one
-test: the entity generated later finds the row in its package's `boundTests` and lists
-it unchanged, never a second test beside it.
+criterion it verifies and the requirement above it. A changed requirement statement
+marks its derived criteria [stale](../compiler/model/criterion.md#fields). The ledger
+compares the current requirement and criterion statements with the recorded hashes.
+When a requirement has no criterion, `bind`
+waits on `derive-criteria` ([tiers](../compiler/reconciler.md#tiers)).
+A requirement shared by several entities has one row. Later generation sessions
+reuse its current criterion tests from `boundTests`.
 
 `record_generation` accepts `manifest.tests` entries with `requirement` and
 `criterion` for each criterion test. A requirement with no criteria uses a
@@ -564,6 +566,8 @@ checked. When no falsifiable assertion is available from the artifact at hand, t
 is `llm`. Choosing `llm` is a correct outcome, not a failure to try harder; inventing a
 stand-in assertion is the failure.
 
+Test runners: Generation uses test runners to execute recorded tests and retain criterion evidence for the deliverable.
+
 ## Traceability
 
 Every quote-provenanced requirement carries a verbatim `quote`
@@ -572,11 +576,10 @@ its upstream nodes or its author, and a ratification proposal toward a quote
 ([provenance](../compiler/model.md#provenance)). The trail from deliverable to prose has
 two carriers:
 
-- The test name embeds the requirement id and the first 8 hex characters of the hash of
-  its `statement`: `req_catalog_3_a1b2c3d4`. The name is part of the artifact itself and
-  of the recorded run command, so a reworded requirement mechanically breaks the
-  recorded command: even a harness that has never heard of Jazyk fails to find the
-  stale test.
+- The suggested test name embeds the requirement or criterion ID and the first eight
+  hexadecimal characters of its statement hash. E.g. `req_catalog_3_a1b2c3d4`.
+  The ledger records the actual test name and selector and compares the stored
+  statement hash with the current statement to detect stale bindings.
 - Anchored sites in [the ledger](#the-ledger). While writing, a worker puts a
   single-line marker comment directly above each implementing site: `req:catalog-3
   hash:a1b2c3d4` in the medium's comment syntax, nothing else on the line. The marker
@@ -679,6 +682,8 @@ Preserve the supplied appearance and content. Saved project tasks can copy binar
 inputs through the project snapshot when text file tools cannot carry them, or when
 an older deliverable layout places the input outside its directory. Source write
 boundaries still apply.
+
+Referenced assets: Generation resolves referenced assets and records their input evidence so deliverables can use the current original bytes.
 
 ## The ledger
 
@@ -790,23 +795,24 @@ requirements:
       cwd: .
     tests:                                # one per criterion, keyed by criterion id
       crit:catalog-2:
-        kind: programmatic                # programmatic | llm
-        label: unit                       # freeform, the generator's own words
-        artifact: tests/catalog.rs        # deliverable-relative; for llm, criteria/crit-catalog-2.md under gen/
-        name: crit_catalog_2_a1b2c3d4     # embeds criterion id + hash prefix
-        run: cargo test crit_catalog_2_a1b2c3d4    # for llm, jazyk test crit:catalog-2
-        cwd: .                            # deliverable-relative working dir for run
-        criterionHash: <criterion statement hash>   # written at binding, never by a run
-        testHash: <hash of test artifact bytes>
-        verdict: none                     # none | pass | fail (last run outcome)
-        lastRun: 2026-07-03T18:40:00Z
-        exitCode: 0                       # programmatic runs only; absent for llm rows
-        evidence: "cargo test: 1 passed"  # or the llm verdict reasoning, short
+        test:
+          kind: programmatic
+          label: unit
+          artifact: tests/catalog.rs
+          name: crit_catalog_2_a1b2c3d4
+          run: cargo test crit_catalog_2_a1b2c3d4
+          cwd: .
+        criterion_hash: <criterion statement hash>
+        test_hash: <hash of test artifact bytes>
+        verdict: pass
+        last_run: 2026-07-03T18:40:00Z
+        exit_code: 0
+        evidence: "cargo test: 1 passed"
     hashes:
       requirement: <full statement hash>  # written at generation and binding, never by a run
       test: <hash of the headline test artifact bytes>
       files: <hash over the manifest files, sorted, concatenated>
-    verdict: none                         # the headline's outcome; fail when any criterion test fails
+    verdict: pass                         # the headline's outcome; fail when any criterion test fails
 ```
 
 ### Status is derived, never stored
@@ -899,6 +905,8 @@ an `unimplemented` or `partial` row or an entity whose facts moved, a `verify` g
 it alone until its test or files change. `jazyk test` and `run_tests` with no target
 rerun it anyway, because a rerun is what a person asking for one wants.
 
+Generation ledger: The generation ledger records the deliverable evidence for each entity, requirement and criterion and derives status from current facts and files.
+
 ### Status words
 
 Every frontend shows a reader one of five words for a requirement, mapped from the
@@ -981,8 +989,10 @@ A session-owned task is used while a ledger names it:
   that copies a supplied asset into the deliverable.
 
 Every set's ledger counts, and a build with `--out` counts its own ledger too. Every
-task owned by another set with a session at work (an open batch or ledger row, or a
-running build) counts as used, since that session may be about to bind it.
+task owned by a set with work in progress (an open batch or ledger row, or a running
+build) counts as used, since that worker may be about to bind it. The sweep ignores
+only the closing build's own lease. Other active workers on the same output still
+protect those tasks.
 
 The sweep runs once at the end of a build: when a standalone
 compile closes, or when a workflow job ends done or failed. A cancelled build does not
@@ -1060,8 +1070,8 @@ before any row is judged and reports the build's own output. A row cannot say an
 true about an artifact that was never produced, so reporting failures per requirement
 would name the wrong culprit.
 
-- `programmatic`: `jazyk test` executes `run` in `cwd` under the deliverable, bounded
-  by the command timeout ([budgets](../compiler/graph.md#budgets-and-thresholds)). Exit
+- For a legacy `programmatic` test, `jazyk test` executes `run` in `cwd` under the
+  deliverable within the [command timeout](../compiler/graph.md#budgets-and-thresholds). Exit
   0 is a pass, anything else is a fail. Before running, the runner greps the artifact for the
   test `name`; if absent the row is `missing` (reason `artifact-gone`), not `failing`,
   nothing executes, and the row is bind work. The row records the exit code beside the
@@ -1103,8 +1113,7 @@ The same rule applies to a criterion test. A failed launch or a runner failure
 clears that criterion's previous verdict and retains the error as evidence. A
 passing headline cannot hide the now unverified criterion.
 
-The harness cannot read a runner's mind, so it uses two signals that need no knowledge
-of the tool:
+The harness detects runner failure from standard exit codes or repeated evidence:
 
 - Exit `127` or `126`: the command was not found, or was not executable. That is the
   runner, never the requirement.
@@ -1195,6 +1204,8 @@ snapshotted to `<out>/local/deliverable-baseline/` under the file's relative pat
 run per file. The snapshot is the diff baseline for frontends: the
 [GUI](../frontends/gui.md#editor-specification) shows what the last generation changed
 against it. A file the run creates fresh has no baseline.
+
+Incremental regeneration: Incremental regeneration uses component grouping and current fact evidence to regenerate only needed parts in dependency order.
 
 ## Command
 
@@ -1325,6 +1336,8 @@ new manifest omits resolves, so a regeneration under better documents clears its
 debt, and a choice it repeats keeps its diagnostic, so triage and answers survive
 regeneration.
 
+Invented choices: Generation records invented choices for human review and reports the unattached part of an implementation.
+
 ### The unattached remainder
 
 The deliverable itself measures how much was invented. Generated mass attached to no
@@ -1359,11 +1372,9 @@ Coverage is a query over the graph, not over the deliverable:
 - requirements with no [binding](./bind.md): each is a `bind` goal on the board, counted
   in the verdict, never a silent gap,
 - entities with no interaction evidence: no requirement with an edge or transition
-  names them. A purely structural entity is not a defect, so this is a report line in
-  [`jazyk status`](../frontends/cli.md#jazyk-status) and the whole-build report
-  ([`jazyk ripple`](../frontends/cli.md#jazyk-ripple)), not a diagnostic; an entity
-  with no requirement at all is the `unused-entity` check's finding
-  ([checks](../compiler/compilation.md#checks)).
+  names them. The informational line appears in detailed
+  [`jazyk status`](../frontends/cli.md#jazyk-status) and in the whole-build report
+  ([`jazyk ripple`](../frontends/cli.md#jazyk-ripple)).
 
 The inverse query, deliverable files no binding names, is the
 [unclaimed report](./bind.md#the-unclaimed-report), and its per-entity slice is the
@@ -1371,6 +1382,8 @@ The inverse query, deliverable files no binding names, is the
 
 ## Requirement source locations
 
-Generation reads all requirement sources. Ledger requirement hashes and test names
-depend on the immutable id and normalized obligation statement, not source locations.
+Generation reads all requirement sources. The ledger hashes the requirement statement
+text. A suggested requirement test name combines the immutable requirement ID and
+that statement hash. Moving a source location leaves the ledger hash and suggested
+test name unchanged.
 A merge follows redirects and preserves only evidence matching the surviving obligation.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-emitters-gy7z
+statement: Use-case uses the view title and actors named by members. With no actor it emits an explanatory note.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`use-case`: the view itself is the `usecase`, titled by the view; the actors are the «actor» entities among the members'' `entities`, each linked `Actor -- UseCase`. The membership and intent are authored for the question being explained. A view whose members name no «actor» draws a note under the bubble saying so (`no actor: none of the N member statement(s) names an «actor» entity`), since a bare bubble reads as a rendering defect where it is a curation gap (an erp session placed "Manage the ACME warehouse" with no actor in the graph).'

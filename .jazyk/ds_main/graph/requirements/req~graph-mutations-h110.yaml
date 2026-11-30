@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-mutations-h110
+statement: Diagnostic writes report, update and resolve findings.
+entities:
+- ent:graph-mutations
+- ent:diagnostic
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: Diagnostic tools report, update and resolve findings.

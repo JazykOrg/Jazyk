@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pair-ranking-compare-review-c4ex
+statement: The pair-ranking evaluator supplies deterministic synthetic tests runnable locally with Python.
+entities:
+- ent:offline-pair-ranking-evaluation
+sources:
+- doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/compare-review-budgets
+  quote: |-
+    Run the deterministic synthetic checks locally.
+
+    ```sh
+    python3 -B scripts/benchmark/pair-ranking.test.py
+    ```

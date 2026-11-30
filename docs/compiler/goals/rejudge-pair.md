@@ -110,12 +110,11 @@ both statements hold.
 ## Gate
 
 `mark_goal_done({goal, justification, evidence})` carries `evidence` naming the verdict
-for the pair and, for the two acting verdicts, what carried it:
+for the pair. A contradiction may name its carrying diagnostic:
 
 ```yaml
 evidence: {verdict: consistent}
-evidence: {verdict: duplicate, carried_by: req:payment-9}         # the deleted side
-evidence: {verdict: duplicate, carried_by: diag:duplicate-requirement-4}
+evidence: {verdict: duplicate}                                  # staged merge of the pair
 evidence: {verdict: contradiction, carried_by: diag:contradiction-3}
 ```
 
@@ -132,9 +131,7 @@ refuses a false one naming the rule:
 - `consistent`: an open `contradiction` or `duplicate-requirement` diagnostic on the
   pair, if one exists, is resolved in this session (`pair-diagnostic-open`). A
   consistent verdict on a sticky pair is a claim that the old finding lapsed, and the
-  diagnostic must say so. A pair whose one side this session deletes, settling a
-  same-document duplicate on another pair, has nothing left to judge and passes as
-  `consistent`.
+  diagnostic must say so.
 - A pair with a subject marked `(deleted)`: the diagnostic naming it is resolved in this
   session, refiled or not (`dead-subject`).
 - The justification is present. Brevity is the contract's demand and the journal
@@ -149,7 +146,8 @@ every pair consistent, one `mark_goal_done` each, `done` with a one-line summary
 A batch of pairs settles in one call: `settle_pairs({verdicts: [{goal, verdict,
 justification, ...}]})` takes one entry per goal (`consistent`, `duplicate`,
 `contradiction`, or `resolved`), stages the diagnostic the verdict carries or resolves
-the pair's open one, and marks each goal done under this same gate, the justification
+the pair's open one. A duplicate stages a merge. Each entry marks its goal done
+under the same gate, with the justification
 and evidence recorded per goal. An entry the gate refuses is reported with the rule
 and the repair while the other entries land
 ([goal tools](../tools.md#goal-tools)).
@@ -161,8 +159,10 @@ quality is the skill's demand and a benchmarking concern
 the session cannot honestly decide: a quote that contradicts its own statement in a way
 no `update_requirement` can repair without re-extraction, or two statements whose
 documents changed under the session. A failed goal becomes a `goal-failed`
-[diagnostic](../model/diagnostic.md) on both requirements; no goal derives on the pair
-while it is open, and it blocks convergence.
+[diagnostic](../model/diagnostic.md) whose subjects are the two requirements.
+The failure blocks the pair and convergence while it applies.
+Qualifying changes in evidence can reopen the pair under
+[parked and failed](../reconciler.md#parked-and-failed).
 
 ## Hints
 
@@ -177,19 +177,19 @@ Computed by the harness and rendered under the goal block:
 - Whether the two quote the same document: merge duplicates regardless of source document.
 - The open diagnostics naming either side, with `(deleted)` on dead subjects.
 - `load req:<id>` when a side is not in the loaded set in full.
-- `skill judgment`, and the tool per verdict: duplicate, `delete_requirement` or
-  `report_diagnostic` `duplicate-requirement`; contradiction, `report_diagnostic`
-  `contradiction` with a prompt; consistent, `mark_goal_done` alone.
+- `skill judgment`, and the tool per verdict: duplicate, `merge_requirements`;
+  contradiction, `report_diagnostic` `contradiction` with a prompt; consistent,
+  `mark_goal_done` alone.
 
 ## What the model sees
 
 The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
 agent contract, the active skills, the project block, the goals block, the loaded set.
 The goal block carries the contract paragraph from
-[`prompts/rejudge-pair.md`](./prompts/rejudge-pair.md): ground the verdict in the
+[`prompts/goals/rejudge-pair.md`](./prompts/goals/rejudge-pair.md): ground the verdict in the
 quotes as much as the statements, repairing a drifted statement first; decide exactly
-one verdict; duplicate means the same obligation reworded, not the same topic, deleted
-when both quote one document and filed as `duplicate-requirement` when they quote two;
+one verdict. Merge equivalent requirements while retaining their sources, regardless
+of which documents they quote. A shared topic is insufficient evidence of equivalence.
 contradiction means the two cannot both hold, filed with severity `error` when no
 reading lets both hold and `warning` otherwise, with one `edit` option per side when
 the repair is enumerable; consistent means both can hold and state different facts;
@@ -245,7 +245,8 @@ The `rejudge-pair` toolset ([toolsets](../tools.md#toolsets)):
   `load_skill`, `done`.
 - `settle_pairs({verdicts: [{goal, verdict, justification, severity?, message?,
   reasoning?, prompt?}]})`: the batch claim, one entry per pair. `consistent` marks
-  the goal done; `duplicate` files `duplicate-requirement` and marks;
+  the goal done; `duplicate` merges the pair, returns the survivor ID, and marks
+  the goal done;
   `contradiction` files `contradiction` with the entry's `severity`, `message`, and
   `prompt` and marks, or, when an open `contradiction` already names both sides,
   lets that one carry the verdict with no second filing and no `severity` or
@@ -254,14 +255,15 @@ The `rejudge-pair` toolset ([toolsets](../tools.md#toolsets)):
   three statements of the other document is one finding), and that one carries it; `resolved` resolves the pair's open
   diagnostic and marks. The
   session prefers it when it holds several verdicts; `mark_goal_done` still serves a
-  single pair and the same-document delete.
+  single pair.
 - `update_requirement({id, statement?, ...})`: repair a statement that drifted from its
   quote before judging. A call that only changes the `statement` passes `id` and
   `statement`; `section` and `quote` re-anchor the provenance and are for a quote that
   itself must move.
-- `delete_requirement({id, reason})`: the worse-sourced same-document duplicate. Before
-  the delete, anything that side alone carries (an edge, a transition, an entity)
-  moves onto the survivor with `update_requirement`, or the fact goes with it.
+- `merge_requirements({keep, absorb, reason})`: merge equivalent obligations,
+  retaining their sources and redirecting the absorbed requirement.
+- `delete_requirement({id, reason})`: remove a requirement that independently
+  fails to state a valid obligation.
 - `update_entity({id, add_aliases})`: a wording the pair's quotes settle (plot.md's
   `Nessa` against characters.md's "Dot has called her Nessa since she was six") lands
   as an alias here instead of waiting for the entity's next review.
@@ -271,8 +273,8 @@ The `rejudge-pair` toolset ([toolsets](../tools.md#toolsets)):
   naming a dead subject.
 - [`report_feedback`](../tools.md#feedback-tool).
 
-No entity mutations and no coverage: this goal judges statements. The error asymmetry
-governs every verdict: a wrong delete destroys information, a missed duplicate only
+Pair sessions can add supported entity aliases. Coverage belongs to extraction.
+The error asymmetry governs every verdict: a wrong delete destroys information, a missed duplicate only
 leaves a finding for the next build. A contradiction or duplicate found against a
 statement the batch did not pair is filed with `report_diagnostic` all the same,
 provided the evidence is in quotes the session has read; the diagnostic makes the pair

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:conform-instance-gate-ykwn
+requirement: req:conform-instance-gate-f96a
+statement: Stage a conformance repair that changes an unrelated type without a separately admitted goal. The scope gate refuses that edit while permitting supported changes to the instance.
+kind: positive
+source:
+  doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal/gate
+  quote: '- The type is never edited from this goal: an `update_entity` whose `id` is the type, or an `update_requirement` on a requirement whose `entities` do not include the instance, is rejected naming this rule (`type-edited`). An update that only records `not_about` (the review annotation a `review-entity` goal on the type stages in the same batch) edits nothing the instance conforms to and passes. So does an edit another goal of the batch owns: one whose target is the edited type, the edited requirement, or an entity that requirement names (a `review-entity` goal on the type updating the type''s statements, a sibling instance''s own goal).'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-fan-out-nrw3
+statement: Grouping affinity sums shared requirement incidence and derived relationships, lifting endpoints from descendants to their containing children.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/fan-out
+  quote: '- `weight(a, b)` is the number of requirements referencing both `a` and `b` plus the number of derived relationships between them. Descendants count: a requirement or a relationship on a descendant lifts to the child it sits under, so a leaf''s edges reach the level.'

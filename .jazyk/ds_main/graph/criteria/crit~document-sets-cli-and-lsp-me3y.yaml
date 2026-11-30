@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-cli-and-lsp-me3y
+requirement: req:document-sets-cli-and-lsp-rmjs
+statement: When two sets publish the same local diagnostic ID, both remain addressable by project/set/local identity. Hover and references group by set, and refreshing one set does not erase unrelated findings.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/cli-and-lsp
+  quote: LSP indexes all sets for every opened project. Diagnostics carry a readable set name in `source` and stable project/set/diagnostic identity in `data`. Hovers and references group results by set. Duplicate local IDs cannot overwrite each other. Document changes refresh all claiming sets, and source changes refresh relevant bindings. Clearing one set's findings preserves the other sets' diagnostics.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-concurrency-mdtb
+requirement: req:graph-concurrency-ppsv
+statement: Given a store-level write opens on an earlier generation and acquires the lock after a newer generation commits, it refuses with store-moved.
+given: Given a store-level write opens on an earlier generation and acquires the lock after a newer generation commits,
+then: it refuses with store-moved.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/concurrency
+  quote: A writer commits against the generation it loaded. Under the lock it re-reads the generation ([the generation](#the-generation)). A store-level write (a verdict, a status write, a sweep) refuses with `store-moved` when another writer landed first, so a store held in memory never overwrites commits it has not seen; the caller reloads and retries. A changeset instead rebases onto the newer generation, or reports a [commit conflict](#commit-conflicts).

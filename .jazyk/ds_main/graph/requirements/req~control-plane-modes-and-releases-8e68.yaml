@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-modes-and-releases-8e68
+statement: Anchor placement or reconciliation in manual mode needs that document’s current released hash. A later edit re-gates only that document, and a dual write carries its release across matching before and after hashes.
+entities:
+- ent:control-plane
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: 'A `place-anchors` or `reconcile-section` goal is blocked until `released.compile` maps its document to the document''s current content hash. Editing after a release re-gates exactly that document. A dual write carries the release with it: when `released.compile` maps the document to its hash before the write, the write maps it to the hash after, since the commit absorbed the new text and nothing in it waits to be read.'

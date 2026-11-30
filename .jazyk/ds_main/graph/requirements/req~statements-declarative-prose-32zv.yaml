@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-declarative-prose-32zv
+statement: A structural sentence creates both a requirement and the entity attributes it states.
+entities:
+- ent:extraction
+- ent:entity
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: Structure. "An order carries a total and a currency" is a requirement on the order, and the order entity also gains the `attributes` the sentence states (`total`, `currency`).

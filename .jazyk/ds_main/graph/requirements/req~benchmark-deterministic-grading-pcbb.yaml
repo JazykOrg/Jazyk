@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-deterministic-grading-pcbb
+statement: Benchmark checks deterministically inspect staged mutations and sandbox results, using graph state, ledger, files, command exit codes, or recorded verdicts as applicable.
+entities:
+- ent:deterministic-grading
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/deterministic-grading
+  quote: 'Every check is deterministic code over the staged mutations and the resulting sandbox state: the graph for compilation cases, the ledger, the files on disk, and the exit codes of recorded commands for generation cases, the recorded verdict for verification cases.'

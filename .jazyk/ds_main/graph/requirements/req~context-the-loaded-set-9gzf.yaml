@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-the-loaded-set-9gzf
+statement: Skill content is reported but excluded from the loaded-item high-water gate.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: 'The [skills](./sessions.md#skills) rendered this session show in the same total, but never trigger the load refusal: the high-water mark is measured over the loaded items alone, since a batch with two skills active (extraction and flow-views together pass 26k characters) could otherwise load nothing at all.'

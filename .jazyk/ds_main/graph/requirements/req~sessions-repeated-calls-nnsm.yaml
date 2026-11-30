@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-repeated-calls-nnsm
+statement: Loading repeats by resolved target regardless of depth. Expand the handles to inspect more; unload clears repeat history and failed loads do not count.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/repeated-calls
+  quote: 'A `load` of a target that is already loaded counts as a repeat whatever its `depth`: the way to see more of a loaded node is `expand` on its handles. Its identity is the node the target resolves to, so an alias and its id are one call, and a refused `load` (the target never loaded) does not count. An `unload` clears the `load` count for its target: re-loading a node evicted for budget is legitimate, and its render is fresh.'

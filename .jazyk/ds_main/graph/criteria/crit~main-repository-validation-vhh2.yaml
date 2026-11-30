@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-repository-validation-vhh2
+requirement: req:main-repository-validation-21qf
+statement: For a runtime-worker change, the local verification record shows go test ./... invoked in runtime-worker and reports its resulting status.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Run `cargo test --locked` in `bootstrap/` for engine changes and `go test ./...` in `runtime-worker/` for helper changes.

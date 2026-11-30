@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-sweep-gz5n
+statement: A derived unmentioned grouping with fewer than two children dissolves, reparents children, and tombstones to its parent. Groups stated by prose are exempt.
+entities:
+- ent:sweep
+- ent:grouping
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: 'A derived grouping (derived provenance, no mentions, [groupings](./concepts/levels.md#groupings)) with fewer than two children dissolves: its children reparent to its parent (parentless when the grouping was top-level), and the entity tombstones with a redirect to its parent, exactly as `dissolve_entity` would ([write tools](./tools.md#write-tools)). The dissolution is journaled as a sweep mutation in the `gc` entry. Below two children there is nothing to judge. An entity a document states holds children in role, not in provenance, and the rule never touches it.'
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: 'The dissolve rule: a derived grouping with fewer than two children dissolves in the deterministic sweep at commit. Its children reparent to the grandparent and a tombstone redirect stays, so anything holding the old id still resolves.'
+- doc: docs/compiler/model/entity.md
+  section: /entity/groupings
+  quote: '- Dissolve. A derived grouping with fewer than two children dissolves: its children reparent to its parent (the grandparent) and the entity tombstones with a redirect to its parent. Below two there is nothing to judge. The deterministic sweep applies this rule at every commit, journaled as a sweep mutation; a session applies it early with `dissolve_entity`, which refuses a stated entity (`stated-entity`: revise the documents instead). See [the sweep](../graph.md#the-sweep).'

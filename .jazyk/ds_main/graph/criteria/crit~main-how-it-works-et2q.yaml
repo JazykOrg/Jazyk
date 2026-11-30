@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-how-it-works-et2q
+requirement: req:main-how-it-works-9xzj
+statement: In settled fixture neighborhoods the GC board exposes structural options for dense entities or views, missing edge declarations and lookalike candidates. A valid checkpoint updates the affected graph structure and retains provenance.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: Garbage collection (GC) goals restructure it (splitting dense entities and views, declaring edges, merging lookalikes) once the neighborhood they target has settled.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-jobs-hnb2
+requirement: req:gui-jobs-f3vb
+statement: Stop cancels the session and releases attachments. Already accepted commits stay atomic, recoverable staged work persists, and a late reply cannot commit for that stopped session.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: Stop cancels the active session and releases its live attachments. Durable staged work remains available through [recoverable changesets](./mcp.md#recoverable-changesets). Completed session commits remain. Cancellation prevents late replies and implicit end-of-input finishes from committing the cancelled session. A commit already accepted remains atomic.

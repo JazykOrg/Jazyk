@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-tools-5dp9
+requirement: req:bind-tools-nv2s
+statement: If record_binding names a test artifact absent from disk, the tool refuses to save that binding.
+kind: negative
+source:
+  doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/tools
+  quote: '`record_binding` is the finish line: the files that carry the statement (an empty list is a finding, not a failure), the test row `{kind, label, artifact, name, run, cwd}`, the verdict, the evidence. It rejects a test whose artifact does not exist or does not contain the declared name, the same shape gate `record_generation` applies. Its reply previews what the row opens ([bubbling](../reconciler.md#bubbling)): an `unimplemented` row opens `generate` on the owning entity. The session then marks the goal done with a one-line justification and ends with `done`.'

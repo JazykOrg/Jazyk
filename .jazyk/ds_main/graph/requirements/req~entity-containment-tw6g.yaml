@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:entity-containment-tw6g
+statement: Containment uses a single optional parent and unbounded depth. Reject missing parents and parent cycles.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/model/entity.md
+  section: /entity/containment
+  quote: '- One tree. `parent` names the containing entity; a root has none. A system contains services, a service contains modules, a module contains its domain concepts, a database its tables. Depth is unlimited. The gates reject a `parent` that does not exist and a `parent` that would close a cycle.'

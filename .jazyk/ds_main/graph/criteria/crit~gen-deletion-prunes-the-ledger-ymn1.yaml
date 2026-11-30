@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-deletion-prunes-the-ledger-ymn1
+requirement: req:gen-deletion-prunes-the-ledger-6dzt
+statement: Given a removed requirement still has a row that has not yet been pruned, its row reads missing and run_tests skips it without deriving verification work or prescribing a repair.
+given: Given a removed requirement still has a row that has not yet been pruned,
+then: its row reads missing and run_tests skips it without deriving verification work or prescribing a repair.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/deletion-prunes-the-ledger
+  quote: |-
+    - Until a record runs, such a row reads `missing` with reason `requirement-gone`, and
+      no `verify` goal derives from it: it is not work, and no repair applies to it.
+      `run_tests` skips it the same way. `jazyk test --audit` prunes it too.

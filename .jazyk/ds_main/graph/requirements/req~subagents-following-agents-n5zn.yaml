@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-following-agents-n5zn
+statement: Sub-agent transcripts are served as ordinary conversations by GET /api/chat/sessions/{id} and chat.update events.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/following-agents
+  quote: 'A sub-agent''s transcript is an ordinary conversation: `GET /api/chat/sessions/{id}` and the `chat.update` events serve it.'

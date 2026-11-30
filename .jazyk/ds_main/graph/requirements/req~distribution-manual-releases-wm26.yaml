@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-manual-releases-wm26
+statement: After first release use trusted npm publishing configured for each package and the Jazyk release workflow, then remove the token. The OIDC job provides provenance only for a public source repo. Login and two-factor authentication are interactive.
+entities:
+- ent:native-distribution
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: The configured token remains in use until it expires or is replaced. For token-free publication after the first full release, configure npm trusted publishing for every package with repository `JazykOrg/Jazyk` and calling workflow `release.yml`, then remove the token. The publishing job requests OIDC. Provenance is enabled only when the source repository is public. npm does not support provenance for private repositories. Login and 2FA are interactive.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:section-fields-37rb
+statement: A section carries sibling order and optional parent according to the heading tree. It preserves raw text; block raw repeats in the heading body and blob raw is an unquotable envelope at reference / with zero lines.
+entities:
+- ent:section
+sources:
+- doc: docs/compiler/model/section.md
+  section: /section/fields
+  quote: '- `order`: position among siblings. - `parent`: the internal reference of the parent section. The preamble, the root (the document''s first heading, whatever its level), and a later top-level heading have none ([section tree](../parsing.md#section-tree)). - `raw`: the verbatim source text. A block''s `raw` repeats inside its parent''s. A `blob` instead carries the generated input envelope, never quotable prose. Its reference is `/` and its line range is `[0, 0]`.'

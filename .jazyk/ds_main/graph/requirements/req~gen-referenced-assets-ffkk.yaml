@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-referenced-assets-ffkk
+statement: Missing, unreadable or blocked assets appear explicitly in the package and prevent recording success.
+entities:
+- ent:referenced-assets
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    - A missing, unreadable or blocked input remains explicit in the package. Generation
+      cannot record success while it remains unavailable. It must not invent a substitute.

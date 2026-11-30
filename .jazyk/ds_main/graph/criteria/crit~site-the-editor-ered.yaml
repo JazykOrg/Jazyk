@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-the-editor-ered
+requirement: req:site-the-editor-y5g6
+statement: Inspect the ownership and engine boundaries for the hosted editor. Jazyk Cloud owns editor, storage, PWA and deployment and uses the native or WASM engine for accountless local or browser use.
+when: Inspect the ownership and engine boundaries for the hosted editor.
+then: Jazyk Cloud owns editor, storage, PWA and deployment and uses the native or WASM engine for accountless local or browser use.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/the-editor
+  quote: '[jazyk.dev](https://jazyk.dev) is the Jazyk Cloud application. Its complete editor, PWA, browser storage, and deployment live in the separate private [Jazyk Cloud repository](https://github.com/JazykOrg/jazyk-cloud). The application preserves accountless local and browser use alongside future hosted projects. It uses this repository''s native or WASM compiler engine.'

@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-file-ownership-and-scz6
+requirement: req:gen-file-ownership-and-n56n
+statement: Given previously generated implementation files correspond to known requirements, the next generation package provides the file paths together with their requirement statements.
+given: Given previously generated implementation files correspond to known requirements,
+then: the next generation package provides the file paths together with their requirement statements.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - The goal package names those files with the statements they carry, not just their
+      paths. A composite deliverable is assembled from parts other sessions wrote, and a path
+      alone says nothing about what is inside; the statements do, and they are what the
+      graph already knows. So the entry per entity is its `files` and what each set
+      `holds`, and the session composing them reads or imports those paths knowing what they
+      contain.

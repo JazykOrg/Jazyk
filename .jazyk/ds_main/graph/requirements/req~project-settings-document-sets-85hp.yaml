@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-document-sets-85hp
+statement: An explicit generation request authorizes selection of intended files using set tools. Preserve IDs, docs and unrelated settings. Source patterns may target new files and cannot claim input docs.
+entities:
+- ent:document-set
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/document-sets
+  quote: Generation needs a nonempty `source` selection for its implementation and test files. An explicit generation request authorizes the agent to configure that selection with the document-set tools. It preserves the set ID, document selection, and unrelated settings. Patterns may select files that do not exist yet. They must not include the input documents.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:viewer-what-it-shows-030h
+statement: The viewer tree has a root per scope and provides links to levels and view cards for the scope root and its descendant entities.
+entities:
+- ent:viewer
+sources:
+- doc: docs/frontends/viewer.md
+  section: /viewer/what-it-shows
+  quote: 'The tree: the containment tree the `parent` field makes ([levels](../compiler/concepts/levels.md#levels)), one root per scope ([the scope root](../compiler/concepts/levels.md#the-scope-root)), printed with indentation. Each node prints its name, its child count when it has a level (a link to the node''s level section), and the ids of its [level views](../compiler/diagrams.md#level-views) (the structural view and the flow views per level), each id linked to its view card. The scope root prints as `scope:<scope>` with its own level view ids. This is the terminal viewer''s drill-down ([drill-down](../compiler/concepts/levels.md#drill-down)): reading down the tree is reading down the levels.'

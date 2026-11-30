@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-changesets-4j6v
+statement: A commit records change causes, clears resolved records, journals opened and resolved goals, and increments local generation.
+entities:
+- ent:change-records
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/changesets
+  quote: '[change records](#change-records) are written for the dirtiness the commit caused, and the records of resolved goals are cleared, - the [journal entry](#journal) is written with its resolved and opened goals, - the generation counter in `build.yaml` is bumped ([committed and local state](#committed-and-local-state)),'

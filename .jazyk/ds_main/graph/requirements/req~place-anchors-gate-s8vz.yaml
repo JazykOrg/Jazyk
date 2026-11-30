@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:place-anchors-gate-s8vz
+statement: Ending MCP without done retains placement staging for recovery. Explicit partial checkpoint saves valid work without claiming undecided placement.
+entities:
+- ent:compile-goal
+- ent:mcp-server
+sources:
+- doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/gate
+  quote: |-
+    Ending an MCP session without `done` leaves accepted placements staged for
+      [recovery](../../frontends/mcp.md#recoverable-changesets). Use
+      `done({checkpoint: true})` to save valid partial work while unclaimed goals remain
+      open. An undecided proposal still prevents claiming the goal
+      ([commit](../sessions.md#commit)).

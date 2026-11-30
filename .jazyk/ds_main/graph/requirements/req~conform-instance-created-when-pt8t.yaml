@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:conform-instance-created-when-pt8t
+statement: A deterministic build check reports undeclared instance attributes as nonconformant-instance, which a source-backed name repair resolves.
+entities:
+- ent:instance-conformance
+sources:
+- doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal/created-when
+  quote: The mechanical conformance check files `nonconformant-instance` for an attribute name the type does not declare, at the end of every build. Those diagnostics are open when the session runs; a repair of the name resolves them.

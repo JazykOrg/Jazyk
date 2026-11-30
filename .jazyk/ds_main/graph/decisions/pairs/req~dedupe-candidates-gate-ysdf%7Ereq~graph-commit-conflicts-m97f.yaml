@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:dedupe-candidates-gate-ysdf~req:graph-commit-conflicts-m97f
+verdict: consistent
+statements:
+  req:dedupe-candidates-gate-ysdf: b2596f3bd514d3d8
+  req:graph-commit-conflicts-m97f: 7f75ef6f94772044

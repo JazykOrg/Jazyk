@@ -1,0 +1,26 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-j6jb
+rule: ratification-pending
+severity: info
+subjects:
+- ent:acp-chat-provider-setup
+message: ent:acp-chat-provider-setup is derived and no document states it.
+reasoning: ACP chat provider setup configures the native chat provider and selects conversation-specific routes without starting inference. These exact source-backed responsibilities preserve existing secondary roles. (from ent:acp-agent, req:acp-browser-setup-handoff-hzj2, req:acp-chat-configuration-commands-kja9, req:acp-chat-configuration-commands-xvqt, req:acp-native-chat-sign-in-cwg8, req:acp-native-chat-sign-in-pt3c, req:acp-switching-agents-dbdz, req:acp-switching-agents-df9d, req:acp-switching-agents-vmmc)
+lifecycle: resolved
+prompt:
+  question: 'Should docs/frontends/acp.md state it? "ACP chat provider setup: ACP chat provider setup configures the native chat provider and selects conversation-specific routes without starting inference."'
+  options:
+  - label: Insert into docs/frontends/acp.md /acp/agents/switching-agents
+    edit:
+      doc: docs/frontends/acp.md
+      section: /acp/agents/switching-agents
+      old_text: ''
+      new_text: 'ACP chat provider setup: ACP chat provider setup configures the native chat provider and selects conversation-specific routes without starting inference.'
+  - label: Retract
+    answer: retract
+  freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/frontends/acp.md /acp/agents/switching-agents
+  status: applied

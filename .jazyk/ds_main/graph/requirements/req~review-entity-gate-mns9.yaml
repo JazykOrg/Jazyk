@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:review-entity-gate-mns9
+statement: Definition current or refreshed must agree with staged definition changes. Every lookalike needs merge evidence or a reason to stay separate, including standing duplicate-entity evidence.
+entities:
+- ent:entity-review
+sources:
+- doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/gate
+  quote: '- `definition` is `current` or `refreshed` (`bad-evidence` when absent). `refreshed` requires an `update_entity` with `definition` on the target staged in this session; `current` requires none (`definition-unbacked` otherwise). The harness cannot judge whether a definition fits; it checks that the claim is made and agrees with the staged mutations. - Every lookalike the hints listed has a verdict (`lookalike-unjudged`). `merged` requires a `merge_entities` staged in this session naming the target and the candidate (`merge-unbacked`); `separate` requires a `reason`, or an open `duplicate-entity` diagnostic naming both when the merge is not certain (`reason-required`; a placeholder such as `n/a` counts as absent).'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-repeated-calls-x1x9
+requirement: req:sessions-repeated-calls-n1ep
+statement: Given a settlement array has one accepted entry and one refused entry, the refused entry can be repaired and resent without replaying the accepted entry.
+given: Given a settlement array has one accepted entry and one refused entry,
+then: the refused entry can be repaired and resent without replaying the accepted entry.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/repeated-calls
+  quote: '`settle_pairs` is exempt as a whole and counts its accepted entries instead: an entry re-sent verbatim after it was accepted is marked on the second send and refused on the third, while a rejected entry can be repaired and re-sent. The guard lives in the serving, not in any agent, so every agent gets the same contract.'

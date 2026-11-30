@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-m051
+statement: Containment depth can vary according to the documents and judgment.
+entities:
+- ent:containment-level
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels
+  quote: 'Nothing here is a fixed depth: the tree is as deep as the documents and the model''s judgment make it.'
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/levels
+  quote: The tree is as deep as the documents and the model's judgment make it; nothing here fixes a depth.

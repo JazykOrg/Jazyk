@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:entity-fields-bscf
+requirement: req:entity-fields-7r2v
+statement: Mark a requirement as an incidental word match. It is excluded from review hints until its statement changes and invalidates that exclusion.
+kind: positive
+source:
+  doc: docs/compiler/model/entity.md
+  section: /entity/fields
+  quote: '- `not_about`: the requirement ids a [`review-entity`](../goals/review-entity.md#gate) session judged to name this entity as a word match only (the verb "returns" under Returns, a trigger clause reading a Stock), written by the harness from the review''s `unreferenced` evidence. The review hint stops offering them, and a statement change on such a requirement clears its entry, since the judgment was about the old text.'

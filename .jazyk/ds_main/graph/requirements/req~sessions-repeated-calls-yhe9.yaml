@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-repeated-calls-yhe9
+statement: Repeat identity is verbatim tool name and arguments within a batch or ledger claim, with a retained standalone sequence outside claims.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/repeated-calls
+  quote: Identity is the tool name plus its arguments verbatim, counted per open batch. An MCP serving with no open batch counts per ledger claim (from `begin_binding` or `begin_generation` to its record) and across its calls outside a claim.

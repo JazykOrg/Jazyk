@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:declare-edges-gate-74y1
+requirement: req:declare-edges-gate-x2cp
+statement: Finish an edge-free nonstructural verdict backed by a quote-specific reason. A structure decision becomes visible for the requirement without modifying its authored statement, entities or transition.
+when: Finish an edge-free nonstructural verdict backed by a quote-specific reason.
+then: A structure decision becomes visible for the requirement without modifying its authored statement, entities or transition.
+kind: positive
+source:
+  doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/gate
+  quote: '- `not-structural`: no edges are staged on the target (`edges-staged` otherwise), and the justification names the sentence and why it relates no pair. The commit writes the requirement''s `structure/` decision, which is what stops the goal from deriving again: ```yaml # Jazyk decision: a requirement judged to state no structural link. Written by jazyk. # yaml-language-server: $schema=https://jazyk.org/schemas/structure.json id: req:shop-3 statement: 2d4f81c90ab37e65 ``` The `entities` list is not this goal''s to change: whether an entity belongs on the requirement is [`review-entity`](./review-entity.md)''s question. A staged `update_requirement` that changes `entities`, `statement`, `transition` is rejected under this goal, naming the field.'

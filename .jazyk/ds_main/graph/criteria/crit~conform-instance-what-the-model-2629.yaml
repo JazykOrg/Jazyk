@@ -1,0 +1,24 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:conform-instance-what-the-model-2629
+requirement: req:conform-instance-what-the-model-fd0f
+statement: Inspect a conformance prompt when an instance lacks a required link. It directs comparison with type and example evidence without inventing the link or modifying the type.
+kind: positive
+source:
+  doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal/what-the-model-sees
+  quote: |-
+    The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
+    agent contract, the active skills, the project block, the goals block, the loaded set.
+    The goal block carries the contract paragraph from
+    [`prompts/goals/conform-instance.md`](./prompts/goals/conform-instance.md): load the instance and
+    its type in full and compare; every value names an attribute the type declares with a
+    compatible type, every link corresponds to a relationship the type has with the linked
+    entity's type, every mandatory whole-part is satisfied; conform the instance when the
+    example sentence supports the repair, quoting it verbatim; file
+    `nonconformant-instance` when the documents disagree, with severity `error` when the
+    two sentences cannot both hold and `warning` otherwise, and a prompt offering the edit
+    on either sentence when the repair is enumerable; never edit the type to fit the
+    instance; never invent a value, a link, or an attribute to make the instance whole;
+    resolve a lapsed diagnostic; mark done with no mutation when the instance conforms.
+    Then the change in one line, the gate in one line, and the hints.

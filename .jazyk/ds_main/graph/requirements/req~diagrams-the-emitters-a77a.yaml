@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-emitters-a77a
+statement: Communication numbers messages in member order and renders actors and rectangles.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`communication`: the same view in its second layout: participants as `actor` or `rectangle`, messages numbered `1.`, `2.`, in member order.'

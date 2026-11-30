@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-5nh2
+statement: Binding runs during generation or explicitly on existing source. A requirement enters the graph independently of implementation.
+entities:
+- ent:binding
+- ent:requirement
+- ent:generation
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding
+  quote: Binding can run inside generation or as an explicit action over existing source. It is not a mandatory phase before implementation. A requirement enters the graph knowing nothing about the deliverable.

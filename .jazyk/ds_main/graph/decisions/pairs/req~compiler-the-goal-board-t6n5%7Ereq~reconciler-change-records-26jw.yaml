@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-goal-board-t6n5~req:reconciler-change-records-26jw
+verdict: consistent
+statements:
+  req:compiler-the-goal-board-t6n5: a538beea489aeb96
+  req:reconciler-change-records-26jw: 97923abb7b936c8a

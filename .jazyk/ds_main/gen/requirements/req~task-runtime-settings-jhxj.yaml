@@ -1,0 +1,38 @@
+id: req:task-runtime-settings-jhxj
+entity: ent:task-execution
+files:
+- runtime-worker/main.go
+test:
+  kind: programmatic
+  label: TestProductsAndDisposableCache
+  artifact: runtime-worker/main_test.go
+  name: TestProductsAndDisposableCache
+  run: go test -count=1 -run '^TestProductsAndDisposableCache$' .
+  cwd: runtime-worker
+tests:
+  crit:task-runtime-settings-gfjx:
+    test:
+      kind: programmatic
+      label: TestProductsAndDisposableCache
+      artifact: runtime-worker/main_test.go
+      name: TestProductsAndDisposableCache
+      run: go test -count=1 -run '^TestProductsAndDisposableCache$' .
+      cwd: runtime-worker
+    criterion_hash: 8f6350f9f721b456
+    test_hash: 74390330053ee396
+    verdict: pass
+    last_run: 2026-11-30T17:09:30Z
+    exit_code: 0
+    evidence: "go test -count=1 -run '^TestProductsAndDisposableCache$' .: ok  \tjazyk.org/runtime-worker\t0.024s"
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 5b2184afe7766d01
+  test: 74390330053ee396
+  files: 652cb04549679a07
+verdict: pass
+lastRun: 2026-11-30T17:09:30Z
+exitCode: 0
+evidence: "go test -count=1 -run '^TestProductsAndDisposableCache$' .: ok  \tjazyk.org/runtime-worker\t0.024s"
+evidenceOrigin:
+  kind: engine-observed

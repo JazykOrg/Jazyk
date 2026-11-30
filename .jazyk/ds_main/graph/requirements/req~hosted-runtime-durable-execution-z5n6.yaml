@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-durable-execution-z5n6
+statement: Shared runtime owns receipt and MCP restoration rules. Host owns persistence, tenancy, reclaim and idempotent accounting. Strip internal request identity metadata before provider dispatch.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/durable-execution
+  quote: The [shared runtime](./agent-runtime.md#checkpoints) defines model and tool receipts, MCP restoration and parent continuation. The private host owns storage, tenant policy, job reclaim and idempotent accounting reconciliation. Internal transport metadata identifies model requests and is removed before provider dispatch.

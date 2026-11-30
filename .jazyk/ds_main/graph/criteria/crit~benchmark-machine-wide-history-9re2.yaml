@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-machine-wide-history-9re2
+requirement: req:benchmark-machine-wide-history-6mmc
+statement: Given two completed runs for the same tested model use different endpoints, machine-wide history retains the separate endpoint observations independently of their project workspaces.
+given: Given two completed runs for the same tested model use different endpoints,
+then: machine-wide history retains the separate endpoint observations independently of their project workspaces.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/machine-wide-history
+  quote: endpoint, `gradedAt`, `caseSetHash`, and the per-codec report. Grades outlive the project that produced them, so a model graded once is comparable everywhere, and endpoint variance shows up as history instead of overwriting itself.

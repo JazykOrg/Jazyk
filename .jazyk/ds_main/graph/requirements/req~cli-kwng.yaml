@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-kwng
+statement: Jazyk CLI distribution includes npm and native archives.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli
+  quote: Install through npm or a native archive as described in [distribution](distribution.md).
+- doc: docs/frontends/distribution.md
+  section: /native-distribution
+  quote: Jazyk ships as native archives on GitHub Releases and as the `jazyk` npm package.

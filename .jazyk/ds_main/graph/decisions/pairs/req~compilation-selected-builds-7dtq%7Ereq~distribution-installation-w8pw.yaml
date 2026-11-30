@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-selected-builds-7dtq~req:distribution-installation-w8pw
+verdict: consistent
+statements:
+  req:compilation-selected-builds-7dtq: 52bf4f0b4bc0c8b3
+  req:distribution-installation-w8pw: 6ce42e609e5f6388

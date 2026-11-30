@@ -1,0 +1,21 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-derived-set-files-m15t
+statement: Derived set outputs remain disposable and are reconstructed from graph state on load, build or the owning operation. They include relationships, transitions, views, docs, last-build text projections and live previews.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/derived-set-files-jazyk-set-id-derived
+  quote: |-
+    Derived outputs are disposable. A load recomputes the derived graph kinds. Builds,
+    editor commands, and preview operations write their own projections.
+
+    | Path | What it is | Format |
+    |---|---|---|
+    | `graph/relationships/<id>.yaml` | One entity pair's typed connections, from requirement `edges` ([relationship](./model/relationship.md)). | YAML |
+    | `graph/state-machines/<id>.yaml` | One entity's states and transitions, from requirement `transition`s ([state machine](./model/state-machine.md)). | YAML |
+    | `diagrams/<kind>/<slug>.puml`, `.svg`, `.png` | One rendering per view ([output layout](./diagrams.md#output-layout)). | PlantUML, SVG, PNG |
+    | `docsgen/` | Generated requirements documentation ([docsgen](../consumers/docsgen.md)). | Markdown |
+    | `last-build/<doc path>` | Text reconstructed from the stored sections by `jazyk.showLastBuild` for the editor diff ([commands](../frontends/lsp.md#commands)). | UTF-8 text |
+    | `preview/<hash>.json` | Live graph previews ([live preview](./live-preview.md)). | JSON |

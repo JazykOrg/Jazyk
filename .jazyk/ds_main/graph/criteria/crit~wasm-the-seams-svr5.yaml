@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-the-seams-svr5
+requirement: req:wasm-the-seams-khx3
+statement: Read an input using the portable VFS in native and browser environments. The shared signature and io::Result shape remain the same while each backend reads its own tree.
+when: Read an input using the portable VFS in native and browser environments.
+then: The shared signature and io::Result shape remain the same while each backend reads its own tree.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-seams
+  quote: Three modules carry everything the two targets do not share. Each mirrors the `std` surface the crate actually uses, with the same signatures and the same `io::Result`, so a call site reads the same on both targets. - `crate::vfs` is the filesystem. Natively it delegates to `std::fs`. In a tab it is an in-memory tree, one per module instance. `Path::exists`, `is_dir`, and `is_file` are inherent methods and cannot be intercepted, so they travel as `VPathExt::vexists`, `vis_dir`, and `vis_file`.

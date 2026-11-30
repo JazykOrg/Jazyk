@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-filesystem-2a31
+statement: Portable workspace paths use forward slashes. Native isolated snapshots use logical /project, normalize joins, and confine paths to that root.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-seams/filesystem
+  quote: Virtual workspace paths use `/` on every host. The isolated native tree uses `/project` as a logical root, including on Windows. It has no drive letter. Native joins are normalized before lookup and snapshot names use `/`. Confinement checks require this root and reject traversal outside it and drive-qualified paths.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-permissions-zem3~req:control-plane-modes-and-releases-tz69
+verdict: consistent
+statements:
+  req:acp-permissions-zem3: 2d16f6a8926d0362
+  req:control-plane-modes-and-releases-tz69: ac09717e90921634

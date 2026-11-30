@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-outputs-0ps5
+requirement: req:compiler-outputs-7gyq
+statement: Compare a completed set checkout with its versioned paths. Current graph metadata is tracked and local run state and derived output stay ignored.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/outputs
+  quote: A repository commits the top level of the set directory, the current state of the graph and nothing about how it got there, and ignores `local/` and `derived/` ([committed and local state](./graph.md#committed-and-local-state)).

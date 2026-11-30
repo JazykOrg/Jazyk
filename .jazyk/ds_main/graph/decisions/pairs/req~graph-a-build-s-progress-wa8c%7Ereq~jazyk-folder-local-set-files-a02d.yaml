@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-a-build-s-progress-wa8c~req:jazyk-folder-local-set-files-a02d
+verdict: consistent
+statements:
+  req:graph-a-build-s-progress-wa8c: 60d9f51ffe9cc663
+  req:jazyk-folder-local-set-files-a02d: 9314afdcba7aba5f

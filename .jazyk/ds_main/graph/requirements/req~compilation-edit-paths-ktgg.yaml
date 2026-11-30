@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-edit-paths-ktgg
+statement: Deliverable and test edits make ledger rows stale and derive verification.
+entities:
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: Edit the deliverable or tests. Ledger statuses flip (`stale-code`, `stale-test`; [status is derived](../consumers/gen.md#status-is-derived-never-stored)) and `verify` goals derive.

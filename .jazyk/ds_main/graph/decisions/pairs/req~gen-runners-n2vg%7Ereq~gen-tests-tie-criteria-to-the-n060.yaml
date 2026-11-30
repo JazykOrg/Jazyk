@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-runners-n2vg~req:gen-tests-tie-criteria-to-the-n060
+verdict: consistent
+statements:
+  req:gen-runners-n2vg: f8cb3217abe53712
+  req:gen-tests-tie-criteria-to-the-n060: 7c3695938b872394

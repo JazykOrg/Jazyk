@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-budgets-and-thresholds-w9k3
+statement: Lookalike scoring uses token weight 0.75, document weight 0.25, threshold 0.5, and distinctive-holder threshold 3.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits/budgets-and-thresholds
+  quote: 'The lookalike score''s constants are registry constants too: `lookalike-token-weight` 0.75, `lookalike-document-weight` 0.25, `lookalike-threshold` 0.5, and `lookalike-distinctive-holders` 3, the holder count under which a name token keeps its full weight'

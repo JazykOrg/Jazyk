@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-switching-agents-dbdz
+statement: The ACP proxy retains one conversation ID. Its standard model picker lists setup, Cloud, available ACP agents and configured endpoint models, reporting agent model IDs as <agent>/<model>.
+entities:
+- ent:acp-chat-provider-setup
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/agents/switching-agents
+  quote: |-
+    The Jazyk proxy owns a stable client conversation ID. The model picker selects
+    its chat provider and model through standard ACP session configuration. Choices
+    include `setup` (shown as `[Configure]`), `cloud` (Jazyk Cloud), available ACP agents
+    such as `claude` and `codex`, and configured endpoint models. Actual model IDs
+    reported by an ACP agent appear as `<agent>/<model>`. Names are never invented.

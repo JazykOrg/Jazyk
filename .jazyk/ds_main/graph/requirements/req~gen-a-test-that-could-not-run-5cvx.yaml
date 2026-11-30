@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-a-test-that-could-not-run-5cvx
+statement: Exit 126 or 127 indicates runner launch failure. Exit 124 after the 1800-second default or JAZYK_COMMAND_TIMEOUT override indicates timeout. Timed out runs keep captured output and a termination note.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/runners/a-test-that-could-not-run-says-nothing
+  quote: |-
+    The harness detects runner failure from standard exit codes or repeated evidence:
+
+    - Exit `127` or `126`: the command was not found, or was not executable. That is the
+      runner, never the requirement.
+    - Exit `124`: the command ran past the command timeout (1800 seconds,
+      `JAZYK_COMMAND_TIMEOUT` overrides) and the harness killed it, the convention of
+      `timeout(1)`. A test that never finished judged nothing, and a build must not hang
+      with it. The output captured until the kill stays as evidence, with a last line
+      saying the command was killed.

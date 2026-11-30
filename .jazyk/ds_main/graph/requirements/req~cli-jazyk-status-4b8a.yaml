@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-status-4b8a
+statement: Cost text includes cache columns only when an entry reports cachedTokens. Agent-reported usage contributes to token totals and is counted separately from measured sessions.
+entities:
+- ent:cli-status-and-spend
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: 'The `cached` figure and its share print only when some entry carries `cachedTokens`; a journal without one prints the line and the tables as before, without the cached column. A `session` entry the agent priced itself (`tokensSource: agent`) counts in the tokens like a measured one, and apart from it in the session counts: the line reads `38 sessions (35 measured, 1 agent-reported, 2 unmeasured)`, the agent-reported count printed only when there is one.'

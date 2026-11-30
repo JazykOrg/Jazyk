@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-convergence-38jy~req:graph-the-sweep-a4qs
+verdict: consistent
+statements:
+  req:compilation-convergence-38jy: 1d577f1cedaa8717
+  req:graph-the-sweep-a4qs: 900bd5bb71e0cc15

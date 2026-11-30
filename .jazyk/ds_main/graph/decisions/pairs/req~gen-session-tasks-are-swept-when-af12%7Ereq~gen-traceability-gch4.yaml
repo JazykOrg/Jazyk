@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-session-tasks-are-swept-when-af12~req:gen-traceability-gch4
+verdict: consistent
+statements:
+  req:gen-session-tasks-are-swept-when-af12: 1c22f7d7c090364b
+  req:gen-traceability-gch4: efd5447f206f4aa8

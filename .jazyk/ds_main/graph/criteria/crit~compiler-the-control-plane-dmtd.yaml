@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-control-plane-dmtd
+requirement: req:compiler-the-control-plane-bvm2
+statement: Given a set has explicit mode, release and worker state, another frontend opening that set reads the common state records under the set output directory.
+given: Given a set has explicit mode, release and worker state,
+then: another frontend opening that set reads the common state records under the set output directory.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-control-plane
+  quote: Modes, releases, and the worker registry are files in the out directory, so every frontend reads the same policy.

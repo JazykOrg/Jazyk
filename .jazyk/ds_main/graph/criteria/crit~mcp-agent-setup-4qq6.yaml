@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-4qq6
+requirement: req:mcp-agent-setup-ke6z
+statement: Registration writes a bare jazyk command when PATH resolves to the running binary; otherwise it writes its absolute path and warns that moving it invalidates the registration.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: 'The command in every entry follows the [registration rule](./acp.md#registration): `jazyk` when that name on `PATH` is this binary, the absolute path otherwise, with a warning that the entry breaks when the binary moves.'

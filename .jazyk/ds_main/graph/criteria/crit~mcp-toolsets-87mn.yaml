@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-87mn
+requirement: req:mcp-toolsets-h1q0
+statement: Reads modify only their batch's loaded context, and mutating replies include that batch's condensed status in pretty-printed JSON.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: The reads maintain the [loaded set](../compiler/context.md#the-loaded-set) per open batch, and every mutating reply carries its condensed status block. A reply's text content is the JSON object pretty-printed ([tools](../compiler/tools.md)), so the agent's user reads it in the client's tool call view the way the model does.

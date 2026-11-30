@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-change-records-whp9
+statement: Missing references derive retrace or surviving-subject pair judgment; unanswered prompts derive answer and derived or decreed facts derive ratification.
+entities:
+- ent:change-records
+- ent:reconciler
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: '| `node-deleted`, `view-member-gone` | a view member, an exclusion, a collapse entry, an instance''s type, a derived fact''s `from`, or a diagnostic subject that names no live node | `retrace`, `rejudge-pair` for a surviving diagnostic subject | | `prompt-unanswered` | a diagnostic with a prompt and no answer | `answer` | | `provenance-pending` | a derived or decreed fact | `ratify` |'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-filesystem-gz2t~req:wasm-filesystem-w3r1
+verdict: consistent
+statements:
+  req:wasm-filesystem-gz2t: 121af8742fd579df
+  req:wasm-filesystem-w3r1: fd2ea403303dafbd

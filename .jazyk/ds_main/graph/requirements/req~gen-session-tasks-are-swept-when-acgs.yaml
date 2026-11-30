@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-session-tasks-are-swept-when-acgs
+statement: All set ledgers, including a build's output override, contribute task references. An active worker protects tasks owned by its set, including workers on the closing output. The sweep ignores only the closing build's own lease.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/session-tasks-are-swept-when-unused
+  quote: |-
+    Every set's ledger counts, and a build with `--out` counts its own ledger too. Every
+    task owned by a set with work in progress (an open batch or ledger row, or a running
+    build) counts as used, since that worker may be about to bind it. The sweep ignores
+    only the closing build's own lease. Other active workers on the same output still
+    protect those tasks.

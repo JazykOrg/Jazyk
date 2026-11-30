@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-sweep-prng
+statement: The sweep removes only sources from a vanished section and preserves locations with pending alignment proposals. It deletes a quoted requirement and its criteria when no source remains. It deletes an independently quoted criterion when the section containing its own quote disappears.
+entities:
+- ent:sweep
+- ent:requirement
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: The sweep removes disappeared source locations unless alignment still proposes them. It deletes a quoted requirement and its criteria when no source location remains. A quoted criterion whose own section disappears is also deleted.
+- doc: docs/compiler/graph.md
+  section: /graph-store/requirement-source-mutations
+  quote: A missing section removes only its sources.
+- doc: docs/compiler/compilation.md
+  section: /compilation/multi-location-obligations
+  quote: The sweep removes vanished locations before deleting a requirement with no sources.

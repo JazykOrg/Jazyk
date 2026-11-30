@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:answer-apply-an-edit-a065
+requirement: req:answer-apply-an-edit-dg4g
+statement: Accept an edit option that rewrites a quoted sentence and its occurrence in the statement. Verify the file, exact quote, matching statement text and section hashes change together without a model run.
+kind: positive
+source:
+  doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/the-human-path/apply-an-edit
+  quote: 'Choosing an `edit` option is deterministic: no model runs. The serving applies it as a dual write ([edit paths](../compilation.md#edit-paths)): - The replacement lands in the document. - The section hashes are absorbed in the same changeset, so the edit does not dirty the document it just changed. - A requirement whose own quoted sentence the edit rewrites is re-anchored in the same changeset, its `statement` mechanically updated when the replaced text appears in it verbatim. Anchors that cannot be re-anchored mechanically go stale, and [`reconcile-section`](./reconcile-section.md) addresses them next build. - The diagnostic resolves with the option''s label as the reason (`answer.status: applied`); the goal is gone.'

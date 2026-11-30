@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-k75a
+requirement: req:state-machine-5qw1
+statement: Read the machine derived from the two authored Order payment arcs. Its state union is placed, paid and held; placed is its only initial state, and every arrow has nonempty requirement contributions.
+when: Read the machine derived from the two authored Order payment arcs.
+then: Its state union is placed, paid and held; placed is its only initial state, and every arrow has nonempty requirement contributions.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine
+  quote: '- `states`: the union of the names the transitions use. - `initial`: the state no transition enters, when exactly one exists. - `transitions`: `[{from, to, trigger?, guard?, requirements: [ids]}]`, one per arrow. `requirements` lists the contributing requirement ids and is never empty. Every transition carries its requirements, so every arrow walks to a sentence.'

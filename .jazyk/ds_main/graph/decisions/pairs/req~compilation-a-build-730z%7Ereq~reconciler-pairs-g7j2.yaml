@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-a-build-730z~req:reconciler-pairs-g7j2
+verdict: consistent
+statements:
+  req:compilation-a-build-730z: d50675fc21329aee
+  req:reconciler-pairs-g7j2: e1c38896ab211dd5

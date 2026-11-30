@@ -62,6 +62,87 @@ fn requirement_sources_union_on_retry_and_preserve_statement_hash() {
 }
 
 #[test]
+fn update_requirement_replaces_section_sources_in_the_first_matching_slot() {
+    const ID: &str = "req:background";
+    let mut s = concept_store();
+    seed_doc(
+        &mut s,
+        "a.md",
+        concat!(
+            "# A\nThe background is blue. Use #1E40AF for it.\n",
+            "The background color is #1E40AF.\n",
+            "Set the background to #1E40AF.\n\n",
+            "## Preview\nThe preview background uses #1E40AF.\n\n",
+            "## Print\nThe print background uses #1E40AF.\n",
+        ),
+    );
+    seed_doc(
+        &mut s,
+        "b.md",
+        "# A\nThe background uses #1E40AF.\nThe palette sets the background to #1E40AF.\n",
+    );
+
+    let prefix = mention("b.md", "/a", "The background uses #1E40AF.");
+    let preview = mention("a.md", "/a/preview", "The preview background uses #1E40AF.");
+    let mut requirement = concept();
+    requirement.sources.insert(0, prefix.clone());
+    requirement.sources.extend([
+        preview.clone(),
+        mention("a.md", "/a", "The background color is #1E40AF."),
+    ]);
+    assert!(requirement.sources.iter().all(|src| s.quote_locates(
+        &src.doc,
+        &src.section,
+        &src.quote
+    )));
+    let report = s.apply(
+        vec![Op::CreateRequirement {
+            id: ID.into(),
+            requirement,
+        }],
+        &session(),
+    );
+    assert_eq!(report.applied, 1, "{:?}", report.skipped);
+    let mut s = Store::load(&s.out);
+
+    let replacement = mention("a.md", "/a", "Set the background to #1E40AF.");
+    let print = mention("a.md", "/a/print", "The print background uses #1E40AF.");
+    let replaced = vec![prefix, replacement.clone(), preview];
+    let mut appended = replaced.clone();
+    appended.push(print.clone());
+    let primary = mention("b.md", "/a", "The palette sets the background to #1E40AF.");
+    let mut primary_replaced = appended.clone();
+    primary_replaced[0] = primary.clone();
+    for (step, source, expected) in [
+        (
+            "replace and coalesce",
+            replacement.clone(),
+            replaced.clone(),
+        ),
+        ("retry the exact source", replacement, replaced),
+        ("append a new section", print, appended),
+        ("replace the primary source", primary, primary_replaced),
+    ] {
+        assert!(s.quote_locates(&source.doc, &source.section, &source.quote));
+        let report = s.apply(
+            vec![Op::UpdateRequirement {
+                id: ID.into(),
+                statement: None,
+                entities: None,
+                edges: None,
+                transition: None,
+                source: Some(source),
+                provenance: None,
+            }],
+            &session(),
+        );
+        assert!(report.skipped.is_empty(), "{step}: {:?}", report.skipped);
+        s = Store::load(&s.out);
+        assert_eq!(s.graph.requirements[ID].sources, expected, "{step}");
+    }
+}
+
+#[test]
 fn requirement_partial_source_removal_preserves_concept_until_last_location() {
     let mut s = concept_store();
     let mut r = concept();
@@ -161,6 +242,68 @@ fn requirement_duplicate_merge_redirects_and_reparents_criteria() {
     assert_eq!(s.resolve_id("req:b"), "req:a");
     assert_eq!(s.graph.requirements["req:a"].sources.len(), 2);
     assert_eq!(s.graph.criteria["crit:b"].requirement, "req:a");
+}
+
+#[test]
+fn requirement_merge_preserves_word_only_exclusions() {
+    let mut s = concept_store();
+    s.graph.requirements.insert("req:kept".into(), concept());
+    s.graph.requirements.insert("req:detail".into(), concept());
+    let mut absorbed = concept();
+    absorbed.sources = vec![mention("b.md", "/b", "The background uses #1E40AF.")];
+    absorbed.entities = vec!["ent:old-palette".into()];
+    s.graph.requirements.insert("req:absorbed".into(), absorbed);
+    s.redirect("ent:old-palette", "ent:palette");
+    s.redirect("req:old", "req:absorbed");
+
+    let cases: [(&str, &[&str], &[&str]); 6] = [
+        (
+            "ent:background",
+            &["req:absorbed", "req:detail"],
+            &["req:detail", "req:kept"],
+        ),
+        ("ent:keeper-only", &["req:kept"], &["req:kept"]),
+        ("ent:both", &["req:absorbed", "req:kept"], &["req:kept"]),
+        ("ent:cart", &["req:absorbed", "req:detail"], &["req:detail"]),
+        ("ent:palette", &["req:detail", "req:kept"], &["req:detail"]),
+        (
+            "ent:unrelated",
+            &["req:detail", "req:old"],
+            &["req:detail", "req:old"],
+        ),
+    ];
+    for &(id, before, _) in &cases {
+        let mut e = entity(id.strip_prefix("ent:").unwrap());
+        e.not_about = before.iter().map(|rid| (*rid).into()).collect();
+        s.graph.entities.insert(id.into(), e);
+    }
+    assert_eq!(
+        crate::goals::unreferenced_statements(&s, "ent:background"),
+        vec![("req:kept".to_string(), concept().statement)]
+    );
+
+    let report = s.apply(
+        vec![Op::MergeRequirements {
+            keep: "req:kept".into(),
+            absorb: "req:absorbed".into(),
+            reason: "same color obligation".into(),
+        }],
+        &session(),
+    );
+    assert!(report.skipped.is_empty(), "{:?}", report.skipped);
+    assert!(!report.touched_entities.contains("ent:background"));
+
+    let persisted = Store::load(&s.out);
+    for store in [&s, &persisted] {
+        for &(id, _, expected) in &cases {
+            assert_eq!(
+                store.graph.entities[id].not_about.as_slice(),
+                expected,
+                "{id}"
+            );
+        }
+        assert!(crate::goals::unreferenced_statements(store, "ent:background").is_empty());
+    }
 }
 
 #[test]

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-enumerations-feac~req:statements-enumerations-rzqa
+verdict: consistent
+statements:
+  req:statements-enumerations-feac: cf52e1e2aa1cfa2c
+  req:statements-enumerations-rzqa: 58266fe4e22797fe

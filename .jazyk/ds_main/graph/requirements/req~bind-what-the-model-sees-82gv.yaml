@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-what-the-model-sees-82gv
+statement: The bind goal prompt combines project and agent contracts, its claim instructions, change and gate, the full requirement, and an entity stub.
+entities:
+- ent:binding
+sources:
+- doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/what-the-model-sees
+  quote: |-
+    The session prompt is [assembled](../sessions.md#the-prompt) like every session's:
+    the agent contract, the project block, the goals block, the loaded set. The goal
+    block for a `bind` goal carries the contract paragraph from
+    [`prompts/goals/bind.md`](./prompts/goals/bind.md) (claim the requirement with `begin_binding`,
+    follow the package, record the row, never touch implementation files), the change in
+    one line, the gate in one line, and the hints. The last hint names the resolving
+    calls: `begin_binding`, then `record_binding`. The loaded set holds the requirement
+    in full and its entity as a stub.

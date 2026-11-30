@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-mcp-into-acp-sessions-58sg
+requirement: req:mcp-mcp-into-acp-sessions-82ez
+statement: An ephemeral MCP tool list omits change waiting and recent-edit tools.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: 'It does not serve `await_changes` or `recent_edits`: the session exists for one batch, and a long poll is a stall wearing a tool''s name (a weak model was observed idling a build on it instead of calling `done`).'

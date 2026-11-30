@@ -1,0 +1,26 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-y8gm
+rule: ratification-pending
+severity: info
+subjects:
+- ent:conversational-mcp-tools
+message: ent:conversational-mcp-tools is derived and no document states it.
+reasoning: Conversational MCP tools apply authorized document and graph edits with preserved provenance and scoped repair. The exact MCP Server-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:mcp-server, req:tools-chat-tools-747n, req:tools-chat-tools-7qby, req:tools-chat-tools-byk2, req:tools-chat-tools-decm, req:tools-chat-tools-ez6t, req:tools-chat-tools-mmp3, req:tools-chat-tools-mx09, req:tools-chat-tools-skyd, req:tools-conversational-document-byyb, req:tools-conversational-document-g2gw, req:tools-conversational-document-sdt6, req:tools-conversational-graph-edits-a35h, req:tools-conversational-graph-edits-mf8n, req:tools-conversational-graph-edits-ngkj, req:tools-conversational-graph-edits-rzk2, req:tools-conversational-graph-edits-tp7j, req:tools-conversational-graph-edits-yd73, req:tools-conversational-repairs-2b28, req:tools-conversational-repairs-zsye)
+lifecycle: resolved
+prompt:
+  question: 'Should docs/compiler/tools.md state it? "Conversational MCP tools: Conversational MCP tools apply authorized document and graph edits with preserved provenance and scoped repair."'
+  options:
+  - label: Insert into docs/compiler/tools.md /tools/chat-tools
+    edit:
+      doc: docs/compiler/tools.md
+      section: /tools/chat-tools
+      old_text: ''
+      new_text: 'Conversational MCP tools: Conversational MCP tools apply authorized document and graph edits with preserved provenance and scoped repair.'
+  - label: Retract
+    answer: retract
+  freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/tools.md /tools/chat-tools
+  status: applied

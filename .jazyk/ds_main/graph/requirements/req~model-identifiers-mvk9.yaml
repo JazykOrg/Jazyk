@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-identifiers-mvk9
+statement: The graph store mints each node ID at creation and keeps it immutable.
+entities:
+- ent:graph-identifiers
+- ent:graph-store
+sources:
+- doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: The graph store mints every id at node creation. Ids are immutable. See [identity](./concepts/identity.md).
+- doc: docs/compiler/concepts/identity.md
+  section: /identity
+  quote: |-
+    The graph store mints every id at node creation and never changes it. An id is immutable
+    for the node's lifetime. See [identifiers](../model.md#identifiers).

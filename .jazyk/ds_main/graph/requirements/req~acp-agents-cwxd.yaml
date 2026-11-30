@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-agents-cwxd
+statement: The ACP settings select a named downstream profile, default embedded. Profiles define the command, arguments, environment, and whether Jazyk serves file tools.
+entities:
+- ent:acp-agent-profiles
+- ent:jazyk
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/agents
+  quote: |-
+    The downstream agent is a named profile in the [`[acp]` settings](../compiler/project-settings.md#acp).
+    The default profile is `embedded`. Agent choice is configuration only; nothing in
+    jazyk is specific to any agent.
+
+    A profile names a command, arguments, extra environment, and whether jazyk must serve
+    file tools to it (`serve_files`, for agents that bring no editor of their own).

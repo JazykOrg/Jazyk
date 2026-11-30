@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-graded-skills-my3p~req:benchmark-graded-skills-vpw0
+verdict: consistent
+statements:
+  req:benchmark-graded-skills-my3p: d4af02e181c3b997
+  req:benchmark-graded-skills-vpw0: 0bae4794f4494e1f

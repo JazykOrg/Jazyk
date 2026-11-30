@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-execution-tbbr
+statement: GDK provides the embedded message and tool pipeline. Jazyk owns its operations, MCP session, budgets and gates.
+entities:
+- ent:session-execution
+- ent:jazyk
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/execution
+  quote: The embedded message and tool execution pipeline comes from the public GDK. Jazyk owns its application operations, MCP session state, budgets and gates. See [the embedded runtime](./agent-runtime.md) for compaction and recovery.

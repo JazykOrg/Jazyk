@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-the-embedded-agent-y7wy
+statement: Session creation connects advertised MCP servers via the Rust SDK. Only non-worker sessions discover and order server instructions, local instructions and available skills before the first prompt.
+entities:
+- ent:acp-embedded-agent
+- ent:mcp-server
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: |-
+    `session/new` connects to the supplied MCP servers, stdio or streamable HTTP,
+      through the maintained Rust SDK. A session whose `_meta.jazyk.purpose` is not
+      `worker` also reads the session `cwd`'s
+      [instructions](./agent-context.md#instructions),
+      [MCP servers](./agent-context.md#mcp-servers), and
+      [skills](./agent-context.md#skills). Server instructions, then project
+      instructions, then the skill list enter the session before the first human
+      prompt. A worker session reads none of them.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:workflows-actions-0pff
+statement: Build runs ledger artifact build once as needed. Test runs current programmatic bindings without generation edits; review judges current files by model criteria without generating files.
+entities:
+- ent:workflow
+sources:
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/actions
+  quote: '`build`: run the ledger''s artifact build once. A written product needs no build. - `test`: run existing programmatic bindings. Do not generate or repair files. - `review`: judge existing files against model criteria. Do not generate files.'

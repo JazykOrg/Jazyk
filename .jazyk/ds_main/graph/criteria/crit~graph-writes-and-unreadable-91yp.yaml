@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-writes-and-unreadable-91yp
+requirement: req:graph-writes-and-unreadable-re84
+statement: Given one source shard changes and another would serialize to identical bytes, save replaces only the changed source shard.
+given: Given one source shard changes and another would serialize to identical bytes,
+then: save replaces only the changed source shard.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/writes-and-unreadable-files
+  quote: A YAML write skips a file whose serialized bytes already equal the file on disk. A save rewrites only the node files and doc records that changed, so a commit that touches one node leaves the others in place, and a save with nothing changed writes nothing.

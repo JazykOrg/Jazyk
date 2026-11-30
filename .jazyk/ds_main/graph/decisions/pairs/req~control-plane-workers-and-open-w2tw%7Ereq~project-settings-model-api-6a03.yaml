@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-workers-and-open-w2tw~req:project-settings-model-api-6a03
+verdict: consistent
+statements:
+  req:control-plane-workers-and-open-w2tw: e19f85eda01c6026
+  req:project-settings-model-api-6a03: 7f666df003daa894

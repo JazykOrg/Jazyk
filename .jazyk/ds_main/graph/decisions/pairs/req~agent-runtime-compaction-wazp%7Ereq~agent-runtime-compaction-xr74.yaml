@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-compaction-wazp~req:agent-runtime-compaction-xr74
+verdict: consistent
+statements:
+  req:agent-runtime-compaction-wazp: fe0884bd360f2e26
+  req:agent-runtime-compaction-xr74: 65ed1b2eb223313a

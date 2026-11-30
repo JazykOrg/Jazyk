@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-validation-gates-vsbm~req:identity-the-natural-key-under-4008
+verdict: consistent
+statements:
+  req:graph-validation-gates-vsbm: 9dc4f14476314e03
+  req:identity-the-natural-key-under-4008: 77da092c29f441e2

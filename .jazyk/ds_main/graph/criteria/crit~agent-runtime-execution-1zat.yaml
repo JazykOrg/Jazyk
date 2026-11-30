@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-execution-1zat
+requirement: req:agent-runtime-execution-0385
+statement: Inspect session scheduling on native and browser hosts. Native wrapping can block on its owner thread; browser promises yield without blocking the worker, while deterministic compiler steps stay synchronous.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/execution
+  quote: The session and host boundaries are asynchronous. Deterministic compiler work remains synchronous. Native entry points may drive a session through a blocking wrapper on its owner thread. Browser execution yields to JavaScript promises; it must not block that worker while waiting for a promise on the same worker.

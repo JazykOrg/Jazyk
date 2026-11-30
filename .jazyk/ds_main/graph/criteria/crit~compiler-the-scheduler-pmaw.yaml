@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-scheduler-pmaw
+requirement: req:compiler-the-scheduler-syjj
+statement: A previously optional goal's measured count exceeds its hard threshold. The next derived board marks the same goal mandatory.
+given: A previously optional goal's measured count exceeds its hard threshold.
+then: The next derived board marks the same goal mandatory.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-scheduler
+  quote: Hard thresholds [escalate](./reconciler.md#escalation) optional goals to mandatory.

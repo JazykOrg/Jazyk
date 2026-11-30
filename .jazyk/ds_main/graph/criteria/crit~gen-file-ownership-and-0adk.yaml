@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-file-ownership-and-0adk
+requirement: req:gen-file-ownership-and-18tq
+statement: Given the stepwise manifest omits a known executable row and its corrective manifest response still omits it, generation fails with the requirement ID and repair detail instead of accepting an LLM substitute.
+given: Given the stepwise manifest omits a known executable row and its corrective manifest response still omits it,
+then: generation fails with the requirement ID and repair detail instead of accepting an LLM substitute.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - The manifest must agree with the artifacts. The harness scans the tests artifact for
+      the suggested test names and hands the found list to the manifest step. A manifest
+      that contradicts the artifact (a declared programmatic test whose name is absent
+      from it, or a present test left undeclared) gets one corrective manifest retry.
+      A missing or invalid test row after the retry fails generation with the
+      requirement ID and repair detail. Use an explicit `llm` row only for behavior
+      that requires judgment. A known executable test or an existing programmatic
+      declaration cannot change to `llm` during the retry.

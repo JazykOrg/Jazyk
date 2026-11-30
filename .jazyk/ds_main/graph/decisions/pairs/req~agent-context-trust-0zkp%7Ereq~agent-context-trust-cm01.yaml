@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-context-trust-0zkp~req:agent-context-trust-cm01
+verdict: consistent
+statements:
+  req:agent-context-trust-0zkp: b2c433bfecbb402d
+  req:agent-context-trust-cm01: d83f1dc673d6abac

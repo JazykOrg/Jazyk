@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-concurrency-cfs4
+requirement: req:graph-concurrency-fdq0
+statement: Given a writer starts publishing a set commit and finishes writing build.yaml, the committing marker exists before the first file write and is removed only after build.yaml.
+given: Given a writer starts publishing a set commit and finishes writing build.yaml,
+then: the committing marker exists before the first file write and is removed only after build.yaml.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/concurrency
+  quote: A writer puts down the commit marker `.committing` before its first file and removes it after `build.yaml`. A marker present while no writer holds `.lock` was left by a writer that stopped mid-commit; the next commit replaces it.

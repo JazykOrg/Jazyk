@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-checkpoints-at9h
+requirement: req:subagents-checkpoints-brgp
+statement: Close the browser tab during a parent and child turn. Both are interrupted and no turn checkpoint supports resumption.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/checkpoints
+  quote: The browser engine takes no checkpoints. A tab that closes during a turn interrupts the turn's sub-agents with it.

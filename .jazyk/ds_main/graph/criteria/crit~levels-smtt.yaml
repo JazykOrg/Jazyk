@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-smtt
+requirement: req:levels-5q02
+statement: With prose attested on a child concept and a separate higher grouping, inspect the resulting requirement attachment. Its owning entity remains the stated child after the grouping exists.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels
+  quote: Requirements stay on the entities the documents state. Those entities summarize into higher-level entities, and those into higher still.

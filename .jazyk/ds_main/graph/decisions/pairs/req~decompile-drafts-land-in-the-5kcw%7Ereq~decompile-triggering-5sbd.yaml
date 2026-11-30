@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decompile-drafts-land-in-the-5kcw~req:decompile-triggering-5sbd
+verdict: consistent
+statements:
+  req:decompile-drafts-land-in-the-5kcw: b87156bc19a2839d
+  req:decompile-triggering-5sbd: b5deaff738de4254

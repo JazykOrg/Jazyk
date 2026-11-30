@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-a-build-81kt
+requirement: req:compilation-a-build-d05r
+statement: Move one exact anchor and make another move ambiguous. The build applies the exact move and exposes a proposal for the ambiguous one.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: Parse and align. [Parsing](./parsing.md) produces section trees; [alignment](./alignment.md) applies exact moves mechanically and proposes the rest.

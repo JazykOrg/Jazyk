@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-validation-4mjf
+requirement: req:agent-workflows-validation-z86d
+statement: Compare skill list and exact bodies across graph-free, multiple-set, reader and active-batch fixtures. Verify references resolve and capability restrictions still apply.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/validation
+  quote: Exercise skill discovery and exact-body retrieval without a graph, across multiple sets, in readers, and inside an active batch. - Check every main-prompt skill reference against the built-in registry. - Check procedural deferral and capability limits, including document edits without implicit compilation and requirements-bound code changes.

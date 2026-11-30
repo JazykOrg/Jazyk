@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-v2ff
+statement: The benchmark runs all cases against the same agent configuration a build would use.
+entities:
+- ent:benchmark
+- ent:acp-agent
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark
+  quote: '`jazyk benchmark` runs every [case](./cases.md) against the configured agent, the same configuration a build would use.'

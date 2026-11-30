@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-benchmark-4m4c
+requirement: req:cli-jazyk-benchmark-3cf9
+statement: A benchmark snippet reports the selected goal outcome and transcript, with resulting mutations confined to its sandbox copy. When the board blocks that goal, --force permits the snippet without changing the original project.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-benchmark
+  quote: '`jazyk benchmark --project <dir> --goal <goal-id>` runs one goal''s session from a copy of a real project, prints the outcome and the transcript path, and touches nothing ([snippets](../benchmark/benchmark.md#snippets-from-a-real-project)); `--force` runs the goal even when the board holds it blocked.'

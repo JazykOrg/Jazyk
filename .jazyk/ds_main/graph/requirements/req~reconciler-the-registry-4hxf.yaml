@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-the-registry-4hxf
+statement: Registry metadata supplies goal name, class and display unit.
+entities:
+- ent:goal-derivation
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-registry
+  quote: '- `kind`: the name. `class`: compile or GC. `unit`: what one target is (document, section, pair, entity, node, requirement, ledger row, view), so the board and the GUI can render it.'

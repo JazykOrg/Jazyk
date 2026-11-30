@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-registry-e52x
+requirement: req:graph-the-registry-sshm
+statement: Given an unoverridden view has 41 counted edges and then 61, edges-per-view opens optional then mandatory split-view work.
+given: Given an unoverridden view has 41 counted edges and then 61,
+then: edges-per-view opens optional then mandatory split-view work.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: '| `edges-per-view` | 40 | 60 | `split-view` |'

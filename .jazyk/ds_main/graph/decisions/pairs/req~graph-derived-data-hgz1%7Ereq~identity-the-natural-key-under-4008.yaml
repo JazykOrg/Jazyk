@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-derived-data-hgz1~req:identity-the-natural-key-under-4008
+verdict: consistent
+statements:
+  req:graph-derived-data-hgz1: edd4cc434f6a1bea
+  req:identity-the-natural-key-under-4008: 77da092c29f441e2

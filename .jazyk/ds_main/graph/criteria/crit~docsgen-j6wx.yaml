@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-j6wx
+requirement: req:docsgen-4fb8
+statement: Generate a pending prose proposal and inspect the source file. The proposal appears in output, but the source waits for human acceptance before an edit.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation
+  quote: Nothing is written to a source file without human review. The outputs are deterministic. `jazyk docsgen` renders them on demand. Compilation renders them during finalization, including a build that parks work.

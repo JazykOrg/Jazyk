@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-write-tools-a251
+statement: Entity deletion blocks while a requirement or contained child references it. Permitted dangling view, transition or provenance references receive findings and retrace.
+entities:
+- ent:mcp-write-tools
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `delete_entity({id, reason})`: rejected while any requirement references the entity
+      or any entity names it as `parent`; the error lists them. Deleting an entity a view,
+      a transition, or a `from` list references is allowed: the references left dangling are
+      `view-member-gone` and `node-deleted` findings at the next derivation
+      ([change records](./graph.md#change-records)), and [`retrace`](./goals/retrace.md)
+      derives. The reply says so before commit.

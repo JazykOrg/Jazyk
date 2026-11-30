@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-gnvb~req:agent-workflows-skill-gated-fnyw
+verdict: consistent
+statements:
+  req:agent-runtime-gnvb: b5f124163134f90c
+  req:agent-workflows-skill-gated-fnyw: c538d8967700433a

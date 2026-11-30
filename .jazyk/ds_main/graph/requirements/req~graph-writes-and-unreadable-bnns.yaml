@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-writes-and-unreadable-bnns
+statement: Commit writes changed files, deletions, then journal, then build status.
+entities:
+- ent:graph-commit-protocol
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/writes-and-unreadable-files
+  quote: 'The order holds: changed node files and records first, then the deletions of removed nodes and lapsed decisions, then the journal entry, then `local/build.yaml`. A commit always changes `local/build.yaml` (its generation moves), so the commit point is always written after the files it covers.'

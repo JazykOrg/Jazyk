@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:requirement-fields-j6qy
+requirement: req:requirement-fields-95ks
+statement: Inspect a saved requirement after a local change. Its node file contains id and optional recorded metadata, while creation and update generations stay outside that file.
+kind: positive
+source:
+  doc: docs/compiler/model/requirement.md
+  section: /requirement/fields
+  quote: '- `confidence` and `reasoning`. - `created` and `updated`: generation markers in the in-memory graph. [Persisted requirement files](../graph.md#node-files) store the ID under `id` and omit these markers. This example shows one entry in the in-memory requirement map.'

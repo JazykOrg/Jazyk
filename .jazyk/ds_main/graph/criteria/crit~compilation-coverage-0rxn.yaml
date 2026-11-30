@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-coverage-0rxn
+requirement: req:compilation-coverage-trtf
+statement: Parse a source diagram section and inspect coverage before any model claim. The diagram has its own unprocessed mark until reconciled.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/coverage
+  quote: A `diagram` section is input parsed as prose and owes its mark like any section.

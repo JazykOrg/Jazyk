@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cases-case-format-ygfw
+requirement: req:cases-case-format-k95c
+statement: Given a case omits optional par rounds, the evaluator uses its tier default while retaining the case's declared name, skill and tier.
+given: Given a case omits optional par rounds,
+then: the evaluator uses its tier default while retaining the case's declared name, skill and tier.
+kind: positive
+source:
+  doc: docs/benchmark/cases.md
+  section: /cases/case-format
+  quote: |-
+    - `name`: unique case name, usually the file stem.
+    - `description`: one sentence stating the skill the case grades.
+    - `tier`: `extraction` (the default), `review`, `structure`, `generation`, or
+      `verification`. Tier scores and workflow verdicts derive from these; see
+      [report](./benchmark.md#report).
+    - `par` (optional): `rounds`, the rounds a competent model needs; the efficiency
+      ratio compares against it. Defaults per tier when omitted.

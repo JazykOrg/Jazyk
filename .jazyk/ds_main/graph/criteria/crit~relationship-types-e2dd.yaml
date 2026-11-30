@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:relationship-types-e2dd
+requirement: req:relationship-types-21nq
+statement: A pair has both an instantiation and an ordinary ranked contribution. Instantiation remains its own directed group and supplies the object view's instance type label.
+when: A pair has both an instantiation and an ordinary ranked contribution.
+then: Instantiation remains its own directed group and supplies the object view's instance type label.
+kind: positive
+source:
+  doc: docs/compiler/model/relationship.md
+  section: /relationship/types
+  quote: 'The seventh, `instantiation`, stands outside the ranking: is-an-instance-of (Ana is a customer). `a` is the instance, `b` the type. The instance''s values live on its `attributes`. An `instantiation` group never promotes with the others: a pair that carries one keeps it as a separate group, whatever else the pair carries. It is never drawn as an arrow: the object view reads it to name the instance''s type (`ana : Customer`).'

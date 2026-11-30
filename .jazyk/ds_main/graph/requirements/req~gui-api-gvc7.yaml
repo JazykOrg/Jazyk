@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-gvc7
+statement: '`GET /api/ripple` derives a causality graph from the journal by generation or a touched node, optionally walking back to causes. It reports cost and parked and failed goals with reasons.'
+entities:
+- ent:gui-graph-inspection
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/ripple?generation=`: the ripple DAG rooted at a generation, forward: the goals that generation opened, the generations that resolved them, and so on, each step with its cause and justification. `target=` instead of `generation=` roots the DAG at the last cascade that touched a node; `back=true` walks causes instead of consequences. A generation''s DAG doubles as the whole-build report: the cost beside it, and the parked and failed goals with their reasons. The DAG is computed over the journal, never stored.'

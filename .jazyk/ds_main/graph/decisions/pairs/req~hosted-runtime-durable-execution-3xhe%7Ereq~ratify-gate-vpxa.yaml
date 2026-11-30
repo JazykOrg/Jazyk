@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-durable-execution-3xhe~req:ratify-gate-vpxa
+verdict: consistent
+statements:
+  req:hosted-runtime-durable-execution-3xhe: 4f866d879b82c89c
+  req:ratify-gate-vpxa: d0533b4cd554ad0d

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-bubbling-3d89~req:reconciler-bubbling-p2tc
+verdict: consistent
+statements:
+  req:reconciler-bubbling-3d89: 3441d94543abcbad
+  req:reconciler-bubbling-p2tc: 4d6dadf61a173726

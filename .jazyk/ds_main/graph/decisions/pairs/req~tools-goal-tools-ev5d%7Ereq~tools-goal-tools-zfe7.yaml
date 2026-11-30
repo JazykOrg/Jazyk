@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-goal-tools-ev5d~req:tools-goal-tools-zfe7
+verdict: consistent
+statements:
+  req:tools-goal-tools-ev5d: 0a1e38d20a11cf11
+  req:tools-goal-tools-zfe7: 9f2594159556d98a

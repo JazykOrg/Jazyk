@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-sub-agents-ares
+requirement: req:agent-runtime-sub-agents-dnd4
+statement: List tools for a read-only child and attempt a forbidden write. The catalog omits writes and the scope check prevents dispatch.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/sub-agents
+  quote: A sub-agent's calls pass its [write scope](../frontends/subagents.md#write-scope) before dispatch. A scope of `none` also removes the tools that are not read-only from its catalog.

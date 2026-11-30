@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-kinds-x8t3
+requirement: req:view-kinds-zm49
+statement: Render an activity over ordered requirements with two transitions from one state. Actions preserve requirement order and the common source state gives a branch.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `activity` | requirements (ordered) | one action per member in order; a member whose transition leaves a state another member''s transition also leaves draws as a branch | flow |'

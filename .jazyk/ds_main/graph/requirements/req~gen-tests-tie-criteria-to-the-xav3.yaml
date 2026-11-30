@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-tests-tie-criteria-to-the-xav3
+statement: LLM tests verify behavior requiring judgment from a package containing the requirement, context and implementing locations.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    - `llm`: a test that requires judgment an executable assertion cannot establish.
+      Non-software artifacts can still have programmatic checks for their contents,
+      structure, or format. When no programmatic definition exists, the harness gives an agent the
+      requirement, its context, and the location of the implementing files, and asks it to
+      confirm the behavior. The verdict is the test. See
+      [criteria files](#criteria-files-for-llm-tests).

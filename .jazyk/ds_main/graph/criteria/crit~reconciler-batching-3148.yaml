@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-batching-3148
+requirement: req:reconciler-batching-6cgg
+statement: Given a board rederives with an existing open batch whose ID would be the first eligible index, it skips the occupied ID and labels the newly formed batch with the current board generation and another index.
+given: Given a board rederives with an existing open batch whose ID would be the first eligible index,
+then: it skips the occupied ID and labels the newly formed batch with the current board generation and another index.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/batching
+  quote: 'A batch has an id, `b<generation>-<n>`: the generation the board derives from and the batch''s index within it. A re-derivation of the board renames its batches, so an id never outlives the board it came from. Numbering skips the ids of batches a worker has open ([workers and open work](./control-plane.md#workers-and-open-work)), so a batch formed while another is being worked never takes the working batch''s id. It names the session, its registry entry, its trace file, and the `{target}` of the worker protocol line. The toolset of the session is the union of the batch''s kinds'' toolsets ([toolsets](./tools.md#toolsets)); the skills are the union of their skills ([skills](./sessions.md#skills)). `jazyk preview` renders the next batch''s prompt exactly as the model would receive it ([preview](./sessions.md#preview)).'

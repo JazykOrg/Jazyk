@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-spend-jmaz
+requirement: req:cli-jazyk-spend-azg1
+statement: After an MCP session ends without reported usage, spend stamps the tokens later reported by that agent on that session’s journal entry.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-spend
+  quote: '`jazyk spend <generation> <tokens> [--cached N]` records what an external agent''s session billed on its journal entry after the fact. A session an external agent drove over MCP carries no `tokens` unless the agent called [`report_spend`](../compiler/tools.md#spend-tool) during the batch; a driver that learns its usage only after the run (Codex prints per-turn usage in its JSON output) stamps it here.'

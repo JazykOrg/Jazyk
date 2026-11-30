@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-architecture-vs38
+statement: The MCP server accesses the graph store.
+entities:
+- ent:semantic-graph
+- ent:mcp-server
+edges:
+- a: ent:semantic-graph
+  b: ent:mcp-server
+  type: association
+sources:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Store --> MCP;

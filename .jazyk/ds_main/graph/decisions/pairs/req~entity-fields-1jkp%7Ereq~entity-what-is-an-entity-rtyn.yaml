@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:entity-fields-1jkp~req:entity-what-is-an-entity-rtyn
+verdict: consistent
+statements:
+  req:entity-fields-1jkp: a038d56d9b376fae
+  req:entity-what-is-an-entity-rtyn: 4f5920415071e6cd

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-declarative-prose-n235
+requirement: req:statements-declarative-prose-hwfs
+statement: A glossary has one part-behavior entry and one vocabulary-only definition. Extraction records the part behavior and leaves the vocabulary-only entry without a minted requirement or entity.
+given: A glossary has one part-behavior entry and one vocabulary-only definition.
+then: Extraction records the part behavior and leaves the vocabulary-only entry without a minted requirement or entity.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: 'glossaries defining outside-world terms, changelogs, roadmap wish lists. A glossary entry that states what a part does is a requirement wearing a glossary''s clothes; extract it. The counterweight: an entry that only fixes vocabulary ("X is the term for Y") states no obligation and mints no entity, and a section that declares itself non-authoritative and defers to the pages that own its facts is non-normative; definitions the owning pages already state are not extracted twice.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-building-b52e
+requirement: req:wasm-building-4c6y
+statement: Prepare browser engine bindings from bootstrap. The locked release library targets wasm32-unknown-unknown and the binding generator matches the wasm-bindgen version.
+when: Prepare browser engine bindings from bootstrap.
+then: The locked release library targets wasm32-unknown-unknown and the binding generator matches the wasm-bindgen version.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/building
+  quote: 'Build the engine library from `bootstrap/`: ```sh cargo build --target wasm32-unknown-unknown --lib --release --locked ``` The toolchain needs the `wasm32-unknown-unknown` target. A host generates JavaScript bindings with a `wasm-bindgen-cli` version matching the crate''s locked `wasm-bindgen` version. The engine checkout includes embedded compiler payloads under `docs/`. The application consumes a pinned engine revision and owns its bundling and output.'

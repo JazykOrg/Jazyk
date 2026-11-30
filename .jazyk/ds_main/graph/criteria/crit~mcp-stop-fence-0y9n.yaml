@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-stop-fence-0y9n
+requirement: req:mcp-stop-fence-gjar
+statement: A worker attempt has a distinct cancel-file path. After the runner creates its fence, future tool calls refuse while existing staged work remains recoverable after EOF.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/stop-fence
+  quote: An internal worker serving accepts `--cancel-file PATH`. The runner creates this attempt-specific file before stopping the worker. Once it exists, tool calls are refused and end of input retains staged work.

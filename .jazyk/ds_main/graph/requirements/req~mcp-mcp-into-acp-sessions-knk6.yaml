@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-into-acp-sessions-knk6
+statement: Stdio EOF closes the serving and shutdown returns null. Invalid JSON and invalid request shapes return their distinct RPC errors, and batch arrays return request responses excluding notifications.
+entities:
+- ent:mcp-transport
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: 'A serving ends when its input ends: close stdin to tear it down. `shutdown` is answered with null for agents that send it out of LSP habit; it does nothing. On stdio a line that is not JSON answers a parse error (`-32700`) with a null id, a message that is not a request object answers an invalid request error (`-32600`), and a batch array answers an array of the responses its requests produced (none for a batch of notifications).'

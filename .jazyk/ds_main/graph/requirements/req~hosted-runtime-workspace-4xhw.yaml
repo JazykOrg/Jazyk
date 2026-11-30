@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-workspace-4xhw
+statement: Install an isolated per-thread VFS rooted at /project during the request and restore it on return or panic without altering process cwd. Access cannot escape project scope.
+entities:
+- ent:hosted-runtime
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/workspace-snapshots
+  quote: Every request installs a private virtual filesystem rooted at `/project` on its calling thread. Other threads and other workspaces cannot see it. All reads and writes stay under that root. The request restores its previous thread context on return and during panic unwinding. It does not change the process working directory.

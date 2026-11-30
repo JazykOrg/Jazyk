@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:ratify-tools-8n2d
+requirement: req:ratify-tools-9fj3
+statement: Accept a proposal through a human diagnostic action. Verify the journal records ratify and no session tool is required for the decision.
+kind: positive
+source:
+  doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/tools
+  quote: 'No session tools. The human''s tools: the `edit` and `answer` options of the proposal through the LSP, the GUI, chat''s `answer_diagnostic`, or `jazyk answer`; `edit_fact` and `retract_requirement` in chat ([chat tools](../tools.md#chat-tools)); the GUI inspector''s decree edits. Every path lands the same `ratify` journal entry.'

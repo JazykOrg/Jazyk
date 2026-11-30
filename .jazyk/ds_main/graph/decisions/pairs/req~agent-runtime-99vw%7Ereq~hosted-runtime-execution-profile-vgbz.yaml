@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-99vw~req:hosted-runtime-execution-profile-vgbz
+verdict: consistent
+statements:
+  req:agent-runtime-99vw: 41a2a0a000f4018e
+  req:hosted-runtime-execution-profile-vgbz: 0b60c141730b8227

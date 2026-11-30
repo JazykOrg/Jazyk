@@ -44,8 +44,8 @@ As produced by [parsing](../parsing.md#section-tree):
   change can never make every document read as changed.
 - `lines`: the line range in the source file, for editor integration.
 
-Sections are stored per document under the graph store's `docs/` shard, not under
-`graph/`. See [storage layout](../graph.md#storage-layout).
+The graph's last reflected section tree for each document is stored under
+`sources/<doc path>.yaml`. See [storage layout](../graph.md#storage-layout).
 
 ## References
 

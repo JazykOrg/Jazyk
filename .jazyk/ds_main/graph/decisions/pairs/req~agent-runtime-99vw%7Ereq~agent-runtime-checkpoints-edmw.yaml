@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-99vw~req:agent-runtime-checkpoints-edmw
+verdict: consistent
+statements:
+  req:agent-runtime-99vw: 41a2a0a000f4018e
+  req:agent-runtime-checkpoints-edmw: cdb7c6ebfa3fbb25

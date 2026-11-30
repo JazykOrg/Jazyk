@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-the-bind-goal-w8s2
+requirement: req:bind-the-bind-goal-qq4v
+statement: A file containing only an object literal that lists desired endpoint paths is excluded from the implementing files even if a test can read that literal.
+kind: negative
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: A constant, an object literal, or a table that describes the artifact (a list of endpoint paths, a runtime name, a framework name) is a description in another syntax, not the artifact; a file holding only that carries nothing, and a test that reads it inspects prose.

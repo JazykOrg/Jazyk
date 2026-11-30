@@ -5,7 +5,8 @@ use crate::context;
 use crate::project::{self, Project};
 use crate::reconcile;
 use crate::store::Store;
-use std::path::PathBuf;
+use std::collections::HashSet;
+use std::path::{Path, PathBuf};
 
 // status.yaml and the board: the store version, the last verdict with its counts,
 // the live board counts, coverage, diagnostics, the last build's cost, and the
@@ -69,11 +70,7 @@ pub fn run_status(opts: &Options) -> i32 {
         }
         return 0;
     }
-    let store = Store::load(&out);
-    // The board is derived from disk the same way compile derives it, so on a tree
-    // with pending edits this shows the goals the next build will run.
-    let board = crate::board::Board::compute(&proj, &out);
-    let report = status_report(&proj, &store, &board);
+    let report = status_report(&proj, &out);
     if opts.json {
         println!(
             "{}",
@@ -127,29 +124,40 @@ pub(crate) fn render_sets_overview(summary: &serde_json::Value) -> String {
     out
 }
 
-// Everything `jazyk status` prints, gathered once: the text and the JSON render the
-// same object. Mirrors docs/frontends/cli.md#jazyk-status.
-pub(crate) fn status_report(
-    proj: &Project,
-    store: &Store,
-    board: &crate::board::Board,
-) -> serde_json::Value {
+// Interaction coverage is evidence on requirements, independent of ledger coverage.
+fn entities_without_interaction_evidence(store: &Store) -> usize {
+    let named: HashSet<&str> = store
+        .graph
+        .requirements
+        .values()
+        .filter(|requirement| !requirement.edges.is_empty() || requirement.transition.is_some())
+        .flat_map(|requirement| requirement.entities.iter().map(String::as_str))
+        .collect();
+    store
+        .graph
+        .entities
+        .keys()
+        .filter(|id| !named.contains(id.as_str()))
+        .count()
+}
+
+// The board previews pending documents on the same committed graph that supplies
+// the report's coverage, diagnostics, and generation.
+pub(super) fn status_report(proj: &Project, out: &Path) -> serde_json::Value {
+    let (board, (mut report, first_build)) =
+        crate::board::Board::compute_with_committed(proj, out, |store, _, _| {
+            (
+                committed_status(proj, store),
+                store.status.verdict.state.is_empty(),
+            )
+        });
+    add_status_board(&mut report, &board, first_build);
+    report
+}
+
+pub(super) fn committed_status(proj: &Project, store: &Store) -> serde_json::Value {
     use serde_json::json;
     let s = &store.status;
-    let counts = board.counts();
-    let open_of = |class: &str| {
-        board
-            .goals
-            .iter()
-            .filter(|g| {
-                matches!(
-                    g.state,
-                    crate::model::GoalState::Open | crate::model::GoalState::Parked
-                ) && g.mandatory
-                    && g.class == class
-            })
-            .count()
-    };
     let (mut total, mut covered) = (0usize, 0usize);
     for rec in store.docs.values() {
         for (r, sec) in &rec.sections {
@@ -218,6 +226,47 @@ pub(crate) fn status_report(
     // The medium warning: the ledger's toolchain and the recorded run commands
     // disagree. Mirrors docs/consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated.
     let medium = crate::gen::medium_divergence(&ledger);
+    json!({
+        "root": proj.root.display().to_string(),
+        "out": store.out.display().to_string(),
+        "version": s.version,
+        "generation": s.generation,
+        "verdict": s.verdict.to_string(),
+        "runs": crate::control::runs(&store.out),
+        "board": null,
+        "coverage": {"percent": pct, "covered": covered, "total": total},
+        "entitiesWithoutInteractionEvidence": entities_without_interaction_evidence(store),
+        "diagnostics": by_sev,
+        "proposals": store.pending_proposals(),
+        "medium": medium,
+        "shape": {"perDepth": shape.per_depth, "bands": shape.bands, "line": shape_line(store)},
+        "cost": cost,
+        "unattached": unattached,
+        "unclaimed": unclaimed,
+        "next": null,
+    })
+}
+
+fn add_status_board(
+    report: &mut serde_json::Value,
+    board: &crate::board::Board,
+    first_build: bool,
+) {
+    use serde_json::json;
+    let counts = board.counts();
+    let open_of = |class: &str| {
+        board
+            .goals
+            .iter()
+            .filter(|g| {
+                matches!(
+                    g.state,
+                    crate::model::GoalState::Open | crate::model::GoalState::Parked
+                ) && g.mandatory
+                    && g.class == class
+            })
+            .count()
+    };
     // What moves the board from here, one line per owed action, the human's first.
     let human: Vec<&crate::model::Goal> = board
         .goals
@@ -234,7 +283,7 @@ pub(crate) fn status_report(
         .collect();
     let mut next: Vec<String> = Vec::new();
     // No verdict on record: no build has run here yet.
-    if s.verdict.state.is_empty() {
+    if first_build {
         next.push("`jazyk compile` runs the first build".to_string());
     }
     if let Some(g) = human.first() {
@@ -292,35 +341,19 @@ pub(crate) fn status_report(
             );
         }
     }
-    json!({
-        "root": proj.root.display().to_string(),
-        "out": store.out.display().to_string(),
-        "version": s.version,
-        "generation": s.generation,
-        "verdict": s.verdict.to_string(),
-        "runs": crate::control::runs(&store.out),
-        "board": {
-            "open": counts.open,
-            "compile": open_of("compile"),
-            "gc": open_of("gc"),
-            "blocked": counts.blocked,
-            "parked": counts.parked,
-            "failed": counts.failed,
-            "optional": counts.optional,
-            "ready": counts.ready,
-            "gated": counts.gated,
-            "waiting": board.waiting.len(),
-        },
-        "coverage": {"percent": pct, "covered": covered, "total": total},
-        "diagnostics": by_sev,
-        "proposals": store.pending_proposals(),
-        "medium": medium,
-        "shape": {"perDepth": shape.per_depth, "bands": shape.bands, "line": shape_line(store)},
-        "cost": cost,
-        "unattached": unattached,
-        "unclaimed": unclaimed,
-        "next": next,
-    })
+    report["board"] = json!({
+        "open": counts.open,
+        "compile": open_of("compile"),
+        "gc": open_of("gc"),
+        "blocked": counts.blocked,
+        "parked": counts.parked,
+        "failed": counts.failed,
+        "optional": counts.optional,
+        "ready": counts.ready,
+        "gated": counts.gated,
+        "waiting": board.waiting.len(),
+    });
+    report["next"] = json!(next);
 }
 
 // The text form of the status report, one line per field in the documented order.
@@ -374,6 +407,10 @@ pub(crate) fn render_status(r: &serde_json::Value) -> String {
     s.push_str(&format!(
         "coverage: {}% ({} of {} sections)\n",
         c["percent"], c["covered"], c["total"]
+    ));
+    s.push_str(&format!(
+        "entities with no interaction evidence: {}\n",
+        r["entitiesWithoutInteractionEvidence"]
     ));
     let diags = r["diagnostics"].as_object();
     let proposals = r["proposals"].as_u64().unwrap_or(0);
@@ -753,6 +790,7 @@ pub(super) fn ripple_text_for(
     root: Option<&str>,
     back: bool,
 ) -> Result<String, String> {
+    let whole_build = root.is_none();
     let root = match root {
         Some(r) => r.to_string(),
         None => {
@@ -772,7 +810,16 @@ pub(super) fn ripple_text_for(
         }
     };
     match crate::reconcile::ripple(store, &root, back) {
-        Some(tree) => Ok(crate::reconcile::render_ripple(&tree)),
+        Some(tree) => {
+            let mut text = crate::reconcile::render_ripple(&tree);
+            if whole_build {
+                text.push_str(&format!(
+                    "entities with no interaction evidence: {}\n",
+                    entities_without_interaction_evidence(store)
+                ));
+            }
+            Ok(text)
+        }
         None => Err(format!(
             "nothing to walk from `{}`; the journal holds no entry touching it",
             root

@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-the-embedded-agent-j3b3
+statement: Embedded agents prefer guarded edits, preserve unrelated file bytes, and write complete rewrites in one call. Append is limited to append-oriented artifacts or oversized new output. Generation keeps its buffered FILE reply contract.
+entities:
+- ent:acp-agent
+- ent:generation
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: |-
+    The generic payload guides conversational and worker turns. The agent prefers
+    guarded replacements when editing existing files through file tools. Each accepted
+    write preserves unrelated existing content, including when cancellation follows it.
+    An existing complete file is never replaced with a prefix intending to append the
+    rest later. A complete rewrite includes the whole file in one call. Append is
+    limited to append-oriented artifacts or new output that cannot fit one call.
+    These file-tool instructions do not change generation's
+    [buffered FILE replies](../consumers/gen.md#dense-entities-generate-in-parts).

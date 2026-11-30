@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-graded-skills-0jac~req:decision-only-checkpoint-what-vjma
+verdict: consistent
+statements:
+  req:benchmark-graded-skills-0jac: 62fde134067e415c
+  req:decision-only-checkpoint-what-vjma: a71086c8d00e73f3

@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:compilation-over-mcp
+name: Compilation over MCP
+definition: Compilation over MCP exposes readiness, scoped work opening, staged graph reconciliation and exact review evidence to compile clients.
+parent: ent:mcp-server
+mentions:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: 'Compilation over MCP: Compilation over MCP exposes readiness, scoped work opening, staged graph reconciliation and exact review evidence to compile clients.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-btxd
+statement: The embedded agent and in-process chat discover instructions, MCP servers and skills in conventional project and global locations.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context
+  quote: Coding agents pick up instructions, MCP servers, and skills from conventional places in a project and in the user's home directory. Jazyk's [embedded agent](./acp.md#the-embedded-agent) and its in-process chat do the same, so a project's own conventions reach every agent that works on it.

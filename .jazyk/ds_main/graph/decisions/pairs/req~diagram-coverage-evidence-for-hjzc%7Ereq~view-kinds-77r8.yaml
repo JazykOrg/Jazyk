@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagram-coverage-evidence-for-hjzc~req:view-kinds-77r8
+verdict: consistent
+statements:
+  req:diagram-coverage-evidence-for-hjzc: 8035c7db934d671b
+  req:view-kinds-77r8: 3ba97fbeb1ff430b

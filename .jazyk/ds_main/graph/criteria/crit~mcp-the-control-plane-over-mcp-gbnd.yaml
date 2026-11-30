@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-the-control-plane-over-mcp-gbnd
+requirement: req:mcp-the-control-plane-over-mcp-xavd
+statement: Writable native and hosted chat can approve compile or generation for the selected set with release_work without changing the current workflow mode.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/the-control-plane-over-mcp
+  quote: 'Writable native and hosted `chat` servings expose `release_work({stage: "compile" | "generate", setId?})`. The tool records approval for the selected set''s current work and leaves workflow modes unchanged.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-reaching-each-agent-d420
+requirement: req:mcp-reaching-each-agent-6cfk
+statement: Gemini and Copilot CLI setup summaries identify /mcp as the place to list Jazyk.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup/reaching-each-agent
+  quote: '| `gemini`, `copilot-cli` | `/mcp` in the agent lists jazyk |'

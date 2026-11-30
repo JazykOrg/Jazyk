@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-a-test-that-could-not-run-fq1z
+requirement: req:gen-a-test-that-could-not-run-xznx
+statement: Given audit sees an updated implementing file and a test artifact that still matches the live statement, it refreshes eligible hashes and resets changed verdict evidence without executing tests.
+given: Given audit sees an updated implementing file and a test artifact that still matches the live statement,
+then: it refreshes eligible hashes and resets changed verdict evidence without executing tests.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/runners/a-test-that-could-not-run-says-nothing
+  quote: |-
+    `jazyk test --audit` rebuilds the ledger from the artifacts, without running anything:
+
+    - Existing rows whose artifact still carries the test name derived from the live
+      statement (for an `llm` row, the criteria file's front matter with the requirement
+      id and the full statement hash) refresh their `test` and `files` hashes. A refresh
+      that moves either hash drops the verdict to `none`: the old verdict judged other
+      bytes, and an audit never turns a hand edit into a `verified` row nothing reran. The
+      row reads `unverified` and reruns.

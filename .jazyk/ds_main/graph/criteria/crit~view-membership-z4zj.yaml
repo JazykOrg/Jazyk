@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-membership-z4zj
+requirement: req:view-membership-zb59
+statement: Remove an entity that appears in a view’s explicit membership. Its recorded member reference remains for Retrace until the authored membership is repaired.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/membership
+  quote: Explicit membership persists until edited, including references that need retrace after deletion.

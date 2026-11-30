@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-mr8y
+requirement: req:lsp-dj69
+statement: Starting jazyk lsp exposes a stdio JSON-RPC connection framed by Content-Length.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp
+  quote: '`jazyk lsp` starts the language server over stdio, with Content-Length framed JSON-RPC.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-policy-950a
+statement: The loaded set reflects the committed opening snapshot and marks affected items as staged.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'Staged work: the set renders the committed snapshot the session began with. An item a staged mutation touches carries a `staged:` note on its line (`staged: delete`, `staged: statement revised`), so the model never mistakes its own pending work for a lost write ([staged mutations](./sessions.md#staged-mutations)).'

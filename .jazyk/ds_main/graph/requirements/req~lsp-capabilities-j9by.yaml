@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-capabilities-j9by
+statement: Workspace symbols search all sets for entity names and aliases or requirement statements and IDs. Empty query matches all; case-insensitive matching returns at most 200 at their source positions.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Workspace symbols: entities, matched by name or alias, and requirements, matched by `statement` or id, across all document sets. The match is a case-insensitive substring of the query; an empty query matches everything. An entity is located at its defining mention, a requirement at its quote. At most 200 symbols answer.'

@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-convergence-mhdj
+statement: A failed genuinely flat level remains diagnostic until the limit is bumped, the diagnostic resolves, or the level changes.
+entities:
+- ent:build
+- ent:diagnostic
+- ent:containment-level
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: A level a session declared genuinely flat carries a `goal-failed` diagnostic until a human bumps the node's limit ([per-node bumps](./graph.md#per-node-bumps)), resolves the diagnostic, or the level changes again ([parked and failed](./reconciler.md#parked-and-failed)), so a verdict never hides an over-fan-out level.

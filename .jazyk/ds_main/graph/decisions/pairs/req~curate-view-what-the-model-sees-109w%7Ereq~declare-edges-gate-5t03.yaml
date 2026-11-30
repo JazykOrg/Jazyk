@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:curate-view-what-the-model-sees-109w~req:declare-edges-gate-5t03
+verdict: consistent
+statements:
+  req:curate-view-what-the-model-sees-109w: 834b0b7e6e728f3d
+  req:declare-edges-gate-5t03: 76247f9d9e4d3910

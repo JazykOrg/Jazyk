@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-flip-detection-wsrp
+statement: Flip detection matches natural keys through journal history and deletion redirects. Tombstoned entity recreation can generate unstable-extraction.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/flip-detection
+  quote: 'Oscillation is caught on natural keys, never on ids. No dedicated key history is stored: the journal is the history, and tombstone redirects mark deletions ([garbage collection](./graph.md#garbage-collection)). - Recreation within one class is caught on tombstoned slugs. A deleted entity leaves a tombstone redirect on its slug, so recreating the natural key mints the new id with a collision suffix. An entity id carrying a collision suffix while a tombstone holds the base slug files `unstable-extraction` ([checks](./compilation.md#checks)).'

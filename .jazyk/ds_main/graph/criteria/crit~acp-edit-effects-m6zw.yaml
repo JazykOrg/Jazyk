@@ -1,0 +1,23 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-edit-effects-m6zw
+requirement: req:acp-edit-effects-sev8
+statement: Generate a change with over 40 graph effects and inspect the returned list and omitted count. The structured list contains at most 40 rows.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/edit-effects
+  quote: |-
+    More than 40 graph entries are cut; `truncated` counts the rest.
+
+    E.g.:
+
+    ```json
+    {"committed": true, "effects": {
+      "files": [{"path": "docs/orders.md", "kind": "doc", "line": 12,
+                 "oldText": "Orders ship in two days.\n", "newText": "Orders ship in one day.\n"}],
+      "graph": [{"op": "updated", "kind": "requirement", "id": "req:orders-ship-1a2b",
+                 "title": "Orders ship in one day.",
+                 "changes": [{"field": "statement", "before": "Orders ship in two days.",
+                              "after": "Orders ship in one day."}]}]}}
+    ```

@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pm-graph-to-tracker-items-sjy6
+requirement: req:pm-graph-to-tracker-items-k1df
+statement: In a tracker mapping fixture, a quoted requirement yields an acceptance item with its statement and exact quote. A derived or decreed requirement shows its ratification proposal until quote provenance lands.
+kind: boundary
+source:
+  doc: docs/consumers/pm.md
+  section: /project-management/graph-to-tracker-items
+  quote: |-
+    - Each [requirement](../compiler/model/requirement.md) maps to an acceptance criterion on
+      that item, its `statement` with the verbatim quote from the docs, or to a sub-item for
+      large items. A derived or decreed requirement carries its ratification proposal instead
+      of a quote until the documents state it.

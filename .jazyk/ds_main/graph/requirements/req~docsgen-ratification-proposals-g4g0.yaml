@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-ratification-proposals-g4g0
+statement: A manual source edit can ratify a matching natural-key fact when it is next reconciled. Compiler-authored prose requires proposal acceptance.
+entities:
+- ent:documentation-generation
+- ent:compiler
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/ratification-proposals
+  quote: 'The owner may also write the sentence by hand, anywhere: the next build''s `reconcile-section` refreshes the fact''s provenance to `quote` when the natural key matches. The compiler never writes a source document without an accepted proposal.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-the-embedded-agent-mnx1
+requirement: req:acp-the-embedded-agent-nfqc
+statement: Close an embedded ACP session with attached MCP clients and inspect release of the clients and treatment of staged work under finish and discard rules.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: |-
+    `session/close` releases the session and closes its MCP clients. The serving's
+      existing finish and discard rules remain authoritative.

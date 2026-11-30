@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-generation-tools-gg68
+requirement: req:tools-generation-tools-8s6z
+statement: Generation_tasks reports entity readiness and pending changes. Begin_generation refuses with the board reason when graph, criteria or release prerequisites remain unsatisfied.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/generation-tools
+  quote: |-
+    `generation_tasks({entity?})`: entities whose facts differ from the ledger, the targets of
+      the open `generate` goals: `{entity, reason, changed, ready, blockedBy?}` where
+      `changed` lists the requirement ids added, removed, or reworded since the entity was
+      last generated and `blockedBy` is the board's readiness reason for a row that is not
+      ready (its graph or criteria work is open, or a release). `begin_generation` refuses a
+      row that is not ready with the same reason (`not-ready`).

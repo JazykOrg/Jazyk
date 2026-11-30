@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-hgnd
+statement: The all toolset combines compile, generate, verify, decompile and chat and is registered by init. Benchmark and explicit graph-surgery toolsets remain separate.
+entities:
+- ent:mcp-toolsets
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`jazyk mcp all`: `compile`, `generate`, `verify`, `decompile`, and `chat` in one serving, the union an agent working a whole project needs, so a config names one entry instead of listing them. `benchmark` stays out (it performs cases against sandbox stores, not the project) and so do the raw write tools of `graph --write` (a write outside a batch is graph surgery, served on purpose). `jazyk init` writes this one ([init](./cli.md#jazyk-init)).'

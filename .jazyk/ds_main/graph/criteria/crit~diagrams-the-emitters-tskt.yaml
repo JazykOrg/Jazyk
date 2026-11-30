@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-tskt
+requirement: req:diagrams-the-emitters-cbm6
+statement: A graph label containing PlantUML punctuation renders as one inert display label, with no additional graph elements or active renderer directives.
+kind: negative
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: Text from the graph is inert. A line that would open a preprocessor directive (`!`) or end the diagram (`@enduml`), a builtin call (`%getenv`), and image markup (`<img`) anywhere get a zero-width space after the trigger character, so no renderer reads a file or the environment on a fragment's behalf.

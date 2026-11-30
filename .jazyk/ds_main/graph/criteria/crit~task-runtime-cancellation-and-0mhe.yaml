@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-cancellation-and-0mhe
+requirement: req:task-runtime-cancellation-and-b6w3
+statement: Given a provider has received a cancel request and has not confirmed termination, the run reports cancelling and does not claim that shutdown is confirmed.
+given: Given a provider has received a cancel request and has not confirmed termination,
+then: the run reports cancelling and does not claim that shutdown is confirmed.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/cancellation-and-limits
+  quote: The run distinguishes command outcome, collection completeness, and confirmed termination. It says cancelling until the provider confirms shutdown. Unknown shutdown remains subject to reconciliation. Cancellation does not roll back a completed external write or an already committed artifact. Unknown publication outcomes require inspection before retry.

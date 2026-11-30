@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:declare-edges-judging-the-type-mehj
+statement: Use dependency for a relationship without a more specific supported type. Declare nothing for incidental context. Composition must agree with containment, whose repairs belong to entity review.
+entities:
+- ent:relationship
+- ent:entity
+sources:
+- doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/what-the-model-sees/judging-the-type
+  quote: '- The weakest honest type. A stronger type the sentence does not state is invented structure, and a wrong edge draws a wrong arrow in every view that shows the pair. A sentence that relates the pair without saying how yields `dependency`, and the justification says so. - Not structural: the second entity is context, an example, a unit, or a reference. "The order total is shown in the customer''s currency" states no relationship between the order and the customer. Declare nothing. - Containment. A `composition` declared here must agree with `parent`: when the part''s `parent` sits in a different branch, the `containment-mismatch` [check](../compilation.md#checks) files the disagreement, and setting `parent` is `review-entity`''s move ([containment](../model/entity.md#containment)).'

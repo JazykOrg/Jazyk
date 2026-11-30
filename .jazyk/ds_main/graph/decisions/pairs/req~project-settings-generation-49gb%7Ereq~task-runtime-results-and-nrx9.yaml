@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:project-settings-generation-49gb~req:task-runtime-results-and-nrx9
+verdict: consistent
+statements:
+  req:project-settings-generation-49gb: 55ac26f82367b525
+  req:task-runtime-results-and-nrx9: 059a93f60bde7b72

@@ -1,0 +1,45 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-toolsets-znt2
+requirement: req:tools-toolsets-58qr
+statement: Runtime alone lists the task runtime catalog, while graph-facing modes list their graph and workflow tools. Compile writes require goal scope, ledger modes record evidence, direct graph writes require write mode, and chat exposes authorized skill tools.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/toolsets
+  quote: |-
+    Graph-facing servings (`jazyk mcp <toolsets>`, see [MCP](../frontends/mcp.md#toolsets))
+    carry the read tools, `report_feedback`, `report_spend`, `await_changes`
+    ([the work loop](../frontends/mcp.md#the-work-loop)), and `recent_edits`
+    ([watching edits](../frontends/mcp.md#watching-edits)):
+
+    - `jazyk mcp compile`: the [compilation tools](#compilation-tools) (`goals`,
+      `begin_goals`, `done`, `abandon_goals`), the [goal tools](#goal-tools), and the
+      write tools and view tools, gated behind an open batch and narrowed to the batch's
+      goal kinds.
+    - `jazyk mcp generate`: the [binding tools](#binding-tools), the
+      [generation tools](#generation-tools), and `run_tests`. Binding and generation share
+      the serving because they share the worker persona: search and edit the deliverable,
+      record into the ledger. A `bind` or `generate` session sees this serving plus the
+      goal tools.
+    - `jazyk mcp verify`: the [verification tools](#verification-tools). A `verify`
+      session sees this serving plus the goal tools.
+    - `jazyk mcp decompile`: the [decompilation tools](#decompilation-tools).
+    - `jazyk mcp benchmark`: the [benchmark cases](../benchmark/benchmark.md#agent-run-benchmarks)
+      against sandbox stores.
+    - `jazyk mcp graph`: the read tools only; `--write` adds the raw write tools, the view
+      tools, and the [task runtime tools](#task-runtime-tools), each graph write
+      committing as its own changeset, so the next build derives the goals the write
+      opened.
+    - `jazyk mcp runtime` by itself serves the [task runtime tools](#task-runtime-tools).
+    - `jazyk mcp all`: `compile`, `generate`, `verify`, `decompile`, and `chat` in one
+      serving ([MCP](../frontends/mcp.md#toolsets)).
+    - `jazyk mcp chat`: the compilation, binding, generation, and verification lifecycles,
+      the [chat tools](#chat-tools), `update_diagnostic`, and `answer_diagnostic`. Native
+      and hosted chat also expose scoped `release_work` and guarded project file tools.
+      Authored graph write tools commit directly outside a batch. `edit_graph` groups
+      related mutations into one independent atomic changeset. Prose edits use the dual
+      write path. Deliverable writes use the binding and generation ownership gates.
+      The chat serving lists a core catalog and adds a workflow's tools when its skill
+      is read; `--all-tools` lists everything
+      ([skill-gated tools](../frontends/agent-workflows.md#skill-gated-tools)).

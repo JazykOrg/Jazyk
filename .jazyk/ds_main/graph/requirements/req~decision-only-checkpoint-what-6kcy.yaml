@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decision-only-checkpoint-what-6kcy
+statement: The report records begin, settle and done round trips and wire byte counts, individual and median timings, and separate journal and decision file sizes. Setup, readback, cleanup and unrelated notifications are excluded from the timed calls.
+entities:
+- ent:decision-only-checkpoint
+sources:
+- doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/what-each-trial-measures
+  quote: |-
+    The timings cover the local MCP round trips for `begin_goals` (claim),
+    `settle_pairs` (settle), and `done`. Wire byte counts include the JSON-RPC newline
+    and exclude unrelated notifications. Setup, board reads, evidence checks, and
+    cleanup are outside these timings. Individual samples and per-binary medians are
+    reported for each outcome count. Journal and decision file sizes are reported
+    separately from wire bytes.

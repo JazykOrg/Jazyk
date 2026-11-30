@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-validation-gates-cexd
+requirement: req:graph-validation-gates-q90g
+statement: Given a quoted requirement covers two contiguous verbatim sentences in one named section, the quote is accepted as a single location rather than rejected for crossing a sentence boundary.
+given: Given a quoted requirement covers two contiguous verbatim sentences in one named section,
+then: the quote is accepted as a single location rather than rejected for crossing a sentence boundary.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: Each requirement source quote is a non-empty verbatim contiguous passage within one section, matched whitespace-insensitively. Consecutive sentences are allowed. Granularity concerns obligations, not sentence boundaries.

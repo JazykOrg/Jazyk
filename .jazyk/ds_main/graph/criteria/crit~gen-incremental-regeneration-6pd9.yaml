@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-incremental-regeneration-6pd9
+requirement: req:gen-incremental-regeneration-gc94
+statement: Given the next manifest omits a formerly owned Source file and a shared support file, recording can remove the omitted owned file after retaining its baseline and preserves the shared file.
+given: Given the next manifest omits a formerly owned Source file and a shared support file,
+then: recording can remove the omitted owned file after retaining its baseline and preserves the shared file.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/incremental-regeneration
+  quote: |-
+    `--force` regenerates everything. A regeneration overwrites the entity's recorded file
+    set: files the previous generation recorded that the new manifest omits are removed
+    from the deliverable (snapshotted first, see below), so a test file under a new name
+    does not leave its predecessor behind. `record_generation` does the removal, whichever
+    worker records, and names the removed files in its reply; a file another entity also
+    records, a support file, or another row's test artifact is never removed. A file
+    outside current Source, including any set's Documents, is never removed by
+    predecessor cleanup.

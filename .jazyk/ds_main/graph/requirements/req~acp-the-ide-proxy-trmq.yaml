@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-the-ide-proxy-trmq
+statement: The proxy runs ACP slash-command builds using resolved worker executors and streams the plan and synthetic tool calls into the IDE prompt.
+entities:
+- ent:acp-ide-proxy
+- ent:build
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-ide-proxy
+  quote: |-
+    Slash commands are intercepted as in the GUI: `/compile` runs the build through
+      worker sessions (each on its resolved [executor](#executors)) and streams
+      synthetic tool calls and the [plan](#plans) into the open IDE prompt.

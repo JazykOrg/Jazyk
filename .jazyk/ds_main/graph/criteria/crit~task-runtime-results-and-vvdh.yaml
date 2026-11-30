@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-results-and-vvdh
+requirement: req:task-runtime-results-and-aqca
+statement: Given a retained log has multibyte characters before a known substring, read_run_log pages by zero-based Unicode character offsets and returns its continuation offset in the same unit.
+given: Given a retained log has multibyte characters before a known substring,
+then: read_run_log pages by zero-based Unicode character offsets and returns its continuation offset in the same unit.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: '`read_run_log.offset` is a zero-based Unicode character offset. Its `limit` counts characters, not bytes or lines. Continue with the returned `next_offset`. `search_run_log.offset` skips lines from zero and `limit` bounds the matching lines. Each match''s `line` is one-based. A search match''s line number is not a read offset. Search for a failure message first. Read a bounded character page when more log context is needed.'

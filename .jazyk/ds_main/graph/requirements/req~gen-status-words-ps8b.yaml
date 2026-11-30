@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-status-words-ps8b
+statement: Detailed frontend status retains the raw status, reason, and repair.
+entities:
+- ent:generation-ledger
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-words
+  quote: |-
+    The word is for reading at a glance. The raw status, its reason, and its repair stay
+    available wherever a frontend shows detail (the [LSP](../frontends/lsp.md#capabilities)
+    requirement card, `jazyk test --list`).

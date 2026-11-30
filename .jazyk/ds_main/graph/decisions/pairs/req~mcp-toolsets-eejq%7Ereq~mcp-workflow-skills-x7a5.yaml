@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-toolsets-eejq~req:mcp-workflow-skills-x7a5
+verdict: consistent
+statements:
+  req:mcp-toolsets-eejq: 3714c99685e8f0cd
+  req:mcp-workflow-skills-x7a5: df4e96dc490fac79

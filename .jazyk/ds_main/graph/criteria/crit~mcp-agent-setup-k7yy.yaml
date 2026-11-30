@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-k7yy
+requirement: req:mcp-agent-setup-rr2h
+statement: Claude CLI or supported editor-plugin detection enables setup that writes its .mcp.json server and the jazyk approval in .claude/settings.local.json.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `claude` | Claude Code (CLI, VS Code extension, JetBrains plugin) | `claude` on `PATH`, the `anthropic.claude-code` extension, a JetBrains plugin named `claude` | project file | `.mcp.json`, and `jazyk` in `enabledMcpjsonServers` of `.claude/settings.local.json` |'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-enumerations-6sn2
+requirement: req:statements-enumerations-sm1q
+statement: Extract a source subsystem list with an explicit membership lead-in. The requirement quotes the lead-in, names parent and parts, and the part parents agree with the composition edges.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/enumerations
+  quote: 'A sub-system list ("the sub-systems are: User Management, Inventory Management") ties each listed sub-system to its parent, and the lead-in''s subject is that parent: an entity too, minted if absent. The membership is one obligation (one check lists the parts), so it is one statement quoting the lead-in, referencing the whole and every part, declaring one `composition` edge from the whole to each part in `edges`, and each part''s `parent` set to the whole.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-file-management-yhq2~req:gui-rat6
+verdict: consistent
+statements:
+  req:gui-file-management-yhq2: a00edb7709d4dd76
+  req:gui-rat6: 5e1f39e0e136b271

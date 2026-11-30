@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-9k1w
+statement: A corrective retry merges requested fixes over the preceding response and retains unaffected work.
+entities:
+- ent:file-ownership-and-conventions
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - A corrective retry never costs the parts of an answer the complaint did not name.
+      The previous answer goes back with it, the request is to change only what the
+      complaint names, and what comes back is merged over it: a retry that returns no
+      support files and no build keeps the ones the first answer gave. Weak models answer
+      a correction by writing a fresh reply, and a fresh reply drops whatever it forgot;
+      the harness holds the rest.

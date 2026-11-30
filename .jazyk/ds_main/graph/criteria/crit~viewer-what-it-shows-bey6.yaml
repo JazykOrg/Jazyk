@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-what-it-shows-bey6
+requirement: req:viewer-what-it-shows-m2ej
+statement: An entity whose fixture includes enclosing structure, a child level, flows, lifted links and siblings exposes working card or level links for each applicable relation.
+kind: positive
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer/what-it-shows
+  quote: '`in context`: the structural level view of the parent''s level (the scope root''s for a parentless entity) as a link to its view card, where the rendering is. The entity is one of the boxes there. `no level view` when the level above holds the entity alone. - `inside`: when the entity has a level of its own, its level view as a link, and the flows of that level, one line per flow cluster (the title, the `use case` and `sequence` view cards as links, the step count). A leaf says `a leaf`. This is the link down. - `relationships`: one line per other entity: the type as the [relationship](../compiler/model/relationship.md) summarizes it, the direction, the other entity as a link, and the number of contributing requirements, lifted as the card lifts them. This is the link sideways along the edges. - `flows`: the flow clusters at the parent''s level in which the entity is a drawn participant, one line per cluster. - `siblings`: the other children of the same parent, each a link, with a child count where one has a level. This is the link sideways along the level. - `children`: the direct children, each a link, with child counts. Absent on a leaf. - `levels`: a link to the level section of the parent''s level, and to the entity''s own level section when it has one.'

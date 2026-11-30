@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-gate-3q19
+requirement: req:generate-gate-mfvc
+statement: Given the current implementation cannot satisfy its existing bound test without altering the assertion to hide the failure, the worker retains the test and surfaces the conflict for review.
+given: Given the current implementation cannot satisfy its existing bound test without altering the assertion to hide the failure,
+then: the worker retains the test and surfaces the conflict for review.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/gate
+  quote: '- A bound test the session cannot make pass without changing it is left untouched. The session records what it wrote and says so in its justification; the row reads `failing`, and the repair is a human decision (re-bind, or fix the docs), never a quiet rewrite of the judge ([generation makes bound tests pass](../../consumers/bind.md#generation-makes-bound-tests-pass)). - `mark_goal_failed({goal, reason})` when the medium cannot be produced (no toolchain available, a build that cannot run). A failed mandatory goal blocks convergence and surfaces on the entity.'

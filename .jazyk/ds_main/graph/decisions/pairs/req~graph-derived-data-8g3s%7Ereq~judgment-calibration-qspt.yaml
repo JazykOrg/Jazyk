@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-derived-data-8g3s~req:judgment-calibration-qspt
+verdict: consistent
+statements:
+  req:graph-derived-data-8g3s: 5ef3d7a93139049e
+  req:judgment-calibration-qspt: 0bdd370ee79cf923

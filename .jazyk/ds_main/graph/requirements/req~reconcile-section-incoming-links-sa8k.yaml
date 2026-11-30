@@ -1,0 +1,40 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconcile-section-incoming-links-sa8k
+statement: The incoming link context deterministically matches quoted sources and resolves an exact primary subject or candidate set for local pronouns. At most twelve resolved links enter the block.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/incoming-links
+  quote: |-
+    So the loaded set for a section names every incoming link the graph already resolved:
+
+    ```
+    ## Linked from
+    - docs/slides.md#/slides "[Introduction](./slide-intro.md)" introduced ent:introduction (Introduction)
+
+    primarySubject: ent:introduction (Introduction)
+    ```
+
+    The block always resolves the subject question, so the session never guesses what "the
+    system" means:
+
+    - One introduced entity: `primarySubject: ent:introduction`. The session reads "the
+      system", "this", and "it" as that entity, and its requirements reference it instead
+      of minting a second one under the document's own heading.
+    - Several introduced entities: `candidateSubjects` lists them, and the statement's own
+      section decides which one it constrains. "The system" in a detail document still
+      means the part being detailed, never the containing application.
+
+    Without the block, a file linked as a part yields requirements tied to nothing the
+    parent knows, the part's entity keeps only the parent's one-line mention, and
+    [generation](../../consumers/gen.md) sees an entity with a name and no content.
+
+    A link is resolved by locating the target document in the verbatim quote of an existing
+    entity mention or requirement `source`, so the binding is deterministic and needs no
+    model judgment. Links the graph has not resolved are not listed: the link levels run a
+    parent's sections before the documents it links to
+    ([readiness](../reconciler.md#readiness)), so by the time the part's session runs, the
+    parent's requirement exists. The block is capped at twelve links.

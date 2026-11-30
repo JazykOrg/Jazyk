@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-compile-and-garbage-pne2
+requirement: req:compilation-compile-and-garbage-xrdg
+statement: A settled cone has ready GC goals selected into a burst. The scheduler runs the burst in that cone and the trace contains a single burst line.
+given: A settled cone has ready GC goals selected into a burst.
+then: The scheduler runs the burst in that cone and the trace contains a single burst line.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: |-
+    The scheduler runs ready GC goals in their cone, often in the session that just finished the cone
+    ([bubbling](./reconciler.md#bubbling)). The trace prints one line per burst.

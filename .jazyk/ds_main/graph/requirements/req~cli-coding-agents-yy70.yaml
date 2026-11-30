@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-coding-agents-yy70
+statement: Launching a coding CLI configures its Jazyk MCP entry and runs it in the project without an IDE adapter.
+entities:
+- ent:cli-launcher
+- ent:jazyk
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/coding-agents
+  quote: Choosing an agent CLI configures its Jazyk MCP entry and runs it in the project. It installs no IDE adapter.

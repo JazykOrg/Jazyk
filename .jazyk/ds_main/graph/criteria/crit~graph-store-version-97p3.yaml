@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-store-version-97p3
+requirement: req:graph-store-version-tt69
+statement: Given a version-six graph contains an untouched automatic view and an authored view, the next writable build upgrades under the lock, drops the automatic view and preserves the authored one.
+given: Given a version-six graph contains an untouched automatic view and an authored view,
+then: the next writable build upgrades under the lock, drops the automatic view and preserves the authored one.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/store-version
+  quote: Version 6 loads its authored graph without untouched default views. The next writable build opening rewrites the store under the lock, preserving curated view IDs, provenance and content.

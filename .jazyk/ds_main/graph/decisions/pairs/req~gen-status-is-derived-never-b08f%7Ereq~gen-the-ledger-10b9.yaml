@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-status-is-derived-never-b08f~req:gen-the-ledger-10b9
+verdict: consistent
+statements:
+  req:gen-status-is-derived-never-b08f: bb331661dc2f0fe3
+  req:gen-the-ledger-10b9: 9b93c2c4cda81f43

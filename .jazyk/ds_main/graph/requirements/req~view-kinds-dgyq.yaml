@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-kinds-dgyq
+statement: Structural, edge, flow, sequence participant and object instance limits use split-view, while the subject state-machine limit uses abstract-entity.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: 'The limits: `structural` is `members-per-structural-view` (20 soft, 30 hard), `edges` is `edges-per-view` (40, 60), `flow` is `members-per-flow-view` (12, 20), `participants` is `participants-per-sequence-view` (8, 12), `instances-per-object-view` is (15, 25), all resolved by `split-view`. `states` is `states-per-state-machine` (12, 20), resolved by `abstract-entity` on the subject.'

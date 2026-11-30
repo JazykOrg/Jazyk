@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:identity-why-identity-is-state-zkez
+requirement: req:identity-why-identity-is-state-tmax
+statement: Given an equivalent extraction changes ordering or wording and resolves to the existing fact, the fact keeps its ID across recompilation.
+given: Given an equivalent extraction changes ordering or wording and resolves to the existing fact,
+then: the fact keeps its ID across recompilation.
+kind: positive
+source:
+  doc: docs/compiler/concepts/identity.md
+  section: /identity/why-identity-is-state
+  quote: |-
+    Identity is state, not something recomputed per build. Anything recomputed would churn
+    under a nondeterministic extractor: the same documents could yield slightly different
+    names, splits, or orderings on each run, and ids derived from that output would shift with
+    it. Minting an id once, at creation, and editing the node in place removes that failure
+    mode. The graph carries its identity forward; the model only proposes changes to nodes
+    that already have one.

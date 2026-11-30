@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cases-case-format-qpse
+statement: A reconcile-section target identifies a document. Its batch contains each coverage-bearing section in document order. Fenced blocks belong to their holding section and bare headings carry no marks.
+entities:
+- ent:benchmark-case-format
+sources:
+- doc: docs/benchmark/cases.md
+  section: /cases/case-format
+  quote: |-
+    - `goal`: the goal to run. `kind` is a goal kind and `target` is the goal's target:
+      - [`reconcile-section`](../compiler/goals/reconcile-section.md): `target` is a
+        document path. The session holds one batch: every section of that document that
+        owes a coverage mark, in document order, as it would in a build
+        ([batching](../compiler/reconciler.md#batching)). A fenced block follows the
+        section holding it and a bare heading owes none
+        ([coverage](../compiler/compilation.md#coverage)), so neither is listed: a case
+        that listed the block beside its section asked for a mark `set_coverage` stores on
+        the holding section, and the gate refused the session four times for it.

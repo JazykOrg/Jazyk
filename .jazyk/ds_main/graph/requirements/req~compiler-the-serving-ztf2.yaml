@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-serving-ztf2
+statement: The serving previews new goals, guards repeated calls, and runs batch gates at done.
+entities:
+- ent:mcp-server
+- ent:session
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-serving
+  quote: previews the goals a mutation will open ([bubbling](./reconciler.md#bubbling)), holds the [repeated-call guard](./sessions.md#repeated-calls), and runs the batch gates at `done` ([commit](./sessions.md#commit)).

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-repeated-calls-prg9
+requirement: req:sessions-repeated-calls-dynh
+statement: Given the embedded agent reaches twenty consecutive failed tool transitions after valid earlier staging, the worker stops and the earlier staging remains recoverable.
+given: Given the embedded agent reaches twenty consecutive failed tool transitions after valid earlier staging,
+then: the worker stops and the earlier staging remains recoverable.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/repeated-calls
+  quote: 'A refusal is not an invalid mutation: the call was well-formed, the model is stuck. The serving does not add it to its invalid-mutation count. The [embedded agent](../frontends/acp.md#the-embedded-agent) has a separate failure counter with a limit of twenty. Failed calls, including refusals, increment it at most once per model transition. A successful call resets it. The guard refuses repeated calls. The harness stops a stuck session at its failed-call bound and retains staged work without committing.'

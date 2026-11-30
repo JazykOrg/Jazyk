@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-deliverable-j41r
+requirement: req:gen-the-deliverable-svs7
+statement: Given a worker publishes implementation files for several requirements, its generation manifest maps each requirement to the files that implement it.
+given: Given a worker publishes implementation files for several requirements,
+then: its generation manifest maps each requirement to the files that implement it.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-deliverable
+  quote: |-
+    The generator chooses everything about the deliverable's form: the medium, the layout,
+    the file names, and the build files that make its recorded commands executable. What
+    binds the layout to the graph is the manifest: every resolved `generate` goal records
+    which deliverable files implement which requirements ([the ledger](#the-ledger)).

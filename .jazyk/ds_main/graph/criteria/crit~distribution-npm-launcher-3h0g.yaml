@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-npm-launcher-3h0g
+requirement: req:distribution-npm-launcher-pqnt
+statement: Arrange executable override, exact-version platform package and cached download in turn and inspect precedence. Unsupported platforms and bad checksums fail; a good archive appears in the cache as a complete atomic installation.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/npm-launcher
+  quote: Resolution is `JAZYK_BINARY` → exact-version optional platform package → cached GitHub Release download for the same version and platform. The launcher rejects unsupported targets and verifies `SHA256SUMS` before extracting a download. Cache installation is atomic and includes the complete distribution.

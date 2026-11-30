@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-slash-commands-8d1q
+requirement: req:acp-slash-commands-mmtb
+statement: Compare the GUI and IDE proxy slash catalogs, then invoke a supported GUI work command and inspect its job queue entry.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/slash-commands
+  quote: |-
+    The catalog is one list, served identically by the IDE proxy and the
+    [GUI pane](./gui.md): a command means the same thing in both, and neither invents its
+    own. What differs is only how the work is started, because the GUI already has a job
+    queue and the proxy does not.

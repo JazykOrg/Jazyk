@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-checks-2h4b~req:state-machine-checks-x59v
+verdict: consistent
+statements:
+  req:compilation-checks-2h4b: 99c70089722edc80
+  req:state-machine-checks-x59v: 766343b5cbbf7594

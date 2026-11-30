@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-yx10
+statement: Oversized levels are regrouped or split. Undersized groupings dissolve.
+entities:
+- ent:containment-level
+- ent:grouping
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels
+  quote: A level that grows too large draws garbage collection to regroup or split it; a grouping that shrinks too small dissolves.

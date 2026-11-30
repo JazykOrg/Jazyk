@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-the-catalog-yd70
+statement: GC offers optional edge declaration, lookalike deduplication and view curation. Requirement clusters and limit violations may become mandatory.
+entities:
+- ent:goal-derivation
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-catalog
+  quote: '| [`declare-edges`](./goals/declare-edges.md) | gc | | O | requirement | `edges-missing` | | [`dedupe-candidates`](./goals/dedupe-candidates.md) | gc | | O | entity pair | `lookalike` | | [`consolidate-requirements`](./goals/consolidate-requirements.md) | gc | | O→M | requirement cluster | a near-identical requirement cluster meeting the size threshold | | [`curate-view`](./goals/curate-view.md) | gc | | O | view | `query-match` | | [`split-view`](./goals/split-view.md) | gc | | O→M | view | `threshold-crossed` (view limits) | | [`abstract-entity`](./goals/abstract-entity.md) | gc | | O→M | entity | `threshold-crossed` (entity limits, state limit; the [fan-out](#fan-out) form on a node or on `scope:<scope>`) |'

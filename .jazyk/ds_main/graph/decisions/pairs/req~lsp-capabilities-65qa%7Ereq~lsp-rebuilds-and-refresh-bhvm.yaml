@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:lsp-capabilities-65qa~req:lsp-rebuilds-and-refresh-bhvm
+verdict: consistent
+statements:
+  req:lsp-capabilities-65qa: 3419a4ccca28372a
+  req:lsp-rebuilds-and-refresh-bhvm: a6126d9c61a69822

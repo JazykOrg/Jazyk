@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decision-only-checkpoint-what-1rcj
+requirement: req:decision-only-checkpoint-what-6b66
+statement: Given an auditor inspects the local checkpoint runner's Python test suite, it includes stdio scenarios against test doubles without needing installed model providers.
+given: Given an auditor inspects the local checkpoint runner's Python test suite,
+then: it includes stdio scenarios against test doubles without needing installed model providers.
+kind: positive
+source:
+  doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/what-each-trial-measures
+  quote: |-
+    Run the lightweight tests with `python3 -B scripts/benchmark-review-checkpoint.test.py`.
+    The tests exercise the runner against local stdio test doubles.

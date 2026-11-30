@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-escalation-dtkb
+requirement: req:reconciler-escalation-xjy0
+statement: Given an entity rises past its soft requirement limit, then past its hard limit, and finally returns to the soft limit, its threshold goal is optional, then mandatory, then absent.
+given: Given an entity rises past its soft requirement limit, then past its hard limit, and finally returns to the soft limit,
+then: its threshold goal is optional, then mandatory, then absent.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/escalation
+  quote: 'Every [limit](./graph.md#limits) carries a soft and a hard threshold. Crossing the soft threshold is a `threshold-crossed` finding and derives an optional goal (`split-view` for view limits, `abstract-entity` for entity limits and the state limit, the `children-per-entity` row on a node or on `scope:<scope>` included, see [fan-out](#fan-out)). Crossing the hard threshold escalates the same goal to mandatory: `mandatory` is recomputed at every derivation from the current count, so a count that drops back under the hard threshold de-escalates, and one that drops under the soft threshold ends the finding without a session. The build cannot report `converged` while a mandatory limit goal is open or failed; the diagram renders meanwhile with collapse applied and marked as such ([over-limit views](./diagrams.md#over-limit-views)).'

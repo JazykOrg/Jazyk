@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-project-tools-8ytq
+statement: Project settings update verifies baseHash from list_document_sets and refuses stale state, active builds and held project lock. It returns the new hash and requires an initialized project.
+entities:
+- ent:acp-agent
+- ent:mcp-server
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/project-tools
+  quote: |-
+    `baseHash` is the configuration hash `list_document_sets` returns. A stale hash is
+      refused, and so is any edit while a build runs or another project operation holds
+      the project lock. The reply carries the new hash. An uninitialized directory has
+      no settings to edit, so this tool is offered only in a project.

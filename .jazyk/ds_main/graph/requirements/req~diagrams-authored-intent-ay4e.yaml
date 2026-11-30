@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-authored-intent-ay4e
+statement: Relationship limits count only authored relationship selections before lifting.
+entities:
+- ent:diagram
+- ent:renderer
+- ent:relationship
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/authored-intent
+  quote: Relationship limit counts respect authored relationship selection before lifting.

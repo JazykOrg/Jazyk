@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-checkpoints-08vg
+requirement: req:agent-runtime-checkpoints-gm1z
+statement: Interrupt a task or deploy after intent or remote submission. Recovery uses the saved operation key, original run ID, deadline and receipts, pauses uncertain effects and sends Stop to the original run.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/checkpoints
+  quote: Remote effects use destination idempotency or queryable receipts. An uncertain outcome is reconciled before continuation. If it cannot be proven, execution pauses explicitly. A missing response does not authorize blind replay. Compiler task execution saves its destination operation key before submission. It retains the returned run ID, original waiting deadline and collected result. Deployment resumes waiting on that run. It does not submit another task or extend the deadline. User Stop still cancels the owned run.

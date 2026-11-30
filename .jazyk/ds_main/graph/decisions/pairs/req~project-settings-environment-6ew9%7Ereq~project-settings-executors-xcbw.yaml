@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:project-settings-environment-6ew9~req:project-settings-executors-xcbw
+verdict: consistent
+statements:
+  req:project-settings-environment-6ew9: b89c6be3d7360d2f
+  req:project-settings-executors-xcbw: 3c4b954945a49045

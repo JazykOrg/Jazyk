@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cases-case-format-a590~req:cases-case-format-zhzp
+verdict: consistent
+statements:
+  req:cases-case-format-a590: 27862f15c10feb95
+  req:cases-case-format-zhzp: 8318f79e5c76bf25

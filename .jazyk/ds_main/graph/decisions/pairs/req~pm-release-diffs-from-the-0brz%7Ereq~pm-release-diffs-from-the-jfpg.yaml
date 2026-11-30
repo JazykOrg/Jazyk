@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:pm-release-diffs-from-the-0brz~req:pm-release-diffs-from-the-jfpg
+verdict: consistent
+statements:
+  req:pm-release-diffs-from-the-0brz: cda6a72641a6783c
+  req:pm-release-diffs-from-the-jfpg: b6fcb5331376a768

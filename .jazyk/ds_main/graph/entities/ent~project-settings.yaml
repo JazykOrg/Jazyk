@@ -1,0 +1,12 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:project-settings
+name: Project Settings
+not_about:
+- req:benchmark-runs-c2hk
+definition: Project Settings defines Jazyk’s project configuration, including how the engine discovers the configuration and resolves its fields and defaults.
+parent: ent:jazyk
+mentions:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/llm
+  quote: 'Project Settings: Project Settings defines Jazyk’s project configuration, including how the engine discovers the configuration and resolves its fields and defaults.'

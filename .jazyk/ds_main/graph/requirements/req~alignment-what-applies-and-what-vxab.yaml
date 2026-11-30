@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:alignment-what-applies-and-what-vxab
+statement: Exact move rewrites doc and section provenance, preserves quote and coverage, and journals one align event. Unchanged identity retains coverage across formatting-only variation.
+entities:
+- ent:anchor-relocation
+- ent:graph-store
+sources:
+- doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
+  quote: |-
+    Exact moves apply mechanically: the anchor's `section` (and `doc`, for a move across
+      files) is rewritten, the quote is untouched because it still locates, coverage
+      carries to the new reference, and nothing is dirty. The rewrites are journaled as one
+      `align` entry per build. An `unchanged` section keeps its coverage the same way, so
+      a heading level change or a trailing blank line dirties nothing.

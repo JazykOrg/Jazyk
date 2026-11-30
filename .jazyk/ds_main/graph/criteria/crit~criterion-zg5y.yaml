@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-zg5y
+requirement: req:criterion-ggj8
+statement: Inspect a test produced for a criterion. Its evidence exercises the criterion condition and records the corresponding result, so it can be traced back to that criterion.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion
+  quote: Tests are the executable form of criteria ([tests tie criteria to the deliverable](../../consumers/gen.md#tests-tie-criteria-to-the-deliverable)).

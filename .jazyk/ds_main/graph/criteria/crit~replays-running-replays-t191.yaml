@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:replays-running-replays-t191
+requirement: req:replays-running-replays-4wdy
+statement: Given a bundled replay is selected by the harness test suite, its scripted steps run without invoking a model.
+given: Given a bundled replay is selected by the harness test suite,
+then: its scripted steps run without invoking a model.
+kind: positive
+source:
+  doc: docs/benchmark/replays.md
+  section: /replays/running-replays
+  quote: The replays under `replays/` also run under `cargo test`, so a harness change that breaks a recorded scenario fails the build. A replay never calls a model. The single-call variant (run the recorded steps up to a point, then ask the configured model for its next action once and grade that action) is the [snippet](./benchmark.md#snippets-from-a-real-project) path's next step and is not implemented yet.

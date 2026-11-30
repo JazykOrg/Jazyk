@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-agent-tools-ahhx
+statement: agent_status reports descendant rows without results. message_agent steers a running descendant or opens a new turn if idle. cancel_agent stops its whole descendant branch.
+entities:
+- ent:sub-agents
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/agent-tools
+  quote: '`agent_status({ids?})`: the rows of the caller''s sub-agents, or of the named ids, without results. - `message_agent({id, text})`: send a sub-agent a message. A running sub-agent receives it as [steering](./acp.md#steering-active-turns). An idle one starts a new turn with it, within the [limits](#limits). - `cancel_agent({id})`: stop a sub-agent and its descendants.'

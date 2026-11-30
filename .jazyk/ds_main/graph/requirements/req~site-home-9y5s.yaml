@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-home-9y5s
+statement: The home page illustrates the Sort utility in numbered example sections and shows a condensed source document.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/pages/home
+  quote: '- One example, the sort utility (`example-sort`), as numbered sections one under the other: - Docs: the document, condensed.'

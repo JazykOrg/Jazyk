@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-compile-35dw
+requirement: req:cli-jazyk-compile-6j2q
+statement: Compile, check, gen and test each write a per-set GUI-compatible JSON-lines transcript with source cli and no job ID, even under --quiet.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: 'Every build leaves a transcript: `compile`, `check`, `gen`, and `test` persist their trace as one JSON-lines file under `<set-id>/trace/` in the [log directory](../compiler/jazyk-folder.md#logs), the same format the [GUI](./gui.md#jobs) writes and lists, so a CLI build shows up in the GUI''s activity panel. The metadata line carries `source: cli` and no job id. `--quiet` still persists the transcript; only the terminal rendering is quiet.'

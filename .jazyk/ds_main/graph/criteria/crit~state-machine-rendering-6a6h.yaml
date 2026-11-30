@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-rendering-6a6h
+requirement: req:state-machine-rendering-r4jz
+statement: With placed as the initial state and payment success and decline transitions to paid and held, the authored state view renders the initial arrow and both labelled transition arrows.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/rendering/diagram-1
+  quote: |-
+    @startuml
+    [*] --> placed
+    placed --> paid : payment succeeds
+    placed --> held : payment declined
+    @enduml

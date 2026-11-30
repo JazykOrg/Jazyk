@@ -1,0 +1,21 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:alignment-fingerprints-x727
+statement: Alignment computes transient matching fingerprints from title and collapsed body, normalized content tokens, word 3-grams and document/parent/slug context. Short bodies use their complete token sequence as the shingle.
+entities:
+- ent:parser
+- ent:graph-store
+sources:
+- doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/fingerprints
+  quote: |-
+    Each remaining section is fingerprinted on demand (nothing new is stored):
+
+    - identity: the title plus the whitespace-collapsed body, for exact matching. Unlike
+      the raw `hash` it survives a heading level change and trailing blank lines, which
+      move no statement.
+    - tokens: `raw` without its heading line, lowercased, punctuation stripped, whitespace
+      collapsed (the same normalization requirement statements use).
+    - shingles: the set of word 3-grams over the tokens. Shorter bodies use the whole token
+      list as one shingle set.
+    - the title slug, the document, and the parent reference.

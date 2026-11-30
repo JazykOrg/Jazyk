@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-diagnostic-locations-wxbc
+requirement: req:gui-diagnostic-locations-y2wg
+statement: Native and browser responses use common diagnostic location semantics. Open visible unsuppressed findings still count in Problems even without a usable location.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/diagnostic-locations
+  quote: The shared resolver serves native and browser transports and editor diagnostics. The global problem count opens all open, unsuppressed findings of visible severity, including questions, proposals, and drafts. Findings without locations remain visible.

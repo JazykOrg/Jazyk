@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-deployment-and-6akk
+statement: Deployment drain closes admission, waits for durable boundaries, suspends same job and releases ownership without emitting terminal finish.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/deployment-and-stop
+  quote: Deployment suspension differs from user Stop. Draining closes new admission and allows in-flight operations to reach a durable boundary. It then suspends the same job and releases ownership. No terminal finished event is emitted for suspension.

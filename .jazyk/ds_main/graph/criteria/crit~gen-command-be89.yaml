@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-command-be89
+requirement: req:gen-command-ge7w
+statement: Given manual generation is invoked for one named entity, the action records the release and limits its generation targets to the selected scope.
+given: Given manual generation is invoked for one named entity,
+then: the action records the release and limits its generation targets to the selected scope.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/command
+  quote: |-
+    - Named entities restrict the run to their goals.
+    - `--force` ignores the fact-hash skip.
+    - In `manual` mode the command records the generate release
+      ([modes and releases](../compiler/control-plane.md#modes-and-releases)).

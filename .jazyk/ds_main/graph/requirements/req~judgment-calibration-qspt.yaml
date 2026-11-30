@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:judgment-calibration-qspt
+statement: Maintain diagnostic identity and severity across unchanged builds; reassess severity when supporting facts materially change.
+entities:
+- ent:compiler
+- ent:graph-store
+- ent:diagnostic
+sources:
+- doc: docs/compiler/concepts/judgment.md
+  section: /judgment/calibration
+  quote: |-
+    A diagnostic's severity stays stable across builds unless the underlying facts
+      materially change. Diagnostics are sticky nodes, reconciled rather than regenerated, so
+      a rebuild over unchanged documents does not reshuffle severities. See
+      [diagnostic](../model/diagnostic.md).

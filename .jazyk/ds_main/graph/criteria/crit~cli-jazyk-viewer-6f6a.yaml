@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-viewer-6f6a
+requirement: req:cli-jazyk-viewer-pj95
+statement: Viewer emits one self-contained HTML report under derived by default. An HTML --out directly selects the report path, while another --out selects the store output.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-viewer
+  quote: '`jazyk viewer [--out FILE]` renders the graph into one self-contained HTML file (default `<out>/derived/graph.html`). An `--out` value ending in `.html` names the report file. Other values select the store output directory. See [viewer](./viewer.md).'

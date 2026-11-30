@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-capabilities-zvwv
+statement: Live missing-link diagnostics use current editor text and files, UTF-16 link ranges and the missing target, refresh with file changes, and respect stored source-target suppressions.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Missing document links are checked against the current editor text and project files, even before compilation. The shared `broken-link` check highlights each link with UTF-16 ranges and names the missing target. Saved targets and file watcher notifications refresh open documents without requiring a graph change. A stored suppression for that source-target pair remains respected.'

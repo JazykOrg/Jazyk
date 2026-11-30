@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-commit-conflicts-wtx2
+requirement: req:graph-commit-conflicts-m97f
+statement: Given concurrent replay overwrites a field touched by another open changeset, an informational overwrite finding is recorded and the other work receives a notice without losing its staged changes.
+given: Given concurrent replay overwrites a field touched by another open changeset,
+then: an informational overwrite finding is recorded and the other work receives a notice without losing its staged changes.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/changesets/commit-conflicts
+  quote: An informational `concurrent-overwrite` diagnostic makes the overwrite visible to humans. Other open work touching a changed node receives a notice on its next reply and at `done`. Notices never drop staged work.

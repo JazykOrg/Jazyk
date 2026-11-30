@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-deployment-and-a5c4~req:subagents-the-agent-tree-7gxc
+verdict: consistent
+statements:
+  req:agent-runtime-deployment-and-a5c4: a3c10415c8611a1d
+  req:subagents-the-agent-tree-7gxc: fd45d391e8ed70d3

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-mcp-into-acp-sessions-cza6
+requirement: req:mcp-mcp-into-acp-sessions-eg9t
+statement: Read-only tool catalogs omit graph writes, and ledger-only instructions omit graph mutations and long polling unavailable to that serving.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: Graph-write guidance appears only for a graph-writing toolset. A ledger serving's instructions do not advertise graph mutations or an unavailable long poll.

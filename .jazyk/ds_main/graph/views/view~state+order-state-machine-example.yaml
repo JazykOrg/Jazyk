@@ -1,0 +1,22 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:state/order-state-machine-example
+area:
+  target: ent:order
+  extent: selection
+  document: docs/compiler/model/state-machine.md
+purpose: What initial state and labeled transitions does the state-machine example render?
+kind: state
+title: Order state-machine example
+members:
+- ent:order
+provenance:
+  quote:
+    doc: docs/compiler/model/state-machine.md
+    section: /state-machine/rendering/diagram-1
+    quote: |-
+      @startuml
+      [*] --> placed
+      placed --> paid : payment succeeds
+      placed --> held : payment declined
+      @enduml

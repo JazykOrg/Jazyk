@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-nteb
+statement: A worker may choose its own test name. The manifest must name an existing test and its command must select it.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - The suggested test name is a suggestion. What the harness requires is that the name
+      the manifest declares for a requirement is really in the tests artifact and that the
+      command selects it; a generator that named its test its own way has still written a
+      test, and the ledger records the name it used. Only a declared name that appears
+      nowhere in the artifact is a contradiction.

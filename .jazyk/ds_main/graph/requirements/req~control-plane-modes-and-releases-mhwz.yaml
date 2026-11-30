@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-modes-and-releases-mhwz
+statement: Compile release records current document hashes, generate release records graph generation for generation and binding, and decompile release records approved scopes.
+entities:
+- ent:control-plane
+- ent:binding
+- ent:generation
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: '`released.compile`: a map of document to the content hash approved for reconciliation. `released.generate`: the graph generation number approved for generation and [binding](../consumers/bind.md). `released.decompile`: the list of scopes approved for [decompilation](../consumers/decompile.md#triggering).'

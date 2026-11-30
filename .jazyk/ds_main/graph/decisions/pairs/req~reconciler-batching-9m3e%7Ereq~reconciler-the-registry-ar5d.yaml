@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-batching-9m3e~req:reconciler-the-registry-ar5d
+verdict: consistent
+statements:
+  req:reconciler-batching-9m3e: dff3874734f38d49
+  req:reconciler-the-registry-ar5d: 245ecdd010b1923e

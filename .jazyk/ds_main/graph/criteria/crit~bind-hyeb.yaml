@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-hyeb
+requirement: req:bind-gqt2
+statement: With one requirement awaiting binding, the board shows a mandatory tier-four goal addressed as g:bind:<requirement-id>.
+kind: boundary
+source:
+  doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal
+  quote: '- Class: compile. Mandatory. Readiness tier 4. - Unit: one requirement. Goal id `g:bind:req:<stem>-<hash>`. - Skill: none. The contract rides the binding package (below).'

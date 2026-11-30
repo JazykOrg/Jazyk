@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:answer-apply-an-edit-bp3t
+requirement: req:answer-apply-an-edit-nhda
+statement: Accept an invented-choice edit to prose. Verify the next build extracts the accepted sentence and schedules current Binding and neighbor comparison when a requirement changes.
+kind: positive
+source:
+  doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/the-human-path/apply-an-edit
+  quote: 'Downstream goals derive from the graph change as usual: a revised requirement opens [`rejudge-pair`](./rejudge-pair.md) on its neighbors and [`bind`](./bind.md) on its row. An `invented-choice` accepted this way writes the choice into the documents, and the next build extracts it as a requirement, so the invention becomes specified.'

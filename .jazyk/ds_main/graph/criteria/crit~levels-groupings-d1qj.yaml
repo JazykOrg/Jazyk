@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-groupings-d1qj
+requirement: req:levels-groupings-nm54
+statement: An invalid group or dissolve request returns a refusal before checkpoint and leaves staged operations unchanged. A valid update_entity parent operation moves one requested child when committed.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: A grouping is created and removed through two write tools in the graph group, `group_entities` and `dissolve_entity`, both gated at staging ([write tools](../tools.md#write-tools)). `update_entity` with `parent` stays the path for moving one child.

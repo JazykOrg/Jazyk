@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-trace-events-zy6n
+requirement: req:sessions-trace-events-wqr9
+statement: Given a worker emits tool and model activity and then commits a changeset, structured worker events are available to live readers and the committed changeset is recorded in the journal.
+given: Given a worker emits tool and model activity and then commits a changeset,
+then: structured worker events are available to live readers and the committed changeset is recorded in the journal.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/trace-events
+  quote: 'The runner translates a session''s update stream into structured events: the tool call with condensed arguments, the condensed result, and any message or thought text the agent produced, emitted as model text. The `compile` command renders these live, the [GUI](../frontends/gui.md#events) streams them to the browser, and `jazyk watch` prints one line per goal opened or resolved. The generation and verification workers emit their own kinds per entity and per ledger row. The committed changeset with the same information persists in the [journal](./graph.md#journal).'

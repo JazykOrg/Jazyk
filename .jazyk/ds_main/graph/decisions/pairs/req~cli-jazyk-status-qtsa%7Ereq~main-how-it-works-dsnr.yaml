@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-status-qtsa~req:main-how-it-works-dsnr
+verdict: consistent
+statements:
+  req:cli-jazyk-status-qtsa: 10f7081167e79880
+  req:main-how-it-works-dsnr: 3ae6e69737c23060

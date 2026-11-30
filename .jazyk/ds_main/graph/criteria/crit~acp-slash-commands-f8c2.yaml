@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-slash-commands-f8c2
+requirement: req:acp-slash-commands-mb8w
+statement: Start chat outside a project with a downstream fixture advertising a colliding command. The proxy shows only applicable setup/help commands and keeps the built-in behavior for the collision.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/slash-commands
+  quote: |-
+    The list follows the directory. A session outside a project advertises `/help`, `/init`, `/login` and `/setup`: no build command has anything to build yet, and offering
+    the rest when every one answers "not a jazyk project" reads as breakage.
+
+    Jazyk's names win over the downstream agent's. An agent that advertises its own
+    `/init` is shadowed inside a jazyk project, which is the intended trade: in a jazyk
+    session, `/init` is the project's own setup.

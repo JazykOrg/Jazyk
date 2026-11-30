@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:rejudge-pair-what-the-model-sees-69mv~req:statements-the-subject-is-zrfg
+verdict: consistent
+statements:
+  req:rejudge-pair-what-the-model-sees-69mv: 886a11cd16efd9d2
+  req:statements-the-subject-is-zrfg: 9e81b5f00c063f52

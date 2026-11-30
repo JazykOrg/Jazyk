@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:mcp-toolsets
+name: MCP toolsets
+definition: MCP toolsets determine which tools a serving exposes for the selected workflow and the active scope.
+parent: ent:mcp-server
+mentions:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: 'MCP toolsets: MCP toolsets determine which tools a serving exposes for the selected workflow and the active scope.'

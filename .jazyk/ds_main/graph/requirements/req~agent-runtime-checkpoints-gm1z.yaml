@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-checkpoints-gm1z
+statement: Use remote idempotency or query receipts; pause uncertain effects rather than blindly replay. Save task operation key before submit, then preserve run ID, deadline and results. Deploy recovery waits for the original run; Stop cancels it.
+entities:
+- ent:execution-checkpoint
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/checkpoints
+  quote: Remote effects use destination idempotency or queryable receipts. An uncertain outcome is reconciled before continuation. If it cannot be proven, execution pauses explicitly. A missing response does not authorize blind replay. Compiler task execution saves its destination operation key before submission. It retains the returned run ID, original waiting deadline and collected result. Deployment resumes waiting on that run. It does not submit another task or extend the deadline. User Stop still cancels the owned run.

@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-tests-tie-criteria-to-the-zbgx
+statement: Criterion kind selects observable positive, negative, boundary, or measured verification. State-change tests use the requirement's transition endpoints, trigger and guard.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    The criterion's `kind` names the test shape directly: `positive` a scenario on the
+    stated input, `negative` the provoked failure path, `boundary` the edge value and the one
+    past it, `quality` a measured check against `measure`. Criteria supply the arrangement, event, expected outcome and concrete bounds.
+    A requirement's [transition](../compiler/model/requirement.md#transition) supplies
+    its stated `from`, `trigger`, `guard` and `to` when the check concerns a state change.

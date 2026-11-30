@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-trust-wwv7
+requirement: req:agent-context-trust-hmg9
+statement: A native project contains server and skill configurations. Run jazyk setup trust and reopen the project. The reported list names those entries, a trust record is keyed by project root, and eligible entries then activate.
+given: A native project contains server and skill configurations.
+when: Run jazyk setup trust and reopen the project.
+then: The reported list names those entries, a trust record is keyed by project root, and eligible entries then activate.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/mcp-servers/trust
+  quote: 'A repository''s configuration is untrusted until the user trusts it. Project servers (from project files or `jazyk.toml`) and project skills activate only when trusted: - `jazyk setup trust` lists the project''s servers and skills and records them as trusted in `~/.jazyk/trust.toml`, keyed by the project root.'

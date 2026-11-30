@@ -1,0 +1,26 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-228f
+rule: ratification-pending
+severity: info
+subjects:
+- ent:build-progress-records
+message: ent:build-progress-records is derived and no document states it.
+reasoning: Build progress records retain generation, run status, costs and active work across overlapping builds and resume. The exact Graph store-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:graph-store, req:graph-a-build-s-progress-330v, req:graph-a-build-s-progress-8k1s, req:graph-a-build-s-progress-91bx, req:graph-a-build-s-progress-fv8m, req:graph-a-build-s-progress-khf4, req:graph-a-build-s-progress-wa8c, req:graph-a-build-s-progress-z836, req:graph-storage-layout-8097, req:graph-storage-layout-gn4d, req:graph-storage-layout-xwzk, req:graph-a-fresh-checkout-p3yv, req:jazyk-folder-what-is-committed-hp7r)
+lifecycle: resolved
+prompt:
+  question: 'Should docs/compiler/graph.md state it? "Build progress records: Build progress records retain generation, run status, costs and active work across overlapping builds and resume."'
+  options:
+  - label: Insert into docs/compiler/graph.md /graph-store/what-needs-building/a-build-s-progress
+    edit:
+      doc: docs/compiler/graph.md
+      section: /graph-store/what-needs-building/a-build-s-progress
+      old_text: ''
+      new_text: 'Build progress records: Build progress records retain generation, run status, costs and active work across overlapping builds and resume.'
+  - label: Retract
+    answer: retract
+  freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/graph.md /graph-store/what-needs-building/a-build-s-progress
+  status: applied

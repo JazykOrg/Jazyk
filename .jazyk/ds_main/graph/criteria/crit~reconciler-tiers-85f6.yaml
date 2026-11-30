@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-tiers-85f6
+requirement: req:reconciler-tiers-2q1d
+statement: Given an entity still owes criteria and has an otherwise eligible bind and generate goal, both wait on criteria. When criteria settle, binding and generation can be ready and generation can start first in their shared locality.
+given: Given an entity still owes criteria and has an otherwise eligible bind and generate goal,
+then: both wait on criteria. When criteria settle, binding and generation can be ready and generation can start first in their shared locality.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/tiers
+  quote: '- Within tier 4, `bind` on a requirement waits until the requirement carries at least one [criterion](./model/criterion.md) and its entity owes no `derive-criteria` (the evidence must exist before a test encodes it; the goal is `blocked {on: criteria}`), `generate` waits for its entity''s `derive-criteria`, but not for `bind`. A generation batch starts before binding-only work in the same locality, so source and tests can develop together. Explicit binding remains available.'

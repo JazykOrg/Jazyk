@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-obligations-and-3tm9
+requirement: req:statements-obligations-and-vwmm
+statement: Reconcile a newly found source for an existing normalized obligation in scope. It adds the locating source to the existing requirement after searching rather than minting a competing ID.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/obligations-and-locations
+  quote: Search existing requirements and attach sources before creating another concept.

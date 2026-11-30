@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-home-76th
+requirement: req:site-home-9y5s
+statement: Read the numbered home example. Its first step shows a condensed Sort source document and the subsequent numbered sections follow that example.
+when: Read the numbered home example.
+then: Its first step shows a condensed Sort source document and the subsequent numbered sections follow that example.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/pages/home
+  quote: '- One example, the sort utility (`example-sort`), as numbered sections one under the other: - Docs: the document, condensed.'

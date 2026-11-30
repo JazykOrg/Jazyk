@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-the-change-cktz
+requirement: req:abstract-entity-the-change-sex8
+statement: With known shared requirements and lifted relationships, the fan-out change lists exact direct-child count, effective soft and hard limits, and candidate partitions supported by those links without prescribing a group name.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/the-change
+  quote: '`change: {fan_out: n, limit: {soft, hard}, candidates: [[id, ...], ...]}`. `fan_out` is the count of direct children, `limit` the thresholds in force (the node''s own bump is its soft value, [per-node bumps](../graph.md#per-node-bumps)), `candidates` the coupling partitions the hint computer proposes: a deterministic greedy agglomeration over the node''s children, weighted by the requirements and derived relationships shared between them, descendants lifted to the child ([coupling hints](../reconciler.md#fan-out)). The harness computes coupling and never names a grouping; the model names and judges and never counts. E.g.: ```yaml change: fan_out: 12 limit: {soft: 9, hard: 15} candidates: - [ent:cart, ent:pricing, ent:checkout, ent:discount] - [ent:shipment, ent:carrier, ent:tracking] - [ent:invoice, ent:payment] ```'

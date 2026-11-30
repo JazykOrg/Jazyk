@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-hosting-n786
+requirement: req:site-hosting-fnt9
+statement: Request the root or an extensionless route that has a corresponding index object. CloudFront maps the route to its index.html.
+when: Request the root or an extensionless route that has a corresponding index object.
+then: CloudFront maps the route to its index.html.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/hosting
+  quote: '- A CloudFront function on the viewer request maps `/` and any path without a file extension to its `index.html`. - A missing object (S3 answers 403 through the origin access control) renders `404.html` with status 404.'

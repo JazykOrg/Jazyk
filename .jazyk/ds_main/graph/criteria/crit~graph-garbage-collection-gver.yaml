@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-garbage-collection-gver
+requirement: req:graph-garbage-collection-tyfa
+statement: Given obsolete state is eligible for deterministic sweep while a separate structure is over a limit, the store sweeps the obsolete state at commit and leaves restructuring to its judgment goal.
+given: Given obsolete state is eligible for deterministic sweep while a separate structure is over a limit,
+then: the store sweeps the obsolete state at commit and leaves restructuring to its judgment goal.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection
+  quote: 'Garbage collection has two halves. The sweep is mechanical: deterministic, at every commit, never delegated to the model. The GC goals are judgment: restructuring work the harness derives and a session resolves. Both are named `gc` on every surface.'

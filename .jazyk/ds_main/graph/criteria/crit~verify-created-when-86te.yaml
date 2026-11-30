@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:verify-created-when-86te
+requirement: req:verify-created-when-yten
+statement: Compare a current failing row with a row whose test lost its named case. The former waits for changed evidence before verification, while the latter routes to Bind.
+kind: positive
+source:
+  doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/created-when
+  quote: 'Rows the other ledger goals own derive no `verify` goal: `missing` and `stale-requirement` rows, and artifacts that lost their declared test name, are [`bind`](./bind.md) work; `unimplemented` rows are [`generate`](./generate.md) work; a `failing` row (a `fail` verdict on implementing files) is a finding for the author, re-verified only when its test or files change. Rows whose requirement left the graph are not work.'

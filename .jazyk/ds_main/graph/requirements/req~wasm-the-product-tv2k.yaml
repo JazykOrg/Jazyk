@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-the-product-tv2k
+statement: The verification matrix derives status from ledger and files, supports CSV and Markdown exports, and pending APIs expose owed generation, verification and generation packages.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-product
+  quote: '- `GET /api/verify/matrix`: the trace matrix, every requirement with its [derived status](../consumers/gen.md#status-is-derived-never-stored), and the Tests page built from it. The status is derived from the ledger and the files in the tree, the same way it is derived from the files on disk. `?format=csv` and `?format=md` answer the export as text, and the page saves it as a file. - `GET /api/verify/pending`, `GET /api/gen/pending`, `GET /api/gen/package/{entity}`: what verification and generation owe, and the package a generation session would receive.'

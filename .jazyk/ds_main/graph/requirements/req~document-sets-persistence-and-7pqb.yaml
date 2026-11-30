@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-persistence-and-7pqb
+statement: Project owns cross-set conversations and grouped jobs. Native project lock explicitly unlocks at guard exit even if a concurrently launched child inherited a descriptor.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: The project owns conversations that discuss several sets and records grouping jobs. - A native project operation explicitly unlocks when its guard ends. A duplicated descriptor inherited by a concurrently starting child cannot prolong that lock.

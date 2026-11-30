@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:protocol-compatibility-frey
+requirement: req:protocol-compatibility-1vjp
+statement: Compare protocol descriptors under an additive optional field and an incompatible operation change. Check that the former retains version 2, the latter increments it, and release checks cover current, omitted and incompatible values.
+kind: positive
+source:
+  doc: docs/frontends/protocol.md
+  section: /editor-protocol/compatibility
+  quote: Additive optional fields preserve protocol `2`. Removing an endpoint, changing a required field's type, or changing an existing operation incompatibly requires a new protocol version. Release checks exercise the current descriptor, the legacy response without a version, and an explicitly incompatible response.

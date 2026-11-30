@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-release-x1r5
+requirement: req:cli-jazyk-release-vvbq
+statement: Release records approval for the requested stage or both stages when omitted, without executing work. A watcher can wake on the recorded approval.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-release
+  quote: '`jazyk release [compile|generate]` records a [release](../compiler/control-plane.md#modes-and-releases): approve the pending changes for the named stage (both when unnamed) without running anything. The watchers wake, whichever worker is attached does the work. This is the scriptable form of the GUI''s release button.'

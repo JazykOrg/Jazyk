@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:answer-hints-1rce
+requirement: req:answer-hints-yafw
+statement: Inspect Explain for a pending prompted finding with an edit option. It shows the options, affected source and subjects, the proposal and where a person can answer.
+kind: positive
+source:
+  doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/hints
+  quote: 'Rendered for the human, on the goal card and in `jazyk explain`: - The question, each option with its label, and whether a freeform reply is accepted. For an `edit` option: the target document and section and the replacement text. - The subjects with their statements and verbatim quotes, and the filing session''s `reasoning`. For `unstable-derivation`: the two justifications side by side. - The cause: which commit filed the prompt, and the goal that commit was resolving. - Where to answer: the file (an LSP code action at the subject''s quote), the GUI questions panel, chat, or the terminal ([`jazyk answer`](../../frontends/cli.md#jazyk-answer)).'

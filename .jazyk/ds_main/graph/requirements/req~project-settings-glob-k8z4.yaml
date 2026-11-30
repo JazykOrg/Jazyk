@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-glob-k8z4
+statement: Ledger-recorded LLM criterion test files in the deliverable remain generation metadata and are excluded as document inputs despite globs.
+entities:
+- ent:document-set
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/docs/glob
+  quote: 'A file the [ledger](../consumers/gen.md#the-ledger) records as a test artifact under the deliverable (an `llm` row''s criteria file): it is generation metadata, never a document, whatever the glob says. An erp deliverable''s `tests/crit_*.md` criteria files, pulled in by a `**/*.md` glob, once reconciled as documents and dropped the project''s coverage to 40 percent.'

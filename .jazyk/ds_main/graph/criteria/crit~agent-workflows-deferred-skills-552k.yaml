@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-deferred-skills-552k
+requirement: req:agent-workflows-deferred-skills-gnt4
+statement: Inspect the embedded skill inputs for Markdown bodies and capability frontmatter, main prompt routing and adjacent JSON tool descriptions.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/deferred-skills
+  quote: Built-in workflow skills live in [`skills/agent/`](../compiler/skills/agent/). They are embedded into the compiler. Each skill's YAML front matter holds its name, description, and required capabilities. The main template contains the reviewable routing table. Tool descriptions live in [`agent-skill-tools.json`](../compiler/goals/prompts/conversation/agent-skill-tools.json).

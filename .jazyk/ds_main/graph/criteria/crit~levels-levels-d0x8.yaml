@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-levels-d0x8
+requirement: req:levels-levels-eba8
+statement: For the same derived relationship snapshot, recompute coupling and compare the suggested partition. It is unchanged, and a changed grouping choice records the model’s reasons rather than a harness-provided name.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/levels
+  quote: The harness computes coupling; the model names and judges. Coupling hints are deterministic partitions over the derived relationship graph. The model may accept a partition, adjust it with reasons, or decline with a reason. The harness never names a grouping; the model never counts.

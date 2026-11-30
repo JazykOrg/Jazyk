@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-workflows-skill-gated-1mw4~req:subagents-checkpoints-vhxk
+verdict: consistent
+statements:
+  req:agent-workflows-skill-gated-1mw4: 1179dc0018ce1b05
+  req:subagents-checkpoints-vhxk: 9aabcb699fe65e05

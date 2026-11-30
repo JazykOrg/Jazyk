@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-storage-layout-vsgn
+requirement: req:graph-storage-layout-xwzk
+statement: Given one builder preloads spend and a different builder adds spend before it acquires the store lock, the first builder adds its increment to the current disk total rather than overwriting the other increment.
+given: Given one builder preloads spend and a different builder adds spend before it acquires the store lock,
+then: the first builder adds its increment to the current disk total rather than overwriting the other increment.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: '`spent`: `{sessions, rounds, tokens}`, the budgets the builds used. A build adds its spend to the value on disk under the store lock, never to an earlier copy.'

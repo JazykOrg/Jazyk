@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-anatomy-1vw7
+requirement: req:sessions-anatomy-8w8m
+statement: Given a generated batch opens a session, the same generation-index batch ID appears in its worker registry record, trace and protocol target.
+given: Given a generated batch opens a session,
+then: the same generation-index batch ID appears in its worker registry record, trace and protocol target.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/anatomy
+  quote: '- a batch: one to a handful of goals of one class and one readiness tier, grouped by locality ([batching](./reconciler.md#batching)). The batch id `b<generation>-<n>` (the generation the board derives from and the batch''s index in it) names the session, its registry entry, its trace file, and the `{target}` of the worker protocol line.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-8njx
+requirement: req:gui-api-as7z
+statement: View and suppression mutations require explicit human evidence or reasons as applicable. Stale suppression hashes refuse, and setId disambiguates when no referenced graph ID identifies a set.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: Creates, updates, and suppression require a nonempty human `decision`. Deletes and unsuppression require a reason. The endpoint uses the same tool validators and atomic graph commit as writable chat. It starts no model session. Pass `setId` when no graph reference identifies the document set. Suppression requires the current `expectedAreaHash`; an area that moved is refused. A successful response contains `committed`, the tool result, and `generation`.

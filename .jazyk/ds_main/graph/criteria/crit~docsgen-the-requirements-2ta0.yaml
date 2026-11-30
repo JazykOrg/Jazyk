@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-the-requirements-2ta0
+requirement: req:docsgen-the-requirements-5gq2
+statement: Render one requirement with current ledger evidence and one without a row. Only the first has a verification block, and its status reflects current evidence.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: 'When the [ledger](./gen.md#the-ledger) holds a row for a requirement, its block carries a verification line: the derived status, the test name and kind, the last run time, and the evidence. A requirement with no row shows no verification line (a project without a ledger once read `missing` a hundred times on one page). The status derives at render time ([status is derived](./gen.md#status-is-derived-never-stored)), so the document never shows a stored stale flag.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-ptt7~req:task-runtime-runs-kb7a
+verdict: consistent
+statements:
+  req:control-plane-ptt7: 9dc0ba9611980f50
+  req:task-runtime-runs-kb7a: 0efd35cfc4005888

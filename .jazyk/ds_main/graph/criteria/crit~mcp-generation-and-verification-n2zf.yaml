@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-n2zf
+requirement: req:mcp-generation-and-verification-srfs
+statement: Editing a captured test or implementation file after the suite run makes submission of its retained result return `stale-test-evidence` without adding a binding row.
+kind: negative
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: |-
+    An input change refuses the receipt-backed write as `stale-test-evidence`.
+    Rerun the suite. A current row fence remains usable after a receipt refusal.
+    Malformed, incomplete, missing or ambiguous receipts are refused. An
+    accepted reply includes `testRunId` and `inputDigest`. The ledger records
+    observed input hashes and run evidence.

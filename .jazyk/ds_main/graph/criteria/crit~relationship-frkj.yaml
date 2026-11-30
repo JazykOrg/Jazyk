@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:relationship-frkj
+requirement: req:relationship-3vqa
+statement: Two requirements contribute edges to one directed/type group and another requirement contributes to a different group. The first group identifies exactly its two supporting requirement IDs.
+when: Two requirements contribute edges to one directed/type group and another requirement contributes to a different group.
+then: The first group identifies exactly its two supporting requirement IDs.
+kind: positive
+source:
+  doc: docs/compiler/model/relationship.md
+  section: /relationship
+  quote: 'An edge with no requirement cannot exist. Every relationship carries provenance for free: each contribution names exactly the statements that tie the pair together in that direction and type.'

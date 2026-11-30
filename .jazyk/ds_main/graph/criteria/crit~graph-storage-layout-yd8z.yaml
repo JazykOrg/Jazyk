@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-storage-layout-yd8z
+requirement: req:graph-storage-layout-gqz0
+statement: Given committed state is loaded and saved again without graph changes, the versioned graph bytes are identical.
+given: Given committed state is loaded and saved again without graph changes,
+then: the versioned graph bytes are identical.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: A load reads the committed files and `local/build.yaml`. Two branches that built without changing the graph commit the same bytes.

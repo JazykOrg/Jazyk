@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-session-tasks-are-swept-when-b2qp
+requirement: req:gen-session-tasks-are-swept-when-s6sz
+statement: Given a binding worker creates a saved task via update_tasks, its set ledger records session ownership and the task definition hash.
+given: Given a binding worker creates a saved task via update_tasks,
+then: its set ledger records session ownership and the task definition hash.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/session-tasks-are-swept-when-unused
+  quote: |-
+    A binding, generation, or verification session can add tasks with `update_tasks`: a
+    goal batch whose goals include `bind`, `generate`, or `verify`, a `generate` or
+    `verify` MCP serving, or any serving whose worker holds a binding or generation claim
+    (`begin_binding`, `begin_generation`). The harness records each task it adds under the set's `tasks`
+    key, with the goal or serving that added it and the hash of the task's definition. A
+    later save by such a session keeps the hash current for the tasks it owns and drops
+    records of tasks no longer listed.

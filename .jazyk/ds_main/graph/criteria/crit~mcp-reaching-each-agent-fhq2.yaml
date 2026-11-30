@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-reaching-each-agent-fhq2
+requirement: req:mcp-reaching-each-agent-fxpy
+statement: Copilot setup summary directs the user to Agent mode chat and the Jazyk tools picker entry.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup/reaching-each-agent
+  quote: '| `copilot` | Chat in Agent mode: jazyk in the tools picker |'

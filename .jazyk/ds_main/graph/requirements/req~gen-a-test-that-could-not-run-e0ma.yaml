@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-a-test-that-could-not-run-e0ma
+statement: When all executed rows fail with identical evidence after removing their command lines, report a single runner failure and leave all rows unverified.
+entities:
+- ent:test-runners
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/runners/a-test-that-could-not-run-says-nothing
+  quote: |-
+    - Every executed row in the run failed, none passed, and their evidence is identical
+      once the command line is stripped. One broken runner produces one message, repeated;
+      N unmet requirements do not. The run reports the runner once and leaves every row
+      unverified.

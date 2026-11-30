@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-capabilities-2anr
+requirement: req:lsp-capabilities-ya57
+statement: Hover links have file URLs and line anchors, and carry the requirement parameter where required. A rowless requirement shows code and tests as not generated.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Links are absolute `file://` URIs with an `#L<line>` fragment, so any client navigates; image sources are `file://` URIs too. The requirement link also carries `?req=<id>`, and so does the test link when the artifact is an `llm` test''s criteria (metadata under the out directory, not part of the product). A client that reads the parameter (the [GUI](./gui.md#editor)) opens the requirement itself; a client that ignores it still lands on the file. - Without a ledger row the card is the requirement part alone, and the code and test parts read as not generated. Nothing is invented: the card shows what the ledger records, never a guess at which file implements what.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-agent-run-benchmarks-w33j
+statement: begin_case claims the named case or first pending case and returns the assembled instructions and initial package from the fixture including its lint rules.
+entities:
+- ent:agent-run-benchmarks
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: '`begin_case({case?})`: claim the named case or the first pending one. The reply has the shape a `begin_goals` reply has ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)): top-level `instructions` (the assembled session prompt for the case''s goal) plus a `package` (the loaded set), built from the case fixture (including the case''s own lint rules, not the serving project''s).'

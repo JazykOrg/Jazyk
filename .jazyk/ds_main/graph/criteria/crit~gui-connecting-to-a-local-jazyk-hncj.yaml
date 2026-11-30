@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-connecting-to-a-local-jazyk-hncj
+requirement: req:gui-connecting-to-a-local-jazyk-wg2a
+statement: When the backend disappears, the editor shows a lost-connection banner, and a restarted backend requires its new token.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/serving/connecting-to-a-local-jazyk
+  quote: A server that stops surfaces as the lost-connection banner, as before; a server that restarted surfaces as the token prompt.

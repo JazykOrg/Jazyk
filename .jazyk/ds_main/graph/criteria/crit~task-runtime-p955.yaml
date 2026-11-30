@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-p955
+requirement: req:task-runtime-rnbk
+statement: Given one run_tests invocation requests several cases bound to a shared task, the task runs once for that invocation, and a subsequent independent run_tests call uses a fresh run.
+given: Given one run_tests invocation requests several cases bound to a shared task,
+then: the task runs once for that invocation, and a subsequent independent run_tests call uses a fresh run.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution
+  quote: Before defining a task, inspect `task_context`, the dependency and runner configuration, and existing test commands. Prefer a stable command that discovers the suite and emits fresh JUnit cases. Each binding selects its own case from that report. Adding a criterion does not require editing the saved task. A single `run_tests` call can select several requirements or entities and runs each shared task once. A later call starts a new run, even when the task is unchanged.

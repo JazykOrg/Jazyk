@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-the-subject-is-2z2z
+requirement: req:statements-the-subject-is-c9et
+statement: 'A source states #248555 as the primary color. The requirement carries the exact color value rather than treating it as optional display detail.'
+given: 'A source states #248555 as the primary color.'
+then: The requirement carries the exact color value rather than treating it as optional display detail.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/the-subject-is-whatever-the-documents-describe
+  quote: 'Appearance and material facts. A stated value, color, font, size, measurement, or wording is an obligation on the thing it describes. "The primary color is #248555" yields "The slides use #248555 as the primary color." A stated fact is never "just a fact"; the document states it because the artifact must match it.'

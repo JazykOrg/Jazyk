@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-declarative-prose-bthx~req:statements-what-statements-do-xnhe
+verdict: consistent
+statements:
+  req:statements-declarative-prose-bthx: bbdbba941cfb93ca
+  req:statements-what-statements-do-xnhe: 01ee8d8c97364b6a

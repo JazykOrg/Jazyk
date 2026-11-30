@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-project-tools-6n9p
+requirement: req:acp-project-tools-595t
+statement: Apply updates to the four supported dotted setting keys and diff the TOML. Other values and surrounding text remain intact, and unsupported keys are refused.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/project-tools
+  quote: |-
+    `update_project_settings({settings, baseHash})`: edits to `jazyk.toml`, rendered
+      as minimal edits, never a whole-file rewrite. `settings` maps a dotted key to a
+      string value. The editable keys are `workflow.compile`, `workflow.generate`,
+      `workflow.worker`, and `gen.worker`, with the values
+      [project settings](../compiler/project-settings.md) allows. The agent, executor,
+      and model settings are not editable here, so a chat cannot repoint the agent
+      command or the model endpoint.

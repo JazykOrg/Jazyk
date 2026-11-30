@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-draft-goals-9j99
+statement: Drafts record actual code behavior, including bugs. Human ratification decides whether that behavior belongs in the intended specification.
+entities:
+- ent:decompilation
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/draft-goals
+  quote: |-
+    - Behavior is not requirement. A draft states what the code does; whether that is what
+      the code should do is the author's call at [ratification](#ratification). A bug
+      described faithfully is a correct draft.

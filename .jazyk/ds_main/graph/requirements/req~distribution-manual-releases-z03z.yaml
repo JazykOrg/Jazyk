@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-manual-releases-z03z
+statement: Manual npm resume takes a completed release source run on master, downloads and verifies its commit and exact manifest against the published release, and resumes without rebuilding.
+entities:
+- ent:native-distribution
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: The npm workflow also accepts a manual `source_run_id` for a completed `release.yml` run on `master`. It downloads that run's artifacts, checks their source commit and exact manifest against the published GitHub Release, and resumes npm publication without rebuilding.

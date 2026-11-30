@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-skill-gated-0dfk
+requirement: req:agent-workflows-skill-gated-rp0w
+statement: Initialize a client without list-changed refresh against all-tools serving. The served catalog is available in its first tool list.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/skill-gated-tools
+  quote: '`--all-tools` lists every served tool from the start, for an MCP client that does not refresh its tool list on `notifications/tools/list_changed` ([`jazyk mcp`](./cli.md#jazyk-mcp-graph), [flags](./mcp.md#mcp-into-acp-sessions)).'

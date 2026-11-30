@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-agent-setup-p3a3
+statement: Agent setup row `opencode` detects OpenCode through `opencode` on `PATH` and uses project file at `opencode.json` (`opencode.jsonc` when that is the file the project has).
+entities:
+- ent:mcp-agent-setup
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `opencode` | OpenCode | `opencode` on `PATH` | project file | `opencode.json` (`opencode.jsonc` when that is the file the project has) |'

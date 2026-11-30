@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:entity-fields-95pe
+statement: Entity stereotypes are judged free-form labels with evidence and reasoning. Structure controls containment and interface relationships; actor rendering and interface-like recognition honor their explicit convention.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/model/entity.md
+  section: /entity/fields
+  quote: '- `stereotype`: a free-form judged label: `system`, `service`, `interface`, `actor`, `table`, `character`, `department`, whatever the model judges the medium calls the concept. Nothing enumerates the allowed values, and the harness keys on structure, not on the label: an entity is interface-like because something realizes it, a container because it has children. Two labels are conventions the renderer and the provider check recognize: `actor` draws as an actor, and `interface` counts as interface-like before anything realizes it. The stereotype is a judgment, recorded with `reasoning` and backed by the entity''s mentions like every other fact on the node.'

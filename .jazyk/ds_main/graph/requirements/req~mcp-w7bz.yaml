@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-w7bz
+statement: MCP read_document reads Markdown and native DOCX/PDF projections with diagnostics and source locations. The response omits binary base64.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp
+  quote: It reads Markdown or a [native DOCX/PDF projection](../compiler/binary-documents.md#diagnostics-and-agents) with source locations and diagnostics. It does not return binary base64 to agents.

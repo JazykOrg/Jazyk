@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-z302
+requirement: req:mcp-93s1
+statement: Reading a project file uses a project-root-relative path. Following a document link first resolves the target relative to the linking document.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp
+  quote: The project tool `read_document` takes a project-root-relative `path`. Resolve links inside a document from that document's directory before calling it, as described in [file paths](./agent-workflows.md#file-paths).

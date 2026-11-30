@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-store-1z6c~req:main-architecture-19yr
+verdict: consistent
+statements:
+  req:compiler-the-store-1z6c: a9e33a45393a802e
+  req:main-architecture-19yr: 19a7a1f24fcadfa7

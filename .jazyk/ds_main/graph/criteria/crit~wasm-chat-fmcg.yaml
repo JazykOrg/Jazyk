@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-chat-fmcg
+requirement: req:wasm-chat-yep9
+statement: A browser turn emits an update before completing. The page receives the update during execution, before the prompt request returns at turn end.
+when: A browser turn emits an update before completing.
+then: The page receives the update during execution, before the prompt request returns at turn end.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/chat
+  quote: '- The request answers when the turn ends. Until then the worker posts each event to the page as it happens, in the shape the native [event stream](./gui.md#events) carries: `chat.update` (a message, a tool call, its result, the end of the turn), `chat.sessions` (a conversation starts or stops running), and `store.generation` when a tool call commits. The page hands them to the handler the stream drives, so the pane renders a tab''s conversation exactly as it renders a server''s. - `GET /api/chat/sessions` and `GET /api/chat/sessions/{id}` answer the native shapes.'

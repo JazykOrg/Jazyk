@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:declare-edges-created-when-bts4~req:requirement-identity-msf4
+verdict: consistent
+statements:
+  req:declare-edges-created-when-bts4: 2958aa9dc8dfc533
+  req:requirement-identity-msf4: 5fb2219daa3e589d

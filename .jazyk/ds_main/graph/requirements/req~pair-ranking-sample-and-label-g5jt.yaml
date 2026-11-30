@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pair-ranking-sample-and-label-g5jt
+statement: Reviewers label backed merges, contradictions, duplicate diagnostics and compatible obligations. They omit unresolved, cleanup-only or stale judgments and may include a measured nonnegative whole-second duration per pair.
+entities:
+- ent:offline-pair-ranking-evaluation
+sources:
+- doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/sample-and-label
+  quote: |-
+    - Record `merge` for a backed duplicate judgment with a committed merge of these
+      two requirements.
+    - Record `contradiction` for a backed contradiction that applies to this pair.
+    - Record `duplicate-diagnostic` for a backed duplicate that only filed a diagnostic.
+    - Record `consistent` for an accepted judgment that the two frozen obligations can
+      both hold. Omit cleanup-only resolutions and judgments made after evidence changed.
+    - Omit unresolved labels. Optionally record `review_seconds` as nonnegative whole
+      seconds measured for that pair under a consistent timing protocol.

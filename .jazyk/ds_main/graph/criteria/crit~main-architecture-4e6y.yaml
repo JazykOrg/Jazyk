@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-architecture-4e6y
+requirement: req:main-architecture-19yr
+statement: Open a Viewer area for an entity already in the graph store. The Viewer shows the entity using the stored graph facts.
+kind: positive
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer
+  quote: The viewer reads the same node files every frontend reads.

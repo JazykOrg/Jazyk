@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-mcp-into-acp-sessions-4zwj
+requirement: req:mcp-mcp-into-acp-sessions-4y97
+statement: An ACP worker receives one scoped MCP entry using the batch toolsets and run or batch flags; all-tools is available in standalone operation.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: 'When jazyk creates an [ACP session](./acp.md#worker-sessions), it injects one MCP server into it: `jazyk mcp` with the batch''s toolsets and flags. Worker-specific flags use the surrounding run or batch context. Standalone servings can also use `--all-tools`.'

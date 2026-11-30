@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-workflow-skills-ye1v
+statement: The same workflow policy template supplies AGENTS, ACP and Cloud chat. Active packages and available capabilities constrain the agent.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/workflow-skills
+  quote: The [main policy](./agent-workflows.md) is the same template used for `AGENTS.md`, ACP, and Cloud chat. Capabilities and active packages constrain what the agent can do.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-diagram-3-fgp6
+requirement: req:diagrams-diagram-3-ps0e
+statement: The initial-state arrow in the reference Order state output ends at placed.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-3
+  quote: '[*] --> placed'

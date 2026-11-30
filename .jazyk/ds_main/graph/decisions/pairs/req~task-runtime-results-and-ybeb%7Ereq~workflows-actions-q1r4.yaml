@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:task-runtime-results-and-ybeb~req:workflows-actions-q1r4
+verdict: consistent
+statements:
+  req:task-runtime-results-and-ybeb: 454553af9fb758c8
+  req:workflows-actions-q1r4: 1ed0ddbe7ee64c58

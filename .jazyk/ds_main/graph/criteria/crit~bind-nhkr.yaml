@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-nhkr
+requirement: req:bind-w5jd
+statement: Binding a requirement after its existing statement is reworded reports whether the changed obligation has implementation and evidence rather than requiring a distinct kind from fresh extraction.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding
+  quote: 'The bind goal answers three questions in one bounded session: is it already implemented, is it already tested, and does the deliverable satisfy it. The verdict sorts the requirement into existing work, new work, or a contradiction, and the same goal serves every arrival: a requirement extracted from a fresh document, a whole project [adopted](#adoption) at once, or a statement reworded after its binding existed.'

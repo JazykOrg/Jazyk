@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-events-47vp
+requirement: req:gui-events-ar9n
+statement: The GUI reflects terminal and MCP activity from the shared journal and store, independently of which process performs it.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: 'External activity surfaces the same way: a `jazyk compile` run from a terminal, or an [MCP](./mcp.md) agent committing through write tools, moves the lock and the counter, and the GUI renders it live without owning the job. The goal events come from the journal entries at commit, not from the job, so a build run anywhere moves the board.'

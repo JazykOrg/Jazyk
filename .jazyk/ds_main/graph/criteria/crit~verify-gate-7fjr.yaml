@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:verify-gate-7fjr
+requirement: req:verify-gate-rw4z
+statement: In an LLM verification session, attempt done before recording a verdict. It is refused, and recording a current verdict independently clears the goal at the next derivation.
+kind: negative
+source:
+  doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/gate
+  quote: '- An `llm` row resolves when `record_verdict` lands. `mark_goal_done` is validated against the row; a claim without a verdict is rejected naming the gate. A session that recorded and ended without marking still resolves the goal at the next derivation. `mark_goal_failed({goal, reason})` when the implementing files cannot be read or the criteria cannot be followed.'

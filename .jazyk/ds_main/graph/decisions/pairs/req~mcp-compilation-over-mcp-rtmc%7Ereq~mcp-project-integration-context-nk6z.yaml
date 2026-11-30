@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-compilation-over-mcp-rtmc~req:mcp-project-integration-context-nk6z
+verdict: consistent
+statements:
+  req:mcp-compilation-over-mcp-rtmc: cd9e30f8b6f75d26
+  req:mcp-project-integration-context-nk6z: 8d4d5d317a6b9dec

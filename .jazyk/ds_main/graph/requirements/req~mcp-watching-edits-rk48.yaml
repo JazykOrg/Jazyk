@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-watching-edits-rk48
+statement: Agents can edit with their own tools or available project edit tools, with writable chat offering guarded write_document. The next build detects edits through on-disk content hashes.
+entities:
+- ent:mcp-work-loop
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop/watching-edits
+  quote: An agent edits project files with its own tools or the project edit tools the serving exposes. Writable chat offers guarded prose edits through `write_document`. The [dirty set](../compiler/reconciler.md#dirty-set) uses on-disk content hashes, so the next build sees edits from either path. The serving watches so the agent sees their effect before a build.

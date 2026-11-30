@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-jyf6
+statement: The runtime-only serving provides the nine task runtime tools using project settings without compiled graph or document-set tools. Combining another toolset adds its workspace capabilities.
+entities:
+- ent:mcp-server
+- ent:project-settings
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`jazyk mcp runtime`: the nine [task runtime tools](../compiler/task-runtime.md). This serving needs project settings but no compiled graph. It carries the execution instructions and no document-set or graph tools. Combine it with another toolset when the agent also needs that workflow.'

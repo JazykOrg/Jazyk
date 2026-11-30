@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:entity-review
+name: Entity Review
+definition: Entity review judges an entity’s supported definition, references, structural facts, and diagnostics once its authored evidence settles.
+parent: ent:entity
+mentions:
+- doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/gate
+  quote: 'Entity Review: Entity review judges an entity’s supported definition, references, structural facts, and diagnostics once its authored evidence settles.'

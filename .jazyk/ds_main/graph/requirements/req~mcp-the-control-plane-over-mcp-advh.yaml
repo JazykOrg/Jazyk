@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-the-control-plane-over-mcp-advh
+statement: Board `openBy` names agents with each goal open so another agent can choose independent work.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-control-plane-over-mcp
+  quote: The board's `openBy` per goal names the workers with it open, so an agent can pick other work.

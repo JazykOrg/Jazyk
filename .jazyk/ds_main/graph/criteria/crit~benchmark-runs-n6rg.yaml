@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-runs-n6rg
+requirement: req:benchmark-runs-a6g8
+statement: Given an ordinary predefined case runs, it opens one real session for its goal against a sandbox graph.
+given: Given an ordinary predefined case runs,
+then: it opens one real session for its goal against a sandbox graph.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/runs
+  quote: 'A case run is one real [session](../compiler/sessions.md#anatomy) in a sandbox store, holding exactly one goal: the case''s kind on the case''s target.'

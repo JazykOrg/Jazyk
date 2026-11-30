@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-vmbc
+statement: The total in-memory event byte budget evicts the oldest finished job’s events first, with reads falling back to its transcript.
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'The events in memory are bounded in bytes across every retained job: past the bound the oldest finished job''s events leave memory first, and that job answers from its transcript the same way.'

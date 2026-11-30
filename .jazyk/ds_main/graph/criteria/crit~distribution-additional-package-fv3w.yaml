@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-additional-package-fv3w
+requirement: req:distribution-additional-package-t81w
+statement: Inspect Cargo metadata for jazyk-goose-context-management, Apache-2.0, and the jazyk executable target.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: The patched compaction dependency is published as `jazyk-goose-context-management` under its Apache-2.0 license. The installed command remains `jazyk`.

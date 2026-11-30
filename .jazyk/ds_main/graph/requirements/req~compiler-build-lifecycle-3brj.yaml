@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-build-lifecycle-3brj
+statement: When work is no longer ready, checks and docsgen run before the verdict. The next build can resume remaining work.
+entities:
+- ent:build-verdict
+- ent:documentation-generation
+- ent:build
+- ent:deterministic-checks
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: 'When no goal is ready, the deterministic [checks](./compilation.md#checks) run, [docsgen](../consumers/docsgen.md) renders, and the [verdict](./compilation.md#convergence) closes the build: `converged` with its `blocked` and `optional` counts, or `incomplete` with open, failed, blocked, and optional counts. Budget exhaustion parks the leftovers in the build''s progress; the next build derives the same work and resumes it.'

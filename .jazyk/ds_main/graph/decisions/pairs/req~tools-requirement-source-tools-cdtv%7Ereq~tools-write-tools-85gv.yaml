@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-requirement-source-tools-cdtv~req:tools-write-tools-85gv
+verdict: consistent
+statements:
+  req:tools-requirement-source-tools-cdtv: f8be8e461b1a7401
+  req:tools-write-tools-85gv: ef8a64c43ce9f36f

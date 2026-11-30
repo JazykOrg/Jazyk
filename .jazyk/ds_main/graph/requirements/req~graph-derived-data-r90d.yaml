@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-derived-data-r90d
+statement: Limit counts cover requirements, containment, diagram and state-machine sizes. Threshold crossings write change records for their targets.
+entities:
+- ent:structural-limits
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/derived-data
+  quote: 'Limit counts: requirements per entity, children per entity (the scope root''s parentless entities counted under the same limit, the record written on `scope:<scope>`), members and rendered edges per view, participants per sequence view, instances per object view, states per state machine. A count that crosses its node''s threshold writes a `threshold-crossed` record.'

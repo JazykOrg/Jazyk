@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-node-files-amvs~req:graph-storage-layout-5xya
+verdict: consistent
+statements:
+  req:graph-node-files-amvs: 4279d42cccf3d6d5
+  req:graph-storage-layout-5xya: 08d84121f2ac0518

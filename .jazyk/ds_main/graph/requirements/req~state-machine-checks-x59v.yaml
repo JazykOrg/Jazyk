@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:state-machine-checks-x59v
+statement: Report one informational dead-end finding per machine for all states with no outgoing transition. The document owner can acknowledge intentional final states.
+entities:
+- ent:state-machine
+sources:
+- doc: docs/compiler/model/state-machine.md
+  section: /state-machine/checks
+  quote: '- `dead-end-state` (info): a state with no outgoing transition. It is the subject''s final state or a requirements gap; a human acknowledges the former. One diagnostic per machine, the message naming the states.'

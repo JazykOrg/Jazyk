@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:workflows-xyay
+statement: A workflow job runs ordered selected actions for one set. Engine owns execution, traces, results and cancellation independent of the editor page lifetime.
+entities:
+- ent:workflow
+sources:
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows
+  quote: A workflow runs an ordered selection of actions for one document set. The engine owns execution, cancellation, traces, and results. The editor selects actions. A workflow is a job, so closing its page does not stop its engine actions.

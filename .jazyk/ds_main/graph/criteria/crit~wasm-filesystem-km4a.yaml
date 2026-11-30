@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-filesystem-km4a
+requirement: req:wasm-filesystem-w3r1
+statement: Make a browser workspace file mutation. The filesystem sink delivers a mutation to the page for persistence.
+when: Make a browser workspace file mutation.
+then: The filesystem sink delivers a mutation to the page for persistence.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-seams/filesystem
+  quote: '- `enable_fs_sink()` posts every later mutation to the page (below). The tree lives as long as the tab. The page keeps the project beyond it: every mutation is posted to the page, which writes it to [a folder on disk](#a-folder-on-disk) or to [browser storage](#browser-storage), depending on where the project came from.'

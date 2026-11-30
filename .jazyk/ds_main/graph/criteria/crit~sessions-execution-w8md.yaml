@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-execution-w8md
+requirement: req:sessions-execution-dj03
+statement: Given an ACP worker performs a read and an authorized graph write in one session, the read returns promptly, the write remains staged and completion is judged from recorded goal outcomes.
+given: Given an ACP worker performs a read and an authorized graph write in one session,
+then: the read returns promptly, the write remains staged and completion is judged from recorded goal outcomes.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/execution
+  quote: '- Success is read from the store, never from the agent''s word: every goal in the batch is resolved (`mark_goal_done` accepted at commit), failed with a reason (a `goal-failed` diagnostic), or parked. - Read tools answer immediately. Write tools stage mutations. How the agent drives its model between calls is the agent''s business.'

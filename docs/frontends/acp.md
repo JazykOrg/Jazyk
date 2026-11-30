@@ -11,27 +11,26 @@ JetBrains, or jazyk's own [GUI](./gui.md)). An ACP agent is a coding agent (Open
 Claude Code through `claude-agent-acp`, Codex through `codex-acp`, or jazyk's
 [embedded agent](#the-embedded-agent)).
 
-ACP is the single AI path. Compilation, [binding](../consumers/bind.md),
-[generation](../consumers/gen.md), verification judgment, and chat all run as ACP
-sessions against a configured agent: the `[acp]` profile, or the
-[executor](#executors) an override names for a goal kind or a goal class. Jazyk itself
-never calls a model endpoint outside the embedded agent. [MCP](./mcp.md) stays as the
-tool delivery mechanism into sessions, and as the serving for agents that connect on
-their own.
+Native compilation, [binding](../consumers/bind.md), [generation](../consumers/gen.md),
+verification judgment, and ACP chat use sessions with a configured agent. The
+`[acp]` profile or an [executor](#executors) override selects the agent.
+Browser and scoped-workspace workflows run the
+[embedded agent runtime](../compiler/agent-runtime.md) in process.
+[MCP](./mcp.md) supplies session tools and serves agents that connect directly.
 
 ## Roles
 
 Jazyk takes both protocol roles, depending on the direction:
 
-- Client of the downstream agent. For automated work and for the GUI's chat pane,
-  jazyk spawns the configured agent as a subprocess and drives it: it creates
+- Client of the downstream agent. For native automated work and ACP chat in the GUI,
+  jazyk spawns the configured agent as a subprocess and drives it. It creates
   sessions, sends prompts, and consumes the update stream. ACP agents cannot create
   sessions or send prompts, so the automated path must own the client side.
 - Agent toward the IDE. `jazyk acp` is a stdio process an IDE spawns like any other
   ACP agent. It proxies to the downstream agent and adds jazyk on the way through:
   tool injection, doc edit translation, build status. See [the IDE proxy](#the-ide-proxy).
 
-One process that runs builds holds one connection per downstream agent it drives, with
+An ACP build process holds one connection per downstream agent it drives, with
 several sessions open on it: worker sessions up to the profile's `max_sessions`,
 chat and follow sessions beside them. Nothing arbitrates between processes: a CLI run
 beside a GUI works the same board, and commits synchronize them
@@ -69,7 +68,7 @@ whose table shadows it.
 
 The Jazyk proxy owns a stable client conversation ID. The model picker selects
 its chat provider and model through standard ACP session configuration. Choices
-include `setup` (Setup / Add provider), `cloud` (Jazyk Cloud), available ACP agents
+include `setup` (shown as `[Configure]`), `cloud` (Jazyk Cloud), available ACP agents
 such as `claude` and `codex`, and configured endpoint models. Actual model IDs
 reported by an ACP agent appear as `<agent>/<model>`. Names are never invented.
 
@@ -88,8 +87,8 @@ late updates from a replaced session are ignored. Permission and filesystem
 requests retain the client's existing approval path.
 
 Chat provider setup is separate from compiler `[llm]` defaults. A fresh chat with
-no explicitly configured chat provider selects Setup. It does not expose the
-compiler's Ollama or LocalRouter models as chat choices. Setup only supports
+no explicitly configured chat provider selects `[Configure]`. It does not expose the
+compiler's Ollama or LocalRouter models as chat choices. This choice only supports
 provider configuration and picker changes; it cannot run project commands or
 forward work to a model.
 
@@ -99,6 +98,8 @@ browser. Endpoint credentials are entered in the browser setup form, never chat.
 Cloud and endpoint credentials coexist in the private machine chat-provider file.
 An authentication rejection explains which provider needs setup, offers the setup
 flow and does not describe a 401 as a transient error.
+
+ACP chat provider setup: ACP chat provider setup configures the native chat provider and selects conversation-specific routes without starting inference.
 
 ### Claude Code
 
@@ -112,10 +113,15 @@ args = ["--yes", "@agentclientprotocol/claude-agent-acp@0.99.0"]
 
 [acp.agents.claude.env]
 CLAUDECODE = ""
+CLAUDE_CODE_THINKING_DISPLAY = "summarized"
 ```
 
 What the adapter does that a session must account for:
 
+- The built-in profile requests summarized thinking for ACP clients. When the
+  adapter emits a thought chunk, jazyk forwards it to the client. To omit summaries,
+  use a custom `claude` launch profile as above with
+  `CLAUDE_CODE_THINKING_DISPLAY = "omitted"`. Keep `CLAUDECODE` empty in that profile.
 - Claude Code refuses to start inside another Claude Code session. Every process a
   Claude Code session spawns carries `CLAUDECODE=1`, jazyk included when an agent
   drives it, and the adapter's Claude Code inherits it. The refusal reaches jazyk as
@@ -146,6 +152,8 @@ What the adapter does that a session must account for:
   [doc edit delegation](#doc-edit-delegation), and `serve_files` is for agents with no
   editor of their own.
 
+ACP agent profiles: Named ACP profiles define launch commands, environment, file-tool availability and launch precedence.
+
 ## Executors
 
 The `[acp]` profile is the executor for every session unless an override names
@@ -158,7 +166,7 @@ while GC judgment runs on the strongest one available. E.g.:
 agent = "embedded"
 
 [executors]
-gc = "claude-code"               # every GC goal kind
+gc = "claude"                    # every GC goal kind
 reconcile-section = "embedded"   # one compile goal kind
 ```
 
@@ -232,6 +240,8 @@ rest later. A complete rewrite includes the whole file in one call. Append is
 limited to append-oriented artifacts or new output that cannot fit one call.
 These file-tool instructions do not change generation's
 [buffered FILE replies](../consumers/gen.md#dense-entities-generate-in-parts).
+
+ACP embedded agent: The embedded ACP agent adapts the shared runtime to the ACP session lifecycle, MCP connections, model selection and ACP child-turn updates.
 
 ### Choosing a model
 
@@ -374,6 +384,8 @@ What the store serves:
   the store keeps appending to the same conversation file, so a reopened session
   behaves like the one it continues.
 
+ACP conversation replay and steering: ACP conversation replay and steering identify, list, reload and append client transcripts and negotiate ACP steering delivery.
+
 ## Worker sessions
 
 The automated path. For each goal batch the runner:
@@ -419,10 +431,9 @@ The automated path. For each goal batch the runner:
    `mark_goal_failed` calls become `goal` events carrying the justification or the
    reason. The trace, the transcript, and the GUI panels do not care which agent ran
    the session.
-5. Closes the session and waits for the teardown, so an agent that ended its prompt
-   with staged work but no finishing call still lands it: the serving's implicit
-   finish runs on the teardown, under the same gates the
-   [budget path](../compiler/sessions.md#budgets) uses.
+5. Closes the session and waits for teardown. A successful `done` commits the
+   changeset. Session close or cancellation retains accepted staged mutations for
+   [explicit recovery](./mcp.md#recoverable-changesets).
 6. Reads success from the store, never from the agent's word: the commit happened
    inside the MCP serving under its own gates, so the runner attributes the journal
    entries between the session's start and end generations to the batch, and every
@@ -435,8 +446,9 @@ The automated path. For each goal batch the runner:
 
 A session that goes silent is cancelled after an idle timeout (`JAZYK_ACP_IDLE_TIMEOUT`,
 default 1800 seconds). Cancellation follows the protocol: pending permission requests
-are answered `cancelled`, then `session/cancel` goes out. A dead agent holds nothing: work is
-never claimed. The same timeout bounds the calls the host waits on
+are answered `cancelled`, then `session/cancel` goes out. The stop fence releases the
+live attachment and retains staged work. A lost agent's heartbeat expires so retained
+work can be recovered. The same timeout bounds the calls the host waits on
 synchronously: an agent that does not answer `initialize`, `session/new`, or
 `session/close` within it fails that call with a message naming the wait, instead of
 holding the build. The session's own task on the host waits for the `session/close`
@@ -460,6 +472,8 @@ vanished without a word reads `acp host dropped the prompt` (a novel run once pa
 limit"). The host keeps those lines for exactly this: an agent's
 refusal is usually explained only there.
 
+ACP worker sessions: ACP worker sessions configure and run goal workers through the ACP bridge with scoped prompts, transport and outcome recovery.
+
 ## Chat sessions
 
 A chat session is an open conversation with the agent about the project. The injected
@@ -476,20 +490,23 @@ A fact with quote provenance lives in the prose; the graph carries its compiled 
 and the verbatim quote. A chat edit must move both or neither. The four tools are the
 chat form of the [edit paths](../compiler/compilation.md#edit-paths):
 
-- `revise_requirement({id, new_text, statement?})`: locates the requirement's quote
-  in the document, stages the prose replacement and the requirement update
-  (`statement` when given, the new sentence as the quote) as one changeset, and
-  commits them atomically. The document's stored content hash updates in the same
-  commit, so the edit does not dirty the document it just reconciled; downstream
-  goals (`rejudge-pair`, `bind`) derive from the graph change instead.
+- `revise_requirement({id, new_text, statement?, section?, quote?})` replaces
+  the selected sentence and source quote in one atomic changeset. It updates the
+  statement when supplied. A requirement with multiple sources needs a
+  `section` (`doc#section`). Give the exact `quote` when that section has several sources.
+  Other locations stay attached. The commit updates the stored document hash. Downstream goals
+  (`rejudge-pair`, `bind`) derive from the graph change.
 - `add_requirement({doc, section, after_quote?, text, statement, entities})`:
   inserts `text` into the section (after the located `after_quote`, or at the
   section's end) and creates the requirement with `text` as its quote, one changeset.
   The entities must exist; search before naming them.
-- `retract_requirement({id, reason})`: removes the sentence from the prose and
-  deletes the requirement, one changeset. The deletion writes its
-  [change records](../compiler/graph.md#change-records), so a view or instance that
-  referenced the requirement gets a `retrace` goal on the next build.
+- `retract_requirement({id, reason, section?, quote?})` removes the selected
+  sentence and source in one changeset. A requirement with multiple sources needs
+  a `section` (`doc#section`). Give the exact `quote` when that section has several sources.
+  Other locations stay attached. Removing the last source from a quoted requirement deletes the
+  requirement. The deletion writes its
+  [change records](../compiler/graph.md#change-records), so a referencing view or
+  instance gets a `retrace` goal on the next build.
 - `edit_fact({id, field, value, note?, source?, provenance?, decision?})`: any authored field on any node (an
   entity's `definition` or `parent`, an attribute value, a requirement's `edges`, a
   view's members). When the fact is quote-provenanced, the agent proposes the
@@ -503,9 +520,7 @@ chat form of the [edit paths](../compiler/compilation.md#edit-paths):
   inference never implicitly becomes a human decree. A
   [ratification proposal](../compiler/model/diagnostic.md#ratification-proposals)
   follows. The compiler never rewrites a source document without an accepted
-  sentence. An `edit_fact` that names a default view makes it curated: the view
-  stops being default and survives recomputes
-  ([default views](../compiler/model/view.md#membership)).
+  sentence.
 - The prose edit surfaces to the ACP client as a file write plus a diff on the tool
   call, so an IDE shows it in the buffer and the review UI. See
   [doc edit delegation](#doc-edit-delegation) and [edit effects](#edit-effects).
@@ -531,8 +546,8 @@ changed, in one structured record. The dual-write tools, `edit_fact`, and
   title}`. `op` is `added`, `updated`, or `removed`. An added or removed node
   carries `node`, its fields. An updated node carries `changes`, one
   `{field, before, after}` per changed field. Derived relationships and state
-  machines are included, so an edge change also names the link it moved. Default
-  views are left out.
+  machines are included, so an edge change also names the link it moved. Authored
+  views appear when they change.
 - More than 40 graph entries are cut; `truncated` counts the rest.
 
 E.g.:
@@ -593,11 +608,12 @@ Setup and configuration are chat tools too, routed through the same edit delegat
 
 ### Questions in chat
 
-Open diagnostics that carry a [prompt](../compiler/model/diagnostic.md#prompts) are
-the project's standing questions, and a chat session is where they get asked. Each
-one is a blocked goal on the board (an [`answer`](../compiler/goals/answer.md) goal,
-or a [`ratify`](../compiler/goals/ratify.md) goal for a ratification proposal), so
-the build's verdict counts them until they are answered:
+Chat surfaces the project's standing questions. An eligible prompted diagnostic
+opens a human-blocked [`answer`](../compiler/goals/answer.md#created-when) goal.
+A ratification proposal has its own [`ratify`](../compiler/goals/ratify.md) goal.
+The build's verdict counts these goals while they are blocked. A person supplies
+the answer. An `answer` goal whose underlying condition lapses leaves the board
+without an answer.
 
 - On session start, when open prompted diagnostics exist, jazyk sends one summary
   message into the session (count and the top questions with their options), so
@@ -621,15 +637,16 @@ the build's verdict counts them until they are answered:
 
 ### Answer sessions
 
-Answers arriving outside a chat session (an LSP code action, the GUI panel) still
-need a model when they are not suggested edits. Jazyk spawns one focused session for
-the answer, the same shape as a worker session: the `chat` serving injected, the
-prompt carrying the diagnostic, the loaded set for its subjects, the question, and
-the human's reply, with the contract to act on the reply and then resolve or
-re-prompt the diagnostic. The `answer.status` on the node moves `handling` on spawn
-and `handled` or `failed` when the session lands, so every frontend shows the same
-progress from the store. The `answer` goal resolves when the session lands. A
-browser tab spawns nothing: its next build runs the session
+Non-edit replies need model handling. A native reply uses one focused standalone
+answer session when it has neither a chat handler nor
+[accepted input to a named active conversation](../compiler/model/diagnostic.md#answers-during-a-conversation).
+The standalone session has the same shape as a worker session with the `chat` serving
+injected. Its prompt carries the diagnostic, the loaded set for its subjects, the
+question and the human's reply. The handler acts on the reply and resolves or
+re-prompts the diagnostic. Recording the reply sets `answer.status` to `handling`.
+The standalone session records `handled` or `failed` when it lands. Every frontend
+reads its progress from the store. Recording a human reply resolves the `answer` goal.
+A browser tab runs the handling session in its next build
 ([the Inbox in a tab](./wasm.md#the-inbox)).
 
 ### Slash commands
@@ -707,6 +724,8 @@ Jazyk's names win over the downstream agent's. An agent that advertises its own
 `/init` is shadowed inside a jazyk project, which is the intended trade: in a jazyk
 session, `/init` is the project's own setup.
 
+ACP chat commands and updates: ACP chat commands and updates advertise and dispatch proxy commands and encode committed edits, build traces and outcomes in ACP client updates.
+
 ## Plans
 
 Build progress is an ACP plan. The runner publishes one plan entry per goal batch,
@@ -759,6 +778,8 @@ the protocol on stdio; downstream it drives the configured agent. In between:
   session, and because a session's tools are injected when it is created, the agent's
   own jazyk tools arrive with the next session. The reply says so. The IDE's global
   agent entry works everywhere; jazyk lights up only where a project exists.
+
+ACP IDE proxy: The ACP IDE proxy bridges editor clients and configured agents, forwarding updates and delegating session-scoped Jazyk operations and file edits.
 
 ### Doc edit delegation
 
@@ -828,12 +849,14 @@ The clients jazyk writes config for:
 - `cursor`: Cursor's user `settings.json`, under `acp.agents`, read by the same ACP
   Client extension installed from Open VSX (Cursor hosts no ACP agent of its own).
 
-The clients jazyk prints a snippet for, because their config is a program (Neovim's
-Lua, Emacs' Lisp) or another application's private state (the Obsidian plugin's vault
-data), and rewriting either is not jazyk's business: `neovim`, `emacs`, `obsidian`,
-`paseo`, `marimo`.
+- For Paseo, `jazyk acp install --ide paseo` registers the Jazyk provider in the
+  selected Paseo home using the current binary's absolute path. It reloads the
+  existing daemon and verifies that the provider is enabled. The
+  [`jazyk paseo` command](#paseo-client-setup) also accepts an explicit home.
 
-Two rules hold for every written config:
+Jazyk prints setup snippets for `neovim`, `emacs`, `obsidian`, and `marimo`.
+
+The Zed, JetBrains, VS Code, and Cursor entries follow two rules.
 
 - The command is the name the user runs, `jazyk`, whenever that name resolves to this
   same binary on `PATH`; the absolute path only when it does not. A registration
@@ -842,6 +865,8 @@ Two rules hold for every written config:
   comments, trailing commas, formatting, and every other agent survive it. A rerun
   that would change nothing writes nothing; a stale `Jazyk` entry is corrected in
   place rather than duplicated.
+
+ACP registration: ACP registration installs or documents client entries for the Jazyk ACP command and preserves existing client configuration.
 
 ## Protocol versions
 

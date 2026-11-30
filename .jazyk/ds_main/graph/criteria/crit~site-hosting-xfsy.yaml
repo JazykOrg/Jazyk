@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-hosting-xfsy
+requirement: req:site-hosting-qvxh
+statement: Inspect the distribution configuration for the apex and www aliases. Both are covered by the renewing DNS-validated ACM certificate, redirect HTTP to HTTPS and enable compression.
+when: Inspect the distribution configuration for the apex and www aliases.
+then: Both are covered by the renewing DNS-validated ACM certificate, redirect HTTP to HTTPS and enable compression.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/hosting
+  quote: '- The distribution answers for `jazyk.org` and `www.jazyk.org` with an ACM certificate (us-east-1, DNS-validated, auto-renewing), redirects HTTP to HTTPS, and compresses.'

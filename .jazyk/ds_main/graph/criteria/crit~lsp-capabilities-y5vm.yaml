@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-capabilities-y5vm
+requirement: req:lsp-capabilities-dtsb
+statement: Entity hover shows the definition and breadcrumb, no more than one context image, then the child-count link to an authored inside view or level fallback, plus card, requirements, parent-level and pending proposal information when present.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Hover on an entity: the [card](../consumers/docsgen.md#entity-cards) in short, read from the same model docsgen renders. In order: the name with its stereotype and the `definition`; `Sits in`, the breadcrumb as text; the image of the view the entity is used in (the structural level view of the parent''s level, the scope root''s for a parentless entity), embedded as a markdown image whose source is the `file://` URI of the rendered `.svg` at `<out>/derived/diagrams/<kind>/<slug>.svg` ([output layout](../compiler/diagrams.md#output-layout)), captioned with the view id; under it, when the entity has children, a link with the child count. It opens the authored inside view''s [diagram page](../consumers/docsgen.md#diagram-pages) when present and the entity''s containment level page otherwise. The hover embeds at most one image. Then one line links the card, the requirements document with its requirement count, and the parent''s level page when the entity has a parent. A derived or decreed entity''s last line says so and names the pending proposal. Blocks are separated by blank lines, so every markdown renderer keeps them apart.'

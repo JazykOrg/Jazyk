@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:replays-replay-format-z9mr
+requirement: req:replays-replay-format-4bvq
+statement: Given the replay declares a second kind and target that derive in the same fixture, both listed goals can receive outcomes in the replay batch.
+given: Given the replay declares a second kind and target that derive in the same fixture,
+then: both listed goals can receive outcomes in the replay batch.
+kind: positive
+source:
+  doc: docs/benchmark/replays.md
+  section: /replays/replay-format
+  quote: '`goals` (optional): the batch''s other goals, each `{kind, target}`, derived from the same fixture and held in the same session, since a recorded batch holds several (a review batch on f2 held four entities) and a session marks each of them.'

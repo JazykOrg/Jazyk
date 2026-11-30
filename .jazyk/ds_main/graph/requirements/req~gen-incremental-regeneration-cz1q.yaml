@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-incremental-regeneration-cz1q
+statement: An admitted group keeps its session identity across referenced asset changes. The generation gate checks current bytes separately. Resume preserves retained requests and completed current members while requiring new evidence for previously untracked inputs.
+entities:
+- ent:incremental-regeneration
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/incremental-regeneration
+  quote: |-
+    An admitted generation session keeps its identity across referenced input changes and
+    releases that add input fingerprints. Its identity uses the graph facts admitted for
+    the group. Input bytes are checked by the current generation gate, not by the saved
+    session's lookup key. A resumed tool call keeps its retained reply and request identity.
+    An old completed session whose records lack newly recognized input fingerprints
+    continues with a checkpointed generation session for those entities. Already current
+    members remain complete. The old record does not count as current input evidence.
+    The new session must read the supplied inputs and record their current fingerprint.

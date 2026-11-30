@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-setup-avcd
+statement: '`--list` and noninteractive setup print integration state and paths without writing, including AGENTS and trust status.'
+entities:
+- ent:cli-project-setup
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-setup
+  quote: '`--list`: one line per row with its state and its file, nothing written. Off a terminal, bare `jazyk setup` does the same.'

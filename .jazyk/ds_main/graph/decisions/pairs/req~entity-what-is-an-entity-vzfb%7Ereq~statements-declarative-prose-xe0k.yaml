@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:entity-what-is-an-entity-vzfb~req:statements-declarative-prose-xe0k
+verdict: consistent
+statements:
+  req:entity-what-is-an-entity-vzfb: b9eabdf6f346d1b1
+  req:statements-declarative-prose-xe0k: 8466bff0048080a1

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-runners-k90y~req:gen-tests-tie-criteria-to-the-8bqk
+verdict: consistent
+statements:
+  req:gen-runners-k90y: 32e07b66ee8d6649
+  req:gen-tests-tie-criteria-to-the-8bqk: 8661babbb4149c06

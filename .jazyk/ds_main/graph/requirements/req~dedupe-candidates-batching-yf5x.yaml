@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:dedupe-candidates-batching-yf5x
+statement: Batch pairs sharing entities to settle common survivors together. Preview the merge-opened survivor review so it can join by locality.
+entities:
+- ent:garbage-collection-goal
+sources:
+- doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/created-when/batching
+  quote: 'Pairs that share an entity form one locality ([batching](../reconciler.md#batching)): three lookalikes of one concept are judged in one session, so one survivor absorbs the rest instead of three sessions each keeping a different id. A merge staged for one pair previews the `review-entity` it opens on the survivor ([bubbling](../reconciler.md#bubbling)); that review often joins the same session.'

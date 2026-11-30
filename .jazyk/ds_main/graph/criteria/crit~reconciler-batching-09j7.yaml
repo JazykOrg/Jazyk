@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-batching-09j7
+requirement: req:reconciler-batching-6dgv
+statement: Given four eligible adjacent same-document reconcile-section goals fit the context budget, the round budget still limits a single reconcile batch to at most three sections.
+given: Given four eligible adjacent same-document reconcile-section goals fit the context budget,
+then: the round budget still limits a single reconcile batch to at most three sections.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/batching
+  quote: 'The round budget bounds the count too: at least 8 of the session''s 24 rounds per section in the batch, so a reconcile batch holds at most three sections. A batch is one to a handful of goals; the count is a consequence of budget and locality, never a fixed number. Goals the build parked are batched first.'

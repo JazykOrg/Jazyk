@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-native-chat-sign-in-aq1k~req:sessions-provider-reasoning-q7b2
+verdict: consistent
+statements:
+  req:acp-native-chat-sign-in-aq1k: 804ad1f755d475e6
+  req:sessions-provider-reasoning-q7b2: 9a2ea0c1d95cd260

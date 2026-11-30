@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-sub-agent-updates-73d4
+requirement: req:acp-sub-agent-updates-pp6s
+statement: Observe the first update of a child turn. Its prompt appears in a user_message_chunk with started-turn metadata.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/sub-agent-updates
+  quote: |-
+    A turn starts with a `user_message_chunk` carrying the turn's prompt and
+      `_meta.jazyk.agent.turn: "started"`.

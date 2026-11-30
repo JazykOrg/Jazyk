@@ -1,0 +1,26 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-kkp5
+rule: ratification-pending
+severity: info
+subjects:
+- ent:anchor-relocation
+message: ent:anchor-relocation is derived and no document states it.
+reasoning: The Reconciler uses anchor relocation and placement to preserve the sources of facts when sections move or change. These exact source-backed responsibilities preserve existing secondary roles. (from ent:reconciler, req:alignment-anchor-relocation-4zdg, req:alignment-anchor-relocation-9ddy, req:alignment-anchor-relocation-mk90, req:alignment-the-place-anchors-goal-2qgg, req:alignment-the-place-anchors-goal-8m0s, req:alignment-the-place-anchors-goal-bpm3, req:alignment-the-place-anchors-goal-k7vg, req:alignment-what-applies-and-what-173b, req:alignment-what-applies-and-what-97k2, req:alignment-what-applies-and-what-t6gh, req:alignment-what-applies-and-what-vxab, req:alignment-what-applies-and-what-w395)
+lifecycle: resolved
+prompt:
+  question: 'Should docs/compiler/alignment.md state it? "Anchor relocation: The Reconciler uses anchor relocation and placement to preserve the sources of facts when sections move or change."'
+  options:
+  - label: Insert into docs/compiler/alignment.md /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
+    edit:
+      doc: docs/compiler/alignment.md
+      section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
+      old_text: ''
+      new_text: 'Anchor relocation: The Reconciler uses anchor relocation and placement to preserve the sources of facts when sections move or change.'
+  - label: Retract
+    answer: retract
+  freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/alignment.md /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
+  status: applied

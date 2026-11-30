@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-spend-tool-yf7z
+requirement: req:tools-spend-tool-hp7s
+statement: An external MCP worker can record a positive billed whole-batch count with cached input bounded by total. Embedded workers instead record measured provider usage.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/spend-tool
+  quote: |-
+    `report_spend({tokens, cached?})` records what an external agent's run billed for the
+    open batch. A session the embedded agent runs measures its own spend from the response
+    usage ([budgets](./sessions.md#budgets)); a session an external agent drives over MCP
+    ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)) spends tokens only its
+    driver can see, so its journal entry carries none unless the agent says what it billed.
+
+    - `tokens`: the tokens the agent's endpoint billed for this batch, input and output of
+      every round. A whole number above zero.
+    - `cached`: the input tokens among them the endpoint served from its prompt cache.
+      Optional, at most `tokens`.

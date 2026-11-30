@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-when-it-derives-0b14
+statement: A derived grouping with fewer than two children dissolves on a sweep; no fan-out work derives for that condition.
+entities:
+- ent:grouping
+- ent:sweep
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/when-it-derives
+  quote: '- Minimum membership is not a limit row: a derived grouping with fewer than two children dissolves in [the sweep](../graph.md#the-sweep) at commit, so nothing derives for it.'

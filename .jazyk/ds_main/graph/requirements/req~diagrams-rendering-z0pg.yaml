@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-rendering-z0pg
+statement: Docsgen embeds SVG, LSP hover uses a file link, and GUI projects directly from graph facts.
+entities:
+- ent:renderer
+- ent:gui
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/rendering
+  quote: '[Docsgen](../consumers/docsgen.md) embeds `.svg`. The [LSP](../frontends/lsp.md) hover embeds `.svg` through a `file://` link. The [GUI](../frontends/gui.md) draws its projections from the graph directly and reads none of these files.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-p84w
+requirement: req:diagrams-the-emitters-5w9m
+statement: Two entity IDs sharing a display name have distinct stable aliases across rerenders, and the visible display name remains the authored entity name.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: 'Display names are entity `name`s. Where PlantUML needs an identifier beside a quoted name, the emitter derives an alias from the entity id, stable across builds. Distinct ids never share an alias: `ent:a-b` and `ent:a_b` are two elements.'

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decompile-the-self-check-35bc~req:decompile-the-self-check-wjre
+verdict: consistent
+statements:
+  req:decompile-the-self-check-35bc: f35af476b7e86370
+  req:decompile-the-self-check-wjre: dc2eadfe11dd3b65

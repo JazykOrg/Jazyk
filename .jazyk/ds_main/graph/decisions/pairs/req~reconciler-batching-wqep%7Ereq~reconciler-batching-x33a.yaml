@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-batching-wqep~req:reconciler-batching-x33a
+verdict: consistent
+statements:
+  req:reconciler-batching-wqep: d537bfc992f0b58a
+  req:reconciler-batching-x33a: ce8d6ec1a65edb1d

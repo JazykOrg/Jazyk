@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-policy-4mfc
+statement: The context budget is 96000 characters. Status shows loaded items and skill text still in conversation.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/policy
+  quote: The budget is 96000 characters, a registry constant ([budgets](./sessions.md#budgets)). The header counts every loaded item plus the skills rendered this session; an inactive skill keeps its chars, because its text is still in the conversation.

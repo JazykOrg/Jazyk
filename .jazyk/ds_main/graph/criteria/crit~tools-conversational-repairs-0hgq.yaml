@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-conversational-repairs-0hgq
+requirement: req:tools-conversational-repairs-2b28
+statement: Source repair opens generation for the recorded owner before editing. After repair it records changed files and affected tests within that owner scope.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/conversational-repairs
+  quote: |-
+    A source read reports its recorded owner and the `begin_generation` call needed
+    before repair when the current session does not already own that component group. The agent claims that entity before writing and records generation
+    after the requested files and their directly affected tests are repaired. Recording
+    ends the claim. A narrow repair does not authorize unrelated goals or deployment.

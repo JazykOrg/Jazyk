@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-gswn
+statement: Use one toolchain per deliverable. The first generation or binding session that needs the medium establishes it, and later sessions reuse it. Generation packages carry the ledger’s run commands so workers follow the established test runner and build conventions.
+entities:
+- ent:deliverable-build
+- ent:binding
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - One toolchain per deliverable. The first generation or binding session that needs
+      the medium establishes its toolchain. Later sessions reuse the settled choice.
+      Generation packages carry the ledger's run commands, so a worker follows the
+      existing test runner and build conventions.

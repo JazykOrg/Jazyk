@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-yz30
+statement: '`GET /api/views/{id}/page` renders JSON diagram identity, level, drawn entities, flow steps and nearby views using the shared diagram-page model.'
+entities:
+- ent:gui-graph-inspection
+- ent:diagram
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/views/{id}/page`: the view''s [diagram page](../consumers/docsgen.md#diagram-pages) as JSON: `id`, `kind`, `title`, `level` (the level target and its breadcrumb), `drawn` (`{id, name, stereotype, levelView}` in drawing order), `steps` (flow kinds: `{requirement, statement, from, to}`), and `around` (`{sameLevel, above, below}` as view ids).'

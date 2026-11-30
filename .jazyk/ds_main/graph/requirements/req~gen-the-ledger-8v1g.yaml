@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-ledger-8v1g
+statement: An unreadable ledger refuses saving rather than replacing the damaged artifact. A legacy single-file ledger loads and splits into row files on save.
+entities:
+- ent:generation-ledger
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger
+  quote: |-
+    A ledger
+    file that exists but does not parse is reported, the ledger reads as empty, and every
+    path that would save it refuses, so a torn or hand-broken file is never replaced by an
+    empty one. Repair or remove the file; `jazyk test --audit` then rebuilds what the
+    artifacts carry. A ledger written whole into `gen/ledger.yaml` (store version 3) loads
+    as it is and is split by its next save.

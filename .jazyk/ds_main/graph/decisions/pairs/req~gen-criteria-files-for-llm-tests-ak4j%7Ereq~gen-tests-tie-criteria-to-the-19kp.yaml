@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-criteria-files-for-llm-tests-ak4j~req:gen-tests-tie-criteria-to-the-19kp
+verdict: consistent
+statements:
+  req:gen-criteria-files-for-llm-tests-ak4j: 4993d7ffc81ab597
+  req:gen-tests-tie-criteria-to-the-19kp: 52600cf789092d4b

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:place-anchors-what-the-model-74p9~req:ratify-3e24
+verdict: consistent
+statements:
+  req:place-anchors-what-the-model-74p9: c3f48d3c83d968ce
+  req:ratify-3e24: f6d74b6a11cda773

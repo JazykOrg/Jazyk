@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-compile-and-garbage-xrdg
+statement: The scheduler can run ready GC goals where their cone settled and records one trace line per burst.
+entities:
+- ent:scheduler
+- ent:garbage-collection-goal
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: |-
+    The scheduler runs ready GC goals in their cone, often in the session that just finished the cone
+    ([bubbling](./reconciler.md#bubbling)). The trace prints one line per burst.

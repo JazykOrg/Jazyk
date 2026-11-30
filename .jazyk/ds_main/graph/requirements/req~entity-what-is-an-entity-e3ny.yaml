@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:entity-what-is-an-entity-e3ny
+statement: Mint concepts only when requirements are about them. Explain detail in requirements first and represent authored part structure as containment. Abstracted groupings carry derived provenance until stated.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/model/entity.md
+  section: /entity/what-is-an-entity
+  quote: 'Entities exist because requirements need them. If no statement is about a concept, it is not an entity. [`reconcile-section` sessions](../goals/reconcile-section.md) extract requirements first and mint entities only as those requirements need them. Granularity guidance: attach detail to a requirement before minting a sub-entity. "The Shopping Cart shows a line-item count" is a requirement on `ent:shopping-cart`, not a new `ent:line-item-count`. Mint the sub-entity only when statements are about it directly. Structure the documents state ("the shop consists of the order service and the inventory service") is [containment](#containment). Structure invented to tame scale comes from the [`abstract-entity` goal](../goals/abstract-entity.md) and carries `derived` provenance until the documents state it. An entity minted to hold a level of the tree is a [grouping](#groupings).'

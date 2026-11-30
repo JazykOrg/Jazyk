@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-acp-bridge-dspy
+requirement: req:compiler-the-acp-bridge-g6hk
+statement: Open an embedded-agent build in a browser or scoped workspace. It executes the embedded runtime in process without a separate ACP process.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-acp-bridge
+  quote: |-
+    Browser and scoped-workspace builds use the [embedded runtime](./agent-runtime.md)
+    in process.

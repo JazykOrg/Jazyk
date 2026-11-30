@@ -234,7 +234,7 @@ pub(super) async fn judge_llm_criteria(
     } else {
         "fail"
     };
-    mark_llm(
+    super::mark::mark_llm_with_origin(
         store,
         rid,
         verdict,
@@ -242,6 +242,7 @@ pub(super) async fn judge_llm_criteria(
         Some("Each LLM criterion was inspected separately."),
         Some(&json!(results)),
         gs,
+        crate::gen::EvidenceOrigin::EngineObserved,
     )
     .map_err(JudgmentError::Invalid)
 }
@@ -252,11 +253,13 @@ pub(super) fn record_llm_failure(store: &Store, rid: &str, error: &str) -> Resul
     if let Some(row) = ledger.requirements.get_mut(rid) {
         if row.test.kind == "llm" {
             row.verdict = "none".into();
+            row.evidence_origin = None;
             row.exit_code = None;
             row.evidence = Some(error.into());
         }
         for test in row.tests.values_mut().filter(|t| t.test.kind == "llm") {
             test.verdict = "none".into();
+            test.evidence_origin = None;
             test.exit_code = None;
             test.last_run = Some(now_iso());
             test.evidence = Some(crate::llm::truncate(error, 400));

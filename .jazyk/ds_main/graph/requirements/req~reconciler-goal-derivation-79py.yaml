@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-goal-derivation-79py
+statement: A goal derivation builds document order, containment, incidence and referrer indices once and uses them across goals.
+entities:
+- ent:goal-derivation
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation
+  quote: A derivation builds its [derived indices](./graph.md#derived-data) (document order, parent to children, entity to requirements, the referrer index of the cone walk) once from the store and reads them for every goal; it stores none of them.

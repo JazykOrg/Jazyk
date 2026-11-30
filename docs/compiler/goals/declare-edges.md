@@ -62,7 +62,8 @@ anything else is `bad-evidence`), and the harness checks:
 - `declared`: a staged `update_requirement` on the target carries `edges` with at least
   one edge (`edges-unbacked` otherwise). Every edge has a `type`: an untyped edge is
   refused under this goal, because judging the type is the goal. `a` and `b` are distinct and among the requirement's
-  `entities`; `cardinality`, when given, is one of `1`, `0..1`, `1..*`, `*`
+  `entities`. If given, `cardinality` is `*`, a nonnegative integer count such as
+  `1` or `4`, or a range such as `0..1`, `1..*`, or `2..3`
   ([validation gates](../graph.md#validation-gates)). The call passes neither `section`
   nor `quote`: those re-anchor the provenance to another sentence.
   The harness judges each requirement's edges as the changeset will leave them: a
@@ -116,7 +117,7 @@ The hint computer emits, per goal:
 ## What the model sees
 
 The goal block in the [session prompt](../sessions.md#the-prompt) carries the contract
-paragraph from [`./prompts/declare-edges.md`](./prompts/declare-edges.md), the change in
+paragraph from [`prompts/goals/declare-edges.md`](./prompts/goals/declare-edges.md), the change in
 one line, the gate in one line, and the hints. E.g.:
 
 ```text

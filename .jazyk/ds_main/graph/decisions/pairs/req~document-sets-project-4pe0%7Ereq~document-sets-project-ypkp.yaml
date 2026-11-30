@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-project-4pe0~req:document-sets-project-ypkp
+verdict: consistent
+statements:
+  req:document-sets-project-4pe0: be4e32fd488bb0d4
+  req:document-sets-project-ypkp: 1b21c539d46200ad

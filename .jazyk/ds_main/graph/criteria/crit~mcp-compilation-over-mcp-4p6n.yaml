@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-4p6n
+requirement: req:mcp-compilation-over-mcp-7edj
+statement: Opening a compile batch reloads the store, aligns section state in memory and creates a changeset before returning the batch, prompt, goal IDs and loaded-set status.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: The claim reloads the store, syncs the section trees in memory, opens a changeset, assembles the [session prompt](../compiler/sessions.md#the-prompt) for the batch as `instructions` (ending in the [`serving-protocol.md`](../compiler/goals/prompts/session/serving-protocol.md.mustache) line, since the batch is already claimed when the agent reads it), and returns the batch id, its goals, and the status block of the initially [loaded set](../compiler/context.md#the-loaded-set) as `package` (the items' text travels inside `instructions`, under `## Loaded`, as in every session prompt).

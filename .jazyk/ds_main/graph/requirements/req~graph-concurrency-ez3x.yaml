@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-concurrency-ez3x
+statement: In-memory stores serialize on their single thread using an owned marker. Nested acquires retain that owner and stale markers can be adopted.
+entities:
+- ent:graph-commit-protocol
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/concurrency
+  quote: A store in an in-memory workspace (the [browser engine](../frontends/wasm.md), a hosted workspace) belongs to one thread, so its `.lock` is an in-memory marker that thread owns. Concurrent work there interleaves on that thread, and its commits are serial by construction. A nested acquire on that thread proceeds and leaves the marker to its holder; a marker no holder on the thread owns (a snapshot carried it in) is taken over at once. Releasing removes only the marker the releaser owns.

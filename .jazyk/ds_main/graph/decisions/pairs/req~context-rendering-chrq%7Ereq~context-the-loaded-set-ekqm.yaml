@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-rendering-chrq~req:context-the-loaded-set-ekqm
+verdict: consistent
+statements:
+  req:context-rendering-chrq: f2194fad75976722
+  req:context-the-loaded-set-ekqm: 45a9173c0468df76

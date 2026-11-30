@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-groupings-54gm
+statement: Grouping proposals target the parent’s document or the root document. Ratification gives the grouping quote provenance.
+entities:
+- ent:grouping
+- ent:documentation
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: 'A grouping is invented until ratified. Its ratification proposal phrases it as prose for the document that owns its parent, or for the front door when the grouping is top-level: the compiler proposes the architecture chapter the documents never wrote. Accepting the proposal flips the grouping to quote provenance, and it becomes a stated entity. See'
+- doc: docs/compiler/model/entity.md
+  section: /entity/groupings
+  quote: '- Ratification. The grouping''s [ratification proposal](./diagnostic.md#ratification-proposals) phrases it as prose for the document that owns its parent, or for the front door when the grouping is top-level. Accepting it makes the grouping a stated entity.'

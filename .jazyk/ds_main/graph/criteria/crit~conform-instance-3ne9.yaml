@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:conform-instance-3ne9
+requirement: req:conform-instance-h5ej
+statement: Inspect the board for an instance whose conformance judgment is due. A mandatory tier-two goal names that instance and opens with the conformance skill.
+kind: positive
+source:
+  doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal
+  quote: '- Class: compile. Mandatory. Readiness tier 2. - Unit: one instance entity. Goal id `g:conform-instance:ent:<slug>`, e.g. `g:conform-instance:ent:ana`. - Skill: [`conformance`](../skills/conformance.md).'

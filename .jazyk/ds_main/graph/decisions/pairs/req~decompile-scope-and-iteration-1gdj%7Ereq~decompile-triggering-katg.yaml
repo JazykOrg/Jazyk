@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decompile-scope-and-iteration-1gdj~req:decompile-triggering-katg
+verdict: consistent
+statements:
+  req:decompile-scope-and-iteration-1gdj: 7f0832998bd9d099
+  req:decompile-triggering-katg: 030eabb41123ef12

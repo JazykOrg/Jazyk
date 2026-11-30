@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-sub-agent-updates-nv50
+requirement: req:acp-sub-agent-updates-wfwn
+statement: Cancel a child with descendants and verify the addressed branch stops. Delete it and verify that branch also leaves the displayed tree.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/sub-agent-updates
+  quote: |-
+    `_meta.jazyk.cancelAgent: true` stops the sub-agent and its descendants.
+    - `_meta.jazyk.deleteAgent: true` stops the sub-agent and its descendants and
+      removes them from the tree.

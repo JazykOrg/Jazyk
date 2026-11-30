@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-outputs-p6fx~req:gen-criteria-files-for-llm-tests-ak4j
+verdict: consistent
+statements:
+  req:compiler-outputs-p6fx: 7ad552862eaa6082
+  req:gen-criteria-files-for-llm-tests-ak4j: 4993d7ffc81ab597

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-tiers-1avx
+statement: Alignment is immediately ready. Extraction waits for alignment, the document link level and remaining document proposals. Judgment waits for extraction and alignment.
+entities:
+- ent:readiness
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/tiers
+  quote: '| 0 | `place-anchors` | always | | 1 | `reconcile-section` | no tier 0 goal is open or parked; the document''s link level is reached; the document has no `alignment-pending` finding | | 2 | `rejudge-pair`, `review-entity`, `retrace`, `conform-instance` | no tier 0 or 1 goal is open or parked |'

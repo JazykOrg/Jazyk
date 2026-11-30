@@ -131,6 +131,7 @@ pub const TOOLS: [&str; 9] = [
 ];
 pub const MAX_BYTES: usize = 48 * 1024 * 1024;
 pub const MAX_FILES: usize = 8192;
+const RECEIPT_RUNTIME: &str = "Report-only runs require native local Podman.";
 fn image() -> String {
     "python:3.12-slim".into()
 }
@@ -166,6 +167,8 @@ pub struct Task {
     pub cache: Vec<String>,
     #[serde(default)]
     pub reports: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub receipt_inputs: Option<Vec<String>>,
 }
 impl Task {
     pub fn validate(&self) -> Result<(), String> {
@@ -234,6 +237,29 @@ impl Task {
                     .literal_separator(true)
                     .build()
                     .map_err(|e| format!("Task {} {field} pattern {pattern:?}: {e}", self.id))?;
+            }
+        }
+        if let Some(paths) = &self.receipt_inputs {
+            if paths.is_empty() || paths.len() > MAX_FILES {
+                return Err("receipt_inputs needs between 1 and 8192 paths.".into());
+            }
+            if self.reports.is_empty() || !self.cache.is_empty() || !self.products.is_empty() {
+                return Err(
+                    "receipt_inputs requires reports and excludes cache and products.".into(),
+                );
+            }
+            let mut unique = BTreeSet::new();
+            for path in paths {
+                if !safe_path(path)
+                    || protected(path)
+                    || matches(&self.reports, path)
+                    || !unique.insert(path)
+                    || path
+                        .split('/')
+                        .any(|part| matches!(part, "node_modules" | "target" | ".cache"))
+                {
+                    return Err(format!("Invalid or repeated receipt input `{path}`."));
+                }
             }
         }
         Ok(())
@@ -338,6 +364,9 @@ pub fn edit(source: &str, tasks: &[Task]) -> Result<String, String> {
             .unwrap_or_default();
         for (key, value) in fresh.iter() {
             table.insert(key, value.clone());
+        }
+        if task.receipt_inputs.is_none() {
+            table.remove("receipt_inputs");
         }
         entries.push(table);
     }
@@ -456,6 +485,55 @@ pub fn snapshot(root: &Path) -> Result<BTreeMap<String, String>, String> {
     walk(root, root, &mut files, &mut 0, &products, false)?;
     Ok(files)
 }
+
+pub(crate) fn capture_inputs(root: &Path, task: &Task) -> Result<BTreeMap<String, String>, String> {
+    let Some(paths) = &task.receipt_inputs else {
+        return snapshot(root);
+    };
+    #[cfg(not(target_arch = "wasm32"))]
+    if !crate::vfs::is_scoped() {
+        return selected_inputs(root, paths);
+    }
+    let _ = paths;
+    Err(RECEIPT_RUNTIME.into())
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn selected_inputs(root: &Path, paths: &[String]) -> Result<BTreeMap<String, String>, String> {
+    use std::{fs, io::Read};
+
+    let mut files = BTreeMap::new();
+    let mut remaining = MAX_BYTES;
+    for relative in paths {
+        let path = root.join(relative);
+        let unavailable =
+            || format!("Receipt input `{relative}` is missing or is not a project file.");
+        if path
+            .ancestors()
+            .take_while(|p| *p != root)
+            .any(crate::vfs::is_symlink)
+            || path
+                .ancestors()
+                .skip(1)
+                .take_while(|p| *p != root)
+                .any(|dir| dir.join(".jazyk/jazyk.toml").exists())
+            || !fs::symlink_metadata(&path).is_ok_and(|metadata| metadata.is_file())
+        {
+            return Err(unavailable());
+        }
+        let file = fs::File::open(&path).map_err(|e| format!("Receipt input `{relative}`: {e}"))?;
+        let mut data = Vec::new();
+        file.take(remaining as u64 + 1)
+            .read_to_end(&mut data)
+            .map_err(|e| format!("Receipt input `{relative}`: {e}"))?;
+        remaining = remaining
+            .checked_sub(data.len())
+            .ok_or("Receipt input exceeds 48 MiB.")?;
+        files.insert(relative.clone(), STANDARD.encode(data));
+    }
+    Ok(files)
+}
+
 pub fn input_hash(files: &BTreeMap<String, String>) -> String {
     digest(&serde_json::to_vec(files).unwrap())
 }
@@ -558,19 +636,22 @@ fn ledger_uses(ledger: &crate::gen::Ledger) -> std::collections::BTreeSet<String
 
 // Remove session-owned tasks no ledger uses, through the configuration lock and
 // revision check. A task is session-owned only while its definition still matches
-// the recorded one, so an author's edit or re-creation makes it the author's. `own`
-// is the sweeping build's out (its ledger counts even under --out); every other set
-// with a session at work keeps its tasks. Returns the removed ids.
+// the recorded one, so an author's edit or re-creation makes it the author's. The
+// closing build's ledger counts even under --out. Any other active worker keeps its
+// set's tasks, including workers on the closing build's output. Returns the removed ids.
 // Mirrors docs/consumers/gen.md#session-tasks-are-swept-when-unused.
-pub fn sweep_unused(root: &Path, own: Option<&Path>) -> Result<Vec<String>, String> {
+pub fn sweep_unused(
+    root: &Path,
+    closing: Option<&crate::control::BuildGuard>,
+) -> Result<Vec<String>, String> {
     let workspace = crate::document_sets::Workspace::load(root).map_err(|(_, e)| e)?;
     let mut outs = Vec::new();
     for set in &workspace.sets {
         outs.push(workspace.resolve(Some(&set.id)).map_err(|(_, e)| e)?.out);
     }
-    if let Some(own) = own {
-        if !outs.iter().any(|o| o == own) {
-            outs.push(own.to_path_buf());
+    if let Some(closing) = closing {
+        if !outs.iter().any(|out| out == closing.output()) {
+            outs.push(closing.output().to_path_buf());
         }
     }
     let mut ledgers = Vec::new();
@@ -582,7 +663,9 @@ pub fn sweep_unused(root: &Path, own: Option<&Path>) -> Result<Vec<String>, Stri
         }
         // A set with a session at work (a goal or entity lease, or another build)
         // may be about to bind the tasks it owns: they all count as used.
-        let busy = Some(out.as_path()) != own && !crate::control::leases(out).is_empty();
+        let busy = crate::control::leases(out)
+            .iter()
+            .any(|lease| !closing.is_some_and(|closing| closing.owns_lease(out, lease)));
         ledgers.push((out, ledger, busy));
     }
     if ledgers.iter().all(|(_, l, _)| l.tasks.is_empty()) {
@@ -646,6 +729,24 @@ fn call_impl(
     if !TOOLS.contains(&name) {
         return Err("Unknown runtime operation.".into());
     }
+    if name == "run_task" {
+        let fields = args
+            .as_object()
+            .ok_or("run_task requires an arguments object.")?;
+        if let Some(field) = fields.keys().find(|field| {
+            !matches!(
+                field.as_str(),
+                "task_id"
+                    | "expected_revision"
+                    | "operation_key"
+                    | "size"
+                    | "timeout_seconds"
+                    | "wait"
+            )
+        }) {
+            return Err(format!("run_task does not accept the `{field}` argument."));
+        }
+    }
     if !matches!(name, "task_context" | "update_tasks" | "run_task") {
         let mut request = args.clone();
         if !request.is_object() {
@@ -699,6 +800,14 @@ fn call_impl(
             task.timeout_seconds = seconds;
         };
         task.validate()?;
+        if task.receipt_inputs.is_some()
+            && (cfg!(target_arch = "wasm32")
+                || crate::vfs::is_scoped()
+                || std::env::var_os("JAZYK_RUNTIME_URL").is_some()
+                || std::env::var("JAZYK_CONTAINER_ENGINE").as_deref() != Ok("podman"))
+        {
+            return Err(RECEIPT_RUNTIME.into());
+        }
         wait_seconds = task.timeout_seconds + 600;
         if args["expected_revision"].as_str() != Some(digest(source.as_bytes()).as_str()) {
             return Err("Task settings changed. Reload task_context before running.".into());
@@ -713,7 +822,7 @@ fn call_impl(
         if !crate::vfs::is_scoped() && std::env::var_os("JAZYK_RUNTIME_URL").is_some() {
             remote::validate_host(root)?;
         }
-        let files = snapshot(root)?;
+        let files = capture_inputs(root, &task)?;
         request["input_digest"] = json!(input_hash(&files));
         request["files"] = json!(files);
         request["task"] = json!(task);
@@ -1047,6 +1156,22 @@ fn dispatch(root: &Path, request: &Value) -> Result<Value, String> {
         Err("Connect a local engine or Cloud to execute tasks.".into())
     }
 }
+pub(crate) struct BindingRun {
+    pub(crate) task: Task,
+    pub(crate) inputs: BTreeMap<String, String>,
+    pub(crate) fingerprint: String,
+    pub(crate) result: Value,
+}
+
+pub(crate) fn retained_binding_run(root: &Path, id: &str) -> Result<BindingRun, String> {
+    #[cfg(not(target_arch = "wasm32"))]
+    if !crate::vfs::is_scoped() {
+        return local::binding_run(root, id);
+    }
+    let _ = (root, id);
+    Err("Binding run receipts require the native local runtime.".into())
+}
+
 #[cfg(not(target_arch = "wasm32"))]
 pub fn remote_watch(root: &Path, id: &str) -> Result<(), String> {
     remote::watch(root, id)
@@ -1240,14 +1365,32 @@ mod tests {
             ),
         )
         .unwrap();
-        // A set with a session at work keeps every task it owns.
+        // An active worker protects its set's tasks even when it shares the
+        // closing build's output.
+        let project = crate::project::Project {
+            root: root.clone(),
+            ..Default::default()
+        };
+        let closing = crate::control::begin_internal_build(&project, &out, "sweep").unwrap();
         crate::control::claim(&out, "req:a-9", "worker-b").unwrap();
-        assert!(sweep_unused(&root, Some(&root.join("other-build")))
-            .unwrap()
-            .is_empty());
+        assert!(sweep_unused(&root, Some(&closing)).unwrap().is_empty());
+        assert!(crate::gen::Ledger::load(&out).tasks.contains_key("old"));
+        let other_output =
+            crate::control::begin_internal_build(&project, &root.join("other-build"), "sweep")
+                .unwrap();
+        assert!(sweep_unused(&root, Some(&other_output)).unwrap().is_empty());
+        drop(other_output);
         crate::control::release_lease(&out, "req:a-9", "worker-b");
+        let peer = crate::control::begin_internal_build(&project, &out, "sweep").unwrap();
+        assert!(sweep_unused(&root, Some(&closing)).unwrap().is_empty());
+        assert!(crate::gen::Ledger::load(&out).tasks.contains_key("old"));
+        drop(peer);
         // Only the unused session task goes, and its record ends with it.
-        assert_eq!(sweep_unused(&root, None).unwrap(), vec!["old".to_string()]);
+        assert_eq!(
+            sweep_unused(&root, Some(&closing)).unwrap(),
+            vec!["old".to_string()]
+        );
+        drop(closing);
         let (text, kept) = load(&root).unwrap();
         assert_eq!(
             kept.iter().map(|t| t.id.as_str()).collect::<Vec<_>>(),
@@ -1286,10 +1429,17 @@ mod tests {
             format!("requirements:\n  req:a-1:\n{}", row("task:suite")),
         )
         .unwrap();
-        assert!(sweep_unused(&root, Some(&other)).unwrap().is_empty());
+        let override_build =
+            crate::control::begin_internal_build(&project, &other, "sweep").unwrap();
+        assert!(sweep_unused(&root, Some(&override_build))
+            .unwrap()
+            .is_empty());
         // An unreadable ledger proves nothing unused.
         crate::vfs::write(other.join("gen/ledger.yaml"), "tasks: [unclosed").unwrap();
-        assert!(sweep_unused(&root, Some(&other)).unwrap().is_empty());
+        assert!(sweep_unused(&root, Some(&override_build))
+            .unwrap()
+            .is_empty());
+        drop(override_build);
         assert_eq!(
             sweep_unused(&root, None).unwrap(),
             vec!["suite".to_string()]
@@ -1360,6 +1510,81 @@ mod tests {
         tasks.push(tasks[0].clone());
         assert!(edit(CONFIG, &tasks).is_err());
     }
+
+    #[test]
+    fn receipt_settings_require_an_explicit_report_only_selection() {
+        let original = definitions(CONFIG).unwrap();
+        assert!(serde_json::to_value(&original[0]).unwrap()["receipt_inputs"].is_null());
+        let scoped = format!("{CONFIG}receipt_inputs=['src/cart.rs', 'tests/cart.rs']\n");
+        let tasks = definitions(&scoped).unwrap();
+        assert_eq!(
+            tasks[0].receipt_inputs.as_deref().unwrap(),
+            ["src/cart.rs", "tests/cart.rs"]
+        );
+        let restored = edit(&scoped, &original).unwrap();
+        assert!(!restored.contains("receipt_inputs"));
+        assert_eq!(definitions(&restored).unwrap(), original);
+
+        for suffix in [
+            "receipt_inputs=[]",
+            "receipt_inputs=['src/cart.rs','src/cart.rs']",
+            "receipt_inputs=['../other.rs']",
+            "receipt_inputs=['.jazyk/jazyk.toml']",
+            "receipt_inputs=['target/old.xml']",
+            "receipt_inputs=['tests/cart.rs']\ncache=['.cache/**']",
+            "receipt_inputs=['tests/cart.rs']\nproducts=['dist/**']",
+        ] {
+            assert!(
+                definitions(&format!("{CONFIG}{suffix}")).is_err(),
+                "{suffix}"
+            );
+        }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn receipt_capture_only_seals_selected_regular_project_files() {
+        use std::{fs, os::unix::fs::symlink};
+
+        let directory = tempfile::tempdir().unwrap();
+        let root = directory.path();
+        fs::create_dir(root.join("src")).unwrap();
+        let mut task = definitions(CONFIG).unwrap().remove(0);
+        task.receipt_inputs = Some(vec!["test.sh".into(), "src/cart.rs".into()]);
+        task.validate().unwrap();
+        fs::write(root.join("src/cart.rs"), "original").unwrap();
+        assert!(capture_inputs(root, &task).unwrap_err().contains("test.sh"));
+        fs::write(root.join("test.sh"), "test").unwrap();
+        let original = capture_inputs(root, &task).unwrap();
+        assert_eq!(
+            original.keys().map(String::as_str).collect::<Vec<_>>(),
+            ["src/cart.rs", "test.sh"]
+        );
+        let digest = input_hash(&original);
+        for content in ["unrelated", "changed unrelated"] {
+            fs::write(root.join("unused.txt"), content).unwrap();
+            assert_eq!(input_hash(&capture_inputs(root, &task).unwrap()), digest);
+        }
+        fs::remove_file(root.join("unused.txt")).unwrap();
+        assert_eq!(input_hash(&capture_inputs(root, &task).unwrap()), digest);
+        fs::write(root.join("src/cart.rs"), "changed").unwrap();
+        assert_ne!(input_hash(&capture_inputs(root, &task).unwrap()), digest);
+        fs::remove_file(root.join("src/cart.rs")).unwrap();
+        assert!(capture_inputs(root, &task)
+            .unwrap_err()
+            .contains("src/cart.rs"));
+        symlink("../test.sh", root.join("src/cart.rs")).unwrap();
+        assert!(capture_inputs(root, &task).is_err());
+        fs::remove_file(root.join("src/cart.rs")).unwrap();
+        fs::write(root.join("src/cart.rs"), "original").unwrap();
+        fs::create_dir(root.join("src/.jazyk")).unwrap();
+        fs::write(root.join("src/.jazyk/jazyk.toml"), "version=1").unwrap();
+        assert!(capture_inputs(root, &task).is_err());
+        symlink("src", root.join("alias")).unwrap();
+        task.receipt_inputs = Some(vec!["alias/cart.rs".into()]);
+        assert!(capture_inputs(root, &task).is_err());
+    }
+
     #[test]
     fn protected_and_globs() {
         assert!(!input_allowed(".aws/credentials"));
@@ -1393,6 +1618,26 @@ mod tests {
         task.cache = vec!["../outside".into()];
         let error = task.validate().unwrap_err();
         assert!(error.contains("cache") && error.contains("../outside"));
+    }
+
+    #[test]
+    fn task_update_refuses_traversal_product_without_saving_settings() {
+        let root = Path::new("/project");
+        let config = format!("version=1\n{CONFIG}");
+        let files = BTreeMap::from([(".jazyk/jazyk.toml".into(), config.as_bytes().to_vec())]);
+        let _scope = crate::vfs::Scope::enter(&files);
+        let mut tasks = definitions(&config).unwrap();
+        tasks[0].products = vec!["../outside.txt".into()];
+        let error = call(
+            root,
+            "update_tasks",
+            &json!({"expected_revision":digest(config.as_bytes()),"tasks":tasks}),
+        )
+        .unwrap_err();
+        assert!(error.contains("test"), "{error}");
+        assert!(error.contains("products"), "{error}");
+        assert!(error.contains("../outside.txt"), "{error}");
+        assert_eq!(load(root).unwrap().0, config);
     }
 }
 
@@ -2039,6 +2284,7 @@ pub fn import_evidence(
         {
             let (verdict, observed) = case_verdict(result, &test.test.name);
             test.verdict = verdict.into();
+            test.evidence_origin = crate::gen::EvidenceOrigin::EngineObserved.for_verdict(verdict);
             test.last_run = Some(crate::verify::now_iso());
             test.exit_code = result["exit_code"].as_i64().map(|n| n as i32);
             test.evidence = Some(format!("run {run_id}: {observed}"));
@@ -2050,6 +2296,7 @@ pub fn import_evidence(
         if row.test.kind == "programmatic" && row.test.run == reference {
             let (verdict, observed) = case_verdict(result, &row.test.name);
             row.verdict = verdict.into();
+            row.evidence_origin = crate::gen::EvidenceOrigin::EngineObserved.for_verdict(verdict);
             row.evidence = Some(format!("run {run_id}: {observed}"));
             row.last_run = Some(crate::verify::now_iso());
             row.exit_code = result["exit_code"].as_i64().map(|n| n as i32);
@@ -2334,7 +2581,8 @@ pub fn task_schema() -> Value {
         "env":{"type":"object","additionalProperties":{"type":"string"},"description":"Non-secret environment values"},
         "products":{"type":"array","items":{"type":"string"},"description":"Project-relative globs for generated files to retain"},
         "cache":{"type":"array","items":{"type":"string"},"description":"Disposable files restored before the command and saved only after success"},
-        "reports":{"type":"array","items":{"type":"string"},"description":"Fresh JUnit XML output globs for per-case evidence; do not repeat a pattern in products or cache"}
+        "reports":{"type":"array","items":{"type":"string"},"description":"Fresh JUnit XML output globs for per-case evidence; do not repeat a pattern in products or cache"},
+        "receipt_inputs":{"type":"array","minItems":1,"maxItems":8192,"uniqueItems":true,"items":{"type":"string"},"description":"Exact project-relative files for a report-only native local Podman run"}
     }})
 }
 
@@ -2540,6 +2788,9 @@ mod default_timeout_tests {
     fn new_tasks_allow_cold_builds_and_keep_explicit_shorter_deadlines() {
         let mut value = serde_json::json!({"id":"build","name":"Build","description":"Build source","command":"cargo build --locked"});
         let task: Task = serde_json::from_value(value.clone()).unwrap();
+        assert_eq!(task.image, "python:3.12-slim");
+        assert_eq!(task.cwd, ".");
+        assert_eq!(task.size, "small");
         assert_eq!(task.timeout_seconds, 1800);
         value["timeout_seconds"] = serde_json::json!(90);
         let task: Task = serde_json::from_value(value).unwrap();

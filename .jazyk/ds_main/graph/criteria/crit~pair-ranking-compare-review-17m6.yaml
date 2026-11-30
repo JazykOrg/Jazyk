@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pair-ranking-compare-review-17m6
+requirement: req:pair-ranking-compare-review-c4ex
+statement: Given the local ranking evaluator tests are inspected, they include deterministic synthetic candidate and label fixtures.
+given: Given the local ranking evaluator tests are inspected,
+then: they include deterministic synthetic candidate and label fixtures.
+kind: positive
+source:
+  doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/compare-review-budgets
+  quote: |-
+    Run the deterministic synthetic checks locally.
+
+    ```sh
+    python3 -B scripts/benchmark/pair-ranking.test.py
+    ```

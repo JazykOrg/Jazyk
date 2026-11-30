@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-serving-xvfx
+requirement: req:compiler-the-serving-bhqz
+statement: Graph MCP lists read queries by default; its write flag adds graph mutation operations.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-serving
+  quote: '[Read tools](./tools.md#read-tools) are the public query surface (`jazyk mcp graph`). [Write tools](./tools.md#write-tools) mutate the graph and are used by sessions, or by an external agent given `--write`.'

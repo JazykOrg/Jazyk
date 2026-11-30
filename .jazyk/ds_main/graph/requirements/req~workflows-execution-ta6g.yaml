@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:workflows-execution-ta6g
+statement: Review stops on model transport failure without judgments fabricated. Unfinished normal/round-limited ledger targets retain identity, stop and unmet gate while other targets may proceed; stopped denotes early action halt.
+entities:
+- ent:workflow
+sources:
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: Review stops on a model transport error without inventing judgments for the remaining rows. An unfinished ledger target after a normal turn end or a round limit keeps its target, stop reason, and unmet gate in the action's `error`. Other targets may still run. The result's `stopped` field is reserved for an early action halt.

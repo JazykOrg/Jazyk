@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-the-embedded-agent-pyd2
+requirement: req:acp-the-embedded-agent-rj74
+statement: Create an embedded session and change the model, then inspect its configOptions for retention of the selector and its stable ID.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: Session configuration retains the existing model selector and stable option ID.

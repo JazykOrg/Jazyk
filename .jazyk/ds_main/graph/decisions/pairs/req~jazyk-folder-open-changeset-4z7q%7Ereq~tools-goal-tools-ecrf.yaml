@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-open-changeset-4z7q~req:tools-goal-tools-ecrf
+verdict: consistent
+statements:
+  req:jazyk-folder-open-changeset-4z7q: f15b3ed3eeceae1d
+  req:tools-goal-tools-ecrf: 8b0f09d5590093d6

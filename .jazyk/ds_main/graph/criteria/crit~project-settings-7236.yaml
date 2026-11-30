@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-7236
+requirement: req:project-settings-t5q2
+statement: Browse an unconfigured folder without choosing setup. Project navigation works and no legacy config conversion or new config write occurs.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings
+  quote: The [document-set contract](./document-sets.md) defines discovery, independent stores, matching, management, and execution. The runtime has no legacy config conversion. A folder without config remains browsable without creating files.

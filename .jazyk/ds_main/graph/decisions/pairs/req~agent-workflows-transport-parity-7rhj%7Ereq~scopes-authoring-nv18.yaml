@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-workflows-transport-parity-7rhj~req:scopes-authoring-nv18
+verdict: consistent
+statements:
+  req:agent-workflows-transport-parity-7rhj: efd49bd781ce3453
+  req:scopes-authoring-nv18: 4949a0f901295d57

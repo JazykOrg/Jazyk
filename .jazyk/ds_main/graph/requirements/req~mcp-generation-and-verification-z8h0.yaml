@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-z8h0
+statement: Verification runs recorded programmatic test commands after the build and records verdicts. LLM rows gather criteria through begin_verification and record the judgment through record_verdict.
+entities:
+- ent:generation-and-verification-over
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: 'Verification: `run_tests` executes recorded programmatic tests (the build first, then the commands) and records verdicts as a side effect. `llm` rows go through `begin_verification` for the criteria and `record_verdict` for the judgment.'

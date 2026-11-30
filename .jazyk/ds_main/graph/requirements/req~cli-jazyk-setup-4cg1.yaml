@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-setup-4cg1
+statement: '`--remove` removes named setup rows without a checklist. The all selector excludes AGENTS and trust, which require explicit names.'
+entities:
+- ent:cli-project-setup
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-setup
+  quote: '`--remove NAMES`: remove the named rows without the checklist. Names are the [agent setup names](./mcp.md#agent-setup), `jazyk` for the Jazyk agent (with an IDE; `jazyk-vscode`, `jazyk-cursor`, `jazyk-zed`, `jazyk-jetbrains` without one), `agents-md`, `trust`, or `all` (every agent and Jazyk agent row; `agents-md` and `trust` are only removed by name).'

@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-mirroring-into-ides-gp4x
+statement: ACP proxy lists read-only worker mirrors and loads a complete history plus live tail. User prompts typed into mirrors get a read-only response and do not reach the downstream agent.
+entities:
+- ent:acp-ide-proxy
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-ide-proxy/mirroring-into-ides
+  quote: |-
+    An agent cannot hand its client a new session, so background work cannot open a
+    window in the IDE. What the protocol does allow:
+
+    - The proxy advertises `loadSession` and session listing, and lists worker runs as
+      read-only sessions titled by their batch ("reconcile docs/cli.md"). An IDE with a
+      session picker attaches through the standard `session/load`, which replays the full
+      history (tool calls included) and then streams the live tail. A prompt typed into a
+      mirrored run is answered by the proxy with a note that the session is a read-only
+      mirror; it is never forwarded to the agent, which has no such session.

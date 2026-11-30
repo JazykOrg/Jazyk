@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-dirty-state-and-twbx~req:document-sets-matching-and-file-6tsy
+verdict: consistent
+statements:
+  req:document-sets-dirty-state-and-twbx: 67d59c08073c3bfd
+  req:document-sets-matching-and-file-6tsy: 078840ad3e2a477b

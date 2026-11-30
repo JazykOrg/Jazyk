@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-status-is-derived-never-x4jt
+statement: Changed test bytes and implementing code require reruns. Build artifacts and products stay out of implementation hashes.
+entities:
+- ent:generation-ledger
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-is-derived-never-stored
+  quote: |-
+    3. The test artifact bytes differ from `hashes.test` → `stale-test`. Rerun.
+    4. The manifest files hash differs from `hashes.files` → `stale-code`. Rerun. The hash
+       covers the implementing files alone: a built medium's `artifact` and every path the
+       build `produces` are output the tests inspect, rebuilt with fresh bytes on every run
+       (a deck's zip carries new timestamps), so a row listing them would read `stale-code`
+       after each run and its verify goal would never close, which the slides example did
+       for two days. Binding drops such paths from `files` and names them in its reply.

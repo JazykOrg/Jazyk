@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pm-stable-ids-are-the-km0r
+requirement: req:pm-stable-ids-are-the-mcfh
+statement: For a mapped requirement with implementation and test evidence, the tracker key and the referenced evidence resolve to the same graph node ID.
+kind: positive
+source:
+  doc: docs/consumers/pm.md
+  section: /project-management/stable-ids-are-the-traceability-key
+  quote: |-
+    Tracker items are keyed by node id ([identifiers](../compiler/model.md#identifiers)). The
+    same id binds the spec (the graph node), the implementing files and the tests
+    ([generation](./gen.md)), and the ticket.

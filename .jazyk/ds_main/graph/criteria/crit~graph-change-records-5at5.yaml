@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-change-records-5at5
+requirement: req:graph-change-records-vb5q
+statement: Given a newly derived finding creates one goal, its change record identifies the goal kind, subject and the evidence reflected in the goal change.
+given: Given a newly derived finding creates one goal,
+then: its change record identifies the goal kind, subject and the evidence reflected in the goal change.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: 'A change record is one finding of that computation: which goal kind it feeds, its subject, and the evidence, which becomes the goal''s `change`. Findings without a'

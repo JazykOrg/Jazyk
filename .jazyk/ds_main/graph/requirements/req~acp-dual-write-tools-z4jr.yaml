@@ -1,0 +1,27 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-dual-write-tools-z4jr
+statement: Quoted fact edits require user-accepted replacement prose and target an exact source for multisource requirements, preserving other sources. Derived or decreed edits commit graph-only with explicit provenance or human authority and open ratification. The compiler only rewrites prose with an accepted sentence.
+entities:
+- ent:acp-agent
+- ent:requirement
+- ent:compiler
+- ent:ratification
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/dual-write-tools
+  quote: |-
+    `edit_fact({id, field, value, note?, source?, provenance?, decision?})`: any authored field on any node (an
+      entity's `definition` or `parent`, an attribute value, a requirement's `edges`, a
+      view's members). When the fact is quote-provenanced, the agent proposes the
+      sentence rewrite in conversation, the person accepts it, and the call carries the
+      accepted sentence as `note`: the serving locates the quote and commits the prose
+      replacement with the graph mutation as one dual write. A requirement with
+      several sources requires `source: {doc, section, quote}`. The rewrite replaces
+      that exact source and preserves every other location. Without an accepted
+      sentence, or when the fact is `derived` or `decree`, the edit lands graph-only
+      with explicit derived `provenance` or an explicit human `decision`. A model's
+      inference never implicitly becomes a human decree. A
+      [ratification proposal](../compiler/model/diagnostic.md#ratification-proposals)
+      follows. The compiler never rewrites a source document without an accepted
+      sentence.

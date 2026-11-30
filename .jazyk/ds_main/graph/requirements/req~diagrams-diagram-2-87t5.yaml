@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-diagram-2-87t5
+statement: The reference component diagram shows Inventory Service providing Stock API.
+entities:
+- ent:inventory-service
+- ent:stock-api
+edges:
+- a: ent:inventory-service
+  b: ent:stock-api
+  type: realization
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-2
+  quote: IS -- S

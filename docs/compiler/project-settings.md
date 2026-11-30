@@ -79,11 +79,9 @@ Some paths are never doc input, regardless of the glob:
   files, pulled in by a `**/*.md` glob, once reconciled as documents and dropped the
   project's coverage to 40 percent.
 
-The [deliverable directory](#generation) is excluded too, but through the glob rather
-than unconditionally: an implicit `!<deliverable>/**` pattern runs before the
-configured patterns, so a later inclusion whitelists paths back in. With the defaults
-(deliverable `.`, glob `docs/**/*.md`) the whole project is excluded as generated
-product and the `docs/` tree is included again as source.
+A set's `docs` patterns select documentation within the exclusions above,
+including when the [deliverable](#generation) is the project root. The default
+`docs/**/*.md` pattern admits the `docs/` tree.
 
 Prompt and skill payloads are excluded from the glob by the project that hosts them:
 they are instructions to a model, not prose about the subject
@@ -91,9 +89,10 @@ they are instructions to a model, not prose about the subject
 
 ### Handlers
 
-Custom [format handlers](./parsing.md#format-handlers) are registered per project. A
-handler has a `matcher` (which files it claims) and a `path` (the implementation). Custom
-handlers are tried before built-in ones; the first handler to claim a file wins.
+Custom [format handlers](./parsing.md#format-handlers) are planned. The proposed configuration
+registers handlers per project. Each handler has a `matcher` for the files it claims and a
+`path` to its implementation. The planned dispatcher tries custom handlers before built-in
+ones and uses the first handler to claim a file.
 
 ```toml
 [handlers.drawio]
@@ -153,6 +152,8 @@ field, highest priority first:
 These settings feed the [embedded agent](../frontends/acp.md#the-embedded-agent).
 An external [ACP agent](../frontends/acp.md#agents) brings its own model and ignores
 them.
+
+Project Settings: Project Settings defines Jazyk’s project configuration, including how the engine discovers the configuration and resolves its fields and defaults.
 
 ## ACP
 
@@ -229,7 +230,7 @@ available ([executors](./control-plane.md#executors)). All optional.
 agent = "embedded"
 
 [executors]
-gc = "claude-code"               # every GC goal kind
+gc = "claude"                    # every GC goal kind
 reconcile-section = "embedded"   # one compile goal kind
 ```
 
@@ -238,8 +239,9 @@ reconcile-section = "embedded"   # one compile goal kind
   `bind`, `generate`, `verify`, `declare-edges`, `dedupe-candidates`, `curate-view`, `split-view`,
   `abstract-entity`; see [goal derivation](./reconciler.md#goal-derivation)) or a goal class
   (`compile`, `gc`). Any other key is a settings error naming the accepted keys.
-- A value is a profile name: `embedded`, or a `[acp.agents.<name>]` profile. A value
-  naming no profile is a settings error naming the profiles that exist.
+- A value names a built-in profile (`embedded`, `claude`, `codex`, or `opencode`)
+  or a profile from `[acp.agents.<name>]`. An unknown name is a settings error
+  naming the available profiles.
 - `ratify` and `answer` run no session and take no executor.
 
 The executor for one batch resolves in this order, first match wins:
@@ -290,11 +292,12 @@ source = ["src/**", "tests/**"]
 worker = "agentic"
 ```
 
-- The deliverable is the project root. The generated product lands beside
-  `.jazyk/`, and generation metadata (the ledger, criteria files) always stays in the
-  set's out directory. The project root is excluded from doc input except where the
-  docs glob whitelists it (see [glob](#glob)); the default glob keeps `docs/` as
-  source.
+- The deliverable is the project root. The generated product lands beside `.jazyk/`.
+  The ledger and criteria files written by the built-in worker stay in the set's
+  output directory. An external worker can write
+  [criteria files](../consumers/gen.md#criteria-files-for-llm-tests) under the
+  deliverable. The set's [docs patterns](#glob) select its documentation.
+  The default keeps `docs/` as input.
 
 - A set's `source` is the generation scope. An empty `source` disables
   `derive-criteria`, bind, generate, and verify work for the set

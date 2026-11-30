@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-incremental-regeneration-2z78~req:gen-requirement-source-locations-4t4d
+verdict: consistent
+statements:
+  req:gen-incremental-regeneration-2z78: 10612aa2fb8968a6
+  req:gen-requirement-source-locations-4t4d: f25ce14091c0f65b

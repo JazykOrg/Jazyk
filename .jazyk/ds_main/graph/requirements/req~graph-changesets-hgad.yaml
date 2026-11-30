@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-changesets-hgad
+statement: Staged mutations preview future goals, which acquire causes when opened at commit.
+entities:
+- ent:graph-commit-protocol
+- ent:reconciler
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/changesets
+  quote: While a mutation is staged, the same computation that derives goals at commit previews the goals the mutation will open, and the tool reply says so ([bubbling](./reconciler.md#bubbling)). At commit the previews become goals with causes.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-coding-agents-wjrb
+statement: Coding agent setup writes the tool-specific MCP configuration for Claude Code, Codex, Gemini CLI, OpenCode, Pi and Factory Droid, plus Claude Code approval.
+entities:
+- ent:cli-launcher
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/coding-agents
+  quote: 'Claude Code: `.mcp.json`, with approval in `.claude/settings.local.json`. - Codex: `.codex/config.toml`. - Gemini CLI: `.gemini/settings.json`. - OpenCode: `opencode.json`, or existing `opencode.jsonc`. - Pi: `.pi/mcp.json`. - Factory Droid: `.factory/mcp.json`.'

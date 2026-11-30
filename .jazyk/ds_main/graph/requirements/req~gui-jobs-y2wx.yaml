@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-y2wx
+statement: Transcript files retain full prompts and replies. Browser events elide strings over 2000 characters and mark containing objects elided.
+entities:
+- ent:gui-jobs
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'The file holds the [full payloads](../compiler/sessions.md#trace-events): every prompt sent and every reply received. What travels to the browser is elided: a string over 2000 characters becomes a preview naming its full length, and every object holding one carries `elided: true`.'

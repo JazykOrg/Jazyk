@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-offline-pair-ranking-n649
+statement: The offline evaluator compares ranking orderings and review budgets for frozen requirement pairs against supplied gate-reviewed labels.
+entities:
+- ent:offline-pair-ranking-evaluation
+- ent:requirement-pairs
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/offline-pair-ranking
+  quote: |-
+    The [pair ranking evaluator](./pair-ranking.md) compares review orderings and
+    budgets against frozen requirement pairs and supplied gate-reviewed labels.
+- doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation
+  quote: |-
+    This evaluator compares review orderings for a frozen set of `rejudge-pair`
+    candidates. It takes the candidate set as input and models reviewing a prefix of
+    each ordering at the same budgets.

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-sweep-5mzb
+statement: Deleting diagnostic subjects resolves a finding whose subjects are all gone or invalidates pair decisions when some subjects survive.
+entities:
+- ent:sweep
+- ent:diagnostic
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: 'Deleting a node settles the open judged diagnostics naming it as a subject: one whose subjects are all gone is resolved by the store, journaled; one with surviving subjects loses the `pairs/` decision it stood on, so the next derivation re-judges the finding. This runs on every deleting commit, session and sweep alike.'

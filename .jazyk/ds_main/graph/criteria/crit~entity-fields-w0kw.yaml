@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:entity-fields-w0kw
+requirement: req:entity-fields-1dtj
+statement: Inspect an entity with a numeric confidence and written limit override. The values remain available independently of local creation and update generations.
+kind: positive
+source:
+  doc: docs/compiler/model/entity.md
+  section: /entity/fields
+  quote: '- `limits`: per-node bumps above the built-in limits. See [shared fields](../model.md#shared-fields). - `confidence` and `reasoning`. - `created` and `updated`: generation markers.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:derive-criteria-created-when-zawd
+requirement: req:derive-criteria-created-when-mdvm
+statement: Inspect a scheduled criterion batch with known missing and stale requirements. The goal change separates none and revised, the batch contains at most four entity goals, and mutation allowance increases by three per listed requirement.
+kind: positive
+source:
+  doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/created-when
+  quote: The `change` carries two id lists, `none` (no criterion yet) and `revised` (a derived criterion gone stale); the `cause` is the newest local journal entry that changed one of those statements, when this machine's journal holds it. Up to four goals share a batch ([batching](../reconciler.md#batching)), within the context budget, and the changeset's mutation budget grows by three per listed requirement ([budgets](../sessions.md#budgets)).

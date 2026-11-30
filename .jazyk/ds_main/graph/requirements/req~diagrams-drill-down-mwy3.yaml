@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-drill-down-mwy3
+statement: The terminal viewer prints the containment tree and diagram IDs.
+entities:
+- ent:viewer
+- ent:containment-level
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/drill-down
+  quote: The [terminal viewer](../frontends/viewer.md) prints the containment tree with each node's view ids, so the level views are addressable without a browser.
+- doc: docs/frontends/viewer.md
+  section: /viewer/what-it-shows
+  quote: 'The tree: the containment tree the `parent` field makes ([levels](../compiler/concepts/levels.md#levels)), one root per scope ([the scope root](../compiler/concepts/levels.md#the-scope-root)), printed with indentation. Each node prints its name, its child count when it has a level (a link to the node''s level section), and the ids of its [level views](../compiler/diagrams.md#level-views) (the structural view and the flow views per level), each id linked to its view card.'

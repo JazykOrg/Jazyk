@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-authored-intent-k7jx
+requirement: req:diagrams-authored-intent-1s8z
+statement: A sequence ref fragment over a selected ordered interval renders the named referenced view in place of that interval. Nested output retains the authored member ordering.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/authored-intent
+  quote: Sequence `ref` fragments name a sequence in `view` and identify its replaced member interval through operands. Nested fragment placement follows member order.

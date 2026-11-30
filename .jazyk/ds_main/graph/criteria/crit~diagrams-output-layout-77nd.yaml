@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-output-layout-77nd
+requirement: req:diagrams-output-layout-76xm
+statement: A generated documentation page embeds the diagram SVG with a relative reference that resolves within the generated output tree.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/output-layout
+  quote: 'The `.svg` files are what other outputs link: an entity page under `docsgen/` embeds `../diagrams/<kind>/<slug>.svg`.'

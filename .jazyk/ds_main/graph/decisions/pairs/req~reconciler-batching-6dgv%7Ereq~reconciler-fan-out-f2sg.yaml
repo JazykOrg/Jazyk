@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-batching-6dgv~req:reconciler-fan-out-f2sg
+verdict: consistent
+statements:
+  req:reconciler-batching-6dgv: 129ece418824ee5a
+  req:reconciler-fan-out-f2sg: 1b2887b81cdb2f7a

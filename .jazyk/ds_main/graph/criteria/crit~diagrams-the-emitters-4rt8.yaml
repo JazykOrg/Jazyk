@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-4rt8
+requirement: req:diagrams-the-emitters-s2qk
+statement: A package fixture groups members by declared containment or query, omits empty package bodies and draws lifted edges that cross packages.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`package`: the member entities that contain other members render as packages holding those children as classes; a member with no shown children renders as the one-line form `package "X" as X`, never an empty body. Arrows are the lifted cross-package relationships only; relationships among the classes inside one package belong to the class view. Grouping follows containment (`parent`) or, for a view with a `scope` query, the scope.'

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:derive-criteria-hints-fdte
+statement: Derivation hints include requirement counts, listed IDs, statements, transitions and criterion summaries, nearby examples and the criteria skill.
+entities:
+- ent:criterion
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/hints
+  quote: '- `requirements: <n> (<m> without criteria, <k> revised)`. - For each listed requirement: id, statement, transition, and the criteria it already has (id, kind, one line). - `examples nearby: <section refs>`: sections of the requirement''s document titled Examples, Test cases, or holding a table or a code block with values, which extraction may have left for this goal. - `skill criteria`.'

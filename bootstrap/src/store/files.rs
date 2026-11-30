@@ -144,6 +144,13 @@ struct RedirectFile {
     to: String,
 }
 
+fn load_redirects(out: &Path, errors: &mut Vec<String>) -> BTreeMap<String, String> {
+    load_nodes::<RedirectFile>(&out.join("graph/redirects"), errors)
+        .into_iter()
+        .map(|(id, redirect)| (id, redirect.to))
+        .collect()
+}
+
 // The id a shortened file carries, read from its content.
 fn carried_id(path: &Path) -> Result<String, String> {
     let v: serde_norway::Value =
@@ -590,6 +597,39 @@ pub(super) fn reference_sources(graph: &Graph) -> BTreeMap<String, Vec<SourceRef
     out
 }
 
+fn stale_reference(docs: &BTreeMap<String, DocRecord>, source: &SourceRef) -> bool {
+    docs.get(&source.doc)
+        .and_then(|doc| doc.sections.get(&source.section))
+        .is_some_and(|section| !text_contains(&section.raw, &source.quote))
+}
+
+impl Store {
+    // The mention documents reconstructed from the saved entity and requirement files.
+    // Lookalike scoring uses these even while a changeset changes the references.
+    pub(crate) fn persisted_mention_docs(&self) -> BTreeMap<String, BTreeSet<String>> {
+        let by_reference = reference_sources(&self.graph);
+        self.graph
+            .entities
+            .iter()
+            .map(|(id, entity)| {
+                let refs = by_reference.get(id).map(Vec::as_slice).unwrap_or(&[]);
+                let mut docs: BTreeSet<_> = entity
+                    .mentions
+                    .iter()
+                    .filter(|source| !refs.contains(source))
+                    .map(|source| source.doc.clone())
+                    .collect();
+                for source in refs {
+                    if !docs.contains(&source.doc) && !stale_reference(&self.docs, source) {
+                        docs.insert(source.doc.clone());
+                    }
+                }
+                (id.clone(), docs)
+            })
+            .collect()
+    }
+}
+
 // The canonical order of an entity's mentions: the ones it states itself first, in
 // their stated order, then the ones requirements add by reference, in document order
 // (link level from the stamped roots, then path, then position).
@@ -603,11 +643,6 @@ pub(super) fn normalize_mentions(
     roots: &[String],
     add: bool,
 ) {
-    let stale = |m: &SourceRef| {
-        docs.get(&m.doc)
-            .and_then(|d| d.sections.get(&m.section))
-            .is_some_and(|s| !text_contains(&s.raw, &m.quote))
-    };
     // Link levels cost a pass over every section's links: computed once, and only when
     // some entity holds by-reference mentions from more than one document.
     let levels: std::cell::OnceCell<BTreeMap<String, usize>> = std::cell::OnceCell::new();
@@ -639,7 +674,7 @@ pub(super) fn normalize_mentions(
             .partition(|m| !derived.contains(m));
         if add {
             for src in derived {
-                if !by_ref.contains(src) && !stale(src) {
+                if !by_ref.contains(src) && !stale_reference(docs, src) {
                     by_ref.push(src.clone());
                 }
             }
@@ -704,6 +739,88 @@ pub fn snapshot_graph(out: &Path, label: &str) {
 }
 
 impl Store {
+    fn stable_metadata<T>(out: &Path, read: impl FnOnce() -> Option<T>) -> Option<T> {
+        let redo = super::recovery::redo_path(out);
+        if commit_in_progress(out) || crate::vfs::exists(&redo) {
+            return None;
+        }
+        let generation = read_generation(out);
+        let version = disk_version(out).ok()?;
+        if !version.is_none_or(readable_version) {
+            return None;
+        }
+        let metadata = read()?;
+        (!crate::vfs::exists(&redo)
+            && !commit_in_progress(out)
+            && read_generation(out) == generation)
+            .then_some(metadata)
+    }
+
+    // A definite structural refusal can read only the requested canonical
+    // shards. Aliases, missing or unreadable shards, and a moving store go
+    // through ordinary admission, which also checks release and readiness.
+    pub(crate) fn committed_binding_mismatches(
+        out: &Path,
+        entity: &str,
+        requirements: &[&str],
+    ) -> Option<Vec<usize>> {
+        Self::stable_metadata(out, || {
+            if disk_version(out).ok()? != Some(STORE_VERSION) || !entity.starts_with("ent:") {
+                return None;
+            }
+            let canonical = |id: &str, kind: &str| {
+                let name = format!("{}.yaml", node_stem(id).0);
+                let graph = out.join("graph");
+                if yaml_read::<RedirectFile>(&graph.join("redirects").join(&name))
+                    .ok()?
+                    .is_some()
+                {
+                    return None;
+                }
+                let node =
+                    yaml_read::<serde_norway::Value>(&graph.join(kind).join(&name)).ok()??;
+                (node.get("id")?.as_str()? == id).then_some(node)
+            };
+
+            let owner = canonical(entity, "entities")?;
+            serde_norway::from_value::<Entity>(owner).ok()?;
+            let mut mismatches = Vec::new();
+            for (index, id) in requirements.iter().enumerate() {
+                if !id.starts_with("req:") {
+                    return None;
+                }
+                let node = canonical(id, "requirements")?;
+                let requirement = serde_norway::from_value::<Requirement>(node).ok()?;
+                let lead = requirement.entities.first()?;
+                if lead != entity {
+                    let lead_node = canonical(lead, "entities")?;
+                    serde_norway::from_value::<Entity>(lead_node).ok()?;
+                    mismatches.push(index);
+                }
+            }
+            Some(mismatches)
+        })
+    }
+
+    pub(crate) fn committed_redirects(out: &Path) -> BTreeMap<String, String> {
+        Self::stable_metadata(out, || {
+            let mut errors = Vec::new();
+            let redirects = load_redirects(out, &mut errors);
+            errors.is_empty().then_some(redirects)
+        })
+        .unwrap_or_else(|| Self::load(out).graph.redirects)
+    }
+
+    pub(crate) fn committed_generation(out: &Path) -> u64 {
+        Self::stable_metadata(out, || {
+            if !crate::layout::store_file(out).vexists() {
+                return None;
+            }
+            disk_generation(out).ok().flatten()
+        })
+        .unwrap_or_else(|| Self::load(out).status.generation)
+    }
+
     pub fn load(out: &Path) -> Store {
         // The browser engine's tree changes only through its own writes: a load of an
         // unchanged tree is the last one's copy (docs/frontends/wasm.md#filesystem).
@@ -722,7 +839,7 @@ impl Store {
             }) {
                 return store;
             }
-            let store = Self::load_uncached(out);
+            let store = Self::load_uncached(out, true);
             let now = crate::vfs::memory_generation();
             LAST.with(|l| {
                 let mut l = l.borrow_mut();
@@ -732,10 +849,21 @@ impl Store {
             store
         }
         #[cfg(not(target_arch = "wasm32"))]
-        Self::load_uncached(out)
+        Self::load_uncached(out, true)
     }
 
-    fn load_uncached(out: &Path) -> Store {
+    pub(crate) fn load_read_only(out: &Path) -> Store {
+        Self::load_uncached(out, false)
+    }
+
+    pub(crate) fn matches_committed_generation(out: &Path, generation: u64) -> bool {
+        !commit_in_progress(out)
+            && !crate::vfs::exists(&super::recovery::redo_path(out))
+            && read_generation(out) == generation
+            && !commit_in_progress(out)
+    }
+
+    fn load_uncached(out: &Path, recover: bool) -> Store {
         // A newer store reads as empty and read-only, never as a mix of its files.
         // Mirrors docs/compiler/graph.md#store-version.
         if let Some(why) = newer_store(out) {
@@ -745,7 +873,8 @@ impl Store {
                 ..Default::default()
             };
         }
-        if crate::vfs::exists(&super::recovery::redo_path(out)) && !commit_in_progress(out) {
+        let redo = super::recovery::redo_path(out);
+        if recover && crate::vfs::exists(&redo) && !commit_in_progress(out) {
             if let Err(error) = Self::recover_redo(out) {
                 return Store {
                     out: out.into(),
@@ -765,15 +894,22 @@ impl Store {
         let store = loop {
             if !commit_in_progress(out) {
                 let before = read_generation(out);
-                let store = Self::load_once(out);
+                let store = Self::load_once(out, true);
                 if !commit_in_progress(out) && read_generation(out) == before {
+                    if !recover && crate::vfs::exists(&redo) {
+                        return Store {
+                            out: out.into(),
+                            load_errors: vec!["store-busy: pending commit recovery".into()],
+                            ..Default::default()
+                        };
+                    }
                     break store;
                 }
             }
             attempts += 1;
             let wait = read_wait();
             if started.elapsed() >= wait || (cfg!(target_arch = "wasm32") && attempts >= 4) {
-                let mut store = Self::load_once(out);
+                let mut store = Self::load_once(out, true);
                 store.load_errors.insert(
                     0,
                     format!(
@@ -928,7 +1064,7 @@ impl Store {
         store
     }
 
-    fn load_once(out: &Path) -> Store {
+    fn load_once(out: &Path, derive_findings: bool) -> Store {
         let g = out.join("graph");
         let mut errors: Vec<String> = Vec::new();
         // A version 4 store keeps its status in status.yaml and its files at the top of
@@ -970,10 +1106,7 @@ impl Store {
                 relationships: load_nodes(&derived("relationships"), &mut errors),
                 state_machines: load_nodes(&derived("state-machines"), &mut errors),
                 diagnostics: load_nodes(&g.join("diagnostics"), &mut errors),
-                redirects: load_nodes::<RedirectFile>(&g.join("redirects"), &mut errors)
-                    .into_iter()
-                    .map(|(id, r)| (id, r.to))
-                    .collect(),
+                redirects: load_redirects(out, &mut errors),
             },
             docs: BTreeMap::new(),
             status,
@@ -988,8 +1121,16 @@ impl Store {
             let run: super::v5::RunFile = shard(&crate::layout::run_file(out), &mut errors);
             store.status.changes = run.changes;
             store.status.parked = run.parked;
-            store.status.alignment = run.alignment;
+            store.status.alignment =
+                match yaml_read::<Vec<DocAlignment>>(&crate::layout::alignment_file(out)) {
+                    Ok(alignment) => alignment.unwrap_or(run.alignment),
+                    Err(error) => {
+                        errors.push(error);
+                        run.alignment
+                    }
+                };
             store.status.reevaluate = run.reevaluate;
+            store.status.reevaluate_sources = run.reevaluate_sources;
             store.status.roots = run.roots;
         }
         // The local half of the status. Mirrors docs/compiler/graph.md#the-generation.
@@ -1067,7 +1208,7 @@ impl Store {
         }
         // The work the committed state shows, beside what this machine already holds.
         // Mirrors docs/compiler/graph.md#what-needs-building.
-        if !legacy {
+        if !legacy && derive_findings {
             store.add_findings();
         }
         store.load_errors = errors;
@@ -1148,6 +1289,15 @@ impl Store {
             return;
         }
         let _marker = CommitMarker::begin(&self.out);
+        let alignment = crate::layout::alignment_file(&self.out);
+        // Write the protection before advancing the canonical source trees. An
+        // empty file supersedes local proposals left by a different checkout.
+        if !self.status.alignment.is_empty() || alignment.vexists() {
+            if let Err(error) = write_yaml(&alignment, &self.status.alignment) {
+                report_write(&alignment, Err(error));
+                return;
+            }
+        }
         self.save_nodes();
         self.save_status_files();
     }
@@ -1177,7 +1327,7 @@ impl Store {
                 })
                 .collect();
             for (id, requirement) in &s.graph.requirements {
-                for other in s.pair_review_neighbors(id) {
+                for other in s.pair_review_neighbors_with(id, &scoring) {
                     let Some(peer) = s.graph.requirements.get(&other) else {
                         continue;
                     };
@@ -1308,7 +1458,7 @@ impl Store {
 
     // A commit's write: the mentions in their canonical order, then the files.
     pub(super) fn verify_publication(&self) -> Result<(), String> {
-        let loaded = Self::load_once(&self.out);
+        let loaded = Self::load_once(&self.out, false);
         if !loaded.load_errors.is_empty() {
             return Err(loaded.load_errors.join("; "));
         }
@@ -1317,6 +1467,9 @@ impl Store {
             || loaded.graph.redirects != self.graph.redirects
         {
             return Err("saved graph differs from the pending commit image".into());
+        }
+        if loaded.status.alignment != self.status.alignment {
+            return Err("saved alignment differs from the pending commit image".into());
         }
         let referenced = reference_sources(&self.graph);
         let saved_referenced = reference_sources(&loaded.graph);

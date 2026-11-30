@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-decompile-nm8r~req:cli-project-discovery-ew4a
+verdict: consistent
+statements:
+  req:cli-jazyk-decompile-nm8r: b329a9609712cd97
+  req:cli-project-discovery-ew4a: 0771b555bbe0c898

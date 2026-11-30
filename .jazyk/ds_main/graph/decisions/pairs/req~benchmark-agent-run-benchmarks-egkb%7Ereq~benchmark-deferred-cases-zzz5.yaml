@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-agent-run-benchmarks-egkb~req:benchmark-deferred-cases-zzz5
+verdict: consistent
+statements:
+  req:benchmark-agent-run-benchmarks-egkb: 0e707e92cf319b8b
+  req:benchmark-deferred-cases-zzz5: 2bc3424a202216c6

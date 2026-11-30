@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-spend-0x7q
+statement: Spend exits zero on success, one for a refused entry and two for invalid arguments.
+entities:
+- ent:cli-status-and-spend
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-spend
+  quote: 'Exit codes: `0`; `1` when the entry is missing, is not a session, or already carries a figure; `2` on a bad argument.'

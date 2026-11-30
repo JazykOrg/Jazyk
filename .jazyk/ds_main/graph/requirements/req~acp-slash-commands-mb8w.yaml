@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-slash-commands-mb8w
+statement: Out-of-project chat advertises only applicable core setup and help commands. Jazyk built-in commands take precedence over same-named downstream commands.
+entities:
+- ent:acp-chat-commands-and-updates
+- ent:session
+- ent:cli
+- ent:jazyk
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/slash-commands
+  quote: |-
+    The list follows the directory. A session outside a project advertises `/help`, `/init`, `/login` and `/setup`: no build command has anything to build yet, and offering
+    the rest when every one answers "not a jazyk project" reads as breakage.
+
+    Jazyk's names win over the downstream agent's. An agent that advertises its own
+    `/init` is shadowed inside a jazyk project, which is the intended trade: in a jazyk
+    session, `/init` is the project's own setup.

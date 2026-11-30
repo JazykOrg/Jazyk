@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-node-kinds-9eym
+statement: A decision is a diagnostic with a prompt. Decisions already stated in prose are extracted as ordinary obligations.
+entities:
+- ent:semantic-graph
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: A decision is a diagnostic with a `prompt` (rule `decision`). A decision the documents state is prose, extracted like any other statement.

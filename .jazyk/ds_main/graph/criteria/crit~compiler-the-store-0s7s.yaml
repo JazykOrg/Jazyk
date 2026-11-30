@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-store-0s7s
+requirement: req:compiler-the-store-4fnx
+statement: Inspect a committed set with nodes, a decision and covered source. Node YAML, decisions, reflected section coverage, store version and local journal are accessible through their designated store areas.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-store
+  quote: 'The [graph store](./graph.md) is the persistent home of the graph: one YAML file per node under `graph/<kind>/`, the decisions under `graph/decisions/`, section trees and coverage under `sources/`, `store.yaml`, and the local journal.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-agentic-the-default-ar7s
+statement: Agentic generation loads the full entity and requirements plus parent and child stubs. Active batch prompts carry one generation contract; standalone begin_generation supplies it in its reply.
+entities:
+- ent:generation
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/what-the-model-sees/agentic-the-default
+  quote: 'The session prompt is [assembled](../sessions.md#the-prompt): the agent contract, the project block, the goals block, the loaded set. The goal block carries the contract paragraph from [`prompts/goals/generate.md`](./prompts/goals/generate.md) (claim the entity with `begin_generation`, follow the package, write real files, record, run), the change in one line, the gate in one line, and the hints; the last hint names the resolving calls: `begin_generation`, then `record_generation`, then `run_tests`. The loaded set holds the entity in full with its requirements, and its parent and children as stubs. A session whose batch holds a `generate` goal opens with one generation contract, [`prompts/generation/20-generate-contract.md.mustache`](./prompts/generation/20-generate-contract.md.mustache) (`{GROUP}` replaced by the part size, 20 requirements), after the assembled prompt. Every session form assembles it the same way: an owned worker batch, a benchmark case, a snippet, a replay. Its `begin_generation` replies then omit `instructions`. A standalone serving holds no batch, so its reply carries the contract.'

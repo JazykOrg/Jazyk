@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-build-lifecycle-hchf
+statement: A build upgrades the immediately previous store format in place, opens newer stores read-only and archives older versions.
+entities:
+- ent:build
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: Upgrade the immediately preceding store version in place. Open newer versions read-only. Archive older versions and start with an empty graph. The first build reconciles against an empty graph.

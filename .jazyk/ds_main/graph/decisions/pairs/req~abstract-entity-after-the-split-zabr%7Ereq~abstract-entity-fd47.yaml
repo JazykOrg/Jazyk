@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-after-the-split-zabr~req:abstract-entity-fd47
+verdict: consistent
+statements:
+  req:abstract-entity-after-the-split-zabr: 2c423c84d5008ff1
+  req:abstract-entity-fd47: 27059b19f85b7300

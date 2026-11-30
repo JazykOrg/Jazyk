@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-tools-fsn5
+requirement: req:context-tools-pyn2
+statement: After a condensed update, graph_status returns full status, including loaded items omitted from the update.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/tools
+  quote: '`graph_status({})`: re-render the status block in full on demand.'

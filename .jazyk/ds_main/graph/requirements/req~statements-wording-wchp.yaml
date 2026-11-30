@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-wording-wchp
+statement: Retain stated bounds in the statement. Observable conditions, boundary values and measurements belong in criteria.
+entities:
+- ent:statement
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: Measured. A concrete bound stays in the statement as stated. Its observable conditions, boundary values and measurement belong in criteria. A bare adverb supplies no invented numeric value.

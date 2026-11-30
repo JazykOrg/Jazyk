@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-status-words-0zwe
+statement: Frontends derive one reader-facing status word per requirement in precedence order.
+entities:
+- ent:generation-ledger
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-words
+  quote: |-
+    Every frontend shows a reader one of five words for a requirement, mapped from the
+    derived status above. First match wins:

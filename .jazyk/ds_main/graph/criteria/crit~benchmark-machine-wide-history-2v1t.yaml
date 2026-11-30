@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-machine-wide-history-2v1t
+requirement: req:benchmark-machine-wide-history-4pe1
+statement: Given a run measures no codec, persistence leaves the existing history unchanged.
+given: Given a run measures no codec,
+then: persistence leaves the existing history unchanged.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/machine-wide-history
+  quote: Unmeasured codecs are omitted from the entry, and a run where both codecs are unmeasured does not touch the file.

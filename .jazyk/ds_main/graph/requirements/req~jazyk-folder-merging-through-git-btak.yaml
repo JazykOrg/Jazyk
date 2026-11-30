@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-merging-through-git-btak
+statement: Tracked graph state supports independent locations merging through Git. Stable natural keys produce deterministic node files and local work derives again from merged state.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/merging-through-git
+  quote: |-
+    A project can be compiled in more than one place, e.g. on jazyk.dev and on a laptop, and
+    the places meet only through git. The committed files are designed for that:
+
+    - They hold the current state only: no counter, no generation, no work queue, no history,
+      no local path. Two places that did the same thing write the same bytes.
+    - Node ids and decision names come from natural keys
+      ([identifiers](./model.md#identifiers)): different nodes never share a file, and the
+      same node lands in the same file.
+    - After a merge, the next build computes what needs building from the merged state, the
+      same as after any edit. Nothing is carried over that could disagree with it.

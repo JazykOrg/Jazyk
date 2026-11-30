@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-declarative-prose-tebh
+requirement: req:statements-declarative-prose-32zv
+statement: A source sentence says that an order carries a total and a currency. The graph records the requirement and includes both named attributes on Order.
+given: A source sentence says that an order carries a total and a currency.
+then: The graph records the requirement and includes both named attributes on Order.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: Structure. "An order carries a total and a currency" is a requirement on the order, and the order entity also gains the `attributes` the sentence states (`total`, `currency`).

@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-goal-tools-yev7
+requirement: req:tools-goal-tools-zfe7
+statement: Settle a batch with one refused entry between two supported pair verdicts. Responses preserve input order, only supported peers stage, and each has its own outcome and repeat guard.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/goal-tools
+  quote: |-
+    The reply lists one result per entry, in order: the goal, the verdict, and the
+      diagnostic ID it staged or resolved, the surviving requirement ID for a merge,
+      or the violated rule and the repair. An entry
+      the gate refuses stops nothing: the other entries land, and a refused entry leaves
+      nothing staged. Nothing outside the batch's own goals is accepted, and a goal of
+      another kind is refused (`wrong-kind`). Each accepted entry records one resolution
+      with its own justification and evidence, so the journal's `resolved_goals`, the
+      `goal` trace events, and `jazyk explain` keep one entry per goal, as with
+      `mark_goal_done`. The repeated-call guard counts per accepted entry
+      ([repeated calls](./sessions.md#repeated-calls)).

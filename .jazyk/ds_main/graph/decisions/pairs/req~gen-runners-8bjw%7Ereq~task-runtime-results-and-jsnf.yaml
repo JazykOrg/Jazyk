@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-runners-8bjw~req:task-runtime-results-and-jsnf
+verdict: consistent
+statements:
+  req:gen-runners-8bjw: f919bf8ee5ed6a20
+  req:task-runtime-results-and-jsnf: 675cabd071790c1f

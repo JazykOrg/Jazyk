@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-command-f4pe
+requirement: req:gen-command-6cf5
+statement: Given the ready generation groups have a dependency between them, the built-in gen action visits them in topological order and develops both implementation and tests.
+given: Given the ready generation groups have a dependency between them,
+then: the built-in gen action visits them in topological order and develops both implementation and tests.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/command
+  quote: |-
+    `jazyk gen [entity...]` runs the built-in generation worker. See
+    [CLI](../frontends/cli.md#jazyk-gen).
+
+    - With no arguments it works every `generate` goal on the board, in topological order
+      over the relationship contributions, group by group. The session develops source
+      and tests together. A separate binding pass is optional.

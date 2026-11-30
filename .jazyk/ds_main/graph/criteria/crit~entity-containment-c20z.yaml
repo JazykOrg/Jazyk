@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:entity-containment-c20z
+requirement: req:entity-containment-vapz
+statement: Render a relationship from a hidden descendant with two visible ancestors. The nearest visible ancestor receives the edge, with no additional persisted graph fact.
+kind: positive
+source:
+  doc: docs/compiler/model/entity.md
+  section: /entity/containment
+  quote: '- Lifting. Containment is what lets a coarse view stay true. When a view shows an ancestor and hides its descendants, every relationship touching a hidden descendant lifts to the nearest shown ancestor at render time. Lifting stores nothing. See [rendering](./relationship.md#rendering) and [lifting and collapse](../diagrams.md#lifting-and-collapse).'

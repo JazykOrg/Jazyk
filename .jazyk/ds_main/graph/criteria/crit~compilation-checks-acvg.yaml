@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-checks-acvg
+requirement: req:compilation-checks-7d9m
+statement: Record a current pair judgment for a mechanically similar requirement pair. The duplicate check does not independently override that saved judgment.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'Rephrased duplicates are [`rejudge-pair`](./goals/rejudge-pair.md)''s judgment, and a pair a session already judged is left to it: when an open `contradiction` or `duplicate-requirement` diagnostic names both statements, the check files nothing, since a one-subject twin beside the session''s two-subject finding is the same finding twice.'

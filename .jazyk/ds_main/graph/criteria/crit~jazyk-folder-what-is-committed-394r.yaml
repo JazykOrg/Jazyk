@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-what-is-committed-394r
+requirement: req:jazyk-folder-what-is-committed-hp7r
+statement: Given a build is active before publishing a graph commit, its progress is visible in runtime state independently of the committed facts used to derive goals.
+given: Given a build is active before publishing a graph commit,
+then: its progress is visible in runtime state independently of the committed facts used to derive goals.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/what-is-committed
+  quote: |-
+    History is what git is for. Work to do is never stored: every build computes it again
+    from the committed state and the documents on disk
+    ([what needs building](./graph.md#what-needs-building)). A build's own progress (the batch
+    it is on, what it parked, its spend) lives in memory, in the build's run file on a local
+    machine, or in the host's database when hosted, and is gone when the build ends.

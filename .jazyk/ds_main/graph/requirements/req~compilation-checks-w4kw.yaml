@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-w4kw
+statement: Broken links use the current filesystem and maintain one sticky warning per source-target pair until the target is restored or the link removed.
+entities:
+- ent:deterministic-checks
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: Link checks read current matched documents through the filesystem abstraction, including documents never compiled. A document's entry in `sources/` does not make a deleted file exist. Each missing source-target pair has one sticky warning. Its message names the source location and target and asks the author to create the target or fix the link. Repeated links share the warning. A check resolves it once the target exists or the link disappears.

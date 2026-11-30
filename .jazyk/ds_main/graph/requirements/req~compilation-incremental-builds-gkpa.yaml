@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-incremental-builds-gkpa
+statement: A cosmetic edit reconciles the edited section without mutating the graph or opening downstream work, and saves the new source text.
+entities:
+- ent:build
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: A cosmetic edit → one `reconcile-section` session that stages no mutations → graph unchanged, nothing written but the section's new text in `sources/`, nothing downstream.

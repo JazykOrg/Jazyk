@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-drill-down-jggw
+requirement: req:diagrams-drill-down-fdtb
+statement: The SVG anchor for a shown entity is relative, resolves to its named card from the rendered location, and that card links to its Inside and Sits in contexts when present.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/drill-down
+  quote: 'In the `.svg`, the renderer emits the link as an anchor on the element. The path is relative under the out directory, so a rendering opened from the out directory navigates on click with no server behind it, and a card served beside it links back. The card is where the drill-down lives: its `Inside` section is the level below, its `Sits in` line the level above. One link per node, and the card decides the rest.'

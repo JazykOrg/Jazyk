@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-mirroring-into-ides-jfjb
+requirement: req:acp-mirroring-into-ides-7dvg
+statement: Trigger a session-list change and observe the namespaced refresh notification for capable clients and GUI consumers. An unsupported fixture client can ignore it.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-ide-proxy/mirroring-into-ides
+  quote: |-
+    `_jazyk/session_list_changed` is a custom notification (underscore-namespaced, so
+      clients that do not know it ignore it, per the protocol's extensibility rules)
+      telling a capable client to refresh its session list. The GUI honors it; plain IDEs
+      lose nothing.

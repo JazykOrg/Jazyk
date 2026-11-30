@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-groupings-04kq
+statement: Groupings can use an existing stereotype or omit it. A derived grouping has no mentions.
+entities:
+- ent:grouping
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: '`stereotype`: chosen from the existing vocabulary (`system`, `component`, `module`, and so on) or none. There is no grouping stereotype. - No `mentions`. No document states a grouping; that is what makes it derived.'

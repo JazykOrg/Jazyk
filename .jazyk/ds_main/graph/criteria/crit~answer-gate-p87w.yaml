@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:answer-gate-p87w
+requirement: req:answer-gate-yqp0
+statement: Record a person’s option and inspect the journal. The goal disappears and the option label is its justification; a lapsed finding can also remove its goal without recording an answer.
+kind: positive
+source:
+  doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/gate
+  quote: 'A human answer lands on the diagnostic: an option chosen, or freeform text ([answers](../model/diagnostic.md#answers)). The `answer` journal entry ([journal](../graph.md#journal)) records the goal under `resolved_goals` with the chosen option''s label, or the first line of the freeform reply, as its justification. Recording a human answer removes the goal. Resolving a lapsed diagnostic without an answer also removes the goal. No goal batch carries `answer`, so `mark_goal_done` cannot complete it. `answer_diagnostic` is available in chat outside goal toolsets.'

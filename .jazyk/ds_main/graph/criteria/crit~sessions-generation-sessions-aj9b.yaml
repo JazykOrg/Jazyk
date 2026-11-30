@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-generation-sessions-aj9b
+requirement: req:sessions-generation-sessions-fpj0
+statement: Given compaction occurs after a successful begin package for an unfinished target and another tool exchange, the authoritative opening exchange and latest complete call-result exchange survive together.
+given: Given compaction occurs after a successful begin package for an unfinished target and another tool exchange,
+then: the authoritative opening exchange and latest complete call-result exchange survive together.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: Runtime compaction preserves the worker's opening contract, latest successful authoritative package exchange per unfinished target (`begin_generation`, `begin_binding` or `begin_verification`), and latest completed tool exchange verbatim. A successful recording closes its package. A later successful begin replaces the older package for that target. A later file read or write does not displace the active package's exact paths, hashes and bindings.

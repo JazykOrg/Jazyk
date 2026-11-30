@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-input-processing-decisions-jhmw
+requirement: req:graph-input-processing-decisions-ev1k
+statement: Given a selected input is classified as an asset and the decision commits, the persisted input record identifies the project-relative path, chosen mode, byte hash and reason.
+given: Given a selected input is classified as an asset and the decision commits,
+then: the persisted input record identifies the project-relative path, chosen mode, byte hash and reason.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/input-processing-decisions
+  quote: '`graph/decisions/inputs/` stores model-owned `asset` or `document` classifications. These are committed decisions, keyed by the project-relative file path. Each has `mode`, `sha256`, and `reason`.'

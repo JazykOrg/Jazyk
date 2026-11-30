@@ -1,0 +1,38 @@
+id: req:tools-goal-tools-23wc
+entity: ent:compile-goal
+files:
+- bootstrap/src/tools/claims.rs
+test:
+  kind: programmatic
+  label: string_encoded_evidence_is_parsed_before_the_gate
+  artifact: bootstrap/src/tools/tests/claims.rs
+  name: tools::tests::claims::string_encoded_evidence_is_parsed_before_the_gate
+  run: cargo test --locked --lib tools::tests::claims::string_encoded_evidence_is_parsed_before_the_gate -- --exact
+  cwd: bootstrap
+tests:
+  crit:tools-goal-tools-angs:
+    test:
+      kind: programmatic
+      label: string_encoded_evidence_is_parsed_before_the_gate
+      artifact: bootstrap/src/tools/tests/claims.rs
+      name: tools::tests::claims::string_encoded_evidence_is_parsed_before_the_gate
+      run: cargo test --locked --lib tools::tests::claims::string_encoded_evidence_is_parsed_before_the_gate -- --exact
+      cwd: bootstrap
+    criterion_hash: 5494fce99208fa30
+    test_hash: 014d23f6823b91e5
+    verdict: pass
+    last_run: 2026-11-30T17:06:41Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib tools::tests::claims::string_encoded_evidence_is_parsed_before_the_gate -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no suc…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: feff2fb4e7f9a8b5
+  test: 014d23f6823b91e5
+  files: 54357754db4a8747
+verdict: pass
+lastRun: 2026-11-30T17:06:41Z
+exitCode: 0
+evidence: 'cargo test --locked --lib tools::tests::claims::string_encoded_evidence_is_parsed_before_the_gate -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no suc…'
+evidenceOrigin:
+  kind: engine-observed

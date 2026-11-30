@@ -1,10 +1,14 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:mcp-the-control-plane-over-mcp-yb9c
-statement: An MCP release requires explicit user authority and an idle project, and is unavailable in read-only chat. CLI and GUI release remain available to other servings.
+statement: A writable MCP chat records explicit user approval for the current stage under the project settings lock. The serving refuses release while its own graph batch is open. Other builds may continue. Read-only chat lacks the operation, and CLI and GUI release remain available.
 entities:
 - ent:mcp-server
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/the-control-plane-over-mcp
-  quote: The agent uses it only for an explicit user request covering that stage. It refuses while another build or an open graph batch holds the project. Other servings retain the CLI and GUI release paths. A read-only chat cannot release work.
+  quote: |-
+    The agent uses it only for an explicit user request covering that stage. The
+    serving refuses while it has an open graph batch. It records approval under
+    the project settings lock. Other builds may keep running. Other servings retain
+    the CLI and GUI release paths. A read-only chat cannot release work.

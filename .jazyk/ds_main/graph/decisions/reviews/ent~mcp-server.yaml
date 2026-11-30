@@ -1,4 +1,4 @@
 # Jazyk decision: an entity reviewed against its requirements. Written by jazyk.
 # yaml-language-server: $schema=https://jazyk.org/schemas/review.json
 id: ent:mcp-server
-facts: d25ddf6f7dd68981
+facts: 242cbcb9396ef2ba

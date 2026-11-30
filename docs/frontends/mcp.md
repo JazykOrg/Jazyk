@@ -474,10 +474,10 @@ The browser engine reports no edits and answers `watching: false`. An
 
 Writable native and hosted `chat` servings expose
 `release_work({stage: "compile" | "generate", setId?})`. The tool records approval
-for the selected set's current work and leaves workflow modes unchanged. The agent
-uses it only for an explicit user request covering that stage. It refuses while
-another build or an open graph batch holds the project. Other servings retain the
-CLI and GUI release paths. A read-only chat cannot release work.
+for the selected set's current work and leaves workflow modes unchanged. The agent uses it only for an explicit user request covering that stage. The
+serving refuses while it has an open graph batch. It records approval under
+the project settings lock. Other builds may keep running. Other servings retain
+the CLI and GUI release paths. A read-only chat cannot release work.
 
 The serving is a worker among workers, and says so:
 

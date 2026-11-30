@@ -268,13 +268,13 @@ findings. Thirteen were genuine containment maps and five were mixed or
 redundant flows. Surface the existing views alongside new findings and identify
 the exact coverage each proposed view would add.
 
-All 13 new native composite views produced SVG successfully while omitting
-every child. With one explicit boundary, bracketed child declarations and no
+All 13 new native composite views passed graph gates and produced SVG
+successfully while omitting all 87 expected children. With one explicit boundary, bracketed child declarations and no
 edges, the embedded PlantUML detector chose class rendering. Explicit
 component declarations corrected the detection in `a6cb222dc`, integrated
-as `5e03d75c9`. Extend the artifact audit with declared member and label
-checks against the SVG, and report renderer classification when it conflicts
-with the intended view. Track the finalization and rendering phases
+as `5e03d75c9`. During curation, check declared members and labels against
+the SVG and report renderer classification when it conflicts with the intended
+view. Track the finalization and rendering phases
 separately. The 18-goal coverage checkpoint took 145.8 seconds end to end,
 including finalization and rerendering.
 
@@ -282,6 +282,27 @@ Show native suite results and per-requirement ledger coverage as separate
 measures. The delivery audit counted 44 previously recorded verification rows
 and 3,618 requirements. Daily ledger counts should use a named snapshot and
 distinguish recorded evidence from current verified coverage.
+
+### Evidence discovery for existing deliverables (2026-11-30)
+
+Published g1718 at `8829eee83` had 829 of 829 sections covered and 22 rendered
+views. Of 3,618 requirements, 126 had engine-observed verification and 3,492
+were unbound. The 141 entity-level Generate rows overlap that requirement
+backlog. A passing native suite establishes the outcome of the suite. Each
+requirement still needs a reviewed link between its criterion and the assertion
+that checks it.
+
+- Propose candidates linking exact requirement and criterion IDs to
+  implementation paths, test paths, and exact test selectors. Group candidates
+  by test and entity for review. Show the relevant assertion excerpt and record
+  whether it covers the criterion, covers part of it, or supplies no evidence.
+- Reuse one execution receipt across matching, independently fenced rows.
+  Validate the exact selector, observed result, and current test and input
+  fingerprints for each row. Edits to a shared test file can make several rows
+  stale. Expose the affected rows so a single rerun can refresh them.
+- Report unassessed or unbound evidence, failed runs, and observed
+  implementation gaps separately. Show overlapping Generate rows as
+  entity-level work so dispatch can start by reviewing existing evidence.
 
 ## The dogfood's rate (2026-09-08)
 

@@ -176,6 +176,31 @@ saas snapshot, a six-pair batch went from one claim per pair to one `settle_pair
 call plus `done`. Next: a `pairs-per-entity` limit in the registry (the lexically
 closest pairs, the rest left to `review-entity`, which reads every statement anyway).
 
+### Pair progress and exact settlement (2026-11-30)
+
+The Compile slice saved 156 consistent verdicts in eight decision-only
+checkpoints through g46 (`d54b324db`), writing exactly 156 decision shards.
+Seven prose and statement corrections at g47 through g54 expired 98 verdicts,
+all incident to the revised statement IDs. The next board showed 136 ready pair
+reviews and 17 entity reviews.
+
+- Add a compact, generation-consistent progress view with ready, cap-deferred,
+  unresolved, and retained verdict counts. In checkpoint deltas, identify
+  first-seen pairs, cap promotions, and pairs reopened because a prior verdict's
+  endpoint statement changed. Include the pair ID and affected endpoint for an
+  invalidation. Count expired verdicts separately because an expired pair may
+  fall outside the current frontier. Reuse the existing ranked plan and
+  decision validation so reporting preserves eligibility and queue order.
+- Make the existing one-or-two-sentence justification limit visible when a
+  reviewer drafts proposals. The `settle_pairs` input schema already states it.
+  In one 20-pair submission, 14 accepted verdicts stayed staged and six
+  three-sentence proposals needed revision. Keep per-ID results and recovery of
+  accepted claims.
+- Measure exact preview reuse separately. At g55 through g57, preview took about
+  8.6 seconds, admission 8.8 seconds, settlement 0.34 seconds, and commit 18
+  seconds per batch. Reuse preview evidence when the snapshot still matches.
+  Preserve fresh per-ID admission checks and commit replay.
+
 ## The dogfood's rate (2026-09-08)
 
 Measured on `docs/` under Claude Code with the pair cap: a `reconcile-section` batch

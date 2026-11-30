@@ -4224,3 +4224,11 @@ Saved the 96 reviewed g65 pairs in four decision-only checkpoints at generations
 Generations 73 and 74 saved 58 more exact pair decisions. The first scope included the 28 membership-triggered reviews. The second covered 30 promoted pair candidates. Both checkpoints changed only the resulting decision shards and reported no overwrites. The board now derives ten ready pair goals and three criteria goals waiting on that final visible judgment wave.
 
 Generation 75 resolved the ten remaining pair judgments and exposed no further pair work. All 454 judgments in this continuation passed the MCP gate. The only three open mandatory goals are acceptance criteria for Binding, Generation Ledger, and Task Execution. They cover 12 requirements and are all ready.
+
+### Converged checkpoint
+
+Generation 76 resolved all three criteria goals in one native MCP checkpoint. It added 41 observable criteria on 12 requirements using published quotes. There are no new ratification proposals from this work. Existing tests were inspected while drafting the cases. New criteria do not imply executable bindings or passing test runs.
+
+The last `done` ran the deterministic tail and saved the converged verdict. It took 60.88 seconds, including the checks, derived output and post-check board. The checks updated four existing document-size warnings at generation 77. A fresh MCP board and independent pinned CLI status agree: 829 of 829 sections covered, zero open, ready, failed or parked mandatory work, zero pairs waiting under the cap, and zero error diagnostics. There are 36 warnings. No model sessions were launched for completion checks.
+
+The saved verdict counts 3,807 blocked rows and 1,252 optional advisories. The blocked rows are 88 human ratifications and 3,719 rows gated by the separate generation release (3,577 Bind, 142 Generate). This release does not waive each row's normal readiness checks. No compile release, active owner or expired owner remains. Product feedback recorded pair invalidation versus frontier promotion, new pair discovery from membership updates, the cost of repeated review packages and claim-validation retries, and a structured terminal verdict.

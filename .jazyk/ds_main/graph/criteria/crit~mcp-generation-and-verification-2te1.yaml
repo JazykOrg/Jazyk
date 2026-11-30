@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-2te1
+requirement: req:mcp-generation-and-verification-8471
+statement: A current `bindingFence` attached to malformed test evidence does not bypass the ordinary `record_binding` evidence rejection.
+kind: negative
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: |-
+    Record each row with ordinary `record_binding` arguments and the row's
+    `bindingFence`. Each write uses the normal evidence validation. A fence covers
+    the store and generation, current source inputs and source settings, exact
+    requirement and criteria evidence, and the prior binding row. If any changes,
+    reopen the affected row before recording. A different row recorded from the
+    same cohort does not consume this row's fence. Check scoped progress after a
+    lost record reply before attempting another write. A fence is a concurrency
+    check, not a release or authority to execute tests.

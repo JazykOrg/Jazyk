@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-3zt1
+requirement: req:mcp-generation-and-verification-7wdq
+statement: A receipt for a saved task cannot record a row whose programmatic test uses the command of a different task or a different working directory.
+kind: negative
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: |-
+    For runtime-checked evidence, send `testRunId` with the cohort row's
+    `bindingFence` to `record_binding`. Use a finalized local Jazyk saved-task
+    run. The headline and all criteria must be programmatic cases of that one
+    task. The task definition, working directory, frozen project inputs and
+    selected artifacts must still match. Jazyk checks the complete report for
+    one matching case per selector and requires the supplied verdict to agree.
+    A suite receipt can support independent rows. Run it before opening a
+    cohort if execution also refreshes existing ledger rows.

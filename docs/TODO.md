@@ -268,6 +268,16 @@ findings. Thirteen were genuine containment maps and five were mixed or
 redundant flows. Surface the existing views alongside new findings and identify
 the exact coverage each proposed view would add.
 
+All 13 new native composite views produced SVG successfully while omitting
+every child. With one explicit boundary, bracketed child declarations and no
+edges, the embedded PlantUML detector chose class rendering. Explicit
+component declarations corrected the detection in `a6cb222dc`, integrated
+as `5e03d75c9`. Extend the artifact audit with declared member and label
+checks against the SVG, and report renderer classification when it conflicts
+with the intended view. Track the finalization and rendering phases
+separately. The 18-goal coverage checkpoint took 145.8 seconds end to end,
+including finalization and rerendering.
+
 Show native suite results and per-requirement ledger coverage as separate
 measures. The delivery audit counted 44 previously recorded verification rows
 and 3,618 requirements. Daily ledger counts should use a named snapshot and

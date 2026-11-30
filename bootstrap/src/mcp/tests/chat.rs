@@ -559,7 +559,7 @@ fn chat_release_unblocks_binding_and_empty_generation_names_prerequisites() {
         call("release_work", json!({"stage":"publish"}))["isError"],
         true
     );
-    // A running build blocks nothing: releases are approvals, not locks.
+    // Another worker's build lease leaves release available.
     crate::control::claim(&out, crate::control::BUILD_LEASE, "another-worker").unwrap();
     assert_ne!(
         call("release_work", json!({"stage":"generate"}))["isError"],
@@ -611,6 +611,38 @@ fn chat_release_unblocks_binding_and_empty_generation_names_prerequisites() {
     expected.as_object_mut().unwrap().remove("instructions");
     expected["instructionSkill"] = reference.clone();
     assert_eq!(first, expected);
+
+    let compiler = McpServer::with_bridge(
+        project.clone(),
+        out.clone(),
+        vec!["chat".into(), "compile".into()],
+        false,
+        BridgeFlags {
+            all_tools: true,
+            ..Default::default()
+        },
+    );
+    let compile_call = |name, args| {
+        compiler
+            .handle("tools/call", &json!({"name":name,"arguments":args}))
+            .unwrap()
+    };
+    let released = decode(compile_call("release_work", json!({"stage":"compile"})));
+    assert_eq!(released["released"], "compile", "{released}");
+    let opened = decode(compile_call("begin_goals", json!({})));
+    let batch = opened["batch"]
+        .as_str()
+        .expect("the compiler opens a batch");
+    let refused = compile_call("release_work", json!({"stage":"generate"}));
+    assert_eq!(refused["isError"], true, "{refused}");
+    assert_eq!(decode(refused)["error"]["rule"], "work-running");
+    let abandoned = decode(compile_call(
+        "abandon_goals",
+        json!({"batch":batch,"reason":"test complete"}),
+    ));
+    assert_eq!(abandoned["abandoned"], batch, "{abandoned}");
+    assert_eq!(abandoned["dropped"], 0);
+
     let reader = McpServer::with_bridge(
         project,
         out,

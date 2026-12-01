@@ -115,7 +115,10 @@ impl Lock {
             loop {
                 match fs2::FileExt::try_lock_exclusive(&file) {
                     Ok(()) => break,
-                    Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
+                    Err(e)
+                        if e.raw_os_error() == fs2::lock_contended_error().raw_os_error()
+                            || e.kind() == std::io::ErrorKind::WouldBlock =>
+                    {
                         if !wait || start.elapsed().as_secs() >= crate::limits::STORE_LOCK_WAIT_SECS
                         {
                             return Ok(None);

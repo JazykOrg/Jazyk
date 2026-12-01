@@ -1305,8 +1305,9 @@ impl Store {
         // Write the protection before advancing the canonical source trees. An
         // empty file supersedes local proposals left by a different checkout.
         if !self.status.alignment.is_empty() || alignment.vexists() {
-            write_yaml(&alignment, &self.status.alignment)
-                .map_err(|error| format!("cannot write alignment {}: {error}", alignment.display()))?;
+            write_yaml(&alignment, &self.status.alignment).map_err(|error| {
+                format!("cannot write alignment {}: {error}", alignment.display())
+            })?;
         }
         for doc in retired_sources {
             let path = crate::layout::source_file(&self.out, doc);

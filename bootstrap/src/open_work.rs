@@ -316,9 +316,12 @@ pub(crate) fn renew_native_lease(
     };
     let bytes = serde_json::to_vec(&lease).map_err(|e| e.to_string())?;
     let work_dir = path(out, &receipt.id)?;
-    crate::store::write_atomic(&work_dir.join("lease.json"), &bytes)
-        .and_then(|()| std::fs::File::open(&work_dir)?.sync_all())
-        .map_err(|e| e.to_string())
+    crate::store::write_atomic(&work_dir.join("lease.json"), &bytes).map_err(|e| e.to_string())?;
+    #[cfg(unix)]
+    std::fs::File::open(&work_dir)
+        .and_then(|file| file.sync_all())
+        .map_err(|e| e.to_string())?;
+    Ok(())
 }
 
 /// Caller holds the metadata lock. Hosted compare-and-append is atomic across hosts.
@@ -371,15 +374,18 @@ pub fn save(out: &Path, record: &mut Record, expected: Option<u64>) -> Result<()
     }
     let mut bytes = serde_json::to_vec(record).map_err(|e| e.to_string())?;
     bytes.push(b'\n');
+    let events = p.join("events.jsonl");
     #[cfg(not(target_arch = "wasm32"))]
-    if !crate::vfs::is_scoped() {
+    if cfg!(windows) && expected.is_none() && !crate::vfs::is_scoped() {
+        crate::store::write_atomic(&events, &bytes).map_err(|e| e.to_string())?;
+    } else if !crate::vfs::is_scoped() {
         use std::io::{Seek, SeekFrom, Write};
         let mut f = std::fs::OpenOptions::new()
             .read(true)
             .write(true)
             .create(true)
             .truncate(false)
-            .open(p.join("events.jsonl"))
+            .open(&events)
             .map_err(|e| e.to_string())?;
         let size = f.metadata().map_err(|e| e.to_string())?.len();
         let complete = complete_event_boundary(&mut f, size).map_err(|e| e.to_string())?;
@@ -392,14 +398,14 @@ pub fn save(out: &Path, record: &mut Record, expected: Option<u64>) -> Result<()
             .and_then(|()| f.sync_all())
             .map_err(|e| e.to_string())?;
     } else {
-        crate::vfs::append(p.join("events.jsonl"), &bytes).map_err(|e| e.to_string())?;
+        crate::vfs::append(&events, &bytes).map_err(|e| e.to_string())?;
     }
     #[cfg(target_arch = "wasm32")]
-    crate::vfs::append(p.join("events.jsonl"), &bytes).map_err(|e| e.to_string())?;
+    crate::vfs::append(&events, &bytes).map_err(|e| e.to_string())?;
     if record.state != "open" {
         // Explicit close removes uncommitted payload history. The lifecycle journal
         // keeps identity-only receipts and the graph journal keeps committed changes.
-        crate::store::write_atomic(&p.join("events.jsonl"), &bytes).map_err(|e| e.to_string())?;
+        crate::store::write_atomic(&events, &bytes).map_err(|e| e.to_string())?;
     }
     // Events are authoritative; a stale projection is harmless after a crash.
     if let Err(error) = crate::store::write_atomic(
@@ -408,7 +414,7 @@ pub fn save(out: &Path, record: &mut Record, expected: Option<u64>) -> Result<()
     ) {
         eprintln!("[jazyk] open work saved; manifest projection unavailable: {error}");
     }
-    #[cfg(not(target_arch = "wasm32"))]
+    #[cfg(unix)]
     if !crate::vfs::is_scoped() {
         std::fs::File::open(&p)
             .and_then(|f| f.sync_all())

@@ -92,10 +92,11 @@ fn render_all_writes_paths_and_skips_unchanged() {
         .get_mut("view:usecase/checkout")
         .unwrap()
         .title = "Checkout flow".into();
-    let third = render_all(&s, &out);
+    let mut third = render_all(&s, &out);
+    third.removed.sort();
     assert_eq!(
         third.removed,
-        vec!["state/order".to_string(), "sequence/checkout".to_string()]
+        vec!["sequence/checkout".to_string(), "state/order".to_string()]
     );
     assert!(!crate::layout::derived_dir(&out)
         .join("diagrams/sequence/checkout.svg")

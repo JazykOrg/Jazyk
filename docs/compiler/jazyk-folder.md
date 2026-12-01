@@ -604,6 +604,11 @@ receipt, opening snapshot and staged state. Resume restores ownership from the
 event receipt. Later accepted staged calls append full events. Work with no
 staged targets has no overlap warnings or conflict notices.
 
+Native local appends flush the event file before returning. Unix also flushes
+the containing directory. On Windows, the first event and atomic replacements
+flush a sibling temporary file and publish it with a write-through rename.
+The same publication rule applies to Windows lease renewals.
+
 Native local readers scan backward in bounded chunks for the latest
 newline-terminated event and deserialize that event alone. An unterminated tail
 is ignored on read and removed before the next append. Reads fail if the log has

@@ -176,6 +176,134 @@ saas snapshot, a six-pair batch went from one claim per pair to one `settle_pair
 call plus `done`. Next: a `pairs-per-entity` limit in the registry (the lexically
 closest pairs, the rest left to `review-entity`, which reads every statement anyway).
 
+### Pair progress and exact settlement (2026-11-30)
+
+The Compile slice saved 156 consistent verdicts in eight decision-only
+checkpoints through g46 (`d54b324db`), writing exactly 156 decision shards.
+Seven prose and statement corrections at g47 through g54 expired 98 verdicts,
+all incident to the revised statement IDs. The next board showed 136 ready pair
+reviews and 17 entity reviews. At g55 through g62, 134 outcomes landed. Three
+statement revisions at g63 through g65 expired 53 incident verdicts. The 96
+pairs ready at g65 shared no IDs with the immediately preceding 134 outcomes.
+After all 17 entity reviews landed at g66 through g68, eight requirements gained
+membership references. Those changes opened 28 pairs, all incident to the eight
+requirements, with their statement text unchanged.
+
+- Add a compact, generation-consistent progress view with ready, cap-deferred,
+  unresolved, and retained verdict counts. In checkpoint deltas, identify
+  first-seen pairs, cap promotions, membership-driven openings, and pairs
+  reopened because a prior verdict's endpoint statement changed. Include the
+  pair ID and affected endpoint for an opening or invalidation. Count expired verdicts separately because an expired pair may
+  fall outside the current frontier. Reuse the existing ranked plan and
+  decision validation so reporting preserves eligibility and queue order.
+- Make the existing one-or-two-sentence justification limit visible when a
+  reviewer drafts proposals. The `settle_pairs` input schema already states it.
+  In one 20-pair submission, 14 accepted verdicts stayed staged and six
+  three-sentence proposals needed revision. Keep per-ID results and recovery of
+  accepted claims. A later entity checkpoint refused its final claims
+  atomically on one overlong justification and kept earlier staged definitions.
+  Provide cheap read-only claim validation or exact entry errors under the
+  existing gate, without changing checkpoint atomicity.
+- Measure exact preview reuse separately. At g55 through g57, preview took about
+  8.6 seconds, admission 8.8 seconds, settlement 0.34 seconds, and commit 18
+  seconds per batch. Reuse preview evidence when the snapshot still matches.
+  Preserve fresh per-ID admission checks and commit replay.
+
+### Entity dispatch and compile finalization (2026-11-30)
+
+The final three entity openings were 121 to 143 KB each. Repeated full boards
+were about 8 MB and took around 16 seconds to read. Provide a scoped entity
+review view with exact membership, current blockers, and evidence by lookup.
+
+The continuation ended at signed `e0c1e8822` on `17bc8623` after 454 pair
+outcomes and 17 entity reviews. The last batch added 41 quoted criteria on 12
+requirements and resolved three goals. Its `done` took 60.88 seconds, compared
+with about 17 to 22 seconds for an ordinary pair checkpoint. The call committed
+criteria at g76. Deterministic checks then updated four existing warning texts at
+g77 before the reply. `done.generation` reported 76 and its verdict described
+the g77 state. No model session or task execution ran during this finalization.
+
+Independent status and board reads at g77 reported coverage of 829 of 829
+sections, zero mandatory open, failed, or parked goals, zero waiting pairs and
+zero errors. They also reported 36 warnings, 1,252 optional goals, 88 individual
+human ratifications, and one generation release gate affecting 3,719 rows.
+
+The local merge `6667bd44d` has the same Git tree as `e0c1e8822`. After the
+merge, live MCP reported committed and preview g1613, 3,807 blocked and 1,253
+optional goals. CLI status agreed with the board. Both also displayed the saved
+pre-merge verdict, which counted 3,835 blocked and 1,234 optional. With no
+mandatory work or dangling diagnostics, the already-converged verdict skipped
+the automatic finalization in `goals_answer`.
+
+Show the release once with its generation and affected row count. Show remaining
+prerequisites and individually actionable ratifications alongside it. A model-free
+finalization operation should report the saved checkpoint and post-check
+generations, the verdict, and the graph, ledger, and diagnostic writes. Preserve
+`done.generation` as the batch's committed generation and add `verdictGeneration`
+or an explicit post-check field for the verdict's snapshot. Record the
+canonical input identity behind a saved verdict and label it historical when
+those inputs differ, including after a graph merge at the same local generation.
+On a disposable checkout, replay a canonical tree change while keeping the
+local generation and saved verdict, then verify that MCP and CLI distinguish
+the historical verdict from current counts. Measure the final check,
+publication, and response board phases separately. Preserve release freshness
+and existing checks.
+
+### Ratification and delivery evidence (2026-11-30)
+
+After merging master at `8fadf6858`, Compile answered 88 audited append-only
+proposals through `answer_diagnostic`, comprising 85 definitions and three
+composition requirements. Each deterministic answer took about six to seven
+seconds and published its own generation. Six pair reviews reopened, all
+incident to the ratified requirement endpoints.
+
+Preflight explicitly approved proposal IDs and group compatible inserts by
+target document. Preserve each proposal's source, placement, relationships,
+approval, and result. Compare final document bytes, graph facts, and incident
+verdict invalidations with serial answers. Report placement conflicts and new
+warnings per proposal or document group before publishing.
+
+The architecture audit found nine rendered views and reviewed 18 heuristic
+findings. Thirteen were genuine containment maps and five were mixed or
+redundant flows. Surface the existing views alongside new findings and identify
+the exact coverage each proposed view would add.
+
+All 13 new native composite views passed graph gates and produced SVG
+successfully while omitting all 87 expected children. With one explicit boundary, bracketed child declarations and no
+edges, the embedded PlantUML detector chose class rendering. Explicit
+component declarations corrected the detection in `a6cb222dc`, integrated
+as `5e03d75c9`. During curation, check declared members and labels against
+the SVG and report renderer classification when it conflicts with the intended
+view. Track the finalization and rendering phases
+separately. The 18-goal coverage checkpoint took 145.8 seconds end to end,
+including finalization and rerendering.
+
+Show native suite results and per-requirement ledger coverage as separate
+measures. The delivery audit counted 44 previously recorded verification rows
+and 3,618 requirements. Daily ledger counts should use a named snapshot and
+distinguish recorded evidence from current verified coverage.
+
+### Evidence discovery for existing deliverables (2026-11-30)
+
+Published g1718 at `8829eee83` had 829 of 829 sections covered and 22 rendered
+views. Of 3,618 requirements, 126 had engine-observed verification and 3,492
+were unbound. The 141 entity-level Generate rows overlap that requirement
+backlog. A passing native suite establishes the outcome of the suite. Each
+requirement still needs a reviewed link between its criterion and the assertion
+that checks it.
+
+- Propose candidates linking exact requirement and criterion IDs to
+  implementation paths, test paths, and exact test selectors. Group candidates
+  by test and entity for review. Show the relevant assertion excerpt and record
+  whether it covers the criterion, covers part of it, or supplies no evidence.
+- Reuse one execution receipt across matching, independently fenced rows.
+  Validate the exact selector, observed result, and current test and input
+  fingerprints for each row. Edits to a shared test file can make several rows
+  stale. Expose the affected rows so a single rerun can refresh them.
+- Report unassessed or unbound evidence, failed runs, and observed
+  implementation gaps separately. Show overlapping Generate rows as
+  entity-level work so dispatch can start by reviewing existing evidence.
+
 ## The dogfood's rate (2026-09-08)
 
 Measured on `docs/` under Claude Code with the pair cap: a `reconcile-section` batch

@@ -836,6 +836,10 @@ Parked is a build's progress, failed is the graph's. Neither is a stored work qu
   its message. It is graph state: committed, seen by every checkout, answered by a
   person. While it is open, no goal of that kind derives on that target; the board
   shows the goal `blocked {on: goal-failed}`.
+- A saved `place-anchors` outcome depends on current pending alignment. If the
+  document has no remaining alignment goal, discard its parked progress and
+  expire its failure. The board uses the current proposals when alignment opens
+  again.
 
 The park `reason` says which road ran out, in the words the trace uses: the retry
 (`left open after 4 attempts in session b12-3`), the build cap or the `--sessions`

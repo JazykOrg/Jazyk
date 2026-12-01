@@ -179,7 +179,7 @@ impl Store {
         let before_fields = super::rebase::facts(self);
         let snapshot = commit.all_or_nothing.then(|| self.clone());
         self.scope_legacy_reevaluation();
-        let sync_entries = parsed
+        let doc_sync = parsed
             .map(|parsed| self.sync_docs_for_commit(parsed))
             .unwrap_or_default();
         // A dual write can rebase after another answer or triage. Journal only
@@ -2365,6 +2365,26 @@ impl Store {
                             to,
                             reevaluate,
                         });
+                    } else if let Some(c) = self.graph.criteria.get_mut(&rid) {
+                        if c.source.as_ref() != Some(&from) {
+                            skipped.push(format!("place_anchor {rid}: source not found"));
+                            continue;
+                        }
+                        if to.quote.trim().is_empty() || !locates {
+                            skipped.push(format!(
+                                "place_anchor {rid}: quote not found in {}#{}",
+                                to.doc, to.section
+                            ));
+                            continue;
+                        }
+                        c.source = Some(to.clone());
+                        c.updated = Some(build.clone());
+                        applied.push(Op::PlaceAnchor {
+                            id: rid,
+                            from,
+                            to,
+                            reevaluate,
+                        });
                     } else if let Some(e) = self.graph.entities.get_mut(&rid) {
                         match e.mentions.iter().position(|m| *m == from) {
                             Some(i) => {
@@ -2981,7 +3001,7 @@ impl Store {
         let publication = crate::sys::CheckpointTrace::phase("publication");
         let _commit_marker = CommitMarker::begin(&self.out);
         if commit.work_id.is_some() {
-            if let Err(error) = self.prepare_redo(&entry) {
+            if let Err(error) = self.prepare_redo(&entry, &doc_sync) {
                 *self = recovery_before;
                 return CommitReport {
                     applied: 0,
@@ -2994,11 +3014,21 @@ impl Store {
                 };
             }
         }
-        for synced in &sync_entries {
+        for synced in &doc_sync.entries {
             self.write_journal(synced);
         }
         self.write_journal(&entry);
-        self.persist();
+        if let Err(error) = self.persist_retiring_sources(&doc_sync.retired_sources) {
+            return CommitReport {
+                applied: 0,
+                skipped: vec![error],
+                generation: read_generation(&self.out),
+                changes: Vec::new(),
+                touched_entities: BTreeSet::new(),
+                changed_requirements: BTreeSet::new(),
+                swept: Vec::new(),
+            };
+        }
         if commit.work_id.is_some() {
             let _verify = crate::sys::CheckpointTrace::phase("publication_verify");
             if let Err(error) = self.verify_publication() {

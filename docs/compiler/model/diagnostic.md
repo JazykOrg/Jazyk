@@ -240,8 +240,12 @@ answer:
   review hints leave them out of the open diagnostics a review judges
   ([review-entity](../goals/review-entity.md#hints)).
 - A `goal-failed` diagnostic records a goal a session marked failed: its `subjects`
-  name the goal's target, its `message` the goal kind and the session's reason, and it
-  carries the goal kind and a hash of the goal's computed `change` at failure. No goal
+  name the goal's target. For `rejudge-pair` they name both live requirements.
+  Deleting or absorbing either requirement retires that failure.
+  A failure recorded on a deleted-subject cleanup names the surviving requirement
+  while its carrying diagnostic stays open. The recorded goal keeps its original
+  pair target in both cases. The `message` gives the goal kind and the session's
+  reason. The diagnostic carries the goal kind and its computed `change` at failure. No goal
   of that kind derives on that target while it is open. The store resolves it by itself
   when the same goal's computed change differs from the hash (the work changed, so it is
   worth trying again); otherwise a person answers or resolves it, and the goal derives

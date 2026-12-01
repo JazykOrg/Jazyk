@@ -17,11 +17,10 @@ impl Store {
     // Commit a prose replacement with the graph mutations it carries as one changeset.
     // The file is written first (through `write` when a frontend delegates it), then the
     // edit and the mutations apply together; a commit that skips anything puts the
-    // prose back, so neither side moved. Every quoted anchor in the section whose quote
-    // contains the replaced text is re-anchored mechanically (a requirement's statement
-    // updated when the text appears in it verbatim), unless an op in the changeset
-    // already re-anchors, ratifies, or deletes it. Mirrors
-    // docs/compiler/compilation.md#edit-paths.
+    // prose back, so neither side moved. Overlapping requirement sources, criterion
+    // quotes, and entity mentions in the section are re-anchored mechanically, unless
+    // an op already handles them. Requirement statements can follow verbatim edits.
+    // Mirrors docs/compiler/compilation.md#edit-paths.
     pub fn dual_write(
         &mut self,
         root: &Path,
@@ -99,8 +98,8 @@ impl Store {
             .collect()
     }
 
-    // The mechanical re-anchoring a prose replacement owes: requirement sources and
-    // entity mentions in the edited section whose quote contains the replaced text.
+    // The mechanical re-anchoring a prose replacement owes for locators in the
+    // edited section whose quote contains the replaced text.
     fn reanchor_ops(&self, edit: &ProseEdit, ops: &[Op]) -> Vec<Op> {
         let mut out = Vec::new();
         if edit.old_text.trim().is_empty() {
@@ -176,6 +175,50 @@ impl Store {
                         provenance: None,
                     });
                 }
+            }
+        }
+        if !edit.new_text.trim().is_empty() {
+            for (id, criterion) in &self.graph.criteria {
+                let Some(source) = criterion
+                    .source
+                    .as_ref()
+                    .filter(|source| source.doc == edit.doc && source.section == edit.section)
+                else {
+                    continue;
+                };
+                let Some(quote) = splice(&source.quote) else {
+                    continue;
+                };
+                if handled(id)
+                    || ops.iter().any(|op| match op {
+                        Op::DeleteCriterion { id: target, .. } => target == id,
+                        Op::DeleteRequirement { id: target, .. } => {
+                            self.resolve_id(target) == criterion.requirement.as_str()
+                        }
+                        Op::CreateCriterion {
+                            criterion: replacement,
+                            ..
+                        } => {
+                            replacement.source.is_some()
+                                && self.resolve_id(&replacement.requirement)
+                                    == criterion.requirement.as_str()
+                                && normalize_statement(&replacement.statement)
+                                    == normalize_statement(&criterion.statement)
+                        }
+                        _ => false,
+                    })
+                {
+                    continue;
+                }
+                out.push(Op::PlaceAnchor {
+                    id: id.clone(),
+                    from: source.clone(),
+                    to: SourceRef {
+                        quote,
+                        ..source.clone()
+                    },
+                    reevaluate: false,
+                });
             }
         }
         for (eid, e) in &self.graph.entities {

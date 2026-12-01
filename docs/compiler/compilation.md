@@ -174,7 +174,9 @@ journals its own generation, so the root of every ripple is itself a generation
   sentence rewrite, the human accepts it, and the prose replacement commits with the
   graph mutation in one changeset (journal entry `dual-write`). Changing a
   class-diagram arrow's cardinality rewrites the sentence behind the requirement that
-  declared it. The commit absorbs the new section hashes, so the edit does not dirty the
+  declared it. A prose replacement re-anchors overlapping criterion quotes in the
+  same section in the same changeset. Criterion IDs and acceptance conditions stay
+  in place. The commit absorbs the new section hashes, so the edit does not dirty the
   document it just changed. A human edit is the review: the person just read the
   sentence, and the mention it adds to each entity it names is the quote they
   confirmed, so a `dual-write` commit writes each touched entity's review decision with

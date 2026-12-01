@@ -21,6 +21,7 @@ fn dual_write_rolls_back_prose_and_graph_when_a_later_operation_is_refused() {
         (hash_hex(&original), crate::md::parse_sections(&original)),
     )]));
     let id = "req:cart-contents";
+    let criterion_id = "crit:cart-items";
     let seeded = store.apply(
         vec![
             create("ent:cart", "Cart"),
@@ -30,6 +31,16 @@ fn dual_write_rolls_back_prose_and_graph_when_a_later_operation_is_refused() {
                     statement: quote.into(),
                     entities: vec!["ent:cart".into()],
                     sources: vec![mention(doc, section, quote)],
+                    ..Default::default()
+                },
+            },
+            Op::CreateCriterion {
+                id: criterion_id.into(),
+                criterion: Criterion {
+                    requirement: id.into(),
+                    statement: "A cart with one item retains that item.".into(),
+                    kind: "positive".into(),
+                    source: Some(mention(doc, section, quote)),
                     ..Default::default()
                 },
             },
@@ -75,6 +86,10 @@ fn dual_write_rolls_back_prose_and_graph_when_a_later_operation_is_refused() {
         assert_eq!(
             snapshot.graph.requirements[id].sources,
             vec![mention(doc, section, quote)]
+        );
+        assert_eq!(
+            snapshot.graph.criteria[criterion_id].source,
+            Some(mention(doc, section, quote))
         );
         assert_eq!(snapshot.docs[doc].content_hash, hash_hex(&original));
         assert_eq!(snapshot.status.generation, seeded.generation);
@@ -216,7 +231,8 @@ fn dual_write_absorbs_its_own_hashes_and_rolls_back_a_stale_edit() {
         m
     };
     s.sync_docs(&parsed_of(text));
-    s.apply(
+    let criterion_id = "crit:pay-deadline";
+    let seeded = s.apply(
         vec![
             create("ent:order", "Order"),
             Op::CreateRequirement {
@@ -232,9 +248,34 @@ fn dual_write_absorbs_its_own_hashes_and_rolls_back_a_stale_edit() {
                     ..Default::default()
                 },
             },
+            Op::CreateCriterion {
+                id: criterion_id.into(),
+                criterion: Criterion {
+                    requirement: "req:pay-1".into(),
+                    statement: "Payment by the stated deadline succeeds.".into(),
+                    given: Some("An outstanding order".into()),
+                    when: Some("The order is paid at the deadline".into()),
+                    then: Some("The order becomes paid".into()),
+                    kind: "boundary".into(),
+                    source: Some(mention(
+                        "docs/pay.md",
+                        "/pay",
+                        "An Order is paid within 30 days.",
+                    )),
+                    ..Default::default()
+                },
+            },
+            Op::SetCoverage {
+                doc: "docs/pay.md".into(),
+                section: "/pay".into(),
+                state: "covered".into(),
+                note: None,
+            },
         ],
         &session(),
     );
+    assert!(seeded.skipped.is_empty(), "{seeded:?}");
+    let criterion_before = s.graph.criteria[criterion_id].clone();
     let before = s.status.generation;
     let raw = s.docs["docs/pay.md"].sections["/pay"].raw.clone();
     let edit = ProseEdit::locate(
@@ -281,6 +322,21 @@ fn dual_write_absorbs_its_own_hashes_and_rolls_back_a_stale_edit() {
         "An Order is paid within 21 days."
     );
     assert!(r.statement.contains("21 days"));
+    let persisted = Store::load(&s.out);
+    let criterion = &persisted.graph.criteria[criterion_id];
+    assert_eq!(criterion.requirement, criterion_before.requirement);
+    assert_eq!(criterion.statement, criterion_before.statement);
+    assert_eq!(criterion.given, criterion_before.given);
+    assert_eq!(criterion.when, criterion_before.when);
+    assert_eq!(criterion.then, criterion_before.then);
+    assert_eq!(criterion.kind, criterion_before.kind);
+    let source = criterion.source.as_ref().expect("criterion stays quoted");
+    assert_eq!(source.quote, "An Order is paid within 21 days.");
+    assert!(persisted.quote_locates(&source.doc, &source.section, &source.quote));
+    assert_eq!(
+        persisted.docs["docs/pay.md"].coverage["/pay"].state,
+        "covered"
+    );
     // The entity mention derived from the sentence followed it.
     assert!(s.graph.entities["ent:order"]
         .mentions
@@ -306,6 +362,10 @@ fn dual_write_absorbs_its_own_hashes_and_rolls_back_a_stale_edit() {
         .mutations
         .iter()
         .any(|m| m["op"] == "update_requirement"));
+    assert!(entry
+        .mutations
+        .iter()
+        .any(|m| m["op"] == "place_anchor" && m["id"] == criterion_id));
     // No re-dirtying: a following sync reports nothing and writes no record.
     let records = s.status.changes.clone();
     let dirty = s.sync_docs(&parsed_of(&on_disk));

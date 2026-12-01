@@ -2,6 +2,53 @@
 use super::*;
 
 #[test]
+fn document_intake_retires_only_the_removed_source_on_publication() {
+    let mut store = Store {
+        out: tmp(),
+        ..Default::default()
+    };
+    let parse = |text| (hash_hex(text), crate::md::parse_sections(text));
+    let kept = "docs/keep.md";
+    let retired = "docs/nested/retire.md";
+    let mut parsed = BTreeMap::from([
+        (
+            kept.into(),
+            parse("# Keep\n\nAn inventory card shows its count.\n"),
+        ),
+        (
+            retired.into(),
+            parse("# Retire\n\nAn order shows its recipient.\n"),
+        ),
+    ]);
+    store.sync_docs(&parsed);
+    let generation = store.status.generation;
+    let retired_file = crate::layout::source_file(&store.out, retired);
+    let kept_file = crate::layout::source_file(&store.out, kept);
+    let original_retired = crate::vfs::read(&retired_file).unwrap();
+    let original_kept = crate::vfs::read(&kept_file).unwrap();
+
+    parsed.remove(retired);
+    let mut preview = Store::load(&store.out);
+    preview.sync_docs_in_memory(&parsed);
+    assert!(!preview.docs.contains_key(retired));
+    assert_eq!(read_generation(&store.out), generation);
+    assert_eq!(crate::vfs::read(&retired_file).unwrap(), original_retired);
+
+    store.sync_docs(&parsed);
+    let reloaded = Store::load(&store.out);
+    assert_eq!(reloaded.status.generation, generation + 1);
+    assert_eq!(
+        reloaded.docs.keys().map(String::as_str).collect::<Vec<_>>(),
+        [kept]
+    );
+    assert!(!crate::vfs::exists(&retired_file));
+    assert_eq!(crate::vfs::read(&kept_file).unwrap(), original_kept);
+    assert!(reloaded
+        .status
+        .has_change(CHANGE_SECTION_REMOVED, "docs/nested/retire.md#/retire"));
+}
+
+#[test]
 fn sync_docs_journals_an_edit_entry_with_section_records() {
     let mut s = Store {
         out: own_dir("edit"),

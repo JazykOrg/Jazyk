@@ -247,12 +247,101 @@ fn compute_derives_from_changed_documents_without_writing() {
     crate::vfs::remove_dir_all(&root).ok();
 }
 
+#[test]
+fn obsolete_place_anchors_outcomes_leave_the_section_ready() {
+    const ALIGNMENT: &str = "g:place-anchors:views.md";
+    const RECONCILE: &str = "g:reconcile-section:views.md#/views";
+    let mut s = Store::default();
+    s.status.generation = 10;
+    let text = "# Views\n\nThe gallery displays a table.\n";
+    s.docs.insert(
+        "views.md".into(),
+        DocRecord {
+            content_hash: hash_hex(text),
+            sections: crate::md::parse_sections(text),
+            coverage: BTreeMap::new(),
+        },
+    );
+    record(
+        &mut s,
+        10,
+        store::CHANGE_SECTION_DIRTY,
+        "views.md#/views",
+        "section",
+        json!({"added": 1}),
+    );
+    let archived = Goal {
+        id: ALIGNMENT.into(),
+        kind: "place-anchors".into(),
+        class: "compile".into(),
+        target: "views.md".into(),
+        mandatory: true,
+        unit: "document".into(),
+        change: json!({
+            "proposals": 1,
+            "ops": {},
+            "anchors": ["req:retired-view"],
+        }),
+        cause: Some(Cause {
+            generation: 9,
+            mutation: 0,
+            via: "alignment".into(),
+        }),
+        ..Default::default()
+    };
+    s.status
+        .parked
+        .push(ParkedGoal::new(archived.clone(), "alignment retry ran out"));
+    let b = derive(&s);
+    assert!(b.goal(ALIGNMENT).is_none(), "{:?}", b.goal(ALIGNMENT));
+    assert_eq!(b.dropped_parked, vec![ALIGNMENT]);
+    assert!(b.is_ready(RECONCILE), "{:?}", b.readiness.get(RECONCILE));
+
+    s.status.parked.clear();
+    s.status.failed.push(FailedGoal {
+        goal: archived,
+        reason: "no candidate fits".into(),
+    });
+    let b = derive(&s);
+    assert!(b.goal(ALIGNMENT).is_none(), "{:?}", b.goal(ALIGNMENT));
+    assert_eq!(b.dropped_failed, vec![ALIGNMENT]);
+    assert!(b.is_ready(RECONCILE), "{:?}", b.readiness.get(RECONCILE));
+}
+
 // A failed place-anchors goal leaves its document undecided: the document's
 // sections wait, and nothing else does. Mirrors
 // docs/compiler/goals/place-anchors.md#readiness.
 #[test]
 fn a_failed_place_anchors_goal_blocks_its_own_sections_only() {
     let mut s = settled_store();
+    let quote = "An order carries a total.";
+    s.graph
+        .entities
+        .get_mut("ent:order")
+        .unwrap()
+        .mentions
+        .push(SourceRef {
+            doc: "shop.md".into(),
+            section: "/shop/orders".into(),
+            quote: quote.into(),
+        });
+    s.status.alignment.push(DocAlignment {
+        doc: "shop.md".into(),
+        changes: vec![],
+        proposals: vec![AnchorProposal {
+            anchor: "ent:order".into(),
+            from: "shop.md#/shop/orders".into(),
+            quote: quote.into(),
+            excerpt: quote.into(),
+            candidates: vec![AnchorCandidate {
+                section: "shop.md#/shop/orders".into(),
+                similarity: 0.8,
+                quote_locates: false,
+                nearest: None,
+                excerpt: "An order carries a total and a currency.".into(),
+            }],
+        }],
+    });
     record(
         &mut s,
         10,
@@ -282,16 +371,18 @@ fn a_failed_place_anchors_goal_blocks_its_own_sections_only() {
         !b.is_ready("g:review-entity:ent:customer"),
         "tier 0 and 1 run first"
     );
-    let anchors = Goal {
-        id: "g:place-anchors:shop.md".into(),
-        kind: "place-anchors".into(),
-        class: "compile".into(),
-        mandatory: true,
-        target: "shop.md".into(),
-        unit: "document".into(),
-        change: json!({"proposals": 1}),
-        ..Default::default()
-    };
+    let anchors = b
+        .goal("g:place-anchors:shop.md")
+        .expect("a current alignment proposal")
+        .clone();
+    s.status
+        .parked
+        .push(ParkedGoal::new(anchors.clone(), "alignment retry ran out"));
+    let b = derive(&s);
+    assert_eq!(b.goal(&anchors.id).unwrap().state, GoalState::Parked);
+    assert!(b.dropped_parked.is_empty());
+    assert!(!b.is_ready("g:reconcile-section:shop.md#/shop/orders"));
+    s.status.parked.clear();
     s.status.failed.push(crate::model::FailedGoal {
         goal: anchors,
         reason: "no candidate fits".into(),
@@ -301,6 +392,7 @@ fn a_failed_place_anchors_goal_blocks_its_own_sections_only() {
         b.goal("g:place-anchors:shop.md").map(|g| &g.state),
         Some(GoalState::Failed { .. })
     ));
+    assert!(b.dropped_failed.is_empty());
     assert!(
         !b.is_ready("g:reconcile-section:shop.md#/shop/orders"),
         "{:?}",

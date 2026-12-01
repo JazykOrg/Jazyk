@@ -30,6 +30,12 @@ pub(super) fn is_open(g: &Goal) -> bool {
     matches!(g.state, GoalState::Open | GoalState::Parked)
 }
 
+// These goals depend on the current proposals or ledger comparison, even if
+// the target still exists. Mirrors docs/compiler/reconciler.md#parked-and-failed.
+fn needs_current_finding(kind: &str) -> bool {
+    kind == "place-anchors" || LEDGER_KINDS.contains(&kind)
+}
+
 // The document a goal's target lives in, when it has one.
 pub fn target_doc(target: &str) -> Option<String> {
     if let Some((doc, _)) = split_section_ref(target) {
@@ -289,13 +295,9 @@ impl Board {
                     }
                 }
                 None => {
-                    // A ledger goal is the ledger's to derive: a parked verify goal
-                    // whose row reads verified has nothing left to resume (the slides
-                    // example carried two such goals across every run).
-                    let ledger_kind = matches!(p.kind.as_str(), "bind" | "generate" | "verify");
                     if target_exists(store, &p.target)
                         && !goals::blocked_on_human(&p.kind)
-                        && !ledger_kind
+                        && !needs_current_finding(&p.kind)
                     {
                         let mut g = p.clone();
                         g.state = parked_state(p);
@@ -324,18 +326,15 @@ impl Board {
                     }
                 }
                 None => {
-                    // A ledger goal is the ledger's to derive, failed or parked: a
-                    // failure about a row that reads current has nothing left to say.
-                    // Mirrors docs/compiler/reconciler.md#parked-and-failed.
-                    let ledger_kind = LEDGER_KINDS.contains(&f.goal.kind.as_str());
-                    if target_exists(store, &f.goal.target) && !ledger_kind {
+                    let needs_finding = needs_current_finding(&f.goal.kind);
+                    if target_exists(store, &f.goal.target) && !needs_finding {
                         let mut g = f.goal.clone();
                         g.state = GoalState::Failed {
                             reason: f.reason.clone(),
                         };
                         at.insert(g.id.clone(), goals.len());
                         goals.push(g);
-                    } else if ledger_kind {
+                    } else if needs_finding {
                         dropped_failed.push(f.goal.id.clone());
                     }
                 }

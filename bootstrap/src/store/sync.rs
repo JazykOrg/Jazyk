@@ -2,6 +2,13 @@
 // and stale anchors. Mirrors docs/compiler/alignment.md.
 use super::*;
 
+#[derive(Clone, Default, Deserialize, Serialize)]
+pub(super) struct DocSync {
+    pub entries: Vec<JournalEntry>,
+    // Exact paths removed from the committed document roster during intake.
+    pub retired_sources: Vec<String>,
+}
+
 impl Store {
     // An anchor-stale record on a section, its anchors merged with any earlier record
     // on the same section.
@@ -81,17 +88,17 @@ impl Store {
     pub(super) fn sync_docs_for_commit(
         &mut self,
         parsed: &crate::reconcile::ParsedDocs,
-    ) -> Vec<JournalEntry> {
-        let mut entries = Vec::new();
-        self.sync_docs_inner(parsed, false, Some(&mut entries));
-        entries
+    ) -> DocSync {
+        let mut sync = DocSync::default();
+        self.sync_docs_inner(parsed, false, Some(&mut sync));
+        sync
     }
 
     fn sync_docs_inner(
         &mut self,
         parsed: &crate::reconcile::ParsedDocs,
         persist: bool,
-        pending: Option<&mut Vec<JournalEntry>>,
+        pending: Option<&mut DocSync>,
     ) -> Vec<DirtyDoc> {
         use crate::align::Full;
         // Persisting alignment is a write like a commit: under the lock, against the
@@ -480,17 +487,18 @@ impl Store {
         self.commit_records(batch);
         self.prune_records();
         if persist {
-            for doc in &removed_docs {
-                crate::vfs::remove_file(self.out.join("docs").join(format!("{}.yaml", doc))).ok();
-            }
+            let _marker = CommitMarker::begin(&self.out);
             for entry in &entries {
                 self.write_journal(entry);
             }
             // Persist the synced records so context reads see the new sections.
-            self.persist();
+            if let Err(error) = self.persist_retiring_sources(&removed_docs) {
+                eprintln!("[jazyk] error: {error}");
+            }
         }
         if let Some(pending) = pending {
-            pending.extend(entries);
+            pending.entries = entries;
+            pending.retired_sources = removed_docs;
         }
         self.reevaluate_items(out)
     }

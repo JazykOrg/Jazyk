@@ -495,12 +495,60 @@ pub(crate) fn write_atomic(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
             }
         }
     }
-    if let Err(e) = crate::vfs::rename(&tmp, path) {
+    #[cfg(windows)]
+    let renamed = if crate::vfs::is_scoped() {
+        crate::vfs::rename(&tmp, path)
+    } else {
+        rename_write_through(&tmp, path)
+    };
+    #[cfg(not(windows))]
+    let renamed = crate::vfs::rename(&tmp, path);
+    if let Err(e) = renamed {
         crate::vfs::remove_file(&tmp).ok();
         return Err(e);
     }
     if let Some(parent) = path.parent() {
         TOUCHED_DIRS.with(|t| t.borrow_mut().insert(parent.to_path_buf()));
+    }
+    Ok(())
+}
+
+#[cfg(windows)]
+fn rename_write_through(from: &Path, to: &Path) -> std::io::Result<()> {
+    use std::os::windows::ffi::OsStrExt;
+    use windows_sys::Win32::Storage::FileSystem::{
+        MoveFileExW, MOVEFILE_REPLACE_EXISTING, MOVEFILE_WRITE_THROUGH,
+    };
+
+    #[cfg(test)]
+    crate::vfs::guard_checkout(to, "rename")?;
+    // Both filenames are siblings. Canonicalizing their parent yields an
+    // absolute extended Windows path and preserves the final filenames.
+    let parent = to
+        .parent()
+        .filter(|path| !path.as_os_str().is_empty())
+        .unwrap_or(Path::new("."))
+        .canonicalize()?;
+    let wide = |path: &Path| {
+        parent
+            .join(path.file_name().unwrap())
+            .as_os_str()
+            .encode_wide()
+            .chain(std::iter::once(0))
+            .collect::<Vec<u16>>()
+    };
+    let from = wide(from);
+    let to = wide(to);
+    // The two buffers are NUL-terminated and live throughout the Win32 call.
+    if unsafe {
+        MoveFileExW(
+            from.as_ptr(),
+            to.as_ptr(),
+            MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH,
+        )
+    } == 0
+    {
+        return Err(std::io::Error::last_os_error());
     }
     Ok(())
 }

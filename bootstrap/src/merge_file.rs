@@ -451,7 +451,11 @@ mod tests {
         // built and knows the command.
         let Some(exe) = std::env::current_exe()
             .ok()
-            .and_then(|t| t.parent()?.parent().map(|d| d.join("jazyk")))
+            .and_then(|t| {
+                t.parent()?
+                    .parent()
+                    .map(|d| d.join(format!("jazyk{}", std::env::consts::EXE_SUFFIX)))
+            })
             .filter(|e| {
                 std::process::Command::new(e)
                     .arg("merge-file")
@@ -466,6 +470,8 @@ mod tests {
             return;
         };
         let exe = exe.display().to_string();
+        #[cfg(windows)]
+        let exe = exe.replace('\\', "/");
         let dir =
             std::env::temp_dir().join(format!("jazyk-merge-driver-{}", crate::sys::process_id()));
         let _ = std::fs::remove_dir_all(&dir);
@@ -496,7 +502,7 @@ mod tests {
             crate::document_sets::ATTRIBUTES,
         )
         .unwrap();
-        let driver = format!("{} merge-file %O %A %B %P", exe);
+        let driver = format!("'{}' merge-file %O %A %B %P", exe.replace('\'', "'\\''"));
         assert!(git(&["config", "merge.jazyk.driver", &driver])
             .unwrap()
             .status

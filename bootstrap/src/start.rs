@@ -1201,27 +1201,21 @@ mod tests {
 
     #[test]
     fn paseo_server_selection_prefers_explicit_or_saved_home_over_control_environment() {
+        let cwd = std::env::current_dir().unwrap();
+        let saved = cwd.join("gui server");
+        let explicit = cwd.join("explicit server");
         let mut prefs = Preferences {
-            paseo_home: Some(PathBuf::from("/gui server")),
+            paseo_home: Some(saved.clone()),
             ..Default::default()
         };
-        assert_eq!(
-            selected_paseo_home(&Options::default(), &prefs),
-            PathBuf::from("/gui server")
-        );
+        assert_eq!(selected_paseo_home(&Options::default(), &prefs), saved);
         let options = Options {
-            paseo_home: Some(PathBuf::from("/explicit server")),
+            paseo_home: Some(explicit.clone()),
             ..Default::default()
         };
-        assert_eq!(
-            selected_paseo_home(&options, &prefs),
-            PathBuf::from("/explicit server")
-        );
+        assert_eq!(selected_paseo_home(&options, &prefs), explicit);
         prefs.paseo_home = None;
-        assert_eq!(
-            selected_paseo_home(&options, &prefs),
-            PathBuf::from("/explicit server")
-        );
+        assert_eq!(selected_paseo_home(&options, &prefs), explicit);
     }
 
     // Home is never initialized as a project: `.jazyk/` there is the global config.

@@ -1498,7 +1498,7 @@ fn native_heartbeat_retries_busy_lock_without_reviving_work() {
 
     let lock = work::Lock::acquire(&dir).unwrap();
     let sequence = record.sequence;
-    record.expires_at = crate::sys::now_unix();
+    record.expires_at = 0;
     work::save(&dir, &mut record, Some(sequence)).unwrap();
     assert!(native_heartbeat_tick(&dir, &receipt, || false));
     drop(lock);

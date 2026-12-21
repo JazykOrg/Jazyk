@@ -1,8 +1,8 @@
 # Plan: sidecar compilation
 
-Status: proposal under review, started 2026-12-11. Nothing here is implemented or
-documented under `docs/`. Every phase lands docs first, then code. This file changes
-as the review proceeds. Settled points move to the [decision log](#decision-log).
+Status: in implementation since 2026-12-21, on the branch `feat/sidecar-compilation`.
+Every phase lands docs first, then code and tests. The
+[decision log](#decision-log) holds what is settled and why.
 
 ## Goal
 
@@ -19,6 +19,66 @@ as the review proceeds. Settled points move to the [decision log](#decision-log)
   suggest them, or do neither.
 - Semantic compilation (extraction, judgment, structure, diagrams) continues off the
   agent's critical path.
+
+## What stays, what changes
+
+The plan removes no capability. It removes waiting.
+
+Everything below keeps working and keeps its commands, tools, and files:
+
+- Entities, requirements, criteria, views, relationships, state machines, diagnostics,
+  provenance, and levels.
+- Every diagram, its rendering, and the kinds that curate them (`diagram-coverage`,
+  `curate-view`, `split-view`).
+- Every goal kind, under its current name. `bind`, `generate`, `verify`, and
+  `derive-criteria` sessions stay and run when asked for.
+- Decompile, docsgen, tasks, checks, releases, the LSP, the GUI contract, and the
+  benchmark.
+
+What changes is who waits for whom:
+
+| Today | New |
+|---|---|
+| Linking code waits for extraction, all judgment, diagram review, and criteria, across the set | A link needs none of them |
+| `converged` needs every judgment and over-limit restructuring done | `converged` needs current extraction and no failed goal. The rest is a backlog the build works through and `jazyk status` counts. |
+| Writes that would leave the graph imperfect are refused in conversations | They apply and report follow-ups |
+| Criteria are derived for every requirement, and each opens a ratification | Criteria are derived when generation is released |
+| Diagram review holds generation | Diagrams are updated in the background and can lag the docs |
+
+The last row is the price. A diagram or a judgment can be older than the documents. The
+backlog counts say by how much.
+
+### What the graph gains
+
+The node schema does not change. No kind, field, or file format of today's graph is
+removed or rewritten. Four additions, each in a new folder:
+
+- `graph/tombstones/`: what a deleted node was, while something still names it.
+- `graph/decisions/dismissed/`: follow-ups someone dismissed, with the reason.
+- `gen/links/`: links from documents to code and tests.
+- `gen/components/`: the source paths each component owns.
+
+One rule loosens. Today a commit never leaves a requirement naming a missing entity.
+After a conversational delete it can, until the follow-up is resolved. Readers already
+tolerate this, because a git merge of two branches can produce the same state.
+
+### Existing projects
+
+A compiled project opens as it is. There is no migration and nothing recompiles.
+
+- The store version stays 7. A version 6 store still upgrades to 7, as today.
+- Node ids, decisions, sources, coverage, parked goals, and diagrams are untouched.
+- Ledger rows from `bind` and `generate` read as links anchored to their requirement.
+- The first run with the new binary changes no committed file.
+- An older binary keeps working on the same project. It ignores the four new folders,
+  so mixed versions, other worktrees, and an editor with a pinned engine are safe. It
+  does not show the new follow-ups.
+- New settings are optional. Without them a project behaves as described here with the
+  agent as the author of its docs, which is today's behavior.
+
+What a project with a stalled compile sees on its first `jazyk status`: extraction
+coverage, the trace gaps, and the judgment backlog as separate numbers instead of one
+wall of open mandatory goals.
 
 ## Evidence
 
@@ -45,40 +105,31 @@ as the review proceeds. Settled points move to the [decision log](#decision-log)
 
 The causes:
 
-- Downstream work waits for upstream completeness.
-  [Tier 4](../docs/compiler/reconciler.md#tiers) is ready only when no tier 0 to 2 goal
-  is open anywhere in the set. `generate` also waits for its entity's `derive-criteria`.
-- The procedure follows Jazyk's units, not the agent's task. The
-  [loop after a docs edit](../docs/frontends/mcp.md#generation-and-verification-over-mcp)
-  takes about 20 calls across four lifecycles for one sentence. A code repair starts by
-  claiming the entity with `begin_generation`
-  ([conversational repairs](../docs/compiler/tools.md#conversational-repairs)).
-- Gates refuse harmful edits instead of recording their consequences. E.g.
-  `delete_entity` is refused while a requirement references the entity
-  ([validation gates](../docs/compiler/graph.md#validation-gates)).
-- Debt blocks instead of informing. Derived criteria each open a ratification for a
-  human; the external app had 394 pending.
-- Compiling became an operations job with its own worktree, capped runs, and
-  graph-only merges. A feature agent does not run that on the side.
+- Downstream work waits for upstream completeness across the whole set.
+- The procedure follows Jazyk's units, not the agent's task. One sentence of docs takes
+  about 20 calls across four lifecycles.
+- Gates refuse harmful edits instead of recording their consequences.
+- Debt blocks instead of informing. The external app had 394 pending ratifications.
+- Compiling became an operations job. A feature agent does not run that on the side.
 
 ## Principles
 
 1. The change is the unit of work. A change is the uncommitted edits plus the commits
-   since the branch left its integration branch.
+   since the branch left the default branch.
 2. Accept and report. A mutation that can be represented is applied. Its reply lists
    the follow-ups it opened and resolved.
 3. Refuse only what cannot be represented: malformed calls, an edit naming no existing
    target, a stale content hash, and the invariants the engine computes with.
 4. Follow-ups are derived state. A follow-up exists while its condition holds and
    closes when the state is fixed. No claim, justification, or `done` resolves one.
-5. Nothing waits. A link needs no extraction, extraction needs no judgment, code needs
-   no criteria. Tier order survives only as scheduling advice for the background
-   compiler.
+5. Work waits only for what it reads. A judgment waits for the sections it judges, not
+   for the set.
 6. Guidance is local and capped: the current change's follow-ups, ranked, at most five
    listed, counts for the rest, one action each.
 7. Authority is a project setting, not a workflow. A write the setting does not allow
    becomes a suggestion.
 8. Strictness is a profile. CI can require a clean change. Interactive work never does.
+9. Never open a queue nobody can empty. Derived debt is a count, not a gate.
 
 ## The model
 
@@ -88,14 +139,13 @@ Five layers. Each works without the layers after it.
 |---|---|---|---|
 | Intent | product and design documents | people, agents, accepted suggestions | none |
 | Trace | links from intent anchors to code, tests, and components | the agent that made the change, through `sync` | none |
-| Graph | entities, requirements, criteria, views | background compile, inline extraction, conversational edits | sessions |
+| Graph | entities, requirements, criteria, views | background compile, conversational edits, requirements passed to `sync` | sessions |
 | Follow-ups | derived findings and stored diagnostics | derived on every read | none to derive |
 | Evidence | test results and criterion judgments | the agent or a Jazyk run | per run |
 
 ### Intent anchors
 
-- A section, `{doc, section}`. It works before any compilation. Exact moves follow
-  [alignment](../docs/compiler/alignment.md).
+- A section, `{doc, section}`. It works before any compilation.
 - A quote in a section, `{doc, section, quote}`. It narrows a link to one obligation and
   stays current while the quote locates.
 - A requirement id. Ids are immutable and follow merge redirects.
@@ -103,13 +153,13 @@ Five layers. Each works without the layers after it.
 
 A section or quote link resolves to the requirements whose sources overlap it. The
 resolution is computed at read time and never stored, so it cannot conflict in a merge.
+A section that moved is found again by its unchanged body or its quote.
 
 ### Code anchors
 
-- Files, each with its content hash at confirmation. Optional
-  [sites](../docs/consumers/gen.md#traceability) narrow a file to a region.
+- Files, each with its content hash at confirmation.
 - Path globs, for component mappings.
-- Tests: a file and an optional test name, with optional evidence.
+- Tests: a file and an optional test name, with an optional result and who ran it.
 
 ### Link status
 
@@ -120,17 +170,16 @@ Status is a pure function of the link, the documents, and the files on disk:
   link was confirmed.
 - `code-changed`: a linked file's hash moved since confirmation.
 - `intent-gone` and `code-gone`.
+- `suggested`: the link points at a doc suggestion nobody accepted yet.
 
-`sync` confirms links and stores their current hashes. While a change is open,
-`code-changed` is not a follow-up of its own: the closing `sync` offers to confirm
-every link whose code the change touched.
+`sync` confirms links and stores their current hashes.
 
 ## Architecture and design documents
 
 Design documents are ordinary documents. They describe components, responsibilities,
 dependencies, data shapes, and decisions. The model already holds what they say:
 
-- Components are entities with a stereotype. Containment forms
+- Components are entities. Containment forms
   [levels](../docs/compiler/concepts/levels.md), e.g. system → service → module.
 - Dependencies are requirement edges, and relationships derive from them.
 - Views render component, class, and sequence diagrams of them.
@@ -141,17 +190,15 @@ The sidecar adds the missing piece: components to code.
 
 ### Components map to code
 
-A component mapping links an entity to path globs, e.g. `ent:billing` →
-`src/billing/**`. Mappings come from three sources, cheapest first:
+A component mapping links an entity, or a design section before any extraction, to path
+globs, e.g. `ent:billing` → `src/billing/**`. Mappings come from three sources,
+cheapest first:
 
 1. Stated paths. A design sentence that names a path in a code span is a candidate
-   mapping when the path resolves inside Source. E.g. "`billing/` owns the invoice
-   ledger described in invoices.md" names `billing/`, which resolves to
-   `src/billing/`. No model finds the candidate. A path that resolves to several
-   directories lists them all. `sync` or the background compiler confirms one. The
-   [`pinned-fact-drift`](../docs/compiler/compilation.md#checks) check already reads
-   code spans this way.
-2. Recorded mappings. The agent records `{entity, paths}` in `sync`.
+   mapping when the path resolves in the project. E.g. "`billing/` owns the invoice
+   ledger" names `billing/`, which resolves to `src/billing/`. No model finds the
+   candidate. `sync` confirms it.
+2. Recorded mappings. The agent records `{component, paths}` in `sync`.
 3. Inferred mappings. Files linked to a component's requirements suggest its paths.
    They stay suggestions until confirmed.
 
@@ -165,39 +212,39 @@ src/billing/ledger.go → ent:billing (mapping) → requirements naming ent:bill
 ```
 
 A component reaches the domain entities it contains through the existing containment
-tree, so a requirement about `Invoice` traces to the code of the component that holds
-`Invoice`. Per-file links refine the trace where one file carries specific obligations. Most code
-needs only its component. A project with 40 components needs about 40 mappings, not
-thousands of bindings. The architecture is the hub that keeps linking cheap.
+tree. Per-file links refine the trace where one file carries specific obligations.
+Most code needs only its component. A project with 40 components needs about 40
+mappings, not thousands of bindings.
 
 ### Design and product links
 
-Markdown links between documents are already parsed for link levels and the
-`broken-link` check ([references](../docs/compiler/parsing.md#references)). A design
-section that links to a product document is a refinement link for free. `sync` records
-an explicit intent-to-intent link where the prose has none.
+Markdown links between documents are already parsed. A design section that links to a
+product document is a refinement link for free. `trace` shows both directions. `sync`
+records an explicit intent-to-intent link where the prose has none.
 
 ### Design thinking in the loop
 
-- `trace` returns the component context for the files or topic: the components, their
-  stated responsibilities and dependency rules, their neighbors, mapped code, and open
-  findings. The agent designs from the existing architecture.
-- Structural changes draw guidance, never a gate. A new package no component maps, a
-  new dependency between components, or a new persisted shape asks the agent to record
-  the design: an edit to an agent-owned design document, or a suggestion to a
-  human-owned one.
+- `trace` returns the component context for the files or topic: the components, the
+  sections that state them, their neighbors, mapped code, and open findings. The agent
+  designs from the existing architecture.
+- Structural changes draw guidance, never a gate. A new source folder no component maps
+  asks the agent to record the design: an edit to an agent-owned design document, or a
+  suggestion to a human-owned one.
 - A common mixture: people own the product documents and the agent owns the design
   documents. The person states what; the agent records how.
 
 ### Architecture follow-ups
 
-| Kind | Condition | Detected by |
+| Kind | Severity | Condition |
 |---|---|---|
-| `unmapped-code` | a source path the change touched that no component maps | trace, no model |
-| `unmapped-component` | a component with stated responsibilities and no mapping | trace, no model |
-| `stated-path-missing` | a design sentence names a path absent from Source | check, no model |
-| `unallocated-intent` | a product section whose requirements name no mapped component | trace, after extraction |
-| `dependency-rule` | code crosses a stated dependency rule | optional project task or background review |
+| `unmapped-code` | warning | the change added a source folder no component maps |
+| `unmapped-component` | info | a component whose document names a path nobody confirmed |
+| `stated-path-missing` | warning | a design sentence names a path that is not in the project |
+| `unallocated-intent` | info | a product section whose requirements reach no mapped component |
+| `dependency-rule` | warning | code of one mapped component uses another's against a stated rule |
+
+`dependency-rule` reads the files of mapped components for references to another mapped
+component's path. It reports only a dependency a document denies, and says which line.
 
 ## Free edits with follow-ups
 
@@ -206,134 +253,139 @@ an explicit intent-to-intent link where the prose has none.
 A mutating call applies and returns its consequences:
 
 ```yaml
-applied: true
+committed: true
 effects: {graph: [...], files: [...]}
 followUps:
   opened:
-    - id: g:dangling-reference:req:contacts-12
+    - id: f:dangling-reference:req:contacts-12
       severity: error
-      note: references ent:contacts-resolver, deleted by this call
-      do: point it at another entity, or delete it
+      note: names ent:contacts-resolver ("Contacts resolver"), deleted by this call
+      do: update_requirement to name another entity, or delete it
     # at most five listed
-  resolved: [g:unlinked-change:src/contacts/merge.go]
-  counts: {opened: 14, resolved: 1, change: {error: 3, warning: 6}, project: {error: 41}}
+  resolved: [f:unattached-requirement:req:contacts-9]
+  counts: {opened: 14, resolved: 1, change: {error: 3, warning: 6}}
+  background: 4 judgment goals opened for the background compiler
 ```
 
-The reply compares the derived follow-ups before and after the commit, within the
-mutation's cone. The [bubbling preview](../docs/compiler/reconciler.md#bubbling)
-already computes this for staged mutations. `effects` is the existing
-[edit effects](../docs/frontends/acp.md#edit-effects) block.
+The reply compares the derived follow-ups before and after the commit. `effects` is the
+existing [edit effects](../docs/frontends/acp.md#edit-effects) block.
 
 ### Refusal policy
 
-A call is refused only when:
+A conversational edit is refused only when:
 
 - it is malformed, or an in-place edit names no existing target;
 - its content hash is stale, so applying it would overwrite newer work;
 - it would break an invariant the engine computes with: unique ids, an acyclic
-  containment tree, exactly one provenance per fact.
+  containment tree, exactly one provenance per fact;
+- it is ambiguous, so the engine cannot tell which node it means.
 
 Authority never refuses. A write to a human-owned document becomes a suggestion.
 
 ### Current refusals and their new behavior
 
+These apply to conversational edits. Batch sessions of the compiler keep their gates:
+they protect automated extraction from weak models.
+
 | Today | New behavior |
 |---|---|
-| `delete_entity` refused while referenced | Deletes. A tombstone keeps the id, kind, name, and reason. Children move to its parent. Each referencing requirement and view opens `dangling-reference`. Links to it open `intent-gone`. |
-| A quote that does not locate (`quote-not-found`) | Applies as a `derived` fact. Its reasoning keeps the attempted quote. Opens `unquoted-fact`. An empty quote (`bad-quote`) stays a refusal. |
-| An entity mention that does not name it (`mention-unnamed`) | Same as a quote that does not locate. |
-| A name variant of an existing entity | Creates the entity and opens a lookalike follow-up (today `dedupe-candidates`). |
-| A requirement with no entity | Applies and opens `unattached-requirement`. |
-| An edge or transition endpoint missing from `entities` | Adds the endpoint to `entities`. |
-| A view member that does not exist | Applies and opens `dangling-reference` (today `retrace`). |
-| `dissolve_entity` on a stated entity (`stated-entity`) | Dissolves and opens `doc-graph-drift` on the sections that still state it. |
+| `delete_entity` refused while referenced or a parent | Deletes. Children move to its parent. Each requirement and view still naming it opens `dangling-reference`. |
+| A quote that does not locate (`quote-not-found`) | Applies as a `derived` fact whose reasoning keeps the attempted quote. Opens `unquoted-fact` with the nearest sentence. |
+| An entity mention that does not name it (`mention-unnamed`) | Applies. |
+| A name close to an existing entity (`near-duplicate`, `parentless-twin`) | Creates the entity. The existing `dedupe-candidates` finding reports the pair. |
+| A requirement with no entity (`no-entities`) | Applies and opens `unattached-requirement`. |
+| An edge or transition end missing from `entities` (`bad-edge`) | Adds the end to `entities`. |
+| A view member that does not exist | Applies and opens `dangling-reference`. |
+| `dissolve_entity` on a stated entity (`stated-entity`) | Dissolves. Opens `doc-graph-drift` on the sentences that still state it. |
+| Deleting a requirement its document still states | Already applies. Now opens `doc-graph-drift`. |
 | `non-normative` coverage without a note | Applies and opens an info follow-up. |
 | `begin_generation` before a code repair | Not needed. Links are many-to-many and ownership is information, not a lock. |
 | `awaiting-release` on the agent's own writes | Does not apply. Releases gate only sessions Jazyk runs. |
 
-Today a deleted entity leaves a redirect with an empty target, and a deleted
-requirement leaves nothing. The empty redirect reserves the id, so an entity
-re-created under the same name mints a suffixed id. Tombstones change both:
+### Tombstones
 
-- Every deleted node leaves a committed tombstone with its kind, name, natural key, and
-  reason, so a follow-up can name what is missing after a clone or a merge.
-- An upsert whose natural key matches a tombstone revives its id. The dangling
-  references heal and their follow-ups close without further work. Flip detection
-  still reports a key deleted and re-created across builds (`unstable-extraction`).
-- Tombstones persist like today's redirects.
+- A deleted node leaves a committed tombstone with its kind, name, natural key, reason,
+  and the quotes it stood on, while something still names the id or a document still
+  states the quote. The sweep drops it afterwards.
+- An upsert whose natural key matches a tombstone revives the id. Its dangling
+  references heal and their follow-ups close. The reply says the node was revived.
+- Entities keep writing today's empty redirect as well, so an older binary reads the
+  same state.
 
-Deleting outside a tool call works the same way. A removed document section takes
-its quoted facts with it at the next commit, as the
-[sweep](../docs/compiler/graph.md#the-sweep) does today. Code linked to those facts
-opens `intent-gone`. A deleted source file opens `code-gone` on its links.
-
-Jazyk-run compiler sessions keep their batch gates in the first phases. They protect
-automated extraction from weak models. Relaxing them waits for measurement.
+Deleting outside a tool call works the same way. A removed document section takes its
+quoted facts with it at the next commit, as the
+[sweep](../docs/compiler/graph.md#the-sweep) does today. Links to it read
+`intent-gone`. A deleted source file reads `code-gone`.
 
 ### Follow-up lifecycle
 
-- Identity is the existing goal id, `g:<kind>:<target>`, and `cause` comes from the
-  journal as today.
+- Identity: goals keep `g:<kind>:<target>`, diagnostics keep their id, and the new
+  findings use `f:<kind>:<target>`.
 - A follow-up closes when its condition stops holding.
-- `dismiss({id, reason})` records a decision. Kinds that already have a decision
-  record keep it (`pairs/`, `reviews/`, `structure/`, `lookalikes/`). The rest write a
-  generic decision keyed by the follow-up's input hash, so a dismissed follow-up returns
-  only when its inputs change.
+- `dismiss({id, reason})` records a decision keyed by the follow-up's input hash, so a
+  dismissed follow-up returns only when its inputs change. A diagnostic is dismissed
+  through its existing suppressed triage.
 - Severity is `error`, `warning`, or `info`, assigned per kind in the
   [catalog](#follow-up-catalog).
-- A follow-up belongs to the change when its cause is a commit or an edit of the change.
-  Replies count the change's follow-ups apart from the rest of the project.
 
 ### Undo
 
-Accepted edits make undo worth having. `revert({generation})` applies the inverse of one
-graph changeset from its journal entry. Documents revert through git. Later phase.
+`revert({generation})` restores the nodes one conversational graph commit changed, from
+a copy the commit kept under `local/`. It is an edit like any other: it applies and
+reports follow-ups. Documents revert through git.
 
 ## Follow-up catalog
 
-Follow-up is the agent-facing name for an open goal or an open diagnostic. Goals stay
+Follow-up is the agent-facing name for an open finding, goal, or diagnostic. Goals stay
 derived and diagnostics stay stored.
 
-| Group | Kinds | Detection | Resolved by |
-|---|---|---|---|
-| Trace | `intent-changed`, `intent-gone`, `code-gone`, `unlinked-change`, `unimplemented`, `untested`, `failing` | no model | an edit, `sync`, or `dismiss` |
-| Architecture | the [architecture kinds](#architecture-follow-ups) | no model, later a task or review | an edit, `sync`, or `dismiss` |
-| Graph integrity | `dangling-reference` (today `retrace` on `node-deleted` and `view-member-gone`), `unquoted-fact`, `unattached-requirement`, `doc-graph-drift` | no model | an edit or the background compiler |
-| Extraction | `unextracted-section` (today `reconcile-section`), `alignment-pending` (today `place-anchors`) | no model | the background compiler, or `sync` inline |
-| Judgment | `rejudge-pair`, `review-entity`, `conform-instance`, `declare-edges`, `dedupe-candidates`, `curate-view`, `split-view`, `abstract-entity`, `diagram-coverage` | candidates without a model, verdicts with one | the background compiler, budgeted |
-| Human | `answer`, `ratify`, `review-intent` | no model | a person |
-| Findings | stored diagnostics: contradictions, ambiguity, check results | sessions and checks | an answer, a resolution, or an edit |
+| Group | Kinds | Resolved by |
+|---|---|---|
+| Trace | `intent-changed`, `intent-gone`, `code-gone`, `unlinked-change`, `unimplemented`, `untested`, `failing-test` | an edit, `sync`, or `dismiss` |
+| Architecture | the [architecture kinds](#architecture-follow-ups) | an edit, `sync`, or `dismiss` |
+| Graph integrity | `dangling-reference`, `unquoted-fact`, `unattached-requirement`, `doc-graph-drift`, `unexplained-non-normative` | an edit or the background compiler |
+| Authority | `review-intent`, `pending-suggestion`, `rejected-intent` | a person, or an edit |
+| Extraction | `place-anchors`, `reconcile-section` goals | the background compiler, or `sync` with requirements |
+| Judgment | every other compile and restructuring goal | the background compiler |
+| Human | `answer`, `ratify` goals | a person |
+| Findings | stored diagnostics: contradictions, ambiguity, check results | an answer, a resolution, or an edit |
 
-Agents see human follow-ups only as counts. A judgment follow-up reaches an agent's
-guidance only when it produced a finding in the change's cone, e.g. a contradiction.
+Extraction, judgment, and human follow-ups reach an agent as counts. A judgment reaches
+the agent's list once it produced a finding on something the change touches, e.g. a
+contradiction.
 
-`unimplemented` is an info count project-wide. It rises to a warning in the change's
-cone, and on human-owned documents when a person asks for implementation.
+Severity in short: `error` for something that is broken now (a dangling reference, a
+link whose code or intent is gone, a failing linked test, rejected intent),
+`warning` for a likely gap in this change, `info` for the rest.
 
 ## The agent loop
 
 ### Tools
 
-Four tools are always listed in writable servings, and each has a CLI twin with
-`--json` for agents without MCP:
+Four tools are listed in every writable serving without reading a skill, and each has a
+CLI twin with `--json` for agents without MCP:
 
-- `trace({paths?, query?, cursor?})`, read. For a document: its sections, requirements
-  once extracted, linked code and tests with status, components, and open findings. For
-  a source path: the intent it implements through links and mappings. For a query:
-  matching sections and requirements. Size-bounded and paged.
-- `sync({links?, confirm?, mappings?, suggestions?, requirements?, dryRun?})`, write.
-  It computes the change, applies the valid items, returns rejected items with a
-  repair, and returns the change's follow-ups. With no arguments it is a dry run.
+- `trace({paths?, query?, suggest?, cursor?})`, read. For a document: its sections,
+  requirements once extracted, linked code and tests with status, components, and open
+  follow-ups. For a source path: the intent it implements through links and mappings.
+  For a query: matching sections, requirements, and components. With no arguments: the
+  current change. `suggest` adds link candidates mined from git history and names.
+- `sync({links?, confirm?, components?, refines?, requirements?, suggestions?,
+  authored?, unlink?, dryRun?})`, write. It computes the change, applies the valid
+  items, returns rejected items with a repair, and returns the change's follow-ups.
+  With no arguments it only reports.
 - `follow_ups({scope?, kinds?, severity?, cursor?})`, read. `scope` is `change` (the
-  default), a path, or `project`.
+  default), `project`, or a path.
 - `dismiss({id, reason})`, write.
+
+CLI: `jazyk trace`, `jazyk sync`, `jazyk follow-ups`, `jazyk dismiss`, `jazyk revert`.
 
 Existing tools change behavior:
 
 - The graph write tools apply under the [refusal policy](#refusal-policy) and return
   `followUps`.
 - `write_document` writes or suggests according to [authority](#who-writes-the-docs).
-  Its reply carries the follow-ups of the edited sections.
+  Its reply carries the links of the sections it changed.
 
 ### A sync call
 
@@ -345,37 +397,39 @@ sync:
       files: [src/calendar/attendees.go]
       tests:
         - {path: src/calendar/attendees_test.go, name: TestExpandGroups, result: pass}
-  mappings:
-    - {entity: ent:calendar, paths: ["src/calendar/**"]}
+  components:
+    - {component: ent:calendar, paths: ["src/calendar/**"]}
   confirm: change
 ```
 
 ```yaml
 change: {base: origin/main, sections: 2, files: 5}
-recorded: {links: 1, mappings: 1, confirmed: 3}
+recorded: {links: 1, components: 1, confirmed: 3}
 rejected: []
 followUps:
-  change: {error: 0, warning: 2, info: 3}
+  counts: {error: 0, warning: 2, info: 3}
   top:
-    - id: g:intent-changed:docs/calendar.md#/calendar/reminders
+    - id: f:intent-changed:docs/calendar.md#/calendar/reminders
       severity: warning
       note: changed in this change; linked src/calendar/reminder.go is untouched
       excerpt: Reminders fire ten minutes before the event starts.
-      do: check the code, then confirm the link or fix the code
-    - id: g:unlinked-change:app/calendar/AttendeePicker.kt
+      do: check the code, then sync confirm this link or fix the code
+    - id: f:unlinked-change:app/calendar/AttendeePicker.kt
       severity: warning
       note: changed, linked to nothing, outside every mapped component
       do: link it, map its component, or describe it in the design docs
-  more: {change: 3, project: 418}
-background: {unextracted: 2, note: the background compiler extracts these}
+  more: {change: 3}
+background: {unextracted: 2, judgment: 11}
 ```
 
+`confirm: change` confirms every link whose code and intent both moved in the change, or
+whose code alone moved. A link whose intent moved while its code did not stays a
+follow-up until it is confirmed by id. That is the one case worth a second look.
+
 Test evidence records its source. `agent` means the agent ran the test. `jazyk` means
-`jazyk test` or `run_tests` ran it. The strict profile can require the latter.
+`jazyk test` or `run_tests` ran it.
 
 ### The loop in the generated project block
-
-The project block states the loop in about ten lines. Proposed wording:
 
 ```
 Jazyk links this project's documents (intent) to its code.
@@ -389,23 +443,19 @@ Jazyk links this project's documents (intent) to its code.
 - Semantic compilation runs separately. Start it only when asked.
 ```
 
-A line per document set states its authority. The table of fix, doc tweak, and new
-behavior that the field reports asked for follows it.
+A line per document set states its authority.
 
 ### The change boundary
 
 - In git: the uncommitted edits plus the commits since the merge base with the default
-  branch that the
-  [project integration context](../docs/frontends/mcp.md#project-integration-context)
-  already reports.
+  branch. `--base REF` names another base, e.g. in CI.
 - Without git: the edits since the last `sync`, recorded under `local/`.
-- The serving answers for the worktree the agent edits. It binds to the client's MCP
-  roots when the client sends them, and every reply names the root it serves. A
-  serving bound to another checkout says so instead of answering for it.
+- Every reply names the root it serves and its base, so a serving bound to another
+  checkout is visible.
 
 ## Who writes the docs
 
-One setting per document set, with path overrides:
+One optional setting per document set, with path overrides. The default is `agent`:
 
 ```toml
 [[sets]]
@@ -418,41 +468,38 @@ paths = ["roadmap.md", "safety.md"]
 authority = "human"
 ```
 
-- `agent`: the agent edits documents directly. `sync` records the sections it wrote.
-  People see them as `review-intent` until they review them, and that list is the
-  handover path when people take over the documents.
-- `human`: `write_document` stores a suggestion instead, as a diagnostic with an `edit`
+- `agent`: the agent edits documents directly. No review queue opens for its text.
+- `human`: `write_document` stores a suggestion instead, as a diagnostic with an accept
   option ([answers](../docs/compiler/model/diagnostic.md#answers)). The agent may
-  implement against its own pending suggestion, and its links point at the suggestion.
-  An accepted suggestion lands as a human edit and the links move to the new text. A
-  rejected one opens `rejected-intent` on the linked code.
+  implement against its own pending suggestion, and its links point at the suggested
+  text. Accepting lands the text and the links become current. Rejecting opens
+  `rejected-intent` on the linked code.
 - An agent that neither writes nor suggests records its choice as an
   [invented choice](../docs/consumers/gen.md#invented-choices).
-- An agent that edits a human-owned file with its own tools is not blocked. `sync` opens
-  `review-intent` on the changed sections.
+- An agent that edits a human-owned file with its own tools is not blocked. It names
+  the sections in `sync` as `authored`, and they open `review-intent` for a person.
+  When it does not, `sync` asks. The engine cannot tell its text from a person's.
 
 ## Background compilation
 
 - The scheduler, batches, sessions, and batch gates stay, for sessions Jazyk runs.
-- Judgment and restructuring kinds become advisory. They never hold the verdict and
-  never gate other work.
-- Priority goes to the newest cause first, then tier order as advice. A per-run budget
-  bounds spend.
-- `derive-criteria` runs on request only. Criteria are extracted where documents state
-  them, or written by whoever writes a test. `criterion-missing` stays an info check.
-  This removes most ratification work.
-- Ratification becomes a review queue grouped by document, as planned under LATER in
-  the TODO.
-- `bind`, `generate`, and `verify` leave the automatic schedule. Trace follow-ups replace
-  them. Factory generation keeps them until its own phase.
-- The verdict becomes meters: extraction, trace coverage, stale links, judgment
-  backlog, and findings by severity. `converged` means extraction reflects the
-  documents and nothing failed.
-- `jazyk check --strict` serves CI: no error follow-up the change introduced compared
-  with its integration branch, current extraction for the changed documents, and
-  passing linked tests. `jazyk check` runs a full compile today. `--strict` runs no
-  session: stale extraction fails it instead.
-- The background compiler runs in its own worktree on the integration branch and lands
+- Readiness narrows from the set to what a goal reads. A pair, a review, or a retrace
+  waits for open `place-anchors` and `reconcile-section` goals on its own documents.
+  Tier order remains the order batches start in.
+- Within a tier the newest cause goes first, so a project with a backlog keeps up with
+  current work before old debt. `--sessions` bounds a run as today.
+- `converged` means extraction reflects the documents and nothing failed. Judgment and
+  restructuring goals are counted as `backlog`. The build still works on them.
+- `derive-criteria` joins `bind` and `generate` in the generation release stage. The
+  default workflow mode is already `manual`, so none of them run until
+  `jazyk release generate`, `jazyk gen`, or an equivalent request.
+- A requirement covered by a current link needs no `bind`.
+- Ratification is a queue grouped by document, with accept and retract for a whole
+  document. Nothing waits for it.
+- `jazyk status` prints meters: extraction, trace, backlog, and findings by severity.
+- `jazyk check --strict [--base REF]` serves CI. It runs no session and fails on an
+  error or warning follow-up of the change. `jazyk check` keeps running a compile.
+- The background compiler can run in its own worktree on the default branch and land
   graph-only commits. Agents keep working meanwhile.
 
 ## Mapping from the current implementation
@@ -461,108 +508,91 @@ authority = "human"
 
 | Current | New |
 |---|---|
-| Goal board, tiers, readiness | Follow-up list. Tiers order only the background scheduler. |
-| `mandatory` and `optional` | Severity. Only extraction and failures count toward `converged`. |
-| `begin_goals` and `done` | The background compiler's batch protocol, unchanged at first. |
-| Semantic gate refusals | Applied edits with follow-ups. |
-| Bubbling preview | The `followUps` block of every mutating reply. |
-| `retrace` on `node-deleted` and `view-member-gone` | `dangling-reference`, same derivation. |
-| Ledger requirement rows | Trace links anchored to requirements. |
-| Ledger entity rows (`files`, `factHash`) | Component mappings, plus factory generation state. |
-| `begin_binding` and `record_binding` | `sync` links. Retired. |
-| `begin_generation` and `record_generation` | `sync` for coding agents. Kept for factory generation, which also writes trace links. |
-| Requirement markers in code | Optional input to `sync`. |
-| Releases in `control.yaml` | Gate sessions Jazyk runs. Agents' own writes never wait for one. |
-| `recent_edits`, `await_changes` | Inputs to the change boundary and `follow_ups`. |
-| Skills `change-code`, `generate`, `bind`, `edit-documentation` | The loop in the project block. Specialized skills stay. |
-| Skill `compile` | The background compiler's skill. |
+| Goal board, tiers | Unchanged, as the background compiler's schedule |
+| Readiness across the set | Readiness over what the goal reads |
+| `mandatory` | Order and display. Only extraction and failures hold `converged`. |
+| `begin_goals` and `done` | Unchanged, the batch protocol |
+| Semantic gate refusals | Unchanged in batches. Applied with follow-ups in conversations. |
+| Bubbling preview | Unchanged on staged writes. `followUps` on committed ones. |
+| `retrace` | Unchanged. It also covers requirements naming a dead entity. |
+| Ledger requirement rows | Unchanged. They read as links anchored to requirements. |
+| `begin_binding`, `begin_generation` | Unchanged, on request. No longer the only way to link. |
+| Releases in `control.yaml` | Unchanged for sessions. Agents' own writes never wait for one. |
+| `recent_edits`, `await_changes` | Unchanged |
+| Workflow skills | Stay for specialized work. The loop needs none of them. |
 
 ### Modules
 
-Paths are under `bootstrap/src/` on `master` as of 2026-11-30. The phase column refers
-to [phases](#phases).
+Paths are under `bootstrap/src/`.
 
-| Module | Today | Change | Phase |
-|---|---|---|---|
-| `tools/entities.rs`, `tools/requirements.rs`, `tools/args.rs`, `tools/anchors_coverage.rs` | Stage-time refusals: `still-referenced`, `still-a-parent`, `stated-entity`, `near-duplicate`, `parentless-twin`, `mention-unnamed`, `no-entities`, `bad-edge`, `quote-not-found` | These apply under the refusal policy and report follow-ups. `parent-cycle`, `bad-merge`, `ambiguous-name`, `provenance-required`, and `bad-quote` stay refusals. | 1 |
-| `store/apply.rs` (`apply_inner`) | Commit-time refusals go to `CommitReport.skipped`: a referenced entity or a parent deleted, a quote that does not locate | Matches the stage-time policy, so stage and commit agree. A delete reparents children and writes a tombstone. Cycles, unknown targets, and missing provenance stay skipped. | 1 |
-| `store/minting.rs` (`id_taken`, `redirect`), `store/gc.rs` (`gc`) | An entity delete writes an empty redirect that reserves the id. A requirement delete leaves nothing. | Tombstones with kind, name, natural key, and reason for every deleted node. An upsert with a tombstoned key revives the id. | 1 |
-| `store/gc.rs` (`propagate_deletions`, `deletion_ripple`), `goals/retrace.rs` | `node-deleted` and `view-member-gone` records open `retrace` | The same records open `dangling-reference`, extended to trace links. | 1 |
-| `board/explain.rs` (`staged_opens`), `tools/guard.rs` (`opens`), `tools/entities.rs` (`level_opens`), `tools/session.rs` (`condensed_status`) | Bubbling preview: up to 12 lines naming goals a staged mutation opens | One `followUps` block from a before-and-after derivation within the mutation's cone, on staged and committed replies alike. | 1 |
-| `effects.rs`, `mcp/chat.rs` (`commit_graph_edits`, `attach_effects`), `mcp/router.rs` (`write_document`) | Edit effects on replies. Conversational graph edits commit immediately. | `followUps` sits beside `effects`. | 1 |
-| `goals/mod.rs` (`REGISTRY`, `tier`), `board/derivation.rs` | 19 goal kinds, each `Compile` or `Gc`, derived per board | Follow-ups derive from the same registry plus the trace and architecture kinds. Each kind gains a severity. | 1 to 3 |
-| New `followups/` | | Severity table, change scoping, the before-and-after comparison, `follow_ups`, and `dismiss` decisions. | 1 |
-| New `trace/` | | Anchors, link status, the change boundary, `trace`, `sync`, and component mappings. | 2, 3 |
-| `gen/ledger.rs` (`ReqRow`, `EntityGen`), `verify/status.rs` (`status_with`) | Requirement rows with `files`, `sites`, `tests`, and `hashes`, and a status order from missing to verified | Rows load as requirement-anchored links. Section links and entity `paths` join them. Link status replaces the stale states. | 2, 3 |
-| `gen/task.rs` (`fact_hash`, `gate`), `gen/mark.rs`, `gen/files.rs` (`file_owner`), `tools/ledger.rs` | The `factHash` gate, requirement markers, and one owning entity per file | Factory generation keeps `factHash`. Markers become optional `sync` input. Ownership becomes information. | 2, 6 |
-| `bind.rs`, `bind/receipt.rs`, `mcp/ledger.rs` | Binding tasks, cohorts, and receipts | Retired after `sync` covers binding. | 6 |
-| `control.rs` (`allows_generation`), `mcp/dispatch.rs`, `mcp/lifecycle.rs`, `mcp/ledger.rs` | Manual mode refuses `begin_generation`, `begin_binding`, binding cohorts, and gated batches with `awaiting-release` | Unchanged for those lifecycles. `sync` and conversational edits never consult releases. | 2 |
-| `tools/catalog.rs`, `mcp/catalog.rs` (`enabled_tools`, `skill_gated`), `agent_workflows.rs` (`CORE_TOOLS`) | Tools listed per mode, most behind a skill read | The four loop tools join `CORE_TOOLS` in every writable serving and are never skill-gated. | 2 |
-| `mcp/watch.rs`, `edit_watch.rs` (`recent_edits`) | Edit watching for clients | Records the change boundary without git. | 2 |
-| `agents_md.rs`, `agent-main.md.mustache` | The generated project block | States the loop. Coordinate with the prompt revamp. | 2 |
-| `board/answer.rs` (`answer_compact`), `mcp/lifecycle.rs` (`INLINE_LIMIT`) | Bounded board replies | Reused to bound follow-up lists and `trace` replies. | 2 |
-| `board/readiness.rs` (`tier_open`, `verdict`), `goals/rejudge_pair.rs` (`tier3_ready`), `goals/generate.rs`, `goals/bind.rs`, `goals/verify.rs` | Tier 4 waits for tiers 0 to 2 across the set. `generate` and `bind` wait for `derive-criteria`. `converged` needs zero open mandatory goals. | Readiness orders background sessions only. The verdict becomes meters. | 4 |
-| `reconcile/build_loop.rs`, `board/batching.rs`, `reconcile/build_loop/concurrent.rs` | Session cap, GC batches first, tier order, four attempts then parking | Newest cause first, a per-run budget, judgment advisory. | 4 |
-| `goals/declare_edges.rs` (`gc_ready`), `board/cones.rs` | GC kinds wait while a compile goal is open in their cone | Unchanged. GC stays background work. | none |
-| `cli/build.rs` (`run_check`), `reconcile/checks.rs` | `jazyk check` runs a full compile, then reports | `--strict` evaluates the change without a session. | 4 |
-| `lsp/annotations.rs`, `lsp/navigation.rs`, `lsp/traceability.rs` | Status words and code navigation from ledger rows and sites | Read links and mappings, and show follow-ups. | 2, 3 |
-| `store.rs` (`STORE_VERSION`), `store/files.rs` (`open_for_build`) | Version 7. Version 6 upgrades in place. | Version 8 with the first on-disk change. Version 7 upgrades in place. | 1 |
+| Module | Change | Phase |
+|---|---|---|
+| `tools/session.rs`, `tools/entities.rs`, `tools/requirements.rs`, `tools/args.rs`, `tools/anchors_coverage.rs`, `tools/views.rs` | An edit policy on the session. Conversations use the open policy, batches the gated one. | 1 |
+| `store/apply.rs`, `store.rs` (`Commit`) | The commit carries the same policy, so stage and commit agree. | 1 |
+| `store/minting.rs`, `store/gc.rs`, `store/files.rs` | Tombstones, revival, and their sweep | 1 |
+| `goals/retrace.rs` | Covers requirements naming a dead entity | 1 |
+| New `followups.rs` | Kinds, severities, integrity findings, the before-and-after comparison, dismissals | 1 |
+| `mcp/chat.rs`, `mcp/dispatch.rs`, `mcp/router.rs` | `followUps` beside `effects`, the new tools | 1, 2 |
+| New `undo.rs` | Copies for `revert` | 1 |
+| New `trace/` | Links, anchors, status, the change, `trace`, `sync`, candidates | 2 |
+| `tools/catalog.rs`, `mcp/catalog.rs`, `agent_workflows.rs` | The four loop tools are always listed | 2 |
+| `agents_md.rs`, `agent-main.md.mustache` | The project block states the loop | 2 |
+| New `trace/components.rs` | Mappings, stated paths, architecture follow-ups, dependency rules | 3 |
+| `card.rs`, `render.rs` | A component's mapped code on its card and in component views | 3 |
+| `goals/*.rs` (`ready`), `board/readiness.rs`, `board/derivation.rs` | Scoped readiness, the backlog count, `converged` | 4 |
+| `board/batching.rs` | Newest cause first within a tier | 4 |
+| `cli/build.rs`, `cli/inspect.rs` | `--strict`, meters | 4 |
+| `answer.rs`, `cli/control.rs` | Ratification by document | 4 |
+| `document_sets.rs`, `project.rs` | `authority` and `authority_paths` | 5 |
+| `verify/status.rs`, `bind.rs` | A linked requirement counts as bound | 6 |
+| `lsp/` | Follow-ups on documents and code, navigation through links and components | 6 |
+| `webapi.rs` | Follow-ups, trace, sync, and dismiss for editors | 6 |
 
 ### Data
 
-- `gen/requirements/<id>.yaml` rows become requirement-anchored trace links. `files`,
-  `sites`, `tests`, `hashes`, and `verdict` carry over.
-- New `gen/sections/<doc file id>/<section>.yaml` files hold section and quote links,
-  one file per section, so parallel branches merge cleanly.
-- `gen/entities/<slug>.yaml` gains `paths`. `factHash`, `medium`, and `build` stay for
-  factory generation.
-- Tombstone files under `graph/redirects/` gain `kind`, `name`, the natural key, and
-  `reason`. Requirement and view deletions write them too.
-- `control.yaml` keeps modes and releases for model sessions.
-- Store version 8. Version 7 loads and rewrites at the next build opening, the way 6
-  does today.
-
-### Unchanged
-
-Parsing, alignment, the graph store and journal, extraction and judgment sessions,
-diagrams and rendering, checks, docsgen, the task runtime, and the LSP and GUI surfaces.
-The LSP and GUI gain follow-up views.
+- `gen/links/<id>.yaml`: one link per file. Its id is a hash of the intent anchor, so two
+  branches linking different sections never touch one file. The merge driver unions the
+  files and tests of a link both sides changed.
+- `gen/components/<id>.yaml`: one mapping per component.
+- `graph/tombstones/<id>.yaml` and `graph/decisions/dismissed/<id>.yaml` as above.
+- `local/undo/`: the copies `revert` reads. Bounded, never committed.
+- `local/sync.yaml`: the last synced hashes, for a project without git.
 
 ## Phases
 
-Each phase lands docs first, then code and tests, then a release build.
-
-1. Follow-ups and free edits. Mutating replies carry `followUps`. `follow_ups` and
-   `dismiss` land. The refusals in the table convert. Tombstones land.
-2. Trace. Anchors, link status, the change boundary, `trace` and `sync` with CLI twins,
-   bounded replies, and the loop in the project block.
-3. Architecture. Component mappings, stated-path candidates, architecture follow-ups,
-   component context in `trace`, and mapped code on component views.
-4. Background decoupling. Advisory judgment, newest-first priority, budgets, criteria
-   on request, the ratification queue, meters, `--strict`, and the ledger kinds out of
-   the schedule.
-5. Authority. The setting, suggestions, `review-intent`, and `rejected-intent`.
-6. Extraction and backfill. Optional inline extraction in `sync`, link resolution by
-   quote overlap, link suggestions mined from git history (sections and files that
-   change in the same commits), factory `jazyk gen` rebuilt on the loop, and retirement
-   of the binding lifecycle.
+1. Follow-ups and free edits: the edit policy, tombstones and revival, `followUps` in
+   replies, `follow_ups`, `dismiss`, `revert`, and `retrace` over requirements.
+2. Trace: links and status, the change boundary, `trace` and `sync` with CLI twins,
+   candidates from git history, and the loop in the project block.
+3. Architecture: component mappings, stated paths, architecture follow-ups, component
+   context in `trace`, and mapped code on component cards and views.
+4. Background decoupling: scoped readiness, newest first, `converged` and backlog,
+   criteria with the generation release, ratification by document, meters, `--strict`.
+5. Authority: the setting, suggestions, `review-intent`, and `rejected-intent`.
+6. Reach: requirements passed to `sync`, ledger rows as links, links that satisfy
+   `bind`, the LSP, the web API, workflow skills, and a benchmark case.
+7. Live test: agents implement features in sample projects with the release binary, and
+   the friction they report is fixed.
 
 ## Validation
 
-- Per change, from MCP transcripts: Jazyk calls, the share of changes that end with
-  `sync`, added tokens, and follow-ups acted on or dismissed.
-- On a copy of the external app: links and mappings created, stale links over time, and
-  background compile cost per document commit.
-- Fixtures: a deletion with dependents, a document edit whose linked code stays
-  untouched, a new package without a mapping, and a suggestion accepted and rejected.
-- Later, a benchmark case where a correct finish requires acting on a follow-up.
+- Fixtures: a deletion with dependents and its repair, a document edit whose linked code
+  stays untouched, a new folder without a mapping, a suggestion accepted and rejected, a
+  dismissed follow-up that returns when its input changes.
+- Compatibility: open a compiled version 7 store with the new binary and compare every
+  committed file byte for byte. Run the previous release on a store the new binary
+  wrote.
+- Scale: `follow_ups`, `trace`, and `sync` on a copy of a graph with thousands of
+  requirements.
+- Live: an agent that writes docs and code, an agent under human-owned docs, and an agent
+  that deletes something others depend on.
 
 ## Risks
 
-- Advisory judgment can leave contradictions open longer. Newest-first priority and
-  the strict profile limit this.
+- Advisory judgment can leave contradictions open longer. Newest-first order and the
+  backlog count limit this.
 - Accepting imperfect quotes as derived facts can grow ratification work. The
-  `unquoted-fact` count is visible per change.
+  `unquoted-fact` follow-up names each one.
 - Section links are coarse. Large sections make `intent-changed` noisy. Quote anchors and
   the existing `section-too-large` check help.
 - Agents may still skip `sync`. Follow-ups derive from disk and git regardless, so a
@@ -570,27 +600,36 @@ Each phase lands docs first, then code and tests, then a release build.
 - Agent-reported test evidence is weaker than a Jazyk run. Its source is recorded.
 - The plan rewrites invariants in `AGENTS.md`: tier order before ledger work,
   convergence, mandatory judgment, and refusing gates.
-- It overlaps the agent prompt revamp on the `prompt-revamp` branch. Its finer skills
-  still fit specialized work, but the feature loop must not need a skill read.
-
-## Open decisions
-
-1. Section links with optional quotes as the default anchor, resolving to requirements
-   by quote overlap.
-2. Judgment and restructuring advisory by default, with `--strict` for CI.
-3. Criteria only where documents state them or a test is written.
-4. Retire the binding lifecycle, and keep the generation lifecycle only for factory
-   generation.
-5. A quote that does not locate: a derived fact with a follow-up, or still a refusal.
-6. Authority per set with path overrides, or per section.
-7. Evolve the ledger under `gen/`, or start a separate trace store.
-8. Store version 8 with a rewrite of version 7, and what happens to version 6.
-9. Whether Jazyk-run batch sessions keep their gates once free edits land.
-10. Tool names: `trace`, `sync`, `follow_ups`, `dismiss`.
-11. Revive a tombstoned id when its natural key returns, or mint a new id and let the
-    `dangling-reference` follow-up offer the repoint. Reviving can join a different
-    concept that reuses a deleted name to the old id's links.
+- It overlaps the agent prompt revamp on the `prompt-revamp` branch. The generated
+  project block needs a merge by hand.
+- Published schemas live under `site/`. Pushing them to `master` publishes jazyk.org, so
+  the merge waits for the owner.
 
 ## Decision log
 
-None yet.
+Settled 2026-12-21, after the owner asked whether the plan removes functionality and
+whether compiled projects stay compatible, and asked to work it through. The owner can
+reverse any of them.
+
+1. Section links with optional quotes are the default anchor.
+2. Judgment and restructuring are advisory. `--strict` serves CI.
+3. Criteria derive with the generation release, not for every requirement.
+4. The binding and generation lifecycles stay, on request. An earlier draft retired
+   binding. A model pass that links existing code is still the way to backfill a
+   project, so it stays and `sync` stands beside it.
+5. A quote that does not locate becomes a derived fact with a follow-up in a
+   conversation, and stays a refusal in a batch.
+6. Authority is set per document set with path overrides. The default is `agent`.
+7. Links and mappings live under `gen/`, in new folders beside the ledger.
+8. The store version stays 7. An earlier draft moved to version 8, which would lock every
+   older binary and pinned editor engine out of an upgraded project. New data goes into
+   folders version 7 ignores.
+9. Batch sessions keep their gates.
+10. The tools are `trace`, `sync`, `follow_ups`, `dismiss`, and `revert`.
+11. A tombstoned id revives when its natural key returns, and the reply says so.
+12. Goal kinds keep their names. An earlier draft renamed three, which would have
+    orphaned parked goals and journal entries.
+13. Agent-owned documents open no review queue. An earlier draft listed every section an
+    agent wrote, which repeats the ratification debt.
+14. `--strict` looks at follow-ups only. It does not require extraction, so a project
+    that compiles rarely can still use it.

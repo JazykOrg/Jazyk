@@ -59,8 +59,9 @@ The model owns everything that requires judgment:
 
 ## Components
 
-Seven components carry a build. Five are the compiler proper. The control plane and the
-ACP bridge are shared with every frontend.
+Eight components make the compiler. Five are the compiler proper. The trace works beside
+a build and needs none. The control plane and the ACP bridge are shared with every
+frontend.
 
 ### The store
 
@@ -133,6 +134,14 @@ PlantUML from the store snapshot and the view. Outputs are
 Diagrams project graph facts. The default renderer uses `plantuml-little` and
 `resvg` in process. On native targets, `JAZYK_PLANTUML` selects the official native
 PlantUML binary. See [the renderer](./diagrams.md#the-renderer).
+
+### The trace
+
+The [trace](./trace.md) links intent to code: a section or a sentence to the files and
+tests that implement it, and a component to the source paths it owns. An agent records it
+through `sync` while it works. Its state is computed from the documents, the links, and
+the files on disk, with no session and no model. What does not line up is a
+[follow-up](./follow-ups.md), next to what an edit broke in the graph.
 
 ### The control plane
 
@@ -214,7 +223,8 @@ file is listed in [the .jazyk folder](./jazyk-folder.md).
     them.
   - `store.yaml`: the store `version`.
   - `gen/`: generation and verification metadata: the
-    [ledger](../consumers/gen.md#the-ledger) and the criteria files for llm tests. The
+    [ledger](../consumers/gen.md#the-ledger), the criteria files for llm tests, and the
+    [trace](./trace.md#links): links and component mappings. The
     deliverable itself lives outside the out directory
     ([generation settings](./project-settings.md#generation)).
 - `local/`: this checkout's machine state. `build.yaml` (the generation, the verdict

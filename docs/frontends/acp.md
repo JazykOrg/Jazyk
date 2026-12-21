@@ -550,6 +550,9 @@ changed, in one structured record. The dual-write tools, `edit_fact`, and
   views appear when they change.
 - More than 40 graph entries are cut; `truncated` counts the rest.
 
+A reply that commits graph changes also carries `followUps`, what the edit broke or left
+open ([edit replies](../compiler/follow-ups.md#edit-replies)).
+
 E.g.:
 
 ```json

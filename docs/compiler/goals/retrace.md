@@ -13,7 +13,7 @@ membership recomputes with them.
 
 - Class: compile. Mandatory. Readiness tier 2.
 - Unit: one node: a curated view, an entity (an instance included), or a requirement
-  with derived provenance. Goal id `g:retrace:<node id>`, e.g.
+  that names a dead entity or rests on a dead node. Goal id `g:retrace:<node id>`, e.g.
   `g:retrace:view:usecase/holds`.
 - Skill: by the target's kind. A flow view brings [`flow-views`](../skills/flow-views.md);
   a structural view brings [`structural-views`](../skills/structural-views.md); an
@@ -38,11 +38,18 @@ computed per derivation from references that name no live node
   naming the reference: `from` on derived provenance (an entity, view, or
   requirement synthesized from the dead node), `edges` on the requirement that stated
   an instance's `instantiation` (the instance lost its type), `attributes` (an
-  attribute whose provenance quote died with its section).
+  attribute whose provenance quote died with its section), `entities` on a requirement
+  or a criterion's requirement that names a deleted entity in `entities`, `edges`, or
+  `transition.subject`.
 
-Deleting an entity still referenced by requirements or named as a `parent` is refused
-([mutations](../graph.md#mutations)), so `entities`, `transition`, and `parent` never
-dangle. A requirement deleted while entities reference it changes their fact hashes
+A batch cannot delete an entity that requirements reference or that has children
+([validation gates](../graph.md#validation-gates)). A
+[conversational edit](../tools.md#conversational-graph-edits) can, and so can a git
+merge of two branches. The requirement then names a dead entity until someone repairs
+it. The agent that deleted it sees that as a
+[`dangling-reference`](../follow-ups.md#graph-integrity) follow-up. When nobody acts on
+it, this goal does. `parent` never dangles: the children of a deleted entity move to its
+parent. A requirement deleted while entities reference it changes their fact hashes
 and derives [`review-entity`](./review-entity.md). `retrace` derives where a stored
 reference or provenance on a live node names the dead node. A merge rewrites
 references mechanically and derives no retrace. When a section disappears,

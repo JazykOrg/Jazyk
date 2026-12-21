@@ -53,8 +53,10 @@ separated; each adds its tools to the union:
   stores and is graded by the same deterministic checks as an endpoint run. Built to
   hand a subagent: the serving is self-contained and touches no project state beyond
   the machine-wide history its report appends.
-- `jazyk mcp graph`: the read tools only, for retrieval consumers. `--write` adds the
-  raw write tools, the view tools, and the task runtime tools without the lifecycle, for debugging and manual
+- `jazyk mcp graph`: the read tools, `trace`, and `follow_ups`, for retrieval consumers.
+  `--write` adds the raw write tools, the view tools, the other
+  [loop tools](../compiler/tools.md#loop-tools), and the task runtime tools without the
+  lifecycle, for debugging and manual
   graph surgery; each write commits as its own changeset, and the commit writes its
   [change records](../compiler/graph.md#change-records) so the next build derives
   the goals the write opened.
@@ -64,7 +66,8 @@ separated; each adds its tools to the union:
   sandbox stores, not the project) and so do the raw write tools of `graph --write`
   (a write outside a batch is graph surgery, served on purpose). `jazyk init` writes
   this one ([init](./cli.md#jazyk-init)).
-- `jazyk mcp chat`: the serving for [chat sessions](./acp.md#chat-sessions): read
+- `jazyk mcp chat`: the serving for [chat sessions](./acp.md#chat-sessions): the
+  [loop tools](../compiler/tools.md#loop-tools), read
   tools, the [compilation](../compiler/tools.md#compilation-tools),
   [binding](../compiler/tools.md#binding-tools),
   [generation](../compiler/tools.md#generation-tools), and
@@ -74,7 +77,8 @@ separated; each adds its tools to the union:
   `answer_diagnostic` ([questions in chat](./acp.md#questions-in-chat)), and the
   [project tools](./acp.md#project-tools). Compiler write and goal tools are available
   for a claimed batch. Writes stage under that batch's toolset and gates. Outside a
-  batch, authored graph mutations commit directly with the same integrity checks.
+  batch, authored graph mutations commit directly and report their
+  [follow-ups](../compiler/follow-ups.md#edit-replies) instead of refusing.
   `edit_graph` groups related edits into an independent atomic transaction without
   claiming goals or releasing compilation. It remains available for a separate
   user request while a batch is open; a committed change makes that batch stale.

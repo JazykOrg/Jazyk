@@ -18,6 +18,8 @@ A repository commits the current state of the graph, never how it got there:
   tells a build which sections changed since.
 - The ledger: which deliverable files implement which requirement, and their last
   verdict.
+- The trace: which files and tests implement which section or sentence, and which source
+  paths belong to which component ([trace](./trace.md)).
 
 History is what git is for. Work to do is never stored: every build computes it again
 from the committed state and the documents on disk
@@ -57,17 +59,21 @@ machine, or in the host's database when hosted, and is gone when the build ends.
     graph/views/<id>.yaml            committed   one curated view
     graph/diagnostics/<id>.yaml      committed   one finding or question
     graph/redirects/<id>.yaml        committed   one merged id
+    graph/tombstones/<id>.yaml       committed   one deleted node something still names
     graph/decisions/lookalikes/<pair>.yaml  committed   two similar entities kept apart
     graph/decisions/pairs/<pair>.yaml       committed   two requirements judged together
     graph/decisions/reviews/<id>.yaml       committed   one entity reviewed
     graph/decisions/conformance/<id>.yaml   committed   one instance checked against its type
     graph/decisions/structure/<id>.yaml     committed   one requirement judged not structural
     graph/decisions/curation/<id>.yaml      committed   one view's query matches reviewed
+    graph/decisions/dismissed/<id>.yaml     committed   one follow-up accepted as it is
     sources/<doc path>.yaml          committed   one document as the graph last reflected it
     gen/ledger.yaml                  committed   the deliverable-wide ledger keys
     gen/entities/<slug>.yaml         committed   one entity's generation state
     gen/requirements/<id>.yaml       committed   one requirement's binding and verdict
     gen/criteria/<slug>.md           committed   one judged criterion's test setup
+    gen/links/<id>.yaml              committed   one link from intent to code and tests
+    gen/components/<id>.yaml         committed   the source paths one component owns
     local/                           local       this machine's state
     derived/                         local       rebuilt output
 ```
@@ -294,6 +300,22 @@ id: ent:purchase
 to: ent:order
 ```
 
+### `graph/tombstones/<id>.yaml`
+
+What a deleted node was, kept while something still names its id or a document still
+states it ([tombstones](./graph.md#tombstones)). A reply uses it to say what a dangling
+reference used to name, and a node created again under the same name takes its old id
+back.
+
+```yaml
+# Jazyk tombstone: a deleted node something still names. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/tombstone.json
+id: ent:contacts-resolver
+kind: entity
+name: Contacts resolver
+reason: merged into the store
+```
+
 ### `graph/decisions/<kind>/<id>.yaml`
 
 A judgment a session or a person made on purpose, kept so no later build asks again.
@@ -309,6 +331,7 @@ the graph is deleted by the sweep.
 | `conformance/<id>.yaml` | An instance was checked against its type ([conform-instance](./goals/conform-instance.md)). | The instance or its type changes. |
 | `structure/<id>.yaml` | A requirement naming several entities states no structural link between them ([declare-edges](./goals/declare-edges.md)). | The statement changes. |
 | `curation/<id>.yaml` | The nodes a curated view's query matched were reviewed: kept or excluded ([curate-view](./goals/curate-view.md)). | The query matches a node it does not list. |
+| `dismissed/<id>.yaml` | A follow-up is accepted as it is ([dismissing](./follow-ups.md#dismissing)). | What the follow-up was about changes. |
 
 ```yaml
 # Jazyk decision: two similar entities judged to be different things. Written by jazyk.
@@ -378,6 +401,10 @@ said.
 - `gen/requirements/<id>.yaml`: one requirement's binding: implementing files and sites,
   one test per criterion, its last verdict and evidence.
 - `gen/criteria/<slug>.md`: the setup file of one judged (`llm`) criterion test.
+- `gen/links/<id>.yaml`: one [link](./trace.md#links) from a section, a sentence, or a
+  requirement to the files and tests that implement it.
+- `gen/components/<id>.yaml`: the source paths one
+  [component](./trace.md#components) owns.
 
 ```yaml
 # Jazyk ledger row: how one requirement is implemented and verified. Written by jazyk.
@@ -404,6 +431,8 @@ What this machine's runs leave behind. A fresh clone has none of it and works wi
 | `runs/<run>.yaml` | One running build's progress: its sessions in flight, its session count and spend, and the goals it parked so far ([a build's progress](./graph.md#a-builds-progress)). Deleted when the build ends; swept when its build has no live open entry. | YAML |
 | `control.yaml` | Workflow modes and the releases this operator approved ([control plane](./control-plane.md#modes-and-releases)). | YAML |
 | `journal/g<N>.yaml` | One entry per commit on this machine: its mutations, the goals it resolved, its cost ([journal](./graph.md#journal)). What `jazyk explain`, `ripple`, and the cost report read. | YAML |
+| `undo/g<N>.yaml` | The nodes one conversational graph edit changed, as they were before it. What [`revert`](./follow-ups.md#undo) restores. The latest fifty are kept. | YAML |
+| `sync.yaml` | The hashes of documents and source files at the last sync, for a project without git ([the change](./trace.md#without-git)). | YAML |
 | `workers/<id>.yaml`, `open/<task>~<worker>.yaml` | Who is attached, and what each has open (goal batches, ledger rows, build runs), for information only ([workers and open work](./control-plane.md#workers-and-open-work)). | YAML |
 | `decompile/drafts.yaml` | Draft documents awaiting the owner ([decompile](../consumers/decompile.md)). | YAML |
 | `deliverable-baseline/` | Deliverable files as they were before a generation run touched them ([gen](../consumers/gen.md)). | files |

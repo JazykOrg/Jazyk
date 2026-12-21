@@ -113,7 +113,9 @@ MCP read tools: MCP read tools retrieve scoped graph and input evidence without 
 Write tools stage [mutations](./graph.md#mutations) into the open changeset. Every
 staged mutation passes the [validation gates](./graph.md#validation-gates) when staged;
 a mutating reply previews the goals the mutation will open
-([bubbling](./reconciler.md#bubbling)) and re-renders the condensed status block.
+([bubbling](./reconciler.md#bubbling)) and re-renders the condensed status block. The
+refusals below are a batch's. A [conversational edit](#conversational-graph-edits)
+applies what the graph can represent and reports the rest as follow-ups.
 A write call is all or nothing: a refused call stages nothing and leaves no trace in
 what later calls see as staged (a `group_entities` that hits the mutation budget
 midway stages neither the grouping nor any reparent).
@@ -158,12 +160,14 @@ midway stages neither the grouping nor any reparent).
   The source must match a current mention and the reason must be nonempty.
   Use `edit_graph` to combine independent mention retractions with asset
   classification. A failed edit rolls the transaction back.
-- `delete_entity({id, reason})`: rejected while any requirement references the entity
-  or any entity names it as `parent`; the error lists them. Deleting an entity a view,
-  a transition, or a `from` list references is allowed: the references left dangling are
-  `view-member-gone` and `node-deleted` findings at the next derivation
+- `delete_entity({id, reason})`: in a batch, rejected while any requirement references
+  the entity or any entity names it as `parent`; the error lists them. In a
+  [conversational edit](#conversational-graph-edits) it applies: the children move to
+  the entity's parent, and each requirement that names it dangles. A dangling reference
+  from a requirement, a criterion, a view, a transition, or a `from` list is a
+  `view-member-gone` or `node-deleted` finding at the next derivation
   ([change records](./graph.md#change-records)), and [`retrace`](./goals/retrace.md)
-  derives. The reply says so before commit.
+  derives. The reply says so.
 - `merge_entities({keep, absorb, reason})`: the store rewires every reference
   (requirement `entities`, `edges`, `transition.subject`, entity `parent`, view
   `members`, `excluded`, `collapse`, diagnostic `subjects`, provenance `from`),
@@ -572,6 +576,29 @@ Project tools (see [ACP](../frontends/acp.md#project-tools)):
 
 Conversational MCP tools: Conversational MCP tools apply authorized document and graph edits with preserved provenance and scoped repair.
 
+## Loop tools
+
+The tools an agent uses while it implements a feature. Every writable chat serving lists
+them without a [workflow skill](../frontends/agent-workflows.md). They need no batch, no
+release, and no compile, and none starts a session. Each has a
+[command line twin](../frontends/cli.md#jazyk-trace) with `--json`, for agents without MCP.
+
+- `trace({paths?, query?, suggest?, base?, cursor?})`, a read: what implements a
+  document, what a file is for, or what the current change touches
+  ([trace tool](./trace.md#trace-tool)).
+- `sync({links?, confirm?, components?, unlink?, refines?, requirements?, suggestions?,
+  authored?, base?, dryRun?})`, a write: record links and mappings, confirm them, and
+  report the follow-ups of the change ([sync](./trace.md#sync)).
+- `follow_ups({scope?, kinds?, severity?, base?, cursor?, limit?})`, a read: what the
+  change or the project left open
+  ([reading follow-ups](./follow-ups.md#reading-follow-ups)).
+- `dismiss({id, reason, undo?})`, a write: accept one follow-up as it is
+  ([dismissing](./follow-ups.md#dismissing)).
+- `revert({generation})`, a write: undo one conversational graph edit
+  ([undo](./follow-ups.md#undo)).
+
+A read-only serving lists `trace` and `follow_ups`.
+
 ## Agent tools
 
 A Jazyk agent's conversational run carries five agent tools beside its serving's
@@ -961,8 +988,11 @@ The named errors a caller meets beyond the gates:
   proposals.
 - `wrong-document`: a quote from a document the reconciled section merely links to.
 - `undecided-proposal`: `done` in a `place-anchors` session with a proposal undecided.
-- `stated-entity`: `dissolve_entity` on an entity a document states; revise the
-  documents instead ([grouping tools](#grouping-tools)).
+- `stated-entity`: `dissolve_entity` in a batch on an entity a document states; revise
+  the documents instead ([grouping tools](#grouping-tools)).
+- `nothing-to-revert`: `revert` on a generation that kept no copy, e.g. one a batch
+  committed or one past the undo depth. The error lists the generations that can be
+  reverted.
 - `awaiting-release`: `begin_goals` or a ledger `begin_*` under a `manual` mode with no
   release ([modes and releases](./control-plane.md#modes-and-releases)).
 - `batch-required`: a write tool, goal tool, `done`, or `abandon_goals` without
@@ -1060,15 +1090,17 @@ carry the read tools, `report_feedback`, `report_spend`, `await_changes`
 - `jazyk mcp decompile`: the [decompilation tools](#decompilation-tools).
 - `jazyk mcp benchmark`: the [benchmark cases](../benchmark/benchmark.md#agent-run-benchmarks)
   against sandbox stores.
-- `jazyk mcp graph`: the read tools only; `--write` adds the raw write tools, the view
-  tools, and the [task runtime tools](#task-runtime-tools), each graph write
-  committing as its own changeset, so the next build derives the goals the write
-  opened.
+- `jazyk mcp graph`: the read tools, `trace`, and `follow_ups`; `--write` adds the raw
+  write tools, the view tools, the other [loop tools](#loop-tools), and the
+  [task runtime tools](#task-runtime-tools), each graph write committing as its own
+  changeset, so the next build derives the goals the write opened. The writes are
+  conversational edits.
 - `jazyk mcp runtime` by itself serves the [task runtime tools](#task-runtime-tools).
 - `jazyk mcp all`: `compile`, `generate`, `verify`, `decompile`, and `chat` in one
   serving ([MCP](../frontends/mcp.md#toolsets)).
-- `jazyk mcp chat`: the compilation, binding, generation, and verification lifecycles,
-  the [chat tools](#chat-tools), `update_diagnostic`, and `answer_diagnostic`. Native
+- `jazyk mcp chat`: the [loop tools](#loop-tools), the compilation, binding,
+  generation, and verification lifecycles, the [chat tools](#chat-tools),
+  `update_diagnostic`, and `answer_diagnostic`. Native
   and hosted chat also expose scoped `release_work` and guarded project file tools.
   Authored graph write tools commit directly outside a batch. `edit_graph` groups
   related mutations into one independent atomic changeset. Prose edits use the dual
@@ -1123,6 +1155,14 @@ read-only requests. Within authorized work, the agent may make relevant graph
 repairs without asking for a separate build. Search before creating nodes and
 explain the edit's reason and downstream work.
 
+A conversational edit is open ([validation gates](./graph.md#validation-gates)). It
+applies whenever the graph can represent it, and its reply carries `followUps`: what it
+broke or left open, what it resolved, and how many goals it opened for the background
+compiler ([edit replies](./follow-ups.md#edit-replies)). E.g., deleting an entity that
+three requirements name succeeds and returns three `dangling-reference` follow-ups. A
+message of a gate that a batch would have enforced comes back as `advice`.
+[What an edit refuses](./follow-ups.md#what-an-edit-refuses) lists the exceptions.
+
 `edit_graph` takes `edits`, a non-empty ordered list of `{tool, arguments}`.
 Each entry calls an authored graph mutation tool. It validates and stages all
 entries in one session and commits them as one atomic changeset. The mutation
@@ -1147,8 +1187,9 @@ its journal entries persist only with a successful graph transaction, so quotes
 can refer to current input sections before the first build. A failed edit does
 not save an unrelated document sync.
 
-Both paths retain provenance, live references, quote location, containment,
-byte-hash, mutation budget, store version, locking, and stale-generation checks.
+Both paths keep one provenance per fact, containment, byte-hash, mutation budget, store
+version, locking, and stale-generation checks. A reference that names nothing and a
+quote that does not locate apply and open follow-ups.
 They edit authored nodes. Relationships and state machines remain derived from
 requirements. Search and reconciliation hints guide judgment. A missing build
 goal is not an integrity failure. Pending goals are derived normally after the

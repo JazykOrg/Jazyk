@@ -23,8 +23,9 @@ A set directory has three zones:
 
 - Its top level holds committed state only: `store.yaml`, the graph
   (`graph/entities/`, `requirements/`, `criteria/`, `views/`, `diagnostics/`,
-  `redirects/`), its decisions (`graph/decisions/`), the sources (`sources/`), and the
-  ledger (`gen/`).
+  `redirects/`), its decisions (`graph/decisions/`), its
+  [tombstones](#tombstones) (`graph/tombstones/`), the sources (`sources/`), and the
+  ledger with the [trace links](./trace.md#links) (`gen/`).
 - `local/` holds what this checkout's runs leave behind and the next run on the same
   checkout reads: `build.yaml`, `control.yaml`, `journal/`, workers, leases, drafts, and
   the locks.
@@ -67,6 +68,10 @@ got there: the [graph](./model.md) under `graph/`, its decisions under
   checked against its type (`conformance/`), a requirement judged not structural
   (`structure/`), a curated view's query matches reviewed (`curation/`). Each records a hash of what it judged and lapses when that changes
   ([the .jazyk folder](./jazyk-folder.md#graphdecisionskindidyaml)).
+- `graph/decisions/dismissed/<file id>.yaml`: one [follow-up](./follow-ups.md#dismissing)
+  someone accepted as it is, with the reason and a hash of what it was about.
+- `graph/tombstones/<file id>.yaml`: what a deleted node was, while something still
+  names it ([tombstones](#tombstones)).
 - `sources/<doc path>.yaml`: one document's section tree as the graph last reflected
   it, described below.
 
@@ -252,6 +257,10 @@ and the sweep would collect the requirements of a document whose record did not 
 `store.yaml` carries `version: 7`. The current layout keeps graph, decisions,
 sources, and ledger committed; machine state remains local.
 
+- Files of a folder the version does not name are ignored, never deleted. The
+  tombstones, the dismissed follow-ups, the trace links, and the component mappings
+  live in such folders, so a release that does not know them reads, compiles, and
+  commits the same store. They never change the version.
 - Version 6 loads its authored graph without untouched default views.
   The next writable build opening rewrites the store under the lock, preserving
   curated view IDs, provenance and content.
@@ -340,7 +349,10 @@ Their semantics:
   stages a decree. Nothing enters the graph without provenance.
 - An attribute staged without its own provenance takes the quote of the call that
   carries it.
-- Deletes require a `reason`, which is recorded in the journal.
+- Deletes require a `reason`, which is recorded in the journal. A deleted node that
+  something still names leaves a [tombstone](#tombstones).
+- An upsert whose natural key matches a tombstone revives the node under its old id.
+  What named the id names a live node again, and the reply says `revived`.
 - `merge_entities` keeps one entity, absorbs the other, rewires every reference
   (requirement `entities`, `edges`, `transition.subject`, view `members`, `excluded`,
   `collapse`, the `parent` of the absorbed entity's children), unions aliases, mentions,
@@ -465,15 +477,28 @@ a previous resolution alone does not refuse a commit.
 
 ## Validation gates
 
-The store validates every mutation when it is staged and rejects invalid ones. A rejection
-names the violated rule and how to repair the call, because the caller is a model that will
-retry. E.g.:
+The store validates every mutation when it is staged. What a violation does depends on
+who edits:
+
+- A goal batch is gated. The mutation is rejected. Batches extract from documents
+  without anyone watching, so the gates protect the graph from a weak extraction.
+- A [conversational edit](./tools.md#conversational-graph-edits) is open. A mutation the
+  graph can represent applies, and its consequences come back as
+  [follow-ups](./follow-ups.md#edit-replies). It is rejected only when it is malformed,
+  names no existing target, is stale, is ambiguous, or breaks an invariant the engine
+  computes with ([what an edit refuses](./follow-ups.md#what-an-edit-refuses)).
+
+The changeset carries its policy, so staging and committing agree. The same policy
+holds for a write staged into an open batch: it is part of the batch, and gated.
+
+A rejection names the violated rule and how to repair the call, because the caller is a
+model that will retry. E.g.:
 
 ```
 unknown id `ent:cart`; nearest existing: `ent:shopping-cart`; use it, or create the entity first
 ```
 
-The gates:
+The gates of a batch:
 
 - Every referenced id must exist in the graph or earlier in the same changeset.
   Resolution is lenient toward intent: an id missing its `ent:` prefix, a case or
@@ -682,7 +707,7 @@ The kinds, what each is computed from, and the goal it feeds:
 | `entity-changed` | an entity with no saved `reviews/` decision or a current fact hash that differs from the saved decision. The [review fingerprint](./goals/review-entity.md#created-when) includes the entity fields, direct children, authored mentions, attached requirements and their exact sources, and touching edges | `review-entity` |
 | `instance-changed` | an instance whose own and type's fact hash differ from its `conformance/` decision | `conform-instance` |
 | `edges-missing` | a requirement naming several entities with no `edges` and no `structure/` decision on its statement | `declare-edges` |
-| `node-deleted`, `view-member-gone` | a view member, an exclusion, a collapse entry, an instance's type, a derived fact's `from`, or a diagnostic subject that names no live node | `retrace`, `rejudge-pair` for a surviving diagnostic subject |
+| `node-deleted`, `view-member-gone` | a view member, an exclusion, a collapse entry, an instance's type, a derived fact's `from`, an entity a requirement or a criterion names, or a diagnostic subject that names no live node | `retrace`, `rejudge-pair` for a surviving diagnostic subject |
 | `prompt-unanswered` | a diagnostic with a prompt and no answer | `answer` |
 | `provenance-pending` | a derived or decreed fact | `ratify` |
 | `threshold-crossed` | a count over its node's limit ([limits](#limits)) | `split-view`, `abstract-entity` |
@@ -924,6 +949,39 @@ Deletion runs the edit paths in reverse: dead prose kills quotes, which kills qu
 facts, which opens `retrace` on the views and instances that referenced them; derived
 data simply recomputes. See [edit paths](./compilation.md#edit-paths).
 
+### Tombstones
+
+A tombstone remembers a deleted entity, requirement, criterion, or view while something
+still depends on it. It lets a reply say what a dangling reference used to be, and lets
+the node come back under its id.
+
+```yaml
+# .jazyk/<set>/graph/tombstones/ent~contacts-resolver.yaml
+id: ent:contacts-resolver
+kind: entity
+name: Contacts resolver
+reason: merged into the store
+sources:
+  - doc: docs/contacts.md
+    section: /contacts/merging
+    quote: The Contacts resolver merges two entries that share an address.
+```
+
+- It holds the node's `kind`, its `name` (a requirement's or criterion's statement, a
+  view's title), the rest of its [natural key](#mutations), the `reason` of the
+  deletion, and the `sources` it was quoted from.
+- `sources` are recorded for a [conversational edit](./tools.md#conversational-graph-edits)
+  only. A deletion the compiler made is a judgment about the text, not a drift from it.
+- The commit that deletes a node writes its tombstone when a requirement, a criterion, a
+  view, a derived fact, or a component mapping still names the id, or a document still
+  states one of its `sources`.
+- The same commit, and every later one, drops a tombstone nothing names and no document
+  states. A dead source that a live fact quotes again counts as gone.
+- A revived node drops its tombstone.
+- An entity also keeps the redirect without a target that every release writes.
+
+Tombstones open [`dangling-reference` and `doc-graph-drift`](./follow-ups.md#graph-integrity).
+
 Sweep: The Graph store runs a deterministic sweep to prune obsolete graph facts and settle affected diagnostics.
 
 ### GC goals
@@ -1025,6 +1083,11 @@ full weight ([the lookalike score](./goals/dedupe-candidates.md#the-lookalike-sc
 The reopen cycle count is one too: `REOPEN_CYCLES` is 2, the times a goal may be
 resolved and re-opened with the same `change` in one build before it parks
 ([parked and failed](./reconciler.md#parked-and-failed)).
+
+The undo depth is one too: `UNDO_COMMITS` is 50, the latest conversational edits whose
+previous nodes stay under `local/undo/` for [`revert`](./follow-ups.md#undo). So are the
+[follow-up](./follow-ups.md) list sizes: `FOLLOW_UPS_IN_REPLY` is 5 and
+`FOLLOW_UPS_PER_PAGE` is 20.
 
 The commit lock bounds are registry constants too: `STORE_LOCK_WAIT` is 30 seconds, the
 longest a writer waits for `.lock` before failing `store-busy`, and `STORE_LOCK_HOLD` is

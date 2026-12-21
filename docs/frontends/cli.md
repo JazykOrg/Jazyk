@@ -287,6 +287,19 @@ severity `error` exist, the findings of the [checks](../compiler/compilation.md#
 included. The CI gate. Exit `1` when the build ends `incomplete` or an open `error`
 diagnostic remains after it, `0` otherwise.
 
+#### Strict check
+
+`jazyk check --strict [--base REF] [--json]` checks the
+[change](../compiler/trace.md#the-change) instead. It runs no session, calls no model,
+and writes nothing.
+
+- It prints the [follow-ups](../compiler/follow-ups.md) of the change and exits `1` when
+  one is an `error` or a `warning`. It exits `0` otherwise, `info` items included.
+- `--base` names the branch or commit to compare with, e.g. the target branch of a
+  review. A CI checkout needs the history back to it.
+- It does not ask for a current graph. A project that compiles rarely can use it.
+- A follow-up someone [dismissed](../compiler/follow-ups.md#dismissing) does not count.
+
 ### jazyk watch
 
 Recompile on file change, using native file events (with a polling fallback when no
@@ -722,6 +735,71 @@ ent:order: a change here opens
 
 Exit codes: `0`; `1` when the goal or target is unknown.
 
+### jazyk trace
+
+`jazyk trace [path...] [--query TEXT] [--suggest] [--base REF] [--json]` prints what
+links documents and code ([trace tool](../compiler/trace.md#trace-tool)). A document or
+section shows the files and tests that implement it. A source file or folder shows the
+sections it is for. Without a path it shows the current
+[change](../compiler/trace.md#the-change). It calls no model and writes nothing.
+
+```
+$ jazyk trace src/calendar/reminder.go
+src/calendar/reminder.go  ent:calendar (Calendar)
+  docs/calendar.md#/calendar/reminders  intent-changed  lnk:calendar-reminders-1f0c2a9b
+follow-ups: 1 warning
+  warning  docs/calendar.md#/calendar/reminders changed and src/calendar/reminder.go did not
+           check the code, then sync confirm this id or change the code
+           f:intent-changed:lnk:calendar-reminders-1f0c2a9b
+```
+
+Exit `0`, or `2` when a path names nothing.
+
+### jazyk sync
+
+`jazyk sync` records links and reports what the change left open
+([sync](../compiler/trace.md#sync)). Without options it only reports.
+
+- `--link INTENT=FILE[,FILE...]`: link a section, a document, or a requirement to files.
+  Repeatable. A test file is recorded as a test.
+- `--component COMPONENT=GLOB[,GLOB...]`: map a component to source paths. Repeatable.
+- `--confirm change|ID`: confirm the links whose code changed, or one link, anchor, or
+  follow-up. Repeatable.
+- `--unlink ID`: remove a link or a mapping. Repeatable.
+- `--input FILE`: the tool's arguments as YAML or JSON, for quotes, tests, and
+  requirements. `-` reads standard input. It combines with the options above.
+- `--dry-run`: report what would be recorded and write nothing.
+- `--base REF`, `--json`.
+
+```
+$ jazyk sync --link 'docs/calendar.md#reminders=src/calendar/reminder.go' --confirm change
+recorded: 1 link, 3 confirmed
+follow-ups of the change against origin/main: 0 errors, 1 warning, 2 info
+```
+
+Exit `0`. Exit `1` when an item was rejected; the valid ones are recorded. A usage error
+is `2`.
+
+### jazyk follow-ups
+
+`jazyk follow-ups [path] [--project] [--kind KIND] [--severity LEVEL] [--base REF]
+[--json]` lists what the change left open
+([reading follow-ups](../compiler/follow-ups.md#reading-follow-ups)). `--project` lists
+the whole project's. A path lists the ones about that document, file, or folder. Exit
+`0` whatever it finds; [`jazyk check --strict`](#strict-check) is the gate.
+
+### jazyk dismiss
+
+`jazyk dismiss <follow-up> --reason TEXT` accepts one follow-up as it is, until what it
+is about changes ([dismissing](../compiler/follow-ups.md#dismissing)). `--undo`
+withdraws the decision.
+
+### jazyk revert
+
+`jazyk revert <generation>` restores the nodes one conversational graph edit changed and
+prints the follow-ups that leaves ([undo](../compiler/follow-ups.md#undo)). `g42` and
+`42` name the same generation. Exit `1` when the generation kept no copy.
+
 ### jazyk ripple
 
 `jazyk ripple [target|generation|doc] [--back]` prints the ripple DAG rooted at a
@@ -998,10 +1076,11 @@ nothing ([snippets](../benchmark/benchmark.md#snippets-from-a-real-project));
   a person types most at the top and what programs spawn at the bottom:
   - Start here: `init`, `setup`, `gui`, `sets`, `status`, `compile`, `benchmark`, and
     one line naming the [launcher's](#jazyk) choices, each a command.
-  - Actions on the project: `check`, `watch`, `gen`, `test`, `decompile`, `docsgen`,
-    `release`, `answer`, `spend`, `replay`, and the task commands `tasks`, `runs`,
-    `run`, `run-status`, `run-log`, `run-cancel`.
-  - Inspect: `preview`, `explain`, `ripple`, `context`, `query`, `viewer`.
+  - Actions on the project: `sync`, `check`, `watch`, `gen`, `test`, `decompile`,
+    `docsgen`, `release`, `answer`, `dismiss`, `revert`, `spend`, `replay`, and the task
+    commands `tasks`, `runs`, `run`, `run-status`, `run-log`, `run-cancel`.
+  - Inspect: `trace`, `follow-ups`, `preview`, `explain`, `ripple`, `context`, `query`,
+    `viewer`.
   - Run by IDEs and agents, not by hand: `mcp`, `acp`, `lsp`, `agent`, `monitor`.
 - `jazyk <command> --help` prints that command's usage: its arguments, the options it
   honors (only those), and its exit codes where they carry meaning. `jazyk help <command>`

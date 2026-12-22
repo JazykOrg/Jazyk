@@ -35,6 +35,30 @@ impl Store {
                     .to_string(),
             );
         }
+        let mut all = vec![Op::EditDocProse {
+            doc: edit.doc.clone(),
+            section: edit.section.clone(),
+            old_text: edit.old_text.clone(),
+            new_text: edit.new_text.clone(),
+            text: edit.full.clone(),
+        }];
+        all.extend(self.reanchor_ops(edit, &ops));
+        all.extend(ops);
+        let report = self.write_beside(root, edit, all, commit, write)?;
+        crate::control::carry_release(&self.out, &edit.doc, &edit.old_full, &edit.full);
+        Ok(report)
+    }
+
+    // Write a prose replacement, then commit what goes with it. A commit that skips
+    // anything puts the prose back.
+    pub fn write_beside(
+        &mut self,
+        root: &Path,
+        edit: &ProseEdit,
+        ops: Vec<Op>,
+        commit: &Commit,
+        write: Option<WriteEdit>,
+    ) -> Result<CommitReport, String> {
         let path = root.join(&edit.doc);
         let current = crate::vfs::read_to_string(&path)
             .map_err(|error| format!("read {} before editing: {error}", path.display()))?;
@@ -52,19 +76,10 @@ impl Store {
             }
         };
         put(&edit.full, &edit.old_text, &edit.new_text)?;
-        let mut all = vec![Op::EditDocProse {
-            doc: edit.doc.clone(),
-            section: edit.section.clone(),
-            old_text: edit.old_text.clone(),
-            new_text: edit.new_text.clone(),
-            text: edit.full.clone(),
-        }];
-        all.extend(self.reanchor_ops(edit, &ops));
-        all.extend(ops);
         let mut commit = commit.clone();
         commit.all_or_nothing = true;
         commit.base.get_or_insert_with(|| Box::new(self.clone()));
-        let report = self.apply(all, &commit);
+        let report = self.apply(ops, &commit);
         if !report.skipped.is_empty() {
             let reason = report.skipped.join("; ");
             return match put(&edit.old_full, &edit.new_text, &edit.old_text) {
@@ -74,7 +89,6 @@ impl Store {
                 )),
             };
         }
-        crate::control::carry_release(&self.out, &edit.doc, &edit.old_full, &edit.full);
         Ok(report)
     }
 

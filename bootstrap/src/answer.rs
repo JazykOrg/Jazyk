@@ -125,6 +125,37 @@ pub fn answer(
                 e.doc, e.section
             )
         })?;
+        // Text an agent suggested lands the way a person's own edit does, so the next
+        // extraction reads it. Mirrors docs/compiler/model/diagnostic.md#suggestions.
+        if suggestion && e.facts.is_empty() {
+            let ops = vec![
+                Op::AnswerDiagnostic {
+                    id: rid.clone(),
+                    answer: DiagnosticAnswer {
+                        choice,
+                        text,
+                        status: "applied".to_string(),
+                        error: None,
+                    },
+                },
+                Op::ResolveDiagnostic {
+                    id: rid,
+                    reason: format!("suggested edit applied: {label}"),
+                },
+            ];
+            let commit = Commit {
+                resolved,
+                ..Commit::store("answer")
+            };
+            Store::load(out)
+                .write_beside(&project.root, &prose, ops, &commit, write)
+                .map_err(|e| format!("commit skipped: {e}"))?;
+            return Ok(json!({
+                "status": "applied", "resolved": true, "doc": e.doc,
+                "edit": {"doc": e.doc, "section": e.section, "newText": prose.new_text},
+                "note": "the text landed in the document; the next compile extracts it",
+            }));
+        }
         let mut s = Store::load(out);
         s.sync_docs(&parsed);
         let mut ops = Vec::new();

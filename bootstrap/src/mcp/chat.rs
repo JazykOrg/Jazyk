@@ -282,7 +282,13 @@ impl McpServer {
     // Validate one graph call through the session gates, then commit the pair.
     // A removal validates against the original document because it can remove the
     // selected section itself.
-    fn dual_commit(&self, edit: ProseEdit, graph_call: (&str, Value), target: &str) -> Value {
+    fn dual_commit(
+        &self,
+        edit: ProseEdit,
+        graph_call: (&str, Value),
+        target: &str,
+        reason: &Value,
+    ) -> Value {
         let (parsed, _) = crate::reconcile::parse_all(&self.project);
         let (name, args) = graph_call;
         let post_edit = (name != "remove_requirement_source").then_some(&edit);
@@ -291,6 +297,9 @@ impl McpServer {
             return e.to_value();
         }
         let ops = std::mem::take(&mut session.staged);
+        if self.person_owns(&edit.doc) {
+            return self.suggest_dual_write(&edit, (name, &args), reason);
+        }
         self.commit_dual_write(&edit, ops, "dual-write")
     }
 
@@ -445,6 +454,9 @@ impl McpServer {
                 Ok(e) => e,
                 Err(e) => return json!({"error": {"rule": "stale-anchor", "message": e}}),
             };
+            if self.person_owns(&doc) {
+                return self.suggest_dual_write(&edit, ("edit_fact", args), &Value::Null);
+            }
             let mut v = self.commit_dual_write(&edit, ops, "dual-write");
             if v["error"].is_null() {
                 v["path"] = json!("dual-write");
@@ -676,7 +688,7 @@ impl McpServer {
             .unwrap_or(&r.statement);
         let graph_args = json!({"id": rid, "field": "statement", "value": statement, "source": src, "note": new_text});
         drop(store);
-        self.dual_commit(edit, ("edit_fact", graph_args), &rid)
+        self.dual_commit(edit, ("edit_fact", graph_args), &rid, &args["reason"])
     }
 
     pub(super) fn add_requirement(&self, args: &Value) -> Value {
@@ -750,6 +762,7 @@ impl McpServer {
             // The author's own sentence is a stated fact: `constraint` is its honest
             ("upsert_requirement", json!({"statement": statement, "entities": entities, "section": format!("{}#{}", doc, section), "quote": text})),
             &doc,
+            &args["reason"],
         )
     }
 
@@ -778,7 +791,12 @@ impl McpServer {
             "section": format!("{}#{}", src.doc, src.section), "quote": src.quote
         });
         drop(store);
-        self.dual_commit(edit, ("remove_requirement_source", graph_args), &rid)
+        self.dual_commit(
+            edit,
+            ("remove_requirement_source", graph_args),
+            &rid,
+            &args["reason"],
+        )
     }
 
     #[cfg(not(target_arch = "wasm32"))]

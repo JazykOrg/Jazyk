@@ -1,7 +1,8 @@
 use super::scene::{frame, is_below, structure, title_line, Scene};
 use super::text::{
-    alias_of, arrow_line, arrow_line_with, arrow_lines, attribute_line, declare, document,
-    empty_diagram, identifier, link_suffix, notation, oneline, quoted, quoted_part, with_body,
+    alias_of, arrow_line, arrow_line_with, arrow_lines, attribute_line, declare, declare_as,
+    document, empty_diagram, identifier, link_suffix, notation, oneline, path_lines, quoted,
+    quoted_part, with_body,
 };
 use crate::derive::instance_types;
 use std::collections::{BTreeMap, BTreeSet};
@@ -133,6 +134,7 @@ pub(super) fn emit_package(scene: &Scene) -> String {
 
 pub(super) fn emit_component(scene: &Scene) -> String {
     let f = frame(scene);
+    let code = crate::trace::mapped_code(scene.store);
     let mut out = Vec::new();
     for id in &f.st.shown {
         let keyword = if scene.labeled(id, "actor") {
@@ -142,7 +144,14 @@ pub(super) fn emit_component(scene: &Scene) -> String {
         } else {
             "component"
         };
-        out.push(declare(scene, keyword, id, true));
+        let paths = code.get(id).filter(|_| keyword == "component");
+        out.push(match paths {
+            Some(paths) => {
+                let label = format!("{}{}", scene.name(id), path_lines(paths));
+                declare_as(scene, keyword, id, true, &label)
+            }
+            None => declare(scene, keyword, id, true),
+        });
     }
     for a in &f.st.arrows {
         let to_interface = scene.labeled(&a.b, "interface");

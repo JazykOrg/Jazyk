@@ -87,6 +87,23 @@ Prompt and skill payloads are excluded from the glob by the project that hosts t
 they are instructions to a model, not prose about the subject
 ([the prompt](./sessions.md#the-prompt)).
 
+### Authority
+
+`authority` says who writes a set's documents: `agent`, the default, or `human`.
+`authority_paths` overrides it for the documents its patterns select. A write to a
+document a person owns becomes a suggestion ([authority](./authority.md)).
+
+```toml
+[[sets]]
+id = "ds_main"
+name = "Main"
+docs = ["docs/**/*.md"]
+
+[[sets.authority_paths]]
+paths = ["docs/product/**"]
+authority = "human"
+```
+
 ### Handlers
 
 Custom [format handlers](./parsing.md#format-handlers) are planned. The proposed configuration

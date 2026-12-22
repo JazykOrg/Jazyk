@@ -123,7 +123,8 @@ the CLI and ACP chat.
   under it, when the entity has children, a link with the child count. It opens the
   authored inside view's [diagram page](../consumers/docsgen.md#diagram-pages) when
   present and the entity's containment level page otherwise. The hover embeds at
-  most one image. Then one line links the card, the requirements document with its
+  most one image. A [component](../compiler/trace.md#components) that owns code names its
+  source paths on one line. Then one line links the card, the requirements document with its
   requirement count, and the parent's level page when the entity has a parent. A derived or decreed entity's last line
   says so and names the pending proposal. Blocks are separated by blank lines, so every
   markdown renderer keeps them apart. Editors render markdown images in hovers. E.g.:

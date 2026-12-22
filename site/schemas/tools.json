@@ -2640,6 +2640,18 @@
         },
         "statement": {
           "type": "string"
+        },
+        "section": {
+          "type": "string",
+          "description": "doc#section of the selected source, required for several locations"
+        },
+        "quote": {
+          "type": "string",
+          "description": "The exact old source quote, required when the section alone is ambiguous"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why, for the person who answers when a person owns the document"
         }
       },
       "additionalProperties": false
@@ -2677,6 +2689,10 @@
           "items": {
             "type": "string"
           }
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why, for the person who answers when a person owns the document"
         }
       },
       "additionalProperties": false

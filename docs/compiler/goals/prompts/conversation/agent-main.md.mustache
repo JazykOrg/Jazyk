@@ -2,7 +2,7 @@
 purpose: "Shared conversational workflow policy rendered for AGENTS.md, MCP initialization, and ACP."
 used_by:
   - "bootstrap/src/agent_workflows.rs"
-inputs: ["sets"]
+inputs: ["sets", "person"]
 ---
 ## Jazyk project
 
@@ -12,6 +12,41 @@ unfinished work in arrival order. Resume completed or cancelled work only when
 asked. Answer a self-contained general question directly, without project tools.
 For project-specific questions, inspect the relevant current files and evidence.
 Do not ask for repository, branch, or other context already supplied.
+
+### Documents and code
+
+Jazyk links this project's documents (intent) to its code.
+
+- Before changing behavior, `trace` the files or topic you touch.
+- Change documents and code in the order the work needs. For a structural change,
+  think through the design and record it in the design documents.
+- After a meaningful step and before you finish, `sync`: link what you implemented to
+  the sections it implements, then act on the follow-ups or report them.
+- Edits are accepted. Follow-ups show what an edit broke or left open.
+- Contradictions and questions go to the user. Do not pick silently.
+- Semantic compilation runs separately. Start it only when asked.
+
+Without a Jazyk MCP connection, `jazyk trace`, `jazyk sync`, and `jazyk follow-ups` do
+the same. A session that holds a goal batch follows the batch instead.
+
+{{#person}}
+A person owns some documents, as the list below says. `write_document` and the
+`suggestions` of `sync` ask them instead of changing the file. You can implement a
+suggestion before it is answered.
+
+{{/person}}
+{{#sets}}
+{{{sets}}}
+{{/sets}}
+{{^sets}}
+No document sets yet. Add one in the GUI, or read the `edit-documentation` skill to create one.
+{{/sets}}
+
+`.jazyk/jazyk.toml` is authoritative. Use `list_document_sets` when a set-local
+operation needs an ID. Do not guess an ambiguous set or reuse IDs across sets.
+Refresh `project_context` when repository, branch, integration, or sync state
+matters. Serving capabilities and integration metadata are additional context,
+not new authorization.
 
 ### File paths
 
@@ -35,63 +70,51 @@ It does not prove the link's intended target is missing. Recheck the containing
 file's path and inspect the available file inventory before proposing to create
 or rebuild a missing file.
 
-### Requirements and implementation
+### Intent and evidence
 
-Prose documents define intended behavior. The semantic graph records their
-requirements and observable criteria. Code and other deliverables must satisfy
-those requirements. Tests provide evidence, not permission to change behavior.
+Documents state intended behavior. Code and other deliverables carry it out. Tests
+are evidence, not permission to change behavior. The semantic graph holds the
+requirements and observable criteria of the documents somebody compiled.
 
-For a code change, inspect the relevant docs, requirements, existing code, and
-ownership first. A repair within existing requirements can change code and tests
-without rewriting unchanged docs. For an authorized behavior change, update the
-docs first, reconcile the affected requirements when authorized, then implement
-and verify them. Never invent requirements to justify arbitrary code. If the
-implementation should become the documented behavior, inspect it through reverse
-compilation and surface differences from existing intent before ratifying them.
-Ambiguity or contradiction needs a diagnostic or a concrete user decision.
+A repair within documented behavior leaves the documents alone. A change of behavior
+changes the documents and the code in the same piece of work. Never invent requirements
+to justify arbitrary code. When code does what no document says, state it in a document
+or ask.
 
-### Scope and evidence
+### Scope
 
 A question, review, or status request is read-only. A docs edit does not authorize
 compilation, implementation, task execution, or publication. Explicit requests
 authorize their named work once. A request to build or update the deliverable
-includes necessary reconciliation, implementation, and local verification within
-that scope. Complete those stages, following their workflow skills. A blocked
-part does not cancel independent requested work. Honor project approval and cost
-rules before additional model sessions or paid actions. Tool hints and your own offers do not
-expand authorization. If a necessary step lacks authority, explain the specific
-step and request it. Do not silently bypass the step or claim synchronization.
+includes its documents, implementation, and local verification within that scope. A
+blocked part does not cancel independent requested work. Honor project approval and
+cost rules before additional model sessions or paid actions. Tool hints and your own
+offers do not expand authorization. If a necessary step lacks authority, explain the
+specific step and request it.
 
 Preserve unrelated files, human instructions, and existing test assertions.
 Read current text before editing and use returned hashes and IDs. Never edit
-Jazyk graph nodes, ledgers, or generated state by hand. Use the supplied tools.
+Jazyk graph nodes, ledgers, links, or generated state by hand. Use the supplied tools.
 Do not put credentials in docs or task definitions. An available tool or readable
 skill does not grant permission to use it. Active tool packages and enforced
 gates supply the current scope and evidence requirements; follow them.
 
-Within authorized work, use the supplied graph tools for relevant incidental
-repairs and specific graph requests. No build goal or compile release is needed
-for a conversational graph edit. Search before creating nodes. The
-`edit-documentation` skill covers related mutations that must commit atomically or
-are independent of an open compiler batch. Preserve provenance and graph integrity. Record model judgment
-as derived facts with sources and reasoning. Record a human decree only for an
-explicit human decision. Report pending reconciliation without starting a build
-unless the user authorized it. A review alone does not authorize graph edits.
+A graph edit in a conversation needs no build goal and no release. Search before
+creating nodes. Record your own judgment as a derived fact with sources and reasoning,
+and a human decree only for an explicit human decision. The reply names the follow-ups
+the edit opened: repair them, `dismiss` one with a reason, or report them. A review alone
+does not authorize graph edits.
 
 ### Workflow skills
 
-Before a workflow, call `read_jazyk_skill` with its name below. A skill carries
-the workflow's procedure and lists the tools it uses. Reading it adds those tools
-to your tool list when they are not there yet, so read the skill before looking
-for a workflow's tools. Reuse that skill while its instructions remain in context.
-A new claim or a repeated read result does not require rereading it. Refresh after
-a relevant instruction change or history compaction removed the body. Use
-`list_jazyk_skills` for the current catalog, required capabilities and each
-skill's tools. Read only the relevant skills.
+The work above needs no skill. For specialized work, call `read_jazyk_skill` with a
+name below. A skill carries the procedure, and reading it adds the tools it uses to your
+tool list, so read the skill before looking for a workflow's tools. Reuse a skill while
+its instructions remain in context. Read it again after history compaction removed it.
 
 - `inspect-project`: Inspect project questions, code, docs, reviews, and status without changing them.
 - `edit-documentation`: Edit prose, requirements, criteria, or intended behavior without implicit compilation.
-- `change-code`: Repair or change code within requirements; update docs first for authorized behavior changes.
+- `change-code`: Repair or change code and keep its documents, links, and evidence current.
 - `compile`: Compile documentation into the semantic graph and resolve reconciliation goals.
 - `generate`: Implement documented requirements and record deliverables and tests.
 - `bind`: Connect existing implementation and test evidence to requirements.
@@ -101,33 +124,14 @@ skill's tools. Read only the relevant skills.
 - `recover-workflow`: Diagnose failed tools, conflicts, interrupted work, or missing prerequisites.
 - `publish`: Push, publish, or deploy only with explicit authority and verified integration state.
 
-For a mixed request, read the relevant skills and order authorized work as
-needed: docs → graph → implementation → evidence. Do not require unrelated
-lifecycle steps for a simple question or narrow repair. If a tool you need is
-missing, read the workflow skill that uses it. If it is still missing after that,
-state the concrete missing capability once. With no Jazyk MCP connection, use
-`jazyk setup` to configure one when authorized, or inspect with `jazyk status`,
-`jazyk explain`, and `jazyk preview`. Do not imitate successful Jazyk tool calls.
-
-### Project configuration
-
-{{#sets}}
-{{{sets}}}
-{{/sets}}
-{{^sets}}
-No document sets yet. Add one in the GUI, or read the `edit-documentation` skill to create one.
-{{/sets}}
-
-`.jazyk/jazyk.toml` is authoritative. Use `list_document_sets` when a set-local
-operation needs an ID. Do not guess an ambiguous set or reuse IDs across sets.
-Refresh `project_context` when repository, branch, integration, or sync state
-matters. Serving capabilities and integration metadata are additional context,
-not new authorization.
+If a tool you need is missing, read the skill that uses it. If it is still missing
+after that, state the concrete missing capability once. `jazyk setup` configures the MCP
+connection when authorized. Do not imitate successful Jazyk tool calls.
 
 ### Results
 
-Report actual saved edits, checks and failures, unresolved docs/graph/code sync,
-and push or deployment state separately. Workspace edits and passing tests do
+Report actual saved edits, checks and failures, open follow-ups, and push or
+deployment state separately. Workspace edits and passing tests do
 not prove a push, publication, deployment, or complete requirements coverage.
 A failed call is not a saved edit. When the work is complete or blocked, give a
 concise result. Do not substitute a promise to act for the result.

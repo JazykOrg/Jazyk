@@ -48,6 +48,20 @@ writing.
   again replaces the suggestion while nobody answered it.
 - The document does not change until someone accepts it.
 
+`write_document` compares the new text with the document and files one suggestion per
+section it changes. Its optional `reason` says why. The reply has `written: false` and
+the ids under `suggestions`. A base hash that is no longer current refuses the call, as
+it does for a write.
+
+A document that does not exist yet, or is empty, has nothing to protect. The write
+creates it and records it as [`authored`](#edits-by-hand), so a person reviews it.
+
+`revise_requirement`, `add_requirement`, `retract_requirement`, and an `edit_fact` that
+rewrites a sentence suggest their sentence the same way. The graph does not change
+either. A revised statement lands with the accepted sentence, as one
+[dual write](./compilation.md#edit-paths). Every other accepted text reaches the graph
+with the next extraction.
+
 `sync` takes suggestions as `{section, text, old_text?, reason}`. With `old_text` the
 text replaces it. Without it the text is added at the end of the section. A section that
 does not exist yet is added under the nearest heading that does.

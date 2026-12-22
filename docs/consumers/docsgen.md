@@ -110,6 +110,10 @@ level links. Only a node with no children is a leaf. Relationship summaries rema
 available without a picture. The card lists related authored diagram references
 with their purpose, not a synthesized primary view.
 
+The card of a [component](../compiler/trace.md#components) that owns code adds Code:
+its mapped source paths, one line each. The card of any other entity has no such
+section.
+
 ## Diagram pages
 
 A page exists for each authored diagram. It carries purpose, description,

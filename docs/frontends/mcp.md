@@ -749,11 +749,14 @@ The latest successful `begin_generation` or `begin_binding` sets their ownership
 target within that document set. Another worker may open the same target: the first
 recording wins, and a later one meets a recorded row and gets a
 [commit conflict](../compiler/graph.md#commit-conflicts). Successful recording clears
-the target; a rejected record keeps it available for repair. Editing a recorded entity
-again starts with `begin_generation`, including a repair a human requested when no
+the target; a rejected record keeps it available for repair. In a `generate` serving,
+editing a recorded entity again starts with `begin_generation`, including a repair a
+human requested when no
 generation goal is owed. A serving pinned to a goal keeps that goal's ownership scope.
 Writable native and hosted chat enable these file tools by default. Reads and writes
-remain inside the selected project's file and ownership guards. Execution uses saved
+remain inside the selected project's file guards. A chat writes a recorded file without
+a claim, and the reply names its `owner`
+([conversational repairs](../compiler/tools.md#conversational-repairs)). Execution uses saved
 tasks; no host shell is exposed. Browser and read-only chat keep their smaller toolsets.
 The `bind`, `generate`, and `verify` goals on the board are the same rows these
 lifecycles claim: resolving a row resolves its goal. Each task row carries the goal's

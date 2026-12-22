@@ -1,7 +1,7 @@
 ---
 name: change-code
-description: "Repair or change code within requirements; update docs first for authorized behavior changes."
-requiredCapabilities: "source reads and writes, generation recording"
+description: "Repair or change code and keep its documents, links, and evidence current."
+requiredCapabilities: "source reads and writes"
 tools:
   - generation_tasks
   - begin_generation
@@ -36,31 +36,30 @@ tools:
 
 Use for bug fixes, refactors, and features in an existing deliverable.
 
-- Read the requested files, relevant requirements and criteria, and tests. Find
-  recorded ownership from the source read. Separate implementation detail from
-  a change to intended observable behavior.
-- For a repair within requirements, keep the docs' intent and test assertions.
+- `trace` the files or the topic first. It shows the sections, requirements, and tests
+  behind the code, the component that owns it, and what is not linked yet.
+- Locate code by content with `search_files` and by path with `list_files` and a glob
+  `pattern` before reading files one by one. Continue a search with
+  `scanComplete: false` by passing its `next` as `cursor`. Read the surrounding code
+  with `read_text_file`, then edit with `old_text`; the edit applies to that read.
+- A repair within documented behavior keeps the documents and the test assertions.
   Limit work to the requested files and directly affected tests.
-- For changed behavior, read `edit-documentation` and update prose first. Resolve
-  ambiguity before choosing behavior. If the graph needs reconciliation, read
-  `compile` and obtain any missing cost approval before that prerequisite.
-- If source reads return `owner` and `begin_generation`, claim that entity with
-  `begin_generation` before writing. Its package supplies current requirements,
-  criteria, file inventory, hashes, and gates. Read `generate` for recording.
-- Implement real code and tests within those requirements. Do not remove a
-  failing assertion to manufacture evidence. Refactoring must preserve behavior.
-- Use guarded source writes where available. External file tools must preserve
-  the same ownership and requirements boundaries.
-- Record the changed entity with `record_generation` and its complete manifest.
-  Recording ends the claim. Do not regenerate unrelated entities or drain the
-  goal board for a narrow repair.
-- Read `verify` and run the relevant authorized checks. Inspect unexpected
-  failures before changing more code.
-- If code is undocumented or requirements do not cover the change, read
-  `reverse-compile` to inspect observed behavior or propose missing docs. Do not
-  treat a draft as ratified intent. Explain any blocked synchronization step.
-- When file tools are available, locate code by content with `search_files` and
-  paths with `list_files` and a glob `pattern` before reading files one by one.
-  Continue a search with `scanComplete: false` by passing its `next` as `cursor`. Read the surrounding code with
-  `read_text_file`, then edit with `old_text`; the edit applies to that read.
-- Report source changes, docs changes, recorded evidence, and remaining sync.
+- A change of behavior changes the documents too, in the same piece of work and in the
+  order it needs. Write down what the code does for its users, not how a line works.
+- A new module, a moved responsibility, or a new dependency is a design change. Think it
+  through, record it in the design documents, and map the folder to its component with
+  the `components` of `sync`.
+- Resolve ambiguity before choosing behavior. A contradiction goes to the user.
+- Implement real code and tests. Do not remove a failing assertion to manufacture
+  evidence. Refactoring must preserve behavior.
+- `sync` after a meaningful step: link the sections to the files and tests that carry
+  them, with each test's result. Its reply names what is still open. Repair it, `dismiss`
+  it with a reason, or report it.
+- When `sync` offers candidates, check each against the text before linking it. A link
+  says that the code does what the text says.
+- Code that no document explains is either missing its documentation or out of scope.
+  Read `reverse-compile` to document existing behavior.
+- A reply that names an `owner` tells which entity the generation ledger records the
+  file for. Writing needs no claim. Read `generate` only when the user asks for a
+  recorded generation, and `verify` to run recorded checks.
+- Report source changes, document changes, test results, and open follow-ups.

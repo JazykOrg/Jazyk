@@ -183,6 +183,7 @@ Project machine state. Never committed.
 | `project.lock`, `config.lock`, `documents.lock` | Coordinate project operations, configuration writes, and binary document imports across processes. | empty, advisory lock |
 | `ide.json`, `ide-installer/` | The editor adapters' executable path and plugin installs ([editor setup](../frontends/lsp.md#editor-setup)). | JSON, files |
 | `removed-sets/<id>.toml` | A removed set's definition, kept for restore ([document sets](./document-sets.md)). | TOML |
+| `sync.yaml` | The hashes of documents and source files at the last sync, for a project without git ([the change](./trace.md#without-git)). Also the changed sections whose author was [asked for](./authority.md#edits-by-hand). A project without configuration keeps it in the set's own `local/`. | YAML |
 | `archive/<set-id>-v<N>/` | A store of another version, archived whole by a build ([store version](./graph.md#store-version)). | a set directory |
 | `runtime/runs/<id>/` | One local task run: its frozen request, state, validated result, finalization lock, and cancel flag. `runtime/runs/.admission` admits one active run per project ([task runtime](./task-runtime.md#local-supervision-and-ownership)). | JSON, empty locks |
 | `runtime/remote_runs/<id>.json`, `pending-<key>.json` | A run submitted to a remote runtime endpoint, and a submission not yet answered; `.cancel`, `.lock`, and `.ownership` beside them ([remote execution](./task-runtime.md#remote-execution-from-a-local-engine)). | JSON, empty flags and locks |
@@ -432,7 +433,6 @@ What this machine's runs leave behind. A fresh clone has none of it and works wi
 | `control.yaml` | Workflow modes and the releases this operator approved ([control plane](./control-plane.md#modes-and-releases)). | YAML |
 | `journal/g<N>.yaml` | One entry per commit on this machine: its mutations, the goals it resolved, its cost ([journal](./graph.md#journal)). What `jazyk explain`, `ripple`, and the cost report read. | YAML |
 | `undo/g<N>.yaml` | The nodes one conversational graph edit changed, as they were before it. What [`revert`](./follow-ups.md#undo) restores. The latest fifty are kept. | YAML |
-| `sync.yaml` | The hashes of documents and source files at the last sync, for a project without git ([the change](./trace.md#without-git)). | YAML |
 | `workers/<id>.yaml`, `open/<task>~<worker>.yaml` | Who is attached, and what each has open (goal batches, ledger rows, build runs), for information only ([workers and open work](./control-plane.md#workers-and-open-work)). | YAML |
 | `decompile/drafts.yaml` | Draft documents awaiting the owner ([decompile](../consumers/decompile.md)). | YAML |
 | `deliverable-baseline/` | Deliverable files as they were before a generation run touched them ([gen](../consumers/gen.md)). | files |

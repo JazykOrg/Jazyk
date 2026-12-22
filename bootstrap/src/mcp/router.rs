@@ -480,7 +480,7 @@ impl McpServer {
             tools.push(json!({"name":"list_document_sets","description":"List every document set, its file selections, state and configuration hash.","inputSchema":{"type":"object","properties":{}}}));
             tools.push(json!({"name":"read_document","description":include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-router/read-a-project-document-as-compiler-text-716d3.md")),"inputSchema":{"type":"object","properties":{"path":{"type":"string"},"line":{"type":"integer","minimum":1},"limit":{"type":"integer","minimum":1}},"required":["path"],"additionalProperties":false}}));
             if writable && self.modes.iter().any(|m| m == "chat") {
-                tools.push(json!({"name":"write_document","description":include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-router/create-or-replace-one-prose-document-without-92210.md")),"inputSchema":{"type":"object","properties":{"path":{"type":"string"},"text":{"type":"string"},"baseHash":{"type":"string"},"old_text":{"type":"string"},"replaceAll":{"type":"boolean"}},"required":["path","text"],"additionalProperties":false}}));
+                tools.push(json!({"name":"write_document","description":include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-router/create-or-replace-one-prose-document-without-92210.md")),"inputSchema":{"type":"object","properties":{"path":{"type":"string"},"text":{"type":"string"},"baseHash":{"type":"string"},"old_text":{"type":"string"},"replaceAll":{"type":"boolean"},"reason":{"type":"string","description":super::loop_tools::TEXT.get("suggestion-reason")}},"required":["path","text"],"additionalProperties":false}}));
             }
             if writable {
                 for (name,description) in [("preview_document_set","Preview a document-set edit without writing."),("save_document_set","Create or edit one set, preserving its identity and graph."),("create_document_set","Create a named document set."),("update_document_set","Update a document set while preserving its identity."),("remove_document_set","Remove a set from the project. Documents and its retained graph remain on disk.")] {
@@ -568,6 +568,24 @@ impl McpServer {
                 }
             };
             let base = base.as_deref();
+            // A document a person owns gets suggestions; one without text yet is written.
+            // Mirrors docs/compiler/authority.md#suggestions.
+            let owned = w.is_human(path);
+            if owned {
+                let abs = crate::webapi::docs::safe_doc_path_why(&project, path)
+                    .map_err(|m| (-32602, m))?;
+                let current = crate::vfs::read_to_string(&abs).unwrap_or_default();
+                if !current.trim().is_empty() {
+                    let disk = crate::model::hash_hex(&current);
+                    let reply = if base == Some(disk.as_str()) {
+                        self.suggest_text(path, text, &args["reason"])
+                    } else {
+                        json!({"error":{"rule":"stale-document","message":"document changed; read_document before retrying","diskHash":disk}})
+                    };
+                    let refused = !reply["error"].is_null();
+                    return Ok(text_result(reply, refused));
+                }
+            }
             // Validate and version-check before asking an attached editor to write.
             if let Some(sink) = &self.bridge.edit_sink {
                 let abs = crate::webapi::docs::safe_doc_path_why(&project, path)
@@ -615,6 +633,9 @@ impl McpServer {
                             .unwrap()
                             .insert(path.to_owned(), crate::model::hash_hex(text));
                         let mut v = json!({"path":path,"hash":crate::model::hash_hex(text),"delegated":true});
+                        if owned {
+                            self.ask_for_review(path, &mut v);
+                        }
                         if let Some(f) =
                             crate::effects::file_effect(&project.root, path, old.as_deref(), text)
                         {
@@ -639,6 +660,9 @@ impl McpServer {
                 .and_then(|abs| crate::vfs::read_to_string(&abs).ok());
             return match crate::webapi::docs::doc_write(&project, path, text, base) {
                 crate::webapi::docs::DocWrite::Written(mut v) => {
+                    if owned {
+                        self.ask_for_review(path, &mut v);
+                    }
                     self.doc_hashes
                         .lock()
                         .unwrap()

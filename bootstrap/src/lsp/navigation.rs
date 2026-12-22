@@ -128,6 +128,10 @@ impl Lsp {
                 card.children.len()
             ));
         }
+        if !card.code.is_empty() {
+            let paths: Vec<String> = card.code.iter().map(|p| format!("`{}`", p)).collect();
+            s.push_str(&format!("\n\nCode: {}", paths.join(", ")));
+        }
         // The long reads: the card, the requirements document, the level page of the
         // parent's level (only when the parent has one, as its context view says).
         let mut links = vec![

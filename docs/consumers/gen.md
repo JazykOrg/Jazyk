@@ -309,12 +309,17 @@ manifest.
   document-like medium puts a component on one page (a handbook page for a department
   and its roles). An entity outside every group (a system, the entities of a flat
   graph) shares with nobody.
-- A session never overwrites an exclusive file an entity outside its group records: the harness
+- A generation or binding session never overwrites an exclusive file an entity outside
+  its group records: the harness
   rejects the path at `write_text_file` and at `record_generation`, naming the owner,
   and asks the worker for another path (one corrective retry, then the goal fails).
   Using another group's files goes through references (imports, includes, links),
   never through rewriting them. Test artifacts and criteria files are the rows', not
   an entity's: listing one is never an ownership conflict.
+- A conversation writes any file of the source selection, as an agent with its own
+  editor does. The reply names the entity the ledger records the file for in `owner`.
+  The changed file makes the recorded rows stale, and
+  [`sync`](../compiler/trace.md#sync) records its new state.
 - A record names the files that realize the entity's requirements. `record_generation`
   rejects a manifest whose `files` name no implementing file (test artifacts, criteria
   files, and build outputs are not implementation) while a requirement of the entity

@@ -186,12 +186,12 @@ impl McpServer {
                     tools.push(json!({
                         "name": "revise_requirement",
                         "description": "Replace the selected prose and requirement source in one atomic commit. Other sources remain attached. Optional statement carries the new statement.",
-                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "new_text": {"type": "string", "description": "the new prose sentence, written into the document"}, "statement": {"type": "string"}, "section": {"type": "string", "description": "doc#section of the selected source, required for multiple locations"}, "quote": {"type": "string", "description": "exact old source quote, required when the section alone is ambiguous"}}, "required": ["id", "new_text"], "additionalProperties": false}
+                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "new_text": {"type": "string", "description": "the new prose sentence, written into the document"}, "statement": {"type": "string"}, "section": {"type": "string", "description": "doc#section of the selected source, required for multiple locations"}, "quote": {"type": "string", "description": "exact old source quote, required when the section alone is ambiguous"}, "reason": {"type": "string", "description": super::loop_tools::TEXT.get("suggestion-reason")}}, "required": ["id", "new_text"], "additionalProperties": false}
                     }));
                     tools.push(json!({
                         "name": "add_requirement",
                         "description": "Add one requirement: the prose sentence is inserted into the named section (after after_quote when given, else at the section's end) and the requirement lands in the same atomic commit.",
-                        "inputSchema": {"type": "object", "properties": {"doc": {"type": "string"}, "section": {"type": "string"}, "text": {"type": "string", "description": "the prose sentence inserted into the document"}, "statement": {"type": "string"}, "entities": {"type": "array", "items": {"type": "string"}}, "after_quote": {"type": "string"}}, "required": ["doc", "section", "text", "statement", "entities"], "additionalProperties": false}
+                        "inputSchema": {"type": "object", "properties": {"doc": {"type": "string"}, "section": {"type": "string"}, "text": {"type": "string", "description": "the prose sentence inserted into the document"}, "statement": {"type": "string"}, "entities": {"type": "array", "items": {"type": "string"}}, "after_quote": {"type": "string"}, "reason": {"type": "string", "description": super::loop_tools::TEXT.get("suggestion-reason")}}, "required": ["doc", "section", "text", "statement", "entities"], "additionalProperties": false}
                     }));
                     tools.push(json!({
                         "name": "retract_requirement",
@@ -1151,8 +1151,13 @@ impl McpServer {
                 let unit = (!scope.target.is_empty()).then(|| scope.target.clone());
                 let mut session =
                     ToolSession::new(store, scope, self.mutation_limit, self.context_budget);
-                // `graph --write` edits the graph outside any batch.
-                if is_graph_write {
+                // `graph --write` edits the graph outside any batch, and a chat writes
+                // files the way an agent with its own editor does.
+                // Mirrors docs/compiler/tools.md#conversational-repairs.
+                if is_graph_write
+                    || (crate::tools::FILE_TOOLS.contains(&name.as_str())
+                        && self.conversational_graph_writer())
+                {
                     session = session.conversational();
                 }
                 session.gen = self.current_gen_settings();

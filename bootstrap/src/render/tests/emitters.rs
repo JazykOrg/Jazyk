@@ -302,6 +302,55 @@ fn package_emitter_nests_classes_and_never_emits_an_empty_body() {
     );
 }
 
+// Mirrors docs/compiler/diagrams.md#the-emitters: a component draws the source paths its
+// mapping gives it, at most three and then a count, and any other element its name alone.
+#[test]
+fn a_mapped_component_draws_its_source_paths_under_its_name() {
+    let mut s = showcase();
+    let members = [
+        "ent:customer",
+        "ent:order-service",
+        "ent:inventory-service",
+        "ent:checkout-api",
+    ];
+    let bare = emit_kind(&s, "component", &members);
+    s.out = tmp("mapped");
+    assert_eq!(emit_kind(&s, "component", &members), bare);
+    let stock = [
+        "src/__stock__/*.rs",
+        "src/b.rs",
+        "src/c.rs",
+        "src/d.rs",
+        "src/e.rs",
+    ];
+    for (id, paths) in [
+        ("ent:order-service", &["src/orders/**"][..]),
+        ("ent:inventory-service", &stock[..]),
+        ("ent:checkout-api", &["src/api/**"][..]),
+    ] {
+        let dir = crate::layout::gen_dir(&s.out).join("components");
+        crate::store::write_side(&dir, id, &serde_json::json!({"paths": paths})).unwrap();
+    }
+    let puml = emit_kind(&s, "component", &members);
+    assert!(
+        puml.contains("component \"Order Service\\nsrc/orders/\" as order_service"),
+        "{puml}"
+    );
+    // The two halves of a doubled mark stand apart, so the path is not styled.
+    assert!(
+        puml.contains(
+            "\"Inventory Service\\nsrc/_\u{200b}_stock_\u{200b}_/*.rs\\nsrc/b.rs\\nsrc/c.rs\\n+2 more\""
+        ),
+        "{puml}"
+    );
+    assert!(puml.contains("interface \"checkout API\" as checkout_api"));
+    let svg = in_process_svg(&strip_element_links(&puml).0).unwrap();
+    for text in ["Order Service", "src/orders/", "src/b.rs", "+2 more"] {
+        assert!(svg.contains(text), "{text} in {svg}");
+    }
+    crate::vfs::remove_dir_all(&s.out).ok();
+}
+
 #[test]
 fn component_emitter_draws_lollipops_and_sockets() {
     let s = showcase();

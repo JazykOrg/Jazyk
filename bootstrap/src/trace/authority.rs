@@ -4,7 +4,8 @@ use super::change::is_under;
 use super::items::{fold, place, Anchor, Link};
 use super::report::listed;
 use super::resolve::Reject;
-use super::world::World;
+use super::rewrites::{rewrites, Rewrite};
+use super::world::{At, Doc, Refusal, World};
 use super::TEXT;
 use crate::followups::{FollowUp, Severity};
 use crate::llm::truncate;
@@ -48,7 +49,60 @@ struct Proposal {
     edit: SuggestedEdit,
     // The section it is about, which may not exist yet.
     at: String,
-    text: String,
+}
+
+// A new version of a document a person owns, as one suggestion per section it changes.
+// The reply names what was filed; the document stays as it is.
+// Mirrors docs/compiler/authority.md#suggestions.
+pub fn suggest_text(at: &At, path: &str, text: &str, reason: &str) -> Result<Value, Refusal> {
+    let world = World::load(at)?;
+    let missing = || {
+        Refusal::new(
+            "no-such-document",
+            TEXT.fill("no-such-document", &[("name", path)]),
+        )
+    };
+    let was = world.docs.get(path).ok_or_else(missing)?;
+    let now = Doc::from_bytes(path, text.as_bytes()).ok_or_else(missing)?;
+    file_all(&world, path, rewrites(path, was, &now), reason)
+}
+
+// One edit for a document a person owns, with the graph's side of it.
+pub fn suggest_edit(at: &At, edit: SuggestedEdit, reason: &str) -> Result<Value, Refusal> {
+    let path = edit.doc.clone();
+    let at_section = edit.section.clone();
+    let change = Rewrite {
+        at: at_section,
+        edit,
+    };
+    file_all(&World::load(at)?, &path, vec![change], reason)
+}
+
+fn file_all(
+    world: &World,
+    path: &str,
+    changes: Vec<Rewrite>,
+    reason: &str,
+) -> Result<Value, Refusal> {
+    let set = world.home(path);
+    let mut filed = Vec::new();
+    for change in changes {
+        let section = place(path, Some(&change.at));
+        let id = file(world.sets[set].out(), &section, change.edit, reason.trim())
+            .map_err(|m| Refusal::new("not-recorded", m))?;
+        filed.push(json!({"id": world.wire(set, &id), "section": section}));
+    }
+    let note = if filed.is_empty() {
+        "suggested-nothing"
+    } else {
+        "suggested-instead"
+    };
+    Ok(json!({
+        "path": path,
+        "written": false,
+        "suggestions": filed,
+        "note": TEXT.get(note),
+    }))
 }
 
 impl World {
@@ -64,7 +118,6 @@ impl World {
             self.sets[proposal.set].out(),
             &proposal.at,
             proposal.edit,
-            &proposal.text,
             reason,
         )
         .map_err(Reject::new)
@@ -109,7 +162,6 @@ impl World {
                     new_text: text.into(),
                     facts: Vec::new(),
                 },
-                text: text.into(),
             });
         }
         let (part, text, at) = match section.as_deref().and_then(|s| d.part(s)) {
@@ -150,7 +202,6 @@ impl World {
             set,
             at: place(&doc, Some(&at)),
             edit,
-            text,
         })
     }
 
@@ -305,22 +356,24 @@ fn tail_of(raw: &str) -> Option<String> {
 }
 
 // Write a suggestion down as the question it is.
-fn file(
-    out: &Path,
-    at: &str,
-    edit: SuggestedEdit,
-    text: &str,
-    reason: &str,
-) -> Result<String, String> {
-    let shown = truncate(&fold(text), 400);
-    let message = if reason.is_empty() {
-        TEXT.fill("suggestion-message", &[("place", at), ("text", &shown)])
-    } else {
-        TEXT.fill(
-            "suggestion-message-reason",
-            &[("place", at), ("text", &shown), ("reason", reason)],
-        )
+fn file(out: &Path, at: &str, edit: SuggestedEdit, reason: &str) -> Result<String, String> {
+    // What the person reads: the text that comes, or the text that goes.
+    let (old, new) = (fold(&edit.old_text), fold(&edit.new_text));
+    let (does, shown) = match new.strip_prefix(&old) {
+        Some(added) => ("add", added.trim()),
+        None if new.is_empty() => ("remove", old.as_str()),
+        None => ("change", new.as_str()),
     };
+    let says = |part: &str| TEXT.get(&format!("suggestion-{does}-{part}"));
+    let shown = truncate(shown, 400);
+    let mut message = TEXT.fill(
+        &format!("suggestion-{does}-message"),
+        &[("place", at), ("text", &shown)],
+    );
+    if !reason.is_empty() {
+        message.push(' ');
+        message.push_str(&TEXT.fill("suggestion-reason", &[("reason", reason)]));
+    }
     let diagnostic = Diagnostic {
         rule: RULE.into(),
         severity: "info".into(),
@@ -330,10 +383,10 @@ fn file(
         lifecycle: "open".into(),
         triage: None,
         prompt: Some(DiagnosticPrompt {
-            question: TEXT.fill("suggestion-question", &[("place", at)]),
+            question: TEXT.fill(&format!("suggestion-{does}-question"), &[("place", at)]),
             options: vec![
                 PromptOption {
-                    label: TEXT.get("suggestion-accept").into(),
+                    label: says("accept").into(),
                     edit: Some(edit),
                     answer: None,
                 },

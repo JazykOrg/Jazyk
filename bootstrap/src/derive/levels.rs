@@ -737,13 +737,12 @@ pub fn flow_view_levels(store: &Store) -> BTreeMap<String, String> {
 pub(super) fn diagram_areas(store: &Store, ix: &Indices) -> Vec<(String, String, Vec<String>)> {
     let lv = ix.levels(store);
     let mut out = Vec::new();
-    for i in &lv.held {
-        let level = &lv.levels[*i];
-        let members = &lv.members[&level.target];
-        let mut clusters: BTreeMap<String, Vec<String>> = BTreeMap::new();
-        for rid in &ix.document_order {
-            let r = &store.graph.requirements[rid];
-            let supported = r.transition.is_some()
+    let supported: Vec<(&String, &Requirement)> = ix
+        .document_order
+        .iter()
+        .map(|rid| (rid, &store.graph.requirements[rid]))
+        .filter(|(rid, r)| {
+            r.transition.is_some()
                 || r.edges
                     .iter()
                     .any(|edge| edge.rel_type.as_deref().unwrap_or("dependency") == "dependency")
@@ -753,19 +752,37 @@ pub(super) fn diagram_areas(store: &Store, ix: &Indices) -> Vec<(String, String,
                         .criteria
                         .get(id)
                         .is_some_and(|c| c.when.is_some())
-                });
-            if !supported
-                || !r
-                    .entities
-                    .iter()
-                    .any(|id| lift_into(store, &level.children, id).is_some())
-            {
+                })
+        })
+        .collect();
+    let mut named: Vec<&String> = supported.iter().flat_map(|(_, r)| &r.entities).collect();
+    named.sort_unstable();
+    named.dedup();
+    for i in &lv.held {
+        let level = &lv.levels[*i];
+        let members = &lv.members[&level.target];
+        let mut clusters: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        // Where each named entity sits is asked once per level, not once per requirement.
+        let inside: BTreeSet<&String> = named
+            .iter()
+            .copied()
+            .filter(|id| lift_into(store, &level.children, id).is_some())
+            .collect();
+        if inside.is_empty() {
+            continue;
+        }
+        let into_members: BTreeMap<&String, Option<String>> = named
+            .iter()
+            .map(|id| (*id, lift_into(store, members, id)))
+            .collect();
+        for (rid, r) in supported.iter().copied() {
+            if !r.entities.iter().any(|id| inside.contains(id)) {
                 continue;
             }
             let lifts = r
                 .entities
                 .iter()
-                .map(|id| lift_into(store, members, id))
+                .map(|id| into_members[id].clone())
                 .collect::<Vec<_>>();
             let lifted = lifts.iter().flatten().collect::<BTreeSet<_>>();
             if lifted.len() == 1

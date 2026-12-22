@@ -409,7 +409,10 @@ A `doc-suggestion` holds text an agent proposes for a document a person owns
 - `message`: the text and the reason.
 - `prompt`: one `edit` option that lands the text and one `answer` option that declines
   it, with `freeform: false`.
-- Landing it is a dual write, like every `edit` option.
+- Landing it writes the document, as a person's own edit does. The changed section is
+  then owed extraction like any other. No model runs for the answer.
+- A suggestion that carries `facts` is a revised requirement. Landing it is a dual
+  write, like every `edit` option, and owes nothing.
 - Declining it records the answer with `status: applied`, resolves the diagnostic, and
   leaves the document as it is. No model runs. Code linked to the text then has no
   reason to exist: see [`rejected-intent`](../follow-ups.md#authority).

@@ -12,14 +12,16 @@ mod lists;
 mod query;
 mod report;
 mod resolve;
+mod rewrites;
 mod sync;
 mod world;
 
-pub use authority::RULE as SUGGESTION;
+pub use authority::{suggest_edit, suggest_text, RULE as SUGGESTION};
+pub use components::mapped_code;
 pub use items::named_nodes;
 pub use lists::{all_follow_ups, dismiss, follow_ups};
 pub use query::trace;
-pub use sync::sync;
+pub use sync::{sync, wrote};
 pub use world::{At, Refusal, World};
 
 // Every sentence the trace says to an agent. Mirrors

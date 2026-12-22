@@ -218,7 +218,9 @@ Project and store reads:
   of its level), `relationships` (`{other, type, direction, count}`), `flows` (the
   flow view ids at the parent's level it takes part in), `siblings` and `children`
   (`{id, name, childCount}`), `requirementCount`, and `proposal` (the pending
-  ratification diagnostic id, or null).
+  ratification diagnostic id, or null). `code` lists the source paths a
+  [component mapping](../compiler/trace.md#components) gives the entity, and is
+  omitted without one.
 - `GET /api/views/{id}/page`: the view's [diagram page](../consumers/docsgen.md#diagram-pages)
   as JSON: `id`, `kind`, `title`, `level` (the level target and its breadcrumb),
   `drawn` (`{id, name, stereotype, levelView}` in drawing order), `steps` (flow kinds:

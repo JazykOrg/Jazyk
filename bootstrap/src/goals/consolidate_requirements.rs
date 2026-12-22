@@ -6,31 +6,40 @@ pub struct ConsolidateRequirements;
 pub fn requirement_clusters(store: &Store) -> Vec<Vec<String>> {
     let mut clusters: Vec<BTreeSet<String>> = Vec::new();
     let reqs: Vec<_> = store.graph.requirements.iter().collect();
+    // Each statement is read once, not once per pair.
+    let statements: Vec<String> = reqs
+        .iter()
+        .map(|(_, r)| store::normalize_statement(&r.statement))
+        .collect();
+    let words: Vec<BTreeSet<&str>> = statements
+        .iter()
+        .map(|s| s.split_whitespace().collect())
+        .collect();
     for (i, (a, ra)) in reqs.iter().enumerate() {
-        for (b, rb) in reqs.iter().skip(i + 1) {
-            if !ra.entities.iter().any(|e| rb.entities.contains(e)) {
+        for (j, (b, rb)) in reqs.iter().enumerate().skip(i + 1) {
+            // Two sets whose sizes are this far apart cannot share enough words.
+            let (small, large) = (
+                words[i].len().min(words[j].len()),
+                words[i].len().max(words[j].len()),
+            );
+            if small * 10 < large * 8 || !ra.entities.iter().any(|e| rb.entities.contains(e)) {
                 continue;
             }
-            let ta: BTreeSet<String> = store::normalize_statement(&ra.statement)
-                .split_whitespace()
-                .map(String::from)
-                .collect();
-            let tb: BTreeSet<String> = store::normalize_statement(&rb.statement)
-                .split_whitespace()
-                .map(String::from)
-                .collect();
-            let key = pair_target(a, b);
-            if store.decisions.pairs.get(&key).is_some_and(|p| {
-                p.verdict == "distinct"
-                    && p.statements.get(*a)
-                        == Some(&hash_hex(&store::normalize_statement(&ra.statement)))
-                    && p.statements.get(*b)
-                        == Some(&hash_hex(&store::normalize_statement(&rb.statement)))
-            }) {
+            let shared = words[i].intersection(&words[j]).count();
+            let union = small + large - shared;
+            if union == 0 || shared * 10 < union * 8 {
                 continue;
             }
-            let union = ta.union(&tb).count();
-            if union == 0 || ta.intersection(&tb).count() * 10 < union * 8 {
+            if store
+                .decisions
+                .pairs
+                .get(&pair_target(a, b))
+                .is_some_and(|p| {
+                    p.verdict == "distinct"
+                        && p.statements.get(*a) == Some(&hash_hex(&statements[i]))
+                        && p.statements.get(*b) == Some(&hash_hex(&statements[j]))
+                })
+            {
                 continue;
             }
             let mut component: BTreeSet<String> =

@@ -332,7 +332,9 @@ engine. Check protocol/capabilities before replacing the active project or draft
 ACP chat and MCP serving start with all set summaries and project tools. Provide
 `list_document_sets`, `preview_document_set`, `create_document_set`,
 `update_document_set`, `remove_document_set`, and `compile_document_sets` through
-the same service. The agent can search across sets and perform successive actions
+the same service. `list_document_sets` says who writes each set's documents: `authority`,
+and `authorityPaths` with the patterns the other one owns
+([authority](./authority.md#settings)). The agent can search across sets and perform successive actions
 in different sets within one conversation. Every graph tool includes its set ID.
 There is no hidden `/switch-set` prerequisite. Ambiguous write targets return the
 candidate sets rather than guessing from the focused editor tab. Compiler worker

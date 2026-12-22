@@ -1093,7 +1093,8 @@ previous nodes stay under `local/undo/` for [`revert`](./follow-ups.md#undo). So
 So are the sizes of a [trace](./trace.md#trace-tool) reply: `TRACE_SECTIONS` and
 `TRACE_FILES` are 20, and `TRACE_REQUIREMENTS` is 5, the requirements one section lists.
 `HISTORY_COMMITS` is 40, how many commits of one file's history the
-[candidates](./trace.md#candidates) read.
+[candidates](./trace.md#candidates) read. `DIAGRAM_COMPONENT_PATHS` is 3, the source
+paths a component view draws under one component.
 
 The commit lock bounds are registry constants too: `STORE_LOCK_WAIT` is 30 seconds, the
 longest a writer waits for `.lock` before failing `store-busy`, and `STORE_LOCK_HOLD` is

@@ -515,7 +515,7 @@ Dual-write tools (see [ACP](../frontends/acp.md#dual-write-tools) and
 [edit paths](./compilation.md#edit-paths)): a quote-provenanced fact lives in the prose,
 so a chat edit moves the prose and the graph together, or not at all:
 
-- `revise_requirement({id, new_text, statement?, section?, quote?})` replaces the
+- `revise_requirement({id, new_text, statement?, section?, quote?, reason?})` replaces the
   selected verbatim source and its prose in one changeset. A requirement with
   multiple sources needs a `section` (`doc#section`). Give the exact `quote` when that section
   has several sources. Other locations stay attached. The update stores `new_text` as the
@@ -1124,8 +1124,9 @@ tools to generation, binding, verification, writable MCP, and ACP sessions.
 
 ## Conversational document writes
 
-`write_document({path, text, baseHash?, old_text?, replaceAll?})` replaces one
-prose document. A read returns the current `hash`, which the write sends as
+`write_document({path, text, baseHash?, old_text?, replaceAll?, reason?})` replaces one
+prose document. A document a person owns is not written: the call files
+[suggestions](./authority.md#suggestions), and `reason` says why. A read returns the current `hash`, which the write sends as
 `baseHash`. Omitting the hash creates a new document exclusively. A stale hash
 refuses the write. With `old_text`, the write is a literal edit, the same as
 `write_text_file`'s ([file tools](./goals/generate.md#file-and-command-tools)):
@@ -1212,8 +1213,13 @@ the prose dual-write path. View curation does not decree an entity or requiremen
 
 ## Conversational repairs
 
-A source read reports its recorded owner and the `begin_generation` call needed
-before repair when the current session does not already own that component group. The agent claims that entity before writing and records generation
+In a conversation the file tools write any selected source file. A read and a write
+name the entity the ledger records the file for in `owner`. No claim comes first.
+[`sync`](./trace.md#sync) records the new state of the file and its links.
+
+In a generation or binding session, a source read reports the recorded owner and the
+`begin_generation` call needed before repair when the session does not already own that
+component group. The session claims that entity before writing and records generation
 after the requested files and their directly affected tests are repaired. Recording
 ends the claim. A narrow repair does not authorize unrelated goals or deployment.
 
@@ -1242,7 +1248,8 @@ also confirms the commit and its generation. See [asset classification](parsing.
 `link_asset` creates a relative file symlink at a Source `path` to an asset `target`.
 Both arguments are project-relative. `sha256` guards the target bytes. The target
 must be a selected, classified or opaque asset in this set. Source selection,
-entity ownership, protected-path, and project-boundary gates apply. A destination
+entity ownership, protected-path, and project-boundary gates apply. Ownership gates
+generation and binding sessions only. A destination
 must not exist. The tool never overwrites an existing file or link.
 
 `inspect_asset_link` returns the stored relative target, resolved project path,

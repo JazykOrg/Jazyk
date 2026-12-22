@@ -236,6 +236,9 @@ pub const DIAGRAM_OBJECT_HARD: usize = 7;
 pub const DIAGRAM_DRIFT_SOFT_DENOMINATOR: usize = 5;
 
 pub const DIAGRAM_COMMUNICATION_PARTICIPANTS: usize = 3;
+// The source paths a component draws under its name.
+// Mirrors docs/compiler/diagrams.md#the-emitters.
+pub const DIAGRAM_COMPONENT_PATHS: usize = 3;
 
 // Persisted changesets unlock on inactivity, but retain their staged data.
 pub const OPEN_WORK_TTL_SECS: u64 = 120;

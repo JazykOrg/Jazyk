@@ -182,20 +182,47 @@ nothing for the agent: a person reads it, then edits the section or dismisses th
 <!-- authored-by -->
 a person owns these documents, and their text changed: {{{sections}}}. If you wrote any of it, sync the sections as authored so the person can review them. Asked once.
 
-<!-- suggestion-message -->
+<!-- suggestion-add-message -->
+{{{place}}} could also say: {{{text}}}
+
+<!-- suggestion-change-message -->
 {{{place}}} could say: {{{text}}}
 
-<!-- suggestion-message-reason -->
-{{{place}}} could say: {{{text}}} Reason: {{{reason}}}
+<!-- suggestion-remove-message -->
+{{{place}}} could lose: {{{text}}}
 
-<!-- suggestion-question -->
+<!-- suggestion-reason -->
+Reason: {{{reason}}}
+
+<!-- suggestion-add-question -->
 Add this text to {{{place}}}?
 
-<!-- suggestion-accept -->
+<!-- suggestion-change-question -->
+Change {{{place}}} this way?
+
+<!-- suggestion-remove-question -->
+Remove this text from {{{place}}}?
+
+<!-- suggestion-add-accept -->
 Add the text
+
+<!-- suggestion-change-accept -->
+Change the text
+
+<!-- suggestion-remove-accept -->
+Remove the text
 
 <!-- suggestion-reject -->
 Leave the document as it is
+
+<!-- suggested-instead -->
+A person owns this document, so the change waits for their answer and the file stays as it is. You can implement it now: link the code to the suggested sentence as `quote`.
+
+<!-- written-for-review -->
+A person owns this document, so they are asked to review what you wrote.
+
+<!-- suggested-nothing -->
+The text says what the document says already, so there is nothing to suggest.
 
 <!-- suggestion-needs-text -->
 the suggestion has no `text`

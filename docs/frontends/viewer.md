@@ -62,6 +62,8 @@ never compiles.
   - `siblings`: the other children of the same parent, each a link, with a child
     count where one has a level. This is the link sideways along the level.
   - `children`: the direct children, each a link, with child counts. Absent on a leaf.
+  - `code`: the source paths a [component mapping](../compiler/trace.md#components)
+    gives the entity. Absent without one.
   - `levels`: a link to the level section of the parent's level, and to the entity's
     own level section when it has one.
 - Requirements: id, the `statement`, the entities it references, the provenance (the

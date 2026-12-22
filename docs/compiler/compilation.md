@@ -181,7 +181,9 @@ journals its own generation, so the root of every ripple is itself a generation
   sentence, and the mention it adds to each entity it names is the quote they
   confirmed, so a `dual-write` commit writes each touched entity's review decision with
   its new fact hash and opens no `review-entity`; an answer whose chosen option carries a suggested edit lands the
-  same way (journal entry `answer` with the prose edit). A revised statement still
+  same way (journal entry `answer` with the prose edit). An accepted
+  [suggestion](./model/diagnostic.md#suggestions) without `facts` is an edit of the
+  prose alone. A revised statement still
   owes its judgment against other
   requirements: its pair decisions no longer match its statement, so `rejudge-pair`
   derives per neighbor ([pairs](./reconciler.md#pairs)). A deletion leaves dangling

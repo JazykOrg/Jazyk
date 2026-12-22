@@ -36,13 +36,14 @@ The compile skill compiles named document sets, or every dirty set.
 Write tools are enabled for manual graph surgery; each call commits as its own changeset.
 
 <!-- workflow -->
-Read list_jazyk_skills and read_jazyk_skill for the requested workflow.
+The loop between documents and code needs no skill. Read list_jazyk_skills and
+read_jazyk_skill for specialized work.
 
 Writable chat can mutate the authored graph without a build goal or release.
 Single graph calls commit outside a batch and stage within one. The
 edit-documentation skill covers atomic groups of graph edits and edits independent
-of an open batch. Compiler workers remain scoped to their goals. Graph edits leave follow-up goals pending
-and never start a build by themselves.
+of an open batch. Compiler workers remain scoped to their goals. An edit outside a batch
+applies, and its reply names the follow-ups it opened. No edit starts a build by itself.
 
 Active begin_* packages and tool gates supply specific scope, instructions, and evidence.
 

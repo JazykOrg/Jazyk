@@ -3,8 +3,9 @@
 // them before it picks a document set. They need no batch and no compile, and none starts
 // a session. Mirrors docs/compiler/tools.md#loop-tools.
 use super::*;
+use crate::model::{FactChange, SuggestedEdit};
 use crate::project::Project;
-use crate::store::EditPolicy;
+use crate::store::{EditPolicy, ProseEdit};
 use crate::trace::At;
 
 pub(super) const LOOP_TOOLS: [&str; 5] = ["trace", "sync", "follow_ups", "dismiss", "revert"];
@@ -247,6 +248,71 @@ impl McpServer {
             }
             Err(v) => text_result(v, true),
         }))
+    }
+
+    // The whole project, for a call that is about one of its documents.
+    fn project_at(&self) -> At<'_> {
+        At {
+            root: &self.project.root,
+            project: Some(&self.project),
+            set: None,
+            base: None,
+            looks: false,
+        }
+    }
+
+    // Whether a person owns a document. Mirrors docs/compiler/authority.md#settings.
+    pub(super) fn person_owns(&self, path: &str) -> bool {
+        crate::document_sets::Workspace::load(&self.project.root).is_ok_and(|w| w.is_human(path))
+    }
+
+    // What an agent wrote for a document a person owns, filed as suggestions.
+    // Mirrors docs/compiler/authority.md#suggestions.
+    pub(super) fn suggest_text(&self, path: &str, text: &str, reason: &Value) -> Value {
+        let reason = reason.as_str().unwrap_or_default();
+        crate::trace::suggest_text(&self.project_at(), path, text, reason)
+            .unwrap_or_else(|refused| refused.to_value())
+    }
+
+    // The same for a dual write: one that sets a requirement's field carries it, so both
+    // land with the answer.
+    pub(super) fn suggest_dual_write(
+        &self,
+        edit: &ProseEdit,
+        call: (&str, &Value),
+        reason: &Value,
+    ) -> Value {
+        let (name, args) = call;
+        let named = |key: &str| args[key].as_str().unwrap_or_default().to_string();
+        let fact = FactChange {
+            id: named("id"),
+            field: named("field"),
+            value: args["value"].clone(),
+        };
+        let carried = name == "edit_fact"
+            && fact.id.starts_with("req:")
+            && crate::model::FACT_FIELDS.contains(&fact.field.as_str());
+        if !carried {
+            return self.suggest_text(&edit.doc, &edit.full, reason);
+        }
+        let edit = SuggestedEdit {
+            doc: edit.doc.clone(),
+            section: edit.section.clone(),
+            old_text: edit.old_text.clone(),
+            new_text: edit.new_text.clone(),
+            facts: vec![fact],
+        };
+        let reason = reason.as_str().unwrap_or_default();
+        crate::trace::suggest_edit(&self.project_at(), edit, reason)
+            .unwrap_or_else(|refused| refused.to_value())
+    }
+
+    // Text written into a document that did not exist: its person is asked to review it.
+    // Mirrors docs/compiler/authority.md#edits-by-hand.
+    pub(super) fn ask_for_review(&self, path: &str, reply: &mut Value) {
+        if self.person_owns(path) && crate::trace::wrote(&self.project_at(), path).is_ok() {
+            reply["note"] = json!(crate::trace::TEXT.get("written-for-review"));
+        }
     }
 
     fn loop_answer(&self, name: &str, args: &Value, set: Option<&str>) -> Result<Value, Value> {

@@ -1,8 +1,8 @@
 # Agent workflows
 
 One conversational policy applies to external coding agents, ACP agents, local
-chat, and Cloud chat. The agent can answer questions and change code. Its code
-changes stay bound to the project's documented requirements.
+chat, and Cloud chat. The agent can answer questions and change documents and code.
+It keeps the two linked while it works, in the order the work needs.
 
 ## Main prompt
 
@@ -16,20 +16,37 @@ operations and do not introduce a second policy.
 The main policy contains rules needed on every turn:
 
 - Follow the current request and preserve its scope and authorization.
-- A request to build a deliverable includes the necessary documentation
-  reconciliation, implementation, and local verification within that scope.
-  Carry the request through those stages. Report concrete blockers and continue
+- Work in [the loop](#the-loop) between documents and code. A structural change
+  is thought through and recorded in the design documents.
+- The list of document sets says which documents a person owns
+  ([authority](../compiler/authority.md)). The agent suggests text for those.
+- A request to build a deliverable includes its documents, implementation, and
+  local verification within that scope. Report concrete blockers and continue
   independent work. Honor separate cost, human decision, and publication gates.
-- Treat prose as intended behavior and implementation as observed behavior.
-- Keep code within requirements, or update the docs first for an authorized
-  behavior change. Do not invent requirements to justify an implementation.
+- Treat prose as intended behavior and implementation as observed behavior. A
+  repair within documented behavior leaves the documents alone. A change of behavior
+  changes both in the same piece of work.
+- Do not invent requirements to justify an implementation.
 - Inspect current evidence, preserve unrelated work, and use current hashes.
 - Resolve document links from the containing file, then pass project-relative
   paths to project file tools. Check the path before declaring a file missing.
 - Surface ambiguity and contradictions. Never edit compiler state by hand.
-- Load a workflow skill before its procedure. Follow active packages and gates.
-- Report saved changes, evidence, remaining synchronization, and publication
-  separately. A test pass does not establish coverage or deployment.
+- Load a workflow skill for specialized work. The loop needs none. Follow active
+  packages and gates.
+- Report saved changes, evidence, open follow-ups, and publication separately. A
+  test pass does not establish coverage or deployment.
+
+### The loop
+
+- `trace` the files or the topic before changing behavior.
+- Change documents and code in the order the work needs.
+- `sync` after a meaningful step and before finishing: link what was implemented to the
+  sections it implements, then act on the [follow-ups](../compiler/follow-ups.md) or
+  report them.
+
+Every edit is accepted, and no step of the loop waits for a compile. An agent without
+an MCP connection uses `jazyk trace`, `jazyk sync`, and `jazyk follow-ups`. A session
+that holds a goal batch follows the batch instead.
 
 Task execution instructions live in the `execute-task` skill. The task runtime
 and worker packages embed that same skill body when it is needed.
@@ -132,8 +149,8 @@ request lists the task and verification tools.
 | Explain this project, code, or document | `inspect-project` | Read relevant evidence. Separate intended and observed behavior. |
 | Review a change or assess status | `inspect-project` | Report findings without editing or running a build. |
 | Edit documentation | `edit-documentation` | Make a targeted, version-checked edit. Do not compile implicitly. |
-| Repair code within existing requirements | `change-code` | Find requirements and ownership. Repair, record, and verify the affected scope. |
-| Add or change behavior | `change-code`, `edit-documentation` | Update intended behavior in prose first. Reconcile, implement, and verify within authorization. |
+| Repair code within documented behavior | None | `trace`, repair, test, `sync`. The documents stay as they are. |
+| Add or change behavior | None. `change-code` holds the details. | [The loop](#the-loop): documents and code in one piece of work, then `sync`. Follow-ups acted on or reported. |
 | Import or explain undocumented code | `reverse-compile` | Describe observed behavior and tests. Do not turn observation into invented intent. |
 | Compile or reconcile docs | `compile` | Use the serving's build path or goal loop. Report convergence and blockers. |
 | Generate implementation | `generate` | Follow requirements and criteria. Record the actual deliverable and tests. |
@@ -142,12 +159,13 @@ request lists the task and verification tools.
 | Run a saved task | `execute-task` | Read current task context. Preserve execution and approval gates. |
 | Diagnose a failed tool or workflow | `recover-workflow` | Repair the named failure within scope. Preserve completed evidence. |
 | Push, publish, or deploy | `publish` | Use current integration metadata and explicit authority. Verify the actual remote result. |
-| Mixed request | Relevant skills | Order docs → graph → code → evidence where those changes are requested and authorized. |
+| Mixed request | Relevant skills | Order the parts as the work needs them. A blocked part stops none of the others. |
 | Missing tools, configuration, or credentials | Relevant skill | Explain the concrete missing prerequisite once. Do not bypass it. |
 | Ambiguous or contradictory requirements | `edit-documentation` | Surface the conflict and request a concrete decision before choosing behavior. |
 
 An implementation repair that preserves behavior does not require rewriting the
-docs or recompiling an unchanged graph. A behavior change must update the prose.
+docs or recompiling an unchanged graph. A behavior change updates the prose in the same
+piece of work. It waits for no compile.
 Reverse compilation can propose documentation for an authorized implementation
 change, but cannot silently ratify a deviation from existing requirements.
 

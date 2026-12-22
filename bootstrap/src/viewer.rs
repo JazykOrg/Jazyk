@@ -1188,6 +1188,18 @@ pub fn render(store: &Store, gs: &GenSettings) -> String {
                     list(&children)
                 );
             }
+            if !c.code.is_empty() {
+                let paths: Vec<String> = c
+                    .code
+                    .iter()
+                    .map(|p| format!("<code>{}</code>", esc(p)))
+                    .collect();
+                let _ = write!(
+                    body,
+                    "<p><span class=\"k\">code</span> {}</p>",
+                    list(&paths)
+                );
+            }
             let mut levels: Vec<String> = Vec::new();
             if let Some(parent) = c.breadcrumb.iter().rev().nth(1) {
                 if let Some(l) = level_link(store, &parent.id) {

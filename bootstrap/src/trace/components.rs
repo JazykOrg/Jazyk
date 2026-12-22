@@ -5,6 +5,7 @@ use super::files::{folder, folders, nearest};
 use super::items::place;
 use super::world::World;
 use crate::project::glob_match;
+use crate::store::Store;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 // One component as the project knows it now.
@@ -50,6 +51,52 @@ pub fn key_of(name: &str) -> String {
         words.pop();
     }
     words.join(" ")
+}
+
+// The entities of a store by the key of each of their names.
+fn names_in(store: &Store) -> HashMap<String, BTreeSet<String>> {
+    let mut names: HashMap<String, BTreeSet<String>> = HashMap::new();
+    for (id, e) in &store.graph.entities {
+        for name in std::iter::once(&e.name).chain(&e.aliases) {
+            names.entry(key_of(name)).or_default().insert(id.clone());
+        }
+    }
+    names
+}
+
+fn only_one(found: Option<&BTreeSet<String>>) -> Option<String> {
+    found.filter(|ids| ids.len() == 1)?.first().cloned()
+}
+
+// The source paths each entity's mapping gives it, for its card and the views that
+// draw it. Mirrors docs/consumers/docsgen.md#entity-cards.
+pub fn mapped_code(store: &Store) -> BTreeMap<String, Vec<String>> {
+    let mappings = super::items::load_mappings(&store.out).0;
+    if mappings.is_empty() {
+        return BTreeMap::new();
+    }
+    let names = names_in(store);
+    let mut out: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    for (key, mapping) in &mappings {
+        let entity = match key.split_once('#') {
+            Some((doc, section)) => store
+                .docs
+                .get(doc)
+                .and_then(|d| d.sections.get(section))
+                .map(|s| s.title.as_str())
+                .or(mapping.name.as_deref())
+                .and_then(|title| only_one(names.get(&key_of(title)))),
+            None => Some(store.resolve_id(key).to_string()),
+        };
+        let Some(entity) = entity.filter(|id| store.graph.entities.contains_key(id)) else {
+            continue;
+        };
+        let paths = out.entry(entity).or_default();
+        paths.extend(mapping.paths.iter().cloned());
+        paths.sort();
+        paths.dedup();
+    }
+    out
 }
 
 impl World {
@@ -122,28 +169,15 @@ impl World {
         }
     }
 
-    // The entities of a set by the key of each of their names.
     fn names(&self, set: usize) -> &HashMap<String, BTreeSet<String>> {
-        &self.names.get_or_init(|| {
-            self.sets
-                .iter()
-                .map(|view| {
-                    let mut names: HashMap<String, BTreeSet<String>> = HashMap::new();
-                    for (id, e) in &view.store.graph.entities {
-                        for name in std::iter::once(&e.name).chain(&e.aliases) {
-                            names.entry(key_of(name)).or_default().insert(id.clone());
-                        }
-                    }
-                    names
-                })
-                .collect()
-        })[set]
+        &self
+            .names
+            .get_or_init(|| self.sets.iter().map(|v| names_in(&v.store)).collect())[set]
     }
 
     // The one entity that goes by a name.
     pub fn entity_named(&self, set: usize, name: &str) -> Option<String> {
-        let found = self.names(set).get(&key_of(name))?;
-        (found.len() == 1).then(|| found.first().cloned())?
+        only_one(self.names(set).get(&key_of(name)))
     }
 
     // The sections whose heading is a component's name.

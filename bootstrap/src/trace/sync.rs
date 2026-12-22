@@ -90,7 +90,7 @@ impl Books {
                 continue;
             }
             let out = view.out();
-            crate::store::with_store_lock(out, |_| {
+            crate::store::with_store_lock(out, |store| {
                 let disk = items::load_links(out).0;
                 for ((_, id), was) in self.links.iter().filter(|(k, _)| own(k)) {
                     let Some(link) = view.links.get(id) else {
@@ -119,6 +119,11 @@ impl Books {
                         }
                     }
                     crate::store::write_side(&components_dir(out), key, &mapping)?;
+                }
+                // A component view draws the code its components own.
+                let drawn = store.graph.views.values().any(|v| v.kind == "component");
+                if drawn && self.mappings.keys().any(|k| k.0 == set) {
+                    crate::render::render_all(store, out);
                 }
                 Ok(())
             })
@@ -231,6 +236,18 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
         world.remember_asked(&asked)?;
     }
     Ok(v)
+}
+
+// Remember that an agent wrote a whole document a person owns.
+// Mirrors docs/compiler/authority.md#edits-by-hand.
+pub fn wrote(at: &At, path: &str) -> Result<(), Refusal> {
+    let mut world = World::load(at)?;
+    let mut books = Books::default();
+    author(&mut world, &mut books, &json!(path))
+        .map_err(|why| Refusal::new("not-recorded", why.error))?;
+    books.write(&world)?;
+    ignore(&world);
+    Ok(())
 }
 
 fn needed<'a>(item: &'a Value, key: &str) -> Result<&'a str, Reject> {

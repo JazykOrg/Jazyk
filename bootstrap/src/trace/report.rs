@@ -917,7 +917,7 @@ impl World {
                 continue;
             }
             let control = crate::control::Control::load(&view.project, view.out());
-            let board = crate::board::Board::derive(store, &view.project, &control);
+            let board = crate::board::Board::derive_without_ledger(store, &view.project, &control);
             for goal in &board.goals {
                 match crate::goals::tier(&goal.kind) {
                     _ if crate::goals::blocked_on_human(&goal.kind) => human += 1,

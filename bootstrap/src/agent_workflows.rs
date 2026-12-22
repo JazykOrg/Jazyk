@@ -165,7 +165,8 @@ pub const SKILLS: &[Skill] = &[
     },
 ];
 
-// One line per set, from the project's configuration.
+// One line per set, from the project's configuration, with who owns its documents.
+// Mirrors docs/compiler/authority.md#settings.
 fn sets_text(workspace: &crate::document_sets::Workspace) -> String {
     if workspace.sets.is_empty() {
         return String::new();
@@ -209,6 +210,18 @@ fn sets_text(workspace: &crate::document_sets::Workspace) -> String {
                 list(&set.source)
             }
         ));
+        let authority = workspace.authority(set);
+        let (human, others) = authority.split();
+        let others: Vec<String> = others.into_iter().map(String::from).collect();
+        match (human, others.is_empty()) {
+            (false, true) => {}
+            (false, false) => line.push_str(&format!("; a person owns {}", list(&others))),
+            (true, true) => line.push_str("; a person owns the documents"),
+            (true, false) => line.push_str(&format!(
+                "; a person owns the documents except {}",
+                list(&others)
+            )),
+        }
         lines.push(line);
     }
     lines.join("\n")
@@ -217,7 +230,12 @@ fn sets_text(workspace: &crate::document_sets::Workspace) -> String {
 // Both AGENTS.md and MCP initialize call this renderer with the same root.
 pub fn render(root: &Path) -> Result<String, String> {
     let workspace = crate::document_sets::Workspace::load(root).map_err(|e| e.1)?;
-    crate::payload::render_mustache(TEMPLATE, &json!({"sets":sets_text(&workspace)}))
+    let person = workspace
+        .sets
+        .iter()
+        .any(|set| workspace.authority(set).any_human());
+    let context = json!({"sets": sets_text(&workspace), "person": person});
+    crate::payload::render_mustache(TEMPLATE, &context)
 }
 
 fn tool_payload() -> Value {
@@ -301,6 +319,46 @@ pub fn tools() -> Vec<Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    // Mirrors docs/compiler/authority.md#settings.
+    #[test]
+    fn the_policy_says_who_owns_the_documents() {
+        let dir = std::env::temp_dir().join(format!("jazyk-policy-{}", crate::sys::process_id()));
+        crate::vfs::create_dir_all(dir.join(".jazyk")).unwrap();
+        let policy = |settings: &str| {
+            let config = format!(
+                "version = 1\n\n[[sets]]\nid = \"app\"\nname = \"App\"\ndocs = [\"docs/**/*.md\"]\nsource = [\"src/**\"]\n{settings}"
+            );
+            crate::vfs::write(dir.join(".jazyk/jazyk.toml"), config).unwrap();
+            render(&dir).unwrap()
+        };
+        let line = "- `app` (App): docs `docs/**/*.md`, source `src/**`";
+        let agents = policy("");
+        assert!(agents.contains(&format!("{line}\n")), "{agents}");
+        assert!(!agents.contains("A person owns"), "{agents}");
+        let people = policy("authority = \"human\"\n");
+        assert!(
+            people.contains(&format!("{line}; a person owns the documents\n")),
+            "{people}"
+        );
+        assert!(people.contains("A person owns some documents"), "{people}");
+        let paths = |owner: &str| {
+            format!("\n[[sets.authority_paths]]\npaths = [\"docs/product/**\"]\nauthority = \"{owner}\"\n")
+        };
+        let mixed = policy(&paths("human"));
+        assert!(
+            mixed.contains(&format!("{line}; a person owns `docs/product/**`\n")),
+            "{mixed}"
+        );
+        let mixed = policy(&format!("authority = \"human\"\n{}", paths("agent")));
+        assert!(
+            mixed.contains(&format!(
+                "{line}; a person owns the documents except `docs/product/**`\n"
+            )),
+            "{mixed}"
+        );
+        crate::vfs::remove_dir_all(dir).ok();
+    }
 
     #[test]
     fn catalog_and_exact_bodies_are_self_contained_and_resolve_every_route() {

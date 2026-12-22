@@ -212,13 +212,19 @@ impl Board {
     // Derive the board from a store synced against the documents. Every process
     // computes the same board from the same disk state.
     pub fn derive(store: &Store, proj: &Project, control: &Control) -> Board {
-        Self::derive_inner(store, proj, control, true)
+        Self::derive_inner(store, proj, control, true, true)
     }
 
     // Exact selection uses readiness and packs only its own pairs. Lease and open
     // work discovery serve display and batch numbering, and can sweep stale leases.
     pub(crate) fn derive_for_selection(store: &Store, proj: &Project, control: &Control) -> Board {
-        Self::derive_inner(store, proj, control, false)
+        Self::derive_inner(store, proj, control, false, true)
+    }
+
+    // The goals that read the graph alone. The ledger's goals hash every deliverable,
+    // which counting the compiler's work does not need.
+    pub(crate) fn derive_without_ledger(store: &Store, proj: &Project, control: &Control) -> Board {
+        Self::derive_inner(store, proj, control, false, false)
     }
 
     fn derive_inner(
@@ -226,6 +232,7 @@ impl Board {
         proj: &Project,
         control: &Control,
         discover_open: bool,
+        ledger: bool,
     ) -> Board {
         // The per-goal scans answer from indices built once for this derivation.
         // Mirrors docs/compiler/graph.md#derived-data.
@@ -237,6 +244,7 @@ impl Board {
         let mut goals: Vec<Goal> = REGISTRY
             .iter()
             .filter(|k| k.kind() != "rejudge-pair")
+            .filter(|k| ledger || !LEDGER_KINDS.contains(&k.kind()))
             .flat_map(|k| k.derive_goals(store, &gen))
             .chain(pairs.open)
             .collect();

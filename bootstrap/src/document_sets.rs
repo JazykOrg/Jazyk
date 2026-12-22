@@ -343,6 +343,22 @@ impl Workspace {
         Ok(p)
     }
 
+    // Who writes a set's documents, the project's setting under the set's own.
+    pub fn authority(&self, set: &DocumentSet) -> crate::project::Authority {
+        let mut settings = toml::Value::Table(self.settings.clone());
+        merge(&mut settings, toml::Value::Table(set.settings.clone()));
+        crate::project::Authority::from_settings(&settings)
+    }
+
+    // Whether a person owns a document. The first set that selects it says so.
+    // Mirrors docs/compiler/authority.md#settings.
+    pub fn is_human(&self, doc: &str) -> bool {
+        self.sets
+            .iter()
+            .find(|s| included(&s.docs, doc))
+            .is_some_and(|s| self.authority(s).is_human(doc))
+    }
+
     /// File operations use a union, but graph operations require resolve().
     pub fn files_project(&self) -> Project {
         let mut p = Project::from_settings(&self.root, &toml::Value::Table(self.settings.clone()));
@@ -382,36 +398,21 @@ impl Workspace {
 
     pub fn summary(&self) -> Value {
         let files = self.files();
-        let sets: Vec<Value> = self.sets.iter().map(|set| {
-            let p = self.resolve(Some(&set.id)).expect("validated set");
-            let docs: Vec<_> = p.doc_files().iter().map(|f| crate::webapi::status::rel_doc(&self.root, f)).collect();
-            let source: Vec<_> = files.iter().filter(|f| included(&set.source, f)).cloned().collect();
-            let warnings: Vec<_> = set.docs.iter().chain(&set.source).chain(&set.roots)
-                .filter(|pattern| !pattern.starts_with('!') && !files.iter().any(|f| crate::project::glob_match(pattern, f)))
-                .map(|pattern| format!("No files match {}", pattern)).collect();
-            // A store of a newer version is reported as such and never read: its board
-            // would derive from an empty graph (docs/compiler/graph.md#store-version).
-            // It stays dirty, so a compile that picks dirty sets reports its refusal.
-            if let Some(why) = crate::store::newer_store(&p.out) {
-                return json!({"id": set.id, "name": set.name, "docs": set.docs, "roots": set.roots, "source": set.source,
-                    "documents": docs, "sourceFiles": source, "dirty": true, "state": "store-newer", "error": why,
-                    "generation": 0, "verdict": crate::model::Verdict::default(), "counts": crate::board::Counts::default(), "warnings": warnings});
-            }
-            let store = crate::store::Store::load(&p.out);
-            let hashes = crate::control::current_doc_hashes(&p);
-            let docs_dirty = hashes.len() != store.docs.len() || hashes.iter().any(|(name, hash)| store.docs.get(name).map(|r| &r.content_hash) != Some(hash));
-            let board = crate::board::Board::compute(&p, &p.out);
-            let counts = board.counts();
-            let pending_answers = store.graph.diagnostics.values().any(|d| d.lifecycle == "open" && d.answer.as_ref().is_some_and(|a| a.status == "handling"));
-            // A store of the version before this one needs the build that rewrites it
-            // (docs/compiler/graph.md#store-version).
-            let upgrade = store.status.version == crate::store::UPGRADABLE_VERSION;
-            let dirty = docs_dirty || pending_answers || upgrade || counts.open > 0 || counts.failed > 0;
-            json!({"id": set.id, "name": set.name, "docs": set.docs, "roots": set.roots, "source": set.source,
-                "documents": docs, "sourceFiles": source, "dirty": dirty,
-                "state": if docs.is_empty() { "empty" } else if dirty { "dirty" } else { "clean" },
-                "generation": store.status.generation, "verdict": store.status.verdict, "counts": counts, "warnings": warnings})
-        }).collect();
+        let sets: Vec<Value> = self
+            .sets
+            .iter()
+            .map(|set| {
+                let mut v = self.set_summary(set, &files);
+                // Who writes the documents. Mirrors docs/compiler/authority.md#settings.
+                let authority = self.authority(set);
+                let (human, others) = authority.split();
+                v["authority"] = json!(owner(human));
+                if !others.is_empty() {
+                    v["authorityPaths"] = json!({"authority": owner(!human), "paths": others});
+                }
+                v
+            })
+            .collect();
         let removed: Vec<Value> = crate::vfs::read_dir(self.root.join(".jazyk/local/removed-sets"))
             .ok()
             .into_iter()
@@ -429,6 +430,68 @@ impl Workspace {
             }
         }
         summary
+    }
+
+    // One set as `list_document_sets` shows it, without who owns its documents.
+    fn set_summary(&self, set: &DocumentSet, files: &[String]) -> Value {
+        let p = self.resolve(Some(&set.id)).expect("validated set");
+        let docs: Vec<_> = p
+            .doc_files()
+            .iter()
+            .map(|f| crate::webapi::status::rel_doc(&self.root, f))
+            .collect();
+        let source: Vec<_> = files
+            .iter()
+            .filter(|f| included(&set.source, f))
+            .cloned()
+            .collect();
+        let warnings: Vec<_> = set
+            .docs
+            .iter()
+            .chain(&set.source)
+            .chain(&set.roots)
+            .filter(|pattern| {
+                !pattern.starts_with('!')
+                    && !files.iter().any(|f| crate::project::glob_match(pattern, f))
+            })
+            .map(|pattern| format!("No files match {}", pattern))
+            .collect();
+        // A store of a newer version is reported as such and never read: its board
+        // would derive from an empty graph (docs/compiler/graph.md#store-version).
+        // It stays dirty, so a compile that picks dirty sets reports its refusal.
+        if let Some(why) = crate::store::newer_store(&p.out) {
+            return json!({"id": set.id, "name": set.name, "docs": set.docs, "roots": set.roots, "source": set.source,
+                "documents": docs, "sourceFiles": source, "dirty": true, "state": "store-newer", "error": why,
+                "generation": 0, "verdict": crate::model::Verdict::default(), "counts": crate::board::Counts::default(), "warnings": warnings});
+        }
+        let store = crate::store::Store::load(&p.out);
+        let hashes = crate::control::current_doc_hashes(&p);
+        let docs_dirty = hashes.len() != store.docs.len()
+            || hashes
+                .iter()
+                .any(|(name, hash)| store.docs.get(name).map(|r| &r.content_hash) != Some(hash));
+        let board = crate::board::Board::compute(&p, &p.out);
+        let counts = board.counts();
+        let pending_answers = store.graph.diagnostics.values().any(|d| {
+            d.lifecycle == "open" && d.answer.as_ref().is_some_and(|a| a.status == "handling")
+        });
+        // A store of the version before this one needs the build that rewrites it
+        // (docs/compiler/graph.md#store-version).
+        let upgrade = store.status.version == crate::store::UPGRADABLE_VERSION;
+        let dirty =
+            docs_dirty || pending_answers || upgrade || counts.open > 0 || counts.failed > 0;
+        json!({"id": set.id, "name": set.name, "docs": set.docs, "roots": set.roots, "source": set.source,
+            "documents": docs, "sourceFiles": source, "dirty": dirty,
+            "state": if docs.is_empty() { "empty" } else if dirty { "dirty" } else { "clean" },
+            "generation": store.status.generation, "verdict": store.status.verdict, "counts": counts, "warnings": warnings})
+    }
+}
+
+fn owner(human: bool) -> &'static str {
+    if human {
+        "human"
+    } else {
+        "agent"
     }
 }
 

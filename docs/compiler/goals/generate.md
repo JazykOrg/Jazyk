@@ -324,8 +324,9 @@ serves these:
   New files and complete rewrites still use `content`; append is available when
   a file genuinely needs several complete calls.
   A path recorded for an entity outside the session's component group is rejected
-  with the owner named. The same Source, protected-path and ownership gates apply
-  to every write mode. During a `bind` goal, a path the ledger records as any
+  with the owner named. A conversation is no generation session: its write is
+  accepted, and the reply names the `owner`. The same Source, protected-path and
+  ownership gates apply to every write mode. During a `bind` goal, a path the ledger records as any
   entity's implementing file is rejected the same way. A path that restates the
   deliverable directory's name is normalized under the root, here and in
   `read_text_file`, `list_files` and `search_files`, and the reply's `note` says so
@@ -362,7 +363,7 @@ serves these:
   way. An invalid pattern is refused with the parser's message.
 - The file tools need no graph: a serving answers them before the project's first
   compile, so an agent explores and edits project files as a coding agent does. A
-  write still passes the Source, ownership and protected-path gates.
+  write still passes the Source and protected-path gates.
 - The [task tools](../tools.md#task-runtime-tools) execute saved commands in finite
   isolated runs. The session inspects status, logs, retained changes, and test reports,
   then repairs its source and submits another run when needed.

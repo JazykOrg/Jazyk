@@ -160,13 +160,16 @@ impl ToolSession {
                 if let Some(owner) = crate::gen::file_owner(&self.snapshot, &ledger, "", &rel) {
                     let entity = format!("ent:{owner}");
                     reply["owner"] = json!(entity);
-                    let needs_claim = crate::gen::file_owner(
-                        &self.snapshot,
-                        &ledger,
-                        &self.scope.gen_target(),
-                        &rel,
-                    )
-                    .is_some();
+                    // A conversation writes a recorded file without a claim.
+                    // Mirrors docs/compiler/tools.md#conversational-repairs.
+                    let needs_claim = !self.open()
+                        && crate::gen::file_owner(
+                            &self.snapshot,
+                            &ledger,
+                            &self.scope.gen_target(),
+                            &rel,
+                        )
+                        .is_some();
                     reply["requires_generation"] = json!(needs_claim);
                     if needs_claim {
                         reply["begin_generation"] = json!({"entity":entity});
@@ -223,12 +226,13 @@ impl ToolSession {
                     )));
                 }
                 // File ownership: a path recorded for an entity outside this session's
-                // component group is off limits; the group shares its files.
+                // component group is off limits; the group shares its files. A
+                // conversation writes it and learns the owner.
                 // Mirrors docs/consumers/gen.md#file-ownership-and-conventions.
                 let ledger = crate::gen::Ledger::load(&self.snapshot.out);
-                if let Some(owner) =
-                    crate::gen::file_owner(&self.snapshot, &ledger, &self.scope.gen_target(), &rel)
-                {
+                let owner =
+                    crate::gen::file_owner(&self.snapshot, &ledger, &self.scope.gen_target(), &rel);
+                if let Some(owner) = owner.as_ref().filter(|_| !self.open()) {
                     if self.scope.gen_target().is_empty() {
                         return Err(ToolError::new(
                             "file-owned",
@@ -355,8 +359,19 @@ impl ToolSession {
                 if old_text.is_some() {
                     reply["replaced"] = json!(replaced);
                 }
-                if let Some(n) = note {
-                    reply["note"] = json!(n);
+                let mut notes: Vec<String> = note.into_iter().collect();
+                if let Some(owner) = owner {
+                    reply["owner"] = json!(format!("ent:{owner}"));
+                    notes.push(
+                        include_str!(concat!(
+                            env!("OUT_DIR"),
+                            "/payloads/goals/prompts/inline/tools-files/written-file-is-recorded-for-owner-4d07c.md"
+                        ))
+                        .into(),
+                    );
+                }
+                if !notes.is_empty() {
+                    reply["note"] = json!(notes.join(" "));
                 }
                 Ok(reply)
             }
@@ -789,6 +804,7 @@ impl ToolSession {
         }
         if let Some(owner) =
             crate::gen::file_owner(&self.snapshot, &ledger, &self.scope.gen_target(), &relative)
+                .filter(|_| !self.open())
         {
             return Err(ToolError::new(
                 "file-owned",

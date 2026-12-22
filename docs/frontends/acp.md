@@ -490,7 +490,7 @@ A fact with quote provenance lives in the prose; the graph carries its compiled 
 and the verbatim quote. A chat edit must move both or neither. The four tools are the
 chat form of the [edit paths](../compiler/compilation.md#edit-paths):
 
-- `revise_requirement({id, new_text, statement?, section?, quote?})` replaces
+- `revise_requirement({id, new_text, statement?, section?, quote?, reason?})` replaces
   the selected sentence and source quote in one atomic changeset. It updates the
   statement when supplied. A requirement with multiple sources needs a
   `section` (`doc#section`). Give the exact `quote` when that section has several sources.

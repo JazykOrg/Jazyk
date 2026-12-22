@@ -299,7 +299,7 @@ pub struct Authority {
 }
 
 impl Authority {
-    fn from_settings(settings: &toml::Value) -> Authority {
+    pub(crate) fn from_settings(settings: &toml::Value) -> Authority {
         let human = |v: &toml::Value| {
             v.get("authority")
                 .and_then(toml::Value::as_str)
@@ -336,6 +336,18 @@ impl Authority {
     // Whether a person owns any document of the set.
     pub fn any_human(&self) -> bool {
         self.human || self.paths.iter().any(|(_, human)| *human)
+    }
+
+    // Who owns the set's documents by default: true for a person. And the patterns of
+    // the documents the other one owns.
+    pub fn split(&self) -> (bool, Vec<&str>) {
+        let others = self
+            .paths
+            .iter()
+            .filter(|(_, human)| *human != self.human)
+            .flat_map(|(patterns, _)| patterns.iter().map(String::as_str))
+            .collect();
+        (self.human, others)
     }
 }
 

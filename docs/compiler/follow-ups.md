@@ -247,9 +247,16 @@ elsewhere: 4
 is:
 
 - `unextracted`: sections whose text the graph does not reflect yet.
-- `judgment`: open compile goals that judge or curate facts.
+- `judgment`: open compile goals that judge facts or review diagrams.
 - `restructuring`: open garbage collection goals.
 - `human`: questions and ratifications that wait for a person.
 
 An agent never has to empty them. The [compiler](./compilation.md) does, when someone
-runs it.
+runs it. It extracts and judges the newest changes first
+([batch order](./reconciler.md#batch-order)), so a project with a backlog keeps up with
+current work. Criteria, binding, and generation are not in these counts: they start on
+request.
+
+A build can run in a worktree of its own on the default branch and commit only
+`.jazyk/`. Agents keep working in theirs, and git merges the graph
+([merging through git](./jazyk-folder.md#merging-through-git)).

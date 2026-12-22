@@ -42,7 +42,7 @@ impl GoalKind for DiagramCoverage {
                 return Ready::Blocked(format!("{extraction} runs before source diagram review"));
             }
         }
-        let upstream = tier3_ready(board);
+        let upstream = sources_ready(goal, board);
         if !upstream.is_ready() {
             return upstream;
         }

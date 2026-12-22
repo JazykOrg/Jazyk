@@ -204,7 +204,7 @@ impl Board {
     pub(crate) fn release_stage(kind: &str) -> Option<&'static str> {
         match kind {
             "reconcile-section" | "place-anchors" => Some("compile"),
-            "bind" | "generate" => Some("generate"),
+            "derive-criteria" | "bind" | "generate" => Some("generate"),
             _ => None,
         }
     }
@@ -401,23 +401,27 @@ impl Board {
             by_target.entry(target).or_default().push((i, c));
         }
         let mut records: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        let mut ages: BTreeMap<String, u64> = BTreeMap::new();
         for g in &goals {
             let kinds = goals::record_kinds(&g.kind);
             let subjects: Vec<&str> = match goals::pair_members(&g.target) {
                 Some((a, b)) => vec![a, b],
                 None => vec![g.target.as_str()],
             };
-            let mut hits: Vec<(usize, &str)> = subjects
+            let mut hits: Vec<(usize, &ChangeRecord)> = subjects
                 .iter()
                 .flat_map(|&s| by_target.get(s).into_iter().flatten())
                 .filter(|(_, c)| kinds.contains(&c.kind.as_str()))
-                .map(|(i, c)| (*i, c.id.as_str()))
+                .copied()
                 .collect();
-            hits.sort_unstable();
-            hits.dedup();
+            hits.sort_unstable_by_key(|(i, _)| *i);
+            hits.dedup_by_key(|(i, _)| *i);
+            let newest = hits.iter().map(|(_, c)| c.generation).max().unwrap_or(0);
+            let cause = g.cause.as_ref().map_or(0, |c| c.generation);
+            ages.insert(g.id.clone(), newest.max(cause));
             records.insert(
                 g.id.clone(),
-                hits.into_iter().map(|(_, id)| id.to_string()).collect(),
+                hits.into_iter().map(|(_, c)| c.id.clone()).collect(),
             );
         }
         let standing: BTreeSet<&String> = records.values().flatten().collect();
@@ -448,12 +452,12 @@ impl Board {
         };
 
         // Readiness inputs.
-        let mut tier_open = [0usize; 5];
-        let mut tier1_open_docs = BTreeSet::new();
+        let mut extraction = sources::Extraction::default();
+        let mut aligning = false;
         let mut bind_open_by_entity: BTreeMap<String, usize> = BTreeMap::new();
         // A document whose place-anchors goal failed stays undecided: its sections
         // wait behind the failure, and an undecided document blocks its own sections
-        // and nothing else, so they hold no later tier or link level.
+        // and nothing else, so they hold no other goal or link level.
         // Mirrors docs/compiler/goals/place-anchors.md#readiness.
         let undecided_docs: BTreeSet<&str> = goals
             .iter()
@@ -469,17 +473,26 @@ impl Board {
             {
                 continue;
             }
-            if let Some(t) = goals::tier(&g.kind) {
-                tier_open[t as usize] += 1;
-                if t == 1 {
-                    if let Some(d) = target_doc(&g.target) {
-                        tier1_open_docs.insert(d);
-                    }
-                }
-            }
+            aligning |= g.kind == "place-anchors";
+            extraction.add(g);
             if g.kind == "bind" {
                 if let Some(e) = g.change["entity"].as_str() {
                     *bind_open_by_entity.entry(e.to_string()).or_insert(0) += 1;
+                }
+            }
+        }
+        // What each later goal still waits to read. Nothing to look up once extraction
+        // is finished. Mirrors docs/compiler/reconciler.md#sources-of-a-goal.
+        let mut held_by: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        if !extraction.is_empty() {
+            for g in goals
+                .iter()
+                .filter(|g| is_open(g) && !outside.contains(&g.id))
+                .filter(|g| goals::tier(&g.kind).is_some_and(|t| t > 1))
+            {
+                let holding = extraction.holding(store, g);
+                if !holding.is_empty() {
+                    held_by.insert(g.id.clone(), holding);
                 }
             }
         }
@@ -496,22 +509,14 @@ impl Board {
         // The open compile goals by what a cone would hold them through: a node,
         // section, or document target directly, a pair target through either member.
         // Each cone then looks its blockers up instead of testing every goal, and
-        // the list keeps the goals' order.
+        // the list keeps the goals' order. Diagram reviews and ledger work read the
+        // structure and hold no cone. Mirrors docs/compiler/reconciler.md#gc-gating.
         let mut compile_by_key: BTreeMap<&str, Vec<usize>> = BTreeMap::new();
-        let mut mandatory_diagrams_by_area: BTreeMap<&str, Vec<&Goal>> = BTreeMap::new();
         for (i, o) in goals.iter().enumerate() {
-            if o.class != "compile" || !is_open(o) {
+            if o.class != "compile" || !is_open(o) || outside.contains(&o.id) {
                 continue;
             }
-            if o.kind == "diagram-coverage" && o.mandatory {
-                if let Some(target) = o.change["target"].as_str() {
-                    mandatory_diagrams_by_area
-                        .entry(target)
-                        .or_default()
-                        .push(o);
-                }
-            }
-            if outside.contains(&o.id) {
+            if goals::tier(&o.kind).is_none_or(|t| t > 2) {
                 continue;
             }
             match goals::pair_members(&o.target) {
@@ -546,31 +551,6 @@ impl Board {
             }
             hits.sort_unstable();
             hits.dedup();
-            if g.kind == "abstract-entity" && g.mandatory && is_open(g) {
-                // A diagram on this area waits for the abstraction. Its dependent
-                // compile goals cannot also hold the abstraction's cone.
-                // Mirrors docs/compiler/reconciler.md#gc-gating.
-                let diagrams = mandatory_diagrams_by_area
-                    .get(g.target.as_str())
-                    .map(Vec::as_slice)
-                    .unwrap_or_default();
-                hits.retain(|&i| {
-                    let blocker = &goals[i];
-                    let subject = match blocker.kind.as_str() {
-                        "diagram-coverage" => {
-                            return blocker.change["target"].as_str() != Some(g.target.as_str());
-                        }
-                        "derive-criteria" | "generate" => blocker.target.as_str(),
-                        "bind" | "verify" => {
-                            blocker.change["entity"].as_str().unwrap_or(&blocker.target)
-                        }
-                        _ => return true,
-                    };
-                    !diagrams.iter().any(|diagram| {
-                        super::readiness::mandatory_diagram_touches(diagram, subject)
-                    })
-                });
-            }
             let blockers: Vec<String> = hits.into_iter().map(|i| goals[i].id.clone()).collect();
             cone_blockers.insert(g.id.clone(), blockers);
         }
@@ -615,7 +595,9 @@ impl Board {
             open_diags: store.open_diag_counts(),
             dangling_diags: store.has_dangling_diags(),
             alignment_pending,
-            tier_open,
+            aligning,
+            held_by,
+            ages,
             doc_levels: doc_levels(store, proj),
             blob_inputs: store
                 .docs
@@ -627,7 +609,8 @@ impl Board {
                         .map(|s| (doc.clone(), crate::input::referring_documents(s)))
                 })
                 .collect(),
-            tier1_open_docs,
+            known_docs: sources::known_docs(store),
+            unread_docs: extraction.unread_docs(store),
             bind_open_by_entity,
             cone_blockers,
             view_levels,
@@ -653,11 +636,9 @@ impl Board {
         }
         board.readiness = readiness;
         for id in &gated {
-            let stage = if id.starts_with("g:bind:") || id.starts_with("g:generate:") {
-                "generate"
-            } else {
-                "compile"
-            };
+            let stage = goals::parse_goal_id(id)
+                .and_then(|(kind, _)| Self::release_stage(kind))
+                .expect("gated goal has a release stage");
             board.readiness.insert(
                 id.clone(),
                 Ready::Blocked(format!(

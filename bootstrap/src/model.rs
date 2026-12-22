@@ -1351,6 +1351,10 @@ pub struct Verdict {
     pub state: String,
     #[serde(default, skip_serializing_if = "is_zero")]
     pub open: u64,
+    // The part of `open` that is not extraction: judgment, diagram reviews,
+    // restructuring, released ledger work.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub backlog: u64,
     #[serde(default, skip_serializing_if = "is_zero")]
     pub failed: u64,
     #[serde(default, skip_serializing_if = "is_zero")]
@@ -1376,6 +1380,9 @@ impl std::fmt::Display for Verdict {
         }
         if self.converged() {
             write!(f, "converged")?;
+            if self.backlog > 0 {
+                write!(f, ", {} backlog", self.backlog)?;
+            }
             if self.blocked > 0 {
                 write!(f, ", {} blocked", self.blocked)?;
             }
@@ -1384,10 +1391,14 @@ impl std::fmt::Display for Verdict {
             }
             return Ok(());
         }
+        write!(f, "{}: {} open", self.state, self.open)?;
+        if self.backlog > 0 {
+            write!(f, " ({} backlog)", self.backlog)?;
+        }
         write!(
             f,
-            "{}: {} open, {} failed, {} blocked, {} optional advised",
-            self.state, self.open, self.failed, self.blocked, self.optional
+            ", {} failed, {} blocked, {} optional advised",
+            self.failed, self.blocked, self.optional
         )
     }
 }
@@ -1756,15 +1767,34 @@ mod tests {
         };
         assert_eq!(v.to_string(), "converged, 2 blocked, 1 optional advised");
         let v = Verdict {
+            open: 12,
+            backlog: 12,
+            ..v
+        };
+        assert_eq!(
+            v.to_string(),
+            "converged, 12 backlog, 2 blocked, 1 optional advised"
+        );
+        let v = Verdict {
             state: "incomplete".into(),
             open: 3,
             failed: 1,
             blocked: 2,
             optional: 5,
+            ..Default::default()
         };
         assert_eq!(
             v.to_string(),
             "incomplete: 3 open, 1 failed, 2 blocked, 5 optional advised"
+        );
+        let v = Verdict {
+            open: 15,
+            backlog: 12,
+            ..v
+        };
+        assert_eq!(
+            v.to_string(),
+            "incomplete: 15 open (12 backlog), 1 failed, 2 blocked, 5 optional advised"
         );
         assert_eq!(Verdict::default().to_string(), "(no build yet)");
     }

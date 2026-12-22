@@ -95,9 +95,9 @@ both statements hold.
 
 ## Readiness
 
-- Tier 2: ready when no tier 0 or 1 goal is open or parked
-  ([readiness](../reconciler.md#readiness)). Both sides' sections are settled before
-  the statements are judged; a statement still being extracted is not worth judging.
+- Tier 2: ready when the sections both sides come from are extracted
+  ([sources of a goal](../reconciler.md#sources-of-a-goal)). A statement still being
+  extracted is not worth judging. Unfinished work elsewhere in the set holds no pair.
 - Locality is the node neighborhood ([batching](../reconciler.md#batching)): a changed
   requirement's pair goals batch together, and with the `review-entity` goals of the
   entities they share when the budget allows, pairs first in the batch order so the
@@ -160,7 +160,7 @@ the session cannot honestly decide: a quote that contradicts its own statement i
 no `update_requirement` can repair without re-extraction, or two statements whose
 documents changed under the session. A failed goal becomes a `goal-failed`
 [diagnostic](../model/diagnostic.md) whose subjects are the two requirements.
-The failure blocks the pair and convergence while it applies.
+The failure blocks the pair and holds convergence while it applies.
 Qualifying changes in evidence can reopen the pair under
 [parked and failed](../reconciler.md#parked-and-failed).
 

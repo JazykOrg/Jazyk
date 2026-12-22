@@ -69,6 +69,11 @@ impl Control {
         c
     }
 
+    // The file as written, without the project's defaults. None without one that parses.
+    fn stored(out: &Path) -> Option<Control> {
+        serde_norway::from_str(&crate::vfs::read_to_string(Self::path(out)).ok()?).ok()
+    }
+
     pub fn allows_generation(&self, generation: u64) -> bool {
         self.generate != "manual"
             || (self.released.generate == generation
@@ -137,10 +142,7 @@ pub fn release(proj: &Project, out: &Path, stage: Option<&str>) {
 // nothing in it waits to be read. A document that was not released stays pending.
 // Mirrors docs/compiler/control-plane.md#modes-and-releases.
 pub fn carry_release(out: &Path, doc: &str, before: &str, after: &str) {
-    let Ok(text) = crate::vfs::read_to_string(Control::path(out)) else {
-        return;
-    };
-    let Ok(mut c) = serde_norway::from_str::<Control>(&text) else {
+    let Some(mut c) = Control::stored(out) else {
         return;
     };
     let old = crate::model::hash_hex(before);
@@ -151,6 +153,24 @@ pub fn carry_release(out: &Path, doc: &str, before: &str, after: &str) {
         .compile
         .insert(doc.to_string(), crate::model::hash_hex(after));
     c.save(out);
+}
+
+// A commit that finished only criteria and ledger work, or only filed check findings,
+// carries the generate release: the approval covers the requested work, so one batch of it
+// never gates the next.
+// Mirrors docs/compiler/control-plane.md#modes-and-releases.
+pub fn carry_generate(out: &Path, before: u64, after: u64) {
+    let Some(mut c) = Control::stored(out) else {
+        return;
+    };
+    let released = c.released.generate == before
+        && (before != 0 || c.released.generate_zero_approved)
+        && after > before;
+    if released {
+        c.released.generate = after;
+        c.released.generate_zero_approved = false;
+        c.save(out);
+    }
 }
 
 // Approve decompilation scopes. Scopes accumulate until a submitted draft consumes

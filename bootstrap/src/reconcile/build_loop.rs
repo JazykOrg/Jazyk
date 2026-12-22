@@ -350,17 +350,41 @@ fn in_flight_line(active: &ActiveBatch) -> InFlightBatch {
     )
 }
 
+// The part of the board a session loop works: the whole board for a build, the named
+// goals for a command that needs them first.
+pub(super) struct Work {
+    // The name a resumable run saves its progress under.
+    pub key: String,
+    // The worker id its sessions' servings use too: the running command's token.
+    pub worker: String,
+    pub only: Option<BTreeSet<String>>,
+}
+
 // What every step of the session loop reads: the project, the set, the trace, the
-// control plane, and the `--sessions` count.
+// control plane, the `--sessions` count, and the part of the board it works.
 pub(super) struct Loop<'a> {
     pub proj: &'a Project,
     pub out: &'a Path,
     pub trace: &'a Trace,
     pub control: &'a Control,
     pub max_sessions: Option<usize>,
+    pub work: &'a Work,
 }
 
 impl Loop<'_> {
+    // The board the loop takes batches from: under the generate release as its own
+    // commits carried it, and limited to the goals the loop works.
+    pub(super) fn derive(&self, store: &Store) -> Board {
+        let mut control = self.control.clone();
+        let carried = Control::load(self.proj, self.out).released.generate;
+        control.released.generate = control.released.generate.max(carried);
+        let mut board = Board::derive(store, self.proj, &control);
+        if let Some(only) = &self.work.only {
+            board.focus(only, store, self.proj);
+        }
+        board
+    }
+
     // The session cap: the `--sessions` count, or the build cap over the goals derived
     // so far. Mirrors docs/compiler/sessions.md#budgets.
     fn cap(&self, t: &Tally) -> usize {
@@ -386,23 +410,22 @@ impl Loop<'_> {
                         selection: json!(handle.items()),
                     });
                 }
-                *board = Board::derive(store, self.proj, self.control);
+                *board = self.derive(store);
             }
         }
     }
 
     // The batches the loop may open next, in the order it prefers them: a GC burst
-    // first, unless the cap is tight, when compile outranks GC and GC waits.
+    // first, unless the cap is tight, when compile outranks GC and GC waits. A graph-only
+    // build leaves the work a generation asks for: the criteria and the ledger.
     // Mirrors docs/compiler/reconciler.md#scheduling.
     fn candidates(&self, board: &Board, t: &Tally) -> Vec<crate::board::Batch> {
         let runnable = |b: &crate::board::Batch| {
             !crate::workflow::graph_only()
                 || b.goals.iter().all(|id| {
                     board
-                        .goals
-                        .iter()
-                        .find(|g| &g.id == id)
-                        .is_some_and(|g| !crate::board::LEDGER_KINDS.contains(&g.kind.as_str()))
+                        .goal(id)
+                        .is_some_and(|g| !crate::board::on_request(&g.kind))
                 })
         };
         let compile: Vec<crate::board::Batch> = board
@@ -519,7 +542,7 @@ impl Loop<'_> {
         report: &SessionReport,
         own_entries: bool,
     ) -> u64 {
-        let (proj, out, trace, control) = (self.proj, self.out, self.trace, self.control);
+        let (proj, out, trace) = (self.proj, self.out, self.trace);
         let batch_id = active.run.id.clone();
         let batch_goals = active.run.goal_ids();
         let gen_before = active.generation;
@@ -563,7 +586,7 @@ impl Loop<'_> {
         reload(store, out, proj);
         sweep(store, trace);
         crate::derive::record_ledger_stale(store, &crate::gen::GenSettings::resolve(proj));
-        *board = Board::derive(store, proj, control);
+        *board = self.derive(store);
         absorb_derivation(store, board);
         let gen_after = crate::store::read_generation(out);
         // Only the entries this session wrote (docs/compiler/graph.md#journal).
@@ -659,7 +682,7 @@ impl Loop<'_> {
         }
         if !resolved_in_journal.is_empty() || !board.lapsed.is_empty() {
             reload(store, out, proj);
-            *board = Board::derive(store, proj, control);
+            *board = self.derive(store);
         }
         // A resolved goal back on the board with the change it was resolved under is a
         // cycle: the commit recomputed the record behind it and a session would mark
@@ -836,7 +859,7 @@ pub(crate) async fn run_sessions(
     .await
 }
 
-// The session loop, with the build's run file kept current when it has one
+// The session loop of a whole build, with its run file kept current when it has one
 // (docs/compiler/graph.md#a-builds-progress).
 #[allow(clippy::too_many_arguments)]
 #[cfg_attr(not(target_arch = "wasm32"), maybe_async::must_be_sync)]
@@ -849,9 +872,37 @@ pub(crate) async fn run_sessions_recorded(
     store: &mut Store,
     _parsed: &ParsedDocs,
     control: &Control,
+    record: Option<&mut crate::control::RunRecord>,
+) -> SessionsRun {
+    let work = Work {
+        key: continuation::key(out),
+        worker: record.as_ref().map_or_else(
+            || format!("internal-{}-loop", crate::sys::process_id()),
+            |r| r.run().to_string(),
+        ),
+        only: None,
+    };
+    let lp = Loop {
+        proj,
+        out,
+        trace,
+        control,
+        max_sessions,
+        work: &work,
+    };
+    run_loop(&lp, runner, store, record).await
+}
+
+// The session loop over the part of the board it is given.
+#[cfg_attr(not(target_arch = "wasm32"), maybe_async::must_be_sync)]
+pub(super) async fn run_loop(
+    lp: &Loop<'_>,
+    runner: &dyn crate::runner::SessionRunner,
+    store: &mut Store,
     mut record: Option<&mut crate::control::RunRecord>,
 ) -> SessionsRun {
-    let command_key = continuation::key(out);
+    let (proj, out, trace, max_sessions) = (lp.proj, lp.out, lp.trace, lp.max_sessions);
+    let command_key = lp.work.key.clone();
     let mut saved = match Continuation::load(&command_key, max_sessions) {
         Ok(saved) => saved.unwrap_or_else(|| Continuation::fresh(max_sessions)),
         Err(reason) => {
@@ -897,13 +948,13 @@ pub(crate) async fn run_sessions_recorded(
         }
     }
     crate::derive::record_ledger_stale(store, &crate::gen::GenSettings::resolve(proj));
-    let mut board = Board::derive(store, proj, control);
+    let mut board = lp.derive(store);
     absorb_derivation(store, &board);
     let selection = crate::selection::current();
     trace.event(TraceEvent::Board {
         label: "build".into(),
         goals: board.selected_open_goals().len(),
-        kinds: if selection.is_some() {
+        kinds: if selection.is_some() || lp.work.only.is_some() {
             selected_kinds_line(&board)
         } else {
             kinds_line(&board)
@@ -925,13 +976,6 @@ pub(crate) async fn run_sessions_recorded(
             .map(|goal| goal.id.clone())
             .collect();
     }
-    let lp = Loop {
-        proj,
-        out,
-        trace,
-        control,
-        max_sessions,
-    };
     let mut active = saved.active.take();
     let mut suspend_reason = None;
     macro_rules! persist {
@@ -959,13 +1003,7 @@ pub(crate) async fn run_sessions_recorded(
         };
     #[cfg(not(target_arch = "wasm32"))]
     if let Some(runner) = concurrent {
-        // The build's worker id registers each batch it opens as open work.
-        let worker = record.as_ref().map_or_else(
-            || format!("internal-{}-loop", crate::sys::process_id()),
-            |r| r.run().to_string(),
-        );
-        suspend_reason =
-            concurrent::run(&lp, runner, store, &mut board, &mut t, &mut record, &worker);
+        suspend_reason = concurrent::run(lp, runner, store, &mut board, &mut t, &mut record);
     }
     #[cfg(not(target_arch = "wasm32"))]
     let sequential = concurrent.is_none();
@@ -1013,12 +1051,19 @@ pub(crate) async fn run_sessions_recorded(
             t.record(&mut record, vec![in_flight_line(current)]);
             let report = match current.report.clone() {
                 Some(report) => report,
-                None => runner.run_item(&current.run, trace).await,
+                None => {
+                    // The session's serving opens exactly this batch under this id, however
+                    // its own board numbers it (docs/frontends/mcp.md#mcp-into-acp-sessions).
+                    let (id, goals) = (&current.run.id, current.run.goal_ids());
+                    crate::control::claim_goals(out, id, &lp.work.worker, &goals).ok();
+                    runner.run_item(&current.run, trace).await
+                }
             };
             if let Some(reason) = interruption(&report) {
                 suspend_reason = Some(reason);
                 break;
             }
+            crate::control::release_lease(out, &current.run.id, &lp.work.worker);
             active.as_mut().unwrap().report = Some(report.clone());
             if let Err(reason) = persist!() {
                 suspend_reason = Some(reason);
@@ -1203,18 +1248,7 @@ pub fn finalize(
             }
         }
     }
-    let (mut total_secs, mut covered_secs) = (0usize, 0usize);
-    for rec in s.docs.values() {
-        for (r, sec) in &rec.sections {
-            if !goals::section_has_body(sec) {
-                continue;
-            }
-            total_secs += 1;
-            if rec.coverage.contains_key(r) {
-                covered_secs += 1;
-            }
-        }
-    }
+    let (covered_secs, total_secs) = goals::extracted(s);
     let v = &s.status.verdict;
     BuildReport {
         verdict: v.to_string(),

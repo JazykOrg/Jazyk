@@ -1,18 +1,18 @@
 # The diagram-coverage goal
 
-Review one area's visual explanation after its requirements and structure settle.
-The model loads its facts and existing diagrams, chooses a useful kind, and saves
-an authored diagram or a reasoned suppression. Mandatory review blocks only its
-area. Optional advice does not block implementation. Explicit obligations cannot
+Review one area's visual explanation once its sections are extracted and its structure
+settles. The model loads its facts and existing diagrams, chooses a useful kind, and saves
+an authored diagram or a reasoned suppression. Diagrams are updated in the background
+and can lag the documents. No goal waits for a review. Explicit obligations cannot
 be silently suppressed. The [plan](../../../plans/authored-diagrams.md) defines
 kind selection, initial thresholds, schema, and test scenarios.
 
 ## Readiness
 
-Diagram review waits for upstream extraction and judgment. A review for an area
-also waits for an open or parked mandatory `abstract-entity` goal on that area.
-Optional abstraction does not delay diagram review. See
-[GC gating](../reconciler.md#gc-gating).
+A review is ready when the sections its area comes from are extracted
+([sources of a goal](../reconciler.md#sources-of-a-goal)). It also waits for an open or
+parked mandatory `abstract-entity` goal on that area. Optional abstraction and open
+judgment do not delay it. See [GC gating](../reconciler.md#gc-gating).
 
 ## Gate
 

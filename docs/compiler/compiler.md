@@ -19,7 +19,9 @@ downstream (generated code, tests, tickets, triage, pictures) stays bound. See
 
 Compilation is a goal board. The harness derives goals from the documents and the graph,
 and one agent resolves them in sessions, one goal batch at a time. A build is converged
-when no mandatory goal is open or failed. The build reports diagnostics alongside the
+when the graph reflects the documents and no mandatory goal failed. Judgment and
+restructuring left open are its [backlog](./compilation.md#convergence). The build
+reports diagnostics alongside the
 verdict. A rebuild with no changes derives zero goals and makes zero LLM calls.
 
 ## Division of labor
@@ -97,8 +99,8 @@ rest). GC goals restructure it ([`split-view`](./goals/split-view.md),
 
 ### The scheduler
 
-The scheduler picks the next batch: the highest ready [tier](./reconciler.md#readiness),
-open goals grouped by [locality](./reconciler.md#batching) (one document, one entity
+The scheduler picks the next batch: the earliest ready [tier](./reconciler.md#readiness),
+the newest evidence first, open goals grouped by [locality](./reconciler.md#batching) (one document, one entity
 neighborhood, one view), filled until the context budget says stop. A GC goal is ready
 when the open or parked compile work that blocks its cone under
 [GC gating](./reconciler.md#gc-gating) has settled. Compile and GC interleave in bursts. Sessions run concurrently,
@@ -200,8 +202,8 @@ follows the stale-source rules.
 - When no goal is ready, the deterministic [checks](./compilation.md#checks) run,
   [docsgen](../consumers/docsgen.md) renders, and the
   [verdict](./compilation.md#convergence) closes the build: `converged` with its
-  `blocked` and `optional` counts, or `incomplete` with open, failed, blocked, and
-  optional counts. Budget exhaustion parks the leftovers in the build's progress; the
+  `backlog`, `blocked` and `optional` counts, or `incomplete` with open, failed, blocked,
+  and optional counts. Budget exhaustion parks the leftovers in the build's progress; the
   next build derives the same work and resumes it.
 
 [Compilation](./compilation.md#a-build) states the sequence in full, with the

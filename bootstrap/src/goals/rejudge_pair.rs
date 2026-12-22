@@ -359,8 +359,8 @@ impl GoalKind for RejudgePair {
     fn derive_goals(&self, store: &Store, _gen: &GenSettings) -> Vec<Goal> {
         pair_plan(store).open
     }
-    fn ready(&self, _goal: &Goal, board: &Board) -> Ready {
-        tier2_ready(board)
+    fn ready(&self, goal: &Goal, board: &Board) -> Ready {
+        sources_ready(goal, board)
     }
     fn pack(&self, _store: &Store, batch: &[Goal]) -> String {
         let mut lines = Vec::new();
@@ -427,30 +427,4 @@ impl GoalKind for RejudgePair {
             "/payloads/goals/prompts/goals/rejudge-pair.md"
         ))
     }
-}
-
-pub(super) fn tier2_ready(board: &Board) -> Ready {
-    if board.tier_open(0) > 0 {
-        return Ready::Blocked("place-anchors goals run first (tier 0)".into());
-    }
-    if board.tier_open(1) > 0 {
-        return Ready::Blocked(format!(
-            "{} reconcile-section goal(s) run first (tier 1)",
-            board.tier_open(1)
-        ));
-    }
-    Ready::Ready
-}
-
-pub(super) fn tier3_ready(board: &Board) -> Ready {
-    if let Ready::Blocked(r) = tier2_ready(board) {
-        return Ready::Blocked(r);
-    }
-    if board.tier_open(2) > 0 {
-        return Ready::Blocked(format!(
-            "{} judgment goal(s) run first (tier 2)",
-            board.tier_open(2)
-        ));
-    }
-    Ready::Ready
 }

@@ -470,10 +470,10 @@ graph mutation ([resolving, failing, parking](./sessions.md#resolving-failing-pa
   sense) must be failable, or the board fills with dishonestly resolved goals. The
   reason is a sentence saying what blocked the goal; a placeholder (`placeholder`,
   `TODO`, under twelve characters) is refused as `bad-reason`, since a failed
-  mandatory goal blocks convergence and one once landed by a slip. The commit files a
+  mandatory goal holds convergence and one once landed by a slip. The commit files a
   `goal-failed` [diagnostic](./model/diagnostic.md) on the goal's target with the
   reason, so the failure surfaces on the thing itself everywhere it renders. The
-  failed goal stays closed while the diagnostic applies. A failed mandatory goal blocks
+  failed goal stays closed while the diagnostic applies. A failed mandatory goal holds
   convergence; a failed optional goal is recorded and stands
   ([parked and failed](./reconciler.md#parked-and-failed)).
 - `load_skill({name})` or `load_skill({names: [...]})`: load one or several
@@ -562,6 +562,10 @@ so a chat edit moves the prose and the graph together, or not at all:
   records the reply and the tool's response carries the handling contract back to the
   calling agent. See [questions in chat](../frontends/acp.md#questions-in-chat) and
   the [`answer`](./goals/answer.md) goal.
+- `answer_diagnostic({document, decision: accept | retract})`: the same tool for every
+  open ratification proposal of one document, on the person's explicit decision
+  ([by document](./goals/ratify.md#by-document)). The reply is
+  `{document, decision, answered: [ids], open?: [{id, reason}]}`.
 
 Project tools (see [ACP](../frontends/acp.md#project-tools)):
 

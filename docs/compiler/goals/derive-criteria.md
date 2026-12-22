@@ -44,10 +44,16 @@ reports the gaps as information ([checks](../compilation.md#checks)).
 
 ## Readiness
 
-Tier 4 shares the ledger tier. Open or parked work in tiers 0, 1, or 2 must settle
-first. Mandatory diagram review for the entity's area also blocks the goal.
-`bind` on a requirement waits for at least one criterion on it and for its entity's
-`derive-criteria` work to finish. See [tiers](../reconciler.md#tiers).
+- In `manual` mode the goal is `blocked {on: release}` until the generate
+  [release](../control-plane.md#modes-and-releases) lands. Compiling documents writes
+  the criteria the documents state and derives none.
+- `jazyk gen` and a workflow's `bind` or `generate` action are that release. Each works
+  the `derive-criteria` goals of its own targets first
+  ([command](../../consumers/gen.md#command)).
+- Tier 4: a released goal is ready when the
+  [sources](../reconciler.md#sources-of-a-goal) of its entity are extracted.
+- `bind` on a requirement waits for at least one criterion on it and for its entity's
+  `derive-criteria` work to finish. See [tiers](../reconciler.md#tiers).
 
 ## Gate
 

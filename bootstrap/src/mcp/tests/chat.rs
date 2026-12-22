@@ -664,6 +664,64 @@ fn chat_release_unblocks_binding_and_empty_generation_names_prerequisites() {
     crate::vfs::remove_dir_all(dir).ok();
 }
 
+// One answer for a whole document: the tool takes `document` and `decision` instead of an
+// id, and refuses a decision it does not know. Mirrors docs/compiler/tools.md#chat-tools.
+#[test]
+fn chat_serving_answers_a_documents_proposals_at_once() {
+    use super::graph_edits::{call, fixture};
+    let (dir, project, server) = fixture("chat-ratify-document");
+    call(
+        &server,
+        "upsert_entity",
+        json!({"name": "Cart", "mention": {"section": "docs/domain.md#/domain", "quote": "A Cart holds items."}}),
+    );
+    let derived = |statement: &str| {
+        call(
+            &server,
+            "upsert_requirement",
+            json!({"statement": statement, "entities": ["ent:cart"], "provenance": {
+                "derived": {"from": ["ent:cart"], "reasoning": "The document implies it."}}}),
+        )
+    };
+    let (full, empty) = (
+        derived("A full Cart takes no further item."),
+        derived("An empty Cart shows a hint."),
+    );
+    let open = |doc: &str| {
+        let draft = crate::ratify::draft_value(&Store::load(&project.out), doc);
+        draft["proposals"].as_array().unwrap().len()
+    };
+    assert_eq!(open("docs/domain.md"), 2, "{full} {empty}");
+
+    let refused = server.handle(
+        "tools/call",
+        &json!({"name": "answer_diagnostic", "arguments": {"document": "docs/domain.md"}}),
+    );
+    let refused = refused.unwrap_or_else(|e| json!(format!("{e:?}")));
+    assert!(
+        refused.to_string().contains("accept or retract"),
+        "{refused}"
+    );
+    assert_eq!(open("docs/domain.md"), 2, "a refusal answers nothing");
+
+    let v = call(
+        &server,
+        "answer_diagnostic",
+        json!({"document": "docs/domain.md", "decision": "accept"}),
+    );
+    assert_eq!(v["answered"].as_array().unwrap().len(), 2, "{v}");
+    assert!(v["open"].is_null(), "{v}");
+    assert_eq!(open("docs/domain.md"), 0);
+    let text = crate::vfs::read_to_string(dir.join("docs/domain.md")).unwrap();
+    for sentence in [
+        "A full Cart takes no further item.",
+        "An empty Cart shows a hint.",
+    ] {
+        assert!(text.contains(sentence), "{text}");
+    }
+    crate::vfs::remove_dir_all(dir).ok();
+}
+
 // The chat serving carries the two decree tools beside edit_fact: bump_limit
 // records a node's own threshold with decree provenance as its own changeset
 // and refuses a limit that does not apply; retract_decree deletes a node created

@@ -418,14 +418,11 @@ fn entity_scoped_tasks_exclude_unrelated_work_and_report_prerequisites_honestly(
         .as_str()
         .unwrap()
         .contains("No matching row is ready"));
-    // The fixture leaves entity judgment open; generation must wait for it.
-    assert!(
-        scoped["tasks"][0]["blockedBy"]
-            .as_str()
-            .unwrap()
-            .contains("judgment"),
-        "{scoped}"
-    );
+    // The fixture leaves the entity's judgment and criteria open; generation waits for
+    // the criteria alone.
+    let blocked = scoped["tasks"][0]["blockedBy"].as_str().unwrap();
+    assert!(blocked.contains("derive-criteria on ent:cart"), "{scoped}");
+    assert!(!blocked.contains("judgment"), "{scoped}");
     let mut store = Store::load(&project.out);
     store
         .graph

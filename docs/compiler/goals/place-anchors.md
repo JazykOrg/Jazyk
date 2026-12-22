@@ -55,8 +55,8 @@ sections. A later edit can open the goal again.
   document's goal. Several documents' goals share a session only when their proposals
   are few and their loaded sets fit the context budget together.
 - Parked placement resumes first on the next build. Open or parked placement
-  goals keep tier one gated. A failed placement blocks only its document's
-  sections.
+  goals hold every tier 1 goal of the set, and the later goals whose sources lie in the
+  same document. A failed placement blocks only its document's sections.
 
 ## Gate
 

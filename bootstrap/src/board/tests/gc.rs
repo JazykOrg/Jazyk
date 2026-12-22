@@ -89,22 +89,21 @@ fn abstraction_cycle_fixture() -> (Store, Project) {
 }
 
 #[test]
-fn mandatory_abstraction_runs_before_its_diagram_and_criteria() {
+fn mandatory_abstraction_runs_before_its_diagram_and_holds_no_criteria() {
     let (mut s, project) = abstraction_cycle_fixture();
-    let board = |s: &Store| Board::derive_for_selection(s, &project, &control_auto());
+    let board = |s: &Store| Board::derive_for_selection(s, &project, &control_released());
     let b = board(&s);
-    assert!((0..=2).all(|tier| b.tier_open(tier) == 0));
     for id in [AREA_ABSTRACTION, AREA_DIAGRAM, AREA_CRITERIA] {
         assert!(b.goal(id).expect(id).mandatory, "{id}");
     }
     assert!(!b.is_ready(AREA_DIAGRAM));
     assert!(
-        b.readiness[AREA_CRITERIA]
-            .reason()
-            .is_some_and(|reason| reason.contains(AREA_DIAGRAM)),
+        b.is_ready(AREA_CRITERIA),
         "{:?}",
         b.readiness[AREA_CRITERIA]
     );
+    let manual = Board::derive_for_selection(&s, &project, &control_auto());
+    assert!(manual.gated.contains(AREA_CRITERIA));
     assert!(
         b.is_ready(AREA_ABSTRACTION),
         "{:?}",
@@ -122,7 +121,7 @@ fn mandatory_abstraction_runs_before_its_diagram_and_criteria() {
     let b = board(&s);
     assert!(b.goal(AREA_ABSTRACTION).is_none());
     assert!(b.is_ready(AREA_DIAGRAM));
-    assert!(!b.is_ready(AREA_CRITERIA));
+    assert!(b.is_ready(AREA_CRITERIA));
 
     let finding = crate::diagrams::findings(&s)
         .into_iter()
@@ -140,7 +139,7 @@ fn mandatory_abstraction_runs_before_its_diagram_and_criteria() {
 #[test]
 fn abstraction_cycle_keeps_independent_blockers_and_optional_priority() {
     let (mut s, project) = abstraction_cycle_fixture();
-    let board = |s: &Store| Board::derive_for_selection(s, &project, &control_auto());
+    let board = |s: &Store| Board::derive_for_selection(s, &project, &control_released());
     record(
         &mut s,
         3,
@@ -154,7 +153,8 @@ fn abstraction_cycle_keeps_independent_blockers_and_optional_priority() {
     assert!(!b.is_ready(AREA_ABSTRACTION));
     s.status.changes.retain(|r| r.kind != store::CHANGE_ENTITY);
 
-    // The parent is in the abstraction's cone and outside the diagram's area.
+    // The parent is in the abstraction's cone, and its criteria read the structure
+    // without changing it: ledger work holds no cone.
     s.graph.requirements.insert(
         "req:project".into(),
         Requirement {
@@ -170,7 +170,7 @@ fn abstraction_cycle_keeps_independent_blockers_and_optional_priority() {
     );
     let b = board(&s);
     assert!(b.is_ready("g:derive-criteria:ent:project"));
-    assert!(!b.is_ready(AREA_ABSTRACTION));
+    assert!(b.is_ready(AREA_ABSTRACTION));
     s.graph.requirements.remove("req:project");
 
     s.graph.entities.get_mut("ent:area").unwrap().limits.insert(
@@ -180,12 +180,14 @@ fn abstraction_cycle_keeps_independent_blockers_and_optional_priority() {
         },
     );
     refresh_threshold_crossings(&mut s);
+    // Neither the diagram review nor the criteria hold the area's cone: advisory
+    // restructuring runs beside both.
     let b = board(&s);
     assert!(!b.goal(AREA_ABSTRACTION).unwrap().mandatory);
-    assert!(!b.is_ready(AREA_ABSTRACTION));
+    assert!(b.is_ready(AREA_ABSTRACTION));
     assert!(b.goal(AREA_DIAGRAM).unwrap().mandatory);
     assert!(b.is_ready(AREA_DIAGRAM));
-    assert!(!b.is_ready(AREA_CRITERIA));
+    assert!(b.is_ready(AREA_CRITERIA));
 }
 
 #[test]
@@ -340,9 +342,10 @@ fn the_hard_threshold_escalates_to_mandatory() {
     let b = derive(&s);
     let g = b.goal("g:split-view:view:class/public").unwrap();
     assert!(g.mandatory, "{:?}", g.change);
+    // Mandatory restructuring counts as open work of the backlog: extraction is done.
     let v = b.verdict();
-    assert_eq!(v.state, "incomplete");
-    assert_eq!((v.open, v.failed, v.optional), (1, 0, 0));
+    assert!(v.converged(), "{v}");
+    assert_eq!((v.open, v.backlog, v.failed, v.optional), (1, 1, 0, 0));
 }
 
 // A split-view goal on a level's view yields to the fan-out goal on that level:

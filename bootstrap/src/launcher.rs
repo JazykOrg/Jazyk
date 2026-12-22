@@ -52,6 +52,7 @@ pub(crate) const COMMAND_GROUPS: &[(&str, &[(&str, &str)])] = &[
         ("docsgen", "render the requirements documents, entity cards, level and diagram pages"),
         ("release [compile|generate]", "approve gated goals in manual mode without running anything"),
         ("answer <diag|goal> [--option N | --text T]", "answer a prompted diagnostic; without a reply, list its options"),
+        ("ratify [document...] [--accept | --retract]", "read and answer the sentences proposed for a document together"),
         ("dismiss <follow-up> --reason TEXT", "accept one follow-up as it is, until what it is about changes"),
         ("revert <generation>", "undo one conversational graph edit"),
         ("spend <generation> <tokens> [--cached N]", "record what an external agent's session billed on its journal entry"),
@@ -276,6 +277,7 @@ pub(crate) fn command_shape(cmd: &str) -> Option<(Option<usize>, &'static [&'sta
         "monitor" => (Some(0), &["--json", "--once"]),
         "release" => (Some(1), &[]),
         "answer" => (Some(1), &["--option", "--text"]),
+        "ratify" => (None, &["--accept", "--retract", "--json"]),
         "spend" => (Some(2), &["--cached"]),
         "acp" => (Some(2), &["--ide"]),
         "benchmark" => (None, &["--project", "--goal", "--force"]),
@@ -578,6 +580,21 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              {}\n\n\
              exit: 0 when the answer landed, 1 when nothing was written (the reason prints),\n\
              2 on a usage error",
+            COMMON_OUT
+        ),
+        "ratify" => format!(
+            "usage: jazyk ratify [document...] [--accept | --retract] [--json]\n\n\
+             Read the sentences Jazyk proposes for the documents, and answer them a\n\
+             document at a time. Without a document, one line per document with what\n\
+             waits. With documents, their sentences. Nothing is written until --accept\n\
+             or --retract. Calls no model.\n\n\
+             options:\n  \
+             --accept    write every sentence into its document and quote the facts from it\n  \
+             --retract   withdraw the facts instead\n  \
+             --json      the same as JSON\n\
+             {}\n\n\
+             exit: 0 when nothing was asked or every proposal was answered, 1 when one\n\
+             stayed open (its reason prints) or a document has none, 2 on a usage error",
             COMMON_OUT
         ),
         "release" => format!(
@@ -911,6 +928,8 @@ pub fn run() {
             "--dry-run" => opts.dry_run = true,
             "--all" => opts.all = true,
             "--undo" => opts.undo = true,
+            "--accept" => opts.accept = true,
+            "--retract" => opts.retract = true,
             "--strict" => opts.strict = true,
             // LSP clients append it to name the transport; `lsp` honors it and it
             // changes nothing (docs/frontends/cli.md#jazyk-lsp).
@@ -1063,6 +1082,7 @@ pub fn run() {
         "monitor",
         "release",
         "answer",
+        "ratify",
         "gen",
         "test",
         "decompile",
@@ -1211,6 +1231,15 @@ pub fn run() {
         "monitor" => cli::run_monitor(&opts),
         "release" => cli::run_release(&positional, &opts),
         "answer" => cli::run_answer(&positional, &opts),
+        "ratify" => {
+            if opts.accept && opts.retract {
+                usage_error("ratify", "one decision: --accept or --retract, not both");
+            }
+            if positional.is_empty() && (opts.accept || opts.retract) {
+                usage_error("ratify", "name the documents the decision is about");
+            }
+            cli::run_ratify(&positional, &opts)
+        }
         "gen" => cli::run_gen(&opts, &positional),
         "test" => cli::run_test(&opts, &positional),
         "decompile" => cli::run_decompile(&opts, &positional),

@@ -91,8 +91,8 @@ the target ends it too.
 
 ## Readiness
 
-- Tier 2: ready when no tier 0 or 1 goal is open or parked
-  ([readiness](../reconciler.md#readiness)). Ingest runs first because the section that
+- Tier 2: ready when the sections the target rests on are extracted
+  ([sources of a goal](../reconciler.md#sources-of-a-goal)). A section that
   killed a statement often states it again under a new id; by the time the retrace runs,
   the replacement exists to point at.
 - Locality is the view or node neighborhood ([batching](../reconciler.md#batching)): a

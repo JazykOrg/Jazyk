@@ -21,7 +21,7 @@ It does not need a separate binding pass or a failing execution before writing s
 [Binding](./bind.md) remains available to inspect and test an existing deliverable.
 
 Generation is goal work on the board: a `generate` goal per entity whose facts differ
-from the ledger, ready at the ledger tier after the entity's compile goals settle, resolved
+from the ledger, ready once the sections it rests on are extracted, resolved
 when `record_generation` lands ([the generate goal](../compiler/goals/generate.md)).
 Anything the deliverable needs that the documents do not state is an ambiguity; generation
 chooses, records the choice, and raises it ([invented choices](#invented-choices)).
@@ -1221,6 +1221,11 @@ Incremental regeneration: Incremental regeneration uses component grouping and c
   over the relationship contributions, group by group. The session develops source
   and tests together. A separate binding pass is optional.
 - Named entities restrict the run to their goals.
+- Criteria come first. The run works the
+  [`derive-criteria`](../compiler/goals/derive-criteria.md) goals of the entities it will
+  generate before the first generation session. A criteria session that fails or leaves a
+  goal open is reported, and generation goes on with the criteria that exist. Entities
+  the run skips owe no criteria session.
 - `--force` ignores the fact-hash skip.
 - In `manual` mode the command records the generate release
   ([modes and releases](../compiler/control-plane.md#modes-and-releases)).

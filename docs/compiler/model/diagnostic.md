@@ -359,14 +359,17 @@ The sentence and its target:
 - A decree on a fact that had a quote targets the fact's former source section, and
   `old_text` is the former quote: the edit overwrites the sentence.
 - A new derived fact targets the section named by the most primary source locations of
-  its `from` facts. With no such location, use the subject's primary location, then the
-  first available location among its entities. A new decree uses the same fallback.
+  its `from` facts. A `from` fact no document states counts with the location of the
+  facts it was derived from. With no such location, use the subject's primary location,
+  then the first available location among its entities. A new decree uses the same
+  fallback.
   An insertion leaves `old_text` empty and appends the sentence to the section's body.
 - The target is always an existing section. An oversized section or document keeps its
   `section-too-large` or `doc-too-large` advice to split; the proposal never creates a
   document, and it follows the section wherever a split moves it.
 
-The two ways out:
+The two ways out, for one proposal or for every proposal of a document at once
+([by document](../goals/ratify.md#by-document)):
 
 - Accept. Choosing the `edit` is a dual write journaled as `ratify`: the sentence lands in
   the document (as the human edited it), the section hashes are absorbed in the same

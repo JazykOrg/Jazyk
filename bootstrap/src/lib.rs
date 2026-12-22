@@ -63,6 +63,7 @@ pub mod portable;
 pub mod project;
 pub mod project_context;
 pub mod protocol;
+pub mod ratify;
 pub mod reconcile;
 pub mod render;
 pub mod runner;

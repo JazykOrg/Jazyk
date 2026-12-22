@@ -29,12 +29,6 @@ Jazyk links this project's documents (intent) to its code.
 Without a Jazyk MCP connection, `jazyk trace`, `jazyk sync`, and `jazyk follow-ups` do
 the same. A session that holds a goal batch follows the batch instead.
 
-{{#person}}
-A person owns some documents, as the list below says. `write_document` and the
-`suggestions` of `sync` ask them instead of changing the file. You can implement a
-suggestion before it is answered.
-
-{{/person}}
 {{#sets}}
 {{{sets}}}
 {{/sets}}
@@ -42,6 +36,12 @@ suggestion before it is answered.
 No document sets yet. Add one in the GUI, or read the `edit-documentation` skill to create one.
 {{/sets}}
 
+{{#person}}
+A person owns some documents, as the list says. `write_document` and the
+`suggestions` of `sync` ask them instead of changing the file. You can implement a
+suggestion before it is answered.
+
+{{/person}}
 `.jazyk/jazyk.toml` is authoritative. Use `list_document_sets` when a set-local
 operation needs an ID. Do not guess an ambiguous set or reuse IDs across sets.
 Refresh `project_context` when repository, branch, integration, or sync state

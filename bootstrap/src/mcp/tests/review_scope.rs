@@ -702,13 +702,15 @@ fn exact_review_respects_readiness_context_and_failed_persistence_leaks_no_work(
     let mut server = f.server();
     let preview = call(&server, "goals", json!({"reviewPairs":[AB]}));
     let scope = &preview["reviewScope"];
-    let pending = f.root.join("docs/pending.md");
-    crate::vfs::write(&pending, "# Pending\n\nNeeds reconciliation first.\n").unwrap();
+    // The section both statements are quoted from gained a sentence nobody read yet.
+    let source = f.root.join("docs/a.md");
+    let prose = crate::vfs::read_to_string(&source).unwrap();
+    crate::vfs::write(&source, format!("{prose}\nNeeds reconciliation first.\n")).unwrap();
     let before = files(&f.project.out);
     let refused = call(&server, "begin_goals", json!({"reviewScope":scope}));
     assert_eq!(refused["mismatches"][0]["reason"], "not-ready", "{refused}");
     assert_eq!(files(&f.project.out), before);
-    crate::vfs::remove_file(&pending).unwrap();
+    crate::vfs::write(&source, prose).unwrap();
 
     server.context_budget = 1_000;
     let refused = call(&server, "begin_goals", json!({"reviewScope":scope}));

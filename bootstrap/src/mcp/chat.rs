@@ -636,6 +636,9 @@ impl McpServer {
     // any other answer is recorded and the handling contract returns to the calling
     // agent. Mirrors docs/frontends/acp.md#questions-in-chat.
     pub(super) fn answer_diagnostic(&self, args: &Value) -> Value {
+        if let Some(document) = args["document"].as_str() {
+            return self.answer_document(document, args);
+        }
         let id = args["id"].as_str().unwrap_or_default().to_string();
         let reply = if let Some(i) = args["option"].as_u64() {
             crate::answer::Reply::Choice(i as usize)
@@ -655,6 +658,22 @@ impl McpServer {
                 }
                 v
             }
+            Err(e) => json!({"error": {"rule": "answer-failed", "message": e}}),
+        }
+    }
+
+    // One answer for every ratification proposal of a document.
+    // Mirrors docs/compiler/goals/ratify.md#by-document.
+    fn answer_document(&self, document: &str, args: &Value) -> Value {
+        let decision = args["decision"].as_str().unwrap_or_default();
+        let Some(decision) = crate::ratify::Decision::parse(decision) else {
+            return json!({"error": {"rule": "missing-argument", "message": "decision is what the person decided for the document: accept or retract"}});
+        };
+        let write =
+            |doc: &str, old: &str, new: &str, full: &str| self.write_edit(doc, old, new, full);
+        let (project, out) = (&self.project, &self.out);
+        match crate::ratify::answer_document(project, out, document, decision, Some(&write)) {
+            Ok(v) => v,
             Err(e) => json!({"error": {"rule": "answer-failed", "message": e}}),
         }
     }

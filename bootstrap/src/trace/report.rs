@@ -896,45 +896,6 @@ impl World {
         }
         v
     }
-
-    // How far the graph is behind the documents, and what waits for whom.
-    // Mirrors docs/compiler/follow-ups.md#background.
-    pub fn background(&self) -> Value {
-        let (mut unextracted, mut judgment, mut restructuring, mut human) = (0, 0, 0, 0);
-        for view in &self.sets {
-            let store = &view.store;
-            unextracted += store
-                .docs
-                .values()
-                .flat_map(|rec| {
-                    rec.sections.iter().filter(|(section, s)| {
-                        crate::goals::section_has_body(s) && !rec.coverage.contains_key(*section)
-                    })
-                })
-                .count();
-            // Nobody compiled the set yet, so its graph holds nothing to judge.
-            if store.graph.entities.is_empty() && store.graph.requirements.is_empty() {
-                continue;
-            }
-            let control = crate::control::Control::load(&view.project, view.out());
-            let board = crate::board::Board::derive_without_ledger(store, &view.project, &control);
-            for goal in &board.goals {
-                match crate::goals::tier(&goal.kind) {
-                    _ if crate::goals::blocked_on_human(&goal.kind) => human += 1,
-                    Some(2 | 3) => judgment += 1,
-                    Some(_) if goal.kind == "derive-criteria" => judgment += 1,
-                    Some(_) => {}
-                    None => restructuring += 1,
-                }
-            }
-        }
-        json!({
-            "unextracted": unextracted,
-            "judgment": judgment,
-            "restructuring": restructuring,
-            "human": human,
-        })
-    }
 }
 
 // One target can be open under one kind for two reasons, e.g. a component whose mapping

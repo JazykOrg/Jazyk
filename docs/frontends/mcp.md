@@ -598,7 +598,10 @@ several are open. The compile lifecycle uses the following tools.
   another worker's open batch. The batches the reply lists are the ones the scheduler
   would form next, numbered past the ids of open batches, so the batch a session is
   working on never shares an id with one the board would form now. The
-  On a converged board that still lists optional batches, the note says how many
+  verdict reads `converged` once the graph reflects the documents, and it carries the
+  [backlog](../compiler/compilation.md#convergence) while judgment or restructuring is
+  open. The note then says the rest can wait for a later build. On a board with no mandatory goal
+  that still lists optional batches, the note says how many
   optional goals stay claimable and `next` reads `optional: begin_goals claims <batch>
   or stop here`, since a reader once weighed the verdict against a line inviting a
   claim. The
@@ -682,7 +685,7 @@ several are open. The compile lifecycle uses the following tools.
   reply, saving a round trip per batch; the default reply only names it. A `beganNote`
   beside the claim says that `abandon_goals` releases the batch untouched, since a
   session capped at a number of commits once found itself holding a batch it had not
-  meant to take. The claim stops at convergence: when the commit leaves only optional goals ready, the reply
+  meant to take. The claim goes on through the backlog and stops when the commit leaves only optional goals ready: the reply
   carries the verdict and says so in words (`beginNext stops at convergence, so
   begin_goals takes the next batch when you want it`), since an agent told to converge
   once held an optional batch it had not asked for, and an agent that wanted it once

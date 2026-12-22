@@ -203,8 +203,9 @@ fn pair_batches_fill_across_node_localities() {
     // Two neighborhoods (x,y and p,q), one batch.
     let localities = b.localities(&s, &pairs);
     assert_eq!(localities.len(), 2, "{:?}", localities);
-    assert_eq!(b.batches.len(), 1, "{:?}", b.batches);
-    assert_eq!(b.batches[0].goals.len(), 2);
+    let judging: Vec<&Batch> = b.batches.iter().filter(|x| x.tier == Some(2)).collect();
+    assert_eq!(judging.len(), 1, "{:?}", b.batches);
+    assert_eq!(judging[0].goals.len(), 2);
 }
 
 // Criteria goals share batches, at most CRITERIA_GOALS_PER_BATCH to one, instead
@@ -235,7 +236,7 @@ fn criteria_goals_pack_up_to_the_cap() {
         gen_deliverable: Some("product".into()),
         ..Default::default()
     };
-    let b = Board::derive(&s, &proj, &control_auto());
+    let b = Board::derive(&s, &proj, &control_released());
     let criteria: Vec<&Goal> = b
         .goals
         .iter()
@@ -379,7 +380,7 @@ fn six_criteria_goals_pack_as_four_and_two() {
         gen_deliverable: Some("product".into()),
         ..Default::default()
     };
-    let b = Board::derive(&s, &proj, &control_auto());
+    let b = Board::derive(&s, &proj, &control_released());
     let per_batch: Vec<usize> = b
         .batches
         .iter()
@@ -719,10 +720,10 @@ fn two_documents_never_share_a_batch() {
         .filter(|g| g.kind == "reconcile-section")
         .collect();
     assert!(sections.len() >= 5, "{}", sections.len());
-    // No roots: documents are levels in path order, other.md before shop.md.
+    // The graph holds facts of shop.md, so it waits for no level.
     assert!(b.is_ready("g:reconcile-section:other.md#/other"));
-    assert!(!b.is_ready("g:reconcile-section:shop.md#/shop"));
-    for batch in &b.batches {
+    assert!(b.is_ready("g:reconcile-section:shop.md#/shop"));
+    for batch in b.batches.iter().filter(|x| x.tier == Some(1)) {
         let docs: BTreeSet<String> = batch
             .goals
             .iter()

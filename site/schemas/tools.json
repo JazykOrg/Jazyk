@@ -2879,11 +2879,8 @@
       "additionalProperties": false
     },
     "answerDiagnostic": {
-      "description": "Request payload of answer_diagnostic (chat). Records a human answer the agent relays",
+      "description": "Request payload of answer_diagnostic (chat). Records a human answer the agent relays: one diagnostic by id, or every ratification proposal of one document",
       "type": "object",
-      "required": [
-        "id"
-      ],
       "properties": {
         "id": {
           "type": "string"
@@ -2896,8 +2893,33 @@
         "text": {
           "description": "Freeform reply",
           "type": "string"
+        },
+        "document": {
+          "description": "Answer every open ratification proposal of this document",
+          "type": "string"
+        },
+        "decision": {
+          "description": "What the person decided for the document",
+          "type": "string",
+          "enum": [
+            "accept",
+            "retract"
+          ]
         }
       },
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "document",
+            "decision"
+          ]
+        }
+      ],
       "additionalProperties": false
     },
     "initProject": {

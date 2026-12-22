@@ -1062,14 +1062,18 @@ fn run_command(
             let store = crate::store::Store::load(&out);
             let gs = crate::gen::GenSettings::resolve(proj);
             let result = if cmd == "generate" {
-                let _guard = match crate::control::begin_internal_build(proj, &out, "generate") {
+                let guard = match crate::control::begin_internal_build(proj, &out, "generate") {
                     Ok(g) => g,
                     Err(e) => return format!("refused: {}", e),
                 };
                 st.building
                     .store(true, std::sync::atomic::Ordering::Relaxed);
-                runner.set_build_token(Some(_guard.token().to_owned()));
-                crate::gen::run_all(&store, &runner, &gs, &[], false, &trace)
+                runner.set_build_token(Some(guard.token().to_owned()));
+                crate::reconcile::before_generation(proj, &out, &runner, &guard, &[], false, &trace)
+                    .and_then(|_| {
+                        let store = crate::store::Store::load(&out);
+                        crate::gen::run_all(&store, &runner, &gs, &[], false, &trace)
+                    })
             } else {
                 st.building
                     .store(true, std::sync::atomic::Ordering::Relaxed);

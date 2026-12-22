@@ -464,26 +464,40 @@ impl Workspace {
                 "documents": docs, "sourceFiles": source, "dirty": true, "state": "store-newer", "error": why,
                 "generation": 0, "verdict": crate::model::Verdict::default(), "counts": crate::board::Counts::default(), "warnings": warnings});
         }
-        let store = crate::store::Store::load(&p.out);
         let hashes = crate::control::current_doc_hashes(&p);
-        let docs_dirty = hashes.len() != store.docs.len()
-            || hashes
-                .iter()
-                .any(|(name, hash)| store.docs.get(name).map(|r| &r.content_hash) != Some(hash));
-        let board = crate::board::Board::compute(&p, &p.out);
+        let committed = |store: &crate::store::Store| {
+            let docs_dirty = hashes.len() != store.docs.len()
+                || hashes.iter().any(|(name, hash)| {
+                    store.docs.get(name).map(|r| &r.content_hash) != Some(hash)
+                });
+            let pending_answers = store.graph.diagnostics.values().any(|d| {
+                d.lifecycle == "open" && d.answer.as_ref().is_some_and(|a| a.status == "handling")
+            });
+            // A store of the version before this one needs the build that rewrites it
+            // (docs/compiler/graph.md#store-version).
+            let upgrade = store.status.version == crate::store::UPGRADABLE_VERSION;
+            let behind = docs_dirty || pending_answers || upgrade;
+            (
+                behind,
+                store.status.generation,
+                store.status.verdict.clone(),
+            )
+        };
+        // The browser engine keeps the last board and the last store of an unchanged tree.
+        #[cfg(target_arch = "wasm32")]
+        let (board, (behind, generation, verdict)) = (
+            crate::board::Board::compute(&p, &p.out),
+            committed(&crate::store::Store::load(&p.out)),
+        );
+        #[cfg(not(target_arch = "wasm32"))]
+        let (board, (behind, generation, verdict)) =
+            crate::board::Board::compute_with_committed(&p, &p.out, |store, _, _| committed(store));
         let counts = board.counts();
-        let pending_answers = store.graph.diagnostics.values().any(|d| {
-            d.lifecycle == "open" && d.answer.as_ref().is_some_and(|a| a.status == "handling")
-        });
-        // A store of the version before this one needs the build that rewrites it
-        // (docs/compiler/graph.md#store-version).
-        let upgrade = store.status.version == crate::store::UPGRADABLE_VERSION;
-        let dirty =
-            docs_dirty || pending_answers || upgrade || counts.open > 0 || counts.failed > 0;
+        let dirty = behind || counts.open > 0 || counts.failed > 0;
         json!({"id": set.id, "name": set.name, "docs": set.docs, "roots": set.roots, "source": set.source,
             "documents": docs, "sourceFiles": source, "dirty": dirty,
             "state": if docs.is_empty() { "empty" } else if dirty { "dirty" } else { "clean" },
-            "generation": store.status.generation, "verdict": store.status.verdict, "counts": counts, "warnings": warnings})
+            "generation": generation, "verdict": verdict, "counts": counts, "warnings": warnings})
     }
 }
 

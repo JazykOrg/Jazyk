@@ -1,4 +1,4 @@
-// Control commands: `release`, `answer`, `monitor`, and `spend`.
+// Control commands: `release`, `ratify`, `answer`, `monitor`, and `spend`.
 // Mirrors docs/frontends/cli.md#jazyk-release.
 use super::{resolve, Options};
 use crate::project::Project;
@@ -47,6 +47,165 @@ pub fn run_release(paths: &[String], opts: &Options) -> i32 {
         println!("next: no goal is ready yet; `jazyk explain` says what each waits for");
     }
     0
+}
+
+// `jazyk ratify`: the sentences proposed for a document, read and answered together.
+// Mirrors docs/frontends/cli.md#jazyk-ratify.
+pub fn run_ratify(documents: &[String], opts: &Options) -> i32 {
+    use crate::ratify::{self, Decision};
+    let (proj, _llm, out) = resolve(&[], opts);
+    let store = crate::store::Store::load(&out);
+    let cwd = std::env::current_dir().unwrap_or_default();
+    let named: Vec<String> = documents
+        .iter()
+        .map(|d| super::trace::from_root(&proj.root, &cwd, d))
+        .collect();
+    let decision = match (opts.accept, opts.retract) {
+        (true, _) => Some(Decision::Accept),
+        (_, true) => Some(Decision::Retract),
+        _ => None,
+    };
+    let print = |v: &serde_json::Value, text: String| {
+        if opts.json {
+            println!("{}", serde_json::to_string_pretty(v).unwrap_or_default());
+        } else {
+            print!("{text}");
+        }
+    };
+    if named.is_empty() {
+        let v = ratify::queue_value(&store);
+        print(&v, queue_text(&store));
+        return 0;
+    }
+    let mut code = 0;
+    let mut replies = Vec::new();
+    let mut text = String::new();
+    for document in &named {
+        let reply = match decision {
+            Some(decision) => ratify::answer_document(&proj, &out, document, decision, None),
+            None => Ok(ratify::draft_value(&store, document)),
+        };
+        match reply {
+            Ok(v) => {
+                let nothing = v["proposals"].as_array().is_some_and(Vec::is_empty);
+                if nothing || !v["open"].is_null() {
+                    code = 1;
+                }
+                text.push_str(&match decision {
+                    Some(_) => answered_text(&v),
+                    None => draft_text(&v),
+                });
+                replies.push(v);
+            }
+            Err(e) => {
+                eprintln!("jazyk: {e}");
+                code = 1;
+            }
+        }
+    }
+    print(&serde_json::json!({"documents": replies}), text);
+    code
+}
+
+fn queue_text(store: &crate::store::Store) -> String {
+    let queue = crate::ratify::queue(store);
+    if queue.is_empty() {
+        return "nothing waits for ratification\n".into();
+    }
+    let place = |doc: &Option<String>| {
+        doc.clone()
+            .unwrap_or_else(|| "(no section to go to)".into())
+    };
+    let width = queue
+        .iter()
+        .map(|(d, _)| place(d).chars().count())
+        .max()
+        .unwrap_or(0);
+    let mut out = String::new();
+    for (doc, list) in &queue {
+        let facts: Vec<String> = crate::ratify::facts(list)
+            .iter()
+            .map(|(kind, n)| format!("{n} {kind}"))
+            .collect();
+        out.push_str(&format!(
+            "{:width$}   {} proposal{} ({})\n",
+            place(doc),
+            list.len(),
+            if list.len() == 1 { "" } else { "s" },
+            facts.join(", ")
+        ));
+        if doc.is_none() {
+            for p in list {
+                out.push_str(&format!("  jazyk answer {}\n", p.id));
+            }
+        }
+    }
+    out
+}
+
+fn draft_text(v: &serde_json::Value) -> String {
+    let list = v["proposals"].as_array().map_or(&[][..], Vec::as_slice);
+    let word = |v: &serde_json::Value| v.as_str().unwrap_or_default().to_string();
+    if list.is_empty() {
+        return format!("{}: no open proposals\n", word(&v["document"]));
+    }
+    let indented = |text: String| {
+        let lines = text
+            .lines()
+            .map(|l| format!("  {l}").trim_end().to_string());
+        lines.collect::<Vec<_>>().join("\n")
+    };
+    let mut out = String::new();
+    for p in list {
+        let subjects: Vec<&str> = p["subjects"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|s| s.as_str())
+            .collect();
+        out.push_str(&format!(
+            "{}  {}  {}{}\n{}\n",
+            word(&p["id"]),
+            subjects.join(", "),
+            word(&p["section"]),
+            if p["handling"].is_null() {
+                ""
+            } else {
+                "  (an answer session has it)"
+            },
+            indented(word(&p["sentence"]))
+        ));
+        if let Some(old) = p["replaces"].as_str() {
+            out.push_str(&format!("  replaces: {}\n", old.trim()));
+        }
+    }
+    out
+}
+
+fn answered_text(v: &serde_json::Value) -> String {
+    let done = v["answered"].as_array().map_or(0, Vec::len);
+    let open = v["open"].as_array().map_or(&[][..], Vec::as_slice);
+    let word = if v["decision"] == "accept" {
+        "accepted"
+    } else {
+        "retracted"
+    };
+    let mut out = format!(
+        "{}: {done} {word}",
+        v["document"].as_str().unwrap_or_default()
+    );
+    if !open.is_empty() {
+        out.push_str(&format!(", {} open", open.len()));
+    }
+    out.push('\n');
+    for o in open {
+        out.push_str(&format!(
+            "  {} stays open: {}\n",
+            o["id"].as_str().unwrap_or_default(),
+            o["reason"].as_str().unwrap_or_default()
+        ));
+    }
+    out
 }
 
 // Answer one prompted diagnostic from the terminal: print the prompt with its options
@@ -409,4 +568,41 @@ pub(super) fn spend_at(
             .map(|c| format!(", {} cached", c))
             .unwrap_or_default()
     ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    // Mirrors docs/frontends/cli.md#jazyk-ratify.
+    #[test]
+    fn a_document_reads_as_a_draft_and_reports_its_answer() {
+        let draft = json!({"document": "docs/checkout.md", "proposals": [
+            {"id": "diag:ratification-pending-6", "subjects": ["crit:funds-1"],
+             "section": "docs/checkout.md#/checkout",
+             "sentence": "A checkout with too little credit shows the missing amount."},
+            {"id": "diag:ratification-pending-7", "subjects": ["req:pay-1"],
+             "section": "docs/checkout.md#/checkout", "handling": true,
+             "sentence": "A card is charged once.", "replaces": "A card is charged."},
+        ]});
+        assert_eq!(
+            draft_text(&draft),
+            "diag:ratification-pending-6  crit:funds-1  docs/checkout.md#/checkout\n  \
+             A checkout with too little credit shows the missing amount.\n\
+             diag:ratification-pending-7  req:pay-1  docs/checkout.md#/checkout  (an answer session has it)\n  \
+             A card is charged once.\n  \
+             replaces: A card is charged.\n"
+        );
+        let none = json!({"document": "docs/a.md", "proposals": []});
+        assert_eq!(draft_text(&none), "docs/a.md: no open proposals\n");
+        let all = json!({"document": "docs/checkout.md", "decision": "accept", "answered": ["a", "b", "c", "d"]});
+        assert_eq!(answered_text(&all), "docs/checkout.md: 4 accepted\n");
+        let some = json!({"document": "docs/checkout.md", "decision": "retract", "answered": ["a"],
+            "open": [{"id": "diag:ratification-pending-6", "reason": "the store said no"}]});
+        assert_eq!(
+            answered_text(&some),
+            "docs/checkout.md: 1 retracted, 1 open\n  diag:ratification-pending-6 stays open: the store said no\n"
+        );
+    }
 }

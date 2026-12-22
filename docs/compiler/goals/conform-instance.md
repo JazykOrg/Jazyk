@@ -66,9 +66,9 @@ the session runs; a repair of the name resolves them.
 
 ## Readiness
 
-- Tier 2: ready when no tier 0 or 1 goal is open or parked
-  ([readiness](../reconciler.md#readiness)). The example's section and the type's
-  sections are settled before they are compared.
+- Tier 2: ready when the example's sections and the type's sections are extracted
+  ([sources of a goal](../reconciler.md#sources-of-a-goal)), so both are settled before
+  they are compared.
 - Locality is the node neighborhood ([batching](../reconciler.md#batching)): the
   instances of one type batch together, and with the type's `review-entity` goal when
   it is open. A pattern across siblings is then one finding on the type, not one per

@@ -21,7 +21,7 @@ mod tests;
 mod trace;
 
 pub use build::{run_check, run_compile, run_watch};
-pub use control::{run_answer, run_monitor, run_release, run_spend};
+pub use control::{run_answer, run_monitor, run_ratify, run_release, run_spend};
 pub(crate) use init::{init_scaffold, INIT_TOML};
 pub use init::{run_acp_install, run_gui, run_init, run_sets};
 pub use inspect::{
@@ -115,6 +115,9 @@ pub struct Options {
     // `jazyk follow-ups --all`, and the least severe follow-up it lists.
     pub all: bool,
     pub severity: Option<String>,
+    // `jazyk ratify <document...>`: land the sentences, or withdraw the facts.
+    pub accept: bool,
+    pub retract: bool,
     // `jazyk dismiss`: why, or `--undo`.
     pub reason: Option<String>,
     pub undo: bool,

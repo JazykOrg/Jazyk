@@ -45,8 +45,8 @@ writes when it notices the deliverable or a test changed
 
 ## Readiness
 
-- Tier 4 waits for open or parked work in tiers 0, 1, and 2 and mandatory diagram
-  review for the entity's area ([tiers](../reconciler.md#tiers)). Verification also waits
+- Tier 4: ready when the [sources](../reconciler.md#sources-of-a-goal) of the
+  requirement are extracted. Verification also waits
   for binding on the requirement or its entity and generation on the entity
   ([readiness](../reconciler.md#readiness)).
 - Never gated by a release: verification writes nothing into the deliverable.

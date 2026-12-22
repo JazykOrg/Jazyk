@@ -343,8 +343,8 @@ impl GoalKind for ReviewEntity {
         }
         out
     }
-    fn ready(&self, _goal: &Goal, board: &Board) -> Ready {
-        tier2_ready(board)
+    fn ready(&self, goal: &Goal, board: &Board) -> Ready {
+        sources_ready(goal, board)
     }
     fn pack(&self, store: &Store, batch: &[Goal]) -> String {
         let mut lines = Vec::new();

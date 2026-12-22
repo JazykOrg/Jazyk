@@ -195,9 +195,9 @@ The goal exists exactly while the row is absent or stale and disappears the mome
 current row lands. A requirement that left the graph derives nothing: its row is
 [pruned](./gen.md#deletion-prunes-the-ledger), never bound.
 
-A `bind` goal sits in the ledger tier (tier 4): it becomes ready when no goal of the
-earlier tiers is open in the requirement's cone, so the statement is final before a test
-encodes it ([readiness](../compiler/reconciler.md#readiness)). Batches group by locality:
+A `bind` goal sits in the ledger tier (tier 4): it becomes ready when the sections the
+requirement is quoted from are extracted, so the statement reflects the documents before
+a test encodes it ([readiness](../compiler/reconciler.md#readiness)). Batches group by locality:
 the requirements of one entity, and under containment the entities of one component
 subtree, so one session searches one part of the deliverable
 ([batching](../compiler/reconciler.md#batching)). The goal writes test files into the

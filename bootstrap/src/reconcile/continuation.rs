@@ -51,7 +51,11 @@ pub(super) fn enabled() -> bool {
 }
 
 pub(super) fn key(out: &Path) -> String {
-    crate::session_recovery::command_key(&format!("compile:{}", out.display()))
+    key_of("compile", out)
+}
+
+pub(super) fn key_of(command: &str, out: &Path) -> String {
+    crate::session_recovery::command_key(&format!("{command}:{}", out.display()))
 }
 
 impl Continuation {

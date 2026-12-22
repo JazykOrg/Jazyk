@@ -67,8 +67,8 @@ E.g.:
   the build converges around it.
 - Hard: the same goal is mandatory. `mandatory` is recomputed at every derivation from
   the current count, so a count that drops back under the hard value de-escalates the
-  goal. The build cannot report `converged` while a mandatory `split-view` goal is open
-  or failed ([convergence](../compilation.md#convergence)).
+  goal. An open mandatory `split-view` goal counts in the backlog, and a failed one holds
+  `converged` ([convergence](../compilation.md#convergence)).
 - Dismissal is a graph write, never goal state. A human raises the view's own limit with
   `bump_limit`, recorded with decree provenance in the journal (`kind: decree`,
   [journal](../graph.md#journal)). The goal derives only when the count crosses `n`, and
@@ -150,7 +150,7 @@ flow the documents present as one. When the members have no containment or state
 to split along, the pressure is the container's, not the view's: the goal fails naming
 the entity, and [`abstract-entity`](./abstract-entity.md) on it is the resolution. When
 the count is honest and every split would invent structure, the goal fails recommending
-the bump. A failed mandatory goal blocks convergence and surfaces on the view
+the bump. A failed mandatory goal holds convergence and surfaces on the view
 ([parked and failed](../reconciler.md#parked-and-failed)).
 
 At `done`, the per-mutation gates hold ([validation gates](../graph.md#validation-gates)):

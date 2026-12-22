@@ -35,17 +35,47 @@ impl Store {
                     .to_string(),
             );
         }
-        let mut all = vec![Op::EditDocProse {
-            doc: edit.doc.clone(),
-            section: edit.section.clone(),
-            old_text: edit.old_text.clone(),
-            new_text: edit.new_text.clone(),
-            text: edit.full.clone(),
-        }];
-        all.extend(self.reanchor_ops(edit, &ops));
+        self.dual_write_all(root, std::slice::from_ref(edit), ops, commit, write)
+    }
+
+    // Several replacements of one document as one changeset, each starting from the text
+    // the one before left. Mirrors docs/compiler/goals/ratify.md#by-document.
+    pub fn dual_write_all(
+        &mut self,
+        root: &Path,
+        edits: &[ProseEdit],
+        ops: Vec<Op>,
+        commit: &Commit,
+        write: Option<WriteEdit>,
+    ) -> Result<CommitReport, String> {
+        let (Some(first), Some(last)) = (edits.first(), edits.last()) else {
+            return Err("nothing to write".to_string());
+        };
+        let mut all = Vec::new();
+        for edit in edits {
+            all.push(Op::EditDocProse {
+                doc: edit.doc.clone(),
+                section: edit.section.clone(),
+                old_text: edit.old_text.clone(),
+                new_text: edit.new_text.clone(),
+                text: edit.full.clone(),
+            });
+            all.extend(self.reanchor_ops(edit, &ops));
+        }
         all.extend(ops);
-        let report = self.write_beside(root, edit, all, commit, write)?;
-        crate::control::carry_release(&self.out, &edit.doc, &edit.old_full, &edit.full);
+        // An editor that takes the write shows one replacement: the edit itself, or the
+        // whole document when there are several.
+        let whole = match edits {
+            [one] => one.clone(),
+            _ => ProseEdit {
+                old_text: first.old_full.clone(),
+                new_text: last.full.clone(),
+                full: last.full.clone(),
+                ..first.clone()
+            },
+        };
+        let report = self.write_beside(root, &whole, all, commit, write)?;
+        crate::control::carry_release(&self.out, &whole.doc, &whole.old_full, &whole.full);
         Ok(report)
     }
 
@@ -272,6 +302,47 @@ impl Store {
         out
     }
 
+    // The section a fact belongs to: the one it is quoted from or first mentioned in. A
+    // fact no document states belongs where the facts it was derived from do.
+    // Mirrors docs/compiler/model/diagnostic.md#ratification-proposals.
+    fn home_of(&self, id: &str, seen: &mut BTreeSet<String>) -> Option<(String, String)> {
+        let id = self.resolve_id(id);
+        if !seen.insert(id.to_string()) {
+            return None;
+        }
+        let (source, provenance) = if let Some(r) = self.graph.requirements.get(id) {
+            (r.sources.first(), &r.provenance)
+        } else {
+            let e = self.graph.entities.get(id)?;
+            (e.mentions.first(), &e.provenance)
+        };
+        match (source, provenance) {
+            (Some(s), _) => Some((s.doc.clone(), s.section.clone())),
+            (None, Some(Provenance::Derived { from, .. })) => self.home_of_most(from, seen),
+            _ => None,
+        }
+    }
+
+    // The section most of these facts belong to.
+    fn home_of_most(
+        &self,
+        ids: &[String],
+        seen: &mut BTreeSet<String>,
+    ) -> Option<(String, String)> {
+        let mut counts: Vec<((String, String), usize)> = Vec::new();
+        for id in ids {
+            let Some(home) = self.home_of(id, seen) else {
+                continue;
+            };
+            match counts.iter_mut().find(|(h, _)| *h == home) {
+                Some((_, n)) => *n += 1,
+                None => counts.push((home, 1)),
+            }
+        }
+        let most = counts.into_iter().max_by_key(|(_, n)| *n);
+        most.map(|(home, _)| home)
+    }
+
     // The ratification proposal for a fact that stands with derived or decree
     // provenance: a `ratification-pending` diagnostic whose prompt carries one `edit`
     // option inserting the proposed sentence and one `answer` option that retracts.
@@ -289,21 +360,6 @@ impl Store {
         entities: &[String],
         attribute: Option<&str>,
     ) -> Diagnostic {
-        let anchor_of = |id: &str| -> Option<(String, String)> {
-            let id = self.resolve_id(id);
-            if let Some(r) = self.graph.requirements.get(id) {
-                return r
-                    .sources
-                    .first()
-                    .as_ref()
-                    .map(|s| (s.doc.clone(), s.section.clone()));
-            }
-            self.graph
-                .entities
-                .get(id)
-                .and_then(|e| e.mentions.first())
-                .map(|m| (m.doc.clone(), m.section.clone()))
-        };
         let (kind, reasoning) = match provenance {
             Provenance::Derived { from, reasoning } => (
                 "derived",
@@ -324,27 +380,15 @@ impl Store {
         };
         let target: Option<(String, String, String)> = match (former, provenance) {
             (Some(f), _) => Some((f.doc.clone(), f.section.clone(), f.quote.clone())),
-            (None, Provenance::Derived { from, .. }) => {
-                let mut counts: Vec<((String, String), usize)> = Vec::new();
-                for id in from {
-                    if let Some(anchor) = anchor_of(id) {
-                        match counts.iter_mut().find(|(a, _)| *a == anchor) {
-                            Some((_, n)) => *n += 1,
-                            None => counts.push((anchor, 1)),
-                        }
-                    }
-                }
-                counts
-                    .iter()
-                    .max_by_key(|(_, n)| *n)
-                    .map(|((d, s), _)| (d.clone(), s.clone(), String::new()))
-            }
+            (None, Provenance::Derived { from, .. }) => self
+                .home_of_most(from, &mut BTreeSet::new())
+                .map(|(d, s)| (d, s, String::new())),
             _ => None,
         }
         .or_else(|| {
             std::iter::once(subject)
                 .chain(entities.iter().map(String::as_str))
-                .find_map(anchor_of)
+                .find_map(|id| self.home_of(id, &mut BTreeSet::new()))
                 .map(|(d, s)| (d, s, String::new()))
         });
         let what = match attribute {

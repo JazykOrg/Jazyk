@@ -442,6 +442,7 @@ mod tests {
                 ("begin-goals-next", &[]),
                 ("compile-incomplete", &["failed"]),
                 ("compile-converged", &[]),
+                ("backlog-left", &["count"]),
                 ("optional-ready", &["count"]),
                 ("generation-ready", &["count"]),
                 ("nothing-pending", &[]),

@@ -38,7 +38,7 @@ impl Here {
     }
 }
 
-fn from_root(root: &Path, cwd: &Path, typed: &str) -> String {
+pub(super) fn from_root(root: &Path, cwd: &Path, typed: &str) -> String {
     let (path, fragment) = match typed.split_once('#') {
         Some((path, fragment)) => (path, Some(fragment)),
         None => (typed, None),
@@ -98,14 +98,14 @@ fn joined(v: &Value) -> String {
     list(v).iter().map(s).collect::<Vec<_>>().join(", ")
 }
 
-fn counted(n: u64, one: &str) -> String {
+pub(super) fn counted(n: u64, one: &str) -> String {
     match n {
         1 => format!("1 {one}"),
         n => format!("{n} {one}s"),
     }
 }
 
-fn severities(counts: &Value) -> String {
+pub(super) fn severities(counts: &Value) -> String {
     ["error", "warning", "info"]
         .iter()
         .filter_map(|name| {

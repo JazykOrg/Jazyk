@@ -1,6 +1,6 @@
 use super::inspect::{
-    board_from_disk, committed_status, preview_text, render_sets_overview, render_status,
-    ripple_text_for, status_report,
+    board_from_disk, committed_status, preview_text, render_meters, render_sets_overview,
+    render_status, ripple_text_for, status_report,
 };
 use super::*;
 use crate::store::Store;
@@ -22,6 +22,40 @@ fn status_without_a_set_is_one_line_per_set() {
          warning: No files match x/**\n"
     );
     assert!(render_sets_overview(&serde_json::json!({"sets": []})).contains("jazyk sets add"));
+}
+
+// A meter with nothing to count leaves its line out, and one with one of a thing says so.
+// Mirrors docs/frontends/cli.md#meters.
+#[test]
+fn meters_are_one_line_each_and_empty_ones_are_left_out() {
+    use serde_json::json;
+    let full = json!({
+        "extraction": {"percent": 96, "covered": 185, "total": 193},
+        "links": {"current": 41, "review": 3, "broken": 1, "suggested": 0},
+        "backlog": {"judgment": 11, "restructuring": 2},
+        "person": {"proposals": 12, "documents": 3, "questions": 2, "suggestions": 1},
+        "followUps": {"error": 1, "warning": 4, "info": 9},
+    });
+    assert_eq!(
+        render_meters(&full),
+        "extraction: 96% (185 of 193 sections)\n\
+         links: 41 current, 3 to review, 1 broken\n\
+         backlog: 11 to judge, 2 to restructure\n\
+         waits on a person: 12 proposals in 3 documents, 2 questions, 1 suggestion\n\
+         follow-ups: 1 error, 4 warnings, 9 info (`jazyk follow-ups --all`)\n"
+    );
+    let quiet = json!({
+        "extraction": {"percent": 100, "covered": 1, "total": 1},
+        "links": {"current": 0, "review": 0, "broken": 0, "suggested": 0},
+        "backlog": {"judgment": 0, "restructuring": 0},
+        "person": {"proposals": 1, "documents": 0, "questions": 0, "suggestions": 0},
+        "followUps": {"error": 0, "warning": 0, "info": 0},
+    });
+    assert_eq!(
+        render_meters(&quiet),
+        "extraction: 100% (1 of 1 section)\nwaits on a person: 1 proposal\n"
+    );
+    assert_eq!(render_meters(&serde_json::Value::Null), "");
 }
 
 // A one-document project in a temp dir: the smallest board with a ready batch.

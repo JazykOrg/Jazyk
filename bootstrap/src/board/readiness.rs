@@ -2,25 +2,19 @@
 // Mirrors docs/compiler/reconciler.md#readiness.
 use super::*;
 
-pub(super) fn mandatory_diagram_touches(goal: &Goal, target: &str) -> bool {
-    goal.kind == "diagram-coverage"
-        && goal.mandatory
-        && is_open(goal)
-        && (goal.change["target"].as_str() == Some(target)
-            || goal.change["candidates"].get(target).is_some()
-            || goal.change["entities"]
-                .as_array()
-                .is_some_and(|ids| ids.iter().any(|id| id.as_str() == Some(target))))
-}
-
 impl Board {
     // ---- readiness queries the kinds ask ----
 
-    pub fn diagram_blocker(&self, target: &str) -> Option<String> {
-        self.goals
-            .iter()
-            .find(|g| mandatory_diagram_touches(g, target))
-            .map(|g| g.id.clone())
+    // The extraction goals open on what a goal rests on.
+    // Mirrors docs/compiler/reconciler.md#sources-of-a-goal.
+    pub fn held_by(&self, goal_id: &str) -> &[String] {
+        self.held_by.get(goal_id).map_or(&[], Vec::as_slice)
+    }
+
+    // The newest generation a goal's evidence is from.
+    // Mirrors docs/compiler/reconciler.md#batch-order.
+    pub(super) fn age(&self, goal_id: &str) -> u64 {
+        self.ages.get(goal_id).copied().unwrap_or(0)
     }
 
     pub(crate) fn mandatory_abstraction_open_on(&self, target: &str) -> bool {
@@ -28,14 +22,19 @@ impl Board {
             .is_some_and(|g| g.mandatory && is_open(g))
     }
 
-    pub fn tier_open(&self, tier: u8) -> usize {
-        self.tier_open[tier as usize]
+    // Whether an alignment goal of the set is open or parked.
+    pub fn aligning(&self) -> bool {
+        self.aligning
     }
 
-    // The earlier level a document waits for, when one still has open tier 1 goals.
+    // The earlier level a first extraction waits for: levels order documents the graph
+    // does not know yet. Mirrors docs/compiler/reconciler.md#link-levels.
     pub fn level_waiting(&self, doc: &str) -> Option<usize> {
+        if self.known_docs.contains(doc) {
+            return None;
+        }
         let mine = *self.doc_levels.get(doc)?;
-        self.tier1_open_docs
+        self.unread_docs
             .iter()
             .filter_map(|d| self.doc_levels.get(d))
             .filter(|l| **l < mine)
@@ -144,7 +143,21 @@ impl Board {
             .collect()
     }
 
-    // Mandatory goals still open or parked: what keeps a build from converging.
+    // Keep only the named goals runnable. The others stay on the board as they are, and
+    // the batches re-form without them.
+    // Mirrors docs/consumers/gen.md#command.
+    pub(crate) fn focus(&mut self, only: &BTreeSet<String>, store: &Store, proj: &Project) {
+        for g in self.goals.iter().filter(|g| !only.contains(&g.id)) {
+            self.outside.insert(g.id.clone());
+            self.readiness.insert(
+                g.id.clone(),
+                Ready::Blocked("outside the work this run does".into()),
+            );
+        }
+        self.batches = self.form_batches(store, proj);
+    }
+
+    // Mandatory goals still open or parked, the backlog included.
     pub fn open_mandatory(&self) -> usize {
         self.goals
             .iter()
@@ -189,6 +202,9 @@ impl Board {
                 GoalState::Open | GoalState::Parked => {
                     if g.mandatory {
                         c.open += 1;
+                        if !goals::is_extraction(&g.kind) {
+                            c.backlog += 1;
+                        }
                     } else {
                         c.optional += 1;
                     }
@@ -218,16 +234,19 @@ impl Board {
         c
     }
 
-    // The verdict the board implies; the checks decide the rest.
+    // The verdict the board implies: converged once the graph reflects the documents
+    // and nothing mandatory failed, with the backlog beside it.
+    // Mirrors docs/compiler/compilation.md#convergence.
     pub fn verdict(&self) -> Verdict {
         let c = self.counts();
         Verdict {
-            state: if c.open == 0 && c.failed == 0 {
+            state: if c.open == c.backlog && c.failed == 0 {
                 "converged".into()
             } else {
                 "incomplete".into()
             },
             open: c.open as u64,
+            backlog: c.backlog as u64,
             failed: c.failed as u64,
             blocked: c.blocked as u64,
             optional: c.optional as u64,

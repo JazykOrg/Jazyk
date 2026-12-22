@@ -1624,6 +1624,11 @@
           "minimum": 0,
           "description": "Open mandatory goals"
         },
+        "backlog": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The open mandatory goals that are not extraction"
+        },
         "failed": {
           "type": "integer",
           "minimum": 0,

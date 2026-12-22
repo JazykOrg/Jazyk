@@ -211,6 +211,12 @@ pub fn tier(kind: &str) -> Option<u8> {
     }
 }
 
+// The kinds that read the documents into the graph, tiers 0 and 1: what convergence
+// waits for. Mirrors docs/compiler/reconciler.md#tiers.
+pub fn is_extraction(kind: &str) -> bool {
+    tier(kind).is_some_and(|t| t <= 1)
+}
+
 // The kinds a human resolves: never batched, always `blocked {on: human}`.
 pub fn blocked_on_human(kind: &str) -> bool {
     matches!(kind, "ratify" | "answer")

@@ -75,9 +75,9 @@ removes the pair.
 
 ## Readiness
 
-- Tier 2: ready when no tier 0 or 1 goal is open or parked
-  ([readiness](../reconciler.md#readiness)). The entity's statements are final for this
-  build before they are read as a whole.
+- Tier 2: ready when the sections that mention the entity, and those its requirements
+  come from, are extracted ([sources of a goal](../reconciler.md#sources-of-a-goal)). Its
+  statements reflect their sections before they are read as a whole.
 - Locality is the node neighborhood ([batching](../reconciler.md#batching)): the
   entity's review batches with the `rejudge-pair` goals on its requirements and with
   the reviews of entities sharing requirements or relationships; pairs come first in

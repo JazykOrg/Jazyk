@@ -845,14 +845,23 @@ fn execute(st: &SharedState, kind: &JobKind, trace: &Trace) -> Result<Value, Str
         }
         JobKind::Gen { entities, force } => {
             // The clicked gen is an approval and holds the build lease, same as the CLI.
-            let _build = crate::control::begin_internal_build(&st.proj(), &st.out, "generate")?;
+            let build = crate::control::begin_internal_build(&st.proj(), &st.out, "generate")?;
             let runner = crate::acp::runner::AcpRunner::start_selected(
                 &st.proj(),
                 &st.llm(),
                 &st.out,
                 st.agent_selection.as_ref().map(|s| s.agent.name.as_str()),
             )?;
-            runner.set_build_token(Some(_build.token().to_owned()));
+            runner.set_build_token(Some(build.token().to_owned()));
+            crate::reconcile::before_generation(
+                &st.proj(),
+                &st.out,
+                &runner,
+                &build,
+                entities,
+                *force,
+                trace,
+            )?;
             let store = crate::store::Store::load(&st.out);
             crate::gen::run_all(&store, &runner, &st.gs(), entities, *force, trace)
         }

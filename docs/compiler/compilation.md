@@ -18,12 +18,12 @@ The compiler runs builds that reconcile a document set and bring its graph, diag
 ```
 parse all documents → align section trees against sources/ → compute the work (change records, in memory)
   → derive the board: "compile: N goals (k reconcile-section, ...), b blocked"
-  → sessions, one batch at a time, highest ready tier first:
+  → sessions, one batch each, earliest ready tier first, newest evidence first:
       tier 0  place-anchors        (a document's alignment proposals)
       tier 1  reconcile-section    (link levels, roots first)
       tier 2  rejudge-pair, review-entity, retrace, conform-instance
       tier 3  diagram-coverage (review and author diagrams)
-      tier 4  derive-criteria, bind, generate, verify   (ratify and answer wait on a human)
+      tier 4  derive-criteria, bind, generate, verify   (once generation is released)
     every commit recomputes derived data and decisions, re-derives the board
     GC bursts fire as cones quiet: declare-edges, dedupe-candidates, curate-view,
       split-view, abstract-entity
@@ -44,7 +44,7 @@ makes zero LLM calls.
 - Derive the board. The terminal prints the summary first
   ([`jazyk compile`](../frontends/cli.md#jazyk-compile)). E.g.:
   `compile: 27 goals (12 reconcile-section, 9 rejudge-pair, 6 retrace), 3 blocked`.
-- Sessions. The [scheduler](./reconciler.md#scheduling) takes the highest ready tier,
+- Sessions. The [scheduler](./reconciler.md#scheduling) takes the earliest ready tier,
   groups goals by locality, fills one batch under the context budget, and runs one
   [session](./sessions.md) for it. The session sees exactly the batch's goals, the
   loaded graph for their locality, and one summary line for the rest. Write tools stage
@@ -262,7 +262,8 @@ Every check run journals a `checks` entry under its own generation.
   a contradiction written into the evidence, most often a stated example that disagrees
   with its rule ([criteria skill](./skills/criteria.md)). The check reads the split
   fields only, never the free-text statement. None of these holds the verdict: criteria
-  gate the ledger tier, not compile ([tiers](./reconciler.md#tiers)).
+  serve the ledger work and are written with it
+  ([`derive-criteria`](./goals/derive-criteria.md#created-when)).
 - `unused-entity`: an entity with no requirements and no children: a grouping that
   holds children is used as their container, so an area a front door names and never
   states a rule about draws no warning. `unreachable-entity`: an entity not
@@ -349,15 +350,24 @@ The build runs deterministic checks before deriving its verdict. The checks reco
 findings as diagnostics, and unprocessed sections remain reconciliation work.
 Idempotent upserts leave unchanged conclusions in place without opening another cascade.
 
-The verdict in `local/build.yaml` is `verdict: {state, open, failed, blocked, optional}`:
+The verdict in `local/build.yaml` is
+`verdict: {state, open, backlog, failed, blocked, optional}`:
 
-- `converged` when no open or failed mandatory goal of either class remains. The counts ride with it: `blocked` (goals waiting on a human:
-  unanswered prompts, ratification proposals, gated releases) and `optional` (standing
-  advice). Printed as `converged, 2 blocked, 1 optional advised`.
+- `converged` when the graph reflects the documents and nothing failed: no extraction
+  goal ([tiers](./reconciler.md#tiers) 0 and 1) is open or parked, and no mandatory goal
+  of either class failed. The counts ride with it: `backlog`, `blocked` (goals waiting
+  on a human: unanswered prompts, ratification proposals, gated releases), and
+  `optional` (standing advice). Printed as
+  `converged, 12 backlog, 2 blocked, 1 optional advised`.
 - `incomplete` otherwise, with `open` (open mandatory goals, those this build parked
-  included), `failed` (open `goal-failed` diagnostics on mandatory work), `blocked`,
-  and `optional`. Printed as
-  `incomplete: 3 open, 1 failed, 2 blocked, 5 optional advised`.
+  included), `backlog`, `failed` (open `goal-failed` diagnostics on mandatory work),
+  `blocked`, and `optional`. Printed as
+  `incomplete: 15 open (12 backlog), 1 failed, 2 blocked, 5 optional advised`.
+
+The backlog is the part of `open` that is not extraction: judgment, diagram reviews,
+restructuring over a hard limit, and released ledger work. A build works through it like
+any other goal, after extraction. What a bounded build leaves stays open for the next
+one. A backlog of zero is not printed.
 
 A build whose verdict write is refused ([concurrency](./graph.md#concurrency)) reports
 `unsaved` with the reason and is not converged, whatever its verdict: the verdict never
@@ -366,8 +376,9 @@ reached `local/build.yaml`. Printed as
 
 A mandatory [fan-out](./reconciler.md#fan-out) goal
 ([`abstract-entity`](./goals/abstract-entity.md) on a node, or on `scope:<scope>` for
-the top level) open or failed blocks `converged`: it is a mandatory GC goal, and the rule
-above already counts it. An optional fan-out goal rides under `optional`. A level a
+the top level) counts in the backlog while it is open and holds `converged` once it
+failed: it is a mandatory GC goal, and the rules above already count it. An optional
+fan-out goal rides under `optional`. A level a
 session declared genuinely flat carries a `goal-failed` diagnostic until a human bumps
 the node's limit ([per-node bumps](./graph.md#per-node-bumps)), resolves the diagnostic,
 or the level changes again ([parked and failed](./reconciler.md#parked-and-failed)), so
@@ -384,7 +395,7 @@ Work still open when the cap runs out stays open: the verdict counts it, the bui
 file keeps what it parked, and the next build derives the same work and resumes it
 ([a build's progress](./graph.md#a-builds-progress)). A session that exhausts its
 round budget without meeting its gate leaves its goals open, so the verdict counts them;
-a build that stopped halfway is never reported as converged.
+a build that stopped before extraction finished is never reported as converged.
 
 The verdict speaks to work completion, never to document health: a graph can converge
 with open `error` diagnostics standing. So the verdict never travels alone. Open

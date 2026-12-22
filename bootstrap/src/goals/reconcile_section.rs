@@ -827,7 +827,7 @@ impl GoalKind for ReconcileSection {
         out
     }
     fn ready(&self, goal: &Goal, board: &Board) -> Ready {
-        if board.tier_open(0) > 0 {
+        if board.aligning() {
             return Ready::Blocked("place-anchors goals decide the anchors first (tier 0)".into());
         }
         let doc = split_section_ref(&goal.target)
@@ -854,7 +854,9 @@ impl GoalKind for ReconcileSection {
             }
         }
         if let Some(level) = board.level_waiting(&doc) {
-            return Ready::Blocked(format!("level {} documents reconcile first", level));
+            return Ready::Blocked(format!(
+                "a first extraction: level {level} documents reconcile first"
+            ));
         }
         Ready::Ready
     }

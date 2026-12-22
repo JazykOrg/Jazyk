@@ -5,6 +5,7 @@ mod batching;
 mod cones;
 mod derivation;
 mod gc;
+mod readiness;
 
 pub(crate) fn project_for(store: &Store) -> Project {
     Project {
@@ -35,6 +36,14 @@ pub(crate) fn control_auto() -> Control {
         generate: "manual".into(),
         worker: "any".into(),
         released: Default::default(),
+    }
+}
+
+// Generation released: criteria and ledger work open too.
+pub(crate) fn control_released() -> Control {
+    Control {
+        generate: "auto".into(),
+        ..control_auto()
     }
 }
 

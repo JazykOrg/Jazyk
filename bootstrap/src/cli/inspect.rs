@@ -1,6 +1,7 @@
 // Inspection commands: `status`, `preview`, `explain`, `ripple`, `context`, `viewer`,
 // and `query`. Mirrors docs/frontends/cli.md#jazyk-status.
-use super::{resolve, run_sets, Options};
+use super::trace::{counted, severities};
+use super::{resolve, Options};
 use crate::context;
 use crate::project::{self, Project};
 use crate::reconcile;
@@ -15,15 +16,27 @@ pub fn run_status(opts: &Options) -> i32 {
     // No set: the aggregate read over every set, as text unless JSON is asked for.
     // Mirrors docs/frontends/cli.md#jazyk-status.
     if opts.set.is_none() {
-        if opts.json || opts.costs {
-            return run_sets(&["list".into()], opts);
-        }
         let cwd = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
         let root = project::find_root(&cwd).unwrap_or(cwd);
         return match crate::document_sets::Workspace::load(&root) {
             Ok(workspace) => {
-                let summary = workspace.summary();
-                print!("{}", render_sets_overview(&summary));
+                let (mut summary, meters) =
+                    beside_meters(&root, None, None, || workspace.summary());
+                if opts.json || opts.costs {
+                    if !meters.is_null() {
+                        summary["meters"] = meters;
+                    }
+                    println!(
+                        "{}",
+                        serde_json::to_string_pretty(&summary).unwrap_or_default()
+                    );
+                    return 0;
+                }
+                print!(
+                    "{}{}",
+                    render_sets_overview(&summary),
+                    render_meters(&meters)
+                );
                 // The last line names where this project's logs live
                 // (docs/frontends/cli.md#jazyk-status).
                 println!("logs: {}", crate::layout::log_dir_for_root(&root).display());
@@ -70,7 +83,11 @@ pub fn run_status(opts: &Options) -> i32 {
         }
         return 0;
     }
-    let report = status_report(&proj, &out);
+    let (mut report, meters) =
+        beside_meters(&proj.root, Some(&proj), proj.set_id.as_deref(), || {
+            status_report(&proj, &out)
+        });
+    report["meters"] = meters;
     if opts.json {
         println!(
             "{}",
@@ -81,6 +98,110 @@ pub fn run_status(opts: &Options) -> i32 {
         println!("logs: {}", crate::layout::project_log_dir(&out).display());
     }
     0
+}
+
+// The meters of a project or of one set, read while `other` reads the board: both take
+// seconds on a large graph. Null when no set selects a document.
+fn beside_meters<T>(
+    root: &Path,
+    project: Option<&Project>,
+    set: Option<&str>,
+    other: impl FnOnce() -> T,
+) -> (T, serde_json::Value) {
+    std::thread::scope(|threads| {
+        let meters = threads.spawn(|| {
+            let at = crate::trace::At {
+                root,
+                project,
+                set,
+                base: None,
+                looks: false,
+            };
+            match crate::trace::meters(&at) {
+                Ok(v) => v,
+                Err(e) => {
+                    if e.rule != "no-document-set" {
+                        eprintln!("jazyk: {}", e.message);
+                    }
+                    serde_json::Value::Null
+                }
+            }
+        });
+        (other(), meters.join().unwrap_or_default())
+    })
+}
+
+// How far each part of the project is, one line each. A line with nothing to count is
+// left out. Mirrors docs/frontends/cli.md#meters.
+pub(crate) fn render_meters(m: &serde_json::Value) -> String {
+    if m.is_null() {
+        return String::new();
+    }
+    let of = |part: &str, name: &str| m[part][name].as_u64().unwrap_or(0);
+    let mut out = format!(
+        "extraction: {}% ({} of {})\n",
+        of("extraction", "percent"),
+        of("extraction", "covered"),
+        counted(of("extraction", "total"), "section"),
+    );
+    let mut line = |name: &str, parts: Vec<String>| {
+        let parts: Vec<String> = parts.into_iter().filter(|p| !p.is_empty()).collect();
+        if !parts.is_empty() {
+            out.push_str(&format!("{name}: {}\n", parts.join(", ")));
+        }
+    };
+    let some = |n: u64, text: String| if n > 0 { text } else { String::new() };
+    let plain = |part: &str, name: &str, what: &str| {
+        let n = of(part, name);
+        some(n, format!("{n} {what}"))
+    };
+    line(
+        "links",
+        vec![
+            plain("links", "current", "current"),
+            plain("links", "review", "to review"),
+            plain("links", "broken", "broken"),
+            plain("links", "suggested", "on a suggestion"),
+        ],
+    );
+    line(
+        "backlog",
+        vec![
+            plain("backlog", "judgment", "to judge"),
+            plain("backlog", "restructuring", "to restructure"),
+        ],
+    );
+    let documents = of("person", "documents");
+    let proposals = counted(of("person", "proposals"), "proposal");
+    line(
+        "waits on a person",
+        vec![
+            some(
+                of("person", "proposals"),
+                if documents > 0 {
+                    format!("{proposals} in {}", counted(documents, "document"))
+                } else {
+                    proposals
+                },
+            ),
+            some(
+                of("person", "questions"),
+                counted(of("person", "questions"), "question"),
+            ),
+            some(
+                of("person", "suggestions"),
+                counted(of("person", "suggestions"), "suggestion"),
+            ),
+        ],
+    );
+    let open = severities(&m["followUps"]);
+    if !open.is_empty() {
+        line(
+            "follow-ups",
+            vec![format!("{open} (`jazyk follow-ups --all`)")],
+        );
+    }
+    out
 }
 
 // The aggregate status: one line per document set from the sets summary, then its
@@ -158,18 +279,7 @@ pub(super) fn status_report(proj: &Project, out: &Path) -> serde_json::Value {
 pub(super) fn committed_status(proj: &Project, store: &Store) -> serde_json::Value {
     use serde_json::json;
     let s = &store.status;
-    let (mut total, mut covered) = (0usize, 0usize);
-    for rec in store.docs.values() {
-        for (r, sec) in &rec.sections {
-            if !crate::goals::section_has_body(sec) {
-                continue;
-            }
-            total += 1;
-            if rec.coverage.contains_key(r) {
-                covered += 1;
-            }
-        }
-    }
+    let (covered, total) = crate::goals::extracted(store);
     let pct = (covered * 100).checked_div(total).unwrap_or(100);
     let mut by_sev: std::collections::BTreeMap<&str, usize> = Default::default();
     for d in store.graph.diagnostics.values() {
@@ -403,17 +513,12 @@ pub(crate) fn render_status(r: &serde_json::Value) -> String {
             n => format!(", {} pair(s) waiting under the cap", n),
         }
     ));
-    let c = &r["coverage"];
-    s.push_str(&format!(
-        "coverage: {}% ({} of {} sections)\n",
-        c["percent"], c["covered"], c["total"]
-    ));
+    s.push_str(&render_meters(&r["meters"]));
     s.push_str(&format!(
         "entities with no interaction evidence: {}\n",
         r["entitiesWithoutInteractionEvidence"]
     ));
     let diags = r["diagnostics"].as_object();
-    let proposals = r["proposals"].as_u64().unwrap_or(0);
     s.push_str(&format!(
         "diagnostics: {}\n",
         match diags {
@@ -428,12 +533,6 @@ pub(crate) fn render_status(r: &serde_json::Value) -> String {
             _ => "none".to_string(),
         }
     ));
-    if proposals > 0 {
-        s.push_str(&format!(
-            "proposals: {} await ratification (`jazyk answer` lists them)\n",
-            proposals
-        ));
-    }
     if let Some(m) = r["medium"].as_str() {
         s.push_str(&format!("medium: {}\n", m));
     }

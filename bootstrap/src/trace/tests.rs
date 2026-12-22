@@ -861,6 +861,56 @@ fn a_row_of_the_ledger_reads_as_a_link() {
     assert_eq!(v["rejected"].as_array().map(Vec::len), Some(1), "{v}");
 }
 
+// ---- meters ----
+
+// Mirrors docs/frontends/cli.md#meters.
+#[test]
+fn the_meters_count_links_by_what_they_need() {
+    let s = Sample::new("meters");
+    human(&s);
+    let read = || meters(&s.at()).unwrap();
+    let v = read();
+    // Six sections say something, and nobody compiled them.
+    assert_eq!(
+        v["extraction"],
+        json!({"percent": 0, "covered": 0, "total": 6}),
+        "{v}"
+    );
+    assert_eq!(
+        v["links"],
+        json!({"current": 0, "review": 0, "broken": 0, "suggested": 0})
+    );
+    s.sync(json!({
+        "links": [
+            {"intent": "product.md#reminders", "files": ["src/calendar/reminders.py"]},
+            {"intent": "product.md#attendees", "files": ["src/calendar/attendees.py"]},
+            {"intent": "architecture.md#mail", "files": ["src/mail/invite.py"]},
+            {"intent": "docs/product.md#/calendar-app/snooze",
+             "quote": "A person can snooze a reminder.", "files": ["tests/test_reminders.py"]},
+        ],
+        "suggestions": {"section": "docs/product.md#/calendar-app/snooze",
+            "text": "A person can snooze a reminder.", "reason": "support asks for it"},
+    }));
+    s.write(
+        "src/calendar/attendees.py",
+        "def expand(group, depth): ...\n",
+    );
+    std::fs::remove_file(s.root.join("src/mail/invite.py")).unwrap();
+    let v = read();
+    assert_eq!(
+        v["links"],
+        json!({"current": 1, "review": 1, "broken": 1, "suggested": 1}),
+        "{v}"
+    );
+    assert_eq!(v["person"]["suggestions"], 1, "{v}");
+    assert_eq!(v["person"]["questions"], 0, "{v}");
+    // The follow-ups are the ones the whole list has.
+    assert_eq!(
+        v["followUps"],
+        s.follow_ups(json!({"scope": "project"}))["counts"]
+    );
+}
+
 // ---- candidates ----
 
 #[test]

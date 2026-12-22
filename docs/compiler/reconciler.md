@@ -109,7 +109,8 @@ g:retrace:view:usecase/holds:
 ```
 
 - `kind` names a row of the [catalog](#the-catalog). `class` is `compile` or `gc`.
-- `mandatory` goals block convergence; optional goals advise.
+- A `mandatory` goal is work the graph owes. An optional goal advises. What holds a
+  build open is stated under [convergence](./compilation.md#convergence).
 - `target` is a node id, a section reference (`doc.md#/ref`), a document path, a pair
   (`req:a~req:b`, smaller id first), or `scope:<scope>` (the top level of a scope, its
   parentless entities; `scope:public` for the default scope, see
@@ -494,9 +495,10 @@ One build runs one loop. It keeps up to `max_sessions` sessions running, each wi
 one batch ([concurrent work](./control-plane.md#concurrent-work)); with
 `max_sessions = 1` the loop is the sequential one below.
 
-- Open batches only from the highest ready tier. While a batch the loop opened from a
-  lower tier is in flight, open nothing from a higher tier: the barrier keeps
-  alignment before ingest and ingest before judgment.
+- Open batches in [batch order](#batch-order): the earliest tier with a ready goal
+  first. A batch of a later tier may run beside a session of an earlier tier. Its goals
+  are ready only when nothing they read is still being extracted
+  ([readiness](#readiness)), and it waits when the two overlap.
 - Prefer ready batches whose cones do not overlap a batch already open by any worker
   (`openBy`). Overlap is allowed when nothing else is ready: the first commit wins and
   the other session gets a [commit conflict](./graph.md#commit-conflicts). Avoiding
@@ -531,8 +533,7 @@ one batch ([concurrent work](./control-plane.md#concurrent-work)); with
 
 Each session follows the same steps:
 
-- Derive the board. Take the highest ready [tier](#readiness) that has an open goal;
-  goals an interrupted run of the same build parked resume first.
+- Derive the board. Take the first batch in [batch order](#batch-order).
 - Group the ready goals by [locality](#batching) and fill one batch under the context
   budget.
 - Run one session for the batch ([execution](./sessions.md#execution)). The session
@@ -558,9 +559,10 @@ step as `batchStart`, `sessionStart`, `goal`, and `gcBurst` events
 
 ## Readiness
 
-Ordering inside compile is small and internal: alignment before ingest, ingest before
-judgment, judgment before ledger work. Tiers carry it. GC goals sit outside the tiers
-and wait for their cone instead.
+A goal waits for the extraction its own target rests on, and for nothing else in the
+set. Unfinished work on one document holds nothing on another. Tiers give the order
+batches start in: alignment, extraction, judgment, diagrams, ledger work. GC goals sit
+outside the tiers and wait for their cone instead.
 
 ### Tiers
 
@@ -568,14 +570,19 @@ and wait for their cone instead.
 |---|---|---|
 | 0 | `place-anchors` | always |
 | 1 | `reconcile-section` | no tier 0 goal is open or parked; the document's link level is reached; the document has no `alignment-pending` finding |
-| 2 | `rejudge-pair`, `review-entity`, `retrace`, `conform-instance` | no tier 0 or 1 goal is open or parked |
-| 3 | `diagram-coverage` | upstream extraction and judgment settled, and no open or parked mandatory `abstract-entity` goal in the area |
-| 4 | `derive-criteria`, `bind`, `generate`, `verify`, `ratify`, `answer` | no tier 0, 1, or 2 goal is open or parked |
+| 2 | `rejudge-pair`, `review-entity`, `retrace`, `conform-instance` | its [sources](#sources-of-a-goal) are extracted |
+| 3 | `diagram-coverage` | the sources of its area are extracted, and no mandatory `abstract-entity` goal is open or parked on the area |
+| 4 | `derive-criteria`, `bind`, `generate`, `verify`, `ratify`, `answer` | its sources are extracted, and the order below allows it |
 
-- Open and parked goals hold the later tiers. Blocked goals do not, a goal blocked on a
-  `goal-failed` diagnostic included: a section the model could not reconcile, or a
-  document awaiting a release, must not wedge every judgment behind it. They count in
-  the [verdict](./compilation.md#convergence) instead.
+- Tiers 0 and 1 are extraction. A tier 1 goal waits for every tier 0 goal of the set,
+  because a placement can move an anchor into another document.
+- Open and parked extraction holds the goals that rest on it. Blocked goals hold
+  nothing, a goal blocked on a `goal-failed` diagnostic included: a section the model
+  could not reconcile, or a document awaiting a release, must not wedge the judgment
+  behind it. They count in the [verdict](./compilation.md#convergence) instead.
+- No goal waits for judgment or for a diagram review. An entity can be generated while
+  a pair on it is still open. A judgment that changes a fact later reopens the goals
+  that rest on the fact. Diagrams can lag the documents.
 - Within tier 4, `bind` on a requirement waits until the requirement carries at least
   one [criterion](./model/criterion.md) and its entity owes no `derive-criteria` (the
   evidence must exist before a test encodes it; the goal is `blocked {on: criteria}`),
@@ -589,7 +596,28 @@ and wait for their cone instead.
 - A release gate ([modes and releases](./control-plane.md#modes-and-releases)) renders
   as `blocked {on: release}`.
 
-Readiness: The Reconciler computes goal readiness using tiers, document link levels, target cones, selection and diagram review gates.
+Readiness: The Reconciler computes goal readiness from the sources of each goal, document link levels, target cones, selection and release gates.
+
+### Sources of a goal
+
+The sources of a goal are the sections its target rests on:
+
+- A requirement: the sections it is quoted from.
+- An entity: the sections that mention it, and the sources of the requirements that name
+  it. A `conform-instance` goal adds the sources of the type.
+- A derived fact with no quote and no mention: the sources of the facts its `from` names.
+- A pair: the sources of both members.
+- A view: the sources of its members.
+- An area of `diagram-coverage`: the sources of the nodes the goal lists. A review of a
+  source obligation rests on its own section.
+
+A goal's sources are extracted when no `place-anchors` goal is open or parked on their
+documents and no `reconcile-section` goal is open or parked on the sections. The
+readiness reason names the goals that run first. E.g.:
+
+```
+waits for g:reconcile-section:docs/orders.md#/orders/holds, which it reads
+```
 
 ### Link levels
 
@@ -600,8 +628,13 @@ on disk at every derivation and never stamped into the store.
 - The root documents are level 0. A document's level is one more than the lowest level
   of any document linking to it.
 - The root documents run first, so the core vocabulary exists before anything else asks
-  for it; then their children; then the next level. A document's level is reached when
-  every document in an earlier level has no open or parked tier 1 goal.
+  for it; then their children; then the next level.
+- Levels order a first extraction only. The graph knows a document when one of its
+  sections carries a coverage mark or a fact is anchored in it. A document the graph does
+  not know waits while a document of an earlier level has an open or parked tier 1 goal
+  on a section the graph holds nothing from.
+- An edit to a document the graph knows waits for no level and holds none. Current work
+  never waits for old edits elsewhere.
 - Documents unreachable by links run last, in path order.
 
 ### Selection
@@ -615,21 +648,16 @@ build. A session cap that parks the remaining work parks only selected goals.
 
 ### GC gating
 
-A GC goal is ready when no compile goal is open or parked in its target's
-[cone](#cones). Blocked compile goals do not count, a goal blocked on a `goal-failed`
-diagnostic included: a ratification proposal
-that a GC goal itself created must not hold its own cone, and a section the model could
-not reconcile is as settled as it will get. Restructuring therefore always sees settled
+A GC goal is ready when no compile goal of tiers 0 to 2 is open or parked in its
+target's [cone](#cones). Diagram reviews and ledger work hold no cone: they read the
+structure and change none of it. Blocked compile goals do not count, a goal blocked on
+a `goal-failed` diagnostic included: a ratification proposal that a GC goal itself
+created must not hold its own cone, and a section the model could not reconcile is as
+settled as it will get. Restructuring therefore always sees settled
 content: an entity is abstracted knowing every requirement this build gives it, never a
 stream of partial states. Nothing waits for a global phase: as each cone settles, its GC
 goals become ready and run right there, while the graph is loaded. Mandatory GC goals
 run before optional ones within a burst.
-
-A mandatory `abstract-entity` goal excludes its downstream diagram reviews from
-its cone blockers. It also excludes criteria, binding, generation, and verification
-that wait on one of those mandatory reviews. Independent diagram reviews and other
-open or parked compile work in the cone still block it. Optional abstraction uses
-the ordinary cone rule.
 
 One GC goal yields to another: a [`split-view`](./goals/split-view.md) goal on a
 level view or on a lifted flow view of a level is blocked while an
@@ -711,7 +739,7 @@ none of them touched. The batch fills until the budget says stop. A locality gro
 where a batch starts, not where it must end: the document and ledger localities are walls (two documents
 never share a batch, nor two component subtrees), but the node, view, level, and
 criteria localities of one class, tier, and executor pack on into the same batch,
-neighborhood after neighborhood in locality order, until the budget is spent. Criteria
+neighborhood after neighborhood in [batch order](#batch-order), until the budget is spent. Criteria
 goals pack at most four to a batch (`CRITERIA_GOALS_PER_BATCH`, a
 [registry constant](./graph.md#limits)), since each lists several requirements with
 their source sections and grows the changeset's mutation budget. A pair batch charges
@@ -730,7 +758,7 @@ would land the set past the mark enters as a stub instead
 ([policy](./context.md#policy)). The round budget bounds the count too: at least 8 of the session's
 24 rounds per section in the batch, so a reconcile batch holds at most three sections.
 A batch is one to a handful of goals; the count is a consequence of budget and locality,
-never a fixed number. Goals the build parked are batched first.
+never a fixed number.
 
 Formed is not the same as carried. A batch is formed of one class and one tier; the
 session that runs it may resolve more. A previewed goal of either class joins the
@@ -752,6 +780,24 @@ prompt exactly as the model would receive it
 ([preview](./sessions.md#preview)).
 
 Batching: The Reconciler packs ready goals into batches by locality and budget and previews additional goals an open session can handle.
+
+### Batch order
+
+Batches are formed and started in one order:
+
+- The tier first, the earliest before the later ones. GC batches follow the compile
+  batches, mandatory before optional. [Scheduling](#scheduling) says when a GC burst
+  runs before compile work.
+- Within tiers 0 to 3 and for `derive-criteria`, the batch with the newest evidence
+  first. The age of a goal is the newest generation among its `cause` and its
+  [change records](#change-records). A project with a backlog keeps up with current work
+  before old debt, however few sessions a run has.
+- Among batches of one age, the goals an earlier build parked, then the document's link
+  level, then the locality key.
+- Inside a batch, the sections of one document keep document order.
+- Generation keeps its leaf-first order
+  ([order from relationships](../consumers/gen.md#order-from-relationships)), and
+  abstraction its deepest-first order.
 
 ## Bubbling
 
@@ -793,8 +839,9 @@ for view limits, `abstract-entity` for entity limits and the state limit, the
 hard threshold escalates the same goal to mandatory: `mandatory` is recomputed at every
 derivation from the current count, so a count that drops back under the hard threshold
 de-escalates, and one that drops under the soft threshold ends the finding without a
-session. The build cannot report `converged` while a mandatory limit goal is open or
-failed; the diagram renders meanwhile with collapse applied and marked as such
+session. An open mandatory limit goal counts in the
+[backlog](./compilation.md#convergence). A failed one holds `converged`. The diagram
+renders meanwhile with collapse applied and marked as such
 ([over-limit views](./diagrams.md#over-limit-views)).
 
 Dismissing a limit goal is a graph write, not goal state. The node's own limit is
@@ -804,7 +851,7 @@ it crosses `n` plus the registry's distance between soft and hard. Nothing tunes
 in `jazyk.toml`; the registry is built into the binary, and bumps are per node.
 
 The other escalations are states, not thresholds: a mandatory goal a session fails files
-a `goal-failed` diagnostic and blocks convergence ([parked and failed](#parked-and-failed));
+a `goal-failed` diagnostic and holds convergence ([parked and failed](#parked-and-failed));
 a goal that waits on a human is `blocked` and counted; a build that exhausts its cap
 parks what is open, and the verdict counts it as open work. A dead endpoint trips a breaker before the cap: five
 consecutive failed sessions that spent no tokens park what is open the same way, the
@@ -828,7 +875,7 @@ Parked is a build's progress, failed is the graph's. Neither is a stored work qu
   ([a build's progress](./graph.md#a-builds-progress)): in memory and in the build's
   run file while it runs, then in the machine-local `local/run.yaml` when it ends, so
   the next `jazyk compile` on that machine resumes them, or in the host's database for a hosted build paused and resumed. They count as
-  open in the verdict meanwhile (`incomplete`). Another checkout, which has no
+  open in the verdict meanwhile. Another checkout, which has no
   `run.yaml`, derives the same goals again from the same findings. Unfinished work is
   never silent, and it needs no committed record.
 - A goal a session marks failed becomes a `goal-failed`
@@ -949,12 +996,12 @@ near-identical clusters after their compile cone settles.
 
 ## Diagram review
 
-Review and author diagrams follows requirement judgment and structural review,
-before criteria and implementation. The `diagram-coverage` compile kind occupies
-tier 3; criteria and ledger work occupy tier 4. Optional diagram advice does not
-block downstream work. Mandatory review holds the affected area until diagrams
-answer its question or a permitted suppression is saved. It never waits for the
-criteria or implementation it precedes. Unrelated areas can proceed.
+Diagrams are reviewed and authored in the background. The `diagram-coverage` compile
+kind occupies tier 3: it starts after extraction and judgment, and criteria, ledger
+work, and restructuring never wait for it. A mandatory review stays in the
+[backlog](./compilation.md#convergence) until diagrams answer its question or a
+permitted suppression is saved. A later change to the area's facts opens the review
+again.
 
 A suppression stores its baseline candidate identities and semantic hashes.
 It expires at cumulative growth or churn of `max(1, ceil(baseline / 5))`, a changed

@@ -59,6 +59,16 @@ until a release approves them:
 - A `bind` goal gates with generation: it writes test files into the deliverable, so
   the same `released.generate` opens it
   ([binding](../consumers/bind.md#when-binding-runs)).
+- A `derive-criteria` goal gates with generation too. Criteria are the evidence tests
+  encode, so they are written when a project generates or binds, not after every edit.
+  Criteria the documents state still enter through extraction, without a release.
+- A commit that finishes only criteria and ledger goals (`derive-criteria`, `bind`,
+  `generate`, `verify`) carries the release with it: when `released.generate` equals the
+  generation before the commit, the commit sets it to the generation after. The approval
+  covers the requested work, so one batch of it never gates the next. The commit of a
+  build's closing [checks](./compilation.md#checks) carries it the same way: it files
+  findings and changes no fact. Any other commit, a synced document edit included,
+  gates new generation work until the next release.
 - Decompile drafts stay outside the board and are gated until `released.decompile`
   names their scope. `jazyk decompile` and the GUI's decompile action record it; a
   submitted draft covering a scope consumes it

@@ -6,11 +6,14 @@ A workflow is a job, so closing its page does not stop its engine actions.
 
 ## Actions
 
-- `compile`: reconcile documents, graph, diagrams, and diagnostics. Ledger goals
-  stay open. A workflow compile never releases generation as a side effect.
-- `bind`: inspect existing source and create or update requirement bindings. This
+- `compile`: reconcile documents, graph, diagrams, and diagnostics. Ledger goals and
+  missing criteria stay open. A workflow compile never releases generation as a side
+  effect.
+- `bind`: write the [criteria](./goals/derive-criteria.md) its requirements still lack,
+  then inspect existing source and create or update requirement bindings. This
   is an explicit action, not a prerequisite for generation.
-- `generate`: develop product source and its tests together. The coding agent
+- `generate`: write the criteria its entities still lack, then develop product source
+  and its tests together. The coding agent
   chooses their order, reuses existing checks, and runs checks when they can guide
   implementation. Missing bindings are completed in this action.
 - `build`: run the ledger's artifact build once. A written product needs no build.
@@ -50,9 +53,10 @@ A test skipped because its binding left current Source
 Re-bind before testing again. The skipped row and its files remain unchanged.
 
 Compile completion and generation readiness are separate checks. A compile action
-finishes when no mandatory graph work remains open or parked and no `goal-failed`
-diagnostic is open on mandatory work. Ledger work
-not selected by the action does not prevent compile completion. An incomplete
+finishes when no extraction goal remains open or parked and no `goal-failed`
+diagnostic is open on mandatory graph work. The
+[backlog](./compilation.md#convergence) and ledger work
+not selected by the action do not prevent compile completion. An incomplete
 compile keeps its report, including its verdict and counts, beside the reason the
 workflow stopped. The error names up to five blocking goals, their states, and
 stored parking or failure reasons, followed by the count of further blockers.
@@ -72,8 +76,9 @@ An unfinished ledger target after a normal turn end or a round limit keeps its
 target, stop reason, and unmet gate in the action's `error`. Other targets may still
 run. The result's `stopped` field is reserved for an early action halt.
 
-Document changes must be compiled before binding or generating. Unfinished mandatory
-graph work blocks these actions. Goals waiting on a human answer or ratification
+Document changes must be compiled before binding or generating. Unfinished extraction
+and failed mandatory graph work block these actions. The backlog does not. Goals waiting
+on a human answer or ratification
 do not block compile completion, binding, or generation. Their questions and
 proposals remain visible. Binding and generation carry open error diagnostics into
 their packages and record affected rows as
@@ -82,14 +87,14 @@ their packages and record affected rows as
 A workflow can carry a [selection](./compilation.md#selected-builds). It narrows
 every action that runs goals or ledger rows:
 
-- `compile` runs only selected goals. It finishes when no mandatory graph goal in the
-  selection remains open, parked, or failed. Work outside the selection does not hold
-  it.
+- `compile` runs only selected goals. It finishes when no extraction goal in the
+  selection remains open or parked and no mandatory graph goal in it failed. Work
+  outside the selection does not hold it.
 - `bind`, `generate`, `test`, and `review` take the entities and requirements anchored
   in the selected sections as their targets. An action with no selected target
   reports `Nothing in the selection` and succeeds without a session.
 - Before `bind` and `generate`, only the selected documents must be compiled, and
-  only selected mandatory graph work must be finished.
+  only selected extraction must be finished.
 - `build` and `task` actions ignore the selection. They run as usual.
 
 A changed task definition after submission blocks its run; it never substitutes a

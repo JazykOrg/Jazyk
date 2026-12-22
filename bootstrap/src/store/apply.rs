@@ -3176,6 +3176,13 @@ impl Store {
         if open {
             self.keep_undo(&recovery_before, generation, commit, &applied);
         }
+        if doc_sync.entries.is_empty() && finishes_requested_work(commit) {
+            crate::control::carry_generate(
+                &self.out,
+                recovery_before.status.generation,
+                self.status.generation,
+            );
+        }
         CommitReport {
             applied: applied.len(),
             skipped,
@@ -3192,4 +3199,20 @@ impl Store {
             swept,
         }
     }
+}
+
+// Whether a commit finishes criteria and ledger goals and nothing else.
+// Mirrors docs/compiler/control-plane.md#modes-and-releases.
+fn finishes_requested_work(commit: &Commit) -> bool {
+    let failed = commit.progress.iter().flat_map(|p| &p.failed);
+    let mut goals = commit
+        .resolved
+        .iter()
+        .map(|r| r.goal.as_str())
+        .chain(failed.map(|f| f.goal.id.as_str()))
+        .peekable();
+    goals.peek().is_some()
+        && goals.all(|id| {
+            crate::goals::parse_goal_id(id).is_some_and(|(kind, _)| crate::board::on_request(kind))
+        })
 }

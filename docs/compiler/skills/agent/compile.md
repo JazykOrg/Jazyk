@@ -73,10 +73,16 @@ Use when the user asks to compile, reconcile, or build the semantic graph.
 - Call `done` to validate and commit the batch. Follow its result. Continue only
   within the requested compile scope. Use `abandon_goals` to release unfinished
   work when it cannot continue.
+- The verdict reads `converged` once the graph reflects the documents. Judgment and
+  restructuring still open are its backlog. Stop there unless the user asked to work
+  the backlog too. A later build takes it.
+- Criteria, binding, and generation are not part of a compile. They start when the
+  user asks for them. A gap between the documents and the code is no reason to start
+  them.
 - An `awaiting release` result is a gate. Use `release_work` only when the user
   authorized that stage and the tool is available. Human decisions and paid
   actions still need their own authority. Never edit the control files.
 - If this serving cannot run compilation, identify the available CLI or UI build
   path. Do not claim that merely reading this skill enables a build.
-- Report the actual verdict, remaining mandatory goals, diagnostics, parked
-  work, and cost evidence. Do not claim convergence from a successful tool call.
+- Report the actual verdict, the backlog, failed and parked goals, diagnostics, and
+  cost evidence. Do not claim convergence from a successful tool call.

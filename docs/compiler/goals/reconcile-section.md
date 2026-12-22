@@ -85,7 +85,9 @@ E.g.:
 
 - Tier 1: ready when no tier 0 goal is open or parked, the document carries no
   `alignment-pending` record, and the document's link level is reached
-  ([readiness](../reconciler.md#readiness)). Link levels run breadth-first over the
+  ([readiness](../reconciler.md#readiness)). Levels order the first extraction of a
+  document; an edit to a document the graph knows waits for none
+  ([link levels](../reconciler.md#link-levels)). They run breadth-first over the
   document link graph from the [roots](../project-settings.md#roots): a root document's
   sections run before the documents it links to, so the entity a parent introduced for a
   part exists before the part's sections ask what "the system" means
@@ -206,8 +208,8 @@ See [completion and parking](../sessions.md#resolving-failing-parking) and
 - `mark_goal_failed({goal, reason})` is for a section that cannot honestly be
   reconciled: its stale anchors match nothing it says and nothing it deletes, or its
   text contradicts itself sentence by sentence. A failed goal becomes a `goal-failed`
-  [diagnostic](../model/diagnostic.md) on the section. It blocks convergence and does not hold tier 2
-  ([readiness](../reconciler.md#readiness)).
+  [diagnostic](../model/diagnostic.md) on the section. It holds convergence and no other
+  goal ([readiness](../reconciler.md#readiness)).
 
 Extraction order inside the goal is deliberate: requirements first, entities only as
 requirements need them. An entity that no statement needs is noise

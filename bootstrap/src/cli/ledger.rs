@@ -98,7 +98,7 @@ pub fn run_gen(opts: &Options, entities: &[String]) -> i32 {
         llm::set_verbose(true);
     }
     // A typed gen is an approval, and generation holds the build lease like a compile.
-    let _build = match crate::control::begin_internal_build(&proj, &out, "generate") {
+    let build = match crate::control::begin_internal_build(&proj, &out, "generate") {
         Ok(g) => g,
         Err(e) => {
             eprintln!("jazyk: {}", e);
@@ -112,7 +112,7 @@ pub fn run_gen(opts: &Options, entities: &[String]) -> i32 {
             return 2;
         }
     };
-    runner.set_build_token(Some(_build.token().to_owned()));
+    runner.set_build_token(Some(build.token().to_owned()));
     let gs = crate::gen::GenSettings::resolve(&proj);
     // Render the worker events on the historical CLI output format.
     use crate::session::TraceEvent;
@@ -138,8 +138,17 @@ pub fn run_gen(opts: &Options, entities: &[String]) -> i32 {
     // The typed command releases adaptive source-and-test development together.
     // Mirrors docs/compiler/control-plane.md#modes-and-releases.
     crate::control::release(&proj, &out, Some("generate"));
-    let store = Store::load(&out);
-    let result = crate::gen::run_all(&store, &runner, &gs, entities, opts.force, &trace);
+    // The criteria its entities lack come first.
+    let criteria = crate::reconcile::before_generation(
+        &proj, &out, &runner, &build, entities, opts.force, &trace,
+    );
+    let result = criteria.and_then(|criteria| {
+        for line in criteria.lines() {
+            eprintln!("jazyk: {line}");
+        }
+        let store = Store::load(&out);
+        crate::gen::run_all(&store, &runner, &gs, entities, opts.force, &trace)
+    });
     match &result {
         Ok(v) => trace.finish_transcript("done", v),
         Err(e) => trace.finish_transcript("failed", &serde_json::json!({"error": e})),

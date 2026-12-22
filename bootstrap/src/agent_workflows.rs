@@ -330,7 +330,9 @@ mod tests {
                 "version = 1\n\n[[sets]]\nid = \"app\"\nname = \"App\"\ndocs = [\"docs/**/*.md\"]\nsource = [\"src/**\"]\n{settings}"
             );
             crate::vfs::write(dir.join(".jazyk/jazyk.toml"), config).unwrap();
-            render(&dir).unwrap()
+            let text = render(&dir).unwrap();
+            assert!(!text.contains("\n\n\n"), "{text}");
+            text
         };
         let line = "- `app` (App): docs `docs/**/*.md`, source `src/**`";
         let agents = policy("");

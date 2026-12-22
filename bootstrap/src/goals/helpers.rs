@@ -79,6 +79,35 @@ pub fn section_has_body(sec: &Section) -> bool {
     !sec.raw.lines().skip(skip).all(|l| l.trim().is_empty())
 }
 
+// The sections the graph reflects, and all that say something.
+// Mirrors docs/compiler/compilation.md#coverage.
+pub fn extracted(store: &Store) -> (usize, usize) {
+    let (mut covered, mut total) = (0, 0);
+    for rec in store.docs.values() {
+        for (section, s) in &rec.sections {
+            if section_has_body(s) {
+                total += 1;
+                covered += usize::from(rec.coverage.contains_key(section));
+            }
+        }
+    }
+    (covered, total)
+}
+
+// Ready once the sections the goal's target rests on are extracted. Unfinished work
+// anywhere else in the set holds nothing.
+// Mirrors docs/compiler/reconciler.md#sources-of-a-goal.
+pub(super) fn sources_ready(goal: &Goal, board: &Board) -> Ready {
+    match board.held_by(&goal.id) {
+        [] => Ready::Ready,
+        [one] => Ready::Blocked(format!("waits for {one}, which it reads")),
+        [first, rest @ ..] => Ready::Blocked(format!(
+            "waits for {first} and {} more, which it reads",
+            rest.len()
+        )),
+    }
+}
+
 pub(super) fn str_list(v: &Value) -> Vec<String> {
     v.as_array()
         .map(|a| {

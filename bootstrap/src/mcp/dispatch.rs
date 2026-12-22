@@ -219,7 +219,7 @@ impl McpServer {
                     tools.push(json!({
                         "name": "answer_diagnostic",
                         "description": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/record-a-human-answer-to-a-diagnostic-770a7.md")),
-                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "option": {"type": "integer", "minimum": 0}, "text": {"type": "string"}}, "required": ["id"], "additionalProperties": false}
+                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "option": {"type": "integer", "minimum": 0}, "text": {"type": "string"}, "document": {"type": "string"}, "decision": {"type": "string", "enum": ["accept", "retract"]}}, "additionalProperties": false}
                     }));
                     tools.push(json!({
                         "name": "update_diagnostic",

@@ -172,8 +172,8 @@ impl Board {
     }
 
     // The `goals` reply: every goal with readiness, the batches the scheduler would
-    // form, the counts, and the verdict with the diagnostic counts when nothing is
-    // open. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+    // form, the counts, and the verdict with the diagnostic counts once the graph
+    // reflects the documents. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
     pub fn answer(&self) -> Value {
         let counts = self.counts();
         let mut v = json!({
@@ -202,13 +202,27 @@ impl Board {
             } else {
                 v["note"] = json!("nothing to compile; the graph reflects the docs");
             }
-        } else if self.batches.is_empty() {
-            v["note"] = json!("no goal is ready; blockedBy says why");
         } else {
-            v["next"] = json!(format!(
-                "begin_goals claims the next batch ({})",
-                self.batches[0].id
-            ));
+            // What is left judges or restructures a graph that reflects the documents.
+            // Mirrors docs/compiler/compilation.md#convergence.
+            let verdict = self.verdict();
+            let mut notes = Vec::new();
+            if verdict.converged() {
+                v["verdict"] = json!(verdict.to_string());
+                notes.push(
+                    crate::mcp::SERVING
+                        .fill("backlog-left", &[("count", &counts.backlog.to_string())]),
+                );
+            }
+            match self.batches.first() {
+                None => notes.push("no goal is ready; blockedBy says why".to_string()),
+                Some(b) => {
+                    v["next"] = json!(format!("begin_goals claims the next batch ({})", b.id));
+                }
+            }
+            if !notes.is_empty() {
+                v["note"] = json!(notes.join("; "));
+            }
         }
         if !self.open_diags.is_empty() {
             v["openDiagnostics"] = json!(self.open_diags);

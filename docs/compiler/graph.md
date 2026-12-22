@@ -78,7 +78,7 @@ got there: the [graph](./model.md) under `graph/`, its decisions under
 `local/build.yaml` holds what one checkout's runs leave behind:
 
 - `generation`: bumped on every commit. See [the generation](#the-generation).
-- `verdict`: `{state, open, failed, blocked, optional}`, the last build's
+- `verdict`: `{state, open, backlog, failed, blocked, optional}`, the last build's
   [convergence](./compilation.md#convergence) with its counts.
 - `run_costs`: map of run id → one build's own `{sessions, tokens, by_kind, by_class}`,
   one `{sessions, tokens}` line per goal kind and per class (`compile`, `gc`), for the
@@ -1005,7 +1005,8 @@ reparented back and forth between the same two parents (the reparent flip, which
 Limits make readability computed, not taste. They are built into the binary, in the
 registry below, and are not project settings ([project settings](./project-settings.md)
 carries none). Crossing a soft threshold opens an optional goal; crossing the hard one
-makes the goal mandatory, and the build cannot report `converged` until the split, merge,
+makes the goal mandatory, and it counts in the build's
+[backlog](./compilation.md#convergence) until the split, merge,
 or abstraction happens ([escalation](./reconciler.md#escalation)). A limit goal is GC
 work: it runs once its target's cone is quiet and sees final counts.
 

@@ -23,11 +23,13 @@ use continuation::{ActiveBatch, Continuation, Receipt};
 
 mod build_loop;
 mod checks;
+mod criteria;
 mod flips;
 mod report;
 mod ripple;
 pub use build_loop::*;
 pub use checks::*;
+pub(crate) use criteria::{before_binding, before_generation};
 pub use flips::*;
 pub use report::*;
 pub use ripple::*;

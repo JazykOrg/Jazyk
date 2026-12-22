@@ -531,7 +531,7 @@ Every goal in the batch ends in one of three states, and the session says which.
   goal that cannot honestly be accomplished must be failable. Failure files a
   `goal-failed` [diagnostic](./model/diagnostic.md) on the goal's target with the
   reason. The failed goal stays closed while the diagnostic applies. A failed mandatory
-  goal blocks convergence. A failed optional goal is recorded and remains visible.
+  goal holds convergence. A failed optional goal is recorded and remains visible.
   A [qualifying change](./reconciler.md#parked-and-failed) or an explicit human retry
   clears the diagnostic.
 - Parking is neither. A goal that a session leaves unresolved and unfailed stays open

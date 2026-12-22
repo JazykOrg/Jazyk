@@ -129,6 +129,7 @@ fn the_verdict_line_renders_its_counts() {
         failed: 1,
         blocked: 2,
         optional: 5,
+        ..Default::default()
     };
     let r = reconcile::BuildReport {
         verdict: v.to_string(),

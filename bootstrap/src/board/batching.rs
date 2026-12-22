@@ -150,6 +150,13 @@ impl Board {
                 .then(|| topo.get(&g.target).copied())
                 .flatten()
         };
+        // Current work goes before old debt: the newest evidence first, for the graph's
+        // own work and the criteria. The ledger kinds and GC keep their own orders.
+        // Mirrors docs/compiler/reconciler.md#batch-order.
+        let recent = |g: &Goal| {
+            let by_age = g.class == "compile" && !LEDGER_KINDS.contains(&g.kind.as_str());
+            std::cmp::Reverse(if by_age { self.age(&g.id) } else { 0 })
+        };
         let executor = |g: &Goal| proj.executors.resolve(&g.kind, &g.class).map(String::from);
         // Group key: class, tier, executor, kind. GC goals sit after the compile tiers,
         // mandatory before optional.
@@ -208,7 +215,12 @@ impl Board {
                 .max(6_000)
         };
         for ((class, tier, exec, _kind), members) in groups {
-            let localities = self.localities(store, &members);
+            let mut localities = self.localities(store, &members);
+            localities.sort_by_cached_key(|(label, ids)| {
+                let goals = || ids.iter().filter_map(|id| self.goal(id));
+                let resumed = goals().any(|g| matches!(g.state, GoalState::Parked));
+                (goals().map(recent).min(), !resumed, label.clone())
+            });
             let mut current: Vec<String> = Vec::new();
             let mut skills: Vec<&str> = Vec::new();
             let mut label = String::new();
@@ -247,11 +259,12 @@ impl Board {
                     criteria = 0;
                     charged.clear();
                 }
-                // Parked goals first, pairs before entity reviews, sections in
-                // document order, deepest abstraction first. Development starts
-                // before standalone binding within a locality.
+                // The newest evidence first, then parked goals, pairs before entity
+                // reviews, sections in document order, deepest abstraction first.
+                // Development starts before standalone binding within a locality.
                 ids.sort_by_cached_key(|id| {
                     let g = self.goal(id).unwrap();
+                    let age = (g.kind != "reconcile-section").then(|| recent(g));
                     let parked = !matches!(g.state, GoalState::Parked);
                     let (kind, order) = match g.kind.as_str() {
                         "rejudge-pair" => (0, 0),
@@ -261,7 +274,7 @@ impl Board {
                         "reconcile-section" => (1, section_order(store, &g.target)),
                         _ => (1, 0),
                     };
-                    (parked, kind, order, id.clone())
+                    (age, parked, kind, order, id.clone())
                 });
                 for id in ids {
                     let g = self.goal(&id).unwrap();
@@ -335,9 +348,15 @@ impl Board {
             flush(&mut current, &mut skills, &mut label, &mut batches);
         }
         // Compile tiers first, then GC with mandatory batches before optional ones;
-        // within a tier, batches holding parked goals first, then document level and
-        // path. Mirrors docs/compiler/reconciler.md#gc-gating.
+        // within a tier the newest evidence first, then batches holding parked goals,
+        // then document level and path. Mirrors docs/compiler/reconciler.md#batch-order.
         let rank = |b: &Batch| {
+            let newest = b
+                .goals
+                .iter()
+                .filter_map(|id| self.goal(id))
+                .map(recent)
+                .min();
             let parked = b
                 .goals
                 .iter()
@@ -364,6 +383,7 @@ impl Board {
                 matches!(b.class, Class::Gc),
                 b.tier.unwrap_or(0),
                 optional,
+                newest,
                 !parked,
                 level,
                 generation,

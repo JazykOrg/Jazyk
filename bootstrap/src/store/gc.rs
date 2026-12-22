@@ -1070,6 +1070,9 @@ impl Store {
             let entry = self.journal_entry(&build, &Commit::store("checks"), mutations);
             self.write_journal(&entry);
             self.persist();
+            // Findings change no fact, so an approval of the generation outlives them.
+            // Mirrors docs/compiler/control-plane.md#modes-and-releases.
+            crate::control::carry_generate(&self.out, generation - 1, generation);
         }
     }
 }

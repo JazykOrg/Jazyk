@@ -280,7 +280,13 @@ impl McpServer {
             if !wanted_goals.iter().all(|g| entry.goals.contains(g)) {
                 return None;
             }
-            let goals: Vec<String> = entry.goals.into_iter().filter(|g| board.open(g)).collect();
+            // The build's command is the approval its sessions work under.
+            let approved = |g: &str| self.bridge.build_token.is_some() && board.gated.contains(g);
+            let goals: Vec<String> = entry
+                .goals
+                .into_iter()
+                .filter(|g| board.open(g) || approved(g))
+                .collect();
             let first = board.goal(goals.first()?)?;
             Some(crate::board::Batch {
                 id: only.clone(),
@@ -382,8 +388,15 @@ impl McpServer {
         if self.bridge.build_token.is_none()
             && batch.goals.iter().any(|id| board.gated.contains(id))
         {
+            let stage = batch
+                .goals
+                .iter()
+                .filter(|id| board.gated.contains(*id))
+                .filter_map(|id| crate::goals::parse_goal_id(id))
+                .find_map(|(kind, _)| crate::board::Board::release_stage(kind))
+                .unwrap_or("compile");
             return json!({"error": {"rule": "awaiting-release", "message": format!(
-                "batch `{}` is awaiting release: `jazyk release compile` (or the GUI) approves it", batch.id)}});
+                "batch `{}` is awaiting release: `jazyk release {stage}` (or the GUI) approves it", batch.id)}});
         }
         if review.is_none() {
             if let Err(why) =
@@ -398,6 +411,12 @@ impl McpServer {
             .iter()
             .filter_map(|id| board.goal(id))
             .cloned()
+            .map(|mut g| {
+                if board.gated.contains(&g.id) {
+                    g.state = crate::model::GoalState::Open;
+                }
+                g
+            })
             .collect();
         let records: BTreeMap<String, Vec<String>> = goals
             .iter()

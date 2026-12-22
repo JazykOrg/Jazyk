@@ -22,7 +22,7 @@ pub enum Reply {
 }
 
 // The rule of a ratification proposal. Mirrors docs/compiler/model/diagnostic.md#ratification-proposals.
-const RATIFICATION: &str = "ratification-pending";
+pub(crate) const RATIFICATION: &str = "ratification-pending";
 
 pub fn answer(
     project: &Project,
@@ -226,49 +226,19 @@ pub fn answer(
                 }
             }
         }
+        let given = DiagnosticAnswer {
+            choice,
+            text: text.clone(),
+            status: "applied".to_string(),
+            error: None,
+        };
         if ratify {
-            if subjects.len() > 1 {
-                ops.push(Op::ResolveDiagnostic {
-                    id: rid.clone(),
-                    reason: "combined proposal accepted".into(),
-                });
-            }
-            // Accepting the proposal flips the fact's provenance to the landed
-            // sentence in the same changeset; the store resolves the proposal.
-            // Mirrors docs/compiler/goals/ratify.md#accept.
-            let source = SourceRef {
-                doc: e.doc.clone(),
-                section: e.section.clone(),
-                quote: prose.new_text.trim().to_string(),
-            };
-            for sub in &subjects {
-                let mut fact_source = source.clone();
-                if subjects.len() > 1 {
-                    let c = s
-                        .graph
-                        .criteria
-                        .get(sub)
-                        .ok_or("combined proposal must contain only criteria")?;
-                    if !prose.new_text.contains(&c.statement) {
-                        return Err(
-                            "combined proposal is stale; a criterion's statement changed".into(),
-                        );
-                    }
-                    fact_source.quote = c.statement.clone();
-                }
-                ops.extend(ratify_ops(&s, &rid, sub, &fact_source));
-            }
-        }
-        ops.push(Op::AnswerDiagnostic {
-            id: rid.clone(),
-            answer: DiagnosticAnswer {
-                choice,
-                text: text.clone(),
-                status: "applied".to_string(),
-                error: None,
-            },
-        });
-        if !ratify {
+            ops.extend(accept_ops(&s, &rid, &subjects, &prose, given)?);
+        } else {
+            ops.push(Op::AnswerDiagnostic {
+                id: rid.clone(),
+                answer: given,
+            });
             ops.push(Op::ResolveDiagnostic {
                 id: rid.clone(),
                 reason: format!("suggested edit applied: {}", label),
@@ -303,25 +273,13 @@ pub fn answer(
         // Retracting is deterministic: the decree (or derivation) is undone and the
         // proposal resolves with it. Mirrors docs/compiler/goals/ratify.md#retract.
         let mut s = Store::load(out);
-        let mut ops = Vec::new();
-        if subjects.len() > 1 {
-            ops.push(Op::ResolveDiagnostic {
-                id: rid.clone(),
-                reason: "combined proposal retracted".into(),
-            });
-        }
-        for sub in &subjects {
-            ops.extend(retract_ops(&s, &rid, sub));
-        }
-        ops.push(Op::AnswerDiagnostic {
-            id: rid.clone(),
-            answer: DiagnosticAnswer {
-                choice,
-                text: text.clone(),
-                status: "applied".to_string(),
-                error: None,
-            },
-        });
+        let given = DiagnosticAnswer {
+            choice,
+            text: text.clone(),
+            status: "applied".to_string(),
+            error: None,
+        };
+        let ops = withdraw_ops(&s, &rid, &subjects, given);
         // All or nothing: a refused retract records no answer, so the proposal stays
         // answerable. Mirrors docs/compiler/goals/ratify.md#retract.
         let commit = Commit {
@@ -591,6 +549,75 @@ fn named_attribute(s: &Store, did: &str) -> Option<String> {
     let start = message.find('`')? + 1;
     let end = start + message[start..].find('`')?;
     Some(message[start..end].to_string())
+}
+
+// Accept one proposal onto the sentence as it landed: every fact it covers flips its
+// provenance to that sentence in the same changeset, and the store resolves the proposal.
+// Mirrors docs/compiler/goals/ratify.md#accept.
+pub(crate) fn accept_ops(
+    s: &Store,
+    did: &str,
+    subjects: &[String],
+    prose: &ProseEdit,
+    given: DiagnosticAnswer,
+) -> Result<Vec<Op>, String> {
+    let combined = subjects.len() > 1;
+    let mut ops = Vec::new();
+    if combined {
+        ops.push(Op::ResolveDiagnostic {
+            id: did.to_string(),
+            reason: "combined proposal accepted".into(),
+        });
+    }
+    for sub in subjects {
+        let mut source = SourceRef {
+            doc: prose.doc.clone(),
+            section: prose.section.clone(),
+            quote: prose.new_text.trim().to_string(),
+        };
+        if combined {
+            let c = s
+                .graph
+                .criteria
+                .get(sub)
+                .ok_or("combined proposal must contain only criteria")?;
+            if !prose.new_text.contains(&c.statement) {
+                return Err("combined proposal is stale; a criterion's statement changed".into());
+            }
+            source.quote = c.statement.clone();
+        }
+        ops.extend(ratify_ops(s, did, sub, &source));
+    }
+    ops.push(Op::AnswerDiagnostic {
+        id: did.to_string(),
+        answer: given,
+    });
+    Ok(ops)
+}
+
+// Withdraw what one proposal covers and record the answer on it.
+// Mirrors docs/compiler/goals/ratify.md#retract.
+pub(crate) fn withdraw_ops(
+    s: &Store,
+    did: &str,
+    subjects: &[String],
+    given: DiagnosticAnswer,
+) -> Vec<Op> {
+    let mut ops = Vec::new();
+    if subjects.len() > 1 {
+        ops.push(Op::ResolveDiagnostic {
+            id: did.to_string(),
+            reason: "combined proposal retracted".into(),
+        });
+    }
+    for sub in subjects {
+        ops.extend(retract_ops(s, did, sub));
+    }
+    ops.push(Op::AnswerDiagnostic {
+        id: did.to_string(),
+        answer: given,
+    });
+    ops
 }
 
 // The mutations that ratify one subject onto the landed sentence: the fact's

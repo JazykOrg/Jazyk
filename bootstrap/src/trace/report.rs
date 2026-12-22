@@ -5,7 +5,7 @@ use super::components::{literal, topmost, Component, Stated};
 use super::files::{folder, folders, is_test, nearest};
 use super::items::{self, place, Anchor, Link};
 use super::links::{Bound, Holder, Intent, State, Status};
-use super::world::World;
+use super::world::{Edited, World};
 use super::TEXT;
 use crate::followups::{self, Dismissals, FollowUp, Severity};
 use crate::model::hash_hex;
@@ -17,6 +17,8 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 // How many names one note spells out, and how many when each of them has to be read.
 const NAMED: usize = 3;
 const READ: usize = 10;
+// The places one line names per edited file.
+const PLACES: usize = 3;
 // The most files a call offers for the ones that are gone.
 const SUCCESSORS: usize = 5;
 // The most files a call offers for text nothing implements yet.
@@ -942,13 +944,13 @@ impl World {
         out: &mut Vec<(usize, FollowUp)>,
     ) {
         #[derive(Default)]
-        struct Edited {
+        struct Found {
             // Each place with the number of files that implement it.
             places: BTreeMap<String, usize>,
             tests: BTreeSet<String>,
             ids: BTreeSet<String>,
         }
-        let mut edited: BTreeMap<String, Edited> = BTreeMap::new();
+        let mut edited: BTreeMap<String, Found> = BTreeMap::new();
         let mut note = |path: &str, at: &str, files: usize, tests: &[String], id: &str| {
             let held = edited.entry(path.to_string()).or_default();
             let least = held.places.entry(at.to_string()).or_insert(files);
@@ -985,29 +987,50 @@ impl World {
                 note(path, &at, row.files.len(), &tests, &row.requirement);
             }
         }
+        let mut known = self.edited.borrow_mut();
+        known.clear();
         for (path, held) in edited {
             // What few files implement is what one of them is most likely about.
-            let mut places: Vec<(&String, &usize)> = held.places.iter().collect();
-            places.sort_by_key(|(at, files)| (**files, *at));
-            let places = listed_to(READ, places.into_iter().map(|(at, _)| at));
-            let action = if held.tests.is_empty() {
-                TEXT.get("code-changed-do").to_string()
-            } else {
-                let tests = listed_to(READ, &held.tests);
-                TEXT.fill("code-changed-tests-do", &[("tests", &tests)])
-            };
+            let mut places: Vec<(String, usize)> = held.places.into_iter().collect();
+            places.sort_by(|(a, m), (b, n)| (m, a).cmp(&(n, b)));
+            let places: Vec<String> = places.into_iter().map(|(at, _)| at).collect();
+            let listed = listed_to(READ, &places);
             out.push((
                 0,
                 FollowUp::new("code-changed", Severity::Info, &path)
                     .says(
-                        TEXT.fill("code-changed-note", &[("places", &places)]),
-                        action,
+                        TEXT.fill("code-changed-note", &[("places", &listed)]),
+                        read_again(&held.tests),
                     )
                     .part(self.hash_of(&path).unwrap_or_default())
-                    .about(held.places.into_keys())
+                    .about(places.iter().cloned())
                     .about(held.ids),
             ));
+            let tests = held.tests;
+            known.insert(path, Edited { places, tests });
         }
+    }
+
+    // Several edited files as one entry of a reply: none of them asks for anything.
+    fn show_edited(&self, items: &[&Item]) -> Value {
+        let known = self.edited.borrow();
+        let mut tests: BTreeSet<String> = BTreeSet::new();
+        let mut files = Vec::new();
+        for path in items.iter().map(|i| &i.f.target) {
+            let Some(held) = known.get(path) else {
+                continue;
+            };
+            tests.extend(held.tests.iter().cloned());
+            let places = listed_to(PLACES, &held.places);
+            let about = [("path", path.as_str()), ("places", &places)];
+            files.push(TEXT.fill("code-changed-one-of-many", &about));
+        }
+        let mut f = FollowUp::new("code-changed", Severity::Info, "").says(
+            TEXT.fill("code-changed-many-note", &[("files", &listed(&files))]),
+            read_again(&tests),
+        );
+        f.id = "f:code-changed".into();
+        f.brief()
     }
 
     // ---- the change's code ----
@@ -1586,17 +1609,35 @@ impl World {
         }
     }
 
-    // The counts of a list, its first items, and how many it leaves out.
+    // The counts of a list, its first items, and how many it leaves out. The notes about
+    // edited files share the last entry. Mirrors docs/compiler/trace.md#sync.
     pub fn digest(&self, items: &[&Item]) -> Value {
-        let top = crate::limits::FOLLOW_UPS_IN_REPLY;
-        let mut v = json!({
-            "counts": counts(items),
-            "top": items.iter().take(top).map(|i| self.show(i)).collect::<Vec<_>>(),
-        });
-        if items.len() > top {
-            v["more"] = json!(items.len() - top);
+        let (edited, asking): (Vec<&Item>, Vec<&Item>) =
+            items.iter().partition(|i| i.f.kind == "code-changed");
+        let several = edited.len() > 1;
+        let most = crate::limits::FOLLOW_UPS_IN_REPLY - usize::from(several);
+        let listed: &[&Item] = if several { &asking } else { items };
+        let mut top: Vec<Value> = listed.iter().take(most).map(|i| self.show(i)).collect();
+        let more = listed.len() - top.len();
+        if several {
+            top.push(self.show_edited(&edited));
+        }
+        let mut v = json!({"counts": counts(items), "top": top});
+        if more > 0 {
+            v["more"] = json!(more);
         }
         v
+    }
+}
+
+// What an edited file that also implements other text asks for: a look, and no record.
+fn read_again(tests: &BTreeSet<String>) -> String {
+    match tests.is_empty() {
+        true => TEXT.get("code-changed-do").to_string(),
+        false => TEXT.fill(
+            "code-changed-tests-do",
+            &[("tests", &listed_to(READ, tests))],
+        ),
     }
 }
 

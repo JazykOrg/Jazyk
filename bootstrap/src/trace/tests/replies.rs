@@ -299,9 +299,9 @@ fn a_changed_section_vouches_for_the_files_its_link_has() {
     let v = s.sync(json!({"links": {"intent": REMINDERS, "files": [CODE]}}));
     let note = v["notes"][0].as_str().unwrap();
     assert!(note.contains(title) && !note.contains(CODE), "{v}");
-    // Said once: the link holds the text as it is now.
+    // Asked once: the link holds the text as it is now.
     let v = s.sync(json!({"links": {"intent": REMINDERS, "files": [CODE]}}));
-    assert!(v.get("notes").is_none(), "{v}");
+    assert!(!v["notes"].to_string().contains("vouches"), "{v}");
 }
 
 // ---- tests by name ----
@@ -321,7 +321,7 @@ fn a_test_can_be_named_among_the_files() {
     assert_eq!(tests(), json!([{"path": test, "name": "test_lead"}]));
     // The file alone keeps the test the link names, and says how to add the new one.
     s.write(test, "def test_lead(): ...\n\ndef test_title(): ...\n");
-    let v = link(json!([test]));
+    let v = link(json!([CODE, test]));
     let note = v["notes"][0].as_str().unwrap();
     assert!(
         note.contains("test_lead") && note.contains(&format!("{test}::NAME")),
@@ -359,7 +359,116 @@ fn a_whole_test_file_stays_when_one_of_its_tests_is_named() {
     assert_eq!(tests(), json!([one]));
 }
 
+#[test]
+fn a_link_says_what_it_keeps() {
+    let s = Sample::new("keeps");
+    let test = "tests/test_reminders.py";
+    let mail = "src/mail/invite.py";
+    let link = |files: Value| {
+        let v = s.sync(json!({"links": {"intent": REMINDERS, "files": files}}));
+        v["notes"].clone()
+    };
+    assert_eq!(
+        link(json!([CODE, format!("{test}::test_lead")])),
+        json!(null)
+    );
+    let place = "docs/product.md#/calendar-app/reminders";
+    assert_eq!(
+        link(json!([mail])),
+        json!([format!(
+            "{place} keeps what its link already named: {CODE}, {test}::test_lead"
+        )])
+    );
+    // Whoever names all of it needs no word.
+    let all = json!([CODE, mail, format!("{test}::test_lead")]);
+    assert_eq!(link(all), json!(null));
+    // A changed text asks about the code nobody named, and says the rest once.
+    s.edit("docs/product.md", "ten minutes", "five minutes");
+    let notes = link(json!([CODE]));
+    assert_eq!(notes.as_array().map(Vec::len), Some(2), "{notes}");
+    assert!(notes[0]
+        .as_str()
+        .unwrap()
+        .contains(&format!("vouches for {mail}")));
+    assert!(
+        notes[1]
+            .as_str()
+            .unwrap()
+            .ends_with(": tests/test_reminders.py::test_lead"),
+        "{notes}"
+    );
+}
+
+#[test]
+fn notes_about_edited_files_share_one_entry() {
+    let s = Sample::new("edited-files");
+    let (code, mail) = (CODE, "src/mail/invite.py");
+    s.sync(json!({"links": [
+        {"intent": REMINDERS, "files": [code, "tests/test_reminders.py"]},
+        {"intent": "product.md#attendees", "files": [mail]},
+    ]}));
+    s.commit("linked");
+    s.write(code, "LEAD = 10  # minutes\n");
+    let top = |v: Value| v["followUps"]["top"].clone();
+    // One edited file is named by its id.
+    let v = top(s.sync(json!({})));
+    assert_eq!(ids(&v), [format!("f:code-changed:{code}")]);
+    s.write(mail, "# Sends the invitation.\n");
+    s.edit("docs/architecture.md", "two modules", "three modules");
+    let v = s.sync(json!({}));
+    let list = ids(&top(v.clone()));
+    assert_eq!(list.last().unwrap(), "f:code-changed", "{v}");
+    assert_eq!(
+        list.iter().filter(|id| id.contains("code-changed")).count(),
+        1
+    );
+    let one = top(v.clone()).as_array().unwrap().last().unwrap().clone();
+    assert_eq!(
+        one["note"],
+        format!(
+            "edited files that also implement other text: {code} \
+             (docs/product.md#/calendar-app/reminders), {mail} \
+             (docs/product.md#/calendar-app/attendees)"
+        )
+    );
+    assert!(one["do"]
+        .as_str()
+        .unwrap()
+        .contains("tests/test_reminders.py"));
+    // Both count, and the full list names each of them.
+    let counts = &v["followUps"]["counts"];
+    let counted = counts["warning"].as_u64().unwrap() + counts["info"].as_u64().unwrap();
+    assert_eq!(counted, list.len() as u64 + 1, "{v}");
+    assert!(v["followUps"].get("more").is_none(), "{v}");
+    let all = s.open("change");
+    assert_eq!(
+        all.iter().filter(|id| id.contains("code-changed")).count(),
+        2
+    );
+}
+
 // ---- components ----
+
+#[test]
+fn a_new_file_says_which_component_it_belongs_to() {
+    let s = Sample::new("new-file");
+    s.sync(
+        json!({"components": {"component": "architecture.md#calendar",
+        "paths": ["src/calendar/"]}}),
+    );
+    s.commit("mapped");
+    assert!(s.sync(json!({})).get("newFiles").is_none());
+    s.write("src/calendar/snooze.py", "def snooze(): ...\n");
+    s.write("tests/test_snooze.py", "def test_snooze(): ...\n");
+    s.write("src/mail/reply.py", "def reply(): ...\n");
+    s.write(CODE, "LEAD = 10  # minutes\n");
+    // A test, an edited file, and a file nobody owns are not in it.
+    assert_eq!(
+        s.sync(json!({}))["newFiles"],
+        json!([{"component": "docs/architecture.md#/architecture/calendar",
+            "files": ["src/calendar/snooze.py"]}])
+    );
+}
 
 #[test]
 fn a_design_section_can_be_the_component() {

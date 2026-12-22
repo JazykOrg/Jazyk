@@ -39,7 +39,7 @@ fn text_waits_until_code_follows_it() {
     let s = written("waiting");
     let v = s.follow_ups(json!({}));
     assert_eq!(v["change"]["base"], "HEAD");
-    assert_eq!(v["change"]["sections"], 2, "{v}");
+    assert_eq!(v["change"]["waiting"], 2, "{v}");
     let note = v["change"]["note"].as_str().unwrap();
     assert!(
         note.contains("no code followed yet") && note.contains("Remind later, and let a person"),
@@ -108,6 +108,8 @@ fn a_change_answers_for_its_own_text_alone() {
     );
     // The change's own comes first, in both replies.
     let v = s.follow_ups(json!({}));
+    assert_eq!(v["change"]["sections"], 2, "{v}");
+    assert_eq!(v["change"]["waiting"], 2, "{v}");
     let own: Vec<bool> = older(&v).into_iter().map(|(_, before)| before).collect();
     assert!(own.is_sorted() && !own[0] && own[own.len() - 1], "{v}");
     let v = s.trace(json!({}));
@@ -123,14 +125,15 @@ fn waiting_text_ends_at_code_and_at_a_named_base() {
     let s = written("waiting-ends");
     let sections = |base: Option<&str>| {
         let at = At { base, ..s.at() };
-        lists::follow_ups(&at, &json!({})).unwrap()["change"]["sections"].clone()
+        let change = lists::follow_ups(&at, &json!({})).unwrap()["change"].clone();
+        json!([change["sections"], change["waiting"]])
     };
-    assert_eq!(sections(None), 2);
-    assert_eq!(sections(Some("HEAD")), 0);
-    assert_eq!(sections(Some("HEAD~1")), 2);
+    assert_eq!(sections(None), json!([0, 2]));
+    assert_eq!(sections(Some("HEAD")), json!([0, null]));
+    assert_eq!(sections(Some("HEAD~1")), json!([2, null]));
     s.write("tests/test_mail.py", "def test_mail(): ...\n");
     s.commit("Test the mail");
-    assert_eq!(sections(None), 0);
+    assert_eq!(sections(None), json!([0, null]));
     // The linked text still says that it changed, also after an edit of its code that
     // nobody made for it.
     let stands = |note: &str| {
@@ -158,7 +161,7 @@ fn a_project_that_starts_with_its_documents_has_all_of_them_waiting() {
     assert_eq!(v["change"]["sections"], 0, "{v}");
     s.write(CODE, "LEAD = 10\n");
     let v = s.sync(json!({"links": {"intent": REMINDERS, "files": [CODE]}}));
-    assert_eq!(v["change"]["sections"], 6, "{v}");
+    assert_eq!(v["change"]["waiting"], 6, "{v}");
     let waiting: Vec<_> = older(&s.follow_ups(json!({"kinds": "unimplemented"})));
     assert_eq!(waiting.len(), 2, "one for each document");
     assert!(waiting.iter().all(|(_, before)| *before));

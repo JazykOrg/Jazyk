@@ -4,7 +4,7 @@
   "tools": [
     {
       "name": "list_jazyk_skills",
-      "description": "List built-in deferred Jazyk workflow skills, their triggers, required capabilities, the tools each uses, and source paths. Read-only. No graph or setId needed.",
+      "description": "List built-in deferred Jazyk workflow skills, their triggers, required capabilities, what each costs, the tools it uses, and source paths. Read-only. No graph or setId needed.",
       "inputSchema": {
         "type": "object",
         "properties": {},

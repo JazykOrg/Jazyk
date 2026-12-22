@@ -669,7 +669,9 @@ several are open. The compile lifecycle uses the following tools.
 - The write tools stage into the changeset, validated by the same
   [gates](../compiler/graph.md#validation-gates) a session faces, scoped to the
   batch's locality the same way. [`stage`](../compiler/tools.md#compilation-tools) sends
-  several of them in one call, each judged on its own. A mutating reply previews the goals the mutation
+  several of them in one call, each judged on its own, and takes
+  [what one section states](../compiler/tools.md#an-entry-for-a-section) as one entry. A
+  mutating reply previews the goals the mutation
   will open ([bubbling](../compiler/reconciler.md#bubbling)) and re-renders the
   condensed status block.
 - `mark_goal_done({goal, justification, evidence?})` is validated against the goal
@@ -690,7 +692,10 @@ several are open. The compile lifecycle uses the following tools.
   work remains available for repair. It runs the batch gates (every goal resolved or failed,
   coverage contract, stale anchors), commits atomically, writes the journal entry
   with `resolved_goals` and `opened_goals`, and re-derives the board. A gate failure
-  leaves the changeset open and names the repair. The reply is `{committed, next}`,
+  leaves the changeset open and names the repair. `opened` names the goals the commit opened.
+  More than 5 are counted by kind under `openedByKind` instead, because a commit that reads
+  twelve sections opens dozens of judgments and the journal keeps them all. The reply is
+  `{committed, next}`,
   `next` naming the next ready batch by id with its goals, and a `ratificationNote`
   when the commit landed derived facts, saying how many ratify goals they opened and
   that they wait on a human (a session once watched the blocked count climb from 17 to

@@ -2,6 +2,7 @@
 name: bind
 description: "Record implementation and test evidence for compiled requirements in the ledger."
 requiredCapabilities: "binding"
+cost: "Your own work, with a claim and records per entity. Starts no model session."
 tools:
   - binding_tasks
   - begin_binding

@@ -14,7 +14,7 @@ definitions:
     additionalProperties: false
   jazykWorkflowSkill:
     type: object
-    required: [name, description, requiredCapabilities, source]
+    required: [name, description, requiredCapabilities, cost, source]
     properties:
       name:
         type: string
@@ -23,6 +23,13 @@ definitions:
       requiredCapabilities:
         type: string
         description: Capabilities needed to perform the workflow, not granted by reading it
+      cost:
+        type: string
+        description: Whose work the workflow is, and whether it can start model sessions
+      tools:
+        type: array
+        items: {type: string}
+        description: The tools its procedure uses
       source:
         type: string
         description: Reviewable embedded Markdown source path
@@ -1397,6 +1404,16 @@ definitions:
         type: integer
         minimum: 0
         description: The generation the commit produced
+      opened:
+        type: array
+        description: The goals the commit opened, up to 5
+        items:
+          type: string
+      openedByKind:
+        type: object
+        description: How many goals of each kind it opened, when there are more
+        additionalProperties:
+          type: integer
       next:
         type: string
         description: The next ready batch, named
@@ -1588,20 +1605,41 @@ definitions:
         $ref: '#/definitions/stagedEdits'
     additionalProperties: false
   stagedEdits:
-    description: Writes of the open batch in order. Each stands alone; a refused one comes back under rejected
+    description: Writes of the open batch in order. An entry is a tool with its arguments, or a section with everything it states. Each write stands alone; a refused one comes back under rejected
     type: array
     minItems: 1
     items:
       type: object
-      required:
-        - tool
-        - arguments
       properties:
         tool:
           type: string
           description: One of the batch's write tools
         arguments:
           type: object
+        section:
+          type: string
+          description: In place of tool and arguments, the section whose content the entry holds
+        entities:
+          type: array
+          description: Arguments of upsert_entity, with quote in place of mention
+          items:
+            type: object
+        requirements:
+          type: array
+          description: Arguments of upsert_requirement without section. Each can carry criteria, with the arguments of upsert_criterion
+          items:
+            type: object
+        coverage:
+          type: string
+          enum:
+            - covered
+            - non-normative
+        note:
+          type: string
+          description: The note of the coverage mark
+        justification:
+          type: string
+          description: Marks the section's goal done, once none of the entry's writes was refused
       additionalProperties: false
   stageResponse:
     description: Response of stage
@@ -1613,9 +1651,10 @@ definitions:
       accepted:
         type: integer
         minimum: 0
+        description: The writes that were staged, every part of a section entry counted
       results:
         type: array
-        description: The replies of the accepted edits, in order
+        description: The replies of the accepted edits, in order. A section entry answers with the IDs of what it wrote
         items:
           type: object
       rejected:
@@ -1624,12 +1663,15 @@ definitions:
           type: object
           required:
             - edit
-            - tool
             - error
           properties:
             edit:
               type: integer
               minimum: 0
+              description: The entry of edits
+            at:
+              type: string
+              description: The refused part of a section entry, e.g. requirements[2]
             tool:
               type: string
             error:

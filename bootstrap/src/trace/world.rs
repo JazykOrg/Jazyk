@@ -247,6 +247,14 @@ pub struct World {
     pub(super) prose_links: OnceCell<Vec<(String, String)>>,
     // The tests the ledgers ran, by their files.
     pub(super) runs: OnceCell<HashMap<String, Vec<Run>>>,
+    // What the edited files of the last report also implement.
+    pub(super) edited: RefCell<BTreeMap<String, Edited>>,
+}
+
+// The text an edited file implements beside what the change is about, and its tests.
+pub(super) struct Edited {
+    pub places: Vec<String>,
+    pub tests: BTreeSet<String>,
 }
 
 impl World {
@@ -283,6 +291,7 @@ impl World {
             code_names: Default::default(),
             prose_links: Default::default(),
             runs: Default::default(),
+            edited: Default::default(),
         }
     }
 
@@ -493,17 +502,25 @@ impl World {
 
     // The change as every reply names it.
     pub fn change_line(&self) -> Value {
+        let own = self.change.own_sections().count();
         let mut v = json!({
             "root": self.root.to_string_lossy(),
             "base": self.change.diff.base,
-            "sections": self.change.sections.len(),
+            "sections": own,
             "files": self.change.files.len(),
         });
         if self.fresh {
             v["note"] = json!(TEXT.get("first-look"));
-        } else if let Some(own) = &self.change.own {
-            let commits = super::report::listed(&own.commits);
-            v["note"] = json!(TEXT.fill("waiting-text", &[("commits", &commits)]));
+        } else if let Some(commits) = self.change.waiting_commits() {
+            let what = match self.change.sections.len() - own {
+                0 => TEXT.get("waiting-removed").to_string(),
+                1 => TEXT.get("waiting-one").to_string(),
+                n => TEXT.fill("waiting-several", &[("count", &n.to_string())]),
+            };
+            v["waiting"] = json!(self.change.sections.len() - own);
+            let commits = super::report::listed(commits);
+            let about = [("what", what.as_str()), ("commits", &commits)];
+            v["note"] = json!(TEXT.fill("waiting-text", &about));
         } else if self.change.diff.ends && self.change.diff.paths.is_empty() {
             v["note"] = json!(TEXT.get("nothing-uncommitted"));
         }

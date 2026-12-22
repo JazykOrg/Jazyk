@@ -68,20 +68,33 @@ You cannot start a build: the Build button at the top of the page builds the doc
 load what the goals name, stage findings, then done with a one-line summary and final goals claims ({goal, justification, evidence?}) in the same call
 
 <!-- stage-description -->
-Stage several writes of the open batch in one call: edits is an ordered list of {tool, arguments}
-with the batch's write tools, e.g. the entities, the requirements, and the coverage mark of one
-section. A later edit can name an entity an earlier one creates, by its name or by its id, which is
-ent: and the name in kebab case, e.g. ent:quiet-hours. Each stands alone: a refused edit comes back
-under rejected with its index and the others stay staged, so send only that one again. done takes
-the same edits, so the last writes of a batch need no call of their own.
+Stage several writes of the open batch in one call. An entry of edits is {tool, arguments} with one of
+the batch's write tools, or everything one section states: {section, entities, requirements, coverage,
+note, justification}.
+- entities take the arguments of upsert_entity, with quote in place of mention.
+- requirements take those of upsert_requirement without section. Each can carry criteria, with those of
+  upsert_criterion without requirement and section.
+- coverage and note are the mark of set_coverage. justification marks the section's goal done.
+A later write can name an entity an earlier one creates, by its name or by its id, which is ent: and
+the name in kebab case, e.g. ent:quiet-hours. Each write stands alone: a refused one comes back under
+rejected with its place, e.g. requirements[2], and the others stay staged. Send only that one again,
+under its section and with the justification. done takes the same edits, so the last writes of a batch
+need no call of their own.
 
 <!-- stage-refused-several -->
-An edit can be refused because an earlier one was, e.g. when it names an entity nobody created.
+A write can be refused because an earlier one was, e.g. when it names an entity nobody created.
 Repair the first one, then send the others again as they are.
 
 <!-- done-edits-refused -->
-{{{count}}} of the edits were refused, so nothing was committed and no goal was marked. The others are
-staged. Call done again with only the refused edits, repaired, and with the goals.
+Refused writes: {{{count}}}. So nothing was committed and no claim under goals was taken. The others
+are staged. Call done again with only the refused ones, repaired, and with the same goals.
+
+<!-- stage-section-fields -->
+an entry for a section holds {{{known}}}; it does not know {{{unknown}}}. One write of its own is
+{tool, arguments}
+
+<!-- stage-section-goal -->
+no goal of this batch reads {{{section}}}, so there is nothing to mark done. Its goals: {{{goals}}}
 
 <!-- compile-incomplete -->
 compilation incomplete: {{{failed}}} failed goal(s) stand; a change on a goal's subject or a human retry from the board reopens it, and jazyk explain <goal> shows the reason

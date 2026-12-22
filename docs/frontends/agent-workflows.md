@@ -86,10 +86,11 @@ containing document and the available file inventory before proposing a new file
 
 Built-in workflow skills live in [`skills/agent/`](../compiler/skills/agent/).
 They are embedded into the compiler. Each skill's YAML front matter holds its
-name, description, and required capabilities. The main template contains the
-reviewable routing table. Tool descriptions live in
+name, description, required capabilities, and cost. The cost says in one phrase whose
+work the workflow is and whether it can start model sessions, so an agent can tell before
+it reads the skill. The main template contains the reviewable routing table. Tool descriptions live in
 [`agent-skill-tools.json`](../compiler/goals/prompts/conversation/agent-skill-tools.json). `list_jazyk_skills` lists their stable names,
-descriptions, required capabilities, and source paths. `read_jazyk_skill` returns
+descriptions, required capabilities, costs, and source paths. `read_jazyk_skill` returns
 one exact Markdown body. Both tools are read-only, require no document set or
 graph, and remain available during a batch and in restricted servings.
 
@@ -123,10 +124,11 @@ request, and a catalog of about 90 tools costs a model both context and accuracy
   `report_feedback`.
 - Each skill's front matter lists the tools its procedure uses under `tools`.
   `read_jazyk_skill` adds them to the serving's catalog for the rest of the
-  conversation. Its reply names the newly listed tools under `unlocked`, with a
-  note for a client that does not refresh. `list_jazyk_skills` shows each skill's
-  tools. The serving announces the change with `notifications/tools/list_changed`;
-  the embedded agent refreshes its catalog before every model request.
+  conversation. Its reply names the newly listed tools under `unlocked`, in place of the
+  skill's `tools`, with a note for a client that does not refresh. `list_jazyk_skills`
+  shows each skill's tools. The serving announces the change with
+  `notifications/tools/list_changed`; the embedded agent refreshes its catalog before every
+  model request.
 - Related tools travel together: the task tools as one group, `run_tests` with the
   verification tools, the graph write tools with `edit_graph` and `edit_fact`.
 - A text names only tools its reader can see. The main policy, the serving

@@ -2,6 +2,7 @@
 name: generate
 description: "Generate a deliverable from compiled requirements and record it in the ledger."
 requiredCapabilities: "generation and source writes"
+cost: "Your own work, with a claim and records per entity. Starts no model session."
 tools:
   - generation_tasks
   - begin_generation

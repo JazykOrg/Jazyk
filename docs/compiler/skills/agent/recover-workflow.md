@@ -2,6 +2,7 @@
 name: recover-workflow
 description: "Diagnose failed tools, conflicts, interrupted work, or missing prerequisites."
 requiredCapabilities: "relevant inspection and repair tools"
+cost: "Reading and small repairs."
 tools:
   - open_work
   - read_open_work

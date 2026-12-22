@@ -39,7 +39,16 @@ the first look at a project without git: from now on the change is what differs 
 nothing is uncommitted, and this branch has no upstream to compare with: name an older commit as `base` to see what the commits since then did
 
 <!-- waiting-text -->
-includes the text of earlier commits that no code followed yet: {{{commits}}}
+also {{{what}}} from earlier commits that no code followed yet: {{{commits}}}
+
+<!-- waiting-one -->
+1 section
+
+<!-- waiting-several -->
+{{{count}}} sections
+
+<!-- waiting-removed -->
+removed text
 
 <!-- no-document-set -->
 this project selects no documents yet: set one up with init_project or save_document_set
@@ -64,6 +73,12 @@ read the text your edit could touch; there is nothing to record when it still ho
 
 <!-- code-changed-tests-do -->
 read the text your edit could touch and run {{{tests}}}; there is nothing to record when it still holds
+
+<!-- code-changed-many-note -->
+edited files that also implement other text: {{{files}}}
+
+<!-- code-changed-one-of-many -->
+{{{path}}} ({{{places}}})
 
 <!-- quote-changed-note -->
 {{{place}}} no longer says the linked sentence
@@ -523,6 +538,9 @@ a test result is pass or fail, not {{{name}}}
 
 <!-- vouches-for -->
 {{{place}}} changed, and its link also vouches for {{{files}}}, which this call did not name: read them, or unlink what does not belong there
+
+<!-- adds-to -->
+{{{place}}} keeps what its link already named: {{{kept}}}
 
 <!-- keeps-named-tests -->
 {{{place}}} still names only these tests of {{{path}}}: {{{tests}}}. Link another one as {{{path}}}::NAME

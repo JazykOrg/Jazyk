@@ -137,6 +137,12 @@ impl ToolSession {
         })
     }
 
+    /// The goal of this batch that reads a section.
+    pub fn section_goal(&self, section: &str) -> Result<Option<String>, ToolError> {
+        let (doc, section) = self.resolve_section(section)?;
+        Ok(self.scope.section_goal(&doc, &section))
+    }
+
     // Resolve a section argument: either "doc.md#/ref" or a bare "/ref" against the
     // batch's document.
     pub(super) fn resolve_section(&self, section: &str) -> Result<(String, String), ToolError> {

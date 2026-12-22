@@ -328,6 +328,10 @@ impl McpServer {
                         .filter(|t| !before.contains(t) && served.contains(t))
                         .collect();
                     if !unlocked.is_empty() {
+                        // The skill's own list would say the same names again.
+                        if let Some(fields) = value.as_object_mut() {
+                            fields.remove("tools");
+                        }
                         value["unlocked"] = json!(unlocked);
                         value["unlockedNote"] = json!(include_str!(concat!(
                             env!("OUT_DIR"),

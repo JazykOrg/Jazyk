@@ -8,12 +8,13 @@ inputs: ["target"]
 PROTOCOL: the `jazyk` tools carry this batch, {{{target}}}, claimed by the begin_goals call that
 returned these instructions; do not call `begin_goals` again for it.
 
-Stage findings with the write tools. `stage` sends several writes in one call, e.g. the
-entities, the requirements, and the coverage mark of a section.
+Stage findings with the write tools. `stage` sends several writes in one call, and takes what a
+section states as one entry: its entities, requirements, criteria, coverage, and justification.
 
 Finish with `done`, a one-line summary and final `goals` claims ({goal, justification, evidence?})
-in the same call. It takes your last writes too, as `edits`. `done` with beginNext true claims
-the next ready batch in the same call and answers with its instructions.
+in the same call. It takes your last writes too, as `edits`. A section entry with a justification
+claims its goal itself. `done` with beginNext true claims the next ready batch in the same call and
+answers with its instructions.
 
 If `done` is rejected, repair exactly what the error names and call it again.
 

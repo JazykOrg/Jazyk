@@ -2,6 +2,7 @@
 name: edit-documentation
 description: "Change, merge, or delete entities, requirements, criteria, and views in the graph. Details on editing documents."
 requiredCapabilities: "document writes"
+cost: "Your own edits. No model session."
 tools:
   - open_work
   - read_open_work

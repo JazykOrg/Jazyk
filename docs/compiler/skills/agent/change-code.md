@@ -2,6 +2,7 @@
 name: change-code
 description: "Remove a feature, move a responsibility, or change generated files."
 requiredCapabilities: "source reads and writes"
+cost: "Your own edits. No model session."
 tools:
   - generation_tasks
   - begin_generation

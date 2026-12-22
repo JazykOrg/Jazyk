@@ -1053,6 +1053,182 @@ fn done_takes_the_last_writes_of_a_batch() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// What the page of the cart project states, as entries for a section.
+fn cart_sections() -> Value {
+    let (holds, shows) = ("A Cart holds items.", "The Cart shows its items.");
+    let why = "Its one sentence is recorded.";
+    json!([
+        {
+            "section": "docs/shop.md#/shop",
+            "entities": [{"name": "Cart", "quote": holds, "attributes": [{"name": "items", "quote": holds}]}],
+            "requirements": [{"statement": holds, "quote": holds, "entities": ["Cart"]}],
+            "coverage": "covered",
+            "justification": why
+        },
+        {
+            "section": "docs/shop.md#/shop/page",
+            "requirements": [{
+                "statement": shows, "quote": shows, "entities": ["ent:cart"],
+                "criteria": [{"statement": "A Cart with two items shows two lines.", "kind": "positive", "quote": shows}]
+            }],
+            "coverage": "covered",
+            "justification": why
+        }
+    ])
+}
+
+// One entry holds what a section states: its writes face the ordinary gates, and its
+// justification claims the goal. So one call reads a small batch.
+// Mirrors docs/compiler/tools.md#an-entry-for-a-section.
+#[test]
+fn an_entry_holds_what_a_section_states() {
+    let (dir, project, server) = cart_project("section-entry");
+    let opened = super::graph_edits::call(&server, "begin_goals", json!({}));
+    let done = json!({"summary": "Read both.", "edits": cart_sections()});
+    let v = super::graph_edits::call(&server, "done", done);
+    assert_eq!(v["committed"], true, "{v}");
+    let staged = &v["staged"];
+    assert_eq!(staged["accepted"], 6, "every part counts: {v}");
+    assert!(staged.get("rejected").is_none(), "{v}");
+    let (shop, page) = (&staged["results"][0], &staged["results"][1]);
+    assert_eq!(shop["entities"], json!(["ent:cart"]), "{v}");
+    assert_eq!(shop["coverage"], "covered", "{v}");
+    assert!(shop.get("criteria").is_none(), "{v}");
+    assert_eq!(page["criteria"].as_array().unwrap().len(), 1, "{v}");
+    let goals: Vec<_> = opened["goals"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|g| &g["id"])
+        .collect();
+    assert_eq!(vec![&shop["goal"], &page["goal"]], goals, "{v}");
+
+    let graph = Store::load(&project.out).graph;
+    assert_eq!(graph.requirements.len(), 2);
+    let (id, criterion) = graph.criteria.first_key_value().unwrap();
+    assert_eq!(json!([id]), page["criteria"], "{v}");
+    assert_eq!(json!([criterion.requirement]), page["requirements"], "{v}");
+    let cart = &graph.entities["ent:cart"];
+    assert_eq!(cart.mentions[0].quote, "A Cart holds items.");
+    assert_eq!(cart.attributes[0].name, "items");
+    assert!(v["verdict"].as_str().unwrap().starts_with("converged"));
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// A refused part names its place and holds back the claim of its section. It is sent again
+// alone, and a refused requirement takes its criteria with it.
+// Mirrors docs/compiler/tools.md#an-entry-for-a-section.
+#[test]
+fn a_refused_part_of_a_section_is_sent_again_alone() {
+    let (dir, project, server) = cart_project("section-refused");
+    let stage = |edits: Value| super::graph_edits::call(&server, "stage", json!({"edits": edits}));
+    // A document of the next batch.
+    crate::vfs::write(dir.join("docs/terms.md"), "# Terms\n\nA Cart is one.\n").unwrap();
+    super::graph_edits::call(&server, "begin_goals", json!({}));
+    let mut edits = cart_sections();
+    let sound = edits[1]["requirements"][0].clone();
+    edits[1]["requirements"][0]["quote"] = json!("The Cart hides its items.");
+    let v = stage(edits);
+    assert_eq!(v["accepted"], 4, "{v}");
+    let refused = v["rejected"].as_array().unwrap();
+    assert_eq!(refused.len(), 1, "the claim is not tried: {v}");
+    assert_eq!(refused[0]["edit"], 1, "{v}");
+    assert_eq!(refused[0]["at"], "requirements[0]", "{v}");
+    assert_eq!(refused[0]["tool"], "upsert_requirement", "{v}");
+    assert!(v["results"][0]["goal"].is_string(), "{v}");
+    let page = &v["results"][1];
+    assert_eq!(page["coverage"], "covered", "{v}");
+    assert!(page.get("goal").is_none() && page.get("criteria").is_none());
+
+    // A refused criterion goes again within its requirement, which stays as it is.
+    let section = "docs/shop.md#/shop/page";
+    let again = |requirement: &Value| {
+        stage(
+            json!([{"section": section, "requirements": [requirement], "justification": "It is recorded now."}]),
+        )
+    };
+    let mut vague = sound.clone();
+    vague["criteria"][0]["kind"] = json!("example");
+    let v = again(&vague);
+    assert_eq!(v["rejected"][0]["at"], "requirements[0].criteria[0]", "{v}");
+    let first = v["results"][0]["requirements"].clone();
+    let v = again(&sound);
+    assert_eq!(v["accepted"], 2, "{v}");
+    assert_eq!(v["results"][0]["requirements"], first, "{v}");
+    assert!(v["results"][0]["goal"].is_string(), "{v}");
+    assert!(Store::load(&project.out).graph.requirements.is_empty());
+
+    // What an entry does not know, and a section that no goal of the batch reads.
+    let v = stage(json!([
+        {"section": section, "requirement": []},
+        {"section": "docs/terms.md#/terms", "justification": "Nothing is there."}
+    ]));
+    assert_eq!((&v["accepted"], &v["results"]), (&json!(0), &json!([])));
+    let why = v["rejected"][0]["error"]["message"].as_str().unwrap();
+    assert!(why.contains("does not know requirement.") && why.contains("requirements, coverage"));
+    assert_eq!(v["rejected"][1]["at"], "justification", "{v}");
+    assert_eq!(v["rejected"][1]["error"]["rule"], "unknown-goal", "{v}");
+    let v = super::graph_edits::call(&server, "done", json!({"summary": "Read both."}));
+    assert_eq!(v["committed"], true, "{v}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// A commit that opens many judgments counts them by kind, and the journal names them all.
+// Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+#[test]
+fn a_commit_counts_the_goals_it_opened_when_they_are_many() {
+    let (dir, project, server) = cart_project("opened-by-kind");
+    let names = ["Cart", "Order", "Invoice", "Refund", "Parcel", "Voucher"];
+    let line = |name: &str| format!("The {name} carries a date.");
+    let text: Vec<_> = names.iter().map(|name| line(name)).collect();
+    let text = format!("# Shop\n\n{}\n", text.join(" "));
+    crate::vfs::write(dir.join("docs/shop.md"), text).unwrap();
+    super::graph_edits::call(&server, "begin_goals", json!({}));
+    let entity = |name: &&str| json!({"name": name, "quote": line(name)});
+    let requirement =
+        |name: &&str| json!({"statement": line(name), "quote": line(name), "entities": [name]});
+    let edits = json!([{
+        "section": "docs/shop.md#/shop",
+        "entities": names.iter().map(entity).collect::<Vec<_>>(),
+        "requirements": names.iter().map(requirement).collect::<Vec<_>>(),
+        "coverage": "covered",
+        "justification": "Each sentence is a requirement."
+    }]);
+    let done = json!({"summary": "Read it.", "edits": edits});
+    let v = super::graph_edits::call(&server, "done", done);
+    let kinds = v["openedByKind"].as_object().unwrap();
+    let count: u64 = kinds.values().filter_map(Value::as_u64).sum();
+    assert!(v.get("opened").is_none() && count > 5, "{v}");
+    let journal = crate::layout::journal_file(&project.out, v["generation"].as_u64().unwrap());
+    let entry = crate::vfs::read_to_string(journal).unwrap();
+    let named = entry.split("opened_goals:").nth(1).unwrap();
+    assert_eq!(named.matches("goal: ").count() as u64, count, "{entry}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// The reason a section states nothing is its claim and the note of its mark.
+// Mirrors docs/compiler/tools.md#an-entry-for-a-section.
+#[test]
+fn a_section_that_states_nothing_needs_one_reason() {
+    let writes = |entry: Value| crate::tools::section_writes(&entry).unwrap();
+    let mut entry = json!({"section": "docs/shop.md#/shop", "coverage": "non-normative", "justification": "It greets."});
+    assert_eq!(writes(entry.clone())[0].arguments["note"], "It greets.");
+    entry["note"] = json!("Only a greeting.");
+    assert_eq!(
+        writes(entry.clone())[0].arguments["note"],
+        "Only a greeting."
+    );
+    entry["coverage"] = json!("covered");
+    entry.as_object_mut().unwrap().remove("note");
+    assert!(writes(entry)[0].arguments["note"].is_null());
+    // A single item counts as a list of one, and a derived fact gets no section.
+    let derived =
+        json!({"section": "s", "requirements": {"statement": "x", "provenance": {"derived": {}}}});
+    let writes = writes(derived);
+    assert_eq!(writes[0].at, "requirements");
+    assert!(writes[0].arguments.get("section").is_none());
+}
+
 // A compile an agent runs ends when the graph reflects the documents: the checks ran, the
 // verdict is on record, and nothing of the backlog is claimed. The backlog reads as such,
 // and a batch the agent opens for it goes on through it.

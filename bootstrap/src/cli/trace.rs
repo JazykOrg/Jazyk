@@ -310,7 +310,9 @@ fn background_text(v: &Value) -> String {
     }
     if let Some(n) = count("human") {
         let one = if n == 1 { "question" } else { "questions" };
-        out.push_str(&format!("waiting for a person: {n} {one} (jazyk answer)\n"));
+        out.push_str(&format!(
+            "waiting for a person: {n} {one} (jazyk answer lists them)\n"
+        ));
     }
     out
 }
@@ -399,7 +401,7 @@ fn section_text(v: &Value) -> String {
         }
         let tests = tests_text(&l["tests"]);
         if !tests.is_empty() {
-            out.push_str(&format!("  tests: {tests}"));
+            out.push_str(&format!("  linked tests: {tests}"));
         }
         out.push('\n');
         if let Some(quote) = l["quote"].as_str() {
@@ -649,6 +651,10 @@ fn sync_text(v: &Value) -> String {
             out.push_str(&format!("; {repair}"));
         }
         out.push('\n');
+    }
+    for new in list(&v["newFiles"]) {
+        let files = joined(&new["files"]);
+        out.push_str(&format!("new in {}: {files}\n", s(&new["component"])));
     }
     out.push_str(&change_line(&v["change"]));
     out.push('\n');
@@ -1154,6 +1160,7 @@ mod tests {
             "change": {"base": "main", "sections": 1, "files": 1},
             "recorded": {"links": 1, "questions": 1},
             "notes": ["a.md still names only these tests"],
+            "newFiles": [{"component": "ent:clock", "files": ["bell.py", "ring.py"]}],
             "followUps": {"counts": counts, "top": []},
             "background": {"judgment": 2},
         }));
@@ -1161,6 +1168,7 @@ mod tests {
             text,
             "recorded in .jazyk/, commit it with your change: 1 link, 1 question\n\
              note: a.md still names only these tests\n\
+             new in ent:clock: bell.py, ring.py\n\
              change against main: 1 section, 1 source file\n\
              follow-ups: none\n\
              left for the compiler, which also looks for contradictions: 2 to judge\n"
@@ -1203,7 +1211,7 @@ mod tests {
             "1 milder one not listed: jazyk follow-ups\n\
              answered by a person, for an agent to act on:\n{}\
              3 follow-ups outside the change: jazyk follow-ups --all\n\
-             waiting for a person: 1 question (jazyk answer)\n",
+             waiting for a person: 1 question (jazyk answer lists them)\n",
             shown("diag:question-2")
         );
         assert!(text.ends_with(&rest), "{text}");

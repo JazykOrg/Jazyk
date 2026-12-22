@@ -2,6 +2,7 @@
 name: execute-task
 description: "Inspect and execute the requested task under its approval and cost rules."
 requiredCapabilities: "task execution"
+cost: "What the task runs, which can cost money."
 tools:
   - task_context
   - update_tasks

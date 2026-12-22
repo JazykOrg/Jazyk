@@ -29,12 +29,23 @@ pub(crate) fn done_parameters(begin_next: bool) -> Value {
     obj(properties, &["summary"])
 }
 
-/// The writes `stage` takes, and `done` over MCP beside its claims.
-/// Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+/// The writes `stage` takes, and `done` over MCP beside its claims: a tool with its
+/// arguments, or what a section states. One object holds both, because some clients refuse
+/// alternatives in a schema.
+/// Mirrors docs/compiler/tools.md#an-entry-for-a-section.
 pub(crate) fn staged_edits() -> Value {
     json!({"type": "array", "minItems": 1, "items": obj(
-        json!({"tool": {"type": "string", "description": "one of the batch's write tools"}, "arguments": {"type": "object"}}),
-        &["tool", "arguments"],
+        json!({
+            "tool": {"type": "string", "description": "one of the batch's write tools"},
+            "arguments": {"type": "object"},
+            "section": {"type": "string", "description": "in place of tool and arguments: the section whose content the entry holds"},
+            "entities": {"type": "array", "items": {"type": "object"}, "description": "what the write of an entity takes, with quote in place of mention"},
+            "requirements": {"type": "array", "items": {"type": "object"}, "description": "what the write of a requirement takes, without section; the criteria it states go inside as criteria"},
+            "coverage": {"type": "string", "enum": SETTABLE_COVERAGE},
+            "note": {"type": "string", "description": "the note of the coverage mark"},
+            "justification": {"type": "string", "description": "marks the section's goal done"}
+        }),
+        &[],
     )})
 }
 

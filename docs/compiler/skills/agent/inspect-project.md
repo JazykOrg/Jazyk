@@ -2,6 +2,7 @@
 name: inspect-project
 description: "Inspect project questions, code, docs, reviews, and status without changing them."
 requiredCapabilities: "read"
+cost: "Reading only."
 tools:
   - await_changes
   - inspect_asset_link

@@ -179,6 +179,15 @@ impl WorkScope {
             .collect()
     }
 
+    // The goal that reads a section.
+    pub fn section_goal(&self, doc: &str, section: &str) -> Option<String> {
+        let reads = |g: &&GoalScope| {
+            g.doc.as_deref() == Some(doc) && g.sections.iter().any(|held| held == section)
+        };
+        let goal = self.reconcile_scopes().into_iter().find(reads)?;
+        Some(goal.goal.clone())
+    }
+
     // The document a place-anchors goal decides.
     pub fn place_doc(&self) -> Option<String> {
         self.goals

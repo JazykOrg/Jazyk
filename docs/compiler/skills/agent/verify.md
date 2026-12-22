@@ -2,6 +2,7 @@
 name: verify
 description: "Run tests or judge observable criteria and record current evidence."
 requiredCapabilities: "verification or authorized test execution"
+cost: "Test runs. Judging a criterion is your own work."
 tools:
   - verification_tasks
   - begin_verification

@@ -813,10 +813,11 @@ fn skill_gated_chat_catalog_grows_by_read_skills() {
         )
         .unwrap();
     let body: Value = serde_json::from_str(read["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert!(body["tools"]
+    assert!(body["unlocked"]
         .as_array()
         .unwrap()
         .contains(&json!("run_task")));
+    assert!(body.get("tools").is_none(), "the same names twice: {body}");
     let grown = tool_names(&gated);
     assert!(grown.iter().any(|n| n == "run_task"));
     assert!(!grown.iter().any(|n| n == "upsert_entity"));

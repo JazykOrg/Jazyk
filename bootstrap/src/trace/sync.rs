@@ -2,7 +2,7 @@
 // stands alone: a valid one is recorded, an invalid one comes back with its repair.
 // Mirrors docs/compiler/trace.md#sync.
 use super::authority::{self, Filed};
-use super::change::is_under;
+use super::change::{is_under, How};
 use super::files::is_test;
 use super::items::{self, components_dir, fold, links_dir, Anchor, Link, LinkTest, Mapping};
 use super::links::{Holder, Intent, Status};
@@ -32,6 +32,8 @@ const KEYS: [&str; 11] = [
 
 // How many confirmed places one reply names.
 const CONFIRMED: usize = 20;
+// How many components one reply names with new files, and how many files of each.
+const NEW_FILES: usize = 5;
 
 // Records requirements as one conversational graph edit of a set, each by the arguments of
 // `upsert_requirement`. The serving that answers the call supplies it.
@@ -289,6 +291,10 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
     if !books.rejected.is_empty() {
         v["rejected"] = json!(books.rejected);
     }
+    let placed = new_files(&world);
+    if !placed.is_empty() {
+        v["newFiles"] = json!(placed);
+    }
     v["followUps"] = world.digest(&mine);
     super::lists::note_answers(&all, &mut v);
     if let Some(left) = world.background() {
@@ -300,6 +306,28 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
         world.remember_asked(&asked)?;
     }
     Ok(v)
+}
+
+// The source files the change added to components, under them.
+// Mirrors docs/compiler/trace.md#sync.
+fn new_files(world: &World) -> Vec<Value> {
+    let mut held: BTreeMap<String, Vec<&str>> = BTreeMap::new();
+    for (path, how) in &world.change.files {
+        if *how != How::Added || is_test(path) {
+            continue;
+        }
+        if let Some(owner) = world.owner(path) {
+            let component = world.wire(owner.set, &owner.id);
+            held.entry(component).or_default().push(path);
+        }
+    }
+    let shown = held.into_iter().take(NEW_FILES);
+    shown
+        .map(|(component, mut files)| {
+            files.truncate(NEW_FILES);
+            json!({"component": component, "files": files})
+        })
+        .collect()
 }
 
 // Say where each suggested text goes, how code is linked to it, and which confirmed
@@ -429,6 +457,24 @@ fn record_link(
             let mut link = held.clone();
             link.files.retain(|path, _| !state.gone.contains(path));
             link.tests.retain(|t| !state.gone.contains(&t.path));
+            let asked = |path: &str| state.intent == Intent::Changed && others.contains(&path);
+            let kept: Vec<String> = link
+                .files
+                .keys()
+                .filter(|path| !files.contains(path) && !asked(path))
+                .cloned()
+                .chain(
+                    link.tests
+                        .iter()
+                        .filter(|t| !files.contains(&t.path) && !tests.iter().any(|n| names(n, t)))
+                        .map(|t| test_label(&t.path, t.name.as_deref().unwrap_or_default())),
+                )
+                .collect();
+            if !kept.is_empty() {
+                let place = found.anchor.label();
+                let about = [("place", place.as_str()), ("kept", &listed(&kept))];
+                books.notes.push(TEXT.fill("adds-to", &about));
+            }
             link
         }
         None => Link::at(&found.anchor),
@@ -480,6 +526,11 @@ fn record_link(
     }
     books.put_link(world, set, &id, Some(link));
     confirm_link(world, books, set, &id).map(|_| ())
+}
+
+// Whether two entries of a link name the same test.
+fn names(a: &LinkTest, b: &LinkTest) -> bool {
+    a.path == b.path && a.name == b.name
 }
 
 // One test of a link: its file, its name in it, and how it last ran.

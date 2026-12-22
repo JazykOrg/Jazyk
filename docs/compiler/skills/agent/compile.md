@@ -2,6 +2,7 @@
 name: compile
 description: "Compile documentation into the semantic graph and resolve reconciliation goals."
 requiredCapabilities: "compile orchestration or goal loop"
+cost: "A few sections are your own work, batch by batch. A build starts model sessions. Only when asked."
 tools:
   - open_work
   - read_open_work
@@ -79,26 +80,30 @@ that merely reading this skill enables a build.
 2. `begin_goals` opens the next ready batch, or the assigned one. Its reply holds the
    sections, the contract, the skills, and the gate. Follow them. It says a contract or a
    skill once, and later batches refer to it.
-3. Search before you create graph facts. Then write what the sections say with one `stage`
-   call: their entities, their requirements, and their coverage. Each entry stands alone, so
-   send only a refused one again. `load`, `expand`, `unload`, and `graph_status` manage the
-   context.
-4. `done` validates and commits the batch. It takes the same writes as `edits`, so a small
-   batch needs no `stage`. Give every goal its evidence or a one-line
-   justification there under `goals`, or earlier with `mark_goal_done`. Use
+3. Search before you create graph facts. Then write what the sections say, one entry per
+   section: its entities, its requirements with their stated criteria, its coverage, and the
+   justification that claims its goal. Each write stands alone, so send only a refused one
+   again. `load`, `expand`, `unload`, and `graph_status` manage the context.
+4. `done` validates and commits the batch. It takes the entries as `edits`. A larger batch can
+   send some earlier with `stage`. A goal that no entry claims gets its evidence or a
+   one-line justification under `goals`, or earlier with `mark_goal_done`. Use
    `mark_goal_failed` for a concrete failure. With `beginNext: true` the reply opens the next
    batch.
 5. The verdict reads `converged` once the graph reflects the documents, and `done` claims
    nothing more. Judgment and restructuring still open are its backlog. Stop there unless the
    user asked to work the backlog too. A later build takes it.
+6. When you noticed that two documents disagree, leave it as a question with `sync` before
+   you stop, and name it in your answer. Nothing else keeps it until somebody works the
+   backlog.
 
 Continue only within the requested compile scope. Use `abandon_goals` to release unfinished
 work when it cannot continue.
 
 ## Limits
 
-- Criteria, binding, and generation are not part of a compile. They start when the user asks
-  for them. A gap between the documents and the code is no reason to start them.
+- A criterion that a section states is extracted with that section. Deriving further criteria,
+  binding, and generation are not part of a compile. They start when the user asks for them. A
+  gap between the documents and the code is no reason to start them.
 - When document writes are available, use the
   [edit-documentation skill](./edit-documentation.md) for an authorized wording repair to an
   identified quoted requirement before opening a compile batch. Check that other sources

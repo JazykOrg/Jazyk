@@ -267,7 +267,7 @@ impl Skill {
         let (mut metadata, _) = crate::agent_context::front_matter(self.body)
             .ok_or_else(|| format!("invalid built-in skill front matter: {}", self.source))?;
         if metadata["name"] != self.name
-            || !["description", "requiredCapabilities"]
+            || !["description", "requiredCapabilities", "cost"]
                 .iter()
                 .all(|key| metadata[*key].as_str().is_some_and(|s| !s.is_empty()))
         {

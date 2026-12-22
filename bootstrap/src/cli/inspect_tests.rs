@@ -49,7 +49,7 @@ fn meters_are_one_line_each_and_empty_ones_are_left_out() {
         render_meters(&full),
         "extraction: 96% (185 of 193 sections)\n\
          links: 41 current, 3 to review, 1 broken\n\
-         backlog: 11 to judge, 6 to restructure (5 of them optional)\n\
+         backlog: 12, and 5 optional (11 to judge, 6 to restructure)\n\
          waits on a person: 12 proposals in 3 documents, 2 questions, 1 suggestion\n\
          follow-ups: 1 error, 4 warnings, 9 info (`jazyk follow-ups --all`)\n"
     );
@@ -64,6 +64,14 @@ fn meters_are_one_line_each_and_empty_ones_are_left_out() {
         render_meters(&quiet),
         "extraction: 100% (1 of 1 section)\nwaits on a person: 1 proposal\n"
     );
+    let backlog = |judgment: u64, restructuring: u64, optional: u64| {
+        let mut meters = quiet.clone();
+        meters["backlog"] = json!({"judgment": judgment, "restructuring": restructuring,
+            "optional": optional});
+        render_meters(&meters).lines().nth(1).unwrap().to_string()
+    };
+    assert_eq!(backlog(3, 0, 0), "backlog: 3 to judge");
+    assert_eq!(backlog(0, 4, 4), "backlog: 4 optional (4 to restructure)");
     assert_eq!(render_meters(&serde_json::Value::Null), "");
 }
 

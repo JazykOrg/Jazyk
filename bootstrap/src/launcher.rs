@@ -417,8 +417,8 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              open. Without options it only lists. Starts no session.\n\n\
              options:\n  \
              --link INTENT=FILE      link a section (doc.md#section), a document, or a\n                          \
-             requirement to files; a test file is recorded as a test, and\n                          \
-             FILE::NAME as one test in it\n  \
+             requirement to files, beside the ones it is linked to; a test\n                          \
+             file is recorded as a test, and FILE::NAME as one test in it\n  \
              --component NAME=GLOB   map a component to the source paths it owns; NAME is an\n                          \
              entity, or the design section that describes the component\n  \
              --confirm change|ID     say that the code implements the text as both stand:\n                          \

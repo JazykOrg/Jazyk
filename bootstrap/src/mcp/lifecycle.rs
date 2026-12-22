@@ -1,4 +1,5 @@
 use super::*;
+use crate::tools::ToolError;
 use std::path::Path;
 
 struct CheckpointBoard {
@@ -34,8 +35,8 @@ fn write_tools(kinds: &[String]) -> Vec<&'static str> {
 }
 
 // The refusal of a write that no goal of the batch may make.
-pub(super) fn not_of_batch(tool: &str, kinds: &[String]) -> crate::tools::ToolError {
-    crate::tools::ToolError::new(
+pub(super) fn not_of_batch(tool: &str, kinds: &[String]) -> ToolError {
+    ToolError::new(
         "wrong-toolset",
         format!(
             "`{tool}` is not part of a {} batch; this batch's write tools: {}",
@@ -43,6 +44,172 @@ pub(super) fn not_of_batch(tool: &str, kinds: &[String]) -> crate::tools::ToolEr
             write_tools(kinds).join(", ")
         ),
     )
+}
+
+// The writes of one `stage` call: what was accepted, what was refused, and what the batch
+// says once for all of them. Mirrors docs/compiler/tools.md#compilation-tools.
+#[derive(Default)]
+struct Staging {
+    accepted: usize,
+    results: Vec<Value>,
+    rejected: Vec<Value>,
+    opens: Vec<Value>,
+    status: Value,
+}
+
+impl Staging {
+    // One write, under the gates of a call of its own.
+    fn write(
+        &mut self,
+        session: &mut ToolSession,
+        tool: &str,
+        arguments: &Value,
+    ) -> Result<Value, ToolError> {
+        let kinds = session.scope.kinds();
+        if !write_tools(&kinds).contains(&tool) {
+            return Err(not_of_batch(tool, &kinds));
+        }
+        if !arguments.is_object() {
+            let why = "arguments must be an object".into();
+            return Err(ToolError::new("bad-args", why));
+        }
+        let reply = self.run(session, tool, arguments)?;
+        self.accepted += 1;
+        Ok(reply)
+    }
+
+    fn run(
+        &mut self,
+        session: &mut ToolSession,
+        tool: &str,
+        arguments: &Value,
+    ) -> Result<Value, ToolError> {
+        let mut reply = session.dispatch(tool, arguments)?;
+        if let Some(fields) = reply.as_object_mut() {
+            let opens = fields.remove("opens");
+            for goal in opens.iter().flat_map(Value::as_array).flatten() {
+                if !self.opens.contains(goal) {
+                    self.opens.push(goal.clone());
+                }
+            }
+            if let Some(status) = fields.remove("status") {
+                self.status = status;
+            }
+            fields.remove("opensRepeated");
+        }
+        Ok(reply)
+    }
+
+    fn refuse(&mut self, edit: usize, at: &str, tool: &str, why: ToolError) {
+        let mut entry = why.to_value();
+        entry["edit"] = json!(edit);
+        for (key, value) in [("at", at), ("tool", tool)] {
+            if !value.is_empty() {
+                entry[key] = json!(value);
+            }
+        }
+        self.rejected.push(entry);
+    }
+
+    // Everything one section states, and then the claim of its goal.
+    // Mirrors docs/compiler/tools.md#an-entry-for-a-section.
+    fn section(&mut self, session: &mut ToolSession, edit: usize, entry: &Value) {
+        let writes = match crate::tools::section_writes(entry) {
+            Ok(writes) => writes,
+            Err(unknown) => {
+                let known = crate::tools::SECTION_FIELDS.join(", ");
+                let fields = [("known", known.as_str()), ("unknown", &unknown)];
+                let why = SERVING.fill("stage-section-fields", &fields);
+                return self.refuse(edit, "", "", ToolError::new("bad-args", why));
+            }
+        };
+        let (accepted, refused) = (self.accepted, self.rejected.len());
+        let mut result = json!({"section": entry["section"]});
+        let mut ids: Vec<Value> = Vec::new();
+        for write in writes {
+            let mut arguments = write.arguments;
+            if let (Some(of), Some(fields)) = (write.of, arguments.as_object_mut()) {
+                if ids[of].is_null() {
+                    // It goes again with its requirement, which was refused.
+                    ids.push(Value::Null);
+                    continue;
+                }
+                fields.insert("requirement".into(), ids[of].clone());
+            }
+            let mut reply = match self.write(session, write.tool, &arguments) {
+                Ok(reply) => reply,
+                Err(why) => {
+                    self.refuse(edit, &write.at, write.tool, why);
+                    ids.push(Value::Null);
+                    continue;
+                }
+            };
+            ids.push(reply["id"].clone());
+            if write.list == "coverage" {
+                result["coverage"] = arguments["state"].clone();
+            } else {
+                push(&mut result[write.list], reply["id"].clone());
+            }
+            if let Some(more) = reply.as_object_mut() {
+                more.retain(|key, _| !["id", "created", "updated", "set"].contains(&key.as_str()));
+                if !more.is_empty() {
+                    more.insert("at".into(), json!(write.at));
+                    push(&mut result["notes"], reply);
+                }
+            }
+        }
+        let justified = entry["justification"].as_str().map(str::trim);
+        if let Some(why) = justified.filter(|why| !why.is_empty() && self.rejected.len() == refused)
+        {
+            match self.claim(session, entry["section"].as_str().unwrap_or_default(), why) {
+                Ok(goal) => result["goal"] = json!(goal),
+                Err(why) => self.refuse(edit, "justification", "mark_goal_done", why),
+            }
+        }
+        if self.accepted > accepted || !result["goal"].is_null() {
+            self.results.push(result);
+        }
+    }
+
+    fn claim(
+        &mut self,
+        session: &mut ToolSession,
+        section: &str,
+        why: &str,
+    ) -> Result<String, ToolError> {
+        let Some(goal) = session.section_goal(section)? else {
+            let goals = session.scope.goal_ids().join(", ");
+            let fields = [("section", section), ("goals", goals.as_str())];
+            let why = SERVING.fill("stage-section-goal", &fields);
+            return Err(ToolError::new("unknown-goal", why));
+        };
+        let claim = json!({"goal": goal, "justification": why});
+        self.run(session, "mark_goal_done", &claim)?;
+        Ok(goal)
+    }
+
+    fn reply(self) -> Value {
+        let mut reply = json!({"accepted": self.accepted, "results": self.results});
+        if self.rejected.len() > 1 {
+            reply["note"] = json!(SERVING.get("stage-refused-several"));
+        }
+        for (key, list) in [("rejected", self.rejected), ("opens", self.opens)] {
+            if !list.is_empty() {
+                reply[key] = json!(list);
+            }
+        }
+        if !self.status.is_null() {
+            reply["status"] = self.status;
+        }
+        reply
+    }
+}
+
+fn push(list: &mut Value, item: Value) {
+    match list {
+        Value::Array(items) => items.push(item),
+        list => *list = json!([item]),
+    }
 }
 
 // The structured opening carries the same evidence as the session snapshot.
@@ -682,61 +849,23 @@ impl McpServer {
 
     fn stage_into(&self, o: &mut OpenBatch, edits: &Value) -> Value {
         let Some(edits) = edits.as_array().filter(|edits| !edits.is_empty()) else {
-            return json!({"error": {"rule": "bad-args", "message": "edits must be a non-empty list of {tool, arguments}"}});
+            return json!({"error": {"rule": "bad-args", "message": "edits must be a non-empty list of {tool, arguments} or of entries for a section"}});
         };
-        let kinds = o.session.scope.kinds();
-        let allowed = write_tools(&kinds);
         o.rounds += 1;
         crate::control::refresh_lease(&self.out, &o.id, &self.worker_id());
-        let (mut results, mut rejected) = (Vec::new(), Vec::new());
-        let (mut opens, mut status): (Vec<Value>, Value) = Default::default();
+        let mut staging = Staging::default();
         for (index, edit) in edits.iter().enumerate() {
+            if crate::tools::is_section(edit) {
+                staging.section(&mut o.session, index, edit);
+                continue;
+            }
             let tool = edit["tool"].as_str().unwrap_or_default();
-            let result = if !allowed.contains(&tool) {
-                Err(not_of_batch(tool, &kinds))
-            } else if !edit["arguments"].is_object() {
-                Err(crate::tools::ToolError::new(
-                    "bad-args",
-                    "arguments must be an object".into(),
-                ))
-            } else {
-                o.session.dispatch(tool, &edit["arguments"])
-            };
-            match result {
-                Ok(mut reply) => {
-                    if let Some(fields) = reply.as_object_mut() {
-                        for goal in fields.remove("opens").iter().flat_map(Value::as_array) {
-                            for goal in goal {
-                                if !opens.contains(goal) {
-                                    opens.push(goal.clone());
-                                }
-                            }
-                        }
-                        status = fields.remove("status").unwrap_or(status);
-                        fields.remove("opensRepeated");
-                    }
-                    results.push(reply);
-                }
-                Err(why) => {
-                    let mut entry = json!({"edit": index, "tool": tool});
-                    entry["error"] = why.to_value()["error"].take();
-                    rejected.push(entry);
-                }
+            match staging.write(&mut o.session, tool, &edit["arguments"]) {
+                Ok(reply) => staging.results.push(reply),
+                Err(why) => staging.refuse(index, "", tool, why),
             }
         }
-        let mut reply = json!({"accepted": results.len(), "results": results});
-        if rejected.len() > 1 {
-            reply["note"] = json!(SERVING.get("stage-refused-several"));
-        }
-        for (key, list) in [("rejected", rejected), ("opens", opens)] {
-            if !list.is_empty() {
-                reply[key] = json!(list);
-            }
-        }
-        if !status.is_null() {
-            reply["status"] = status;
-        }
-        reply
+        staging.reply()
     }
 
     // The `done` tool: run the batch gates, commit atomically, re-derive the board,
@@ -1206,7 +1335,17 @@ impl McpServer {
             ));
         }
         if !opened.is_empty() {
-            reply["opened"] = json!(opened.iter().map(|x| x.goal.clone()).collect::<Vec<_>>());
+            if opened.len() <= crate::limits::OPENED_IN_REPLY {
+                reply["opened"] = json!(opened.iter().map(|x| &x.goal).collect::<Vec<_>>());
+            } else {
+                let mut kinds: BTreeMap<&str, usize> = BTreeMap::new();
+                for goal in board.open_goals() {
+                    if opened.iter().any(|x| x.goal == goal.id) {
+                        *kinds.entry(goal.kind.as_str()).or_default() += 1;
+                    }
+                }
+                reply["openedByKind"] = json!(kinds);
+            }
             if let Some(g) = generation {
                 s.record_opened_goals(g, opened);
             }

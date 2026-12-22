@@ -736,12 +736,13 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   one call per fact once made ninety calls for twelve short sections, and wrote scripts to
   send them.
   - `edits` is an ordered list of `{tool, arguments}` with the batch's write tools.
-  - Each entry stands alone and faces the gates it faces as a call of its own. `results`
+  - An entry can instead hold [what one section states](#an-entry-for-a-section).
+  - Each write stands alone and faces the gates it faces as a call of its own. `results`
     holds the replies of the accepted ones in order. A refused one stages nothing and comes
-    back under `rejected`, as `{edit, tool, error}` with its zero-based index. The others
-    stay staged. When several are refused, `note` says that an earlier one can be the reason
-    for a later one, e.g. an entity that nobody created.
-  - A later entry can name an entity an earlier one creates, by its name or by the id it will
+    back under `rejected`, as `{edit, at?, tool, error}` with the zero-based index of its
+    entry. The others stay staged. When several are refused, `note` says that an earlier one
+    can be the reason for a later one, e.g. an entity that nobody created.
+  - A later write can name an entity an earlier one creates, by its name or by the id it will
     get, `ent:` and the name in kebab case.
   - `opens` lists the goals all of them will open, and the status block comes once.
   - A session's own serving does not list it, because its batch comes with the toolset the
@@ -757,10 +758,51 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   verdict and the generation rows that became ready.
   - `edits` takes the last writes in the shape `stage` takes, so a small batch needs one
     call. They are staged first, and `staged` answers for them as `stage` does. When one is
-    refused nothing is committed and no goal is marked. The accepted ones stay staged, so
-    the next `done` sends only the refused ones again.
+    refused nothing is committed and no claim under `goals` is taken. The accepted ones stay
+    staged, so the next `done` sends only the refused ones again.
 - `abandon_goals({reason})`: discard the selected own changeset. Its goals remain
   derivable. Only an identity-only lifecycle receipt remains.
+
+### An entry for a section
+
+An entry of `edits` can hold everything one section states:
+`{section, entities?, requirements?, coverage?, note?, justification?}` in place of
+`{tool, arguments}`. It stands for the ordinary calls, in this order, so every gate applies.
+An agent that read twelve sections once wrote a script, because every call repeated the
+section and every claim repeated the goal. E.g.:
+
+```json
+{
+  "section": "docs/orders.md#/orders/totals",
+  "entities": [{"name": "Order", "quote": "An order carries a total."}],
+  "requirements": [{
+    "statement": "An order carries a total.",
+    "quote": "An order carries a total.",
+    "entities": ["Order"]
+  }],
+  "coverage": "covered",
+  "justification": "The one sentence of the section is a requirement."
+}
+```
+
+- `entities` take the arguments of `upsert_entity`, with a `quote` from the section in place
+  of `mention`. An attribute can carry a `quote` in place of its `provenance`.
+- `requirements` take the arguments of `upsert_requirement` without `section`. Each can carry
+  `criteria`, which take the arguments of `upsert_criterion` without `requirement` and
+  `section`. So a criterion the section states needs no second call for the ID of its
+  requirement.
+- `coverage` and `note` are the `state` and the `note` of `set_coverage`. A `non-normative`
+  section without a `note` takes the `justification` for it.
+- `justification` marks the section's goal done, as `mark_goal_done` does. The entry claims it
+  after its writes, and only when none of them was refused. A repair of a stale anchor is an
+  ordinary entry before it.
+- Its result is `{section, entities, requirements, criteria, coverage, goal}` with the IDs,
+  and leaves out what the entry did not hold. `notes` carries what else the replies said, each
+  with its `at`.
+- A refused part names its place, e.g. `"at": "requirements[2]"`. It is sent again alone, under
+  the same `section` and with the `justification`. A refused requirement takes its criteria
+  with it. A refused criterion is sent again within its requirement, which stays as it is.
+- `accepted` counts every part that was staged.
 
 ## Generation tools
 

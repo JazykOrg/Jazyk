@@ -253,6 +253,8 @@ pub const OPEN_WORK_HEARTBEAT_SECS: u64 = 30;
 pub const UNDO_COMMITS: usize = 50;
 pub const FOLLOW_UPS_IN_REPLY: usize = 8;
 pub const FOLLOW_UPS_PER_PAGE: usize = 20;
+// The opened goals a `done` reply names one by one; more are counted by kind.
+pub const OPENED_IN_REPLY: usize = 5;
 
 // What one `trace` reply lists, the requirements it names per section of a longer
 // listing, and the commits of a document or a file it reads for candidates.

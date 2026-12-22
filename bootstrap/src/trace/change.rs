@@ -479,7 +479,7 @@ pub struct Own {
     sections: BTreeSet<(String, String)>,
     dropped: BTreeSet<String>,
     // The commits the waiting text came with.
-    pub commits: Vec<String>,
+    commits: Vec<String>,
 }
 
 impl Change {
@@ -549,6 +549,14 @@ impl Change {
     // The sections the change itself touched.
     pub fn own_sections(&self) -> impl Iterator<Item = &(String, String)> {
         self.sections.keys().filter(|at| self.is_own(at))
+    }
+
+    // The commits of the text that waits, when the change did not write all of it anew.
+    pub fn waiting_commits(&self) -> Option<&[String]> {
+        let own = self.own.as_ref()?;
+        let waits =
+            self.sections.len() > own.sections.len() || self.dropped.len() > own.dropped.len();
+        waits.then_some(&own.commits)
     }
 
     // Every changed section, the change's own before the waiting ones.

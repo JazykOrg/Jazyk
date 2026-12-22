@@ -141,7 +141,7 @@ tree did.
 - `base` names another base, e.g. the target branch in CI.
 - Every reply starts with `change`: the root it serves, the base it compared with, and
   how many sections and files changed. A serving bound to another checkout is visible
-  that way.
+  that way. [Waiting text](#waiting-text) counts apart, as `waiting`.
 
 ### Waiting text
 
@@ -153,7 +153,8 @@ that no code followed yet counts as part of the change:
 - Jazyk looks at most twenty commits back. It stops at the first one that touched a source
   or test file. It passes over a commit that touched neither, e.g. one that only holds the
   graph.
-- `change` carries a note that names those commits.
+- `change` counts the sections only they changed as `waiting`, so a clean working tree
+  still reads as one. Its note names the commits.
 - What only they opened reads `before: true`
   ([reading follow-ups](./follow-ups.md#reading-follow-ups)).
 - The next commit that touches a source file ends it. What that commit left out stays
@@ -329,6 +330,7 @@ confirm: change
 - A link that names tests of a file keeps those when the file comes without a name. When
   the file changed since, `notes` says how to add another one. A link that lists the whole
   file keeps that when one of its tests is named. Only `unlink` takes something away.
+  `notes` names what a link holds beside the files and tests the call gave.
 - `confirm` [confirms](#confirming) links.
 - `components` records [component mappings](#components).
 - `unlink` removes links and mappings by id or anchor. With `files` or `tests` it removes
@@ -386,6 +388,9 @@ background:
 - `notes` says what the call did that its arguments do not say, e.g. that a link of a
   changed section also vouches for a file the call did not name, or where a
   [suggested text](./authority.md#suggestions) goes.
+- `newFiles` names the source files the change added to a [component](#components), under
+  that component. At most five components and five files of each. The agent can check that
+  the design text still describes them. A new file that no component owns is not in it.
 - `answered` counts the answers of a person outside the change that wait for an agent
   ([questions in sync](#questions-in-sync)).
 
@@ -393,7 +398,9 @@ Some follow-ups group what one edit left open, so a large change stays readable:
 
 - `code-changed` is one per edited source file. It names the sections the file implements
   whose text did not change, at most ten and the ones with the fewest files first, and the
-  test files they link. Tests and deleted files are not reported.
+  test files they link. Tests and deleted files are not reported. Several of them are one
+  entry of `top`, `f:code-changed`, because none asks for anything. It stands last.
+  [`follow_ups`](./follow-ups.md#reading-follow-ups) lists each of them.
 - `code-gone` is one per link. It also says when the text changed. When the file became a
   folder or moved, its `call` links what stands in for it.
 - What rows of the [ledger](#existing-bindings) leave open is one per section, or one per

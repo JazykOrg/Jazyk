@@ -513,7 +513,8 @@ indented `warning:` line per selection that matches no file. The
 
 - its [state](../compiler/document-sets.md#dirty-state-and-execution) (`clean`, `backlog`,
   `dirty`, or `empty`), the generation, and the last verdict. `backlog` means that every
-  section is read and only judgment or restructuring is left. Before the first build it says `not compiled` instead, and that a compile is optional. The
+  section is read and only judgment or restructuring is left. Before the first build it
+  says `not compiled` instead, and that a compile is optional. The
   [loop](./agent-workflows.md#the-loop) needs none. A fresh clone or worktree of a
   compiled project says `holds a graph, no build here yet`: the graph travels with git,
   and the record of a build is local.
@@ -533,7 +534,7 @@ Orders: not compiled (optional: `jazyk compile` starts model sessions); 12 to co
   warning: No files match docs/orders/**/*.md
 extraction: 96% (185 of 193 sections)
 links: 41 current, 3 to review, 1 broken
-backlog: 11 to judge, 6 to restructure (6 of them optional)
+backlog: 11, and 6 optional (11 to judge, 6 to restructure)
 waits on a person: 12 proposals in 3 documents, 2 questions
 follow-ups: 1 error, 4 warnings, 9 info (`jazyk follow-ups --all`)
 ```
@@ -627,10 +628,11 @@ The meters say how far each part of the project is, without starting work:
   ledger row counts as a link, unless a link repeats it or its sentence is gone with
   nothing left to do ([existing bindings](../compiler/trace.md#existing-bindings)). Left
   out while the project has none.
-- `backlog`: what the compiler still has to judge
-  ([background](../compiler/follow-ups.md#background)) and to restructure, with the number
-  of optional ones among them, e.g. advice at a soft limit. The set's line counts only the
-  others. Left out when empty.
+- `backlog`: the open goals of the compiler beside the text, which the set's line counts as
+  `ready` too, and then the optional ones, e.g. advice at a soft limit. In brackets both
+  stand by what is left to do: to judge
+  ([background](../compiler/follow-ups.md#background)) and to restructure. Left out when
+  empty.
 - `waits on a person`: the ratification proposals with the number of documents they
   target ([`jazyk ratify`](#jazyk-ratify)), the open questions, and the text
   [suggestions](../compiler/authority.md) for a person's documents
@@ -899,8 +901,8 @@ nothing.
 ([sync](../compiler/trace.md#sync)). Without options it only reports.
 
 - `--link INTENT=FILE[,FILE...]`: link a section, a document, a requirement, or a waiting
-  [suggestion](../compiler/authority.md#working-against-a-suggestion) to files.
-  Repeatable. A test file is recorded as a test, and `FILE::NAME` as one test in it. A
+  [suggestion](../compiler/authority.md#working-against-a-suggestion) to files. They join
+  what the link already names. Repeatable. A test file is recorded as a test, and `FILE::NAME` as one test in it. A
   name that holds a comma goes into `--input`.
 - `--component COMPONENT=GLOB[,GLOB...]`: map a component to source paths. The component is
   an entity, or the design section that describes it. Repeatable.
@@ -925,6 +927,7 @@ nothing.
 $ jazyk sync --link 'docs/calendar.md#reminders=src/calendar/reminder.go' --confirm change
 recorded in .jazyk/, commit it with your change: 1 link, 1 confirmed
 confirmed: docs/calendar.md#/calendar/attendees
+new in ent:calendar: src/calendar/snooze.go
 change against origin/main: 2 sections, 5 source files
 follow-ups: 1 warning, 2 info
   ...

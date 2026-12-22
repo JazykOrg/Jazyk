@@ -23,7 +23,7 @@ fn first_test(s: &Sample) -> Value {
 // ---- edited code ----
 
 #[test]
-fn an_edited_file_asks_once_for_all_its_sections() {
+fn an_edited_file_names_what_else_it_implements() {
     let s = Sample::new("edited");
     both_sections(&s);
     // A test alone leaves the link as it is.
@@ -41,8 +41,18 @@ fn an_edited_file_asks_once_for_all_its_sections() {
         note.contains(REMINDERS) && note.contains("/calendar-app/attendees"),
         "{note}"
     );
-    // The call it carries answers it, and says which places it confirmed.
-    let v = s.sync(item["call"]["sync"].clone());
+    let action = item["do"].as_str().unwrap();
+    assert!(action.contains("run tests/test_reminders.py"), "{action}");
+    // It asks for no record, so it carries no call, and the change confirms nothing.
+    assert!(item.get("call").is_none(), "{v}");
+    let v = s.sync(json!({"confirm": "change"}));
+    assert_eq!(v["recorded"], json!({"confirmed": 0}), "{v}");
+    assert!(s.follow_ups(json!({"severity": "warning"}))["items"]
+        .as_array()
+        .unwrap()
+        .is_empty());
+    // Whoever looked can say so by the file.
+    let v = s.sync(json!({"confirm": ["src/calendar/reminders.py"]}));
     assert_eq!(v["recorded"], json!({"confirmed": 2}), "{v}");
     assert_eq!(v["confirmed"].as_array().unwrap().len(), 2, "{v}");
     assert_eq!(s.open("change"), Vec::<String>::new());

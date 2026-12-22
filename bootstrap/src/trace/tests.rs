@@ -4,6 +4,9 @@ use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 
 mod changes;
+mod moves;
+mod questions;
+mod replies;
 mod settled;
 
 const CONFIG: &str = "version = 1\n\n[[sets]]\nid = \"app\"\nname = \"App\"\ndocs = [\"docs/**/*.md\"]\nroots = [\"docs/product.md\"]\n";
@@ -160,6 +163,41 @@ impl Sample {
             .unwrap_or_default();
         names.sort();
         names
+    }
+
+    // A requirement on one sentence of the reminders, bound to files as `bind` leaves it.
+    pub(crate) fn bind(&self, sentence: &str, files: &[&str]) -> String {
+        if Store::load(&self.out()).graph.entities.is_empty() {
+            self.graph(vec![entity(
+                "ent:reminder",
+                "Reminder",
+                &[("docs/product.md", "/calendar-app/reminders", sentence)],
+            )]);
+        }
+        let v = self.sync(
+            json!({"requirements": {"intent": REMINDERS, "quote": sentence,
+            "statement": sentence, "entities": ["ent:reminder"]}}),
+        );
+        let req = v["ids"][0].as_str().unwrap().to_string();
+        let gs = crate::gen::GenSettings::resolve(&self.project());
+        let files: Vec<String> = files.iter().map(|f| f.to_string()).collect();
+        let row: crate::gen::ReqRow = serde_json::from_value(json!({
+            "entity": "ent:reminder",
+            "files": files,
+            "test": {"kind": "llm", "label": "review", "artifact": "", "name": "", "run": ""},
+            "hashes": {
+                "requirement": crate::model::hash_hex(sentence),
+                "files": crate::gen::hash_implementing(&self.out(), &gs, &files),
+                "test": "",
+            },
+        }))
+        .unwrap();
+        crate::gen::Ledger::update(&self.out(), |ledger| {
+            ledger.requirements.insert(req.clone(), row);
+            Ok(())
+        })
+        .unwrap();
+        req
     }
 
     fn project(&self) -> crate::project::Project {
@@ -864,49 +902,21 @@ fn a_requirement_joins_the_trace_of_its_section() {
 #[test]
 fn a_row_of_the_ledger_reads_as_a_link() {
     let s = Sample::new("ledger");
-    s.graph(vec![entity(
-        "ent:reminder",
-        "Reminder",
-        &[(
-            "docs/product.md",
-            "/calendar-app/reminders",
-            "A reminder names the title of the event.",
-        )],
-    )]);
-    let v = s.sync(json!({"requirements":
-        {"intent": "product.md#reminders",
-         "quote": "A reminder names the title of the event.",
-         "statement": "A reminder names the title of its event.",
-         "entities": ["ent:reminder"]}}));
-    let req = v["ids"][0].as_str().unwrap().to_string();
-    let gs = crate::gen::GenSettings::resolve(&s.project());
-    let files = vec!["src/calendar/reminders.py".to_string()];
-    let row: crate::gen::ReqRow = serde_json::from_value(json!({
-        "entity": "ent:reminder",
-        "files": files,
-        "test": {"kind": "llm", "label": "review", "artifact": "", "name": "", "run": ""},
-        "hashes": {
-            "requirement": crate::model::hash_hex("A reminder names the title of its event."),
-            "files": crate::gen::hash_implementing(&s.out(), &gs, &files),
-            "test": "",
-        },
-    }))
-    .unwrap();
-    crate::gen::Ledger::update(&s.out(), |ledger| {
-        ledger.requirements.insert(req.clone(), row);
-        Ok(())
-    })
-    .unwrap();
+    let files = ["src/calendar/reminders.py"];
+    let req = s.bind("A reminder names the title of the event.", &files);
     let v = s.trace(json!({"paths": ["src/calendar/reminders.py"]}));
     let intent = &v["files"][0]["intent"][0];
     assert_eq!(intent["requirement"], json!(req), "{v}");
     assert_eq!(intent["section"], REMINDERS, "{v}");
-    // Its code changed: one question per file, and the answer is a link beside the row.
+    // Its code changed: a note, and nobody has to answer it.
     s.commit("bound");
     s.write("src/calendar/reminders.py", "LEAD = 10  # minutes\n");
     let edited = "f:code-changed:src/calendar/reminders.py".to_string();
     assert_eq!(s.open("change"), std::slice::from_ref(&edited));
     let v = s.sync(json!({"confirm": "change"}));
+    assert_eq!(v["recorded"], json!({"confirmed": 0}), "{v}");
+    // Whoever looked can say so all the same, and gets a link beside the row.
+    let v = s.sync(json!({"confirm": [edited]}));
     assert_eq!(v["recorded"], json!({"confirmed": 1}), "{v}");
     assert_eq!(v["confirmed"], json!([REMINDERS]), "{v}");
     let v = s.trace(json!({"paths": ["src/calendar/reminders.py"]}));
@@ -917,11 +927,8 @@ fn a_row_of_the_ledger_reads_as_a_link() {
     // The row itself stays as the ledger wrote it.
     let ledger = crate::gen::Ledger::load(&s.out());
     assert_eq!(ledger.requirements[&req].files, files);
-    // By its id it can be confirmed too, e.g. after its text changed.
+    // By its id it can be confirmed too.
     s.sync(json!({"unlink": [intent[0]["link"]]}));
-    let v = s.sync(json!({"confirm": [edited]}));
-    assert_eq!(v["recorded"], json!({"confirmed": 1}), "{v}");
-    s.sync(json!({"unlink": [req]}));
     let v = s.sync(json!({"confirm": [req]}));
     assert_eq!(v["recorded"], json!({"confirmed": 1}), "{v}");
 }
@@ -961,6 +968,14 @@ fn the_meters_count_links_by_what_they_need() {
         "def expand(group, depth): ...\n",
     );
     std::fs::remove_file(s.root.join("src/mail/invite.py")).unwrap();
+    // Code that changed alone asks nobody for anything.
+    let v = read();
+    assert_eq!(
+        v["links"],
+        json!({"current": 2, "review": 0, "broken": 1, "suggested": 1}),
+        "{v}"
+    );
+    s.edit("docs/product.md", "ten minutes", "five minutes");
     let v = read();
     assert_eq!(
         v["links"],
@@ -1113,11 +1128,26 @@ fn a_small_change_suggests_what_it_edited() {
 #[test]
 fn a_topic_finds_sections_and_a_wrong_path_says_so() {
     let s = Sample::new("query");
+    s.sync(json!({"links": {"intent": "product.md#attendees",
+        "files": ["src/calendar/attendees.py"]}}));
     let v = s.trace(json!({"query": "expands a group"}));
+    let first = &v["documents"][0]["sections"][0];
     assert_eq!(
-        v["documents"][0]["sections"][0]["section"],
-        "docs/product.md#/calendar-app/attendees"
+        *first,
+        json!({
+            "section": "docs/product.md#/calendar-app/attendees",
+            "title": "Attendees",
+            "says": ["The attendee editor expands a group into its members."],
+            "files": ["src/calendar/attendees.py"],
+        }),
+        "{v}"
     );
+    assert!(v["note"].is_null(), "{v}");
+    // Another form of a word finds it too, and a word nobody wrote is named.
+    let v = s.trace(json!({"query": "groups, expanded by fax"}));
+    let section = &v["documents"][0]["sections"][0]["section"];
+    assert_eq!(*section, first["section"], "{v}");
+    assert!(v["note"].as_str().unwrap().ends_with(": fax"), "{v}");
     let e = query::trace(&s.at(), &json!({"paths": ["src/calender"]})).unwrap_err();
     assert_eq!(e.rule, "unknown-path");
     let v = s.trace(json!({"paths": ["src/mail", "src/calender/reminders.py"]}));
@@ -1348,4 +1378,28 @@ pub(crate) fn ids_of(s: &Sample, what: &str) -> Vec<String> {
         "links" => links.into_keys().collect(),
         _ => mappings.into_keys().collect(),
     }
+}
+
+// A topic of many sections comes in pages, and a section that says it plainly stands
+// before one that only holds the words.
+#[test]
+fn the_sections_of_a_topic_come_best_first_and_in_pages() {
+    let s = Sample::new("topic-pages");
+    let mut text = String::from("# Notes\n");
+    for n in 0..10 {
+        text.push_str(&format!(
+            "\n## Note {n}\n\nThe ledger closes.\n\nNobody rounds it.\n"
+        ));
+    }
+    text.push_str("\n## Rounding\n\nThe ledger rounds down.\n");
+    s.write("docs/notes.md", &text);
+    let first = s.trace(json!({"query": "ledger rounds"}));
+    let sections = first["documents"][0]["sections"].as_array().unwrap();
+    assert_eq!(sections.len(), crate::limits::TRACE_MATCHES, "{first}");
+    assert_eq!(sections[0]["section"], "docs/notes.md#/notes/rounding");
+    assert_eq!(first["more"], json!({"sections": 3, "files": 0}), "{first}");
+    let rest = s.trace(json!({"query": "ledger rounds", "cursor": first["cursor"]}));
+    let rest = rest["documents"][0]["sections"].as_array().unwrap();
+    assert_eq!(rest.len(), 3);
+    assert!(rest.iter().all(|r| !sections.contains(r)));
 }

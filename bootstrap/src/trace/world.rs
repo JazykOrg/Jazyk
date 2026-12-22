@@ -5,7 +5,7 @@ use super::change::{self, Baseline, Change, How, Said};
 use super::components::{Component, Stated as StatedPath};
 use super::files;
 use super::items::{self, fold, Link, Mapping};
-use super::links::{Bound, Run, State, Stated};
+use super::links::{Bound, Placed, Run, State, Stated, Wording};
 use super::TEXT;
 use crate::document_sets::{included, Workspace};
 use crate::gen::Ledger;
@@ -222,7 +222,11 @@ pub struct World {
     hashes: RefCell<HashMap<String, Option<String>>>,
     pub(super) states: RefCell<HashMap<String, Rc<State>>>,
     pub(super) by_hash: OnceCell<HashMap<String, Vec<(String, Option<String>)>>>,
+    // The sentences of the documents somebody looked for a nearest one in.
+    pub(super) wordings: RefCell<HashMap<String, Rc<Vec<Wording>>>>,
     pub(super) stated: OnceCell<Stated>,
+    // The sentences that read in place of linked ones.
+    pub(super) replacing: OnceCell<Placed<String>>,
     // The requirements a link stands on, by set and id.
     pub(super) on_requirement: OnceCell<BTreeSet<(usize, String)>>,
     // The text of the files somebody looked into.
@@ -265,7 +269,9 @@ impl World {
             hashes: Default::default(),
             states: Default::default(),
             by_hash: Default::default(),
+            wordings: Default::default(),
             stated: Default::default(),
+            replacing: Default::default(),
             on_requirement: Default::default(),
             texts: Default::default(),
             component_list: Default::default(),
@@ -488,6 +494,8 @@ impl World {
         });
         if self.fresh {
             v["note"] = json!(TEXT.get("first-look"));
+        } else if self.change.diff.ends && self.change.diff.paths.is_empty() {
+            v["note"] = json!(TEXT.get("nothing-uncommitted"));
         }
         v
     }
@@ -495,6 +503,7 @@ impl World {
     // Everything computed from the links is stale once they change.
     pub fn forget_links(&mut self) {
         self.states.borrow_mut().clear();
+        self.replacing = Default::default();
         self.on_requirement = Default::default();
         self.component_list = Default::default();
         self.owners = Default::default();

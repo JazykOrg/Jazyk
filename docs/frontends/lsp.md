@@ -128,7 +128,8 @@ the CLI and ACP chat.
   - In a source file, a code lens on the first line names each section the file
     implements, e.g. `implements docs/calendar.md › Reminders`, and the component that
     owns the file, e.g. `part of Calendar`. A click opens the document at that place.
-    Three links get a lens, and hovering the first line lists all of them.
+    A requirement only the [ledger](../compiler/trace.md#existing-bindings) binds counts
+    like a link here. Three of them get a lens, and hovering the first line lists all.
   - Go to implementation answers the files and tests of the links that stand at the
     position: the sentence there, on a heading everything of its section, otherwise the
     section or the nearest linked one above it. On a requirement's quote the files and
@@ -206,9 +207,9 @@ the CLI and ACP chat.
     Nothing is invented: the card shows what the ledger and the links record, never a
     guess at which file implements what.
 - Code actions on a follow-up: `intent-changed` and `code-changed` offer "The code still
-  matches", which [confirms](../compiler/trace.md#confirming) the link, or every link of
-  the edited file. `review-intent` offers "Reviewed", which dismisses it. Both are a
-  person's click.
+  matches", which [confirms](../compiler/trace.md#confirming) the link, every link of the
+  edited file, or the bound requirements the follow-up speaks for. `review-intent` offers
+  "Reviewed", which dismisses it. Both are a person's click.
 - Code actions: a published diagnostic that carries a
   [prompt](../compiler/model/diagnostic.md#prompts) offers its options as code
   actions on the anchored range, so the question sits inline in the file where the
@@ -300,8 +301,8 @@ request.
   `{link, side: code | intent}` (see the code lenses under [capabilities](#capabilities)).
   With a [component's](../compiler/trace.md#components) id it opens the section that
   describes the component, or its entity's defining mention.
-- `jazyk.confirmLink`: [confirm](../compiler/trace.md#confirming) one link, or every link
-  of a source file, `{link}`. The reply is the reply of
+- `jazyk.confirmLink`: [confirm](../compiler/trace.md#confirming) one link, every link of
+  a source file, or what one follow-up speaks for, `{link}`. The reply is the reply of
   [`sync`](../compiler/trace.md#sync).
 - `jazyk.dismissFollowUp`: [dismiss](../compiler/follow-ups.md#dismissing) one follow-up,
   `{id, reason}`. Without a `reason` only `review-intent` is accepted, as `reviewed`.

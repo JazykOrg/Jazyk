@@ -12,6 +12,7 @@ mod links;
 mod lists;
 mod meters;
 mod query;
+mod questions;
 mod report;
 mod resolve;
 mod rewrites;
@@ -19,6 +20,7 @@ mod settled;
 #[cfg(not(target_arch = "wasm32"))]
 mod surface;
 mod sync;
+mod topic;
 mod world;
 
 pub use authority::{suggest_edit, suggest_text, why, RULE as SUGGESTION};
@@ -28,6 +30,7 @@ pub use items::{named_nodes, Link};
 pub use lists::{all_follow_ups, dismiss, follow_ups};
 pub use meters::meters;
 pub use query::trace;
+pub use questions::RULE as QUESTION;
 pub use report::orphans;
 pub use settled::{linked_paths, settled, Linked, Settled};
 #[cfg(not(target_arch = "wasm32"))]

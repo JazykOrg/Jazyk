@@ -110,6 +110,8 @@ pub struct Options {
     pub components: Vec<String>,
     pub confirm: Vec<String>,
     pub unlink: Vec<String>,
+    pub ask: Vec<String>,
+    pub authored: Vec<String>,
     pub input: Option<String>,
     pub dry_run: bool,
     // `jazyk follow-ups --all`, and the least severe follow-up it lists.

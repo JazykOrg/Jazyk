@@ -2,7 +2,7 @@
 // difference. Mirrors docs/compiler/trace.md#trace-tool.
 use super::change::sentence_hash;
 use super::items::fold;
-use super::links::telling;
+use super::links::{is_version, telling};
 use super::world::{Part, World};
 use crate::llm::truncate;
 use serde_json::{json, Value};
@@ -36,7 +36,7 @@ impl World {
                 .collect();
             before.retain(|s| !standing.contains(&sentence_hash(s)));
         }
-        let mut out: Vec<Value> = Vec::new();
+        let (mut out, mut new): (Vec<Value>, Vec<Value>) = (Vec::new(), Vec::new());
         for now in added {
             let want = telling(now);
             let nearest = before
@@ -46,22 +46,23 @@ impl World {
                     let have = telling(was);
                     (want.intersection(&have).count(), want.len() + have.len(), i)
                 })
-                // At least half the words of both, else it is another sentence.
-                .filter(|(shared, words, _)| *shared > 0 && shared * 4 >= *words)
+                .filter(|(shared, words, _)| is_version(*shared, *words))
                 .max_by_key(|(shared, _, i)| (*shared, std::cmp::Reverse(*i)));
-            out.push(match nearest {
+            match nearest {
                 Some((_, _, i)) => {
                     let (was, now) = windows(&before.remove(i), now);
-                    json!({"was": was, "now": now})
+                    out.push(json!({"was": was, "now": now}));
                 }
-                None => json!({"now": truncate(now, QUOTED)}),
-            });
+                None => new.push(json!({"now": truncate(now, QUOTED)})),
+            }
         }
+        // The document still shows what came. What changed and what went it does not.
         out.extend(
             before
                 .iter()
                 .map(|was| json!({"was": truncate(was, QUOTED)})),
         );
+        out.extend(new);
         let more = out.len().saturating_sub(SHOWN);
         out.truncate(SHOWN);
         (out, more)

@@ -125,9 +125,9 @@ lands a `derived` or `decree` fact attaches the
 [ratification proposal](#ratification-proposals). A prompt is optional; most
 diagnostics carry none. A diagnostic with an unanswered prompt is the `prompt-unanswered`
 change and opens the blocked [`answer` goal](../goals/answer.md), which rides in the
-verdict's `blocked` count; an info-severity diagnostic whose rule is not `decision`
-derives no goal from its prompt (an observation's prompt is advice, not a standing
-question).
+verdict's `blocked` count; an info-severity diagnostic whose rule is neither `decision`
+nor `question` derives no goal from its prompt (an observation's prompt is advice, not a
+standing question).
 
 Gates: an `edit` option's `old_text` must locate in its section
 (whitespace-insensitively) when it is non-empty, `label` is required, and `edit` and
@@ -270,6 +270,7 @@ answer:
 | `review-entity` sessions | `missing-link` | warning | a concept the documents rely on but never define; a dead file link is `broken-link`'s finding, never this rule's |
 | sessions | `ambiguity` | info, warning, or error | a statement open to more than one reading |
 | sessions, chat | `decision` | info, warning, or error | a choice the documents leave open, the `prompt` carrying the question and its options; unanswered, it opens the blocked `answer` goal |
+| [`sync`](../trace.md#questions-in-sync) | `question` | info | what an agent could not decide while it worked; unanswered, it opens the blocked `answer` goal. Several can stand on one section. |
 | [`conform-instance`](../goals/conform-instance.md) sessions, checks | `nonconformant-instance` | warning | an instance that does not conform to its type: an attribute name the type does not declare (mechanical), a value or a link the type's statements rule out (judged) |
 | `review-entity` sessions, [docsgen](../../consumers/docsgen.md#plain-english-lint) | `lint` | configurable | a project lint rule violated |
 | [checks](../compilation.md#checks) | `unused-entity` | warning | an entity with no referencing requirements and no children |

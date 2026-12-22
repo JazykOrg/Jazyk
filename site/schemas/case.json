@@ -462,7 +462,7 @@
       }
     },
     "linkTo": {
-      "description": "A link names the file, is anchored in the document at a text that matches the pattern, and has the status, current when omitted",
+      "description": "A link names the file, is anchored in the document at a text that matches the pattern, and has the status, current or code-changed when omitted",
       "type": "object",
       "required": [
         "file",

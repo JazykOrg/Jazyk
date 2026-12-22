@@ -49,7 +49,7 @@ excerpt: The Contacts resolver merges two entries that share an address.
   linked test fails, or a person rejected the text the code implements.
 - `warning`: a likely gap in the current [change](./trace.md#the-change), e.g. a section
   that changed while its linked code did not.
-- `info`: worth knowing, e.g. a link without a test.
+- `info`: worth knowing, e.g. a link without a test. It can stay open.
 
 Interactive work never stops on any of them. `jazyk follow-ups --strict` fails on an error
 or a warning that the change opened ([strict check](../frontends/cli.md#strict-check)).
@@ -70,10 +70,10 @@ or a warning that the change opened ([strict check](../frontends/cli.md#strict-c
 
 | Kind | Severity | Exists while |
 |---|---|---|
-| `intent-changed` | warning | a linked section or requirement changed and its linked code did not. `info` when both changed and the link is not confirmed yet. |
-| `code-changed` | info | the change edited a source file that is linked, the linked text did not change, and nobody confirmed that both still agree |
-| `intent-gone` | error | a link names a section, quote, or requirement that no longer exists. `info` when the linked files are gone too. |
-| `code-gone` | error | a link names a file that no longer exists |
+| `intent-changed` | warning | a linked section or requirement changed and its linked code did not. `info` when the code changed with it and nobody confirmed the link yet. |
+| `code-changed` | info | the change edited a linked source file, and the linked text did not change. It asks for no record ([status](./trace.md#status)). |
+| `intent-gone` | error | a link names a section, quote, or requirement that no longer exists. `info` when the linked files are gone too. For a [ledger row](./trace.md#existing-bindings): its sentence is gone and its code is as it was. |
+| `code-gone` | error | a link names a file that no longer exists, whether its text changed or not |
 | `test-gone` | warning | a link names a test that its test file no longer contains |
 | `unlinked-change` | warning | the change edited source files that no link and no component covers |
 | `unimplemented` | warning | the change added or rewrote sections that no link covers |
@@ -104,6 +104,9 @@ or a warning that the change opened ([strict check](../frontends/cli.md#strict-c
   follow-up under its `diag:` id, with the severity it carries. The build's own
   bookkeeping (`goal-failed`, `ratification-pending`, `criterion-missing`, `unstable-*`)
   stays out, as does a triaged diagnostic.
+- A question somebody left for a person
+  ([questions in sync](./trace.md#questions-in-sync)) is one of them. Its `do` says that a
+  person answers it.
 - An `unjustified-fact` stays out when `dangling-reference` or `unquoted-fact` already
   names the same node.
 - Goals reach an agent as counts. `background` names how many goals the compiler has
@@ -136,7 +139,7 @@ followUps:
 
 - `opened` compares two states of the graph, before and after the commit: its
   [integrity](#graph-integrity), and the links and component mappings that stand on a node
-  that is gone. It lists at most five, the most severe first. `counts.opened` has them
+  that is gone. It lists at most eight, the most severe first. `counts.opened` has them
   all.
 - `resolved` lists at most twenty ids that no longer hold.
 - `counts.openInGraph` counts the ones of this kind that hold now, across the set.
@@ -231,7 +234,8 @@ first and the current change's before the rest of the project's.
 
 - `scope` is `change` (the default), `project`, or a path. A path selects the follow-ups
   about a document, a source file, or a folder.
-- `kinds` and `severity` narrow the list. `severity: warning` keeps warnings and errors.
+- `kinds` and `severity` narrow the list. `severity: warning` keeps warnings and errors,
+  and `milder` counts the ones it leaves out.
 - One reply lists at most twenty. `cursor` continues.
 
 ```yaml
@@ -243,7 +247,7 @@ items:
     note: "linked files are gone: src/calendar/reminder.go"
     do: link the file that implements it now, or unlink this one
 background:
-  note: left for the compiler, which runs when somebody starts it
+  note: left for the compiler, which runs when somebody starts it and also looks for contradictions
   unextracted: 2
   judgment: 11
 elsewhere: 4

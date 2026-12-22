@@ -83,10 +83,9 @@ impl World {
         let (covered, total) = extracted(self.readable());
         let waiting = self.waiting();
         let (mut current, mut review, mut broken, mut suggested) = (0, 0, 0, 0);
-        for (status, asks) in self.standings() {
+        for status in self.standings() {
             match status {
                 Status::IntentChanged => review += 1,
-                Status::CodeChanged if asks => review += 1,
                 // Code changes without a change of intent all the time.
                 Status::Current | Status::CodeChanged => current += 1,
                 Status::IntentGone | Status::CodeGone => broken += 1,
@@ -123,24 +122,19 @@ impl World {
         })
     }
 
-    // How every link stands, a ledger row no link says again among them, and whether the
-    // change edited its code.
-    fn standings(&self) -> Vec<(Status, bool)> {
-        let mut out: Vec<(Status, bool)> = self
+    // How every link stands, a ledger row no link says again among them.
+    fn standings(&self) -> Vec<Status> {
+        let mut out: Vec<Status> = self
             .links()
             .filter(|(_, _, link)| link.implements())
-            .map(|(set, id, link)| {
-                let state = self.state(set, id, link);
-                let asks = state.changed.iter().any(|f| self.is_edited(f));
-                (state.status(), asks)
-            })
+            .map(|(set, id, link)| self.state(set, id, link).status())
             .collect();
         if self.sets.iter().any(|view| !view.bound.is_empty()) {
             let settled = self.linked_requirements();
             out.extend(
-                self.lone_rows(&settled).map(|(_, _, row, _)| {
-                    (row.status, row.files.iter().any(|f| self.is_edited(f)))
-                }),
+                self.lone_rows(&settled)
+                    .filter(|(set, _, row, req)| !self.is_spent(*set, row, req))
+                    .map(|(_, _, row, _)| row.status),
             );
         }
         out

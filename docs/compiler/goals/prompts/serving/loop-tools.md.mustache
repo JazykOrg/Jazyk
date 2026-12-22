@@ -19,10 +19,10 @@ A topic, in the words the documents use: finds sections by their text, and requi
 Add candidate files to sections without code, and candidate sections to files without intent, from git history and names.
 
 <!-- sync -->
-Record what your change did, and see what it left open. Link the sections you implemented to their files and tests, map a component to its folders, confirm the links whose code still implements the text. One call before you finish is enough; long work gains from one after each finished part. Without arguments it only reports. Nothing here blocks: a wrong item comes back with its repair and the others are recorded. It writes small files under .jazyk/: commit them with your change. Runs no compile.
+Record what your change did, and see what it left open. Link the sections you implemented to their files and tests, and map a module to the design section or entity that describes it. One call when a piece of work is done is enough. Without arguments it only reports. Nothing here blocks: a wrong item comes back with its repair and the others are recorded. It writes small files under .jazyk/: commit them with your change. Runs no compile.
 
 <!-- sync-links -->
-What implements what. Files and tests are added to the link the section already has.
+What implements what. Link the section that states the behavior; it covers the sections below it too. Files and tests are added to the link the section already has.
 
 <!-- sync-intent -->
 `doc.md#section`, a document, or a requirement id.
@@ -30,14 +30,20 @@ What implements what. Files and tests are added to the link the section already 
 <!-- sync-quote -->
 One sentence of the section, verbatim, when the code implements only that.
 
+<!-- sync-files -->
+Source files. A test can go here too, as `path::name`.
+
 <!-- sync-tests -->
 Tests that check it, with the result of your own run. A name is optional; when given, it is the name the file writes.
 
+<!-- sync-note -->
+Why the link holds, or what it leaves out, for the next reader. Optional.
+
 <!-- sync-confirm -->
-`change` says that the code you edited still does what every section it is linked to says, and that the linked tests pass. When one of those sections no longer holds, name the others instead: link ids, sections, files, or follow-up ids.
+Links whose code does what the text says now, by link id, section, file, or follow-up id. Read the text first: nobody checks it after you. `change` names every link whose text and code were both edited, also by somebody else who works in this folder. When only the code changed there is nothing to confirm.
 
 <!-- sync-components -->
-Which source paths a component owns: an entity id or a design section, and globs or folders.
+Which source paths a component owns. The component is an entity id, or the design section that describes it, e.g. `docs/architecture.md#calendar`. Paths are folders or globs.
 
 <!-- sync-unlink -->
 Link ids, sections, or components to unlink. With `files` or `tests`, only those; a test as `path::name`.
@@ -47,6 +53,9 @@ A design section and the section it elaborates, when the text does not link them
 
 <!-- sync-requirements -->
 Facts you already know, so the compiler does not have to find them. Each names its section as `intent`, a `quote` of it, the `statement`, and the `entities` it is about.
+
+<!-- sync-questions -->
+What the documents leave open and you could not ask anybody. It waits for a person, and outlives your last message. `intent` is the section it is about.
 
 <!-- sync-suggestions -->
 Text for a document a person owns. It waits for their answer. With `old_text` it replaces that text, without it the text is added to the section.
@@ -58,7 +67,7 @@ Sections you wrote yourself in a document a person owns.
 Say what would be recorded and what would stay open, and write nothing.
 
 <!-- follow-ups -->
-List what is broken or open between documents, graph, and code, the worst first, each with one action that repairs it, and the call when there is only one. Linking, mapping, confirming, and unlinking are `sync` arguments. By default only what this change left open. Follow-ups are advice: none of them stops your work.
+List what is broken or open between documents, graph, and code, the worst first, each with one action that repairs it, and the call when there is only one. Linking, mapping, confirming, and unlinking are `sync` arguments. By default only what this change left open. Follow-ups are advice: none of them stops your work, and an `info` can stay open.
 
 <!-- follow-ups-scope -->
 `change` (default), `project`, or a document, section, source file, folder, or id.

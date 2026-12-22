@@ -197,7 +197,11 @@ fn both_sides_of_a_link_lead_to_the_other() {
         card.starts_with("**docs/product.md › Reminders** · current"),
         "{card}"
     );
-    assert!(card.contains("#L1) · `test_lead` · pass"), "{card}");
+    // Nobody but the agent saw the test run.
+    assert!(
+        card.contains("#L1) · `test_lead` · reported pass"),
+        "{card}"
+    );
     assert!(
         card.contains("part of **Calendar** (`src/calendar/**`)"),
         "{card}"
@@ -252,6 +256,32 @@ fn a_follow_up_shows_on_both_sides_until_somebody_confirms() {
     assert_eq!(reply["recorded"]["confirmed"], 1, "{reply}");
     assert_eq!(e.marks(DOC), []);
     assert_eq!(e.marks(CODE), []);
+}
+
+// What only the ledger binds shows at its code, and the document shows its requirement.
+#[test]
+fn a_bound_requirement_shows_at_its_code() {
+    let s = Sample::new("lsp-rows");
+    s.bind(LEAD, &[CODE]);
+    s.commit("bound");
+    let mut e = Editor::new(s);
+    e.open(CODE);
+    let implements = "implements docs/product.md › Reminders";
+    assert_eq!(e.lenses(CODE), vec![(0, implements.to_string())]);
+    e.open(DOC);
+    assert_eq!(e.lenses(DOC), vec![]);
+    e.s.edit(DOC, "ten minutes", "five minutes");
+    e.save(DOC);
+    assert_eq!(
+        e.lenses(CODE),
+        vec![(0, format!("{implements} · intent-changed"))]
+    );
+    assert_eq!(e.marks(DOC), [mark("intent-changed", 6, 2)]);
+    let action = e.ask("codeAction", CODE, 0, 0)[0]["command"].clone();
+    assert_eq!(action["title"], "The code still matches");
+    let reply = e.run("jazyk.confirmLink", action["arguments"][0].clone());
+    assert_eq!(reply["recorded"]["confirmed"], 1, "{reply}");
+    assert_eq!(e.marks(CODE), [mark("untested", 0, 3)]);
 }
 
 #[test]

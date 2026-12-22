@@ -598,9 +598,9 @@ release, and no compile, and none starts a session. Each has a
 - `trace({paths?, query?, suggest?, base?, cursor?})`, a read: what implements a
   document, what a file is for, or what the current change touches
   ([trace tool](./trace.md#trace-tool)).
-- `sync({links?, confirm?, components?, unlink?, refines?, requirements?, suggestions?,
-  authored?, base?, dryRun?})`, a write: record links and mappings, confirm them, and
-  report the follow-ups of the change ([sync](./trace.md#sync)).
+- `sync({links?, confirm?, components?, unlink?, refines?, requirements?, questions?,
+  suggestions?, authored?, base?, dryRun?})`, a write: record links and mappings, confirm
+  them, and report the follow-ups of the change ([sync](./trace.md#sync)).
 - `follow_ups({scope?, kinds?, severity?, base?, cursor?, limit?})`, a read: what the
   change or the project left open
   ([reading follow-ups](./follow-ups.md#reading-follow-ups)).

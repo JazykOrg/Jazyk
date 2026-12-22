@@ -609,11 +609,11 @@ The meters say how far each part of the project is, without starting work:
   ([coverage](../compiler/compilation.md#coverage)).
 - `links`: the [trace](../compiler/trace.md) links that are current, those to review,
   those broken because they name something gone, and those on a suggestion nobody
-  answered. A link is to review when its text changed, or when the
-  [change](../compiler/trace.md#the-change) edited its code. Each one has a follow-up. A
-  ledger row no link repeats counts as one
-  ([existing bindings](../compiler/trace.md#existing-bindings)). Left out while the
-  project has none.
+  answered. A link is to review when its text changed. One whose code alone changed asks
+  nobody for anything and counts as current ([status](../compiler/trace.md#status)). A
+  ledger row counts as a link, unless a link repeats it or its sentence is gone with
+  nothing left to do ([existing bindings](../compiler/trace.md#existing-bindings)). Left
+  out while the project has none.
 - `backlog`: what the compiler still has to judge and to restructure
   ([background](../compiler/follow-ups.md#background)). Left out when empty.
 - `waits on a person`: the ratification proposals with the number of documents they
@@ -862,9 +862,12 @@ follow-ups: 1 warning
   warning  f:intent-changed:lnk:calendar-reminders-1f0c2a9b
            docs/calendar.md#/calendar/reminders changed and its code did not: src/calendar/reminder.go
            “Reminders fire ten minutes before the event starts.”
-           → check the code against the text, then confirm this id, or change the code
+           → change the code to match and link it again, or confirm this id when it already does what the text says
            $ jazyk sync --confirm lnk:calendar-reminders-1f0c2a9b
 ```
+
+A test stands with its last result: `pass` when Jazyk ran it, `reported pass` when an agent
+said so ([links](../compiler/trace.md#links)).
 
 A follow-up with a `call` prints it as a command after `$`
 ([what a follow-up is](../compiler/follow-ups.md#what-a-follow-up-is)). Below the list
@@ -881,14 +884,21 @@ nothing.
 ([sync](../compiler/trace.md#sync)). Without options it only reports.
 
 - `--link INTENT=FILE[,FILE...]`: link a section, a document, or a requirement to files.
-  Repeatable. A test file is recorded as a test.
-- `--component COMPONENT=GLOB[,GLOB...]`: map a component to source paths. Repeatable.
-- `--confirm change|ID|FILE`: confirm the links whose code the change edited, or one
-  link, anchor, or follow-up, or every link of a file. Repeatable.
-- `--unlink ID`: remove a link or a mapping. Repeatable.
-- `--input FILE`: the tool's arguments as YAML or JSON, for quotes, test names and
-  results, suggestions, and requirements. `-` reads standard input. It combines with the
-  options above.
+  Repeatable. A test file is recorded as a test, and `FILE::NAME` as one test in it. A
+  name that holds a comma goes into `--input`.
+- `--component COMPONENT=GLOB[,GLOB...]`: map a component to source paths. The component is
+  an entity, or the design section that describes it. Repeatable.
+- `--confirm change|ID|SECTION|FILE`: confirm the links whose text and code the change both
+  edited, or one link, section, or follow-up, or every link of a file. Repeatable.
+- `--unlink ID[=FILE,...]`: remove a link or a mapping, or only the named files, tests, or
+  paths of it. Repeatable.
+- `--ask INTENT=QUESTION`: leave a question about a section for a person
+  ([questions in sync](../compiler/trace.md#questions-in-sync)). Repeatable.
+- `--authored SECTION`: name a section you wrote in a document a person owns
+  ([edits by hand](../compiler/authority.md#edits-by-hand)). Repeatable.
+- `--input FILE`: the tool's arguments as YAML or JSON, for quotes, test results,
+  suggestions, and requirements. `-` reads standard input. It combines with the options
+  above.
 - `--dry-run`: report what would be recorded and write nothing.
 - `--base REF`, `--json`.
 
@@ -899,7 +909,7 @@ confirmed: docs/calendar.md#/calendar/attendees
 change against origin/main: 2 sections, 5 source files
 follow-ups: 1 warning, 2 info
   ...
-left for the compiler, nothing for you to do: 2 sections to extract, 1 outdated fact
+left for the compiler, which also looks for contradictions: 2 sections to extract, 1 outdated fact
 ```
 
 An input file with a quote, a named test, and its result:
@@ -924,7 +934,8 @@ is `2`.
 ([reading follow-ups](../compiler/follow-ups.md#reading-follow-ups)). `--all` lists the
 whole project's. A path lists the ones about that document, file, or folder. Questions
 and proposals that wait for a person get a line of their own. Exit `0` whatever it finds.
-With `--strict` it is the gate of a change ([strict check](#strict-check)).
+With `--strict` it is the gate of a change ([strict check](#strict-check)). A list that a
+severity narrows says how many milder ones it left out.
 
 ### jazyk dismiss
 

@@ -202,7 +202,7 @@ Three more grade a [conversation case](#conversation-cases):
   ground truth for the code, and the session never sees it.
 - `linkTo {file, document, textPattern?, status?}`: a link names the file, is anchored in
   the document at a text that matches the pattern (its quote, or its section), and has
-  the [status](../compiler/trace.md#status), `current` when omitted.
+  the [status](../compiler/trace.md#status), `current` or `code-changed` when omitted.
 - `followUpCount {kinds?, severities?, min?, max?}`: the number of open
   [follow-ups](../compiler/follow-ups.md) of the project, optionally of these kinds or
   severities, is within bounds.

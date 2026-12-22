@@ -43,10 +43,13 @@ The main policy contains rules needed on every turn:
 - `trace` the files or the topic before changing behavior, and read the text around the
   change. A trace finds no contradiction.
 - Change documents and code in the order the work needs.
-- `sync` when a piece of work is done: link what was implemented to its files and tests,
-  then act on the [follow-ups](../compiler/follow-ups.md) or report them.
-- A question goes to the user. An agent that nobody answers takes the smallest option and
-  puts the question in its final message.
+- `sync` when a piece of work is done: link the sections that state the behavior to their
+  files and tests, and map a new module to the section or entity that describes it. Then
+  act on the [follow-ups](../compiler/follow-ups.md) or report them. An `info` can stay
+  open.
+- A question goes to the user. An agent that nobody answers takes the smallest option,
+  [records the question](../compiler/trace.md#questions-in-sync), and repeats it in its
+  final message.
 - Commit what `sync` and graph edits write under `.jazyk/` with the change.
 
 Every edit is accepted, and no step of the loop waits for a compile. The policy shows the

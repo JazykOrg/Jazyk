@@ -9,7 +9,7 @@ use super::world::{Doc, Part, World};
 use crate::gen::GenSettings;
 use crate::model::hash_hex;
 use crate::vfs::VPathExt;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::rc::Rc;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -97,9 +97,14 @@ impl State {
 // The requirements by the document and section that state them.
 #[derive(Debug, Default)]
 pub struct Stated {
-    on_disk: std::collections::HashMap<(String, String), Vec<(usize, String)>>,
+    on_disk: Placed<(usize, String)>,
     outdated: BTreeMap<(String, String), Vec<(usize, String)>>,
+    // The outdated ones by set and id.
+    lost: BTreeSet<(usize, String)>,
 }
+
+// What stands at a document and section.
+pub type Placed<T> = HashMap<(String, String), Vec<T>>;
 
 // A ledger row read as a link on its requirement.
 // Mirrors docs/compiler/trace.md#existing-bindings.
@@ -110,6 +115,19 @@ pub struct Bound {
     pub files: Vec<String>,
     // The path, the test's name, and the last verdict.
     pub tests: Vec<(String, String, String)>,
+    // Whether its files are not what the ledger recorded, and whether git saw one move.
+    pub edited: bool,
+    pub moved: bool,
+}
+
+// One sentence of a document, by its part and its place there, with its telling words.
+#[derive(Debug)]
+pub struct Wording {
+    part: usize,
+    sentence: usize,
+    words: Vec<u64>,
+    // Whether the document held it before the change.
+    stood: bool,
 }
 
 // One test a ledger row ran, with what it stood on then.
@@ -246,11 +264,7 @@ impl World {
         let Some(doc) = link.doc.as_deref() else {
             return (Intent::Gone, None);
         };
-        // A renamed document answers under its new path.
-        let doc = match self.change.diff.moved.get(doc) {
-            Some(to) if !self.docs.contains_key(doc) => to.as_str(),
-            _ => doc,
-        };
+        let doc = self.path_now(doc);
         let section = link.section.as_deref();
         let there = self
             .docs
@@ -303,6 +317,14 @@ impl World {
         }
     }
 
+    // A renamed document answers under its new path.
+    fn path_now<'a>(&'a self, doc: &'a str) -> &'a str {
+        match self.change.diff.moved.get(doc) {
+            Some(to) if !self.docs.contains_key(doc) => to,
+            _ => doc,
+        }
+    }
+
     // The one section of all documents a quote locates in.
     fn only_place(&self, flat: &str) -> Option<(String, Option<String>)> {
         let mut found = self.docs.iter().flat_map(|(path, d)| {
@@ -351,30 +373,70 @@ impl World {
         hash: Option<&str>,
     ) -> (Intent, Option<(String, Option<String>)>) {
         let store = &self.sets[set].store;
-        let Some(r) = store.graph.requirements.get(store.resolve_id(id)) else {
+        let r = store.graph.requirements.get(store.resolve_id(id));
+        let (Some(r), Some(found)) = (r, self.sentences_of(set, id)) else {
             return (Intent::Gone, None);
         };
-        let places: Vec<_> = r
+        let at = r
             .sources
             .iter()
-            .filter_map(|s| self.locate(&s.doc, &s.section, &s.quote))
-            .collect();
-        let at = places
-            .first()
-            .cloned()
-            .or_else(|| {
-                r.sources
-                    .first()
-                    .map(|s| (s.doc.clone(), s.section.clone()))
-            })
+            .find_map(|s| self.locate(&s.doc, &s.section, &s.quote))
+            .or_else(|| r.sources.first().map(|s| self.remembered(s)))
             .map(|(doc, section)| (doc, Some(section)));
         let restated = hash.is_some_and(|h| h != hash_hex(&fold(&r.statement)));
-        let unstated = !r.sources.is_empty() && places.is_empty();
-        if restated || unstated {
-            (Intent::Changed, at)
-        } else {
-            (Intent::Same, at)
+        (if restated { Intent::Changed } else { found }, at)
+    }
+
+    // Whether the sentences of a requirement stand in the documents, or only a section
+    // that held one. None when neither does, or the graph lacks the requirement.
+    fn sentences_of(&self, set: usize, id: &str) -> Option<Intent> {
+        let store = &self.sets[set].store;
+        let r = store.graph.requirements.get(store.resolve_id(id))?;
+        if self.is_stated(set, id) {
+            return Some(Intent::Same);
         }
+        let left = |s: &crate::model::SourceRef| {
+            let (doc, section) = self.remembered(s);
+            self.docs.get(&doc).is_some_and(|d| d.has(&section))
+        };
+        r.sources.iter().any(left).then_some(Intent::Changed)
+    }
+
+    // Where the graph saw a sentence, under the name its document has now.
+    fn remembered(&self, s: &crate::model::SourceRef) -> (String, String) {
+        (self.path_now(&s.doc).to_string(), s.section.clone())
+    }
+
+    // Whether the documents still hold a sentence of a requirement. One without sources
+    // has none to lose.
+    pub fn is_stated(&self, set: usize, requirement: &str) -> bool {
+        let store = &self.sets[set].store;
+        let id = store.resolve_id(requirement).to_string();
+        store.graph.requirements.contains_key(&id) && !self.stated().lost.contains(&(set, id))
+    }
+
+    // The same, unless the documents still state the requirement.
+    pub fn reads_now(&self, set: usize, requirement: &str) -> Option<(String, String, String)> {
+        match self.is_stated(set, requirement) {
+            true => None,
+            false => self.reworded(set, requirement),
+        }
+    }
+
+    // The sentence that reads in place of a requirement's own: its document, its section,
+    // and its text. Mirrors docs/compiler/trace.md#status.
+    pub fn reworded(&self, set: usize, requirement: &str) -> Option<(String, String, String)> {
+        let store = &self.sets[set].store;
+        let r = store
+            .graph
+            .requirements
+            .get(store.resolve_id(requirement))?;
+        r.sources.iter().find_map(|s| {
+            let doc = self.path_now(&s.doc);
+            let sentence = self.nearest_sentence(doc, Some(&s.section), &s.quote)?;
+            let (doc, section) = self.locate(doc, &s.section, &sentence)?;
+            Some((doc, section, sentence))
+        })
     }
 
     // Where a quote stands on disk: its own section, else the one place it moved to.
@@ -426,10 +488,9 @@ impl World {
                         }
                     }
                     if let Some(s) = r.sources.first().filter(|_| !stands) {
-                        out.outdated
-                            .entry((s.doc.clone(), s.section.clone()))
-                            .or_default()
-                            .push((i, id.clone()));
+                        let held = out.outdated.entry(self.remembered(s)).or_default();
+                        held.push((i, id.clone()));
+                        out.lost.insert((i, id.clone()));
                     }
                 }
             }
@@ -538,7 +599,20 @@ impl World {
             return Vec::new();
         }
         let gs = GenSettings::resolve(&view.project);
-        let relative = |path: &str| self.deliverable_file(&gs, path);
+        let moved = |path: &str| {
+            let path = self.deliverable_file(&gs, path);
+            let to = self.change.diff.moved.get(&path)?;
+            (!self.exists(&path) && self.exists(to)).then_some(to)
+        };
+        let relative = |path: &str| match moved(path) {
+            Some(to) => to.clone(),
+            None => self.deliverable_file(&gs, path),
+        };
+        // The ledger hashes its files under the names they had.
+        let hash = |path: &str| match moved(path) {
+            Some(to) => crate::gen::hash_file(&self.root.join(to)),
+            None => crate::gen::hash_file(&gs.deliverable.join(path)),
+        };
         ledger
             .requirements
             .iter()
@@ -554,14 +628,17 @@ impl World {
                         tests.push(one);
                     }
                 }
-                let (intent, _) = self.requirement_intent(set, id, None);
+                let said = self.sentences_of(set, id);
+                let reworded = said == Some(Intent::Changed);
                 let restated = view
                     .store
                     .graph
                     .requirements
                     .get(view.store.resolve_id(id))
                     .is_some_and(|r| hash_hex(&r.statement) != row.hashes.requirement);
-                let status = if intent == Intent::Gone {
+                let implementing = crate::gen::implementing_files(ledger, &row.files);
+                let edited = crate::gen::hash_files_with(&implementing, hash) != row.hashes.files;
+                let status = if said.is_none() || reworded && self.reworded(set, id).is_none() {
                     Status::IntentGone
                 } else if files
                     .iter()
@@ -569,11 +646,9 @@ impl World {
                     .any(|f| !self.root.join(f).vexists())
                 {
                     Status::CodeGone
-                } else if restated || intent == Intent::Changed {
+                } else if restated || reworded {
                     Status::IntentChanged
-                } else if crate::gen::hash_implementing_in(ledger, &gs, &row.files)
-                    != row.hashes.files
-                {
+                } else if edited {
                     Status::CodeChanged
                 } else {
                     Status::Current
@@ -583,6 +658,8 @@ impl World {
                     status,
                     files,
                     tests,
+                    edited,
+                    moved: row.files.iter().any(|f| moved(f).is_some()),
                 }
             })
             .collect()
@@ -631,22 +708,34 @@ impl World {
         linked.contains(&(set, id))
     }
 
-    // The links and rows that stand at a section, or above it.
+    // The links and rows that stand at a section, or above it. A requirement stands at
+    // each section that states it, and at none below. One that no section states any more
+    // stands where the graph remembers it.
     pub fn holders_at(&self, doc: &str, section: &str) -> Vec<Holder> {
         let mut out = Vec::new();
+        let stated = self.requirements_at(doc, section);
+        let outdated = self.outdated().get(&(doc.to_string(), section.to_string()));
         for (set, id, link) in self.links() {
             let state = self.state(set, id, link);
-            let Some((d, s)) = &state.at else { continue };
-            let reaches = d == doc
-                && match s.as_deref() {
-                    None => true,
-                    Some(s) => s == section || (link.quote.is_none() && is_under(section, s)),
-                };
+            let here =
+                |at: &(String, Option<String>)| at.0 == doc && at.1.as_deref() == Some(section);
+            let reaches = match (&link.requirement, &state.at) {
+                (Some(req), at) => {
+                    let req = self.sets[set].store.resolve_id(req);
+                    stated.iter().any(|(s, r)| *s == set && r == req)
+                        || at.as_ref().is_some_and(here)
+                }
+                (None, Some((d, None))) => d == doc,
+                (None, Some((d, Some(s)))) => {
+                    d == doc && (s == section || (link.quote.is_none() && is_under(section, s)))
+                }
+                (None, None) => false,
+            };
             if reaches {
                 out.push(Holder::Link(set, id.clone()));
             }
         }
-        for (set, req) in self.requirements_at(doc, section) {
+        for (set, req) in stated.iter().chain(outdated.into_iter().flatten()) {
             if self.has_link(*set, req) {
                 continue;
             }
@@ -664,7 +753,7 @@ impl World {
     // The sentences of a section no link and no ledger row covers. Empty when a link
     // stands for the section or for one above it.
     pub fn uncovered(&self, doc: &str, part: &Part, sentences: &[String]) -> Vec<String> {
-        let mut quotes: Vec<String> = Vec::new();
+        let mut quotes: Vec<String> = self.replacing(doc, &part.section).to_vec();
         for holder in self.holders_at(doc, &part.section) {
             match holder {
                 Holder::Link(set, id) => {
@@ -691,6 +780,41 @@ impl World {
             .collect()
     }
 
+    // The sentences of a section that read in place of the ones a link or a ledger row was
+    // recorded for. The follow-up of that link or row asks about them.
+    // Mirrors docs/compiler/trace.md#coverage.
+    fn replacing(&self, doc: &str, section: &str) -> &[String] {
+        let found = self.replacing.get_or_init(|| {
+            let quoted = self.links().filter_map(|(set, id, link)| {
+                let state = self.state(set, id, link);
+                if state.intent != Intent::Changed || !link.implements() {
+                    return None;
+                }
+                if let Some(req) = &link.requirement {
+                    return self.reads_now(set, req);
+                }
+                let (doc, section) = state.at.as_ref()?;
+                let quote = link.quote.as_ref()?;
+                let sentence = self.nearest_sentence(doc, section.as_deref(), quote)?;
+                let (doc, section) =
+                    self.locate(doc, section.as_deref().unwrap_or_default(), &sentence)?;
+                Some((doc, section, sentence))
+            });
+            let rows = self.sets.iter().enumerate().flat_map(|(set, view)| {
+                let rows = view.bound.iter();
+                rows.filter_map(move |row| self.reads_now(set, &row.requirement))
+            });
+            let mut out = Placed::new();
+            for (doc, section, sentence) in quoted.chain(rows) {
+                out.entry((doc, section)).or_default().push(sentence);
+            }
+            out
+        });
+        found
+            .get(&(doc.to_string(), section.to_string()))
+            .map_or(&[], Vec::as_slice)
+    }
+
     pub fn quotes_of(&self, set: usize, requirement: &str) -> Vec<String> {
         let store = &self.sets[set].store;
         store
@@ -710,33 +834,92 @@ impl World {
         quote: &str,
     ) -> Option<String> {
         let d = self.docs.get(doc)?;
-        nearest_sentence(d, section, quote).or_else(|| nearest_sentence(d, None, quote))
+        let (want, wordings) = (hashed(quote), self.wordings_of(doc, d));
+        // What stood beside a sentence the change took out is another sentence.
+        let took = self.change.held(doc, quote);
+        let nearest = |within: Option<&str>| {
+            let inside =
+                |p: &Part| within.is_none_or(|top| p.section == top || is_under(&p.section, top));
+            let mut best: Option<(usize, &Wording)> = None;
+            for w in wordings.iter() {
+                if took && w.stood || !inside(&d.parts[w.part]) {
+                    continue;
+                }
+                let shared = in_both(&want, &w.words);
+                if !is_version(shared, want.len() + w.words.len()) {
+                    continue;
+                }
+                if best.is_none_or(|(n, _)| shared > n) {
+                    best = Some((shared, w));
+                }
+            }
+            best.map(|(_, w)| d.parts[w.part].sentences[w.sentence].clone())
+        };
+        nearest(section).or_else(|| nearest(None))
+    }
+
+    fn wordings_of(&self, doc: &str, d: &Doc) -> Rc<Vec<Wording>> {
+        if let Some(known) = self.wordings.borrow().get(doc) {
+            return known.clone();
+        }
+        let sentences = d.parts.iter().enumerate().flat_map(|(part, p)| {
+            let own = p.sentences.iter().enumerate();
+            own.map(move |(sentence, text)| Wording {
+                part,
+                sentence,
+                words: hashed(text),
+                stood: self.change.stood(doc, text),
+            })
+        });
+        let found = Rc::new(sentences.collect::<Vec<_>>());
+        self.wordings
+            .borrow_mut()
+            .insert(doc.to_string(), found.clone());
+        found
     }
 }
 
-// The words that count when two sentences are compared.
-pub fn telling(text: &str) -> std::collections::BTreeSet<String> {
-    text.split(|c: char| !c.is_alphanumeric())
+// The words that count when two sentences are compared. Any two share a `the`.
+pub fn telling(text: &str) -> BTreeSet<String> {
+    let mut words: BTreeSet<String> = text
+        .split(|c: char| !c.is_alphanumeric())
         .filter(|w| w.len() > 2)
         .map(str::to_lowercase)
-        .collect()
+        .collect();
+    let says = |w: &String| !crate::store::CONTENT_STOP.contains(&w.as_str());
+    if words.iter().any(says) {
+        words.retain(says);
+    }
+    words
 }
 
-fn nearest_sentence(d: &Doc, section: Option<&str>, quote: &str) -> Option<String> {
-    let want = telling(quote);
-    let mut best: Option<(usize, &String)> = None;
-    for sentence in d.under(section).flat_map(|p| &p.sentences) {
-        let have = telling(sentence);
-        let shared = want.intersection(&have).count();
-        // At least half the words of either side, so a stray match is no hint.
-        if shared == 0 || shared * 4 < want.len() + have.len() {
-            continue;
-        }
-        if best.is_none_or(|(n, _)| shared > n) {
-            best = Some((shared, sentence));
-        }
-    }
-    best.map(|(_, s)| s.clone())
+// Whether two sentences with so many telling words together, and so many of them in both,
+// are two versions of one: they share half of what they say. A stray match is no hint.
+pub fn is_version(shared: usize, words: usize) -> bool {
+    shared > 0 && shared * 4 >= words
+}
+
+// The same for two texts.
+pub fn resembles(a: &str, b: &str) -> bool {
+    let (a, b) = (hashed(a), hashed(b));
+    is_version(in_both(&a, &b), a.len() + b.len())
+}
+
+// The same as sorted numbers, to compare one text with many.
+fn hashed(text: &str) -> Vec<u64> {
+    use std::hash::{DefaultHasher, Hash, Hasher};
+    let number = |word: &String| {
+        let mut hasher = DefaultHasher::new();
+        word.hash(&mut hasher);
+        hasher.finish()
+    };
+    let mut out: Vec<u64> = telling(text).iter().map(number).collect();
+    out.sort_unstable();
+    out
+}
+
+fn in_both(a: &[u64], b: &[u64]) -> usize {
+    a.iter().filter(|n| b.binary_search(n).is_ok()).count()
 }
 
 // Whether a quote and a sentence share text: one holds the other, or the end of one is

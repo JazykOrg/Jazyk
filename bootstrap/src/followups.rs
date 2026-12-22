@@ -645,9 +645,15 @@ pub fn findings(store: &Store, integrity: &[FollowUp]) -> Vec<FollowUp> {
                 d.subjects.first().map(String::as_str).unwrap_or(id),
             )
             .about(d.subjects.iter().cloned());
+            if d.rule == crate::trace::QUESTION {
+                f = f.about([id.clone()]);
+            }
             f.id = id.clone();
             f.note = d.message.clone();
             f.action = match &d.prompt {
+                Some(_) if d.rule == crate::trace::QUESTION => {
+                    TEXT.fill("question-do", &[("id", id)])
+                }
                 Some(p) => p.question.clone(),
                 None => d.reasoning.clone().unwrap_or_default(),
             };

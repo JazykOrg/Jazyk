@@ -175,7 +175,11 @@ pub(super) fn eval_conversation_check(kind: &str, arg: &Value, root: &Path) -> O
 fn link_failure(arg: &Value, root: &Path) -> Option<String> {
     let text = |key: &str| arg[key].as_str().unwrap_or_default();
     let (file, document) = (text("file"), text("document"));
-    let want = arg["status"].as_str().unwrap_or("current");
+    // Editing linked code asks nobody to record anything.
+    let want: Vec<&str> = match arg["status"].as_str() {
+        Some(status) => vec![status],
+        None => vec!["current", "code-changed"],
+    };
     let pattern = match compile(text("textPattern")) {
         Ok(pattern) => pattern,
         Err(e) => return Some(e),
@@ -211,11 +215,12 @@ fn link_failure(arg: &Value, root: &Path) -> Option<String> {
             Some(quote) => quote.to_string(),
             None => covered(&section),
         };
-        if doc == document && status == want && pattern.is_match(&said) {
+        if doc == document && want.contains(&status) && pattern.is_match(&said) {
             return None;
         }
         seen.push(format!("{label} ({status})"));
     }
+    let want = want.join(" or ");
     Some(format!(
         "no {want} link joins `{document}` to `{file}` at a text matching `{}`; its links: {}",
         text("textPattern"),

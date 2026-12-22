@@ -1,6 +1,6 @@
 ---
 name: change-code
-description: "Remove a feature, move a responsibility, or change generated files. Details on larger code changes."
+description: "Remove a feature, move a responsibility, or change generated files."
 requiredCapabilities: "source reads and writes"
 tools:
   - generation_tasks
@@ -47,8 +47,8 @@ Use for bug fixes, refactors, and features in an existing deliverable.
 - A change of behavior changes the documents too, in the same piece of work and in the
   order it needs. Write down what the code does for its users, not how a line works.
 - A new module, a moved responsibility, or a new dependency is a design change. Think it
-  through, record it in the design documents, and map the folder to its component with
-  the `components` of `sync`.
+  through and record it in the design documents. The `components` of `sync` map the folder
+  to the section or entity that describes it.
 - To remove a feature, `trace` it before the first edit: the reply lists the sections,
   requirements, files, and tests that go. Delete the text, the code, and the tests with
   your own editor, then `sync`. The follow-ups carry the call that drops each link and
@@ -57,9 +57,9 @@ Use for bug fixes, refactors, and features in an existing deliverable.
 - Resolve ambiguity before choosing behavior. A contradiction goes to the user.
 - Implement real code and tests. Do not remove a failing assertion to manufacture
   evidence. Refactoring must preserve behavior.
-- `sync` after a meaningful step: link the sections to the files and tests that carry
-  them, with each test's result. Its reply names what is still open. Repair it, `dismiss`
-  it with a reason, or report it.
+- `sync` when a piece of work is done: link the sections that state the behavior to the
+  files and tests that carry it, with each test's result. Its reply names what is still
+  open. Repair the errors and warnings, `dismiss` one with a reason, or report it.
 - When `sync` offers candidates, check each against the text before linking it. A link
   says that the code does what the text says.
 - Code that no document explains is either missing its documentation or out of scope.

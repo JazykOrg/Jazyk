@@ -38,11 +38,10 @@ impl Here {
     }
 }
 
+// A section comes after `#`, and the name of a test after `::`.
 pub(super) fn from_root(root: &Path, cwd: &Path, typed: &str) -> String {
-    let (path, fragment) = match typed.split_once('#') {
-        Some((path, fragment)) => (path, Some(fragment)),
-        None => (typed, None),
-    };
+    let end = typed.find('#').or_else(|| typed.find("::"));
+    let (path, rest) = typed.split_at(end.unwrap_or(typed.len()));
     let here = cwd.join(path);
     if path.is_empty() || !here.exists() {
         return typed.to_string();
@@ -57,10 +56,7 @@ pub(super) fn from_root(root: &Path, cwd: &Path, typed: &str) -> String {
     } else {
         inside
     };
-    match fragment {
-        Some(fragment) => format!("{inside}#{fragment}"),
-        None => inside,
-    }
+    format!("{inside}{rest}")
 }
 
 fn say(v: &Value) {
@@ -151,16 +147,22 @@ fn command(call: &Value) -> Option<String> {
         .iter()
         .flat_map(|(key, items)| list(items).iter().map(move |item| (key.as_str(), item)))
         .map(|(key, item)| {
-            let pair = |name: &str, paths: &str| {
-                let fields = item.as_object().filter(|o| o.len() == 2)?;
-                let paths = joined(fields.get(paths)?).replace(", ", ",");
-                Some(format!("{}={paths}", s(fields.get(name)?)))
+            let pair = |name: &str, lists: &[&str]| {
+                let fields = item.as_object()?;
+                let known = |key: &String| key == name || lists.contains(&key.as_str());
+                let names: Vec<&str> = lists.iter().flat_map(|k| list(&item[*k])).map(s).collect();
+                let bare = |n: &Value| !s(n).contains("::");
+                let told = names.iter().all(|n| !n.is_empty() && !n.contains(','))
+                    && !list(&item["tests"]).iter().any(bare);
+                (fields.keys().all(known) && !names.is_empty() && told)
+                    .then(|| format!("{}={}", s(&item[name]), names.join(",")))
             };
-            let (option, value) = match key {
-                "confirm" => ("--confirm", item.as_str().map(str::to_string)),
-                "unlink" => ("--unlink", item.as_str().map(str::to_string)),
-                "components" => ("--component", pair("component", "paths")),
-                "links" => ("--link", pair("intent", "files")),
+            let (option, value) = match (key, item.as_str()) {
+                ("confirm", Some(id)) => ("--confirm", Some(id.to_string())),
+                ("unlink", Some(id)) => ("--unlink", Some(id.to_string())),
+                ("unlink", None) => ("--unlink", pair("intent", &["files", "tests"])),
+                ("components", _) => ("--component", pair("component", &["paths"])),
+                ("links", _) => ("--link", pair("intent", &["files"])),
                 _ => return None,
             };
             Some(format!("{option} {}", word(&value?)))
@@ -241,6 +243,17 @@ fn digest_text(v: &Value) -> String {
     follow_ups_text(&v["counts"], &v["top"], v["more"].as_u64().unwrap_or(0))
 }
 
+// What a list left out because it asked for more severe ones.
+fn milder_text(v: &Value) -> String {
+    match v["milder"].as_u64() {
+        Some(n) => format!(
+            "{} not listed: jazyk follow-ups\n",
+            counted(n, "milder one")
+        ),
+        None => String::new(),
+    }
+}
+
 // What the compiler and people have left, or nothing when they have nothing.
 fn background_text(v: &Value) -> String {
     let count = |key: &str| v[key].as_u64().filter(|n| *n > 0);
@@ -256,7 +269,7 @@ fn background_text(v: &Value) -> String {
     let mut out = String::new();
     if !parts.is_empty() {
         out.push_str(&format!(
-            "left for the compiler, nothing for you to do: {}\n",
+            "left for the compiler, which also looks for contradictions: {}\n",
             parts.join(", ")
         ));
     }
@@ -275,8 +288,11 @@ fn tests_text(tests: &Value) -> String {
             if let Some(name) = t["name"].as_str().filter(|n| !n.is_empty()) {
                 one.push_str(&format!("::{name}"));
             }
+            // A result Jazyk did not see is somebody's word.
+            let seen = t["source"] == "jazyk" || t["result"] == "gone";
             if let Some(result) = t["result"].as_str() {
-                one.push_str(&format!(" ({result})"));
+                let how = if seen { "" } else { "reported " };
+                one.push_str(&format!(" ({how}{result})"));
             }
             one
         })
@@ -294,6 +310,9 @@ fn section_text(v: &Value) -> String {
         out.push_str(&format!("  {how}"));
     }
     out.push('\n');
+    for sentence in list(&v["says"]) {
+        out.push_str(&format!("    \u{201c}{}\u{201d}\n", s(sentence)));
+    }
     for edit in list(&v["edits"]) {
         for key in ["was", "now"] {
             if let Some(text) = edit[key].as_str() {
@@ -308,7 +327,10 @@ fn section_text(v: &Value) -> String {
         out.push_str(&format!("    {}  {}\n", s(&r["id"]), s(&r["statement"])));
     }
     if let Some(n) = v["moreRequirements"].as_u64() {
-        out.push_str(&format!("    and {}\n", counted(n, "more requirement")));
+        out.push_str(&match list(&v["requirements"]).is_empty() {
+            true => format!("    {}\n", counted(n, "requirement")),
+            false => format!("    and {}\n", counted(n, "more requirement")),
+        });
     }
     for r in list(&v["outdated"]) {
         out.push_str(&format!(
@@ -316,6 +338,14 @@ fn section_text(v: &Value) -> String {
             s(&r["id"]),
             s(&r["statement"])
         ));
+    }
+    if let Some(n) = v["moreOutdated"].as_u64() {
+        out.push_str(&format!("    and {n} more outdated\n"));
+    }
+    let files = joined(&v["files"]);
+    if !files.is_empty() {
+        let more = v["moreFiles"].as_u64().map(|n| format!(" and {n} more"));
+        out.push_str(&format!("    in {files}{}\n", more.unwrap_or_default()));
     }
     for l in list(&v["links"]) {
         let id = [&l["id"], &l["requirement"]]
@@ -336,6 +366,9 @@ fn section_text(v: &Value) -> String {
         if let Some(quote) = l["quote"].as_str() {
             out.push_str(&format!("      \u{201c}{quote}\u{201d}\n"));
         }
+        if let Some(note) = l["note"].as_str() {
+            out.push_str(&format!("      note: {note}\n"));
+        }
     }
     if let Some(n) = v["unlinkedSentences"].as_u64() {
         if list(&v["links"]).is_empty() {
@@ -355,12 +388,22 @@ fn section_text(v: &Value) -> String {
             s(&c["because"])
         ));
     }
-    for (key, name) in [
-        ("components", "component"),
-        ("refines", "refines"),
-        ("refinedBy", "refined by"),
+    // A design section can be a component of its own.
+    let own = |c: &&Value| **c == v["section"];
+    if list(&v["components"]).iter().any(|c| own(&c)) {
+        out.push_str("    a component of its own\n");
+    }
+    let others: Vec<Value> = list(&v["components"])
+        .iter()
+        .filter(|c| !own(c))
+        .cloned()
+        .collect();
+    for (names, name) in [
+        (&json!(others), "component"),
+        (&v["refines"], "refines"),
+        (&v["refinedBy"], "refined by"),
     ] {
-        let names = joined(&v[key]);
+        let names = joined(names);
         if !names.is_empty() {
             out.push_str(&format!("    {name} {names}\n"));
         }
@@ -419,7 +462,7 @@ fn component_text(v: &Value) -> String {
     );
     for (key, name) in [
         ("stated", "stated in"),
-        ("intent", "carries"),
+        ("intent", "is for"),
         ("uses", "uses"),
         ("usedBy", "used by"),
     ] {
@@ -477,6 +520,9 @@ fn trace_text(v: &Value) -> String {
             out.push_str(&text(one));
         }
     }
+    if let Some(n) = v["moreComponents"].as_u64() {
+        out.push_str(&format!("and {}\n", counted(n, "more component")));
+    }
     for u in list(&v["unknown"]) {
         out.push_str(&format!("\nnothing at {}", s(&u["path"])));
         if let Some(repair) = u["repair"].as_str() {
@@ -487,10 +533,13 @@ fn trace_text(v: &Value) -> String {
     out.push('\n');
     out.push_str(&digest_text(&v["followUps"]));
     if let Some(more) = v.get("more") {
+        let left: Vec<String> = [("sections", "section"), ("files", "file")]
+            .iter()
+            .filter_map(|(key, one)| Some(counted(more[*key].as_u64().filter(|n| *n > 0)?, one)))
+            .collect();
         out.push_str(&format!(
-            "not shown: {}, {}; name a path to see fewer\n",
-            counted(more["sections"].as_u64().unwrap_or(0), "section"),
-            counted(more["files"].as_u64().unwrap_or(0), "file"),
+            "not shown: {}; name a path or more words to see fewer\n",
+            left.join(", ")
         ));
     }
     out
@@ -509,6 +558,7 @@ fn sync_text(v: &Value) -> String {
             ("links", "link"),
             ("components", "component"),
             ("requirements", "requirement"),
+            ("questions", "question"),
             ("suggestions", "suggestion"),
             ("refines", "relation"),
             ("authored", "section written by an agent"),
@@ -545,6 +595,9 @@ fn sync_text(v: &Value) -> String {
     if !confirmed.is_empty() {
         out.push_str(&format!("confirmed: {confirmed}\n"));
     }
+    for note in list(&v["notes"]) {
+        out.push_str(&format!("note: {}\n", s(note)));
+    }
     for r in list(&v["rejected"]) {
         out.push_str(&format!("rejected {}: {}", s(&r["item"]), s(&r["error"])));
         if let Some(repair) = r["repair"].as_str() {
@@ -566,6 +619,7 @@ fn list_text(v: &Value) -> String {
     let mut out = change_line(&v["change"]);
     out.push('\n');
     out.push_str(&follow_ups_text(&v["counts"], &v["items"], 0));
+    out.push_str(&milder_text(v));
     if let Some(n) = v["elsewhere"].as_u64() {
         out.push_str(&format!(
             "{} outside the change: jazyk follow-ups --all\n",
@@ -648,19 +702,25 @@ fn sync_args(here: &Here, opts: &Options) -> Result<Value, String> {
         held.extend(items);
         *slot = json!(held);
     };
-    let pair = |option: &str, text: &str| -> Result<(String, Vec<String>), String> {
+    let halves = |option: &str, takes: &str, text: &str| -> Result<(String, String), String> {
         let (left, right) = text
-            .rsplit_once('=')
-            .filter(|(l, r)| !l.trim().is_empty() && !r.trim().is_empty())
-            .ok_or_else(|| format!("{option} takes NAME=PATH[,PATH...], got `{text}`"))?;
+            .split_once('=')
+            .map(|(l, r)| (l.trim(), r.trim()))
+            .filter(|(l, r)| !l.is_empty() && !r.is_empty())
+            .ok_or_else(|| format!("{option} takes {takes}, got `{text}`"))?;
+        Ok((here.path(left), right.to_string()))
+    };
+    let pair = |option: &str, text: &str| -> Result<(String, Vec<String>), String> {
+        let (left, right) = halves(option, "NAME=PATH[,PATH...]", text)?;
         let paths = right
             .split(',')
             .map(str::trim)
             .filter(|p| !p.is_empty())
             .map(|p| here.path(p))
             .collect();
-        Ok((here.path(left.trim()), paths))
+        Ok((left, paths))
     };
+    let each = |names: &[String]| names.iter().map(|n| json!(here.path(n))).collect();
     let mut links = Vec::new();
     for link in &opts.links {
         let (intent, files) = pair("--link", link)?;
@@ -671,16 +731,26 @@ fn sync_args(here: &Here, opts: &Options) -> Result<Value, String> {
         let (component, paths) = pair("--component", component)?;
         components.push(json!({"component": component, "paths": paths}));
     }
+    let mut unlink = Vec::new();
+    for link in &opts.unlink {
+        unlink.push(if link.contains('=') {
+            let (intent, files) = pair("--unlink", link)?;
+            json!({"intent": intent, "files": files})
+        } else {
+            json!(here.path(link))
+        });
+    }
+    let mut questions = Vec::new();
+    for question in &opts.ask {
+        let (intent, question) = halves("--ask", "INTENT=QUESTION", question)?;
+        questions.push(json!({"intent": intent, "question": question}));
+    }
     add("links", links);
     add("components", components);
-    add(
-        "confirm",
-        opts.confirm.iter().map(|c| json!(here.path(c))).collect(),
-    );
-    add(
-        "unlink",
-        opts.unlink.iter().map(|u| json!(here.path(u))).collect(),
-    );
+    add("confirm", each(&opts.confirm));
+    add("unlink", unlink);
+    add("questions", questions);
+    add("authored", each(&opts.authored));
     if opts.dry_run {
         args.insert("dryRun".into(), json!(true));
     }
@@ -871,7 +941,24 @@ mod tests {
             said(json!({"links": [{"intent": "req:a", "files": ["src/a.go"]}]})),
             "jazyk sync --link req:a=src/a.go"
         );
-        // A quote and a test have no option of their own.
+        // Files and tests come off a link by their paths, and one id can be a section's.
+        assert_eq!(
+            said(json!({"unlink": [{"intent": "lnk:a-1", "files": ["src/a.go"]}, "lnk:b"]})),
+            "jazyk sync --unlink lnk:a-1=src/a.go --unlink lnk:b"
+        );
+        assert_eq!(
+            said(json!({"unlink": [{"intent": "lnk:a-1", "tests": ["tests/a.py::test_b"]}]})),
+            "jazyk sync --unlink lnk:a-1=tests/a.py::test_b"
+        );
+        assert_eq!(
+            said(json!({"confirm": ["f:intent-changed:docs/a.md#/a"]})),
+            "jazyk sync --confirm 'f:intent-changed:docs/a.md#/a'"
+        );
+        // A quote and a test without its file have no option of their own.
+        assert_eq!(
+            said(json!({"links": [{"intent": "a.md", "quote": "It rings.", "files": ["x.go"]}]})),
+            r#"echo '{"links":[{"intent":"a.md","quote":"It rings.","files":["x.go"]}]}' | jazyk sync --input -"#
+        );
         assert_eq!(
             said(json!({"unlink": [{"intent": "lnk:a-1", "tests": ["it isn't"]}]})),
             r#"echo '{"unlink":[{"intent":"lnk:a-1","tests":["it isn'\''t"]}]}' | jazyk sync --input -"#
@@ -922,8 +1009,11 @@ mod tests {
         };
         let opts = Options {
             input: Some("in.yaml".into()),
-            links: vec!["b.md#one=y.go, z.go".into()],
+            links: vec!["b.md#one=y.go, z.go".into(), "b.md=t.py::test_a".into()],
             confirm: vec!["lnk:b".into()],
+            unlink: vec!["lnk:c".into(), "lnk:d=y.go,t.py::test_b".into()],
+            ask: vec!["b.md#one=Is a=b on purpose?".into()],
+            authored: vec!["b.md#two".into()],
             dry_run: true,
             ..Default::default()
         };
@@ -933,8 +1023,12 @@ mod tests {
                 "links": [
                     {"intent": "a.md", "files": ["x.go"]},
                     {"intent": "b.md#one", "files": ["y.go", "z.go"]},
+                    {"intent": "b.md", "files": ["t.py::test_a"]},
                 ],
                 "confirm": ["change", "lnk:b"],
+                "unlink": ["lnk:c", {"intent": "lnk:d", "files": ["y.go", "t.py::test_b"]}],
+                "questions": [{"intent": "b.md#one", "question": "Is a=b on purpose?"}],
+                "authored": ["b.md#two"],
                 "dryRun": true,
             })
         );
@@ -943,6 +1037,72 @@ mod tests {
             ..Default::default()
         };
         assert!(sync_args(&here, &bad).unwrap_err().contains("--link"));
+        let bad = Options {
+            ask: vec!["b.md#one".into()],
+            ..Default::default()
+        };
+        assert!(sync_args(&here, &bad).unwrap_err().contains("--ask"));
         std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn a_section_reads_in_a_few_lines() {
+        let test = |result: &str, source: Value| json!([{"path": "t.py", "name": "test_a", "result": result, "source": source}]);
+        // What only the agent saw says so.
+        assert_eq!(
+            tests_text(&test("pass", Value::Null)),
+            "t.py::test_a (reported pass)"
+        );
+        assert_eq!(
+            tests_text(&test("fail", json!("jazyk"))),
+            "t.py::test_a (fail)"
+        );
+        assert_eq!(
+            tests_text(&test("gone", Value::Null)),
+            "t.py::test_a (gone)"
+        );
+        let own = "docs/a.md#/a/b";
+        let text = section_text(&json!({
+            "section": own,
+            "outdated": [{"id": "req:x", "statement": "It rings."}],
+            "moreOutdated": 2,
+            "moreRequirements": 3,
+            "links": [{"id": "lnk:a", "status": "current", "files": ["a.py"],
+                "note": "the bell"}],
+            "components": [own, "ent:clock"],
+        }));
+        assert_eq!(
+            text,
+            "  /a/b\n    3 requirements\n    outdated req:x  It rings.\n    and 2 more outdated\n    \
+             current  lnk:a  a.py\n      note: the bell\n    a component of its own\n    component ent:clock\n"
+        );
+    }
+
+    #[test]
+    fn a_sync_says_what_it_did() {
+        let counts = json!({"error": 0, "warning": 0, "info": 0});
+        let text = sync_text(&json!({
+            "change": {"base": "main", "sections": 1, "files": 1},
+            "recorded": {"links": 1, "questions": 1},
+            "notes": ["a.md still names only these tests"],
+            "followUps": {"counts": counts, "top": []},
+            "background": {"judgment": 2},
+        }));
+        assert_eq!(
+            text,
+            "recorded in .jazyk/, commit it with your change: 1 link, 1 question\n\
+             note: a.md still names only these tests\n\
+             change against main: 1 section, 1 source file\n\
+             follow-ups: none\n\
+             left for the compiler, which also looks for contradictions: 2 to judge\n"
+        );
+        let text = list_text(&json!({
+            "change": {"base": "main", "sections": 1, "files": 1},
+            "counts": counts, "items": [], "milder": 2,
+        }));
+        assert!(
+            text.ends_with("2 milder ones not listed: jazyk follow-ups\n"),
+            "{text}"
+        );
     }
 }

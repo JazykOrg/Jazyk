@@ -35,6 +35,9 @@ last sync
 <!-- first-look -->
 the first look at a project without git: from now on the change is what differs from this moment
 
+<!-- nothing-uncommitted -->
+nothing is uncommitted, and this branch has no upstream to compare with: name an older commit as `base` to see what the commits since then did
+
 <!-- no-document-set -->
 this project selects no documents yet: set one up with init_project or save_document_set
 
@@ -42,7 +45,7 @@ this project selects no documents yet: set one up with init_project or save_docu
 {{{place}}} changed and its code did not: {{{files}}}
 
 <!-- intent-changed-do -->
-check the code against the text, then confirm this id, or change the code
+change the code to match and link it again, or confirm this id when it already does what the text says
 
 <!-- intent-changed-both-note -->
 {{{place}}} and its code both changed, and nobody confirmed that they agree: {{{files}}}
@@ -51,16 +54,19 @@ check the code against the text, then confirm this id, or change the code
 confirm it once the code implements the new text
 
 <!-- code-changed-note -->
-changed, and nobody confirmed that it still does what these say: {{{places}}}
+edited, and it also implements {{{places}}}
 
 <!-- code-changed-do -->
-confirm it when it does and the linked tests pass, or every file of the change with confirm: change; otherwise correct the code or the text
+read the ones your edit could touch; there is nothing to record when they still hold
+
+<!-- code-changed-tests-do -->
+read the ones your edit could touch and run {{{tests}}}; there is nothing to record when they still hold
 
 <!-- quote-changed-note -->
 {{{place}}} no longer says the linked sentence
 
 <!-- quote-changed-do -->
-link the sentence as it reads now, and unlink this one
+link the sentence that says it now or remove the code, then unlink this one
 
 <!-- quote-changed-near-do -->
 if {{{files}}} implements "{{{sentence}}}", confirm this id to link it to that sentence; otherwise unlink it
@@ -81,13 +87,19 @@ link the text the code implements now and unlink this one, or remove the code
 unlink it
 
 <!-- code-gone-note -->
-linked files are gone: {{{files}}}
+{{{place}}} is linked to files that are gone: {{{files}}}
+
+<!-- code-gone-changed-note -->
+{{{place}}} changed, and it is linked to files that are gone: {{{files}}}
 
 <!-- code-gone-do -->
 link the file that implements it now, or unlink this one
 
 <!-- code-gone-near-do -->
-link the file that implements it now, maybe {{{file}}}, or unlink this one
+link what implements it now, maybe {{{files}}}, or unlink this one
+
+<!-- code-gone-partly-do -->
+take them off this link, or link what does their work now
 
 <!-- test-gone-note -->
 {{{place}}} lists tests that are no longer in their files: {{{tests}}}
@@ -108,13 +120,28 @@ no test is linked for {{{place}}}: {{{files}}}
 sync the test that checks it with its result; nothing to do when none is worth writing
 
 <!-- bound-changed-note -->
-its statement or its sentence changed since code was bound to it: {{{files}}}
+changed since code was bound to {{{count}}} of its requirements: {{{files}}}
+
+<!-- bound-changed-both-note -->
+{{{count}}} of its bound requirements changed, and so did their code: {{{files}}}
 
 <!-- bound-changed-do -->
-check the code against the text, then confirm this id, or change the code
+change the code to match and link it, or confirm this id when it already does what the text says
+
+<!-- bound-gone-note -->
+no longer states what this code was bound to: {{{files}}}
+
+<!-- bound-gone-do -->
+remove the code, or dismiss this id when the code serves other text
+
+<!-- bound-code-gone-note -->
+gone, and requirements of these sections are bound to it: {{{places}}}
 
 <!-- bound-code-gone-do -->
-link its section to the file that implements it now, or bind it again
+link these sections to the files that implement them now, or bind them again
+
+<!-- bound-code-gone-near-do -->
+link these sections to what implements them now, maybe {{{files}}}, or bind them again
 
 <!-- bound-failing-do -->
 fix the code or the test, then run the test again with run_tests or jazyk test
@@ -143,14 +170,23 @@ map it to the entity or design section that owns it; when no design document des
 <!-- unimplemented-note -->
 text of this change without linked code: {{{sections}}}
 
+<!-- section-and-below -->
+{{{section}}} with {{{count}}} below it
+
 <!-- unimplemented-do -->
 link the parts you implemented; dismiss this id with a reason when the text needs no code
+
+<!-- unimplemented-near-do -->
+link the parts you implemented. The files of this command are a guess from what you edited: correct them first. Dismiss this id with a reason when the text needs no code
 
 <!-- mapping-empty-note -->
 its mapping matches no file: {{{paths}}}
 
 <!-- mapping-empty-do -->
-map the paths it owns now, and unlink the old ones
+map the paths it owns now, and the old ones give way
+
+<!-- mapping-empty-near-do -->
+map the paths it owns now, maybe {{{paths}}}, and the old ones give way
 
 <!-- lost-component-note -->
 {{{component}}} is gone, and its mapping still holds {{{paths}}}
@@ -207,7 +243,7 @@ an agent wrote this text into a document a person owns
 nothing for the agent: a person reads it, then edits the section or dismisses this id
 
 <!-- authored-by -->
-a person owns these documents, and their text changed: {{{sections}}}. If you wrote any of it, sync the sections as authored so the person can review them. If not, there is nothing to do. Asked once.
+a person owns these documents, and their text changed: {{{sections}}}. If you wrote any of it, name those sections as `authored` in sync (jazyk sync --authored {{{first}}}), and the person is asked to review them. If a person wrote it, there is nothing to do
 
 <!-- suggestion-add-message -->
 {{{place}}} could also say: {{{text}}}
@@ -287,8 +323,14 @@ the section names `{{{name}}}`, which it contains
 <!-- matches-nothing -->
 nothing matches "{{{query}}}": no section, requirement, or component contains these words
 
+<!-- says-nothing-of -->
+no document and no requirement contains: {{{words}}}
+
+<!-- no-candidates -->
+`suggest` found no candidate for what has no link here
+
 <!-- background-note -->
-left for the compiler, which runs when somebody starts it; nothing for you to do
+left for the compiler, which runs when somebody starts it and also looks for contradictions; nothing for you to do
 
 <!-- no-such-argument -->
 sync takes no `{{{name}}}`
@@ -395,11 +437,20 @@ the link names no `files` and no `tests`
 <!-- bad-result -->
 a test result is pass or fail, not {{{name}}}
 
+<!-- keeps-named-tests -->
+{{{place}}} still names only these tests of {{{path}}}: {{{tests}}}. Link another one as {{{path}}}::NAME
+
+<!-- paths-gave-way -->
+{{{component}}} no longer holds {{{paths}}}, which match no file
+
 <!-- no-such-component -->
 no entity or design section {{{name}}}
 
 <!-- no-such-component-repair -->
-name the design section that describes the component, e.g. docs/architecture.md#/calendar
+name the design section that describes the component, e.g. docs/architecture.md#calendar
+
+<!-- no-such-component-near -->
+name one of: {{{choices}}}, or the design section that describes it, e.g. docs/architecture.md#calendar
 
 <!-- several-components -->
 {{{name}}} fits several components

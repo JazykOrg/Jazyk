@@ -21,12 +21,14 @@ Jazyk links this project's documents (intent) to its code.
   finds no contradiction, so read the text around what you change too.
 - Change documents and code in the order the work needs. For a structural change,
   think through the design and record it in the design documents.
-- When a piece of work is done, `sync`: link the sections you implemented to their files
-  and tests. Then act on the follow-ups it names, or report them.
+- When a piece of work is done, `sync`: link each section that states the behavior to its
+  files and tests, and map a new module to the design section or entity that describes it.
+- `sync` answers with follow-ups. Repair the errors and warnings, or report them. An
+  `info` can stay open.
 - Edits are accepted. Follow-ups show what an edit broke or left open.
 - Contradictions and questions go to the user. Do not pick silently. When nobody can
-  answer while you work, take the smallest option and put the question in your final
-  message.
+  answer while you work, take the smallest option, record the question with `sync`, and
+  repeat it in your final message.
 - `sync` and graph edits write small files under `.jazyk/`. Commit them with the change.
 - Semantic compilation runs separately. It also corrects what the graph still says about
   text you changed. `jazyk compile` and a plain `jazyk check` start model sessions, so run
@@ -38,7 +40,9 @@ On the command line, without a model:
 jazyk trace src/calendar/reminder.go      # what a file is for, or what implements a document
 jazyk trace --query "reminder lead time"  # where the documents and the graph name a topic
 jazyk sync                                # what your change left open, with the next command
-jazyk sync --link 'docs/calendar.md#reminders=src/calendar/reminder.go,tests/reminder_test.go'
+jazyk sync --link 'docs/calendar.md#reminders=src/calendar/reminder.go,tests/reminder_test.go::TestLeadTime'
+jazyk sync --component 'docs/architecture.md#calendar=src/calendar/'
+jazyk sync --ask 'docs/calendar.md#reminders=Does a cancelled event still remind?'
 jazyk dismiss ID --reason "why it is fine as it is"
 jazyk follow-ups --strict                 # fails on what your change left open
 ```
@@ -126,14 +130,14 @@ a reason, or report them. A review alone does not authorize graph edits.
 ### Workflow skills
 
 Features, fixes, and document edits need no skill. For specialized work, call
-`read_jazyk_skill` with a name below. A skill carries the procedure, and reading it adds
-the tools it uses to your tool list, so read the skill before looking for a workflow's
-tools. Reuse a skill while its instructions remain in context. Read it again after history
+`read_jazyk_skill` with a name below. Skills need the MCP server. A skill carries the
+procedure, and reading it adds the tools it uses to your tool list, so read the skill
+before looking for a workflow's tools. Reuse a skill while its instructions remain in context. Read it again after history
 compaction removed it.
 
 - `inspect-project`: Inspect project questions, code, docs, reviews, and status without changing them.
 - `edit-documentation`: Change, merge, or delete entities, requirements, criteria, and views in the graph. Details on editing documents.
-- `change-code`: Remove a feature, move a responsibility, or change generated files. Details on larger code changes.
+- `change-code`: Remove a feature, move a responsibility, or change generated files.
 - `compile`: Compile documentation into the semantic graph and resolve reconciliation goals.
 - `generate`: Generate a deliverable from compiled requirements and record it in the ledger.
 - `bind`: Record implementation and test evidence for compiled requirements in the ledger.

@@ -2873,6 +2873,17 @@ definitions:
             quote: {type: string}
             statement: {type: string}
             entities: {type: array, items: {type: string}}
+      questions:
+        type: array
+        description: Each becomes a question diagnostic that a person answers
+        items:
+          type: object
+          required: [intent, question]
+          properties:
+            intent: {type: string}
+            question: {type: string}
+            reason: {type: string, description: What the documents leave open}
+          additionalProperties: false
       suggestions:
         type: array
         items:

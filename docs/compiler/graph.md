@@ -1101,11 +1101,13 @@ resolved and re-opened with the same `change` in one build before it parks
 
 The undo depth is one too: `UNDO_COMMITS` is 50, the latest conversational edits whose
 previous nodes stay under `local/undo/` for [`revert`](./follow-ups.md#undo). So are the
-[follow-up](./follow-ups.md) list sizes: `FOLLOW_UPS_IN_REPLY` is 5 and
+[follow-up](./follow-ups.md) list sizes: `FOLLOW_UPS_IN_REPLY` is 8 and
 `FOLLOW_UPS_PER_PAGE` is 20.
 
 So are the sizes of a [trace](./trace.md#trace-tool) reply: `TRACE_SECTIONS` and
-`TRACE_FILES` are 20, and `TRACE_REQUIREMENTS` is 5, the requirements one section lists.
+`TRACE_FILES` are 20, `TRACE_MATCHES` is 8, the sections of one
+[topic](./trace.md#topics), and `TRACE_REQUIREMENTS` is 5, the requirements one section
+lists.
 `HISTORY_COMMITS` is 40, how many commits of one file's history the
 [candidates](./trace.md#candidates) read. `DIAGRAM_COMPONENT_PATHS` is 3, the source
 paths a component view draws under one component.

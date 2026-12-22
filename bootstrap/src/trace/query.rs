@@ -9,9 +9,10 @@ use super::links::{overlap, Holder, Intent};
 use super::lists::strings;
 use super::report::Item;
 use super::resolve::relative;
+use super::topic::Topic;
 use super::world::{At, Part, Refusal, World};
 use super::TEXT;
-use crate::limits::{TRACE_FILES, TRACE_REQUIREMENTS, TRACE_SECTIONS};
+use crate::limits::{TRACE_FILES, TRACE_MATCHES, TRACE_REQUIREMENTS, TRACE_SECTIONS};
 use crate::llm::truncate;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
@@ -36,12 +37,17 @@ struct Asked {
     unknown: Vec<(String, String)>,
     // The call names sections, so the reply has room for more of each.
     close: bool,
+    // The sections it names, not the ones that came with a whole document or folder.
+    named: BTreeSet<(String, String)>,
     // The call names nothing, so it is about the change.
     of_change: bool,
-    // The words of a query.
-    words: BTreeSet<String>,
+    // What a query looks for, and what the sections it found say about it.
+    topic: Option<Topic>,
+    says: BTreeMap<(String, String), Vec<String>>,
     // The links the reply already spelled out.
     shown: BTreeSet<String>,
+    // Whether the reply names a candidate.
+    suggested: bool,
 }
 
 // What stands on text that is gone.
@@ -58,6 +64,12 @@ impl Asked {
         if !self.sections.contains(&at) {
             self.sections.push(at);
         }
+    }
+
+    // A section the call is about, by its name or by something that stands on it.
+    fn named(&mut self, doc: &str, section: &str) {
+        self.section(doc, section);
+        self.named.insert((doc.to_string(), section.to_string()));
     }
 
     fn file(&mut self, path: &str) {
@@ -114,14 +126,27 @@ pub fn trace(at: &At, args: &Value) -> Result<Value, Refusal> {
         .and_then(|c| c.split_once('/'))
         .map(|(s, f)| (s.parse().unwrap_or(0), f.parse().unwrap_or(0)))
         .unwrap_or((0, 0));
-    let s_end = (s + TRACE_SECTIONS).min(asked.sections.len());
+    let page = if asked.topic.is_some() {
+        TRACE_MATCHES
+    } else {
+        TRACE_SECTIONS
+    };
+    let s_end = (s + page).min(asked.sections.len());
     let f_end = (f + TRACE_FILES).min(asked.files.len());
     let sections = asked.sections.get(s..s_end).unwrap_or_default().to_vec();
     let files = asked.files.get(f..f_end).unwrap_or_default().to_vec();
 
     let mut v = json!({"change": world.change_line()});
-    if !query.is_empty() && asked.sections.is_empty() && asked.components.is_empty() {
-        v["note"] = json!(TEXT.fill("matches-nothing", &[("query", query)]));
+    if let Some(topic) = &asked.topic {
+        if asked.sections.is_empty() && asked.components.is_empty() {
+            v["note"] = json!(TEXT.fill("matches-nothing", &[("query", query)]));
+        } else if !topic.absent.is_empty() {
+            let words = topic.absent.join(", ");
+            v["note"] = json!(TEXT.fill("says-nothing-of", &[("words", &words)]));
+        }
+        for (doc, section) in &sections {
+            asked.scopes.push(place(doc, Some(section)));
+        }
     }
     if !sections.is_empty() {
         v["documents"] = world.documents(&sections, suggest, &mut asked);
@@ -141,7 +166,13 @@ pub fn trace(at: &At, args: &Value) -> Result<Value, Refusal> {
     }
     // A change touches the sections and files of many components, and says little about
     // any of them.
+    if suggest && !asked.suggested && v["note"].is_null() {
+        v["note"] = json!(TEXT.get("no-candidates"));
+    }
     if !asked.components.is_empty() && !asked.of_change {
+        if asked.components.len() > CARDS {
+            v["moreComponents"] = json!(asked.components.len() - CARDS);
+        }
         let cards: Vec<Value> = asked
             .components
             .iter()
@@ -172,11 +203,9 @@ pub fn trace(at: &At, args: &Value) -> Result<Value, Refusal> {
     let about: Vec<&Item> = all
         .iter()
         .filter(|i| {
-            if asked.of_change {
-                i.change
-            } else {
-                asked.scopes.iter().any(|s| World::concerns(&i.f, s))
-            }
+            // What a topic finds is not what the caller works on.
+            let ours = i.change || !(asked.of_change || asked.topic.is_some());
+            ours && (asked.of_change || asked.scopes.iter().any(|s| World::concerns(&i.f, s)))
         })
         .collect();
     v["followUps"] = world.digest(&about);
@@ -211,7 +240,7 @@ impl World {
                         asked.close = section.is_some();
                         asked.scopes.push(found.anchor.label());
                         for part in self.docs[doc].under(section.as_deref()) {
-                            asked.section(doc, &part.section);
+                            asked.named(doc, &part.section);
                         }
                     }
                 }
@@ -355,7 +384,7 @@ impl World {
     }
 
     // Requirements as a section lists them.
-    fn stated_list(&self, ids: &[(usize, String)], room: usize) -> Value {
+    pub(super) fn stated_list(&self, ids: &[(usize, String)], room: usize) -> Value {
         ids.iter()
             .take(room)
             .filter_map(|(set, id)| {
@@ -387,7 +416,7 @@ impl World {
                 asked.scopes.push(id.to_string());
                 if let Some((doc, section)) = &self.state(set, id, link).at {
                     match section {
-                        Some(section) => asked.section(doc, section),
+                        Some(section) => asked.named(doc, section),
                         None => self.docs[doc]
                             .parts
                             .iter()
@@ -410,7 +439,7 @@ impl World {
                 for at in &places {
                     if let Some((doc, section)) = at.split_once('#') {
                         if self.docs.get(doc).is_some_and(|d| d.has(section)) {
-                            asked.section(doc, section);
+                            asked.named(doc, section);
                         }
                     }
                 }
@@ -429,7 +458,7 @@ impl World {
                     asked.scopes.push(c.id.clone());
                     asked.scopes.push(c.key.clone());
                     for (doc, section) in &c.stated {
-                        asked.section(doc, section);
+                        asked.named(doc, section);
                     }
                     for file in self.files_of(c) {
                         asked.file(file);
@@ -439,7 +468,7 @@ impl World {
                 asked.scopes.push(key.clone());
                 for at in self.intent_of_entity(set, &key).keys() {
                     if let Some((doc, section)) = at.split_once('#') {
-                        asked.section(doc, section);
+                        asked.named(doc, section);
                     }
                 }
                 true
@@ -456,63 +485,24 @@ impl World {
             })
     }
 
-    // The sections whose text says most of a query, and what the graph knows by it.
+    // The sections and the components a topic is about.
     fn find(&self, query: &str, asked: &mut Asked) {
-        let words: BTreeSet<String> = query
-            .split(|c: char| !c.is_alphanumeric())
-            .filter(|w| w.len() > 1)
-            .map(str::to_lowercase)
-            .collect();
-        if words.is_empty() {
-            return;
-        }
-        let whole = super::items::fold(query).to_lowercase();
-        let mut scored: Vec<(usize, &String, &Part)> = Vec::new();
-        for (doc, d) in &self.docs {
-            for part in &d.parts {
-                let title = part.title.to_lowercase();
-                let text = part.text.to_lowercase();
-                let held = words
-                    .iter()
-                    .filter(|w| title.contains(w.as_str()) || text.contains(w.as_str()))
-                    .count();
-                if held * 2 <= words.len() && held < words.len() {
-                    continue;
-                }
-                let titled = words.iter().filter(|w| title.contains(w.as_str())).count();
-                let phrase = usize::from(title.contains(&whole) || text.contains(&whole));
-                scored.push((4 * held + 2 * titled + 3 * phrase, doc, part));
+        let (topic, hits) = self.look_up(query);
+        for hit in hits {
+            let at = (hit.doc, hit.section);
+            if !asked.sections.contains(&at) {
+                asked.sections.push(at.clone());
+                asked.says.insert(at, hit.says);
             }
         }
-        scored.sort_by_key(|(score, _, _)| std::cmp::Reverse(*score));
-        for (_, doc, part) in scored.iter().take(TRACE_SECTIONS) {
-            asked.section(doc, &part.section);
-            asked.scopes.push(place(doc, Some(&part.section)));
-        }
+        let whole = super::items::fold(query).to_lowercase();
         for c in self.components() {
             let name = c.name.to_lowercase();
             if name.contains(&whole) || whole.contains(&name) {
                 asked.component(c);
             }
         }
-        for (i, view) in self.sets.iter().enumerate() {
-            for (id, r) in &view.store.graph.requirements {
-                let text = r.statement.to_lowercase();
-                if asked.sections.len() >= TRACE_SECTIONS {
-                    break;
-                }
-                if words.iter().all(|w| text.contains(w.as_str())) {
-                    for at in self.places_of(i, id) {
-                        if let Some((doc, section)) = at.split_once('#') {
-                            if self.docs.get(doc).is_some_and(|d| d.has(section)) {
-                                asked.section(doc, section);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        asked.words = words;
+        asked.topic = Some(topic);
     }
 
     // ---- the documents ----
@@ -529,12 +519,25 @@ impl World {
             if !order.contains(&doc) {
                 order.push(doc);
             }
-            let mut v = self.section(doc, part, close, asked);
-            if suggest && v["unlinkedSentences"].is_number() {
+            let found = asked.says.get(&(doc.clone(), section.clone()));
+            let (mut v, bare) = match (&asked.topic, found) {
+                (Some(topic), Some(says)) => {
+                    let v = self.answer(topic, doc, part, says);
+                    let bare = v["files"].is_null();
+                    (v, bare)
+                }
+                _ => {
+                    let v = self.section(doc, part, close, asked);
+                    let bare = v["unlinkedSentences"].is_number();
+                    (v, bare)
+                }
+            };
+            if suggest && bare {
                 let past = history.entry(doc).or_insert_with(|| self.history_of(doc));
                 let files = self.candidate_files(doc, part, past);
                 if !files.is_empty() {
                     v["candidates"] = json!(files);
+                    asked.suggested = true;
                 }
             }
             by_doc.entry(doc).or_default().push(v);
@@ -603,8 +606,6 @@ impl World {
         let carried: Vec<&Component> = self
             .components()
             .iter()
-            // A section that is a component of its own says so by its name.
-            .filter(|c| c.id != at)
             .filter(|c| {
                 c.stated.iter().any(|(d, s)| d == doc && *s == part.section)
                     || stated.iter().any(|(set, id)| {
@@ -641,30 +642,25 @@ impl World {
     }
 
     // The requirements of a section a reply lists. In the change they are the ones that
-    // quote an edited sentence. The ones a query matches come first.
+    // quote an edited sentence. Those of a whole document would only repeat its text.
     fn worth_listing(
         &self,
         stated: &[(usize, String)],
         at: &(String, String),
         asked: &Asked,
     ) -> Vec<(usize, String)> {
-        let mut out = stated.to_vec();
-        if asked.of_change {
-            let edited = self.change.sections.get(at).map_or(&[][..], Vec::as_slice);
-            out.retain(|(set, id)| {
-                let quotes = self.quotes_of(*set, id);
-                edited.iter().any(|s| quotes.iter().any(|q| overlap(q, s)))
-            });
+        if asked.named.contains(at) {
+            return stated.to_vec();
         }
-        if !asked.words.is_empty() {
-            out.sort_by_key(|(set, id)| {
-                let r = self.sets[*set].store.graph.requirements.get(id);
-                let text = r.map(|r| r.statement.to_lowercase()).unwrap_or_default();
-                let held = asked.words.iter().filter(|w| text.contains(w.as_str()));
-                std::cmp::Reverse(held.count())
-            });
+        if !asked.of_change {
+            return Vec::new();
         }
-        out
+        let edited = self.change.sections.get(at).map_or(&[][..], Vec::as_slice);
+        let quotes_edited = |(set, id): &&(usize, String)| {
+            let quotes = self.quotes_of(*set, id);
+            edited.iter().any(|s| quotes.iter().any(|q| overlap(q, s)))
+        };
+        stated.iter().filter(quotes_edited).cloned().collect()
     }
 
     // A link or a ledger row as a section lists it: whole the first time, by its id after.
@@ -726,7 +722,10 @@ impl World {
                         .tests
                         .iter()
                         .map(|(path, name, verdict)| {
-                            json!({"path": path, "name": name, "result": verdict})
+                            json!({
+                                "path": path, "name": name, "result": verdict,
+                                "source": "jazyk",
+                            })
                         })
                         .collect();
                 }
@@ -852,6 +851,7 @@ impl World {
             let sections = self.candidate_sections(path);
             if !sections.is_empty() {
                 v["candidates"] = json!(sections);
+                asked.suggested = true;
             }
         }
         v

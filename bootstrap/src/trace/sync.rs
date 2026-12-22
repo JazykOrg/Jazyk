@@ -6,21 +6,23 @@ use super::files::is_test;
 use super::items::{self, components_dir, fold, links_dir, Anchor, Link, LinkTest, Mapping};
 use super::links::{Holder, Intent, Status};
 use super::lists::{settle_in, several, strings};
-use super::report::{test_label, Item};
+use super::report::{listed, test_label, Item};
 use super::resolve::{Found, Reject};
 use super::world::{At, Refusal, World};
 use super::TEXT;
 use crate::model::hash_hex;
+use crate::project::glob_match;
 use serde_json::{json, Map, Value};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
-const KEYS: [&str; 10] = [
+const KEYS: [&str; 11] = [
     "links",
     "confirm",
     "components",
     "unlink",
     "refines",
     "requirements",
+    "questions",
     "suggestions",
     "authored",
     "base",
@@ -34,6 +36,12 @@ const CONFIRMED: usize = 20;
 // `upsert_requirement`. The serving that answers the call supplies it.
 pub type RecordFacts<'a> = &'a dyn Fn(&crate::project::Project, &[Value]) -> Value;
 
+// A link somebody confirmed, under the id it has now, and where it stands.
+struct Agreed {
+    id: String,
+    at: String,
+}
+
 // What a call changed, each item as the project held it when the call read it.
 #[derive(Default)]
 struct Books {
@@ -42,7 +50,10 @@ struct Books {
     done: Map<String, Value>,
     rejected: Vec<Value>,
     created: Vec<String>,
-    // The places whose links the call confirmed.
+    // What the call did that its arguments do not say.
+    notes: Vec<String>,
+    // The links the call confirmed, and the places they stand at.
+    agreed: BTreeSet<(usize, String)>,
     confirmed: Vec<String>,
 }
 
@@ -65,12 +76,18 @@ impl Books {
         }
     }
 
-    // Count one confirmation, and name where it stands.
-    fn agree(&mut self, item: &str, result: Result<String, Reject>) {
-        if let Some(at) = self.settle("confirmed", item, result) {
-            if !self.confirmed.contains(&at) {
-                self.confirmed.push(at);
+    // Count one confirmation, and name where it stands. Several items can name one link.
+    fn agree(&mut self, item: &str, set: usize, result: Result<Agreed, Reject>) {
+        match result {
+            Ok(Agreed { id, at }) => {
+                if self.agreed.insert((set, id)) {
+                    self.count("confirmed");
+                }
+                if !self.confirmed.contains(&at) {
+                    self.confirmed.push(at);
+                }
             }
+            Err(why) => self.rejected.push(why.to_value(item)),
         }
     }
 
@@ -166,7 +183,7 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
     // What the graph records comes first: a link can stand on a suggestion's text, and
     // the project is read again once the graph has moved.
     let mut committed = false;
-    let mut suggested = Vec::new();
+    let mut filed = Vec::new();
     for (i, item) in several(&args["suggestions"]).into_iter().enumerate() {
         let result = world.suggest(item, dry);
         if let Some((set, id)) = books.settle("suggestions", &format!("suggestions[{i}]"), result) {
@@ -174,7 +191,17 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
                 committed = true;
                 books.created.push(world.wire(set, &id));
             }
-            suggested.push(id);
+            filed.push(id);
+        }
+    }
+    for (i, item) in several(&args["questions"]).into_iter().enumerate() {
+        let result = world.question(item, dry);
+        if let Some((set, id)) = books.settle("questions", &format!("questions[{i}]"), result) {
+            if !dry {
+                committed = true;
+                books.created.push(world.wire(set, &id));
+            }
+            filed.push(id);
         }
     }
     let mut facts: BTreeMap<usize, Vec<(String, Value)>> = BTreeMap::new();
@@ -227,7 +254,7 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
         settle_in(&world);
     }
     let written = books.links.keys().chain(books.mappings.keys());
-    world.change.written = written.map(|(_, id)| id.clone()).chain(suggested).collect();
+    world.change.written = written.map(|(_, id)| id.clone()).chain(filed).collect();
     let asks_nothing = KEYS
         .iter()
         .filter(|k| !matches!(**k, "base" | "dryRun"))
@@ -249,6 +276,9 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
     }
     if !books.created.is_empty() {
         v["ids"] = json!(books.created);
+    }
+    if !books.notes.is_empty() {
+        v["notes"] = json!(books.notes);
     }
     if !books.rejected.is_empty() {
         v["rejected"] = json!(books.rejected);
@@ -277,7 +307,7 @@ pub fn wrote(at: &At, path: &str) -> Result<(), Refusal> {
     Ok(())
 }
 
-fn needed<'a>(item: &'a Value, key: &str) -> Result<&'a str, Reject> {
+pub(super) fn needed<'a>(item: &'a Value, key: &str) -> Result<&'a str, Reject> {
     item[key]
         .as_str()
         .map(str::trim)
@@ -286,7 +316,7 @@ fn needed<'a>(item: &'a Value, key: &str) -> Result<&'a str, Reject> {
 }
 
 // A typing slip in an item's key would silently drop what it says.
-fn only(item: &Value, keys: &[&str]) -> Result<(), Reject> {
+pub(super) fn only(item: &Value, keys: &[&str]) -> Result<(), Reject> {
     let Some(fields) = item.as_object() else {
         return Err(Reject::new(
             TEXT.fill("not-an-object", &[("keys", &keys.join(", "))]),
@@ -309,12 +339,17 @@ fn record_link(
 ) -> Result<(), Reject> {
     only(item, &["intent", "quote", "files", "tests", "note"])?;
     let found = world.find_intent(needed(item, "intent")?, item["quote"].as_str())?;
-    let files: Vec<String> = strings(&item["files"])
+    let (named, files): (Vec<String>, Vec<String>) = strings(&item["files"])
+        .into_iter()
+        .partition(|f| f.contains("::"));
+    let files: Vec<String> = files
         .iter()
         .map(|f| world.find_file(f))
         .collect::<Result<_, _>>()?;
+    let named: Vec<Value> = named.into_iter().map(Value::String).collect();
     let mut tests: Vec<LinkTest> = several(&item["tests"])
         .into_iter()
+        .chain(&named)
         .map(|t| test(world, t))
         .collect::<Result<_, _>>()?;
     if files.is_empty() && tests.is_empty() {
@@ -350,6 +385,23 @@ fn record_link(
         if !is_test(&path) {
             link.files.insert(path, hash);
         } else if !tests.iter().any(|t| t.path == path) {
+            // The file changed, so it may hold a test the link does not name yet.
+            let kept: Vec<&str> = link
+                .tests
+                .iter()
+                .filter(|t| t.path == path && t.hash != hash)
+                .filter_map(|t| t.name.as_deref())
+                .collect();
+            if !kept.is_empty() {
+                let place = found.anchor.label();
+                let tests = kept.join(", ");
+                let about = [
+                    ("place", place.as_str()),
+                    ("path", &path),
+                    ("tests", &tests),
+                ];
+                books.notes.push(TEXT.fill("keeps-named-tests", &about));
+            }
             link.put_test(LinkTest {
                 path,
                 hash,
@@ -415,6 +467,11 @@ fn bad_result(name: &str) -> Reject {
     Reject::new(TEXT.fill("bad-result", &[("name", name)]))
 }
 
+fn sentence_gone(place: &str) -> Reject {
+    Reject::new(TEXT.fill("confirm-quote-gone", &[("place", place)]))
+        .repair(TEXT.get("quote-changed-do").into())
+}
+
 // Say that a link's code implements its text as both stand now. The answer is where it
 // stands. Mirrors docs/compiler/trace.md#confirming.
 fn confirm_link(
@@ -422,7 +479,7 @@ fn confirm_link(
     books: &mut Books,
     set: usize,
     id: &str,
-) -> Result<String, Reject> {
+) -> Result<Agreed, Reject> {
     let link = world.sets[set].links[id].clone();
     let state = world.state(set, id, &link);
     if !state.gone.is_empty() {
@@ -475,11 +532,28 @@ fn confirm_link(
         // The text waits for a person: only the code is confirmed.
         Intent::Suggested => {
             books.put_link(world, set, id, Some(next));
-            return Ok(state.place().unwrap_or_else(|| link.anchor().label()));
+            return Ok(Agreed {
+                id: id.to_string(),
+                at: state.place().unwrap_or_else(|| link.anchor().label()),
+            });
         }
         Intent::Same | Intent::Changed => {}
     }
-    if let Some(req) = &link.requirement {
+    if let Some(req) = link
+        .requirement
+        .as_ref()
+        .filter(|r| !world.is_stated(set, r))
+    {
+        // The documents moved on and the graph did not, so the link goes with the text.
+        let (doc, section, sentence) = world
+            .reworded(set, req)
+            .ok_or_else(|| sentence_gone(&state.place().unwrap_or_default()))?;
+        next.requirement = None;
+        next.intent_hash = None;
+        next.doc = Some(doc);
+        next.section = Some(section);
+        next.quote = Some(fold(&sentence));
+    } else if let Some(req) = &link.requirement {
         let store = &world.sets[set].store;
         let req = store.resolve_id(req).to_string();
         next.intent_hash = store
@@ -493,12 +567,7 @@ fn confirm_link(
             if state.intent == Intent::Changed {
                 let near = world
                     .nearest_sentence(&doc, section.as_deref(), quote)
-                    .ok_or_else(|| {
-                        Reject::new(
-                            TEXT.fill("confirm-quote-gone", &[("place", &link.anchor().label())]),
-                        )
-                        .repair(TEXT.get("quote-changed-do").into())
-                    })?;
+                    .ok_or_else(|| sentence_gone(&link.anchor().label()))?;
                 let flat = fold(&near);
                 next.section = world.docs[&doc]
                     .under(section.as_deref())
@@ -536,7 +605,7 @@ fn confirm_link(
         books.put_link(world, set, id, None);
     }
     books.put_link(world, set, &to, Some(next));
-    Ok(at)
+    Ok(Agreed { id: to, at })
 }
 
 // Say the same of a requirement only the ledger binds: a link beside its row names the
@@ -546,13 +615,20 @@ fn confirm_row(
     books: &mut Books,
     set: usize,
     n: usize,
-) -> Result<String, Reject> {
+) -> Result<Agreed, Reject> {
     let row = world.sets[set].bound[n].clone();
     let req = world.sets[set]
         .store
         .resolve_id(&row.requirement)
         .to_string();
+    let held = world.sets[set].store.graph.requirements.contains_key(&req);
     match row.status {
+        Status::IntentGone if held => {
+            let place = world.places_of(set, &req).into_iter().next();
+            let about = [("place", place.as_deref().unwrap_or(&req))];
+            return Err(Reject::new(TEXT.fill("confirm-quote-gone", &about))
+                .repair(TEXT.get("bound-gone-do").into()));
+        }
         Status::IntentGone => {
             let at = world.wire(set, &req);
             return Err(
@@ -577,7 +653,15 @@ fn confirm_row(
         }
         _ => {}
     }
-    let anchor = Anchor::Requirement(req);
+    let anchor = match world.reads_now(set, &req) {
+        // What the requirement quotes is gone, so the link stands on what reads there now.
+        Some((doc, section, sentence)) => Anchor::Text {
+            doc,
+            section: Some(section),
+            quote: Some(fold(&sentence)),
+        },
+        None => Anchor::Requirement(req),
+    };
     let id = anchor.id(&world.sets[set].id);
     let held = world.sets[set].links.get(&id).cloned();
     let mut link = held.unwrap_or_else(|| Link::at(&anchor));
@@ -615,12 +699,12 @@ fn confirm(world: &mut World, books: &mut Books, what: &Value) {
                         Holder::Link(set, id) if !world.sets[set].links.contains_key(&id) => {}
                         Holder::Link(set, id) => {
                             let result = confirm_link(world, books, set, &id);
-                            books.agree(if name == "change" { &id } else { &item }, result);
+                            books.agree(if name == "change" { &id } else { &item }, set, result);
                         }
                         Holder::Row(set, n) => {
                             let result = confirm_row(world, books, set, n);
                             let req = world.sets[set].bound[n].requirement.clone();
-                            books.agree(if name == "change" { &req } else { &item }, result);
+                            books.agree(if name == "change" { &req } else { &item }, set, result);
                         }
                     }
                 }
@@ -633,44 +717,56 @@ fn confirm(world: &mut World, books: &mut Books, what: &Value) {
     }
 }
 
-// The links whose code the change edited, and the ones whose text or files only moved,
-// then the ledger's rows nobody linked whose code the change edited.
+// The links whose text and code the change both edited, and the ones whose text or files
+// only moved. Nobody has to vouch for a link whose code alone changed.
 fn worked_on(world: &World) -> Vec<Holder> {
-    let links = world
+    let rows = world.rows_worked_on();
+    world
         .links()
         .filter(|(set, id, link)| {
             let state = world.state(*set, id, link);
-            if !state.gone.is_empty() || !matches!(state.intent, Intent::Same | Intent::Changed) {
+            if !state.gone.is_empty() {
                 return false;
             }
-            let edited = |path: &String| world.change.files.contains_key(path);
-            // Editing a test alone does not answer a change of the text.
-            let worked = state.changed.iter().any(edited);
-            if state.intent == Intent::Changed {
-                return worked;
+            match state.intent {
+                Intent::Changed => world.edited_both(*set, link, &state),
+                Intent::Same => {
+                    !state.moved.is_empty()
+                        || (link.requirement.is_none()
+                            && state.place().is_some_and(|at| at != link.anchor().label()))
+                }
+                _ => false,
             }
-            let moved = !state.moved.is_empty()
-                || (link.requirement.is_none()
-                    && state.place().is_some_and(|at| at != link.anchor().label()));
-            moved || worked || state.retested.iter().any(edited)
         })
-        .map(|(set, id, _)| Holder::Link(set, id.clone()));
-    let settled = world.linked_requirements();
-    let rows = world.edited_rows(&settled);
-    links
+        .map(|(set, id, _)| Holder::Link(set, id.clone()))
         .chain(rows.into_iter().map(|(set, n)| Holder::Row(set, n)))
         .collect()
 }
 
 // What a name asks to confirm: links, and requirements only the ledger binds. A file
-// stands for every link that names it.
+// stands for every link that names it. Mirrors docs/compiler/trace.md#confirming.
 fn holders_named(world: &World, name: &str) -> Result<Vec<Holder>, Reject> {
     let bare = target_of(name);
+    // The follow-up of a section's rows means these rows and no link beside them.
+    if name.starts_with("f:intent-changed:") && bare.contains('#') {
+        let rows = world.rows_changed_at(bare);
+        if rows.is_empty() {
+            return Err(Reject::new(TEXT.fill("no-such-follow-up", &[("id", name)])));
+        }
+        return Ok(rows
+            .into_iter()
+            .map(|(set, n)| Holder::Row(set, n))
+            .collect());
+    }
+    let owes = |holder: &Holder| match holder {
+        Holder::Link(..) => true,
+        Holder::Row(set, n) => world.sets[*set].bound[*n].status != Status::Current,
+    };
     let path = super::resolve::relative(&world.root, bare).unwrap_or_default();
     if !path.is_empty() && !bare.contains(['#', ':']) && !world.docs.contains_key(&path) {
         let holders = world.holders_of_file(&path);
         if !holders.is_empty() {
-            return Ok(holders);
+            return Ok(holders.into_iter().filter(owes).collect());
         }
         if world.files.contains(&path) {
             return Err(Reject::new(
@@ -691,11 +787,35 @@ fn holders_named(world: &World, name: &str) -> Result<Vec<Holder>, Reject> {
             }
         }
     }
-    let links = named_links(world, name)?;
-    Ok(links
-        .into_iter()
-        .map(|(set, id)| Holder::Link(set, id))
-        .collect())
+    let rows = rows_named(world, bare);
+    let links = match named_links(world, name) {
+        Err(_) if !rows.is_empty() => Vec::new(),
+        found => found?,
+    };
+    let links = links.into_iter().map(|(set, id)| Holder::Link(set, id));
+    Ok(links.chain(rows.into_iter().filter(owes)).collect())
+}
+
+// The requirements only the ledger binds at a section or below it.
+fn rows_named(world: &World, name: &str) -> Vec<Holder> {
+    let by_id = ["lnk:", "req:", "ent:"].iter().any(|k| name.starts_with(k));
+    let found = match world.find_intent(name, None) {
+        Ok(found) if !by_id => found.anchor,
+        _ => return Vec::new(),
+    };
+    let Anchor::Text { doc, section, .. } = found else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
+    let parts = world.docs.get(&doc).into_iter();
+    for part in parts.flat_map(|d| d.under(section.as_deref())) {
+        for holder in world.holders_at(&doc, &part.section) {
+            if matches!(holder, Holder::Row(..)) && !out.contains(&holder) {
+                out.push(holder);
+            }
+        }
+    }
+    out
 }
 
 // What a follow-up's id is about, or the name itself.
@@ -764,17 +884,17 @@ fn named_links(world: &World, name: &str) -> Result<Vec<(usize, String)>, Reject
             for part in d.under(section.as_deref()) {
                 for holder in world.holders_at(doc, &part.section) {
                     if let Holder::Link(set, id) = holder {
-                        let at = world
-                            .state(set, &id, &world.sets[set].links[&id])
-                            .at
-                            .clone();
+                        let link = &world.sets[set].links[&id];
+                        let at = world.state(set, &id, link).at.clone();
                         // A link of a section above stands for more than was named.
-                        let own = at.is_some_and(|(_, s)| {
-                            section.as_deref().is_none_or(|want| {
-                                s.as_deref()
-                                    .is_some_and(|s| s == want || super::change::is_under(s, want))
-                            })
-                        });
+                        let own = link.requirement.is_some()
+                            || at.is_some_and(|(_, s)| {
+                                section.as_deref().is_none_or(|want| {
+                                    s.as_deref().is_some_and(|s| {
+                                        s == want || super::change::is_under(s, want)
+                                    })
+                                })
+                            });
                         if own && !out.contains(&(set, id.clone())) {
                             out.push((set, id));
                         }
@@ -784,6 +904,10 @@ fn named_links(world: &World, name: &str) -> Result<Vec<(usize, String)>, Reject
         }
     }
     if out.is_empty() {
+        if !rows_named(world, name).is_empty() {
+            return Err(Reject::new(TEXT.fill("row-not-link", &[("name", name)]))
+                .repair(TEXT.get("row-not-link-repair").into()));
+        }
         return Err(Reject::new(TEXT.fill("nothing-linked", &[("place", name)])));
     }
     Ok(out)
@@ -818,7 +942,7 @@ fn links_at_gone(world: &World, name: &str) -> Vec<(usize, String)> {
 }
 
 fn unlink(world: &mut World, books: &mut Books, item: &Value) -> Result<(), Reject> {
-    let (name, quote, files, tests) = match item {
+    let (name, quote, mut files, mut tests) = match item {
         Value::String(name) => (name.trim().to_string(), None, Vec::new(), Vec::new()),
         _ => {
             only(item, &["intent", "quote", "files", "tests"])?;
@@ -830,6 +954,9 @@ fn unlink(world: &mut World, books: &mut Books, item: &Value) -> Result<(), Reje
             )
         }
     };
+    let (named, plain) = files.into_iter().partition(|f: &String| f.contains("::"));
+    files = plain;
+    tests.extend::<Vec<String>>(named);
     let whole = files.is_empty() && tests.is_empty();
     let mut links = match named_links(world, &name) {
         Ok(links) => links,
@@ -992,6 +1119,18 @@ fn map_component(world: &mut World, books: &mut Books, item: &Value) -> Result<(
         .cloned()
         .unwrap_or_default();
     mapping.name = Some(world.name_of(set, &key));
+    // Paths that name nothing any more give way to what stands in for them.
+    let held = |p: &String| world.files.iter().any(|f| glob_match(p, f));
+    let (kept, dead): (Vec<String>, Vec<String>) = mapping
+        .paths
+        .drain(..)
+        .partition(|p| paths.contains(p) || held(p));
+    mapping.paths = kept;
+    if !dead.is_empty() {
+        let component = world.wire(set, &key);
+        let about = [("component", component.as_str()), ("paths", &listed(&dead))];
+        books.notes.push(TEXT.fill("paths-gave-way", &about));
+    }
     for path in paths {
         if !mapping.paths.contains(&path) {
             mapping.paths.push(path);

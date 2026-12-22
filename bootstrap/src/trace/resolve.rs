@@ -503,11 +503,21 @@ impl World {
                     .map(move |(id, name, _)| format!("{} ({name})", self.wire(i, &id)))
             })
             .collect();
-        if near.is_empty() {
-            error.repair(TEXT.get("no-such-component-repair").into())
+        // A design section can be the component, so one with a word of the name fits.
+        let telling = |text: &str| super::links::telling(&key_of(text));
+        let want = telling(words);
+        let sections = self.docs.iter().flat_map(|(path, d)| {
+            d.parts
+                .iter()
+                .filter(|p| !want.is_disjoint(&telling(&p.title)))
+                .map(move |p| place(path, Some(&p.section)))
+        });
+        let near: Vec<String> = near.into_iter().chain(sections).take(CHOICES).collect();
+        error.repair(if near.is_empty() {
+            TEXT.get("no-such-component-repair").into()
         } else {
-            error.repair(choices(near))
-        }
+            TEXT.fill("no-such-component-near", &[("choices", &near.join(", "))])
+        })
     }
 
     // A component's paths as patterns: a folder stands for everything in it.

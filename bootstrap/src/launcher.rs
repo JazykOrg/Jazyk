@@ -194,6 +194,8 @@ const VALUE_OPTIONS: &[&str] = &[
     "--component",
     "--confirm",
     "--unlink",
+    "--ask",
+    "--authored",
     "--input",
     "--severity",
     "--reason",
@@ -223,6 +225,8 @@ pub(crate) fn command_shape(cmd: &str) -> Option<(Option<usize>, &'static [&'sta
                 "--component",
                 "--confirm",
                 "--unlink",
+                "--ask",
+                "--authored",
                 "--input",
                 "--dry-run",
                 "--base",
@@ -404,27 +408,34 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
         ),
         "sync" => format!(
             "usage: jazyk sync [--link INTENT=FILE[,FILE...]]... [--component NAME=GLOB[,GLOB...]]...\n                  \
-             [--confirm change|ID|FILE]... [--unlink ID]... [--input FILE] [--dry-run]\n                  \
-             [--base REF] [--json]\n\n\
+             [--confirm change|ID|SECTION|FILE]... [--unlink ID[=FILE,...]]...\n                  \
+             [--ask INTENT=QUESTION]... [--authored SECTION]... [--input FILE]\n                  \
+             [--dry-run] [--base REF] [--json]\n\n\
              Record which code implements which section, and list what the change left\n\
              open. Without options it only lists. Starts no session.\n\n\
              options:\n  \
              --link INTENT=FILE      link a section (doc.md#section), a document, or a\n                          \
-             requirement to files; a test file is recorded as a test\n  \
-             --component NAME=GLOB   map a component to the source paths it owns\n  \
+             requirement to files; a test file is recorded as a test, and\n                          \
+             FILE::NAME as one test in it\n  \
+             --component NAME=GLOB   map a component to the source paths it owns; NAME is an\n                          \
+             entity, or the design section that describes the component\n  \
              --confirm change|ID     say that the code implements the text as both stand:\n                          \
-             every link whose code changed, one link, section, or follow-up,\n                          \
-             or every link of a file\n  \
-             --unlink ID             remove a link or a mapping\n  \
+             every link whose text and code this change edited, one link,\n                          \
+             section, or follow-up, or every link of a file\n  \
+             --unlink ID[=FILE]      remove a link or a mapping, or only the named files,\n                          \
+             tests, or paths of it\n  \
+             --ask INTENT=QUESTION   leave a question about a section for a person\n  \
+             --authored SECTION      say that you wrote a section of a document a person\n                          \
+             owns, so they are asked to review it\n  \
              --input FILE            the arguments of the sync tool as YAML or JSON, for\n                          \
-             quotes, tests, and requirements; - reads standard input\n  \
+             quotes, test results, and requirements; - reads standard input\n  \
              --dry-run               say what would be recorded and write nothing\n  \
              --base REF              the branch or commit the change is compared with\n  \
              --json                  the reply of the sync tool instead of text\n\
              {}\n\n\
              an --input file:\n  \
              links:\n    \
-             - intent: docs/calendar.md#/calendar/attendees\n      \
+             - intent: calendar.md#attendees\n      \
              quote: The editor expands each group into its members.\n      \
              files: [src/attendees.go]\n      \
              tests: [{{path: src/attendees_test.go, name: TestExpand, result: pass}}]\n\n\
@@ -909,6 +920,8 @@ pub fn run() {
                 "--component" => opts.components.push(v),
                 "--confirm" => opts.confirm.push(v),
                 "--unlink" => opts.unlink.push(v),
+                "--ask" => opts.ask.push(v),
+                "--authored" => opts.authored.push(v),
                 "--input" => opts.input = Some(v),
                 "--severity" => opts.severity = Some(v),
                 "--reason" => opts.reason = Some(v),

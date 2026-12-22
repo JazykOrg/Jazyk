@@ -62,10 +62,11 @@ tests:
 - `tests`: each test file, an optional test name, the hash of the file, and the last
   result with who ran it. `agent` means the agent reported the result. `jazyk` means
   `jazyk test` or `run_tests` ran it. A `pass` counts while the test file is as it was.
-  A `fail` counts until a newer result is recorded.
+  A `fail` counts until a newer result is recorded. A reply marks a result Jazyk observed
+  with `source: jazyk`. The command line prints every other one as `reported pass`.
 - `refines`: the anchors this one elaborates, e.g. a design section that refines a
   product section.
-- `note`: optional, why the link holds.
+- `note`: optional, why the link holds, for the next reader. `trace` shows it.
 - `suggestion`: the [suggestion](./authority.md#suggestions) the text comes from, until
   the document says it.
 - `authored`: the hash of text an agent wrote into a document a person owns
@@ -91,17 +92,20 @@ is never stored.
 | `suggested` | the anchor is a [suggestion](./authority.md#suggestions) nobody accepted yet |
 
 - `intent-changed`, `intent-gone`, and `code-gone` are
-  [follow-ups](./follow-ups.md#trace). `code-changed` is one only while the edit belongs
-  to [the change](#the-change): one `info` per edited file, until somebody confirms its
-  links. An older edit opens nothing. Code changes without a change of intent all the
-  time.
+  [follow-ups](./follow-ups.md#trace).
+- `code-changed` asks nobody to record anything. Code changes without a change of intent
+  all the time. While the edit belongs to [the change](#the-change), one `info` per edited
+  file names the other sections it implements and their tests. An older edit opens nothing.
 - Editing a linked test file alone leaves the link `current`. In a link that names tests
   only, the tests are the implementing files.
 - A named test that its file no longer contains is gone. `trace` shows `gone` as its
   result, it opens `test-gone`, and no confirmation renews it.
 - A quote anchor stays `current` while its quote locates, whatever changes around it.
 - A requirement anchor changes when the requirement's statement changes or its source
-  quotes stop locating in the documents on disk.
+  quotes stop locating in the documents on disk. When their sections are gone too, it reads
+  `intent-gone`.
+- The sentence that reads in place of a lost quote is the nearest one by its words. A
+  sentence that stood in the document before the change is another one.
 - An anchor follows text that moved. When the section reference is gone, the link finds
   the section with the same text, or the one place its quote still locates. It reads
   `current` there, and the next confirmation rewrites the anchor.
@@ -114,6 +118,8 @@ is never stored.
 - A section link covers its section and every section under it.
 - A quote link covers the sentences its quote overlaps.
 - A requirement link covers the sentences the requirement is quoted from.
+- A quote or a requirement whose sentence was reworded covers the new sentence. Its
+  `intent-changed` asks about it, so `unimplemented` does not.
 - A file is covered by a link that names it, or by a [component](#components) that maps
   it.
 
@@ -127,7 +133,8 @@ tree did.
 - The default branch is `origin/HEAD`. When it is not set, it is the first of
   `origin/main`, `origin/master`, `main`, and `master` that exists.
 - On the default branch itself the change is the commits that are not pushed yet and the
-  uncommitted edits. Without an upstream it is the uncommitted edits.
+  uncommitted edits. Without an upstream it is the uncommitted edits. A commit ends such a
+  change, so an empty one carries a note that `base` looks further back.
 - Before the first commit everything is the change.
 - `base` names another base, e.g. the target branch in CI.
 - Every reply starts with `change`: the root it serves, the base it compared with, and
@@ -210,15 +217,15 @@ components:
 
 - With no arguments it shows the current [change](#the-change): the changed sections and
   files with their links. It leaves the components out.
-- `query` finds sections by their text on disk, and requirements and components in the
-  graph. The requirements that match come first. When nothing matches, `note` says so. A
-  query matches words, not meaning, so it finds no contradiction.
+- `query` looks a [topic](#topics) up.
 - `suggest: true` adds [candidates](#candidates) to sections and files that no link
-  covers.
-- `edits` holds what the change did to the sentences of a section: at most three, each cut
-  to the words around the difference. `was` needs git. `moreEdits` counts the rest.
-- In the current change a section lists the requirements that quote an edited sentence.
-  `moreRequirements` counts the others.
+  covers. `note` says so when there is none.
+- `edits` holds what the change did to the sentences of a section: at most three, the
+  changed and the removed ones first, each cut to the words around the difference. `was`
+  needs git. `moreEdits` counts the rest.
+- A section asked for by name lists its requirements. In the current change a section lists
+  the ones that quote an edited sentence. A whole document or folder lists none, because
+  they repeat its text. `moreRequirements` counts the ones left out.
 - `outdated` lists the requirements of a section whose sentence is no longer there, and
   `moreOutdated` counts the rest. The text moved on and the graph did not.
 - `removed` lists the sections and documents that the change removed while requirements or
@@ -228,12 +235,33 @@ components:
   component covers. It is a hint and not a goal.
 - A file that no link and no component covers lists the sections that name its path as
   `namedIn`.
-- `openFollowUps` of a component counts the ones about it, its files, and its sections.
-  It is left out at zero.
+- `intent` of a component names the sections whose requirements are about it, then the
+  ones linked to its files. `openFollowUps` counts the follow-ups about it, its files, and
+  its sections. It is left out at zero.
+- A design section that is a component of its own lists itself under `components`.
 - `authority: human` marks a document [a person owns](./authority.md).
-- `followUps` holds the ones about what the reply shows.
+- `followUps` holds the ones about what the reply shows, for a topic only those of the
+  change.
 - A path that names nothing comes back under `unknown` with the nearest name.
-- One reply lists at most twenty sections and twenty files. `cursor` continues.
+- One reply lists at most twenty sections and twenty files, or eight sections of a topic.
+  `cursor` continues. It describes at most five components, and `moreComponents` counts
+  the rest.
+
+### Topics
+
+`query` finds the sections whose text on disk says a topic, the requirements that state
+it, and the components it names.
+
+- `says` holds the sentences of a section that say the topic, at most two. `requirements`
+  lists the ones that say it, and `moreRequirements` counts the others. `files` names the
+  code behind the section. The name of the section asks for its links and tests.
+- A word matches its other forms, e.g. `log` finds `logs` and not `catalog`. Words like
+  `the` and `before` do not count.
+- A word that few texts contain counts more. A section says the topic when it holds more
+  than half of what the words count together. One that says it in a single short sentence
+  comes first.
+- When a word appears nowhere, `note` names it. When nothing matches, `note` says so.
+- It matches words, not meaning, so it finds no contradiction.
 
 ### Candidates
 
@@ -254,8 +282,9 @@ candidates. A candidate is not a link until `sync` records it.
 
 ## Sync
 
-`sync({links?, confirm?, components?, unlink?, refines?, requirements?, suggestions?,
-authored?, base?, dryRun?})` records what an agent did and answers with what is left.
+`sync({links?, confirm?, components?, unlink?, refines?, requirements?, questions?,
+suggestions?, authored?, base?, dryRun?})` records what an agent did and answers with what
+is left.
 
 ```yaml
 links:
@@ -270,7 +299,10 @@ confirm: change
 ```
 
 - `links` records or extends links. Files and tests join what the link already has, and
-  the link is confirmed. A test file given under `files` is recorded as a test.
+  the link is confirmed. A test file given under `files` is recorded as a test, and
+  `path::name` as one test in it.
+- A link that names tests of a file keeps those when the file comes without a name. When
+  the file changed since, `notes` says how to add another one.
 - `confirm` [confirms](#confirming) links.
 - `components` records [component mappings](#components).
 - `unlink` removes links and mappings by id or anchor. With `files` or `tests` it removes
@@ -279,6 +311,7 @@ confirm: change
 - `refines` records `{from, to}`, the design anchor and the anchor it elaborates.
 - `requirements` records facts without a compile
   ([requirements in sync](#requirements-in-sync)).
+- `questions` leaves a question for a person ([questions in sync](#questions-in-sync)).
 - `suggestions` and `authored` serve documents a person owns
   ([authority](./authority.md)).
 - `dryRun` writes nothing. Its reply counts under `wouldRecord` instead of `recorded`,
@@ -307,33 +340,45 @@ followUps:
       severity: warning
       note: "docs/calendar.md#/calendar/reminders changed and its code did not: src/calendar/reminder.go"
       excerpt: Reminders fire ten minutes before the event starts.
-      do: check the code against the text, then confirm this id, or change the code
+      do: change the code to match and link it again, or confirm this id when it already does what the text says
       call: {sync: {confirm: [lnk:calendar-reminders-1f0c2a9b]}}
     - id: f:unlinked-change:app/calendar
       severity: warning
       note: "changed, and no link or component says what for: AttendeePicker.kt"
-      do: sync a link from the section each file implements, or map the folder to a component
+      do: link the section each file implements, or map the folder to a component
   more: 3
 background:
-  note: left for the compiler, which runs when somebody starts it
+  note: left for the compiler, which runs when somebody starts it and also looks for contradictions
   unextracted: 2
   outdated: 1
 ```
 
-- `top` lists at most five follow-ups of the change, the most severe first. `more` counts
+- `top` lists at most eight follow-ups of the change, the most severe first. `more` counts
   the rest, which [`follow_ups`](./follow-ups.md#reading-follow-ups) lists.
 - `confirmed` names the places whose links the call confirmed, at most twenty.
-- `ids` lists the requirements and the suggestions the call created.
+- `ids` lists the requirements, the questions, and the suggestions the call created.
+- `notes` says what the call did that its arguments do not say.
 
 Some follow-ups group what one edit left open, so a large change stays readable:
 
-- `code-changed` is one per edited source file and names the sections it is linked to.
-  Tests and deleted files are not reported.
+- `code-changed` is one per edited source file. It names the sections the file implements
+  whose text did not change, at most ten and the ones with the fewest files first, and the
+  test files they link. Tests and deleted files are not reported.
+- `code-gone` is one per link. It also says when the text changed. When the file became a
+  folder or moved, its `call` links what stands in for it.
+- What rows of the [ledger](#existing-bindings) leave open is one per section, or one per
+  file that is gone.
 - `unlinked-change` is one per folder and names its changed files. Tests and deleted
   files are not reported.
 - `unmapped-code` is one per new folder, the topmost one that holds no mapped file.
-- `unimplemented` is one per document and names its sections. A sentence that only points
-  somewhere else, e.g. `See [receipts](receipts.md).`, states nothing to implement.
+- `unimplemented` is one per document and names its sections. A section under another
+  listed one is only counted, because a link of the upper one covers both. A sentence that
+  only points somewhere else, e.g. `See [receipts](receipts.md).`, states nothing to
+  implement. Neither does the text under the title of a new document with sections, because
+  it introduces them.
+- When the change edited few files, the `call` of `unimplemented` links its sections to
+  the source and test files the change edited without editing a text they are linked to.
+  `do` says that these files are a guess.
 - `dependency-rule` is one per file and target component.
 - When design sections name the path of every changed file, or of a folder above it,
   `unlinked-change` or `unmapped-code` offers that mapping. `unmapped-component` and
@@ -342,24 +387,30 @@ Some follow-ups group what one edit left open, so a large change stays readable:
 ### Confirming
 
 Confirming says that the code implements the text as both stand now, and that the linked
-tests pass. It stores their current hashes.
+tests pass. It stores their current hashes. Nothing checks it, so it is asked for only
+where the text changed.
 
 - Recording a link confirms it. Files and tests of it that are gone give way to the new
   ones.
-- `confirm: change` confirms every link whose code the change edited, alone or together
-  with its intent. The agent worked on both sides. It also confirms a link whose text or
-  files only moved. Editing a test alone does not answer a changed intent.
+- `confirm: change` confirms every link whose text and code the change both edited. The
+  agent worked on both sides. It also confirms a link whose text or files only moved.
+  Editing a test alone does not answer a changed intent.
 - `confirm: change` leaves a link whose intent changed while its code did not. Someone
   has to look at the code once. It is confirmed by id.
+- It also leaves a link whose code alone changed, because nobody has to vouch for it
+  ([status](#status)).
+- The change holds every edit of the working tree, also the edits of somebody else who
+  works in it. An agent that shares a checkout confirms by id, section, or file.
 - An agent that knows its code contradicts one of the sections does not use
   `confirm: change`. It confirms the others by name and reports that one.
 - `confirm: [...]` takes link ids, anchors, files, and follow-up ids. A file confirms
-  every link that names it.
-- A requirement that only the ledger binds can be confirmed too, by its id, by its file,
-  or with the change when its code changed. That records a link with the files and tests of
-  its row ([existing bindings](#existing-bindings)).
-- Confirming a link whose quote was reworded moves it to the nearest sentence. The id of
-  a link follows its anchor, so it can change.
+  every link that names it, and a section every link at it or below it.
+- A requirement that only the ledger binds is confirmed the same ways, and by its id. That
+  records a link with the files and tests of its row
+  ([existing bindings](#existing-bindings)). A row that reads `current` needs none.
+- Confirming a link whose quote was reworded moves it to the nearest sentence. So does
+  confirming a requirement whose sentence was reworded, because the graph still holds the
+  old one. The id of a link follows its anchor, so it can change.
 - A link whose intent or code is gone cannot be confirmed. It is relinked or unlinked.
 - A named test that is gone keeps its place in the link, without a new hash. It is
   relinked or unlinked.
@@ -383,6 +434,25 @@ requirements:
   and reports its follow-ups. The items of one set land in one commit.
 - It is optional. The background compiler extracts what nobody recorded.
 
+### Questions in sync
+
+`questions` leaves what the agent could not decide where a person finds it, so it outlives
+the agent's last message:
+
+```yaml
+questions:
+  - intent: docs/calendar.md#/calendar/reminders
+    question: Should a reminder of a cancelled event still fire?
+    reason: The document only says when a reminder fires.
+```
+
+- Each one is a [`question`](./model/diagnostic.md#rules-catalog) about the section. A
+  person answers it where [every question](./model/diagnostic.md#answers) is answered.
+- It is an `info` [follow-up](./follow-ups.md#findings-and-goals) until it is answered or
+  [dismissed](./follow-ups.md#dismissing). It stops nobody: the agent takes the smallest
+  option and goes on.
+- A section can hold several questions. The same question about it is recorded once.
+
 ## Components
 
 A component is an [entity](./model/entity.md) that owns code, e.g. a service, a module,
@@ -404,7 +474,8 @@ paths: ["src/calendar/**"]
 - `paths` are glob patterns relative to the project root. A folder stands for everything
   in it.
 - A file belongs to the component with the most specific matching pattern.
-- One mapping per component. Recording it again adds the paths. `unlink` removes them.
+- One mapping per component. Recording it again adds the paths. A path of it that matches
+  no file any more gives way to the new ones. `unlink` removes paths.
 - A mapping covers the text of the sections named after its component.
 - A mapping whose entity was deleted opens `dangling-reference`.
 
@@ -426,8 +497,10 @@ A design sentence that names a source path in a code span is a candidate mapping
 - The path resolves against the project root, then against the document's folder, then as
   the unique folder or file whose path ends in it. `calendar/` resolves to
   `src/calendar/`.
-- The component is the entity the section is about: the entity named like the heading,
-  else the entity its sentence names, else the section itself.
+- The component is the entity named like the heading, else the entity the sentence is
+  about, else the section itself. A sentence is about an entity when it starts with its name
+  or names it right after the path, e.g. "`calendar/` holds the Calendar". An entity it
+  mentions further on does not count.
 - A resolved path that no mapping confirms opens
   [`unmapped-component`](./follow-ups.md#architecture). `sync` confirms it.
 - A path that starts with an existing top-level folder and does not resolve opens
@@ -471,6 +544,15 @@ reads as a link on its requirement. It is projected on every read and never copi
   [ledger's derived status](../consumers/gen.md#status-is-derived-never-stored): a row
   whose requirement changed reads `intent-changed`, one whose files changed reads
   `code-changed`.
+- The documents count before the next compile does. A row whose sentence was reworded
+  reads `intent-changed`. A row whose sentence is gone, with none in its place, reads
+  `intent-gone`.
+- A file that git saw move is followed.
+- One follow-up speaks for every row of a section that is open for the same reason, and
+  one `code-gone` for every row of a file.
+- A row opens nothing of its own while a link at its text names its code. A row whose
+  sentence is gone opens nothing once the change edited or deleted its code, because the
+  next compile drops the requirement.
 - `confirm` and `unlink` do not change ledger rows. `bind`, `generate`, and `verify` do.
 - Confirming a row records a link beside it. The link says that somebody looked. The row
   waits for its tests to run again, e.g. with `jazyk test`.

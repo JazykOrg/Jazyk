@@ -122,8 +122,10 @@ fn list(at: &At, args: &Value, paged: bool) -> Result<Value, Refusal> {
             None => scope == "project" || i.change,
         })
         .filter(|i| kinds.is_empty() || kinds.contains(&i.f.kind))
-        .filter(|i| severity.is_none_or(|s| i.f.severity <= s))
         .collect();
+    let (items, milder): (Vec<&Item>, Vec<&Item>) = items
+        .into_iter()
+        .partition(|i| severity.is_none_or(|s| i.f.severity <= s));
     let (shown, next) = if paged {
         followups::page(
             &items,
@@ -139,6 +141,9 @@ fn list(at: &At, args: &Value, paged: bool) -> Result<Value, Refusal> {
         "counts": counts(&items),
         "items": shown.iter().map(|i| world.show(i)).collect::<Vec<_>>(),
     });
+    if !milder.is_empty() {
+        v["milder"] = json!(milder.len());
+    }
     if let Some(left) = world.background() {
         v["background"] = left;
     }

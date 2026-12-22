@@ -317,7 +317,7 @@ impl Lsp {
         };
         let mut out = Vec::new();
         let mut sheet = None;
-        for link in &seen.links {
+        for link in self.links() {
             for spot in link.spots.iter().filter(|s| s.path == path) {
                 let sheet = sheet.get_or_insert_with(|| self.sheet(path));
                 let Some(range) = sheet.find(spot, None) else {
@@ -342,7 +342,14 @@ impl Lsp {
         out
     }
 
-    // The links that name a source file, and what the file does for each.
+    // The links as a document shows them. What only the ledger binds stands there as its
+    // requirement.
+    fn links(&self) -> impl Iterator<Item = &ShownLink> {
+        self.reading.seen.links.iter().filter(|l| !l.bound)
+    }
+
+    // The links that name a source file, and what the file does for each. What only the
+    // ledger binds is one here.
     fn carried_by(&self, path: &str) -> Vec<(&ShownLink, &'static str)> {
         let links = self.reading.seen.links.iter();
         links
@@ -365,9 +372,8 @@ impl Lsp {
     // its section's.
     fn links_at(&self, sheet: &Sheet, path: &str, line: usize, ch: usize) -> Vec<&ShownLink> {
         let here = |s: &&Spot| s.path == path;
-        let links = &self.reading.seen.links;
-        let quoted: Vec<&ShownLink> = links
-            .iter()
+        let quoted: Vec<&ShownLink> = self
+            .links()
             .filter(|l| {
                 l.spots.iter().filter(here).any(|s| {
                     s.quote
@@ -382,8 +388,7 @@ impl Lsp {
         }
         let section = sheet.section_at(line);
         let heads = section.and_then(|s| sheet.heading(s)).map(|r| r.0) == Some(line);
-        links
-            .iter()
+        self.links()
             .filter(|l| {
                 l.spots.iter().filter(here).any(|s| match &s.section {
                     Some(at) => heads && Some(at.as_str()) == section,
@@ -420,7 +425,11 @@ impl Lsp {
                 let file = self.root.join(&t.path);
                 let at = self.test_line(&file, t.name.as_deref()) + 1;
                 s.push_str(&format!("- [{}]({}#L{at})", t.path, path_to_uri(&file)));
-                for said in [t.name.as_ref().map(|n| format!("`{n}`")), t.result.clone()] {
+                let result = t.result.as_ref().map(|r| match t.reported {
+                    true => format!("reported {r}"),
+                    false => r.clone(),
+                });
+                for said in [t.name.as_ref().map(|n| format!("`{n}`")), result] {
                     s.push_str(&said.map(|x| format!(" · {x}")).unwrap_or_default());
                 }
                 s.push('\n');
@@ -498,7 +507,7 @@ impl Lsp {
     // The links that stand for a section as a whole, the nearest ones above it.
     fn links_above(&self, path: &str, section: Option<&str>) -> Vec<&ShownLink> {
         let mut best: (usize, Vec<&ShownLink>) = (0, Vec::new());
-        for link in &self.reading.seen.links {
+        for link in self.links() {
             let depth = link
                 .spots
                 .iter()

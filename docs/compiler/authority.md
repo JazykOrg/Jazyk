@@ -32,7 +32,8 @@ authority = "human"
 The agent edits the document directly, with its own tools or with
 [`write_document`](./tools.md#conversational-document-writes). No review opens for its
 text. A contradiction or an open question still goes to a person, as a
-[diagnostic](./model/diagnostic.md).
+[diagnostic](./model/diagnostic.md). An agent without the graph tools records one with
+[`sync`](./trace.md#questions-in-sync).
 
 ## Suggestions
 
@@ -89,8 +90,8 @@ the choice as an [invented choice](../consumers/gen.md#invented-choices).
 An agent with its own editor can write a document a person owns. Nothing stops it, and
 the engine cannot tell its text from a person's.
 
-- The agent names the sections it wrote as `authored` in `sync`. Each opens
-  `review-intent`, an `info` follow-up for a person.
+- The agent names the sections it wrote as `authored` in `sync`, or with `--authored` on
+  the command line. Each opens `review-intent`, an `info` follow-up for a person.
 - A person closes it with `dismiss`, or by editing the section.
 - When a document a person owns changed in the change and `sync` was not told who wrote
   it, its reply asks once, as `authoredBy`.

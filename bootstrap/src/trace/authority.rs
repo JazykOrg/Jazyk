@@ -324,7 +324,10 @@ impl World {
             "sections": sections.iter().map(|(at, _)| at).collect::<Vec<_>>(),
             "question": TEXT.fill(
                 "authored-by",
-                &[("sections", &listed(sections.iter().map(|(at, _)| at)))],
+                &[
+                    ("sections", &listed(sections.iter().map(|(at, _)| at))),
+                    ("first", sections.first().map_or("", |(at, _)| at)),
+                ],
             ),
         })
     }
@@ -440,20 +443,25 @@ fn open_at(store: &Store, at: &str) -> Option<String> {
 }
 
 fn file(out: &Path, at: &str, edit: SuggestedEdit, reason: &str) -> Result<String, String> {
+    let store = record(out, String::new(), suggestion(at, edit, reason))?;
+    open_at(&store, at).ok_or_else(|| "the suggestion was not recorded".into())
+}
+
+// Commit what waits for a person as a graph edit of its own. The answer is the store
+// after it.
+pub(super) fn record(out: &Path, id: String, diagnostic: Diagnostic) -> Result<Store, String> {
     let mut store = Store::load(out);
     let report = store.apply(
-        vec![Op::ReportDiagnostic {
-            id: String::new(),
-            diagnostic: suggestion(at, edit, reason),
-        }],
+        vec![Op::ReportDiagnostic { id, diagnostic }],
         &Commit {
             all_or_nothing: true,
             ..Commit::store("chat-graph-edit")
         }
         .open(),
     );
-    if !report.skipped.is_empty() {
-        return Err(report.skipped.join("; "));
+    if report.skipped.is_empty() {
+        Ok(store)
+    } else {
+        Err(report.skipped.join("; "))
     }
-    open_at(&store, at).ok_or_else(|| "the suggestion was not recorded".into())
 }

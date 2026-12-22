@@ -1,7 +1,7 @@
 // What the change and the project left open between the documents and the code, beside
 // what the graph itself holds broken. Mirrors docs/compiler/follow-ups.md#catalog.
-use super::change::How;
-use super::components::{Component, Stated};
+use super::change::{is_under, How};
+use super::components::{literal, topmost, Component, Stated};
 use super::files::{folder, folders, is_test, nearest};
 use super::items::{self, place, Anchor, Link};
 use super::links::{Bound, Holder, Intent, State, Status};
@@ -9,12 +9,18 @@ use super::world::World;
 use super::TEXT;
 use crate::followups::{self, Dismissals, FollowUp, Severity};
 use crate::model::hash_hex;
+use crate::project::glob_match;
 use serde_json::{json, Value};
 use std::collections::hash_map::Entry;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-// How many names one note spells out.
+// How many names one note spells out, and how many when each of them has to be read.
 const NAMED: usize = 3;
+const READ: usize = 10;
+// The most files a call offers for the ones that are gone.
+const SUCCESSORS: usize = 5;
+// The most files a call offers for text nothing implements yet.
+const GUESSED: usize = 5;
 
 // One follow-up in its project: the set whose folder keeps its dismissal, whether the
 // change touched what it is about, and whether it was open before all the same.
@@ -27,19 +33,23 @@ pub struct Item {
 }
 
 pub fn listed<S: AsRef<str>>(names: impl IntoIterator<Item = S>) -> String {
+    listed_to(NAMED, names)
+}
+
+fn listed_to<S: AsRef<str>>(most: usize, names: impl IntoIterator<Item = S>) -> String {
     let names: Vec<S> = names.into_iter().collect();
     let mut out = names
         .iter()
-        .take(NAMED)
+        .take(most)
         .map(AsRef::as_ref)
         .collect::<Vec<_>>()
         .join(", ");
-    if names.len() > NAMED {
+    if names.len() > most {
         out = TEXT.fill(
             "and-more",
             &[
                 ("named", &out),
-                ("count", &(names.len() - NAMED).to_string()),
+                ("count", &(names.len() - most).to_string()),
             ],
         );
     }
@@ -150,27 +160,43 @@ impl World {
 
     // ---- links ----
 
-    // What a link's follow-ups are about: the text it stands for, its files, and its
-    // requirement.
-    fn about_link(&self, set: usize, link: &Link, state: &State) -> Vec<String> {
+    // The text a link stands for, as follow-ups name it: its sections and its requirement.
+    fn text_of(&self, set: usize, link: &Link, state: &State) -> Vec<String> {
         // `document#` stands for the whole document.
         let whole =
             |doc: &str, section: Option<&str>| place(doc, Some(section.unwrap_or_default()));
-        let mut about = Vec::new();
+        let mut text = Vec::new();
         match link.anchor() {
             Anchor::Requirement(id) => {
-                about.extend(self.places_of(set, &id));
-                about.push(self.sets[set].store.resolve_id(&id).to_string());
-                about.push(id);
+                text.extend(self.places_of(set, &id));
+                text.push(self.sets[set].store.resolve_id(&id).to_string());
+                text.push(id);
             }
-            Anchor::Text { doc, section, .. } => about.push(whole(&doc, section.as_deref())),
+            Anchor::Text { doc, section, .. } => text.push(whole(&doc, section.as_deref())),
         }
         if let Some((doc, section)) = &state.at {
-            about.push(whole(doc, section.as_deref()));
+            text.push(whole(doc, section.as_deref()));
         }
+        text
+    }
+
+    // What a link's follow-ups are about: its text and its files.
+    fn about_link(&self, set: usize, link: &Link, state: &State) -> Vec<String> {
+        let mut about = self.text_of(set, link, state);
         about.extend(link.paths().into_iter().map(str::to_string));
         about.extend(state.moved.values().cloned());
         about
+    }
+
+    // Whether the change edited the text of a link and its code since somebody last looked
+    // at both.
+    pub fn edited_both(&self, set: usize, link: &Link, state: &State) -> bool {
+        self.edited_code(state) && self.change.touches(&self.text_of(set, link, state))
+    }
+
+    fn edited_code(&self, state: &State) -> bool {
+        let edited = |path: &String| self.change.files.contains_key(path);
+        state.changed.iter().any(edited)
     }
 
     // The sections on disk that state a requirement.
@@ -263,24 +289,8 @@ impl World {
                 _ => {}
             }
             if !state.gone.is_empty() {
-                let near = self.nearest_file(&state.gone[0]);
-                let mut f = new("code-gone", Severity::Error).says(
-                    TEXT.fill("code-gone-note", &[("files", &listed(&state.gone))]),
-                    match &near {
-                        Some(file) => TEXT.fill("code-gone-near-do", &[("file", file)]),
-                        None => TEXT.get("code-gone-do").into(),
-                    },
-                );
-                f.parts = state.gone.iter().cloned().collect();
-                if let Some(file) = near {
-                    let mut item = json!({"intent": self.wire(set, &link.anchor().label())});
-                    if link.quote.is_some() {
-                        item["quote"] = json!(quote);
-                    }
-                    item["files"] = json!([file]);
-                    f = f.synced_by(json!({"links": [item]}));
-                }
-                out.push((set, f));
+                let f = new("code-gone", Severity::Error);
+                out.push((set, self.code_gone(set, id, link, &state, f, &at)));
             }
             if !state.lost.is_empty() {
                 let lost: Vec<String> = state
@@ -300,8 +310,10 @@ impl World {
                 f.parts = lost.into_iter().collect();
                 out.push((set, f));
             }
-            if state.intent == Intent::Changed && link.implements() {
-                let f = self.intent_changed(id, link, &state, new, &files, &at);
+            // Code that is gone is the first question, and its note says that the text
+            // changed too.
+            if state.intent == Intent::Changed && link.implements() && state.gone.is_empty() {
+                let f = self.intent_changed(set, id, link, &state, new, &at);
                 out.push((set, f));
             }
             let failed: Vec<String> = link
@@ -323,6 +335,7 @@ impl World {
             }
             if link.tests.is_empty()
                 && !link.files.is_empty()
+                && state.gone.is_empty()
                 && state.intent == Intent::Same
                 && self
                     .change
@@ -341,17 +354,81 @@ impl World {
         }
     }
 
+    // Files that are gone, with what stands in for them when the project shows it.
+    fn code_gone(
+        &self,
+        set: usize,
+        id: &str,
+        link: &Link,
+        state: &State,
+        f: FollowUp,
+        at: &str,
+    ) -> FollowUp {
+        let mut now: Vec<String> = Vec::new();
+        for path in &state.gone {
+            for file in self.successors(path) {
+                if !now.contains(&file) && !link.paths().contains(&file.as_str()) {
+                    now.push(file);
+                }
+            }
+        }
+        let note = match state.intent {
+            Intent::Changed => "code-gone-changed-note",
+            _ => "code-gone-note",
+        };
+        let left = link
+            .paths()
+            .iter()
+            .any(|p| state.gone.iter().all(|g| g != p));
+        let action = match (now.is_empty(), left) {
+            (false, _) => {
+                let files = listed_to(SUCCESSORS, &now);
+                TEXT.fill("code-gone-near-do", &[("files", &files)])
+            }
+            (true, true) => TEXT.get("code-gone-partly-do").into(),
+            (true, false) => TEXT.get("code-gone-do").into(),
+        };
+        let mut f = f.says(
+            TEXT.fill(note, &[("place", at), ("files", &listed(&state.gone))]),
+            action,
+        );
+        f.parts = state.gone.iter().cloned().collect();
+        if now.is_empty() {
+            return match left {
+                true => f.synced_by(json!({"unlink": [{"intent": id, "files": state.gone}]})),
+                false => f,
+            };
+        }
+        // A quote that no longer stands there cannot be linked again as it is, and a call
+        // for many files would only be a guess.
+        let lost = link.quote.is_some() && state.intent == Intent::Changed;
+        if lost || now.len() > SUCCESSORS {
+            return f;
+        }
+        let mut item = json!({"intent": self.wire(set, &link.anchor().label())});
+        if let Some(quote) = &link.quote {
+            item["quote"] = json!(quote);
+        }
+        item["files"] = json!(now);
+        f.synced_by(json!({"links": [item]}))
+    }
+
     fn intent_changed(
         &self,
+        set: usize,
         id: &str,
         link: &Link,
         state: &State,
         new: impl Fn(&str, Severity) -> FollowUp,
-        files: &str,
         at: &str,
     ) -> FollowUp {
-        // Both sides moved: whoever changed them has to say that they still agree.
-        let both = !state.changed.is_empty();
+        // Both sides moved: whoever changed them has to say that they still agree. An
+        // older edit of the code does not answer what the change did to the text.
+        let both = if self.change.touches(&self.text_of(set, link, state)) {
+            self.edited_code(state)
+        } else {
+            !state.changed.is_empty()
+        };
         let severity = if both {
             Severity::Info
         } else {
@@ -363,13 +440,24 @@ impl World {
             .and_then(|(doc, section)| Some(self.docs.get(doc)?.hash_at(section.as_deref())))
             .unwrap_or_default();
         let f = new("intent-changed", severity).part(now);
-        let changed = [("place", at), ("files", files)];
-        if let Some(quote) = &link.quote {
-            let near = state
-                .at
-                .as_ref()
-                .and_then(|(doc, section)| self.nearest_sentence(doc, section.as_deref(), quote));
-            let f = match &near {
+        let files = files_named(link);
+        let changed = [("place", at), ("files", &files)];
+        // A sentence that is gone, and the one that reads in its place.
+        let lost = match (&link.quote, &link.requirement) {
+            (Some(quote), _) => {
+                let at = state.at.as_ref();
+                let near = at.and_then(|(d, s)| self.nearest_sentence(d, s.as_deref(), quote));
+                Some((quote.clone(), near))
+            }
+            (None, Some(req)) if !self.is_stated(set, req) => {
+                let near = self.reads_now(set, req).map(|(_, _, sentence)| sentence);
+                let said = self.quotes_of(set, req).into_iter().next();
+                Some((said.unwrap_or_default(), near))
+            }
+            _ => None,
+        };
+        if let Some((quote, near)) = &lost {
+            let f = match near {
                 Some(_) => f.synced_by(json!({"confirm": [id]})),
                 None => f,
             };
@@ -380,8 +468,8 @@ impl World {
                         Some(sentence) => TEXT.fill(
                             "quote-changed-near-do",
                             &[
-                                ("sentence", &crate::llm::truncate(&sentence, 240)),
-                                ("files", files),
+                                ("sentence", &crate::llm::truncate(sentence, 240)),
+                                ("files", &files),
                             ],
                         ),
                         None => TEXT.get("quote-changed-do").into(),
@@ -406,6 +494,72 @@ impl World {
 
     pub fn nearest_file(&self, path: &str) -> Option<String> {
         nearest(path, self.files.iter().map(String::as_str))
+    }
+
+    // What stands in for a file or a folder that is gone: the files of the folder a file
+    // was split into, the file a folder was joined into, else the one with the nearest
+    // name. The change that took it away also brought what replaces it.
+    fn successors(&self, path: &str) -> Vec<String> {
+        let below = format!("{path}/");
+        let went = self
+            .change
+            .files
+            .iter()
+            .any(|(f, how)| *how == How::Deleted && (f == path || f.starts_with(&below)));
+        let fits: Vec<&String> = self
+            .files
+            .iter()
+            .filter(|f| is_test(f) == is_test(path))
+            .filter(|f| !went || self.change.files.get(*f) == Some(&How::Added))
+            .collect();
+        let (split, joined) = match path.rsplit_once('.').filter(|(_, ext)| !ext.contains('/')) {
+            Some((stem, _)) => (format!("{stem}/"), format!("{}.", folder(path))),
+            None => (below, format!("{path}.")),
+        };
+        let within: Vec<String> = fits
+            .iter()
+            .filter(|f| f.starts_with(&split))
+            .map(|f| f.to_string())
+            .collect();
+        if !within.is_empty() {
+            return within;
+        }
+        let whole = fits.iter().find(|f| {
+            f.strip_prefix(&joined)
+                .is_some_and(|ext| !ext.contains(['/', '.']))
+        });
+        match whole {
+            Some(file) => vec![file.to_string()],
+            None => nearest(path, fits.iter().map(|f| f.as_str()))
+                .into_iter()
+                .collect(),
+        }
+    }
+
+    // The path that stands in for one of a mapping that matches nothing any more. Git may
+    // have seen its files move.
+    fn stand_in(&self, pattern: &str) -> Option<String> {
+        let mut now: Vec<String> = self
+            .change
+            .diff
+            .moved
+            .iter()
+            .filter(|(from, to)| glob_match(pattern, from) && self.files.contains(*to))
+            .map(|(_, to)| to.clone())
+            .collect();
+        if now.is_empty() {
+            now = self.successors(literal(pattern).trim_matches('/'));
+        }
+        let path = match now.as_slice() {
+            [] => return None,
+            [one] => one.clone(),
+            [first, ..] => {
+                let shared = folders(first)
+                    .find(|top| now.iter().all(|f| f.starts_with(&format!("{top}/"))))?;
+                format!("{shared}/")
+            }
+        };
+        (!self.confirmed(&path)).then_some(path)
     }
 
     // ---- ledger rows ----
@@ -476,15 +630,279 @@ impl World {
         })
     }
 
-    // What `bind` and `generate` recorded, until a link says it again.
+    // Whether the code of a row moved with its text: in the change when that touched the
+    // text, else since the ledger recorded both.
+    fn is_followed(&self, set: usize, row: &Bound, req: &str) -> bool {
+        if self.change.touches(&self.places_of(set, req)) {
+            row.files.iter().any(|f| self.change.files.contains_key(f))
+        } else {
+            row.edited
+        }
+    }
+
+    // Whether a link at the text of a row's requirement names its code too, so the link's
+    // own follow-up says what is open.
+    fn is_repeated(&self, set: usize, row: &Bound, req: &str) -> bool {
+        let now = self.reads_now(set, req);
+        let r = self.sets[set].store.graph.requirements.get(req);
+        let mut places: Vec<(String, String)> = r
+            .into_iter()
+            .flat_map(|r| &r.sources)
+            .map(|s| {
+                self.locate(&s.doc, &s.section, &s.quote)
+                    .unwrap_or_else(|| (s.doc.clone(), s.section.clone()))
+            })
+            .collect();
+        places.extend(
+            now.iter()
+                .map(|(doc, section, _)| (doc.clone(), section.clone())),
+        );
+        let quotes = self.quotes_of(set, req);
+        let says = |holder: &Holder| {
+            let Holder::Link(set, id) = holder else {
+                return false;
+            };
+            let link = &self.sets[*set].links[id];
+            let text = match (&link.requirement, &link.quote) {
+                (Some(_), _) => false,
+                (None, None) => true,
+                (None, Some(q)) => match &now {
+                    Some((_, _, sentence)) => super::links::overlap(q, sentence),
+                    // It can stand on a later wording than the graph.
+                    None => quotes.iter().any(|s| super::links::resembles(q, s)),
+                },
+            };
+            text && link
+                .paths()
+                .iter()
+                .any(|p| row.files.iter().any(|f| f == p) || row.tests.iter().any(|t| t.0 == *p))
+        };
+        places
+            .iter()
+            .any(|(doc, section)| self.holders_at(doc, section).iter().any(says))
+    }
+
+    // Whether nothing is left to say about a row: a link repeats it, or its text is gone
+    // and its code followed. The next compile drops the second.
+    pub fn is_spent(&self, set: usize, row: &Bound, req: &str) -> bool {
+        match row.status {
+            Status::IntentGone => {
+                !self.sets[set].store.graph.requirements.contains_key(req)
+                    || self.is_followed(set, row, req)
+                    || row.files.iter().all(|f| !self.exists(f))
+                    || self.is_repeated(set, row, req)
+            }
+            Status::IntentChanged | Status::CodeGone => self.is_repeated(set, row, req),
+            _ => false,
+        }
+    }
+
+    fn rows_where(&self, fits: impl Fn(usize, &Bound, &str) -> bool) -> Vec<(usize, usize)> {
+        if self.sets.iter().all(|view| view.bound.is_empty()) {
+            return Vec::new();
+        }
+        let settled = self.linked_requirements();
+        self.lone_rows(&settled)
+            .filter(|(set, _, row, req)| fits(*set, row, req))
+            .map(|(set, n, _, _)| (set, n))
+            .collect()
+    }
+
+    // The rows whose text and code the change both edited, and the ones whose files only
+    // moved.
+    pub fn rows_worked_on(&self) -> Vec<(usize, usize)> {
+        self.rows_where(|set, row, req| match row.status {
+            Status::IntentChanged => {
+                self.change.touches(&self.places_of(set, req))
+                    && self.is_followed(set, row, req)
+                    && !self.is_repeated(set, row, req)
+            }
+            Status::Current | Status::CodeChanged => row.moved,
+            _ => false,
+        })
+    }
+
+    // The rows one `intent-changed` speaks for.
+    pub fn rows_changed_at(&self, target: &str) -> Vec<(usize, usize)> {
+        self.rows_where(|set, row, req| {
+            row.status == Status::IntentChanged
+                && self.place_of_row(set, req).1 == target
+                && !self.is_spent(set, row, req)
+        })
+    }
+
+    // Where a follow-up about a row goes: its set and its section. That is where its
+    // sentence reads now, else where the graph remembers it. Without a sentence it is the
+    // requirement.
+    fn place_of_row(&self, set: usize, req: &str) -> (usize, String) {
+        if let Some((doc, section, _)) = self.reads_now(set, req) {
+            return (self.home(&doc), place(&doc, Some(&section)));
+        }
+        match self.places_of(set, req).into_iter().next() {
+            Some(at) => (self.home(at.split('#').next().unwrap_or_default()), at),
+            None => (set, req.to_string()),
+        }
+    }
+
+    // What `bind` and `generate` recorded, until a link says it again. A section can hold
+    // many bound requirements and a file can serve many, so one follow-up speaks for all.
+    // Mirrors docs/compiler/trace.md#existing-bindings.
     fn of_rows(
         &self,
         settled: &BTreeMap<(usize, String), String>,
         out: &mut Vec<(usize, FollowUp)>,
     ) {
+        let mut open: BTreeMap<(Open, usize, String), Rows> = BTreeMap::new();
         for (set, _, row, req) in self.lone_rows(settled) {
-            self.of_row(set, row, &req, out);
+            let failed: Vec<String> = row
+                .tests
+                .iter()
+                .filter(|(_, _, verdict)| verdict == "fail")
+                .map(|(path, name, _)| test_label(path, name))
+                .collect();
+            if matches!(row.status, Status::Current | Status::CodeChanged) && failed.is_empty() {
+                continue;
+            }
+            let spent = self.is_spent(set, row, &req);
+            let (home, at) = self.place_of_row(set, &req);
+            let r = self.sets[set].store.graph.requirements.get(&req);
+            let mut said = r.map(|r| r.statement.clone()).unwrap_or_default();
+            let mut note = |why: Open, home: usize, at: &str, said: &str, files: &[String]| {
+                let held = open.entry((why, home, at.to_string())).or_default();
+                held.count += 1;
+                held.files.extend(files.iter().cloned());
+                held.places.extend(self.places_of(set, &req));
+                held.reqs.insert(req.clone());
+                held.parts.insert(format!("{req} {}", hash_hex(said)));
+                if held.excerpt.is_empty() {
+                    held.excerpt = said.to_string();
+                }
+            };
+            match row.status {
+                _ if spent => {}
+                Status::CodeGone => {
+                    let tests = row.tests.iter().map(|(path, _, _)| path);
+                    let gone: BTreeSet<&String> = row
+                        .files
+                        .iter()
+                        .chain(tests)
+                        .filter(|p| !self.exists(p))
+                        .collect();
+                    for path in gone {
+                        note(Open::CodeGone, 0, path, &said, &[]);
+                    }
+                }
+                Status::IntentChanged => {
+                    // The graph still holds the old sentence.
+                    if let Some((_, _, now)) = self.reads_now(set, &req) {
+                        said = now;
+                    }
+                    let why = match self.is_followed(set, row, &req) {
+                        true => Open::BothChanged,
+                        false => Open::TextChanged,
+                    };
+                    note(why, home, &at, &said, &row.files);
+                }
+                Status::IntentGone => note(Open::TextGone, home, &at, &said, &row.files),
+                _ => {}
+            }
+            if !failed.is_empty() && row.status != Status::IntentGone {
+                note(Open::Failed, home, &at, &said, &failed);
+            }
         }
+        // A section says once that its text changed, whatever became of the code.
+        let (followed, mut open): (BTreeMap<_, _>, BTreeMap<_, _>) = open
+            .into_iter()
+            .partition(|((why, _, _), _)| *why == Open::BothChanged);
+        for ((_, home, at), rows) in followed {
+            match open.get_mut(&(Open::TextChanged, home, at.clone())) {
+                Some(waiting) => {
+                    waiting.places.extend(rows.places);
+                    waiting.reqs.extend(rows.reqs);
+                    waiting.parts.extend(rows.parts);
+                }
+                None => {
+                    open.insert((Open::BothChanged, home, at), rows);
+                }
+            }
+        }
+        for ((why, home, at), rows) in open {
+            out.push((home, self.of_bound(why, home, &at, rows)));
+        }
+    }
+
+    fn of_bound(&self, why: Open, home: usize, at: &str, rows: Rows) -> FollowUp {
+        let files = listed(&rows.files);
+        let count = rows.count.to_string();
+        let changed = [("count", count.as_str()), ("files", &files)];
+        let new = |kind: &str, severity: Severity| {
+            FollowUp::new(kind, severity, at)
+                .about(rows.places.iter().cloned())
+                .about(rows.reqs.iter().cloned())
+        };
+        let mut f = match why {
+            Open::TextChanged => new("intent-changed", Severity::Warning)
+                .says(
+                    TEXT.fill("bound-changed-note", &changed),
+                    TEXT.get("bound-changed-do").into(),
+                )
+                .about(rows.files.iter().cloned()),
+            Open::BothChanged => new("intent-changed", Severity::Info)
+                .says(
+                    TEXT.fill("bound-changed-both-note", &changed),
+                    TEXT.get("intent-changed-both-do").into(),
+                )
+                .about(rows.files.iter().cloned()),
+            Open::TextGone => new("intent-gone", Severity::Error)
+                .says(
+                    TEXT.fill("bound-gone-note", &[("files", &files)]),
+                    TEXT.get("bound-gone-do").into(),
+                )
+                .about(rows.files.iter().cloned()),
+            Open::Failed => new("failing-test", Severity::Error)
+                .says(
+                    TEXT.fill("failing-test-note", &[("tests", &files), ("place", at)]),
+                    TEXT.get("bound-failing-do").into(),
+                )
+                .about(rows.files.iter().map(|test| {
+                    let path = test
+                        .split_once("::")
+                        .map_or(test.as_str(), |(path, _)| path);
+                    path.to_string()
+                })),
+            Open::CodeGone => {
+                let near = self.successors(at);
+                let f = new("code-gone", Severity::Error).says(
+                    TEXT.fill("bound-code-gone-note", &[("places", &listed(&rows.places))]),
+                    if near.is_empty() {
+                        TEXT.get("bound-code-gone-do").into()
+                    } else {
+                        let files = listed_to(SUCCESSORS, &near);
+                        TEXT.fill("bound-code-gone-near-do", &[("files", &files)])
+                    },
+                );
+                // A call for many sections or many files would only be a guess.
+                let sure = (1..=SUCCESSORS).contains(&near.len()) && rows.places.len() <= NAMED;
+                let links = rows.places.iter();
+                let links = links.map(|at| json!({"intent": at, "files": near}));
+                match sure {
+                    true => f.synced_by(json!({"links": links.collect::<Vec<_>>()})),
+                    false => f,
+                }
+            }
+        };
+        if matches!(why, Open::TextChanged | Open::BothChanged) {
+            let what = match at.contains('#') {
+                true => f.id.clone(),
+                false => self.wire(home, at),
+            };
+            f = f.synced_by(json!({"confirm": [what]}));
+        }
+        f.parts = match why {
+            Open::Failed => rows.files,
+            _ => rows.parts,
+        };
+        f.excerpt(&rows.excerpt)
     }
 
     // ---- edited code ----
@@ -494,29 +912,27 @@ impl World {
         !is_test(path) && matches!(self.change.files.get(path), Some(How::Added | How::Edited))
     }
 
-    // The ledger rows whose code the change edited and that nobody looked at since.
-    pub fn edited_rows(&self, settled: &BTreeMap<(usize, String), String>) -> Vec<(usize, usize)> {
-        self.lone_rows(settled)
-            .filter(|(_, _, row, _)| {
-                row.status == Status::CodeChanged && row.files.iter().any(|f| self.is_edited(f))
-            })
-            .map(|(set, n, _, _)| (set, n))
-            .collect()
-    }
-
-    // One question per edited file, whatever number of sections it implements.
-    // Mirrors docs/compiler/trace.md#sync.
+    // One note per edited file: what else it implements, and the tests of that. Nobody has
+    // to answer it. Mirrors docs/compiler/trace.md#status.
     fn of_edits(
         &self,
         settled: &BTreeMap<(usize, String), String>,
         out: &mut Vec<(usize, FollowUp)>,
     ) {
-        // Each file with the places it is linked to, and everything else it is about.
-        let mut edited: BTreeMap<String, (BTreeSet<String>, BTreeSet<String>)> = BTreeMap::new();
-        let mut note = |path: &str, at: String, ids: Vec<String>| {
+        #[derive(Default)]
+        struct Edited {
+            // Each place with the number of files that implement it.
+            places: BTreeMap<String, usize>,
+            tests: BTreeSet<String>,
+            ids: BTreeSet<String>,
+        }
+        let mut edited: BTreeMap<String, Edited> = BTreeMap::new();
+        let mut note = |path: &str, at: &str, files: usize, tests: &[String], id: &str| {
             let held = edited.entry(path.to_string()).or_default();
-            held.0.insert(at);
-            held.1.extend(ids);
+            let least = held.places.entry(at.to_string()).or_insert(files);
+            *least = files.min(*least);
+            held.tests.extend(tests.iter().cloned());
+            held.ids.insert(id.to_string());
         };
         for (set, id, link) in self.links() {
             let state = self.state(set, id, link);
@@ -524,102 +940,51 @@ impl World {
                 continue;
             }
             let at = state.place().unwrap_or_else(|| link.anchor().label());
+            let tests: Vec<String> = link
+                .tests
+                .iter()
+                .map(|t| state.now(&t.path).to_string())
+                .collect();
             for path in state.changed.iter().filter(|p| self.is_edited(p)) {
-                note(path, at.clone(), vec![id.clone()]);
+                note(path, &at, link.files.len(), &tests, id);
             }
         }
-        for (set, n) in self.edited_rows(settled) {
-            let row = &self.sets[set].bound[n];
+        for (set, _, row, _) in self.lone_rows(settled) {
+            if row.status != Status::CodeChanged {
+                continue;
+            }
             let places = self.places_of(set, &row.requirement);
             let at = places
                 .first()
                 .cloned()
                 .unwrap_or_else(|| self.wire(set, &row.requirement));
+            let tests: Vec<String> = row.tests.iter().map(|(path, _, _)| path.clone()).collect();
             for path in row.files.iter().filter(|p| self.is_edited(p)) {
-                note(path, at.clone(), vec![row.requirement.clone()]);
+                note(path, &at, row.files.len(), &tests, &row.requirement);
             }
         }
-        for (path, (places, ids)) in edited {
+        for (path, held) in edited {
+            // What few files implement is what one of them is most likely about.
+            let mut places: Vec<(&String, &usize)> = held.places.iter().collect();
+            places.sort_by_key(|(at, files)| (**files, *at));
+            let places = listed_to(READ, places.into_iter().map(|(at, _)| at));
+            let action = if held.tests.is_empty() {
+                TEXT.get("code-changed-do").to_string()
+            } else {
+                let tests = listed_to(READ, &held.tests);
+                TEXT.fill("code-changed-tests-do", &[("tests", &tests)])
+            };
             out.push((
                 0,
                 FollowUp::new("code-changed", Severity::Info, &path)
                     .says(
-                        TEXT.fill("code-changed-note", &[("places", &listed(&places))]),
-                        TEXT.get("code-changed-do").into(),
+                        TEXT.fill("code-changed-note", &[("places", &places)]),
+                        action,
                     )
-                    .synced_by(json!({"confirm": [path]}))
                     .part(self.hash_of(&path).unwrap_or_default())
-                    .about(places)
-                    .about(ids),
+                    .about(held.places.into_keys())
+                    .about(held.ids),
             ));
-        }
-    }
-
-    fn of_row(&self, set: usize, row: &Bound, req: &str, out: &mut Vec<(usize, FollowUp)>) {
-        let paths: BTreeSet<String> = row
-            .files
-            .iter()
-            .chain(row.tests.iter().map(|(path, _, _)| path))
-            .cloned()
-            .collect();
-        let places = self.places_of(set, req);
-        let new = |kind: &str, severity: Severity| {
-            FollowUp::new(kind, severity, req)
-                .about(places.iter().cloned())
-                .about(paths.iter().cloned())
-        };
-        let statement = self.sets[set]
-            .store
-            .graph
-            .requirements
-            .get(req)
-            .map(|r| r.statement.clone())
-            .unwrap_or_default();
-        match row.status {
-            Status::CodeGone => {
-                let gone: Vec<&String> = paths.iter().filter(|p| !self.exists(p)).collect();
-                let mut f = new("code-gone", Severity::Error)
-                    .says(
-                        TEXT.fill("code-gone-note", &[("files", &listed(&gone))]),
-                        TEXT.get("bound-code-gone-do").into(),
-                    )
-                    .excerpt(&statement);
-                f.parts = gone.into_iter().cloned().collect();
-                out.push((set, f));
-            }
-            Status::IntentChanged => out.push((
-                set,
-                new("intent-changed", Severity::Warning)
-                    .says(
-                        TEXT.fill("bound-changed-note", &[("files", &listed(&row.files))]),
-                        TEXT.get("bound-changed-do").into(),
-                    )
-                    .synced_by(json!({"confirm": [self.wire(set, req)]}))
-                    .excerpt(&statement)
-                    .part(hash_hex(&statement)),
-            )),
-            // A row of a deleted requirement goes with the next audit.
-            _ => {}
-        }
-        let failed: Vec<String> = row
-            .tests
-            .iter()
-            .filter(|(_, _, verdict)| verdict == "fail")
-            .map(|(path, name, _)| test_label(path, name))
-            .collect();
-        if !failed.is_empty() && row.status != Status::IntentGone {
-            let at = places.first().cloned().unwrap_or_else(|| req.to_string());
-            let mut f = new("failing-test", Severity::Error)
-                .says(
-                    TEXT.fill(
-                        "failing-test-note",
-                        &[("tests", &listed(&failed)), ("place", &at)],
-                    ),
-                    TEXT.get("bound-failing-do").into(),
-                )
-                .excerpt(&statement);
-            f.parts = failed.into_iter().collect();
-            out.push((set, f));
         }
     }
 
@@ -707,6 +1072,7 @@ impl World {
                 .insert(path);
             offered.take(self, s);
         }
+        paths.values_mut().for_each(topmost);
         let mut sections: Vec<String> = owners
             .iter()
             .map(|s| place(&s.doc, Some(&s.section)))
@@ -808,25 +1174,62 @@ impl World {
     }
 
     fn of_text(&self, offered: &Offered, out: &mut Vec<(usize, FollowUp)>) {
-        let mut bare: BTreeMap<&str, Vec<(String, Vec<String>)>> = BTreeMap::new();
+        let mut bare: BTreeMap<&str, Vec<(&str, Vec<String>)>> = BTreeMap::new();
         for ((doc, section), added) in &self.change.sections {
             // The mapping somebody already offers would cover it.
-            if offered.sections.contains(&(doc.clone(), section.clone())) {
+            if offered.sections.contains(&(doc.clone(), section.clone()))
+                || self.only_introduces(doc, section)
+            {
                 continue;
             }
             let rest = self.bare_sentences(doc, section, added);
             if !rest.is_empty() {
-                bare.entry(doc).or_default().push((section.clone(), rest));
+                bare.entry(doc).or_default().push((section, rest));
             }
         }
-        for (doc, sections) in bare {
-            let names = listed(sections.iter().map(|(s, _)| s));
+        let guess = if bare.is_empty() {
+            Vec::new()
+        } else {
+            self.unexplained()
+        };
+        for (doc, mut sections) in bare {
+            // As the document has them, each before the ones under it.
+            let parts = &self.docs[doc].parts;
+            sections.sort_by_key(|(s, _)| parts.iter().position(|p| p.section == *s));
+            let above = |s: &str| sections.iter().any(|(top, _)| is_under(s, top));
+            let tops: Vec<&str> = sections
+                .iter()
+                .map(|(s, _)| *s)
+                .filter(|s| !above(s))
+                .collect();
+            let names = tops.iter().map(|top| {
+                match sections.iter().filter(|(s, _)| is_under(s, top)).count() {
+                    0 => top.to_string(),
+                    n => TEXT.fill(
+                        "section-and-below",
+                        &[("section", top), ("count", &n.to_string())],
+                    ),
+                }
+            });
+            let near = !guess.is_empty() && tops.len() <= NAMED;
             let mut f = FollowUp::new("unimplemented", Severity::Warning, doc)
                 .says(
-                    TEXT.fill("unimplemented-note", &[("sections", &names)]),
-                    TEXT.get("unimplemented-do").into(),
+                    TEXT.fill("unimplemented-note", &[("sections", &listed(names))]),
+                    TEXT.get(if near {
+                        "unimplemented-near-do"
+                    } else {
+                        "unimplemented-do"
+                    })
+                    .into(),
                 )
                 .excerpt(&sections[0].1[0]);
+            if near {
+                let links: Vec<Value> = tops
+                    .iter()
+                    .map(|top| json!({"intent": place(doc, Some(top)), "files": guess}))
+                    .collect();
+                f = f.synced_by(json!({"links": links}));
+            }
             // The whole document's name would put every edit of it in this scope.
             f.about = sections.iter().map(|(s, _)| place(doc, Some(s))).collect();
             f.parts = sections
@@ -837,6 +1240,51 @@ impl World {
         }
     }
 
+    // Whether a section is the title of a new document, whose text introduces the sections
+    // under it.
+    fn only_introduces(&self, doc: &str, section: &str) -> bool {
+        let first = self.docs[doc].parts.iter().find(|p| !p.title.is_empty());
+        first.is_some_and(|p| p.section == section)
+            && self.change.how(doc, section) == Some(How::Added)
+            && self
+                .change
+                .sections
+                .iter()
+                .any(|((d, s), added)| d == doc && is_under(s, section) && !added.is_empty())
+    }
+
+    // The files the change edited although it edited no text they are linked to: they
+    // carry something new. None when there are many, because nobody would check them.
+    fn unexplained(&self) -> Vec<String> {
+        if self.change.files.len() > 4 * GUESSED {
+            return Vec::new();
+        }
+        let told = |holder: &Holder| match holder {
+            Holder::Link(set, id) => {
+                let link = &self.sets[*set].links[id];
+                let state = self.state(*set, id, link);
+                self.change.touches(&self.text_of(*set, link, &state))
+            }
+            Holder::Row(set, n) => {
+                let req = &self.sets[*set].bound[*n].requirement;
+                self.change.touches(&self.places_of(*set, req))
+            }
+        };
+        let files: Vec<String> = self
+            .change
+            .files
+            .iter()
+            .filter(|(path, how)| {
+                **how != How::Deleted && !self.holders_of_file(path).iter().any(told)
+            })
+            .map(|(path, _)| path.clone())
+            .collect();
+        if files.len() > GUESSED || files.iter().all(|f| is_test(f)) {
+            return Vec::new();
+        }
+        files
+    }
+
     // ---- the design ----
 
     fn of_design(&self, offered: &Offered, out: &mut Vec<(usize, FollowUp)>) {
@@ -845,10 +1293,16 @@ impl World {
             if c.lost {
                 self.of_lost_component(c, out);
             } else if !c.paths.is_empty() && self.files_of(c).is_empty() {
+                let now: BTreeSet<String> =
+                    c.paths.iter().filter_map(|p| self.stand_in(p)).collect();
                 let mut f = FollowUp::new("stated-path-missing", Severity::Warning, &c.id)
                     .says(
                         TEXT.fill("mapping-empty-note", &[("paths", &listed(&c.paths))]),
-                        TEXT.get("mapping-empty-do").into(),
+                        if now.is_empty() {
+                            TEXT.get("mapping-empty-do").into()
+                        } else {
+                            TEXT.fill("mapping-empty-near-do", &[("paths", &listed(&now))])
+                        },
                     )
                     .about([c.key.clone()])
                     .about(c.stated.iter().map(|(d, s)| place(d, Some(s))));
@@ -857,11 +1311,15 @@ impl World {
                     self.change
                         .files
                         .keys()
-                        .filter(|path| c.paths.iter().any(|p| crate::project::glob_match(p, path)))
+                        .filter(|path| c.paths.iter().any(|p| glob_match(p, path)))
                         .cloned()
                         .collect::<Vec<_>>(),
                 );
                 f.parts = c.paths.iter().cloned().collect();
+                if !now.is_empty() {
+                    let item = json!({"component": self.wire(c.set, &c.id), "paths": now});
+                    f = f.synced_by(json!({"components": [item]}));
+                }
                 out.push((c.set, f));
             }
         }
@@ -896,7 +1354,9 @@ impl World {
             }
         }
         for ((set, component), stated) in open {
-            let paths: BTreeSet<&str> = stated.iter().filter_map(|s| s.found.as_deref()).collect();
+            let mut paths: BTreeSet<&str> =
+                stated.iter().filter_map(|s| s.found.as_deref()).collect();
+            topmost(&mut paths);
             let sections: BTreeSet<String> = stated
                 .iter()
                 .map(|s| place(&s.doc, Some(&s.section)))
@@ -1053,7 +1513,12 @@ impl World {
             v["before"] = json!(true);
         }
         if self.several() {
-            v["id"] = json!(self.wire_id(item));
+            let id = self.wire_id(item);
+            // A question's action names its own id.
+            if let Some(action) = v["do"].as_str().filter(|_| item.f.id.starts_with("diag:")) {
+                v["do"] = json!(action.replace(&item.f.id, &id));
+            }
+            v["id"] = json!(id);
             v["setId"] = json!(self.sets[item.set].id);
         }
         v
@@ -1156,6 +1621,28 @@ fn named_anchor(store: &crate::store::Store, link: &Link) -> String {
         },
         anchor => anchor.label(),
     }
+}
+
+// Why rows of the ledger are open.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum Open {
+    TextChanged,
+    BothChanged,
+    TextGone,
+    CodeGone,
+    Failed,
+}
+
+// The rows one follow-up speaks for.
+#[derive(Default)]
+struct Rows {
+    count: usize,
+    // The files or the failed tests its note names.
+    files: BTreeSet<String>,
+    places: BTreeSet<String>,
+    reqs: BTreeSet<String>,
+    parts: BTreeSet<String>,
+    excerpt: String,
 }
 
 // The mappings the follow-ups about new code already offer, so nothing else repeats them.

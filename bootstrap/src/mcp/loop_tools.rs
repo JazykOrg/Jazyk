@@ -86,13 +86,13 @@ fn entry(name: &str) -> Value {
                 "links": items("sync-links", json!({
                     "intent": text("sync-intent"),
                     "quote": text("sync-quote"),
-                    "files": strings,
+                    "files": texts("sync-files"),
                     "tests": items("sync-tests", json!({
                         "path": string,
                         "name": string,
                         "result": {"type": "string", "enum": ["pass", "fail"]},
                     }), &["path"]),
-                    "note": string,
+                    "note": text("sync-note"),
                 }), &["intent"]),
                 "confirm": texts("sync-confirm"),
                 "components": items("sync-components", json!({
@@ -123,6 +123,11 @@ fn entry(name: &str) -> Value {
                         "required": ["intent", "quote", "statement", "entities"],
                     },
                 }),
+                "questions": items("sync-questions", json!({
+                    "intent": string,
+                    "question": string,
+                    "reason": string,
+                }), &["intent", "question"]),
                 "suggestions": items("sync-suggestions", json!({
                     "section": string,
                     "text": string,

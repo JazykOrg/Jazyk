@@ -56,6 +56,8 @@ pub struct Diff {
     pub git: bool,
     // The commit compared with. None without git.
     pub commit: Option<String>,
+    // Whether a commit ends the change: the branch has nothing else to compare with.
+    pub ends: bool,
     // Every changed path, relative to the project root. A renamed file is an added one
     // here, with where it came from in `moved`.
     pub paths: BTreeMap<String, How>,
@@ -77,8 +79,9 @@ pub mod from_git {
     use super::*;
     use crate::git;
 
-    // The commit to compare with, and the name a reply gives it.
-    fn base_of(root: &Path, named: Option<&str>) -> Result<(String, String), Refusal> {
+    // The commit to compare with, the name a reply gives it, and whether the next commit
+    // ends the change.
+    fn base_of(root: &Path, named: Option<&str>) -> Result<(String, String, bool), Refusal> {
         let commit = |name: &str| {
             git::text(
                 root,
@@ -100,14 +103,14 @@ pub mod from_git {
             // Nothing is committed yet, so everything is the change.
             let empty = git::text(root, &["hash-object", "-t", "tree", "--stdin"]);
             return match (named, empty) {
-                (None, Some(tree)) => Ok(("no commit yet".into(), tree)),
+                (None, Some(tree)) => Ok(("no commit yet".into(), tree, false)),
                 _ => Err(unknown_base(named.unwrap_or("HEAD"))),
             };
         };
         if let Some(name) = named {
             let at = commit(name).ok_or_else(|| unknown_base(name))?;
             // A shallow checkout may not reach the fork: the named commit stands in.
-            return Ok((name.to_string(), fork(&at).unwrap_or(at)));
+            return Ok((name.to_string(), fork(&at).unwrap_or(at), false));
         }
         let refs = git::text(
             root,
@@ -164,14 +167,14 @@ pub mod from_git {
             )
             .filter(|u| !u.is_empty());
             return Ok(match upstream.and_then(|u| Some((fork(&u)?, u))) {
-                Some((at, upstream)) => (upstream, at),
-                None => ("HEAD".into(), head),
+                Some((at, upstream)) => (upstream, at, false),
+                None => ("HEAD".into(), head, true),
             });
         }
         let default = short(default.unwrap_or_default());
         Ok(match fork(&default) {
-            Some(at) => (default, at),
-            None => ("HEAD".into(), head),
+            Some(at) => (default, at, false),
+            None => ("HEAD".into(), head, true),
         })
     }
 
@@ -203,7 +206,7 @@ pub mod from_git {
         if listing.is_empty() {
             return Ok(None);
         }
-        let (base, commit) = base_of(root, named)?;
+        let (base, commit, ends) = base_of(root, named)?;
         let changed = git::ask(
             root,
             &[
@@ -222,6 +225,7 @@ pub mod from_git {
             base,
             git: true,
             commit: Some(commit),
+            ends,
             ..Default::default()
         };
         let mut records = git::records(&changed);
@@ -461,6 +465,25 @@ impl Change {
             .get(self.before(doc))
             .and_then(|sections| sections.get(section))
             .map_or(&[], Vec::as_slice)
+    }
+
+    // Whether a document held a sentence before the change edited it.
+    pub fn stood(&self, doc: &str, sentence: &str) -> bool {
+        let hash = sentence_hash(sentence);
+        self.diff.said.get(self.before(doc)).is_some_and(|said| {
+            let mut lines = said.values();
+            lines.any(|line| line.split(' ').skip(1).any(|h| h == hash))
+        })
+    }
+
+    // The same for a text that may be a part of a sentence, or several of them.
+    pub fn held(&self, doc: &str, text: &str) -> bool {
+        let flat = fold(text);
+        self.stood(doc, text)
+            || self.diff.was.get(self.before(doc)).is_some_and(|was| {
+                let mut sections = was.values();
+                sections.any(|said| fold(&said.join(" ")).contains(&flat))
+            })
     }
 
     // Whether the change touched one of the things a follow-up is about: a file, a graph

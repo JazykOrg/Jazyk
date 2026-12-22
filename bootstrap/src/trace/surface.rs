@@ -3,6 +3,7 @@
 // data, so an editor's server reads it on a thread of its own.
 // Mirrors docs/frontends/lsp.md#capabilities.
 use super::items::Link;
+use super::links::Bound;
 use super::report::Item;
 use super::world::{At, Refusal, World};
 use crate::followups::Severity;
@@ -34,13 +35,18 @@ pub struct ShownLink {
     // The files and tests under the names they have now.
     pub files: Vec<String>,
     pub tests: Vec<ShownTest>,
+    // It is a requirement only the ledger binds, under the requirement's id. The document
+    // shows it as that requirement.
+    pub bound: bool,
 }
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct ShownTest {
     pub path: String,
     pub name: Option<String>,
+    // How it last ran, and whether only an agent said so.
     pub result: Option<String>,
+    pub reported: bool,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -95,11 +101,20 @@ pub fn surface(at: &At) -> Result<Surface, Refusal> {
             Some((path.clone(), places[&(c.set, c.key.as_str())]))
         })
         .collect();
+    let bound = world.sets.iter().enumerate().flat_map(|(set, view)| {
+        let world = &world;
+        let alone = move |row: &&Bound| !world.has_link(set, &row.requirement);
+        view.bound
+            .iter()
+            .filter(alone)
+            .map(move |row| world.shown_row(set, row))
+    });
     Ok(Surface {
         links: world
             .links()
             .filter(|(_, _, link)| link.implements())
             .map(|(set, id, link)| world.shown_link(set, id, link))
+            .chain(bound)
             .collect(),
         marks: world
             .report()
@@ -145,16 +160,10 @@ impl World {
     fn shown_link(&self, set: usize, id: &str, link: &Link) -> ShownLink {
         let state = self.state(set, id, link);
         let now = |path: &String| state.moved.get(path).unwrap_or(path).clone();
-        let mut spots = Vec::new();
-        if let Some(req) = &link.requirement {
-            let store = &self.sets[set].store;
-            let sources = store.graph.requirements.get(store.resolve_id(req));
-            for s in sources.into_iter().flat_map(|r| &r.sources) {
-                if let Some((doc, section)) = self.locate(&s.doc, &s.section, &s.quote) {
-                    spots.push(self.spot(&doc, Some(&section), Some(&s.quote)));
-                }
-            }
-        }
+        let mut spots = match &link.requirement {
+            Some(req) => self.stated_at(set, req),
+            None => Vec::new(),
+        };
         if let Some((doc, section)) = state.at.as_ref().filter(|_| spots.is_empty()) {
             spots.push(self.spot(doc, section.as_deref(), link.quote.as_deref()));
         }
@@ -166,12 +175,55 @@ impl World {
             tests: link
                 .tests
                 .iter()
-                .map(|t| ShownTest {
-                    path: now(&t.path),
-                    name: t.name.clone(),
-                    result: self.result_of(&state, t).0,
+                .map(|t| {
+                    let (result, source) = self.result_of(&state, t);
+                    ShownTest {
+                        path: now(&t.path),
+                        name: t.name.clone(),
+                        result,
+                        reported: source.as_deref() == Some("agent"),
+                    }
                 })
                 .collect(),
+            bound: false,
+        }
+    }
+
+    // The sentences on disk that state a requirement, else the one that reads in their
+    // place.
+    fn stated_at(&self, set: usize, requirement: &str) -> Vec<Spot> {
+        if let Some((doc, section, sentence)) = self.reads_now(set, requirement) {
+            return vec![self.spot(&doc, Some(&section), Some(&sentence))];
+        }
+        let store = &self.sets[set].store;
+        let stated = store.graph.requirements.get(store.resolve_id(requirement));
+        stated
+            .into_iter()
+            .flat_map(|r| &r.sources)
+            .filter_map(|s| {
+                let (doc, section) = self.locate(&s.doc, &s.section, &s.quote)?;
+                Some(self.spot(&doc, Some(&section), Some(&s.quote)))
+            })
+            .collect()
+    }
+
+    fn shown_row(&self, set: usize, row: &Bound) -> ShownLink {
+        ShownLink {
+            id: self.wire(set, &row.requirement),
+            status: row.status.name(),
+            spots: self.stated_at(set, &row.requirement),
+            files: row.files.clone(),
+            tests: row
+                .tests
+                .iter()
+                .map(|(path, name, verdict)| ShownTest {
+                    path: path.clone(),
+                    name: Some(name.clone()).filter(|n| !n.is_empty()),
+                    result: Some(verdict.clone()).filter(|v| !v.is_empty()),
+                    reported: false,
+                })
+                .collect(),
+            bound: true,
         }
     }
 
@@ -190,10 +242,14 @@ impl World {
                 spots.push(self.spot(path, None, None));
             }
         }
-        let confirms = f
-            .call
-            .as_ref()
-            .and_then(|c| c["sync"]["confirm"][0].as_str());
+        // A person can wave an edited file through, although nobody asks for it.
+        let confirms = match f.kind.as_str() {
+            "code-changed" => Some(f.target.as_str()),
+            _ => f
+                .call
+                .as_ref()
+                .and_then(|c| c["sync"]["confirm"][0].as_str()),
+        };
         Mark {
             id: self.wire_id(item),
             kind: f.kind.clone(),

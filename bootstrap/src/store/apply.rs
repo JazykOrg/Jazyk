@@ -30,15 +30,21 @@ pub(super) fn provenance_is_pending(p: &Provenance) -> bool {
     !matches!(p, Provenance::Quote(_))
 }
 
-// The sticky identity of an invented-choice finding includes the choice sentence:
-// its message opens with the sentence and closes with the unattached measure, which
-// varies per record. Mirrors docs/consumers/gen.md#invented-choices.
-fn invented_choice_key(message: &str) -> &str {
-    message
-        .split(" Unattached remainder on the entity:")
-        .next()
-        .unwrap_or(message)
-        .trim_end()
+// What tells two findings of one rule about the same subjects apart, for the rules that
+// can file several. An invented choice opens with its sentence and closes with the
+// unattached measure, which varies per record. A question is its text.
+// Mirrors docs/consumers/gen.md#invented-choices and docs/compiler/trace.md#questions-in-sync.
+fn said_key(d: &Diagnostic) -> &str {
+    match d.rule.as_str() {
+        "invented-choice" => d
+            .message
+            .split(" Unattached remainder on the entity:")
+            .next()
+            .unwrap_or(&d.message)
+            .trim_end(),
+        crate::trace::QUESTION => &d.message,
+        _ => "",
+    }
 }
 
 // What one commit dirtied, accumulated while its ops apply: the first mutation that
@@ -2542,9 +2548,9 @@ impl Store {
                         .collect();
                     // Sticky: an open diagnostic with the same rule and subjects is updated,
                     // not duplicated. Subject order does not matter: a pair reported from
-                    // either endpoint is the same finding. An invented-choice finding also
-                    // keys on its choice sentence, so two choices over the same subjects
-                    // stay distinct. Human triage is never touched.
+                    // either endpoint is the same finding. An invented choice and a question
+                    // also key on what they say, so two of them over the same subjects stay
+                    // distinct. Human triage is never touched.
                     let subject_set =
                         |v: &[String]| -> BTreeSet<String> { v.iter().cloned().collect() };
                     let incoming_subjects = subject_set(&diagnostic.subjects);
@@ -2556,9 +2562,7 @@ impl Store {
                             d.rule == diagnostic.rule
                                 && d.lifecycle == "open"
                                 && subject_set(&d.subjects) == incoming_subjects
-                                && (d.rule != "invented-choice"
-                                    || invented_choice_key(&d.message)
-                                        == invented_choice_key(&diagnostic.message))
+                                && said_key(d) == said_key(&diagnostic)
                         })
                         .map(|(id, _)| id.clone());
                     match existing {

@@ -25,8 +25,14 @@ pub struct Component {
     pub lost: bool,
 }
 
+// Drop the paths under a folder that is there too: the folder stands for them.
+pub fn topmost(paths: &mut BTreeSet<&str>) {
+    let folders: Vec<&str> = paths.iter().copied().filter(|p| p.ends_with('/')).collect();
+    paths.retain(|p| !folders.iter().any(|f| f != p && p.starts_with(f)));
+}
+
 // The part of a pattern before its first wildcard: the longer, the more specific.
-fn literal(pattern: &str) -> &str {
+pub fn literal(pattern: &str) -> &str {
     let end = pattern.find(['*', '?', '[', '{']).unwrap_or(pattern.len());
     &pattern[..end]
 }
@@ -413,7 +419,7 @@ impl World {
                         let set = self.home(doc);
                         let component = self
                             .entity_named(set, &part.title)
-                            .or_else(|| self.only_entity_in(set, sentence))
+                            .or_else(|| self.entity_owning(set, sentence, span))
                             .unwrap_or_else(|| place(doc, Some(&part.section)));
                         out.push(Stated {
                             set,
@@ -431,24 +437,30 @@ impl World {
         out
     }
 
-    // The one entity a sentence names, by the longest of the names it holds.
-    fn only_entity_in(&self, set: usize, sentence: &str) -> Option<String> {
+    // The entity a sentence gives a path to: the one it starts with, else the one it names
+    // right after the path. What it mentions further on it only mentions, and a path is no
+    // name. Mirrors docs/compiler/trace.md#stated-paths.
+    fn entity_owning(&self, set: usize, sentence: &str, span: &str) -> Option<String> {
+        let (before, after) = sentence.split_once(&format!("`{span}`"))?;
+        let words = |text: &str| -> Vec<String> {
+            let text = text.split('`').next().unwrap_or(text);
+            let words = key_words(text);
+            words.split_whitespace().map(str::to_string).collect()
+        };
+        self.leading_entity(set, &words(before), &ARTICLES)
+            .or_else(|| self.leading_entity(set, &words(after), &HOLDS))
+    }
+
+    // The entity a text names first, after words that only lead to it, by the longest name
+    // that fits.
+    fn leading_entity(&self, set: usize, words: &[String], leads: &[&str]) -> Option<String> {
         let names = self.names(set);
-        let text = key_words(sentence);
-        let words: Vec<&str> = text.split(' ').collect();
-        for length in (1..=4).rev() {
-            let found: BTreeSet<&String> = words
-                .windows(length)
-                .filter_map(|w| names.get(&w.join(" ")))
-                .flatten()
-                .collect();
-            match found.len() {
-                0 => continue,
-                1 => return found.first().map(|id| (*id).clone()),
-                _ => return None,
-            }
-        }
-        None
+        let start = words.iter().position(|w| !leads.contains(&w.as_str()))?;
+        let words = &words[start..];
+        let found = (1..=words.len().min(4))
+            .rev()
+            .find_map(|n| names.get(&words[..n].join(" ")))?;
+        only_one(Some(found))
     }
 
     // Every source file and every folder that holds one, by the last segment of its path.
@@ -691,6 +703,36 @@ pub(super) fn code_spans(sentence: &str) -> impl Iterator<Item = &str> {
         .map(str::trim)
         .filter(|s| !s.is_empty())
 }
+
+const ARTICLES: [&str; 3] = ["the", "a", "an"];
+// What stands between a path and what the path holds, e.g. "`calendar/` is the package of
+// the Calendar".
+const HOLDS: [&str; 24] = [
+    "the",
+    "a",
+    "an",
+    "is",
+    "are",
+    "holds",
+    "contains",
+    "implements",
+    "houses",
+    "hosts",
+    "has",
+    "defines",
+    "of",
+    "for",
+    "in",
+    "this",
+    "all",
+    "code",
+    "source",
+    "file",
+    "folder",
+    "directory",
+    "package",
+    "module",
+];
 
 fn key_words(text: &str) -> String {
     text.split(|c: char| !c.is_alphanumeric())

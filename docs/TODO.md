@@ -531,6 +531,10 @@ Left open, from the [live rounds](../plans/sidecar-compilation.md#live-rounds):
 - [ ] A section and one under it that both changed open two follow-ups when both are linked.
 - [ ] `update_requirement` can replace a `transition` and not take it off. A requirement whose
   sentence states no state change any more keeps the old one until it is recorded again.
+- [ ] Whether placement goals of several documents share a batch.
+  [The goal's page](./compiler/goals/place-anchors.md#readiness) lets a few of them share
+  one. [Batching](./compiler/reconciler.md#batching) says that two documents never do, and
+  the code follows it.
 - [ ] An editor that shows the new fields (links, follow-ups, answers, backlog).
 
 ## Evidence audit (2026-09-25)

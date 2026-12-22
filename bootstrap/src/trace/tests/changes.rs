@@ -149,6 +149,40 @@ fn a_link_whose_two_sides_are_gone_is_only_unlinked() {
     assert_eq!(s.open("change"), Vec::<String>::new());
 }
 
+// Text that went while its code changed is most often a removed feature.
+#[test]
+fn a_link_whose_text_is_gone_offers_to_go_once_its_code_changed() {
+    let s = Sample::new("text-gone");
+    s.sync(json!({"links": {"intent": "product.md#attendees",
+        "files": ["src/calendar/attendees.py"]}}));
+    s.commit("linked");
+    s.write(
+        "docs/product.md",
+        PRODUCT.split("## Attendees").next().unwrap(),
+    );
+    let only = || {
+        let v = s.follow_ups(json!({"kinds": ["intent-gone"]}));
+        assert_eq!(v["items"].as_array().unwrap().len(), 1, "{v}");
+        v["items"][0].clone()
+    };
+    // The code is as it was, so it still has to go or find its text.
+    let item = only();
+    assert_eq!(item["severity"], "error", "{item}");
+    assert!(item.get("call").is_none(), "{item}");
+    s.write("src/calendar/attendees.py", "# one attendee at a time\n");
+    let item = only();
+    assert_eq!(item["severity"], "error", "{item}");
+    let note = item["note"].as_str().unwrap();
+    assert!(
+        note.contains("changed: src/calendar/attendees.py"),
+        "{note}"
+    );
+    let v = s.sync(item["call"]["sync"].clone());
+    assert_eq!(v["recorded"], json!({"unlinked": 1}), "{v}");
+    let v = s.follow_ups(json!({"kinds": ["intent-gone"]}));
+    assert_eq!(v["items"], json!([]), "{v}");
+}
+
 #[test]
 fn an_edited_section_shows_what_changed_and_what_the_graph_still_says() {
     let s = Sample::new("outdated");

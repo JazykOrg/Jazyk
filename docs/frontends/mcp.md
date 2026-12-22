@@ -705,7 +705,9 @@ several are open. The compile lifecycle uses the following tools.
   with `resolved_goals` and `opened_goals`, and re-derives the board. A gate failure
   leaves the changeset open and names the repair. `opened` names the goals the commit opened.
   More than 5 are counted by kind under `openedByKind` instead, because a commit that reads
-  twelve sections opens dozens of judgments and the journal keeps them all. The reply is
+  twelve sections opens dozens of judgments and the journal keeps them all. `swept` lists
+  what went without a mutation of the batch, e.g. the facts of a deleted section, as an
+  [edit reply](../compiler/follow-ups.md#edit-replies) does. The reply is
   `{committed, next}`, `next` naming the next ready batch by id with its goals, and a
   `ratificationNote` when the commit landed derived facts, saying how many ratify goals
   they opened and that they wait on a human (a session once watched the blocked count

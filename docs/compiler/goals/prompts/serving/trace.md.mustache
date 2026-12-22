@@ -93,10 +93,22 @@ if {{{files}}} implements "{{{sentence}}}", confirm this id to link it to that s
 {{{id}}} ("{{{name}}}")
 
 <!-- intent-gone-note -->
-{{{place}}} is gone, and code still implements it: {{{files}}}
+{{{place}}} is gone, and a link still names its code: {{{files}}}
 
 <!-- intent-gone-do -->
-link the text the code implements now and unlink this one, or remove the code
+remove the code and unlink it, or link the text the code implements now and unlink this one
+
+<!-- intent-gone-changed-note -->
+{{{place}}} is gone, and the code linked to it changed: {{{files}}}
+
+<!-- intent-gone-changed-do -->
+unlink it when that code is out too; otherwise link the text the code implements now and unlink this one
+
+<!-- question-gone-note -->
+{{{question}}} ({{{place}}}, which it is about, is gone)
+
+<!-- question-gone-do -->
+dismiss this id when the question went with that text. Otherwise name it in your last message: a person answers you, or runs jazyk answer {{{id}}} --text "..."
 
 <!-- both-gone-note -->
 {{{place}}} is gone, and so is the code that implemented it: {{{files}}}

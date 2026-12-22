@@ -53,6 +53,23 @@ fn a_question_waits_for_a_person_and_stops_nobody() {
     assert_eq!(s.open("change"), Vec::<String>::new());
 }
 
+#[test]
+fn a_question_whose_section_is_gone_says_so_and_stays() {
+    let s = Sample::new("question-gone");
+    s.sync(ask(ASKED));
+    s.commit("asked");
+    s.edit("docs/product.md", "## Reminders", "## Alerts");
+    s.edit("docs/product.md", "ten minutes", "five minutes");
+    let v = s.follow_ups(json!({"scope": "project", "kinds": ["question"]}));
+    let (note, action) = (&v["items"][0]["note"], &v["items"][0]["do"]);
+    let note = note.as_str().unwrap();
+    assert!(note.starts_with(ASKED), "{note}");
+    assert!(note.contains(REMINDERS) && note.contains("gone"), "{note}");
+    let action = action.as_str().unwrap();
+    assert!(action.starts_with("dismiss this id when"), "{action}");
+    assert_eq!(asked(&s)[0].1.lifecycle, "open");
+}
+
 fn reply(s: &Sample, id: &str, text: &str) -> Value {
     let said = crate::answer::Reply::Text(text.into());
     crate::answer::answer(&s.project(), &s.out(), id, said, None).unwrap()

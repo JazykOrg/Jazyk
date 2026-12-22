@@ -6,9 +6,9 @@ use super::files::{folder, folders, is_test, nearest};
 use super::items::{self, place, Anchor, Link};
 use super::links::{Bound, Holder, Intent, State, Status};
 use super::world::{Edited, World};
-use super::TEXT;
+use super::{QUESTION, TEXT};
 use crate::followups::{self, Dismissals, FollowUp, Severity};
-use crate::model::hash_hex;
+use crate::model::{hash_hex, split_section_ref};
 use crate::project::glob_match;
 use serde_json::{json, Value};
 use std::collections::hash_map::Entry;
@@ -140,6 +140,7 @@ impl World {
             let broken = followups::integrity(&view.store);
             let mut findings = followups::findings(&view.store, &broken);
             findings.retain(|f| self.still_reads(f));
+            findings.iter_mut().for_each(|f| self.miss_its_text(f));
             out.extend(broken.into_iter().chain(findings).map(|f| (i, f)));
         }
         let settled = if self.sets.iter().all(|view| view.bound.is_empty()) {
@@ -156,6 +157,27 @@ impl World {
         self.of_design(&offered, &mut out);
         self.of_authority(&mut out);
         joined(out)
+    }
+
+    // An open question whose section is gone says so.
+    // Mirrors docs/compiler/trace.md#questions-in-sync.
+    fn miss_its_text(&self, f: &mut FollowUp) {
+        if f.kind != QUESTION || f.answer.is_some() {
+            return;
+        }
+        let Some((doc, section)) = split_section_ref(&f.target) else {
+            return;
+        };
+        let doc = self.path_now(&doc);
+        if self.docs.get(doc).is_some_and(|d| d.has(&section)) {
+            return;
+        }
+        let at = place(doc, Some(&section));
+        f.note = TEXT.fill(
+            "question-gone-note",
+            &[("question", &f.note), ("place", &at)],
+        );
+        f.action = TEXT.fill("question-gone-do", &[("id", &f.id)]);
     }
 
     // Nobody can tell which edit broke a graph the repository does not hold, or when a
@@ -282,18 +304,23 @@ impl World {
                 Intent::Gone if link.implements() => {
                     let store = &self.sets[set].store;
                     let mut f = lost_link(store, id, link).about(about).excerpt(quote);
-                    // Text and code went together: only the link is left.
-                    if link
-                        .paths()
-                        .iter()
-                        .all(|p| state.gone.iter().any(|g| g == p))
-                    {
+                    // Text and code went together: only the link is left. Code that changed
+                    // may have lost what the text said.
+                    let paths = link.paths();
+                    let all_gone = paths.iter().all(|p| state.gone.iter().any(|g| g == p));
+                    if all_gone || !state.changed.is_empty() || !state.gone.is_empty() {
+                        let (note, action) = match all_gone {
+                            true => ("both-gone-note", "both-gone-do"),
+                            false => ("intent-gone-changed-note", "intent-gone-changed-do"),
+                        };
+                        if all_gone {
+                            f.severity = Severity::Info;
+                        }
                         let was = named_anchor(store, link);
-                        f.severity = Severity::Info;
                         f = f
                             .says(
-                                TEXT.fill("both-gone-note", &[("place", &was), ("files", &files)]),
-                                TEXT.get("both-gone-do").into(),
+                                TEXT.fill(note, &[("place", &was), ("files", &files)]),
+                                TEXT.get(action).into(),
                             )
                             .synced_by(json!({"unlink": [id]}));
                     }

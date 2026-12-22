@@ -1296,6 +1296,7 @@ impl McpServer {
             generation = Some(report.generation);
             reply["applied"] = json!(report.applied);
             reply["generation"] = json!(report.generation);
+            crate::followups::name_swept(&mut reply, &report);
             if let Some(from) = commit.rebased_from {
                 reply["rebasedFrom"] = json!(from);
             }

@@ -326,7 +326,7 @@ impl World {
     }
 
     // A renamed document answers under its new path.
-    fn path_now<'a>(&'a self, doc: &'a str) -> &'a str {
+    pub fn path_now<'a>(&'a self, doc: &'a str) -> &'a str {
         match self.change.diff.moved.get(doc) {
             Some(to) if !self.docs.contains_key(doc) => to,
             _ => doc,

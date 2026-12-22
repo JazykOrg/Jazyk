@@ -3,7 +3,7 @@
 // now holds its text. Exact moves apply mechanically; everything else is a proposal for
 // the align-doc turn. Deterministic; no model. Mirrors docs/compiler/alignment.md.
 use crate::model::*;
-use crate::store::text_contains;
+use crate::store::{collapsed, text_contains};
 use std::collections::{BTreeMap, BTreeSet};
 
 // The alignment thresholds, registry constants (docs/compiler/graph.md#budgets-and-thresholds).
@@ -273,6 +273,37 @@ pub(crate) fn original_section_excerpt<'a>(raw: &'a str, proposal: &AnchorPropos
     &excerpt[..excerpt.floor_char_boundary(ALIGN_ORIGINAL_SECTION_EXCERPT_BYTES)]
 }
 
+fn in_doc<'a>(pool: &'a [Print], doc: &'a str) -> impl Iterator<Item = &'a Print> {
+    pool.iter().filter(move |p| p.full.doc == doc)
+}
+
+// Words as a text writes them, and the token of each.
+type Run = (Vec<String>, Vec<String>);
+
+// What an edit wrote into one document, by the section it stands in now: each run of
+// neighboring sentences the old version did not hold. A sentence can only have moved there.
+// Mirrors docs/compiler/alignment.md#anchor-relocation.
+fn written<'a>(
+    old: Option<&DocRecord>,
+    now: impl Iterator<Item = &'a Print>,
+) -> BTreeMap<Full, Vec<Run>> {
+    let stated = |raw: &str| {
+        let stated = crate::md::stated(raw).into_iter();
+        stated.map(|s| collapsed(&s.text)).collect::<Vec<_>>()
+    };
+    let sections = old.into_iter().flat_map(|rec| rec.sections.values());
+    let before: BTreeSet<String> = sections.flat_map(|s| stated(&s.raw)).collect();
+    let runs = |p: &Print| {
+        let said = stated(&p.raw);
+        let fresh = said.split(|sentence| before.contains(sentence));
+        fresh
+            .filter(|run| !run.is_empty())
+            .map(|run| tokenize(&run.join(" ")))
+            .collect()
+    };
+    now.map(|p| (p.full.clone(), runs(p))).collect()
+}
+
 struct Candidate {
     full: Full,
     similarity: f64,
@@ -288,7 +319,26 @@ enum CandidateLocation {
     OtherDocument,
 }
 
-fn score_candidate(p: &Print, quote: &str) -> Option<Candidate> {
+// A place of the search. `loose` is the text where other words can count, the whole
+// section without one.
+struct Place<'a> {
+    location: CandidateLocation,
+    print: &'a Print,
+    loose: Option<&'a [Run]>,
+}
+
+impl<'a> Place<'a> {
+    fn whole(location: CandidateLocation, print: &'a Print) -> Self {
+        Place {
+            location,
+            print,
+            loose: None,
+        }
+    }
+}
+
+fn score_candidate(place: &Place, quote: &str) -> Option<Candidate> {
+    let p = place.print;
     if text_contains(&p.normalized, quote) {
         return Some(Candidate {
             full: p.full.clone(),
@@ -302,12 +352,21 @@ fn score_candidate(p: &Print, quote: &str) -> Option<Candidate> {
     if q.is_empty() {
         return None;
     }
-    let (len, span) = lcs(&q, &p.tokens);
+    let window = |words: &[String], tokens: &[String]| {
+        let (len, span) = lcs(&q, tokens);
+        (len, span.map(|(a, b)| words[a..=b].join(" ")))
+    };
+    let (len, nearest) = match place.loose {
+        None => window(&p.words, &p.tokens),
+        // The first of the longest.
+        Some(runs) => (runs.iter().rev())
+            .map(|(words, tokens)| window(words, tokens))
+            .max_by_key(|(len, _)| *len)?,
+    };
     let similarity = len as f64 / q.len() as f64;
     if similarity < CANDIDATE_FLOOR {
         return None;
     }
-    let nearest = span.map(|(a, b)| p.words[a..=b].join(" "));
     let excerpt = nearest
         .as_deref()
         .map(|n| excerpt_around(&p.raw, n))
@@ -322,14 +381,14 @@ fn score_candidate(p: &Print, quote: &str) -> Option<Candidate> {
 }
 
 fn rank_candidates<'a>(
-    pool: impl IntoIterator<Item = (CandidateLocation, &'a Print)>,
+    pool: impl IntoIterator<Item = Place<'a>>,
     quote: &str,
 ) -> Vec<AnchorCandidate> {
     let mut seen = BTreeSet::new();
     let mut candidates: Vec<_> = pool
         .into_iter()
-        .filter(|(_, p)| seen.insert(p.full.clone()))
-        .filter_map(|(location, p)| score_candidate(p, quote).map(|c| (location, c)))
+        .filter(|place| seen.insert(place.print.full.clone()))
+        .filter_map(|place| score_candidate(&place, quote).map(|c| (place.location, c)))
         .collect();
     candidates.sort_by(|(a_location, a), (b_location, b)| {
         b.similarity
@@ -705,6 +764,10 @@ pub fn align(
     }
 
     // Anchor relocation. Section matching supplied the candidates; the quote decides.
+    let written: BTreeMap<Full, Vec<Run>> = changed
+        .iter()
+        .flat_map(|d| written(old.get(d), in_doc(&new_pool, d)))
+        .collect();
     for (i, o) in old_pool.iter().enumerate() {
         if plan.unchanged.contains(&o.full) {
             continue;
@@ -728,15 +791,15 @@ pub fn align(
             if let Some((_, js, _)) = matched {
                 pool.extend(
                     js.iter()
-                        .map(|j| (CandidateLocation::MatchedSection, &new_pool[*j])),
+                        .map(|j| Place::whole(CandidateLocation::MatchedSection, &new_pool[*j])),
                 );
             }
-            pool.extend(
-                new_pool
-                    .iter()
-                    .filter(|n| n.full.doc == o.full.doc)
-                    .map(|n| (CandidateLocation::OriginalDocument, n)),
-            );
+            // The other sections of the document count where the edit wrote them.
+            pool.extend(in_doc(&new_pool, &o.full.doc).map(|n| Place {
+                location: CandidateLocation::OriginalDocument,
+                print: n,
+                loose: (n.full != o.full).then(|| written[&n.full].as_slice()),
+            }));
             // Elsewhere, only a quote hit counts (whitespace-insensitive, like every
             // location): a fuzzy window in an unrelated document is noise, and scoring
             // every section of every document against every anchor is a cost with no
@@ -745,7 +808,7 @@ pub fn align(
                 all_new
                     .iter()
                     .filter(|n| n.full.doc != o.full.doc && text_contains(&n.normalized, &quote))
-                    .map(|n| (CandidateLocation::OtherDocument, n)),
+                    .map(|n| Place::whole(CandidateLocation::OtherDocument, n)),
             );
             let candidates = rank_candidates(pool, &quote);
             if candidates.is_empty() {
@@ -767,10 +830,11 @@ pub fn align(
     plan
 }
 
-// Replan from the original anchor and follow historical section matches through
-// this edit. Candidate scores and excerpts always use the current parse.
+// Replan from the original anchor and follow historical section matches and earlier
+// candidates through this edit. Candidate scores and excerpts always use the current parse.
 pub(crate) fn refresh_pending(
     pending: &[DocAlignment],
+    old: &BTreeMap<String, DocRecord>,
     parsed: &crate::reconcile::ParsedDocs,
     graph: &Graph,
     edits: &[SectionOp],
@@ -791,7 +855,12 @@ pub(crate) fn refresh_pending(
         .iter()
         .flat_map(|op| op.from.iter().map(move |from| (from, &op.to)))
         .collect();
+    let follow = |prior: &String| {
+        let targets = edit_targets.get(prior);
+        targets.map_or_else(|| vec![prior.clone()], |targets| (*targets).clone())
+    };
     let mut anchors = BTreeMap::new();
+    let mut fresh: BTreeMap<String, BTreeMap<Full, Vec<Run>>> = BTreeMap::new();
     let mut proposals = Vec::new();
     let mut history = Vec::new();
     for block in pending {
@@ -799,6 +868,10 @@ pub(crate) fn refresh_pending(
             let Some((doc, section)) = split_section_ref(&p.from) else {
                 continue;
             };
+            let fresh = fresh.entry(doc.clone()).or_insert_with(|| {
+                let now = current.values().filter(|s| s.full.doc == doc);
+                written(old.get(&doc), now)
+            });
             let from = Full::new(&doc, &section);
             if !anchors
                 .entry(from.clone())
@@ -843,28 +916,47 @@ pub(crate) fn refresh_pending(
                 op.to = op
                     .to
                     .iter()
-                    .flat_map(|prior| {
-                        edit_targets
-                            .get(prior)
-                            .map_or(std::slice::from_ref(prior), |targets| targets.as_slice())
-                    })
-                    .filter(|target| current.contains_key(*target))
-                    .cloned()
+                    .flat_map(follow)
+                    .filter(|target| current.contains_key(target))
                     .collect::<BTreeSet<_>>()
                     .into_iter()
                     .collect();
             }
             let matched: BTreeSet<_> = matches.iter().flat_map(|op| &op.to).collect();
+            // An earlier edit wrote what made a section a candidate. It counts while it
+            // stands there, beside what this edit wrote.
+            let mut earlier: BTreeMap<String, Vec<Run>> = BTreeMap::new();
+            for c in &p.candidates {
+                let window = tokenize(c.nearest.as_deref().unwrap_or_default());
+                let stands = |now: &&Print| {
+                    let mut spans = now.tokens.windows(window.1.len().max(1));
+                    spans.any(|span| span == window.1)
+                };
+                for at in follow(&c.section) {
+                    if let Some(now) = current.get(&at).filter(stands) {
+                        let new = fresh.get(&now.full).into_iter().flatten();
+                        let runs = std::iter::once(&window).chain(new).cloned();
+                        earlier.insert(at, runs.collect());
+                    }
+                }
+            }
             let pool = matched
                 .iter()
                 .filter_map(|target| current.get(*target))
-                .map(|s| (CandidateLocation::MatchedSection, s))
-                .chain(current.values().filter_map(|s| {
+                .map(|s| Place::whole(CandidateLocation::MatchedSection, s))
+                .chain(current.iter().filter_map(|(at, s)| {
                     if s.full.doc == doc {
-                        Some((CandidateLocation::OriginalDocument, s))
+                        Some(Place {
+                            location: CandidateLocation::OriginalDocument,
+                            print: s,
+                            loose: (*at != p.from).then(|| {
+                                let new = &fresh[&s.full];
+                                earlier.get(at).unwrap_or(new).as_slice()
+                            }),
+                        })
                     } else {
                         text_contains(&s.normalized, &p.quote)
-                            .then_some((CandidateLocation::OtherDocument, s))
+                            .then(|| Place::whole(CandidateLocation::OtherDocument, s))
                     }
                 }));
             let candidates = rank_candidates(pool, &p.quote);
@@ -1515,6 +1607,104 @@ mod tests {
         let exact = &plan.proposals[0].candidates[0];
         assert_eq!(exact.section, "a.md#/t/history");
         assert!(exact.quote_locates);
+    }
+
+    // What stood in the document before shares a few words with anything. The sentence was
+    // not there, so only what the edit wrote can be its new home.
+    // Mirrors docs/compiler/alignment.md#anchor-relocation.
+    const QUIET: &str =
+        "\n## Quiet hours\nNo reminder fires during quiet hours. Quiet hours are off by default.\n";
+    const SAID_ELSEWHERE: &str = " Reminders never fire during quiet hours.";
+
+    fn planner(reminders: &str, rest: &str) -> crate::reconcile::ParsedDocs {
+        docs(&[(
+            "a.md",
+            &format!("# P\n\n## Reminders\nA reminder fires before its event starts. The lead time is fifteen minutes by default.{reminders}\n{rest}"),
+        )])
+    }
+
+    fn quiet_facts() -> Graph {
+        graph_with(&[
+            (
+                "req:1",
+                "a.md",
+                "/p/quiet-hours",
+                "No reminder fires during quiet hours.",
+            ),
+            (
+                "req:2",
+                "a.md",
+                "/p/quiet-hours",
+                "Quiet hours are off by default.",
+            ),
+        ])
+    }
+
+    fn candidates_of<'a>(proposals: &'a [AnchorProposal], anchor: &str) -> Vec<&'a str> {
+        let found = proposals.iter().filter(|p| p.anchor == anchor);
+        found
+            .flat_map(|p| &p.candidates)
+            .map(|c| c.section.as_str())
+            .collect()
+    }
+
+    #[test]
+    fn a_removed_sentence_finds_no_home_in_text_that_stood_there_before() {
+        let (before, g) = (planner("", QUIET), quiet_facts());
+        let find = |after| align(&stored(&before), &after, &g, &Thresholds::default());
+        // The neighbor is as it was, or says something else too.
+        for more in ["", " It names the event."] {
+            let plan = find(planner(more, ""));
+            assert!(plan.proposals.is_empty(), "{:?}", plan.proposals);
+            assert_eq!(plan.homeless.len(), 2, "{:?}", plan.homeless);
+        }
+        // The edit says it there in other words.
+        let plan = find(planner(SAID_ELSEWHERE, ""));
+        assert_eq!(
+            candidates_of(&plan.proposals, "req:1"),
+            ["a.md#/p/reminders"]
+        );
+        let nearest = plan.proposals[0].candidates[0].nearest.as_deref();
+        assert_eq!(nearest, Some("during quiet hours."));
+    }
+
+    #[test]
+    fn a_later_edit_keeps_the_candidate_an_earlier_one_wrote() {
+        let g = quiet_facts();
+        let th = Thresholds::default();
+        let first = planner(SAID_ELSEWHERE, "");
+        let plan = align(&stored(&planner("", QUIET)), &first, &g, &th);
+        let pending = [DocAlignment {
+            doc: "a.md".into(),
+            changes: plan.ops,
+            proposals: plan.proposals,
+        }];
+        let again = |reminders: &str, rest: &str| {
+            let now = planner(reminders, rest);
+            let edits = align(&stored(&first), &now, &g, &th).ops;
+            refresh_pending(&pending, &stored(&first), &now, &g, &edits).0
+        };
+        // An edit elsewhere leaves the proposal as it is.
+        let agenda = "\n## Agenda\nThe agenda lists the events by day.\n";
+        let kept = again(SAID_ELSEWHERE, agenda);
+        assert_eq!(candidates_of(&kept, "req:1"), ["a.md#/p/reminders"]);
+        let windows = |proposals: &[AnchorProposal]| -> Vec<(f64, Option<String>)> {
+            let all = proposals.iter().flat_map(|p| &p.candidates);
+            all.map(|c| (c.similarity, c.nearest.clone())).collect()
+        };
+        assert_eq!(windows(&kept), windows(&pending[0].proposals));
+        // What the later edit writes counts too, and what it takes away does not.
+        let quiet = "\n## Agenda\nDuring quiet hours no reminder is listed.\n";
+        let kept = again(SAID_ELSEWHERE, quiet);
+        assert_eq!(
+            candidates_of(&kept, "req:1"),
+            ["a.md#/p/agenda", "a.md#/p/reminders"]
+        );
+        assert_eq!(
+            candidates_of(&again("", quiet), "req:1"),
+            ["a.md#/p/agenda"]
+        );
+        assert!(again("", "").is_empty());
     }
 
     #[test]

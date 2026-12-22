@@ -529,6 +529,59 @@ fn a_batch_places_an_anchor_that_a_conversation_deleted_meanwhile() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// The facts of a deleted section go without a mutation of the batch.
+// Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+#[test]
+fn a_batch_names_what_its_sweep_deleted() {
+    let (dir, project, server) = fixture("follow-swept");
+    let write = |text: &str| crate::vfs::write(dir.join("docs/reader.md"), text).unwrap();
+    let reader = "# Reader\n\nThe Cart shows its items.\n";
+    cart(&server);
+    write(&format!(
+        "{reader}\n## Help\n\nA Guide explains the Cart.\n"
+    ));
+    let (help, quote) = ("docs/reader.md#/reader/help", "A Guide explains the Cart.");
+    call(
+        &server,
+        "upsert_entity",
+        json!({"name": "Guide", "mention": {"section": help, "quote": quote}}),
+    );
+    let v = call(
+        &server,
+        "upsert_requirement",
+        json!({"statement": quote, "entities": ["ent:guide"], "section": help, "quote": quote}),
+    );
+    let rid = v["id"].as_str().unwrap().to_string();
+    let mut control = crate::control::Control::load(&project, &project.out);
+    control.compile = "auto".into();
+    control.save(&project.out);
+    write(reader);
+    let section = "docs/reader.md#/reader";
+    let goal = format!("g:reconcile-section:{section}");
+    call(&server, "begin_goals", json!({"goals": [goal]}));
+    let v = call(
+        &server,
+        "done",
+        json!({"summary": "read the page", "edits": [{
+            "section": section, "coverage": "covered",
+            "requirements": [{"statement": "The Cart shows its items.",
+                "quote": "The Cart shows its items.", "entities": ["ent:cart"]}],
+            "justification": "The one sentence is a requirement."}]}),
+    );
+    assert_eq!(v["committed"], true, "{v}");
+    let swept: Vec<&str> = v["swept"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|l| l.as_str())
+        .collect();
+    assert_eq!(swept.len(), 2, "{v}");
+    assert!(swept[0].starts_with(&format!("deleted {rid}")), "{v}");
+    assert!(swept[1].starts_with("deleted ent:guide"), "{v}");
+    assert!(v.get("moreSwept").is_none(), "{v}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 #[test]
 fn an_accepted_follow_up_stays_away_until_it_is_about_something_else() {
     let (dir, project, server) = fixture("follow-dismiss");

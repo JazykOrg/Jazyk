@@ -667,6 +667,7 @@ round 2 on, `AGENTS.md` was the only text that told them about the loop.
 | 7 | Three: a feature in a compiled project whose request did not name Jazyk, a compile, and the small compile after that feature | The feature took 44 s and 6 tool uses. The small compile of 5 sections took 139 s and 25 tool uses, longer than the whole project (113 s and 20). Five of its nine `done` calls were refused. | An edit in place opens no placement goal, the gate compares sentences, claims come after all writes, and the board names only what the verdict waits for |
 | 8 | One: the small compile of round 7 again, from the same commit | 67 s and 15 tool uses. Three `done` calls committed everything, and none was refused. A skill the agent had loaded came again with the next batch, and a hint showed the wrong sentence for a lost quote. | Open batches and delivered skills are kept by the server of the document set, also behind `jazyk mcp all`. A longer sentence that took a quote in is what the quote reads as |
 | 9 | Two: a feature in a project nobody had compiled, and the removal of a feature from documents, code, tests, and graph | The feature took 50 s and 8 tool uses, the removal 110 s and 26. The second agent reported two defects itself: an empty `edges` list changed nothing and answered `updated`, and a batch refused to delete an entity whose requirements the same call had deleted. | A batch counts its own staged work, an entity that leaves a requirement takes its edges along, and an update that changes nothing is refused |
+| 10 | Two: a restructuring that prepares reminders for other channels, and the removal of round 9 again, from the same commit | The restructuring took 66 s and 8 tool uses: a new design section, a component mapped to its folder, a link with its tests, and a question recorded instead of guessed. The removal took 404 s and 35. Its agent deleted the requirements before the build had read the edited sections. Their placements stayed pending, and the batch that held them could not be finished. It reported that itself, took its edits back with `revert`, and went the other way round. | A pending placement goes with its source and returns with a revert, a conversation can decide one, and a quote lent by a deleted requirement leaves with it |
 
 Round 4 also explained a compilation that stops without a word. When changed sections
 waited for a release, `goals` and `jazyk status` reported `converged` and `clean`, so an
@@ -765,3 +766,9 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
     unless other fields are empty too. The reply says when an empty list was ignored.
 50. An update that names nothing to change is refused. Otherwise it answers `updated`, raises
     the generation, and opens a goal in the background.
+51. A pending placement is about one source of one node, and it goes where that source goes.
+    Both placement tools work in a conversation too. Otherwise a free edit leaves a goal that
+    nobody can finish.
+52. A quote an entity had only through a requirement leaves with that requirement, once its
+    document no longer holds the sentence. When nothing else holds the entity, the quote stays
+    and the sweep decides about both.

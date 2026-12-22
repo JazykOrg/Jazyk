@@ -88,11 +88,15 @@ it is placed. For every anchor in an old section that is not `unchanged`:
   rewrapped across lines in another file still locates,
 - score sections without a hit by their best fuzzy window, the span whose tokens hold the
   longest common subsequence with the quote's tokens, scored as that length over the
-  quote's length, with the matched window recorded as `nearest`. Fuzzy windows are
-  taken over the matched sections and the old section's own document only. In any
-  other document only a quote hit counts: a fuzzy window in an unrelated document is
-  noise, and scoring every section of every document against every anchor is a cost
-  with no signal behind it.
+  quote's length, with the matched window recorded as `nearest`. A sentence can only
+  have moved into text the edit wrote. So windows are taken over the matched sections,
+  over the anchor's own section, and in the other sections of the old section's document
+  over the sentences the edit added or changed,
+- everywhere else only a quote hit counts. A fuzzy window in text that stood there
+  before, or in an unrelated document, is noise, and scoring every section of every
+  document against every anchor is a cost with no signal behind it. The removal of one
+  feature once asked for five placements in sections nobody had edited, over words such
+  as `by default` and `reminder fires`.
 
 A candidate scoring under `0.3` is discarded. Candidates are ordered by descending
 similarity. At equal similarity, matched sections come first, then other sections
@@ -146,8 +150,9 @@ advance at intake. Pending placement evidence protects the exact old source duri
 the sweep, including on a fresh checkout with no local run files.
 
 A later edit refreshes pending candidates from the current sections. It follows
-section matches through the new edit and searches the original document and exact
-quote hits elsewhere. The old location, quote and historical excerpt stay fixed.
+section matches through the new edit. An earlier candidate counts while the text that made
+it one still stands. What the new edit wrote in the original document and exact quote hits
+anywhere join them. The old location, quote and historical excerpt stay fixed.
 An anchor that locates again at its old reference clears its proposal, and so does
 one that fits its own section best again. A fresh search with no candidate clears
 protection and ordinary stale-source rules apply.

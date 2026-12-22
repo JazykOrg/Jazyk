@@ -146,8 +146,13 @@ impl Store {
             .flat_map(|block| &block.proposals)
             .map(|p| (p.anchor.clone(), p.from.clone(), p.quote.clone()))
             .collect();
-        let (refreshed, history) =
-            crate::align::refresh_pending(&self.status.alignment, parsed, &self.graph, &plan.ops);
+        let (refreshed, history) = crate::align::refresh_pending(
+            &self.status.alignment,
+            &self.docs,
+            parsed,
+            &self.graph,
+            &plan.ops,
+        );
         plan.proposals
             .retain(|p| !held.contains(&(p.anchor.clone(), p.from.clone(), p.quote.clone())));
         plan.proposals.extend(refreshed);

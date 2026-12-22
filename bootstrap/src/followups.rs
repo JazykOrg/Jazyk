@@ -24,6 +24,7 @@ const QUOTED_CHARS: usize = 120;
 const NAMED_IDS: usize = 3;
 // The ids a reply lists as resolved.
 const RESOLVED_IDS: usize = 20;
+const SWEPT_LINES: usize = 20;
 // The generations a refused revert offers instead.
 const REVERTABLE_IDS: usize = 10;
 
@@ -569,8 +570,19 @@ pub fn consequences(
     if !report.revived.is_empty() {
         v["revived"] = json!(report.revived);
     }
-    if !report.swept.is_empty() {
-        v["swept"] = json!(report.swept);
+    name_swept(v, report);
+}
+
+// What the sweep of a commit deleted or dissolved. The locations and mentions it pruned on
+// the way are in the journal. Mirrors docs/compiler/follow-ups.md#edit-replies.
+pub fn name_swept(v: &mut Value, report: &crate::store::CommitReport) {
+    let went = |line: &&String| line.starts_with("deleted ") || line.starts_with("dissolved ");
+    let gone: Vec<&String> = report.swept.iter().filter(went).collect();
+    if !gone.is_empty() {
+        v["swept"] = json!(gone.iter().take(SWEPT_LINES).collect::<Vec<_>>());
+    }
+    if gone.len() > SWEPT_LINES {
+        v["moreSwept"] = json!(gone.len() - SWEPT_LINES);
     }
 }
 

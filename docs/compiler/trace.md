@@ -506,6 +506,8 @@ questions:
   [dismissed](./follow-ups.md#dismissing). It stops nobody: the agent takes the smallest
   option and goes on.
 - A section can hold several questions. The same question about it is recorded once.
+- A question whose section is gone says so and stays open. Whoever took the text away
+  knows whether the question went with it, and dismisses it then.
 - The answer starts no model session. It waits for the agent that works on the project
   next: the question becomes a `warning` with the `answer`
   ([findings](./follow-ups.md#findings-and-goals)). An agent that is told the answer acts on

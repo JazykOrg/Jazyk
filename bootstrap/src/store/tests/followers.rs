@@ -272,6 +272,78 @@ fn a_criterion_takes_the_new_quote_of_its_requirement_while_the_statement_stays(
     assert!(s.stale_extras("plan.md").0.is_empty());
 }
 
+// The board of a store on its documents.
+fn board(s: &Store) -> crate::board::Board {
+    let project = crate::board::tests::project_for(s);
+    crate::board::Board::derive(s, &project, &crate::board::tests::control_auto())
+}
+
+// Nobody is asked where a sentence went that stands word for word in one other place, and
+// the section it came to is read with it.
+// Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
+#[test]
+fn a_sentence_that_moved_takes_all_that_quotes_it_along() {
+    let mut s = planner();
+    let text = PLAN
+        .replace(&format!("{SPAN}\n"), "")
+        .replace(&format!("{LEAD}\n"), "");
+    let night = format!("{text}\n## Night\n\n{SPAN}\nThe screen is dark at night.\n");
+    let alerts = format!("# Alerts\n\n{LEAD}\n");
+    s.sync_docs(&parsed(&[("plan.md", &night), ("alerts.md", &alerts)]));
+    assert!(s.status.alignment.is_empty(), "{:?}", s.status.alignment);
+    let at_night = mention("plan.md", "/planner/night", SPAN);
+    let night = std::slice::from_ref(&at_night);
+    assert_eq!(s.graph.requirements["req:span"].sources, night);
+    assert_eq!(s.graph.entities["ent:quiet"].mentions, night);
+    assert_eq!(start(&s), &at_night);
+    assert_eq!(at(&s, "crit:lead"), "alerts.md#/alerts");
+    // The case it illustrates stayed behind.
+    assert_eq!(at(&s, "crit:case"), "plan.md#/planner/reminders");
+    assert!(s.stale_extras("plan.md").0.is_empty());
+    assert!(s.sweep().is_empty());
+
+    let entry: JournalEntry =
+        yaml_to(&crate::layout::journal_file(&s.out, s.status.generation)).unwrap();
+    assert_eq!(entry.kind, "align");
+    let quiet = "plan.md#/planner/quiet-hours";
+    let moved = serde_json::json!({"op": "move", "anchor": "req:span", "from": quiet,
+        "to": "plan.md#/planner/night"});
+    assert!(entry.mutations.contains(&moved), "{:?}", entry.mutations);
+
+    // No goal places it. The section's own goal says where it came from, while it is there.
+    let reads = "g:reconcile-section:plan.md#/planner/night";
+    let open = board(&s);
+    assert!(open.goals.iter().all(|g| g.kind != "place-anchors"));
+    let goal = open.goal(reads).unwrap();
+    assert_eq!(
+        goal.change["dirty"]["movedHere"],
+        serde_json::json!([{"anchor": "req:span", "from": quiet}])
+    );
+    let hint = format!("moved here from {quiet}: req:span");
+    assert!(goal.hints.contains(&hint), "{:?}", goal.hints);
+    let gone = Op::DeleteRequirement {
+        id: "req:span".into(),
+        reason: "said elsewhere".into(),
+    };
+    commit(&mut s, vec![gone]);
+    let goal = board(&s).goal(reads).unwrap().clone();
+    assert!(goal.change["dirty"].get("movedHere").is_none());
+    assert!(!goal.hints.iter().any(|h| h.starts_with("moved here")));
+}
+
+// The section of a criterion is gone, and its own words with it. It stays with the
+// requirement whose sentence moved.
+#[test]
+fn a_reworded_criterion_goes_to_the_section_that_took_its_requirement() {
+    let mut s = planner();
+    let front = "# Planner\n\nThe planner keeps the events of one person.\n";
+    let alerts = format!("# Alerts\n\n{LEAD}\nA meeting at nine is announced ten minutes early.\n");
+    s.sync_docs(&parsed(&[("plan.md", front), ("alerts.md", &alerts)]));
+    assert_eq!(at(&s, "crit:lead"), "alerts.md#/alerts");
+    assert_eq!(at(&s, "crit:case"), "alerts.md#/alerts");
+    assert_eq!(s.stale_extras("alerts.md").0, vec!["crit:case"]);
+}
+
 // The text went to a section with another title. Nothing of it is swept while the placement
 // is open, and all of it goes where the requirement goes.
 #[test]

@@ -484,7 +484,21 @@ fn fold_dirty_detail(acc: Option<Value>, rec: &Value, body: &str) -> Value {
     if out.get("addedLines").is_some() {
         out["addedSentences"] = json!(sentences);
     }
+    let mut came = acc.as_ref().map(moved_here).unwrap_or_default();
+    for entry in moved_here(rec) {
+        if !came.contains(&entry) {
+            came.push(entry);
+        }
+    }
+    if !came.is_empty() {
+        out["movedHere"] = json!(came);
+    }
     out
+}
+
+// The requirements whose sentence an edit moved to a section, as its record lists them.
+fn moved_here(detail: &Value) -> Vec<Value> {
+    detail["movedHere"].as_array().cloned().unwrap_or_default()
 }
 
 // The sentences an edit added to a section or changed in it that nothing accounts for:
@@ -762,9 +776,29 @@ impl GoalKind for ReconcileSection {
             };
             let sec = &store.docs[&doc].sections[&sec_ref];
             let stale: Vec<String> = w.stale.iter().cloned().collect();
+            let here = |s: &&SourceRef| {
+                s.doc == doc && owning_section(store, &s.doc, &s.section) == sec_ref
+            };
             let mut change = json!({});
+            // The moved requirements by the section they left, while they quote this one.
+            let mut came: BTreeMap<String, Vec<String>> = BTreeMap::new();
             if let Some(d) = &w.dirty {
-                change["dirty"] = d.clone();
+                let mut d = d.clone();
+                let mut moved = moved_here(&d);
+                moved.retain(|m| {
+                    let id = m["anchor"].as_str().unwrap_or_default();
+                    store.graph.quotes_of(id).iter().any(|s| here(&s))
+                });
+                for m in &moved {
+                    let of = |key: &str| m[key].as_str().unwrap_or_default().to_string();
+                    came.entry(of("from")).or_default().push(of("anchor"));
+                }
+                if let Some(d) = d.as_object_mut().filter(|_| moved.is_empty()) {
+                    d.remove("movedHere");
+                } else {
+                    d["movedHere"] = json!(moved);
+                }
+                change["dirty"] = d;
             }
             if !stale.is_empty() {
                 change["staleAnchors"] = json!(stale);
@@ -805,10 +839,10 @@ impl GoalKind for ReconcileSection {
                 "{} requirement(s) already sourced here; an unchanged statement is a no-op",
                 sourced
             ));
+            for (from, ids) in &came {
+                hints.push(format!("moved here from {from}: {}", ids.join(", ")));
+            }
             let sentences = std::cell::OnceCell::new();
-            let here = |s: &&SourceRef| {
-                s.doc == doc && owning_section(store, &s.doc, &s.section) == sec_ref
-            };
             let dead = |s: &&SourceRef| !store.quote_locates(&s.doc, &s.section, &s.quote);
             // What stands nearest to a quote that is gone. A flagged quote still locates.
             let was = |s: Option<&SourceRef>| {

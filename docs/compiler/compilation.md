@@ -37,7 +37,7 @@ empty graph, so every section is dirty. A rebuild with no changes derives zero g
 makes zero LLM calls.
 
 - Parse and align. [Parsing](./parsing.md) produces section trees;
-  [alignment](./alignment.md) applies exact moves mechanically and proposes the rest.
+  [alignment](./alignment.md) applies what is certain mechanically and proposes the rest.
   The [dirty set](./reconciler.md#dirty-set) is computed as change records in memory
   ([what needs building](./graph.md#what-needs-building)); nothing about it is
   written.

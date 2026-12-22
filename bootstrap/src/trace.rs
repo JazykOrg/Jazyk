@@ -29,7 +29,7 @@ pub use authority::{landed, suggest_edit, suggest_text, why, RULE as SUGGESTION}
 pub use components::mapped_code;
 pub use edits::replaced;
 pub use items::{named_nodes, Link};
-pub use links::{overlap, version_of};
+pub use links::{overlap, telling, version_of};
 pub use lists::{all_follow_ups, dismiss, follow_ups};
 pub use meters::meters;
 pub use query::trace;

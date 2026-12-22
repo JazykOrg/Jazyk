@@ -95,6 +95,12 @@ it is placed. For every anchor in an old section that is not `unchanged`:
   have moved into text the edit wrote. So windows are taken over the matched sections,
   over the anchor's own section, and in the other sections of the old section's document
   over the sentences the edit added or changed,
+- while the anchor's own section stands, another section without a hit is a candidate only
+  when one of these sentences is a version of the quote: the two share at least half of
+  their telling words, the [measure of the trace](./trace.md#status). Common words such as
+  `the` and words of one or two letters tell nothing. An agent once had to place "The end
+  time is after the start time." because a changed sentence elsewhere shared `the`, `is`,
+  and `time` with it,
 - everywhere else only a quote hit counts. A fuzzy window in text that stood there
   before, or in an unrelated document, is noise, and scoring every section of every
   document against every anchor is a cost with no signal behind it. The removal of one
@@ -126,10 +132,23 @@ or `homeless`.
 - A carried move is an edit at a new place. Its anchors move to the new reference in the
   same `align` entry. The section is dirty like an edited one, with the diff against its
   old text. A quote that no longer locates there is stale, and the section's own goal
-  re-records it with the `nearest` text beside it. An anchor that another section holds
-  word for word, or fits better, is proposed as below. A page split that reworded five
+  re-records it with the `nearest` text beside it. An anchor whose sentence went to
+  another section follows the rules below. A page split that reworded five
   of thirteen sentences once asked an agent for twelve placements, and every one went to
   the section of the same name.
+- A sentence that moved word for word takes its anchor along. No other section held the
+  quote before the edit, and exactly one section holds it now. The anchor moves to that
+  section in the same `align` entry, and nobody is asked. The section is dirty, because the
+  edit wrote the sentence into it. Its own goal names the requirement as
+  [moved here](./goals/reconcile-section.md#hints), so its reader checks the statement among
+  its new neighbors. Editing this documentation once asked for thirteen placements, and
+  each of them had exactly one such section. Three cases stay a proposal, because the
+  sentence can be another one:
+  - Another section held the quote before the edit, or several hold it now.
+  - The anchor's own section says a version of the quote that it did not say before. Two
+    sections can have traded values, e.g. "The limit is 5." and "The limit is 10."
+  - The quote has fewer than three telling words (`alignment-telling-words`), e.g.
+    "Default: 10 minutes." It can stand anywhere by chance.
 - An anchor whose quote still locates under its own reference has not moved, whatever
   happened around it (an `edited` section, or the half of a `split` that kept its
   heading): no proposal, and the dirty section's ingest sees it as an extracted
@@ -138,14 +157,14 @@ or `homeless`.
   edited where it stands, so there is nothing to place and no proposal. The anchor is stale
   in its section. The section's own `reconcile-section` goal re-records it, with the
   `nearest` text beside it ([hints](./goals/reconcile-section.md#hints)). A quote that
-  another section holds word for word is the exception: the sentence can have moved there,
-  so the anchor is proposed. Two quotes that had each gained a clause once cost an agent a
+  another section holds word for word is the exception: the sentence can have moved there.
+  Two quotes that had each gained a clause once cost an agent a
   placement batch of its own before it could read the first changed section.
 - Every other relocation is a proposal: an anchor that another section fits better than its
-  own, the anchors of a fuzzy `moved` section with another title or of a `merged` one, and
-  those of a `deleted` section with at least one candidate. The section itself is dirty by
-  its hash, as always; the proposal concerns where the anchor belongs and whether its
-  statement must be re-judged.
+  own, and the reworded sentences of a `split` or `merged` section, of a fuzzy `moved`
+  section with another title, and of a `deleted` section, each with at least one candidate.
+  The section itself is dirty by its hash, as always; the proposal concerns where the anchor
+  belongs and whether its statement must be re-judged.
 - A homeless anchor with no candidate stays stale while its old section exists.
   A pending placement protects its exact source location. When the section is gone
   and no placement is pending for that location, the [sweep](./graph.md#the-sweep)
@@ -187,16 +206,18 @@ incompatibly, the merge reports a conflict.
 A criterion's `source`, a quoted attribute, and a diagnostic about a section are no anchors
 of their own. A placement never asks about them.
 
-- An exact move, a rename, and a carried move take them to the new reference.
+- An exact move, a rename, and a carried move take them to the new reference. A sentence
+  that moved word for word takes them to its section.
 - A criterion or an attribute that quotes the same sentence as its requirement follows the
   requirement: to its placement and to its new quote. Nearly every criterion of a real
   project does. When the same edit changes the requirement's `statement`, a criterion it
   does not revise stays behind, because its evidence was written against the old one.
 - A quote of its own goes to the section that holds it word for word. A matched section
   comes first, then another section the edit wrote, in its own document before the others.
-- A quote that no section holds waits while its requirement waits for a placement from the
-  same section. It then goes to the section that took the requirement. Without such a
-  placement it goes to the matched section.
+- A quote that no section holds stays while its own section stands. When that section is
+  gone, the quote goes to the section that took its requirement from there, and it waits
+  while that requirement waits for a placement. When nothing took the requirement, the quote
+  goes to the matched section.
 - A criterion whose quote does not locate where it ended up is a stale anchor of that
   section ([created when](./goals/reconcile-section.md#created-when)).
 - When its section is gone and nothing took it over, the [sweep](./graph.md#the-sweep)

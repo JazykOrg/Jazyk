@@ -1,9 +1,9 @@
 // Alignment: match the fresh section trees against the stored ones, classify every
 // change, and carry each anchor (requirement source, entity mention) to the section that
-// now holds its text. Exact moves apply mechanically; everything else is a proposal for
-// the align-doc turn. Deterministic; no model. Mirrors docs/compiler/alignment.md.
+// now holds its text. What is certain applies mechanically; everything else is a proposal
+// for the place-anchors turn. Deterministic; no model. Mirrors docs/compiler/alignment.md.
 use crate::model::*;
-use crate::store::{collapsed, text_contains};
+use crate::store::collapsed;
 use std::collections::{BTreeMap, BTreeSet};
 
 // The alignment thresholds, registry constants (docs/compiler/graph.md#budgets-and-thresholds).
@@ -63,8 +63,11 @@ pub struct AlignPlan {
     // Sections at a new place under their old title, with at least half of their text:
     // the same as a rename for the anchors, edited for the reader.
     pub carried: Vec<(Full, Full)>,
-    // Quotes that no placement asks about, and the section their text went to.
-    pub along: Vec<Along>,
+    // Anchors whose sentence moved word for word, by requirement or entity.
+    pub placed: Vec<Went>,
+    // The quotes of criteria and attributes, and the section their text went to. No
+    // placement asks about them. Mirrors docs/compiler/alignment.md#what-goes-along.
+    pub along: Vec<Went>,
     // New sections whose reference and hash are unchanged.
     pub unchanged: BTreeSet<Full>,
     // Anchors the model must place.
@@ -73,10 +76,9 @@ pub struct AlignPlan {
     pub homeless: Vec<(String, Full)>,
 }
 
-// The quote of a criterion or of an attribute, by the node that holds it, with its section
-// before and after. Mirrors docs/compiler/alignment.md#what-goes-along.
+// One quote of a node, with its section before and after.
 #[derive(Clone, Debug, PartialEq)]
-pub struct Along {
+pub struct Went {
     pub id: String,
     pub quote: String,
     pub from: Full,
@@ -95,6 +97,8 @@ struct Print {
     parent: Option<String>,
     order: usize,
     slug: String,
+    // Whether the section around it holds its text too.
+    block: bool,
     words: Vec<String>,
     tokens: Vec<String>,
     shingles: BTreeSet<String>,
@@ -179,6 +183,7 @@ fn print(full: Full, sec: &Section) -> Print {
             parent: None,
             order: sec.order,
             slug: String::new(),
+            block: false,
             words: vec![],
             tokens: vec![],
             shingles: BTreeSet::from([identity]),
@@ -207,6 +212,7 @@ fn print(full: Full, sec: &Section) -> Print {
         body: collapsed,
         parent: sec.parent.clone(),
         order: sec.order,
+        block: sec.kind == "code-block",
         words,
         tokens,
         shingles,
@@ -308,8 +314,38 @@ fn in_doc<'a>(pool: &'a [Print], doc: &'a str) -> impl Iterator<Item = &'a Print
     pool.iter().filter(move |p| p.full.doc == doc)
 }
 
-// Words as a text writes them, and the token of each.
-type Run = (Vec<String>, Vec<String>);
+impl Print {
+    // `text_contains` on a text whose spaces are folded already.
+    fn holds(&self, quote: &str) -> bool {
+        let quote = collapsed(quote);
+        !quote.is_empty() && self.normalized.contains(&quote)
+    }
+}
+
+// Neighboring sentences of a text: their words as written, and the token of each.
+#[derive(Clone)]
+struct Run {
+    said: Vec<String>,
+    words: Vec<String>,
+    tokens: Vec<String>,
+}
+
+impl Run {
+    fn new(said: Vec<String>) -> Run {
+        let (words, tokens) = tokenize(&said.join(" "));
+        Run {
+            said,
+            words,
+            tokens,
+        }
+    }
+}
+
+// The sentences of a text, their spaces folded.
+fn said(raw: &str) -> Vec<String> {
+    let stated = crate::md::stated(raw).into_iter();
+    stated.map(|s| collapsed(&s.text)).collect()
+}
 
 // What an edit wrote into one document, by the section it stands in now: each run of
 // neighboring sentences the old version did not hold. A sentence can only have moved there.
@@ -318,21 +354,33 @@ fn written<'a>(
     old: Option<&DocRecord>,
     now: impl Iterator<Item = &'a Print>,
 ) -> BTreeMap<Full, Vec<Run>> {
-    let stated = |raw: &str| {
-        let stated = crate::md::stated(raw).into_iter();
-        stated.map(|s| collapsed(&s.text)).collect::<Vec<_>>()
-    };
     let sections = old.into_iter().flat_map(|rec| rec.sections.values());
-    let before: BTreeSet<String> = sections.flat_map(|s| stated(&s.raw)).collect();
+    let before: BTreeSet<String> = sections.flat_map(|s| said(&s.raw)).collect();
     let runs = |p: &Print| {
-        let said = stated(&p.raw);
+        let said = said(&p.raw);
         let fresh = said.split(|sentence| before.contains(sentence));
         fresh
             .filter(|run| !run.is_empty())
-            .map(|run| tokenize(&run.join(" ")))
+            .map(|run| Run::new(run.to_vec()))
             .collect()
     };
     now.map(|p| (p.full.clone(), runs(p))).collect()
+}
+
+// Whether the one section that holds a quote now took its sentence over from `was`, whose
+// anchors stand at `own` now. Mirrors
+// docs/compiler/alignment.md#what-applies-and-what-is-proposed.
+fn took_over(quote: &str, was: &Print, own: Option<&Print>, old_pool: &[Print]) -> bool {
+    let another = |p: &&Print| !p.block && p.full != was.full;
+    let shared = (old_pool.iter().filter(another)).any(|p| p.holds(quote));
+    let instead = |own: &Print| {
+        let before: BTreeSet<String> = said(&was.raw).into_iter().collect();
+        let mut fresh = said(&own.raw);
+        fresh.retain(|sentence| !before.contains(sentence));
+        crate::trace::version_of(quote, &fresh).is_some()
+    };
+    let tells = crate::trace::telling(quote).len() >= crate::limits::ALIGN_TELLING_WORDS;
+    tells && !shared && !own.is_some_and(instead)
 }
 
 struct Candidate {
@@ -351,11 +399,13 @@ enum CandidateLocation {
 }
 
 // A place of the search. `loose` is the text where other words can count, the whole
-// section without one.
+// section without one. They count for a version of the quote alone where the anchor's own
+// section stands `apart` from this one.
 struct Place<'a> {
     location: CandidateLocation,
     print: &'a Print,
     loose: Option<&'a [Run]>,
+    apart: bool,
 }
 
 impl<'a> Place<'a> {
@@ -364,13 +414,19 @@ impl<'a> Place<'a> {
             location,
             print,
             loose: None,
+            apart: false,
         }
+    }
+
+    fn apart_from(self, own: Option<&Print>) -> Self {
+        let apart = own.is_some_and(|own| own.full != self.print.full);
+        Place { apart, ..self }
     }
 }
 
 fn score_candidate(place: &Place, quote: &str) -> Option<Candidate> {
     let p = place.print;
-    if text_contains(&p.normalized, quote) {
+    if p.holds(quote) {
         return Some(Candidate {
             full: p.full.clone(),
             similarity: 1.0,
@@ -391,12 +447,18 @@ fn score_candidate(place: &Place, quote: &str) -> Option<Candidate> {
         None => window(&p.words, &p.tokens),
         // The first of the longest.
         Some(runs) => (runs.iter().rev())
-            .map(|(words, tokens)| window(words, tokens))
+            .map(|run| window(&run.words, &run.tokens))
             .max_by_key(|(len, _)| *len)?,
     };
     let similarity = len as f64 / q.len() as f64;
     if similarity < CANDIDATE_FLOOR {
         return None;
+    }
+    if place.apart {
+        let runs = place.loose.unwrap_or_default().iter();
+        let whole = place.loose.is_none().then(|| said(&p.raw));
+        let among = runs.flat_map(|run| &run.said).chain(whole.iter().flatten());
+        crate::trace::version_of(quote, among)?;
     }
     let excerpt = nearest
         .as_deref()
@@ -833,8 +895,21 @@ pub fn align(
         for (anchor, quote) in anchors_in(graph, &o.full) {
             // A quote that still locates under its own reference has not moved,
             // whatever happened around it (an edit, or a split that kept the heading).
-            if own.is_some_and(|n| text_contains(&n.normalized, &quote)) {
+            if own.is_some_and(|n| n.holds(&quote)) {
                 continue;
+            }
+            let holders: Vec<&Print> = all_new.iter().filter(|n| n.holds(&quote)).collect();
+            let mut alone = holders.iter().filter(|n| !n.block);
+            if let (Some(to), None) = (alone.next(), alone.next()) {
+                if changed.contains(&to.full.doc) && took_over(&quote, o, own, &old_pool) {
+                    plan.placed.push(Went {
+                        id: anchor,
+                        quote,
+                        from: o.full.clone(),
+                        to: to.full.clone(),
+                    });
+                    continue;
+                }
             }
             let mut pool = Vec::new();
             if let Some((_, js, _)) = matched {
@@ -848,20 +923,16 @@ pub fn align(
             let fresh =
                 (fresh.entry(doc)).or_insert_with(|| written(old.get(doc), in_doc(&new_pool, doc)));
             pool.extend(in_doc(&new_pool, doc).map(|n| Place {
-                location: CandidateLocation::OriginalDocument,
-                print: n,
                 loose: (n.full != o.full).then(|| fresh[&n.full].as_slice()),
+                ..Place::whole(CandidateLocation::OriginalDocument, n)
             }));
             // Elsewhere, only a quote hit counts (whitespace-insensitive, like every
             // location): a fuzzy window in an unrelated document is noise, and scoring
             // every section of every document against every anchor is a cost with no
             // signal behind it. Mirrors docs/compiler/alignment.md#anchor-relocation.
-            pool.extend(
-                all_new
-                    .iter()
-                    .filter(|n| n.full.doc != o.full.doc && text_contains(&n.normalized, &quote))
-                    .map(|n| Place::whole(CandidateLocation::OtherDocument, n)),
-            );
+            let elsewhere = holders.into_iter().filter(|n| n.full.doc != o.full.doc);
+            pool.extend(elsewhere.map(|n| Place::whole(CandidateLocation::OtherDocument, n)));
+            let pool = pool.into_iter().map(|place| place.apart_from(own));
             let candidates = rank_candidates(pool, &quote);
             if candidates.is_empty() {
                 if !carried.contains_key(&i) {
@@ -899,13 +970,17 @@ pub fn align(
                 .chain(here)
                 .chain(elsewhere.filter(wrote));
             let to = places
-                .find(|n| text_contains(&n.normalized, &quote))
+                .find(|n| n.holds(&quote))
                 .map(|n| n.full.clone())
                 .or_else(|| {
                     // Its section stands where it was, or a placement decides about its owner.
                     let stands = own.is_some_and(|n| n.full == o.full);
                     if stands || deciding().next().is_some() {
                         return None;
+                    }
+                    let owner = |w: &&Went| w.from == o.full && speaks_for(graph, &w.id, &id);
+                    if let Some(owner) = plan.placed.iter().find(owner) {
+                        return Some(owner.to.clone());
                     }
                     let places = (matched.iter())
                         .map(|n| Place::whole(CandidateLocation::MatchedSection, n));
@@ -915,7 +990,7 @@ pub fn align(
                         .or_else(|| matched.first().map(|n| n.full.clone()))
                 });
             if let Some(to) = to.filter(|to| *to != o.full) {
-                plan.along.push(Along {
+                plan.along.push(Went {
                     id,
                     quote,
                     from: o.full.clone(),
@@ -946,9 +1021,20 @@ fn along_in(graph: &Graph, at: &Full) -> Vec<(String, String)> {
     criteria.chain(attributes).collect()
 }
 
-// The placements from the same section that decide about the owner of such a quote: the
-// requirement of a criterion, and for an attribute its entity or a requirement that names
-// it. Mirrors docs/compiler/alignment.md#what-goes-along.
+// Whether an anchor is the owner of such a quote: the requirement of a criterion, and for
+// an attribute its entity or a requirement that names it.
+fn speaks_for(graph: &Graph, anchor: &str, id: &str) -> bool {
+    match graph.criteria.get(id) {
+        Some(c) => c.requirement == anchor,
+        None => {
+            let requirement = graph.requirements.get(anchor);
+            anchor == id || requirement.is_some_and(|r| r.entities.iter().any(|e| e == id))
+        }
+    }
+}
+
+// The placements from the same section that decide about the owner of such a quote.
+// Mirrors docs/compiler/alignment.md#what-goes-along.
 pub(crate) fn deciding<'a>(
     graph: &'a Graph,
     pending: impl IntoIterator<Item = &'a AnchorProposal>,
@@ -956,18 +1042,8 @@ pub(crate) fn deciding<'a>(
     from: &Full,
 ) -> impl Iterator<Item = &'a AnchorProposal> {
     let from = from.render();
-    let criterion = graph.criteria.get(id);
-    pending.into_iter().filter(move |p| {
-        let named = || {
-            let requirement = graph.requirements.get(&p.anchor);
-            requirement.is_some_and(|r| r.entities.iter().any(|e| e == id))
-        };
-        p.from == from
-            && match criterion {
-                Some(c) => c.requirement == p.anchor,
-                None => p.anchor == id || named(),
-            }
-    })
+    let pending = pending.into_iter();
+    pending.filter(move |p| p.from == from && speaks_for(graph, &p.anchor, id))
 }
 
 // Replan from the original anchor and follow historical section matches and earlier
@@ -1018,9 +1094,7 @@ pub(crate) fn refresh_pending(
                 .or_insert_with(|| anchors_in(graph, &from))
                 .iter()
                 .any(|(id, quote)| id == &p.anchor && quote == &p.quote)
-                || current
-                    .get(&p.from)
-                    .is_some_and(|s| text_contains(&s.normalized, &p.quote))
+                || current.get(&p.from).is_some_and(|s| s.holds(&p.quote))
             {
                 continue;
             }
@@ -1067,10 +1141,10 @@ pub(crate) fn refresh_pending(
             // stands there, beside what this edit wrote.
             let mut earlier: BTreeMap<String, Vec<Run>> = BTreeMap::new();
             for c in &p.candidates {
-                let window = tokenize(c.nearest.as_deref().unwrap_or_default());
+                let window = Run::new(c.nearest.iter().cloned().collect());
                 let stands = |now: &&Print| {
-                    let mut spans = now.tokens.windows(window.1.len().max(1));
-                    spans.any(|span| span == window.1)
+                    let mut spans = now.tokens.windows(window.tokens.len().max(1));
+                    spans.any(|span| span == window.tokens)
                 };
                 for at in follow(&c.section) {
                     if let Some(now) = current.get(&at).filter(stands) {
@@ -1087,19 +1161,19 @@ pub(crate) fn refresh_pending(
                 .chain(current.iter().filter_map(|(at, s)| {
                     if s.full.doc == doc {
                         Some(Place {
-                            location: CandidateLocation::OriginalDocument,
-                            print: s,
                             loose: (*at != p.from).then(|| {
                                 let new = &fresh[&s.full];
                                 earlier.get(at).unwrap_or(new).as_slice()
                             }),
+                            ..Place::whole(CandidateLocation::OriginalDocument, s)
                         })
                     } else {
-                        text_contains(&s.normalized, &p.quote)
+                        s.holds(&p.quote)
                             .then(|| Place::whole(CandidateLocation::OtherDocument, s))
                     }
                 }));
-            let candidates = rank_candidates(pool, &p.quote);
+            let own = current.get(&p.from);
+            let candidates = rank_candidates(pool.map(|place| place.apart_from(own)), &p.quote);
             if !candidates.is_empty() && !stays(&p.from, &candidates) {
                 proposals.push(AnchorProposal {
                     candidates,
@@ -1201,6 +1275,16 @@ mod tests {
         plan.ops.iter().filter(|o| o.op == kind).collect()
     }
 
+    fn places(went: &[Went]) -> Vec<(&str, String)> {
+        went.iter()
+            .map(|w| (w.id.as_str(), w.to.render()))
+            .collect()
+    }
+
+    fn asked(plan: &AlignPlan) -> Vec<&str> {
+        plan.proposals.iter().map(|p| p.anchor.as_str()).collect()
+    }
+
     #[test]
     fn no_change_is_empty() {
         let before = docs(&[("a.md", &format!("# T\n\n## Cart\n{}\n", BODY_A))]);
@@ -1264,11 +1348,13 @@ mod tests {
         assert_eq!(moved.len(), 1);
         assert_eq!(moved[0].to, vec!["a.md#/t/basket"]);
         assert!(plan.exact_moves.is_empty());
-        assert_eq!(plan.proposals.len(), 2);
-        let p1 = plan.proposals.iter().find(|p| p.anchor == "req:1").unwrap();
-        assert!(p1.candidates[0].quote_locates);
-        assert_eq!(p1.candidates[0].section, "a.md#/t/basket");
-        let p2 = plan.proposals.iter().find(|p| p.anchor == "req:2").unwrap();
+        // The sentence that stands there as it was is no question, the edited one is.
+        assert_eq!(
+            places(&plan.placed),
+            [("req:1", "a.md#/t/basket".to_string())]
+        );
+        assert_eq!(asked(&plan), ["req:2"]);
+        let p2 = &plan.proposals[0];
         assert!(!p2.candidates[0].quote_locates);
         assert!(p2.candidates[0]
             .nearest
@@ -1408,10 +1494,10 @@ mod tests {
     }
 
     // A new title at a new position with the same body is neither an exact move nor
-    // a rename in place: the fuzzy phase pairs it as a move, and the anchors are
-    // proposals whose quotes locate in the target.
+    // a rename in place: the fuzzy phase pairs it as a move, and each sentence takes its
+    // anchor along.
     #[test]
-    fn rename_and_move_is_a_fuzzy_move_with_proposals() {
+    fn rename_and_move_is_a_fuzzy_move_that_takes_its_sentences_along() {
         let before = docs(&[(
             "a.md",
             &format!("# T\n\n## Cart\n{}\n\n## Orders\n{}\n", BODY_A, BODY_B),
@@ -1427,13 +1513,11 @@ mod tests {
         let moved = op(&plan, "moved");
         assert_eq!(moved.len(), 1, "{:?}", plan.ops);
         assert_eq!(moved[0].to, vec!["a.md#/t/orders/basket"]);
-        assert_eq!(plan.proposals.len(), 1);
-        assert_eq!(plan.proposals[0].anchor, "req:1");
+        assert!(plan.proposals.is_empty(), "{:?}", plan.proposals);
         assert_eq!(
-            plan.proposals[0].candidates[0].section,
-            "a.md#/t/orders/basket"
+            places(&plan.placed),
+            [("req:1", "a.md#/t/orders/basket".to_string())]
         );
-        assert!(plan.proposals[0].candidates[0].quote_locates);
     }
 
     // A new title and a new body at the same place is not a rename: it falls through
@@ -1468,10 +1552,14 @@ mod tests {
         let split = op(&plan, "split");
         assert_eq!(split.len(), 1, "{:?}", plan.ops);
         assert_eq!(split[0].to.len(), 2);
-        let p1 = plan.proposals.iter().find(|p| p.anchor == "req:1").unwrap();
-        assert_eq!(p1.candidates[0].section, "a.md#/t/cart");
-        let p2 = plan.proposals.iter().find(|p| p.anchor == "req:2").unwrap();
-        assert_eq!(p2.candidates[0].section, "a.md#/t/orders");
+        assert_eq!(
+            places(&plan.placed),
+            [
+                ("req:1", "a.md#/t/cart".to_string()),
+                ("req:2", "a.md#/t/orders".to_string())
+            ]
+        );
+        assert!(plan.proposals.is_empty(), "{:?}", plan.proposals);
     }
 
     #[test]
@@ -1493,10 +1581,12 @@ mod tests {
                 && split[0].to.contains(&"a.md#/t/orders".to_string())
         );
         assert!(op(&plan, "edited").is_empty() && op(&plan, "added").is_empty());
-        // The anchor whose sentence stayed in place still locates there: no proposal.
-        assert_eq!(plan.proposals.len(), 1);
-        assert_eq!(plan.proposals[0].anchor, "req:2");
-        assert_eq!(plan.proposals[0].candidates[0].section, "a.md#/t/orders");
+        // The anchor whose sentence stayed in place still locates there: nothing moves it.
+        assert_eq!(
+            places(&plan.placed),
+            [("req:2", "a.md#/t/orders".to_string())]
+        );
+        assert!(plan.proposals.is_empty(), "{:?}", plan.proposals);
     }
 
     #[test]
@@ -1505,7 +1595,8 @@ mod tests {
             "a.md",
             &format!("# T\n\n## Cart\n{}\n\n## Orders\n{}\n", BODY_A, BODY_B),
         )]);
-        let after = docs(&[("a.md", &format!("# T\n\n## Both\n{}\n{}\n", BODY_A, BODY_B))]);
+        let edited = BODY_A.replace("fifty", "sixty");
+        let after = docs(&[("a.md", &format!("# T\n\n## Both\n{}\n{}\n", edited, BODY_B))]);
         let g = graph_with(&[
             ("req:1", "a.md", "/t/cart", "Items stay until checkout."),
             (
@@ -1514,16 +1605,27 @@ mod tests {
                 "/t/orders",
                 "Payment is taken at placement.",
             ),
+            (
+                "req:3",
+                "a.md",
+                "/t/cart",
+                "A cart may hold up to fifty items at once.",
+            ),
         ]);
         let plan = align(&stored(&before), &after, &g, &Thresholds::default());
         let merged = op(&plan, "merged");
         assert_eq!(merged.len(), 1, "{:?}", plan.ops);
         assert_eq!(merged[0].from.len(), 2);
-        assert_eq!(plan.proposals.len(), 2);
-        assert!(plan
-            .proposals
-            .iter()
-            .all(|p| p.candidates[0].section == "a.md#/t/both" && p.candidates[0].quote_locates));
+        let both = "a.md#/t/both".to_string();
+        assert_eq!(
+            places(&plan.placed),
+            [("req:1", both.clone()), ("req:2", both.clone())]
+        );
+        // The reworded one is still a question, with the whole as its candidate.
+        assert_eq!(asked(&plan), ["req:3"]);
+        let candidate = &plan.proposals[0].candidates[0];
+        assert_eq!(candidate.section, both);
+        assert!(!candidate.quote_locates);
     }
 
     #[test]
@@ -1551,11 +1653,10 @@ mod tests {
         assert!(plan.proposals.is_empty(), "{:?}", plan.proposals);
     }
 
-    // A sentence of a carried section that another section took word for word is still a
-    // question, and one of a criterion simply goes there.
-    // Mirrors docs/compiler/alignment.md#what-goes-along.
+    // A sentence of a carried section that another section took word for word goes there,
+    // with the criteria that quote it. Mirrors docs/compiler/alignment.md#what-goes-along.
     #[test]
-    fn a_sentence_that_left_a_carried_section_is_asked_about() {
+    fn a_sentence_that_left_a_carried_section_goes_its_own_way() {
         let left = "Items stay until checkout.";
         let gone = "Totals are rounded to two decimal places.";
         let body = format!("{BODY_A} {gone}");
@@ -1583,19 +1684,114 @@ mod tests {
             .insert("crit:same".into(), criterion("req:2", gone));
         let plan = align(&stored(&before), &after, &g, &Thresholds::default());
         assert_eq!(plan.carried.len(), 1, "{:?}", plan.ops);
-        let asked: Vec<&str> = plan.proposals.iter().map(|p| p.anchor.as_str()).collect();
-        assert_eq!(asked, vec!["req:2"]);
-        assert_eq!(plan.proposals[0].candidates[0].section, "b.md#/b/money");
-        let went: Vec<(&str, String)> = (plan.along.iter())
-            .map(|a| (a.id.as_str(), a.to.render()))
-            .collect();
-        assert_eq!(went, vec![("crit:own", "b.md#/b/money".to_string())]);
+        assert!(plan.proposals.is_empty(), "{:?}", plan.proposals);
+        let money = "b.md#/b/money".to_string();
+        assert_eq!(places(&plan.placed), [("req:2", money.clone())]);
+        assert_eq!(
+            places(&plan.along),
+            [("crit:own", money.clone()), ("crit:same", money)]
+        );
+    }
+
+    // One section said it before, and one says it now. Everything else is a question.
+    // Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
+    #[test]
+    fn a_sentence_that_can_be_another_one_is_asked_about() {
+        let (small, large) = (
+            "A workspace holds at most five open projects.",
+            "A workspace holds at most ninety open projects.",
+        );
+        let page = |sections: &[(&str, &str)]| {
+            let body = |(title, text): &(&str, &str)| format!("\n## {title}\n{text}\n");
+            let text = sections.iter().map(body).collect::<String>();
+            docs(&[("a.md", &format!("# T\n{text}"))])
+        };
+        let find = |before: &[(&str, &str)], after: &[(&str, &str)], quote: &str| {
+            let g = graph_with(&[("req:1", "a.md", "/t/free", quote)]);
+            align(
+                &stored(&page(before)),
+                &page(after),
+                &g,
+                &Thresholds::default(),
+            )
+        };
+        // The sentence left its section, which says something else now.
+        let other = "The free plan needs no card.";
+        let plan = find(
+            &[("Free", small)],
+            &[("Free", other), ("Limits", small)],
+            small,
+        );
+        assert_eq!(
+            places(&plan.placed),
+            [("req:1", "a.md#/t/limits".to_string())]
+        );
+
+        // Two sections traded their values.
+        let traded = find(
+            &[("Free", small), ("Team", large)],
+            &[("Free", large), ("Team", small)],
+            small,
+        );
+        // Another section said it before, and still does.
+        let known = find(
+            &[("Free", small), ("Limits", small)],
+            &[("Free", other), ("Limits", small)],
+            small,
+        );
+        // Two sections say it now.
+        let twice = find(
+            &[("Free", small)],
+            &[("Free", other), ("Limits", small), ("Team", small)],
+            small,
+        );
+        // A default of another feature reads the same.
+        let short = "Default: 10 minutes.";
+        let little = find(
+            &[("Free", short)],
+            &[("Free", other), ("Snooze", short)],
+            short,
+        );
+        for plan in [traded, known, twice, little] {
+            assert!(plan.placed.is_empty(), "{:?}", plan.placed);
+            assert_eq!(asked(&plan), ["req:1"]);
+            assert!(plan.proposals[0].candidates[0].quote_locates);
+        }
+    }
+
+    // Common words meet in any two sentences. While its section stands, an anchor leaves it
+    // for a version of its sentence alone. Mirrors docs/compiler/alignment.md#anchor-relocation.
+    #[test]
+    fn an_anchor_stays_in_its_section_beside_text_that_shares_common_words() {
+        let page = |events: &str, agenda: &str| {
+            docs(&[(
+                "a.md",
+                &format!("# P\n\n## Events\n{events}\n\n## Agenda\n{agenda}\n"),
+            )])
+        };
+        let quote = "The end time is after the start time.";
+        let before = page(
+            &format!("An event has a title and a start time. {quote}"),
+            "The agenda lists the events of a day.",
+        );
+        let g = graph_with(&[("req:1", "a.md", "/p/events", quote)]);
+        let find = |after| align(&stored(&before), &after, &g, &Thresholds::default());
+        let merged = "An event has a title, a start time, and a later end time.";
+        let loose = "The agenda is a list by the time of the day.";
+        let plan = find(page(merged, loose));
+        assert!(plan.proposals.is_empty(), "{:?}", plan.proposals);
+        assert!(plan.placed.is_empty(), "{:?}", plan.placed);
+
+        // Said there in other words, it is a question.
+        let version = "In the agenda the end time comes after the start time.";
+        let plan = find(page("An event has a title.", version));
+        assert_eq!(candidates_of(&plan.proposals, "req:1"), ["a.md#/p/agenda"]);
     }
 
     // The cross-document quote search locates whitespace-insensitively, like every
-    // location: a quote rewrapped across lines in another file is a candidate with
-    // `quoteLocates: true`. A fuzzy window in another document never is.
-    // Mirrors docs/compiler/alignment.md#anchor-relocation.
+    // location: a quote rewrapped across lines in another file has moved there, and is a
+    // candidate with `quoteLocates: true` beside a second one. A fuzzy window in another
+    // document never is. Mirrors docs/compiler/alignment.md#anchor-relocation.
     #[test]
     fn cross_document_quote_search_is_whitespace_insensitive_and_never_fuzzy() {
         let before = docs(&[
@@ -1605,33 +1801,42 @@ mod tests {
                 "# B\n\n## Notes\nShipping rules and delivery windows are listed by region.\n",
             ),
         ]);
-        let after = docs(&[
-            ("a.md", "# A\n\nnothing left here about carts.\n"),
-            (
-                "b.md",
-                "# B\n\n## Notes\nShipping rules and delivery windows are listed by region.\nItems\n  stay until\ncheckout.\nItems remain until payment.\n",
-            ),
-        ]);
+        let after = |more: &str| {
+            docs(&[
+                ("a.md", "# A\n\nnothing left here about carts.\n"),
+                (
+                    "b.md",
+                    &format!("# B\n\n## Notes\nShipping rules and delivery windows are listed by region.\nItems\n  stay until\ncheckout.\nItems remain until payment.\n{more}"),
+                ),
+            ])
+        };
         let g = graph_with(&[
             ("req:1", "a.md", "/a/cart", "Items stay until checkout."),
             ("req:2", "a.md", "/a/cart", "Items remain until checkout."),
         ]);
-        let plan = align(&stored(&before), &after, &g, &Thresholds::default());
-        assert_eq!(op(&plan, "deleted").len(), 1, "{:?}", plan.ops);
-        let p1 = plan
-            .proposals
-            .iter()
-            .find(|p| p.anchor == "req:1")
-            .expect("the rewrapped quote locates in b.md");
-        assert_eq!(p1.candidates.len(), 1, "{:?}", p1.candidates);
-        assert_eq!(p1.candidates[0].section, "b.md#/b/notes");
-        assert!(p1.candidates[0].quote_locates);
-        assert_eq!(p1.candidates[0].similarity, 1.0);
+        let find = |after| align(&stored(&before), &after, &g, &Thresholds::default());
+        let moved = find(after(""));
+        assert_eq!(op(&moved, "deleted").len(), 1, "{:?}", moved.ops);
+        assert_eq!(
+            places(&moved.placed),
+            [("req:1", "b.md#/b/notes".to_string())]
+        );
+        let twice = find(after("\n## Rules\nItems stay until checkout.\n"));
+        let candidates: Vec<(&str, f64, bool)> = (twice.proposals.iter())
+            .flat_map(|p| &p.candidates)
+            .map(|c| (c.section.as_str(), c.similarity, c.quote_locates))
+            .collect();
+        assert_eq!(
+            candidates,
+            [("b.md#/b/notes", 1.0, true), ("b.md#/b/rules", 1.0, true)]
+        );
         // req:2 has only a fuzzy window in b.md (3 of 4 tokens): not a candidate there.
-        assert!(plan.proposals.iter().all(|p| p.anchor != "req:2"));
-        assert!(plan
-            .homeless
-            .contains(&("req:2".to_string(), Full::new("a.md", "/a/cart"))));
+        for plan in [moved, twice] {
+            assert!(plan.proposals.iter().all(|p| p.anchor != "req:2"));
+            assert!(plan
+                .homeless
+                .contains(&("req:2".to_string(), Full::new("a.md", "/a/cart"))));
+        }
     }
 
     #[test]
@@ -1671,7 +1876,8 @@ mod tests {
 
     #[test]
     fn anchor_candidates_keep_only_the_three_highest_qualifying_scores() {
-        let before = docs(&[("a.md", "# Queue\n\n## Rule\n\nThe original context stays here. Amber bronze copper denim emerald. Lima maple neon opal pine.\n")]);
+        // The exact one stood there before, so the anchor is still a question.
+        let before = docs(&[("a.md", "# Queue\n\n## Rule\n\nThe original context stays here. Amber bronze copper denim emerald. Lima maple neon opal pine.\n\n## Exact\n\nAmber bronze copper denim emerald.\n")]);
         let after = docs(&[("a.md", "# Queue\n\n## Rule\n\nThe original context stays here.\n\n## Exact\n\nAmber bronze copper denim emerald.\n\n## Four\n\nAmber bronze copper denim flax.\n\n## Three\n\nAmber bronze copper flax.\n\n## Two\n\nAmber bronze flax.\n\n## Below\n\nAmber and pine.\n")]);
         let graph = graph_with(&[
             (

@@ -315,6 +315,7 @@ fn sync_docs_proposes_for_a_moved_and_edited_section_and_gc_waits() {
         "# T\nintro\n\n## Orders\n{}\n\n## Basket\n{}\n",
         ORDERS,
         CART.replace("fifty", "sixty")
+            .replace("Items stay until", "Items remain until")
     );
     let mut parsed2 = BTreeMap::new();
     parsed2.insert(
@@ -374,7 +375,9 @@ fn place_and_orphan_anchor_apply_and_clear_the_block() {
         out: tmp(),
         ..Default::default()
     };
-    let v1 = format!("# T\nintro\n\n## Cart\n{}\n", CART);
+    // The notes say one sentence too, so where it went is a question.
+    let notes = "\n## Notes\nItems stay until checkout.\n";
+    let v1 = format!("# T\nintro\n\n## Cart\n{CART}\n{notes}");
     let mut parsed = BTreeMap::new();
     parsed.insert(
         "t.md".to_string(),
@@ -410,8 +413,9 @@ fn place_and_orphan_anchor_apply_and_clear_the_block() {
         ),
     );
     let v2 = format!(
-        "# T\nintro\n\n## Basket\n{}\n",
+        "# T\nintro\n\n## Basket\n{}\n{notes}",
         CART.replace("fifty", "sixty")
+            .replace("holds items", "holds the items")
     );
     let mut parsed2 = BTreeMap::new();
     parsed2.insert(
@@ -420,6 +424,7 @@ fn place_and_orphan_anchor_apply_and_clear_the_block() {
     );
     s.sync_docs(&parsed2);
     assert_eq!(s.status.alignment.len(), 1);
+    assert_eq!(s.pending_placements().count(), 3);
     assert!(s.status.has_change(CHANGE_ALIGNMENT_PENDING, "t.md"));
 
     let align_item = WorkItem {

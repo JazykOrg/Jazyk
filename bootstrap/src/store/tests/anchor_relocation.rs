@@ -14,9 +14,10 @@ const BEFORE: &str = concat!(
     "The queue rejects stale tickets. The queue keeps every accepted ticket in order. ",
     "The implementation records queue events beside the ticket history.\n"
 );
+// Both sentences were reworded on their way, so both are a question.
 const MOVED: &str = concat!(
     "# T\n\n## Handling\n\n",
-    "The queue rejects expired tickets. The queue keeps every accepted ticket in order. ",
+    "The queue rejects expired tickets. The queue keeps each accepted ticket in order. ",
     "The implementation records queue events beside the ticket history.\n"
 );
 

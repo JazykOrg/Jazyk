@@ -34,7 +34,12 @@ impl Store {
         let along: BTreeMap<(&str, &str, &Full), &Full> = (plan.along.iter())
             .map(|a| ((a.id.as_str(), a.quote.as_str(), &a.from), &a.to))
             .collect();
-        if moved.is_empty() && along.is_empty() {
+        // A sentence goes with every node that quotes it there, e.g. with the mentions that
+        // its requirement gave to its entities.
+        let placed: BTreeMap<(&str, &Full), &Full> = (plan.placed.iter())
+            .map(|a| ((a.quote.as_str(), &a.from), &a.to))
+            .collect();
+        if moved.is_empty() && along.is_empty() && placed.is_empty() {
             return;
         }
         // The quotes a placement keeps where they are, by the entities it speaks for.
@@ -42,7 +47,10 @@ impl Store {
         for (id, r) in &mut self.graph.requirements {
             for s in &mut r.sources {
                 let at = place(s);
-                let Some(to) = moved.get(&at) else { continue };
+                let to = placed.get(&(s.quote.as_str(), &at));
+                let Some(to) = to.or_else(|| moved.get(&at)) else {
+                    continue;
+                };
                 if asked.contains(&(id.clone(), at.render(), s.quote.clone())) {
                     let named = r.entities.iter();
                     kept.extend(named.map(|e| (e.clone(), at.render(), s.quote.clone())));
@@ -58,7 +66,10 @@ impl Store {
         for (id, e) in &mut self.graph.entities {
             for m in &mut e.mentions {
                 let at = place(m);
-                let Some(to) = moved.get(&at) else { continue };
+                let to = placed.get(&(m.quote.as_str(), &at));
+                let Some(to) = to.or_else(|| moved.get(&at)) else {
+                    continue;
+                };
                 let key = (id.clone(), at.render(), m.quote.clone());
                 if !asked.contains(&key) && !kept.contains(&key) {
                     go(m, to);

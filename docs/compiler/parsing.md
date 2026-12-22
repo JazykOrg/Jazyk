@@ -228,7 +228,9 @@ by [alignment](./alignment.md). Three outcomes:
   moved: stored references on entity mentions and requirement sources are rewritten
   mechanically, and nothing is marked dirty,
 - a section that was edited, moved and edited, split, merged, or removed has its anchors
-  relocated to their best candidate as a proposal, decided by the
+  relocated. A sentence that moved word for word takes its anchor along
+  ([what applies](./alignment.md#what-applies-and-what-is-proposed)). Another anchor gets
+  its best candidate as a proposal, decided by the
   [`place-anchors` goal](./goals/place-anchors.md); an anchor with no candidate becomes a
   stale anchor.
 

@@ -34,7 +34,9 @@ The board derives reconciliation goals from section change records and coverage
   lines in each of `addedLines` and `removedLines`. `addedSentences` holds up to twenty
   sentences the edit added or changed, each of them whole. Each line of a fenced block
   counts as a sentence of its own. A line that only wraps unchanged sentences anew is no
-  difference. The source tree can hold the current text before section coverage is
+  difference. `movedHere` lists the requirements whose sentence the edit
+  [moved here](../alignment.md#what-applies-and-what-is-proposed), each with the section it
+  left. The source tree can hold the current text before section coverage is
   recorded. Use the outstanding change record for the diff and the coverage state to track
   unfinished reconciliation.
 - `anchor-stale`: a requirement's or a criterion's `source` or an entity mention whose
@@ -57,7 +59,7 @@ derives work on a fresh store or after an incomplete session.
 
 Several findings on one section fold into one goal whose `change` merges their details
 (the lists join, and what the body no longer holds drops out of `addedLines` and
-`addedSentences`)
+`addedSentences`, as a requirement that left the section again does from `movedHere`)
 ([change records](../reconciler.md#change-records)).
 A section without a body of its own (a bare heading, a document title whose content
 sits in child sections) derives no goal from its dirt or from unprocessed coverage:
@@ -235,6 +237,8 @@ Computed by the harness and rendered under the goal block:
 - The diff summary from the record: lines added and removed; or `unprocessed`.
 - The count of requirements already sourced from the section, with the note that an
   unchanged statement is a no-op, not a re-extraction.
+- The requirements whose sentence moved here, by the section it left. The same words can
+  say something else under another heading, so the statement is read again in its new place.
 - Each stale anchor: the id, its `statement` or the entity's name, the dead quote, and the
   text of the section that comes nearest to it, when one does. A requirement names the
   criteria that quote the same sentence.
@@ -267,8 +271,8 @@ The goal block carries the contract paragraph from
 skill to every sentence, code block step, test case, and list item; record each
 obligation as one atomic `statement` in clear wording with its entities, edges,
 transition and a verbatim quote; leave an unchanged statement alone,
-re-record a changed one, delete one the section stopped making; honor every stale
-anchor; search before creating an entity and read "the system" as the entity another
+re-record a changed one, delete one the section stopped making; read a statement that moved
+here in its new place; honor every stale anchor; search before creating an entity and read "the system" as the entity another
 document introduced, never minting a sibling for the document's own subject; record
 the facts as stated; account for each normative sentence by the requirement id that
 carries it; set coverage exactly once, with the three rejected reasons named; stage nothing when the section already yielded everything

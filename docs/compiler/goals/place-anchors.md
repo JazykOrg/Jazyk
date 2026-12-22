@@ -2,8 +2,8 @@
 
 `place-anchors` decides where the anchors that [alignment](../alignment.md#anchor-relocation)
 could not place with certainty belong in one document. An anchor is a requirement's
-`source` quote or an entity mention. The deterministic pass applies exact moves by
-itself and leaves the rest as proposals
+`source` quote or an entity mention. The deterministic pass moves what is certain by
+itself, and leaves the rest as proposals
 ([what applies and what is proposed](../alignment.md#what-applies-and-what-is-proposed));
 this goal spends judgment on exactly those. For each proposal the session compares the
 anchor's previous location and wording with the candidate sections and either places
@@ -23,7 +23,8 @@ The board derives placement goals from pending alignment evidence
 ([what needs building](../graph.md#what-needs-building)). Alignment compares the
 stored sections with the current document and records a proposal when an anchor may
 belong to another section. A sentence that was edited within its section opens no
-placement goal, because the section's own goal re-records it. Store evidence in
+placement goal, because the section's own goal re-records it. A sentence that moved word
+for word opens none either, because alignment moves its anchor. Store evidence in
 [`graph/alignment.yaml`](../jazyk-folder.md#graphalignmentyaml). Later edits
 refresh candidates from the current sections. The `alignment-pending` finding
 counts the proposals, and the goal's `change` carries the proposals for its
@@ -108,9 +109,9 @@ Computed by the harness and rendered under the goal block:
   `merged`, `edited`, `deleted`, each with its similarity
   ([phases](../alignment.md#phases)).
 - Per proposal: the anchor's kind (requirement or mention), the candidate count, and
-  whether the stored quote locates in the best candidate. `quote locates: yes` means
-  placing as-is is the likely outcome; `no` means the wording changed and
-  `reevaluate: true` or a fresh quote is likely.
+  whether the stored quote locates in the best candidate. `quote locates: yes` means the
+  sentence stands there as it was, and also somewhere else or beside a version of it.
+  `no` means the wording changed and `reevaluate: true` or a fresh quote is likely.
 - `load docs/<doc>#/<ref>` for a candidate section whose body is not in the loaded
   set.
 - The tools that resolve the kind: `place_anchor` with `reevaluate`, `orphan_anchor`.

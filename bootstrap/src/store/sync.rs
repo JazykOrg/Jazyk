@@ -186,7 +186,18 @@ impl Store {
         let mut asked = held;
         let proposals = plan.proposals.iter();
         asked.extend(proposals.map(|p| (p.anchor.clone(), p.from.clone(), p.quote.clone())));
+        plan.placed
+            .retain(|a| !asked.contains(&(a.id.clone(), a.from.render(), a.quote.clone())));
         self.follow_sections(&plan, &asked);
+        // The requirements whose sentence moved, by the section that has it now.
+        // Mirrors docs/compiler/goals/reconcile-section.md#created-when.
+        let mut moved_here: BTreeMap<String, Vec<serde_json::Value>> = BTreeMap::new();
+        for a in &plan.placed {
+            if self.graph.requirements.contains_key(&a.id) {
+                let came = serde_json::json!({"anchor": a.id, "from": a.from.render()});
+                moved_here.entry(a.to.render()).or_default().push(came);
+            }
+        }
         let dirtied = || plan.renames.iter().chain(&plan.carried);
         // What each of them said before, for the diff its reader sees.
         let was: BTreeMap<&Full, Section> = dirtied()
@@ -435,6 +446,9 @@ impl Store {
                         detail[k] = v.clone();
                     }
                 }
+                if let Some(came) = moved_here.get(full) {
+                    detail["movedHere"] = serde_json::json!(came);
+                }
                 batch.push(i + 1, kind, full, "section", detail);
             }
             let mut entry = self.journal_entry(&build, &Commit::store("edit"), mutations);
@@ -447,8 +461,8 @@ impl Store {
             self.commit_records(batch);
         }
 
-        // Mechanical moves and renames, and the proposals left pending: one align entry
-        // per build.
+        // Mechanical moves and renames, the sentences that moved, and the proposals left
+        // pending: one align entry per build.
         let moves = (plan.exact_moves.iter().map(|m| ("move", m)))
             .chain(plan.renames.iter().map(|m| ("rename", m)))
             .chain(plan.carried.iter().map(|m| ("move", m)));
@@ -456,6 +470,10 @@ impl Store {
             .map(|(op, (from, to))| {
                 serde_json::json!({"op": op, "from": from.render(), "to": to.render()})
             })
+            .chain(plan.placed.iter().map(|a| {
+                serde_json::json!({"op": "move", "anchor": a.id, "from": a.from.render(),
+                    "to": a.to.render()})
+            }))
             .collect();
         if !mutations.is_empty() || !changed_proposals.is_empty() {
             self.status.generation += 1;

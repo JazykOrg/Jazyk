@@ -375,8 +375,8 @@ Their semantics:
   [`place-anchors`](./goals/place-anchors.md) session stages both, and so does a
   [conversational edit](./tools.md#conversational-graph-edits). They commit like any
   changeset. The next derivation omits the decided proposals.
-  Exact moves never reach a session: [alignment](./alignment.md) rewrites them in the
-  store and journals one `align` entry per build.
+  Text that moved word for word never reaches a session: [alignment](./alignment.md)
+  rewrites its anchors in the store and journals one `align` entry per build.
 - `edit_doc_prose` rewrites one text run in one document section. It is never staged
   alone: the [dual-write tools](../frontends/acp.md#dual-write-tools) pair it with the
   graph mutation it carries, so the prose and the graph move in one changeset. At apply
@@ -858,6 +858,8 @@ The entry kinds:
   parse finds changes, one mutation per dirtied or removed section, so the root of every
   ripple is itself a generation. Carries `dirtied`.
 - `align`: alignment's mechanical moves and the proposals it left pending, once per build.
+  The move of a whole section names the two sections, and the move of one sentence names its
+  `anchor` too.
 - `gc`: the [sweep](#the-sweep)'s deletions and dissolutions, when it did either.
 - `settle-diagnostics`: diagnostics the store resolved because their subjects are gone.
 - `checks`: the deterministic checks' findings and the diagnostics they settled, once
@@ -1094,8 +1096,10 @@ Session budgets (24 rounds, 8 per section, as batch sizing; the embedded agent's
 stop of 512 model round-trips; 1024 mutations; 96000 characters of loaded context), the
 build cap (8 × the distinct goals derived so far in the build + 64 sessions), the
 document quality thresholds (6000 characters per section, 40 sections per document), and
-the alignment thresholds (move 0.5, split 0.6) and the alignment candidate cap
-(`alignment-candidates`, three per anchor) are registry constants too, not settings.
+the alignment thresholds (move 0.5, split 0.6), the alignment candidate cap
+(`alignment-candidates`, three per anchor), and the telling words of a quote that
+[moves without a question](./alignment.md#what-applies-and-what-is-proposed)
+(`alignment-telling-words`, at least three) are registry constants too, not settings.
 See [budgets](./sessions.md#budgets). So is the command timeout: one shell command (a
 recorded build or test) runs 1800 seconds at most before the
 harness kills it and records exit `124`; `JAZYK_COMMAND_TIMEOUT` overrides it per run

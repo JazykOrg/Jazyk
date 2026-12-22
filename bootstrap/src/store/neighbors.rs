@@ -208,11 +208,53 @@ pub(crate) fn statement_rewords(a: &str, b: &str) -> bool {
             .any(|t| NEGATIONS.contains(&t.as_str()))
 }
 
+fn collapsed(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
 // Whitespace-insensitive containment: a quote wrapped across source lines still locates.
 pub fn text_contains(hay: &str, needle: &str) -> bool {
-    let h = hay.split_whitespace().collect::<Vec<_>>().join(" ");
-    let n = needle.split_whitespace().collect::<Vec<_>>().join(" ");
+    let (h, n) = (collapsed(hay), collapsed(needle));
     !n.is_empty() && h.contains(&n)
+}
+
+// The quote checks of one pass over many sources. A section is asked about every quote
+// taken from it, so its collapsed text is computed at the first one and kept.
+pub(super) struct QuoteChecks<'a> {
+    docs: &'a BTreeMap<String, DocRecord>,
+    texts: RefCell<BTreeMap<(&'a str, &'a str), String>>,
+}
+
+impl<'a> QuoteChecks<'a> {
+    pub(super) fn new(docs: &'a BTreeMap<String, DocRecord>) -> Self {
+        QuoteChecks {
+            docs,
+            texts: RefCell::default(),
+        }
+    }
+
+    // Where a source's quote starts in its section's collapsed text; nothing for a section
+    // the records do not hold.
+    pub(super) fn position(&self, source: &SourceRef) -> Option<Option<usize>> {
+        let (doc, record) = self.docs.get_key_value(&source.doc)?;
+        let (section, text) = record.sections.get_key_value(&source.section)?;
+        let mut texts = self.texts.borrow_mut();
+        let text = texts
+            .entry((doc.as_str(), section.as_str()))
+            .or_insert_with(|| collapsed(&text.raw));
+        Some(text.find(&collapsed(&source.quote)))
+    }
+
+    // Whether a source's section holds its quote, as `text_contains` answers it.
+    pub(super) fn holds(&self, source: &SourceRef) -> bool {
+        self.position(source).flatten().is_some() && !source.quote.trim().is_empty()
+    }
+
+    // Whether a source's section is known and no longer holds its quote.
+    pub(super) fn stale(&self, source: &SourceRef) -> bool {
+        self.position(source)
+            .is_some_and(|at| at.is_none() || source.quote.trim().is_empty())
+    }
 }
 
 impl Store {
@@ -413,36 +455,29 @@ impl Store {
             }
             tokens.insert(rid.clone(), toks);
         }
+        // An entity's boilerplate: the content tokens carried by at least four of the
+        // statements naming it and by at least half of them, the wording every statement
+        // of that entity shares. Mirrors docs/compiler/reconciler.md#pairs.
+        let boilerplate = counts
+            .into_iter()
+            .map(|(id, (named, tokens))| {
+                let shared = tokens
+                    .into_iter()
+                    .filter(|(_, n)| *n >= BOILERPLATE_MIN && *n * 2 >= named)
+                    .map(|(token, _)| token);
+                (id, shared.collect())
+            })
+            .collect();
         PairScoring {
             shared: Arc::new(PairScoringData {
                 hub: self.hub_entity(),
-                counts,
+                boilerplate,
                 by_entity,
                 tokens,
                 opening_sections,
                 ranked: Mutex::default(),
             }),
         }
-    }
-
-    // An entity's boilerplate: the content tokens carried by at least four of the
-    // statements naming it and by at least half of them, the wording every statement
-    // of that entity shares. Mirrors docs/compiler/reconciler.md#pairs.
-    fn boilerplate_of(
-        counts: &BTreeMap<String, (usize, BTreeMap<String, usize>)>,
-        entities: impl IntoIterator<Item = impl AsRef<str>>,
-    ) -> BTreeSet<String> {
-        let mut out = BTreeSet::new();
-        for e in entities {
-            if let Some((n, toks)) = counts.get(e.as_ref()) {
-                for (t, c) in toks {
-                    if *c >= BOILERPLATE_MIN && *c * 2 >= *n {
-                        out.insert(t.clone());
-                    }
-                }
-            }
-        }
-        out
     }
 
     // The boilerplate of the entities two requirements share, as content stems
@@ -459,16 +494,14 @@ impl Store {
         scoring: &PairScoring,
     ) -> BTreeSet<String> {
         let bs: BTreeSet<&str> = b.entities.iter().map(|e| self.resolve_id(e)).collect();
-        let shared: Vec<&str> = a
-            .entities
+        a.entities
             .iter()
             .map(|e| self.resolve_id(e))
             .filter(|e| bs.contains(e))
-            .collect();
-        if shared.is_empty() {
-            return BTreeSet::new();
-        }
-        Self::boilerplate_of(&scoring.shared.counts, shared)
+            .filter_map(|e| scoring.shared.boilerplate.get(e))
+            .flatten()
+            .cloned()
+            .collect()
     }
 
     // The graph's hub: the entity co-referenced with the most other entities across
@@ -552,7 +585,7 @@ impl Store {
             req.entities.iter().map(|e| self.resolve_id(e)).collect();
         let PairScoringData {
             hub,
-            counts,
+            boilerplate,
             by_entity,
             tokens,
             opening_sections,
@@ -600,8 +633,10 @@ impl Store {
             // The shared entities' boilerplate leaves the pool: "supports" and
             // "operation" on every operation bullet of one page say nothing about
             // any two of them.
-            let boilerplate =
-                Self::boilerplate_of(counts, other_entities.intersection(&subject_entities));
+            let boilerplate: Vec<&BTreeSet<String>> = other_entities
+                .intersection(&subject_entities)
+                .filter_map(|e| boilerplate.get(*e))
+                .collect();
             let computed;
             let other_toks: &BTreeSet<String> = match tokens.get(oid) {
                 Some(t) => t,
@@ -612,7 +647,7 @@ impl Store {
             };
             let shared = other_toks
                 .intersection(&toks)
-                .filter(|t| !boilerplate.contains(*t))
+                .filter(|t| !boilerplate.iter().any(|shared| shared.contains(*t)))
                 .count();
             // The hub never counts as a shared entity: sharing it says little (a
             // hub-sharing flood once derived forty-nine pair goals with one real pair

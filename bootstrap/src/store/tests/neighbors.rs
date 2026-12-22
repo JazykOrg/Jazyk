@@ -1065,3 +1065,40 @@ fn checkpoint_pair_scoring_rejects_changed_rank_inputs_at_the_same_generation() 
         });
     }
 }
+
+// The quote checks of one pass keep each section's text, and answer every quote the way
+// the plain check does: wrapped lines hold, an empty quote holds nowhere, and a section
+// nobody knows is not a stale one.
+#[test]
+fn kept_section_texts_answer_like_the_plain_check() {
+    let raw = "## Cart\n\nA cart holds\n  one item.\n";
+    let docs = BTreeMap::from([(
+        "shop.md".to_string(),
+        DocRecord {
+            sections: crate::md::parse_sections(raw),
+            ..Default::default()
+        },
+    )]);
+    let section = docs["shop.md"].sections.keys().next().unwrap().clone();
+    let held = &docs["shop.md"].sections[&section].raw;
+    let checks = super::super::neighbors::QuoteChecks::new(&docs);
+    let source = |section: &str, quote: &str| SourceRef {
+        doc: "shop.md".into(),
+        section: section.into(),
+        quote: quote.into(),
+    };
+    for quote in [
+        "A cart holds one item.",
+        "holds\n one",
+        "two items",
+        "",
+        "  ",
+    ] {
+        let source = source(&section, quote);
+        let plain = text_contains(held, quote);
+        assert_eq!(checks.holds(&source), plain, "{quote:?}");
+        assert_eq!(checks.stale(&source), !plain, "{quote:?}");
+    }
+    let elsewhere = source("/nowhere", "A cart holds one item.");
+    assert!(!checks.holds(&elsewhere) && !checks.stale(&elsewhere));
+}

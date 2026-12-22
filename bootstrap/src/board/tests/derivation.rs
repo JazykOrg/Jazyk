@@ -641,3 +641,29 @@ fn a_large_store_derives_and_checks_in_bounded_time() {
         checked
     );
 }
+
+// The goals counted without the ledger are the board's own, the ledger's left out.
+#[test]
+fn the_goals_of_the_graph_are_the_ones_the_board_shows() {
+    let mut s = settled_store();
+    let requirements = json!({"requirements": ["req:shop-5"]});
+    record(
+        &mut s,
+        7,
+        store::CHANGE_ENTITY,
+        "ent:order",
+        "entities",
+        requirements,
+    );
+    let board = Board::derive(&s, &project_for(&s), &control_released());
+    let shown = |goals: &[Goal]| -> Vec<(String, GoalState)> {
+        let graph = goals
+            .iter()
+            .filter(|g| !LEDGER_KINDS.contains(&g.kind.as_str()));
+        graph.map(|g| (g.id.clone(), g.state.clone())).collect()
+    };
+    let counted = Board::graph_goals(&s, &project_for(&s));
+    assert!(counted.iter().any(|g| g.id == "g:review-entity:ent:order"));
+    assert_eq!(shown(&counted), shown(&board.goals));
+    assert_eq!(shown(&counted).len(), counted.len());
+}

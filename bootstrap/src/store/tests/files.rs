@@ -1357,3 +1357,14 @@ fn obsolete_requirement_classification_loads_and_rewrites_without_a_version_chan
     assert_eq!(Store::load(&out).status.version, STORE_VERSION);
     crate::vfs::remove_dir_all(out).unwrap();
 }
+
+// A long list is shared among threads and a short one is not: both give their results in
+// the items' order.
+#[test]
+fn work_done_side_by_side_keeps_the_order_of_its_items() {
+    for length in [0, 3, 1_001] {
+        let items: Vec<usize> = (0..length).collect();
+        let doubled = super::super::files::side_by_side(&items, |n| n * 2);
+        assert_eq!(doubled, items.iter().map(|n| n * 2).collect::<Vec<_>>());
+    }
+}

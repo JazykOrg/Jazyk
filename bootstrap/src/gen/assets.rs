@@ -399,12 +399,14 @@ pub fn referenced_assets_in(
     let mut documents = context.documents.borrow_mut();
     let mut assets = BTreeMap::<String, ReferencedAsset>::new();
     for (fact, source) in quotes {
-        if !selected_docs.contains(&source.doc) || !contained_path(&project.root, &source.doc) {
+        if !selected_docs.contains(&source.doc) {
             continue;
         }
-        let document = documents
-            .entry(source.doc.clone())
-            .or_insert_with(|| Document::read(&project.root.join(&source.doc)));
+        let document = documents.entry(source.doc.clone()).or_insert_with(|| {
+            contained_path(&project.root, &source.doc)
+                .then(|| Document::read(&project.root.join(&source.doc)))
+                .flatten()
+        });
         let Some(document) = document else { continue };
         for href in document.quoted_links(source) {
             let (path, blocked) = match target_input(&source.doc, href) {

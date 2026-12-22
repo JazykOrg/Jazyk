@@ -46,10 +46,7 @@ impl World {
     fn waiting(&self) -> Waiting {
         let mut found = Waiting::default();
         for view in self.compiled() {
-            let store = &view.store;
-            let control = crate::control::Control::load(&view.project, view.out());
-            let board = crate::board::Board::derive_without_ledger(store, &view.project, &control);
-            for goal in &board.goals {
+            for goal in crate::board::Board::graph_goals(&view.store, &view.project) {
                 match (goal.kind.as_str(), crate::goals::tier(&goal.kind)) {
                     ("ratify", _) => found.ratify += 1,
                     ("answer", _) => found.answer += 1,

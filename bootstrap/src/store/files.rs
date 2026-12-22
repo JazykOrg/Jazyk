@@ -23,6 +23,36 @@ pub(super) fn yaml_read<T: serde::de::DeserializeOwned>(path: &Path) -> Result<O
         .map_err(|e| format!("{}: {}", path.display(), e))
 }
 
+// Fewer items than this are worked through one after another.
+#[cfg(not(target_arch = "wasm32"))]
+const SIDE_BY_SIDE_MIN: usize = 200;
+
+// `work` over every item, the results in the items' order. A store keeps one small file
+// per fact, and opening them one after another is most of a large store's load, so a
+// native process shares long lists among threads. An in-memory tree belongs to its
+// thread: the browser and a hosted workspace work in place.
+pub(super) fn side_by_side<I: Sync, T: Send>(items: &[I], work: impl Fn(&I) -> T + Sync) -> Vec<T> {
+    #[cfg(not(target_arch = "wasm32"))]
+    if items.len() >= SIDE_BY_SIDE_MIN && !crate::vfs::is_scoped() {
+        let threads = std::thread::available_parallelism().map_or(1, |n| n.get().min(8));
+        let work = &work;
+        return std::thread::scope(|scope| {
+            let parts: Vec<_> = items
+                .chunks(items.len().div_ceil(threads))
+                .map(|part| scope.spawn(move || part.iter().map(work).collect::<Vec<T>>()))
+                .collect();
+            parts
+                .into_iter()
+                .flat_map(|part| {
+                    part.join()
+                        .unwrap_or_else(|panic| std::panic::resume_unwind(panic))
+                })
+                .collect()
+        });
+    }
+    items.iter().map(work).collect()
+}
+
 // A shard read at load: missing reads as empty, unparseable is recorded and reads as
 // empty for this load only (the store refuses to write while `errors` is non-empty).
 pub(super) fn shard<T: serde::de::DeserializeOwned + Default>(
@@ -206,13 +236,14 @@ fn node_files(dir: &Path, errors: &mut Vec<String>) -> Vec<(String, PathBuf)> {
 // is recorded in `errors` (the store then refuses to write). A file starts with the id
 // it is named by; one whose `id` names another node is an error too.
 // Mirrors docs/compiler/graph.md#node-files.
-fn load_nodes<T: serde::de::DeserializeOwned>(
+fn load_nodes<T: serde::de::DeserializeOwned + Send>(
     dir: &Path,
     errors: &mut Vec<String>,
 ) -> BTreeMap<String, T> {
     let mut nodes = BTreeMap::new();
-    for (id, path) in node_files(dir, errors) {
-        let read = yaml_read::<serde_norway::Value>(&path).and_then(|v| {
+    let files = node_files(dir, errors);
+    let read = side_by_side(&files, |(id, path)| {
+        yaml_read::<serde_norway::Value>(path).and_then(|v| {
             let Some(mut v) = v else {
                 return Ok(None);
             };
@@ -231,7 +262,9 @@ fn load_nodes<T: serde::de::DeserializeOwned>(
             serde_norway::from_value::<T>(v)
                 .map(Some)
                 .map_err(|e| format!("{}: {}", path.display(), e))
-        });
+        })
+    });
+    for ((id, _), read) in files.into_iter().zip(read) {
         match read {
             Ok(Some(v)) => {
                 nodes.insert(id, v);
@@ -258,7 +291,7 @@ pub fn read_node_values(dir: &Path) -> serde_json::Map<String, serde_json::Value
 // part of a commit. Mirrors docs/compiler/graph.md#storage-layout.
 
 // Every item of one folder, and the files that do not read.
-pub(crate) fn read_side<T: serde::de::DeserializeOwned>(
+pub(crate) fn read_side<T: serde::de::DeserializeOwned + Send>(
     dir: &Path,
 ) -> (BTreeMap<String, T>, Vec<String>) {
     let mut errors = Vec::new();
@@ -713,12 +746,6 @@ pub(super) fn reference_sources(graph: &Graph) -> BTreeMap<String, Vec<SourceRef
     out
 }
 
-fn stale_reference(docs: &BTreeMap<String, DocRecord>, source: &SourceRef) -> bool {
-    docs.get(&source.doc)
-        .and_then(|doc| doc.sections.get(&source.section))
-        .is_some_and(|section| !text_contains(&section.raw, &source.quote))
-}
-
 // Whether a text names an entity: its name or an alias, word for word.
 fn names_entity(text: &str, entity: &Entity) -> bool {
     let words = |s: &str| -> String {
@@ -780,6 +807,7 @@ impl Store {
     // Lookalike scoring uses these even while a changeset changes the references.
     pub(crate) fn persisted_mention_docs(&self) -> BTreeMap<String, BTreeSet<String>> {
         let by_reference = reference_sources(&self.graph);
+        let quotes = QuoteChecks::new(&self.docs);
         self.graph
             .entities
             .iter()
@@ -792,7 +820,7 @@ impl Store {
                     .map(|source| source.doc.clone())
                     .collect();
                 for source in refs {
-                    if !docs.contains(&source.doc) && !stale_reference(&self.docs, source) {
+                    if !docs.contains(&source.doc) && !quotes.stale(source) {
                         docs.insert(source.doc.clone());
                     }
                 }
@@ -825,16 +853,11 @@ pub(super) fn normalize_mentions(
             .copied()
             .unwrap_or(usize::MAX)
     };
+    let quotes = QuoteChecks::new(docs);
     let place = |m: &SourceRef, several_docs: bool| -> (usize, String, usize, usize, String) {
         let sec = docs.get(&m.doc).and_then(|d| d.sections.get(&m.section));
         let line = sec.map(|s| s.lines[0]).unwrap_or(usize::MAX);
-        let at = sec
-            .and_then(|s| {
-                let hay = s.raw.split_whitespace().collect::<Vec<_>>().join(" ");
-                let needle = m.quote.split_whitespace().collect::<Vec<_>>().join(" ");
-                hay.find(&needle)
-            })
-            .unwrap_or(usize::MAX);
+        let at = quotes.position(m).flatten().unwrap_or(usize::MAX);
         let lv = if several_docs { level(&m.doc) } else { 0 };
         (lv, m.doc.clone(), line, at, m.quote.clone())
     };
@@ -846,7 +869,7 @@ pub(super) fn normalize_mentions(
             .partition(|m| !derived.contains(m));
         if add {
             for src in derived {
-                if !by_ref.contains(src) && !stale_reference(docs, src) {
+                if !by_ref.contains(src) && !quotes.stale(src) {
                     by_ref.push(src.clone());
                 }
             }
@@ -1726,7 +1749,7 @@ pub(super) fn collect_yaml(dir: &Path, out: &mut Vec<PathBuf>) {
     if let Ok(rd) = crate::vfs::read_dir(dir) {
         for e in rd.flatten() {
             let p = e.path();
-            if p.vis_dir() {
+            if e.is_dir() {
                 collect_yaml(&p, out);
             } else if p.extension().map(|e| e == "yaml").unwrap_or(false) {
                 out.push(p);

@@ -295,9 +295,14 @@ mod imp {
         }
         let mut out: Vec<io::Result<DirEntry>> = Vec::new();
         for e in std::fs::read_dir(p)? {
-            out.push(e.map(|e| DirEntry {
-                is_dir: e.path().is_dir(),
-                path: e.path(),
+            out.push(e.map(|e| {
+                let path = e.path();
+                // The listing names the kind of everything but what a link points at.
+                let is_dir = match e.file_type() {
+                    Ok(kind) if !kind.is_symlink() => kind.is_dir(),
+                    _ => path.is_dir(),
+                };
+                DirEntry { is_dir, path }
             }));
         }
         Ok(out.into_iter())

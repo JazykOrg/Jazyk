@@ -200,44 +200,19 @@ fn memo_key(proj: &Project, out: &Path) -> String {
     )
 }
 
-impl Board {
-    pub(crate) fn release_stage(kind: &str) -> Option<&'static str> {
-        match kind {
-            "reconcile-section" | "place-anchors" => Some("compile"),
-            "derive-criteria" | "bind" | "generate" => Some("generate"),
-            _ => None,
-        }
-    }
+// Every goal a store shows with the state it carries, before anything asks which of them
+// can start.
+struct GoalList {
+    goals: Vec<Goal>,
+    waiting: BTreeMap<String, goals::WaitingPair>,
+    dropped_parked: Vec<String>,
+    parked_reasons: BTreeMap<String, String>,
+    reopened: Vec<String>,
+    dropped_failed: Vec<String>,
+}
 
-    // Derive the board from a store synced against the documents. Every process
-    // computes the same board from the same disk state.
-    pub fn derive(store: &Store, proj: &Project, control: &Control) -> Board {
-        Self::derive_inner(store, proj, control, true, true)
-    }
-
-    // Exact selection uses readiness and packs only its own pairs. Lease and open
-    // work discovery serve display and batch numbering, and can sweep stale leases.
-    pub(crate) fn derive_for_selection(store: &Store, proj: &Project, control: &Control) -> Board {
-        Self::derive_inner(store, proj, control, false, true)
-    }
-
-    // The goals that read the graph alone. The ledger's goals hash every deliverable,
-    // which counting the compiler's work does not need.
-    pub(crate) fn derive_without_ledger(store: &Store, proj: &Project, control: &Control) -> Board {
-        Self::derive_inner(store, proj, control, false, false)
-    }
-
-    fn derive_inner(
-        store: &Store,
-        proj: &Project,
-        control: &Control,
-        discover_open: bool,
-        ledger: bool,
-    ) -> Board {
-        // The per-goal scans answer from indices built once for this derivation.
-        // Mirrors docs/compiler/graph.md#derived-data.
-        let _scope = crate::store::ReadScope::enter(store);
-        let gen = GenSettings::resolve(proj);
+impl GoalList {
+    fn derive(store: &Store, gen: &GenSettings, ledger: bool) -> GoalList {
         // The pair plan is computed once: its open goals stand in for the kind's
         // derivation, its waiting pairs ride on the board.
         let pairs = goals::pair_plan(store);
@@ -245,7 +220,7 @@ impl Board {
             .iter()
             .filter(|k| k.kind() != "rejudge-pair")
             .filter(|k| ledger || !LEDGER_KINDS.contains(&k.kind()))
-            .flat_map(|k| k.derive_goals(store, &gen))
+            .flat_map(|k| k.derive_goals(store, gen))
             .chain(pairs.open)
             .collect();
         goals.sort_by(|a, b| a.id.cmp(&b.id));
@@ -349,6 +324,63 @@ impl Board {
             }
         }
         goals.sort_by(|a, b| a.id.cmp(&b.id));
+        GoalList {
+            goals,
+            waiting: pairs.waiting,
+            dropped_parked,
+            parked_reasons,
+            reopened,
+            dropped_failed,
+        }
+    }
+}
+
+impl Board {
+    pub(crate) fn release_stage(kind: &str) -> Option<&'static str> {
+        match kind {
+            "reconcile-section" | "place-anchors" => Some("compile"),
+            "derive-criteria" | "bind" | "generate" => Some("generate"),
+            _ => None,
+        }
+    }
+
+    // Derive the board from a store synced against the documents. Every process
+    // computes the same board from the same disk state.
+    pub fn derive(store: &Store, proj: &Project, control: &Control) -> Board {
+        Self::derive_inner(store, proj, control, true)
+    }
+
+    // Exact selection uses readiness and packs only its own pairs. Lease and open
+    // work discovery serve display and batch numbering, and can sweep stale leases.
+    pub(crate) fn derive_for_selection(store: &Store, proj: &Project, control: &Control) -> Board {
+        Self::derive_inner(store, proj, control, false)
+    }
+
+    // The goals that read the graph alone, for counting the compiler's work. Neither the
+    // ledger's goals, which hash every deliverable, nor what each goal waits for counts.
+    pub(crate) fn graph_goals(store: &Store, proj: &Project) -> Vec<Goal> {
+        let _scope = crate::store::ReadScope::enter(store);
+        GoalList::derive(store, &GenSettings::resolve(proj), false).goals
+    }
+
+    fn derive_inner(
+        store: &Store,
+        proj: &Project,
+        control: &Control,
+        discover_open: bool,
+    ) -> Board {
+        // The per-goal scans answer from indices built once for this derivation.
+        // Mirrors docs/compiler/graph.md#derived-data.
+        let _scope = crate::store::ReadScope::enter(store);
+        let gen = GenSettings::resolve(proj);
+        let GoalList {
+            mut goals,
+            waiting,
+            dropped_parked,
+            parked_reasons,
+            reopened,
+            dropped_failed,
+        } = GoalList::derive(store, &gen, true);
 
         // Manual-mode gating first: a gated goal is blocked on a release, not open,
         // so it neither schedules nor holds a cone.
@@ -617,7 +649,7 @@ impl Board {
             records,
             by_id,
             open_kinds,
-            waiting: pairs.waiting,
+            waiting,
             outside,
         };
 

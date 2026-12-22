@@ -469,7 +469,8 @@ pub struct PairScoring {
 
 struct PairScoringData {
     hub: Option<String>,
-    counts: BTreeMap<String, (usize, BTreeMap<String, usize>)>,
+    // Each entity's boilerplate tokens.
+    boilerplate: BTreeMap<String, BTreeSet<String>>,
     by_entity: BTreeMap<String, Vec<String>>,
     // Each requirement's content tokens, stemmed once.
     tokens: BTreeMap<String, BTreeSet<String>>,

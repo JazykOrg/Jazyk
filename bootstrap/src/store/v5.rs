@@ -275,16 +275,17 @@ fn read_decision_files(dir: &Path, errors: &mut Vec<String>) -> Vec<(String, ser
     let mut files = Vec::new();
     collect_yaml(dir, &mut files);
     files.sort();
-    let mut out = Vec::new();
-    for p in files {
-        if p.file_name()
+    files.retain(|p| {
+        !p.file_name()
             .is_some_and(|n| n.to_string_lossy().starts_with('.'))
-        {
-            continue;
-        }
-        match yaml_read::<serde_json::Value>(&p) {
-            Ok(Some(v)) => match v.get("id").and_then(|i| i.as_str()) {
-                Some(id) => out.push((id.to_string(), v.clone())),
+    });
+    let mut out = Vec::new();
+    for (p, read) in files.iter().zip(super::files::side_by_side(&files, |p| {
+        yaml_read::<serde_json::Value>(p)
+    })) {
+        match read {
+            Ok(Some(v)) => match v.get("id").and_then(|i| i.as_str()).map(String::from) {
+                Some(id) => out.push((id, v)),
                 None => errors.push(format!("{}: a decision carries no id", p.display())),
             },
             Ok(None) => {}
@@ -712,17 +713,11 @@ impl Store {
         }
 
         // Anchors whose quote no longer locates in its section.
-        let locates = |doc: &str, section: &str, quote: &str| {
-            self.docs
-                .get(doc)
-                .and_then(|d| d.sections.get(section))
-                .is_some_and(|s| text_contains(&s.raw, quote))
-        };
+        let quotes = QuoteChecks::new(&self.docs);
         let mut stale: BTreeMap<String, Vec<String>> = BTreeMap::new();
         for (rid, r) in &self.graph.requirements {
             for src in &r.sources {
-                if self.docs.contains_key(&src.doc) && !locates(&src.doc, &src.section, &src.quote)
-                {
+                if self.docs.contains_key(&src.doc) && !quotes.holds(src) {
                     stale
                         .entry(self.surviving_section(&src.doc, &src.section))
                         .or_default()
@@ -732,7 +727,7 @@ impl Store {
         }
         for (eid, e) in &self.graph.entities {
             for m in &e.mentions {
-                if self.docs.contains_key(&m.doc) && !locates(&m.doc, &m.section, &m.quote) {
+                if self.docs.contains_key(&m.doc) && !quotes.holds(m) {
                     let at = self.surviving_section(&m.doc, &m.section);
                     let list = stale.entry(at).or_default();
                     if !list.contains(eid) {
@@ -752,25 +747,27 @@ impl Store {
 
         // Requirement pairs without a decision that matches both statements now.
         let scoring = self.pair_scoring();
-        for (rid, r) in &self.graph.requirements {
-            let nbrs = self.pair_review_neighbors_with(rid, &scoring);
+        let hashes: BTreeMap<&str, String> = (self.graph.requirements.iter())
+            .map(|(rid, r)| (rid.as_str(), statement_hash(&r.statement)))
+            .collect();
+        let rids: Vec<&String> = self.graph.requirements.keys().collect();
+        let neighbors =
+            super::files::side_by_side(&rids, |rid| self.pair_review_neighbors_with(rid, &scoring));
+        for (rid, nbrs) in rids.into_iter().zip(neighbors) {
             if nbrs.is_empty() {
                 continue;
             }
-            let mine = statement_hash(&r.statement);
             let judged: Vec<String> = nbrs
                 .iter()
                 .filter(|o| {
-                    let Some(other) = self.graph.requirements.get(*o) else {
-                        return false;
+                    let current = |id: &String, d: &PairDecision| {
+                        let now = hashes.get(id.as_str());
+                        now.is_some() && d.statements.get(id) == now
                     };
                     self.decisions
                         .pairs
                         .get(&pair_key(rid, o))
-                        .is_some_and(|d| {
-                            d.statements.get(rid) == Some(&mine)
-                                && d.statements.get(*o) == Some(&statement_hash(&other.statement))
-                        })
+                        .is_some_and(|d| current(rid, d) && current(o, d))
                 })
                 .cloned()
                 .collect();

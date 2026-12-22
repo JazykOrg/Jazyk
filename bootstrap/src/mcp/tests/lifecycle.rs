@@ -37,6 +37,23 @@ fn anchor_opening_fixture(
     (dir, workspace, store)
 }
 
+// The requirement a placement is about, with the source that moved away.
+fn holds(store: &mut Store, placement: &crate::model::AnchorProposal) {
+    let (doc, section) = crate::model::split_section_ref(&placement.from).unwrap();
+    store.graph.requirements.insert(
+        placement.anchor.clone(),
+        crate::model::Requirement {
+            statement: format!("{} states its sentence.", placement.anchor),
+            sources: vec![crate::model::SourceRef {
+                doc,
+                section,
+                quote: placement.quote.clone(),
+            }],
+            ..Default::default()
+        },
+    );
+}
+
 fn workspace_anchor_opening(
     workspace: &crate::document_sets::Workspace,
     goal: &str,
@@ -86,22 +103,24 @@ fn begin_goals_exposes_document_alignment_proposals_verbatim() {
         ("docs/a.md", "/a", "req:a", 6),
         ("docs/b.md", "/b", "req:b", 7),
     ] {
+        let placement = AnchorProposal {
+            anchor: anchor.into(),
+            from: format!("{doc}#{section}/old"),
+            quote: "req:literal".into(),
+            excerpt: "ent:literal".into(),
+            candidates: vec![AnchorCandidate {
+                section: format!("{doc}#{section}"),
+                similarity: 0.75,
+                quote_locates: false,
+                nearest: Some("view:literal".into()),
+                excerpt: "crit:literal".into(),
+            }],
+        };
+        holds(&mut store, &placement);
         store.status.alignment.push(DocAlignment {
             doc: doc.into(),
             changes: Vec::new(),
-            proposals: vec![AnchorProposal {
-                anchor: anchor.into(),
-                from: format!("{doc}#{section}/old"),
-                quote: "req:literal".into(),
-                excerpt: "ent:literal".into(),
-                candidates: vec![AnchorCandidate {
-                    section: format!("{doc}#{section}"),
-                    similarity: 0.75,
-                    quote_locates: false,
-                    nearest: Some("view:literal".into()),
-                    excerpt: "crit:literal".into(),
-                }],
-            }],
+            proposals: vec![placement],
         });
         crate::board::tests::record(
             &mut store,
@@ -199,6 +218,7 @@ fn begin_goals_exposes_current_original_alignment_section() {
             candidates: vec![cross_doc],
         },
     ];
+    proposals.iter().for_each(|p| holds(&mut store, p));
     store.status.alignment.push(DocAlignment {
         doc: doc.into(),
         changes: Vec::new(),

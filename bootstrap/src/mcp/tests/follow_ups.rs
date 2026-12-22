@@ -422,6 +422,113 @@ fn a_revert_restores_what_nobody_changed_since() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// The document drops the section a requirement quotes, and another one says something like
+// it: a placement nobody decided yet.
+fn move_the_sentence(dir: &std::path::Path) {
+    let text = "\
+# Overview
+
+The page opens on the shelf.
+
+## Details
+
+The Cart shows its items in order.
+";
+    crate::vfs::write(dir.join("docs/reader.md"), text).unwrap();
+}
+
+fn placements(project: &crate::project::Project) -> Vec<String> {
+    let store = Store::load(&project.out);
+    let anchors = store.pending_placements().map(|p| p.anchor.clone());
+    anchors.collect()
+}
+
+// Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
+#[test]
+fn a_deletion_takes_its_placement_along_and_a_revert_brings_it_back() {
+    let (dir, project, server) = fixture("follow-placement");
+    cart(&server);
+    let rid = requirement(&server);
+    move_the_sentence(&dir);
+    let v = call(
+        &server,
+        "delete_requirement",
+        json!({"id": rid, "reason": "nobody needs it"}),
+    );
+    assert_eq!(placements(&project), Vec::<String>::new(), "{v}");
+    let board = crate::board::Board::compute(&project, &project.out);
+    assert!(board.goals.iter().all(|g| g.kind != "place-anchors"));
+    // No entity quotes the sentence that left.
+    let quotes = |id: &str| -> Vec<String> {
+        let store = Store::load(&project.out);
+        let mentions = store.graph.entities[id].mentions.iter();
+        mentions.map(|m| m.quote.clone()).collect()
+    };
+    assert_eq!(quotes("ent:cart"), ["A Cart holds items."]);
+
+    let v = call(&server, "revert", json!({"generation": v["generation"]}));
+    assert!(v["swept"].is_null(), "{v}");
+    assert_eq!(placements(&project), [rid.as_str()]);
+    let sources = |id: &str| {
+        Store::load(&project.out).graph.requirements[id]
+            .sources
+            .clone()
+    };
+    assert_eq!(sources(&rid)[0].section, "/reader");
+
+    // A conversation decides it with the tools a batch has.
+    let v = call(
+        &server,
+        "place_anchor",
+        json!({"id": rid, "section": "docs/reader.md#/overview/details",
+               "quote": "The Cart shows its items in order.", "reevaluate": false}),
+    );
+    assert_eq!(v["placed"], true, "{v}");
+    assert_eq!(placements(&project), Vec::<String>::new());
+    assert_eq!(sources(&rid).len(), 1);
+    assert_eq!(sources(&rid)[0].section, "/overview/details");
+    let v = refused(&server, "orphan_anchor", json!({"id": rid}));
+    assert_eq!(v["error"]["rule"], "unknown-anchor", "{v}");
+    let message = v["error"]["message"].as_str().unwrap();
+    assert!(message.contains("delete_requirement"), "{message}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// A batch works on the graph it opened with, and replays on the one it finds.
+#[test]
+fn a_batch_places_an_anchor_that_a_conversation_deleted_meanwhile() {
+    let (dir, project, server) = fixture("follow-placement-batch");
+    cart(&server);
+    let rid = requirement(&server);
+    let mut control = crate::control::Control::load(&project, &project.out);
+    control.compile = "auto".into();
+    control.save(&project.out);
+    move_the_sentence(&dir);
+    let goal = "g:place-anchors:docs/reader.md";
+    let v = call(&server, "begin_goals", json!({"goals": [goal]}));
+    assert_eq!(v["goals"][0]["alignmentProposals"][0]["anchor"], rid, "{v}");
+    // Another edit of the conversation deletes the requirement while the batch is open.
+    let v = call(
+        &server,
+        "edit_graph",
+        json!({"edits": [{"tool": "delete_requirement",
+                          "arguments": {"id": rid, "reason": "nobody needs it"}}]}),
+    );
+    assert_eq!(v["committed"], true, "{v}");
+    let v = call(&server, "orphan_anchor", json!({"id": rid}));
+    assert_eq!(v["conflictNotices"][0]["targets"], json!([rid]), "{v}");
+    let v = call(
+        &server,
+        "done",
+        json!({"summary": "the requirement is gone",
+               "goals": [{"goal": goal, "justification": "No section states the sentence."}]}),
+    );
+    assert_eq!(v["committed"], true, "{v}");
+    let store = Store::load(&project.out);
+    assert!(store.graph.requirements.is_empty() && store.status.alignment.is_empty());
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 #[test]
 fn an_accepted_follow_up_stays_away_until_it_is_about_something_else() {
     let (dir, project, server) = fixture("follow-dismiss");

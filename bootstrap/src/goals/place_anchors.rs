@@ -2,10 +2,16 @@ use super::*;
 
 // ---- the per-goal gate helpers, over the store plus the staged work ----
 
-// Proposals a place-anchors goal leaves undecided: neither placed nor orphaned.
-pub fn undecided_proposals(staged: &[Op], proposals: &[String]) -> Vec<String> {
+// Proposals a place-anchors goal leaves undecided: still pending, and neither placed nor
+// orphaned. Mirrors docs/compiler/goals/place-anchors.md#gate.
+pub fn undecided_proposals(store: &Store, staged: &[Op], proposals: &[String]) -> Vec<String> {
+    let pending: BTreeSet<&str> = store
+        .pending_placements()
+        .map(|p| p.anchor.as_str())
+        .collect();
     proposals
         .iter()
+        .filter(|a| pending.contains(a.as_str()))
         .filter(|a| {
             !staged.iter().any(|o| {
                 matches!(o, Op::PlaceAnchor { id, .. } | Op::OrphanAnchor { id, .. } if id == *a)
@@ -251,7 +257,7 @@ impl GoalKind for PlaceAnchors {
     // Every proposal of the goal is placed or orphaned.
     // Mirrors docs/compiler/goals/place-anchors.md#gate.
     fn goal_gate(&self, cx: &GateContext) -> Option<Violation> {
-        let undecided = undecided_proposals(cx.staged, &cx.goal.proposals);
+        let undecided = undecided_proposals(cx.store, cx.staged, &cx.goal.proposals);
         (!undecided.is_empty()).then(|| {
             Violation::new(
                 "undecided-proposal",

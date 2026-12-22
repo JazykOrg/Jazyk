@@ -785,21 +785,48 @@ impl Store {
         listed.collect()
     }
 
-    // The mentions entities had only because a requirement named them, which no longer
-    // does: they go, unless the sentence itself names the entity.
+    // The mentions entities had only through a requirement, `borrowed` before a commit,
+    // that no requirement gives them after it. One whose sentence is gone goes, unless it
+    // is all that holds the entity. One whose sentence stands goes when a requirement
+    // dropped the entity, and the sentence does not name it.
     // Mirrors docs/compiler/graph.md#derived-data.
-    pub(super) fn release_mentions(&mut self, entities: &[&String], sources: &[SourceRef]) {
-        let by_reference = reference_sources(&self.graph);
-        for id in entities {
-            let live = by_reference.get(*id).map(Vec::as_slice).unwrap_or(&[]);
-            let Some(entity) = self.graph.entities.get_mut(*id) else {
+    pub(super) fn release_mentions(&mut self, borrowed: &BTreeMap<String, Vec<SourceRef>>) {
+        let live = reference_sources(&self.graph);
+        let mut released: Vec<(String, Vec<SourceRef>)> = Vec::new();
+        for (id, had) in borrowed {
+            // An absorbed entity's mentions went to the one that stands for it now.
+            let id = self.resolve_id(id);
+            let has = live.get(id).map(Vec::as_slice).unwrap_or(&[]);
+            let Some(entity) = self.graph.entities.get(id).filter(|_| had != has) else {
                 continue;
             };
-            let mut mentions = std::mem::take(&mut entity.mentions);
-            mentions.retain(|m| {
-                !sources.contains(m) || live.contains(m) || names_entity(&m.quote, entity)
-            });
-            entity.mentions = mentions;
+            let stands = |m: &&SourceRef| self.quote_locates(&m.doc, &m.section, &m.quote);
+            let lent = had
+                .iter()
+                .filter(|m| !has.contains(m) && entity.mentions.contains(m));
+            let (standing, mut gone): (Vec<&SourceRef>, Vec<&SourceRef>) = lent.partition(stands);
+            let held = || {
+                entity.provenance.is_some()
+                    || !entity.attributes.is_empty()
+                    || (entity.mentions.iter()).any(|m| !gone.contains(&m) && stands(&m))
+                    || !self.requirements_referencing(id).is_empty()
+                    || (self.graph.entities.values()).any(|e| e.parent.as_deref() == Some(id))
+            };
+            if !gone.is_empty() && !held() {
+                gone.clear();
+            }
+            gone.extend(standing.into_iter().filter(|m| {
+                !names_entity(&m.quote, entity)
+                    && (self.graph.requirements.values()).any(|r| r.sources.contains(m))
+            }));
+            if !gone.is_empty() {
+                released.push((id.to_string(), gone.into_iter().cloned().collect()));
+            }
+        }
+        for (id, lost) in released {
+            if let Some(entity) = self.graph.entities.get_mut(&id) {
+                entity.mentions.retain(|m| !lost.contains(m));
+            }
         }
     }
 
@@ -1325,6 +1352,7 @@ impl Store {
                         run.alignment
                     }
                 };
+            store.settle_placements();
             store.status.reevaluate = run.reevaluate;
             store.status.reevaluate_sources = run.reevaluate_sources;
             store.status.roots = run.roots;

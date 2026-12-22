@@ -17,6 +17,7 @@ mod journal;
 mod lock;
 mod minting;
 mod neighbors;
+mod placements;
 mod prose;
 mod read_scope;
 mod rebase;
@@ -121,6 +122,9 @@ pub enum Op {
         // What the id redirected to then; absent when it redirected nowhere.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         redirect: Option<String>,
+        // The placements that were pending for it then.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        placements: Vec<DocAlignment>,
     },
     CreateRequirement {
         id: String,

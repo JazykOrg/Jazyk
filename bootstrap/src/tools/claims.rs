@@ -3,7 +3,7 @@ use std::borrow::Cow;
 
 impl ToolSession {
     fn undecided_proposals(&self, proposals: &[String]) -> Vec<String> {
-        crate::goals::undecided_proposals(&self.staged, proposals)
+        crate::goals::undecided_proposals(&self.snapshot, &self.staged, proposals)
     }
 
     fn untouched_stale(&self, anchors: &[String]) -> Vec<String> {

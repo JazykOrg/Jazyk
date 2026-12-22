@@ -832,6 +832,71 @@ fn a_dead_mention_waits_until_its_section_is_read() {
     crate::vfs::remove_dir_all(s.out).unwrap();
 }
 
+// A quote an entity has only through a requirement goes with the requirement once its
+// document lost the sentence. When it is all that holds the entity, both wait until the
+// section is read. Mirrors docs/compiler/graph.md#derived-data.
+#[test]
+fn a_dead_quote_leaves_with_the_requirement_that_lent_it() {
+    let parse = |text: &str| {
+        let sections = crate::md::parse_sections(text);
+        BTreeMap::from([("t.md".to_string(), (hash_hex(text), sections))])
+    };
+    let mut s = Store {
+        out: own_dir("lent-mention"),
+        ..Default::default()
+    };
+    let (own, lent) = ("A Cart holds items.", "The Shelf feeds the Cart.");
+    s.sync_docs(&parse(&format!("# T\n\n{own} {lent}\n")));
+    for (id, name, mentions) in [
+        ("ent:cart", "Cart", vec![mention("t.md", "/t", own)]),
+        ("ent:shelf", "Shelf", vec![]),
+    ] {
+        let entity = Entity {
+            name: name.into(),
+            mentions,
+            ..Default::default()
+        };
+        s.graph.entities.insert(id.into(), entity);
+    }
+    let create = Op::CreateRequirement {
+        id: "req:t-1".into(),
+        requirement: Requirement {
+            statement: lent.into(),
+            entities: vec!["ent:cart".into(), "ent:shelf".into()],
+            sources: vec![mention("t.md", "/t", lent)],
+            ..Default::default()
+        },
+    };
+    s.apply(vec![create], &session());
+    let quotes = |s: &Store, id: &str| -> Vec<String> {
+        let mentions = s.graph.entities[id].mentions.iter();
+        mentions.map(|m| m.quote.clone()).collect()
+    };
+    assert_eq!(quotes(&s, "ent:cart"), [own, lent]);
+
+    // One commit takes the edited document in and deletes the requirement.
+    let delete = Op::DeleteRequirement {
+        id: "req:t-1".into(),
+        reason: "the text dropped it".into(),
+    };
+    let edit = Commit::store("chat-graph-edit").open();
+    let edited = parse(&format!("# T\n\n{own}\n"));
+    let report = s.apply_with_docs(vec![delete], &edit, &edited);
+    assert_eq!(report.applied, 1, "{:?}", report.skipped);
+    assert_eq!(quotes(&s, "ent:cart"), [own]);
+    assert_eq!(quotes(&s, "ent:shelf"), [lent]);
+
+    let read = Op::SetCoverage {
+        doc: "t.md".into(),
+        section: "/t".into(),
+        state: "covered".into(),
+        note: None,
+    };
+    s.apply(vec![read], &session());
+    assert!(!s.graph.entities.contains_key("ent:shelf"));
+    crate::vfs::remove_dir_all(s.out).unwrap();
+}
+
 // Legacy progress markers settle at the sweep even for unprocessed sections.
 // Mirrors docs/compiler/graph.md#the-sweep.
 #[test]

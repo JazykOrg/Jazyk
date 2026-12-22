@@ -231,12 +231,13 @@ midway stages neither the grouping nor any reparent).
   - An empty `edges` list takes every edge off, unless another field of the call is empty
     too ([validation and errors](#validation-and-errors)).
 - `delete_requirement({id, reason})`: allowed while views or `from` lists reference the
-  requirement; the references left dangling derive `retrace`. The sweep
-  prunes the mentions the requirement carried
-  ([garbage collection](./graph.md#garbage-collection)).
+  requirement; the references left dangling derive `retrace`. The mentions its entities had
+  through it go with it ([derived data](./graph.md#derived-data)), and so does a
+  [placement](./alignment.md#what-applies-and-what-is-proposed) that was pending for it.
 - `place_anchor({id, section, quote?, reevaluate})`: move one anchor (a requirement's
   source, or every proposed mention of an entity) to `section`, in a
-  [`place-anchors`](./goals/place-anchors.md) session only. A `quote` must locate
+  [`place-anchors`](./goals/place-anchors.md) session, or in a conversation for any
+  pending placement. A `quote` must locate
   verbatim in the section and replaces the stored one; omitted, the stored quote stays.
   An entity with several proposed mentions takes the section alone, each mention
   keeping its own quote. A placed requirement carries the mentions derived from its
@@ -246,7 +247,8 @@ midway stages neither the grouping nor any reparent).
   whose text differs from `sources/` reconciles anyway, moved statements included.
   `reevaluate: true` records pending reevaluation. The target
   `reconcile-section` goal re-reads the anchor even when the quote locates.
-  The `id` must be one of the batch's proposals (`unknown-anchor` otherwise).
+  The `id` must be one of the batch's proposals, and in a conversation one with a pending
+  placement (`unknown-anchor` otherwise).
 - `orphan_anchor({id})`: leave one proposed anchor homeless; it stays a stale anchor
   on its old document while that section still exists, for the
   [`reconcile-section`](./goals/reconcile-section.md) goal there to re-record or
@@ -1093,7 +1095,7 @@ The named errors a caller meets beyond the gates:
 - `unknown-handle`: `expand` on a closed or unknown handle; the error names the open
   handles ([expansion handles](./context.md#expansion-handles)).
 - `unknown-anchor`: `place_anchor` or `orphan_anchor` on an id outside the batch's
-  proposals.
+  proposals, or on one with no pending placement.
 - `wrong-document`: a quote from a document the reconciled section merely links to.
 - `undecided-proposal`: `done` in a `place-anchors` session with a proposal undecided.
 - `stated-entity`: `dissolve_entity` in a batch on an entity a document states; revise

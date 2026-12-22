@@ -232,3 +232,99 @@ fn an_exact_move_to_another_file_carries_coverage_and_the_source_quote() {
         .any(|m| m["from"] == "t.md#/t/rule" && m["to"] == "new.md#/destination/rule"));
     crate::vfs::remove_dir_all(store.out).unwrap();
 }
+
+// The anchor and the quote of every placement nobody decided.
+fn pending(store: &Store) -> Vec<(&str, &str)> {
+    store
+        .pending_placements()
+        .map(|p| (p.anchor.as_str(), p.quote.as_str()))
+        .collect()
+}
+
+// A placement is about one source of one node. A merge hands it on, and it goes with the
+// source and with the node. Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
+#[test]
+fn a_placement_goes_where_its_source_goes() {
+    let mut store = fixture(&[(DOC, BEFORE)]);
+    requirement(&mut store, FIRST, vec![mention(DOC, RULE, FIRST_QUOTE)]);
+    requirement(&mut store, SECOND, vec![mention(DOC, RULE, SECOND_QUOTE)]);
+    store.sync_docs(&parse(&[(DOC, MOVED)]));
+    assert_eq!(
+        pending(&store),
+        [(FIRST, FIRST_QUOTE), (SECOND, SECOND_QUOTE)]
+    );
+
+    let merge = Op::MergeRequirements {
+        keep: FIRST.into(),
+        absorb: SECOND.into(),
+        reason: "one rule".into(),
+    };
+    let report = store.apply(vec![merge], &session());
+    assert_eq!(report.applied, 1, "{:?}", report.skipped);
+    assert_eq!(
+        pending(&store),
+        [(FIRST, FIRST_QUOTE), (FIRST, SECOND_QUOTE)]
+    );
+    // It still protects the source from the sweep, whose section is gone.
+    assert_eq!(store.graph.requirements[FIRST].sources.len(), 2);
+    assert_eq!(pending(&Store::load(&store.out)), pending(&store));
+
+    let remove = Op::RemoveRequirementSource {
+        id: FIRST.into(),
+        source: mention(DOC, RULE, SECOND_QUOTE),
+        reason: "said once".into(),
+    };
+    store.apply(vec![remove], &session());
+    assert_eq!(pending(&store), [(FIRST, FIRST_QUOTE)]);
+
+    let delete = Op::DeleteRequirement {
+        id: FIRST.into(),
+        reason: "the feature is gone".into(),
+    };
+    store.apply(vec![delete], &session());
+    let saved = Store::load(&store.out);
+    assert_eq!(pending(&saved), []);
+    // Nothing holds the document's own goal back any more.
+    let board = board(&saved);
+    assert!(board.goal("g:place-anchors:t.md").is_none());
+    assert!(board.is_ready("g:reconcile-section:t.md#/t/handling"));
+    crate::vfs::remove_dir_all(store.out).unwrap();
+}
+
+// A git merge can bring a deletion and a placement together, and an older release left
+// the placement of a deleted requirement behind.
+#[test]
+fn a_load_leaves_out_a_placement_whose_source_nothing_holds() {
+    let mut store = fixture(&[(DOC, BEFORE)]);
+    requirement(&mut store, FIRST, vec![mention(DOC, RULE, FIRST_QUOTE)]);
+    requirement(&mut store, SECOND, vec![mention(DOC, RULE, SECOND_QUOTE)]);
+    store.sync_docs(&parse(&[(DOC, MOVED)]));
+    let file = crate::layout::alignment_file(&store.out);
+    let before = crate::vfs::read_to_string(&file).unwrap();
+    crate::vfs::remove_file(store.out.join("graph/requirements/req~queue-1.yaml")).unwrap();
+
+    let mut saved = Store::load(&store.out);
+    assert_eq!(pending(&saved), [(SECOND, SECOND_QUOTE)]);
+    // Reading writes nothing. The next commit does.
+    assert_eq!(crate::vfs::read_to_string(&file).unwrap(), before);
+    let note = Op::UpdateEntity {
+        id: "ent:queue".into(),
+        name: None,
+        definition: Some("Holds tickets.".into()),
+        add_aliases: Vec::new(),
+        remove_aliases: Vec::new(),
+        clear_parent: false,
+        not_about_add: Vec::new(),
+        add_mention: None,
+        stereotype: None,
+        parent: None,
+        set_attributes: None,
+        add_attributes: Vec::new(),
+        remove_attributes: Vec::new(),
+        provenance: None,
+    };
+    let report = saved.apply(vec![note], &session());
+    assert_eq!(report.applied, 1, "{:?}", report.skipped);
+    assert!(!crate::vfs::read_to_string(&file).unwrap().contains(FIRST));
+    crate::vfs::remove_dir_all(store.out).unwrap();
+}

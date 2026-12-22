@@ -371,9 +371,10 @@ Their semantics:
   `local/run.yaml` until its owning section resolves, even when the replacement
   quote locates. Older flags that recorded only a requirement ID still load. A
   commit carries those flags forward once per existing source and clears them
-  as each owning section resolves. `orphan_anchor` leaves the anchor stale. Both are
-  staged only by [`place-anchors`](./goals/place-anchors.md) sessions, which commit them
-  like any changeset. The next derivation omits the decided proposals.
+  as each owning section resolves. `orphan_anchor` leaves the anchor stale. A
+  [`place-anchors`](./goals/place-anchors.md) session stages both, and so does a
+  [conversational edit](./tools.md#conversational-graph-edits). They commit like any
+  changeset. The next derivation omits the decided proposals.
   Exact moves never reach a session: [alignment](./alignment.md) rewrites them in the
   store and journals one `align` entry per build.
 - `edit_doc_prose` rewrites one text run in one document section. It is never staged
@@ -581,8 +582,9 @@ The gates of a batch:
 - `delete_entity` is rejected while any requirement references the entity or any entity
   names it as `parent`, as the changeset leaves them so far. The error lists them.
 - Diagnostic `subjects` must exist. A `decision` diagnostic carries a `prompt`.
-- `place_anchor` and `orphan_anchor` accept only the ids in the session's proposals, and
-  a `quote` passed to `place_anchor` must locate in the target section.
+- `place_anchor` and `orphan_anchor` accept only the ids in the session's proposals, or
+  in a conversation the ids with a pending placement. A `quote` passed to `place_anchor`
+  must locate in the target section.
 - `set_coverage` with state `non-normative` requires a `note`. A placeholder note
   (`<nil>`, `none`, `n/a`) counts as absent. Restaging coverage for a section supersedes
   the earlier staged mark: one coverage mark per section per changeset.
@@ -592,7 +594,8 @@ The gates of a batch:
   node's kind, with a positive value.
 
 Batch-level gates run once more when the session calls `done`, per goal kind. In a
-`place-anchors` session, every proposal is decided (`undecided-proposal`). In a
+`place-anchors` session, every proposal that is still pending is decided
+(`undecided-proposal`). In a
 `reconcile-section` session, all quotes still locate, coverage claims only touch the
 batch's target sections, every stale anchor in the batch is addressed (its quote locates
 again, or a staged mutation re-records it under its natural key, revises it, or deletes
@@ -634,9 +637,13 @@ from the facts because it is a function of them.
   (deduplicated). An entity reused by reference accumulates cross-document presence
   without an explicit `upsert_entity` call. These mentions are derived: an entity file
   omits them and a load adds them back ([node files](#node-files)), so a new
-  requirement never rewrites the files of the entities it names. An entity taken off a
-  requirement loses the mention with it, unless the sentence names the entity by its name
-  or an alias.
+  requirement never rewrites the files of the entities it names.
+- A derived mention leaves with what gave it:
+  - An entity taken off a requirement loses the mention with it, unless the sentence names
+    the entity by its name or an alias.
+  - A requirement that is deleted, or that gives a source up, takes along the mentions of a
+    sentence its document no longer holds. One that is all that holds its entity stays, so
+    the [sweep](#the-sweep) decides about both together.
 - Limit counts: requirements per entity, children per entity (the scope root's
   parentless entities counted under the same limit, the record written on
   `scope:<scope>`), members and rendered edges per view, participants per sequence

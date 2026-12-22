@@ -235,6 +235,8 @@ acted on an answer. It leaves the lists and the counts.
   [fifty edits](./graph.md#budgets-and-thresholds). The copies are never committed to a
   repository.
 - A node that changed again since then is left alone. The reply lists it under `kept`.
+- A [placement](./alignment.md#what-applies-and-what-is-proposed) that was pending for a
+  node comes back with it.
 - A revert is an edit like any other. It commits a generation, reports its follow-ups,
   and can be reverted.
 - Documents and code revert through git. `documents` lists the ones the edit also wrote.

@@ -211,6 +211,11 @@ impl Store {
         // A conversational edit lands what the graph can represent and reports what it
         // broke. Mirrors docs/compiler/graph.md#validation-gates.
         let open = commit.policy.open();
+        let pending_before = if open {
+            self.status.alignment.clone()
+        } else {
+            Vec::new()
+        };
         let generation = self.status.generation + 1;
         let build = format!("g{}", generation);
         let mut remap: BTreeMap<String, String> = BTreeMap::new();
@@ -260,8 +265,22 @@ impl Store {
         let (mut ops, classifications): (Vec<_>, Vec<_>) = ops
             .into_iter()
             .partition(|op| !matches!(op, Op::ClassifyInput { .. }));
-        let cached_mentions = (!classifications.is_empty()).then(|| reference_sources(&self.graph));
         ops.extend(classifications);
+        // The mentions entities have through a requirement, when an op can end one.
+        let borrowed = ops
+            .iter()
+            .any(|op| {
+                matches!(
+                    op,
+                    Op::ClassifyInput { .. }
+                        | Op::UpdateRequirement { .. }
+                        | Op::RemoveRequirementSource { .. }
+                        | Op::MergeRequirements { .. }
+                        | Op::DeleteRequirement { .. }
+                        | Op::RestoreNode { .. }
+                )
+            })
+            .then(|| reference_sources(&self.graph));
         // The old text must still stand in the stored section, or the document moved
         // underneath the edit and the whole pair skips: a document edited underneath
         // loses the edit, never its consistency.
@@ -891,28 +910,37 @@ impl Store {
                         reason,
                     });
                 }
-                Op::RestoreNode { id, node, redirect } => {
-                    match self.restore_node(&id, node.as_ref(), redirect.as_deref(), &build) {
-                        Ok(change) => {
-                            rejoined = true;
-                            match (change, id_kind(&id)) {
-                                (Restored::Gone, _) => dirt.deleted(&id, m),
-                                (_, "entity") => dirt.entity(&id, m, "fields"),
-                                (Restored::Created, "requirement" | "criterion") => {
-                                    dirt.created(&id, m)
-                                }
-                                (_, "requirement" | "criterion") => dirt.revised(&id, m, "fields"),
-                                _ => {}
+                Op::RestoreNode {
+                    id,
+                    node,
+                    redirect,
+                    placements,
+                } => match self.restore_node(&id, node.as_ref(), redirect.as_deref(), &build) {
+                    Ok(change) => {
+                        rejoined = true;
+                        self.restore_placements(&placements);
+                        match (change, id_kind(&id)) {
+                            (Restored::Gone, _) => dirt.deleted(&id, m),
+                            (_, "entity") => dirt.entity(&id, m, "fields"),
+                            (Restored::Created, "requirement" | "criterion") => {
+                                dirt.created(&id, m)
                             }
-                            if let Some(r) = self.graph.requirements.get(&id) {
-                                dirt.entities(r.entities.iter(), m);
-                                dirt.named(&id, m);
-                            }
-                            applied.push(Op::RestoreNode { id, node, redirect });
+                            (_, "requirement" | "criterion") => dirt.revised(&id, m, "fields"),
+                            _ => {}
                         }
-                        Err(why) => skipped.push(format!("restore_node {}: {}", id, why)),
+                        if let Some(r) = self.graph.requirements.get(&id) {
+                            dirt.entities(r.entities.iter(), m);
+                            dirt.named(&id, m);
+                        }
+                        applied.push(Op::RestoreNode {
+                            id,
+                            node,
+                            redirect,
+                            placements,
+                        });
                     }
-                }
+                    Err(why) => skipped.push(format!("restore_node {}: {}", id, why)),
+                },
                 Op::CreateRequirement {
                     id,
                     mut requirement,
@@ -1246,7 +1274,6 @@ impl Store {
                     let before: Vec<String> = r.entities.clone();
                     let edges_before = r.edges.clone();
                     let statement_before = r.statement.clone();
-                    let sources_before = r.sources.clone();
                     if let Some(e) = &statement {
                         if normalize_statement(&r.statement) != normalize_statement(e) {
                             dirt.revised(&rid, m, "fields");
@@ -1333,10 +1360,6 @@ impl Store {
                         }
                     }
                     dirt.named(&rid, m);
-                    let left: Vec<&String> = before.iter().filter(|e| !after.contains(e)).collect();
-                    if !left.is_empty() {
-                        self.release_mentions(&left, &sources_before);
-                    }
                     applied.push(Op::UpdateRequirement {
                         id: rid,
                         statement,
@@ -2696,7 +2719,7 @@ impl Store {
                     // Entity files omit requirement-derived mentions. The loaded
                     // cache must follow quote retractions and relocations in this
                     // changeset before the provenance gate examines it.
-                    if let Some(cached) = &cached_mentions {
+                    if let Some(cached) = &borrowed {
                         let current = reference_sources(&self.graph);
                         for (id, prior) in cached {
                             if let Some(entity) = self.graph.entities.get_mut(id) {
@@ -2791,6 +2814,9 @@ impl Store {
             self.settle_parents();
             let roots = self.status.roots.clone();
             normalize_mentions(&mut self.graph, &self.docs, &roots, true);
+        }
+        if let Some(borrowed) = &borrowed {
+            self.release_mentions(borrowed);
         }
 
         // Deletion propagation: the ops above may have removed diagnostic subjects, view
@@ -2988,8 +3014,9 @@ impl Store {
             self.push_stale_anchor(&mut batch, *m, section, anchor);
         }
 
-        // A decided proposal leaves its document's alignment block; an emptied block
-        // goes. A resolved place-anchors goal clears its document's block outright.
+        // A decided proposal leaves its document's alignment block, and so does one whose
+        // source this commit took away; an emptied block goes. A resolved place-anchors
+        // goal clears its document's block outright.
         let decided: Vec<(String, String, String)> = applied
             .iter()
             .filter_map(|o| match o {
@@ -3008,7 +3035,7 @@ impl Store {
                 })
             });
         }
-        self.status.alignment.retain(|b| !b.proposals.is_empty());
+        self.settle_placements();
         let resolved_targets: Vec<(&str, &str)> = commit
             .resolved
             .iter()
@@ -3194,7 +3221,13 @@ impl Store {
         // The copies a revert restores, taken after the sweep so they cover it.
         // Mirrors docs/compiler/follow-ups.md#undo.
         if open {
-            self.keep_undo(&recovery_before, generation, commit, &applied);
+            self.keep_undo(
+                &recovery_before,
+                &pending_before,
+                generation,
+                commit,
+                &applied,
+            );
         }
         if doc_sync.entries.is_empty() && finishes_requested_work(commit) {
             crate::control::carry_generate(

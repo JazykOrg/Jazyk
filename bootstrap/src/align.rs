@@ -359,6 +359,13 @@ fn stays(from: &str, candidates: &[AnchorCandidate]) -> bool {
         && !candidates.iter().any(|c| c.quote_locates)
 }
 
+// The anchors of one section, by the reference a placement writes.
+pub(crate) fn anchors_at(graph: &Graph, section: &str) -> Vec<(String, String)> {
+    split_section_ref(section)
+        .map(|(doc, section)| anchors_in(graph, &Full::new(&doc, &section)))
+        .unwrap_or_default()
+}
+
 // Every anchor sourced from one old section: requirement ids by source, entity ids by
 // mention, each with the quote it carries. A mention that coincides with a requirement's
 // source was derived from it at commit and follows the requirement when it is placed;

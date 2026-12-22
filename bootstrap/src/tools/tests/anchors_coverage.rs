@@ -380,6 +380,38 @@ fn align_done_rejects_an_undecided_proposal() {
     assert_eq!(s.staged.len(), 2);
 }
 
+// Another edit can take the requirement of a proposal away while a batch lists it.
+// Mirrors docs/compiler/goals/place-anchors.md#gate.
+#[test]
+fn a_proposal_that_is_not_pending_any_more_needs_no_decision() {
+    let mut s = align_session();
+    s.snapshot.graph.requirements.remove("req:shop-2");
+    for block in &mut s.snapshot.status.alignment {
+        block.proposals.retain(|p| p.anchor != "req:shop-2");
+    }
+    let err = s
+        .dispatch("orphan_anchor", &json!({"id": "req:shop-2"}))
+        .unwrap_err();
+    assert_eq!(err.rule, "unknown-anchor");
+    assert!(
+        err.message.contains("nothing is left to decide"),
+        "{}",
+        err.message
+    );
+    let claim =
+        json!({"goal": "g:place-anchors:shop.md", "justification": "Both proposals decided."});
+    let err = s.dispatch("mark_goal_done", &claim).unwrap_err();
+    assert!(
+        err.message.contains("req:shop-1") && !err.message.contains("req:shop-2"),
+        "{}",
+        err.message
+    );
+    s.dispatch("orphan_anchor", &json!({"id": "req:shop-1"}))
+        .unwrap();
+    s.dispatch("mark_goal_done", &claim).unwrap();
+    assert!(s.dispatch("done", &json!({"summary": "x"})).is_ok());
+}
+
 #[test]
 fn place_anchor_gates_quote_and_section_and_rejects_strangers() {
     let mut s = align_session();

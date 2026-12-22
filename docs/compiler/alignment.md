@@ -154,6 +154,14 @@ protection and ordinary stale-source rules apply.
 Placement or orphaning clears the exact decided source. Pending sources require
 an explicit placement even when a candidate section moves mechanically again.
 
+A placement is about one source of one node, and it goes when that source goes:
+
+- An edit that deletes the node, removes the source, or records its quote anew takes the
+  placement along.
+- A merge hands the placement to the node that took the source over.
+- A [revert](./follow-ups.md#undo) that puts the source back makes it pending again.
+- A load leaves out a placement whose source no node holds, e.g. after a git merge.
+
 On an older checkout, local pending proposals remain readable and enter the
 canonical record on the next save. If two Git branches change that record
 incompatibly, the merge reports a conflict.
@@ -177,7 +185,9 @@ anchor:
   anchor on its old document.
 
 The session only places anchors and sets their state. Extraction, revision, and deletion
-stay with `reconcile-section`; judgment stays with the review goals. The page
+stay with `reconcile-section`; judgment stays with the review goals. A
+[conversational edit](./tools.md#conversational-graph-edits) can decide a pending
+placement with the same two tools, without the goal. The page
 [place-anchors](./goals/place-anchors.md) states exactly what the model sees.
 
 The `place-anchors` goals sit in [readiness tier 0](./reconciler.md#readiness), all

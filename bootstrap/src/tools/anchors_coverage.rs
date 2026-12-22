@@ -76,25 +76,53 @@ impl ToolSession {
 
     pub(super) fn anchor_tool(&mut self, name: &str, args: &Value) -> Result<Value, ToolError> {
         let raw = Self::str_arg(args, "id")?;
-        let scope_proposals = self.scope.proposals();
-        let id = self
-            .canon_entity_id(&raw)
-            .filter(|i| scope_proposals.contains(i))
-            .or_else(|| {
-                self.canon_req_id(&raw)
-                    .ok()
-                    .filter(|i| scope_proposals.contains(i))
-            })
-            .ok_or_else(|| {
-                ToolError::new(
-                    "unknown-anchor",
-                    format!(
-                        "`{}` is not one of this batch's proposals ({}); decide only the anchors the goal lists",
-                        raw,
-                        scope_proposals.join(", ")
-                    ),
+        // A batch decides the placements its goals list, a conversation any pending one.
+        // Mirrors docs/compiler/graph.md#validation-gates.
+        let batch = !self.scope.goals.is_empty();
+        let listed: Vec<String> = if batch {
+            self.scope.proposals()
+        } else {
+            let pending = self.snapshot.pending_placements();
+            pending.map(|p| p.anchor.clone()).collect()
+        };
+        let nothing_pending = |id: &str| {
+            let text = if batch {
+                format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/tools-anchors_coverage/no-pending-placement.md"
+                    )),
+                    id
                 )
-            })?;
+            } else {
+                format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/tools-anchors_coverage/no-pending-placement-chat.md"
+                    )),
+                    id
+                )
+            };
+            ToolError::new("unknown-anchor", text)
+        };
+        let live = self.canon_entity_id(&raw).into_iter();
+        let Some(id) = live
+            .chain(self.canon_req_id(&raw).ok())
+            .find(|id| listed.contains(id))
+        else {
+            // An edit since the batch opened can have deleted what the goal still lists.
+            if !batch || listed.contains(&raw) {
+                return Err(nothing_pending(&raw));
+            }
+            return Err(ToolError::new(
+                "unknown-anchor",
+                format!(
+                    "`{}` is not one of this batch's proposals ({}); decide only the anchors the goal lists",
+                    raw,
+                    listed.join(", ")
+                ),
+            ));
+        };
         // The proposals name the anchor's old location and quote; the op carries
         // them so the store can tell one entity mention from another. An entity
         // with several proposed mentions is decided in one call: every one of
@@ -113,7 +141,7 @@ impl ToolSession {
             .status
             .alignment
             .iter()
-            .filter(|b| Some(&b.doc) == pdoc.as_ref())
+            .filter(|b| !batch || Some(&b.doc) == pdoc.as_ref())
             .flat_map(|b| b.proposals.iter())
             .filter(|p| p.anchor == id)
             .filter(|p| {
@@ -130,10 +158,7 @@ impl ToolSession {
             ));
         }
         if proposals.is_empty() {
-            return Err(ToolError::new(
-                "unknown-anchor",
-                format!("no pending proposal for `{}`", id),
-            ));
+            return Err(nothing_pending(&id));
         }
         let mut froms: Vec<SourceRef> = Vec::new();
         for p in &proposals {

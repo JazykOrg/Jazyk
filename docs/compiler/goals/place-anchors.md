@@ -67,6 +67,9 @@ Every proposal computed for the document is decided, by a `place_anchor` or
 - `mark_goal_done({goal, justification})` is validated against the block plus what the
   session has staged. While one proposal is undecided the claim is rejected with
   `undecided-proposal`, naming each one.
+- A proposal counts only while it is pending. One whose requirement another edit deleted
+  since the batch opened needs no decision
+  ([what is proposed](../alignment.md#what-applies-and-what-is-proposed)).
 - `done` runs the same gate over every goal in the batch
   ([validation gates](../graph.md#validation-gates)), on top of the per-mutation gates:
   a replacement `quote` supplied to `place_anchor` must locate whitespace-insensitively

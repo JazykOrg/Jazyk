@@ -13,6 +13,9 @@ pub struct UndoNode {
     // What the id redirected to before the edit.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub redirect: Option<String>,
+    // The placements that were pending for it and left with the edit.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub placements: Vec<DocAlignment>,
     pub after: String,
 }
 
@@ -142,10 +145,12 @@ pub fn revertable(out: &Path) -> Vec<u64> {
 }
 
 impl Store {
-    // Keep a copy of every node the edit changed, for the latest edits only.
+    // Keep a copy of every node the edit changed, for the latest edits only. `pending` is
+    // the alignment the edit found, which can be newer than `before`.
     pub(super) fn keep_undo(
         &self,
         before: &Store,
+        pending: &[DocAlignment],
         generation: u64,
         commit: &Commit,
         applied: &[Op],
@@ -179,6 +184,7 @@ impl Store {
                     after: is.hash(&id),
                     before: node,
                     redirect,
+                    placements: self.placements_gone(pending, &id),
                     id,
                 })
             })
@@ -235,6 +241,7 @@ impl Store {
                 id: n.id,
                 node: n.before,
                 redirect: n.redirect,
+                placements: n.placements,
             });
         }
         Ok(plan)

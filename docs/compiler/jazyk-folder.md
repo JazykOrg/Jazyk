@@ -433,7 +433,7 @@ What this machine's runs leave behind. A fresh clone has none of it and works wi
 | `runs/<run>.yaml` | One running build's progress: its sessions in flight, its session count and spend, and the goals it parked so far ([a build's progress](./graph.md#a-builds-progress)). Deleted when the build ends; swept when its build has no live open entry. | YAML |
 | `control.yaml` | Workflow modes and the releases this operator approved ([control plane](./control-plane.md#modes-and-releases)). | YAML |
 | `journal/g<N>.yaml` | One entry per commit on this machine: its mutations, the goals it resolved, its cost ([journal](./graph.md#journal)). What `jazyk explain`, `ripple`, and the cost report read. | YAML |
-| `undo/g<N>.yaml` | The nodes one conversational graph edit changed, as they were before it. What [`revert`](./follow-ups.md#undo) restores. The latest fifty are kept. | YAML |
+| `undo/g<N>.yaml` | The nodes one conversational graph edit changed, as they were before it, with the placements pending for them. What [`revert`](./follow-ups.md#undo) restores. The latest fifty are kept. | YAML |
 | `workers/<id>.yaml`, `open/<task>~<worker>.yaml` | Who is attached, and what each has open (goal batches, ledger rows, build runs), for information only ([workers and open work](./control-plane.md#workers-and-open-work)). | YAML |
 | `decompile/drafts.yaml` | Draft documents awaiting the owner ([decompile](../consumers/decompile.md)). | YAML |
 | `deliverable-baseline/` | Deliverable files as they were before a generation run touched them ([gen](../consumers/gen.md)). | files |

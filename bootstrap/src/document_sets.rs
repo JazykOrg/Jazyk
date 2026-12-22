@@ -503,7 +503,9 @@ impl Workspace {
         let (board, (behind, generation, verdict, has_graph)) =
             crate::board::Board::compute_with_committed(&p, &p.out, |store, _, _| committed(store));
         let counts = board.counts();
-        let dirty = behind || counts.open > 0 || counts.failed > 0;
+        // The store can hold the text of a section nobody has read: a graph edit or a
+        // release brings it in. Mirrors docs/compiler/document-sets.md#dirty-state-and-execution.
+        let dirty = behind || counts.open > 0 || counts.unread > 0 || counts.failed > 0;
         json!({"id": set.id, "name": set.name, "docs": set.docs, "roots": set.roots, "source": set.source,
             "documents": docs, "sourceFiles": source, "dirty": dirty,
             "state": if docs.is_empty() { "empty" } else if dirty { "dirty" } else { "clean" },
@@ -1892,6 +1894,30 @@ mod tests {
         assert_eq!(saved["sets"][0]["state"], "empty");
         let hash = Workspace::load(&f.0).unwrap().hash;
         assert!(edit(&f.0, &json!({"baseHash":hash,"set":{"id":"ds_b","name":"Only exclusions","docs":["!docs/a.md"]}}), false).is_err());
+    }
+
+    // A generate release brings the documents into the store. Nobody has read them, so the
+    // set still needs its compile. Mirrors docs/compiler/document-sets.md#dirty-state-and-execution.
+    #[test]
+    fn a_set_with_unread_sections_needs_compile() {
+        let f = Fixture::new();
+        f.add("ds_a", "A", &["docs/a.md"]);
+        let project = Workspace::load(&f.0)
+            .unwrap()
+            .resolve(Some("ds_a"))
+            .unwrap();
+        crate::control::release(&project, &project.out, Some("generate"));
+        let store = crate::store::Store::load(&project.out);
+        assert_eq!(
+            store.docs["docs/a.md"].content_hash,
+            crate::control::current_doc_hashes(&project)["docs/a.md"]
+        );
+        let summary = Workspace::load(&f.0).unwrap().summary();
+        let set = &summary["sets"][0];
+        assert!(set["counts"]["unread"].as_u64().unwrap() > 0, "{set}");
+        assert_eq!(set["counts"]["open"], 0, "{set}");
+        assert_eq!(set["dirty"], true, "{set}");
+        assert_eq!(set["state"], "dirty", "{set}");
     }
 
     #[test]

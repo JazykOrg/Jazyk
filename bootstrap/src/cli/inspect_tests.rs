@@ -15,7 +15,7 @@ fn status_without_a_set_is_one_line_per_set() {
         {"name": "Orders", "state": "dirty", "generation": 4, "verdict": {"state": "in-progress"},
          "counts": {"open": 4, "ready": 1, "parked": 1, "failed": 4}, "warnings": ["No files match x/**"]},
         {"name": "Notes", "state": "dirty", "generation": 0, "verdict": {"state": ""},
-         "counts": {"blocked": 12, "gated": 12}, "warnings": []},
+         "counts": {"blocked": 14, "gated": 14, "unread": 12}, "warnings": []},
         {"name": "Cloned", "state": "dirty", "generation": 0, "verdict": {"state": ""},
          "hasGraph": true, "counts": {"open": 3, "ready": 3}, "warnings": []},
         {"name": "Empty", "state": "clean", "generation": 1, "verdict": {"state": "converged"},
@@ -26,7 +26,7 @@ fn status_without_a_set_is_one_line_per_set() {
         "Documents: clean, generation 32, verdict converged; 31 on request, 2 for a person\n\
          Orders: dirty, generation 4, verdict in-progress; 1 ready, 2 waiting, 1 parked, 4 failed\n  \
          warning: No files match x/**\n\
-         Notes: not compiled (optional: `jazyk compile` starts model sessions); 12 on request\n\
+         Notes: not compiled (optional: `jazyk compile` starts model sessions); 12 to compile, 2 on request\n\
          Cloned: holds a graph, no build here yet; 3 ready\n\
          Empty: clean, generation 1, verdict converged\n"
     );

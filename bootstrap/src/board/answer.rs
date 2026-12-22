@@ -160,7 +160,7 @@ impl Board {
             })
             .collect();
         full["notReady"] = json!({"byKind": by_kind, "byReason": waiting});
-        full["countsNote"] = json!("open, ready, parked, and failed count mandatory goals; optional counts the rest; by_class and by_kind include both; blocked are the goals waiting on a release or a human answer, gated the subset a release opens");
+        full["countsNote"] = json!("open, ready, parked, and failed count mandatory goals; optional counts the rest; by_class and by_kind include both; blocked are the goals waiting on a release or a human answer, gated the subset a release opens, unread the gated ones with a changed section nobody has read");
         full["note"] = json!(match full.get("note").and_then(Value::as_str) {
             Some(n) => format!(
                 "{}; goals {{full: true}} lists every goal with its hints",
@@ -171,11 +171,20 @@ impl Board {
         full
     }
 
+    // What an agent is told while changed sections wait for their compile release.
+    // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+    pub fn compile_gated(&self) -> Option<String> {
+        let unread = self.unread();
+        (unread > 0)
+            .then(|| crate::mcp::SERVING.fill("compile-gated", &[("count", &unread.to_string())]))
+    }
+
     // The `goals` reply: every goal with readiness, the batches the scheduler would
     // form, the counts, and the verdict with the diagnostic counts once the graph
     // reflects the documents. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
     pub fn answer(&self) -> Value {
         let counts = self.counts();
+        let gated = self.compile_gated();
         let mut v = json!({
             "generation": self.generation,
             "goals": self.goals.iter().map(|g| self.goal_json(g)).collect::<Vec<_>>(),
@@ -185,7 +194,8 @@ impl Board {
         // No mandatory goal open: the verdict stands, and any batch still listed holds
         // optional goals only. Say so, since a reader once weighed "converged" against
         // a next line inviting a claim (docs/frontends/mcp.md#compilation-over-mcp).
-        if self.open_mandatory() == 0 {
+        // Unread sections come before all of it: nothing reflects them yet.
+        if self.open_mandatory() == 0 && gated.is_none() {
             v["verdict"] = json!(self.verdict.to_string());
             if let Some(b) = self.batches.first() {
                 let optional: usize = self.batches.iter().map(|b| b.goals.len()).sum();
@@ -206,15 +216,19 @@ impl Board {
             // What is left judges or restructures a graph that reflects the documents.
             // Mirrors docs/compiler/compilation.md#convergence.
             let verdict = self.verdict();
-            let mut notes = Vec::new();
-            if verdict.converged() {
+            let waits = gated.is_some();
+            let mut notes: Vec<String> = gated.into_iter().collect();
+            if verdict.converged() || waits {
                 v["verdict"] = json!(verdict.to_string());
+            }
+            if verdict.converged() {
                 notes.push(
                     crate::mcp::SERVING
                         .fill("backlog-left", &[("count", &counts.backlog.to_string())]),
                 );
             }
             match self.batches.first() {
+                None if waits => {}
                 None => notes.push("no goal is ready; blockedBy says why".to_string()),
                 Some(b) => {
                     v["next"] = json!(format!("begin_goals claims the next batch ({})", b.id));

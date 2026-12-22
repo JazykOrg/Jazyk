@@ -491,6 +491,7 @@ mod tests {
                 ("compile-incomplete", &["failed"]),
                 ("compile-converged", &[]),
                 ("backlog-left", &["count"]),
+                ("compile-gated", &["count"]),
                 ("optional-ready", &["count"]),
                 ("generation-ready", &["count"]),
                 ("nothing-pending", &[]),

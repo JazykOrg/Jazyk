@@ -219,6 +219,13 @@ impl McpServer {
                 break;
             }
         }
+        self.changes_reply(changed, changed_docs)
+    }
+
+    // What the poll answers once it stops waiting: the board as it stands now.
+    // Mirrors docs/frontends/mcp.md#the-work-loop.
+    pub(super) fn changes_reply(&self, changed: bool, changed_docs: Vec<String>) -> Value {
+        let gs = self.current_gen_settings();
         let board = crate::board::Board::compute(&self.current_project(), &self.out);
         let c = crate::control::Control::load(&self.current_project(), &self.out);
         let graph_kinds = crate::board::Board::graph_kinds();
@@ -232,8 +239,10 @@ impl McpServer {
         let counts = board.counts();
         let store = Store::load(&self.out);
         // Stale: documents changed but not yet reconciled, visible as open tier 0/1
-        // goals on the derived board (docs/frontends/mcp.md#the-work-loop).
-        let graph_stale = board.open_of(&["place-anchors", "reconcile-section"]) > 0;
+        // goals on the derived board, or as ones a release holds
+        // (docs/frontends/mcp.md#the-work-loop).
+        let graph_stale =
+            board.open_of(&["place-anchors", "reconcile-section"]) + counts.unread > 0;
         json!({
             "changed": changed,
             "changedDocs": changed_docs,

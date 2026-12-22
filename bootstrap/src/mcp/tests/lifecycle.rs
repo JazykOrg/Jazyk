@@ -295,6 +295,79 @@ fn begin_goals_exposes_pending_reevaluation_for_its_section() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// In a `manual` project changed sections wait for their compile. The serving says so, names
+// the release, and never calls such a graph converged, whatever brought the text into the
+// store. Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+#[test]
+fn unread_sections_are_reported_until_their_release() {
+    let (dir, project, server) = super::graph_edits::fixture("unread-sections");
+    let out = project.out.clone();
+    let call = |name: &str, arguments: Value| {
+        let reply = server
+            .handle("tools/call", &json!({"name": name, "arguments": arguments}))
+            .unwrap();
+        serde_json::from_str::<Value>(reply["content"][0]["text"].as_str().unwrap()).unwrap()
+    };
+    let says_unread = |board: &Value| {
+        let waiting = board["counts"]["unread"].as_u64().unwrap();
+        let backlog = board["counts"]["backlog"].as_u64().unwrap();
+        assert!(waiting > 0, "{board}");
+        let verdict = board["verdict"].as_str().unwrap();
+        assert!(
+            verdict.starts_with(&format!("incomplete: {} open", waiting + backlog)),
+            "{board}"
+        );
+        let note = board["note"].as_str().unwrap();
+        assert!(note.contains("release_work"), "{note}");
+        assert!(!note.contains("graph reflects the docs"), "{note}");
+        // Listing the board settles nothing: no verdict is on record afterwards.
+        assert!(Store::load(&out).status.verdict.is_empty());
+    };
+    says_unread(&call("goals", json!({})));
+    says_unread(&call("goals", json!({"full": true})));
+    let refused = call("begin_goals", json!({}));
+    assert_eq!(refused["error"]["rule"], "awaiting-release", "{refused}");
+    let message = refused["error"]["message"].as_str().unwrap();
+    assert!(message.contains("release_work"), "{message}");
+    assert_eq!(refused["batches"], json!([]));
+    let goal = crate::board::Board::compute(&project, &out)
+        .gated
+        .into_iter()
+        .find(|id| id.starts_with("g:reconcile-section:"))
+        .unwrap();
+    let named = call("begin_goals", json!({"goals": [goal]}));
+    assert_eq!(named["error"]["rule"], "awaiting-release", "{named}");
+    assert_eq!(named["error"]["unavailableGoals"][0]["id"], json!(goal));
+    assert_eq!(server.changes_reply(false, vec![])["graphStale"], true);
+    // Refused calls and reads left the store as it was.
+    let store = Store::load(&out);
+    assert_eq!(store.status.generation, 0);
+    assert!(store.docs.is_empty());
+
+    // A conversational edit brings the text into the store and opens a judgment. The
+    // sections stay unread beside it.
+    super::graph_edits::cart(&server);
+    assert!(!Store::load(&out).docs.is_empty());
+    let board = call("goals", json!({}));
+    says_unread(&board);
+    assert_eq!(board["counts"]["backlog"], 1, "{board}");
+    assert!(board["next"].as_str().unwrap().starts_with("begin_goals"));
+
+    // Work counts under the release that opens it: the criteria are not a compile's.
+    let gated = || {
+        let gen = crate::gen::GenSettings::resolve(&project);
+        let control = crate::control::Control::load(&project, &out);
+        crate::webapi::workers::workers_snapshot(&project, &out, &gen, &control)["gated"].clone()
+    };
+    assert_eq!(gated()["compile"], board["counts"]["unread"]);
+    crate::control::release(&project, &out, Some("compile"));
+    assert_eq!(gated()["compile"], 0);
+    let opened = call("begin_goals", json!({}));
+    assert!(opened["error"].is_null(), "{opened}");
+    call("abandon_goals", json!({"reason": "test complete"}));
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 #[test]
 fn done_rechecks_compile_release_for_open_reconcile_batch() {
     let dir = bare_dir("done-rechecks-release");

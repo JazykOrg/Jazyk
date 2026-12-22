@@ -72,6 +72,8 @@ pub struct Counts {
     pub optional: usize,
     pub ready: usize,
     pub gated: usize,
+    // The gated goals that still have to read a changed section or document.
+    pub unread: usize,
     pub claimed: usize,
     pub by_class: BTreeMap<String, usize>,
     pub by_kind: BTreeMap<String, usize>,

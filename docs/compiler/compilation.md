@@ -354,15 +354,21 @@ The verdict in `local/build.yaml` is
 `verdict: {state, open, backlog, failed, blocked, optional}`:
 
 - `converged` when the graph reflects the documents and nothing failed: no extraction
-  goal ([tiers](./reconciler.md#tiers) 0 and 1) is open or parked, and no mandatory goal
-  of either class failed. The counts ride with it: `backlog`, `blocked` (goals waiting
-  on a human: unanswered prompts, ratification proposals, gated releases), and
+  goal ([tiers](./reconciler.md#tiers) 0 and 1) is open, parked, or waiting for a
+  [release](./control-plane.md#modes-and-releases), and no mandatory goal of either
+  class failed. The counts ride with it: `backlog`, `blocked` (goals waiting on a
+  human: unanswered prompts, ratification proposals, gated ledger work), and
   `optional` (standing advice). Printed as
   `converged, 12 backlog, 2 blocked, 1 optional advised`.
 - `incomplete` otherwise, with `open` (open mandatory goals, those this build parked
-  included), `backlog`, `failed` (open `goal-failed` diagnostics on mandatory work),
-  `blocked`, and `optional`. Printed as
+  included, and the unread sections below), `backlog`, `failed` (open `goal-failed`
+  diagnostics on mandatory work), `blocked`, and `optional`. Printed as
   `incomplete: 15 open (12 backlog), 1 failed, 2 blocked, 5 optional advised`.
+
+A changed section is unread while its compile waits for a release. The verdict counts it
+under `open`, never under `blocked`, because the graph does not reflect it. An agent asked
+to compile a `manual` project once read `converged, 12 blocked` and "the graph reflects
+the docs". It stopped, and none of the twelve sections had been read.
 
 The backlog is the part of `open` that is not extraction: judgment, diagram reviews,
 restructuring over a hard limit, and released ledger work. A build works through it like

@@ -110,9 +110,10 @@ GUI shows the next batch's prompt before the release
 Gated work is visible everywhere but actionable nowhere: the board renders the block
 with the release that would lift it, `begin_goals` refuses a blocked goal with an
 `awaiting-release` error naming that release, and the notices `monitor` prints say
-"awaiting release" instead of prompting the agent to begin. Blocked goals count in the
-[verdict](./compilation.md#convergence) as `blocked` and never hold a
-[cone](./reconciler.md#cones).
+"awaiting release" instead of prompting the agent to begin. A gated extraction goal
+counts in the [verdict](./compilation.md#convergence) as `open`: its section is unread, so
+the graph has not converged. Every other blocked goal counts as `blocked`. None of them
+holds a [cone](./reconciler.md#cones).
 
 Control Plane: The Control Plane records workflow policy and releases and tells engine workers and frontends what work is authorized and active.
 

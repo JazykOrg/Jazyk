@@ -79,9 +79,10 @@ Use when the user asks to compile, reconcile, or build the semantic graph.
 - Criteria, binding, and generation are not part of a compile. They start when the
   user asks for them. A gap between the documents and the code is no reason to start
   them.
-- An `awaiting release` result is a gate. Use `release_work` only when the user
-  authorized that stage and the tool is available. Human decisions and paid
-  actions still need their own authority. Never edit the control files.
+- An `awaiting release` result is a gate, e.g. for changed sections nobody has read yet.
+  A request to compile authorizes the compile stage: call `release_work` with it, then
+  `begin_goals`. Without such a request or without the tool, report what waits. Human
+  decisions and paid actions still need their own authority. Never edit the control files.
 - If this serving cannot run compilation, identify the available CLI or UI build
   path. Do not claim that merely reading this skill enables a build.
 - Report the actual verdict, the backlog, failed and parked goals, diagnostics, and

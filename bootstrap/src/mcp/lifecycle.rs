@@ -125,8 +125,10 @@ impl McpServer {
         // An empty board with a stale `incomplete` verdict settles here: the tail is
         // deterministic and idempotent, and a lister that finds nothing to do may as
         // well say so truthfully. A dangling judged diagnostic settles the same way.
+        // Sections that wait for their release leave nothing to settle.
+        let settles = !board.verdict.converged() && board.unread() == 0;
         if board.open_mandatory() == 0
-            && (!board.verdict.converged() || board.dangling_diags)
+            && (settles || board.dangling_diags)
             && self.open.lock().unwrap().is_none()
         {
             let mut s = Store::load(&self.out);
@@ -187,6 +189,18 @@ impl McpServer {
         )
     }
 
+    // An opened batch writes the pending document edits it was derived from, unless
+    // another commit moved the store since: that one brought them in. A refused call
+    // writes nothing. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+    fn journal_pending_docs(&self, pending: &Option<(u64, crate::reconcile::ParsedDocs)>) {
+        if let Some((generation, parsed)) = pending {
+            let mut current = Store::load_read_only(&self.out);
+            if current.load_errors.is_empty() && current.status.generation == *generation {
+                current.sync_docs(parsed);
+            }
+        }
+    }
+
     pub(super) fn begin_goals(&self, params: &Value) -> Value {
         let args = &params["arguments"];
         let exact = args.get("reviewScope");
@@ -236,17 +250,18 @@ impl McpServer {
             }
         } else {
             let mut store = Store::load(&self.out);
+            let committed = store.status.generation;
             let project = self.current_project();
             let (parsed, _) = crate::reconcile::parse_all(&project);
-            store.sync_docs(&parsed);
+            store.sync_docs_in_memory(&parsed);
             let control = crate::control::Control::load(&project, &self.out);
             let board = crate::board::Board::derive(&store, &project, &control);
             super::review_scope::ReviewSnapshot {
+                pending_docs: (store.status.generation != committed).then_some((committed, parsed)),
                 store,
                 project,
                 control,
                 board,
-                pending_docs: None,
                 inputs: None,
             }
         };
@@ -322,7 +337,18 @@ impl McpServer {
             board.batches.first()
         };
         let Some(batch) = selected else {
-            let mut v = board.answer();
+            let mut v = board.answer_compact();
+            // The board holds nothing to open because its sections wait for a release:
+            // the refusal names it. Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+            let gated = board.compile_gated().filter(|_| {
+                board.batches.is_empty()
+                    || wanted_goals.iter().any(|id| {
+                        board.gated.contains(id)
+                            && board
+                                .goal(id)
+                                .is_some_and(|g| crate::goals::is_extraction(&g.kind))
+                    })
+            });
             if wanted_batch.is_none() && !wanted_goals.is_empty() {
                 let unavailable: Vec<Value> = wanted_goals
                     .iter()
@@ -335,13 +361,24 @@ impl McpServer {
                     })
                     .collect();
                 if !unavailable.is_empty() {
-                    v["error"] = json!({
-                        "rule": "named-goals-unavailable",
-                        "message": "some named goals are unavailable; review their state and blockers, then pick ready goals from the current batches",
-                        "unavailableGoals": unavailable,
-                    });
+                    v["error"] = match gated {
+                        Some(message) => json!({
+                            "rule": "awaiting-release",
+                            "message": message,
+                            "unavailableGoals": unavailable,
+                        }),
+                        None => json!({
+                            "rule": "named-goals-unavailable",
+                            "message": "some named goals are unavailable; review their state and blockers, then pick ready goals from the current batches",
+                            "unavailableGoals": unavailable,
+                        }),
+                    };
                     return v;
                 }
+            }
+            if let Some(message) = gated {
+                v["error"] = json!({"rule": "awaiting-release", "message": message});
+                return v;
             }
             v["error"] = json!({"rule": "no-ready-batch", "message": match (wanted_batch, wanted_goals.is_empty()) {
                 (Some(b), _) => format!("`{}` is not a batch on the current board; pick from the batches above", b),
@@ -404,6 +441,7 @@ impl McpServer {
             {
                 return json!({"error": {"rule": "store-newer", "message": why}});
             }
+            self.journal_pending_docs(&pending_docs);
             self.note_opening(&batch.id);
         }
         let goals: Vec<Goal> = batch
@@ -584,12 +622,7 @@ impl McpServer {
                     return json!({"error":{"rule":"open-work-persistence","message":error}});
                 }
             };
-            if let Some((generation, parsed)) = pending_docs {
-                let mut current = Store::load_read_only(&self.out);
-                if current.load_errors.is_empty() && current.status.generation == generation {
-                    current.sync_docs(&parsed);
-                }
-            }
+            self.journal_pending_docs(&pending_docs);
             drop(work_lock);
             reply["reviewScope"] = json!(review.scope);
             reply["reviewEndpoints"] = json!(review.endpoints);
@@ -700,7 +733,7 @@ impl McpServer {
             if let Some(why) = &report.unsaved {
                 reply["unsaved"] = json!(why);
             }
-            if report.verdict.to_string().contains("blocked") {
+            if report.blocked > 0 {
                 // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
                 reply["verdictNote"] = json!(include_str!(concat!(
                     env!("OUT_DIR"),
@@ -734,14 +767,20 @@ impl McpServer {
                     .iter()
                     .filter(|g| !g.mandatory && graph_kinds.contains(&g.kind.as_str()))
                     .count();
-                // Failed goals stand between the board and convergence: say so
-                // instead of "converged" (docs/frontends/mcp.md#compilation-over-mcp).
+                // Failed goals and unread sections stand between the board and
+                // convergence: say so instead of "converged"
+                // (docs/frontends/mcp.md#compilation-over-mcp).
                 let failed = s2.status.failed.len();
-                let mut parts: Vec<String> = vec![if failed > 0 {
-                    SERVING.fill("compile-incomplete", &[("failed", &failed.to_string())])
-                } else {
-                    SERVING.get("compile-converged").to_string()
-                }];
+                let gated = board2.compile_gated();
+                let mut parts: Vec<String> = Vec::new();
+                if failed > 0 {
+                    parts.push(
+                        SERVING.fill("compile-incomplete", &[("failed", &failed.to_string())]),
+                    );
+                } else if gated.is_none() {
+                    parts.push(SERVING.get("compile-converged").to_string());
+                }
+                parts.extend(gated.clone());
                 if optional_ready > 0 {
                     parts.push(
                         SERVING.fill("optional-ready", &[("count", &optional_ready.to_string())]),
@@ -753,7 +792,7 @@ impl McpServer {
                         &[("count", &generate.len().to_string())],
                     ));
                 }
-                if parts.len() == 1 {
+                if parts.len() == 1 && gated.is_none() {
                     parts.push(SERVING.get("nothing-pending").to_string());
                 }
                 reply["next"] = json!(parts.join("; "));

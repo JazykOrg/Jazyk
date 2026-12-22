@@ -187,6 +187,15 @@ impl Board {
             .count()
     }
 
+    // The extraction goals a release holds: nobody has read their sections, so the graph
+    // does not reflect the documents. Mirrors docs/compiler/compilation.md#convergence.
+    pub fn unread(&self) -> usize {
+        self.goals
+            .iter()
+            .filter(|g| goals::is_extraction(&g.kind) && self.gated.contains(&g.id))
+            .count()
+    }
+
     pub fn graph_kinds() -> Vec<&'static str> {
         REGISTRY
             .iter()
@@ -230,25 +239,28 @@ impl Board {
             }
         }
         c.gated = self.gated.len();
+        c.unread = self.unread();
         c.claimed = self.open_by.len();
         c
     }
 
     // The verdict the board implies: converged once the graph reflects the documents
-    // and nothing mandatory failed, with the backlog beside it.
+    // and nothing mandatory failed, with the backlog beside it. An unread section is open
+    // work here, and not one of the goals that only wait on a human.
     // Mirrors docs/compiler/compilation.md#convergence.
     pub fn verdict(&self) -> Verdict {
         let c = self.counts();
+        let open = c.open + c.unread;
         Verdict {
-            state: if c.open == c.backlog && c.failed == 0 {
+            state: if open == c.backlog && c.failed == 0 {
                 "converged".into()
             } else {
                 "incomplete".into()
             },
-            open: c.open as u64,
+            open: open as u64,
             backlog: c.backlog as u64,
             failed: c.failed as u64,
-            blocked: c.blocked as u64,
+            blocked: c.blocked.saturating_sub(c.unread) as u64,
             optional: c.optional as u64,
         }
     }

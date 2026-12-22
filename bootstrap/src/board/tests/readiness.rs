@@ -243,6 +243,42 @@ fn unfinished_extraction_holds_only_the_goals_that_read_it() {
     );
 }
 
+// A section whose compile waits for a release is unread, so it is open work. Gated ledger
+// work only waits beside the verdict. Mirrors docs/compiler/compilation.md#convergence.
+#[test]
+fn an_unread_section_holds_the_verdict_and_gated_ledger_work_does_not() {
+    let mut s = read_store();
+    let text = "# Refunds\n\nA refund returns the paid amount.\n";
+    add_doc(&mut s, "refunds.md", text);
+    let refunds = "g:reconcile-section:refunds.md#/refunds";
+    let mut control = Control {
+        compile: "manual".into(),
+        ..control_auto()
+    };
+    let project = project_for(&s);
+    let b = Board::derive(&s, &project, &control);
+    assert!(b.gated.contains(refunds));
+    let c = b.counts();
+    assert_eq!((c.open, c.unread), (0, 1), "{c:?}");
+    assert!(c.gated > c.unread, "{c:?}");
+    let v = b.verdict();
+    assert_eq!((v.state.as_str(), v.open), ("incomplete", 1), "{v}");
+    assert_eq!(v.blocked as usize, c.blocked - c.unread);
+
+    // Released, the section is ordinary open work. Read, it holds nothing.
+    control
+        .released
+        .compile
+        .insert("refunds.md".into(), hash_hex(text));
+    let b = Board::derive(&s, &project, &control);
+    assert_eq!(b.unread(), 0);
+    assert_eq!(b.verdict().open, 1, "{}", b.verdict());
+    mark(&mut s, "refunds.md", "/refunds", 4);
+    let b = Board::derive(&s, &project, &control);
+    assert!(b.verdict().converged(), "{}", b.verdict());
+    assert!(b.verdict().blocked > 0, "{}", b.verdict());
+}
+
 // Mirrors docs/compiler/reconciler.md#link-levels.
 #[test]
 fn link_levels_order_a_first_extraction_only() {

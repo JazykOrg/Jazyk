@@ -235,13 +235,14 @@ pub(crate) fn render_sets_overview(summary: &serde_json::Value) -> String {
         };
         let n = |k: &str| set["counts"][k].as_u64().unwrap_or(0);
         let counts: Vec<String> = [
+            (n("unread"), "to compile"),
             (n("ready"), "ready"),
             // The open ones count the parked too.
             (
                 n("open").saturating_sub(n("ready") + n("parked")),
                 "waiting",
             ),
-            (n("gated"), "on request"),
+            (n("gated").saturating_sub(n("unread")), "on request"),
             (n("blocked").saturating_sub(n("gated")), "for a person"),
             (n("parked"), "parked"),
             (n("failed"), "failed"),
@@ -437,21 +438,17 @@ fn add_status_board(
             ));
         }
     }
-    if counts.gated > 0 {
-        let ledger_gated = board.gated_of(&crate::board::LEDGER_KINDS);
-        let compile_gated = counts.gated.saturating_sub(ledger_gated);
-        if compile_gated > 0 {
-            next.push(format!(
-                "{} goal(s) await a compile release: `jazyk release compile` approves them (or `jazyk compile`, a typed command is an approval)",
-                compile_gated
-            ));
-        }
-        if ledger_gated > 0 {
-            next.push(format!(
-                "{} bind or generate goal(s) await a generate release: `jazyk release generate` approves them (or `jazyk gen`)",
-                ledger_gated
-            ));
-        }
+    if counts.unread > 0 {
+        next.push(format!(
+            "{} goal(s) await a compile release: `jazyk release compile` approves them (or `jazyk compile`, a typed command is an approval)",
+            counts.unread
+        ));
+    }
+    if counts.gated > counts.unread {
+        next.push(format!(
+            "{} criteria, bind, or generate goal(s) await a generate release: `jazyk release generate` approves them (or `jazyk gen`)",
+            counts.gated - counts.unread
+        ));
     }
     if let Some(g) = failed.first() {
         next.push(format!(
@@ -479,6 +476,7 @@ fn add_status_board(
         "optional": counts.optional,
         "ready": counts.ready,
         "gated": counts.gated,
+        "unread": counts.unread,
         "waiting": board.waiting.len(),
     });
     report["next"] = json!(next);

@@ -421,7 +421,8 @@ notice it prints (`--once` for a single blocking wake-up), or call `await_change
   an error; a client configured without that bound passes 0 and polls again when the
   call returns. A `notifications/cancelled` naming the call, or the end of input, ends
   the wait at once, and a cancelled call gets no response. The reply carries the changed documents,
-  whether the graph is stale (documents changed but not yet reconciled), the board
+  whether the graph is stale (documents changed but not yet reconciled, whether their
+  compile waits for a release or not), the board
   counts (open, blocked, parked, failed, per class), the open diagnostic counts, the
   pending generation work, the pending verification work grouped by reason, and the
   workflow modes with the gated counts.
@@ -503,9 +504,11 @@ The serving is a worker among workers, and says so:
   `batch-required` listing the open ids. Several open batches let an agent's own
   subagents, which share its connection, work in parallel.
 - In `manual` mode a gated batch is refused with `awaiting-release`: the reply names
-  the release that opens it (`jazyk release compile`, or the GUI). The board carries
-  `gated` and `openBy` per goal, so an agent sees the whole board before
-  opening work.
+  the release that opens it (`jazyk release compile`, or the GUI). `begin_goals` answers
+  the same way when nothing is ready because changed sections wait for a release. It says
+  how many wait, and that `release_work` approves them when the user asked for the
+  compile. The board carries `gated` and `openBy` per goal, so an agent sees the whole
+  board before opening work.
 
 ## Exact pair review scope
 
@@ -602,14 +605,17 @@ several are open. The compile lifecycle uses the following tools.
   working on never shares an id with one the board would form now. The
   verdict reads `converged` once the graph reflects the documents, and it carries the
   [backlog](../compiler/compilation.md#convergence) while judgment or restructuring is
-  open. The note then says the rest can wait for a later build. On a board with no mandatory goal
+  open. The note then says the rest can wait for a later build. While changed sections wait
+  for a release the verdict reads `incomplete`, the counts carry them as `unread`, and the
+  note says how to approve them. On a board with no mandatory goal
   that still lists optional batches, the note says how many
   optional goals stay claimable and `next` reads `optional: begin_goals claims <batch>
   or stop here`, since a reader once weighed the verdict against a line inviting a
   claim. The
   compact form exists because a thirty-goal board with forty-five gated bind goals
   once answered with seventy-five thousand characters, most of them hints on goals
-  the agent could not claim. A batch id is `b<generation>-<n>`: the
+  the agent could not claim. A refusal of `begin_goals` carries the same compact board. A
+  batch id is `b<generation>-<n>`: the
   generation the board derives from and an index assigned in that board. An ID in
   a listing is not a reservation. Opening or closing another batch can change the
   goals a listed ID names without changing the graph generation. A commit also
@@ -620,8 +626,9 @@ several are open. The compile lifecycle uses the following tools.
   the next ready batch (the highest ready tier, one locality, filled to the
   context budget: [batching](../compiler/reconciler.md#batching)). A `batch` the
   current board does not hold is refused, and the reply carries the current
-  batches so the agent picks again without a second `goals` call. The claim reloads
-  the store, syncs the section trees in memory, opens a changeset, assembles the
+  batches so the agent picks again without a second `goals` call. A refused call writes
+  nothing. An opened batch journals the document edits made since the last commit. The
+  claim reloads the store, syncs the section trees in memory, opens a changeset, assembles the
   [session prompt](../compiler/sessions.md#the-prompt) for the batch as
   `instructions` (ending in the
   [`serving-protocol.md`](../compiler/goals/prompts/session/serving-protocol.md.mustache) line, since
@@ -722,7 +729,8 @@ several are open. The compile lifecycle uses the following tools.
   `generation` stays the counter in every reply. A verdict that counts blocked goals
   carries a `verdictNote` saying what they wait on (a `jazyk release` of the ledger
   work, a human answer) and that they do not hold the verdict, since a Codex session
-  read "converged, 15 blocked" as a contradiction. A refused status write (the
+  read "converged, 15 blocked" as a contradiction. Changed sections that wait for a
+  release do hold it, and `next` says how to approve them. A refused status write (the
   verdict, or the failed and parked goals a `done` recorded) carries `unsaved` with
   the refusal ([concurrency](../compiler/graph.md#concurrency)).
 

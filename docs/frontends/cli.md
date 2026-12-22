@@ -516,9 +516,10 @@ indented `warning:` line per selection that matches no file. The
   [loop](./agent-workflows.md#the-loop) needs none. A fresh clone or worktree of a
   compiled project says `holds a graph, no build here yet`: the graph travels with git,
   and the record of a build is local.
-- the board counts that are not zero: goals `ready`, goals `waiting` for other goals,
-  goals `on request` that a [release](#jazyk-release) or a command starts, goals `for a
-  person`, and the ones `parked` and `failed`.
+- the board counts that are not zero: goals `to compile`, i.e. changed sections nobody
+  read yet because their compile waits for a [release](#jazyk-release), goals `ready`,
+  goals `waiting` for other goals, goals `on request` that a release or a command starts,
+  goals `for a person`, and the ones `parked` and `failed`.
 
 A project without sets says so and names `jazyk sets add`. `--json` prints the
 [sets summary](../compiler/document-sets.md#cli-and-lsp) instead, the same object
@@ -526,7 +527,7 @@ A project without sets says so and names `jazyk sets add`. `--json` prints the
 
 ```
 Documents: clean, generation 32, verdict converged; 31 on request, 2 for a person
-Orders: not compiled (optional: `jazyk compile` starts model sessions); 12 ready
+Orders: not compiled (optional: `jazyk compile` starts model sessions); 12 to compile
   warning: No files match docs/orders/**/*.md
 extraction: 96% (185 of 193 sections)
 links: 41 current, 3 to review, 1 broken
@@ -606,7 +607,7 @@ next: 2 goal(s) wait on a human: `jazyk answer g:ratify:ent:funds` lists the opt
 ```
 
 `--json` prints one JSON object with the same fields (`root`, `out`, `version`,
-`generation`, `verdict`, `board` with its counts including `ready` and `gated`,
+`generation`, `verdict`, `board` with its counts including `ready`, `gated`, and `unread`,
 `coverage`, `meters`, `entitiesWithoutInteractionEvidence`, `diagnostics`, `medium`, `shape`,
 `cost`, `unattached`, `unclaimed`,
 `next`) for scripts. Exit `0`.

@@ -77,6 +77,12 @@ compilation converged
 the graph reflects the docs; the {{{count}}} open goal(s) judge or restructure it. A later build can
 take them, so stopping here is right unless you were asked to empty the board
 
+<!-- compile-gated -->
+{{{count}}} goal(s) read changed sections and wait for approval, so the graph does not reflect the
+docs yet. If the user asked for this compile and release_work is available, call release_work with
+stage compile, then begin_goals. Otherwise `jazyk release compile` or the GUI records the approval.
+Without such a request, leave them and say that they wait
+
 <!-- optional-ready -->
 {{{count}}} optional goal(s) stay claimable; beginNext stops at convergence, so begin_goals takes the
 next batch when you want it, and stopping here is right when your instruction was to converge (the

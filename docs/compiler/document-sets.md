@@ -273,6 +273,10 @@ prompt. Graph access stays explicit and subject to existing context budgets.
   ([reply](./goals/answer.md#reply)) needs compile. It remains dirty even when its
   documents match the graph and no compile goal is ready. The all-dirty compile
   action includes it so the build can process the answer.
+- A set with [unread sections](./compilation.md#convergence) needs compile, also when its
+  store already holds their text. A graph edit, a generate release, or the commit of an
+  agent brings the documents into the store without anybody reading them. The all-dirty
+  compile action includes such a set, and running it approves the sections.
 - The engine refreshes disk and goal state before selecting dirty sets. Browser
   backends refresh their authorized filesystem mirror using the same UI action.
   Clients drain pending saves first. A failed save prevents submission against old

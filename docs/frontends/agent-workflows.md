@@ -19,7 +19,9 @@ The main policy contains rules needed on every turn:
 - Work in [the loop](#the-loop) between documents and code. A structural change
   is thought through and recorded in the design documents.
 - The list of document sets says which documents a person owns
-  ([authority](../compiler/authority.md)). The agent suggests text for those.
+  ([authority](../compiler/authority.md)). The agent suggests text for those and edits
+  them itself only when the user asks. A set without `source` reads as `source every code
+  file`.
 - A request to build a deliverable includes its documents, implementation, and
   local verification within that scope. Report concrete blockers and continue
   independent work. Honor separate cost, human decision, and publication gates.
@@ -38,15 +40,19 @@ The main policy contains rules needed on every turn:
 
 ### The loop
 
-- `trace` the files or the topic before changing behavior.
+- `trace` the files or the topic before changing behavior, and read the text around the
+  change. A trace finds no contradiction.
 - Change documents and code in the order the work needs.
-- `sync` after a meaningful step and before finishing: link what was implemented to the
-  sections it implements, then act on the [follow-ups](../compiler/follow-ups.md) or
-  report them.
+- `sync` when a piece of work is done: link what was implemented to its files and tests,
+  then act on the [follow-ups](../compiler/follow-ups.md) or report them.
+- A question goes to the user. An agent that nobody answers takes the smallest option and
+  puts the question in its final message.
+- Commit what `sync` and graph edits write under `.jazyk/` with the change.
 
-Every edit is accepted, and no step of the loop waits for a compile. An agent without
-an MCP connection uses `jazyk trace`, `jazyk sync`, and `jazyk follow-ups`. A session
-that holds a goal batch follows the batch instead.
+Every edit is accepted, and no step of the loop waits for a compile. The policy shows the
+loop on the command line too, with one line per command, for an agent without an MCP
+connection or with one that serves another folder. A session that holds a goal batch
+follows the batch instead.
 
 Task execution instructions live in the `execute-task` skill. The task runtime
 and worker packages embed that same skill body when it is needed.
@@ -151,6 +157,8 @@ request lists the task and verification tools.
 | Edit documentation | `edit-documentation` | Make a targeted, version-checked edit. Do not compile implicitly. |
 | Repair code within documented behavior | None | `trace`, repair, test, `sync`. The documents stay as they are. |
 | Add or change behavior | None. `change-code` holds the details. | [The loop](#the-loop): documents and code in one piece of work, then `sync`. Follow-ups acted on or reported. |
+| Remove a feature | `change-code` | `trace` it, delete its text, code, and tests, then `sync` the links and mappings that are left. |
+| Change, merge, or delete graph nodes | `edit-documentation` | One `edit_graph` for edits that belong together. Report the follow-ups. |
 | Import or explain undocumented code | `reverse-compile` | Describe observed behavior and tests. Do not turn observation into invented intent. |
 | Compile or reconcile docs | `compile` | Use the serving's build path or goal loop. Report convergence and blockers. |
 | Generate from compiled requirements | `generate` | Follow requirements and criteria. Record the actual deliverable and tests. |

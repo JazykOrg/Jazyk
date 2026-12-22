@@ -1,6 +1,6 @@
 ---
 name: edit-documentation
-description: "Edit prose, requirements, criteria, or intended behavior without implicit compilation."
+description: "Change, merge, or delete entities, requirements, criteria, and views in the graph. Details on editing documents."
 requiredCapabilities: "document writes"
 tools:
   - open_work
@@ -80,6 +80,9 @@ Use for prose, requirements, criteria, and intended behavior changes.
   mutations that must commit together or for an edit independent of an open batch.
   Supply derived provenance for model judgment. Use `decision` only to record an
   explicit human choice.
+- `delete_requirement` and `delete_entity` leave the documents as they are.
+  `retract_requirement` removes the sentence too. `merge_entities` and
+  `merge_requirements` keep one of two and redirect the other.
 - Every edit applies, a deletion with dependents too. The reply's `followUps` names what
   the edit broke or left open. Repair it, `dismiss` it with a reason, or report it.
   `revert` undoes one graph edit by the `generation` its reply gave.
@@ -92,7 +95,8 @@ Use for prose, requirements, criteria, and intended behavior changes.
   `source` from inspection. Repair other independent quoted fields explicitly. Do not infer a missing capability merely
   from an entity's mention list. Keep referring layout requirements as requirements.
 - Do not compile merely to obtain graph IDs. A direct prose edit is valid input;
-  the next authorized compile reconciles it.
+  the next authorized compile reconciles it. It also drops the requirements of text
+  that is gone, so deleting them by hand is optional.
 - If a requested behavior conflicts with what the documents state, surface that
   conflict. Ask for the missing decision rather than silently choosing an
   interpretation.

@@ -21,8 +21,9 @@ mod surface;
 mod sync;
 mod world;
 
-pub use authority::{suggest_edit, suggest_text, RULE as SUGGESTION};
+pub use authority::{suggest_edit, suggest_text, why, RULE as SUGGESTION};
 pub use components::mapped_code;
+pub use edits::replaced;
 pub use items::{named_nodes, Link};
 pub use lists::{all_follow_ups, dismiss, follow_ups};
 pub use meters::meters;

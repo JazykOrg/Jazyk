@@ -384,8 +384,14 @@ Their semantics:
   in the section whose quote stops locating goes stale the normal way; the safety
   net is ordinary dirty-section work. An `old_text` of empty inserts `new_text` after
   the section's last sentence, which is how a ratification proposal lands. The edit
-  keeps the document's line endings: in a CRLF document the section locates the same
-  way and the inserted text takes CRLF.
+  keeps the shape of the document:
+  - Line endings stay. In a CRLF document the section locates the same way and the inserted
+    text takes CRLF.
+  - A removed sentence takes the space beside it along, and a paragraph or list item that held
+    nothing else goes with its blank line.
+  - In a document whose paragraphs wrap at a width, new text wraps at that width. Text that
+    already holds a line break stays as given. The other lines of the paragraph stay as
+    they are. A heading, a table, a quote, and a code block never wrap.
 - `edit_fact` sets one field on one node (`statement`, `edges`, `transition`,
   `definition`, `stereotype`, `parent`, an attribute's `type` or `value`, a view's
   `members`). Paired with `edit_doc_prose` it
@@ -625,7 +631,9 @@ from the facts because it is a function of them.
   (deduplicated). An entity reused by reference accumulates cross-document presence
   without an explicit `upsert_entity` call. These mentions are derived: an entity file
   omits them and a load adds them back ([node files](#node-files)), so a new
-  requirement never rewrites the files of the entities it names.
+  requirement never rewrites the files of the entities it names. An entity taken off a
+  requirement loses the mention with it, unless the sentence names the entity by its name
+  or an alias.
 - Limit counts: requirements per entity, children per entity (the scope root's
   parentless entities counted under the same limit, the record written on
   `scope:<scope>`), members and rendered edges per view, participants per sequence
@@ -927,7 +935,11 @@ commit swept. Nothing waits for the next build: the graph is honest between buil
   would ([write tools](./tools.md#write-tools)). The dissolution is journaled as a
   sweep mutation in the `gc` entry. Below two children there is nothing to judge. An
   entity a document states holds children in role, not in provenance, and the rule
-  never touches it.
+  never touches it. Nor does it touch an entity a [component
+  mapping](./trace.md#components) or a link names.
+- Behind a [conversational edit](./tools.md#conversational-graph-edits) that rule covers
+  only a grouping that lost a child in the same commit. An agent can record an entity
+  first and use it in its next call.
 - A deleted requirement takes its edges and its transition with it: relationships and
   state machines recompute; authored queries re-match. An authored view keeps its
   member list, and a `view-member-gone` record opens [`retrace`](./goals/retrace.md) on
@@ -977,7 +989,8 @@ sources:
   view, a derived fact, a [link](./trace.md#links), or a component mapping still names the
   id, or a document still states one of its `sources`.
 - The same commit, and every later one, drops a tombstone nothing names and no document
-  states. A dead source that a live fact quotes again counts as gone.
+  states. So does a [`sync`](./trace.md#sync) that removes the last link or mapping that
+  names the node. A dead source that a live fact quotes again counts as gone.
 - A revived node drops its tombstone.
 - An entity also keeps the redirect without a target that every release writes.
 

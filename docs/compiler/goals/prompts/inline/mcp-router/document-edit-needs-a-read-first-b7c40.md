@@ -12,4 +12,4 @@ used_by:
   - "bootstrap/src/mcp/router.rs"
 ---
 <!-- {path}: the requested document path, relative to the project root. -->
-`{path}` was not read in this session; nothing changed. Call read_document for `{path}` first, then repeat the edit
+`{path}` was not read in this session; nothing changed. Call read_document for `{path}` first, then repeat the edit. In a new session, pass the `hash` that read returned as `baseHash`

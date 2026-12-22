@@ -5,7 +5,7 @@ use super::authority;
 use super::files::is_test;
 use super::items::{self, components_dir, fold, links_dir, Anchor, Link, LinkTest, Mapping};
 use super::links::{Holder, Intent, Status};
-use super::lists::{ignore, several, strings};
+use super::lists::{settle_in, several, strings};
 use super::report::{test_label, Item};
 use super::resolve::{Found, Reject};
 use super::world::{At, Refusal, World};
@@ -134,6 +134,10 @@ impl Books {
                     }
                     crate::store::write_side(&components_dir(out), key, &mapping)?;
                 }
+                store.remove_idle_tombstones(|s| {
+                    let part = world.docs.get(&s.doc).and_then(|d| d.part(&s.section));
+                    part.is_some_and(|p| crate::store::text_contains(&p.raw, &s.quote))
+                })?;
                 // A component view draws the code its components own.
                 let drawn = store.graph.views.values().any(|v| v.kind == "component");
                 if drawn && self.mappings.keys().any(|k| k.0 == set) {
@@ -220,7 +224,7 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
     let touched = !books.links.is_empty() || !books.mappings.is_empty();
     if touched && !dry {
         books.write(&world)?;
-        ignore(&world);
+        settle_in(&world);
     }
     let written = books.links.keys().chain(books.mappings.keys());
     world.change.written = written.map(|(_, id)| id.clone()).chain(suggested).collect();
@@ -269,7 +273,7 @@ pub fn wrote(at: &At, path: &str) -> Result<(), Refusal> {
     author(&mut world, &mut books, &json!(path))
         .map_err(|why| Refusal::new("not-recorded", why.error))?;
     books.write(&world)?;
-    ignore(&world);
+    settle_in(&world);
     Ok(())
 }
 
@@ -1261,7 +1265,7 @@ impl World {
         baseline
             .save(&self.local_dir())
             .map_err(|m| Refusal::new("not-recorded", m))?;
-        ignore(self);
+        settle_in(self);
         self.baseline = Some(baseline);
         Ok(())
     }

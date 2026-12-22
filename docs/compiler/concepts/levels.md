@@ -61,8 +61,10 @@ limit reopens it. Its fields:
 - No `mentions`. No document states a grouping; that is what makes it derived.
 
 An entity the documents state (quote provenance) can hold children too. It is a grouping
-in role, not in provenance. The dissolve rule never touches it, and `dissolve_entity`
-refuses it with `stated-entity`: revise the documents instead.
+in role, not in provenance. The dissolve rule never touches it, and a batch's
+`dissolve_entity` refuses it with `stated-entity`: revise the documents instead. The rule
+also leaves an entity alone that a [component mapping](../trace.md#components) or a link
+names.
 
 The dissolve rule: a derived grouping with fewer than two children dissolves in the
 deterministic sweep at commit. Its children reparent to the grandparent and a tombstone

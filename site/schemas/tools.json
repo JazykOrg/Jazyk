@@ -2641,6 +2641,31 @@
         "statement": {
           "type": "string"
         },
+        "entities": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Replaces the list of entities the requirement is about",
+          "items": {
+            "type": "string"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "description": "Replaces the directional edges, each with both ends among the entities",
+          "items": {
+            "$ref": "graph.json#/definitions/requirementEdge"
+          }
+        },
+        "transition": {
+          "oneOf": [
+            {
+              "$ref": "graph.json#/definitions/transition"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "section": {
           "type": "string",
           "description": "doc#section of the selected source, required for several locations"
@@ -2698,7 +2723,7 @@
       "additionalProperties": false
     },
     "retractRequirement": {
-      "description": "Request payload of retract_requirement (chat). Removes the sentence and deletes the requirement",
+      "description": "Request payload of retract_requirement (chat). Removes the selected sentence, and the requirement with its last source",
       "type": "object",
       "required": [
         "id",
@@ -2710,6 +2735,14 @@
         },
         "reason": {
           "type": "string"
+        },
+        "section": {
+          "type": "string",
+          "description": "doc#section of the selected source, required for several locations"
+        },
+        "quote": {
+          "type": "string",
+          "description": "The exact old source quote, required when the section alone is ambiguous"
         }
       },
       "additionalProperties": false
@@ -3043,6 +3076,10 @@
         },
         "note": {
           "type": "string"
+        },
+        "file": {
+          "type": "string",
+          "description": "The log on this machine that holds the entry now"
         }
       },
       "additionalProperties": false

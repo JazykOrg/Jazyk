@@ -42,20 +42,29 @@ pub const ATTRIBUTES: &str = "/*/store.yaml merge=jazyk
 // Mirrors docs/compiler/jazyk-folder.md#readmemd.
 pub const README: &str = "# .jazyk
 
-Jazyk keeps this project's compiled state here. Jazyk writes every file; edit the
-documents, not these files. See https://jazyk.org for the full reference.
+Jazyk keeps this project's state here: the links between its documents and its code, and
+the graph compiled from the documents. Jazyk writes every file; edit the documents, not
+these files. Commit what git shows here together with the change it belongs to. See
+https://jazyk.org for the full reference.
 
 - `jazyk.toml`: the project configuration. Committed.
-- `<set>/` (one folder per document set, e.g. `my-set-ks8mf/`): the current graph.
-  Committed: `store.yaml`, `graph/` (the nodes and the decisions), `sources/` (each
-  document as the graph reflects it), and `gen/` (the ledger).
+- `<set>/` (one folder per document set, e.g. `my-set-ks8mf/`): the current state.
+  Committed:
+  - `store.yaml` and `sources/`: the version, and each document as the graph reflects it.
+  - `graph/`: the nodes and the decisions. `redirects/` holds the ids that were merged or
+    deleted. `tombstones/` holds what a deleted node was, while something still names it
+    or a document still states it.
+  - `gen/`: `links/` (the files and tests that carry a section), `components/` (the paths
+    a component owns), and the ledger of generated files and tests.
 - `<set>/local/` and `local/`: what this machine's runs leave behind: build state, the
   journal, locks. Never committed.
 - `<set>/derived/`: rebuilt from the committed files: diagrams, generated docs. Never
   committed, safe to delete.
 
 Logs (transcripts, chats, feedback) live outside the project; `jazyk status` prints
-where. `.gitignore` and `.gitattributes` here are generated: keep them committed.
+where. `.gitignore` and `.gitattributes` here are generated: keep them committed. The
+second has git merge these files with `jazyk merge-file`, which Jazyk registers in the
+repository's git configuration. A clone without it merges them as text.
 ";
 
 // Ignore files an earlier Jazyk generated: replaced by `IGNORE` on the next write.

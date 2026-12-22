@@ -1,6 +1,7 @@
 // What the change did to the sentences of a section, each cut to the words around the
 // difference. Mirrors docs/compiler/trace.md#trace-tool.
 use super::change::sentence_hash;
+use super::items::fold;
 use super::links::telling;
 use super::world::{Part, World};
 use crate::llm::truncate;
@@ -65,6 +66,28 @@ impl World {
         out.truncate(SHOWN);
         (out, more)
     }
+}
+
+// The sentences an edit takes out of a text, and the ones it brings.
+pub fn replaced(old: &str, new: &str) -> (Vec<String>, Vec<String>) {
+    let (was, now) = (crate::md::sentences(old), crate::md::sentences(new));
+    let hashes =
+        |list: &[String]| -> BTreeSet<_> { list.iter().map(|s| sentence_hash(s)).collect() };
+    let (before, after) = (hashes(&was), hashes(&now));
+    let mut out = (was, now);
+    out.0.retain(|s| !after.contains(&sentence_hash(s)));
+    out.1.retain(|s| !before.contains(&sentence_hash(s)));
+    // A heading, a code block, or the space between is no sentence.
+    if out.0.is_empty() && out.1.is_empty() {
+        let whole = |text: &str| {
+            Some(fold(text))
+                .filter(|t| !t.is_empty())
+                .into_iter()
+                .collect()
+        };
+        out = (whole(old), whole(new));
+    }
+    out
 }
 
 // Two versions of a sentence, each cut to the words that differ and a few around them.

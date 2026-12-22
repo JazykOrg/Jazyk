@@ -257,6 +257,38 @@ fn a_requirement_revised_for_a_person_lands_with_the_answer() {
     assert!(!shop.read("docs/product.md").contains("lists its items"));
 }
 
+// Everything a revision sets travels with the suggestion, the edges it drops included.
+#[test]
+fn a_suggested_revision_carries_every_field() {
+    let shop = Shop::new("suggest-fields");
+    let rid = shop.shows_items();
+    for name in ["Item", "Total"] {
+        shop.call(
+            "upsert_entity",
+            json!({"name": name, "provenance": {"derived": {"from": ["ent:cart"],
+                   "reasoning": "The Cart shows it."}}}),
+        );
+    }
+    shop.call(
+        "update_requirement",
+        json!({"id": rid, "entities": ["ent:cart", "ent:item"],
+               "edges": [{"a": "ent:cart", "b": "ent:item"}]}),
+    );
+    let v = shop.call(
+        "revise_requirement",
+        json!({"id": rid, "new_text": "The Cart shows its total.",
+               "entities": ["ent:cart", "ent:total"]}),
+    );
+    assert_eq!(v["written"], false, "{v}");
+    let stored = shop.store().graph.requirements[&rid].clone();
+    assert_eq!(stored.entities, ["ent:cart", "ent:item"]);
+    shop.accept(&v["suggestions"][0]);
+    let stored = shop.store().graph.requirements[&rid].clone();
+    assert_eq!(stored.statement, "The Cart shows its total.");
+    assert_eq!(stored.entities, ["ent:cart", "ent:total"]);
+    assert!(stored.edges.is_empty(), "{:?}", stored.edges);
+}
+
 #[test]
 fn a_document_that_did_not_exist_is_written_and_reviewed() {
     let shop = Shop::new("suggest-new");

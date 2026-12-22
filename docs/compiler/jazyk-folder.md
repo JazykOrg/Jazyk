@@ -58,8 +58,8 @@ machine, or in the host's database when hosted, and is gone when the build ends.
     graph/criteria/<id>.yaml         committed   one criterion
     graph/views/<id>.yaml            committed   one curated view
     graph/diagnostics/<id>.yaml      committed   one finding or question
-    graph/redirects/<id>.yaml        committed   one merged id
-    graph/tombstones/<id>.yaml       committed   one deleted node something still names
+    graph/redirects/<id>.yaml        committed   one merged or deleted id
+    graph/tombstones/<id>.yaml       committed   what one deleted node was
     graph/decisions/lookalikes/<pair>.yaml  committed   two similar entities kept apart
     graph/decisions/pairs/<pair>.yaml       committed   two requirements judged together
     graph/decisions/reviews/<id>.yaml       committed   one entity reviewed
@@ -160,14 +160,15 @@ Each line names a committed path of every set directory (`/*/` matches any set; 
 project's `local/` holds none of these). When a merge finds such a file changed on both
 sides, git runs the merge driver named `jazyk` instead of its own line-by-line merge
 ([merging through git](#merging-through-git)). Git takes the driver's command from the
-repository's own configuration, which a repository cannot commit, so `jazyk setup` and
-every build register it there. Where it is not registered (a fresh clone before the
-first Jazyk command, a merge on GitHub's website), git merges the file as plain text.
+repository's own configuration, which a repository cannot commit, so `jazyk setup`,
+every build, and every `sync` or `dismiss` that writes register it there. Where it is not
+registered (a fresh clone before the first of these, a merge on GitHub's website), git
+merges the file as plain text.
 
 ### `README.md`
 
-Generated. This layout in brief: what is committed, what is local, what is safe to
-delete. Committed.
+Generated when it is absent. This layout in brief: what is committed, what is local, what
+is safe to delete. Committed.
 
 ### `<random>.tmp`
 
@@ -292,7 +293,7 @@ message: 'reconcile-section on docs/system.md#/platform failed: the section stat
 lifecycle: open
 ```
 
-A redirect:
+A redirect. An empty `to` says that the entity was deleted and no other took its place:
 
 ```yaml
 # Jazyk redirect: an id merged into another. Written by jazyk: edit the docs, not this file.
@@ -309,7 +310,7 @@ reference used to name, and a node created again under the same name takes its o
 back.
 
 ```yaml
-# Jazyk tombstone: a deleted node something still names. Written by jazyk.
+# Jazyk tombstone: what a deleted node was. Written by jazyk.
 # yaml-language-server: $schema=https://jazyk.org/schemas/tombstone.json
 id: ent:contacts-resolver
 kind: entity

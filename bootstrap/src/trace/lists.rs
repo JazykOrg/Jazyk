@@ -206,7 +206,7 @@ pub fn dismiss(at: &At, args: &Value) -> Result<Value, Refusal> {
     } else {
         crate::store::with_store_lock(&out, |_| followups::dismiss(&out, &item.f, reason))
             .map_err(|m| Refusal::new("not-dismissed", m))?;
-        ignore(&world);
+        settle_in(&world);
     }
     let left: Vec<&Item> = all
         .iter()
@@ -219,14 +219,16 @@ pub fn dismiss(at: &At, args: &Value) -> Result<Value, Refusal> {
     }))
 }
 
-// Keep local files out of the repository, whoever wrote the first one.
-pub fn ignore(world: &World) {
+// What a first write needs beside it: the local files stay out of the repository, and
+// git merges the committed ones by field.
+pub fn settle_in(world: &World) {
     if world
         .sets
         .iter()
         .any(|s| s.out().starts_with(world.root.join(".jazyk")))
     {
         crate::document_sets::ensure_ignore(&world.root).ok();
+        crate::document_sets::register_merge_driver(&world.root);
     }
 }
 

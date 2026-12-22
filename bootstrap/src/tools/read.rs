@@ -90,6 +90,22 @@ impl ToolSession {
     // A miss is an answer, not a dead end. A bare empty list reads as "ask again";
     // models loop on it. Say what the graph holds and what to do next.
     fn search_miss(&self, query: &str) -> Value {
+        // A conversation has the documents and the code at hand, and is not here to
+        // extract entities. The inventory would only repeat itself.
+        if self.open() {
+            let total = self.staged_entities.len()
+                + (self.snapshot.graph.entities.keys())
+                    .filter(|id| !self.staged_entities.contains_key(*id))
+                    .count();
+            return json!({
+                "hits": [],
+                "entityCount": total,
+                "next": format!(
+                    include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-read/no-entity-named-in-a-conversation-4b7d2.md")),
+                    query
+                ),
+            });
+        }
         let mut known: Vec<String> = self
             .staged_entities
             .iter()

@@ -59,6 +59,14 @@ fn search_miss_names_the_graph_and_the_next_step() {
         "{}",
         r
     );
+    // A conversation gets no inventory and no push to create the entity.
+    let mut chat = session().conversational();
+    let r = chat
+        .dispatch("search", &json!({"query": "slides"}))
+        .unwrap();
+    assert_eq!(r["hits"], json!([]));
+    assert!(r.get("entities").is_none(), "{r}");
+    assert!(r["next"].as_str().unwrap().contains("`trace`"), "{r}");
     // A hit answers under the same key, so the caller reads one shape.
     // Several names in one call: one result per query, in order, misses included.
     // Mirrors docs/compiler/tools.md#read-tools.

@@ -719,7 +719,63 @@ fn stale_reference(docs: &BTreeMap<String, DocRecord>, source: &SourceRef) -> bo
         .is_some_and(|section| !text_contains(&section.raw, &source.quote))
 }
 
+// Whether a text names an entity: its name or an alias, word for word.
+fn names_entity(text: &str, entity: &Entity) -> bool {
+    let words = |s: &str| -> String {
+        let words = s
+            .split(|c: char| !c.is_alphanumeric())
+            .filter(|w| !w.is_empty());
+        words.map(|w| format!("{} ", w.to_lowercase())).collect()
+    };
+    let text = format!(" {}", words(text));
+    let holds = |name: &str| {
+        let name = words(name);
+        let name = name.trim_end();
+        !name.is_empty()
+            && [" ", "s ", "es "]
+                .iter()
+                .any(|end| text.contains(&format!(" {name}{end}")))
+    };
+    std::iter::once(&entity.name)
+        .chain(&entity.aliases)
+        .any(|name| holds(name))
+}
+
 impl Store {
+    // The entities a requirement lists that its old sentence names and the new one does
+    // not, each with its name. Mirrors docs/compiler/follow-ups.md#edit-replies.
+    pub fn unnamed(
+        &self,
+        requirement: &Requirement,
+        was: &str,
+        now: &str,
+    ) -> Vec<(String, String)> {
+        let listed = requirement.entities.iter().filter_map(|id| {
+            let entity = self.graph.entities.get(self.resolve_id(id))?;
+            let gone = names_entity(was, entity) && !names_entity(now, entity);
+            gone.then(|| (id.clone(), entity.name.clone()))
+        });
+        listed.collect()
+    }
+
+    // The mentions entities had only because a requirement named them, which no longer
+    // does: they go, unless the sentence itself names the entity.
+    // Mirrors docs/compiler/graph.md#derived-data.
+    pub(super) fn release_mentions(&mut self, entities: &[&String], sources: &[SourceRef]) {
+        let by_reference = reference_sources(&self.graph);
+        for id in entities {
+            let live = by_reference.get(*id).map(Vec::as_slice).unwrap_or(&[]);
+            let Some(entity) = self.graph.entities.get_mut(*id) else {
+                continue;
+            };
+            let mut mentions = std::mem::take(&mut entity.mentions);
+            mentions.retain(|m| {
+                !sources.contains(m) || live.contains(m) || names_entity(&m.quote, entity)
+            });
+            entity.mentions = mentions;
+        }
+    }
+
     // The mention documents reconstructed from the saved entity and requirement files.
     // Lookalike scoring uses these even while a changeset changes the references.
     pub(crate) fn persisted_mention_docs(&self) -> BTreeMap<String, BTreeSet<String>> {

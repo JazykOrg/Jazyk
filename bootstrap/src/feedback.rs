@@ -75,16 +75,15 @@ pub fn path(out: &Path) -> PathBuf {
     crate::layout::feedback_file(out)
 }
 
-// Append one record. Best effort: a feedback write never fails a session.
-pub fn append(out: &Path, entry: &Entry) {
+// Append one record. Best effort: a feedback write never fails a session. The answer is
+// the file that holds it now, when it is one of this machine's.
+pub fn append(out: &Path, entry: &Entry) -> Option<PathBuf> {
     // No out directory means no project (a bare session in a test or a probe); the
     // record has nowhere to live, and a relative path would litter the cwd.
     if out.as_os_str().is_empty() {
-        return;
+        return None;
     }
-    let Ok(line) = serde_json::to_string(entry) else {
-        return;
-    };
+    let line = serde_json::to_string(entry).ok()?;
     // A host with a record store keeps the log there, one stream per set
     // (docs/compiler/hosted-runtime.md#host-records).
     #[cfg(not(target_arch = "wasm32"))]
@@ -101,18 +100,19 @@ pub fn append(out: &Path, entry: &Entry) {
             }
             let _ = store.append(Stream::Feedback, &key, 0, next, &[value]);
         }
-        return;
+        return None;
     }
     // A hosted run without a record store keeps no feedback: the entry is dropped, never
     // written into the workspace snapshot (docs/compiler/hosted-runtime.md#host-records).
     if !crate::vfs::host_logs() {
-        return;
+        return None;
     }
     let file = path(out);
     if let Some(parent) = file.parent() {
         crate::vfs::create_dir_all(parent).ok();
     }
-    let _ = crate::vfs::append_line(file, &line);
+    crate::vfs::append_line(&file, &line).ok()?;
+    Some(file)
 }
 
 // The set a feedback log belongs to: the set directory's name.

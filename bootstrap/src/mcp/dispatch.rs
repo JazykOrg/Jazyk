@@ -183,11 +183,19 @@ impl McpServer {
                     }));
                 }
                 if !self.bridge.reader && self.modes.iter().any(|m| m == "chat") {
-                    tools.push(json!({
+                    let mut revise = json!({
                         "name": "revise_requirement",
-                        "description": "Replace the selected prose and requirement source in one atomic commit. Other sources remain attached. Optional statement carries the new statement.",
-                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "new_text": {"type": "string", "description": "the new prose sentence, written into the document"}, "statement": {"type": "string"}, "section": {"type": "string", "description": "doc#section of the selected source, required for multiple locations"}, "quote": {"type": "string", "description": "exact old source quote, required when the section alone is ambiguous"}, "reason": {"type": "string", "description": super::loop_tools::TEXT.get("suggestion-reason")}}, "required": ["id", "new_text"], "additionalProperties": false}
-                    }));
+                        "description": "Replace the selected prose and requirement source in one atomic commit. Other sources remain attached. Optional statement, entities, edges, and transition replace the stored ones.",
+                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "new_text": {"type": "string", "description": "the new prose sentence, written into the document"}, "section": {"type": "string", "description": "doc#section of the selected source, required for multiple locations"}, "quote": {"type": "string", "description": "exact old source quote, required when the section alone is ambiguous"}, "reason": {"type": "string", "description": super::loop_tools::TEXT.get("suggestion-reason")}}, "required": ["id", "new_text"], "additionalProperties": false}
+                    });
+                    let catalog = crate::tools::catalog();
+                    if let Some(update) = catalog.iter().find(|t| t.name == "update_requirement") {
+                        for field in crate::model::FACT_FIELDS {
+                            revise["inputSchema"]["properties"][field] =
+                                update.parameters["properties"][field].clone();
+                        }
+                    }
+                    tools.push(revise);
                     tools.push(json!({
                         "name": "add_requirement",
                         "description": "Add one requirement: the prose sentence is inserted into the named section (after after_quote when given, else at the section's end) and the requirement lands in the same atomic commit.",
@@ -198,10 +206,7 @@ impl McpServer {
                         "description": "Remove the selected prose and requirement source in one atomic commit. The requirement is deleted only when its last source is removed.",
                         "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "reason": {"type": "string"}, "section": {"type": "string", "description": "doc#section of the selected source, required for multiple locations"}, "quote": {"type": "string", "description": "exact old source quote, required when the section alone is ambiguous"}}, "required": ["id", "reason"], "additionalProperties": false}
                     }));
-                    if let Some(t) = crate::tools::catalog()
-                        .into_iter()
-                        .find(|t| t.name == "edit_fact")
-                    {
+                    if let Some(t) = catalog.into_iter().find(|t| t.name == "edit_fact") {
                         tools.push(json!({"name": t.name, "description": t.description, "inputSchema": t.parameters}));
                     }
                     // The two decree tools beside edit_fact: undo one, raise one

@@ -1,6 +1,6 @@
 ---
 name: change-code
-description: "Repair or change code and keep its documents, links, and evidence current."
+description: "Remove a feature, move a responsibility, or change generated files. Details on larger code changes."
 requiredCapabilities: "source reads and writes"
 tools:
   - generation_tasks
@@ -49,6 +49,11 @@ Use for bug fixes, refactors, and features in an existing deliverable.
 - A new module, a moved responsibility, or a new dependency is a design change. Think it
   through, record it in the design documents, and map the folder to its component with
   the `components` of `sync`.
+- To remove a feature, `trace` it before the first edit: the reply lists the sections,
+  requirements, files, and tests that go. Delete the text, the code, and the tests with
+  your own editor, then `sync`. The follow-ups carry the call that drops each link and
+  mapping that is left. The next compile drops the requirements of the deleted text. To
+  delete them now, read `edit-documentation`.
 - Resolve ambiguity before choosing behavior. A contradiction goes to the user.
 - Implement real code and tests. Do not remove a failing assertion to manufacture
   evidence. Refactoring must preserve behavior.

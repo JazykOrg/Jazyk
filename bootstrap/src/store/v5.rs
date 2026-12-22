@@ -68,7 +68,7 @@ pub(super) fn header_for(path: &Path) -> Option<String> {
         ),
         ("graph", "redirects", _) => ("Jazyk redirect: an id merged into another.", EDIT, Some("redirect")),
         ("graph", "tombstones", _) => (
-            "Jazyk tombstone: a deleted node something still names.",
+            "Jazyk tombstone: what a deleted node was.",
             PLAIN,
             Some("tombstone"),
         ),

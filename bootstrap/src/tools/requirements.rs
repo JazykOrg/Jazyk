@@ -695,6 +695,10 @@ impl ToolSession {
         } else {
             Some(self.parse_transition(&args["transition"], &listed)?)
         };
+        let (entities, edges) = match entities {
+            Some(listed) if self.open() => self.without_ends(&id, listed, edges, &transition),
+            entities => (entities, edges),
+        };
 
         // A revision may re-anchor its provenance: section plus quote, both or
         // neither. The quote must locate, same gate as a fresh upsert.

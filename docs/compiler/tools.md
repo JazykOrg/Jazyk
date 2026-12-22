@@ -64,7 +64,9 @@ loaded set as a stub.
   not one per name. No embeddings, no LLM. A miss is an answer, not a
   dead end: `hits` is empty and the result carries an inventory of the requested
   kind, including staged nodes, with up to 25 ids and names. Entity misses return
-  `entityCount`, `entities`, and a `next` line guiding reuse or creation of an entity.
+  `entityCount`, `entities`, and a `next` line guiding reuse or creation of an entity. In
+  a conversation an entity miss leaves the inventory out and points at
+  [`trace`](./trace.md#trace-tool), which searches the documents too.
   View misses return `viewCount`, `views`, and a `next` line guiding `get_view` with
   a listed id, or reading entities and requirements directly with `get_entity` or
   `load`. A view miss never suggests creating an entity. When the view inventory is
@@ -515,13 +517,19 @@ Dual-write tools (see [ACP](../frontends/acp.md#dual-write-tools) and
 [edit paths](./compilation.md#edit-paths)): a quote-provenanced fact lives in the prose,
 so a chat edit moves the prose and the graph together, or not at all:
 
-- `revise_requirement({id, new_text, statement?, section?, quote?, reason?})` replaces the
-  selected verbatim source and its prose in one changeset. A requirement with
-  multiple sources needs a `section` (`doc#section`). Give the exact `quote` when that section
-  has several sources. Other locations stay attached. The update stores `new_text` as the
-  selected source quote and updates the statement when supplied. The document's
-  stored hashes absorb the edit ([mutations](./graph.md#mutations)). A stale
-  quote is refused with the current section text as repair guidance.
+- `revise_requirement({id, new_text, statement?, entities?, edges?, transition?, section?,
+  quote?, reason?})` replaces the selected verbatim source and its prose in one changeset.
+  A requirement with multiple sources needs a `section` (`doc#section`). Give the exact
+  `quote` when that section has several sources. Other locations stay attached. The update
+  stores `new_text` as the selected source quote.
+  - `statement`, `entities`, `edges`, and `transition` each replace the stored field, as in
+    `update_requirement`. Without `statement`, a statement that repeats the old sentence
+    follows the new one, and any other statement stays.
+  - Without `entities`, the reply's `unnamed` lists the entities the old sentence named, the
+    new one does not, and the requirement still lists ([edit
+    replies](./follow-ups.md#edit-replies)).
+  - The document's stored hashes absorb the edit ([mutations](./graph.md#mutations)). A stale
+    quote is refused with the current section text as repair guidance.
 - `add_requirement({doc, section, after_quote?, text, statement, entities})`: insert
   `text` into the section (after the located `after_quote`, or at the section's end)
   and stage the requirement sourced from it. The entities must exist; search before
@@ -625,8 +633,9 @@ checked before any of its tool calls dispatch.
 developers. It reports that a prompt, a skill, a tool, a schema, or an error message is
 ambiguous, wrong, confusing, or missing something, not that the project's documents are.
 The channel is the project's feedback log: locally each call appends one line to
-`<set-id>/feedback.jsonl` in the project's [log directory](./jazyk-folder.md#logs), and
-nothing is transmitted anywhere; a hosted project's log is kept by its host
+`<set-id>/feedback.jsonl` in the project's [log directory](./jazyk-folder.md#logs),
+outside the repository, and the reply names that `file`. Nothing is transmitted anywhere;
+a hosted project's log is kept by its host
 ([host records](./hosted-runtime.md#host-records)). The tool description and
 the serving instructions say so, since an agent whose own guard screens outbound data
 once refused the call as an export to an external destination.

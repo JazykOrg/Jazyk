@@ -524,13 +524,13 @@ pub fn reply(store: &Store, before: &[FollowUp], goals: usize) -> Value {
     if !resolved.is_empty() {
         v["resolved"] = json!(resolved.iter().take(RESOLVED_IDS).collect::<Vec<_>>());
     }
-    if goals > 0 {
-        let count = if goals == 1 {
-            "1 goal".to_string()
-        } else {
-            format!("{goals} goals")
-        };
-        v["background"] = json!(TEXT.fill("background", &[("count", &count)]));
+    match goals {
+        0 => {}
+        1 => v["background"] = json!(TEXT.get("background-one")),
+        _ => {
+            let count = goals.to_string();
+            v["background"] = json!(TEXT.fill("background-more", &[("count", &count)]));
+        }
     }
     v
 }

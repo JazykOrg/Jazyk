@@ -9,6 +9,7 @@ mod graph_edits;
 mod lifecycle;
 mod project;
 mod review_scope;
+mod revise;
 mod transport;
 mod workers;
 

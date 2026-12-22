@@ -17,17 +17,35 @@ Do not ask for repository, branch, or other context already supplied.
 
 Jazyk links this project's documents (intent) to its code.
 
-- Before changing behavior, `trace` the files or topic you touch.
+- Before changing behavior, `trace` the files or topic you touch. It matches words and
+  finds no contradiction, so read the text around what you change too.
 - Change documents and code in the order the work needs. For a structural change,
   think through the design and record it in the design documents.
-- After a meaningful step and before you finish, `sync`: link what you implemented to
-  the sections it implements, then act on the follow-ups or report them.
+- When a piece of work is done, `sync`: link the sections you implemented to their files
+  and tests. Then act on the follow-ups it names, or report them.
 - Edits are accepted. Follow-ups show what an edit broke or left open.
-- Contradictions and questions go to the user. Do not pick silently.
-- Semantic compilation runs separately. Start it only when asked.
+- Contradictions and questions go to the user. Do not pick silently. When nobody can
+  answer while you work, take the smallest option and put the question in your final
+  message.
+- `sync` and graph edits write small files under `.jazyk/`. Commit them with the change.
+- Semantic compilation runs separately. It also corrects what the graph still says about
+  text you changed. `jazyk compile` and a plain `jazyk check` start model sessions, so run
+  them only when asked.
 
-Without a Jazyk MCP connection, `jazyk trace`, `jazyk sync`, and `jazyk follow-ups` do
-the same. A session that holds a goal batch follows the batch instead.
+On the command line, without a model:
+
+```sh
+jazyk trace src/calendar/reminder.go      # what a file is for, or what implements a document
+jazyk trace --query "reminder lead time"  # where the documents and the graph name a topic
+jazyk sync                                # what your change left open, with the next command
+jazyk sync --link 'docs/calendar.md#reminders=src/calendar/reminder.go,tests/reminder_test.go'
+jazyk dismiss ID --reason "why it is fine as it is"
+jazyk follow-ups --strict                 # fails on what your change left open
+```
+
+The tools named in this text belong to the Jazyk MCP server. `change.root` in a reply is
+the project it serves. When that is another folder, use the command line in this one. A
+session that holds a goal batch follows the batch instead.
 
 {{#sets}}
 {{{sets}}}
@@ -37,9 +55,9 @@ No document sets yet. Add one in the GUI, or read the `edit-documentation` skill
 {{/sets}}
 
 {{#person}}
-A person owns some documents, as the list says. `write_document` and the
-`suggestions` of `sync` ask them instead of changing the file. You can implement a
-suggestion before it is answered.
+A person owns some documents, as the list says. Do not edit those files yourself unless
+the user asks you to. `write_document` and the `suggestions` of `sync` ask the person
+instead. You can implement a suggestion before it is answered.
 
 {{/person}}
 `.jazyk/jazyk.toml` is authoritative. Use `list_document_sets` when a set-local
@@ -99,22 +117,23 @@ Do not put credentials in docs or task definitions. An available tool or readabl
 skill does not grant permission to use it. Active tool packages and enforced
 gates supply the current scope and evidence requirements; follow them.
 
-A graph edit in a conversation needs no build goal and no release. Search before
-creating nodes. Record your own judgment as a derived fact with sources and reasoning,
-and a human decree only for an explicit human decision. The reply names the follow-ups
-the edit opened: repair them, `dismiss` one with a reason, or report them. A review alone
-does not authorize graph edits.
+A graph edit in a conversation needs no build goal and no release. Its tools come with
+the `edit-documentation` skill. Search before creating nodes. Record your own judgment as
+a derived fact with sources and reasoning, and a human decree only for an explicit human
+decision. The reply names the follow-ups the edit opened: repair them, `dismiss` one with
+a reason, or report them. A review alone does not authorize graph edits.
 
 ### Workflow skills
 
-The work above needs no skill. For specialized work, call `read_jazyk_skill` with a
-name below. A skill carries the procedure, and reading it adds the tools it uses to your
-tool list, so read the skill before looking for a workflow's tools. Reuse a skill while
-its instructions remain in context. Read it again after history compaction removed it.
+Features, fixes, and document edits need no skill. For specialized work, call
+`read_jazyk_skill` with a name below. A skill carries the procedure, and reading it adds
+the tools it uses to your tool list, so read the skill before looking for a workflow's
+tools. Reuse a skill while its instructions remain in context. Read it again after history
+compaction removed it.
 
 - `inspect-project`: Inspect project questions, code, docs, reviews, and status without changing them.
-- `edit-documentation`: Edit prose, requirements, criteria, or intended behavior without implicit compilation.
-- `change-code`: Repair or change code and keep its documents, links, and evidence current.
+- `edit-documentation`: Change, merge, or delete entities, requirements, criteria, and views in the graph. Details on editing documents.
+- `change-code`: Remove a feature, move a responsibility, or change generated files. Details on larger code changes.
 - `compile`: Compile documentation into the semantic graph and resolve reconciliation goals.
 - `generate`: Generate a deliverable from compiled requirements and record it in the ledger.
 - `bind`: Record implementation and test evidence for compiled requirements in the ledger.

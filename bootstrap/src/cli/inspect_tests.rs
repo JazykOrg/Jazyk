@@ -10,16 +10,22 @@ use crate::store::Store;
 #[test]
 fn status_without_a_set_is_one_line_per_set() {
     let summary = serde_json::json!({"sets": [
-        {"name": "Documents", "state": "clean", "generation": 32, "verdict": {"state": ""},
-         "counts": {"open": 0, "ready": 0, "blocked": 33, "parked": 0, "failed": 0}, "warnings": []},
-        {"name": "Orders", "state": "dirty", "generation": 4, "verdict": {"state": "converged"},
-         "counts": {"open": 2, "ready": 1}, "warnings": ["No files match x/**"]}
+        {"name": "Documents", "state": "clean", "generation": 32, "verdict": {"state": "converged"},
+         "counts": {"open": 0, "ready": 0, "blocked": 33, "gated": 31, "parked": 0, "failed": 0}, "warnings": []},
+        {"name": "Orders", "state": "dirty", "generation": 4, "verdict": {"state": "in-progress"},
+         "counts": {"open": 4, "ready": 1, "parked": 1, "failed": 4}, "warnings": ["No files match x/**"]},
+        {"name": "Notes", "state": "dirty", "generation": 0, "verdict": {"state": ""},
+         "counts": {"blocked": 12, "gated": 12}, "warnings": []},
+        {"name": "Empty", "state": "clean", "generation": 1, "verdict": {"state": "converged"},
+         "counts": {}, "warnings": []}
     ]});
     assert_eq!(
         render_sets_overview(&summary),
-        "Documents: clean, generation 32, verdict none; 0 open, 0 ready, 33 blocked, 0 parked, 0 failed\n\
-         Orders: dirty, generation 4, verdict converged; 2 open, 1 ready, 0 blocked, 0 parked, 0 failed\n  \
-         warning: No files match x/**\n"
+        "Documents: clean, generation 32, verdict converged; 31 on request, 2 for a person\n\
+         Orders: dirty, generation 4, verdict in-progress; 1 ready, 2 waiting, 1 parked, 4 failed\n  \
+         warning: No files match x/**\n\
+         Notes: not compiled (optional: `jazyk compile` starts model sessions); 12 on request\n\
+         Empty: clean, generation 1, verdict converged\n"
     );
     assert!(render_sets_overview(&serde_json::json!({"sets": []})).contains("jazyk sets add"));
 }

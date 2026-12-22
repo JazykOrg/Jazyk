@@ -43,6 +43,44 @@ impl ToolSession {
         Ok(out)
     }
 
+    // A new entity list for a requirement, and the edges that go with it. An entity taken
+    // off takes the stored edges that name it along. The subject of the stored transition
+    // stays, as nothing else says what changes state.
+    pub(super) fn without_ends(
+        &mut self,
+        id: &str,
+        mut listed: Vec<String>,
+        edges: Option<Vec<ReqEdge>>,
+        transition: &Option<Transition>,
+    ) -> (Option<Vec<String>>, Option<Vec<ReqEdge>>) {
+        let Some(stored) = self.snapshot.graph.requirements.get(id).cloned() else {
+            return (Some(listed), edges);
+        };
+        let live = |raw: &str| self.snapshot.resolve_id(raw).to_string();
+        let subject = stored.transition.as_ref().map(|t| live(&t.subject));
+        let kept: Vec<ReqEdge> = stored
+            .edges
+            .iter()
+            .filter(|e| listed.contains(&live(&e.a)) && listed.contains(&live(&e.b)))
+            .cloned()
+            .collect();
+        let edges = edges.or_else(|| (kept.len() < stored.edges.len()).then_some(kept));
+        if let Some(subject) = subject.filter(|s| transition.is_none() && !listed.contains(s)) {
+            self.advise(
+                "transition-subject",
+                &format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/tools-open/transition-subject-kept.md"
+                    )),
+                    subject, id
+                ),
+            );
+            listed.push(subject);
+        }
+        (Some(listed), edges)
+    }
+
     // An entity or requirement a call names, by the same rule.
     pub(super) fn node_ref(&self, raw: &str) -> Option<String> {
         if let Some(id) = self.node_known(raw) {

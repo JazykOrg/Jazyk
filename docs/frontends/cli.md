@@ -406,10 +406,12 @@ questions panel, and chat's `answer_diagnostic`
 (`diag:ratification-pending-6`), a `ratify` goal (`g:ratify:ent:funds`, resolved to
 its proposal), or an `answer` goal (`g:answer:diag:decision-2`).
 
-- Without `--option` or `--text`: print the question, its options numbered from 0
-  (`edit` options with their document and replacement text, `answer` options with
-  their label), and whether freeform is accepted, then exit 1. Nothing is written.
-  Both together, or an `--option` that is not a whole number, is a usage error.
+- Without `--option` or `--text`: print the question, why it is asked, its options
+  numbered from 0, and whether freeform is accepted, then exit 1. Nothing is written.
+  An option that edits a document shows the sentences that go with `-` and the ones that
+  come with `+`. An option that starts a model session says so.
+- `--option` and `--text` together, or an `--option` that is not a whole number, is a
+  usage error.
 - `--option N`: choose one option. An `edit` option applies as a dual write, with the
   fact changes its rewrite implies
   ([answers](../compiler/model/diagnostic.md#answers)), and resolves the diagnostic in
@@ -417,8 +419,10 @@ its proposal), or an `answer` goal (`g:answer:diag:decision-2`).
   on a ratification proposal it is the
   accept ([the human path](../compiler/goals/ratify.md#the-human-path)) and the fact's
   provenance flips to `quote`. The retract option of a ratification proposal is
-  deterministic too. Any other option records `handling` and runs an
-  [answer session](./acp.md#answer-sessions) in the foreground, printing its outcome.
+  deterministic too, and so are both options of a
+  [suggestion](../compiler/authority.md#suggestions). Any other option records `handling`
+  and runs an [answer session](./acp.md#answer-sessions) in the foreground, printing its
+  outcome.
 - `--text "..."`: instructions for the agent, including on a ratification proposal.
   It records `handling` and runs the answer session. It never inserts the reply
   directly into a document.
@@ -429,11 +433,21 @@ E.g.:
 $ jazyk answer g:ratify:ent:funds
 diag:ratification-pending-6  ratification-pending on ent:funds
   Should docs/checkout.md state it? "Funds: Funds gathers ..."
-  0  Insert into docs/checkout.md /checkout (edit)
-  1  Retract (answer)
-  freeform accepted: --text "..."
+  why: The gift card balance and the card payment are used together.
+  0  Insert into docs/checkout.md /checkout
+     + Funds gathers the gift card balance and the card payment of one order.
+  1  Retract
+  --text "..." tells an agent what to do instead (starts a model session)
 $ jazyk answer g:ratify:ent:funds --option 0
 jazyk: applied: the sentence landed in docs/checkout.md and the fact is quoted from it
+$ jazyk answer diag:doc-suggestion-tbhj
+diag:doc-suggestion-tbhj  doc-suggestion on docs/product.md#/shop/payments
+  Change docs/product.md#/shop/payments this way?
+  why: The section says 14 days, and the new section on refunds says 30.
+  0  Change the text
+     - A payment can be returned for 14 days.
+     + [Refunds](#refunds) says how long a payment can be returned.
+  1  Leave the document as it is
 ```
 
 Exit codes: `0` when the answer landed (or the answer session handled it), `1` when
@@ -485,18 +499,24 @@ answered, `1` when one stayed open or a document has none, `2` on a usage error.
 last line names the project's [log directory](../compiler/jazyk-folder.md#logs).
 
 Without `--set` it is the aggregate read over every
-[document set](../compiler/document-sets.md#cli-and-lsp): one line per set with its
-name, its state (`clean`, `dirty`, or `empty`), the generation, the last verdict
-(`none` before the first build), and the board counts (open, ready, blocked, parked,
-failed), then one indented `warning:` line per selection that matches no file. The
-[meters](#meters) of the project follow. A
-project without sets says so and names `jazyk sets add`. `--json` prints the
+[document set](../compiler/document-sets.md#cli-and-lsp): one line per set, then one
+indented `warning:` line per selection that matches no file. The
+[meters](#meters) of the project follow. A set's line has its name, then:
+
+- its state (`clean`, `dirty`, or `empty`), the generation, and the last verdict. Before
+  the first build it says `not compiled` instead, and that a compile is optional. The
+  [loop](./agent-workflows.md#the-loop) needs none.
+- the board counts that are not zero: goals `ready`, goals `waiting` for other goals,
+  goals `on request` that a [release](#jazyk-release) or a command starts, goals `for a
+  person`, and the ones `parked` and `failed`.
+
+A project without sets says so and names `jazyk sets add`. `--json` prints the
 [sets summary](../compiler/document-sets.md#cli-and-lsp) instead, the same object
 `jazyk sets list` prints, with the meters under `meters`. E.g.:
 
 ```
-Documents: clean, generation 32, verdict converged; 0 open, 0 ready, 33 blocked, 0 parked, 0 failed
-Orders: dirty, generation 4, verdict none; 12 open, 12 ready, 0 blocked, 0 parked, 0 failed
+Documents: clean, generation 32, verdict converged; 31 on request, 2 for a person
+Orders: not compiled (optional: `jazyk compile` starts model sessions); 12 ready
   warning: No files match docs/orders/**/*.md
 extraction: 96% (185 of 193 sections)
 links: 41 current, 3 to review, 1 broken

@@ -5,7 +5,7 @@
 use super::*;
 use crate::model::{FactChange, SuggestedEdit};
 use crate::project::Project;
-use crate::store::{EditPolicy, ProseEdit};
+use crate::store::{EditPolicy, Op, ProseEdit};
 use crate::trace::At;
 
 pub(super) const LOOP_TOOLS: [&str; 5] = ["trace", "sync", "follow_ups", "dismiss", "revert"];
@@ -186,6 +186,41 @@ fn entry(name: &str) -> Value {
     })
 }
 
+// The field changes of a dual write that revises requirements and does nothing else. A
+// moved anchor is the rewrite itself, which the answer repeats.
+fn revised_fields(ops: &[Op]) -> Option<Vec<FactChange>> {
+    let mut facts = Vec::new();
+    for op in ops {
+        match op {
+            Op::PlaceAnchor { id, .. } if id.starts_with("req:") => {}
+            Op::UpdateRequirement {
+                id,
+                statement,
+                entities,
+                edges,
+                transition,
+                source: None,
+                provenance: None,
+            } => {
+                let fields = [
+                    ("statement", json!(statement)),
+                    ("entities", json!(entities)),
+                    ("edges", json!(edges)),
+                    ("transition", json!(transition)),
+                ];
+                let given = fields.into_iter().filter(|(_, value)| !value.is_null());
+                facts.extend(given.map(|(field, value)| FactChange {
+                    id: id.clone(),
+                    field: field.to_string(),
+                    value,
+                }));
+            }
+            _ => return None,
+        }
+    }
+    (!facts.is_empty()).then_some(facts)
+}
+
 // The number of a generation, `42` or `g42`.
 pub fn generation(v: &Value) -> Option<u64> {
     match v {
@@ -296,33 +331,18 @@ impl McpServer {
             .unwrap_or_else(|refused| refused.to_value())
     }
 
-    // The same for a dual write: one that sets a requirement's field carries it, so both
-    // land with the answer.
-    pub(super) fn suggest_dual_write(
-        &self,
-        edit: &ProseEdit,
-        call: (&str, &Value),
-        reason: &Value,
-    ) -> Value {
-        let (name, args) = call;
-        let named = |key: &str| args[key].as_str().unwrap_or_default().to_string();
-        let fact = FactChange {
-            id: named("id"),
-            field: named("field"),
-            value: args["value"].clone(),
-        };
-        let carried = name == "edit_fact"
-            && fact.id.starts_with("req:")
-            && crate::model::FACT_FIELDS.contains(&fact.field.as_str());
-        if !carried {
+    // The same for a dual write: one that only revises a requirement carries its fields,
+    // so both land with the answer.
+    pub(super) fn suggest_dual_write(&self, edit: &ProseEdit, ops: &[Op], reason: &Value) -> Value {
+        let Some(facts) = revised_fields(ops) else {
             return self.suggest_text(&edit.doc, &edit.full, reason);
-        }
+        };
         let edit = SuggestedEdit {
             doc: edit.doc.clone(),
             section: edit.section.clone(),
             old_text: edit.old_text.clone(),
             new_text: edit.new_text.clone(),
-            facts: vec![fact],
+            facts,
         };
         let reason = reason.as_str().unwrap_or_default();
         crate::trace::suggest_edit(&self.project_at(), edit, reason)

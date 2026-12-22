@@ -645,11 +645,12 @@ impl Store {
         if self.refuse("sweep").is_some() {
             return Vec::new();
         }
-        self.sweep_locked()
+        self.sweep_locked(&BTreeSet::new())
     }
 
-    pub(super) fn sweep_locked(&mut self) -> Vec<String> {
-        let mut actions = self.gc();
+    // `kept` names the entities the dissolve rule leaves alone.
+    pub(super) fn sweep_locked(&mut self, kept: &BTreeSet<String>) -> Vec<String> {
+        let mut actions = self.gc_keeping(kept);
         actions.extend(self.settle_dangling_diags_locked());
         actions.extend(self.settle_cleared_markers_locked());
         actions
@@ -663,6 +664,30 @@ impl Store {
     // member is noted as view-member-gone. Journaled as one entry.
     // Mirrors docs/compiler/graph.md#the-sweep.
     pub fn gc(&mut self) -> Vec<String> {
+        self.gc_keeping(&BTreeSet::new())
+    }
+
+    // The entities that hold at least as many children as they did: what a conversation
+    // recorded, and has not used yet, is no grouping that emptied.
+    // Mirrors docs/compiler/graph.md#the-sweep.
+    pub(super) fn not_emptied_since(&self, before: &Graph) -> BTreeSet<String> {
+        fn children(graph: &Graph) -> BTreeMap<&str, usize> {
+            let mut counts = BTreeMap::new();
+            for parent in graph.entities.values().filter_map(|e| e.parent.as_deref()) {
+                *counts.entry(parent).or_insert(0) += 1;
+            }
+            counts
+        }
+        let (was, now) = (children(before), children(&self.graph));
+        self.graph
+            .entities
+            .keys()
+            .filter(|id| now.get(id.as_str()) >= was.get(id.as_str()))
+            .cloned()
+            .collect()
+    }
+
+    fn gc_keeping(&mut self, kept: &BTreeSet<String>) -> Vec<String> {
         let before = self.graph.clone();
         let mut actions = Vec::new();
         let generation = self.status.generation + 1;
@@ -826,17 +851,24 @@ impl Store {
                 *child_counts.entry(p.clone()).or_insert(0) += 1;
             }
         }
-        let under: Vec<String> = {
+        let mut under: Vec<String> = {
             let _scope = ReadScope::enter(self);
             self.graph
                 .entities
                 .keys()
                 .filter(|id| {
-                    child_counts.get(*id).copied().unwrap_or(0) < 2 && self.is_grouping(id)
+                    !kept.contains(*id)
+                        && child_counts.get(*id).copied().unwrap_or(0) < 2
+                        && self.is_grouping(id)
                 })
                 .cloned()
                 .collect()
         };
+        // A component that owns code is no empty grouping.
+        if !under.is_empty() {
+            let named = crate::trace::named_nodes(&self.out);
+            under.retain(|id| !named.contains(id));
+        }
         let mut moves: Vec<(String, Option<String>, Option<String>, usize)> = Vec::new();
         let mut dissolved: Vec<serde_json::Value> = Vec::new();
         for id in under {

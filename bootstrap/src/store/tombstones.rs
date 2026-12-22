@@ -273,23 +273,41 @@ impl Store {
         }
     }
 
-    // Drop the tombstones of nodes that are back, and those nothing names and no
-    // document states any more. Every write runs it.
-    pub(super) fn prune_tombstones(&mut self) {
+    // The tombstones of nodes that are back, and those nothing names and no document
+    // states any more.
+    fn idle_tombstones(&self, stated: impl Fn(&SourceRef) -> bool) -> Vec<String> {
         if self.tombstones.is_empty() {
-            return;
+            return Vec::new();
         }
         let named = self.dead_ids();
-        let keep: BTreeSet<String> = self
-            .tombstones
+        self.tombstones
             .iter()
             .filter(|(id, t)| {
-                !self.holds_node(id)
-                    && (named.contains(*id) || !self.standing_sources(t).is_empty())
+                self.holds_node(id)
+                    || (!named.contains(*id) && !self.standing_sources(t).into_iter().any(&stated))
             })
             .map(|(id, _)| id.clone())
-            .collect();
-        self.tombstones.retain(|id, _| keep.contains(id));
+            .collect()
+    }
+
+    // Drop them. Every write of the graph runs it.
+    pub(super) fn prune_tombstones(&mut self) {
+        for id in self.idle_tombstones(|_| true) {
+            self.tombstones.remove(&id);
+        }
+    }
+
+    // Drop their files after a write beside the graph, which can take away the last link
+    // or mapping that named a node. The documents on disk say what is still stated.
+    pub(crate) fn remove_idle_tombstones(
+        &self,
+        stated: impl Fn(&SourceRef) -> bool,
+    ) -> Result<(), String> {
+        let dir = crate::layout::graph_dir(&self.out).join("tombstones");
+        for id in self.idle_tombstones(stated) {
+            remove_side(&dir, &id)?;
+        }
+        Ok(())
     }
 
     // The deleted entity a create under this natural key brings back: the same name in

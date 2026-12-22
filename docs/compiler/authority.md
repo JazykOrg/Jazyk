@@ -41,8 +41,9 @@ writing.
 
 - A suggestion is a [diagnostic](./model/diagnostic.md) of the rule `doc-suggestion`. Its
   prompt has one option that lands the text and one that rejects it. A person answers it
-  where every question is answered: in the editor, over the LSP, with `jazyk answer`, or
-  in a chat.
+  where every question is answered: in the editor, over the LSP, with
+  [`jazyk answer`](../frontends/cli.md#jazyk-answer), or in a chat. Neither option starts
+  a model session.
 - Its message says what the text changes and why.
 - One suggestion covers one section, which may be a new one. Suggesting the same section
   again replaces the suggestion while nobody answered it.

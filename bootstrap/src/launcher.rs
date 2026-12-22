@@ -44,7 +44,7 @@ pub(crate) const COMMAND_GROUPS: &[(&str, &[(&str, &str)])] = &[
     ]),
     ("actions on the project", &[
         ("sync [--link INTENT=FILE] [--confirm change]", "link the change's sections to their code, and list what it left open"),
-        ("check [--strict]", "compile, exit non-zero on error diagnostics (CI); --strict checks the change without a model"),
+        ("check [--strict]", "compile with model sessions, then exit non-zero on error diagnostics (CI); --strict checks the change without a model"),
         ("watch", "recompile on change, one line per goal"),
         ("gen [entity...]", "resolve the bind and generate goals into the deliverable (--force)"),
         ("test [target...]", "resolve the verify goals (--kind programmatic|llm, --list, --audit, --force)"),
@@ -63,7 +63,7 @@ pub(crate) const COMMAND_GROUPS: &[(&str, &[(&str, &str)])] = &[
     ]),
     ("inspect", &[
         ("trace [path...] [--suggest]", "what implements a document, and what a source file is for"),
-        ("follow-ups [path] [--all]", "what the change, or the project, left open"),
+        ("follow-ups [path] [--all] [--strict]", "what the change, or the project, left open; --strict exits non-zero on what the change broke"),
         ("preview [goal|target|batch]", "the next session's prompt, exactly as the model receives it"),
         ("explain [goal|target]", "why a goal exists, or what a change to a target opens"),
         ("ripple [root] [--back]", "walk a change's cascade through the journal (id, g412, or doc)"),
@@ -585,12 +585,11 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
         ),
         "answer" => format!(
             "usage: jazyk answer <diagnostic|goal> [--option N | --text \"...\"]\n\n\
-             Answer one prompted diagnostic from the terminal: a diagnostic id, a\n\
-             ratify goal (resolved to its proposal), or an answer goal. Without a\n\
-             reply, print the question and its options numbered from 0 and exit 1.\n\
-             An edit option (a ratification proposal's accept) applies as a dual\n\
-             write and resolves the diagnostic; the retract option is deterministic\n\
-             too; any other reply records handling and runs its answer session here.\n\n\
+             Answer one question from the terminal: a diagnostic id, a ratify goal\n\
+             (resolved to its proposal), or an answer goal. Without a reply, print\n\
+             the question, why it is asked, and its options numbered from 0, and\n\
+             exit 1. An option that edits a document lands the edit. The listing\n\
+             says which options start a model session, which then runs here.\n\n\
              options:\n  \
              --option N     choose option N (numbered from 0 in the listing)\n  \
              --text \"...\"   a freeform reply; one of --option and --text, never both\n\

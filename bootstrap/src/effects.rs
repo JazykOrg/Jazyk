@@ -156,7 +156,13 @@ fn diff_map<T: serde::Serialize>(
         if skip(&bv) {
             continue;
         }
-        out.push(json!({"op": "removed", "kind": kind, "id": id, "title": title_of(kind, &bv), "node": bv}));
+        let mut gone =
+            json!({"op": "removed", "kind": kind, "id": id, "title": title_of(kind, &bv)});
+        // The sentences a requirement was quoted from tell a reader which hunk is its own.
+        if bv["sources"].as_array().is_some_and(|s| !s.is_empty()) {
+            gone["node"] = json!({"sources": bv["sources"]});
+        }
+        out.push(gone);
     }
 }
 

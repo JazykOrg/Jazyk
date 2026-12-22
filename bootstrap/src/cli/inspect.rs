@@ -221,22 +221,38 @@ pub(crate) fn render_sets_overview(summary: &serde_json::Value) -> String {
             ));
             continue;
         }
+        let verdict = set["verdict"]["state"].as_str().unwrap_or_default();
+        let state = if verdict.is_empty() {
+            "not compiled (optional: `jazyk compile` starts model sessions)".to_string()
+        } else {
+            format!(
+                "{}, generation {}, verdict {verdict}",
+                set["state"].as_str().unwrap_or("?"),
+                set["generation"].as_u64().unwrap_or(0),
+            )
+        };
         let n = |k: &str| set["counts"][k].as_u64().unwrap_or(0);
-        let verdict = set["verdict"]["state"]
-            .as_str()
-            .filter(|v| !v.is_empty())
-            .unwrap_or("none");
+        let counts: Vec<String> = [
+            (n("ready"), "ready"),
+            // The open ones count the parked too.
+            (
+                n("open").saturating_sub(n("ready") + n("parked")),
+                "waiting",
+            ),
+            (n("gated"), "on request"),
+            (n("blocked").saturating_sub(n("gated")), "for a person"),
+            (n("parked"), "parked"),
+            (n("failed"), "failed"),
+        ]
+        .into_iter()
+        .filter(|(n, _)| *n > 0)
+        .map(|(n, what)| format!("{n} {what}"))
+        .collect();
         out.push_str(&format!(
-            "{}: {}, generation {}, verdict {}; {} open, {} ready, {} blocked, {} parked, {} failed\n",
+            "{}: {state}{}{}\n",
             set["name"].as_str().unwrap_or("?"),
-            set["state"].as_str().unwrap_or("?"),
-            set["generation"].as_u64().unwrap_or(0),
-            verdict,
-            n("open"),
-            n("ready"),
-            n("blocked"),
-            n("parked"),
-            n("failed"),
+            if counts.is_empty() { "" } else { "; " },
+            counts.join(", "),
         ));
         for w in set["warnings"].as_array().into_iter().flatten() {
             out.push_str(&format!("  warning: {}\n", w.as_str().unwrap_or("")));

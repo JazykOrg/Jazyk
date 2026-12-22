@@ -24,6 +24,15 @@ pub enum Reply {
 // The rule of a ratification proposal. Mirrors docs/compiler/model/diagnostic.md#ratification-proposals.
 pub(crate) const RATIFICATION: &str = "ratification-pending";
 
+// Whether an option leaves the work to an answer session. An edit lands by itself, and so
+// does the answer to a proposal or a suggestion.
+// Mirrors docs/compiler/model/diagnostic.md#answers.
+pub fn starts_session(rule: &str, option: &crate::model::PromptOption) -> bool {
+    let settled = rule == crate::trace::SUGGESTION
+        || rule == RATIFICATION && option.answer.as_deref() == Some("retract");
+    option.edit.is_none() && !settled
+}
+
 pub fn answer(
     project: &Project,
     out: &Path,

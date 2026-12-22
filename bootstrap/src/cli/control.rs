@@ -208,6 +208,47 @@ fn answered_text(v: &serde_json::Value) -> String {
     out
 }
 
+// What a person reads before they answer: the question, why it is asked, and what each
+// option does. Mirrors docs/frontends/cli.md#jazyk-answer.
+fn question_text(id: &str, d: &crate::model::Diagnostic) -> String {
+    const SESSION: &str = " (starts a model session)";
+    let mut out = format!("{id}  {} on {}\n", d.rule, d.subjects.join(", "));
+    match &d.prompt {
+        Some(p) => {
+            out.push_str(&format!("  {}\n", p.question));
+            if let Some(why) = crate::trace::why(d) {
+                out.push_str(&format!("  why: {why}\n"));
+            }
+            for (i, o) in p.options.iter().enumerate() {
+                let cost = if crate::answer::starts_session(&d.rule, o) {
+                    SESSION
+                } else {
+                    ""
+                };
+                out.push_str(&format!("  {i}  {}{cost}\n", o.label));
+                if let Some(e) = &o.edit {
+                    let (gone, new) = crate::trace::replaced(&e.old_text, &e.new_text);
+                    for (mark, sentences) in [('-', gone), ('+', new)] {
+                        for s in sentences {
+                            out.push_str(&format!("     {mark} {s}\n"));
+                        }
+                    }
+                }
+            }
+            if p.freeform {
+                out.push_str(&format!(
+                    "  --text \"...\" tells an agent what to do instead{SESSION}\n"
+                ));
+            }
+        }
+        None => out.push_str("  no prompt: nothing to choose\n"),
+    }
+    if let Some(a) = &d.answer {
+        out.push_str(&format!("  answered: {} ({})\n", a.text, a.status));
+    }
+    out
+}
+
 // Answer one prompted diagnostic from the terminal: print the prompt with its options
 // numbered, or hand the reply to the one answer engine every frontend calls. A
 // `handling` reply runs its answer session in the foreground.
@@ -249,28 +290,7 @@ pub fn run_answer(args: &[String], opts: &Options) -> i32 {
         (Some(i), _) => crate::answer::Reply::Choice(i),
         (None, Some(t)) => crate::answer::Reply::Text(t.clone()),
         (None, None) => {
-            println!("{}  {} on {}", rid, d.rule, d.subjects.join(", "));
-            match &d.prompt {
-                Some(p) => {
-                    println!("  {}", p.question);
-                    for (i, o) in p.options.iter().enumerate() {
-                        match &o.edit {
-                            Some(e) => println!(
-                                "  {}  {} (edit {}#{}: {})",
-                                i, o.label, e.doc, e.section, e.new_text
-                            ),
-                            None => println!("  {}  {} (answer)", i, o.label),
-                        }
-                    }
-                    if p.freeform {
-                        println!("  freeform accepted: --text \"...\"");
-                    }
-                }
-                None => println!("  no prompt: nothing to choose"),
-            }
-            if let Some(a) = &d.answer {
-                println!("  answered: {} ({})", a.text, a.status);
-            }
+            print!("{}", question_text(&rid, d));
             return 1;
         }
     };
@@ -574,6 +594,49 @@ pub(super) fn spend_at(
 mod tests {
     use super::*;
     use serde_json::json;
+
+    // Mirrors docs/frontends/cli.md#jazyk-answer.
+    #[test]
+    fn a_question_says_why_it_is_asked_and_what_each_option_does() {
+        let d: crate::model::Diagnostic = serde_json::from_value(json!({
+            "rule": "doc-suggestion", "severity": "info", "lifecycle": "open",
+            "subjects": ["docs/shop.md#/payments"],
+            "message": "docs/shop.md#/payments could say: It takes 30 days. Reason: Refunds say 30.",
+            "prompt": {"question": "Change docs/shop.md#/payments this way?", "freeform": false,
+                "options": [
+                    {"label": "Change the text", "edit": {
+                        "doc": "docs/shop.md", "section": "/payments",
+                        "old_text": "A card pays.\nIt takes 14 days.",
+                        "new_text": "A card pays.\nIt takes 30 days."}},
+                    {"label": "Leave the document as it is", "answer": "reject"},
+                ]},
+        }))
+        .unwrap();
+        assert_eq!(
+            question_text("diag:doc-suggestion-1", &d),
+            "diag:doc-suggestion-1  doc-suggestion on docs/shop.md#/payments\n  \
+             Change docs/shop.md#/payments this way?\n  \
+             why: Refunds say 30.\n  \
+             0  Change the text\n     \
+             - It takes 14 days.\n     \
+             + It takes 30 days.\n  \
+             1  Leave the document as it is\n"
+        );
+        // An answer nobody can carry out by rule goes to a session.
+        let d: crate::model::Diagnostic = serde_json::from_value(json!({
+            "rule": "decision", "severity": "warning", "lifecycle": "open",
+            "subjects": ["req:pay-1"], "message": "Two currencies are named.",
+            "prompt": {"question": "Which currency?", "freeform": true,
+                "options": [{"label": "Euro", "answer": "euro"}]},
+        }))
+        .unwrap();
+        let text = question_text("diag:decision-2", &d);
+        assert!(
+            text.contains("  0  Euro (starts a model session)\n"),
+            "{text}"
+        );
+        assert!(text.contains("  --text \"...\" tells an agent"), "{text}");
+    }
 
     // Mirrors docs/frontends/cli.md#jazyk-ratify.
     #[test]

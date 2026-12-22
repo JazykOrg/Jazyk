@@ -490,10 +490,11 @@ A fact with quote provenance lives in the prose; the graph carries its compiled 
 and the verbatim quote. A chat edit must move both or neither. The four tools are the
 chat form of the [edit paths](../compiler/compilation.md#edit-paths):
 
-- `revise_requirement({id, new_text, statement?, section?, quote?, reason?})` replaces
-  the selected sentence and source quote in one atomic changeset. It updates the
-  statement when supplied. A requirement with multiple sources needs a
-  `section` (`doc#section`). Give the exact `quote` when that section has several sources.
+- `revise_requirement({id, new_text, statement?, entities?, edges?, transition?, section?,
+  quote?, reason?})` replaces the selected sentence and source quote in one atomic
+  changeset. The other fields given replace the stored ones
+  ([chat tools](../compiler/tools.md#chat-tools)). A requirement with multiple sources needs
+  a `section` (`doc#section`). Give the exact `quote` when that section has several sources.
   Other locations stay attached. The commit updates the stored document hash. Downstream goals
   (`rejudge-pair`, `bind`) derive from the graph change.
 - `add_requirement({doc, section, after_quote?, text, statement, entities})`:
@@ -543,9 +544,10 @@ changed, in one structured record. The dual-write tools, `edit_fact`, and
   line the hunk starts at in the new text. `oldText` and `newText` hold only the
   changed lines, so the model's context stays small.
 - `graph`: one entry per node that differs after the commit, `{op, kind, id,
-  title}`. `op` is `added`, `updated`, or `removed`. An added or removed node
-  carries `node`, its fields. An updated node carries `changes`, one
-  `{field, before, after}` per changed field. Derived relationships and state
+  title}`. `op` is `added`, `updated`, or `removed`. An added node carries `node`, its
+  fields. An updated node carries `changes`, one `{field, before, after}` per changed
+  field. A removed node is its title: only a requirement also carries
+  `node: {sources}`, the sentences it was quoted from. Derived relationships and state
   machines are included, so an edge change also names the link it moved. Authored
   views appear when they change.
 - More than 40 graph entries are cut; `truncated` counts the rest.

@@ -72,25 +72,7 @@ fn source_prose_edit(root: &Path, source: &SourceRef, new_text: &str) -> Result<
             )}}),
         );
     }
-    let (mut begin, mut end) = (start + begin, start + end);
-    if new_text.is_empty() {
-        let line_start = old_full[..begin].rfind('\n').map_or(0, |offset| offset + 1);
-        let line_end = old_full[end..]
-            .find('\n')
-            .map_or(old_full.len(), |offset| end + offset);
-        if matches!(old_full[line_start..begin].trim(), "" | "-")
-            && old_full[end..line_end].trim().is_empty()
-        {
-            begin = line_start;
-            end = (line_end + 1).min(old_full.len());
-        }
-    }
-    let replacement = if old_full.contains("\r\n") {
-        new_text.replace("\r\n", "\n").replace('\n', "\r\n")
-    } else {
-        new_text.to_string()
-    };
-    let full = format!("{}{}{}", &old_full[..begin], replacement, &old_full[end..]);
+    let full = crate::store::swap(&old_full, start + begin..start + end, new_text);
     if !new_text.is_empty() {
         let updated = crate::md::parse_document_checked(&file, &full).map_err(|_| stale())?;
         if !updated
@@ -261,7 +243,7 @@ impl McpServer {
             Ok(report) => {
                 let mut v = json!({"committed": true, "applied": report.applied, "doc": edit.doc,
                    "generation": report.generation,
-                   "note": "the prose and the graph moved together; no recompile is owed for this edit"});
+                   "note": crate::followups::TEXT.get("dual-write-note")});
                 consequences(&mut v, &s, &standing, &report);
                 self.attach_effects(
                     &mut v,
@@ -279,28 +261,38 @@ impl McpServer {
         }
     }
 
-    // Validate one graph call through the session gates, then commit the pair.
+    // Validate the graph calls through the session gates, then commit them with the edit.
     // A removal validates against the original document because it can remove the
     // selected section itself.
     fn dual_commit(
         &self,
         edit: ProseEdit,
-        graph_call: (&str, Value),
+        graph_calls: &[(&str, Value)],
         target: &str,
         reason: &Value,
     ) -> Value {
         let (parsed, _) = crate::reconcile::parse_all(&self.project);
-        let (name, args) = graph_call;
-        let post_edit = (name != "remove_requirement_source").then_some(&edit);
-        let mut session = self.chat_session(&parsed, post_edit, target);
-        if let Err(e) = session.dispatch(name, &args) {
-            return e.to_value();
+        let removes = graph_calls
+            .iter()
+            .any(|(name, _)| *name == "remove_requirement_source");
+        let mut session = self.chat_session(&parsed, (!removes).then_some(&edit), target);
+        let mut advice = Vec::new();
+        for (name, args) in graph_calls {
+            match session.dispatch(name, args) {
+                Ok(reply) => advice.extend(reply["advice"].as_array().cloned().unwrap_or_default()),
+                Err(e) => return e.to_value(),
+            }
         }
         let ops = std::mem::take(&mut session.staged);
-        if self.person_owns(&edit.doc) {
-            return self.suggest_dual_write(&edit, (name, &args), reason);
+        let mut v = if self.person_owns(&edit.doc) {
+            self.suggest_dual_write(&edit, &ops, reason)
+        } else {
+            self.commit_dual_write(&edit, ops, "dual-write")
+        };
+        if v["error"].is_null() && !advice.is_empty() {
+            v["advice"] = json!(advice);
         }
-        self.commit_dual_write(&edit, ops, "dual-write")
+        v
     }
 
     // The section's stored body, for locating a prose edit inside it.
@@ -455,7 +447,7 @@ impl McpServer {
                 Err(e) => return json!({"error": {"rule": "stale-anchor", "message": e}}),
             };
             if self.person_owns(&doc) {
-                return self.suggest_dual_write(&edit, ("edit_fact", args), &Value::Null);
+                return self.suggest_dual_write(&edit, &ops, &Value::Null);
             }
             let mut v = self.commit_dual_write(&edit, ops, "dual-write");
             if v["error"].is_null() {
@@ -701,13 +693,41 @@ impl McpServer {
             Ok(edit) => edit,
             Err(error) => return error,
         };
+        // A statement that repeats the sentence follows it.
+        let plain = crate::store::normalize_statement;
+        let follows = plain(&r.statement) == plain(&src.quote);
         let statement = args["statement"]
             .as_str()
             .filter(|text| !text.trim().is_empty())
-            .unwrap_or(&r.statement);
-        let graph_args = json!({"id": rid, "field": "statement", "value": statement, "source": src, "note": new_text});
+            .unwrap_or(if follows { new_text } else { &r.statement });
+        let mut calls = vec![(
+            "edit_fact",
+            json!({"id": rid, "field": "statement", "value": statement, "source": src, "note": new_text}),
+        )];
+        let mut fields = json!({"id": rid});
+        for field in ["entities", "edges", "transition"] {
+            if !args[field].is_null() {
+                fields[field] = args[field].clone();
+                calls.truncate(1);
+                calls.push(("update_requirement", fields.clone()));
+            }
+        }
+        let unnamed: Vec<Value> = if args["entities"].is_null() {
+            let was = format!("{}\n{}", src.quote, r.statement);
+            let now = format!("{new_text}\n{statement}");
+            let listed = store.unnamed(r, &was, &now);
+            let entry = |(id, name)| json!({"id": id, "name": name});
+            listed.into_iter().map(entry).collect()
+        } else {
+            Vec::new()
+        };
         drop(store);
-        self.dual_commit(edit, ("edit_fact", graph_args), &rid, &args["reason"])
+        let mut v = self.dual_commit(edit, &calls, &rid, &args["reason"]);
+        if v["error"].is_null() && !unnamed.is_empty() {
+            v["unnamed"] = json!(unnamed);
+            v["unnamedNote"] = json!(crate::followups::TEXT.get("unnamed-note"));
+        }
+        v
     }
 
     pub(super) fn add_requirement(&self, args: &Value) -> Value {
@@ -753,7 +773,7 @@ impl McpServer {
                     full: format!(
                         "{}\n\n{}{}",
                         old_full[..at].trim_end_matches('\n'),
-                        text,
+                        crate::store::paragraph(&old_full, &text),
                         &old_full[at..]
                     ),
                     old_full,
@@ -778,8 +798,7 @@ impl McpServer {
             .unwrap_or_default();
         self.dual_commit(
             edit,
-            // The author's own sentence is a stated fact: `constraint` is its honest
-            ("upsert_requirement", json!({"statement": statement, "entities": entities, "section": format!("{}#{}", doc, section), "quote": text})),
+            &[("upsert_requirement", json!({"statement": statement, "entities": entities, "section": format!("{}#{}", doc, section), "quote": text}))],
             &doc,
             &args["reason"],
         )
@@ -812,7 +831,7 @@ impl McpServer {
         drop(store);
         self.dual_commit(
             edit,
-            ("remove_requirement_source", graph_args),
+            &[("remove_requirement_source", graph_args)],
             &rid,
             &args["reason"],
         )

@@ -1234,6 +1234,7 @@ impl Store {
                     let before: Vec<String> = r.entities.clone();
                     let edges_before = r.edges.clone();
                     let statement_before = r.statement.clone();
+                    let sources_before = r.sources.clone();
                     if let Some(e) = &statement {
                         if normalize_statement(&r.statement) != normalize_statement(e) {
                             dirt.revised(&rid, m, "fields");
@@ -1320,6 +1321,10 @@ impl Store {
                         }
                     }
                     dirt.named(&rid, m);
+                    let left: Vec<&String> = before.iter().filter(|e| !after.contains(e)).collect();
+                    if !left.is_empty() {
+                        self.release_mentions(&left, &sources_before);
+                    }
                     applied.push(Op::UpdateRequirement {
                         id: rid,
                         statement,
@@ -3170,7 +3175,12 @@ impl Store {
         // done, a decree, a dual write, a ratification, an answer, a triage. It
         // lands behind this commit's entry under the same lock, as entries of its
         // own when it did anything. Mirrors docs/compiler/graph.md#changesets.
-        let swept = self.sweep_locked();
+        let kept = if open {
+            self.not_emptied_since(&recovery_before.graph)
+        } else {
+            BTreeSet::new()
+        };
+        let swept = self.sweep_locked(&kept);
         // The copies a revert restores, taken after the sweep so they cover it.
         // Mirrors docs/compiler/follow-ups.md#undo.
         if open {

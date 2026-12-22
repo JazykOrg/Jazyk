@@ -202,10 +202,12 @@ fn sets_text(workspace: &crate::document_sets::Workspace) -> String {
         if !set.roots.is_empty() {
             line.push_str(&format!(", roots {}", list(&set.roots)));
         }
+        // A set that selects nothing takes every source file.
+        // Mirrors docs/compiler/trace.md#the-change.
         line.push_str(&format!(
             ", source {}",
             if set.source.is_empty() {
-                "none".to_string()
+                "every code file".to_string()
             } else {
                 list(&set.source)
             }
@@ -347,6 +349,14 @@ mod tests {
         let paths = |owner: &str| {
             format!("\n[[sets.authority_paths]]\npaths = [\"docs/product/**\"]\nauthority = \"{owner}\"\n")
         };
+        let whole =
+            "version = 1\n\n[[sets]]\nid = \"app\"\nname = \"App\"\ndocs = [\"docs/**/*.md\"]\n";
+        crate::vfs::write(dir.join(".jazyk/jazyk.toml"), whole).unwrap();
+        let text = render(&dir).unwrap();
+        assert!(
+            text.contains("- `app` (App): docs `docs/**/*.md`, source every code file\n"),
+            "{text}"
+        );
         let mixed = policy(&paths("human"));
         assert!(
             mixed.contains(&format!("{line}; a person owns `docs/product/**`\n")),

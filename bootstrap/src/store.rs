@@ -21,6 +21,7 @@ mod prose;
 mod read_scope;
 mod rebase;
 mod recovery;
+mod runs;
 mod status;
 mod sync;
 mod tombstones;
@@ -33,6 +34,7 @@ pub use self::journal::*;
 pub use self::lock::*;
 pub use self::neighbors::*;
 pub use self::read_scope::*;
+pub(crate) use self::runs::{paragraph, swap};
 pub use self::status::*;
 pub use self::tombstones::*;
 pub use self::undo::*;
@@ -709,8 +711,13 @@ impl ProseEdit {
     // A text with the replaced run swapped for the new one, when the run locates in it
     // (whitespace-insensitively).
     pub fn splice(&self, text: &str) -> Option<String> {
-        md::locate_bytes(text, &self.old_text)
-            .map(|(b, e)| format!("{}{}{}", &text[..b], self.new_text, &text[e..]))
+        md::locate_bytes(text, &self.old_text).map(|(b, e)| {
+            if self.new_text.trim().is_empty() {
+                runs::cut(text, b..e)
+            } else {
+                format!("{}{}{}", &text[..b], self.new_text, &text[e..])
+            }
+        })
     }
 
     // Locate the replacement in the document on disk. A non-empty `old_text` must
@@ -748,7 +755,6 @@ impl ProseEdit {
                     .map(|b| (b, b + uniform.len()))
                     .or_else(|| md::locate_bytes(old_full, raw))
             });
-        let doc_new = eol(new_text);
         let full = if old_text.trim().is_empty() {
             let Some((_, end)) = window else {
                 return Err(format!(
@@ -760,7 +766,7 @@ impl ProseEdit {
                 "{}{}{}{}",
                 old_full[..end].trim_end_matches(['\r', '\n']),
                 eol("\n\n"),
-                doc_new.trim(),
+                paragraph(old_full, new_text),
                 &old_full[end..]
             )
         } else {
@@ -776,7 +782,7 @@ impl ProseEdit {
                     .ok_or_else(stale)?,
                 None => md::locate_bytes(old_full, old_text).ok_or_else(stale)?,
             };
-            format!("{}{}{}", &old_full[..b], doc_new, &old_full[e..])
+            swap(old_full, b..e, new_text)
         };
         Ok(ProseEdit {
             doc: doc.to_string(),

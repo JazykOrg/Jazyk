@@ -131,7 +131,7 @@ followUps:
     opened: 14
     resolved: 1
     openInGraph: {error: 14, warning: 3, info: 0}
-  background: 4 goals opened for the background compiler
+  background: 4 goals opened for the background compiler; no step of yours waits for them
 ```
 
 - `opened` compares two states of the graph, before and after the commit: its
@@ -150,6 +150,9 @@ followUps:
   ([tombstones](./graph.md#tombstones)).
 - `swept` lists nodes the commit's garbage collection removed, e.g. a derived entity
   nothing names yet.
+- `unnamed` lists, for a [revised sentence](./tools.md#chat-tools), the entities the
+  requirement still lists although the sentence no longer names them, as `{id, name}`.
+  `unnamedNote` says how to take one off.
 - `effects` is the [edit effects](../frontends/acp.md#edit-effects) block.
 
 ## What an edit refuses
@@ -182,6 +185,8 @@ Everything else applies:
 | Record a requirement that names no entity | It is recorded. `unattached-requirement` opens. |
 | Name an entity that does not exist in a requirement, a criterion, or a view | It applies. `dangling-reference` opens and closes when the entity is created. |
 | Give an edge or a transition whose ends the requirement does not list | The ends join the requirement's `entities`. |
+| Take an entity off a requirement's `entities` while an edge names it | The edge goes too, unless the edit gives the `edges`. |
+| Take the subject of a requirement's transition off its `entities` | The subject stays listed, and `advice` says so. |
 | Mark a section `non-normative` without a note, or one that yielded a requirement | It is marked. |
 | Restate a requirement as a criterion | It is recorded. `advice` says so. |
 

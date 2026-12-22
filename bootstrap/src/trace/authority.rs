@@ -27,6 +27,22 @@ pub fn suggested_edit(d: &Diagnostic) -> Option<&SuggestedEdit> {
     d.prompt.as_ref()?.options.first()?.edit.as_ref()
 }
 
+// Why somebody suggested it, as the message says it.
+fn reason_in(message: &str) -> Option<&str> {
+    let lead = TEXT.fill("suggestion-reason", &[("reason", "")]);
+    let (_, reason) = message.rsplit_once(lead.trim_end())?;
+    Some(reason.trim()).filter(|r| !r.is_empty())
+}
+
+// Why a question is asked, beside the question itself.
+pub fn why(d: &Diagnostic) -> Option<&str> {
+    match d.rule == RULE {
+        true => reason_in(&d.message),
+        false => d.reasoning.as_deref().map(str::trim),
+    }
+    .filter(|why| !why.is_empty())
+}
+
 pub enum Suggestion {
     Open,
     Landed,

@@ -144,6 +144,70 @@ fn a_deletion_names_the_links_and_mappings_it_left_behind() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// The mark a deletion leaves goes with the last link or mapping that named the node.
+#[test]
+fn a_sync_that_drops_the_last_reference_drops_the_tombstone() {
+    let (dir, project, server) = fixture("follow-mark");
+    cart(&server);
+    crate::vfs::create_dir_all(dir.join("src/cart")).unwrap();
+    crate::vfs::write(dir.join("src/cart/cart.py"), "ITEMS = []\n").unwrap();
+    call(
+        &server,
+        "sync",
+        json!({"components": [{"component": "ent:cart", "paths": ["src/cart"]}]}),
+    );
+    delete_cart(&server);
+    crate::vfs::write(
+        dir.join("docs/domain.md"),
+        "# Domain\n\nA Basket holds items.\n",
+    )
+    .unwrap();
+    let marks = || Store::load(&project.out).tombstones.len();
+    assert_eq!(marks(), 1);
+    let v = call(&server, "sync", json!({"unlink": ["ent:cart"]}));
+    assert_eq!(v["recorded"], json!({"unlinked": 1}), "{v}");
+    assert_eq!(marks(), 0);
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// A requirement lends its sentence to the entities it names, for as long as it does.
+#[test]
+fn an_entity_taken_off_a_requirement_keeps_only_a_sentence_that_names_it() {
+    let (dir, project, server) = fixture("follow-mention");
+    cart(&server);
+    let rid = requirement(&server);
+    let v = call(
+        &server,
+        "upsert_entity",
+        json!({"name": "Shelf", "provenance": {"derived": {"from": ["ent:cart"],
+               "reasoning": "Items come from somewhere."}}}),
+    );
+    assert!(v["swept"].is_null(), "{v}");
+    let shelf = v["id"].as_str().unwrap().to_string();
+    let quotes = |id: &str| -> Vec<String> {
+        let store = Store::load(&project.out);
+        let mentions = &store.graph.entities[id].mentions;
+        mentions.iter().map(|m| m.quote.clone()).collect()
+    };
+    let name = |entities: Value| {
+        call(
+            &server,
+            "update_requirement",
+            json!({"id": rid, "entities": entities}),
+        )
+    };
+    let sentence = Store::load(&project.out).graph.requirements[&rid].sources[0]
+        .quote
+        .clone();
+    name(json!(["ent:cart", shelf]));
+    assert_eq!(quotes(&shelf), [sentence.as_str()]);
+    name(json!(["ent:cart"]));
+    assert_eq!(quotes(&shelf), Vec::<String>::new());
+    name(json!([shelf]));
+    assert!(quotes("ent:cart").contains(&sentence));
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 #[test]
 fn a_reference_can_be_repaired_by_naming_another_entity() {
     let (dir, project, server) = fixture("follow-repair");

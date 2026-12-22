@@ -98,7 +98,8 @@ got there: the [graph](./model.md) under `graph/`, its decisions under
   changed) takes part in [alignment](./alignment.md) as changed. Its unchanged sections
   match their records exactly, so nothing dirties. So does a document whose sections are
   not the recorded ones although the hash matches. Git took `sources/` back then, e.g.
-  somebody discarded the changes under `.jazyk/`, and the sections are unread again.
+  somebody discarded the changes under `.jazyk/`, and the sections that say something else
+  than their record are unread again.
 
 A load reads the committed files and `local/build.yaml`. Two branches that built without
 changing the graph commit the same bytes.
@@ -1123,8 +1124,9 @@ previous nodes stay under `local/undo/` for [`revert`](./follow-ups.md#undo). So
 [follow-up](./follow-ups.md) list sizes: `FOLLOW_UPS_IN_REPLY` is 8 and
 `FOLLOW_UPS_PER_PAGE` is 20. `OPENED_IN_REPLY` is 5, the opened goals a `done` reply names one
 by one ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
-`NEW_SENTENCES_WITHOUT_SKILL` is 10, the new sentences a batch can hold before a
-[conversation](../frontends/mcp.md#a-batch-in-a-conversation) needs the extraction skill for them.
+A [small batch](../frontends/mcp.md#a-small-batch) of a conversation holds at most
+`SMALL_BATCH_SENTENCES` (10) new sentences, `SMALL_BATCH_SECTIONS` (12) sections, and
+`SMALL_BATCH_CHARS` (24000) characters.
 
 So are the sizes of a [trace](./trace.md#trace-tool) reply: `TRACE_SECTIONS` and
 `TRACE_FILES` are 20, `TRACE_MATCHES` is 8, the sections of one

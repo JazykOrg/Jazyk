@@ -579,6 +579,17 @@ impl World {
         }
     }
 
+    // The subjects of the commits in a range that wrote some files, the latest first.
+    pub(super) fn subjects(&self, commits: &str, files: &BTreeSet<&str>) -> Vec<String> {
+        #[cfg(not(target_arch = "wasm32"))]
+        return change::from_git::subjects(&self.root, commits, files);
+        #[cfg(target_arch = "wasm32")]
+        {
+            let _ = (commits, files);
+            Vec::new()
+        }
+    }
+
     // Whether a person writes a document, so the agent only suggests text for it.
     // Mirrors docs/compiler/authority.md.
     pub fn is_human(&self, doc: &str) -> bool {

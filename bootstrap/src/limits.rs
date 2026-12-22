@@ -165,9 +165,11 @@ pub const GRAPH_FINISH_REMINDERS: u32 = 3;
 pub const GOAL_ATTEMPTS: u32 = 4;
 pub const ROUNDS_PER_SECTION: u32 = 8;
 pub const SKILLS_PER_SESSION: usize = 9;
-// The new sentences a batch can hold before a conversation needs the extraction skill for
-// them. Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
-pub const NEW_SENTENCES_WITHOUT_SKILL: usize = 10;
+// What a small batch of a conversation holds at most: sentences the graph lacks, sections,
+// and characters of its goals. Mirrors docs/frontends/mcp.md#a-small-batch.
+pub const SMALL_BATCH_SENTENCES: usize = 10;
+pub const SMALL_BATCH_SECTIONS: usize = 12;
+pub const SMALL_BATCH_CHARS: usize = 24_000;
 // The most derive-criteria goals one batch packs: each lists several requirements
 // with their source sections and grows the changeset's mutation budget.
 // Mirrors docs/compiler/reconciler.md#batching.

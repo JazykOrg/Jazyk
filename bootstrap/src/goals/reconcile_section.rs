@@ -273,9 +273,18 @@ fn anchor_stale(store: &Store, id: &str, doc: &str, owner: &str) -> bool {
         });
     }
     if let Some(e) = store.graph.entities.get(id) {
-        return e.mentions.iter().any(|src| {
+        let dead = |src: &&SourceRef| {
             in_section(src) && !store.quote_locates(&src.doc, &src.section, &src.quote)
-        });
+        };
+        let dead: Vec<&SourceRef> = e.mentions.iter().filter(dead).collect();
+        if dead.is_empty() {
+            return false;
+        }
+        // A mention that a requirement brought goes along with it.
+        let along: Vec<String> = store.requirements_referencing(id);
+        let along = along.iter().filter_map(|r| store.graph.requirements.get(r));
+        let along: Vec<&SourceRef> = along.flat_map(|r| &r.sources).collect();
+        return dead.iter().any(|src| !along.contains(src));
     }
     false
 }
@@ -645,18 +654,28 @@ fn says_news(store: &Store, doc: &str, section: &str, detail: &Value) -> bool {
     if !read && moved(detail, "movedHere").is_empty() {
         return true;
     }
-    unquoted_sentences(store, doc, section, Some(detail)).is_none_or(|n| n > 0)
+    let news = section_news(store, doc, section, Some(detail));
+    news.is_none_or(|news| !news.sentences.is_empty())
 }
 
-// How many sentences the graph can lack: those of a section nobody read, else the ones the
-// edit added, without the ones a recorded quote holds whole. `None` where a sentence cannot
-// be told from the rest.
-fn unquoted_sentences(
-    store: &Store,
-    doc: &str,
-    section: &str,
-    detail: Option<&Value>,
-) -> Option<usize> {
+// What a section says that the graph can lack.
+// Mirrors docs/compiler/goals/reconcile-section.md#a-few-new-sentences.
+pub struct News {
+    pub sentences: Vec<String>,
+    // Whether the section says nothing else.
+    pub whole: bool,
+}
+
+// `None` where a sentence cannot be told from the rest.
+pub fn news(store: &Store, target: &str) -> Option<News> {
+    let (doc, section) = split_section_ref(target)?;
+    let detail = section_dirty_detail(store, &doc, &section);
+    section_news(store, &doc, &section, detail.as_ref())
+}
+
+// The sentences of a section nobody read, else the ones the edit added, without the ones a
+// recorded quote holds whole.
+fn section_news(store: &Store, doc: &str, section: &str, detail: Option<&Value>) -> Option<News> {
     let rec = store.docs.get(doc)?.sections.get(section)?;
     if matches!(rec.kind.as_str(), "blob" | "diagram") {
         return None;
@@ -669,31 +688,58 @@ fn unquoted_sentences(
             return None;
         }
     }
+    let says = |s: &String| s.chars().any(char::is_alphanumeric);
+    let stated = || crate::md::stated(&rec.raw).into_iter().map(|s| s.text);
     let mut sentences: Vec<String> = match read {
         Some(detail) => added_sentences(detail),
-        None => (crate::md::stated(&rec.raw).into_iter())
-            .map(|s| s.text)
-            .collect(),
+        None => stated().collect(),
     };
-    sentences.retain(|s| s.chars().any(char::is_alphanumeric));
-    if sentences.is_empty() {
-        return Some(0);
+    sentences.retain(says);
+    if !sentences.is_empty() {
+        let quotes = recorded_quotes(store, doc, section);
+        sentences.retain(|s| !quotes.iter().any(|q| store::text_contains(q, s)));
     }
-    let quotes = recorded_quotes(store, doc, section);
-    let lacks = |s: &&String| !quotes.iter().any(|q| store::text_contains(q, s));
-    Some(sentences.iter().filter(lacks).count())
+    let whole = stated().filter(says).all(|s| sentences.contains(&s));
+    Some(News { sentences, whole })
 }
 
 // How many sentences the section goals of a batch can bring to the graph. `None` when one of
-// them holds more than sentences. Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+// them holds more than sentences. Mirrors docs/frontends/mcp.md#a-small-batch.
 pub fn new_sentences(store: &Store, batch: &[Goal]) -> Option<usize> {
     let reads = batch.iter().filter(|goal| goal.kind == "reconcile-section");
-    let counts = reads.map(|goal| {
-        let (doc, section) = split_section_ref(&goal.target)?;
-        let detail = section_dirty_detail(store, &doc, &section);
-        unquoted_sentences(store, &doc, &section, detail.as_ref())
+    reads
+        .map(|goal| news(store, &goal.target).map(|news| news.sentences.len()))
+        .sum()
+}
+
+// The hints that name what an edit left behind. The counts before them, the handle to load,
+// and the closing line say how a session goes about its goal.
+pub fn left_behind(goal: &Goal) -> Vec<&String> {
+    let counted = ["dirty", "unprocessed"].iter();
+    let counted = counted.filter(|key| !goal.change[**key].is_null()).count();
+    let load = format!("load {}", goal.target);
+    let hints = goal.hints.iter().skip(1 + counted.min(1));
+    let mut hints: Vec<&String> = hints.filter(|hint| **hint != load).collect();
+    hints.pop();
+    hints
+}
+
+// The requirements of a section goal that a placement asks to read again.
+// Mirrors docs/compiler/goals/place-anchors.md#gate.
+pub fn read_again(store: &Store, goal: &Goal) -> Vec<String> {
+    let Some((doc, section)) = split_section_ref(&goal.target) else {
+        return Vec::new();
+    };
+    let mut stale = str_list(&goal.change["staleAnchors"]);
+    stale.retain(|id| {
+        let sources = store.graph.requirements.get(id).map(|r| &r.sources);
+        sources.into_iter().flatten().any(|source| {
+            source.doc == doc
+                && store.source_needs_reevaluation(id, source)
+                && owning_section(store, &doc, &source.section) == section
+        })
     });
-    counts.sum()
+    stale
 }
 
 // The quotes the graph holds for a section that still locate in it.
@@ -1098,7 +1144,14 @@ impl GoalKind for ReconcileSection {
                         c.requirement
                     )
                 } else if let Some(e) = store.graph.entities.get(a) {
-                    format!("entity {} was mentioned in {was}", e.name)
+                    let what = format!(
+                        include_str!(concat!(
+                            env!("OUT_DIR"),
+                            "/payloads/goals/prompts/inline/goals-reconcile_section/stale-mention.md"
+                        )),
+                        e.name, was
+                    );
+                    what.trim_end().to_string()
                 } else {
                     String::new()
                 };

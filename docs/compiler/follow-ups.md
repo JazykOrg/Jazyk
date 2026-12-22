@@ -118,8 +118,10 @@ or a warning that the change opened ([strict check](../frontends/cli.md#strict-c
   nothing.
 - An `unjustified-fact` stays out when `dangling-reference` or `unquoted-fact` already
   names the same node.
-- A `section-too-large`, `doc-too-large`, or `empty-file` stays out once the text on disk
-  no longer shows it. The next compile resolves it.
+- A finding of a [check](./compilation.md#checks) stays out once its condition no longer
+  holds, e.g. an `unused-entity` that got a requirement. For a `section-too-large`, a
+  `doc-too-large`, and an `empty-file` the text on disk decides. The next compile resolves
+  the finding in the graph.
 - A `broken-link` comes from the text on disk and closes with it. The one a check filed is
   not listed beside it, and its triage holds for both.
 - Goals reach an agent as counts. `background` names how many goals the compiler has
@@ -306,7 +308,8 @@ is:
 - `unextracted`: sections whose text the graph does not reflect yet.
 - `outdated`: requirements whose sentence is no longer in the documents. `trace` lists
   the ones of a section it shows ([trace tool](./trace.md#trace-tool)).
-- `judgment`: open compile goals that judge facts or review diagrams.
+- `judgment`: open compile goals that judge facts or review diagrams, without the optional
+  ones. The [verdict](./compilation.md#convergence) counts them in its backlog too.
 - `human`: questions and ratifications that wait for a person.
 
 A count of zero is left out. So is the whole block when nothing is left. A set nobody

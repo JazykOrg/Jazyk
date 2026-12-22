@@ -221,6 +221,21 @@ impl Board {
             .collect()
     }
 
+    // The blocked goals by what they wait for: a release, and a person.
+    // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+    pub fn blocked_on(&self) -> (usize, usize) {
+        let (mut release, mut person) = (0, 0);
+        for g in &self.goals {
+            let unread = goals::is_extraction(&g.kind) && self.gated.contains(&g.id);
+            match &g.state {
+                GoalState::Blocked { on } if on.starts_with("human") => person += 1,
+                GoalState::Blocked { .. } if !unread => release += 1,
+                _ => {}
+            }
+        }
+        (release, person)
+    }
+
     // The counts of the board, which are the ones of the verdict: an unread section is open
     // work here, and not one of the goals that only wait on a human.
     // Mirrors docs/compiler/compilation.md#convergence.

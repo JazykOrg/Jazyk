@@ -651,6 +651,14 @@ Checked on the branch on 2026-12-22:
 - Removing a feature from the documents, code, tests, and graph of a compiled project took
   110 s in round 9, 404 s in round 10, and 97 s in round 11. The graph part of round 11 was
   three batches. A replay with the rules of today needs one and ends with the same graph.
+- Text that only moved asks for less in every round. On the edits of this repository, with 91
+  changed documents, alignment asked for thirteen placements before and asks for none now. A
+  page split took 115 s in round 12 and 83 s in round 13.
+- The reply that opens a batch after a small edit, with the extraction method it asked for,
+  was about 56,000 characters in round 14. The same edit opens with 12,000 now, and one that
+  adds a sentence with 23,000. The prompts of a build differ from round 16 by one clause.
+- Each release binary of these rounds was compared with the one before it on 34 to 38 sample
+  projects. Every difference in what `status`, `trace`, and `follow-ups` print was intended.
 - No build with a model of its own was measured. The new order of background work is covered
   by tests, and by the agents that compiled over MCP.
 
@@ -673,6 +681,10 @@ round 2 on, `AGENTS.md` was the only text that told them about the loop.
 | 10 | Two: a restructuring that prepares reminders for other channels, and the removal of round 9 again, from the same commit | The restructuring took 66 s and 8 tool uses: a new design section, a component mapped to its folder, a link with its tests, and a question recorded instead of guessed. The removal took 404 s and 35. Its agent deleted the requirements before the build had read the edited sections. Their placements stayed pending, and the batch that held them could not be finished. It reported that itself, took its edits back with `revert`, and went the other way round. | A pending placement goes with its source and returns with a revert, a conversation can decide one, and a quote lent by a deleted requirement leaves with it |
 | 11 | One: the removal of round 9 a third time, with the fixes of round 10 | 97 s and 18 tool uses. The agent compiled the edited sections at once. Two of its three batches only asked where deleted sentences belong now, and offered sections nobody had edited. A link whose text was gone said that code still implements it, although the change had edited that code. | A removed sentence is looked for only in text the edit wrote, so the same removal is one batch. A link whose text and code both went offers its `unlink`, a question says when its section is gone, and `done` names what its sweep deleted |
 | 12 | One: a page split. Reminders and quiet hours moved from the product page to a page of their own, in tighter words, with the graph brought up to date | 115 s and 20 tool uses. All twelve requirements kept their ids. Alignment asked for twelve placements, and every one went to the section of the same name. What hung on the moved text did not come along: a criterion was deleted and written again under a new id, two quoted attributes disappeared without a word, two questions kept naming the old section, and the trace called the text of the links gone. Every release has part of this: renaming one heading deletes the quoted criteria of its section at the next commit | A section that keeps its title and half of its text is the same section, wherever it stands. Criteria, quoted attributes, questions, and links go along with their text, and the reply names what a sweep removes |
+| 13 | One: the page split of round 12 again, from the same commit | 83 s and 15 tool uses. Every id survived with its criterion, attributes, questions, and links, and no call was refused. One placement was still asked for, about a sentence that had moved word for word. The trace showed moved sections as changed ones | A sentence that moved word for word takes its anchors along without a question, and the trace says what only moved |
+| 14 | Two: gather the defaults of a page in one section, and move a rule from one plan to the other | 61 s and 17 tool uses, 69 s and 18. Both converged and kept every id. A section that had only lost sentences was read again. A batch without new text brought the whole extraction method. A statement kept the words of its old heading | A section that only lost sentences stays read, a batch with nothing new has a short contract, and a hint names the words that came from the old heading |
+| 15 | Two: the same two requests, from the same commits | 46 s and 9 tool uses, 48 s and 12. The one refusal was right. Links on whole sections read as changed although nothing new stood there, and the moved text had no link in its new place | Links on text that only gave sentences away are confirmed with the change, moved text offers the files of the link it left, and `confirm: change` names what it left out |
+| 16 | Three at once: the same two requests, and a module and a design section for one feature | 44 s and 8 tool uses, 40 s and 10, 77 s and 18. All converged without a refused call. A concept answered for the module of the same name. A confirmation named the older edits it covered only afterwards. One new sentence still asked for 25,000 characters of method | A component keeps the name it was given, older edits are named before the confirmation, hints name the criteria that came along and the list a new section is missing from, and a batch in a conversation opens lightly |
 
 Round 4 also explained a compilation that stops without a word. When changed sections
 waited for a release, `goals` and `jazyk status` reported `converged` and `clean`, so an
@@ -790,3 +802,43 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
 57. A link follows reworded text by what git says the text was. It reads `intent-changed` at
     the new place, so somebody looks before it counts. Without git only unchanged text is
     found again.
+58. A sentence that moved word for word takes its anchors along, and nobody is asked. Its
+    goal still asks what the sentence means among its new neighbors. The cases in which it
+    can be another sentence stay a [proposal](../docs/compiler/alignment.md#what-applies-and-what-is-proposed).
+59. A section counts as moved only when it is new and has the whole text of one that is gone.
+    Sections that traded headings, and copies, are changes.
+60. `remove_transition` takes a transition off a requirement. An empty transition could not be
+    told from an absent one.
+61. Two quotes of one section that differ only in whitespace are the same quote.
+62. `retract_entity_mention` names the quote it takes away.
+63. While changed sections wait for a release, nothing starts on the backlog unasked. It would
+    judge a graph that the new text has not reached.
+64. A section that only lost sentences to other sections stays read.
+65. A changed section with nothing new asks for a look and a mark, not for an extraction.
+66. Text that waits for code waits as long as something it opened is open. A dismissal answers
+    it for good.
+67. An edit reply counts the goals the next compile will open, by kind.
+68. The contract of a batch is as long as its work needs. Whoever read a longer one is not sent
+    the shorter one.
+69. A hint names the words a statement took from the heading its sentence left, also when an
+    entity stood for that heading.
+70. A refused `begin_goals` leaves the board to `goals`.
+71. A link on a section whose text only gave sentences away is confirmed with the change. Git
+    tells which sentences went where, so without git somebody looks.
+72. Moved text that no link covers in its new place is an `info`, with the files of the link it
+    left.
+73. `confirm: change` names the places it left out. Agents took them for confirmed.
+74. A section below a linked one that the change took away belongs to the change.
+75. A component is called what the call named. A section reads as the entity of its heading
+    once the graph has read the section. Until then such an entity can be a concept of that
+    name.
+76. The follow-up that asks for a confirmation names the older edits the confirmation covers,
+    with the command that shows them. Named afterwards, they came too late.
+77. The goal of moved text names the criteria that came along. They restate what the
+    requirement said in its old place.
+78. The goal of a new section names a list above it that does not hold it. A lead-in such as
+    "The package has these modules." stands as before when a module joins.
+79. A batch in a conversation opens lightly: a short contract, no block that repeats, and the
+    extraction method on offer for up to ten new sentences. A build's worker reads what the
+    benchmark measured.
+80. A note says what a call did beyond its arguments, so what the same call confirms gets none.

@@ -530,7 +530,8 @@ fn component_text(v: &Value) -> String {
         }
     }
     if let Some(n) = v["openFollowUps"].as_u64() {
-        out.push_str(&format!("  {}\n", counted(n, "open follow-up")));
+        let open = counted(n, "open follow-up");
+        out.push_str(&format!("  {open}: jazyk follow-ups --all\n"));
     }
     out
 }
@@ -596,7 +597,9 @@ fn trace_text(v: &Value) -> String {
     let answered = answered_text(v);
     if v["followUps"]["top"].is_array() {
         let digest = digest_text(&v["followUps"]);
-        out.push_str(&none_of_change(digest, !answered.is_empty()));
+        let mut components = list(&v["components"]).iter();
+        let older = components.any(|c| !c["openFollowUps"].is_null());
+        out.push_str(&none_of_change(digest, older || !answered.is_empty()));
     } else {
         // A topic is a question about the project, so the change only gets a count.
         let open = severities(&v["followUps"]["counts"]);
@@ -1037,6 +1040,30 @@ mod tests {
         for text in shown("intent-changed") {
             assert!(text.contains("intent-changed  "), "{text}");
         }
+    }
+
+    // What a component had open before the change is no follow-up of the change.
+    #[test]
+    fn older_follow_ups_of_a_component_are_not_none() {
+        let printed = |open: Value| {
+            let mut component =
+                json!({"component": "ent:mail", "name": "Mail", "paths": ["src/mail"]});
+            if !open.is_null() {
+                component["openFollowUps"] = open;
+            }
+            trace_text(
+                &json!({"change": {"base": "HEAD"}, "components": [component],
+                "followUps": {"counts": {}, "top": []}}),
+            )
+        };
+        let text = printed(json!(2));
+        assert!(
+            text.contains("  2 open follow-ups: jazyk follow-ups --all\n")
+                && text.ends_with("\nfollow-ups: none from this change\n"),
+            "{text}"
+        );
+        let text = printed(Value::Null);
+        assert!(text.ends_with("\nfollow-ups: none\n"), "{text}");
     }
 
     #[test]

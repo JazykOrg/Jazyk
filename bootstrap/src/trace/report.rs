@@ -147,7 +147,7 @@ impl World {
             }
             let broken = followups::integrity(&view.store);
             let mut findings = followups::findings(&view.store, &broken);
-            findings.retain(|f| self.still_reads(f));
+            self.drop_cleared(view, &mut findings);
             findings.iter_mut().for_each(|f| self.miss_its_text(f));
             out.extend(broken.into_iter().chain(findings).map(|f| (i, f)));
         }
@@ -301,7 +301,7 @@ impl World {
         if older.is_empty() {
             return;
         }
-        let (_, each) = self.to_read(&older);
+        let each = self.each_to_read(&older);
         for (d, read) in older.iter().zip(each) {
             let Some(f) = asked.get_mut(&(d.set, d.id.clone())) else {
                 continue;
@@ -311,6 +311,7 @@ impl World {
                 &[
                     ("do", &f.action),
                     ("files", &read.files),
+                    ("said", &read.said),
                     ("commits", &read.commits),
                     ("paths", &read.paths),
                 ],

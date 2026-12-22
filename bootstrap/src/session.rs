@@ -15,6 +15,7 @@ mod prompt_tests;
 mod skills;
 #[cfg(test)]
 mod skills_tests;
+mod small_batch;
 mod trace;
 
 pub(crate) use prompt::initial_loaded_excluding;
@@ -28,4 +29,5 @@ pub use prompt::{
     ProjectBlock, Protocol,
 };
 pub use skills::{skill_for_target, skill_payload, SkillEntry, SkillLoad, SkillState, SKILLS};
+pub use small_batch::{is_small, joins};
 pub use trace::{Trace, TraceEvent, TraceLevel, TraceSink};

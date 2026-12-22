@@ -600,10 +600,10 @@ the component has no `paths`
 {{{name}}} is not a path pattern: {{{why}}}
 
 <!-- older-edits-do -->
-{{{do}}}. That also covers an edit of {{{files}}} from before this change that nobody confirmed, so read it first: `git log -p {{{commits}}} -- {{{paths}}}`
+{{{do}}}. That also covers an edit of {{{files}}} from before this change that nobody confirmed{{{said}}}, so read it first: `git log -p {{{commits}}} -- {{{paths}}}`
 
 <!-- confirmed-older-edits -->
-{{{places}}}: {{{files}}} had already changed before this change, after somebody last confirmed the link; the confirmation covers that older edit too. `git log -p {{{commits}}} -- {{{paths}}}` shows it
+{{{places}}}: {{{files}}} had already changed before this change{{{said}}}, after somebody last confirmed the link; the confirmation covers that older edit too. `git log -p {{{commits}}} -- {{{paths}}}` shows it
 
 <!-- confirm-change-left -->
 `change` confirms new text only when the change edited its code too, so it left {{{places}}}: confirm these by id once you know that the code does what the text says

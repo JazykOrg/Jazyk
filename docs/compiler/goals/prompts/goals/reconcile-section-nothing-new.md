@@ -6,6 +6,7 @@ workflow: >-
   brings the full one back for the whole batch.
 used_by:
   - "bootstrap/src/session/prompt.rs"
+  - "bootstrap/src/session/small_batch.rs"
 ---
 This goal checks one section after an edit that only moved or deleted sentences. The graph already quotes every sentence that stands here now, so there is nothing to extract.
 

@@ -1409,29 +1409,43 @@ fn a_goal_contract_is_delivered_once() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
-// An agent in a conversation has mostly edited a few sentences, so its batch opens with a
-// short contract and the method on offer. A worker still reads all of it.
+// A project that compiles on its own, served to an agent in a conversation or to a worker.
+fn served(
+    tag: &str,
+    docs: &[(&str, &str)],
+    modes: &[&str],
+) -> (std::path::PathBuf, crate::project::Project, McpServer) {
+    let dir = bare_dir(tag);
+    for (doc, text) in docs {
+        crate::vfs::write(dir.join(doc), text).unwrap();
+    }
+    let project = crate::project::Project::load(&dir);
+    let mut control = crate::control::Control::load(&project, &project.out);
+    control.compile = "auto".into();
+    control.save(&project.out);
+    let server = McpServer::with_bridge(
+        project.clone(),
+        project.out.clone(),
+        modes.iter().map(|mode| mode.to_string()).collect(),
+        true,
+        BridgeFlags {
+            all_tools: true,
+            ephemeral: true,
+            ..Default::default()
+        },
+    );
+    (dir, project, server)
+}
+
+const TALK: [&str; 2] = ["chat", "compile"];
+
+// An agent in a conversation has mostly edited a few sentences, so its batch says what it
+// needs once, and nothing about conducting a session. A worker reads all of it.
 // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
 #[test]
 fn a_batch_in_a_conversation_opens_light() {
     let opened = |modes: &[&str], text: &str, args: Value| {
-        let dir = bare_dir("light-opening");
-        crate::vfs::write(dir.join("docs/shop.md"), text).unwrap();
-        let project = crate::project::Project::load(&dir);
-        let mut control = crate::control::Control::load(&project, &project.out);
-        control.compile = "auto".into();
-        control.save(&project.out);
-        let server = McpServer::with_bridge(
-            project.clone(),
-            project.out.clone(),
-            modes.iter().map(|mode| mode.to_string()).collect(),
-            true,
-            BridgeFlags {
-                all_tools: true,
-                ephemeral: true,
-                ..Default::default()
-            },
-        );
+        let (dir, _, server) = served("light-opening", &[("docs/shop.md", text)], modes);
         let v = super::graph_edits::call(&server, "begin_goals", args);
         let read = super::graph_edits::call(&server, "load_skill", json!({"name": "extraction"}));
         super::graph_edits::call(&server, "abandon_goals", json!({"reason": "test"}));
@@ -1444,27 +1458,33 @@ fn a_batch_in_a_conversation_opens_light() {
         "Independent calls go together",
     );
     let says = |v: &Value, text: &str| v["instructions"].as_str().unwrap().contains(text);
+    let fields = |v: &Value| v.as_object().unwrap().keys().cloned().collect::<Vec<_>>();
     let text = "# Shop\n\nA Cart holds items.\n\n## Page\n\nThe Cart shows its items.\n";
-    let talk = ["chat", "compile"];
 
-    let (light, read, again) = opened(&talk, text, json!({}));
+    let (light, read, again) = opened(&TALK, text, json!({}));
     let begins = light["instructions"].as_str().unwrap();
-    assert!(
-        begins.starts_with("New sentences in this batch: 2."),
-        "{begins}"
-    );
-    assert!(says(&light, "## Loaded") && light.get("package").is_none());
-    assert!(!says(&light, skill) && !says(&light, contract));
-    // The method comes when somebody asks for it, and stands in the conversation then.
+    assert!(begins.starts_with("This batch brings"), "{begins}");
+    assert_eq!(begins.matches("- New: the whole text").count(), 2);
+    assert_eq!(begins.matches("The Cart shows its items.").count(), 1);
+    assert!(!says(&light, skill) && !says(&light, contract) && !says(&light, "## Loaded"));
+    for field in ["package", "readTools", "goalTools", "finishTool", "next"] {
+        assert!(light.get(field).is_none(), "{field}");
+    }
+    assert!(light["writeTools"].is_array());
+    let row = fields(&light["goals"][0]);
+    assert_eq!(row, ["id", "kind", "target", "mandatory"], "{light}");
+    // The method comes when somebody asks for it, and the contracts come once.
     assert!(read.to_string().len() > 10_000, "{read}");
-    assert!(!says(&again, "New sentences in this batch"), "{again}");
-    assert!(!says(&again, "Quotes must come verbatim"), "{again}");
+    let shorter = again["instructions"].as_str().unwrap();
+    assert!(shorter.len() < begins.len() / 3, "{shorter}");
+    assert!(shorter.contains("- New: the whole text"), "{shorter}");
 
-    let (whole, ..) = opened(&talk, text, json!({"full": true}));
-    assert!(says(&whole, skill) && !says(&whole, "New sentences in this batch"));
+    let (whole, ..) = opened(&TALK, text, json!({"full": true}));
+    assert!(says(&whole, skill) && says(&whole, "## Loaded") && !says(&whole, contract));
+    assert!(fields(&whole["goals"][0]).contains(&"change".to_string()));
     let (worker, ..) = opened(&["compile"], text, json!({}));
     assert!(says(&worker, skill) && says(&worker, contract));
-    assert!(worker["package"].is_string());
+    assert!(worker["package"].is_string() && worker["next"].is_string());
 
     // More text, or text that no count covers, needs the method.
     let page: String = (0..12)
@@ -1472,9 +1492,211 @@ fn a_batch_in_a_conversation_opens_light() {
         .collect();
     let drawn = "\n```plantuml\n@startuml\n[Cart] --> [Item]\n@enduml\n```\n";
     for text in [format!("{text}\n{page}"), format!("{text}{drawn}")] {
-        let (v, ..) = opened(&talk, &text, json!({}));
-        assert!(says(&v, skill), "{text}");
+        let (v, ..) = opened(&TALK, &text, json!({}));
+        assert!(says(&v, skill) && v.get("package").is_none(), "{text}");
     }
+}
+
+// Its writes say nothing about the loaded set and the backlog, and the verdict says what the
+// blocked goals wait for. Mirrors docs/compiler/tools.md#compilation-tools.
+#[test]
+fn the_replies_of_a_conversation_leave_the_backlog_out() {
+    let text = "# Shop\n\nA Cart holds items.\n\n## Page\n\nThe Cart shows its items.\n";
+    let staged = |modes: &[&str]| {
+        let (dir, project, server) = served("quiet-stage", &[("docs/shop.md", text)], modes);
+        let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+        let opened = call("begin_goals", json!({}));
+        let staged = call("stage", json!({"edits": cart_edits()}));
+        let goals = claims(&opened["goals"], "Each sentence is recorded.");
+        let done = call("done", json!({"summary": "Read both.", "goals": goals}));
+        assert!(Store::load(&project.out).graph.holds_facts());
+        crate::vfs::remove_dir_all(dir).unwrap();
+        (staged, done)
+    };
+    let (worker, _) = staged(&["compile"]);
+    assert!(worker["status"].is_string(), "{worker}");
+    let opens = worker["opens"].as_array().unwrap();
+    let names = |line: &Value, kind: &str| line.as_str().unwrap().starts_with(kind);
+    assert!(
+        opens.iter().any(|line| names(line, "review-entity")),
+        "{worker}"
+    );
+    let (quiet, done) = staged(&TALK);
+    assert_eq!(quiet["accepted"], worker["accepted"], "{quiet}");
+    assert!(
+        quiet.get("status").is_none() && quiet.get("opens").is_none(),
+        "{quiet}"
+    );
+    let note = done["verdictNote"].as_str().unwrap();
+    assert!(
+        note.contains("; 3 wait for `jazyk release generate`"),
+        "{note}"
+    );
+    assert!(!note.contains("person"), "{note}");
+}
+
+// One edit in two documents opens as one batch, and one `done` commits it. A quote can come
+// from both, and from no other document. Goals that the call names stay apart from the others.
+// Mirrors docs/frontends/mcp.md#one-batch-for-an-edit.
+#[test]
+fn an_edit_of_two_documents_is_one_batch() {
+    let docs = [
+        ("docs/shop.md", "# Shop\n\nA Cart holds items.\n"),
+        ("docs/page.md", "# Page\n\nThe Cart shows its items.\n"),
+        ("docs/a.md", "# Plan\n\nThe Cart comes first.\n"),
+    ];
+    let (dir, project, server) = served("one-batch", &docs, &TALK);
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    let entry = |doc: &str, statement: &str| {
+        json!({"section": doc, "coverage": "covered", "justification": "Its sentence is recorded.",
+            "requirements": [{"statement": statement, "quote": statement,
+                "entities": ["ent:cart"]}]})
+    };
+    // Somebody read the plan before, and nobody the other two.
+    let (shop, page) = ("docs/shop.md#/shop", "docs/page.md#/page");
+    let plan = "docs/a.md#/plan";
+    call(
+        "upsert_entity",
+        json!({"name": "Cart",
+        "mention": {"section": shop, "quote": "A Cart holds items."}}),
+    );
+    let goal = |section: &str| format!("g:reconcile-section:{section}");
+    let v = call("begin_goals", json!({"goals": [goal(plan)]}));
+    assert_eq!(v["goals"].as_array().unwrap().len(), 1, "{v}");
+    call(
+        "done",
+        json!({"summary": "read the plan",
+        "edits": [entry(plan, "The Cart comes first.")]}),
+    );
+
+    // A worker's list has one batch per document. Its id opens that document alone.
+    let modes = vec!["compile".to_string()];
+    let worker = McpServer::new(project.clone(), project.out.clone(), modes, true);
+    let apart = super::graph_edits::call(&worker, "goals", json!({}));
+    let apart = apart["batches"].as_array().unwrap();
+    assert_eq!(apart.len(), 2, "{apart:?}");
+    let v = call("begin_goals", json!({"batch": apart[1]["id"]}));
+    assert_eq!(v["batch"], apart[1]["id"], "{v}");
+    assert_eq!(v["goals"].as_array().unwrap().len(), 1, "{v}");
+    call("abandon_goals", json!({"reason": "test"}));
+
+    let board = call("goals", json!({}));
+    let opened = call("begin_goals", json!({}));
+    assert_eq!(board["batches"].as_array().unwrap().len(), 1, "{board}");
+    assert_eq!(board["batches"][0]["id"], opened["batch"], "{board}");
+    let of = |v: &Value| -> Vec<String> {
+        let goals = v["goals"].as_array().unwrap().iter();
+        goals
+            .map(|g| g["id"].as_str().unwrap().to_string())
+            .collect()
+    };
+    let mut both = of(&opened);
+    both.sort();
+    assert_eq!(both, [goal(page), goal(shop)], "{opened}");
+    let foreign = json!({"edits": [{"tool": "upsert_requirement", "arguments": {
+        "section": plan, "quote": "The Cart comes first.", "entities": ["ent:cart"],
+        "statement": "The Cart is the first thing to build."}}]});
+    let v = call("stage", foreign);
+    let error = &v["rejected"][0]["error"];
+    assert_eq!(error["rule"], "wrong-document", "{v}");
+    let why = error["message"].as_str().unwrap();
+    assert!(
+        why.contains("docs/page.md") && why.contains("docs/shop.md"),
+        "{why}"
+    );
+    let v = call(
+        "done",
+        json!({"summary": "read both", "edits": [
+        entry(shop, "A Cart holds items."), entry(page, "The Cart shows its items.")]}),
+    );
+    assert_eq!(v["committed"], true, "{v}");
+    assert_eq!(v["resolved"].as_array().unwrap().len(), 2, "{v}");
+    let saved = Store::load(&project.out);
+    assert_eq!(saved.graph.requirements.len(), 3);
+    assert!(saved.docs.values().all(|doc| doc.coverage.len() == 1));
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// Sentences that an edit put in two places at once are placed in one batch too, whatever
+// documents they came from. Mirrors docs/frontends/mcp.md#one-batch-for-an-edit.
+#[test]
+fn the_placements_of_an_edit_are_one_batch() {
+    use crate::model::{AnchorCandidate, AnchorProposal, DocAlignment};
+    let (cart, page) = ("A cart is small.", "A page is small.");
+    let twice = |title: &str, text: &str| format!("# {title}\n\n{text}\n\n## More\n\n{text}\n");
+    let (a, b) = (twice("A", cart), twice("B", page));
+    let docs = [("docs/a.md", a.as_str()), ("docs/b.md", b.as_str())];
+    let (dir, workspace, mut store) = anchor_opening_fixture("shared-placement", &docs);
+    for (doc, root, anchor, quote) in [
+        ("docs/a.md", "/a", "req:a", cart),
+        ("docs/b.md", "/b", "req:b", page),
+    ] {
+        let place = |section: &str| AnchorCandidate {
+            section: format!("{doc}#{root}{section}"),
+            similarity: 1.0,
+            quote_locates: true,
+            nearest: None,
+            excerpt: quote.into(),
+        };
+        let placement = AnchorProposal {
+            anchor: anchor.into(),
+            from: format!("{doc}#{root}/gone"),
+            quote: quote.into(),
+            excerpt: quote.into(),
+            candidates: vec![place(""), place("/more")],
+        };
+        holds(&mut store, &placement);
+        store.status.alignment.push(DocAlignment {
+            doc: doc.into(),
+            changes: Vec::new(),
+            proposals: vec![placement],
+        });
+        crate::board::tests::record(
+            &mut store,
+            7,
+            crate::store::CHANGE_ALIGNMENT_PENDING,
+            doc,
+            "alignment",
+            json!({"proposals": 1}),
+        );
+    }
+    store.save_for_test();
+    let project = workspace.resolve(Some("ds_main")).unwrap();
+    let opened = |modes: &[&str]| {
+        let server = McpServer::new(
+            project.clone(),
+            project.out.clone(),
+            modes.iter().map(|mode| mode.to_string()).collect(),
+            true,
+        );
+        let v = super::graph_edits::call(&server, "begin_goals", json!({}));
+        (v["goals"].as_array().unwrap().len(), server)
+    };
+    let (goals, worker) = opened(&["compile"]);
+    assert_eq!(goals, 1);
+    super::graph_edits::call(&worker, "abandon_goals", json!({"reason": "test"}));
+    let (goals, server) = opened(&TALK);
+    assert_eq!(goals, 2);
+    let place = |anchor: &str, section: &str| {
+        json!({"tool": "place_anchor",
+        "arguments": {"anchor": anchor, "section": section, "reevaluate": false}})
+    };
+    let v = super::graph_edits::call(
+        &server,
+        "done",
+        json!({"summary": "placed both",
+        "edits": [place("req:a", "docs/a.md#/a/more"), place("req:b", "docs/b.md#/b")],
+        "goals": [
+            {"goal": "g:place-anchors:docs/a.md", "justification": "It says more there."},
+            {"goal": "g:place-anchors:docs/b.md", "justification": "It stands first there."},
+        ]}),
+    );
+    assert_eq!(v["committed"], true, "{v}");
+    let saved = Store::load(&project.out);
+    assert!(saved.status.alignment.is_empty());
+    let at = |id: &str| saved.graph.requirements[id].sources[0].section.clone();
+    assert_eq!((at("req:a"), at("req:b")), ("/a/more".into(), "/b".into()));
+    crate::vfs::remove_dir_all(dir).unwrap();
 }
 
 // report_spend is served with every toolset, the read-only graph serving included,

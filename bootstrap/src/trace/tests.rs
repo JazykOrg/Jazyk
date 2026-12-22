@@ -399,6 +399,10 @@ fn a_confirmation_names_the_older_edits_it_covers() {
     let note = notes[0].as_str().unwrap();
     let start = format!("{REMINDERS}: {code} had already changed before this change");
     assert!(note.starts_with(&start), "{note}");
+    // Both name what the commit says it did.
+    let said = "(\"an edit that asked for nothing\")";
+    assert!(note.contains(said), "{note}");
+    assert!(asked.borrow().contains(said), "{}", asked.borrow());
     // The command shows that one edit, and nothing from before somebody linked the file.
     let (_, command) = note.split_once("`git ").unwrap();
     let (command, _) = command.split_once('`').unwrap();
@@ -436,6 +440,8 @@ fn a_confirmation_names_the_older_edits_it_covers() {
         note.contains("`git log -p ") && !note.contains(".."),
         "{note}"
     );
+    // The subjects of a whole history would name edits somebody had read.
+    assert!(!note.contains("(\""), "{note}");
 }
 
 #[test]
@@ -1020,6 +1026,46 @@ fn a_concept_does_not_answer_for_the_module_of_its_name() {
     assert_eq!(owner(&s), Value::Null);
 }
 
+// Text that moves under a new heading brings its requirements along. They say nothing about
+// what the heading names. Mirrors docs/compiler/trace.md#components.
+#[test]
+fn a_section_that_only_got_sentences_is_not_read_yet() {
+    let s = Sample::new("moved-concept");
+    let sentence = "A reminder names the title of the event.";
+    let place = ("docs/product.md", "/calendar-app/reminders", sentence);
+    s.graph(vec![entity("ent:titles", "Titles", &[place])]);
+    s.sync(
+        json!({"requirements": {"intent": REMINDERS, "quote": sentence,
+        "statement": sentence, "entities": ["ent:titles"]}}),
+    );
+    s.commit("a concept with a requirement");
+    s.edit("docs/product.md", &format!("{sentence}\n"), "");
+    let text = std::fs::read_to_string(s.root.join("docs/architecture.md")).unwrap();
+    s.write(
+        "docs/architecture.md",
+        &format!("{text}\n## Titles\n\n{sentence}\n"),
+    );
+    s.write("src/titles/show.py", "def show(event): ...\n");
+    let section = "docs/architecture.md#/architecture/titles";
+    s.sync(json!({"components": {"component": section, "paths": ["src/titles"]}}));
+    // The next graph edit takes the text in. The requirement stands there from then on, with
+    // the entity whose name is the heading.
+    let place = (
+        "docs/architecture.md",
+        "/architecture",
+        "The app has two modules.",
+    );
+    let store = s.graph(vec![entity("ent:app", "App", &[place])]);
+    let mut sources = store.graph.requirements.values().flat_map(|r| &r.sources);
+    assert!(
+        sources.any(|at| at.section == "/architecture/titles"),
+        "{:?}",
+        store.graph.requirements
+    );
+    let v = s.trace(json!({"paths": ["src/titles/show.py"]}));
+    assert_eq!(v["files"][0]["component"], section, "{v}");
+}
+
 #[test]
 fn a_denied_dependency_is_found_in_the_import_lines() {
     let s = Sample::new("rule");
@@ -1190,6 +1236,45 @@ fn the_meters_count_links_by_what_they_need() {
         v["followUps"],
         s.follow_ups(json!({"scope": "project"}))["counts"]
     );
+}
+
+// The backlog counts each goal once. The optional ones stand apart, so the same numbers
+// come from every command. Mirrors docs/frontends/cli.md#meters.
+#[test]
+fn the_backlog_counts_optional_goals_apart() {
+    let s = Sample::new("optional");
+    let backlog = || meters(&s.at()).unwrap()["backlog"].clone();
+    let none = json!({"judgment": 0, "restructuring": 0, "optional": 0});
+    assert_eq!(backlog(), none);
+    let place = (
+        "docs/product.md",
+        "/calendar-app/reminders",
+        "A reminder names the title of the event.",
+    );
+    // One child more than an entity should have.
+    let mut ops = vec![entity("ent:event", "Event", &[place])];
+    for n in 0..=crate::limits::CHILDREN_PER_ENTITY_SOFT {
+        let mut op = entity(&format!("ent:part-{n}"), &format!("Part {n}"), &[place]);
+        if let Op::CreateEntity { entity, .. } = &mut op {
+            entity.parent = Some("ent:event".into());
+        }
+        ops.push(op);
+    }
+    let store = s.graph(ops);
+    let goals = crate::board::Board::graph_goals(&store, &s.project());
+    let count = |mandatory: bool, tiers: [Option<u8>; 2]| {
+        let of = goals.iter().filter(|g| g.mandatory == mandatory);
+        of.filter(|g| tiers.contains(&crate::goals::tier(&g.kind)))
+            .count()
+    };
+    let v = backlog();
+    assert_eq!(v["judgment"], count(true, [Some(2), Some(3)]), "{v}");
+    assert_eq!(
+        (&v["restructuring"], &v["optional"]),
+        (&json!(0), &json!(1))
+    );
+    assert!(v["judgment"].as_u64().unwrap() > 0, "{v}");
+    assert_eq!(count(false, [None, Some(2)]), 1);
 }
 
 // ---- candidates ----

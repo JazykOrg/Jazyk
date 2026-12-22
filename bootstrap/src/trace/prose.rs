@@ -4,7 +4,7 @@ use super::files::{close, nearest};
 use super::items::place;
 use super::report::listed;
 use super::resolve::{letters, named_sections};
-use super::world::{Doc, Part, World};
+use super::world::{Doc, Part, SetView, World};
 use super::TEXT;
 use crate::followups::{FollowUp, Severity};
 use crate::md;
@@ -262,12 +262,22 @@ impl World {
             })
     }
 
-    // Whether the text on disk still shows what a check found in it. Mirrors
-    // docs/compiler/follow-ups.md#findings-and-goals.
-    pub(super) fn still_reads(&self, f: &FollowUp) -> bool {
+    // Drops what a check filed and what no longer holds.
+    // Mirrors docs/compiler/follow-ups.md#findings-and-goals.
+    pub(super) fn drop_cleared(&self, view: &SetView, findings: &mut Vec<FollowUp>) {
+        findings.retain(|f| self.still_reads(f) != Some(false));
+        let of_graph = findings.iter().filter(|f| self.still_reads(f).is_none());
+        let ids: Vec<&str> = of_graph.map(|f| f.id.as_str()).collect();
+        let cleared = crate::reconcile::cleared(&view.store, &view.project, &ids);
+        findings.retain(|f| !cleared.contains(&f.id));
+    }
+
+    // Whether the text on disk still shows what a check found in it. None for what the text
+    // does not decide.
+    fn still_reads(&self, f: &FollowUp) -> Option<bool> {
         let (doc, section) = f.target.split_once('#').unwrap_or((&f.target, ""));
         let d = self.docs.get(doc);
-        match f.kind.as_str() {
+        Some(match f.kind.as_str() {
             "section-too-large" => d
                 .and_then(|d| d.part(section))
                 .is_some_and(|p| p.raw.len() > crate::limits::MAX_SECTION_CHARS),
@@ -275,7 +285,7 @@ impl World {
             "empty-file" => d.is_some_and(|d| d.parts.iter().all(|p| p.raw.trim().is_empty())),
             // The links on disk speak for themselves.
             "broken-link" => false,
-            _ => true,
-        }
+            _ => return None,
+        })
     }
 }

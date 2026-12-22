@@ -127,7 +127,10 @@ impl ToolSession {
         // them so the store can tell one entity mention from another. An entity
         // with several proposed mentions is decided in one call: every one of
         // them goes to the same section.
-        let pdoc = self.scope.place_doc().or_else(|| self.scope.doc());
+        let mut placed = self.scope.docs_of("place-anchors");
+        if placed.is_empty() {
+            placed.extend(self.scope.doc());
+        }
         let selector: Option<SourceRef> = args
             .get("from")
             .filter(|s| !s.is_null())
@@ -141,7 +144,7 @@ impl ToolSession {
             .status
             .alignment
             .iter()
-            .filter(|b| !batch || Some(&b.doc) == pdoc.as_ref())
+            .filter(|b| !batch || placed.contains(&b.doc))
             .flat_map(|b| b.proposals.iter())
             .filter(|p| p.anchor == id)
             .filter(|p| {

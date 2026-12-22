@@ -154,11 +154,15 @@ evidence without restating the instructions or rehearsing its next tool call. In
 calls share a reply. A dependent call waits for the earlier result.
 
 An agent that opens a batch in a [conversation](../frontends/mcp.md#a-batch-in-a-conversation)
-gets a shorter contract. The agent has its own way of working, so the contract leaves out how
-a worker conducts a session: its reasoning, its grouping of calls, repeated calls, the care of
-a large loaded set, and checkpoints under a budget. The rules about reporting a diagnostic
-come only with a goal that can report one. A batch with ledger work or a whole-file input
-gets the whole contract.
+reads a [contract of its own](./goals/prompts/session/conversation-contract.md.mustache). It
+says how a batch works, how it ends, and what a fact needs. The agent has its own way of
+working, so the contract leaves out how a worker conducts a session: its reasoning, its
+grouping of calls, repeated calls, the care of a large loaded set, and checkpoints under a
+budget. The rules about reporting a diagnostic come only with a goal that can report one. A
+batch with ledger work or a whole-file input gets the contract of a worker.
+
+The prompt of a [small batch](../frontends/mcp.md#a-small-batch) has three parts: that
+contract, the contract of its goals, and one block per goal with everything the goal needs.
 
 Contract paragraphs are short and imperative: what the goal means, what evidence the
 gate wants, what not to do, and that justifications and failure reasons are one or two
@@ -256,9 +260,9 @@ The lifecycle inside a session:
 - From the first round: the skills of the batch's goal kinds (the union, from the
   [goal catalog](./reconciler.md#the-catalog)) render in the prompt as active. A goal
   kind's skill stays active while a goal of that kind is open in the batch. A changed
-  section with [nothing new](./goals/reconcile-section.md#nothing-new) activates none. For a
-  few new sentences a [conversation](../frontends/mcp.md#a-batch-in-a-conversation) offers
-  `extraction` by name.
+  section with [nothing new](./goals/reconcile-section.md#nothing-new) activates none. A
+  [small batch](../frontends/mcp.md#a-small-batch) of a conversation offers `extraction` by
+  name.
 - Auto-load: in a session with no fixed goals (a serving), the first node of a
   kind loaded brings the kind's skill, once. Standalone MCP calls carry their
   loaded set and skill activation state between calls in the same ledger unit.

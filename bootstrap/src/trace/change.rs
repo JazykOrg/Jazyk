@@ -404,6 +404,16 @@ pub mod from_git {
         left.is_empty().then_some(out)
     }
 
+    // The subjects of the commits in a range that wrote some files, the latest first.
+    pub fn subjects(root: &Path, commits: &str, files: &BTreeSet<&str>) -> Vec<String> {
+        let mut args = vec!["log", "--no-ext-diff", "-z", "--format=%s", commits, "--"];
+        args.extend(files);
+        let log = git::ask(root, &args).unwrap_or_default();
+        let log = String::from_utf8_lossy(&log);
+        let subjects = log.split('\0').map(str::trim).filter(|s| !s.is_empty());
+        subjects.map(String::from).collect()
+    }
+
     // The files a commit holds at some paths, each None where it holds none.
     pub fn files_at(root: &Path, commit: &str, paths: &[String]) -> Vec<Option<Vec<u8>>> {
         let prefix = git::text(root, &["rev-parse", "--show-prefix"]).unwrap_or_default();

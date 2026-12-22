@@ -604,16 +604,14 @@ impl ToolSession {
             let section = mention["section"].as_str().unwrap_or_default();
             let quote = mention["quote"].as_str().unwrap_or_default();
             let (doc, sec) = self.resolve_section(section)?;
-            if let Some(wd) = self.scope.reconcile_doc() {
-                if doc != wd {
-                    return Err(ToolError::new(
-                        "wrong-document",
-                        format!(
-                            "mention cites {} but this batch reconciles {}; quote a sentence from {}'s own sections (text this document merely links to cannot anchor a mention here)",
-                            doc, wd, wd
-                        ),
-                    ));
-                }
+            if let Some(wd) = self.scope.reads_without(&doc) {
+                return Err(ToolError::new(
+                    "wrong-document",
+                    format!(
+                        "mention cites {} but this batch reconciles {}; quote a sentence from {}'s own sections (text this document merely links to cannot anchor a mention here)",
+                        doc, wd, wd
+                    ),
+                ));
             }
             let found = self.quoted(doc, sec, quote).map_err(|e| {
                 // An entity named only by a heading enters from nothing: say so,

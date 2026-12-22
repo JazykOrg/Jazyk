@@ -54,8 +54,8 @@ sections. A later edit can open the goal again.
   document with pending alignment must settle its anchors before ingestion so
   extraction can reuse the existing requirements.
 - Locality is the document ([batching](../reconciler.md#batching)). A batch is one
-  document's goal. Several documents' goals share a session only when their proposals
-  are few and their loaded sets fit the context budget together.
+  document's goal. In a conversation the goals of several documents with few proposals
+  [share one](../../frontends/mcp.md#one-batch-for-an-edit).
 - Parked placement resumes first on the next build. Open or parked placement
   goals hold every tier 1 goal of the set, and the later goals whose sources lie in the
   same document. A failed placement blocks only its document's sections.

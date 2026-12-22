@@ -1,6 +1,7 @@
 // Links between documents that lead nowhere, and findings the text on disk no longer
 // shows. Mirrors docs/compiler/trace.md#links-between-documents.
 use super::*;
+use std::collections::BTreeSet;
 
 // A heading of the product document as a link names it.
 fn product(anchor: &str) -> String {
@@ -220,4 +221,60 @@ fn a_finding_about_text_closes_when_the_text_is_repaired() {
     );
     s.edit("docs/product.md", &long, "");
     assert_eq!(kinds(&s).len(), 1);
+}
+
+// A finding of a check leaves with its condition, before the next build says so in the
+// graph. What a session judged stays, and so does a pair it named under a rule that a check
+// has too. Mirrors docs/compiler/follow-ups.md#findings-and-goals.
+#[test]
+fn a_repaired_finding_leaves_before_the_next_build() {
+    let s = Sample::new("repaired");
+    let sentence = "A reminder fires ten minutes before the event.";
+    let place = ("docs/product.md", "/calendar-app/reminders", sentence);
+    s.graph(vec![
+        entity("ent:reminder", "Reminder", &[place]),
+        entity("ent:event", "Event", &[place]),
+        finding("unused-entity", &["ent:reminder"]),
+        finding("unused-entity", &["ent:event"]),
+        finding("lint", &["ent:reminder"]),
+        finding("duplicate-requirement", &["ent:reminder", "ent:event"]),
+        // Nothing files this rule any more.
+        finding("unplaced-behavior", &["ent:event"]),
+    ]);
+    // What the list says of the findings, by their messages.
+    let open = || {
+        let v = s.follow_ups(json!({"scope": "project"}));
+        let items = v["items"].as_array().unwrap().iter();
+        let stored = items.filter(|i| i["id"].as_str().unwrap().starts_with("diag:"));
+        let notes = stored.map(|i| i["note"].as_str().unwrap().to_string());
+        notes.collect::<BTreeSet<String>>()
+    };
+    let mut expected = BTreeSet::from(
+        [
+            "duplicate-requirement of ent:reminder, ent:event",
+            "lint of ent:reminder",
+            "unused-entity of ent:event",
+            "unused-entity of ent:reminder",
+        ]
+        .map(String::from),
+    );
+    assert_eq!(open(), expected);
+    // A requirement names one of them.
+    s.sync(
+        json!({"requirements": {"intent": REMINDERS, "quote": sentence,
+        "statement": sentence, "entities": ["ent:reminder"]}}),
+    );
+    expected.remove("unused-entity of ent:reminder");
+    assert_eq!(open(), expected);
+    // The graph still holds the finding, and the next build resolves it.
+    let mut store = Store::load(&s.out());
+    let held = |store: &Store| {
+        let all = store.graph.diagnostics.values();
+        all.filter(|d| d.rule == "unused-entity" && d.lifecycle == "open")
+            .count()
+    };
+    assert_eq!(held(&store), 2);
+    let found = crate::reconcile::checks(&store, &s.project());
+    store.reconcile_check_diags(found);
+    assert_eq!(held(&store), 1);
 }

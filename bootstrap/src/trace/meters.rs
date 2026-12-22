@@ -52,15 +52,11 @@ impl World {
                 match (goal.kind.as_str(), crate::goals::tier(&goal.kind)) {
                     ("ratify", _) => found.ratify += 1,
                     ("answer", _) => found.answer += 1,
+                    (_, Some(0 | 1 | 4..)) => {}
                     _ if !compiled => {}
-                    (_, tier @ (Some(2 | 3) | None)) => {
-                        match tier {
-                            Some(_) => found.judgment += 1,
-                            None => found.restructuring += 1,
-                        }
-                        found.optional += usize::from(!goal.mandatory);
-                    }
-                    _ => {}
+                    _ if !goal.mandatory => found.optional += 1,
+                    (_, Some(_)) => found.judgment += 1,
+                    (_, None) => found.restructuring += 1,
                 }
             }
         }

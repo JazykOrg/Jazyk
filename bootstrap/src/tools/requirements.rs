@@ -338,16 +338,14 @@ impl ToolSession {
         let section = Self::str_arg(args, "section")?;
         let quote = Self::str_arg(args, "quote")?;
         let (doc, sec) = self.resolve_section(&section)?;
-        if let Some(wd) = self.scope.reconcile_doc() {
-            if doc != wd {
-                return Err(ToolError::new(
-                    "wrong-document",
-                    format!(
-                        "source cites {} but this batch reconciles {}; quote the sentence from {}'s own sections (text this document merely links to cannot anchor a requirement here)",
-                        doc, wd, wd
-                    ),
-                ));
-            }
+        if let Some(wd) = self.scope.reads_without(&doc) {
+            return Err(ToolError::new(
+                "wrong-document",
+                format!(
+                    "source cites {} but this batch reconciles {}; quote the sentence from {}'s own sections (text this document merely links to cannot anchor a requirement here)",
+                    doc, wd, wd
+                ),
+            ));
         }
         let source = match self.quoted(doc, sec, &quote)? {
             Quoted::Found(source) => source,
@@ -731,7 +729,7 @@ impl ToolSession {
                 let (doc, sec) = self
                     .resolve_section(&section)
                     .map_err(|e| ToolError::new(&e.rule, format!("{}; {}", e.message, anchor_hint())))?;
-                if let Some(wd) = self.scope.reconcile_doc() {
+                if let Some(wd) = self.scope.reads_without(&doc) {
                     let reference_repair = crate::input::is_blob(&self.snapshot, &wd, "/")
                         && self.snapshot.graph.requirements.get(&id)
                             .and_then(|r| r.sources.first())
@@ -747,7 +745,7 @@ impl ToolSession {
                                 clear_transition: false,  provenance: None,
                             }],
                         ).contains(&id);
-                    if doc != wd && !reference_repair {
+                    if !reference_repair {
                         return Err(ToolError::new(
                             "wrong-document",
                             format!(

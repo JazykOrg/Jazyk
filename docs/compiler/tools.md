@@ -769,7 +769,11 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
     can be the reason for a later one, e.g. an entity that nobody created.
   - A later write can name an entity an earlier one creates, by its name or by the id it will
     get, `ent:` and the name in kebab case.
-  - `opens` lists the goals all of them will open, and the status block comes once.
+  - `opens` lists the goals all of them will open, and the status block comes once. In a
+    [conversation](../frontends/mcp.md#a-batch-in-a-conversation) the status block is left
+    out. There `opens` lists only the goals that read a section, wait for a person, or
+    [retrace](./goals/retrace.md) what a write took the ground from. The others are
+    [backlog](./compilation.md#convergence) or start on request.
   - A session's own serving does not list it, because its batch comes with the toolset the
     [benchmark](../benchmark/benchmark.md) measures.
 - `done({summary, edits?, beginNext?})`: the same tool as in [goal tools](#goal-tools): run

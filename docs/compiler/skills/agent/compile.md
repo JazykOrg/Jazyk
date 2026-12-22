@@ -73,13 +73,14 @@ that merely reading this skill enables a build.
 ## The goal loop
 
 1. Changed sections nobody has read yet can wait for a release. A request to compile
-   authorizes the compile stage: call `release_work` with it, and go on with `begin_goals`.
-   Without such a request or without the tool, report what waits. Human decisions and paid
-   actions still need their own authority. Never edit the control files.
-2. `begin_goals` opens the next ready batch, or the assigned one. Its reply holds the
-   sections, the contract, the skills, and the gate. Follow them. It says a contract or a
-   skill once, and later batches refer to it. `goals` shows the whole board, for a question
-   about it or to pick another batch. This loop does not need it.
+   authorizes the compile stage: call `release_work` with `stage: compile`, and go on with
+   `begin_goals`. Without such a request or without the tool, report what waits. Human
+   decisions and paid actions still need their own authority. Never edit the control files.
+2. `begin_goals` opens the next ready batch, or the assigned one. After a small edit one
+   batch holds all of it. Its reply holds the sections, the contract, and what the gate
+   checks. Follow them. It says a contract or a skill once, and later batches refer to it.
+   `goals` shows the whole board, for a question about it or to pick another batch. This loop
+   does not need it.
 3. Search before you create graph facts. Then write what the sections say, one entry per
    section: its entities, its requirements with their stated criteria, its coverage, and the
    justification that claims its goal. Each write stands alone, so send only a refused one

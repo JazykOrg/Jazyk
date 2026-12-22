@@ -111,21 +111,12 @@ impl Store {
             .retain(|doc, _| parsed.contains_key(doc));
         let mut entries: Vec<JournalEntry> = Vec::new();
         let mut removed_docs: Vec<String> = Vec::new();
-        // The hash alone does not settle it: git can take `sources/` back while the
-        // document stays. Mirrors docs/compiler/graph.md#storage-layout.
-        let recorded = |rec: &DocRecord, sections: &BTreeMap<String, Section>| {
-            let same = |(at, s): (&String, &Section)| {
-                (rec.sections.get(at)).is_some_and(|known| known.hash == s.hash)
-            };
-            rec.sections.len() == sections.len() && sections.iter().all(same)
-        };
         let changed: BTreeSet<String> = self
             .docs
             .iter()
             .filter(|(d, rec)| {
-                parsed
-                    .get(*d)
-                    .is_none_or(|(h, now)| h != &rec.content_hash || !recorded(rec, now))
+                let now = parsed.get(*d);
+                now.is_none_or(|(hash, sections)| !crate::align::stands(rec, hash, sections))
             })
             .map(|(d, _)| d.clone())
             .chain(

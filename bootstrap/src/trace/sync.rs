@@ -825,12 +825,13 @@ fn confirm_row(
 // Mirrors docs/compiler/trace.md#confirming.
 fn note_older(world: &World, books: &mut Books, older: &[Drifted]) {
     let places: BTreeSet<&str> = older.iter().map(|d| d.at.as_str()).collect();
-    let (read, _) = world.to_read(older);
+    let read = world.to_read(older);
     books.notes.push(TEXT.fill(
         "confirmed-older-edits",
         &[
             ("places", &listed(&places)),
             ("files", &read.files),
+            ("said", &read.said),
             ("commits", &read.commits),
             ("paths", &read.paths),
         ],

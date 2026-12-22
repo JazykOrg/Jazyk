@@ -536,7 +536,7 @@ Orders: not compiled (optional: `jazyk compile` starts model sessions); 12 to co
   warning: No files match docs/orders/**/*.md
 extraction: 96% (185 of 193 sections)
 links: 41 current, 3 to review, 1 broken
-backlog: 11, and 6 optional (11 to judge, 6 to restructure)
+backlog: 11 to judge, and 6 optional
 waits on a person: 12 proposals in 3 documents, 2 questions
 follow-ups: 1 error, 4 warnings, 9 info (`jazyk follow-ups --all`)
 ```
@@ -630,11 +630,10 @@ The meters say how far each part of the project is, without starting work:
   ledger row counts as a link, unless a link repeats it or its sentence is gone with
   nothing left to do ([existing bindings](../compiler/trace.md#existing-bindings)). Left
   out while the project has none.
-- `backlog`: the open goals of the compiler beside the text, which the set's line counts as
-  `ready` too, and then the optional ones, e.g. advice at a soft limit. In brackets both
-  stand by what is left to do: to judge
-  ([background](../compiler/follow-ups.md#background)) and to restructure. Left out when
-  empty.
+- `backlog`: the open goals of the compiler beside the text, by what is left to do: to judge
+  ([background](../compiler/follow-ups.md#background)) and to restructure. The optional ones
+  come last and are not in these counts, e.g. advice at a soft limit. The set's line counts
+  the ones that can start under `ready`. Left out when empty.
 - `waits on a person`: the ratification proposals with the number of documents they
   target ([`jazyk ratify`](#jazyk-ratify)), the open questions, and the text
   [suggestions](../compiler/authority.md) for a person's documents
@@ -649,7 +648,7 @@ In JSON a count of zero stays:
 {
   "extraction": {"percent": 96, "covered": 185, "total": 193},
   "links": {"current": 41, "review": 3, "broken": 1, "suggested": 0},
-  "backlog": {"judgment": 11, "restructuring": 6, "optional": 6},
+  "backlog": {"judgment": 11, "restructuring": 0, "optional": 6},
   "person": {"proposals": 12, "documents": 3, "questions": 2, "suggestions": 0},
   "followUps": {"error": 1, "warning": 4, "info": 9}
 }
@@ -887,6 +886,9 @@ follow-ups: 1 warning
 A test stands with its last result: `pass` with the day when Jazyk ran it, `reported pass`
 when an agent said so ([links](../compiler/trace.md#links)). A ledger row stands as `bound`
 before its requirement ([existing bindings](../compiler/trace.md#existing-bindings)).
+
+A component with open follow-ups shows how many it has and the command that lists them. They
+can be older than the change. Then the list of the change says `none from this change`.
 
 A follow-up with a `call` prints it as a command after `$`
 ([what a follow-up is](../compiler/follow-ups.md#what-a-follow-up-is)). Below the list

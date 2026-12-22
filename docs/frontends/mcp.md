@@ -770,8 +770,8 @@ several are open. The compile lifecycle uses the following tools.
   [verdict](../compiler/compilation.md#convergence) with its counts and, under
   `ready`, the generation rows that became ready (`ready: {generate: [...]}`);
   `generation` stays the counter in every reply. A verdict that counts blocked goals
-  carries a `verdictNote` saying what they wait on (a `jazyk release` of the ledger
-  work, a human answer) and that they do not hold the verdict, since a Codex session
+  carries a `verdictNote` saying how many of them wait for a `jazyk release` of the ledger
+  work, how many for a person, and that they do not hold the verdict, since a Codex session
   read "converged, 15 blocked" as a contradiction. Changed sections that wait for a
   release do hold it, and `next` says how to approve them. A refused status write (the
   verdict, or the failed and parked goals a `done` recorded) carries `unsaved` with
@@ -784,20 +784,73 @@ Compilation over MCP: Compilation over MCP exposes readiness, scoped work openin
 A writable chat serving, e.g. `jazyk mcp all`, opens most batches for an agent that has just
 edited a few sentences. Its `begin_goals` reply is shorter than the one of a build's worker:
 
-- The [agent contract](../compiler/sessions.md#the-prompt) leaves out how a worker conducts a
-  session.
+- The agent reads a [contract of its own](../compiler/sessions.md#the-prompt). It says how a
+  batch works, how it ends, and what a fact needs. It leaves out how a worker conducts a
+  session. The protocol line is left out with it.
 - `package` is left out, because `instructions` holds the same block under `## Loaded`.
-- When the sections of the batch hold at most ten sentences that the graph lacks, the
-  `extraction` skill is offered and not active. The reply counts those sentences and says
-  that `load_skill` brings the method for one that is hard to record. The goal's contract
-  stays whole. An agent with one new sentence once had to read 25k characters about
-  extraction first.
-- Each line of a fenced block counts as a sentence. A section whose sentences cannot be
-  counted brings the skill as before: a diagram, a whole-file input, or an edit whose record
-  names only some of its lines.
-- `full: true` returns the skill in full.
+  `readTools`, `goalTools`, `finishTool`, and `next` are left out too: the contract names the
+  tools and the next step.
 
 A serving without chat tools, e.g. `jazyk mcp compile`, is a worker and gets the whole reply.
+
+#### A small batch
+
+A batch is small when all of this holds:
+
+- It only reads sections, at most twelve of them (`SMALL_BATCH_SECTIONS`).
+- They hold at most ten sentences that the graph lacks (`SMALL_BATCH_SENTENCES`). Each line
+  of a fenced block counts as a sentence. The sentences of a diagram, of a whole-file input,
+  and of an edit whose record names only some of its lines cannot be counted.
+- Their text and what belongs to it stay within 24000 characters (`SMALL_BATCH_CHARS`).
+
+The reply holds what such a batch needs, and says it once:
+
+- The contract for
+  [a few new sentences](../compiler/goals/reconcile-section.md#a-few-new-sentences) stands in
+  place of the full one. The `extraction` skill is offered by name and not active. An agent
+  with one new sentence once had to read 25k characters about extraction first.
+- Each goal is one block: the sentences the graph lacks, what the edit left behind, the text
+  of the section, and the requirements it has with their entities. When the whole text is
+  new, the block says so and does not list it again.
+- `## Project`, `## Loaded`, and the change and the gate of each goal are left out. A row
+  under `goals` holds only `id`, `kind`, `target`, and `mandatory`. A reply once held the same
+  edit four times.
+- Nothing else is loaded. `search`, `load`, and `get_entity` bring more.
+
+`full: true` opens the batch as one that is not small. E.g. one goal of a small batch:
+
+```
+### g:reconcile-section:docs/orders.md#/orders/holds
+
+- New: "Held orders expire after 14 days."
+- stale req:orders-6 "A held order expires after 21 days." was quoted "Held orders expire after 21 days.", nearest now "Held orders expire after 14 days."
+
+Text under "Holds":
+
+An order can be held. Held orders expire after 14 days.
+
+Requirements here:
+
+- req:orders-5 (ent:order): An order can be held.
+- req:orders-6 (ent:order): A held order expires after 21 days.
+```
+
+#### One batch for an edit
+
+One edit often touches several documents, and a build reads one document per batch. In a
+conversation small batches become one, so one `done` commits the whole edit:
+
+- Batches that read sections join in [batch order](../compiler/reconciler.md#batch-order), as
+  long as they are a [small batch](#a-small-batch) together.
+- Batches of [`place-anchors`](../compiler/goals/place-anchors.md) goals join within the same
+  number of characters.
+- `goals`, `begin_goals`, and `next` name the joined batch. A batch with a goal that this
+  serving has open already stays apart. Goals that a call names open only the batch that
+  holds them, when one of the smaller ones does.
+- A quote can come from every document of the batch.
+
+An agent that had added six sentences to two documents once needed two openings and two
+commits.
 
 ## Generation and verification over MCP
 

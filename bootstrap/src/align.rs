@@ -599,9 +599,19 @@ fn anchors_in(graph: &Graph, at: &Full) -> Vec<(String, String)> {
     out
 }
 
+// Whether a document says what its record holds. The hash alone does not settle it: git can
+// take `sources/` back while the document stays.
+// Mirrors docs/compiler/graph.md#storage-layout.
+pub(crate) fn stands(rec: &DocRecord, hash: &str, sections: &BTreeMap<String, Section>) -> bool {
+    let same = |(at, s): (&String, &Section)| {
+        (rec.sections.get(at)).is_some_and(|known| known.hash == s.hash)
+    };
+    hash == rec.content_hash && rec.sections.len() == sections.len() && sections.iter().all(same)
+}
+
 // Match the stored trees against the fresh parse. `old` is every stored record; `parsed`
-// every document on disk. Only documents whose content hash changed, appeared, or
-// vanished take part in matching; the rest serve as homes for a quote search.
+// every document on disk. Only documents that changed, appeared, or vanished take part in
+// matching; the rest serve as homes for a quote search.
 pub fn align(
     old: &BTreeMap<String, DocRecord>,
     parsed: &crate::reconcile::ParsedDocs,
@@ -612,10 +622,8 @@ pub fn align(
     let changed: BTreeSet<String> = old
         .iter()
         .filter(|(d, rec)| {
-            parsed
-                .get(*d)
-                .map(|(h, _)| h != &rec.content_hash)
-                .unwrap_or(true)
+            let now = parsed.get(*d);
+            now.is_none_or(|(hash, sections)| !stands(rec, hash, sections))
         })
         .map(|(d, _)| d.clone())
         .chain(parsed.keys().filter(|d| !old.contains_key(*d)).cloned())

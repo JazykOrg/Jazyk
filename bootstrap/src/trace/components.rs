@@ -207,6 +207,11 @@ impl World {
         let store = &self.sets[set].store;
         let record = store.docs.get(doc);
         let here = |s: &SourceRef| s.doc == doc && s.section == part.section;
+        // Requirements that came with a sentence do not say that somebody read the section.
+        let edit = crate::goals::section_dirty_detail(store, doc, &part.section);
+        if edit.is_some_and(|d| d["wasMarked"].is_null() && !d["movedHere"].is_null()) {
+            return None;
+        }
         let read = record.is_some_and(|d| d.coverage.contains_key(&part.section))
             || store.graph.entities[&id].mentions.iter().any(here)
             || (store.graph.requirements.values())

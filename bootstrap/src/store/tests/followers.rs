@@ -476,11 +476,11 @@ fn a_batch_of_moved_sentences_carries_the_short_contract() {
     let (moved, s) = gathered("");
     assert_eq!(moved.len(), 2);
     assert_eq!(forms(&preview(&s, &moved)), (1, 0));
-    let short = contract_keys(&s, &moved);
+    let short = contract_keys(&s, &moved, Protocol::Serving);
     let (both, news) = gathered("The screen is dark at night.\n");
     assert_eq!(both.len(), 3);
     assert_eq!(forms(&preview(&news, &both)), (0, 1));
-    let full = contract_keys(&news, &both);
+    let full = contract_keys(&news, &both, Protocol::Serving);
 
     let later = |store: &Store, goals: &[Goal], kinds: &BTreeSet<String>| {
         let (loaded, skills) = initial_loaded(store, goals);
@@ -496,6 +496,162 @@ fn a_batch_of_moved_sentences_carries_the_short_contract() {
     assert_eq!(later(&s, &moved, &full), (0, 0));
     assert_eq!(later(&s, &moved, &short), (0, 0));
     assert_eq!(later(&news, &both, &short), (0, 1));
+}
+
+// A requirement brings a mention to each of its entities. Its sentence is gone, so the goal
+// names the requirement alone. A mention of the entity's own is named with its repair.
+// Mirrors docs/compiler/goals/reconcile-section.md#created-when.
+#[test]
+fn a_mention_that_a_requirement_quotes_too_is_not_named_apart() {
+    let stale = |quoted: &str| {
+        let mut s = read_planner();
+        let lead = s.graph.requirements.get_mut("req:lead").unwrap();
+        lead.entities = vec!["ent:quiet".into()];
+        let hours = s.graph.entities.get_mut("ent:quiet").unwrap();
+        hours
+            .mentions
+            .push(mention("plan.md", "/planner/reminders", quoted));
+        let text = PLAN.replace(quoted, "A reminder fires when somebody asks for it.");
+        s.sync_docs(&parsed(&[("plan.md", &text)]));
+        let goals = board(&s).goals.into_iter();
+        let goal = goals
+            .into_iter()
+            .find(|g| !g.change["staleAnchors"].is_null());
+        goal.map(|g| (g.change["staleAnchors"].clone(), g.hints))
+    };
+    let (anchors, hints) = stale(LEAD).unwrap();
+    assert_eq!(anchors, serde_json::json!(["req:lead"]), "{hints:?}");
+    const NAMES: &str = "It names the event and the place where the event happens.";
+    let (anchors, hints) = stale(NAMES).unwrap();
+    assert_eq!(anchors, serde_json::json!(["ent:quiet"]), "{hints:?}");
+    let hint = hints.iter().find(|h| h.starts_with("stale ent:quiet"));
+    let hint = hint.unwrap_or_else(|| panic!("{hints:?}"));
+    assert!(
+        hint.contains("`upsert_entity` with a new `mention`"),
+        "{hint}"
+    );
+}
+
+// An agent that edited a few sentences reads them once: what is new, what the edit left, the
+// text, and the requirements there.
+// Mirrors docs/frontends/mcp.md#a-small-batch.
+#[test]
+fn a_small_batch_says_each_thing_once() {
+    use crate::model::{ReqEdge, Transition};
+    use crate::session::{initial_loaded, is_small, session_prompt_elided};
+    use crate::session::{Delivered, ProjectBlock, Protocol};
+    let opened = |s: &Store, delivered: &Delivered| {
+        let goals = board(s).goals.into_iter();
+        let goals: Vec<Goal> = goals.filter(|g| g.kind == "reconcile-section").collect();
+        assert!(is_small(s, &goals));
+        let (loaded, skills) = initial_loaded(s, &goals);
+        let block = ProjectBlock::compute(s, &goals, "auto");
+        let small = Protocol::SmallBatch;
+        let prompt = session_prompt_elided(s, &goals, &loaded, &skills, &block, delivered, small);
+        assert!(!prompt.contains("\n\n\n"), "{prompt}");
+        prompt
+    };
+    let mut s = read_planner();
+    for r in s.graph.requirements.values_mut() {
+        r.statement = r.sources[0].quote.clone();
+    }
+    let lead = s.graph.requirements.get_mut("req:lead").unwrap();
+    lead.entities = vec!["ent:order".into()];
+    lead.edges.push(ReqEdge {
+        a: "ent:quiet".into(),
+        b: "ent:order".into(),
+        rel_type: Some("dependency".into()),
+        cardinality: None,
+    });
+    lead.transition = Some(Transition {
+        subject: "ent:order".into(),
+        from: "set".into(),
+        to: "fired".into(),
+        trigger: Some("ten minutes before".into()),
+        guard: None,
+    });
+    let text = PLAN
+        .replace("ten minutes before its", "five minutes before its")
+        .replace(&format!("{SPAN}\n"), "")
+        .replace("last.\n", "last.\nAn alarm fires\nat any time.\n");
+    s.sync_docs(&parsed(&[(
+        "plan.md",
+        &format!("{text}\n## Night\n\n{SPAN}\n"),
+    )]));
+    let prompt = opened(&s, &Delivered::default());
+    let (contracts, goals) = prompt.split_once("## Goals\n").unwrap();
+    assert!(contracts.contains("## What these goals ask for"));
+    assert!(contracts.contains("\n### New sentences"), "{contracts}");
+    for left_out in ["## Project", "## Loaded", "Hints:", "Gate:", "[skill:"] {
+        assert!(!prompt.contains(left_out), "{left_out}");
+    }
+    let expected = r#"
+### g:reconcile-section:plan.md#/planner/night
+
+- New: nothing, the graph quotes every sentence that stands here
+- moved here from plan.md#/planner/quiet-hours: req:span
+- 1 known entities named in the document: Quiet hours (ent:quiet); 1 in the graph; search before creating
+
+Text under "Night":
+
+Quiet hours last from 22:00 to 07:00.
+
+Requirements here:
+
+- req:span (ent:quiet): Quiet hours last from 22:00 to 07:00.
+
+### g:reconcile-section:plan.md#/planner/quiet-hours
+
+- New: "An alarm fires at any time."
+- moved away to plan.md#/planner/night: req:span
+
+Text under "Quiet hours":
+
+No reminder fires while quiet hours last.
+An alarm fires
+at any time.
+A reminder that was held back fires when they end.
+
+Requirements here: none
+
+### g:reconcile-section:plan.md#/planner/reminders
+
+- New: "A reminder fires five minutes before its event starts."
+- stale req:lead "A reminder fires ten minutes before its event starts." was quoted "A reminder fires ten minutes before its event starts.", nearest now "A reminder fires five minutes before its event starts."; the same sentence: crit:lead
+
+Text under "Reminders":
+
+A reminder fires five minutes before its event starts.
+It names the event and the place where the event happens.
+The reader dismisses a reminder with one tap on the screen.
+E.g.: a meeting at 09:00 is announced at 08:50 on every device.
+
+Requirements here:
+
+- req:lead (ent:order): A reminder fires ten minutes before its event starts.
+  - edges: ent:quiet → ent:order (dependency)
+  - transition: ent:order set → fired (ten minutes before)
+  - crit:case: Observed: E.g.: a meeting at 09:00 is announced at 08:50 on every device.
+  - crit:lead: Observed: A reminder fires ten minutes before its event starts.
+"#;
+    assert_eq!(goals, expected);
+    // The next batch refers to the contracts.
+    let read = Delivered {
+        contract: true,
+        kinds: BTreeSet::from(["reconcile-section".to_string()]),
+        ..Default::default()
+    };
+    let later = opened(&s, &read);
+    assert!(later.ends_with(goals) && later.len() < prompt.len() / 2);
+    assert!(!later.contains("### New sentences"), "{later}");
+    // A placement can ask to read a statement again whose quote stands.
+    assert!(!prompt.contains("read again req:"), "{prompt}");
+    s.status.reevaluate = vec!["req:span".into()];
+    let asked = opened(&s, &read);
+    let night = asked.split("\n### ").find(|goal| goal.contains("/night"));
+    let line = "\n- read again req:span: a placement put the quote here";
+    assert!(night.unwrap().contains(line), "{asked}");
+    assert_eq!(asked.matches("read again req:").count(), 1, "{asked}");
 }
 
 // A statement says what its sentence left to the heading above it. Under another heading

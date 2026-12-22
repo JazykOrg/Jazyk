@@ -243,14 +243,10 @@ fn justified(store: &Store, subject: &str, p: &Provenance) -> Result<(), String>
 // The flow placement findings, each with the view the record lands on and the
 // alternatives. Runs only where flow views exist.
 
-// The deterministic checks over the whole graph. Mirrors docs/compiler/compilation.md#checks.
-pub fn checks(store: &Store, proj: &Project) -> Vec<Finding> {
-    // The indices every check below reads, built once.
-    // Mirrors docs/compiler/graph.md#derived-data.
-    let ix = Indices::build(store);
-    let mut f: Vec<Finding> = format_checks(proj);
-    // Link diagnostics describe the current source, including uncompiled docs.
-    // One stable source-target pair keeps its identity when the link moves.
+// Link diagnostics describe the current source, including uncompiled docs.
+// One stable source-target pair keeps its identity when the link moves.
+fn link_checks(proj: &Project) -> Vec<Finding> {
+    let mut f = Vec::new();
     for path in proj.doc_files() {
         if !md::supported_format(&path) {
             continue;
@@ -271,6 +267,114 @@ pub fn checks(store: &Store, proj: &Project) -> Vec<Finding> {
                 ));
             }
         }
+    }
+    f
+}
+
+// Criteria: a requirement whose binding waits for its first one, and a criterion that
+// restates its requirement. Neither holds the verdict
+// (docs/compiler/compilation.md#checks).
+fn criteria_checks(store: &Store, proj: &Project) -> Vec<Finding> {
+    let mut f = Vec::new();
+    let binding = proj.gen_deliverable.is_some()
+        && crate::control::Control::load(proj, &proj.out)
+            .allows_generation(store.status.generation);
+    let settled =
+        binding.then(|| crate::trace::settled(store, &crate::gen::GenSettings::resolve(proj)));
+    for (rid, r) in &store.graph.requirements {
+        let waits = settled.as_ref().is_some_and(|s| !s.contains_key(rid));
+        if waits && store.criteria_of(rid).is_empty() {
+            f.push(finding(
+                "criterion-missing",
+                rid,
+                "warning",
+                format!(
+                    "{} has no acceptance criterion; bind waits for one (derive-criteria writes them)",
+                    rid
+                ),
+            ));
+        }
+        for cid in store.criteria_of(rid) {
+            if let Some(c) = store.graph.criteria.get(&cid) {
+                if crate::store::normalize_statement(&c.statement)
+                    == crate::store::normalize_statement(&r.statement)
+                {
+                    f.push(finding(
+                        "criterion-restates",
+                        &cid,
+                        "warning",
+                        format!("{} restates {} instead of giving evidence for it", cid, rid),
+                    ));
+                }
+            }
+        }
+    }
+    f
+}
+
+// Quotes that no longer locate.
+fn quote_checks(store: &Store) -> Vec<Finding> {
+    let mut f = Vec::new();
+    for (rid, r) in &store.graph.requirements {
+        for src in &r.sources {
+            if section_alive(store, &src.doc, &src.section)
+                && !store.quote_locates(&src.doc, &src.section, &src.quote)
+            {
+                f.push(finding(
+                    "stale-provenance",
+                    rid,
+                    "warning",
+                    format!(
+                        "{}'s quote no longer locates in {}#{}",
+                        rid, src.doc, src.section
+                    ),
+                ));
+            }
+        }
+    }
+    f
+}
+
+// The deterministic checks over the whole graph. Mirrors docs/compiler/compilation.md#checks.
+pub fn checks(store: &Store, proj: &Project) -> Vec<Finding> {
+    checks_of(store, proj, &|_| true)
+}
+
+// The findings of the checks, among some stored ones, whose condition no longer holds. The
+// next build resolves them. Mirrors docs/compiler/follow-ups.md#findings-and-goals.
+pub fn cleared(store: &Store, proj: &Project, ids: &[&str]) -> BTreeSet<String> {
+    let stored = ids
+        .iter()
+        .filter_map(|id| Some((*id, store.graph.diagnostics.get(*id)?)))
+        .filter(|(_, d)| crate::store::is_of_checks(d));
+    let stored: Vec<(&str, &Diagnostic)> = stored.collect();
+    if stored.is_empty() {
+        return BTreeSet::new();
+    }
+    let rules: BTreeSet<&str> = stored.iter().map(|(_, d)| d.rule.as_str()).collect();
+    let found: BTreeSet<(String, Vec<String>)> =
+        checks_of(store, proj, &|rule| rules.contains(rule))
+            .into_iter()
+            .map(|(rule, subjects, ..)| (rule, subjects))
+            .collect();
+    stored
+        .into_iter()
+        .filter(|(_, d)| !found.contains(&(d.rule.clone(), d.subjects.clone())))
+        .map(|(id, _)| id.to_string())
+        .collect()
+}
+
+// The checks, without the slow ones whose rule nobody asks for. The others always run.
+fn checks_of(store: &Store, proj: &Project, asked: &dyn Fn(&str) -> bool) -> Vec<Finding> {
+    // The indices every check below reads, built once.
+    // Mirrors docs/compiler/graph.md#derived-data.
+    let ix = Indices::build(store);
+    let mut f: Vec<Finding> = Vec::new();
+    if asked("parse-error") {
+        f.extend(format_checks(proj));
+    }
+    if asked("broken-link") {
+        f.extend(link_checks(proj));
     }
     // File-level document quality: an empty file schedules no session and a link only
     // feeds levels, so neither problem ever reaches a model.
@@ -330,7 +434,7 @@ pub fn checks(store: &Store, proj: &Project) -> Vec<Finding> {
     // A binding whose implementing files exist and whose tests fail: the deliverable
     // contradicts the statement, and the author hears it here, since the binding
     // loop has no batch to file into (docs/consumers/bind.md#what-the-verdict-means).
-    {
+    if asked("failing-binding") {
         let gs = crate::gen::GenSettings::resolve(proj);
         let ledger = crate::gen::Ledger::load(&store.out);
         for (rid, row) in &ledger.requirements {
@@ -366,46 +470,13 @@ pub fn checks(store: &Store, proj: &Project) -> Vec<Finding> {
             }
         }
     }
-    // Criteria: a requirement whose binding waits for its first one, and a criterion that
-    // restates its requirement. Neither holds the verdict
-    // (docs/compiler/compilation.md#checks).
-    let binding = proj.gen_deliverable.is_some()
-        && crate::control::Control::load(proj, &proj.out)
-            .allows_generation(store.status.generation);
-    let settled =
-        binding.then(|| crate::trace::settled(store, &crate::gen::GenSettings::resolve(proj)));
-    for (rid, r) in &store.graph.requirements {
-        let waits = settled.as_ref().is_some_and(|s| !s.contains_key(rid));
-        if waits && store.criteria_of(rid).is_empty() {
-            f.push(finding(
-                "criterion-missing",
-                rid,
-                "warning",
-                format!(
-                    "{} has no acceptance criterion; bind waits for one (derive-criteria writes them)",
-                    rid
-                ),
-            ));
-        }
-        for cid in store.criteria_of(rid) {
-            if let Some(c) = store.graph.criteria.get(&cid) {
-                if crate::store::normalize_statement(&c.statement)
-                    == crate::store::normalize_statement(&r.statement)
-                {
-                    f.push(finding(
-                        "criterion-restates",
-                        &cid,
-                        "warning",
-                        format!("{} restates {} instead of giving evidence for it", cid, rid),
-                    ));
-                }
-            }
-        }
+    if asked("criterion-missing") || asked("criterion-restates") {
+        f.extend(criteria_checks(store, proj));
     }
     // Two criteria about one entity that describe the same situation (given and when)
     // with different outcomes (then): the contradiction written into the evidence.
     // Mirrors docs/compiler/compilation.md#checks.
-    {
+    if asked("criteria-conflict") {
         let norm = |s: &Option<String>| {
             s.as_deref()
                 .map(crate::store::normalize_statement)
@@ -572,7 +643,7 @@ pub fn checks(store: &Store, proj: &Project) -> Vec<Finding> {
         }
     }
     // Near-identical statements on one entity: review debt made deterministic.
-    {
+    if asked("duplicate-requirement") {
         // The natural key's normalization (docs/compiler/compilation.md#checks): a
         // decimal or a signed number stays one token, so `1.5` and `2.5` differ.
         let toks = |s: &str| -> BTreeSet<String> {
@@ -676,23 +747,8 @@ pub fn checks(store: &Store, proj: &Project) -> Vec<Finding> {
             }
         }
     }
-    // Quotes that no longer locate.
-    for (rid, r) in &store.graph.requirements {
-        for src in &r.sources {
-            if section_alive(store, &src.doc, &src.section)
-                && !store.quote_locates(&src.doc, &src.section, &src.quote)
-            {
-                f.push(finding(
-                    "stale-provenance",
-                    rid,
-                    "warning",
-                    format!(
-                        "{}'s quote no longer locates in {}#{}",
-                        rid, src.doc, src.section
-                    ),
-                ));
-            }
-        }
+    if asked("stale-provenance") {
+        f.extend(quote_checks(store));
     }
     // Justification closure: every fact walks to a quote in a live section, or to a
     // derived or decree provenance with live upstream nodes and an open proposal.
@@ -933,7 +989,9 @@ pub fn checks(store: &Store, proj: &Project) -> Vec<Finding> {
             format!("{} is a decompiled draft nobody has ratified; review it by editing it, even a one-line change clears this", doc),
         ));
     }
-    f.extend(drift_checks(store, proj));
+    if asked("pinned-fact-drift") {
+        f.extend(drift_checks(store, proj));
+    }
     f
 }
 

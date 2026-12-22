@@ -378,6 +378,14 @@ pub const JUDGED_RULES: [&str; 6] = [
     "lint",
 ];
 
+// Whether a finding is the checks' to resolve. A check finding may carry a pair
+// (nondeterministic-transition), but one with several subjects under a rule sessions also
+// file (a session's duplicate-requirement pair) is judged work.
+pub fn is_of_checks(d: &Diagnostic) -> bool {
+    let rule = d.rule.as_str();
+    CHECK_RULES.contains(&rule) && (d.subjects.len() == 1 || !JUDGED_RULES.contains(&rule))
+}
+
 // The store version written to store.yaml. Mirrors docs/compiler/graph.md#store-version.
 pub const STORE_VERSION: u32 = 7;
 

@@ -740,7 +740,8 @@ requirement), never by the representative of the locality group it was cut from:
 group of every pair over two characters once labeled forty-one batches with a scene
 none of them touched. The batch fills until the budget says stop. A locality group is
 where a batch starts, not where it must end: the document and ledger localities are walls (two documents
-never share a batch, nor two component subtrees), but the node, view, level, and
+never share a batch, nor two component subtrees; only a conversation
+[joins small ones](../frontends/mcp.md#one-batch-for-an-edit)), but the node, view, level, and
 criteria localities of one class, tier, and executor pack on into the same batch,
 neighborhood after neighborhood in [batch order](#batch-order), until the budget is spent. Criteria
 goals pack at most four to a batch (`CRITERIA_GOALS_PER_BATCH`, a
@@ -759,7 +760,8 @@ whose loads do not fit waits for the next batch. The initial set never passes th
 high-water mark: a goal's own target always loads full, and a supporting item that
 would land the set past the mark enters as a stub instead
 ([policy](./context.md#policy)). The round budget bounds the count too: at least 8 of the session's
-24 rounds per section in the batch, so a reconcile batch holds at most three sections.
+24 rounds per section in the batch, so a reconcile batch holds at most three sections. An
+agent in a conversation has no round budget, so its joined batch can hold more.
 A batch is one to a handful of goals; the count is a consequence of budget and locality,
 never a fixed number.
 

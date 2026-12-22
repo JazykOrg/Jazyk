@@ -521,7 +521,6 @@ Left open, from the [live rounds](../plans/sidecar-compilation.md#live-rounds):
 - [ ] Served file tools cannot delete or move a file.
 - [ ] `release_work` covers what is dirty when it is called, so a document written later needs
   another release.
-- [ ] A finding of a graph check that a conversation repaired stays until the next build.
 - [ ] Text left out by a commit that also touched code shows only where a link stands on it.
 - [ ] The project block and the MCP instructions say the same, so a client that reads both
   pays twice.

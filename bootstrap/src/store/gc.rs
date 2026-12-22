@@ -1099,14 +1099,10 @@ impl Store {
                 }
             }
         }
-        // Deterministic rules whose condition cleared: resolve. A check finding may
-        // carry a pair (nondeterministic-transition), but a multi-subject diagnostic
-        // under a rule sessions also file (a session's duplicate-requirement pair) is
-        // judged work, not the checks' to resolve.
+        // Deterministic rules whose condition cleared: resolve.
         for (id, d) in self.graph.diagnostics.iter_mut() {
             if d.lifecycle == "open"
-                && (d.subjects.len() == 1 || !JUDGED_RULES.contains(&d.rule.as_str()))
-                && CHECK_RULES.contains(&d.rule.as_str())
+                && is_of_checks(d)
                 && !seen.contains(&(d.rule.clone(), d.subjects.clone()))
             {
                 d.lifecycle = "resolved".to_string();

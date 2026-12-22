@@ -425,6 +425,46 @@ impl Board {
         batches
     }
 
+    // Makes one batch of the next ones as long as they are small together. `held` are the
+    // goals a caller has open already. Mirrors docs/frontends/mcp.md#one-batch-for-an-edit.
+    pub(crate) fn join_small(&mut self, store: &Store, held: &BTreeSet<String>) {
+        let next = self.next_batch(held).map(|batch| batch.id.clone());
+        let Some(at) = self
+            .batches
+            .iter()
+            .position(|b| Some(&b.id) == next.as_ref())
+        else {
+            return;
+        };
+        let of = |batch: &Batch| -> Vec<Goal> {
+            let goals = batch.goals.iter().filter(|id| !held.contains(*id));
+            goals.filter_map(|id| self.goal(id)).cloned().collect()
+        };
+        let first = &self.batches[at];
+        let mut goals = of(first);
+        if goals.len() < first.goals.len() || !crate::session::joins(store, &goals) {
+            return;
+        }
+        let mut end = at + 1;
+        while let Some(next) = self.batches.get(end) {
+            let more = of(next);
+            let apart = more.len() < next.goals.len() || next.executor != first.executor;
+            goals.extend(more);
+            if apart || !crate::session::joins(store, &goals) {
+                break;
+            }
+            end += 1;
+        }
+        let joined: Vec<Batch> = self.batches.drain(at + 1..end).collect();
+        let first = &mut self.batches[at];
+        for batch in joined {
+            first.goals.extend(batch.goals);
+            if batch.locality != first.locality {
+                first.locality.push_str(&format!(", {}", batch.locality));
+            }
+        }
+    }
+
     // Locality groups within one class and tier: document, node neighborhood, view,
     // or ledger entity. Mirrors docs/compiler/reconciler.md#batching.
     pub(super) fn localities(

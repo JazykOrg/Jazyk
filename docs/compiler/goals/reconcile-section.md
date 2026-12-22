@@ -48,7 +48,9 @@ The board derives reconciliation goals from section change records and coverage
   quote no longer locates in the section on disk, or a requirement anchor pending
   reevaluation from `place_anchor` ([place-anchors](./place-anchors.md#gate)). A criterion
   that quotes the same sentence as its requirement
-  [goes along](../alignment.md#what-goes-along) and is not listed apart. A pending anchor
+  [goes along](../alignment.md#what-goes-along) and is not listed apart. So does an entity
+  mention that a requirement of the entity quotes too: a session that settles the requirement
+  settles the mention. A pending anchor
   can already have a quote that locates. Read it in context to decide whether the
   requirement still holds. An orphaned anchor lands on the nearest surviving
   ancestor of its old section. `detail.anchors` lists the anchor IDs.
@@ -116,6 +118,22 @@ When nothing is new in any section a batch reads, the batch carries a
 full one, which is mostly about extraction. It asks for what such an edit can leave: a
 statement that reads differently in its new place, an anchor whose sentence is gone, and
 the mark.
+
+### A few new sentences
+
+Most edits of a conversation add or change a few sentences. A
+[small batch](../../frontends/mcp.md#a-small-batch) with such sentences carries
+[a contract of its own](./prompts/goals/reconcile-section-few-sentences.md) in place of the
+full one. It says:
+
+- how a new sentence becomes a requirement, a criterion, or an attribute,
+- what a requirement that moved here and a stale anchor need,
+- how the section is marked, and what the gate checks.
+
+A sentence is new when no recorded quote holds it whole, and the edit added or changed it or
+nobody read its section before. The [gate](#gate) stays the same. A session of a build reads
+the full contract also for a single new sentence, because the
+[benchmark](../../benchmark/benchmark.md) measures it with that one.
 
 ## Readiness
 
@@ -282,7 +300,8 @@ Computed by the harness and rendered under the goal block:
   quote as it is, so nothing else shows that the list is out of date.
 - Each stale anchor: the id, its `statement` or the entity's name, the dead quote, and the
   text of the section that comes nearest to it, when one does. A requirement names the
-  criteria that quote the same sentence.
+  criteria that quote the same sentence. An entity names the call that renews its mention.
+  Its mention goes away by itself otherwise.
 - Each attribute the section stated whose quote is gone, with the nearest text. No gate asks
   about it, and it opens no goal of its own.
 - The subject: `primarySubject: ent:<slug>` when the loaded set resolves exactly one

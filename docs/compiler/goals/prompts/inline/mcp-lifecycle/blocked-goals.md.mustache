@@ -1,0 +1,11 @@
+---
+purpose: "Tell an agent what the blocked goals beside a verdict wait for, so it neither works on them nor doubts the verdict."
+workflow: >-
+  `done` emptied the board of the work an agent can do, and its reply carries the verdict. The
+  counts say how many goals wait for a release of the ledger work and how many for a person.
+  A session once read "converged, 15 blocked" as a contradiction.
+used_by:
+  - "bootstrap/src/mcp/lifecycle.rs"
+inputs: ["release", "person"]
+---
+the blocked goals do not hold the verdict{{#release}}; {{release}} wait for `jazyk release generate`, which starts binding, criteria, and generation{{/release}}{{#person}}; {{person}} wait for a person (`jazyk answer`){{/person}}

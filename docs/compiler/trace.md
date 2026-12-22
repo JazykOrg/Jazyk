@@ -491,8 +491,8 @@ Confirming says that the code implements the text as both stand now, and that th
 tests pass. It stores their current hashes. Nothing checks it, so it is asked for only
 where the text changed.
 
-- Recording a link confirms it. Files and tests of it that are gone give way to the new
-  ones.
+- Recording a link confirms it, also one that is there already. Files and tests of it that
+  are gone give way to the new ones.
 - `confirm: change` confirms every link whose text and code the change both edited. The
   agent worked on both sides. It also confirms a link whose text or files only moved, and
   one whose section only [gave sentences away](#status). Editing a test alone does not
@@ -510,9 +510,10 @@ where the text changed.
   every link that names it, and a section every link at it or below it.
 - A linked file can have changed before this change too, after somebody last confirmed the
   link. The confirmation covers that older edit as well. The follow-up that asks for it names
-  the file and the git command that shows the commits since then, because an agent that
-  learns it afterwards has confirmed an edit it never read. `notes` of the call names them
-  again, with the place. Only a repository that holds the links can tell.
+  the file, the last commits since then by their subject, at most three, and the git command
+  that shows them, because an agent that learns it afterwards has confirmed an edit it never
+  read. `notes` of the call names them again, with the place. Only a repository that holds
+  the links can tell.
 - A requirement that only the ledger binds is confirmed the same ways, and by its id. That
   records a link with the files and tests of its row
   ([existing bindings](#existing-bindings)). A row that reads `current` needs none.
@@ -587,7 +588,8 @@ paths: ["src/calendar/**"]
 - A section reads as the entity that goes by its heading, once the graph has read the
   section. Until then the graph knows such an entity from another document only, and it can
   be a concept. E.g. `Quiet hours` are times a person sets, and the design section of that
-  name describes the module that keeps them.
+  name describes the module that keeps them. A new section is not read yet when requirements
+  came with a sentence that [moved](#status) there.
 - Of several entities with that name, the component is the one called a module, component,
   service, package, layer, or subsystem.
 - `name` is what the component was called when the mapping was recorded. It names the

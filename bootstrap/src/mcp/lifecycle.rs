@@ -50,6 +50,8 @@ pub(super) fn not_of_batch(tool: &str, kinds: &[String]) -> ToolError {
 // says once for all of them. Mirrors docs/compiler/tools.md#compilation-tools.
 #[derive(Default)]
 struct Staging {
+    // An agent in a conversation reads neither the status block nor the backlog.
+    conversation: bool,
     accepted: usize,
     results: Vec<Value>,
     rejected: Vec<Value>,
@@ -97,11 +99,14 @@ impl Staging {
         if let Some(fields) = reply.as_object_mut() {
             let opens = fields.remove("opens");
             for goal in opens.iter().flat_map(Value::as_array).flatten() {
-                if !self.opens.contains(goal) {
+                let kind = goal.as_str().and_then(|line| line.split(' ').next());
+                let told = !self.conversation || kind.is_some_and(comes_before_backlog);
+                if told && !self.opens.contains(goal) {
                     self.opens.push(goal.clone());
                 }
             }
-            if let Some(status) = fields.remove("status") {
+            let status = fields.remove("status").filter(|_| !self.conversation);
+            if let Some(status) = status {
                 self.status = status;
             }
             fields.remove("opensRepeated");
@@ -227,6 +232,12 @@ impl Staging {
     }
 }
 
+// The goals an agent goes on with, or tells a person about. The others are backlog, or start
+// on request.
+fn comes_before_backlog(kind: &str) -> bool {
+    crate::goals::is_extraction(kind) || crate::goals::blocked_on_human(kind) || kind == "retrace"
+}
+
 fn push(list: &mut Value, item: Value) {
     match list {
         Value::Array(items) => items.push(item),
@@ -234,10 +245,18 @@ fn push(list: &mut Value, item: Value) {
     }
 }
 
+fn goals_of(batch: &OpenBatch) -> Vec<String> {
+    batch.goals.iter().map(|goal| goal.id.clone()).collect()
+}
+
+fn goal_row(goal: &Goal) -> Value {
+    json!({"id": goal.id, "kind": goal.kind, "target": goal.target, "mandatory": goal.mandatory})
+}
+
 // The structured opening carries the same evidence as the session snapshot.
 // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
 fn opening_goal_row(goal: &Goal, store: &Store) -> Value {
-    let mut row = json!({"id": goal.id, "kind": goal.kind, "target": goal.target, "mandatory": goal.mandatory});
+    let mut row = goal_row(goal);
     match goal.kind.as_str() {
         "place-anchors" => {
             row["change"] = goal.change.clone();
@@ -268,30 +287,7 @@ fn opening_goal_row(goal: &Goal, store: &Store) -> Value {
         }
         "reconcile-section" => {
             row["change"] = goal.change.clone();
-            let target = crate::model::split_section_ref(&goal.target);
-            let pending: Vec<_> = goal.change["staleAnchors"]
-                .as_array()
-                .into_iter()
-                .flatten()
-                .filter_map(Value::as_str)
-                .filter(|id| {
-                    target.as_ref().is_some_and(|(doc, section)| {
-                        store
-                            .graph
-                            .requirements
-                            .get(*id)
-                            .is_some_and(|requirement| {
-                                requirement.sources.iter().any(|source| {
-                                    source.doc == *doc
-                                        && store.source_needs_reevaluation(id, source)
-                                        && crate::goals::owning_section(store, doc, &source.section)
-                                            == *section
-                                })
-                            })
-                    })
-                })
-                .collect();
-            row["pendingReevaluation"] = json!(pending);
+            row["pendingReevaluation"] = json!(crate::goals::read_again(store, goal));
         }
         _ => {}
     }
@@ -336,7 +332,7 @@ impl McpServer {
     // batches the scheduler would form, and the verdict with its counts when nothing
     // is open. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
     pub(super) fn goals_answer(&self, full: bool) -> Value {
-        let mut board = crate::board::Board::compute(&self.current_project(), &self.out);
+        let mut board = self.own_board(&self.current_project());
         // An empty board with a stale `incomplete` verdict settles here: the tail is
         // deterministic and idempotent, and a lister that finds nothing to do may as
         // well say so truthfully. A dangling judged diagnostic settles the same way.
@@ -349,7 +345,7 @@ impl McpServer {
             let mut s = Store::load(&self.out);
             let quiet = crate::session::Trace::stderr(crate::session::TraceLevel::Quiet);
             crate::reconcile::finalize(&mut s, &self.current_project(), Vec::new(), None, &quiet);
-            board = crate::board::Board::compute(&self.current_project(), &self.out);
+            board = self.own_board(&self.current_project());
         }
         board.mark_own(&self.worker_id());
         let mut v = if full {
@@ -378,13 +374,26 @@ impl McpServer {
         v
     }
 
+    // The board this serving works from. A conversation takes the small batches of an edit in
+    // one. Mirrors docs/frontends/mcp.md#one-batch-for-an-edit.
+    fn own_board(&self, project: &crate::project::Project) -> crate::board::Board {
+        let held = self
+            .conversational_graph_writer()
+            .then(|| self.held_goals());
+        crate::board::Board::compute_for(project, &self.out, held.as_ref(), |_, _, _| ()).0
+    }
+
     // The goals of the batches this serving has open.
     fn held_goals(&self) -> BTreeSet<String> {
-        let of = |batch: &OpenBatch| batch.goals.iter().map(|g| g.id.clone()).collect::<Vec<_>>();
-        let mut held: BTreeSet<String> =
-            self.parked.lock().unwrap().values().flat_map(of).collect();
-        held.extend(self.open.lock().unwrap().iter().flat_map(of));
+        let mut held = self.parked_goals();
+        held.extend(self.open.lock().unwrap().iter().flat_map(goals_of));
         held
+    }
+
+    // The ones of the batches it put aside.
+    fn parked_goals(&self) -> BTreeSet<String> {
+        let parked = self.parked.lock().unwrap();
+        parked.values().flat_map(goals_of).collect()
     }
 
     // The batches this serving has open, the active one and those put aside.
@@ -474,7 +483,7 @@ impl McpServer {
             store,
             project,
             control,
-            board,
+            mut board,
             pending_docs,
             inputs,
         } = if exact.is_some() {
@@ -506,6 +515,14 @@ impl McpServer {
             Ok(review) => review,
             Err(error) => return error,
         };
+        // An agent in a conversation has mostly edited a few sentences, so it takes them in
+        // one batch, and its opening is short.
+        // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+        let conversation = self.conversational_graph_writer();
+        let listed = board.batches.clone();
+        if conversation && review.is_none() {
+            board.join_small(&store, &self.held_goals());
+        }
         let wanted_batch = args["batch"].as_str();
         let wanted_goals: Vec<String> = args["goals"]
             .as_array()
@@ -554,14 +571,15 @@ impl McpServer {
         } else if let Some(b) = registered.as_ref() {
             Some(b)
         } else if let Some(bid) = wanted_batch {
-            board.batches.iter().find(|b| b.id == bid)
+            // An earlier list can name a batch that has joined another one since.
+            let mut batches = board.batches.iter().chain(&listed);
+            batches.find(|b| b.id == bid)
         } else if !wanted_goals.is_empty() {
             // Named goals form one batch only when one scheduled batch already holds
-            // them all: same locality, same tier, executors agreeing.
-            board
-                .batches
-                .iter()
-                .find(|b| wanted_goals.iter().all(|g| b.goals.contains(g)))
+            // them all: same locality, same tier, executors agreeing. A joined batch is
+            // for goals of several (docs/frontends/mcp.md#one-batch-for-an-edit).
+            let mut batches = listed.iter().chain(&board.batches);
+            batches.find(|b| wanted_goals.iter().all(|g| b.goals.contains(g)))
         } else if let Some(only) = &self.bridge.only {
             board
                 .batches
@@ -711,11 +729,26 @@ impl McpServer {
         // session. The first batch of a serving ships the agent contract, the goal
         // contracts, and the skills in full; later batches elide what the agent
         // already saw.
+        let full = args["full"].as_bool() == Some(true);
+        let small =
+            conversation && !full && review.is_none() && crate::session::is_small(&store, &goals);
+        let protocol = match (conversation, small) {
+            (_, true) => crate::session::Protocol::SmallBatch,
+            (true, _) => crate::session::Protocol::Conversation,
+            _ => crate::session::Protocol::Serving,
+        };
         let (loaded, mut skills) = if let Some(review) = &review {
             match review.initial_context(&store, &goals, self.context_budget) {
                 Ok(context) => context,
                 Err(error) => return error,
             }
+        } else if small {
+            // Its prompt holds what the goals need, so nothing beside their sections is loaded.
+            let others = |target: &str| goals.iter().all(|goal| goal.target != target);
+            let (loaded, mut skills) =
+                crate::session::initial_loaded_excluding(&store, &goals, others);
+            skills.forget("extraction");
+            (loaded, skills)
         } else {
             crate::session::initial_loaded(&store, &goals)
         };
@@ -727,27 +760,10 @@ impl McpServer {
         )
         .with_lint(&self.project.linting);
         pb.batch = batch.id.clone();
-        let full = args["full"].as_bool() == Some(true);
         let seen = match full {
             true => Delivered::default(),
             false => self.delivered.lock().unwrap().clone(),
         };
-        // An agent in a conversation has mostly edited a few sentences, so its opening is
-        // short. Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
-        let conversation = self.conversational_graph_writer();
-        let protocol = match conversation {
-            true => crate::session::Protocol::Conversation,
-            false => crate::session::Protocol::Serving,
-        };
-        const METHOD: &str = "extraction";
-        let offers = conversation && !full && !seen.skills.contains(METHOD);
-        let few = (offers && skills.is_rendered(METHOD))
-            .then(|| crate::goals::new_sentences(&store, &goals))
-            .flatten()
-            .filter(|count| *count <= crate::limits::NEW_SENTENCES_WITHOUT_SKILL);
-        if few.is_some() {
-            skills.forget(METHOD);
-        }
         let mut instructions = crate::session::session_prompt_elided(
             &store, &goals, &loaded, &skills, &pb, &seen, protocol,
         );
@@ -776,25 +792,9 @@ impl McpServer {
                 body
             );
         }
-        if let Some(count) = few {
-            let few = include_str!(concat!(
-                env!("OUT_DIR"),
-                "/payloads/goals/prompts/inline/mcp-lifecycle/few-new-sentences.md.mustache"
-            ));
-            let values = [
-                ("count", count.to_string()),
-                ("instructions", std::mem::take(&mut instructions)),
-            ];
-            let values = values
-                .each_ref()
-                .map(|(name, value)| (*name, value.as_str()));
-            instructions = crate::payload::fill(few, &values);
-        }
         let delivered_skills = skills.rendered_names();
-        let delivered_kinds = crate::session::contract_keys(&store, &goals);
+        let delivered_kinds = crate::session::contract_keys(&store, &goals, protocol);
         let contract = crate::session::Contract::of(&store, &goals, protocol);
-        let pinned: BTreeSet<String> = goals.iter().map(|g| g.target.clone()).collect();
-        let package = loaded.render_status(&skills.index_line(), skills.rendered_chars(), &pinned);
         let scope = WorkScope::for_batch(&batch.id, &goals);
         let kinds = scope.kinds();
         let write_tools = write_tools(&kinds);
@@ -806,26 +806,28 @@ impl McpServer {
                 "note": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-lifecycle/changeset-open-stage-findings-with-the-write-a81e7.md")),
             })
         } else {
-            let goal_rows: Vec<_> = goals
-                .iter()
-                .map(|goal| opening_goal_row(goal, &store))
-                .collect();
-            json!({
+            let rows = goals.iter().map(|goal| match small {
+                true => goal_row(goal),
+                false => opening_goal_row(goal, &store),
+            });
+            let mut reply = json!({
                 "batch": batch.id,
-                "goals": goal_rows,
+                "goals": rows.collect::<Vec<_>>(),
                 "instructions": instructions,
-                "package": package,
                 "writeTools": write_tools,
-                "readTools": crate::tools::READ_TOOLS.to_vec(),
-                "goalTools": crate::tools::GOAL_TOOLS.to_vec(),
-                "finishTool": "done",
-                "next": SERVING.get("begin-goals-next"),
-            })
+            });
+            // The instructions of a conversation say the rest.
+            if !conversation {
+                let pinned: BTreeSet<String> = goals.iter().map(|g| g.target.clone()).collect();
+                let (index, chars) = (skills.index_line(), skills.rendered_chars());
+                reply["package"] = json!(loaded.render_status(&index, chars, &pinned));
+                reply["readTools"] = json!(crate::tools::READ_TOOLS);
+                reply["goalTools"] = json!(crate::tools::GOAL_TOOLS);
+                reply["finishTool"] = json!("done");
+                reply["next"] = json!(SERVING.get("begin-goals-next"));
+            }
+            reply
         };
-        // The instructions hold the same block.
-        if let Some(reply) = reply.as_object_mut().filter(|_| conversation) {
-            reply.remove("package");
-        }
         let mut session = ToolSession::new(store, scope, self.mutation_limit, self.context_budget);
         session.loaded = loaded;
         session.skills = skills;
@@ -928,7 +930,10 @@ impl McpServer {
         };
         o.rounds += 1;
         crate::control::refresh_lease(&self.out, &o.id, &self.worker_id());
-        let mut staging = Staging::default();
+        let mut staging = Staging {
+            conversation: self.conversational_graph_writer(),
+            ..Default::default()
+        };
         for (index, edit) in edits.iter().enumerate() {
             if crate::tools::is_section(edit) {
                 staging.section(&mut o.session, index, edit);
@@ -1047,7 +1052,7 @@ impl McpServer {
             .map(|snapshot| snapshot.board)
             .unwrap_or_else(|| {
                 let _phase = crate::sys::CheckpointTrace::phase("next_board");
-                crate::board::Board::compute(&project, &self.out)
+                self.own_board(&project)
             });
         if mandatory_ready(&board) == 0 {
             let mut s2 = Store::load(&self.out);
@@ -1063,13 +1068,6 @@ impl McpServer {
             if let Some(why) = &report.unsaved {
                 reply["unsaved"] = json!(why);
             }
-            if report.blocked > 0 {
-                // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
-                reply["verdictNote"] = json!(include_str!(concat!(
-                    env!("OUT_DIR"),
-                    "/payloads/goals/prompts/inline/mcp-lifecycle/blocked-goals-wait-on-a-release-jazyk-39ebc.md"
-                )));
-            }
             reply["coveragePct"] = json!(report.coverage_pct);
             // The verdict never travels alone (docs/compiler/compilation.md#convergence).
             let counts = s2.open_diag_counts();
@@ -1080,7 +1078,19 @@ impl McpServer {
                     "/payloads/goals/prompts/inline/mcp-lifecycle/open-diagnostics-stand-in-the-graph-the-f6b3c.md"
                 )));
             }
-            let board2 = crate::board::Board::compute(&self.current_project(), &self.out);
+            let board2 = self.own_board(&self.current_project());
+            if report.blocked > 0 {
+                // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+                let note = include_str!(concat!(
+                    env!("OUT_DIR"),
+                    "/payloads/goals/prompts/inline/mcp-lifecycle/blocked-goals.md.mustache"
+                ));
+                let (release, person) = board2.blocked_on();
+                let some = |n: usize| (n > 0).then_some(n);
+                let counts = json!({"release": some(release), "person": some(person)});
+                let note = crate::payload::render_mustache(note, &counts);
+                reply["verdictNote"] = json!(note.expect("valid embedded note").trim_end());
+            }
             if mandatory_ready(&board2) == 0 {
                 // The generation rows that became ready ride under `ready`
                 // (docs/frontends/mcp.md#compilation-over-mcp).
@@ -1392,30 +1402,34 @@ impl McpServer {
         }
         let post_commit = crate::sys::CheckpointTrace::phase("post_commit_board");
         let project = self.current_project();
-        let (board, (ratify_new, doc_hashes, control)) =
-            crate::board::Board::compute_with_committed(
-                &project,
-                &self.out,
-                |store, parsed, control| {
-                    let ratify_new = generation.map_or(0, |generation| {
-                        let build = format!("g{generation}");
-                        store
-                            .graph
-                            .diagnostics
-                            .values()
-                            .filter(|diagnostic| {
-                                diagnostic.rule == "ratification-pending"
-                                    && diagnostic.created.as_deref() == Some(build.as_str())
-                            })
-                            .count()
-                    });
-                    let doc_hashes = parsed
-                        .iter()
-                        .map(|(doc, (hash, _))| (doc.clone(), hash.clone()))
-                        .collect();
-                    (ratify_new, doc_hashes, control.clone())
-                },
-            );
+        // `done` holds the batch it commits, and its goals are no longer held.
+        let held = self
+            .conversational_graph_writer()
+            .then(|| self.parked_goals());
+        let (board, (ratify_new, doc_hashes, control)) = crate::board::Board::compute_for(
+            &project,
+            &self.out,
+            held.as_ref(),
+            |store, parsed, control| {
+                let ratify_new = generation.map_or(0, |generation| {
+                    let build = format!("g{generation}");
+                    store
+                        .graph
+                        .diagnostics
+                        .values()
+                        .filter(|diagnostic| {
+                            diagnostic.rule == "ratification-pending"
+                                && diagnostic.created.as_deref() == Some(build.as_str())
+                        })
+                        .count()
+                });
+                let doc_hashes = parsed
+                    .iter()
+                    .map(|(doc, (hash, _))| (doc.clone(), hash.clone()))
+                    .collect();
+                (ratify_new, doc_hashes, control.clone())
+            },
+        );
         drop(post_commit);
         let opened: Vec<OpenedGoal> = board
             .open_goals()

@@ -1,7 +1,7 @@
 // Edits of linked files that are older than the change and that nobody confirmed. A
 // confirmation of the link covers them too. Mirrors docs/compiler/trace.md#confirming.
 use super::items::links_dir;
-use super::report::{listed, READ};
+use super::report::{listed, listed_to, READ};
 use super::world::World;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -9,6 +9,9 @@ use std::collections::{BTreeMap, BTreeSet};
 const SHOWN_COMMIT: usize = 10;
 // The most files such a command names.
 const SHOWN_PATHS: usize = 3;
+// The most commits a reply names by their subject, and how much of each.
+const SHOWN_SUBJECTS: usize = 3;
+const SUBJECT_CHARS: usize = 80;
 
 // A linked file that changed since somebody last confirmed its link: its path and hash
 // then, and its path now.
@@ -25,10 +28,11 @@ pub struct Drifted {
     files: BTreeSet<Drift>,
 }
 
-// What to read of some older edits: the files as they are called now, and the arguments of
-// the `git log` that shows them.
+// What to read of some older edits: the files as they are called now, what their commits say
+// they did, and the arguments of the `git log` that shows them.
 pub struct ToRead {
     pub files: String,
+    pub said: String,
     pub commits: String,
     pub paths: String,
 }
@@ -100,15 +104,26 @@ impl World {
         Some(out)
     }
 
-    // What to read of some older edits, all of them at once and those of each link.
-    pub fn to_read(&self, older: &[Drifted]) -> (ToRead, Vec<ToRead>) {
-        let known = self.confirmed_in(older).unwrap_or_default();
-        let since = |d: &Drifted| known.get(&(d.set, d.id.clone())).cloned().flatten();
-        let all: Option<Vec<(usize, String)>> = older.iter().map(since).collect();
+    // What to read of some older edits, all of them at once.
+    pub fn to_read(&self, older: &[Drifted]) -> ToRead {
+        let all: Option<Vec<(usize, String)>> = self.begins(older).into_iter().collect();
         let first = all.and_then(|all| all.into_iter().max());
-        let each = older.iter().map(|d| self.command(&d.files, since(d)));
-        let files = older.iter().flat_map(|d| &d.files);
-        (self.command(files, first), each.collect())
+        self.command(older.iter().flat_map(|d| &d.files), first)
+    }
+
+    // The same for each link.
+    pub fn each_to_read(&self, older: &[Drifted]) -> Vec<ToRead> {
+        let begins = older.iter().zip(self.begins(older));
+        begins
+            .map(|(d, since)| self.command(&d.files, since))
+            .collect()
+    }
+
+    // The commit after which the older edits of each link began.
+    fn begins(&self, older: &[Drifted]) -> Vec<Since> {
+        let mut known = self.confirmed_in(older).unwrap_or_default();
+        let since = |d: &Drifted| known.remove(&(d.set, d.id.clone())).flatten();
+        older.iter().map(since).collect()
     }
 
     fn command<'a>(&self, files: impl IntoIterator<Item = &'a Drift>, since: Since) -> ToRead {
@@ -116,13 +131,27 @@ impl World {
         let files: BTreeSet<&str> = files.collect();
         let short = |commit: &str| commit.chars().take(SHOWN_COMMIT).collect::<String>();
         let base = short(self.change.diff.commit.as_deref().unwrap_or("HEAD"));
-        let commits = match since {
-            Some((_, since)) => format!("{}..{base}", short(&since)),
-            None => base,
+        let (commits, subjects) = match since {
+            Some((_, since)) => {
+                let commits = format!("{}..{base}", short(&since));
+                let subjects = self.subjects(&commits, &files);
+                (commits, subjects)
+            }
+            // The whole history says nothing about these edits.
+            None => (base, Vec::new()),
         };
+        let quoted = |subject: &String| {
+            let subject = crate::llm::truncate(subject, SUBJECT_CHARS);
+            format!("\"{subject}\"")
+        };
+        let said = listed_to(SHOWN_SUBJECTS, subjects.iter().map(quoted));
         let paths: Vec<&str> = files.iter().take(SHOWN_PATHS).copied().collect();
         ToRead {
             files: listed(&files),
+            said: match said.is_empty() {
+                true => said,
+                false => format!(" ({said})"),
+            },
             commits,
             paths: paths.join(" "),
         }

@@ -164,23 +164,16 @@ pub(crate) fn render_meters(m: &serde_json::Value) -> String {
             plain("links", "suggested", "on a suggestion"),
         ],
     );
-    let left: Vec<String> = [
-        plain("backlog", "judgment", "to judge"),
-        plain("backlog", "restructuring", "to restructure"),
-    ]
-    .into_iter()
-    .filter(|part| !part.is_empty())
-    .collect();
-    let optional = of("backlog", "optional");
-    let all = of("backlog", "judgment") + of("backlog", "restructuring");
-    let owed = all.saturating_sub(optional);
+    let owed = of("backlog", "judgment") + of("backlog", "restructuring");
+    let and = if owed > 0 { "and " } else { "" };
+    let optional = plain("backlog", "optional", "optional");
     line(
         "backlog",
-        match (owed, optional) {
-            (_, 0) => left,
-            (0, n) => vec![format!("{n} optional ({})", left.join(", "))],
-            (owed, n) => vec![format!("{owed}, and {n} optional ({})", left.join(", "))],
-        },
+        vec![
+            plain("backlog", "judgment", "to judge"),
+            plain("backlog", "restructuring", "to restructure"),
+            some(of("backlog", "optional"), format!("{and}{optional}")),
+        ],
     );
     let documents = of("person", "documents");
     let proposals = counted(of("person", "proposals"), "proposal");

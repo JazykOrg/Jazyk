@@ -202,16 +202,11 @@ fn independent_transaction_leaves_the_batch_open_to_rebase() {
     control.save(&project.out);
     call(&server, "begin_goals", json!({}));
     // Even an unrelated compiler goal does not hide the independent edit surface.
-    server
-        .open
-        .lock()
-        .unwrap()
-        .as_mut()
-        .unwrap()
-        .session
-        .scope
-        .goals[0]
-        .kind = "declare-edges".into();
+    let mut open = server.open.lock().unwrap();
+    for goal in &mut open.as_mut().unwrap().session.scope.goals {
+        goal.kind = "declare-edges".into();
+    }
+    drop(open);
     assert!(tool_names(&server).contains(&"edit_graph".into()));
     assert!(tool_names(&server).contains(&"update_entity".into()));
     refusal(server.handle("tools/call", &json!({"name":"update_entity","arguments":{"id":"ent:cart","definition":"Cannot borrow compiler scope."}})));

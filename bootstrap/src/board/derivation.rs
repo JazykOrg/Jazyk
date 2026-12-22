@@ -798,6 +798,17 @@ impl Board {
         out: &Path,
         read: impl FnOnce(&Store, &crate::reconcile::ParsedDocs, &Control) -> T,
     ) -> (Board, T) {
+        Self::compute_for(proj, out, None, read)
+    }
+
+    // The board of an agent in a conversation, with the goals it has open, or of anybody
+    // else. Mirrors docs/frontends/mcp.md#one-batch-for-an-edit.
+    pub(crate) fn compute_for<T>(
+        proj: &Project,
+        out: &Path,
+        conversation: Option<&BTreeSet<String>>,
+        read: impl FnOnce(&Store, &crate::reconcile::ParsedDocs, &Control) -> T,
+    ) -> (Board, T) {
         let mut store = Store::load(out);
         let committed_generation = store.status.generation;
         let (parsed, _) = crate::reconcile::parse_all(proj);
@@ -806,6 +817,9 @@ impl Board {
         store.sync_docs_in_memory(&parsed);
         let mut board = Self::derive(&store, proj, &control);
         board.committed_generation = committed_generation;
+        if let Some(held) = conversation {
+            board.join_small(&store, held);
+        }
         (board, committed)
     }
 }

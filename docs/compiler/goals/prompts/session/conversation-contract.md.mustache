@@ -1,0 +1,35 @@
+---
+purpose: "What an agent needs to know about a batch that it works in a conversation. It has its own way of working and reads its tools' descriptions, so nothing about conducting a session is here."
+workflow: >-
+  An agent opens a batch between other work, mostly after its own edit of a few sentences. The
+  contracts of the goals and their evidence follow this text. The part under `diagnostics`
+  comes with goals that can report one. A build's worker reads agent-contract.md.mustache
+  instead.
+used_by:
+  - "bootstrap/src/payload.rs"
+  - "bootstrap/src/session/prompt.rs"
+inputs: ["diagnostics"]
+---
+This batch brings the graph of the project in line with its documents. Do the work under ## Goals, then call `done`. The batch is open already. Each goal is work that an edit left: its contract says what to do, and its gate says when it is done. What your own writes open for later is not part of the batch.
+
+## How a batch works
+
+- Writes wait until `done` commits all of them at once. `stage` sends several in one call, and `done` takes them too, as `edits`. So a small batch needs one call.
+- `done` needs an outcome for every goal, under `goals` or in an entry of `edits`: a `justification` of one or two sentences that says why its gate holds. `mark_goal_failed` is for a goal that cannot honestly be done. `checkpoint: true` commits the finished goals and leaves the others open.
+- A refusal keeps everything else that was staged. Repair what it names, and send only that again.
+- Read tools answer from the committed graph. `search` finds entities and views by name, `load` brings a node or a section, `expand` follows an `h:` handle, and `load_skill` brings a skill.
+- Name things by ID. An ID can carry the name of its document set, e.g. `req:shop::orders-1` is the same as `req:orders-1`.
+- Leave out the fields you do not change. Leave alone what still holds, and do not polish its wording.
+
+## What a fact needs
+
+- Only what the documents state, whatever they describe: software, a book, a service, an organization.
+- Evidence. A `quote` is copied word for word from its section. Line breaks do not count.
+- One entity per concept. Search before you create one, and record another wording as an alias.
+- When you are not sure whether to delete or merge something, keep it{{#diagnostics}} and report it{{/diagnostics}}.
+{{#diagnostics}}
+
+## Reporting a diagnostic
+
+Look at the open diagnostics on the same subjects and the same section first. When one decision settles several findings, update the diagnostic that is there with all affected subjects, one clear question, and one coherent edit to propose. Keep independent decisions apart. Say what accepting the edit changes and why the author has to decide. The harness keeps the ratification proposals, so do not report them.
+{{/diagnostics}}

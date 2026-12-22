@@ -1095,7 +1095,8 @@ fn an_added_line_rides_the_record_and_gates_the_covered_claim() {
 }
 
 // Somebody discards what a run wrote under `.jazyk/` and keeps the document: git takes the
-// source record back, and the local hash of the document stays. The edit is unread again.
+// source record back, and the local hash of the document stays. The edit is unread again, and
+// nothing else is.
 // Mirrors docs/compiler/graph.md#storage-layout.
 #[test]
 fn a_source_record_taken_back_is_unread_again() {
@@ -1104,21 +1105,22 @@ fn a_source_record_taken_back_is_unread_again() {
         BTreeMap::from([("t.md".to_string(), (hash_hex(text), sections))])
     };
     let (before, after) = (
-        "# T\n\nA Cart holds items.\n",
-        "# T\n\nA Cart holds ten items.\n",
+        "# T\n\nA Cart holds items.\n\n## Page\n\nIt lists the items.\n",
+        "# T\n\nA Cart holds ten items.\n\n## Page\n\nIt lists the items.\n",
     );
     let mut s = Store {
         out: own_dir("taken-back"),
         ..Default::default()
     };
     s.sync_docs(&parse(before));
-    let covered = Op::SetCoverage {
+    let covered = |section: &str| Op::SetCoverage {
         doc: "t.md".into(),
-        section: "/t".into(),
+        section: section.into(),
         state: "non-normative".into(),
         note: Some("a fixture".into()),
     };
-    assert_eq!(s.apply(vec![covered], &session()).applied, 1);
+    let marks = vec![covered("/t"), covered("/t/page")];
+    assert_eq!(s.apply(marks, &session()).applied, 2);
     let record = crate::layout::source_file(&s.out, "t.md");
     let committed = crate::vfs::read(&record).unwrap();
 
@@ -1134,10 +1136,11 @@ fn a_source_record_taken_back_is_unread_again() {
 
     crate::vfs::write(&record, committed).unwrap();
     let mut again = Store::load(&s.out);
-    assert_eq!(again.docs["t.md"].coverage.len(), 1, "it reads as covered");
+    assert_eq!(again.docs["t.md"].coverage.len(), 2, "it reads as covered");
     assert_eq!(dirty(&mut again), ["/t"]);
     let saved = Store::load(&s.out);
-    assert!(saved.docs["t.md"].coverage.is_empty());
+    let read: Vec<&String> = saved.docs["t.md"].coverage.keys().collect();
+    assert_eq!(read, ["/t/page"]);
     crate::vfs::remove_dir_all(s.out).unwrap();
 }
 

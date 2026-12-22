@@ -147,7 +147,7 @@ followUps:
     opened: 14
     resolved: 1
     openInGraph: {error: 14, warning: 3, info: 0}
-  background: 4 goals opened for the background compiler; no step of yours waits for them
+  background: the next compile has 4 more goals (3 retrace, 1 review-entity). You have nothing to do for them
 ```
 
 - `opened` compares two states of the graph, before and after the commit: its
@@ -158,8 +158,8 @@ followUps:
 - `counts.openInGraph` counts the ones of this kind that hold now, across the set.
   [`follow_ups`](#reading-follow-ups) also reads the documents and the code, so it can
   list more.
-- `background` says how many goals the edit opened for the compiler. The agent owes
-  nothing for them.
+- `background` says how many goals the edit opened for the next compile, by kind. The agent
+  owes nothing for them.
 - `advice` holds the messages of [gates](./graph.md#validation-gates) that a goal batch
   would have enforced, e.g. `near-duplicate`. The edit applied.
 - `revived` lists nodes that came back under the id they had before their deletion
@@ -197,7 +197,7 @@ Everything else applies:
 | Give an existing fact such a quote | The rest of the edit applies. The fact keeps the provenance it has, and `advice` says so. |
 | Group entities of different levels or scopes | They are grouped under the nearest parent they share. |
 | Mention an entity with a sentence that does not name it | It applies. |
-| Create an entity with a name close to an existing one | It is created. `advice` names the lookalike, and the background compiler judges the pair. |
+| Create an entity with a name close to an existing one | It is created. `advice` names the lookalike, and the next compile judges the pair. |
 | Create an entity whose name looks like syntax | It is created. `advice` says why the name looks wrong. |
 | Record a requirement that names no entity | It is recorded. `unattached-requirement` opens. |
 | Name an entity that does not exist in a requirement, a criterion, or a view | It applies. `dangling-reference` opens and closes when the entity is created. |

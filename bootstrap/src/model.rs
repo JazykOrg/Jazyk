@@ -20,11 +20,25 @@ fn is_zero(n: &u64) -> bool {
 }
 
 // A located quote: the verbatim text is found by string search inside the section's raw body.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct SourceRef {
     pub doc: String,
     pub section: String,
     pub quote: String,
+}
+
+// Whether two quotes are the same: any run of whitespace matches any other, as it does
+// where a quote is located. Mirrors docs/compiler/model.md#provenance.
+pub fn same_quote(a: &str, b: &str) -> bool {
+    a == b || a.split_whitespace().eq(b.split_whitespace())
+}
+
+impl PartialEq for SourceRef {
+    fn eq(&self, other: &SourceRef) -> bool {
+        self.section == other.section
+            && self.doc == other.doc
+            && same_quote(&self.quote, &other.quote)
+    }
 }
 
 // Where a fact comes from. Exactly one per fact. On disk the kind is the key of a

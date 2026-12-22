@@ -157,12 +157,16 @@ midway stages neither the grouping nor any reparent).
   `parent` obeys the same gates as on create. No gate compares `parent` with committed
   `composition` edges: composition consistency is the `containment-mismatch`
   [check](./compilation.md#checks).
-- `retract_entity_mention({id, source: {doc, section, quote}, reason})` removes one
-  exact entity mention from the graph without changing prose or other mentions.
+- `retract_entity_mention({id, section, quote, reason})` removes one
+  entity mention from the graph without changing prose or other mentions.
+  `source: {doc, section, quote}`, as [`get_entity`](#read-tools) shows a mention, stands
+  for `section` and `quote`.
   It preserves independent requirements, attributes, and provenance. A mention
-  supplied by a live requirement cannot be retracted independently: delete or
-  relocate that requirement instead. The normal orphan sweep still applies.
-  The source must match a current mention and the reason must be nonempty.
+  supplied by a live requirement cannot be retracted independently: the refusal names
+  the requirement. Take the entity off it, delete it, or relocate it instead. The normal
+  orphan sweep still applies.
+  The call must name one current mention and the reason must be nonempty. A call that
+  names none, or several, is refused with the mentions the entity has.
   Use `edit_graph` to combine independent mention retractions with asset
   classification. A failed edit rolls the transaction back.
 - `delete_entity({id, reason})`: in a batch, rejected while any requirement references
@@ -210,7 +214,7 @@ midway stages neither the grouping nor any reparent).
   `transition` is `{subject, from, to, trigger?, guard?}` with `subject` among
   `entities` ([transition](./model/requirement.md#transition)). Real revisions go through
   `update_requirement`.
-- `update_requirement({id, statement?, entities?, edges?, transition?, section?, quote?})`:
+- `update_requirement({id, statement?, entities?, edges?, transition?, remove_transition?, section?, quote?})`:
   a revision keeps the id. A field given replaces the stored one whole. A call that gives
   no field to change is refused. `section` plus
   `quote` re-anchor the provenance; the quote must locate verbatim in the section.
@@ -227,7 +231,9 @@ midway stages neither the grouping nor any reparent).
   - An entity taken off `entities` takes the stored edges that name it along, unless the
     call gives `edges`. After such a swap those edges name the sub-entity instead.
   - The subject of the stored `transition` stays on the list, unless the call gives
-    `transition`. `advice` says so.
+    `transition` or takes it off. `advice` says so.
+  - `remove_transition: true` takes the stored `transition` off, for a sentence that states
+    no change of state any more. It wins over a `transition` in the same call.
   - An empty `edges` list takes every edge off, unless another field of the call is empty
     too ([validation and errors](#validation-and-errors)).
 - `delete_requirement({id, reason})`: allowed while views or `from` lists reference the
@@ -732,7 +738,9 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   the `goals` reply) or the scheduled batch containing all named `goals`. The reply
   includes every goal in that batch. With neither selector it takes the next ready
   batch (the highest ready tier, one locality, filled to the context budget:
-  [batching](./reconciler.md#batching)). A `batch` the current board does not hold is
+  [batching](./reconciler.md#batching)), and none of the backlog while changed sections wait
+  for a release ([the control plane](../frontends/mcp.md#the-control-plane-over-mcp)). A
+  `batch` the current board does not hold is
   refused, and the reply carries the current batches so the agent picks again without
   a second `goals` call. The claim reloads the store, syncs section trees in memory,
   opens a changeset, and returns the batch id, its goals, the assembled
@@ -1104,7 +1112,8 @@ The named errors a caller meets beyond the gates:
   committed or one past the undo depth. The error lists the generations that can be
   reverted.
 - `awaiting-release`: `begin_goals` or a ledger `begin_*` under a `manual` mode with no
-  release ([modes and releases](./control-plane.md#modes-and-releases)).
+  release ([modes and releases](./control-plane.md#modes-and-releases)), or a `begin_goals`
+  that names nothing while changed sections wait for one.
 - `batch-open`: `begin_goals` without `batch` or `goals` on a serving whose open batches
   already hold every ready goal; the error lists the open ids. `await_changes` on a serving
   with an open batch.
@@ -1271,8 +1280,8 @@ explain the edit's reason and downstream work.
 
 A conversational edit is open ([validation gates](./graph.md#validation-gates)). It
 applies whenever the graph can represent it, and its reply carries `followUps`: what it
-broke or left open, what it resolved, and how many goals it opened for the background
-compiler ([edit replies](./follow-ups.md#edit-replies)). E.g., deleting an entity that
+broke or left open, what it resolved, and how many goals it opened for the next
+compile ([edit replies](./follow-ups.md#edit-replies)). E.g., deleting an entity that
 three requirements name succeeds and returns three `dangling-reference` follow-ups. A
 message of a gate that a batch would have enforced comes back as `advice`.
 [What an edit refuses](./follow-ups.md#what-an-edit-refuses) lists the exceptions.

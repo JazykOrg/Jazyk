@@ -170,6 +170,53 @@ fn a_revision_carries_the_other_fields() {
     assert_eq!(v["advice"][0]["rule"], "transition-subject", "{v}");
     let stored = desk.requirement(&desk.paid);
     assert_eq!(stored.entities, ["ent:customer", "ent:receipt"]);
+    // It can once the transition comes off.
+    let v = desk.call(
+        "update_requirement",
+        json!({"id": desk.paid, "entities": ["ent:customer"], "remove_transition": true}),
+    );
+    assert!(v["advice"].is_null(), "{v}");
+    let stored = desk.requirement(&desk.paid);
+    assert_eq!(stored.entities, ["ent:customer"]);
+    assert!(stored.transition.is_none());
+}
+
+// An entity that leaves a requirement leaves its mention there too, although the call gives
+// the sentence again with other line breaks. No entity it keeps gets a mention of its own.
+// Mirrors docs/compiler/graph.md#derived-data.
+#[test]
+fn an_entity_that_leaves_takes_its_mention_along_when_the_quote_wraps_elsewhere() {
+    let desk = Desk::new("revise-wrapped");
+    let entity = |id: &str| Store::load(&desk.project.out).graph.entities[id].clone();
+    desk.call(
+        "upsert_entity",
+        json!({"name": "Coupon", "mention": {"section": "docs/checkout.md#/checkout",
+               "quote": "The Receipt also lists the Coupon."}}),
+    );
+    let named = ["ent:customer", "ent:gift-card", "ent:receipt"];
+    let wider: Vec<&str> = named.into_iter().chain(["ent:coupon"]).collect();
+    desk.call(
+        "update_requirement",
+        json!({"id": desk.paid, "entities": wider}),
+    );
+    assert_eq!(entity("ent:coupon").mentions.len(), 2);
+    let wrapped = PAID.replace("with a Gift Card, and", "with a Gift Card,\nand");
+    desk.call(
+        "update_requirement",
+        json!({"id": desk.paid, "entities": named,
+               "section": "docs/checkout.md#/checkout", "quote": wrapped}),
+    );
+    let left: Vec<String> = (entity("ent:coupon").mentions.into_iter())
+        .map(|m| m.quote)
+        .collect();
+    assert_eq!(left, ["The Receipt also lists the Coupon."]);
+    assert_eq!(desk.requirement(&desk.paid).sources[0].quote, PAID);
+    for id in named {
+        let file = desk.project.out.join("graph/entities");
+        let file = file.join(format!("{}.yaml", id.replace(':', "~")));
+        let text = crate::vfs::read_to_string(file).unwrap();
+        assert!(!text.contains("pays the total"), "{text}");
+    }
 }
 
 // The empty fields of a revision that a model filled in are absent. An empty edge list on

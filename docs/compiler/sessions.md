@@ -247,7 +247,8 @@ The lifecycle inside a session:
 
 - From the first round: the skills of the batch's goal kinds (the union, from the
   [goal catalog](./reconciler.md#the-catalog)) render in the prompt as active. A goal
-  kind's skill stays active while a goal of that kind is open in the batch.
+  kind's skill stays active while a goal of that kind is open in the batch. A changed
+  section with [nothing new](./goals/reconcile-section.md#nothing-new) activates none.
 - Auto-load: in a session with no fixed goals (a serving), the first node of a
   kind loaded brings the kind's skill, once. Standalone MCP calls carry their
   loaded set and skill activation state between calls in the same ledger unit.

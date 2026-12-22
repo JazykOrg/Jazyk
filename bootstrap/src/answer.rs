@@ -231,6 +231,7 @@ pub fn answer(
                             entities: None,
                             edges: None,
                             transition: Some(next),
+                            clear_transition: false,
 
                             source: None,
                             provenance: None,
@@ -1058,6 +1059,7 @@ mod tests {
                     entities: None,
                     edges: None,
                     transition: None,
+                    clear_transition: false,
 
                     source: None,
                     provenance: Some(decree),

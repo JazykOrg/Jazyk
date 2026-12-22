@@ -13,7 +13,8 @@ statements side by side.
 - Class: compile. Mandatory. Readiness tier 1.
 - Unit: one section. Goal id `g:reconcile-section:<doc>#/<ref>`, e.g.
   `g:reconcile-section:docs/orders.md#/orders/holds`.
-- Skill: [`extraction`](../skills/extraction.md).
+- Skill: [`extraction`](../skills/extraction.md), unless
+  [nothing is new](#nothing-new) in the section.
 
 The shared batch prompt omits whole-file blob instructions when all reconcile
 targets are known non-blob sections. It retains them when any reconcile target
@@ -34,9 +35,13 @@ The board derives reconciliation goals from section change records and coverage
   lines in each of `addedLines` and `removedLines`. `addedSentences` holds up to twenty
   sentences the edit added or changed, each of them whole. Each line of a fenced block
   counts as a sentence of its own. A line that only wraps unchanged sentences anew is no
-  difference. `movedHere` lists the requirements whose sentence the edit
+  difference. `wasMarked` is the coverage state the section had before the edit, and is left
+  out when it had none. `movedHere` lists the requirements whose sentence the edit
   [moved here](../alignment.md#what-applies-and-what-is-proposed), each with the section it
-  left. The source tree can hold the current text before section coverage is
+  left (`from`). `movedAway` lists those whose sentence it moved to another section, each with
+  that section (`to`). A section that only lost sentences this way
+  [stays read](../alignment.md#what-applies-and-what-is-proposed) and derives no goal. The
+  source tree can hold the current text before section coverage is
   recorded. Use the outstanding change record for the diff and the coverage state to track
   unfinished reconciliation.
 - `anchor-stale`: a requirement's or a criterion's `source` or an entity mention whose
@@ -59,7 +64,8 @@ derives work on a fresh store or after an incomplete session.
 
 Several findings on one section fold into one goal whose `change` merges their details
 (the lists join, and what the body no longer holds drops out of `addedLines` and
-`addedSentences`, as a requirement that left the section again does from `movedHere`)
+`addedSentences`, as a requirement that left the section again does from `movedHere`, and
+one that came back from `movedAway`)
 ([change records](../reconciler.md#change-records)).
 A section without a body of its own (a bare heading, a document title whose content
 sits in child sections) derives no goal from its dirt or from unprocessed coverage:
@@ -89,7 +95,21 @@ E.g.:
     addedLines: [Held orders expire after 14 days.]
     removedLines: [Held orders expire after 21 days.]
     addedSentences: [Held orders expire after 14 days.]
+    wasMarked: covered
 ```
+
+### Nothing new
+
+A changed section can hold nothing the graph lacks, e.g. after sentences moved between
+sections or were deleted. Nothing is new in a section when:
+
+- it had a mark before the edit, and a recorded quote holds each sentence the edit added
+  whole; or
+- sentences moved into it, and a recorded quote holds each of its sentences whole.
+
+Its goal asks for a look at what the edit took away or moved, and for a coverage mark. It
+activates no skill, and its last hint says why. A page whose sentences had only been moved
+once cost an agent the whole extraction skill, 25k characters, with nothing to extract.
 
 ## Readiness
 
@@ -239,6 +259,8 @@ Computed by the harness and rendered under the goal block:
   unchanged statement is a no-op, not a re-extraction.
 - The requirements whose sentence moved here, by the section it left. The same words can
   say something else under another heading, so the statement is read again in its new place.
+- The requirements whose sentence moved away, by the section it went to. They explain removed
+  lines, and that section looks after them.
 - Each stale anchor: the id, its `statement` or the entity's name, the dead quote, and the
   text of the section that comes nearest to it, when one does. A requirement names the
   criteria that quote the same sentence.
@@ -260,7 +282,8 @@ Computed by the harness and rendered under the goal block:
 - For a code-block section, its line count: coverage needs a requirement per behavioral
   step ([code blocks](../concepts/statements.md#code-blocks-state-obligations)).
 - `skill extraction`, and the tools that resolve the kind: `upsert_requirement`, then
-  `set_coverage` exactly once.
+  `set_coverage` exactly once. When [nothing is new](#nothing-new), a line that says so in
+  its place.
 
 ## What the model sees
 
@@ -279,7 +302,8 @@ carries it; set coverage exactly once, with the three rejected reasons named; st
 it states. Then the change in one line, the gate in one line, and the hints.
 
 The `extraction` skill is active from the first round: the kind names it, and loading a
-section brings it anyway ([skills](../sessions.md#skills)). The skill carries the
+section brings it anyway ([skills](../sessions.md#skills)). A batch in which
+[nothing is new](#nothing-new) starts without it. The skill carries the
 sentence test, granularity, enumerations, code blocks, test cases, quotes, entities,
 edges, transitions, attributes, stability, and coverage honesty; the doctrine
 behind it is [statements](../concepts/statements.md).

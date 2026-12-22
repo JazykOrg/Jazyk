@@ -70,6 +70,8 @@ pub struct AlignPlan {
     pub along: Vec<Went>,
     // New sections whose reference and hash are unchanged.
     pub unchanged: BTreeSet<Full>,
+    // Sections that only lost sentences to other sections.
+    pub thinned: BTreeSet<Full>,
     // Anchors the model must place.
     pub proposals: Vec<AnchorProposal>,
     // Anchors with no candidate at all: stale anchors on their old document.
@@ -367,6 +369,54 @@ fn written<'a>(
     now.map(|p| (p.full.clone(), runs(p))).collect()
 }
 
+// The sections that are what they were without the sentences that left them. Each of those
+// stands in a section now that did not have it, and nor did any other.
+// Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
+fn thinned(old_pool: &[Print], new_pool: &[Print]) -> BTreeSet<Full> {
+    let mut out = BTreeSet::new();
+    if old_pool.is_empty() {
+        return out;
+    }
+    type Said<'a> = BTreeMap<String, BTreeSet<&'a Full>>;
+    fn places(pool: &[Print]) -> Said<'_> {
+        let mut said_by = Said::new();
+        for p in pool.iter().filter(|p| !p.block) {
+            for sentence in said(&p.raw) {
+                said_by.entry(sentence).or_default().insert(&p.full);
+            }
+        }
+        said_by
+    }
+    let (before, after) = (places(old_pool), places(new_pool));
+    let title = |p: &Print| p.raw.lines().next().map(|l| l.trim().to_string());
+    for was in old_pool.iter().filter(|p| !p.block) {
+        let now = new_pool.iter().find(|n| n.full == was.full);
+        let now = now.filter(|n| n.identity != was.identity && title(n) == title(was));
+        let left = now.map(|n| said(&n.raw)).unwrap_or_default();
+        let old = said(&was.raw);
+        let stays = |sentence: &String| left.contains(sentence);
+        let mut lost = old.split(stays).filter(|run| !run.is_empty()).peekable();
+        let only = |at: &BTreeSet<&Full>| at.iter().all(|full| **full == was.full);
+        let taken = |sentence: &String| {
+            before.get(sentence).is_none_or(only) && after.get(sentence).is_some_and(|at| !only(at))
+        };
+        if !left.is_empty()
+            && lost.peek().is_some()
+            && old.iter().filter(|sentence| stays(sentence)).eq(&left)
+            && lost.all(|run| tells(&run.join(" ")) && run.iter().all(taken))
+        {
+            out.insert(was.full.clone());
+        }
+    }
+    out
+}
+
+// Whether a text says enough to be the same text elsewhere, and not one that stands
+// anywhere by chance.
+fn tells(text: &str) -> bool {
+    crate::trace::telling(text).len() >= crate::limits::ALIGN_TELLING_WORDS
+}
+
 // Whether the one section that holds a quote now took its sentence over from `was`, whose
 // anchors stand at `own` now. Mirrors
 // docs/compiler/alignment.md#what-applies-and-what-is-proposed.
@@ -379,8 +429,7 @@ fn took_over(quote: &str, was: &Print, own: Option<&Print>, old_pool: &[Print]) 
         fresh.retain(|sentence| !before.contains(sentence));
         crate::trace::version_of(quote, &fresh).is_some()
     };
-    let tells = crate::trace::telling(quote).len() >= crate::limits::ALIGN_TELLING_WORDS;
-    tells && !shared && !own.is_some_and(instead)
+    tells(quote) && !shared && !own.is_some_and(instead)
 }
 
 struct Candidate {
@@ -518,24 +567,31 @@ pub(crate) fn anchors_at(graph: &Graph, section: &str) -> Vec<(String, String)> 
         .unwrap_or_default()
 }
 
+// Every quote of a section, by the node that has it.
+pub(crate) fn quotes_at(graph: &Graph, at: &Full) -> Vec<(String, String)> {
+    let mut quotes = anchors_in(graph, at);
+    quotes.extend(along_in(graph, at));
+    quotes
+}
+
 // Every anchor sourced from one old section: requirement ids by source, entity ids by
 // mention, each with the quote it carries. A mention that coincides with a requirement's
 // source was derived from it at commit and follows the requirement when it is placed;
 // only a mention of its own (an upsert_entity quote) is an anchor here.
 fn anchors_in(graph: &Graph, at: &Full) -> Vec<(String, String)> {
     let mut out = Vec::new();
-    let mut sources: BTreeSet<&str> = BTreeSet::new();
+    let mut sources: Vec<&SourceRef> = Vec::new();
     for (id, r) in &graph.requirements {
         for src in &r.sources {
             if src.doc == at.doc && src.section == at.section {
                 out.push((id.clone(), src.quote.clone()));
-                sources.insert(src.quote.as_str());
+                sources.push(src);
             }
         }
     }
     for (id, e) in &graph.entities {
         for m in &e.mentions {
-            if m.doc == at.doc && m.section == at.section && !sources.contains(m.quote.as_str()) {
+            if m.doc == at.doc && m.section == at.section && !sources.contains(&m) {
                 out.push((id.clone(), m.quote.clone()));
             }
         }
@@ -871,6 +927,8 @@ pub fn align(
         }
     }
 
+    plan.thinned = thinned(&old_pool, &new_pool);
+
     // The sections that stand as they were, at their old place or a new one.
     let settled: BTreeSet<&Full> = (plan.unchanged.iter())
         .chain(plan.exact_moves.iter().map(|(_, to)| to))
@@ -960,7 +1018,7 @@ pub fn align(
         let wrote = |n: &&Print| !settled.contains(&n.full);
         for (id, quote) in along_in(graph, &o.full) {
             let deciding = || deciding(graph, &plan.proposals, &id, &o.full);
-            if deciding().any(|p| p.quote == quote) {
+            if deciding().any(|p| same_quote(&p.quote, &quote)) {
                 continue;
             }
             let here = in_doc(&new_pool, &o.full.doc).filter(wrote);

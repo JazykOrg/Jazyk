@@ -86,7 +86,8 @@ provenance: {decree: {author, at, note}}
   any other), never by character offsets. Offsets break on every edit. Quotes survive
   unrelated edits and fail loudly when their text changes. A quote that stops locating is a
   stale anchor: the [dirty set](./reconciler.md#dirty-set) picks it up, and a quote left
-  dead draws `stale-provenance`.
+  dead draws `stale-provenance`. Two quotes of one section that differ only in whitespace
+  are the same quote, so one given again with other line breaks changes nothing.
 - `derived`: synthesized from upstream nodes by a session or by the harness. `from` lists
   the upstream ids, `reasoning` says why. A section is not a node: a fact a section
   states enters as a `quote` of its sentence, and `from` naming a section reference is

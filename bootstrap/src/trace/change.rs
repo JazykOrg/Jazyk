@@ -507,13 +507,23 @@ pub struct Change {
     pub own: Option<Own>,
 }
 
-// The text the change itself worked on, beside the waiting text it takes in.
+// What the change itself did, beside the waiting text it takes in.
 #[derive(Debug, Default)]
 pub struct Own {
-    sections: BTreeSet<Place>,
+    sections: BTreeMap<Place, Vec<String>>,
+    left: BTreeMap<String, Vec<Place>>,
     dropped: BTreeSet<String>,
+    diff: Diff,
     // The commits the waiting text came with.
     commits: Vec<String>,
+    // Whether they took sections away whose text no other one has.
+    pub(super) removed: bool,
+}
+
+// What of the waiting text still waits.
+pub struct Rest {
+    pub sections: BTreeSet<Place>,
+    pub removed: bool,
 }
 
 impl Change {
@@ -582,20 +592,69 @@ impl Change {
     // Count waiting text in, and remember what the change itself did.
     pub fn take_in(&mut self, waiting: Waiting, docs: &BTreeMap<String, Doc>) {
         let all = Change::of(waiting.diff, docs);
-        self.own = Some(Own {
-            sections: self.sections.keys().cloned().collect(),
+        let mut own = Own {
+            sections: self.sections.clone(),
+            left: std::mem::replace(&mut self.left, all.left),
             dropped: self.dropped.clone(),
+            diff: std::mem::replace(&mut self.diff, all.diff),
             commits: waiting.commits,
-        });
+            removed: false,
+        };
         self.sections.extend(all.sections);
         self.dropped.extend(all.dropped);
-        self.left = all.left;
-        self.diff = all.diff;
+        own.removed = self.dropped.len() > own.dropped.len();
+        self.own = Some(own);
     }
 
-    fn is_own(&self, at: &Place) -> bool {
+    // The waiting text by its section: the sentences that are new there and not the
+    // change's own. It can have edited the section too.
+    pub(super) fn waiting_text(&self) -> Vec<(Place, Vec<String>)> {
+        let Some(own) = &self.own else {
+            return Vec::new();
+        };
+        let mut out = Vec::new();
+        for (at, added) in &self.sections {
+            let mut added = added.clone();
+            if let Some(mine) = own.sections.get(at) {
+                added.retain(|sentence| !mine.contains(sentence));
+                if added.is_empty() {
+                    continue;
+                }
+            }
+            out.push((at.clone(), added));
+        }
+        out
+    }
+
+    // The sections the waiting text took away.
+    pub(super) fn waiting_dropped(&self) -> impl Iterator<Item = &String> {
+        let own = self.own.iter();
+        own.flat_map(|own| self.dropped.difference(&own.dropped))
+    }
+
+    // Let go of the waiting text that waits no more. The change is what it itself did when
+    // none is left.
+    pub(super) fn keep_waiting(mut self, rest: Rest) -> Change {
+        let Some(mut own) = self.own.take() else {
+            return self;
+        };
+        if rest.sections.is_empty() && !rest.removed {
+            self.sections = own.sections;
+            self.left = own.left;
+            self.dropped = own.dropped;
+            self.diff = own.diff;
+            return self;
+        }
+        let stays = |at: &Place| own.sections.contains_key(at) || rest.sections.contains(at);
+        self.sections.retain(|at, _| stays(at));
+        own.removed = rest.removed;
+        self.own = Some(own);
+        self
+    }
+
+    pub(super) fn is_own(&self, at: &Place) -> bool {
         let own = self.own.as_ref();
-        own.is_none_or(|own| own.sections.contains(at))
+        own.is_none_or(|own| own.sections.contains_key(at))
     }
 
     // The sections the change itself touched.
@@ -606,8 +665,7 @@ impl Change {
     // The commits of the text that waits, when the change did not write all of it anew.
     pub fn waiting_commits(&self) -> Option<&[String]> {
         let own = self.own.as_ref()?;
-        let waits =
-            self.sections.len() > own.sections.len() || self.dropped.len() > own.dropped.len();
+        let waits = own.removed || self.sections.len() > own.sections.len();
         waits.then_some(&own.commits)
     }
 
@@ -700,7 +758,7 @@ impl Change {
             return self.touches(about);
         };
         about.into_iter().any(|what| {
-            self.wrote(what) || own.dropped.contains(what) || is_among(own.sections.iter(), what)
+            self.wrote(what) || own.dropped.contains(what) || is_among(own.sections.keys(), what)
         })
     }
 

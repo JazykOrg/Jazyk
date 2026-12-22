@@ -8,6 +8,7 @@ use super::items::{self, fold, Link, Mapping};
 use super::links::{Bound, Placed, Run, State, Stated, Wording};
 use super::TEXT;
 use crate::document_sets::{included, Workspace};
+use crate::followups::FollowUp;
 use crate::gen::Ledger;
 use crate::md;
 use crate::model::{hash_hex, Diagnostic, Section};
@@ -283,6 +284,9 @@ pub struct World {
     pub(super) runs: OnceCell<HashMap<String, Vec<Run>>>,
     // What the edited files of the last report also implement.
     pub(super) edited: RefCell<BTreeMap<String, Edited>>,
+    // What somebody accepted of the text that waits no more for that. Their decisions hold
+    // for as long as the commits would count.
+    pub(super) accepted: Vec<(usize, FollowUp)>,
 }
 
 // The text an edited file implements beside what the change is about, and its tests.
@@ -328,6 +332,7 @@ impl World {
             prose_links: Default::default(),
             runs: Default::default(),
             edited: Default::default(),
+            accepted: Vec::new(),
         }
     }
 
@@ -454,10 +459,27 @@ impl World {
             hashes,
             ..World::bare(at.root.to_path_buf(), sets, docs, sources)
         };
-        for i in 0..world.sets.len() {
-            world.sets[i].bound = world.read_ledger(i);
+        world.read_ledgers();
+        Ok(world.without_followed_text())
+    }
+
+    fn read_ledgers(&mut self) {
+        for i in 0..self.sets.len() {
+            self.sets[i].bound = self.read_ledger(i);
         }
-        Ok(world)
+    }
+
+    // The same project with less in its change. What was read so far was read with all of it.
+    pub(super) fn keep_waiting(self, rest: change::Rest) -> World {
+        let mut world = World {
+            change: self.change.keep_waiting(rest),
+            baseline: self.baseline,
+            fresh: self.fresh,
+            hashes: self.hashes,
+            ..World::bare(self.root, self.sets, self.docs, self.files)
+        };
+        world.read_ledgers();
+        world
     }
 
     // The set a node or a document answers to, for ids that need one.

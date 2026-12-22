@@ -467,7 +467,8 @@ pub fn run_monitor(opts: &Options) -> i32 {
     let notice = |last: &mut String| -> bool {
         let board = crate::board::Board::compute(&proj, &out);
         let ready = board.ready_goals();
-        let has_work = !ready.is_empty();
+        let due = board.due_goals();
+        let has_work = !due.is_empty();
         if once && !has_work {
             return false;
         }
@@ -527,7 +528,7 @@ pub fn run_monitor(opts: &Options) -> i32 {
                     ));
                 }
                 if has_work {
-                    let ledger_only = ready
+                    let ledger_only = due
                         .iter()
                         .all(|g| crate::board::LEDGER_KINDS.contains(&g.kind.as_str()));
                     s.push_str(if ledger_only {

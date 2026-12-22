@@ -51,6 +51,8 @@ Before creating a requirement, check the requirements already sourced from this 
 {{! Alignment moves such an anchor without a placement goal, so this goal checks what the new place makes of the sentence (docs/compiler/alignment.md#what-applies-and-what-is-proposed). }}
 A hint `moved here` lists requirements whose sentence the edit moved into this section word for word. Their quotes stand. Read each sentence among its new neighbors. When it now speaks of another subject, condition, or scope, call `update_requirement` with the revised `statement`. Otherwise leave the requirement alone.
 
+A hint `moved away` lists requirements whose sentence the edit moved out of this section. The section it names looks after them, so they need no call here.
+
 If this section already supplies a current quote for the same obligation, leave it alone when no reevaluation is pending. If another section or document states the same obligation, use `add_requirement_source` with the existing requirement ID, this section, and its verbatim quote. Do not create a sibling for an equivalent statement, even when the wording differs.
 
 For a stale quote, call `update_requirement` with the requirement's ID, this section, and the sentence as it reads now. That replaces the requirement's quotes in this section. Add `statement` when the obligation itself changed. When another source still states the old obligation, leave the statement: remove only this section's obsolete source with `remove_requirement_source` and record the changed obligation separately. If this section no longer states an obligation, remove only its obsolete source; removing the last source deletes the requirement.

@@ -65,7 +65,8 @@ impl Store {
     // Alignment matches the trees (docs/compiler/alignment.md): exact moves rewrite
     // anchored references mechanically and are not dirty; every other relocation is a
     // proposal persisted for the place-anchors session; an anchor with no candidate is
-    // stale. Coverage carries over only for unchanged and exactly moved sections. A save
+    // stale. Coverage carries over only for sections that are unchanged, exactly moved, or
+    // that only lost sentences to others. A save
     // that dirtied sections journals an `edit` entry of its own; the moves and proposals
     // journal an `align` entry. Both write their change records.
     // Mirrors docs/compiler/reconciler.md#dirty-set.
@@ -189,21 +190,28 @@ impl Store {
         plan.placed
             .retain(|a| !asked.contains(&(a.id.clone(), a.from.render(), a.quote.clone())));
         self.follow_sections(&plan, &asked);
-        // The requirements whose sentence moved, by the section that has it now.
+        let dirtied = || plan.renames.iter().chain(&plan.carried);
+        // The requirements whose sentence moved, by the section that has it now and by the
+        // one that had it, where that one stands now.
         // Mirrors docs/compiler/goals/reconcile-section.md#created-when.
         let mut moved_here: BTreeMap<String, Vec<serde_json::Value>> = BTreeMap::new();
+        let mut moved_away: BTreeMap<String, Vec<serde_json::Value>> = BTreeMap::new();
         for a in &plan.placed {
             if self.graph.requirements.contains_key(&a.id) {
                 let came = serde_json::json!({"anchor": a.id, "from": a.from.render()});
                 moved_here.entry(a.to.render()).or_default().push(came);
+                let home = dirtied().find(|(from, _)| *from == a.from);
+                let home = home.map_or(&a.from, |(_, to)| to);
+                let went = serde_json::json!({"anchor": a.id, "to": a.to.render()});
+                moved_away.entry(home.render()).or_default().push(went);
             }
         }
-        let dirtied = || plan.renames.iter().chain(&plan.carried);
-        // What each of them said before, for the diff its reader sees.
-        let was: BTreeMap<&Full, Section> = dirtied()
+        // What each of them said before and how it was marked, for the diff its reader sees.
+        let was: BTreeMap<&Full, (Section, Option<Coverage>)> = dirtied()
             .filter_map(|(from, to)| {
-                let said = self.docs.get(&from.doc)?.sections.get(&from.section)?;
-                Some((to, said.clone()))
+                let rec = self.docs.get(&from.doc)?;
+                let said = rec.sections.get(&from.section)?.clone();
+                Some((to, (said, rec.coverage.get(&from.section).cloned())))
             })
             .collect();
         let moved_from: BTreeSet<&Full> = (plan.exact_moves.iter())
@@ -226,18 +234,17 @@ impl Store {
             let Some(e) = self.graph.entities.get(id) else {
                 return false;
             };
-            let sources: BTreeSet<&str> = self
+            let sources: Vec<&SourceRef> = self
                 .graph
                 .requirements
                 .values()
                 .flat_map(|r| r.sources.iter())
                 .filter(|s| s.doc == at.doc && s.section == at.section)
-                .map(|s| s.quote.as_str())
                 .collect();
             e.mentions
                 .iter()
                 .filter(|m| m.doc == at.doc && m.section == at.section)
-                .all(|m| sources.contains(m.quote.as_str()))
+                .all(|m| sources.contains(&m))
         };
         let covered = |id: &str, at: &Full| {
             is_proposed(id, at) || (id.starts_with("ent:") && derived_only(id, at))
@@ -294,15 +301,16 @@ impl Store {
                 continue;
             }
             let old = self.docs.get(doc).cloned().unwrap_or_default();
-            // Dirty: new or changed sections (an unchanged or exactly moved one is neither).
-            let mut dirty: Vec<String> = sections
+            // Dirty: new or changed sections (an unchanged or exactly moved one is neither),
+            // but for those that only lost sentences to others.
+            let (read, mut dirty): (Vec<String>, Vec<String>) = sections
                 .keys()
                 .filter(|r| {
                     let at = Full::new(doc, r);
                     !plan.unchanged.contains(&at) && !moved_to.contains(&at)
                 })
                 .cloned()
-                .collect();
+                .partition(|r| self.stays_read(&plan, &old, &Full::new(doc, r), &sections[r]));
             // Removed: old sections gone from the new parse (excluding exact moves).
             let removed: Vec<String> = old
                 .sections
@@ -329,8 +337,14 @@ impl Store {
                 let at = Full::new(doc, r);
                 dirty_refs.push(at.render());
                 let Some(sec) = sections.get(r) else { continue };
-                if let Some(prev) = old.sections.get(r).or_else(|| was.get(&at)) {
-                    dirty_detail.insert(at.render(), section_diff_detail(prev, &sec.raw));
+                let prev = old.sections.get(r).map(|s| (s, old.coverage.get(r)));
+                let prev = prev.or_else(|| was.get(&at).map(|(s, mark)| (s, mark.as_ref())));
+                if let Some((prev, mark)) = prev {
+                    let mut detail = section_diff_detail(prev, &sec.raw);
+                    if let Some(mark) = mark {
+                        detail["wasMarked"] = serde_json::json!(mark.state);
+                    }
+                    dirty_detail.insert(at.render(), detail);
                 }
                 for a in self.anchors_in_doc(doc, Some(r)) {
                     if covered(&a, &at) {
@@ -347,10 +361,10 @@ impl Store {
             stale.sort();
             stale.dedup();
 
-            // Carry coverage for unchanged sections and exact-move targets.
+            // Carry coverage for the sections that stay read and exact-move targets.
             let mut coverage = BTreeMap::new();
             for (r, c) in &old.coverage {
-                if plan.unchanged.contains(&Full::new(doc, r)) {
+                if plan.unchanged.contains(&Full::new(doc, r)) || read.contains(r) {
                     coverage.insert(r.clone(), c.clone());
                 }
             }
@@ -446,8 +460,10 @@ impl Store {
                         detail[k] = v.clone();
                     }
                 }
-                if let Some(came) = moved_here.get(full) {
-                    detail["movedHere"] = serde_json::json!(came);
+                for (list, moved) in [("movedHere", &moved_here), ("movedAway", &moved_away)] {
+                    if let Some(moved) = moved.get(full).filter(|_| !removed) {
+                        detail[list] = serde_json::json!(moved);
+                    }
                 }
                 batch.push(i + 1, kind, full, "section", detail);
             }
@@ -520,6 +536,28 @@ impl Store {
             pending.retired_sources = removed_docs;
         }
         self.reevaluate_items(out)
+    }
+
+    // Whether an edited section has nothing new to read: it only lost sentences to other
+    // sections, every quote in it still locates, and its mark is true of what is left.
+    // Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
+    fn stays_read(
+        &self,
+        plan: &crate::align::AlignPlan,
+        old: &DocRecord,
+        at: &crate::align::Full,
+        now: &Section,
+    ) -> bool {
+        let mark = old.coverage.get(&at.section);
+        let Some(mark) = mark.filter(|_| plan.thinned.contains(at)) else {
+            return false;
+        };
+        let place = at.render();
+        let quotes = crate::align::quotes_at(&self.graph, at);
+        let evidence = |id: &str| id.starts_with("req:") || id.starts_with("crit:");
+        !plan.proposals.iter().any(|p| p.from == place)
+            && quotes.iter().all(|(_, q)| text_contains(&now.raw, q))
+            && (mark.state != "covered" || quotes.iter().any(|(id, _)| evidence(id)))
     }
 
     // Anchors a place-anchors session flagged for re-evaluation ride on their document's

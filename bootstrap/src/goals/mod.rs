@@ -247,11 +247,11 @@ pub fn record_kinds(kind: &str) -> &'static [&'static str] {
     }
 }
 
-// How many goals a commit's change records open for the compiler: one per goal kind and
+// How many goals of each kind a commit's change records open for the compiler: one per
 // subject, without the ones a human resolves.
 // Mirrors docs/compiler/follow-ups.md#edit-replies.
-pub fn opened_by(changes: &[ChangeRecord]) -> usize {
-    let mut goals: BTreeSet<(&str, &str)> = BTreeSet::new();
+pub fn opened_by(changes: &[ChangeRecord]) -> BTreeMap<&'static str, usize> {
+    let mut goals: BTreeSet<(&'static str, &str)> = BTreeSet::new();
     for c in changes {
         let subject = c.subject.as_str();
         // A deletion reaches the nodes that rest on the dead one, and the judgments
@@ -271,7 +271,11 @@ pub fn opened_by(changes: &[ChangeRecord]) -> usize {
             }
         }
     }
-    goals.len()
+    let mut kinds = BTreeMap::new();
+    for (kind, _) in goals {
+        *kinds.entry(kind).or_default() += 1;
+    }
+    kinds
 }
 
 pub const CHANGE_LEDGER_STALE: &str = "ledger-stale";
@@ -281,6 +285,7 @@ pub const CHANGE_LOOKALIKE: &str = "lookalike";
 // retrace kinds follow the target's kind.
 pub fn skills_for(kind: &str, store: &Store, target: &str) -> Vec<&'static str> {
     match kind {
+        "reconcile-section" if !reconcile_section::has_news(store, target) => Vec::new(),
         "reconcile-section" => vec!["extraction"],
         "diagram-coverage" => vec!["diagrams"],
         "declare-edges" => vec!["edges"],

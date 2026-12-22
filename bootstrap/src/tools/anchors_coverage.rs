@@ -146,7 +146,7 @@ impl ToolSession {
             .filter(|p| p.anchor == id)
             .filter(|p| {
                 selector.as_ref().is_none_or(|s| {
-                    p.from == format!("{}#{}", s.doc, s.section) && p.quote == s.quote
+                    p.from == format!("{}#{}", s.doc, s.section) && same_quote(&p.quote, &s.quote)
                 })
             })
             .cloned()

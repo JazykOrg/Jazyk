@@ -1,6 +1,6 @@
 use super::*;
 use crate::followups::consequences;
-use crate::model::SourceRef;
+use crate::model::{same_quote, SourceRef};
 use crate::store::EditPolicy;
 use std::path::Path;
 
@@ -15,7 +15,7 @@ fn select_requirement_source<'a>(
     }
     let mut matches = sources.iter().filter(|source| {
         section.is_some_and(|section| section == format!("{}#{}", source.doc, source.section))
-            && quote.is_none_or(|quote| quote == source.quote)
+            && quote.is_none_or(|quote| same_quote(quote, &source.quote))
     });
     if let Some(source) = matches.next() {
         if matches.next().is_none() {

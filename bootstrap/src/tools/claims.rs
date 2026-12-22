@@ -85,6 +85,7 @@ impl ToolSession {
                     entities,
                     edges,
                     transition,
+                    clear_transition,
                     ..
                 } if id == rid => {
                     let Some(r) = after.as_mut() else {
@@ -96,8 +97,8 @@ impl ToolSession {
                     if let Some(x) = edges {
                         r.edges = x.clone();
                     }
-                    if transition.is_some() {
-                        r.transition = transition.clone();
+                    if *clear_transition || transition.is_some() {
+                        r.transition = transition.clone().filter(|_| !clear_transition);
                     }
                 }
                 _ => {}

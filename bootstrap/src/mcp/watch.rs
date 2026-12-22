@@ -229,11 +229,16 @@ impl McpServer {
         let board = crate::board::Board::compute(&self.current_project(), &self.out);
         let c = crate::control::Control::load(&self.current_project(), &self.out);
         let graph_kinds = crate::board::Board::graph_kinds();
+        let due = board.due_goals();
+        let due = |kinds: &[&str]| {
+            let of_kind = |g: &&&crate::model::Goal| kinds.contains(&g.kind.as_str());
+            due.iter().filter(of_kind).count()
+        };
         let (c_act, b_act, g_act, v_act) = (
-            board.ready_of(&graph_kinds),
-            board.ready_of(&["bind"]),
-            board.ready_of(&["generate"]),
-            board.ready_of(&["verify"]),
+            due(&graph_kinds),
+            due(&["bind"]),
+            due(&["generate"]),
+            due(&["verify"]),
         );
         let gated = board.gated.len();
         let counts = board.counts();

@@ -518,7 +518,7 @@ pub fn standing(store: &Store) -> Vec<FollowUp> {
 // What an edit reply says about its consequences: the follow-ups that stood before the
 // commit, compared with the ones that stand after it.
 // Mirrors docs/compiler/follow-ups.md#edit-replies.
-pub fn reply(store: &Store, before: &[FollowUp], goals: usize) -> Value {
+fn reply(store: &Store, before: &[FollowUp], goals: &BTreeMap<&'static str, usize>) -> Value {
     let after = standing(store);
     let was: BTreeMap<&str, &FollowUp> = before.iter().map(|f| (f.id.as_str(), f)).collect();
     let is: BTreeSet<&str> = after.iter().map(|f| f.id.as_str()).collect();
@@ -545,12 +545,22 @@ pub fn reply(store: &Store, before: &[FollowUp], goals: usize) -> Value {
     if !resolved.is_empty() {
         v["resolved"] = json!(resolved.iter().take(RESOLVED_IDS).collect::<Vec<_>>());
     }
-    match goals {
+    let kinds: Vec<String> = goals
+        .iter()
+        .map(|(kind, n)| format!("{n} {kind}"))
+        .collect();
+    match goals.values().sum() {
         0 => {}
-        1 => v["background"] = json!(TEXT.get("background-one")),
-        _ => {
-            let count = goals.to_string();
-            v["background"] = json!(TEXT.fill("background-more", &[("count", &count)]));
+        1 => {
+            let kind = goals.keys().next().copied().unwrap_or_default();
+            v["background"] = json!(TEXT.fill("background-one", &[("kinds", kind)]));
+        }
+        count => {
+            let said = [
+                ("count", &*count.to_string()),
+                ("kinds", &*kinds.join(", ")),
+            ];
+            v["background"] = json!(TEXT.fill("background-more", &said));
         }
     }
     v
@@ -566,7 +576,7 @@ pub fn consequences(
     report: &crate::store::CommitReport,
 ) {
     let goals = crate::goals::opened_by(&report.changes);
-    v["followUps"] = reply(store, before, goals);
+    v["followUps"] = reply(store, before, &goals);
     if !report.revived.is_empty() {
         v["revived"] = json!(report.revived);
     }

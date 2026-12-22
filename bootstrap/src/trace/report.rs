@@ -123,8 +123,13 @@ impl World {
 
     // One set's follow-ups, the accepted ones among them.
     pub fn open_ids(&self, set: usize) -> Vec<FollowUp> {
-        self.open()
-            .into_iter()
+        let mut out = self.open();
+        for (set, f) in &self.accepted {
+            if !out.iter().any(|(s, o)| s == set && o.id == f.id) {
+                out.push((*set, f.clone()));
+            }
+        }
+        out.into_iter()
             .filter(|(s, _)| *s == set)
             .map(|(_, f)| f)
             .collect()
@@ -1232,7 +1237,7 @@ impl World {
     // ---- the change's text ----
 
     // Whether a section says what a mapped component is, so its mapping covers it.
-    fn describes_component(&self, doc: &str, section: &str) -> bool {
+    pub(super) fn describes_component(&self, doc: &str, section: &str) -> bool {
         self.components().iter().any(|c| c.covers(doc, section))
     }
 
@@ -1256,8 +1261,9 @@ impl World {
         self.uncovered(doc, part, &stating)
     }
 
-    fn of_text(&self, offered: &Offered, out: &mut Vec<(usize, FollowUp)>) {
-        let mut bare: BTreeMap<&str, Vec<(&str, Vec<String>)>> = BTreeMap::new();
+    // The changed sections of each document that say something nothing carries, and what.
+    fn bare_text(&self, offered: &Offered) -> BTreeMap<&str, Bare<'_>> {
+        let mut bare: BTreeMap<&str, Bare> = BTreeMap::new();
         for ((doc, section), added) in &self.change.sections {
             // The mapping somebody already offers would cover it.
             if offered.sections.contains(&(doc.clone(), section.clone()))
@@ -1270,7 +1276,21 @@ impl World {
                 bare.entry(doc).or_default().push((section, rest));
             }
         }
-        for (doc, mut sections) in bare {
+        bare
+    }
+
+    // The same as follow-ups that name only what they are about.
+    pub(super) fn unimplemented(&self) -> Vec<(usize, FollowUp)> {
+        let bare = self.bare_text(&Offered::default()).into_iter();
+        bare.map(|(doc, sections)| {
+            let f = FollowUp::new("unimplemented", Severity::Warning, doc);
+            (self.home(doc), about_text(f, doc, &sections))
+        })
+        .collect()
+    }
+
+    fn of_text(&self, offered: &Offered, out: &mut Vec<(usize, FollowUp)>) {
+        for (doc, mut sections) in self.bare_text(offered) {
             // As the document has them, each before the ones under it.
             let parts = &self.docs[doc].parts;
             sections.sort_by_key(|(s, _)| parts.iter().position(|p| p.section == *s));
@@ -1325,13 +1345,7 @@ impl World {
                 }
                 f = f.synced_by(json!({"links": links}));
             }
-            // The whole document's name would put every edit of it in this scope.
-            f.about = sections.iter().map(|(s, _)| place(doc, Some(s))).collect();
-            f.parts = sections
-                .iter()
-                .map(|(s, rest)| format!("{s} {}", hash_hex(&rest.join("\n"))))
-                .collect();
-            out.push((self.home(doc), f));
+            out.push((self.home(doc), about_text(f, doc, &sections)));
         }
     }
 
@@ -1347,7 +1361,7 @@ impl World {
 
     // Whether a section is the title of a new document, whose text introduces the sections
     // under it.
-    fn only_introduces(&self, doc: &str, section: &str) -> bool {
+    pub(super) fn only_introduces(&self, doc: &str, section: &str) -> bool {
         let first = self.docs[doc].parts.iter().find(|p| !p.title.is_empty());
         first.is_some_and(|p| p.section == section)
             && self.change.how(doc, section) == Some(How::Added)
@@ -1777,6 +1791,22 @@ struct Rows {
     reqs: BTreeSet<String>,
     parts: BTreeSet<String>,
     excerpt: String,
+}
+
+// The sections of a document that say something nothing carries, each with its sentences.
+type Bare<'a> = Vec<(&'a str, Vec<String>)>;
+
+// A follow-up about some sentences of a document. The whole document's name would put every
+// edit of it in this scope.
+fn about_text(mut f: FollowUp, doc: &str, sections: &Bare) -> FollowUp {
+    let sections = sections.iter();
+    f.about = (sections.clone())
+        .map(|(section, _)| place(doc, Some(section)))
+        .collect();
+    f.parts = sections
+        .map(|(section, rest)| format!("{section} {}", hash_hex(&rest.join("\n"))))
+        .collect();
+    f
 }
 
 // The mappings the follow-ups about new code already offer, so nothing else repeats them.

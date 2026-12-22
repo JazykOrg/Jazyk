@@ -128,6 +128,7 @@ fn restate(id: &str, statement: Option<&str>, source: SourceRef) -> Op {
         entities: None,
         edges: None,
         transition: None,
+        clear_transition: false,
         source: Some(source),
         provenance: None,
     }
@@ -329,6 +330,160 @@ fn a_sentence_that_moved_takes_all_that_quotes_it_along() {
     let goal = board(&s).goal(reads).unwrap().clone();
     assert!(goal.change["dirty"].get("movedHere").is_none());
     assert!(!goal.hints.iter().any(|h| h.starts_with("moved here")));
+}
+
+// The planner with every section read, as the last batch of its build left it.
+fn read_planner() -> Store {
+    let mut s = planner();
+    s.status.changes.clear();
+    for section in ["/planner", "/planner/reminders", "/planner/quiet-hours"] {
+        let mark = Coverage {
+            state: "covered".into(),
+            note: Some(format!("read {section}")),
+            claimed_by: None,
+        };
+        let coverage = &mut s.docs.get_mut("plan.md").unwrap().coverage;
+        coverage.insert(section.into(), mark);
+    }
+    s
+}
+
+// The sections of the plan that a goal asks somebody to read.
+fn to_read(s: &Store) -> Vec<String> {
+    let goals = board(s).goals.into_iter();
+    let read = goals.filter(|g| g.kind == "reconcile-section");
+    let mut places: Vec<String> = read
+        .filter_map(|g| Some(g.target.strip_prefix("plan.md#")?.to_string()))
+        .collect();
+    places.sort();
+    places
+}
+
+// Sentences gathered in a new section: only that one is to read. The sections they left are
+// what they were, so they keep their marks.
+// Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
+#[test]
+fn a_section_that_only_lost_sentences_to_another_stays_read() {
+    const DEVICE: &str = "It names the event and the place where the event happens.";
+    let reminders = "/planner/reminders";
+    let gathered = |sentence: &str, more: &str| {
+        let text = PLAN.replace(&format!("{sentence}\n"), "");
+        format!("{text}\n## Defaults\n\n{sentence}\n{more}")
+    };
+    let mut s = read_planner();
+    s.sync_docs(&parsed(&[("plan.md", &gathered(DEVICE, ""))]));
+    assert_eq!(to_read(&s), ["/planner/defaults"]);
+    let coverage = &s.docs["plan.md"].coverage;
+    let note = coverage[reminders].note.as_deref();
+    assert_eq!(note, Some("read /planner/reminders"));
+
+    // A section that nobody read before is still to read.
+    let mut s = read_planner();
+    let coverage = &mut s.docs.get_mut("plan.md").unwrap().coverage;
+    coverage.remove(reminders);
+    s.sync_docs(&parsed(&[("plan.md", &gathered(DEVICE, ""))]));
+    assert_eq!(to_read(&s), ["/planner/defaults", reminders]);
+
+    // So is one that lost another sentence for good, or says something new.
+    for (was, now) in [
+        (
+            "The reader dismisses a reminder with one tap on the screen.\n",
+            "",
+        ),
+        ("with one tap on the screen", "with two taps on the screen"),
+    ] {
+        let mut s = read_planner();
+        let text = gathered(DEVICE, "").replace(was, now);
+        s.sync_docs(&parsed(&[("plan.md", &text)]));
+        assert_eq!(to_read(&s), ["/planner/defaults", reminders], "{was}");
+    }
+
+    // A short sentence can stand anywhere by chance.
+    let short = PLAN.replace(DEVICE, "It is on.");
+    let mut s = read_planner();
+    s.docs.get_mut("plan.md").unwrap().sections = crate::md::parse_sections(&short);
+    let text = short.replace("It is on.\n", "");
+    let text = format!("{text}\n## Defaults\n\nIt is on.\n");
+    s.sync_docs(&parsed(&[("plan.md", &text)]));
+    assert_eq!(to_read(&s), ["/planner/defaults", reminders]);
+}
+
+// Sentences that moved keep their requirements, so the section they came to has nothing to
+// extract. One that says more has.
+// Mirrors docs/compiler/goals/reconcile-section.md#nothing-new.
+#[test]
+fn a_section_of_moved_sentences_asks_for_no_skill() {
+    let at_night = "plan.md#/planner/night";
+    let goal_of = |more: &str| {
+        let text = PLAN.replace(&format!("{SPAN}\n"), "");
+        let mut s = read_planner();
+        let text = format!("{text}\n## Night\n\n{SPAN}\n{more}");
+        s.sync_docs(&parsed(&[("plan.md", &text)]));
+        let open = board(&s);
+        let goal = open.goal(&format!("g:reconcile-section:{at_night}"));
+        let last = goal.unwrap().hints.last().unwrap().clone();
+        let skills = crate::goals::skills_for("reconcile-section", &s, at_night);
+        (skills, last.starts_with("nothing here is new"))
+    };
+    assert_eq!(goal_of(""), (vec![], true));
+    let more = "The screen is dark at night.\n";
+    assert_eq!(goal_of(more), (vec!["extraction"], false));
+
+    // The same for a section somebody read, once only sentences are gone.
+    let reminders = "plan.md#/planner/reminders";
+    let after = |text: &str, marked: bool| {
+        let mut s = read_planner();
+        if !marked {
+            let coverage = &mut s.docs.get_mut("plan.md").unwrap().coverage;
+            coverage.remove("/planner/reminders");
+        }
+        s.sync_docs(&parsed(&[("plan.md", text)]));
+        let open = board(&s);
+        let goal = open.goal(&format!("g:reconcile-section:{reminders}"));
+        let was = goal.unwrap().change["dirty"]["wasMarked"].clone();
+        let skills = crate::goals::skills_for("reconcile-section", &s, reminders);
+        (was, skills.is_empty())
+    };
+    let tap = "The reader dismisses a reminder with one tap on the screen.\n";
+    let shorter = PLAN.replace(tap, "");
+    let covered = serde_json::json!("covered");
+    assert_eq!(after(&shorter, true), (covered.clone(), true));
+    assert_eq!(after(&shorter, false), (serde_json::Value::Null, false));
+    let longer = PLAN.replace("with one tap", "with two taps");
+    assert_eq!(after(&longer, true), (covered, false));
+}
+
+// The mark says that the section is in the graph. Without its last quote nothing shows that,
+// so somebody reads what is left and sees where the requirement went.
+// Mirrors docs/compiler/goals/reconcile-section.md#hints.
+#[test]
+fn a_section_that_lost_its_last_quoted_sentence_is_read_again() {
+    let quiet = "/planner/quiet-hours";
+    let text = PLAN.replace(&format!("{SPAN}\n"), "");
+    let text = format!("{text}\n## Night\n\n{SPAN}\n");
+    let mut s = read_planner();
+    s.sync_docs(&parsed(&[("plan.md", &text)]));
+    assert_eq!(to_read(&s), ["/planner/night", quiet]);
+    let goal = board(&s);
+    let goal = goal.goal("g:reconcile-section:plan.md#/planner/quiet-hours");
+    let goal = goal.unwrap();
+    let night = "plan.md#/planner/night";
+    assert_eq!(
+        goal.change["dirty"]["movedAway"],
+        serde_json::json!([{"anchor": "req:span", "to": night}])
+    );
+    assert!(goal.change["dirty"].get("movedHere").is_none());
+    let hint = format!("moved away to {night}: req:span");
+    assert!(goal.hints.contains(&hint), "{:?}", goal.hints);
+
+    // A section without requirements has nothing to show, and its mark stays.
+    let mut s = read_planner();
+    let coverage = &mut s.docs.get_mut("plan.md").unwrap().coverage;
+    coverage.get_mut(quiet).unwrap().state = "non-normative".into();
+    s.sync_docs(&parsed(&[("plan.md", &text)]));
+    assert_eq!(to_read(&s), ["/planner/night"]);
+    let coverage = &s.docs["plan.md"].coverage;
+    assert_eq!(coverage[quiet].state, "non-normative");
 }
 
 // The section of a criterion is gone, and its own words with it. It stays with the

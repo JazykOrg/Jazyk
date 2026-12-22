@@ -8,4 +8,4 @@ purpose: >-
 used_by:
   - "bootstrap/src/tools/requirements.rs"
 ---
-pass `id` and at least one field to change: `statement`, `entities`, `edges`, `transition`, or `section` with `quote`. An empty field counts as absent; an empty `edges` list takes the edges off when no other field is empty
+pass `id` and at least one field to change: `statement`, `entities`, `edges`, `transition`, `remove_transition`, or `section` with `quote`. An empty field counts as absent; an empty `edges` list takes the edges off when no other field is empty

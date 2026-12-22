@@ -169,6 +169,18 @@ impl World {
             .map(|(doc, section)| place(doc, Some(section)))
     }
 
+    // Whether a section said something before that no changed section says now.
+    pub(super) fn lost_text(&self, doc: &str, section: &str) -> bool {
+        let moves = self.moves.get_or_init(|| self.brought());
+        let part = self.docs.get(self.path_now(doc));
+        let part = part.and_then(|d| d.part(section)).into_iter();
+        let says: BTreeSet<String> = part
+            .flat_map(|p| p.sentences.iter().map(|s| sentence_hash(s)))
+            .collect();
+        let mut said = self.change.hashes_before(doc, section);
+        said.any(|hash| !says.contains(hash) && !moves.sentences.contains_key(hash))
+    }
+
     // The section that took over at least half of a text. One that has it only together
     // with the ones below it has to be about as much that text as the other way around,
     // or a page would stand in for whatever is scattered over it.

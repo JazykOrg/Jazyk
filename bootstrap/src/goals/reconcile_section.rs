@@ -484,21 +484,29 @@ fn fold_dirty_detail(acc: Option<Value>, rec: &Value, body: &str) -> Value {
     if out.get("addedLines").is_some() {
         out["addedSentences"] = json!(sentences);
     }
-    let mut came = acc.as_ref().map(moved_here).unwrap_or_default();
-    for entry in moved_here(rec) {
-        if !came.contains(&entry) {
-            came.push(entry);
+    for (list, _, _) in MOVES {
+        let mut moved = acc.as_ref().map(|a| moved(a, list)).unwrap_or_default();
+        for entry in self::moved(rec, list) {
+            if !moved.contains(&entry) {
+                moved.push(entry);
+            }
         }
-    }
-    if !came.is_empty() {
-        out["movedHere"] = json!(came);
+        if !moved.is_empty() {
+            out[list] = json!(moved);
+        }
     }
     out
 }
 
-// The requirements whose sentence an edit moved to a section, as its record lists them.
-fn moved_here(detail: &Value) -> Vec<Value> {
-    detail["movedHere"].as_array().cloned().unwrap_or_default()
+// The requirements whose sentence an edit moved to the section or out of it: the list of a
+// record, its field for the other section, and how a hint begins.
+const MOVES: [(&str, &str, &str); 2] = [
+    ("movedHere", "from", "moved here from"),
+    ("movedAway", "to", "moved away to"),
+];
+
+fn moved(detail: &Value, list: &str) -> Vec<Value> {
+    detail[list].as_array().cloned().unwrap_or_default()
 }
 
 // The sentences an edit added to a section or changed in it that nothing accounts for:
@@ -530,6 +538,46 @@ fn unaccounted_sentences(
             && !store::text_contains(note, said)
     });
     added
+}
+
+// Whether a section says something the graph can lack. It does not when somebody read it
+// before the edit, or sentences moved into it, and a recorded quote holds the rest whole.
+// Mirrors docs/compiler/goals/reconcile-section.md#nothing-new.
+pub fn has_news(store: &Store, target: &str) -> bool {
+    let Some((doc, section)) = split_section_ref(target) else {
+        return true;
+    };
+    let detail = section_dirty_detail(store, &doc, &section);
+    detail.is_none_or(|detail| says_news(store, &doc, &section, &detail))
+}
+
+fn says_news(store: &Store, doc: &str, section: &str, detail: &Value) -> bool {
+    let read = detail.get("wasMarked").is_some();
+    if !read && moved(detail, "movedHere").is_empty() {
+        return true;
+    }
+    let rec = store.docs.get(doc).and_then(|d| d.sections.get(section));
+    let Some(body) = rec.filter(|s| s.kind != "blob" && s.kind != "diagram") else {
+        return true;
+    };
+    // A capped list does not name every added line.
+    let listed = str_list(&detail["addedLines"]).len() as u64;
+    if detail["added"].as_u64().unwrap_or(0) > listed {
+        return true;
+    }
+    let mut sentences: Vec<String> = match read {
+        true => added_sentences(detail),
+        false => (crate::md::stated(&body.raw).into_iter())
+            .map(|s| s.text)
+            .collect(),
+    };
+    sentences.retain(|s| s.chars().any(char::is_alphanumeric));
+    if sentences.is_empty() {
+        return false;
+    }
+    let quotes = recorded_quotes(store, doc, section);
+    let held = |s: &String| quotes.iter().any(|q| store::text_contains(q, s));
+    !sentences.iter().all(held)
 }
 
 // The quotes the graph holds for a section that still locate in it.
@@ -780,23 +828,29 @@ impl GoalKind for ReconcileSection {
                 s.doc == doc && owning_section(store, &s.doc, &s.section) == sec_ref
             };
             let mut change = json!({});
-            // The moved requirements by the section they left, while they quote this one.
-            let mut came: BTreeMap<String, Vec<String>> = BTreeMap::new();
+            // The moved requirements by the other section: while they quote this one, or
+            // while they quote elsewhere only.
+            let mut moves: BTreeMap<String, Vec<String>> = BTreeMap::new();
             if let Some(d) = &w.dirty {
                 let mut d = d.clone();
-                let mut moved = moved_here(&d);
-                moved.retain(|m| {
-                    let id = m["anchor"].as_str().unwrap_or_default();
-                    store.graph.quotes_of(id).iter().any(|s| here(&s))
-                });
-                for m in &moved {
-                    let of = |key: &str| m[key].as_str().unwrap_or_default().to_string();
-                    came.entry(of("from")).or_default().push(of("anchor"));
-                }
-                if let Some(d) = d.as_object_mut().filter(|_| moved.is_empty()) {
-                    d.remove("movedHere");
-                } else {
-                    d["movedHere"] = json!(moved);
+                for (list, other, says) in MOVES {
+                    let mut moved = moved(&d, list);
+                    moved.retain(|m| {
+                        let id = m["anchor"].as_str().unwrap_or_default();
+                        let quotes = store.graph.quotes_of(id);
+                        !quotes.is_empty()
+                            && quotes.iter().any(|s| here(&s)) == (list == "movedHere")
+                    });
+                    for m in &moved {
+                        let of = |key: &str| m[key].as_str().unwrap_or_default().to_string();
+                        let hint = format!("{says} {}", of(other));
+                        moves.entry(hint).or_default().push(of("anchor"));
+                    }
+                    if let Some(d) = d.as_object_mut().filter(|_| moved.is_empty()) {
+                        d.remove(list);
+                    } else {
+                        d[list] = json!(moved);
+                    }
                 }
                 change["dirty"] = d;
             }
@@ -839,8 +893,8 @@ impl GoalKind for ReconcileSection {
                 "{} requirement(s) already sourced here; an unchanged statement is a no-op",
                 sourced
             ));
-            for (from, ids) in &came {
-                hints.push(format!("moved here from {from}: {}", ids.join(", ")));
+            for (hint, ids) in &moves {
+                hints.push(format!("{hint}: {}", ids.join(", ")));
             }
             let sentences = std::cell::OnceCell::new();
             let dead = |s: &&SourceRef| !store.quote_locates(&s.doc, &s.section, &s.quote);
@@ -917,9 +971,16 @@ impl GoalKind for ReconcileSection {
                     sec.raw.lines().count()
                 ));
             }
-            hints.push(
-                "skill extraction; upsert_requirement, then set_coverage exactly once".into(),
-            );
+            let detail = w.dirty.as_ref();
+            let news = detail.is_none_or(|d| says_news(store, &doc, &sec_ref, d));
+            let last = match news {
+                true => "skill extraction; upsert_requirement, then set_coverage exactly once",
+                false => include_str!(concat!(
+                    env!("OUT_DIR"),
+                    "/payloads/goals/prompts/inline/goals-reconcile_section/nothing-new.md"
+                )),
+            };
+            hints.push(last.trim_end().into());
             out.push(build_goal(self, &full, true, change, cause, hints));
         }
         out

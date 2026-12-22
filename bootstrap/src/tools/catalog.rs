@@ -145,8 +145,8 @@ pub fn catalog() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "retract_entity_mention",
-            description: "Remove one exact independent entity mention from the graph without editing prose. Preserve other mentions and facts. A live requirement's derived mention must be repaired through that requirement instead. Can share edit_graph with asset classification. Normal orphan cleanup still applies.",
-            parameters: obj(json!({"id":{"type":"string"},"source":{"type":"object","properties":{"doc":{"type":"string"},"section":{"type":"string"},"quote":{"type":"string"}},"required":["doc","section","quote"],"additionalProperties":false},"reason":{"type":"string","minLength":1}}), &["id","source","reason"]),
+            description: include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-catalog/retract-one-mention-of-an-entity.md")),
+            parameters: obj(json!({"id":{"type":"string"},"section":{"type":"string"},"quote":{"type":"string"},"source":{"type":"object","properties":{"doc":{"type":"string"},"section":{"type":"string"},"quote":{"type":"string"}},"required":["doc","section","quote"],"additionalProperties":false},"reason":{"type":"string","minLength":1}}), &["id","reason"]),
         },
         ToolDef {
             name: "delete_entity",
@@ -217,7 +217,7 @@ pub fn catalog() -> Vec<ToolDef> {
                     "entities": {"type": "array", "items": {"type": "string"}},
                     "edges": {"type": "array", "items": edge_schema()},
                     "transition": transition_schema(),
-
+                    "remove_transition": {"type": "boolean"},
                     "section": {"type": "string"},
                     "quote": {"type": "string"}
                 }),

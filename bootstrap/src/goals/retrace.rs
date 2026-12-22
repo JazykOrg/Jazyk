@@ -61,6 +61,7 @@ fn references_after(store: &Store, staged: &[Op]) -> Store {
                 entities,
                 edges,
                 transition,
+                clear_transition,
                 provenance,
                 ..
             } => {
@@ -71,8 +72,8 @@ fn references_after(store: &Store, staged: &[Op]) -> Store {
                     if let Some(x) = edges {
                         r.edges = x.clone();
                     }
-                    if let Some(x) = transition {
-                        r.transition = Some(x.clone());
+                    if *clear_transition || transition.is_some() {
+                        r.transition = transition.clone().filter(|_| !clear_transition);
                     }
                     if let Some(x) = provenance {
                         r.provenance = Some(x.clone());

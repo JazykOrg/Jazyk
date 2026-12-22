@@ -2,7 +2,7 @@
 // sentence goes where the requirement goes.
 // Mirrors docs/compiler/alignment.md#what-goes-along.
 use super::*;
-use crate::align::{AlignPlan, Full};
+use crate::align::{AlignPlan, Full, Went};
 
 // The anchors a placement decides about, by node, section, and quote.
 type Asked = BTreeSet<(String, String, String)>;
@@ -36,24 +36,29 @@ impl Store {
             .collect();
         // A sentence goes with every node that quotes it there, e.g. with the mentions that
         // its requirement gave to its entities.
-        let placed: BTreeMap<(&str, &Full), &Full> = (plan.placed.iter())
-            .map(|a| ((a.quote.as_str(), &a.from), &a.to))
-            .collect();
+        let mut placed: BTreeMap<&Full, Vec<&Went>> = BTreeMap::new();
+        for went in &plan.placed {
+            placed.entry(&went.from).or_default().push(went);
+        }
         if moved.is_empty() && along.is_empty() && placed.is_empty() {
             return;
         }
+        let placed = |quote: &str, at: &Full| {
+            let mut left = placed.get(at)?.iter();
+            Some(&left.find(|went| same_quote(&went.quote, quote))?.to)
+        };
         // The quotes a placement keeps where they are, by the entities it speaks for.
         let mut kept = Asked::new();
         for (id, r) in &mut self.graph.requirements {
             for s in &mut r.sources {
                 let at = place(s);
-                let to = placed.get(&(s.quote.as_str(), &at));
-                let Some(to) = to.or_else(|| moved.get(&at)) else {
+                let to = placed(&s.quote, &at);
+                let Some(to) = to.or_else(|| moved.get(&at).copied()) else {
                     continue;
                 };
                 if asked.contains(&(id.clone(), at.render(), s.quote.clone())) {
                     let named = r.entities.iter();
-                    kept.extend(named.map(|e| (e.clone(), at.render(), s.quote.clone())));
+                    kept.extend(named.map(|e| (e.clone(), at.render(), collapsed(&s.quote))));
                     continue;
                 }
                 let flagged = self.status.reevaluate_sources.iter_mut();
@@ -66,18 +71,19 @@ impl Store {
         for (id, e) in &mut self.graph.entities {
             for m in &mut e.mentions {
                 let at = place(m);
-                let to = placed.get(&(m.quote.as_str(), &at));
-                let Some(to) = to.or_else(|| moved.get(&at)) else {
+                let to = placed(&m.quote, &at);
+                let Some(to) = to.or_else(|| moved.get(&at).copied()) else {
                     continue;
                 };
-                let key = (id.clone(), at.render(), m.quote.clone());
-                if !asked.contains(&key) && !kept.contains(&key) {
+                let key = |quote: String| (id.clone(), at.render(), quote);
+                let waits = asked.contains(&key(m.quote.clone()));
+                if !waits && !kept.contains(&key(collapsed(&m.quote))) {
                     go(m, to);
                 }
             }
             for s in e.attribute_quotes_mut() {
                 let at = place(s);
-                let key = (id.clone(), at.render(), s.quote.clone());
+                let key = (id.clone(), at.render(), collapsed(&s.quote));
                 let to = (same.get(&at).filter(|_| !kept.contains(&key)))
                     .or_else(|| along.get(&(id.as_str(), s.quote.as_str(), &at)));
                 if let Some(to) = to {

@@ -366,6 +366,37 @@ fn sync_docs_proposes_for_a_moved_and_edited_section_and_gc_waits() {
     assert_eq!(s.graph.entities["ent:a"].mentions.len(), 1);
 }
 
+// A mention that repeats a requirement's sentence with other line breaks is the same one, so
+// it follows the requirement and asks for no placement of its own.
+// Mirrors docs/compiler/model.md#provenance.
+#[test]
+fn a_mention_with_other_line_breaks_follows_its_requirement() {
+    let mut s = Store {
+        out: tmp(),
+        ..Default::default()
+    };
+    let text = |title: &str, stay: &str| {
+        let cart = CART.replace("Items stay until", stay);
+        format!("# T\nintro\n\n## Orders\n{ORDERS}\n\n## {title}\n{cart}\n")
+    };
+    let parsed = |text: String| {
+        let sections = crate::md::parse_sections(&text);
+        BTreeMap::from([("t.md".to_string(), (hash_hex(&text), sections))])
+    };
+    s.sync_docs(&parsed(text("Cart", "Items stay until")));
+    let holder = Entity {
+        mentions: vec![mention("t.md", "/t/cart", "Items stay\nuntil checkout.")],
+        ..entity("A")
+    };
+    s.graph.entities.insert("ent:a".into(), holder);
+    let stays = req_at("t.md", "/t/cart", "Items stay until checkout.");
+    s.graph.requirements.insert("req:t-1".into(), stays);
+    s.sync_docs(&parsed(text("Basket", "Items remain until")));
+    let block = &s.status.alignment[0];
+    let anchors: Vec<&str> = block.proposals.iter().map(|p| p.anchor.as_str()).collect();
+    assert_eq!(anchors, ["req:t-1"]);
+}
+
 // place_anchor moves the source; reevaluate lists it as a stale anchor on the
 // target document; a commit naming it pays the debt. orphan_anchor leaves the
 // anchor where it was, and the decided proposals clear the block.

@@ -373,8 +373,22 @@ fn unread_sections_are_reported_until_their_release() {
     let board = call("goals", json!({}));
     says_unread(&board);
     assert_eq!(board["counts"]["backlog"], 1, "{board}");
-    // Judging text that nobody read would be made again, so no batch is next.
+    // Judging text that nobody read would be made again, so no batch is next. Whoever
+    // names nothing hears what waits, and whoever wants the judgment names it.
     assert!(board.get("next").is_none(), "{board}");
+    let refused = call("begin_goals", json!({}));
+    assert_eq!(refused["error"]["rule"], "awaiting-release", "{refused}");
+    let waits = refused["error"]["message"].as_str().unwrap();
+    assert!(board["note"].as_str().unwrap().starts_with(waits));
+    let poll = server.changes_reply(false, vec![]);
+    assert!(poll["next"].as_str().unwrap().contains("gated"), "{poll}");
+    let judged = board["moreBatches"][0]["id"].clone();
+    let opened = call("begin_goals", json!({"batch": judged}));
+    assert_eq!(opened["goals"][0]["kind"], "review-entity", "{opened}");
+    call(
+        "abandon_goals",
+        json!({"reason": "the user asked for a compile"}),
+    );
 
     // Work counts under the release that opens it: the criteria are not a compile's.
     let gated = || {

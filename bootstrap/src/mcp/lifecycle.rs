@@ -569,7 +569,7 @@ impl McpServer {
                 .find(|b| b.id == *only || b.goals.iter().any(|g| g == only))
         } else {
             let next = board.next_batch(&self.held_goals());
-            if next.is_none() && !board.batches.is_empty() {
+            if next.is_none() && self.holds_all(&board) {
                 return json!({"error": {"rule": "batch-open", "message": self.batches_held(),
                     "open": self.open_batches()}});
             }
@@ -579,8 +579,10 @@ impl McpServer {
             let mut v = board.answer_compact();
             // The board holds nothing to open because its sections wait for a release:
             // the refusal names it. Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+            let unnamed = wanted_batch.is_none() && self.bridge.only.is_none();
             let gated = board.compile_gated().filter(|_| {
                 board.batches.is_empty()
+                    || (unnamed && wanted_goals.is_empty())
                     || wanted_goals.iter().any(|id| {
                         board.gated.contains(id)
                             && board
@@ -1140,12 +1142,21 @@ impl McpServer {
                 v["note"] = json!(SERVING.fill("next-batch", &[("batch", &b.id)]));
                 v
             }
-            None if !board.batches.is_empty() => json!({"note": self.batches_held()}),
-            None => json!({"note": SERVING.get("no-batch-ready")}),
+            None if self.holds_all(board) => json!({"note": self.batches_held()}),
+            None => json!({"note": match board.compile_gated() {
+                Some(waits) => waits,
+                None => SERVING.get("no-batch-ready").to_string(),
+            }}),
         }
     }
 
-    // The open batches of this serving hold every goal that is ready.
+    // Whether the open batches of this serving hold every goal that is ready.
+    fn holds_all(&self, board: &crate::board::Board) -> bool {
+        let held = self.held_goals();
+        let mut ready = board.batches.iter().flat_map(|b| &b.goals);
+        !board.batches.is_empty() && ready.all(|g| held.contains(g))
+    }
+
     fn batches_held(&self) -> String {
         SERVING.fill(
             "batches-held",

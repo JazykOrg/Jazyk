@@ -149,6 +149,18 @@ or `homeless`.
     sections can have traded values, e.g. "The limit is 5." and "The limit is 10."
   - The quote has fewer than three telling words (`alignment-telling-words`), e.g.
     "Default: 10 minutes." It can stand anywhere by chance.
+- A section that only lost sentences to other sections stays read. Each sentence it lost
+  stands word for word in a section that the edit wrote it into, no other section had it
+  before, and the rest of the text is as it was. The section keeps its coverage and is not
+  dirty, so no goal asks anybody to read it again. Gathering the defaults of a page in one
+  section once cost an agent a batch of three sections in which nothing was left to do. The
+  section is dirty all the same in these cases:
+  - It had no coverage, or nothing is left of its text.
+  - An anchor in it waits for a placement, or a quote in it no longer locates.
+  - It is `covered`, and no requirement or criterion quotes it any more.
+  - The edit deleted a sentence of it. What is left can depend on that sentence.
+  - Neighbors it lost have fewer than three telling words together, so where they went is
+    not certain.
 - An anchor whose quote still locates under its own reference has not moved, whatever
   happened around it (an `edited` section, or the half of a `split` that kept its
   heading): no proposal, and the dirty section's ingest sees it as an extracted

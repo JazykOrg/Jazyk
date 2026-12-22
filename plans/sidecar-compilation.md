@@ -271,7 +271,7 @@ followUps:
     # at most eight listed
   resolved: [f:unattached-requirement:req:contacts-9]
   counts: {opened: 14, resolved: 1, openInGraph: {error: 14, warning: 3, info: 0}}
-  background: 4 goals opened for the background compiler; no step of yours waits for them
+  background: the next compile has 4 more goals (3 retrace, 1 review-entity). You have nothing to do for them
 ```
 
 The reply compares the derived follow-ups before and after the commit. `effects` is the

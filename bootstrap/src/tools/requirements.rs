@@ -573,6 +573,7 @@ impl ToolSession {
                 entities: Some(all),
                 edges: Some(tied),
                 transition,
+                clear_transition: false,
                 source: None,
                 provenance: None,
             })?;
@@ -596,11 +597,12 @@ impl ToolSession {
 
     pub(super) fn update_requirement_tool(&mut self, args: &Value) -> Result<Value, ToolError> {
         let id = self.canon_req_id(&Self::str_arg(args, "id")?)?;
-        const FIELDS: [&str; 6] = [
+        const FIELDS: [&str; 7] = [
             "statement",
             "entities",
             "edges",
             "transition",
+            "remove_transition",
             "section",
             "quote",
         ];
@@ -691,14 +693,16 @@ impl ToolSession {
             .as_array()
             .map(|arr| parse_edges(self, arr, Some(&listed)))
             .transpose()?;
-        let transition = if !Self::present(&args["transition"]) {
+        let clear_transition = args["remove_transition"].as_bool() == Some(true);
+        let transition = if clear_transition || !Self::present(&args["transition"]) {
             None
         } else {
             Some(self.parse_transition(&args["transition"], &listed)?)
         };
         let (entities, edges) = match entities {
             Some(listed) => {
-                let (listed, edges) = self.with_ends(&id, listed, edges, &transition);
+                let settled = clear_transition || transition.is_some();
+                let (listed, edges) = self.with_ends(&id, listed, edges, settled);
                 (Some(listed), edges)
             }
             None => (None, edges),
@@ -739,7 +743,8 @@ impl ToolSession {
                                 id: id.clone(),
                                 source: Some(SourceRef { doc: doc.clone(), section: sec.clone(), quote: q.clone() }),
                                 statement: None, entities: None, edges: None,
-                                transition: None,  provenance: None,
+                                transition: None,
+                                clear_transition: false,  provenance: None,
                             }],
                         ).contains(&id);
                     if doc != wd && !reference_repair {
@@ -797,7 +802,7 @@ impl ToolSession {
             entities,
             edges,
             transition,
-
+            clear_transition,
             source,
             provenance,
         })?;

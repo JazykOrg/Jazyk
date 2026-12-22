@@ -529,8 +529,6 @@ Left open, from the [live rounds](../plans/sidecar-compilation.md#live-rounds):
   searched.
 - [ ] A document that code embeds, e.g. a prompt, shows no source file that embeds it.
 - [ ] A section and one under it that both changed open two follow-ups when both are linked.
-- [ ] `update_requirement` can replace a `transition` and not take it off. A requirement whose
-  sentence states no state change any more keeps the old one until it is recorded again.
 - [ ] Whether placement goals of several documents share a batch.
   [The goal's page](./compiler/goals/place-anchors.md#readiness) lets a few of them share
   one. [Batching](./compiler/reconciler.md#batching) says that two documents never do, and

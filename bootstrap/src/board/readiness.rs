@@ -130,6 +130,23 @@ impl Board {
             .collect()
     }
 
+    // Whether a goal of a kind is left for later when nobody names it. While changed
+    // sections wait for a release, that is every judgment and every restructuring: the
+    // graph they work on has yet to take that text in.
+    // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+    pub(super) fn left_for_later(&self) -> impl Fn(&str) -> bool {
+        let waits = self.unread() > 0;
+        move |kind| waits && !goals::is_extraction(kind) && !on_request(kind)
+    }
+
+    // The ready goals a worker starts on unasked.
+    pub fn due_goals(&self) -> Vec<&Goal> {
+        let later = self.left_for_later();
+        let mut due = self.ready_goals();
+        due.retain(|g| !later(&g.kind));
+        due
+    }
+
     // Open or parked goals, both classes.
     pub fn open_goals(&self) -> Vec<&Goal> {
         self.goals.iter().filter(|g| is_open(g)).collect()

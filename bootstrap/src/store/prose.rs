@@ -215,6 +215,7 @@ impl Store {
                         entities: None,
                         edges: None,
                         transition: None,
+                        clear_transition: false,
                         source: None,
                         provenance: None,
                     });

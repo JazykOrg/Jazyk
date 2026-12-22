@@ -72,10 +72,11 @@ pub fn staged(graph: &Graph, ops: &[Op]) -> Option<Value> {
                     continue;
                 }
                 match key.as_str() {
-                    "clear_parent" if field == true => {
-                        target.remove("parent");
+                    "clear_parent" | "clear_transition" => {
+                        if field == true {
+                            target.remove(key.trim_start_matches("clear_"));
+                        }
                     }
-                    "clear_parent" => {}
                     "set_attributes" => {
                         target.insert("attributes".into(), field.clone());
                     }
@@ -350,6 +351,39 @@ mod tests {
             }]
         )
         .is_none());
+    }
+    #[test]
+    fn a_transition_that_comes_off_leaves_the_preview() {
+        let mut graph = Graph::default();
+        let ships = crate::model::Transition {
+            subject: "ent:order".into(),
+            from: "packed".into(),
+            to: "shipped".into(),
+            trigger: None,
+            guard: None,
+        };
+        let held = Requirement {
+            statement: "The order ships".into(),
+            transition: Some(ships),
+            ..Default::default()
+        };
+        graph.requirements.insert("req:1".into(), held);
+        let update = |clear_transition| Op::UpdateRequirement {
+            id: "req:1".into(),
+            statement: Some("The order is heavy".into()),
+            entities: None,
+            edges: None,
+            transition: None,
+            clear_transition,
+            source: None,
+            provenance: None,
+        };
+        let shown = |op| staged(&graph, &[op]).unwrap()["requirements"]["req:1"].clone();
+        assert_eq!(shown(update(false))["transition"]["to"], "shipped");
+        let off = shown(update(true));
+        assert!(off["transition"].is_null(), "{off}");
+        assert_eq!(off["statement"], "The order is heavy");
+        assert!(off["clear_transition"].is_null(), "{off}");
     }
     #[test]
     fn requirement_and_mention_source_edits_clear_partial_preview() {

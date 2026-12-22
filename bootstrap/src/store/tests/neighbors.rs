@@ -317,6 +317,7 @@ fn accepted_unranked_pair_expires_after_an_endpoint_revision() {
             provenance: None,
             edges: None,
             transition: None,
+            clear_transition: false,
         }],
         &session(),
     );

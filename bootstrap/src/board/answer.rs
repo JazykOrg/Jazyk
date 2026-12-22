@@ -39,10 +39,13 @@ impl Board {
         }
     }
 
-    // The batch a caller gets who names none: the first with a goal it does not hold yet.
+    // The batch a caller gets who names none: the first with a goal it does not hold yet
+    // and that is not left for later.
     pub fn next_batch(&self, held: &BTreeSet<String>) -> Option<&Batch> {
-        let fresh = |b: &&Batch| b.goals.iter().any(|g| !held.contains(g));
-        self.batches.iter().find(fresh)
+        let later = self.left_for_later();
+        let later = |id: &String| self.goal(id).is_some_and(|g| later(&g.kind));
+        let next = |b: &&Batch| b.goals.iter().any(|g| !held.contains(g) && !later(g));
+        self.batches.iter().find(next)
     }
 
     pub fn goal_json(&self, g: &Goal) -> Value {
@@ -255,12 +258,9 @@ impl Board {
                         .fill("backlog-left", &[("count", &counts.backlog.to_string())]),
                 );
             }
-            // A judgment about text that nobody has read yet has to be made again, so no
-            // batch is next while sections wait.
             match self.next_batch(&self.own) {
-                _ if waits => {}
                 // `openBatch` names the batch of this serving that holds them.
-                None if !self.batches.is_empty() => {}
+                None if waits || !self.batches.is_empty() => {}
                 None => notes.push("no goal is ready; blockedBy says why".to_string()),
                 Some(b) => {
                     v["next"] = json!(format!("begin_goals claims the next batch ({})", b.id));

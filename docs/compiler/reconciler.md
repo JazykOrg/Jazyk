@@ -30,6 +30,8 @@ Staleness is computed, never judged:
   - added or changed section → dirty,
   - moved section (same title and body, new reference) → not dirty; the store
     rewrites anchored references mechanically,
+  - section that only lost sentences to others → not dirty
+    ([what applies](./alignment.md#what-applies-and-what-is-proposed)),
   - edited, split, merged, or removed section → dirty where it still exists. The anchors
     whose sentence moved word for word move with it, the others are relocated to their best
     candidate as proposals for the [`place-anchors` goal](./goals/place-anchors.md), and
@@ -44,7 +46,7 @@ The dirty set is computed, never stored. Each finding becomes one
 - `section-dirty`: the subject is the section reference. `detail` carries the hash in
   `sources/` and the line diff against that body: the counts `added` and `removed` and
   the lines `addedLines` and `removedLines`. `movedHere` names the requirements whose
-  sentence came from another section
+  sentence came from another section, `movedAway` those whose sentence went to one
   ([created when](./goals/reconcile-section.md#created-when)).
 - `section-removed`: the subject is the reference the section had in `sources/`.
   `detail` lists the nodes anchored there. It derives no goal of its own; the sweep

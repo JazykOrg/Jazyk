@@ -167,6 +167,16 @@ that no code followed yet counts as part of the change:
   still reads as one. Its note names the commits.
 - What only they opened reads `before: true`
   ([reading follow-ups](./follow-ups.md#reading-follow-ups)).
+- A section waits as long as something the commits opened there is open: an added sentence
+  that nothing [covers](#coverage), a link or a ledger row recorded for another text, or a
+  link to a document or a heading that does not exist. A follow-up somebody
+  [dismissed](./follow-ups.md#dismissing) is not open. An agent that had moved some
+  sentences and committed the page with its links was once told that no code followed that
+  commit.
+- Text the commits only removed waits too, because nobody can tell whether the code follows.
+  It waits no more when another section [took it over](#status), or when a link on the whole
+  section was confirmed without it.
+- When nothing waits any more, the change is what it is without those commits.
 - The next commit that touches a source file ends it. What that commit left out stays
   visible where a link stands on the text.
 - A named `base` is taken as it is. So is every base while the project has no source file.
@@ -510,7 +520,7 @@ requirements:
 
 - It is a [conversational graph edit](./tools.md#conversational-graph-edits): it applies
   and reports its follow-ups. The items of one set land in one commit.
-- It is optional. The background compiler extracts what nobody recorded.
+- It is optional. The next compile extracts what nobody recorded.
 
 ### Questions in sync
 

@@ -610,11 +610,19 @@ impl Store {
                         skipped.push("retract_entity_mention: reason is empty".into());
                         continue;
                     }
-                    if reference_sources(&self.graph)
-                        .get(&rid)
-                        .is_some_and(|refs| refs.contains(&source))
-                    {
-                        skipped.push(format!("retract_entity_mention {rid}: mention is supplied by a live requirement"));
+                    let giving: Vec<String> = (self.graph.requirements.iter())
+                        .filter(|(_, r)| r.entities.contains(&rid) && r.sources.contains(&source))
+                        .map(|(id, _)| id.clone())
+                        .collect();
+                    if !giving.is_empty() {
+                        skipped.push(format!(
+                            include_str!(concat!(
+                                env!("OUT_DIR"),
+                                "/payloads/goals/prompts/inline/store-apply/a-mention-comes-with-a-requirement.md"
+                            )),
+                            rid,
+                            giving.join(", ")
+                        ));
                         continue;
                     }
                     let Some(entity) = self.graph.entities.get_mut(&rid) else {
@@ -1121,6 +1129,7 @@ impl Store {
                                 entities: None,
                                 edges: None,
                                 transition: None,
+                                clear_transition: false,
 
                                 source: refreshed_source,
                                 provenance: None,
@@ -1170,7 +1179,7 @@ impl Store {
                     entities,
                     edges,
                     transition,
-
+                    clear_transition,
                     source,
                     provenance,
                 } => {
@@ -1205,7 +1214,8 @@ impl Store {
                             })
                             .collect::<Vec<_>>()
                     });
-                    let transition = transition.map(|mut t| {
+                    // Taking it off wins over one given beside it, like a parent.
+                    let transition = transition.filter(|_| !clear_transition).map(|mut t| {
                         t.subject = resolve(&remap, self, &t.subject);
                         t
                     });
@@ -1275,6 +1285,7 @@ impl Store {
                     let before: Vec<String> = r.entities.clone();
                     let edges_before = r.edges.clone();
                     let statement_before = r.statement.clone();
+                    let quoted_before = (r.sources.clone(), r.provenance.is_none());
                     if let Some(e) = &statement {
                         if normalize_statement(&r.statement) != normalize_statement(e) {
                             dirt.revised(&rid, m, "fields");
@@ -1290,12 +1301,14 @@ impl Store {
                     if let Some(t) = &transition {
                         r.transition = Some(t.clone());
                     }
+                    let cleared = clear_transition && r.transition.take().is_some();
 
                     if let Some(s) = &source {
                         // Replace the section's anchors at its first slot so other
                         // sections keep their order. The quote supersedes derived
-                        // or decree provenance.
-                        let mut replacement = Some(s.clone());
+                        // or decree provenance. One given again keeps its spelling.
+                        let kept = r.sources.iter().find(|old| *old == s);
+                        let mut replacement = Some(kept.unwrap_or(s).clone());
                         r.sources.retain_mut(|old| {
                             if old.doc != s.doc || old.section != s.section {
                                 return true;
@@ -1337,9 +1350,13 @@ impl Store {
                     // an edge change alone reaches the two ends of a new composition,
                     // whose part may need its parent set, and nothing else.
                     // Mirrors docs/compiler/goals/review-entity.md#created-when.
+                    let quoted = source.is_some()
+                        && (&r.sources, r.provenance.is_none())
+                            != (&quoted_before.0, quoted_before.1);
                     let fact_changed = r.statement != statement_before
                         || transition.is_some()
-                        || source.is_some()
+                        || cleared
+                        || quoted
                         || provenance.is_some();
                     if fact_changed {
                         dirt.entities(before.iter().chain(after.iter()), m);
@@ -1367,7 +1384,7 @@ impl Store {
                         entities: resolved_entities,
                         edges,
                         transition,
-
+                        clear_transition,
                         source,
                         provenance,
                     });

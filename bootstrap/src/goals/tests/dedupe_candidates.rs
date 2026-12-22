@@ -372,6 +372,7 @@ fn a_separate_review_keeps_the_score_of_same_commit_requirement_references() {
             provenance: None,
             edges: None,
             transition: None,
+            clear_transition: false,
         })
         .collect();
     let review = session_resolving(

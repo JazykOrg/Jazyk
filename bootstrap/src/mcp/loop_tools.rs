@@ -204,6 +204,7 @@ fn revised_fields(ops: &[Op]) -> Option<Vec<FactChange>> {
                 entities,
                 edges,
                 transition,
+                clear_transition: false,
                 source: None,
                 provenance: None,
             } => {

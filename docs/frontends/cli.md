@@ -371,7 +371,9 @@ reads is the goal batch the internal loop would run.
 In `manual` [mode](../compiler/control-plane.md#modes-and-releases), gated goals print
 as "awaiting release" instead of prompting the agent to begin, and the notice fires
 again when the release lands. `--once` waits for a goal that is actually claimable,
-so a released click is what makes it exit.
+so a released click is what makes it exit. While changed sections wait for their release,
+the [backlog](../compiler/compilation.md#convergence) prompts nobody and does not end
+`--once` either ([the control plane](./mcp.md#the-control-plane-over-mcp)).
 
 ### jazyk release
 

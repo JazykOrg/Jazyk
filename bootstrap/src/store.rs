@@ -141,6 +141,9 @@ pub enum Op {
         edges: Option<Vec<ReqEdge>>,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         transition: Option<Transition>,
+        // The text states no change of state any more (docs/compiler/tools.md#write-tools).
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        clear_transition: bool,
         // A revision may re-anchor its quote (docs/compiler/tools.md#write-tools).
         #[serde(default, skip_serializing_if = "Option::is_none")]
         source: Option<SourceRef>,

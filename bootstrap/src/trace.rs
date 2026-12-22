@@ -23,6 +23,7 @@ mod settled;
 mod surface;
 mod sync;
 mod topic;
+mod waiting;
 mod world;
 
 pub use authority::{landed, suggest_edit, suggest_text, why, RULE as SUGGESTION};

@@ -1006,6 +1006,51 @@ fn a_delete_counts_the_requirements_as_its_batch_leaves_them() {
     assert_eq!(err.rule, "still-referenced");
 }
 
+// A sentence that states no change of state any more loses its transition, and the entity
+// it was about can leave the list, and the graph, in the same batch.
+// Mirrors docs/compiler/tools.md#write-tools.
+#[test]
+fn a_transition_the_text_no_longer_states_comes_off() {
+    let mut t = session();
+    let g = &mut t.snapshot.graph;
+    g.entities.insert("ent:hours".into(), plain("Quiet Hours"));
+    let begins = Transition {
+        subject: "ent:hours".into(),
+        from: "off".into(),
+        to: "on".into(),
+        trigger: None,
+        guard: None,
+    };
+    let held = Requirement {
+        transition: Some(begins),
+        ..quoted_req("req:shop-1", &["ent:customer", "ent:hours"], "holds items")
+    };
+    g.requirements.insert("req:shop-1".into(), held);
+    // A flag that is off changes nothing.
+    let off = json!({"id": "req:shop-1", "remove_transition": false});
+    let err = t.dispatch("update_requirement", &off).unwrap_err();
+    assert!(
+        err.message.contains("`remove_transition`"),
+        "{}",
+        err.message
+    );
+    let v = t
+        .dispatch(
+            "update_requirement",
+            &json!({"id": "req:shop-1", "entities": ["ent:customer"],
+                    "transition": {"subject": "ent:customer", "from": "idle", "to": "paying"},
+                    "remove_transition": true}),
+        )
+        .unwrap();
+    assert!(v["advice"].is_null(), "{v}");
+    let left = t.requirement_after("req:shop-1").unwrap();
+    assert_eq!(left.entities, ["ent:customer"]);
+    assert!(left.transition.is_none());
+    let gone = json!({"id": "ent:hours", "reason": "dropped"});
+    let v = t.dispatch("delete_entity", &gone).unwrap();
+    assert_eq!(v["deleted"], true, "{v}");
+}
+
 // A grouping dissolves once the batch took its requirements away, as its refusal says.
 // Mirrors docs/compiler/tools.md#grouping-tools.
 #[test]

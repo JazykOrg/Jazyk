@@ -90,6 +90,136 @@ fn text_waits_until_code_follows_it() {
     assert_eq!(v["change"]["sections"], 0, "{v}");
 }
 
+// The sections of the change and the ones that wait, and what its note says of them.
+fn standing(s: &Sample) -> (Value, String) {
+    let change = s.follow_ups(json!({}))["change"].clone();
+    let note = change["note"].as_str().unwrap_or_default().to_string();
+    (json!([change["sections"], change["waiting"]]), note)
+}
+
+// A commit of text and of the links confirmed for it is no text that somebody left for
+// later, whatever becomes of the code.
+#[test]
+fn text_that_its_links_answer_for_waits_no_more() {
+    let s = written("waiting-answered");
+    s.sync(json!({"confirm": [REMINDERS]}));
+    assert_eq!(standing(&s).0, json!([0, 1]), "the new section has no link");
+    s.sync(json!({"links": {"intent": "docs/product.md#/calendar-app/snooze", "files": [CODE]}}));
+    s.commit("The code did all of it before");
+    let (counted, note) = standing(&s);
+    assert_eq!(counted, json!([0, null]), "{note}");
+    assert!(!note.contains("no code followed"), "{note}");
+
+    // The next change begins at the last commit: what it edits is all it shows.
+    s.write(CODE, "LEAD = 5\nSNOOZE = 5\n");
+    assert_eq!(standing(&s).0, json!([0, null]));
+    s.edit("docs/product.md", "for five minutes", "for ten minutes");
+    let v = s.trace(json!({}));
+    let sections = v["documents"][0]["sections"].as_array().unwrap();
+    assert_eq!(sections.len(), 1, "{v}");
+    let shown = &sections[0];
+    assert_eq!(shown["changed"], "edited", "{v}");
+    let edits = shown["edits"].as_array().unwrap();
+    assert_eq!(edits.len(), 1, "{v}");
+    let was = edits[0]["was"].as_str().unwrap();
+    assert!(was.ends_with("a reminder for five minutes."), "{was}");
+}
+
+// Nothing can follow a sentence that only points somewhere, and what somebody accepted is
+// done. The decision holds as long as the commits would count.
+#[test]
+fn text_that_asks_for_nothing_does_not_wait() {
+    let intro = "The app keeps events and reminds people of them.\n";
+    let points = format!("{intro}\nSee [the design](architecture.md).\n");
+    let s = Sample::new("waiting-pointer");
+    s.edit("docs/product.md", intro, &points);
+    s.commit("Point at the design");
+    assert_eq!(standing(&s).0, json!([0, null]));
+    // A link that leads nowhere is open, until somebody accepts it.
+    s.edit("docs/product.md", "(architecture.md)", "(design.md)");
+    s.commit("Point at the new design");
+    assert_eq!(standing(&s).0, json!([0, 1]));
+    let v = s.follow_ups(json!({}));
+    let id = v["items"][0]["id"].as_str().unwrap();
+    assert_eq!(id, "f:broken-link:docs/design.md");
+    lists::dismiss(&s.at(), &json!({"id": id, "reason": "somebody writes it"})).unwrap();
+    assert_eq!(standing(&s).0, json!([0, null]));
+
+    let s = written("waiting-accepted");
+    s.sync(json!({"confirm": [REMINDERS]}));
+    let id = "f:unimplemented:docs/product.md";
+    lists::dismiss(&s.at(), &json!({"id": id, "reason": "planned for spring"})).unwrap();
+    for _ in 0..2 {
+        assert_eq!(standing(&s).0, json!([0, null]));
+        s.sync(json!({}));
+    }
+    // More text asks again, for all of it.
+    let text = std::fs::read_to_string(s.root.join("docs/product.md")).unwrap();
+    s.write(
+        "docs/product.md",
+        &format!("{text}The app says how often.\n"),
+    );
+    s.commit("Say how often");
+    assert_eq!(standing(&s).0, json!([0, 1]));
+}
+
+// Sentences that went to another section are answered for there. A removal alone waits,
+// unless somebody confirmed the whole section without it.
+#[test]
+fn text_the_commits_took_away_waits_until_a_link_says_otherwise() {
+    const NAMES: &str = "A reminder names the title of the event.\n";
+    let quoted = |s: &Sample| {
+        let quote = "A reminder fires ten minutes before the event.";
+        s.sync(json!({"links": {"intent": REMINDERS, "quote": quote, "files": [CODE]}}));
+        s.commit("linked");
+    };
+    let s = Sample::new("waiting-moved");
+    quoted(&s);
+    let text = PRODUCT.replace(NAMES, "");
+    s.write("docs/product.md", &format!("{text}\n## Content\n\n{NAMES}"));
+    s.sync(json!({"links": {"intent": "docs/product.md#/calendar-app/content", "files": [CODE]}}));
+    s.commit("Say apart what a reminder contains");
+    let (counted, note) = standing(&s);
+    assert_eq!(counted, json!([0, null]));
+    assert!(!note.contains("no code followed"), "{note}");
+
+    let s = Sample::new("waiting-removed");
+    quoted(&s);
+    s.edit("docs/product.md", NAMES, "");
+    s.commit("Reminders name no title");
+    let (counted, note) = standing(&s);
+    assert_eq!(counted, json!([0, 1]));
+    assert!(note.contains("Reminders name no title"), "{note}");
+    s.sync(json!({"links": {"intent": REMINDERS, "files": [CODE]}}));
+    s.commit("The code never did");
+    assert_eq!(standing(&s).0, json!([0, null]));
+
+    // A whole section: its text is gone for good, or another one has it.
+    let attendees = "\n## Attendees\n\nThe attendee editor expands a group into its members.\n";
+    let s = Sample::new("waiting-section");
+    s.edit("docs/product.md", attendees, "");
+    s.commit("No groups");
+    let (counted, note) = standing(&s);
+    assert_eq!(counted, json!([0, 0]));
+    assert!(note.contains("removed text"), "{note}");
+    let s = Sample::new("waiting-renamed");
+    s.edit("docs/product.md", "## Attendees", "## Groups");
+    s.commit("Say what it is about");
+    assert_eq!(standing(&s).0, json!([0, null]));
+    // Reworded on its way it is the text of its new section.
+    s.sync(json!({"links": {"intent": "docs/product.md#/calendar-app/groups", "files": [CODE]}}));
+    s.edit(
+        "docs/product.md",
+        "\n## Groups\n\nThe attendee editor expands a group into its members.\n",
+        "",
+    );
+    let page = "# Groups\n\nThe attendee editor expands a group into all of its members.\n";
+    s.write("docs/groups.md", page);
+    s.sync(json!({"links": {"intent": "docs/groups.md#/groups", "files": [CODE]}}));
+    s.commit("Give groups a page");
+    assert_eq!(standing(&s).0, json!([0, null]));
+}
+
 #[test]
 fn a_change_answers_for_its_own_text_alone() {
     let s = written("waiting-own");

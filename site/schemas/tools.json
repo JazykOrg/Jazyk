@@ -971,16 +971,23 @@
       "additionalProperties": false
     },
     "retractEntityMention": {
-      "description": "Retract one independent exact graph mention without changing prose",
+      "description": "Retract one independent graph mention without changing prose. section plus quote name it, or source does",
       "type": "object",
       "required": [
         "id",
-        "source",
         "reason"
       ],
       "properties": {
         "id": {
           "type": "string"
+        },
+        "section": {
+          "type": "string",
+          "description": "Section reference of the mention"
+        },
+        "quote": {
+          "type": "string",
+          "description": "The mention's quote, whitespace aside"
         },
         "source": {
           "$ref": "graph.json#/definitions/sourceRef"
@@ -1213,6 +1220,10 @@
               "type": "null"
             }
           ]
+        },
+        "remove_transition": {
+          "type": "boolean",
+          "description": "Takes the stored transition off, and wins over a transition given beside it"
         },
         "section": {
           "type": "string",

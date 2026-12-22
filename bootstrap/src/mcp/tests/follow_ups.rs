@@ -81,7 +81,12 @@ fn a_deletion_with_dependents_applies_and_names_what_it_broke() {
     );
     assert!(first["do"].as_str().unwrap().contains("update_"), "{first}");
     read_everything(&project);
-    // The background compiler has a goal for it too.
+    let next = v["followUps"]["background"].as_str().unwrap();
+    assert!(
+        next.starts_with("the next compile has") && next.contains("retrace"),
+        "{next}"
+    );
+    // The next compile has a goal for it too.
     let board = crate::board::Board::compute(&project, &project.out);
     assert!(
         board

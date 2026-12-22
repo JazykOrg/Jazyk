@@ -367,6 +367,55 @@ fn independent_mentions_retract_atomically_without_editing_prose_or_live_require
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// A mention is named the way every other tool names a sentence. A call that names none, or
+// several, hears which ones there are.
+// Mirrors docs/compiler/tools.md#write-tools.
+#[test]
+fn a_mention_is_retracted_by_its_section_and_quote() {
+    let (dir, project, server) = fixture("chat-mention-by-quote");
+    let text = "# Domain\n\nA Cart holds items.\nThe Cart is\nemptied at night.\n";
+    crate::vfs::write(dir.join("docs/domain.md"), text).unwrap();
+    cart(&server);
+    let at = "docs/domain.md#/domain";
+    let night = "The Cart is\nemptied at night.";
+    call(
+        &server,
+        "upsert_entity",
+        json!({"name": "Cart", "mention": {"section": at, "quote": night}}),
+    );
+    let rid = requirement(&server);
+    let retract = |more: Value| {
+        let mut arguments = json!({"id": "ent:cart", "reason": "It is about the night shift."});
+        for (key, value) in more.as_object().unwrap() {
+            arguments[key] = value.clone();
+        }
+        json!({"name": "retract_entity_mention", "arguments": arguments})
+    };
+    for named in [
+        json!({}),
+        json!({"section": at}),
+        json!({"section": at, "quote": "The Cart is full."}),
+    ] {
+        let error = refusal(server.handle("tools/call", &retract(named)));
+        for held in ["A Cart holds items.", "emptied at night."] {
+            assert!(error.contains(at) && error.contains(held), "{error}");
+        }
+    }
+    let shown = json!({"section": "docs/reader.md#/reader", "quote": "The Cart shows its items."});
+    let error = refusal(server.handle("tools/call", &retract(shown)));
+    assert!(
+        error.contains(&rid) && error.contains("entities"),
+        "{error}"
+    );
+    let wrapped = json!({"section": at, "quote": "The Cart is emptied at night."});
+    let done = retract(wrapped)["arguments"].clone();
+    call(&server, "retract_entity_mention", done);
+    let held = Store::load(&project.out).graph.entities["ent:cart"].clone();
+    let quotes: Vec<&str> = held.mentions.iter().map(|m| m.quote.as_str()).collect();
+    assert_eq!(quotes, ["A Cart holds items.", "The Cart shows its items."]);
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 #[test]
 fn entity_scoped_tasks_exclude_unrelated_work_and_report_prerequisites_honestly() {
     let (dir, _project, _original_server) = fixture("chat-scoped-tasks");

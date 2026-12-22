@@ -10,4 +10,4 @@ used_by:
 inputs: >-
   The id of the entity and the id of the requirement, in this order.
 ---
-{} stays listed, because the transition of {} is about its states; give another `transition` with the entity it is about
+{} stays listed, because the transition of {} is about its states; give another `transition` with the entity it is about, or `remove_transition: true` when the text states no change of state any more

@@ -169,6 +169,7 @@ impl ToolSession {
                 entities,
                 edges,
                 transition,
+                clear_transition: false,
 
                 source: None,
                 provenance: None,
@@ -637,6 +638,7 @@ impl ToolSession {
                         entities: None,
                         edges,
                         transition,
+                        clear_transition: false,
 
                         source: None,
                         provenance: None,
@@ -677,6 +679,7 @@ impl ToolSession {
                         entities: None,
                         edges,
                         transition,
+                        clear_transition: false,
 
                         source: None,
                         provenance: Some(provenance),

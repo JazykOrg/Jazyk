@@ -504,11 +504,17 @@ The serving is a worker among workers, and says so:
   `batch-required` listing the open ids. Several open batches let an agent's own
   subagents, which share its connection, work in parallel.
 - In `manual` mode a gated batch is refused with `awaiting-release`: the reply names
-  the release that opens it (`jazyk release compile`, or the GUI). `begin_goals` answers
-  the same way when nothing is ready because changed sections wait for a release. It says
-  how many wait, and that `release_work` approves them when the user asked for the
-  compile. The board carries `gated` and `openBy` per goal, so an agent sees the whole
-  board before opening work.
+  the release that opens it (`jazyk release compile`, or the GUI). The board carries
+  `gated` and `openBy` per goal, so an agent sees the whole board before opening work.
+- While changed sections wait for a release, the
+  [backlog](../compiler/compilation.md#convergence) is not next. It judges a graph that the
+  waiting text has yet to reach, so most of it would be done again. `begin_goals` without
+  `batch` and `goals` then answers `awaiting-release` as if nothing were ready. It says how
+  many sections wait, and that `release_work` approves them when the user asked for the
+  compile. A batch of released sections or of [ledger](../compiler/reconciler.md#tiers) work
+  still opens, and a `batch` or `goals` still opens the backlog. An agent once started on six
+  such reviews before it noticed that the text it had edited was waiting. `await_changes` and
+  [`jazyk monitor`](./cli.md#jazyk-monitor) follow the same rule.
 
 ## Exact pair review scope
 
@@ -615,8 +621,8 @@ several are open. The compile lifecycle uses the following tools.
   [backlog](../compiler/compilation.md#convergence) while judgment or restructuring is
   open. The note then says the rest can wait for a later build. While changed sections wait
   for a release the verdict reads `incomplete`, the counts carry them under `open` and name
-  them as `unread`, and the note says how to approve them. The reply then names no `next`
-  batch, because a judgment about text that nobody has read yet has to be made again. On a
+  them as `unread`, and the note says how to approve them. The reply then names no batch of
+  the backlog as `next` ([the control plane](#the-control-plane-over-mcp)). On a
   board with no mandatory goal
   that still lists optional batches, the note says how many
   optional goals stay claimable and `next` reads `optional: begin_goals claims <batch>

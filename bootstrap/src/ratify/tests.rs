@@ -323,6 +323,7 @@ fn a_sentence_that_cannot_land_stays_open_and_the_others_land() {
             entities: None,
             edges: None,
             transition: None,
+            clear_transition: false,
             source: None,
             provenance: Some(decree),
         },

@@ -1,5 +1,8 @@
 use super::*;
 
+// The mentions a refusal lists.
+const LISTED_MENTIONS: usize = 8;
+
 impl ToolSession {
     // The author a decree records: the MCP client when one is known, else the user.
     fn decree_author(&self) -> String {
@@ -927,13 +930,55 @@ impl ToolSession {
             .collect()
     }
 
+    // The mention a call names: `source` as the graph holds it, or `section` with `quote`,
+    // as every other tool takes them.
+    // Mirrors docs/compiler/tools.md#write-tools.
+    fn named_mention(&self, rid: &str, args: &Value) -> Result<SourceRef, ToolError> {
+        if Self::present(&args["source"]) {
+            return serde_json::from_value(args["source"].clone())
+                .map_err(|error| ToolError::new("bad-argument", error.to_string()));
+        }
+        let section = Self::opt_str(args, "section");
+        let quote = Self::opt_str(args, "quote");
+        let held = self.snapshot.graph.entities.get(rid);
+        let mentions = held.map(|e| e.mentions.as_slice()).unwrap_or_default();
+        let at = |m: &SourceRef| format!("{}#{}", m.doc, m.section);
+        let mut named = mentions.iter().filter(|m| {
+            (section.as_ref()).is_none_or(|s| *s == at(m) || *s == m.section)
+                && quote.as_ref().is_none_or(|q| same_quote(q, &m.quote))
+        });
+        let one = named.next().filter(|_| named.next().is_none());
+        if let Some(one) = one.filter(|_| section.is_some() || quote.is_some()) {
+            return Ok(one.clone());
+        }
+        let listed: Vec<String> = mentions
+            .iter()
+            .take(LISTED_MENTIONS)
+            .map(|m| format!("{} “{}”", at(m), crate::llm::truncate(&m.quote, 120)))
+            .collect();
+        Err(ToolError::new(
+            "no-such-mention",
+            format!(
+                include_str!(concat!(
+                    env!("OUT_DIR"),
+                    "/payloads/goals/prompts/inline/tools-entities/name-one-mention.md"
+                )),
+                rid,
+                if listed.is_empty() {
+                    "none".to_string()
+                } else {
+                    listed.join("; ")
+                }
+            ),
+        ))
+    }
+
     pub(super) fn retract_entity_mention_tool(&mut self, args: &Value) -> Result<Value, ToolError> {
         let id = Self::str_arg(args, "id")?;
         let Some(rid) = self.canon_entity_id(&id) else {
             return Err(self.unknown_entity_error(&id));
         };
-        let source: SourceRef = serde_json::from_value(args["source"].clone())
-            .map_err(|error| ToolError::new("bad-argument", error.to_string()))?;
+        let source = self.named_mention(&rid, args)?;
         let reason = Self::str_arg(args, "reason")?;
         self.stage(Op::RetractEntityMention {
             id: rid.clone(),

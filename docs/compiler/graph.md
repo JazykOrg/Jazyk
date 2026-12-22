@@ -142,7 +142,8 @@ different nodes touch different files and git merges them without a conflict.
     commit's mutations, and `jazyk explain` and `jazyk ripple --back` read a node's
     history from it ([generation markers](./model.md#shared-fields)).
   - An entity's `mentions` omit every mention that equals the `source` of a requirement
-    referencing the entity ([derived data](#derived-data)). A load adds those sources
+    referencing the entity ([derived data](#derived-data)), whitespace aside. A load adds
+    those sources
     back, after the written mentions, in document order: by
     [link level](./reconciler.md#link-levels) from the stamped `roots` (roots first),
     then by document path, then by position in the document. So the first of them is

@@ -620,12 +620,20 @@ definitions:
         description: Names of attributes the documents do not state, or state under another name
     additionalProperties: false
   retractEntityMention:
-    description: Retract one independent exact graph mention without changing prose
+    description: >-
+      Retract one independent graph mention without changing prose. section plus quote name
+      it, or source does
     type: object
-    required: [id, source, reason]
+    required: [id, reason]
     properties:
       id:
         type: string
+      section:
+        type: string
+        description: Section reference of the mention
+      quote:
+        type: string
+        description: The mention's quote, whitespace aside
       source:
         $ref: 'graph.json#/definitions/sourceRef'
       reason:
@@ -806,6 +814,9 @@ definitions:
         oneOf:
           - $ref: 'graph.json#/definitions/transition'
           - type: 'null'
+      remove_transition:
+        type: boolean
+        description: Takes the stored transition off, and wins over a transition given beside it
       section:
         type: string
         description: Section reference the revised statement comes from

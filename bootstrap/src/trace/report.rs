@@ -5,6 +5,7 @@ use super::components::{literal, topmost, Component, Stated};
 use super::files::{folder, folders, is_test, nearest};
 use super::items::{self, place, Anchor, Link};
 use super::links::{Bound, Holder, Intent, State, Status};
+use super::moves::Taken;
 use super::world::{Edited, World};
 use super::{QUESTION, TEXT};
 use crate::followups::{self, Dismissals, FollowUp, Severity};
@@ -16,13 +17,15 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 // How many names one note spells out, and how many when each of them has to be read.
 const NAMED: usize = 3;
-const READ: usize = 10;
+pub(super) const READ: usize = 10;
 // The places one line names per edited file.
 const PLACES: usize = 3;
 // The most files a call offers for the ones that are gone.
 const SUCCESSORS: usize = 5;
 // The most files a call offers for text nothing implements yet.
 const GUESSED: usize = 5;
+// The most files a call offers for text that left its link behind.
+const LEFT: usize = 10;
 // How many passages of a section a ready call quotes. More say that the section is meant.
 const PASSAGES: usize = 2;
 
@@ -40,7 +43,7 @@ pub fn listed<S: AsRef<str>>(names: impl IntoIterator<Item = S>) -> String {
     listed_to(NAMED, names)
 }
 
-fn listed_to<S: AsRef<str>>(most: usize, names: impl IntoIterator<Item = S>) -> String {
+pub(super) fn listed_to<S: AsRef<str>>(most: usize, names: impl IntoIterator<Item = S>) -> String {
     let names: Vec<S> = names.into_iter().collect();
     let mut out = names
         .iter()
@@ -480,7 +483,8 @@ impl World {
         } else {
             !state.changed.is_empty()
         };
-        let severity = if both && recent {
+        let gave = self.gave_away(link, state).filter(|_| !both);
+        let severity = if both && recent || gave.is_some() {
             Severity::Info
         } else {
             Severity::Warning
@@ -511,11 +515,19 @@ impl World {
             _ => None,
         };
         // Without a sentence in its place there is nothing to confirm. Where the code did not
-        // change, the likely step is to change it.
+        // change, the likely step is to change it, unless the text says nothing new.
         let f = match &lost {
             Some((_, None)) => f,
-            _ => f.confirmed_by(id, both),
+            _ => f.confirmed_by(id, both || gave.is_some()),
         };
+        if let Some(to) = gave {
+            let to = listed(&to);
+            let about = [("place", at), ("to", &to), ("files", &files)];
+            return f.says(
+                TEXT.fill("gave-away-note", &about),
+                TEXT.get("gave-away-do").into(),
+            );
+        }
         if let Some((quote, near)) = &lost {
             return f
                 .says(
@@ -1281,16 +1293,74 @@ impl World {
 
     // The same as follow-ups that name only what they are about.
     pub(super) fn unimplemented(&self) -> Vec<(usize, FollowUp)> {
-        let bare = self.bare_text(&Offered::default()).into_iter();
-        bare.map(|(doc, sections)| {
+        let offered = Offered::default();
+        let bare = self.bare_text(&offered);
+        let mut out = Vec::new();
+        self.of_taken(&offered, &bare, &mut out);
+        out.extend(bare.into_iter().map(|(doc, sections)| {
             let f = FollowUp::new("unimplemented", Severity::Warning, doc);
             (self.home(doc), about_text(f, doc, &sections))
-        })
-        .collect()
+        }));
+        out
+    }
+
+    // The changed sections that say nothing new, and hold text of a linked one that no
+    // link covers here. Mirrors docs/compiler/trace.md#sync.
+    fn of_taken(
+        &self,
+        offered: &Offered,
+        bare: &BTreeMap<&str, Bare>,
+        out: &mut Vec<(usize, FollowUp)>,
+    ) {
+        for at in self.change.sections.keys() {
+            let (doc, section) = (at.0.as_str(), at.1.as_str());
+            let new = bare.get(doc);
+            let new = new.is_some_and(|all| all.iter().any(|(s, _)| *s == section));
+            if new || offered.sections.contains(at) || self.only_introduces(doc, section) {
+                continue;
+            }
+            let Some(part) = self.docs[doc].part(section) else {
+                continue;
+            };
+            let taken = self.took_over(doc, part);
+            let rest = self.bare_sentences(doc, section, &taken.sentences);
+            if !rest.is_empty() {
+                out.push((self.home(doc), self.left_behind(doc, section, taken, rest)));
+            }
+        }
+    }
+
+    fn left_behind(&self, doc: &str, section: &str, taken: Taken, rest: Vec<String>) -> FollowUp {
+        let at = place(doc, Some(section));
+        let files = self.files_of_links(&taken.links);
+        let action = match files.len() {
+            0 => "unimplemented-do",
+            1..=LEFT => "took-over-do",
+            _ => "took-over-many-do",
+        };
+        let from = listed(&taken.from);
+        let mut f = FollowUp::new("unimplemented", Severity::Info, &at)
+            .says(
+                TEXT.fill("took-over-note", &[("place", &at), ("from", &from)]),
+                TEXT.get(action).into(),
+            )
+            .excerpt(&rest[0]);
+        if (1..=LEFT).contains(&files.len()) {
+            let links = match self.passages(doc, section, &rest) {
+                Some(quotes) => (quotes.iter())
+                    .map(|quote| json!({"intent": at, "quote": quote, "files": files}))
+                    .collect(),
+                None => vec![json!({"intent": at, "files": files})],
+            };
+            f = f.synced_by(json!({ "links": links }));
+        }
+        about_text(f, doc, &vec![(section, rest)])
     }
 
     fn of_text(&self, offered: &Offered, out: &mut Vec<(usize, FollowUp)>) {
-        for (doc, mut sections) in self.bare_text(offered) {
+        let bare = self.bare_text(offered);
+        self.of_taken(offered, &bare, out);
+        for (doc, mut sections) in bare {
             // As the document has them, each before the ones under it.
             let parts = &self.docs[doc].parts;
             sections.sort_by_key(|(s, _)| parts.iter().position(|p| p.section == *s));
@@ -1540,9 +1610,13 @@ impl World {
         if self.components().iter().all(|c| c.lost) {
             return;
         }
+        // A follow-up of the section itself says already which code its text is about.
+        let asked = out.iter().filter(|(_, f)| f.kind == "unimplemented");
+        let asked: BTreeSet<String> = asked.map(|(_, f)| f.target.clone()).collect();
         for (doc, section) in self.change.sections.keys() {
             let stated = self.requirements_at(doc, section);
-            if stated.is_empty() || self.is_quiet(doc, section) {
+            let at = place(doc, Some(section));
+            if stated.is_empty() || self.is_quiet(doc, section) || asked.contains(&at) {
                 continue;
             }
             let reached = stated.iter().any(|(set, req)| {
@@ -1573,7 +1647,6 @@ impl World {
                 .filter_map(|e| self.sets[set].store.graph.entities.get(e))
                 .map(|e| e.name.as_str())
                 .collect();
-            let at = place(doc, Some(section));
             let mut f = FollowUp::new("unallocated-intent", Severity::Info, &at).says(
                 TEXT.fill("unallocated-note", &[("entities", &listed(&names))]),
                 TEXT.get("unallocated-do").into(),
@@ -1652,6 +1725,15 @@ impl World {
             v["setId"] = json!(self.sets[item.set].id);
         }
         v
+    }
+
+    // Where the text of a link or a ledger row stands, by the target of its follow-up.
+    pub fn place_named(&self, target: &str) -> String {
+        let Some((set, link)) = self.find_link(target) else {
+            return target.to_string();
+        };
+        let at = self.state(set, target, link).place();
+        at.unwrap_or_else(|| link.anchor().label())
     }
 
     pub fn wire_id(&self, item: &Item) -> String {

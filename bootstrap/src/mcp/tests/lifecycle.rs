@@ -351,7 +351,8 @@ fn unread_sections_are_reported_until_their_release() {
     assert_eq!(refused["error"]["rule"], "awaiting-release", "{refused}");
     let message = refused["error"]["message"].as_str().unwrap();
     assert!(message.contains("release_work"), "{message}");
-    assert_eq!(refused["batches"], json!([]));
+    // The board is what `goals` is for.
+    assert!(refused.get("counts").is_none(), "{refused}");
     let goal = crate::board::Board::compute(&project, &out)
         .gated
         .into_iter()

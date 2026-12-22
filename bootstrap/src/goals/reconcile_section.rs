@@ -509,6 +509,28 @@ fn moved(detail: &Value, list: &str) -> Vec<Value> {
     detail[list].as_array().cloned().unwrap_or_default()
 }
 
+// The words a statement took from the heading its sentence left: the sentence does not say
+// them, and no heading of its new place does.
+// Mirrors docs/compiler/goals/reconcile-section.md#hints.
+fn borrowed_words(r: &Requirement, from: &str, to: &str) -> Option<String> {
+    let stems = |text: &str| -> Vec<String> {
+        text.split(|c: char| !c.is_alphanumeric())
+            .filter(|word| !word.is_empty())
+            .map(|word| store::content_stem(&word.to_lowercase()))
+            .collect()
+    };
+    let heading = from.rsplit(['/', '#']).next()?.replace('-', " ");
+    let words = stems(&heading);
+    if !words.iter().any(|word| store::is_content_token(word)) {
+        return None;
+    }
+    let says = |text: &str| stems(text).windows(words.len()).any(|run| run == words);
+    let (_, section) = split_section_ref(to)?;
+    let quoted = r.sources.iter().any(|s| says(&s.quote));
+    let headed = section.split('/').any(says);
+    (says(&r.statement) && !quoted && !headed).then_some(heading)
+}
+
 // The sentences an edit added to a section or changed in it that nothing accounts for:
 // no quote staged for the section overlaps the sentence, no quote recorded for it holds
 // the sentence whole, and the coverage note does not repeat it.
@@ -831,6 +853,7 @@ impl GoalKind for ReconcileSection {
             // The moved requirements by the other section: while they quote this one, or
             // while they quote elsewhere only.
             let mut moves: BTreeMap<String, Vec<String>> = BTreeMap::new();
+            let mut borrowed: BTreeMap<String, Vec<String>> = BTreeMap::new();
             if let Some(d) = &w.dirty {
                 let mut d = d.clone();
                 for (list, other, says) in MOVES {
@@ -845,6 +868,13 @@ impl GoalKind for ReconcileSection {
                         let of = |key: &str| m[key].as_str().unwrap_or_default().to_string();
                         let hint = format!("{says} {}", of(other));
                         moves.entry(hint).or_default().push(of("anchor"));
+                        let r = store.graph.requirements.get(&of("anchor"));
+                        let words = r
+                            .filter(|_| list == "movedHere")
+                            .and_then(|r| borrowed_words(r, &of(other), &full));
+                        if let Some(words) = words {
+                            borrowed.entry(words).or_default().push(of("anchor"));
+                        }
                     }
                     if let Some(d) = d.as_object_mut().filter(|_| moved.is_empty()) {
                         d.remove(list);
@@ -895,6 +925,17 @@ impl GoalKind for ReconcileSection {
             ));
             for (hint, ids) in &moves {
                 hints.push(format!("{hint}: {}", ids.join(", ")));
+            }
+            for (words, ids) in &borrowed {
+                let hint = format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/goals-reconcile_section/borrowed-words.md"
+                    )),
+                    words,
+                    ids.join(", ")
+                );
+                hints.push(hint.trim_end().into());
             }
             let sentences = std::cell::OnceCell::new();
             let dead = |s: &&SourceRef| !store.quote_locates(&s.doc, &s.section, &s.quote);

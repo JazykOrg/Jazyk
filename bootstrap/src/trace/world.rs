@@ -59,6 +59,8 @@ pub struct Part {
     pub text: String,
     pub hash: String,
     pub sentences: Vec<String>,
+    // The lines of its fenced blocks.
+    pub code: Vec<String>,
     // The source text, heading included, and the same with its line breaks folded.
     pub raw: String,
     pub flat: String,
@@ -87,12 +89,15 @@ impl Doc {
                 .map(|(section, s)| {
                     let own = own_text(s);
                     let text = fold(own);
+                    let (code, said) = md::stated(own).into_iter().partition(|s| s.code);
+                    let texts = |all: Vec<md::Stated>| all.into_iter().map(|s| s.text).collect();
                     Part {
                         section: section.clone(),
                         title: s.title.trim_matches(['#', ' ']).to_string(),
                         hash: hash_hex(&text),
                         text,
-                        sentences: md::sentences(own),
+                        sentences: texts(said),
+                        code: texts(code),
                         flat: fold(&s.raw),
                         raw: s.raw.clone(),
                     }
@@ -534,25 +539,44 @@ impl World {
         hash
     }
 
-    // The hashes some files had where the change begins, by their paths then. Only git
-    // still has them.
-    pub fn hashes_before(&self, paths: &[String]) -> HashMap<String, String> {
+    // The hashes some files had where the change begins, by their paths then.
+    pub fn hashes_before(&self, paths: &BTreeSet<String>) -> HashMap<String, String> {
+        let commit = self.change.diff.commit.as_ref();
+        commit.map_or(HashMap::new(), |commit| self.hashes_in(commit, paths))
+    }
+
+    // The same for any commit. Only git still has them.
+    pub(super) fn hashes_in(
+        &self,
+        commit: &str,
+        paths: &BTreeSet<String>,
+    ) -> HashMap<String, String> {
         #[cfg(not(target_arch = "wasm32"))]
-        if let Some(commit) = self
-            .change
-            .diff
-            .commit
-            .as_deref()
-            .filter(|_| !paths.is_empty())
-        {
-            let old = change::from_git::files_at(&self.root, commit, paths);
-            let had = |(path, bytes): (&String, Option<Vec<u8>>)| {
-                Some((path.clone(), hash_of_bytes(&bytes?)))
-            };
-            return paths.iter().zip(old).filter_map(had).collect();
+        if !paths.is_empty() {
+            let paths: Vec<String> = paths.iter().cloned().collect();
+            let old = change::from_git::files_at(&self.root, commit, &paths);
+            let old = paths.into_iter().zip(old);
+            let had = old.filter_map(|(path, bytes)| Some((path, hash_of_bytes(&bytes?))));
+            return had.collect();
         }
-        let _ = paths;
+        let _ = (commit, paths);
         HashMap::new()
+    }
+
+    // The commits before the change that wrote some files last, the latest first, each with
+    // the ones it wrote. None when one of them is in no commit.
+    pub(super) fn last_writes(
+        &self,
+        files: &BTreeSet<String>,
+    ) -> Option<Vec<(String, Vec<String>)>> {
+        let commit = self.change.diff.commit.as_deref()?;
+        #[cfg(not(target_arch = "wasm32"))]
+        return change::from_git::last_writes(&self.root, commit, files);
+        #[cfg(target_arch = "wasm32")]
+        {
+            let _ = (commit, files);
+            None
+        }
     }
 
     // Whether a person writes a document, so the agent only suggests text for it.

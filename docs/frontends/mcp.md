@@ -511,7 +511,7 @@ The serving is a worker among workers, and says so:
   waiting text has yet to reach, so most of it would be done again. `begin_goals` without
   `batch` and `goals` then answers `awaiting-release` as if nothing were ready. It says how
   many sections wait, and that `release_work` approves them when the user asked for the
-  compile. A batch of released sections or of [ledger](../compiler/reconciler.md#tiers) work
+  compile. It leaves the board to `goals`. A batch of released sections or of [ledger](../compiler/reconciler.md#tiers) work
   still opens, and a `batch` or `goals` still opens the backlog. An agent once started on six
   such reviews before it noticed that the text it had edited was waiting. `await_changes` and
   [`jazyk monitor`](./cli.md#jazyk-monitor) follow the same rule.
@@ -735,7 +735,9 @@ several are open. The compile lifecycle uses the following tools.
 - The first batch of a serving ships the agent contract, the contract of each goal kind, and
   the active skills in full. A later batch names the ones that were already delivered and
   leaves their text out, because the agent read it earlier in the same session. The
-  extraction contract alone is eight times as long as the sections of an ordinary batch. The
+  extraction contract alone is eight times as long as the sections of an ordinary batch. It
+  stands for the [shorter forms](../compiler/goals/reconcile-section.md#nothing-new) of the
+  same contract too. The
   project block, the goals with their change, gate, and hints, and the loaded block always
   ship whole. When that first reply would pass 45k characters, the
   skills ship as `load_skill` pointers instead of bodies and the reply opens with a

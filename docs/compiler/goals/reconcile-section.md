@@ -111,6 +111,12 @@ Its goal asks for a look at what the edit took away or moved, and for a coverage
 activates no skill, and its last hint says why. A page whose sentences had only been moved
 once cost an agent the whole extraction skill, 25k characters, with nothing to extract.
 
+When nothing is new in any section a batch reads, the batch carries a
+[contract of its own](./prompts/goals/reconcile-section-nothing-new.md) in place of the
+full one, which is mostly about extraction. It asks for what such an edit can leave: a
+statement that reads differently in its new place, an anchor whose sentence is gone, and
+the mark.
+
 ## Readiness
 
 - Tier 1: ready when no tier 0 goal is open or parked, the document carries no
@@ -259,6 +265,10 @@ Computed by the harness and rendered under the goal block:
   unchanged statement is a no-op, not a re-extraction.
 - The requirements whose sentence moved here, by the section it left. The same words can
   say something else under another heading, so the statement is read again in its new place.
+- The words such a statement took from the heading its sentence left. They are in the
+  statement, and neither in the sentence nor in a heading of its new place. E.g. "Files are
+  deleted after ninety days." moved from Free plan to Team plan, and its statement still
+  says "On the free plan". An agent that only marked the section as read would keep it.
 - The requirements whose sentence moved away, by the section it went to. They explain removed
   lines, and that section looks after them.
 - Each stale anchor: the id, its `statement` or the entity's name, the dead quote, and the
@@ -303,7 +313,8 @@ it states. Then the change in one line, the gate in one line, and the hints.
 
 The `extraction` skill is active from the first round: the kind names it, and loading a
 section brings it anyway ([skills](../sessions.md#skills)). A batch in which
-[nothing is new](#nothing-new) starts without it. The skill carries the
+[nothing is new](#nothing-new) starts without it, and with the short contract. The skill
+carries the
 sentence test, granularity, enumerations, code blocks, test cases, quotes, entities,
 edges, transitions, attributes, stability, and coverage honesty; the doctrine
 behind it is [statements](../concepts/statements.md).

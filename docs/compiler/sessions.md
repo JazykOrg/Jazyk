@@ -73,7 +73,8 @@ prompt, so it can be shown before it is spent. The parts, in order:
    [`gates.md`](./goals/prompts/session/gates.md)), and the hints. The contract paragraph renders once
    per kind, under the first goal of that kind in the batch; a later goal of the same
    kind carries `Contract: as the first <kind> goal above` in its place, so a batch of
-   eight pairs reads the pair contract once. The change line renders the change record
+   eight pairs reads the pair contract once. Section goals carry a shorter one when
+   [nothing is new](./goals/reconcile-section.md#nothing-new) in any of them. The change line renders the change record
    as `field: value` pairs (`section unprocessed`, `req:orders-6 revised: statement,
    transition`), never as raw JSON. Each `review-entity` goal renders all its hints
    because its gate checks evidence for that goal. For other goal kinds, a hint

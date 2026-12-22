@@ -78,8 +78,8 @@ pub struct Diff {
     pub listing: Option<BTreeSet<String>>,
     // What each changed or deleted document said before, by its path then.
     pub said: BTreeMap<String, Said>,
-    // The sentences behind those hashes, by section. Only git still has them.
-    pub was: BTreeMap<String, BTreeMap<String, Vec<String>>>,
+    // Those documents as they were. Only git still has them.
+    pub old: BTreeMap<String, Doc>,
 }
 
 impl Diff {
@@ -371,6 +371,39 @@ pub mod from_git {
         Some(Waiting { diff, commits })
     }
 
+    // The commits up to one that wrote some files last, the latest first, each with the ones
+    // it wrote. None when one of them is in no commit.
+    pub fn last_writes(
+        root: &Path,
+        commit: &str,
+        files: &BTreeSet<String>,
+    ) -> Option<Vec<(String, Vec<String>)>> {
+        let mut args = vec![
+            "log",
+            "--no-ext-diff",
+            "--relative",
+            "--name-only",
+            "-z",
+            "--format=%x01%H",
+            commit,
+            "--",
+        ];
+        args.extend(files.iter().map(String::as_str));
+        let log = git::ask(root, &args)?;
+        let log = String::from_utf8_lossy(&log);
+        let mut left = files.clone();
+        let mut out = Vec::new();
+        for commit in log.split('\u{1}').skip(1) {
+            let mut names = commit.split('\0').map(|n| n.trim_start_matches('\n'));
+            let id = names.next()?.to_string();
+            let own: Vec<String> = names.filter_map(|n| left.take(n)).collect();
+            if !own.is_empty() {
+                out.push((id, own));
+            }
+        }
+        left.is_empty().then_some(out)
+    }
+
     // The files a commit holds at some paths, each None where it holds none.
     pub fn files_at(root: &Path, commit: &str, paths: &[String]) -> Vec<Option<Vec<u8>>> {
         let prefix = git::text(root, &["rev-parse", "--show-prefix"]).unwrap_or_default();
@@ -396,8 +429,7 @@ pub mod from_git {
         for (path, bytes) in docs.into_iter().zip(old) {
             if let Some(doc) = bytes.and_then(|b| Doc::from_bytes(&path, &b)) {
                 diff.said.insert(path.clone(), super::said(&doc));
-                let sentences = doc.parts.into_iter().map(|p| (p.section, p.sentences));
-                diff.was.insert(path, sentences.collect());
+                diff.old.insert(path, doc);
             }
         }
     }
@@ -716,13 +748,15 @@ impl Change {
         line.into_iter().flat_map(|line| sentences_of(line))
     }
 
+    // A document as it was before the change. None when nobody kept it.
+    pub(super) fn old(&self, doc: &str) -> Option<&Doc> {
+        self.diff.old.get(self.before(doc))
+    }
+
     // The sentences a section had before the change. Empty when nobody kept them.
     pub fn sentences_before(&self, doc: &str, section: &str) -> &[String] {
-        self.diff
-            .was
-            .get(self.before(doc))
-            .and_then(|sections| sections.get(section))
-            .map_or(&[], Vec::as_slice)
+        let part = self.old(doc).and_then(|d| d.part(section));
+        part.map_or(&[], |p| &p.sentences)
     }
 
     // Whether a document held a sentence before the change edited it.
@@ -737,18 +771,20 @@ impl Change {
     // The same for a text that may be a part of a sentence, or several of them.
     pub fn held(&self, doc: &str, text: &str) -> bool {
         let flat = fold(text);
-        self.stood(doc, text)
-            || self.diff.was.get(self.before(doc)).is_some_and(|was| {
-                let mut sections = was.values();
-                sections.any(|said| fold(&said.join(" ")).contains(&flat))
-            })
+        let says = |d: &Doc| {
+            let mut parts = d.parts.iter();
+            parts.any(|p| fold(&p.sentences.join(" ")).contains(&flat))
+        };
+        self.stood(doc, text) || self.old(doc).is_some_and(says)
     }
 
     // Whether the change touched one of the things a follow-up is about: a file, a graph
     // node, a section, or something under it.
     pub fn touches<'a>(&self, about: impl IntoIterator<Item = &'a String>) -> bool {
         about.into_iter().any(|what| {
-            self.wrote(what) || self.dropped.contains(what) || is_among(self.sections.keys(), what)
+            self.wrote(what)
+                || is_dropped(&self.dropped, what)
+                || is_among(self.sections.keys(), what)
         })
     }
 
@@ -758,7 +794,9 @@ impl Change {
             return self.touches(about);
         };
         about.into_iter().any(|what| {
-            self.wrote(what) || own.dropped.contains(what) || is_among(own.sections.keys(), what)
+            self.wrote(what)
+                || is_dropped(&own.dropped, what)
+                || is_among(own.sections.keys(), what)
         })
     }
 
@@ -778,6 +816,14 @@ fn is_among<'a>(mut sections: impl Iterator<Item = &'a Place>, what: &str) -> bo
     };
     // `document#` stands for the whole document.
     sections.any(|(d, s)| d == doc && (section.is_empty() || s == section || is_under(s, section)))
+}
+
+// The same for the references of sections that are gone.
+fn is_dropped(dropped: &BTreeSet<String>, what: &str) -> bool {
+    let whole = what.ends_with('#');
+    let near = dropped.range(what.to_string()..);
+    near.map_while(|gone| gone.strip_prefix(what))
+        .any(|rest| whole || rest.is_empty() || rest.starts_with('/'))
 }
 
 pub fn is_under(section: &str, above: &str) -> bool {

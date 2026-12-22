@@ -4,6 +4,7 @@ use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 
 mod changes;
+mod given;
 mod moves;
 mod prose;
 mod questions;
@@ -95,7 +96,7 @@ impl Sample {
         self.write(path, &text.replace(from, to));
     }
 
-    fn git(&self, args: &[&str]) {
+    fn git(&self, args: &[&str]) -> String {
         let done = std::process::Command::new("git")
             .arg("-C")
             .arg(&self.root)
@@ -117,6 +118,7 @@ impl Sample {
             "git {args:?}: {}",
             String::from_utf8_lossy(&done.stderr)
         );
+        String::from_utf8_lossy(&done.stdout).to_string()
     }
 
     pub(crate) fn commit(&self, message: &str) {
@@ -390,11 +392,17 @@ fn a_confirmation_names_the_older_edits_it_covers() {
     let notes = v["notes"].as_array().unwrap();
     assert_eq!(notes.len(), 1, "{v}");
     let note = notes[0].as_str().unwrap();
-    assert!(note.starts_with(code) && note.contains("before this change"));
-    let shown = format!("-- {code}` shows it");
+    let start = format!("{REMINDERS}: {code} had already changed before this change");
+    assert!(note.starts_with(&start), "{note}");
+    // The command shows that one edit, and nothing from before somebody linked the file.
+    let (_, command) = note.split_once("`git ").unwrap();
+    let (command, _) = command.split_once('`').unwrap();
+    let args: Vec<&str> = command.split(' ').collect();
+    let shown = s.git(&args);
+    assert_eq!(shown.matches("\ncommit ").count(), 0, "{shown}");
     assert!(
-        note.contains("`git log -p ") && note.contains(&shown),
-        "{note}"
+        shown.contains("an edit that asked for nothing") && shown.contains("+LEAD = 10  # minutes"),
+        "{shown}"
     );
 
     // What the change itself recorded is no older edit, and neither is its own work.
@@ -403,6 +411,19 @@ fn a_confirmation_names_the_older_edits_it_covers() {
     s.commit("four minutes");
     let v = both("four minutes", "three minutes", "LEAD = 3\n");
     assert!(v.get("notes").is_none(), "{v}");
+    s.commit("three minutes");
+
+    // A link can hold a state of the file no commit has. Then the whole history shows it.
+    s.write(code, "LEAD = 3  # linked like this\n");
+    s.sync(json!({"confirm": [REMINDERS]}));
+    s.write(code, "LEAD = 3  # and committed like this\n");
+    s.commit("after the link");
+    let v = both("three minutes", "two minutes", "LEAD = 2\n");
+    let note = v["notes"][0].as_str().unwrap();
+    assert!(
+        note.contains("`git log -p ") && !note.contains(".."),
+        "{note}"
+    );
 }
 
 #[test]

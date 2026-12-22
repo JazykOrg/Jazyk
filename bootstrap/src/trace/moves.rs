@@ -3,13 +3,14 @@
 // way is found as well.
 // Mirrors docs/compiler/trace.md#status and docs/compiler/trace.md#trace-tool.
 use super::change::{is_under, sentence_hash, Change, Place};
-use super::items::place;
-use super::world::{Part, World};
+use super::items::{place, Link};
+use super::links::{Intent, State};
+use super::world::{Doc, Part, World};
 use crate::align::{runs, Full};
 use crate::limits::ALIGN_MOVE_SIMILARITY;
 use crate::model::SourceRef;
 use std::cell::RefCell;
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 // What the change brought to the sections of its documents.
 #[derive(Default)]
@@ -19,6 +20,30 @@ pub struct Moves {
     // The sections a sentence is new in, by its hash.
     sentences: HashMap<String, Vec<Place>>,
     known: RefCell<HashMap<Place, Option<Place>>>,
+}
+
+// Text a section took over from ones a link stands for as a whole. The link stayed there.
+#[derive(Default)]
+pub(super) struct Taken {
+    pub sentences: Vec<String>,
+    // The places it left, and the links there.
+    pub from: BTreeSet<String>,
+    pub links: BTreeSet<(usize, String)>,
+}
+
+fn hashes_of(part: &Part) -> Vec<String> {
+    part.sentences.iter().map(|s| sentence_hash(s)).collect()
+}
+
+// All that an anchor stands for, by its hashes: the sentences, the code, and the headings
+// below its own.
+fn says(doc: &Doc, section: Option<&str>) -> HashSet<String> {
+    let parts = doc.under(section);
+    let text = parts.flat_map(|p| {
+        let title = (section != Some(p.section.as_str())).then_some(&p.title);
+        title.into_iter().chain(&p.sentences).chain(&p.code)
+    });
+    text.map(|text| sentence_hash(text)).collect()
 }
 
 fn runs_of<'a>(sentences: impl IntoIterator<Item = &'a String>) -> BTreeSet<u64> {
@@ -73,7 +98,7 @@ impl World {
 
     fn brought(&self) -> Moves {
         let mut moves = Moves::default();
-        if self.change.diff.was.is_empty() {
+        if self.change.diff.old.is_empty() {
             return moves;
         }
         for path in self.change.diff.paths.keys() {
@@ -160,13 +185,134 @@ impl World {
 
     // Where a sentence went that a section no longer has.
     pub(super) fn went(&self, at: &Place, sentence: &str) -> Option<String> {
+        self.taker(at, &sentence_hash(sentence))
+    }
+
+    fn taker(&self, at: &Place, hash: &str) -> Option<String> {
         let moves = self.moves.get_or_init(|| self.brought());
-        let hash = sentence_hash(sentence);
-        let places = moves.sentences.get(&hash)?.iter();
+        let places = moves.sentences.get(hash)?.iter();
         places
-            .filter(|to| *to != at && !self.held_before(to, &hash))
+            .filter(|to| *to != at && !self.held_before(to, hash))
             .min_by_key(|(doc, _)| *doc != at.0)
             .map(|(doc, section)| place(doc, Some(section)))
+    }
+
+    // Where the text went that a link's section or document lost, when somebody confirmed
+    // the link before and the change did nothing else there. Only git can tell.
+    // Mirrors docs/compiler/trace.md#status.
+    pub(super) fn gave_away(&self, link: &Link, state: &State) -> Option<BTreeSet<String>> {
+        let whole = link.requirement.is_none() && link.quote.is_none();
+        let (doc, section) = state.at.as_ref()?;
+        if !whole || state.intent != Intent::Changed || link.section != *section {
+            return None;
+        }
+        let was = self.change.old(doc)?.hash_at(section.as_deref());
+        let confirmed = link.intent_hash.as_ref() == Some(&was);
+        let gave = || self.gave_to(doc, section.as_deref());
+        confirmed.then(gave).flatten()
+    }
+
+    // None when the text says something new, when some of it stands nowhere any more, and
+    // when none of it went.
+    fn gave_to(&self, doc: &str, section: Option<&str>) -> Option<BTreeSet<String>> {
+        let (was, now) = (self.change.old(doc)?, self.docs.get(doc)?);
+        let still = says(now, section);
+        if !still.is_subset(&says(was, section)) {
+            return None;
+        }
+        let mut to = BTreeSet::new();
+        for part in was.under(section).filter(|p| !p.text.is_empty()) {
+            let here = now.part(&part.section);
+            if here.is_some_and(|p| p.hash == part.hash) {
+                continue;
+            }
+            // The section that took over one that is gone.
+            let next = here.is_none().then(|| self.went_to(doc, &part.section));
+            let next = next.flatten().and_then(|(doc, section)| {
+                let there = self.docs.get(&doc)?.part(&section)?;
+                Some((place(&doc, Some(&section)), there))
+            });
+            let code = here.or(next.as_ref().map(|(_, there)| *there));
+            if code.map_or(&[][..], |p| &p.code) != part.code {
+                return None;
+            }
+            let had = hashes_of(part);
+            let has = here.map(hashes_of).unwrap_or_default();
+            // The order of what stays says something too.
+            let stays = has.iter().filter(|h| had.contains(h));
+            if !stays.eq(had.iter().filter(|h| has.contains(h))) {
+                return None;
+            }
+            let there = next.as_ref().map(|(_, there)| hashes_of(there));
+            for hash in had.iter().filter(|h| !has.contains(h)) {
+                let along = there.as_ref().is_some_and(|there| there.contains(hash));
+                let along = next.as_ref().filter(|_| along).map(|(at, _)| at.clone());
+                let at = || self.taker(&(doc.to_string(), part.section.clone()), hash);
+                match along.or_else(at) {
+                    Some(at) => {
+                        to.insert(at);
+                    }
+                    // Another section under the same heading said it too.
+                    None if still.contains(hash) => {}
+                    None => return None,
+                }
+            }
+        }
+        (!to.is_empty()).then_some(to)
+    }
+
+    // The links that stood for a section as a whole before the change, by its name then.
+    // Somebody can have confirmed one where the change put most of the text since.
+    fn stood_for(&self, doc: &str, section: &str) -> Vec<(usize, String)> {
+        let whole = self.links().filter_map(|(set, id, link)| {
+            let part = link.requirement.is_some() || link.quote.is_some();
+            let doc = link.doc.as_deref().filter(|_| !part && link.implements())?;
+            Some((set, id, self.path_now(doc), link.section.as_deref()))
+        });
+        let whole: Vec<_> = whole.collect();
+        let above = |s: Option<&str>| s.is_none_or(|s| s == section || is_under(section, s));
+        let mut links = whole.clone();
+        links.retain(|(_, _, d, s)| *d == doc && above(*s));
+        let gone = !self.docs.get(doc).is_some_and(|d| d.has(section));
+        if links.is_empty() && gone {
+            if let Some((doc, section)) = self.went_to(doc, section) {
+                links = whole;
+                links.retain(|(_, _, d, s)| *d == doc && *s == Some(section.as_str()));
+            }
+        }
+        let links = links.into_iter();
+        links.map(|(set, id, ..)| (set, id.clone())).collect()
+    }
+
+    // The sentences a section took over from linked ones, and those links.
+    pub(super) fn took_over(&self, doc: &str, part: &Part) -> Taken {
+        let mut taken = Taken::default();
+        let mut stood: BTreeMap<String, Vec<(usize, String)>> = BTreeMap::new();
+        for (sentence, from) in self.came(doc, part) {
+            let Some(from) = from else { continue };
+            let links = stood.entry(from.clone()).or_insert_with(|| {
+                let at = from.split_once('#');
+                at.map_or(Vec::new(), |(doc, section)| self.stood_for(doc, section))
+            });
+            if !links.is_empty() {
+                taken.sentences.push(sentence.clone());
+                taken.links.extend(links.iter().cloned());
+                taken.from.insert(from);
+            }
+        }
+        taken
+    }
+
+    // The files of some links as they are named now.
+    pub(super) fn files_of_links(&self, links: &BTreeSet<(usize, String)>) -> BTreeSet<String> {
+        let mut files = BTreeSet::new();
+        for (set, id) in links {
+            let link = &self.sets[*set].links[id];
+            let state = self.state(*set, id, link);
+            let paths = link.paths().into_iter().map(|path| state.now(path));
+            files.extend(paths.filter(|p| self.exists(p)).map(str::to_string));
+        }
+        files
     }
 
     // Whether a section said something before that no changed section says now.
@@ -221,12 +367,13 @@ impl World {
 
 impl Change {
     // The sentences a section had before the change, with the ones under its heading.
-    fn under_before(&self, doc: &str, section: &str) -> impl Iterator<Item = &String> {
-        let was = self.diff.was.get(self.before(doc));
-        let section = section.to_string();
-        let under = was.into_iter().flatten();
-        under
-            .filter(move |(s, _)| **s == section || is_under(s, &section))
-            .flat_map(|(_, sentences)| sentences)
+    fn under_before<'a>(
+        &'a self,
+        doc: &'a str,
+        section: &'a str,
+    ) -> impl Iterator<Item = &'a String> {
+        let was = self.old(doc).into_iter();
+        let under = was.flat_map(move |d| d.under(Some(section)));
+        under.flat_map(|p| &p.sentences)
     }
 }

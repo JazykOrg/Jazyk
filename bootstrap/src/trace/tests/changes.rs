@@ -2,6 +2,7 @@
 // not read yet, and what a call offers or would do. Mirrors docs/compiler/trace.md#sync.
 use super::*;
 
+const CODE: &str = "src/calendar/reminders.py";
 const EDITED: &str = "f:code-changed:src/calendar/reminders.py";
 
 fn both_sections(s: &Sample) {
@@ -403,4 +404,25 @@ fn a_dry_run_leaves_what_the_call_would_leave() {
         did["followUps"]["counts"], would["followUps"]["counts"],
         "{did}"
     );
+}
+
+#[test]
+fn a_part_that_is_gone_changes_the_text_above_it() {
+    let s = Sample::new("part-gone");
+    let how = "\n### How\n\nThe calendar asks for them every minute.\n";
+    let names = "A reminder names the title of the event.\n";
+    s.edit("docs/product.md", names, &format!("{names}{how}"));
+    s.sync(json!({"links": {"intent": REMINDERS, "files": [CODE]}}));
+    s.commit("linked");
+    s.edit("docs/product.md", how, "");
+    let v = s.follow_ups(json!({"kinds": ["intent-changed"]}));
+    let item = &v["items"][0];
+    assert_eq!(item["severity"], "warning", "{v}");
+    assert!(item.get("before").is_none(), "{v}");
+    // Nothing else of the page is touched.
+    let v = s.sync(json!({"links": {"intent": "product.md#attendees", "files": [CODE]}}));
+    assert_eq!(v["recorded"], json!({"links": 1}), "{v}");
+    s.write(CODE, "LEAD = 10  # minutes\n");
+    let v = s.sync(json!({"confirm": "change"}));
+    assert_eq!(v["confirmed"], json!([REMINDERS]), "{v}");
 }

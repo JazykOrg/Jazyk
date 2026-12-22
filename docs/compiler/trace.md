@@ -119,6 +119,14 @@ is never stored.
   before. The link finds the section of the change that took over at least half of the old
   text, counted in runs of three words. It reads `intent-changed` there. The follow-up
   names both places, and confirming it rewrites the anchor.
+- A section that only gave sentences to other sections, word for word, reads
+  `intent-changed` too, because a sentence can mean something else under another heading.
+  Everything it still says was confirmed. So its follow-up is an `info`, names where the
+  sentences went, and has the confirmation ready. The same holds for a link on a whole
+  document, and on a section with others below it.
+- That takes a text with nothing new in it: no sentence, no heading below its own, and no
+  line of code. What stayed is in its old order, and somebody had confirmed the text the
+  change began with. Only git still shows that text.
 - A section that has the old text only together with the ones below it takes it over when
   it is about as much that text as the other way around. A page the sentences are
   scattered over takes over nothing.
@@ -333,6 +341,7 @@ A candidate is a file that probably implements a section, or a section a file pr
 implements. No model finds them. These reasons count, and the best candidates come first:
 
 - The section names the file in a code span, e.g. `limits.rs`.
+- The change moved a sentence here from a section the file is linked to.
 - [The change](#the-change) edited both, and few files and sections besides.
 - The file contains a name the section writes in a code span, e.g. `doc-too-large`. A
   name that many files contain says nothing.
@@ -459,8 +468,14 @@ Some follow-ups group what one edit left open, so a large change stays readable:
   [name](#candidates). `do` says that these files are a guess.
 - That `call` quotes the passage the change added to a section with other text, so the link
   does not claim the rest. With more than two such passages it names the section.
-- A `call` that confirms is there only when text and code both changed. Where the code did
-  not change, `do` names both ways out.
+- A sentence that moved is not new, but the link of the section it left stays behind. When
+  nothing covers the sentence in its new place, `unimplemented` is an `info` that names the
+  section it left, and its `call` links the code of that section. More than ten files are
+  no `call`. An agent that had to look for this code linked the wrong file first.
+  `unallocated-intent` does not repeat it.
+- A `call` that confirms is there only when text and code both changed, or when the section
+  only [gave sentences away](#status). Where else the code did not change, `do` names both
+  ways out.
 - `dependency-rule` is one per file and target component.
 - `broken-link` is one per document or heading that is missing, and names the sections
   that link to it.
@@ -477,10 +492,12 @@ where the text changed.
 - Recording a link confirms it. Files and tests of it that are gone give way to the new
   ones.
 - `confirm: change` confirms every link whose text and code the change both edited. The
-  agent worked on both sides. It also confirms a link whose text or files only moved.
-  Editing a test alone does not answer a changed intent.
+  agent worked on both sides. It also confirms a link whose text or files only moved, and
+  one whose section only [gave sentences away](#status). Editing a test alone does not
+  answer a changed intent.
 - `confirm: change` leaves a link whose intent changed while its code did not. Someone
-  has to look at the code once. It is confirmed by id.
+  has to look at the code once. It is confirmed by id. `notes` names the places it left,
+  because an agent once took them for confirmed.
 - It also leaves a link whose code alone changed, because nobody has to vouch for it
   ([status](#status)).
 - The change holds every edit of the working tree, also the edits of somebody else who
@@ -490,9 +507,9 @@ where the text changed.
 - `confirm: [...]` takes link ids, anchors, files, and follow-up ids. A file confirms
   every link that names it, and a section every link at it or below it.
 - A linked file can have changed before this change too, after somebody last confirmed the
-  link. The confirmation covers that older edit as well. `notes` then names the file, and the
-  git command that shows the edit, so the agent knows what else it vouched for. Only a
-  repository that holds the links can tell.
+  link. The confirmation covers that older edit as well. `notes` then names the place, the
+  file, and the git command that shows the commits since that confirmation, so the agent
+  knows what else it vouched for. Only a repository that holds the links can tell.
 - A requirement that only the ledger binds is confirmed the same ways, and by its id. That
   records a link with the files and tests of its row
   ([existing bindings](#existing-bindings)). A row that reads `current` needs none.

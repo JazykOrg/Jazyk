@@ -909,7 +909,8 @@ nothing.
 - `--component COMPONENT=GLOB[,GLOB...]`: map a component to source paths. The component is
   an entity, or the design section that describes it. Repeatable.
 - `--confirm change|ID|SECTION|FILE`: confirm the links whose text and code the change both
-  edited, or one link, section, or follow-up, or every link of a file. Repeatable.
+  edited or whose text only moved, or one link, section, or follow-up, or every link of a
+  file ([confirming](../compiler/trace.md#confirming)). Repeatable.
 - `--unlink ID[=FILE,...]`: remove a link or a mapping, or only the named files, tests, or
   paths of it. Repeatable.
 - `--ask INTENT=QUESTION`: leave a question about a section for a person

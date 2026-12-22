@@ -453,6 +453,86 @@ fn a_section_of_moved_sentences_asks_for_no_skill() {
     assert_eq!(after(&longer, true), (covered, false));
 }
 
+// A batch that has nothing to extract carries the short contract. One section that says
+// something new brings the full one, which stands for the short one from then on.
+// Mirrors docs/compiler/goals/reconcile-section.md#nothing-new.
+#[test]
+fn a_batch_of_moved_sentences_carries_the_short_contract() {
+    use crate::session::{contract_keys, initial_loaded, preview, session_prompt_elided};
+    use crate::session::{Delivered, ProjectBlock, Protocol};
+    const SHORT: &str = "This goal checks one section after an edit";
+    const FULL: &str = "This goal reconciles one section";
+    let gathered = |more: &str| {
+        let text = PLAN.replace(&format!("{SPAN}\n"), "");
+        let mut s = read_planner();
+        let text = format!("{text}\n## Night\n\n{SPAN}\n\n## Screen\n\n{more}");
+        s.sync_docs(&parsed(&[("plan.md", &text)]));
+        let goals = board(&s).goals.into_iter();
+        let read = goals.filter(|g| g.kind == "reconcile-section");
+        (read.collect::<Vec<Goal>>(), s)
+    };
+    let forms = |prompt: &str| (prompt.matches(SHORT).count(), prompt.matches(FULL).count());
+    // The new section, and the one that lost the last sentence the graph quotes.
+    let (moved, s) = gathered("");
+    assert_eq!(moved.len(), 2);
+    assert_eq!(forms(&preview(&s, &moved)), (1, 0));
+    let short = contract_keys(&s, &moved);
+    let (both, news) = gathered("The screen is dark at night.\n");
+    assert_eq!(both.len(), 3);
+    assert_eq!(forms(&preview(&news, &both)), (0, 1));
+    let full = contract_keys(&news, &both);
+
+    let later = |store: &Store, goals: &[Goal], kinds: &BTreeSet<String>| {
+        let (loaded, skills) = initial_loaded(store, goals);
+        let block = ProjectBlock::compute(store, goals, "auto");
+        let read = Delivered {
+            kinds: kinds.clone(),
+            ..Default::default()
+        };
+        let protocol = Protocol::Serving;
+        let prompt = session_prompt_elided(store, goals, &loaded, &skills, &block, &read, protocol);
+        forms(&prompt)
+    };
+    assert_eq!(later(&s, &moved, &full), (0, 0));
+    assert_eq!(later(&s, &moved, &short), (0, 0));
+    assert_eq!(later(&news, &both, &short), (0, 1));
+}
+
+// A statement says what its sentence left to the heading above it. Under another heading
+// only the quote still stands, so the goal names the words.
+// Mirrors docs/compiler/goals/reconcile-section.md#hints.
+#[test]
+fn a_statement_with_the_words_of_its_old_heading_is_pointed_out() {
+    const HELD: &str = "A reminder that was held back fires when they end.";
+    let hints = |heading: &str, statement: &str| {
+        let mut s = read_planner();
+        let mut held = req_at("plan.md", "/planner/quiet-hours", HELD);
+        held.statement = statement.into();
+        s.graph.requirements.insert("req:held".into(), held);
+        let text = PLAN.replace(&format!("{SPAN}\n"), "");
+        let text = text.replace(&format!("{HELD}\n"), "");
+        let text = format!("{text}\n## {heading}\n\n{SPAN} {HELD}\n");
+        s.sync_docs(&parsed(&[("plan.md", &text)]));
+        let goals = board(&s).goals.into_iter();
+        let place = format!("plan.md#/planner/{}", crate::ids::slug(heading));
+        let goal = goals.into_iter().find(|g| g.target == place).unwrap();
+        let moved = goal.hints.iter().any(|h| h.ends_with("req:held, req:span"));
+        assert!(moved, "{:?}", goal.hints);
+        let told = goal.hints.into_iter();
+        told.filter(|h| h.contains("in the statement of"))
+            .collect::<Vec<_>>()
+    };
+    let borrowed = "A held back reminder fires at the end of the quiet hours.";
+    let told = hints("Night", borrowed);
+    assert_eq!(told.len(), 1, "{told:?}");
+    // The other sentence says the words itself.
+    let begins = "\"quiet hours\" in the statement of req:held came from";
+    assert!(told[0].starts_with(begins), "{told:?}");
+    assert!(hints("Hours that are quiet", borrowed).len() == 1);
+    assert!(hints("Quiet hour rules", borrowed).is_empty());
+    assert!(hints("Night", "A held back reminder fires later.").is_empty());
+}
+
 // The mark says that the section is in the graph. Without its last quote nothing shows that,
 // so somebody reads what is left and sees where the requirement went.
 // Mirrors docs/compiler/goals/reconcile-section.md#hints.

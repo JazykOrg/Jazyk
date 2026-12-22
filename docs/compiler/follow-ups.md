@@ -72,13 +72,13 @@ or a warning that the change opened ([strict check](../frontends/cli.md#strict-c
 
 | Kind | Severity | Exists while |
 |---|---|---|
-| `intent-changed` | warning | a linked section or requirement changed and its linked code did not. A section whose text [moved with other words](./trace.md#status) counts as changed. `info` when the change edited both and nobody confirmed the link yet. |
+| `intent-changed` | warning | a linked section or requirement changed and its linked code did not. A section whose text [moved with other words](./trace.md#status) counts as changed. `info` when the change edited both and nobody confirmed the link yet, or when the section only [gave sentences](./trace.md#status) to other ones. |
 | `code-changed` | info | the change edited a linked source file, and the linked text did not change. It asks for no record ([status](./trace.md#status)). |
 | `intent-gone` | error | a link names a section, quote, or requirement that no longer exists. `info` when the linked files are gone too. When the change edited them, the `unlink` stands ready in its `call`. For a [ledger row](./trace.md#existing-bindings): its sentence is gone and its code is as it was. |
 | `code-gone` | error | a link names a file that no longer exists, whether its text changed or not |
 | `test-gone` | warning | a link names a test that its test file no longer contains |
 | `unlinked-change` | warning | the change edited source files that no link and no component covers |
-| `unimplemented` | warning | the change added or rewrote sections that no link covers |
+| `unimplemented` | warning | the change added or rewrote sections that no link covers. `info` when they only took over sentences of a linked section ([sync](./trace.md#sync)). |
 | `untested` | info | a link the change touched names no test |
 | `failing-test` | error | a linked test failed when it last ran |
 | `broken-link` | warning | a document links to a document or a heading that does not exist ([links between documents](./trace.md#links-between-documents)) |
@@ -284,7 +284,7 @@ elsewhere: 4
   scope `change`.
 - A follow-up belongs to the change when the change touched what it is about: its
   section, a linked file, or the stored file of its link, its mapping, or a node it
-  names.
+  names. A section below its section counts too, also one the change took away.
 - A finding of a section the change touched can be older than the change. When git tracks
   the graph and the stored finding did not change, it reads `before: true`. It is listed
   after the change's own. `counts` keeps it apart, under `before`. The

@@ -26,6 +26,13 @@ pub(crate) const BLOCKS: crate::payload::Fragments =
         "/payloads/goals/prompts/session/session-blocks.md.mustache"
     )));
 
+// What a section goal asks for when an edit only moved or deleted sentences.
+// Mirrors docs/compiler/goals/reconcile-section.md#nothing-new.
+const NOTHING_NEW: &str = include_str!(concat!(
+    env!("OUT_DIR"),
+    "/payloads/goals/prompts/goals/reconcile-section-nothing-new.md"
+));
+
 // The protocol line; {target} is the batch id.
 const WORKER_PROTOCOL: &str = include_str!(concat!(
     env!("OUT_DIR"),
@@ -329,39 +336,60 @@ pub struct Delivered {
     #[serde(default)]
     pub generation_contract: bool,
     pub skills: BTreeSet<String>,
-    // The goal kinds whose contract it read, each in the form of `contract_key`.
+    // The goal kinds whose contract it read, each by its `Form::key`.
     #[serde(default)]
     pub kinds: BTreeSet<String>,
 }
 
-// The contract of a goal kind as a batch states it: the one of a section also covers
-// whole-file inputs when the batch holds one.
-fn contract_key(kind: &str, include_blob: bool) -> String {
-    match kind == "reconcile-section" && include_blob {
-        true => format!("{kind}+blob"),
-        false => kind.to_string(),
-    }
+const SECTION: &str = "reconcile-section";
+
+// How much of the contract of a section goal a batch needs. Each form says what the ones
+// before it say. Every other kind has one contract.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum Form {
+    // An edit only moved or deleted sentences in the sections of the batch.
+    NothingNew,
+    Prose,
+    // The batch reads a whole file, or a section that is gone.
+    Blob,
 }
 
-// Whether a batch reads a whole file, or a section that is gone.
-fn reads_blob(store: &Store, batch: &[Goal]) -> bool {
-    batch
-        .iter()
-        .filter(|goal| goal.kind == "reconcile-section")
-        .any(|goal| {
-            crate::model::split_section_ref(&goal.target)
-                .and_then(|(doc, section)| store.docs.get(&doc)?.sections.get(&section))
-                .is_none_or(|section| section.kind == "blob")
-        })
+impl Form {
+    fn of(store: &Store, batch: &[Goal]) -> Form {
+        let mut form = Form::NothingNew;
+        for goal in batch.iter().filter(|goal| goal.kind == SECTION) {
+            let section = crate::model::split_section_ref(&goal.target)
+                .and_then(|(doc, section)| store.docs.get(&doc)?.sections.get(&section));
+            if section.is_none_or(|section| section.kind == "blob") {
+                return Form::Blob;
+            }
+            if form == Form::NothingNew && goals::has_news(store, &goal.target) {
+                form = Form::Prose;
+            }
+        }
+        form
+    }
+
+    fn key(self, kind: &str) -> String {
+        match self {
+            Form::NothingNew if kind == SECTION => format!("{kind}+nothing-new"),
+            Form::Blob if kind == SECTION => format!("{kind}+blob"),
+            _ => kind.to_string(),
+        }
+    }
+
+    // Whether an agent read what this form says.
+    fn is_told(self, kind: &str, delivered: &Delivered) -> bool {
+        [Form::NothingNew, Form::Prose, Form::Blob]
+            .into_iter()
+            .any(|form| form >= self && delivered.kinds.contains(&form.key(kind)))
+    }
 }
 
 // The goal contracts a batch's prompt delivers.
 pub fn contract_keys(store: &Store, batch: &[Goal]) -> BTreeSet<String> {
-    let include_blob = reads_blob(store, batch);
-    batch
-        .iter()
-        .map(|g| contract_key(&g.kind, include_blob))
-        .collect()
+    let form = Form::of(store, batch);
+    batch.iter().map(|g| form.key(&g.kind)).collect()
 }
 
 // The elided form the MCP serving uses after a serving's first batch: the agent
@@ -418,7 +446,7 @@ pub fn session_prompt_elided(
     // The contract paragraph renders once per kind, under the first goal of that kind;
     // later goals of the kind point at it. Mirrors docs/compiler/sessions.md#the-prompt.
     let mut contracted: BTreeSet<String> = BTreeSet::new();
-    let include_blob = reads_blob(store, batch);
+    let form = Form::of(store, batch);
     // Review evidence is per goal, so its hints always render.
     let mut hinted: BTreeSet<String> = BTreeSet::new();
     for g in batch {
@@ -436,24 +464,23 @@ pub fn session_prompt_elided(
         if let Some(k) = goals::kind(&g.kind) {
             let paragraph = k.prompt().trim();
             if !paragraph.is_empty() {
-                if delivered
-                    .kinds
-                    .contains(&contract_key(&g.kind, include_blob))
-                {
+                if form.is_told(&g.kind, delivered) {
                     if contracted.insert(g.kind.clone()) {
                         s.push_str(&item("goal-contract-delivered", &[("kind", &g.kind)]));
                     }
                 } else if contracted.insert(g.kind.clone()) {
                     let rendered;
-                    let paragraph = if g.kind == "reconcile-section" {
+                    let paragraph = if g.kind != SECTION {
+                        paragraph
+                    } else if form == Form::NothingNew {
+                        NOTHING_NEW.trim()
+                    } else {
                         rendered = crate::payload::render_mustache(
                             paragraph,
-                            &serde_json::json!({ "include_blob": include_blob }),
+                            &serde_json::json!({ "include_blob": form == Form::Blob }),
                         )
                         .expect("valid embedded reconcile-section prompt");
                         rendered.as_str()
-                    } else {
-                        paragraph
                     };
                     for line in paragraph.lines() {
                         s.push_str("  ");

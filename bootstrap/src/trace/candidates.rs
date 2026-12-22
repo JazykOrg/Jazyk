@@ -201,6 +201,10 @@ impl World {
         for file in self.files_named_at(doc, part) {
             cases.add(&file, NAMES_IT, || TEXT.get("because-names-it").into());
         }
+        let left = self.files_of_links(&self.took_over(doc, part).links);
+        for file in left.iter().filter(|f| !is_test(f)) {
+            cases.add(file, NAMES_IT, || TEXT.get("because-linked-before").into());
+        }
         let edited = self.change.how(doc, &part.section).is_some();
         if let Some(weight) = self.change_weight().filter(|_| edited) {
             for file in self.changed_code() {

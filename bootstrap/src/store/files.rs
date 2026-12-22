@@ -299,15 +299,19 @@ pub(crate) fn read_side<T: serde::de::DeserializeOwned + Send>(
     (items, errors)
 }
 
+pub(crate) fn side_file(dir: &Path, id: &str) -> PathBuf {
+    dir.join(format!("{}.yaml", node_stem(id).0))
+}
+
 pub(crate) fn write_side<T: Serialize>(dir: &Path, id: &str, item: &T) -> Result<(), String> {
-    let path = dir.join(format!("{}.yaml", node_stem(id).0));
+    let path = side_file(dir, id);
     write_yaml(&path, &node_value(id, item))
         .map_err(|e| format!("cannot write {}: {}", path.display(), e))
 }
 
 // Whether the item was there.
 pub(crate) fn remove_side(dir: &Path, id: &str) -> Result<bool, String> {
-    let path = dir.join(format!("{}.yaml", node_stem(id).0));
+    let path = side_file(dir, id);
     match crate::vfs::remove_file(&path) {
         Ok(()) => Ok(true),
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(false),

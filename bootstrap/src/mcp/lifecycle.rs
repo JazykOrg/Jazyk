@@ -618,7 +618,11 @@ impl McpServer {
                 }
             }
             if let Some(message) = gated {
-                v["error"] = json!({"rule": "awaiting-release", "message": message});
+                let error = json!({"rule": "awaiting-release", "message": message});
+                if unnamed && wanted_goals.is_empty() {
+                    return json!({"generation": board.generation, "error": error});
+                }
+                v["error"] = error;
                 return v;
             }
             v["error"] = json!({"rule": "no-ready-batch", "message": match (wanted_batch, wanted_goals.is_empty()) {

@@ -7,10 +7,11 @@ use super::files::is_test;
 use super::items::{self, components_dir, fold, links_dir, Anchor, Link, LinkTest, Mapping};
 use super::links::{Holder, Intent, Status};
 use super::lists::{settle_in, several, strings};
-use super::report::{listed, test_label, Item};
+use super::report::{listed, listed_to, test_label, Item, READ};
 use super::resolve::{Found, Reject};
 use super::world::{At, Refusal, World};
 use super::TEXT;
+use crate::followups::Severity;
 use crate::model::hash_hex;
 use crate::project::glob_match;
 use serde_json::{json, Map, Value};
@@ -36,6 +37,8 @@ const CONFIRMED: usize = 20;
 const NEW_FILES: usize = 5;
 // How much of a commit id a command in a reply shows.
 const SHOWN_COMMIT: usize = 10;
+// The most files such a command names.
+const SHOWN_PATHS: usize = 3;
 
 // Records requirements as one conversational graph edit of a set, each by the arguments of
 // `upsert_requirement`. The serving that answers the call supplies it.
@@ -278,6 +281,12 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
         world.settle(&all)?;
     }
     let mine: Vec<&Item> = all.iter().filter(|i| i.change).collect();
+    if strings(&args["confirm"])
+        .iter()
+        .any(|name| name == "change")
+    {
+        note_unconfirmed(&world, &mut books, &mine);
+    }
 
     let mut v = json!({"change": world.change_line()});
     if !asks_nothing {
@@ -334,6 +343,21 @@ fn new_files(world: &World) -> Vec<Value> {
             json!({"component": component, "files": files})
         })
         .collect()
+}
+
+// Say which changed text `confirm: change` left, or it reads as confirmed too.
+// Mirrors docs/compiler/trace.md#confirming.
+fn note_unconfirmed(world: &World, books: &mut Books, mine: &[&Item]) {
+    let waits = |i: &Item| i.f.severity == Severity::Warning && !i.before;
+    let texts = mine.iter().filter(|i| i.f.kind == "intent-changed");
+    let places: BTreeSet<String> = (texts.filter(|i| waits(i)))
+        .map(|i| world.place_named(&i.f.target))
+        .collect();
+    if !places.is_empty() {
+        let places = listed(&places);
+        let note = TEXT.fill("confirm-change-left", &[("places", &places)]);
+        books.notes.push(note);
+    }
 }
 
 // Say where each suggested text goes, how code is linked to it, and which confirmed
@@ -478,7 +502,7 @@ fn record_link(
                 .collect();
             if !kept.is_empty() {
                 let place = found.anchor.label();
-                let about = [("place", place.as_str()), ("kept", &listed(&kept))];
+                let about = [("place", place.as_str()), ("kept", &listed_to(READ, &kept))];
                 books.notes.push(TEXT.fill("adds-to", &about));
             }
             link
@@ -800,12 +824,20 @@ fn confirm_row(
 // then, and its path now.
 type Drift = (String, String, String);
 
+// The files of a confirmed link that had changed, by the id it had, and where it stands.
+struct Drifted {
+    set: usize,
+    id: String,
+    at: String,
+    files: BTreeSet<Drift>,
+}
+
 // The changed files of a link the change did not record. The hash of any other can be
 // from within the change, and so can that of a link git does not hold.
-fn drift(world: &World, set: usize, id: &str) -> Vec<Drift> {
+fn drift(world: &World, set: usize, id: &str) -> BTreeSet<Drift> {
     let recorded = |known: &BTreeSet<String>| known.contains(id);
     if world.change.records.as_ref().is_none_or(recorded) {
-        return Vec::new();
+        return BTreeSet::new();
     }
     let link = &world.sets[set].links[id];
     let state = world.state(set, id, link);
@@ -818,20 +850,74 @@ fn drift(world: &World, set: usize, id: &str) -> Vec<Drift> {
         .collect()
 }
 
-// The files that had drifted before the change already.
-fn edited_before(world: &World, drifted: &BTreeSet<Drift>) -> BTreeSet<String> {
-    let paths: BTreeSet<String> = drifted.iter().map(|(path, ..)| path.clone()).collect();
-    let before = world.hashes_before(&paths.into_iter().collect::<Vec<_>>());
+// Keep the files that had drifted before the change already.
+fn edited_before(world: &World, mut drifted: Vec<Drifted>) -> Vec<Drifted> {
+    let files = drifted.iter().flat_map(|d| &d.files);
+    let before = world.hashes_before(&files.map(|(path, ..)| path.clone()).collect());
+    for d in &mut drifted {
+        let differs = |(path, hash, _): &Drift| before.get(path).is_some_and(|was| was != hash);
+        d.files.retain(differs);
+    }
+    drifted.retain(|d| !d.files.is_empty());
     drifted
-        .iter()
-        .filter(|(path, hash, _)| before.get(path).is_some_and(|was| was != hash))
-        .map(|(_, _, now)| now.clone())
-        .collect()
+}
+
+// The commit that wrote the oldest of some links. What happened to their files came after
+// it, unless one of them was not what its link recorded there already.
+fn confirmed_in(world: &World, older: &[Drifted]) -> Option<String> {
+    if older.len() > READ {
+        return None;
+    }
+    let mut drifted: BTreeMap<String, &BTreeSet<Drift>> = BTreeMap::new();
+    for d in older {
+        let dir = links_dir(world.sets[d.set].out());
+        let file = crate::store::side_file(&dir, &d.id);
+        let file = file.strip_prefix(&world.root).ok()?.to_string_lossy();
+        drifted.insert(file.replace('\\', "/"), &d.files);
+    }
+    let commits = world.last_writes(&drifted.keys().cloned().collect())?;
+    for (commit, links) in &commits {
+        let files = links.iter().flat_map(|link| drifted[link]);
+        let paths = files.clone().map(|(path, ..)| path.clone()).collect();
+        let had = world.hashes_in(commit, &paths);
+        if files
+            .clone()
+            .any(|(path, hash, _)| had.get(path) != Some(hash))
+        {
+            return None;
+        }
+    }
+    commits.last().map(|(commit, _)| commit.clone())
+}
+
+// Name the older edits a confirmation covers, and the command that shows them.
+// Mirrors docs/compiler/trace.md#confirming.
+fn note_older(world: &World, books: &mut Books, older: &[Drifted]) {
+    let places: BTreeSet<&str> = older.iter().map(|d| d.at.as_str()).collect();
+    let files: BTreeSet<&str> = (older.iter().flat_map(|d| &d.files))
+        .map(|(_, _, now)| now.as_str())
+        .collect();
+    let short = |commit: &str| commit.chars().take(SHOWN_COMMIT).collect::<String>();
+    let base = short(world.change.diff.commit.as_deref().unwrap_or("HEAD"));
+    let commits = match confirmed_in(world, older) {
+        Some(since) => format!("{}..{base}", short(&since)),
+        None => base,
+    };
+    let paths: Vec<&str> = files.iter().take(SHOWN_PATHS).copied().collect();
+    books.notes.push(TEXT.fill(
+        "confirmed-older-edits",
+        &[
+            ("places", &listed(&places)),
+            ("files", &listed(&files)),
+            ("commits", &commits),
+            ("paths", &paths.join(" ")),
+        ],
+    ));
 }
 
 fn confirm(world: &mut World, books: &mut Books, what: &Value) {
     let names = strings(what);
-    let mut drifted: BTreeSet<Drift> = BTreeSet::new();
+    let mut drifted: Vec<Drifted> = Vec::new();
     for (i, name) in names.iter().enumerate() {
         let item = format!("confirm[{i}]");
         let named = if name == "change" {
@@ -846,10 +932,15 @@ fn confirm(world: &mut World, books: &mut Books, what: &Value) {
                         // An earlier item of the call may have moved it.
                         Holder::Link(set, id) if !world.sets[set].links.contains_key(&id) => {}
                         Holder::Link(set, id) => {
-                            let seen = drift(world, set, &id);
+                            let files = drift(world, set, &id);
                             let result = confirm_link(world, books, set, &id);
-                            if result.is_ok() {
-                                drifted.extend(seen);
+                            if let Ok(Agreed { at, .. }) = &result {
+                                drifted.push(Drifted {
+                                    set,
+                                    id: id.clone(),
+                                    at: at.clone(),
+                                    files,
+                                });
                             }
                             books.agree(if name == "change" { &id } else { &item }, set, result);
                         }
@@ -864,28 +955,18 @@ fn confirm(world: &mut World, books: &mut Books, what: &Value) {
             Err(why) => books.rejected.push(why.to_value(&item)),
         }
     }
-    let older = edited_before(world, &drifted);
+    let older = edited_before(world, drifted);
     if !older.is_empty() {
-        let files = listed(&older);
-        let base = world.change.diff.commit.as_deref().unwrap_or("HEAD");
-        let base: String = base.chars().take(SHOWN_COMMIT).collect();
-        let paths: Vec<&str> = older.iter().take(3).map(String::as_str).collect();
-        books.notes.push(TEXT.fill(
-            "confirmed-older-edits",
-            &[
-                ("files", &files),
-                ("base", &base),
-                ("paths", &paths.join(" ")),
-            ],
-        ));
+        note_older(world, books, &older);
     }
     if !names.is_empty() && !books.done.contains_key("confirmed") {
         books.done.insert("confirmed".into(), json!(0));
     }
 }
 
-// The links whose text and code the change both edited, and the ones whose text or files
-// only moved. Nobody has to vouch for a link whose code alone changed.
+// The links whose text and code the change both edited, the ones whose text or files only
+// moved, and the ones whose text only gave some away. Nobody has to vouch for a link whose
+// code alone changed.
 fn worked_on(world: &World) -> Vec<Holder> {
     let rows = world.rows_worked_on();
     world
@@ -896,7 +977,9 @@ fn worked_on(world: &World) -> Vec<Holder> {
                 return false;
             }
             match state.intent {
-                Intent::Changed => world.edited_both(*set, link, &state),
+                Intent::Changed => {
+                    world.edited_both(*set, link, &state) || world.gave_away(link, &state).is_some()
+                }
                 Intent::Same => {
                     !state.moved.is_empty()
                         || (link.requirement.is_none()

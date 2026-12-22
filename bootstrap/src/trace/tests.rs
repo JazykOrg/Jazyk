@@ -830,6 +830,40 @@ fn a_dismissal_can_be_withdrawn_and_goes_with_its_follow_up() {
     assert_eq!(std::fs::read_dir(&kept).map_or(0, |d| d.count()), 0);
 }
 
+// Without an answer in time nobody knows the change. A project without git, a branch without
+// new files, and text that nobody waits for would all be guesses.
+// Mirrors docs/compiler/trace.md#the-change.
+#[test]
+fn an_answer_of_git_that_comes_too_late_is_refused() {
+    use super::change::from_git::{in_time, read, read_old_docs, waiting};
+    use crate::git::{Git, PATIENCE};
+    let s = Sample::new("late-git");
+    s.edit("docs/product.md", "ten minutes", "five minutes");
+    let hasty = || Git::new(&s.root, std::time::Duration::ZERO);
+    assert_eq!(read(&hasty(), None).unwrap_err().rule, "git-failed");
+    assert_eq!(read(&hasty(), Some("main")).unwrap_err().rule, "git-failed");
+    let patient = Git::new(&s.root, PATIENCE);
+    let mut diff = read(&patient, None).unwrap().unwrap();
+    assert_eq!(diff.paths.len(), 1);
+    let any = |_: &str| true;
+    let git = hasty();
+    assert!(waiting(&git, &diff, any, any).is_none());
+    assert_eq!(in_time(&git).unwrap_err().rule, "git-failed");
+    let git = hasty();
+    read_old_docs(&git, &mut diff, any);
+    assert_eq!(in_time(&git).unwrap_err().rule, "git-failed");
+    // A question that fails in time has its answer.
+    assert_eq!(
+        read(&patient, Some("nowhere")).unwrap_err().rule,
+        "unknown-base"
+    );
+    assert!(in_time(&patient).is_ok());
+    let bare = Sample::bare("late-git-none");
+    assert!(read(&Git::new(&bare.root, PATIENCE), None)
+        .unwrap()
+        .is_none());
+}
+
 #[test]
 fn without_git_the_change_is_what_differs_from_the_last_sync() {
     let s = Sample::bare("no-git");

@@ -243,12 +243,12 @@ fn doc_hint_lines(
             .to_string()
     } else if known_count == 0 {
         format!(
-            "no known entity is named in the document; {} in the graph; search before creating",
+            "no known entity is named in the document; the graph has {} in all; search before creating",
             store.graph.entities.len()
         )
     } else {
         format!(
-            "{} known entities named in the document: {}; {} in the graph; search before creating",
+            "{} known entities named in the document: {}; the graph has {} in all; search before creating",
             known_count,
             known.join(", "),
             store.graph.entities.len()
@@ -565,9 +565,16 @@ fn lists_above<'a>(
 
 // The words a moved requirement or one of its criteria took from the heading its sentence
 // left, each with the ID whose statement says them: the heading, or the name of an entity
-// that holds it and more. The sentence does not say them, and no heading of its new place
-// does. Mirrors docs/compiler/goals/reconcile-section.md#hints.
-fn borrowed_words(store: &Store, id: &str, from: &str, to: &str) -> Vec<(String, String)> {
+// that holds it and more. The sentence does not say them, nor one that moved along with it,
+// and no heading of its new place does.
+// Mirrors docs/compiler/goals/reconcile-section.md#hints.
+fn borrowed_words(
+    store: &Store,
+    id: &str,
+    along: &[&str],
+    from: &str,
+    to: &str,
+) -> Vec<(String, String)> {
     let heading = from.rsplit(['/', '#']).next().unwrap_or_default();
     let heading = heading.replace('-', " ");
     let content = |heading: &str| stems(heading).iter().any(|w| store::is_content_token(w));
@@ -592,7 +599,9 @@ fn borrowed_words(store: &Store, id: &str, from: &str, to: &str) -> Vec<(String,
         let mut said = phrases.iter().filter(|words| says(statement, words));
         said.find(unsaid).cloned()
     };
-    let quotes: Vec<&SourceRef> = r.sources.iter().collect();
+    let along = along.iter().flat_map(|id| store.graph.quotes_of(id));
+    let along = along.filter(|s| s.doc == doc && s.section == section);
+    let quotes: Vec<&SourceRef> = r.sources.iter().chain(along).collect();
     let mut words = Vec::from_iter(took(&r.statement, &quotes).map(|w| (w, id.to_string())));
     for id in store.criteria_of(id) {
         let criterion = &store.graph.criteria[&id];
@@ -605,6 +614,24 @@ fn borrowed_words(store: &Store, id: &str, from: &str, to: &str) -> Vec<(String,
         words.extend(took(&criterion.statement, &quotes).map(|w| (w, id)));
     }
     words
+}
+
+// A text cut to a width. One that is longer starts a few words before it differs from the
+// other, because its beginning alone would read the same.
+// Mirrors docs/compiler/goals/reconcile-section.md#hints.
+fn from_difference(text: &str, other: &str, width: usize) -> String {
+    const BEFORE: usize = 3;
+    if text.chars().count() <= width {
+        return text.into();
+    }
+    let words: Vec<&str> = text.split_whitespace().collect();
+    let same = (words.iter().zip(other.split_whitespace()))
+        .take_while(|(a, b)| *a == b)
+        .count();
+    match same.saturating_sub(BEFORE) {
+        0 => truncate(text, width),
+        cut => format!("…{}", truncate(&words[cut..].join(" "), width)),
+    }
 }
 
 // The sentences an edit added to a section or changed in it that nothing accounts for:
@@ -1022,7 +1049,13 @@ impl GoalKind for ReconcileSection {
                         let of = |key: &str| m[key].as_str().unwrap_or_default().to_string();
                         let mut anchor = of("anchor");
                         if list == "movedHere" {
-                            for (words, id) in borrowed_words(store, &anchor, &of(other), &full) {
+                            let along: Vec<&str> = (moved.iter())
+                                .filter(|along| along[other] == m[other])
+                                .filter_map(|along| along["anchor"].as_str())
+                                .collect();
+                            let from = of(other);
+                            for (words, id) in borrowed_words(store, &anchor, &along, &from, &full)
+                            {
                                 borrowed.entry(words).or_default().push(id);
                             }
                             let criteria = store.criteria_of(&anchor);
@@ -1115,15 +1148,18 @@ impl GoalKind for ReconcileSection {
             // What stands nearest to a quote that is gone. A flagged quote still locates.
             let was = |s: Option<&SourceRef>| {
                 let quote = s.map_or("", |s| s.quote.as_str());
-                let mut was = format!("\"{}\"", truncate(quote, 60));
                 let sentences = || sentences.get_or_init(|| crate::md::sentences(&sec.raw));
                 let near = s
                     .filter(dead)
                     .and_then(|s| crate::trace::version_of(&s.quote, sentences()));
-                if let Some(near) = near {
-                    was.push_str(&format!(", nearest now \"{}\"", truncate(near, 240)));
+                match near {
+                    None => format!("\"{}\"", truncate(quote, 60)),
+                    Some(near) => format!(
+                        "\"{}\", nearest now \"{}\"",
+                        from_difference(quote, near, 60),
+                        from_difference(near, quote, 240)
+                    ),
                 }
-                was
             };
             for a in &stale {
                 let owes =

@@ -409,7 +409,7 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
             COMMON_OUT
         ),
         "sync" => format!(
-            "usage: jazyk sync [--link INTENT=FILE[,FILE...]]... [--component NAME=GLOB[,GLOB...]]...\n                  \
+            "usage: jazyk sync [--link INTENT=FILE[,FILE...]]... [--component COMPONENT=GLOB[,GLOB...]]...\n                  \
              [--confirm change|ID|SECTION|FILE]... [--unlink ID[=FILE,...]]...\n                  \
              [--ask INTENT=QUESTION]... [--propose SECTION=TEXT]... [--authored SECTION]...\n                  \
              [--input FILE] [--dry-run] [--base REF] [--json]\n\n\
@@ -419,7 +419,8 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              --link INTENT=FILE      link a section (doc.md#section), a document, or a\n                          \
              requirement to files, beside the ones it is linked to; a test\n                          \
              file is recorded as a test, and FILE::NAME as one test in it\n  \
-             --component NAME=GLOB   map a component to the source paths it owns; NAME is an\n                          \
+             --component COMPONENT=GLOB\n                          \
+             map a component to the source paths it owns; it is an\n                          \
              entity, or the design section that describes the component\n  \
              --confirm change|ID     say that the code implements the text as both stand:\n                          \
              every link whose text and code this change edited, one link,\n                          \
@@ -431,9 +432,9 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              person owns\n  \
              --authored SECTION      say that you wrote a section of a document a person\n                          \
              owns, so they are asked to review it\n  \
-             --input FILE            the arguments of the sync tool as YAML or JSON, for\n                          \
-             quotes, test results, requirements, and suggestions that replace\n                          \
-             a text; - reads standard input\n  \
+             --input FILE            the arguments of the sync tool as YAML or JSON: all that\n                          \
+             the options say, and quotes, test results, requirements, and\n                          \
+             suggestions that replace a text; - reads standard input\n  \
              --dry-run               say what would be recorded and write nothing\n  \
              --base REF              the branch or commit the change is compared with\n  \
              --json                  the reply of the sync tool instead of text\n\
@@ -444,6 +445,10 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              quote: The editor expands each group into its members.\n      \
              files: [src/attendees.go]\n      \
              tests: [{{path: src/attendees_test.go, name: TestExpand, result: pass}}]\n  \
+             components:\n    \
+             - component: design.md#attendees\n      \
+             paths: [src/attendees/]\n  \
+             confirm: change\n  \
              suggestions:\n    \
              - section: calendar.md#reminders\n      \
              old_text: Reminders fire ten minutes before the event.\n      \

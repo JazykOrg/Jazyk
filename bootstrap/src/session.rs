@@ -29,5 +29,7 @@ pub use prompt::{
     ProjectBlock, Protocol,
 };
 pub use skills::{skill_for_target, skill_payload, SkillEntry, SkillLoad, SkillState, SKILLS};
+#[cfg(test)]
+pub(crate) use small_batch::CONTRACT as SMALL_BATCH;
 pub use small_batch::{is_small, joins};
 pub use trace::{Trace, TraceEvent, TraceLevel, TraceSink};

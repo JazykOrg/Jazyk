@@ -17,7 +17,7 @@ fn ids(list: &Value) -> Vec<String> {
         .collect()
 }
 
-fn refused(server: &McpServer, name: &str, arguments: Value) -> Value {
+pub(super) fn refused(server: &McpServer, name: &str, arguments: Value) -> Value {
     let reply = server
         .handle("tools/call", &json!({"name": name, "arguments": arguments}))
         .unwrap();

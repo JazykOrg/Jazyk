@@ -10,6 +10,8 @@ use super::TEXT;
 use crate::document_sets::{included, Workspace};
 use crate::followups::FollowUp;
 use crate::gen::Ledger;
+#[cfg(not(target_arch = "wasm32"))]
+use crate::git::{Git, PATIENCE};
 use crate::md;
 use crate::model::{hash_hex, Diagnostic, Section};
 use crate::project::Project;
@@ -365,7 +367,9 @@ impl World {
         let local = local_dir(at.root, &sets);
         let mut baseline = Baseline::load(&local);
         #[cfg(not(target_arch = "wasm32"))]
-        let git = change::from_git::read(at.root, at.base)?;
+        let asked = Git::new(at.root, PATIENCE);
+        #[cfg(not(target_arch = "wasm32"))]
+        let git = change::from_git::read(&asked, at.base)?;
         #[cfg(target_arch = "wasm32")]
         let git: Option<change::Diff> = None;
         if git.is_none() && at.base.is_some() {
@@ -398,7 +402,8 @@ impl World {
         let diff = match git {
             #[cfg(not(target_arch = "wasm32"))]
             Some(mut diff) => {
-                change::from_git::read_old_docs(at.root, &mut diff, is_doc);
+                change::from_git::read_old_docs(&asked, &mut diff, is_doc);
+                change::from_git::in_time(&asked)?;
                 diff
             }
             #[cfg(target_arch = "wasm32")]
@@ -448,8 +453,9 @@ impl World {
         );
         #[cfg(not(target_arch = "wasm32"))]
         if at.base.is_none() && !sources.is_empty() {
-            if let Some(text) = change::from_git::waiting(at.root, &change.diff, is_doc, is_source)
-            {
+            let text = change::from_git::waiting(&asked, &change.diff, is_doc, is_source);
+            change::from_git::in_time(&asked)?;
+            if let Some(text) = text {
                 change.take_in(text, &docs);
             }
         }
@@ -554,7 +560,8 @@ impl World {
         #[cfg(not(target_arch = "wasm32"))]
         if !paths.is_empty() {
             let paths: Vec<String> = paths.iter().cloned().collect();
-            let old = change::from_git::files_at(&self.root, commit, &paths);
+            let git = Git::new(&self.root, PATIENCE);
+            let old = change::from_git::files_at(&git, commit, &paths);
             let old = paths.into_iter().zip(old);
             let had = old.filter_map(|(path, bytes)| Some((path, hash_of_bytes(&bytes?))));
             return had.collect();
@@ -571,7 +578,7 @@ impl World {
     ) -> Option<Vec<(String, Vec<String>)>> {
         let commit = self.change.diff.commit.as_deref()?;
         #[cfg(not(target_arch = "wasm32"))]
-        return change::from_git::last_writes(&self.root, commit, files);
+        return change::from_git::last_writes(&Git::new(&self.root, PATIENCE), commit, files);
         #[cfg(target_arch = "wasm32")]
         {
             let _ = (commit, files);
@@ -582,7 +589,7 @@ impl World {
     // The subjects of the commits in a range that wrote some files, the latest first.
     pub(super) fn subjects(&self, commits: &str, files: &BTreeSet<&str>) -> Vec<String> {
         #[cfg(not(target_arch = "wasm32"))]
-        return change::from_git::subjects(&self.root, commits, files);
+        return change::from_git::subjects(&Git::new(&self.root, PATIENCE), commits, files);
         #[cfg(target_arch = "wasm32")]
         {
             let _ = (commits, files);

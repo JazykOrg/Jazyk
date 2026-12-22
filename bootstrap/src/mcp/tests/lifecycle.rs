@@ -1029,8 +1029,8 @@ fn stage_runs_several_writes_and_each_stands_alone() {
     assert!(why.contains("upsert_requirement"), "{why}");
     assert_eq!(v["rejected"][2]["error"]["rule"], "bad-args", "{v}");
     assert!(v.get("workId").is_none() && v.get("ownerToken").is_none());
-    let note = v["note"].as_str().unwrap();
-    assert!(note.contains("because an earlier one was"), "{note}");
+    // Each of them says what is wrong with it, and none of them waits for another one.
+    assert!(v.get("note").is_none(), "{v}");
     assert!(!v.to_string().contains("opensRepeated"), "{v}");
 
     // The repaired entry alone is sent again. Nothing reached the store before `done`.
@@ -1074,7 +1074,9 @@ fn done_takes_the_last_writes_of_a_batch() {
     assert_eq!(v["error"]["rule"], "edits-refused", "{v}");
     // Without its entity no requirement stands either.
     let staged = &v["staged"];
-    assert_eq!(staged["rejected"].as_array().unwrap().len(), 3, "{v}");
+    assert_eq!(staged["rejected"].as_array().unwrap().len(), 1, "{v}");
+    let waiting = staged["rejected"][0]["waiting"].as_array().unwrap();
+    assert_eq!(waiting.len(), 2, "{v}");
     assert_eq!(staged["accepted"], 2, "{v}");
     assert!(staged["note"].is_string(), "{v}");
     assert!(staged["status"].is_string(), "{v}");
@@ -1513,7 +1515,7 @@ fn the_replies_of_a_conversation_leave_the_backlog_out() {
         crate::vfs::remove_dir_all(dir).unwrap();
         (staged, done)
     };
-    let (worker, _) = staged(&["compile"]);
+    let (worker, last) = staged(&["compile"]);
     assert!(worker["status"].is_string(), "{worker}");
     let opens = worker["opens"].as_array().unwrap();
     let names = |line: &Value, kind: &str| line.as_str().unwrap().starts_with(kind);
@@ -1527,12 +1529,133 @@ fn the_replies_of_a_conversation_leave_the_backlog_out() {
         quiet.get("status").is_none() && quiet.get("opens").is_none(),
         "{quiet}"
     );
-    let note = done["verdictNote"].as_str().unwrap();
+    // The last reply of a worker counts what the project still has. An agent took such
+    // counts for its own work.
+    let state = last["verdict"].as_str().unwrap();
+    assert!(
+        state.starts_with("converged, ") && state.contains(" blocked"),
+        "{last}"
+    );
+    let note = last["verdictNote"].as_str().unwrap();
     assert!(
         note.contains("; 3 wait for `jazyk release generate`"),
         "{note}"
     );
     assert!(!note.contains("person"), "{note}");
+    assert!(last["overwrites"].is_array(), "{last}");
+    assert_eq!(done["verdict"], "converged", "{done}");
+    let next = done["next"].as_str().unwrap();
+    assert!(
+        next.contains("needs nothing more here; what judges the graph"),
+        "{next}"
+    );
+    for field in [
+        "coveragePct",
+        "verdictNote",
+        "ready",
+        "opened",
+        "openedByKind",
+        "overwrites",
+        "conflictNotices",
+    ] {
+        assert!(done.get(field).is_none(), "{field}: {done}");
+    }
+}
+
+// A refused entity is one refusal. The writes that name it, by its name or its ID, wait for
+// it, and so do the claims of their sections. Then all of them land together.
+// Mirrors docs/compiler/tools.md#compilation-tools.
+#[test]
+fn the_writes_that_name_a_refused_entity_wait_for_it() {
+    let text = "# Shop\n\nA Shopping cart holds items.\n\n## Code\n\nThe Shopping cart module holds the rules of the cart.\n";
+    let (dir, project, server) = served("refused-entity", &[("docs/shop.md", text)], &TALK);
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    call("begin_goals", json!({}));
+    let (shop, code) = ("docs/shop.md#/shop", "docs/shop.md#/shop/code");
+    let (holds, rules) = (
+        "A Shopping cart holds items.",
+        "The Shopping cart module holds the rules of the cart.",
+    );
+    let batch = |note: Option<&str>| {
+        json!({"summary": "read both", "edits": [
+            {"section": shop, "coverage": "covered", "justification": "Its sentence is recorded.",
+             "entities": [{"name": "Shopping cart", "quote": holds}],
+             "requirements": [{"statement": holds, "quote": holds, "entities": ["Shopping cart"]}]},
+            {"section": code, "coverage": "covered", "justification": "Its sentence is recorded.",
+             "entities": [{"name": "Shopping cart module", "note": note, "quote": rules}],
+             "requirements": [{"statement": rules,
+                "quote": rules, "entities": ["shopping cart module", "ent:shopping-cart"]}]},
+            {"tool": "upsert_requirement", "arguments": {
+                "statement": "The rules of the cart stand in a module of their own.",
+                "section": code, "quote": rules, "entities": ["ent:shopping-cart-module"]}},
+            {"tool": "upsert_requirement", "arguments": {
+                "statement": "The rules of the cart stand in a file.",
+                "section": code, "quote": rules, "entities": ["ent:shelf"]}}
+        ]})
+    };
+    let v = super::follow_ups::refused(&server, "done", batch(None));
+    let why = v["error"]["message"].as_str().unwrap();
+    assert!(why.contains("Refused writes: 4, staged: 4."), "{why}");
+    let rejected = v["staged"]["rejected"].as_array().unwrap();
+    assert_eq!(rejected.len(), 2, "{v}");
+    assert_eq!(rejected[0]["error"]["rule"], "near-duplicate", "{v}");
+    assert_eq!(rejected[0]["at"], "entities[0]", "{v}");
+    let waiting = json!([
+        {"edit": 1, "at": "requirements[0]", "tool": "upsert_requirement"},
+        {"edit": 2, "tool": "upsert_requirement"}
+    ]);
+    assert_eq!(rejected[0]["waiting"], waiting, "{v}");
+    // Nobody tried to create this one.
+    assert_eq!(rejected[1]["error"]["rule"], "unknown-id", "{v}");
+    assert_eq!(rejected[1]["edit"], 3, "{v}");
+    let note = v["staged"]["note"].as_str().unwrap();
+    assert!(note.contains("Repair the entity"), "{note}");
+    let results = v["staged"]["results"].as_array().unwrap();
+    assert!(results[0]["goal"].is_string(), "{v}");
+    assert!(results[1].get("goal").is_none(), "{v}");
+    assert!(Store::load(&project.out).graph.entities.is_empty());
+
+    let mut again = batch(Some("the code of the concept"));
+    let edits = again["edits"].as_array_mut().unwrap();
+    edits.remove(0);
+    edits.pop();
+    let v = call("done", again);
+    assert_eq!(v["committed"], true, "{v}");
+    let graph = Store::load(&project.out).graph;
+    assert_eq!(graph.requirements.len(), 3, "{v}");
+    let module = &graph.entities["ent:shopping-cart-module"];
+    assert!(module.distinct_from.contains_key("ent:shopping-cart"));
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// A fact that no document states waits for a person, and the reply of its commit says so.
+// Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+#[test]
+fn a_commit_says_that_its_derived_facts_wait_for_a_person() {
+    let text = "# Shop\n\nA Cart holds items.\n";
+    let (dir, _, server) = served("derived-wait", &[("docs/shop.md", text)], &TALK);
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    call("begin_goals", json!({}));
+    let holds = "A Cart holds items.";
+    let derived = json!({"derived": {"from": ["ent:cart"], "reasoning": "somebody fills it"}});
+    let v = call(
+        "done",
+        json!({"summary": "read it", "edits": [
+            {"section": "docs/shop.md#/shop", "coverage": "covered", "justification": "It is recorded.",
+             "entities": [{"name": "Cart", "quote": holds}],
+             "requirements": [{"statement": holds, "quote": holds, "entities": ["Cart"]}]},
+            {"tool": "upsert_requirement", "arguments": {
+                "statement": "A person fills the Cart.", "entities": ["ent:cart"],
+                "provenance": derived}}
+        ]}),
+    );
+    assert_eq!(v["committed"], true, "{v}");
+    let note = v["ratificationNote"].as_str().unwrap();
+    assert!(
+        note.starts_with("1 derived fact(s) of this commit"),
+        "{note}"
+    );
+    crate::vfs::remove_dir_all(dir).unwrap();
 }
 
 // One edit in two documents opens as one batch, and one `done` commits it. A quote can come

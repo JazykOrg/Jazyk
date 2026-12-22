@@ -507,13 +507,14 @@ Left open, from the [live rounds](../plans/sidecar-compilation.md#live-rounds):
 
 - [ ] A build with models on `f1` and `f2` under the new order of work, measured against the
   last one.
-- [ ] A short extraction method for a handful of sections. The skill is 25k characters, and
-  the contract holds parts that no batch of sections needs (the ledger, tasks, assets).
-  Shorten either only against the [benchmark](./benchmark/benchmark.md).
-- [ ] `begin_goals` repeats in JSON what its instructions say. The diff of a section is there
-  as added lines, as added sentences, and marked in its text.
-- [ ] A batch holds three sections at most, for the rounds of a build's session. An agent over
-  MCP has no such limit and took three batches for five sections.
+- [ ] A short extraction method for the sessions of a build. Only a
+  [small batch](./frontends/mcp.md#a-small-batch) of a conversation has one. The skill is 25k
+  characters, and the contract holds parts that no batch of sections needs (the ledger,
+  tasks, assets). Shorten either only against the [benchmark](./benchmark/benchmark.md).
+- [ ] The JSON of a batch that is not small repeats what its instructions say. The diff of a
+  section is there as added lines, as added sentences, and marked in its text.
+- [ ] A batch that is not small holds three sections at most, for the rounds of a build's
+  session. An agent over MCP that compiles a whole project has no such limit.
 - [ ] `stage` for the sessions of a build. Their toolset is what the benchmark measures.
 - [ ] A cheap look for contradictions between documents within a small compile.
 - [ ] The backlog is mostly pairs. Fewer candidates per requirement would help more than a
@@ -528,10 +529,6 @@ Left open, from the [live rounds](../plans/sidecar-compilation.md#live-rounds):
   searched.
 - [ ] A document that code embeds, e.g. a prompt, shows no source file that embeds it.
 - [ ] A section and one under it that both changed open two follow-ups when both are linked.
-- [ ] Whether placement goals of several documents share a batch.
-  [The goal's page](./compiler/goals/place-anchors.md#readiness) lets a few of them share
-  one. [Batching](./compiler/reconciler.md#batching) says that two documents never do, and
-  the code follows it.
 - [ ] An editor that shows the new fields (links, follow-ups, answers, backlog).
 
 ## Evidence audit (2026-09-25)

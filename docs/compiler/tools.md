@@ -765,8 +765,11 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   - Each write stands alone and faces the gates it faces as a call of its own. `results`
     holds the replies of the accepted ones in order. A refused one stages nothing and comes
     back under `rejected`, as `{edit, at?, tool, error}` with the zero-based index of its
-    entry. The others stay staged. When several are refused, `note` says that an earlier one
-    can be the reason for a later one, e.g. an entity that nobody created.
+    entry. The others stay staged.
+  - A refused entity holds under `waiting` the later writes that name it, as
+    `{edit, at?, tool}`. They are refused with it and sent again with it, and the `note` of
+    the reply says so. An agent once read four refusals for one entity without a `note` of
+    its own, and three of them told it to use another entity.
   - A later write can name an entity an earlier one creates, by its name or by the id it will
     get, `ent:` and the name in kebab case.
   - `opens` lists the goals all of them will open, and the status block comes once. In a

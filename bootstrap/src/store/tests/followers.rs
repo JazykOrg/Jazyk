@@ -532,25 +532,31 @@ fn a_mention_that_a_requirement_quotes_too_is_not_named_apart() {
     );
 }
 
+// The opening of a small batch that reads every changed section, and what it leaves with the
+// agent.
+fn small_batch(s: &Store, read: &mut crate::session::Delivered) -> String {
+    use crate::session::{contract_keys, initial_loaded, is_small, session_prompt_elided};
+    use crate::session::{ProjectBlock, Protocol};
+    let goals = board(s).goals.into_iter();
+    let goals: Vec<Goal> = goals.filter(|g| g.kind == "reconcile-section").collect();
+    assert!(is_small(s, &goals));
+    let (loaded, skills) = initial_loaded(s, &goals);
+    let block = ProjectBlock::compute(s, &goals, "auto");
+    let small = Protocol::SmallBatch;
+    let prompt = session_prompt_elided(s, &goals, &loaded, &skills, &block, read, small);
+    assert!(!prompt.contains("\n\n\n"), "{prompt}");
+    read.kinds.extend(contract_keys(s, &goals, small));
+    prompt
+}
+
 // An agent that edited a few sentences reads them once: what is new, what the edit left, the
 // text, and the requirements there.
 // Mirrors docs/frontends/mcp.md#a-small-batch.
 #[test]
 fn a_small_batch_says_each_thing_once() {
     use crate::model::{ReqEdge, Transition};
-    use crate::session::{initial_loaded, is_small, session_prompt_elided};
-    use crate::session::{Delivered, ProjectBlock, Protocol};
-    let opened = |s: &Store, delivered: &Delivered| {
-        let goals = board(s).goals.into_iter();
-        let goals: Vec<Goal> = goals.filter(|g| g.kind == "reconcile-section").collect();
-        assert!(is_small(s, &goals));
-        let (loaded, skills) = initial_loaded(s, &goals);
-        let block = ProjectBlock::compute(s, &goals, "auto");
-        let small = Protocol::SmallBatch;
-        let prompt = session_prompt_elided(s, &goals, &loaded, &skills, &block, delivered, small);
-        assert!(!prompt.contains("\n\n\n"), "{prompt}");
-        prompt
-    };
+    use crate::session::Delivered;
+    let opened = |s: &Store, read: &Delivered| small_batch(s, &mut read.clone());
     let mut s = read_planner();
     for r in s.graph.requirements.values_mut() {
         r.statement = r.sources[0].quote.clone();
@@ -590,7 +596,7 @@ fn a_small_batch_says_each_thing_once() {
 
 - New: nothing, the graph quotes every sentence that stands here
 - moved here from plan.md#/planner/quiet-hours: req:span
-- 1 known entities named in the document: Quiet hours (ent:quiet); 1 in the graph; search before creating
+- 1 known entities named in the document: Quiet hours (ent:quiet); the graph has 1 in all; search before creating
 
 Text under "Night":
 
@@ -654,13 +660,99 @@ Requirements here:
     assert_eq!(asked.matches("read again req:").count(), 1, "{asked}");
 }
 
+// The contract of a small batch explains what its goals hold and nothing else, and an agent
+// reads each part once.
+// Mirrors docs/compiler/goals/reconcile-section.md#a-few-new-sentences.
+#[test]
+fn a_small_batch_explains_what_its_goals_hold() {
+    use crate::session::Delivered;
+    const READ: &str = "The contract that came with an earlier batch still holds.";
+    let contract = |text: &str, read: &mut Delivered| {
+        let mut s = read_planner();
+        s.sync_docs(&parsed(&[("plan.md", text)]));
+        let prompt = small_batch(&s, read);
+        let (_, contract) = prompt
+            .split_once("## What these goals ask for\n\n")
+            .unwrap();
+        let (contract, _) = contract.split_once("\n\n## Goals\n").unwrap();
+        contract.to_string()
+    };
+    let parts = |contract: &str| -> Vec<&str> {
+        let all = [
+            "Each goal is one section",
+            "### New sentences",
+            "### What the edit left",
+            "- `moved here`",
+            "- `moved away`",
+            "- `stale`",
+            "that lost its sentence",
+            "### The mark",
+        ];
+        all.into_iter()
+            .filter(|part| contract.contains(part))
+            .collect()
+    };
+    let longer = PLAN.replace("last.\n", "last.\nAn alarm fires at any time.\n");
+    let mut read = Delivered::default();
+    let first = contract(&longer, &mut read);
+    let plain = [
+        "Each goal is one section",
+        "### New sentences",
+        "### The mark",
+    ];
+    assert_eq!(parts(&first), plain, "{first}");
+    assert_eq!(contract(&longer, &mut read), READ);
+    // A later batch brings what is new to the agent.
+    let text = longer
+        .replace("ten minutes before its", "five minutes before its")
+        .replace(&format!("{SPAN}\n"), "");
+    let text = format!("{text}\n## Night\n\n{SPAN}\n");
+    let later = contract(&text, &mut read);
+    let left = "### What the edit left\n\n- `moved here`: the sentence of these requirements";
+    assert!(later.starts_with(&format!("{READ}\n\n{left}")), "{later}");
+    assert_eq!(parts(&later).len(), 4, "{later}");
+    let items = later.lines().filter(|line| line.starts_with("- "));
+    assert_eq!(items.count(), 3, "{later}");
+    assert_eq!(later.matches("\n\n").count(), 2, "{later}");
+    assert_eq!(contract(&text, &mut read), READ);
+    // The contract of a larger batch says all of it.
+    let mut read = Delivered {
+        kinds: BTreeSet::from(["reconcile-section".to_string()]),
+        ..Default::default()
+    };
+    assert_eq!(contract(&text, &mut read), READ);
+}
+
+// A long quote that is gone is shown where it differs from the sentence that stands now. Its
+// beginning alone would read the same.
+// Mirrors docs/compiler/goals/reconcile-section.md#hints.
+#[test]
+fn a_long_dead_quote_is_shown_where_it_differs() {
+    let hint = |now: &str| {
+        let mut s = read_planner();
+        s.sync_docs(&parsed(&[("plan.md", &PLAN.replace(CASE, now))]));
+        let hints = board(&s).goals.into_iter().flat_map(|goal| goal.hints);
+        let mut hints = hints.filter(|hint| hint.starts_with("stale crit:case"));
+        hints.next().unwrap()
+    };
+    let end = CASE.replace("on every device", "on each phone");
+    let told = hint(&end);
+    let was = format!("was quoted \"…at 08:50 on every device.\", nearest now \"{end}\"");
+    assert!(told.contains(&was), "{told}");
+    let start = CASE.replace("a meeting at 09:00", "one at 09:00");
+    let told = hint(&start);
+    let was = "was quoted \"E.g.: a meeting at 09:00 is announced at 08:50 on every devi…\"";
+    assert!(told.contains(was), "{told}");
+}
+
 // A statement says what its sentence left to the heading above it. Under another heading
-// only the quote still stands, so the goal names the words.
+// only the quote still stands, so the goal names the words. A sentence that moved along can
+// say them too.
 // Mirrors docs/compiler/goals/reconcile-section.md#hints.
 #[test]
 fn a_statement_with_the_words_of_its_old_heading_is_pointed_out() {
     const HELD: &str = "A reminder that was held back fires when they end.";
-    let hints = |heading: &str, statement: &str| {
+    let moved = |along: bool, heading: &str, statement: &str| {
         let mut s = read_planner();
         let mut held = req_at("plan.md", "/planner/quiet-hours", HELD);
         held.statement = statement.into();
@@ -668,23 +760,32 @@ fn a_statement_with_the_words_of_its_old_heading_is_pointed_out() {
         let keeper = entity("Quiet hours keeper");
         s.graph.entities.insert("ent:keeper".into(), keeper);
         s.graph.requirements.insert("req:held".into(), held);
-        let text = PLAN.replace(&format!("{SPAN}\n"), "");
-        let text = text.replace(&format!("{HELD}\n"), "");
-        let text = format!("{text}\n## {heading}\n\n{SPAN} {HELD}\n");
+        let mut text = PLAN.replace(&format!("{HELD}\n"), "");
+        let mut there = HELD.to_string();
+        if along {
+            text = text.replace(&format!("{SPAN}\n"), "");
+            there = format!("{SPAN} {HELD}");
+        }
+        let text = format!("{text}\n## {heading}\n\n{there}\n");
         s.sync_docs(&parsed(&[("plan.md", &text)]));
         let goals = board(&s).goals.into_iter();
         let place = format!("plan.md#/planner/{}", crate::ids::slug(heading));
         let goal = goals.into_iter().find(|g| g.target == place).unwrap();
-        let moved = goal.hints.iter().any(|h| h.ends_with("req:held, req:span"));
+        let names = if along {
+            ": req:held, req:span"
+        } else {
+            ": req:held"
+        };
+        let moved = goal.hints.iter().any(|h| h.ends_with(names));
         assert!(moved, "{:?}", goal.hints);
         let told = goal.hints.into_iter();
         told.filter(|h| h.contains("in the statement of"))
             .collect::<Vec<_>>()
     };
+    let hints = |heading: &str, statement: &str| moved(false, heading, statement);
     let borrowed = "A held back reminder fires at the end of the quiet hours.";
     let told = hints("Night", borrowed);
     assert_eq!(told.len(), 1, "{told:?}");
-    // The other sentence says the words itself.
     let begins = "\"quiet hours\" in the statement of req:held came from";
     assert!(told[0].starts_with(begins), "{told:?}");
     assert!(hints("Hours that are quiet", borrowed).len() == 1);
@@ -697,6 +798,9 @@ fn a_statement_with_the_words_of_its_old_heading_is_pointed_out() {
     let begins = "\"Quiet hours keeper\" in the statement of req:held came from";
     assert!(told[0].starts_with(begins), "{told:?}");
     assert!(hints("Quiet hours keeper", named).is_empty());
+    // The sentence that moved along speaks of the quiet hours, and of no keeper.
+    assert!(moved(true, "Night", borrowed).is_empty());
+    assert_eq!(moved(true, "Night", named), told);
 }
 
 // The criteria of a moved requirement restate what it said in its old place, so the goal
@@ -762,6 +866,37 @@ fn a_new_section_points_at_the_list_above_it() {
     )
     .is_empty());
     assert!(hints("The planner has reminders.", "Screen").is_empty());
+}
+
+// A line about a requirement of another section is answered with the requirement at hand: a
+// small batch shows its row, with the relationships an update has to repeat.
+// Mirrors docs/frontends/mcp.md#a-small-batch.
+#[test]
+fn a_small_batch_shows_the_requirement_of_the_section_above() {
+    use crate::model::ReqEdge;
+    const KEEPS: &str = "The planner keeps the events of one person.";
+    let mut s = read_planner();
+    let mut parts = req_at("plan.md", "/planner", KEEPS);
+    parts.statement = "The planner has reminders and quiet hours.".into();
+    parts.entities = vec!["ent:quiet".into()];
+    parts.edges = vec![ReqEdge {
+        a: "ent:quiet".into(),
+        b: "ent:quiet".into(),
+        rel_type: Some("dependency".into()),
+        cardinality: None,
+    }];
+    s.graph.requirements.insert("req:parts".into(), parts);
+    let text = format!("{PLAN}\n## Screen\n\nThe screen is dark at night.\n");
+    s.sync_docs(&parsed(&[("plan.md", &text)]));
+    let prompt = small_batch(&s, &mut Default::default());
+    let (_, elsewhere) = prompt
+        .split_once("Requirements of another section that a line above begins with:\n\n")
+        .unwrap();
+    let rows: Vec<&str> = elsewhere.lines().take_while(|l| !l.is_empty()).collect();
+    let row = "- req:parts (ent:quiet): The planner has reminders and quiet hours.";
+    assert_eq!(rows[0], row, "{elsewhere}");
+    assert!(rows[1].starts_with("  - edges: ent:quiet"), "{rows:?}");
+    assert_eq!(rows.len(), 2, "{elsewhere}");
 }
 
 // The mark says that the section is in the graph. Without its last quote nothing shows that,

@@ -791,6 +791,21 @@ edited a few sentences. Its `begin_goals` reply is shorter than the one of a bui
   `readTools`, `goalTools`, `finishTool`, and `next` are left out too: the contract names the
   tools and the next step.
 
+Its `done` reply is shorter too:
+
+- `verdict` holds the state alone, `converged` or `incomplete`, and `next` says what follows
+  from it. The counts, `coveragePct`, and `verdictNote` are left out, because
+  [`jazyk status`](./cli.md#jazyk-status) has them. Agents read
+  `converged, 63 backlog, 23 blocked, 22 optional advised` after a small edit and asked which
+  of it was theirs.
+- `opened` and `openedByKind` name only the goals that
+  [`stage`](../compiler/tools.md#compilation-tools) names there. The journal keeps them all.
+- `openDiagnostics` counts the errors and the warnings, and comes without its note.
+- `ready` is there when a generation row became ready.
+
+In both replies, `warnings`, `conflictNotices`, and `overwrites` are left out while they are
+empty.
+
 A serving without chat tools, e.g. `jazyk mcp compile`, is a worker and gets the whole reply.
 
 #### A small batch
@@ -807,11 +822,15 @@ The reply holds what such a batch needs, and says it once:
 
 - The contract for
   [a few new sentences](../compiler/goals/reconcile-section.md#a-few-new-sentences) stands in
-  place of the full one. The `extraction` skill is offered by name and not active. An agent
-  with one new sentence once had to read 25k characters about extraction first.
+  place of the full one, with the parts that these goals need. The `extraction` skill is
+  offered by name and not active. An agent with one new sentence once had to read 25k
+  characters about extraction first.
 - Each goal is one block: the sentences the graph lacks, what the edit left behind, the text
   of the section, and the requirements it has with their entities. When the whole text is
   new, the block says so and does not list it again.
+- A requirement whose statement can change is shown with its edges, its transition, and its
+  criteria. So is one of another section that a line of the goal begins with, e.g. a
+  [list](../compiler/goals/reconcile-section.md#hints) that a new section joins.
 - `## Project`, `## Loaded`, and the change and the gate of each goal are left out. A row
   under `goals` holds only `id`, `kind`, `target`, and `mandatory`. A reply once held the same
   edit four times.

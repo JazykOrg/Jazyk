@@ -273,7 +273,7 @@ answers:
     answer: No, a cancelled event is silent.
     do: bring the text and the code in line with the answer, then dismiss this id. Where a person owns the document, a suggestion is enough for the text
 background:
-  note: left for the compiler, which runs when somebody starts it and also looks for contradictions
+  note: left for the compiler, which runs when somebody starts it and also looks for contradictions; nothing for you to do
   unextracted: 2
   judgment: 11
 elsewhere: 4

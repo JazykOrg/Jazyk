@@ -35,7 +35,7 @@ pub(crate) const BLOCKS: crate::payload::Fragments =
 
 // What a section goal asks for when an edit only moved or deleted sentences.
 // Mirrors docs/compiler/goals/reconcile-section.md#nothing-new.
-pub(super) const NOTHING_NEW: &str = include_str!(concat!(
+const NOTHING_NEW: &str = include_str!(concat!(
     env!("OUT_DIR"),
     "/payloads/goals/prompts/goals/reconcile-section-nothing-new.md"
 ));
@@ -406,7 +406,8 @@ pub struct Delivered {
     #[serde(default)]
     pub generation_contract: bool,
     pub skills: BTreeSet<String>,
-    // The goal kinds whose contract it read, each by its `Form::key`.
+    // The goal kinds whose contract it read, each by its `Form::key`, and the parts of the
+    // one of a small batch.
     #[serde(default)]
     pub kinds: BTreeSet<String>,
 }
@@ -432,8 +433,6 @@ pub(super) const SECTION: &str = "reconcile-section";
 pub(super) enum Form {
     // An edit only moved or deleted sentences in the sections of the batch.
     NothingNew,
-    // A small batch with sentences the graph lacks.
-    FewSentences,
     Prose,
     // The batch reads a whole file, or a section that is gone.
     Blob,
@@ -458,7 +457,6 @@ impl Form {
     fn key(self, kind: &str) -> String {
         match self {
             Form::NothingNew if kind == SECTION => format!("{kind}+nothing-new"),
-            Form::FewSentences if kind == SECTION => format!("{kind}+few-sentences"),
             Form::Blob if kind == SECTION => format!("{kind}+blob"),
             _ => kind.to_string(),
         }
@@ -466,28 +464,18 @@ impl Form {
 
     // Whether an agent read what this form says.
     pub(super) fn is_told(self, kind: &str, delivered: &Delivered) -> bool {
-        const FORMS: [Form; 4] = [
-            Form::NothingNew,
-            Form::FewSentences,
-            Form::Prose,
-            Form::Blob,
-        ];
+        const FORMS: [Form; 3] = [Form::NothingNew, Form::Prose, Form::Blob];
         let mut read = FORMS.into_iter().filter(|form| *form >= self);
         read.any(|form| delivered.kinds.contains(&form.key(kind)))
-    }
-
-    // A small batch needs less for the same sentences.
-    pub(super) fn of_small(store: &Store, batch: &[Goal]) -> Form {
-        Form::of(store, batch).min(Form::FewSentences)
     }
 }
 
 // The goal contracts a batch's prompt delivers.
 pub fn contract_keys(store: &Store, batch: &[Goal], protocol: Protocol) -> BTreeSet<String> {
-    let form = match protocol {
-        Protocol::SmallBatch => Form::of_small(store, batch),
-        _ => Form::of(store, batch),
-    };
+    if protocol == Protocol::SmallBatch {
+        return super::small_batch::contract_keys(store, batch);
+    }
+    let form = Form::of(store, batch);
     batch.iter().map(|g| form.key(&g.kind)).collect()
 }
 

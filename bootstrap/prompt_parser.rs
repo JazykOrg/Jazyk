@@ -76,6 +76,7 @@ pub fn load(root: &Path, path: &Path) -> Result<String, String> {
                     | "judge-input.md"
                     | "decompile-worker.md"
                     | "answer-handling.md"
+                    | "reconcile-section-small-batch.md"
             )
         );
         let prepared = if fragment {

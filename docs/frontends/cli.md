@@ -924,7 +924,7 @@ nothing.
   ([edits by hand](../compiler/authority.md#edits-by-hand)). Repeatable.
 - `--input FILE`: the tool's arguments as YAML or JSON, for quotes, test results,
   suggestions, and requirements. `-` reads standard input. It combines with the options
-  above.
+  above. It takes all that the options take, so a script needs one call.
 - `--dry-run`: report what would be recorded and write nothing.
 - `--base REF`, `--json`.
 
@@ -936,10 +936,10 @@ new in ent:calendar: src/calendar/snooze.go
 change against origin/main: 2 sections, 5 source files
 follow-ups: 1 warning, 2 info
   ...
-left for the compiler, which also looks for contradictions: 2 sections to extract, 1 outdated fact
+left for the compiler, nothing for you to do: 2 sections to extract, 1 outdated fact
 ```
 
-An input file with a quote, a named test and its result, and a suggested text:
+An input file with a quote, a named test and its result, a component, and a suggested text:
 
 ```yaml
 links:
@@ -948,6 +948,9 @@ links:
     files: [src/calendar/attendees.go]
     tests:
       - {path: src/calendar/attendees_test.go, name: TestExpandGroups, result: pass}
+components:
+  - component: docs/architecture.md#/architecture/calendar
+    paths: [src/calendar/]
 suggestions:
   - section: docs/calendar.md#/calendar/reminders
     old_text: Reminders fire ten minutes before the event starts.

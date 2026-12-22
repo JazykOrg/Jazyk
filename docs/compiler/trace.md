@@ -157,6 +157,10 @@ tree did.
   change, so an empty one carries a note that `base` looks further back.
 - Before the first commit everything is the change.
 - `base` names another base, e.g. the target branch in CI.
+- Git has 30 seconds for each question about the change, because a busy machine is slow.
+  Without an answer in time the call is refused with the rule `git-failed`, and its message
+  says to try again. A trace once took a project for one without git, because git listed
+  its files too late.
 - Every reply starts with `change`: the root it serves, the base it compared with, and
   how many sections and files changed. A serving bound to another checkout is visible
   that way. [Waiting text](#waiting-text) counts apart, as `waiting`.
@@ -425,7 +429,7 @@ followUps:
       do: link the section each file implements, or map the folder to a component
   more: 3
 background:
-  note: left for the compiler, which runs when somebody starts it and also looks for contradictions
+  note: left for the compiler, which runs when somebody starts it and also looks for contradictions; nothing for you to do
   unextracted: 2
   outdated: 1
 ```

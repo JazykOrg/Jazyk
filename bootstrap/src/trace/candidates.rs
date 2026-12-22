@@ -544,26 +544,29 @@ impl World {
         out
     }
 
+    // What the history says is a hint, so nobody waits long for it.
+    #[cfg(not(target_arch = "wasm32"))]
+    fn history(&self) -> crate::git::Git<'_> {
+        crate::git::Git::new(&self.root, crate::git::LIMIT)
+    }
+
     // The commits that touched a path and not much else, each with its files.
     #[cfg(not(target_arch = "wasm32"))]
     fn commits_of(&self, path: &str) -> Vec<(String, Vec<String>)> {
         let count = crate::limits::HISTORY_COMMITS.to_string();
-        let Some(log) = crate::git::ask(
-            &self.root,
-            &[
-                "log",
-                "-n",
-                &count,
-                "--no-merges",
-                "--full-diff",
-                "--relative",
-                "--name-only",
-                "--format=%x01%H",
-                "-z",
-                "--",
-                path,
-            ],
-        ) else {
+        let Some(log) = self.history().ask(&[
+            "log",
+            "-n",
+            &count,
+            "--no-merges",
+            "--full-diff",
+            "--relative",
+            "--name-only",
+            "--format=%x01%H",
+            "-z",
+            "--",
+            path,
+        ]) else {
             return Vec::new();
         };
         String::from_utf8_lossy(&log)
@@ -580,8 +583,10 @@ impl World {
     // The sections of a document each commit gave new text.
     #[cfg(not(target_arch = "wasm32"))]
     fn changed_in(&self, wanted: &[(String, &str)]) -> Vec<BTreeSet<String>> {
-        let prefix =
-            crate::git::text(&self.root, &["rev-parse", "--show-prefix"]).unwrap_or_default();
+        let git = self.history();
+        let prefix = git
+            .text(&["rev-parse", "--show-prefix"])
+            .unwrap_or_default();
         let names: Vec<String> = wanted
             .iter()
             .flat_map(|(id, doc)| {
@@ -591,7 +596,7 @@ impl World {
                 ]
             })
             .collect();
-        let Some(texts) = crate::git::objects(&self.root, &names) else {
+        let Some(texts) = git.objects(&names) else {
             return vec![BTreeSet::new(); wanted.len()];
         };
         texts

@@ -116,5 +116,5 @@ work when it cannot continue.
   compile. Where others work in the same checkout, compile in a worktree of your own.
 - A graph edit outside a batch, e.g. with `sync`, does not mark a section as read. Its goal
   stays open until a batch reads the section.
-- Report the actual verdict, the backlog, failed and parked goals, diagnostics, and cost
-  evidence. Do not claim convergence from a successful tool call.
+- Report the actual verdict, failed and parked goals, diagnostics, and cost evidence. Do not
+  claim convergence from a successful tool call.

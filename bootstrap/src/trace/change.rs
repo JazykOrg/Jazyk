@@ -113,31 +113,41 @@ pub struct Waiting {
 pub mod from_git {
     use super::super::world::Refusal;
     use super::*;
-    use crate::git;
+    use crate::git::{self, Git};
+
+    // Refuse to go on when an answer came too late.
+    // Mirrors docs/compiler/trace.md#the-change.
+    pub fn in_time(git: &Git) -> Result<(), Refusal> {
+        match git.is_late() {
+            true => Err(failed()),
+            false => Ok(()),
+        }
+    }
+
+    fn failed() -> Refusal {
+        Refusal::new("git-failed", super::super::TEXT.get("git-failed").into())
+    }
 
     // The commit to compare with, the name a reply gives it, and whether the next commit
     // ends the change.
-    fn base_of(root: &Path, named: Option<&str>) -> Result<(String, String, bool), Refusal> {
+    fn base_of(git: &Git, named: Option<&str>) -> Result<(String, String, bool), Refusal> {
         let commit = |name: &str| {
-            git::text(
-                root,
-                &[
-                    "rev-parse",
-                    "--verify",
-                    "--quiet",
-                    "--end-of-options",
-                    &format!("{name}^{{commit}}"),
-                ],
-            )
+            git.text(&[
+                "rev-parse",
+                "--verify",
+                "--quiet",
+                "--end-of-options",
+                &format!("{name}^{{commit}}"),
+            ])
             .filter(|c| !c.is_empty())
         };
         let fork = |name: &str| {
-            git::text(root, &["merge-base", name, "HEAD"])
+            git.text(&["merge-base", name, "HEAD"])
                 .and_then(|out| out.lines().next().map(str::to_string))
         };
         let Some(head) = commit("HEAD") else {
             // Nothing is committed yet, so everything is the change.
-            return match (named, empty_tree(root)) {
+            return match (named, empty_tree(git)) {
                 (None, Some(tree)) => Ok(("no commit yet".into(), tree, false)),
                 _ => Err(unknown_base(named.unwrap_or("HEAD"))),
             };
@@ -147,19 +157,16 @@ pub mod from_git {
             // A shallow checkout may not reach the fork: the named commit stands in.
             return Ok((name.to_string(), fork(&at).unwrap_or(at), false));
         }
-        let refs = git::text(
-            root,
-            &[
-                "for-each-ref",
-                "--format=%(refname) %(symref)",
-                "refs/remotes/origin/HEAD",
-                "refs/remotes/origin/main",
-                "refs/remotes/origin/master",
-                "refs/heads/main",
-                "refs/heads/master",
-            ],
-        )
-        .unwrap_or_default();
+        let refs = git.text(&[
+            "for-each-ref",
+            "--format=%(refname) %(symref)",
+            "refs/remotes/origin/HEAD",
+            "refs/remotes/origin/main",
+            "refs/remotes/origin/master",
+            "refs/heads/main",
+            "refs/heads/master",
+        ]);
+        let refs = refs.unwrap_or_default();
         let have: BTreeMap<&str, &str> = refs
             .lines()
             .map(|l| l.split_once(' ').unwrap_or((l, "")))
@@ -183,7 +190,7 @@ pub mod from_git {
                 .trim_start_matches("refs/heads/")
                 .to_string()
         };
-        let branch = git::text(root, &["symbolic-ref", "--quiet", "--short", "HEAD"]);
+        let branch = git.text(&["symbolic-ref", "--quiet", "--short", "HEAD"]);
         let on_default = default.is_none_or(|d| {
             branch
                 .as_deref()
@@ -191,16 +198,13 @@ pub mod from_git {
         });
         if on_default {
             // The commits nobody pushed yet, and the uncommitted edits.
-            let upstream = git::text(
-                root,
-                &[
-                    "rev-parse",
-                    "--abbrev-ref",
-                    "--symbolic-full-name",
-                    "@{upstream}",
-                ],
-            )
-            .filter(|u| !u.is_empty());
+            let upstream = git.text(&[
+                "rev-parse",
+                "--abbrev-ref",
+                "--symbolic-full-name",
+                "@{upstream}",
+            ]);
+            let upstream = upstream.filter(|u| !u.is_empty());
             return Ok(match upstream.and_then(|u| Some((fork(&u)?, u))) {
                 Some((at, upstream)) => (upstream, at, false),
                 None => ("HEAD".into(), head, true),
@@ -214,8 +218,8 @@ pub mod from_git {
     }
 
     // What stands for the state before the first commit.
-    fn empty_tree(root: &Path) -> Option<String> {
-        git::text(root, &["hash-object", "-t", "tree", "--stdin"])
+    fn empty_tree(git: &Git) -> Option<String> {
+        git.text(&["hash-object", "-t", "tree", "--stdin"])
     }
 
     fn unknown_base(name: &str) -> Refusal {
@@ -226,27 +230,26 @@ pub mod from_git {
     }
 
     // None when the project is not in a repository, or the repository ignores all of it.
-    pub fn read(root: &Path, named: Option<&str>) -> Result<Option<Diff>, Refusal> {
+    pub fn read(git: &Git, named: Option<&str>) -> Result<Option<Diff>, Refusal> {
         if crate::vfs::is_scoped() {
             return Ok(None);
         }
-        let Some(listed) = git::ask(
-            root,
-            &[
-                "ls-files",
-                "-z",
-                "--cached",
-                "--others",
-                "--exclude-standard",
-            ],
-        ) else {
-            return Ok(None);
-        };
+        let listed = git.ask(&[
+            "ls-files",
+            "-z",
+            "--cached",
+            "--others",
+            "--exclude-standard",
+        ]);
+        in_time(git)?;
+        let listed = listed.unwrap_or_default();
         let listing: BTreeSet<String> = git::records(&listed).map(str::to_string).collect();
         if listing.is_empty() {
             return Ok(None);
         }
-        let (base, commit, ends) = base_of(root, named)?;
+        let base = base_of(git, named);
+        in_time(git)?;
+        let (base, commit, ends) = base?;
         let mut diff = Diff {
             base,
             git: true,
@@ -254,28 +257,24 @@ pub mod from_git {
             ends,
             ..Default::default()
         };
-        compare(root, &mut diff).ok_or_else(|| {
-            Refusal::new("git-failed", super::super::TEXT.get("git-failed").into())
-        })?;
+        compare(git, &mut diff).ok_or_else(failed)?;
+        in_time(git)?;
         diff.listing = Some(listing);
         Ok(Some(diff))
     }
 
     // Fill in the paths that differ from the commit of a diff.
-    fn compare(root: &Path, diff: &mut Diff) -> Option<()> {
-        let changed = git::ask(
-            root,
-            &[
-                "diff",
-                "--relative",
-                "--no-ext-diff",
-                "--name-status",
-                "-z",
-                "-M",
-                diff.commit.as_deref()?,
-                "--",
-            ],
-        )?;
+    fn compare(git: &Git, diff: &mut Diff) -> Option<()> {
+        let changed = git.ask(&[
+            "diff",
+            "--relative",
+            "--no-ext-diff",
+            "--name-status",
+            "-z",
+            "-M",
+            diff.commit.as_deref()?,
+            "--",
+        ])?;
         let mut records = git::records(&changed);
         while let (Some(status), Some(path)) = (records.next(), records.next()) {
             match status.as_bytes()[0] {
@@ -300,9 +299,8 @@ pub mod from_git {
                 }
             }
         }
-        let untracked = git::ask(root, &["ls-files", "-z", "--others", "--exclude-standard"])
-            .unwrap_or_default();
-        for path in git::records(&untracked) {
+        let untracked = git.ask(&["ls-files", "-z", "--others", "--exclude-standard"]);
+        for path in git::records(&untracked.unwrap_or_default()) {
             diff.paths.insert(path.into(), How::Added);
         }
         Some(())
@@ -311,29 +309,26 @@ pub mod from_git {
     // The commits right before the base that touched documents and no source file. None
     // when the last one already touched code. Mirrors docs/compiler/trace.md#waiting-text.
     pub fn waiting(
-        root: &Path,
+        git: &Git,
         own: &Diff,
         is_doc: impl Fn(&str) -> bool,
         is_source: impl Fn(&str) -> bool,
     ) -> Option<Waiting> {
         let count = crate::limits::WAITING_COMMITS.to_string();
-        let log = git::ask(
-            root,
-            &[
-                "log",
-                "-n",
-                &count,
-                "--first-parent",
-                "-m",
-                "--no-ext-diff",
-                "--relative",
-                "--name-only",
-                "-z",
-                "--format=%x01%h%x09%P%x09%s",
-                own.commit.as_deref()?,
-                "--",
-            ],
-        )?;
+        let log = git.ask(&[
+            "log",
+            "-n",
+            &count,
+            "--first-parent",
+            "-m",
+            "--no-ext-diff",
+            "--relative",
+            "--name-only",
+            "-z",
+            "--format=%x01%h%x09%P%x09%s",
+            own.commit.as_deref()?,
+            "--",
+        ])?;
         let log = String::from_utf8_lossy(&log);
         let mut before: Option<&str> = None;
         let mut commits = Vec::new();
@@ -356,7 +351,7 @@ pub mod from_git {
         }
         // The first commit of a history has no parent.
         let before = match before? {
-            "" => empty_tree(root)?,
+            "" => empty_tree(git)?,
             parent => parent.to_string(),
         };
         let mut diff = Diff {
@@ -366,15 +361,15 @@ pub mod from_git {
             ends: own.ends,
             ..Default::default()
         };
-        compare(root, &mut diff)?;
-        read_old_docs(root, &mut diff, is_doc);
+        compare(git, &mut diff)?;
+        read_old_docs(git, &mut diff, is_doc);
         Some(Waiting { diff, commits })
     }
 
     // The commits up to one that wrote some files last, the latest first, each with the ones
     // it wrote. None when one of them is in no commit.
     pub fn last_writes(
-        root: &Path,
+        git: &Git,
         commit: &str,
         files: &BTreeSet<String>,
     ) -> Option<Vec<(String, Vec<String>)>> {
@@ -389,7 +384,7 @@ pub mod from_git {
             "--",
         ];
         args.extend(files.iter().map(String::as_str));
-        let log = git::ask(root, &args)?;
+        let log = git.ask(&args)?;
         let log = String::from_utf8_lossy(&log);
         let mut left = files.clone();
         let mut out = Vec::new();
@@ -405,27 +400,28 @@ pub mod from_git {
     }
 
     // The subjects of the commits in a range that wrote some files, the latest first.
-    pub fn subjects(root: &Path, commits: &str, files: &BTreeSet<&str>) -> Vec<String> {
+    pub fn subjects(git: &Git, commits: &str, files: &BTreeSet<&str>) -> Vec<String> {
         let mut args = vec!["log", "--no-ext-diff", "-z", "--format=%s", commits, "--"];
         args.extend(files);
-        let log = git::ask(root, &args).unwrap_or_default();
+        let log = git.ask(&args).unwrap_or_default();
         let log = String::from_utf8_lossy(&log);
         let subjects = log.split('\0').map(str::trim).filter(|s| !s.is_empty());
         subjects.map(String::from).collect()
     }
 
     // The files a commit holds at some paths, each None where it holds none.
-    pub fn files_at(root: &Path, commit: &str, paths: &[String]) -> Vec<Option<Vec<u8>>> {
-        let prefix = git::text(root, &["rev-parse", "--show-prefix"]).unwrap_or_default();
+    pub fn files_at(git: &Git, commit: &str, paths: &[String]) -> Vec<Option<Vec<u8>>> {
+        let prefix = git.text(&["rev-parse", "--show-prefix"]);
+        let prefix = prefix.unwrap_or_default();
         let names: Vec<String> = paths
             .iter()
             .map(|path| format!("{commit}:{prefix}{path}"))
             .collect();
-        git::objects(root, &names).unwrap_or_default()
+        git.objects(&names).unwrap_or_default()
     }
 
     // What the documents among the changed paths said at the base.
-    pub fn read_old_docs(root: &Path, diff: &mut Diff, is_doc: impl Fn(&str) -> bool) {
+    pub fn read_old_docs(git: &Git, diff: &mut Diff, is_doc: impl Fn(&str) -> bool) {
         let Some(commit) = diff.commit.clone() else {
             return;
         };
@@ -435,7 +431,7 @@ pub mod from_git {
             .filter(|(path, how)| **how != How::Added && is_doc(path))
             .map(|(path, _)| path.clone())
             .collect();
-        let old = files_at(root, &commit, &docs);
+        let old = files_at(git, &commit, &docs);
         for (path, bytes) in docs.into_iter().zip(old) {
             if let Some(doc) = bytes.and_then(|b| Doc::from_bytes(&path, &b)) {
                 diff.said.insert(path.clone(), super::said(&doc));

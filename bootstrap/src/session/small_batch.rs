@@ -1,6 +1,6 @@
 // A small batch of a conversation: what its goals need, said once.
 // Mirrors docs/frontends/mcp.md#a-small-batch.
-use super::prompt::{opening_contract, Contract, Delivered, Form, BLOCKS, NOTHING_NEW, SECTION};
+use super::prompt::{opening_contract, Contract, Delivered, Form, BLOCKS, SECTION};
 use crate::context::{edge_text, transition_text};
 use crate::goals;
 use crate::limits::{SMALL_BATCH_CHARS, SMALL_BATCH_SECTIONS, SMALL_BATCH_SENTENCES};
@@ -8,12 +8,21 @@ use crate::model::{split_section_ref, Goal, Requirement, Section};
 use crate::store::Store;
 use std::collections::BTreeSet;
 
-// How to record a few new sentences.
+// What the goals ask for, in parts.
 // Mirrors docs/compiler/goals/reconcile-section.md#a-few-new-sentences.
-const FEW_SENTENCES: &str = include_str!(concat!(
-    env!("OUT_DIR"),
-    "/payloads/goals/prompts/goals/reconcile-section-few-sentences.md"
-));
+pub(crate) const CONTRACT: crate::payload::Fragments =
+    crate::payload::Fragments(include_str!(concat!(
+        env!("OUT_DIR"),
+        "/payloads/goals/prompts/goals/reconcile-section-small-batch.md"
+    )));
+
+// The parts that explain a line of a goal, each with how such a line begins.
+const LINES: [(&str, &[&str]); 4] = [
+    ("moved-here", &["moved here from "]),
+    ("moved-away", &["moved away to "]),
+    ("stale", &["stale req:", "stale crit:"]),
+    ("lost", &["stale ent:", "attribute "]),
+];
 
 // Whether some goals only read sections and hold little of everything.
 pub fn is_small(store: &Store, goals: &[Goal]) -> bool {
@@ -37,21 +46,66 @@ fn is_short(store: &Store, goals: &[Goal]) -> bool {
     sizes.sum::<usize>() <= SMALL_BATCH_CHARS
 }
 
+// The parts of the contract that some goals need.
+fn parts(store: &Store, goals: &[Goal]) -> BTreeSet<&'static str> {
+    let mut parts = BTreeSet::from(["start", "mark"]);
+    for goal in goals {
+        if goals::news(store, &goal.target).is_some_and(|news| !news.sentences.is_empty()) {
+            parts.insert("new-sentences");
+        }
+        for line in goals::left_behind(goal) {
+            let explain = LINES
+                .iter()
+                .filter(|(_, begins)| begins.iter().any(|words| line.starts_with(words)));
+            parts.extend(explain.map(|(part, _)| part));
+        }
+    }
+    parts
+}
+
+// What the serving remembers of the parts it told.
+pub(super) fn contract_keys(store: &Store, goals: &[Goal]) -> BTreeSet<String> {
+    parts(store, goals).into_iter().map(key).collect()
+}
+
+fn key(part: &str) -> String {
+    format!("{SECTION}+{part}")
+}
+
+// The parts the agent has not read. The full contract says what all of them say.
+fn contract(parts: &BTreeSet<&str>, delivered: &Delivered) -> String {
+    let whole = Form::Prose.is_told(SECTION, delivered);
+    let told = |part: &str| whole || delivered.kinds.contains(&key(part));
+    let new = |part: &str| parts.contains(part) && !told(part);
+    let mut texts = Vec::new();
+    if told("start") {
+        texts.push(BLOCKS.get("small-contract-read"));
+    }
+    let sections = CONTRACT.sections().into_iter();
+    texts.extend(
+        sections
+            .filter(|(part, _)| match *part {
+                "left" => LINES.iter().any(|(part, _)| new(part)),
+                part => new(part),
+            })
+            .map(|(_, text)| text.trim()),
+    );
+    let item = |text: &&str| text.starts_with("- ");
+    let mut s = String::new();
+    for (index, text) in texts.iter().enumerate() {
+        // The items of a list stand together.
+        let list = item(text) && index > 0 && item(&texts[index - 1]);
+        s.push_str(if list { "\n" } else { "\n\n" });
+        s.push_str(text);
+    }
+    s
+}
+
 // The contracts, then one block per goal.
 pub(super) fn prompt(store: &Store, goals: &[Goal], delivered: &Delivered) -> String {
     let mut s = opening_contract(Contract::Reading, delivered);
-    let form = Form::of_small(store, goals);
-    s.push_str(&format!("\n{}\n\n", BLOCKS.get("small-contract")));
-    if form.is_told(SECTION, delivered) {
-        s.push_str(&BLOCKS.fill("goal-contract-delivered", &[("kind", SECTION)]));
-    } else {
-        let contract = match form {
-            Form::NothingNew => NOTHING_NEW,
-            _ => FEW_SENTENCES,
-        };
-        // Its headings stand below the one above.
-        s.push_str(&contract.trim().replace("\n## ", "\n### "));
-    }
+    s.push_str(&format!("\n{}", BLOCKS.get("small-contract")));
+    s.push_str(&contract(&parts(store, goals), delivered));
     s.push_str(&format!("\n\n{}\n", BLOCKS.get("goals")));
     let mut said = BTreeSet::new();
     for goal in goals {
@@ -98,20 +152,33 @@ fn block(store: &Store, goal: &Goal, said: &mut BTreeSet<String>) -> Option<Stri
     ));
     s.push_str(&format!("{}\n\n", body(part)));
     let named = named(goal);
-    let here = store.graph.requirements.iter().filter(|(_, r)| {
+    let requirements = &store.graph.requirements;
+    let here = requirements.iter().filter(|(_, r)| {
         let mut sources = r.sources.iter().filter(|s| s.doc == doc);
         sources.any(|s| goals::owning_section(store, &doc, &s.section) == section)
     });
     let rows: Vec<String> = here
         .map(|(id, r)| row(store, id, r, named.contains(id.as_str())))
         .collect();
-    match rows.is_empty() {
-        true => s.push_str(&format!("{}\n", BLOCKS.get("small-requirements-none"))),
-        false => s.push_str(&format!(
-            "{}\n\n{}",
-            BLOCKS.get("small-requirements"),
-            rows.concat()
-        )),
+    let list = |head: &str, rows: &[String]| format!("{}\n\n{}", BLOCKS.get(head), rows.concat());
+    s.push_str(&match rows.is_empty() {
+        true => format!("{}\n", BLOCKS.get("small-requirements-none")),
+        false => list("small-requirements", &rows),
+    });
+    // A line that begins with a requirement is about one that stands in another section.
+    let lines = goals::left_behind(goal).into_iter();
+    let elsewhere: Vec<String> = lines
+        .filter_map(|line| {
+            let id = line.split(' ').next().filter(|id| id.starts_with("req:"))?;
+            Some(row(store, id, requirements.get(id)?, true))
+        })
+        .filter(|row| said.insert(row.clone()))
+        .collect();
+    if !elsewhere.is_empty() {
+        s.push_str(&format!(
+            "\n{}",
+            list("small-requirements-elsewhere", &elsewhere)
+        ));
     }
     Some(s)
 }

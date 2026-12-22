@@ -54,7 +54,11 @@ struct Staging {
     conversation: bool,
     accepted: usize,
     results: Vec<Value>,
+    // How many writes were refused, and one entry for each that has a reason of its own.
+    refused: usize,
     rejected: Vec<Value>,
+    // What a write can call a refused entity, with the place of its entry.
+    missing: Vec<([String; 2], usize)>,
     opens: Vec<Value>,
     status: Value,
     claims: Vec<Claim>,
@@ -114,13 +118,31 @@ impl Staging {
         Ok(reply)
     }
 
-    fn refuse(&mut self, edit: usize, at: &str, tool: &str, why: ToolError) {
-        let mut entry = why.to_value();
-        entry["edit"] = json!(edit);
+    fn refuse(&mut self, edit: usize, at: &str, tool: &str, arguments: &Value, why: ToolError) {
+        self.refused += 1;
+        let mut place = json!({"edit": edit});
         for (key, value) in [("at", at), ("tool", tool)] {
             if !value.is_empty() {
-                entry[key] = json!(value);
+                place[key] = json!(value);
             }
+        }
+        // It names an entity this call refused, so it waits for that one.
+        let mut missing = self.missing.iter();
+        let missing = missing.find(|(names, _)| why.rule == "unknown-id" && uses(arguments, names));
+        if let Some((_, reason)) = missing {
+            return push(&mut self.rejected[*reason]["waiting"], place);
+        }
+        if let Some(name) = arguments["name"]
+            .as_str()
+            .filter(|_| tool == "upsert_entity")
+        {
+            let id = format!("ent:{}", crate::ids::slug(name));
+            let names = [name.trim().to_lowercase(), id];
+            self.missing.push((names, self.rejected.len()));
+        }
+        let mut entry = why.to_value();
+        if let (Some(entry), Value::Object(place)) = (entry.as_object_mut(), place) {
+            entry.extend(place);
         }
         self.rejected.push(entry);
     }
@@ -134,10 +156,10 @@ impl Staging {
                 let known = crate::tools::SECTION_FIELDS.join(", ");
                 let fields = [("known", known.as_str()), ("unknown", &unknown)];
                 let why = SERVING.fill("stage-section-fields", &fields);
-                return self.refuse(edit, "", "", ToolError::new("bad-args", why));
+                return self.refuse(edit, "", "", entry, ToolError::new("bad-args", why));
             }
         };
-        let (accepted, refused) = (self.accepted, self.rejected.len());
+        let (accepted, refused) = (self.accepted, self.refused);
         let mut result = json!({"section": entry["section"]});
         let mut ids: Vec<Value> = Vec::new();
         for write in writes {
@@ -153,7 +175,7 @@ impl Staging {
             let mut reply = match self.write(session, write.tool, &arguments) {
                 Ok(reply) => reply,
                 Err(why) => {
-                    self.refuse(edit, &write.at, write.tool, why);
+                    self.refuse(edit, &write.at, write.tool, &arguments, why);
                     ids.push(Value::Null);
                     continue;
                 }
@@ -173,7 +195,7 @@ impl Staging {
             }
         }
         let why = entry["justification"].as_str().map_or("", str::trim);
-        let claims = !why.is_empty() && self.rejected.len() == refused;
+        let claims = !why.is_empty() && self.refused == refused;
         if claims {
             self.claims.push(Claim {
                 edit,
@@ -192,7 +214,10 @@ impl Staging {
         for claim in std::mem::take(&mut self.claims) {
             match self.claim(session, &claim) {
                 Ok(goal) => self.results[claim.result]["goal"] = json!(goal),
-                Err(why) => self.refuse(claim.edit, "justification", "mark_goal_done", why),
+                Err(why) => {
+                    let (at, tool) = ("justification", "mark_goal_done");
+                    self.refuse(claim.edit, at, tool, &Value::Null, why)
+                }
             }
         }
         // An entry that held a claim alone and lost it did nothing.
@@ -217,8 +242,8 @@ impl Staging {
 
     fn reply(self) -> Value {
         let mut reply = json!({"accepted": self.accepted, "results": self.results});
-        if self.rejected.len() > 1 {
-            reply["note"] = json!(SERVING.get("stage-refused-several"));
+        if self.refused > self.rejected.len() {
+            reply["note"] = json!(SERVING.get("stage-refused-waiting"));
         }
         for (key, list) in [("rejected", self.rejected), ("opens", self.opens)] {
             if !list.is_empty() {
@@ -236,6 +261,34 @@ impl Staging {
 // on request.
 fn comes_before_backlog(kind: &str) -> bool {
     crate::goals::is_extraction(kind) || crate::goals::blocked_on_human(kind) || kind == "retrace"
+}
+
+// Whether some value of a call is one of these names.
+fn uses(arguments: &Value, names: &[String]) -> bool {
+    match arguments {
+        Value::String(text) => names.contains(&text.trim().to_lowercase()),
+        Value::Array(items) => items.iter().any(|item| uses(item, names)),
+        Value::Object(fields) => fields.values().any(|value| uses(value, names)),
+        _ => false,
+    }
+}
+
+// The refused writes of a `stage` reply, with the ones that wait for another.
+fn refused_in(staged: &Value) -> usize {
+    let entries = staged["rejected"].as_array().into_iter().flatten();
+    entries
+        .map(|entry| 1 + entry["waiting"].as_array().map_or(0, Vec::len))
+        .sum()
+}
+
+// A conversation reads no list that says nothing.
+// Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+fn drop_empty(reply: &mut Value, lists: &[&str]) {
+    if let Some(reply) = reply.as_object_mut() {
+        reply.retain(|key, value| {
+            !lists.contains(&key.as_str()) || value.as_array().is_none_or(|list| !list.is_empty())
+        });
+    }
 }
 
 fn push(list: &mut Value, item: Value) {
@@ -940,9 +993,10 @@ impl McpServer {
                 continue;
             }
             let tool = edit["tool"].as_str().unwrap_or_default();
-            match staging.write(&mut o.session, tool, &edit["arguments"]) {
+            let arguments = &edit["arguments"];
+            match staging.write(&mut o.session, tool, arguments) {
                 Ok(reply) => staging.results.push(reply),
-                Err(why) => staging.refuse(index, "", tool, why),
+                Err(why) => staging.refuse(index, "", tool, arguments, why),
             }
         }
         staging.claim_all(&mut o.session);
@@ -970,7 +1024,7 @@ impl McpServer {
             .filter(|edits| !edits.is_null() && edits.as_array().is_none_or(|e| !e.is_empty()));
         let mut staged = edits.map(|edits| self.stage_into(&mut o, &edits));
         if let Some(staged) = staged.as_mut() {
-            let refused = staged["rejected"].as_array().map_or(0, Vec::len);
+            let refused = refused_in(staged);
             if !staged["error"].is_null() {
                 *open = Some(o);
                 return staged.take();
@@ -1027,6 +1081,10 @@ impl McpServer {
             *open = Some(o);
             return reply;
         }
+        let conversation = self.conversational_graph_writer();
+        if conversation {
+            drop_empty(&mut reply, &["overwrites", "conflictNotices"]);
+        }
         *self.finished.lock().unwrap() = Some(batch_id);
         drop(open);
         // The consumer that reads the last changed section, or empties the board of
@@ -1064,22 +1122,34 @@ impl McpServer {
                 None,
                 &quiet,
             );
-            reply["verdict"] = json!(report.verdict);
+            // The counts are the project's, and an agent took them for its own.
+            // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+            reply["verdict"] = match conversation {
+                true => json!(s2.status.verdict.state),
+                false => json!(report.verdict),
+            };
             if let Some(why) = &report.unsaved {
                 reply["unsaved"] = json!(why);
             }
-            reply["coveragePct"] = json!(report.coverage_pct);
+            if !conversation {
+                reply["coveragePct"] = json!(report.coverage_pct);
+            }
             // The verdict never travels alone (docs/compiler/compilation.md#convergence).
-            let counts = s2.open_diag_counts();
+            let mut counts = s2.open_diag_counts();
+            if conversation {
+                counts.remove("info");
+            }
             if !counts.is_empty() {
                 reply["openDiagnostics"] = json!(counts);
+            }
+            if !counts.is_empty() && !conversation {
                 reply["diagnosticsNote"] = json!(include_str!(concat!(
                     env!("OUT_DIR"),
                     "/payloads/goals/prompts/inline/mcp-lifecycle/open-diagnostics-stand-in-the-graph-the-f6b3c.md"
                 )));
             }
             let board2 = self.own_board(&self.current_project());
-            if report.blocked > 0 {
+            if report.blocked > 0 && !conversation {
                 // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
                 let note = include_str!(concat!(
                     env!("OUT_DIR"),
@@ -1123,10 +1193,19 @@ impl McpServer {
                 } else if waiting > 0 {
                     parts.push(SERVING.fill("compile-waiting", &[("count", &waiting.to_string())]));
                 } else if converged {
-                    parts.push(SERVING.get("compile-converged").to_string());
+                    let state = match conversation {
+                        true => "conversation-converged",
+                        false => "compile-converged",
+                    };
+                    parts.push(SERVING.get(state).to_string());
                 }
                 parts.extend(gated.clone());
-                if converged && counts.backlog > 0 {
+                if conversation {
+                    // What judges the graph starts when somebody asks for it.
+                    if converged && counts.backlog > 0 {
+                        parts.push(SERVING.get("conversation-backlog").to_string());
+                    }
+                } else if converged && counts.backlog > 0 {
                     parts.push(
                         SERVING.fill("backlog-left", &[("count", &counts.backlog.to_string())]),
                     );
@@ -1141,11 +1220,13 @@ impl McpServer {
                         &[("count", &generate.len().to_string())],
                     ));
                 }
-                if parts.len() == 1 && gated.is_none() && waiting == 0 {
+                if parts.len() == 1 && gated.is_none() && waiting == 0 && !conversation {
                     parts.push(SERVING.get("nothing-pending").to_string());
                 }
                 reply["next"] = json!(parts.join("; "));
-                reply["ready"] = json!({"generate": generate});
+                if !conversation || !generate.is_empty() {
+                    reply["ready"] = json!({"generate": generate});
+                }
                 // beginNext stops at convergence: an agent told to converge once held
                 // an optional batch it had not asked for, and the note above says how
                 // to take it (docs/frontends/mcp.md#compilation-over-mcp).
@@ -1406,64 +1487,58 @@ impl McpServer {
         let held = self
             .conversational_graph_writer()
             .then(|| self.parked_goals());
-        let (board, (ratify_new, doc_hashes, control)) = crate::board::Board::compute_for(
+        let (board, (doc_hashes, control)) = crate::board::Board::compute_for(
             &project,
             &self.out,
             held.as_ref(),
-            |store, parsed, control| {
-                let ratify_new = generation.map_or(0, |generation| {
-                    let build = format!("g{generation}");
-                    store
-                        .graph
-                        .diagnostics
-                        .values()
-                        .filter(|diagnostic| {
-                            diagnostic.rule == "ratification-pending"
-                                && diagnostic.created.as_deref() == Some(build.as_str())
-                        })
-                        .count()
-                });
+            |_, parsed, control| {
                 let doc_hashes = parsed
                     .iter()
                     .map(|(doc, (hash, _))| (doc.clone(), hash.clone()))
                     .collect();
-                (ratify_new, doc_hashes, control.clone())
+                (doc_hashes, control.clone())
             },
         );
         drop(post_commit);
-        let opened: Vec<OpenedGoal> = board
-            .open_goals()
-            .iter()
-            .filter(|g| !o.known_open.contains(&g.id))
-            .map(|g| OpenedGoal {
-                goal: g.id.clone(),
-                cause: g.cause.clone().unwrap_or_default(),
-            })
-            .collect();
         // Derived facts this commit landed carry ratification proposals: the ratify goals
         // they open wait on a human and swell the blocked count, so the reply says so
-        // (docs/frontends/mcp.md#compilation-over-mcp).
-        if ratify_new > 0 {
-            reply["ratificationNote"] = json!(format!(
-                "{} derived fact(s) this commit landed (criteria, groupings, sub-entities) carry ratification proposals: {} ratify goal(s) wait on a human and join the blocked count; nothing is wrong with them",
-                ratify_new, ratify_new
-            ));
+        // (docs/frontends/mcp.md#compilation-over-mcp). Only the store that applied the
+        // commit knows which proposals are new.
+        let proposed = generation.map_or(0, |generation| {
+            let build = format!("g{generation}");
+            let proposals = s.graph.diagnostics.values();
+            proposals
+                .filter(|d| d.rule == crate::answer::RATIFICATION)
+                .filter(|d| d.created.as_ref() == Some(&build))
+                .count()
+        });
+        if proposed > 0 {
+            let count = proposed.to_string();
+            reply["ratificationNote"] = json!(SERVING.fill("derived-wait", &[("count", &count)]));
         }
-        if !opened.is_empty() {
-            if opened.len() <= crate::limits::OPENED_IN_REPLY {
-                reply["opened"] = json!(opened.iter().map(|x| &x.goal).collect::<Vec<_>>());
-            } else {
-                let mut kinds: BTreeMap<&str, usize> = BTreeMap::new();
-                for goal in board.open_goals() {
-                    if opened.iter().any(|x| x.goal == goal.id) {
-                        *kinds.entry(goal.kind.as_str()).or_default() += 1;
-                    }
-                }
-                reply["openedByKind"] = json!(kinds);
+        let new: Vec<&Goal> = (board.open_goals().into_iter())
+            .filter(|g| !o.known_open.contains(&g.id))
+            .collect();
+        // A conversation reads the ones it goes on with. The journal keeps them all.
+        // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+        let told: Vec<&&Goal> = (new.iter())
+            .filter(|g| held.is_none() || comes_before_backlog(&g.kind))
+            .collect();
+        if told.len() > crate::limits::OPENED_IN_REPLY {
+            let mut kinds: BTreeMap<&str, usize> = BTreeMap::new();
+            for goal in &told {
+                *kinds.entry(goal.kind.as_str()).or_default() += 1;
             }
-            if let Some(g) = generation {
-                s.record_opened_goals(g, opened);
-            }
+            reply["openedByKind"] = json!(kinds);
+        } else if !told.is_empty() {
+            reply["opened"] = json!(told.iter().map(|g| &g.id).collect::<Vec<_>>());
+        }
+        if let Some(g) = generation.filter(|_| !new.is_empty()) {
+            let opened = new.iter().map(|goal| OpenedGoal {
+                goal: goal.id.clone(),
+                cause: goal.cause.clone().unwrap_or_default(),
+            });
+            s.record_opened_goals(g, opened.collect());
         }
         *post_commit_board = Some(CheckpointBoard {
             board,

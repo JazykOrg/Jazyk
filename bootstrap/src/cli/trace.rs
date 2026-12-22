@@ -296,7 +296,7 @@ fn background_text(v: &Value) -> String {
     let parts: Vec<String> = [
         count("unextracted").map(|n| format!("{} to extract", counted(n, "section"))),
         count("outdated").map(|n| counted(n, "outdated fact")),
-        count("judgment").map(|n| format!("{n} to judge")),
+        count("judgment").map(|n| format!("{}, e.g. on contradictions", counted(n, "judgment"))),
     ]
     .into_iter()
     .flatten()
@@ -304,7 +304,7 @@ fn background_text(v: &Value) -> String {
     let mut out = String::new();
     if !parts.is_empty() {
         out.push_str(&format!(
-            "left for the compiler, which also looks for contradictions: {}\n",
+            "left for the compiler, nothing for you to do: {}\n",
             parts.join(", ")
         ));
     }
@@ -1265,7 +1265,7 @@ mod tests {
              new in ent:clock: bell.py, ring.py\n\
              change against main: 1 section, 1 source file\n\
              follow-ups: none\n\
-             left for the compiler, which also looks for contradictions: 2 to judge\n"
+             left for the compiler, nothing for you to do: 2 judgments, e.g. on contradictions\n"
         );
         let text = list_text(&json!({
             "change": {"base": "main", "sections": 1, "files": 1},

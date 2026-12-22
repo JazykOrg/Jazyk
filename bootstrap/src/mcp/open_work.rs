@@ -133,8 +133,10 @@ impl McpServer {
                 }
                 false => json!({}),
             };
+            // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+            let empty_too = opening && !self.conversational_graph_writer();
             for (key, list) in [("warnings", warnings), ("conflictNotices", notices)] {
-                if opening || !list.is_empty() {
+                if empty_too || !list.is_empty() {
                     extra[key] = json!(list);
                 }
             }

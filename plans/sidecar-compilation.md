@@ -657,7 +657,7 @@ Checked on the branch on 2026-12-22:
 - The reply that opens a batch after a small edit, with the extraction method it asked for,
   was about 56,000 characters in round 14. The same edit opens with 12,000 now, and one that
   adds a sentence with 23,000. The prompts of a build differ from round 16 by one clause.
-- Each release binary of these rounds was compared with the one before it on 34 to 38 sample
+- Each release binary of these rounds was compared with the one before it on 34 to 42 sample
   projects. Every difference in what `status`, `trace`, and `follow-ups` print was intended.
 - No build with a model of its own was measured. The new order of background work is covered
   by tests, and by the agents that compiled over MCP.
@@ -842,3 +842,40 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
     extraction method on offer for up to ten new sentences. A build's worker reads what the
     benchmark measured.
 80. A note says what a call did beyond its arguments, so what the same call confirms gets none.
+81. A small batch says each thing once. Its contract holds what a few sentences need. Each goal
+    is one block: the new sentences, what the edit left behind, the text, and the requirements
+    there. All three agents of round 17 asked for this first.
+82. One edit is one batch in a conversation, whatever documents it touched. A build keeps one
+    document per batch, because the benchmark measures its sessions. Goals that a call names
+    open only the batch that holds them.
+83. A mention that a requirement quotes too goes along with the requirement. A mention of the
+    entity's own is named with the call that renews it.
+84. A number means the same in every reply. The optional goals stand apart, and the verdict
+    says how many blocked goals wait for a release and how many for a person.
+85. A section that only got moved sentences is not read yet. Otherwise the requirements that
+    came along turn a concept into the module of the same name.
+86. Older edits are named by the subject of their commits. A command alone cost an agent a call
+    that showed nothing new.
+87. The replies of a conversation leave out the loaded set and the backlog. A worker plans with
+    them.
+88. After git took `sources/` back, only the sections that differ from their record are unread.
+89. A finding of a check leaves the list with its condition, before the next build resolves it.
+    The check itself decides, and only the rules with an open finding run.
+90. A statement that keeps the words of its old heading is pointed out, unless a sentence that
+    moved along says them. All three agents of round 18 read such a line for nothing.
+91. The contract of a small batch comes in parts. A batch gets the parts its goals need, and an
+    agent reads each part once.
+92. Writes that name a refused entity wait under its refusal. One name had looked like four
+    separate mistakes, and three of the four answers told the agent to use another entity.
+93. The gate for similar names stays, also for a concept and the module of its name. The `note`
+    it asks for settles the pair for good, which a silent pass by a name pattern would not.
+94. The `done` reply of a conversation says the state and nothing about work that only starts on
+    request. A worker still reads the counts.
+95. A long quote that is gone is shown from shortly before the place where it differs.
+96. A line about a requirement of another section shows that requirement with its edges.
+97. An answer of git that comes too late refuses the call. Taken for "no" it had turned a
+    project with git into one without. Git has 30 seconds per question about the change.
+98. Considered and not done, from the wishes of round 18: `release_work` as a part of
+    `begin_goals` (a client can ask a person about it), a `done` call filled in beforehand (it
+    would push one requirement per sentence), and a shorter reply when a skill is read (clients
+    that do not refresh their list of tools need it).

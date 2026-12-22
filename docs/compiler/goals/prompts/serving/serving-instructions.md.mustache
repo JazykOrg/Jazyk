@@ -81,9 +81,9 @@ rejected with its place, e.g. requirements[2], and the others stay staged. Send 
 under its section and with the justification. done takes the same edits, so the last writes of a batch
 need no call of their own.
 
-<!-- stage-refused-several -->
-A write can be refused because an earlier one was, e.g. when it names an entity nobody created.
-Repair the first one, then send the others again as they are.
+<!-- stage-refused-waiting -->
+The writes under waiting name the entity that was refused. Repair the entity, then send them again
+with it as they are.
 
 <!-- done-edits-refused -->
 Refused writes: {{{count}}}, staged: {{{staged}}}. Nothing was committed and no claim under goals was
@@ -101,6 +101,16 @@ compilation incomplete: {{{failed}}} failed goal(s) stand; a change on a goal's 
 
 <!-- compile-converged -->
 compilation converged
+
+<!-- conversation-converged -->
+the graph reflects the documents, and your edit needs nothing more here
+
+<!-- conversation-backlog -->
+what judges the graph, e.g. a search for contradictions, starts when somebody asks for it
+
+<!-- derived-wait -->
+{{{count}}} derived fact(s) of this commit, e.g. a criterion or an entity that no document states, wait
+for a person to ratify them (`jazyk answer`). They count as blocked, and nothing is wrong with them
 
 <!-- compile-waiting -->
 compilation incomplete: {{{count}}} goal(s) that read changed sections are parked or wait; goals says why

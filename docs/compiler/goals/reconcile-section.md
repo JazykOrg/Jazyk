@@ -117,18 +117,24 @@ When nothing is new in any section a batch reads, the batch carries a
 [contract of its own](./prompts/goals/reconcile-section-nothing-new.md) in place of the
 full one, which is mostly about extraction. It asks for what such an edit can leave: a
 statement that reads differently in its new place, an anchor whose sentence is gone, and
-the mark.
+the mark. The contract of a [small batch](#a-few-new-sentences) covers this case too.
 
 ### A few new sentences
 
 Most edits of a conversation add or change a few sentences. A
-[small batch](../../frontends/mcp.md#a-small-batch) with such sentences carries
-[a contract of its own](./prompts/goals/reconcile-section-few-sentences.md) in place of the
-full one. It says:
+[small batch](../../frontends/mcp.md#a-small-batch) carries
+[a contract of its own](./prompts/goals/reconcile-section-small-batch.md) in place of the
+full one. It always says how a section is marked and what the gate checks. Its other parts
+come with the goals that need them:
 
 - how a new sentence becomes a requirement, a criterion, or an attribute,
-- what a requirement that moved here and a stale anchor need,
-- how the section is marked, and what the gate checks.
+- what a requirement that moved here needs, and what one that moved away does,
+- what a stale anchor needs,
+- how an entity or an attribute that lost its sentence is renewed.
+
+The agent reads each part once. A later batch of the same serving brings only the parts that
+are new to it. Agents that had added one sentence twice reported the rules about moved
+sentences as text that did not concern them.
 
 A sentence is new when no recorded quote holds it whole, and the edit added or changed it or
 nobody read its section before. The [gate](#gate) stays the same. A session of a build reads
@@ -291,7 +297,10 @@ Computed by the harness and rendered under the goal block:
   criterion of the requirement that says them is named too, unless it quotes a sentence of
   another section. The words can be the name of an entity the requirement lists, when the
   name holds the heading and more. E.g. "It never reads the clock." stood under Reminders,
-  and its statement says "The reminders module never reads the clock".
+  and its statement says "The reminders module never reads the clock". Words that the quote of
+  another requirement says are no such words when both moved from the same section. E.g. "It then
+  never fires." moved together with "A reminder in quiet hours waits.", so its statement can
+  say "reminder".
 - The requirements whose sentence moved away, by the section it went to. They explain removed
   lines, and that section looks after them.
 - For a section nobody read before: each requirement of the section above that names at least
@@ -299,9 +308,10 @@ Computed by the harness and rendered under the goal block:
   above one section per module, and the statement names the modules. A new section leaves the
   quote as it is, so nothing else shows that the list is out of date.
 - Each stale anchor: the id, its `statement` or the entity's name, the dead quote, and the
-  text of the section that comes nearest to it, when one does. A requirement names the
-  criteria that quote the same sentence. An entity names the call that renews its mention.
-  Its mention goes away by itself otherwise.
+  text of the section that comes nearest to it, when one does. A long quote starts shortly
+  before the words where the two differ, because its beginning alone would read the same. A
+  requirement names the criteria that quote the same sentence. An entity names the call that
+  renews its mention. Its mention goes away by itself otherwise.
 - Each attribute the section stated whose quote is gone, with the nearest text. No gate asks
   about it, and it opens no goal of its own.
 - The subject: `primarySubject: ent:<slug>` when the loaded set resolves exactly one

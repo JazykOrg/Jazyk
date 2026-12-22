@@ -38,7 +38,8 @@ pub fn local(root: &Path) -> Result<Value, String> {
         // Git interprets its own standard metadata, including linked worktrees. A
         // read never runs a repository's configured monitor, never takes optional
         // locks, and gives up at its limit (docs/frontends/mcp.md#project-integration-context).
-        let git = |args: &[&str]| crate::git::text(root, args);
+        let asked = crate::git::Git::new(root, crate::git::LIMIT);
+        let git = |args: &[&str]| asked.text(args);
         let branch = git(&["symbolic-ref", "--quiet", "--short", "HEAD"]);
         let remote = git(&["config", "--get", "remote.origin.url"]);
         let repository = remote.as_deref().and_then(github_url);

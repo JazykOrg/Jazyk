@@ -645,8 +645,11 @@ Checked on the branch on 2026-12-22:
 - Scale: on the same clone (3,600 requirements) `trace` answers in 1.2 s, `follow-ups` in
   1.5 s, and `sync --dry-run` in 1.7 s. `jazyk status` takes 4.1 s, where release 0.2.3 takes
   10.8 s.
+- A compile by an agent over MCP: 12 sections from nothing took 153 s and about 100 calls in
+  round 4, and 92 to 113 s and at most 20 tool uses since. Bringing five changed sections up
+  to date took 139 s and 25 tool uses in round 7, and 67 s and 15 in round 8.
 - No build with a model of its own was measured. The new order of background work is covered
-  by tests, and by an agent that compiled a document set over MCP.
+  by tests, and by the agents that compiled over MCP.
 
 ### Live rounds
 
@@ -659,6 +662,10 @@ round 2 on, `AGENTS.md` was the only text that told them about the loop.
 | 2 | Five, two of them in one checkout | All linked their work unasked. Four of the five called confirming a reflex. Open questions had no place. | `code-changed` as a note that asks for no record, a narrower `confirm: change`, `--ask`, and test names in `--link` |
 | 3 | Two: a document a person owns, and a large project with ledger rows | A ready command would have confirmed a sentence the code did not follow. An answered question reached nobody. | Ready confirms only where text and code changed, suggested links that quote the new passage, answers that wait for the next agent, and dead links read from disk |
 | 4 | Two: work beside a suggestion nobody had answered, and a compile over MCP | Code ahead of its document had no link. A compile of 12 sections took about 100 calls and went on after it converged. | Links by suggestion id, `stage`, contracts and receipts once, and an end at convergence |
+| 5 | Three: a compile over MCP, a feature whose rule belongs in a person's document, and a fresh agent after that person had answered and written more | The compile took 92 s and stopped at convergence. The two features needed 6 and 10 tool uses. A document edit that was committed first showed only in git, and naming one test narrowed a link without a word. | Text that waits for code belongs to the change, a link says what it keeps, the state `backlog`, `done` with the last writes, and lighter compile replies |
+| 6 | Two: "implement what I wrote" after a person had committed a new section, and a compile over MCP | `trace` showed exactly the work, and the agent finished it in 47 s and 9 tool uses. The compile still sent one entry per fact. | An entry per section, one shared note for edited files, `newFiles`, and counts instead of long id lists |
+| 7 | Three: a feature in a compiled project whose request did not name Jazyk, a compile, and the small compile after that feature | The feature took 44 s and 6 tool uses. The small compile of 5 sections took 139 s and 25 tool uses, longer than the whole project (113 s and 20). Five of its nine `done` calls were refused. | An edit in place opens no placement goal, the gate compares sentences, claims come after all writes, and the board names only what the verdict waits for |
+| 8 | One: the small compile of round 7 again, from the same commit | 67 s and 15 tool uses. Three `done` calls committed everything, and none was refused. A skill the agent had loaded came again with the next batch, and a hint showed the wrong sentence for a lost quote. | Open batches and delivered skills are kept by the server of the document set, also behind `jazyk mcp all`. A longer sentence that took a quote in is what the quote reads as |
 
 Round 4 also explained a compilation that stops without a word. When changed sections
 waited for a release, `goals` and `jazyk status` reported `converged` and `clean`, so an
@@ -727,3 +734,25 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
     lands, and a link of the section around it is not confirmed for it.
 31. `follow-ups` lists the answers a person gave, wherever they are. A count in a footer was
     overlooked.
+32. Commits that touch documents alone belong to the change until a commit touches code. They
+    count apart, and `--strict` ignores them.
+33. A link is never narrowed in silence. `sync` adds to it and says what it keeps, and only
+    `unlink` takes something away.
+34. Outside the change, text and code that both changed since the last confirmation are a
+    warning. Nobody knows whether the two agree.
+35. `backlog` is a state of its own. `dirty` means text that nobody has read.
+36. `done` takes the last writes of a batch, and one entry can hold what a section states.
+37. Notes about edited files share one entry. They ask for nothing, so they take one line.
+38. The meters count by severity, whichever change opened an item.
+39. An edit within a section places no anchor. The section's own goal records the sentence
+    again. An anchor is placed only where another section is a better home.
+40. The gate for added text compares sentences. Lines change when a paragraph is wrapped.
+41. A claim answers for its own section, after every write of its call.
+42. `goals` names only what the verdict waits for, and counts the rest by kind.
+43. A confirmation says when it covers edits from before the change.
+44. A document is read only when the recorded sections match the document. A local hash alone
+    let a graph read as converged after git had taken its records back.
+45. The server of a document set keeps what a session holds: its open batches and the skills it
+    was sent. A server of the whole project holds none of its own.
+46. `begin_goals` that names no batch opens no second copy of the goals the session has open. It
+    names the open batches instead.

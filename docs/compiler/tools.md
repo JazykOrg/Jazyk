@@ -1087,6 +1087,9 @@ The named errors a caller meets beyond the gates:
   reverted.
 - `awaiting-release`: `begin_goals` or a ledger `begin_*` under a `manual` mode with no
   release ([modes and releases](./control-plane.md#modes-and-releases)).
+- `batch-open`: `begin_goals` without `batch` or `goals` on a serving whose open batches
+  already hold every ready goal; the error lists the open ids. `await_changes` on a serving
+  with an open batch.
 - `batch-required`: a write tool, goal tool, `done`, or `abandon_goals` without
   `batch` on a serving with several open batches; the error lists the open ids
   ([the control plane over MCP](../frontends/mcp.md#the-control-plane-over-mcp)).

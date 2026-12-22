@@ -39,6 +39,12 @@ impl Board {
         }
     }
 
+    // The batch a caller gets who names none: the first with a goal it does not hold yet.
+    pub fn next_batch(&self, held: &BTreeSet<String>) -> Option<&Batch> {
+        let fresh = |b: &&Batch| b.goals.iter().any(|g| !held.contains(g));
+        self.batches.iter().find(fresh)
+    }
+
     pub fn goal_json(&self, g: &Goal) -> Value {
         let ready = self.is_ready(&g.id);
         let mut v = json!({
@@ -219,7 +225,7 @@ impl Board {
         // Unread sections come before all of it: nothing reflects them yet.
         if self.open_mandatory() == 0 && gated.is_none() {
             v["verdict"] = json!(self.verdict.to_string());
-            if let Some(b) = self.batches.first() {
+            if let Some(b) = self.next_batch(&self.own) {
                 let optional: usize = self.batches.iter().map(|b| b.goals.len()).sum();
                 v["note"] = json!(format!(
                     "nothing mandatory to compile; the graph reflects the docs. {} optional goal(s) in {} batch(es) stay claimable (begin_goals takes {}); the verdict does not wait for them",
@@ -251,8 +257,10 @@ impl Board {
             }
             // A judgment about text that nobody has read yet has to be made again, so no
             // batch is next while sections wait.
-            match self.batches.first() {
+            match self.next_batch(&self.own) {
                 _ if waits => {}
+                // `openBatch` names the batch of this serving that holds them.
+                None if !self.batches.is_empty() => {}
                 None => notes.push("no goal is ready; blockedBy says why".to_string()),
                 Some(b) => {
                     v["next"] = json!(format!("begin_goals claims the next batch ({})", b.id));

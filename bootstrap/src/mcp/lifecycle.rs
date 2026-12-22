@@ -367,13 +367,32 @@ impl McpServer {
                 ));
             }
         }
-        if let Some(o) = self.open.lock().unwrap().as_ref() {
-            v["openBatch"] = json!(format!(
-                "batch `{}` is already open; done or abandon_goals first",
-                o.id
-            ));
+        match self.open_batches().as_slice() {
+            [] => {}
+            [batch] => v["openBatch"] = json!(SERVING.fill("open-batch", &[("batch", batch)])),
+            several => {
+                v["openBatch"] =
+                    json!(SERVING.fill("open-batches", &[("batches", &several.join(", "))]))
+            }
         }
         v
+    }
+
+    // The goals of the batches this serving has open.
+    fn held_goals(&self) -> BTreeSet<String> {
+        let of = |batch: &OpenBatch| batch.goals.iter().map(|g| g.id.clone()).collect::<Vec<_>>();
+        let mut held: BTreeSet<String> =
+            self.parked.lock().unwrap().values().flat_map(of).collect();
+        held.extend(self.open.lock().unwrap().iter().flat_map(of));
+        held
+    }
+
+    // The batches this serving has open, the active one and those put aside.
+    fn open_batches(&self) -> Vec<String> {
+        let mut ids: Vec<String> = self.parked.lock().unwrap().keys().cloned().collect();
+        ids.extend(self.open.lock().unwrap().as_ref().map(|o| o.id.clone()));
+        ids.sort();
+        ids
     }
 
     // Claim a goal batch: the named batch, the named goals when one batch holds them
@@ -549,7 +568,12 @@ impl McpServer {
                 .iter()
                 .find(|b| b.id == *only || b.goals.iter().any(|g| g == only))
         } else {
-            board.batches.first()
+            let next = board.next_batch(&self.held_goals());
+            if next.is_none() && !board.batches.is_empty() {
+                return json!({"error": {"rule": "batch-open", "message": self.batches_held(),
+                    "open": self.open_batches()}});
+            }
+            next
         };
         let Some(batch) = selected else {
             let mut v = board.answer_compact();
@@ -1086,16 +1110,7 @@ impl McpServer {
             // The checks can surface new work (rare); name its first batch, never the
             // whole board (a novel's board of 205 bind goals once came back as a
             // 508k-character reply the agent could not read).
-            reply["next"] = match board2.batches.first() {
-                Some(b) => {
-                    let mut v = board2.batch_json(b);
-                    v["note"] = json!(SERVING.fill("next-batch", &[("batch", &b.id)]));
-                    v
-                }
-                None => {
-                    json!({"note": SERVING.get("no-batch-ready")})
-                }
-            };
+            reply["next"] = self.batch_after(&board2);
             return reply;
         }
         // beginNext claims the next ready batch in the same call, saving a round
@@ -1113,17 +1128,29 @@ impl McpServer {
         // `next` names the next ready batch by id with its goals, never the whole
         // board: a board reply carries every open goal with its contract paragraph
         // and once ran to 169k characters. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
-        reply["next"] = match board.batches.first() {
+        reply["next"] = self.batch_after(&board);
+        reply
+    }
+
+    // What `done` says about the work after it.
+    fn batch_after(&self, board: &crate::board::Board) -> Value {
+        match board.next_batch(&self.held_goals()) {
             Some(b) => {
                 let mut v = board.batch_json(b);
                 v["note"] = json!(SERVING.fill("next-batch", &[("batch", &b.id)]));
                 v
             }
-            None => {
-                json!({"note": SERVING.get("no-batch-ready")})
-            }
-        };
-        reply
+            None if !board.batches.is_empty() => json!({"note": self.batches_held()}),
+            None => json!({"note": SERVING.get("no-batch-ready")}),
+        }
+    }
+
+    // The open batches of this serving hold every goal that is ready.
+    fn batches_held(&self) -> String {
+        SERVING.fill(
+            "batches-held",
+            &[("batches", &self.open_batches().join(", "))],
+        )
     }
 
     // Land a batch whose gates passed: release the lease, apply the staged work with

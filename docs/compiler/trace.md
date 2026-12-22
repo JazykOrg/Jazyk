@@ -108,8 +108,9 @@ is never stored.
 - A requirement anchor changes when the requirement's statement changes or its source
   quotes stop locating in the documents on disk. When their sections are gone too, it reads
   `intent-gone`.
-- The sentence that reads in place of a lost quote is the nearest one by its words. A
-  sentence that stood in the document before the change is another one.
+- The sentence that reads in place of a lost quote is the nearest one by its words. It
+  shares half of them, or it is a longer sentence that took all of them in. A sentence that
+  stood in the document before the change is another one.
 - An anchor follows text that moved. When the section reference is gone, the link finds
   the section with the same text, or the one place its quote still locates. It reads
   `current` there, and the next confirmation rewrites the anchor.

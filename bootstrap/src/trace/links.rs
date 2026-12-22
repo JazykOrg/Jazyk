@@ -863,7 +863,7 @@ impl World {
                     continue;
                 }
                 let shared = in_both(&want, &w.words);
-                if !is_version(shared, want.len() + w.words.len()) {
+                if !reads_as(shared, want.len(), w.words.len()) {
                     continue;
                 }
                 if best.is_none_or(|(n, _)| shared > n) {
@@ -916,7 +916,14 @@ pub fn is_version(shared: usize, words: usize) -> bool {
     shared > 0 && shared * 4 >= words
 }
 
-// The same for two texts.
+// Whether a sentence is what a lost quote reads as: a version of it, or a longer sentence
+// that took all of its words in. Two words can meet in any sentence.
+// Mirrors docs/compiler/trace.md#status.
+fn reads_as(shared: usize, quote: usize, sentence: usize) -> bool {
+    is_version(shared, quote + sentence) || (shared == quote && quote > 2)
+}
+
+// The same as `is_version` for two texts.
 pub fn resembles(a: &str, b: &str) -> bool {
     let (a, b) = (hashed(a), hashed(b));
     is_version(in_both(&a, &b), a.len() + b.len())
@@ -932,7 +939,7 @@ pub fn version_of<'a>(
     for sentence in among {
         let words = hashed(sentence);
         let shared = in_both(&want, &words);
-        let version = is_version(shared, want.len() + words.len());
+        let version = reads_as(shared, want.len(), words.len());
         if version && best.is_none_or(|(most, _)| shared > most) {
             best = Some((shared, sentence));
         }

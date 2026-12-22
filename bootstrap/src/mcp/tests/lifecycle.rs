@@ -517,7 +517,7 @@ fn deferred_skills_are_only_marked_delivered_after_their_payload_is_read() {
     let delivered = server.delivered.lock().unwrap().skills.clone();
     assert!(delivered.contains("judgment") && delivered.contains("diagrams"));
     assert!(!delivered.contains("missing-skill"));
-    let next = call("begin_goals", json!({}));
+    let next = call("begin_goals", json!({"goals": goal_ids}));
     assert!(next["instructions"]
         .as_str()
         .unwrap()
@@ -1775,7 +1775,13 @@ fn one_serving_holds_several_open_batches_and_calls_name_theirs() {
         serde_json::from_str::<Value>(r["content"][0]["text"].as_str().unwrap()).unwrap()
     };
     let first = call("begin_goals", json!({}));
-    let second = call("begin_goals", json!({}));
+    // Nothing else is ready, so the default names the open batch and opens no copy of it.
+    let again = call("begin_goals", json!({}));
+    assert_eq!(again["error"]["rule"], "batch-open", "{again}");
+    assert_eq!(again["error"]["open"], json!([first["batch"]]));
+    assert!(call("goals", json!({}))["next"].is_null());
+    let goal = first["goals"][0]["id"].clone();
+    let second = call("begin_goals", json!({"goals": [goal]}));
     assert!(
         first["error"].is_null() && second["error"].is_null(),
         "{first} {second}"
@@ -1799,6 +1805,78 @@ fn one_serving_holds_several_open_batches_and_calls_name_theirs() {
         .find(|t| t["name"] == "done")
         .unwrap();
     assert!(done["inputSchema"]["properties"]["batch"].is_object());
+    crate::vfs::remove_dir_all(&dir).ok();
+}
+
+// A serving of the whole project, the one a coding agent gets, reaches each set's own
+// serving: the batches, and what was delivered with them, are kept there.
+// Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+#[test]
+fn a_project_serving_holds_several_batches_and_sends_a_loaded_skill_once() {
+    let dir = bare_dir("several-open-project");
+    let long = "Navigation index. ".repeat(3000);
+    crate::vfs::write(dir.join("docs/a.md"), format!("# A\n\n{long}\n")).unwrap();
+    crate::vfs::write(dir.join("docs/b.md"), "# B\n\nNavigation index.\n").unwrap();
+    // Two roots: neither waits for the other.
+    let config = dir.join(".jazyk/jazyk.toml");
+    let text = crate::vfs::read_to_string(&config).unwrap();
+    let text = text.replace("roots = []", "roots = [\"docs/a.md\", \"docs/b.md\"]");
+    crate::vfs::write(&config, text).unwrap();
+    let workspace = crate::document_sets::Workspace::load(&dir).unwrap();
+    let set = workspace.resolve(Some("ds_main")).unwrap();
+    let mut control = crate::control::Control::load(&set, &set.out);
+    control.compile = "auto".into();
+    control.save(&set.out);
+    let project = workspace.files_project();
+    let server = McpServer::new(
+        project.clone(),
+        project.out.clone(),
+        vec!["compile".into()],
+        false,
+    );
+    let call = |name: &str, arguments: Value| {
+        let r = server
+            .handle("tools/call", &json!({"name":name,"arguments":arguments}))
+            .unwrap();
+        serde_json::from_str::<Value>(r["content"][0]["text"].as_str().unwrap()).unwrap()
+    };
+    let text = |v: &Value| v["instructions"].as_str().unwrap_or_default().to_owned();
+    let batch_of = |doc: &str| {
+        let board = call("goals", json!({}));
+        let batches = board["batches"].as_array().unwrap();
+        let batch = batches.iter().find(|b| b.to_string().contains(doc));
+        batch.unwrap_or_else(|| panic!("{board}"))["id"].clone()
+    };
+    let first = call("begin_goals", json!({"batch": batch_of("docs/a.md")}));
+    assert!(text(&first).contains("Skills not inlined"), "{first}");
+    let skill = call("load_skill", json!({"name": "extraction"}));
+    let payload = skill["payload"].as_str().unwrap();
+    let second = call("begin_goals", json!({"batch": batch_of("docs/b.md")}));
+    assert!(second["error"].is_null(), "{second}");
+    assert!(text(&second).contains("extraction (active; delivered earlier)"));
+    assert!(!text(&second).contains(payload.lines().last().unwrap()));
+    let open = call("goals", json!({}))["openBatch"].clone();
+    for batch in [&first["batch"], &second["batch"]] {
+        assert!(
+            open.as_str().unwrap().contains(batch.as_str().unwrap()),
+            "{open}"
+        );
+    }
+
+    let refused = call("done", json!({"summary": "Which one?"}));
+    assert_eq!(refused["error"]["rule"], "batch-required", "{refused}");
+    let open = refused["error"]["open"].as_array().unwrap();
+    assert!(open.contains(&first["batch"]) && open.contains(&second["batch"]));
+    let a = call(
+        "abandon_goals",
+        json!({"reason": "by batch", "batch": first["batch"]}),
+    );
+    assert_eq!(a["abandoned"], first["batch"], "{a}");
+    let b = call(
+        "abandon_goals",
+        json!({"reason": "by work", "workId": second["workId"]}),
+    );
+    assert_eq!(b["abandoned"], second["batch"], "{b}");
     crate::vfs::remove_dir_all(&dir).ok();
 }
 

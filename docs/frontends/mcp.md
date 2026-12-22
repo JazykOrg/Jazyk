@@ -605,7 +605,9 @@ several are open. The compile lifecycle uses the following tools.
   goal `parkedReason`. `openBy` lists the workers with the goal open; the calling
   serving's own open batch reads `you`, and its blocking sentence says the goal is
   yours to mark and finish, since a session once read its own batch as another
-  worker's and reported the board as inconsistent. Nothing is hidden or refused for
+  worker's and reported the board as inconsistent. `openBatch` names every batch the
+  calling serving has open, and `next` skips a batch whose goals they hold. Nothing is
+  hidden or refused for
   another worker's open batch. The batches the reply lists are the ones the scheduler
   would form next, numbered past the ids of open batches, so the batch a session is
   working on never shares an id with one the board would form now. The
@@ -634,7 +636,10 @@ several are open. The compile lifecycle uses the following tools.
 - `begin_goals({batch?, goals?, full?})` opens the named batch on the current board,
   the entire scheduled batch containing all named `goals`, or (with neither)
   the next ready batch (the highest ready tier, one locality, filled to the
-  context budget: [batching](../compiler/reconciler.md#batching)). A `batch` the
+  context budget: [batching](../compiler/reconciler.md#batching)). The next batch is one
+  with a goal this serving does not have open yet. When there is none, the call is refused
+  with `batch-open` and the ids of the open batches, so an agent that lost track of its
+  batch goes on with it. A `batch` the
   current board does not hold is refused, and the reply carries the current
   batches so the agent picks again without a second `goals` call. A refused call writes
   nothing. An opened batch journals the document edits made since the last commit. The

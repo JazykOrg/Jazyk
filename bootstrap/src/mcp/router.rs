@@ -61,20 +61,10 @@ impl McpServer {
                 true,
             ));
         }
-        if method == "tools/call" && !super::review_scope::exact_call(params) {
-            if let Some(refused) = self.select_batch(params) {
-                return Ok(refused);
-            }
-        }
-        let parked_for_begin = method == "tools/call"
-            && params["name"] == "begin_goals"
-            && !super::review_scope::exact_call(params)
-            && self.park_active();
-        let mut reply = self.route(method, params);
-        // A begin that opened nothing leaves the batch it parked active again.
-        if parked_for_begin && self.open.lock().unwrap().is_none() {
-            self.unpark_latest();
-        }
+        let mut reply = match self.scoped() {
+            true => self.on_batches(method, params, || self.route(method, params)),
+            false => self.route(method, params),
+        };
         // A serving scoped to one batch never holds several.
         let several =
             self.bridge.only.is_none() && self.modes.iter().any(|m| m == "compile" || m == "chat");
@@ -101,32 +91,76 @@ impl McpServer {
             }
             other => other,
         };
-        if params["name"] == "load_skill"
-            && reply.as_ref().is_ok_and(|value| value["isError"] != true)
-        {
-            if let Some(name) = params["arguments"]["name"].as_str() {
-                self.delivered.lock().unwrap().skills.insert(name.into());
-            } else if let Some(value) = reply
-                .as_ref()
-                .ok()
-                .and_then(|v| v["content"][0]["text"].as_str())
-                .and_then(|text| serde_json::from_str::<Value>(text).ok())
-            {
-                if let Some(results) = value["results"].as_array() {
-                    let mut delivered = self.delivered.lock().unwrap();
-                    for result in results.iter().filter(|r| r["error"].is_null()) {
-                        if let Some(name) = result["skill"].as_str() {
-                            delivered.skills.insert(name.into());
-                        }
-                    }
-                }
-            }
-        }
         // The skill tools name every skill's tools by design: no hint there.
         if crate::agent_workflows::TOOLS.contains(&params["name"].as_str().unwrap_or_default()) {
             return reply;
         }
         reply.map(|value| self.hint_locked_tools(value))
+    }
+
+    // Whether this serving holds batches of its own. A serving of the whole project holds
+    // none: a call reaches the serving of the set it selects.
+    fn scoped(&self) -> bool {
+        self.project.set_id.is_some()
+            || self.bridge.only.is_some()
+            || self.bridge.build_token.is_some()
+    }
+
+    // One call on the batches this serving holds: the batch it names becomes the active one,
+    // a begin puts the open one aside, and a skill it loads counts as delivered.
+    // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+    fn on_batches(
+        &self,
+        method: &str,
+        params: &Value,
+        call: impl FnOnce() -> Result<Value, (i64, String)>,
+    ) -> Result<Value, (i64, String)> {
+        let plain = method == "tools/call" && !super::review_scope::exact_call(params);
+        if plain {
+            if let Some(refused) = self.select_batch(params) {
+                return Ok(refused);
+            }
+        }
+        let parked = plain && params["name"] == "begin_goals" && self.park_active();
+        let reply = call();
+        // A begin that opened nothing leaves the batch it parked active again.
+        if parked && self.open.lock().unwrap().is_none() {
+            self.unpark_latest();
+        }
+        if let Ok(value) = &reply {
+            self.note_loaded_skills(params, value);
+        }
+        reply
+    }
+
+    // A skill the model loaded stands in its context, so the next batch only names it.
+    // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+    fn note_loaded_skills(&self, params: &Value, reply: &Value) {
+        if params["name"] != "load_skill" || reply["isError"] == true {
+            return;
+        }
+        let mut delivered = self.delivered.lock().unwrap();
+        if let Some(name) = params["arguments"]["name"].as_str() {
+            delivered.skills.insert(name.into());
+            return;
+        }
+        let results = reply["content"][0]["text"]
+            .as_str()
+            .and_then(|text| serde_json::from_str::<Value>(text).ok());
+        for result in results
+            .iter()
+            .filter_map(|v| v["results"].as_array())
+            .flatten()
+        {
+            if let (Some(name), true) = (result["skill"].as_str(), result["error"].is_null()) {
+                delivered.skills.insert(name.into());
+            }
+        }
+    }
+
+    // Whether any batch is open here, the active one or one put aside.
+    pub(super) fn holds_batch(&self) -> bool {
+        self.open.lock().unwrap().is_some() || !self.parked.lock().unwrap().is_empty()
     }
 
     // Several open batches: a call naming `batch` swaps that batch in as the active
@@ -384,10 +418,7 @@ impl McpServer {
                 return reply;
             }
         }
-        if self.project.set_id.is_some()
-            || self.bridge.only.is_some()
-            || self.bridge.build_token.is_some()
-        {
+        if self.scoped() {
             if params["arguments"]["setId"]
                 .as_str()
                 .is_some_and(|id| Some(id) != self.project.set_id.as_deref())
@@ -811,9 +842,7 @@ impl McpServer {
                     .get(&id)
                     .is_some_and(|s| *s.config_revision.lock().unwrap() != w.hash);
             if config_moved {
-                if children[&id].open.lock().unwrap().is_some()
-                    || (exact && !children[&id].parked.lock().unwrap().is_empty())
-                {
+                if children[&id].holds_batch() {
                     return Err((
                         -32602,
                         "configuration changed during the open batch; abandon it before continuing"
@@ -864,7 +893,8 @@ impl McpServer {
                     *child.identity.lock().unwrap() = self.identity.lock().unwrap().clone();
                     children.insert(id.clone(), child);
                 }
-                children[&id].handle_local(method, &local)?
+                let child = &children[&id];
+                child.on_batches(method, &local, || child.handle_local(method, &local))?
             };
             let text = reply["content"][0]["text"].as_str().unwrap_or_default();
             let mut result: Value = serde_json::from_str(text).unwrap_or_else(|_| json!(text));

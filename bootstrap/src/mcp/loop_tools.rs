@@ -429,7 +429,7 @@ impl McpServer {
     // The stores a batch is open on, and the generation each stands at.
     fn stores_with_open_batch(&self) -> Vec<(PathBuf, u64)> {
         let mut stores = Vec::new();
-        if self.open.lock().unwrap().is_some() {
+        if self.holds_batch() {
             stores.push((self.out.clone(), crate::store::read_generation(&self.out)));
         }
         for child in self.children.lock().unwrap().values() {

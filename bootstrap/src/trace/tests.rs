@@ -490,6 +490,25 @@ fn a_reworded_sentence_offers_the_nearest_one() {
     assert_eq!(v["files"][0]["intent"][0]["status"], "current");
 }
 
+// A sentence that grew around a quote is nearer to it than a short one with half its words.
+#[test]
+fn a_quote_reads_on_in_the_longer_sentence_that_took_it_in() {
+    let quote = "`--days 14` sets the number of days.";
+    let grown =
+        "The option `--start 2026-06-30` sets the start day, `--days 14` sets the number of \
+                 days, and `--location \"Room 2\"` limits the agenda to that location.";
+    let among = [
+        "The number of days is seven by default, and at least one.".to_string(),
+        grown.to_string(),
+    ];
+    assert_eq!(super::version_of(quote, &among), Some(&among[1]));
+    // Without it the short one stays the hint, and a stray word is none.
+    assert_eq!(super::version_of(quote, &among[..1]), Some(&among[0]));
+    let stray =
+        ["The agenda lists the events of a number of rooms, one line per room.".to_string()];
+    assert_eq!(super::version_of("The number is shown.", &stray), None);
+}
+
 #[test]
 fn text_and_code_that_are_gone_are_errors_with_a_repair() {
     let s = Sample::new("gone");

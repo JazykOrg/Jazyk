@@ -510,7 +510,10 @@ Left open, from the [live rounds](../plans/sidecar-compilation.md#live-rounds):
 - [ ] A short extraction method for a handful of sections. The skill is 25k characters, and
   the contract holds parts that no batch of sections needs (the ledger, tasks, assets).
   Shorten either only against the [benchmark](./benchmark/benchmark.md).
-- [ ] `begin_goals` repeats in JSON what its instructions say.
+- [ ] `begin_goals` repeats in JSON what its instructions say. The diff of a section is there
+  as added lines, as added sentences, and marked in its text.
+- [ ] A batch holds three sections at most, for the rounds of a build's session. An agent over
+  MCP has no such limit and took three batches for five sections.
 - [ ] `stage` for the sessions of a build. Their toolset is what the benchmark measures.
 - [ ] A cheap look for contradictions between documents within a small compile.
 - [ ] The backlog is mostly pairs. Fewer candidates per requirement would help more than a
@@ -522,6 +525,10 @@ Left open, from the [live rounds](../plans/sidecar-compilation.md#live-rounds):
 - [ ] Text left out by a commit that also touched code shows only where a link stands on it.
 - [ ] The project block and the MCP instructions say the same, so a client that reads both
   pays twice.
+- [ ] A topic is looked up in documents, requirements, and component names. Code is not
+  searched.
+- [ ] A document that code embeds, e.g. a prompt, shows no source file that embeds it.
+- [ ] A section and one under it that both changed open two follow-ups when both are linked.
 - [ ] An editor that shows the new fields (links, follow-ups, answers, backlog).
 
 ## Evidence audit (2026-09-25)

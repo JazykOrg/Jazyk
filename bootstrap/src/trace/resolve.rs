@@ -462,11 +462,13 @@ impl World {
     pub fn find_component(&self, name: &str) -> Result<(usize, String), Reject> {
         let name = name.trim().trim_matches('`');
         let (set, key) = self.component_key(name)?;
-        // One mapping per component: an entity may have one under its section already.
-        let held = self
-            .components()
-            .iter()
-            .find(|c| c.set == set && (c.key == key || c.entity.as_deref() == Some(key.as_str())));
+        // One mapping per component: an entity may have one under its section already, and a
+        // section one under its entity.
+        let entity = self.component_of(set, &key, None, &[]).entity;
+        let own = || self.components().iter().filter(|c| c.set == set);
+        let held = own()
+            .find(|c| c.key == key)
+            .or_else(|| own().find(|c| c.entity.is_some() && c.entity == entity));
         Ok((set, held.map_or(key, |c| c.key.clone())))
     }
 
@@ -506,10 +508,7 @@ impl World {
             let Some(part) = part else {
                 return Err(self.no_component(name, name));
             };
-            return Ok(match self.entity_named(set, &part.title) {
-                Some(entity) => (set, entity),
-                None => (set, place(&doc, Some(&part.section))),
-            });
+            return Ok((set, place(&doc, Some(&part.section))));
         }
         // A plain name.
         let entities: Vec<(usize, String)> = (0..self.sets.len())

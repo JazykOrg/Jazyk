@@ -732,14 +732,24 @@ impl McpServer {
             true => Delivered::default(),
             false => self.delivered.lock().unwrap().clone(),
         };
+        // An agent in a conversation has mostly edited a few sentences, so its opening is
+        // short. Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+        let conversation = self.conversational_graph_writer();
+        let protocol = match conversation {
+            true => crate::session::Protocol::Conversation,
+            false => crate::session::Protocol::Serving,
+        };
+        const METHOD: &str = "extraction";
+        let offers = conversation && !full && !seen.skills.contains(METHOD);
+        let few = (offers && skills.is_rendered(METHOD))
+            .then(|| crate::goals::new_sentences(&store, &goals))
+            .flatten()
+            .filter(|count| *count <= crate::limits::NEW_SENTENCES_WITHOUT_SKILL);
+        if few.is_some() {
+            skills.forget(METHOD);
+        }
         let mut instructions = crate::session::session_prompt_elided(
-            &store,
-            &goals,
-            &loaded,
-            &skills,
-            &pb,
-            &seen,
-            crate::session::Protocol::Serving,
+            &store, &goals, &loaded, &skills, &pb, &seen, protocol,
         );
         // A first reply over the client's inline limit ships the skills as pointers
         // (docs/frontends/mcp.md#compilation-over-mcp).
@@ -755,13 +765,7 @@ impl McpServer {
                 skills.forget(name);
             }
             let body = crate::session::session_prompt_elided(
-                &store,
-                &goals,
-                &loaded,
-                &skills,
-                &pb,
-                &seen,
-                crate::session::Protocol::Serving,
+                &store, &goals, &loaded, &skills, &pb, &seen, protocol,
             );
             instructions = format!(
                 include_str!(concat!(
@@ -772,8 +776,23 @@ impl McpServer {
                 body
             );
         }
+        if let Some(count) = few {
+            let few = include_str!(concat!(
+                env!("OUT_DIR"),
+                "/payloads/goals/prompts/inline/mcp-lifecycle/few-new-sentences.md.mustache"
+            ));
+            let values = [
+                ("count", count.to_string()),
+                ("instructions", std::mem::take(&mut instructions)),
+            ];
+            let values = values
+                .each_ref()
+                .map(|(name, value)| (*name, value.as_str()));
+            instructions = crate::payload::fill(few, &values);
+        }
         let delivered_skills = skills.rendered_names();
         let delivered_kinds = crate::session::contract_keys(&store, &goals);
+        let contract = crate::session::Contract::of(&store, &goals, protocol);
         let pinned: BTreeSet<String> = goals.iter().map(|g| g.target.clone()).collect();
         let package = loaded.render_status(&skills.index_line(), skills.rendered_chars(), &pinned);
         let scope = WorkScope::for_batch(&batch.id, &goals);
@@ -803,6 +822,10 @@ impl McpServer {
                 "next": SERVING.get("begin-goals-next"),
             })
         };
+        // The instructions hold the same block.
+        if let Some(reply) = reply.as_object_mut().filter(|_| conversation) {
+            reply.remove("package");
+        }
         let mut session = ToolSession::new(store, scope, self.mutation_limit, self.context_budget);
         session.loaded = loaded;
         session.skills = skills;
@@ -872,7 +895,7 @@ impl McpServer {
             *self.open.lock().unwrap() = Some(opening);
         }
         let mut delivered = self.delivered.lock().unwrap();
-        delivered.contract = true;
+        delivered.read(contract);
         delivered.skills.extend(delivered_skills);
         delivered.kinds.extend(delivered_kinds);
         reply
@@ -987,10 +1010,15 @@ impl McpServer {
         } else {
             commit()
         };
-        if let Some(staged) = staged {
+        let landed = reply["error"].is_null();
+        if let Some(mut staged) = staged {
+            // The loaded set went with the batch.
+            if let Some(staged) = staged.as_object_mut().filter(|_| landed) {
+                staged.remove("status");
+            }
             reply["staged"] = staged;
         }
-        if !reply["error"].is_null() {
+        if !landed {
             *open = Some(o);
             return reply;
         }

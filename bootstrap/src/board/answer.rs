@@ -133,6 +133,9 @@ impl Board {
             more.truncate(MORE_BATCHES);
             full["moreBatches"] = json!(more);
             let mut note = crate::mcp::SERVING.get("batches-note").to_string();
+            if self.compile_gated().is_some() {
+                note.push_str(crate::mcp::SERVING.get("batches-replanned"));
+            }
             if left > 0 {
                 let count = left.to_string();
                 note.push_str(&crate::mcp::SERVING.fill("batches-left", &[("count", &count)]));
@@ -192,12 +195,11 @@ impl Board {
         let kinds = by_kind(&mut not_ready.into_iter());
         full["notReady"] = json!({"byKind": kinds, "byReason": waiting});
         full["countsNote"] = json!(crate::mcp::SERVING.get("counts-note"));
+        let count = self.goals.len().to_string();
+        let whole = crate::mcp::SERVING.fill("board-compact", &[("count", &count)]);
         full["note"] = json!(match full.get("note").and_then(Value::as_str) {
-            Some(n) => format!(
-                "{}; goals {{full: true}} lists every goal with its hints",
-                n
-            ),
-            None => "compact board; goals {full: true} lists every goal with its hints".to_string(),
+            Some(n) => format!("{n}; {whole}"),
+            None => format!("compact board; {whole}"),
         });
         full
     }

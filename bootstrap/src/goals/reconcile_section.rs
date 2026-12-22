@@ -509,26 +509,93 @@ fn moved(detail: &Value, list: &str) -> Vec<Value> {
     detail[list].as_array().cloned().unwrap_or_default()
 }
 
-// The words a statement took from the heading its sentence left: the sentence does not say
-// them, and no heading of its new place does.
+fn stems(text: &str) -> Vec<String> {
+    text.split(|c: char| !c.is_alphanumeric())
+        .filter(|word| !word.is_empty())
+        .map(|word| store::content_stem(&word.to_lowercase()))
+        .collect()
+}
+
+// Whether a text says these words one after the other.
+fn says(text: &str, words: &str) -> bool {
+    let words = stems(words);
+    !words.is_empty() && stems(text).windows(words.len()).any(|run| run == words)
+}
+
+// The requirements of the section above a new one that name at least two of its other
+// sections and not the new one, each with those headings.
 // Mirrors docs/compiler/goals/reconcile-section.md#hints.
-fn borrowed_words(r: &Requirement, from: &str, to: &str) -> Option<String> {
-    let stems = |text: &str| -> Vec<String> {
-        text.split(|c: char| !c.is_alphanumeric())
-            .filter(|word| !word.is_empty())
-            .map(|word| store::content_stem(&word.to_lowercase()))
-            .collect()
+fn lists_above<'a>(
+    store: &'a Store,
+    above: &BTreeMap<String, Vec<&'a str>>,
+    doc: &str,
+    section: &str,
+) -> Vec<(&'a str, Vec<&'a str>)> {
+    let sections = &store.docs[doc].sections;
+    let new = &sections[section];
+    let listing = (new.parent.as_ref()).and_then(|p| above.get(&format!("{doc}#{p}")));
+    let Some(listing) = listing.filter(|_| !new.title.is_empty()) else {
+        return Vec::new();
     };
-    let heading = from.rsplit(['/', '#']).next()?.replace('-', " ");
-    let words = stems(&heading);
-    if !words.iter().any(|word| store::is_content_token(word)) {
-        return None;
+    let mut others: Vec<_> = (sections.iter())
+        .filter(|(at, s)| *at != section && s.parent == new.parent && !s.title.is_empty())
+        .map(|(_, s)| (s.order, s.title.as_str()))
+        .collect();
+    others.sort();
+    let mut lists = Vec::new();
+    for id in listing {
+        let statement = &store.graph.requirements[*id].statement;
+        let named = others.iter().map(|(_, title)| *title);
+        let named: Vec<&str> = named.filter(|title| says(statement, title)).collect();
+        if named.len() > 1 && !says(statement, &new.title) {
+            lists.push((*id, named));
+        }
     }
-    let says = |text: &str| stems(text).windows(words.len()).any(|run| run == words);
-    let (_, section) = split_section_ref(to)?;
-    let quoted = r.sources.iter().any(|s| says(&s.quote));
-    let headed = section.split('/').any(says);
-    (says(&r.statement) && !quoted && !headed).then_some(heading)
+    lists
+}
+
+// The words a moved requirement or one of its criteria took from the heading its sentence
+// left, each with the ID whose statement says them: the heading, or the name of an entity
+// that holds it and more. The sentence does not say them, and no heading of its new place
+// does. Mirrors docs/compiler/goals/reconcile-section.md#hints.
+fn borrowed_words(store: &Store, id: &str, from: &str, to: &str) -> Vec<(String, String)> {
+    let heading = from.rsplit(['/', '#']).next().unwrap_or_default();
+    let heading = heading.replace('-', " ");
+    let content = |heading: &str| stems(heading).iter().any(|w| store::is_content_token(w));
+    let place = split_section_ref(to).filter(|_| content(&heading));
+    let (Some(r), Some((doc, section))) = (store.graph.requirements.get(id), place) else {
+        return Vec::new();
+    };
+    let named = r
+        .entities
+        .iter()
+        .filter_map(|e| store.graph.entities.get(e));
+    let mut phrases: Vec<String> = named
+        .flat_map(|e| std::iter::once(&e.name).chain(&e.aliases))
+        .filter(|name| says(name, &heading) && stems(name) != stems(&heading))
+        .cloned()
+        .collect();
+    phrases.sort_by_key(|name| std::cmp::Reverse(stems(name).len()));
+    phrases.push(heading);
+    phrases.retain(|words| !section.split('/').any(|heading| says(heading, words)));
+    let took = |statement: &str, quotes: &[&SourceRef]| {
+        let unsaid = |words: &&String| !quotes.iter().any(|s| says(&s.quote, words));
+        let mut said = phrases.iter().filter(|words| says(statement, words));
+        said.find(unsaid).cloned()
+    };
+    let quotes: Vec<&SourceRef> = r.sources.iter().collect();
+    let mut words = Vec::from_iter(took(&r.statement, &quotes).map(|w| (w, id.to_string())));
+    for id in store.criteria_of(id) {
+        let criterion = &store.graph.criteria[&id];
+        let source = criterion.source.as_ref();
+        // The words of a case that stands elsewhere can come from there.
+        if source.is_some_and(|s| s.doc != doc || s.section != section) {
+            continue;
+        }
+        let quotes: Vec<&SourceRef> = quotes.iter().copied().chain(source).collect();
+        words.extend(took(&criterion.statement, &quotes).map(|w| (w, id)));
+    }
+    words
 }
 
 // The sentences an edit added to a section or changed in it that nothing accounts for:
@@ -578,28 +645,55 @@ fn says_news(store: &Store, doc: &str, section: &str, detail: &Value) -> bool {
     if !read && moved(detail, "movedHere").is_empty() {
         return true;
     }
-    let rec = store.docs.get(doc).and_then(|d| d.sections.get(section));
-    let Some(body) = rec.filter(|s| s.kind != "blob" && s.kind != "diagram") else {
-        return true;
-    };
-    // A capped list does not name every added line.
-    let listed = str_list(&detail["addedLines"]).len() as u64;
-    if detail["added"].as_u64().unwrap_or(0) > listed {
-        return true;
+    unquoted_sentences(store, doc, section, Some(detail)).is_none_or(|n| n > 0)
+}
+
+// How many sentences the graph can lack: those of a section nobody read, else the ones the
+// edit added, without the ones a recorded quote holds whole. `None` where a sentence cannot
+// be told from the rest.
+fn unquoted_sentences(
+    store: &Store,
+    doc: &str,
+    section: &str,
+    detail: Option<&Value>,
+) -> Option<usize> {
+    let rec = store.docs.get(doc)?.sections.get(section)?;
+    if matches!(rec.kind.as_str(), "blob" | "diagram") {
+        return None;
+    }
+    let read = detail.filter(|detail| detail.get("wasMarked").is_some());
+    if let Some(detail) = detail {
+        // A capped list does not name every added line.
+        let listed = str_list(&detail["addedLines"]).len() as u64;
+        if detail["added"].as_u64().unwrap_or(0) > listed {
+            return None;
+        }
     }
     let mut sentences: Vec<String> = match read {
-        true => added_sentences(detail),
-        false => (crate::md::stated(&body.raw).into_iter())
+        Some(detail) => added_sentences(detail),
+        None => (crate::md::stated(&rec.raw).into_iter())
             .map(|s| s.text)
             .collect(),
     };
     sentences.retain(|s| s.chars().any(char::is_alphanumeric));
     if sentences.is_empty() {
-        return false;
+        return Some(0);
     }
     let quotes = recorded_quotes(store, doc, section);
-    let held = |s: &String| quotes.iter().any(|q| store::text_contains(q, s));
-    !sentences.iter().all(held)
+    let lacks = |s: &&String| !quotes.iter().any(|q| store::text_contains(q, s));
+    Some(sentences.iter().filter(lacks).count())
+}
+
+// How many sentences the section goals of a batch can bring to the graph. `None` when one of
+// them holds more than sentences. Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+pub fn new_sentences(store: &Store, batch: &[Goal]) -> Option<usize> {
+    let reads = batch.iter().filter(|goal| goal.kind == "reconcile-section");
+    let counts = reads.map(|goal| {
+        let (doc, section) = split_section_ref(&goal.target)?;
+        let detail = section_dirty_detail(store, &doc, &section);
+        unquoted_sentences(store, &doc, &section, detail.as_ref())
+    });
+    counts.sum()
 }
 
 // The quotes the graph holds for a section that still locate in it.
@@ -840,6 +934,20 @@ impl GoalKind for ReconcileSection {
         let linked = linked_subjects_all(store);
         let names = EntityNames::build(store);
         let mut doc_lines: BTreeMap<String, DocHintLines> = BTreeMap::new();
+        let stated_at = std::cell::OnceCell::new();
+        let index = || {
+            let mut stated_at: BTreeMap<String, Vec<&str>> = BTreeMap::new();
+            for (id, r) in &store.graph.requirements {
+                for s in &r.sources {
+                    let at = stated_at.entry(format!("{}#{}", s.doc, s.section));
+                    let at = at.or_default();
+                    if at.last() != Some(&id.as_str()) {
+                        at.push(id);
+                    }
+                }
+            }
+            stated_at
+        };
         for (full, w) in work {
             let Some((doc, sec_ref)) = split_section_ref(&full) else {
                 continue;
@@ -866,15 +974,18 @@ impl GoalKind for ReconcileSection {
                     });
                     for m in &moved {
                         let of = |key: &str| m[key].as_str().unwrap_or_default().to_string();
-                        let hint = format!("{says} {}", of(other));
-                        moves.entry(hint).or_default().push(of("anchor"));
-                        let r = store.graph.requirements.get(&of("anchor"));
-                        let words = r
-                            .filter(|_| list == "movedHere")
-                            .and_then(|r| borrowed_words(r, &of(other), &full));
-                        if let Some(words) = words {
-                            borrowed.entry(words).or_default().push(of("anchor"));
+                        let mut anchor = of("anchor");
+                        if list == "movedHere" {
+                            for (words, id) in borrowed_words(store, &anchor, &of(other), &full) {
+                                borrowed.entry(words).or_default().push(id);
+                            }
+                            let criteria = store.criteria_of(&anchor);
+                            if !criteria.is_empty() {
+                                anchor.push_str(&format!(" (criteria: {})", criteria.join(", ")));
+                            }
                         }
+                        let hint = format!("{says} {}", of(other));
+                        moves.entry(hint).or_default().push(anchor);
                     }
                     if let Some(d) = d.as_object_mut().filter(|_| moved.is_empty()) {
                         d.remove(list);
@@ -934,6 +1045,22 @@ impl GoalKind for ReconcileSection {
                     )),
                     words,
                     ids.join(", ")
+                );
+                hints.push(hint.trim_end().into());
+            }
+            let is_new = w.unprocessed && w.dirty.as_ref().is_none_or(|d| d["wasMarked"].is_null());
+            let lists = match is_new {
+                true => lists_above(store, stated_at.get_or_init(index), &doc, &sec_ref),
+                false => Vec::new(),
+            };
+            for (id, named) in lists {
+                let hint = format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/goals-reconcile_section/list-above.md"
+                    )),
+                    id,
+                    named.join(", ")
                 );
                 hints.push(hint.trim_end().into());
             }

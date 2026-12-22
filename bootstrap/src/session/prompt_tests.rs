@@ -1,4 +1,4 @@
-use super::prompt::{agent_contract, resolves, AGENT_CONTRACT, FEEDBACK_NOTE};
+use super::prompt::{agent_contract, resolves, Contract, AGENT_CONTRACT, FEEDBACK_NOTE};
 use super::*;
 use crate::model::*;
 use std::collections::BTreeMap;
@@ -386,13 +386,44 @@ fn every_contract_paragraph_names_its_goal_first() {
             k.kind()
         );
     }
-    let s = agent_contract();
+    let s = agent_contract(Contract::Whole);
     assert!(s.contains("report_feedback"));
-    let rest = AGENT_CONTRACT
-        .split_once("{{{feedback}}}")
-        .map(|(_, r)| r)
-        .unwrap();
-    assert!(s.ends_with(rest), "nothing of the contract is lost");
+    let tag = |line: &str| line.starts_with("{{#") || line.starts_with("{{/");
+    let kept = AGENT_CONTRACT.lines().filter(|line| !tag(line));
+    let whole = kept.collect::<Vec<_>>().join("\n");
+    let rest = whole.split_once("{{{feedback}}}").map(|(_, r)| r).unwrap();
+    assert!(
+        s.trim_end().ends_with(rest.trim_end()),
+        "nothing of the contract is lost"
+    );
+}
+
+// A conversation reads the parts of the contract that no tool description and no protocol
+// line of its own says. Mirrors docs/compiler/sessions.md#the-prompt.
+#[test]
+fn a_conversation_reads_a_shorter_contract() {
+    let whole = agent_contract(Contract::Whole);
+    let judging = agent_contract(Contract::Judging);
+    let reading = agent_contract(Contract::Reading);
+    assert!(reading.len() < judging.len() && judging.len() < whole.len());
+    // What it reads stands in the whole contract too, in the same order.
+    for short in [&judging, &reading] {
+        let mut rest = whole.as_str();
+        for paragraph in short.split("\n\n").map(str::trim) {
+            let at = rest
+                .find(paragraph)
+                .unwrap_or_else(|| panic!("{paragraph}"));
+            rest = &rest[at + paragraph.len()..];
+        }
+        assert!(
+            !short.contains("{{") && !short.contains("\n\n\n"),
+            "{short}"
+        );
+        assert!(short.contains("Quotes must come verbatim"));
+        assert!(!short.contains("report_feedback") && !short.contains("Ledger workers"));
+    }
+    let reports = "Before reporting a diagnostic";
+    assert!(judging.contains(reports) && !reading.contains(reports));
 }
 
 #[test]

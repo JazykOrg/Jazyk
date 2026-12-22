@@ -371,7 +371,9 @@ fn a_link_is_confirmed_by_its_id_its_anchor_or_its_follow_up() {
 }
 
 // A confirmation covers whatever changed since the last one, and says which files had
-// changed before this change already. Mirrors docs/compiler/trace.md#confirming.
+// changed before this change already. So does the follow-up that asks for it, or an agent
+// confirms an edit it never read (plans/sidecar-compilation.md, round 16).
+// Mirrors docs/compiler/trace.md#confirming.
 #[test]
 fn a_confirmation_names_the_older_edits_it_covers() {
     let s = Sample::new("older-edits");
@@ -381,9 +383,12 @@ fn a_confirmation_names_the_older_edits_it_covers() {
     s.write(code, "LEAD = 10  # minutes\n");
     s.commit("an edit that asked for nothing");
 
+    let asked = std::cell::RefCell::new(String::new());
     let both = |was: &str, lead: &str, code_now: &str| {
         s.edit("docs/product.md", was, lead);
         s.write(code, code_now);
+        let open = s.follow_ups(json!({"kinds": "intent-changed"}));
+        *asked.borrow_mut() = open["items"][0]["do"].as_str().unwrap().to_string();
         let v = s.sync(json!({"confirm": "change"}));
         assert_eq!(v["recorded"]["confirmed"], 1, "{v}");
         v
@@ -397,6 +402,12 @@ fn a_confirmation_names_the_older_edits_it_covers() {
     // The command shows that one edit, and nothing from before somebody linked the file.
     let (_, command) = note.split_once("`git ").unwrap();
     let (command, _) = command.split_once('`').unwrap();
+    let before = format!("an edit of {code} from before this change");
+    assert!(
+        asked.borrow().contains(&before) && asked.borrow().ends_with(&format!("`git {command}`")),
+        "{}",
+        asked.borrow()
+    );
     let args: Vec<&str> = command.split(' ').collect();
     let shown = s.git(&args);
     assert_eq!(shown.matches("\ncommit ").count(), 0, "{shown}");
@@ -408,6 +419,7 @@ fn a_confirmation_names_the_older_edits_it_covers() {
     // What the change itself recorded is no older edit, and neither is its own work.
     let v = both("five minutes", "four minutes", "LEAD = 4\n");
     assert!(v.get("notes").is_none(), "{v}");
+    assert!(!asked.borrow().contains("git log"), "{}", asked.borrow());
     s.commit("four minutes");
     let v = both("four minutes", "three minutes", "LEAD = 3\n");
     assert!(v.get("notes").is_none(), "{v}");
@@ -957,6 +969,55 @@ fn a_section_mapping_becomes_the_entity_of_its_name() {
             .any(|f| f["path"] == "src/calendar/reminders.py"),
         "{v}"
     );
+}
+
+// A page gave quiet hours a module of their own. The graph knew them as a concept only, and
+// the mapping went to that concept (plans/sidecar-compilation.md, round 16).
+#[test]
+fn a_concept_does_not_answer_for_the_module_of_its_name() {
+    let s = Sample::new("concept");
+    let concept = entity(
+        "ent:mail",
+        "Mail",
+        &[(
+            "docs/product.md",
+            "/calendar-app/reminders",
+            "A reminder fires ten minutes before the event.",
+        )],
+    );
+    s.graph(vec![concept]);
+    let section = "docs/architecture.md#/architecture/mail";
+    let open = s.open("project");
+    assert!(
+        open.contains(&format!("f:unmapped-component:{section}")),
+        "{open:?}"
+    );
+    s.sync(json!({"components": {"component": "architecture.md#mail", "paths": ["src/mail"]}}));
+    let owner = |s: &Sample| {
+        let v = s.trace(json!({"paths": ["src/mail/invite.py"]}));
+        v["files"][0]["component"].clone()
+    };
+    assert_eq!(owner(&s), section);
+    let module = entity(
+        "ent:mail-module",
+        "Mail module",
+        &[(
+            "docs/architecture.md",
+            "/architecture/mail",
+            "`src/mail/` sends invitations.",
+        )],
+    );
+    s.graph(vec![module]);
+    assert_eq!(owner(&s), "ent:mail-module");
+    // Its section, its name, and its id are one component with one mapping.
+    for name in ["architecture.md#mail", "Mail", "ent:mail-module"] {
+        s.sync(json!({"components": {"component": name, "paths": ["src/mail/**"]}}));
+    }
+    let v = s.trace(json!({"paths": ["ent:mail-module"]}));
+    assert_eq!(v["components"].as_array().unwrap().len(), 1, "{v}");
+    let v = s.sync(json!({"unlink": ["ent:mail-module"]}));
+    assert_eq!(v["recorded"], json!({"unlinked": 1}), "{v}");
+    assert_eq!(owner(&s), Value::Null);
 }
 
 #[test]

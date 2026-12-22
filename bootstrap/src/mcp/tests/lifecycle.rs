@@ -383,6 +383,9 @@ fn unread_sections_are_reported_until_their_release() {
     assert!(board["note"].as_str().unwrap().starts_with(waits));
     let poll = server.changes_reply(false, vec![]);
     assert!(poll["next"].as_str().unwrap().contains("gated"), "{poll}");
+    // Its id lasts until the release, which plans the batches anew.
+    let note = board["batchesNote"].as_str().unwrap();
+    assert!(note.contains("plans the batches anew"), "{note}");
     let judged = board["moreBatches"][0]["id"].clone();
     let opened = call("begin_goals", json!({"batch": judged}));
     assert_eq!(opened["goals"][0]["kind"], "review-entity", "{opened}");
@@ -1074,6 +1077,7 @@ fn done_takes_the_last_writes_of_a_batch() {
     assert_eq!(staged["rejected"].as_array().unwrap().len(), 3, "{v}");
     assert_eq!(staged["accepted"], 2, "{v}");
     assert!(staged["note"].is_string(), "{v}");
+    assert!(staged["status"].is_string(), "{v}");
     assert!(Store::load(&project.out).graph.entities.is_empty());
     // An empty list counts as absent, so the gates of the batch answer.
     let (failed, v) = finish(json!([]));
@@ -1084,6 +1088,8 @@ fn done_takes_the_last_writes_of_a_batch() {
     assert!(!failed, "{v}");
     assert_eq!(v["committed"], true, "{v}");
     assert_eq!(v["staged"]["accepted"], 3, "{v}");
+    // The loaded set went with the batch.
+    assert!(v["staged"].get("status").is_none(), "{v}");
     assert!(v["verdict"].as_str().unwrap().starts_with("converged"));
     assert_eq!(Store::load(&project.out).graph.requirements.len(), 2);
     crate::vfs::remove_dir_all(dir).unwrap();
@@ -1401,6 +1407,74 @@ fn a_goal_contract_is_delivered_once() {
     assert!(!whole.contains(once), "{whole}");
     assert_eq!(whole.len(), first.len());
     crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// An agent in a conversation has mostly edited a few sentences, so its batch opens with a
+// short contract and the method on offer. A worker still reads all of it.
+// Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+#[test]
+fn a_batch_in_a_conversation_opens_light() {
+    let opened = |modes: &[&str], text: &str, args: Value| {
+        let dir = bare_dir("light-opening");
+        crate::vfs::write(dir.join("docs/shop.md"), text).unwrap();
+        let project = crate::project::Project::load(&dir);
+        let mut control = crate::control::Control::load(&project, &project.out);
+        control.compile = "auto".into();
+        control.save(&project.out);
+        let server = McpServer::with_bridge(
+            project.clone(),
+            project.out.clone(),
+            modes.iter().map(|mode| mode.to_string()).collect(),
+            true,
+            BridgeFlags {
+                all_tools: true,
+                ephemeral: true,
+                ..Default::default()
+            },
+        );
+        let v = super::graph_edits::call(&server, "begin_goals", args);
+        let read = super::graph_edits::call(&server, "load_skill", json!({"name": "extraction"}));
+        super::graph_edits::call(&server, "abandon_goals", json!({"reason": "test"}));
+        let again = super::graph_edits::call(&server, "begin_goals", json!({}));
+        crate::vfs::remove_dir_all(dir).unwrap();
+        (v, read, again)
+    };
+    let (skill, contract) = (
+        "[skill: extraction (active)]",
+        "Independent calls go together",
+    );
+    let says = |v: &Value, text: &str| v["instructions"].as_str().unwrap().contains(text);
+    let text = "# Shop\n\nA Cart holds items.\n\n## Page\n\nThe Cart shows its items.\n";
+    let talk = ["chat", "compile"];
+
+    let (light, read, again) = opened(&talk, text, json!({}));
+    let begins = light["instructions"].as_str().unwrap();
+    assert!(
+        begins.starts_with("New sentences in this batch: 2."),
+        "{begins}"
+    );
+    assert!(says(&light, "## Loaded") && light.get("package").is_none());
+    assert!(!says(&light, skill) && !says(&light, contract));
+    // The method comes when somebody asks for it, and stands in the conversation then.
+    assert!(read.to_string().len() > 10_000, "{read}");
+    assert!(!says(&again, "New sentences in this batch"), "{again}");
+    assert!(!says(&again, "Quotes must come verbatim"), "{again}");
+
+    let (whole, ..) = opened(&talk, text, json!({"full": true}));
+    assert!(says(&whole, skill) && !says(&whole, "New sentences in this batch"));
+    let (worker, ..) = opened(&["compile"], text, json!({}));
+    assert!(says(&worker, skill) && says(&worker, contract));
+    assert!(worker["package"].is_string());
+
+    // More text, or text that no count covers, needs the method.
+    let page: String = (0..12)
+        .map(|n| format!("Shelf {n} holds books.\n"))
+        .collect();
+    let drawn = "\n```plantuml\n@startuml\n[Cart] --> [Item]\n@enduml\n```\n";
+    for text in [format!("{text}\n{page}"), format!("{text}{drawn}")] {
+        let (v, ..) = opened(&talk, &text, json!({}));
+        assert!(says(&v, skill), "{text}");
+    }
 }
 
 // report_spend is served with every toolset, the read-only graph serving included,

@@ -5,6 +5,7 @@ use super::files::{folder, folders, nearest};
 use super::items::place;
 use super::world::{Part, SetView, World};
 use crate::document_sets::included;
+use crate::model::SourceRef;
 use crate::project::glob_match;
 use crate::store::Store;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -49,6 +50,11 @@ pub fn literal(pattern: &str) -> &str {
 // A name as headings and entities are compared: lowercase words without a leading
 // article or a trailing kind word a heading adds, e.g. "The calendar module".
 pub fn key_of(name: &str) -> String {
+    key_and_kind(name).0
+}
+
+// The same, and whether the name said what kind of component it is.
+fn key_and_kind(name: &str) -> (String, bool) {
     let mut words: Vec<String> = name
         .split(|c: char| !c.is_alphanumeric())
         .filter(|w| !w.is_empty())
@@ -57,25 +63,33 @@ pub fn key_of(name: &str) -> String {
     if words.len() > 1 && matches!(words[0].as_str(), "the" | "a" | "an") {
         words.remove(0);
     }
-    if words.len() > 1
+    let kind = words.len() > 1
         && matches!(
             words[words.len() - 1].as_str(),
             "module" | "component" | "service" | "package" | "layer" | "subsystem"
-        )
-    {
+        );
+    if kind {
         words.pop();
     }
-    words.join(" ")
+    (words.join(" "), kind)
 }
 
-// The entities of a store by the key of each of their names.
+// The entities of a store by the key of each of their names. Where a concept and the module
+// that keeps it share one, the module is the component.
+// Mirrors docs/compiler/trace.md#components.
 fn names_in(store: &Store) -> HashMap<String, BTreeSet<String>> {
     let mut names: HashMap<String, BTreeSet<String>> = HashMap::new();
+    let mut modules: HashMap<String, BTreeSet<String>> = HashMap::new();
     for (id, e) in &store.graph.entities {
         for name in std::iter::once(&e.name).chain(&e.aliases) {
-            names.entry(key_of(name)).or_default().insert(id.clone());
+            let (key, kind) = key_and_kind(name);
+            if kind {
+                modules.entry(key.clone()).or_default().insert(id.clone());
+            }
+            names.entry(key).or_default().insert(id.clone());
         }
     }
+    names.extend(modules.into_iter().filter(|(_, ids)| ids.len() == 1));
     names
 }
 
@@ -127,7 +141,7 @@ impl World {
         })
     }
 
-    fn component_of(
+    pub(super) fn component_of(
         &self,
         set: usize,
         key: &str,
@@ -137,23 +151,13 @@ impl World {
         let store = &self.sets[set].store;
         let mut stated = Vec::new();
         let (entity, title) = match key.split_once('#') {
-            Some((doc, section)) => {
-                let title = self
-                    .docs
-                    .get(doc)
-                    .and_then(|d| d.part(section))
-                    .map(|p| p.title.clone());
-                if title.is_some() {
+            Some((doc, section)) => match self.docs.get(doc).and_then(|d| d.part(section)) {
+                Some(part) => {
                     stated.push((doc.to_string(), section.to_string()));
+                    (self.entity_of(set, doc, part), Some(part.title.clone()))
                 }
-                // The entity named like the heading answers for the section from the
-                // moment it exists.
-                let entity = title
-                    .as_deref()
-                    .or(name)
-                    .and_then(|t| self.entity_named(set, t));
-                (entity, title)
-            }
+                None => (name.and_then(|n| self.entity_named(set, n)), None),
+            },
             None => {
                 let id = store.resolve_id(key).to_string();
                 (store.graph.entities.contains_key(&id).then_some(id), None)
@@ -193,6 +197,21 @@ impl World {
     // The one entity that goes by a name.
     pub fn entity_named(&self, set: usize, name: &str) -> Option<String> {
         only_one(self.names(set).get(&key_of(name)))
+    }
+
+    // The entity a design section reads as: the one that goes by its heading, once the graph
+    // has read the section. One it knows from elsewhere only can be a concept of that name.
+    // Mirrors docs/compiler/trace.md#components.
+    pub fn entity_of(&self, set: usize, doc: &str, part: &Part) -> Option<String> {
+        let id = self.entity_named(set, &part.title)?;
+        let store = &self.sets[set].store;
+        let record = store.docs.get(doc);
+        let here = |s: &SourceRef| s.doc == doc && s.section == part.section;
+        let read = record.is_some_and(|d| d.coverage.contains_key(&part.section))
+            || store.graph.entities[&id].mentions.iter().any(here)
+            || (store.graph.requirements.values())
+                .any(|r| r.entities.contains(&id) && r.sources.iter().any(here));
+        read.then_some(id)
     }
 
     // The sections whose heading is a component's name.
@@ -427,7 +446,7 @@ impl World {
                         }
                         let set = self.home(doc);
                         let component = self
-                            .entity_named(set, &part.title)
+                            .entity_of(set, doc, part)
                             .or_else(|| self.entity_owning(set, sentence, span))
                             .unwrap_or_else(|| place(doc, Some(&part.section)));
                         out.push(Stated {

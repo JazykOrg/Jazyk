@@ -302,6 +302,16 @@ fn a_changed_section_vouches_for_the_files_its_link_has() {
     // Asked once: the link holds the text as it is now.
     let v = s.sync(json!({"links": {"intent": REMINDERS, "files": [CODE]}}));
     assert!(!v["notes"].to_string().contains("vouches"), "{v}");
+    // A call that also confirms the link has answered for its other files.
+    s.edit("docs/product.md", "five minutes", "six minutes");
+    s.write(CODE, "LEAD = 6\n");
+    let link = json!({"intent": REMINDERS, "files": [CODE]});
+    for confirm in ["change", REMINDERS] {
+        let v = s.sync(json!({"links": link, "confirm": [confirm], "dryRun": true}));
+        assert!(!v["notes"].to_string().contains(title), "{confirm}: {v}");
+    }
+    let v = s.sync(json!({"links": link, "dryRun": true}));
+    assert!(v["notes"].to_string().contains("vouches"), "{v}");
 }
 
 // ---- tests by name ----

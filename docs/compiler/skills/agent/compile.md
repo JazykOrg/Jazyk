@@ -72,14 +72,14 @@ that merely reading this skill enables a build.
 
 ## The goal loop
 
-1. `goals` says what is open. An `awaiting release` result is a gate, e.g. for changed
-   sections nobody has read yet. A request to compile authorizes the compile stage: call
-   `release_work` with it. Without such a request or without the tool, report what waits.
-   Human decisions and paid actions still need their own authority. Never edit the control
-   files.
+1. Changed sections nobody has read yet can wait for a release. A request to compile
+   authorizes the compile stage: call `release_work` with it, and go on with `begin_goals`.
+   Without such a request or without the tool, report what waits. Human decisions and paid
+   actions still need their own authority. Never edit the control files.
 2. `begin_goals` opens the next ready batch, or the assigned one. Its reply holds the
    sections, the contract, the skills, and the gate. Follow them. It says a contract or a
-   skill once, and later batches refer to it.
+   skill once, and later batches refer to it. `goals` shows the whole board, for a question
+   about it or to pick another batch. This loop does not need it.
 3. Search before you create graph facts. Then write what the sections say, one entry per
    section: its entities, its requirements with their stated criteria, its coverage, and the
    justification that claims its goal. Each write stands alone, so send only a refused one
@@ -110,7 +110,10 @@ work when it cannot continue.
   identified quoted requirement before opening a compile batch. Check that other sources
   still support any proposed statement change. Use the normal reconcile path for prose edits
   already on disk.
-- A compile writes many files under `.jazyk/`. Commit them apart from the edits of documents
-  and code. Where others work in the same checkout, compile in a worktree of your own.
+- A compile writes many files under `.jazyk/`. Commit the documents, the code, and their
+  links first, so that everything uncommitted under `.jazyk/` afterwards comes from the
+  compile. Where others work in the same checkout, compile in a worktree of your own.
+- A graph edit outside a batch, e.g. with `sync`, does not mark a section as read. Its goal
+  stays open until a batch reads the section.
 - Report the actual verdict, the backlog, failed and parked goals, diagnostics, and cost
   evidence. Do not claim convergence from a successful tool call.

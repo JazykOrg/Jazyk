@@ -469,7 +469,7 @@ fn section_text(v: &Value) -> String {
 // Mirrors docs/compiler/trace.md#status.
 fn status(link: &Value) -> String {
     match s(&link["status"]) {
-        "code-changed" => "code-changed (nothing to do)".into(),
+        "code-changed" => "code-changed (no need to confirm)".into(),
         other => other.into(),
     }
 }
@@ -1029,7 +1029,10 @@ mod tests {
             [file, section]
         };
         for text in shown("code-changed") {
-            assert!(text.contains("code-changed (nothing to do)  "), "{text}");
+            assert!(
+                text.contains("code-changed (no need to confirm)  "),
+                "{text}"
+            );
         }
         for text in shown("intent-changed") {
             assert!(text.contains("intent-changed  "), "{text}");

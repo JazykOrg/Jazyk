@@ -113,8 +113,14 @@ too. begin_goals goes on with them
 <!-- batches-note -->
 batches name the goals the verdict waits for, moreBatches count the others by kind
 
+<!-- batches-replanned -->
+; the release plans the batches anew, so an id named here can hold other goals afterwards
+
 <!-- batches-left -->
 ; further batches left out: {{{count}}}
+
+<!-- board-compact -->
+goals {full: true} lists all {{{count}}} goals with their hints, a long answer that a batch does not need
 
 <!-- counts-note -->
 open, ready, parked, and failed count mandatory goals, optional counts the rest, by_class and by_kind
@@ -210,7 +216,7 @@ nothing to do
 generation_tasks, then verification_tasks; binding_tasks is available for explicit inspection
 
 <!-- released-compile -->
-goals
+begin_goals opens the first batch; goals shows the board
 
 <!-- decompile-none -->
 no unclaimed files; every deliverable file is named by a binding

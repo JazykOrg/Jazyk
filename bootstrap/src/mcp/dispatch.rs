@@ -109,7 +109,10 @@ impl McpServer {
                     }));
                     tools.push(json!({
                         "name": "begin_goals",
-                        "description": "Claim the named batch (batch, an id from goals), the named goals as one batch (goals, when one scheduled batch holds them all), or the next ready batch. Opens the changeset and returns the assembled session prompt as instructions and the initially loaded set as package. One batch open at a time.",
+                        "description": match self.conversational_graph_writer() {
+                            true => "Claim the named batch (batch, an id from goals), the named goals as one batch (goals, when one scheduled batch holds them all), or the next ready batch. Opens the changeset and returns what the batch needs as instructions. With several batches open, a call names its batch.",
+                            false => "Claim the named batch (batch, an id from goals), the named goals as one batch (goals, when one scheduled batch holds them all), or the next ready batch. Opens the changeset and returns the assembled session prompt as instructions and the initially loaded set as package. One batch open at a time.",
+                        },
                         "inputSchema": {"type": "object", "properties": {"batch": {"type": "string", "description": "a batch id from goals, e.g. b412-1"}, "goals": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "goal ids sharing one locality and one executor"}, "workId":{"type":"string"},"ownerToken":{"type":"string"},"full": {"type": "boolean", "description": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/repeat-the-agent-contract-and-the-skills-8b332.md"))},
                             "reviewScope": {"type":"array","minItems":1,"description":"Open exactly the fingerprinted pairs returned by goals with reviewPairs. Exclusive selector on an unscoped serving.","items":{"type":"object","properties":{"goal":{"type":"string"},"fingerprint":{"type":"string","pattern":"^[0-9a-f]{64}$"}},"required":["goal","fingerprint"],"additionalProperties":false}}
                         }, "additionalProperties": false}
@@ -426,10 +429,11 @@ impl McpServer {
                         )
                         .map_err(|e| (-32602, e.1))?;
                         crate::control::release(&self.project, &self.out, Some(stage));
-                        return Ok(text_result(
-                            json!({"released":stage,"generation":Store::load(&self.out).status.generation,"next":SERVING.get(if stage == "generate" {"released-generate"} else {"released-compile"})}),
-                            false,
-                        ));
+                        let next = SERVING.get(match stage {
+                            "generate" => "released-generate",
+                            _ => "released-compile",
+                        });
+                        return Ok(text_result(json!({"released": stage, "next": next}), false));
                     }
                     "await_changes" => {
                         // Waiting makes no sense mid-task, and on an ephemeral

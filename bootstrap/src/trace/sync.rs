@@ -7,6 +7,7 @@ use super::files::is_test;
 use super::items::{self, components_dir, fold, links_dir, Anchor, Link, LinkTest, Mapping};
 use super::links::{Holder, Intent, Status};
 use super::lists::{settle_in, several, strings};
+use super::older::Drifted;
 use super::report::{listed, listed_to, test_label, Item, READ};
 use super::resolve::{Found, Reject};
 use super::world::{At, Refusal, World};
@@ -35,10 +36,6 @@ const KEYS: [&str; 11] = [
 const CONFIRMED: usize = 20;
 // How many components one reply names with new files, and how many files of each.
 const NEW_FILES: usize = 5;
-// How much of a commit id a command in a reply shows.
-const SHOWN_COMMIT: usize = 10;
-// The most files such a command names.
-const SHOWN_PATHS: usize = 3;
 
 // Records requirements as one conversational graph edit of a set, each by the arguments of
 // `upsert_requirement`. The serving that answers the call supplies it.
@@ -65,6 +62,8 @@ struct Books {
     confirmed: Vec<String>,
     // The links whose code somebody vouched for, by recording or confirming them.
     vouched: BTreeSet<(usize, String)>,
+    // The links the call names under `confirm`.
+    named: BTreeSet<(usize, String)>,
 }
 
 impl Books {
@@ -253,6 +252,7 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
         let result = map_component(&mut world, &mut books, item);
         books.settle("components", &format!("components[{i}]"), result);
     }
+    books.named = links_named(&world, &args["confirm"]);
     for (i, item) in several(&args["links"]).into_iter().enumerate() {
         let name = format!("links[{i}]");
         let result = record_link(&mut world, &mut books, &name, item);
@@ -478,7 +478,8 @@ fn record_link(
                 .filter(|path| !state.gone.iter().any(|gone| gone == path))
                 .filter(|path| !files.iter().any(|f| f == path) && !world.is_edited(path))
                 .collect();
-            if state.intent == Intent::Changed && !others.is_empty() {
+            let covered = books.named.contains(&(set, id.clone()));
+            if state.intent == Intent::Changed && !others.is_empty() && !covered {
                 let place = found.anchor.label();
                 let about = [("place", place.as_str()), ("files", &listed(&others))];
                 books.notes.push(TEXT.fill("vouches-for", &about));
@@ -500,7 +501,7 @@ fn record_link(
                         .map(|t| test_label(&t.path, t.name.as_deref().unwrap_or_default())),
                 )
                 .collect();
-            if !kept.is_empty() {
+            if !kept.is_empty() && !covered {
                 let place = found.anchor.label();
                 let about = [("place", place.as_str()), ("kept", &listed_to(READ, &kept))];
                 books.notes.push(TEXT.fill("adds-to", &about));
@@ -820,99 +821,41 @@ fn confirm_row(
     confirm_link(world, books, set, &id)
 }
 
-// A linked file that changed since somebody last confirmed its link: its path and hash
-// then, and its path now.
-type Drift = (String, String, String);
-
-// The files of a confirmed link that had changed, by the id it had, and where it stands.
-struct Drifted {
-    set: usize,
-    id: String,
-    at: String,
-    files: BTreeSet<Drift>,
-}
-
-// The changed files of a link the change did not record. The hash of any other can be
-// from within the change, and so can that of a link git does not hold.
-fn drift(world: &World, set: usize, id: &str) -> BTreeSet<Drift> {
-    let recorded = |known: &BTreeSet<String>| known.contains(id);
-    if world.change.records.as_ref().is_none_or(recorded) {
-        return BTreeSet::new();
-    }
-    let link = &world.sets[set].links[id];
-    let state = world.state(set, id, link);
-    let files = link.files.iter();
-    let tests = link.tests.iter().map(|t| (&t.path, &t.hash));
-    files
-        .chain(tests)
-        .map(|(path, hash)| (path.clone(), hash.clone(), state.now(path).to_string()))
-        .filter(|(_, _, now)| state.changed.contains(now))
-        .collect()
-}
-
-// Keep the files that had drifted before the change already.
-fn edited_before(world: &World, mut drifted: Vec<Drifted>) -> Vec<Drifted> {
-    let files = drifted.iter().flat_map(|d| &d.files);
-    let before = world.hashes_before(&files.map(|(path, ..)| path.clone()).collect());
-    for d in &mut drifted {
-        let differs = |(path, hash, _): &Drift| before.get(path).is_some_and(|was| was != hash);
-        d.files.retain(differs);
-    }
-    drifted.retain(|d| !d.files.is_empty());
-    drifted
-}
-
-// The commit that wrote the oldest of some links. What happened to their files came after
-// it, unless one of them was not what its link recorded there already.
-fn confirmed_in(world: &World, older: &[Drifted]) -> Option<String> {
-    if older.len() > READ {
-        return None;
-    }
-    let mut drifted: BTreeMap<String, &BTreeSet<Drift>> = BTreeMap::new();
-    for d in older {
-        let dir = links_dir(world.sets[d.set].out());
-        let file = crate::store::side_file(&dir, &d.id);
-        let file = file.strip_prefix(&world.root).ok()?.to_string_lossy();
-        drifted.insert(file.replace('\\', "/"), &d.files);
-    }
-    let commits = world.last_writes(&drifted.keys().cloned().collect())?;
-    for (commit, links) in &commits {
-        let files = links.iter().flat_map(|link| drifted[link]);
-        let paths = files.clone().map(|(path, ..)| path.clone()).collect();
-        let had = world.hashes_in(commit, &paths);
-        if files
-            .clone()
-            .any(|(path, hash, _)| had.get(path) != Some(hash))
-        {
-            return None;
-        }
-    }
-    commits.last().map(|(commit, _)| commit.clone())
-}
-
 // Name the older edits a confirmation covers, and the command that shows them.
 // Mirrors docs/compiler/trace.md#confirming.
 fn note_older(world: &World, books: &mut Books, older: &[Drifted]) {
     let places: BTreeSet<&str> = older.iter().map(|d| d.at.as_str()).collect();
-    let files: BTreeSet<&str> = (older.iter().flat_map(|d| &d.files))
-        .map(|(_, _, now)| now.as_str())
-        .collect();
-    let short = |commit: &str| commit.chars().take(SHOWN_COMMIT).collect::<String>();
-    let base = short(world.change.diff.commit.as_deref().unwrap_or("HEAD"));
-    let commits = match confirmed_in(world, older) {
-        Some(since) => format!("{}..{base}", short(&since)),
-        None => base,
-    };
-    let paths: Vec<&str> = files.iter().take(SHOWN_PATHS).copied().collect();
+    let (read, _) = world.to_read(older);
     books.notes.push(TEXT.fill(
         "confirmed-older-edits",
         &[
             ("places", &listed(&places)),
-            ("files", &listed(&files)),
-            ("commits", &commits),
-            ("paths", &paths.join(" ")),
+            ("files", &read.files),
+            ("commits", &read.commits),
+            ("paths", &read.paths),
         ],
     ));
+}
+
+// What one entry of `confirm` stands for.
+fn holders_of(world: &World, name: &str) -> Result<Vec<Holder>, Reject> {
+    match name {
+        "change" => Ok(worked_on(world)),
+        _ => holders_named(world, name),
+    }
+}
+
+// The links a call is about to confirm.
+fn links_named(world: &World, what: &Value) -> BTreeSet<(usize, String)> {
+    let names = strings(what);
+    let holders = names.iter().filter_map(|name| holders_of(world, name).ok());
+    holders
+        .flatten()
+        .filter_map(|holder| match holder {
+            Holder::Link(set, id) => Some((set, id)),
+            Holder::Row(..) => None,
+        })
+        .collect()
 }
 
 fn confirm(world: &mut World, books: &mut Books, what: &Value) {
@@ -920,27 +863,18 @@ fn confirm(world: &mut World, books: &mut Books, what: &Value) {
     let mut drifted: Vec<Drifted> = Vec::new();
     for (i, name) in names.iter().enumerate() {
         let item = format!("confirm[{i}]");
-        let named = if name == "change" {
-            Ok(worked_on(world))
-        } else {
-            holders_named(world, name)
-        };
-        match named {
+        match holders_of(world, name) {
             Ok(holders) => {
                 for holder in holders {
                     match holder {
                         // An earlier item of the call may have moved it.
                         Holder::Link(set, id) if !world.sets[set].links.contains_key(&id) => {}
                         Holder::Link(set, id) => {
-                            let files = drift(world, set, &id);
+                            let mut before = world.drifted(set, &id);
                             let result = confirm_link(world, books, set, &id);
                             if let Ok(Agreed { at, .. }) = &result {
-                                drifted.push(Drifted {
-                                    set,
-                                    id: id.clone(),
-                                    at: at.clone(),
-                                    files,
-                                });
+                                before.at.clone_from(at);
+                                drifted.push(before);
                             }
                             books.agree(if name == "change" { &id } else { &item }, set, result);
                         }
@@ -955,7 +889,7 @@ fn confirm(world: &mut World, books: &mut Books, what: &Value) {
             Err(why) => books.rejected.push(why.to_value(&item)),
         }
     }
-    let older = edited_before(world, drifted);
+    let older = world.older_edits(drifted);
     if !older.is_empty() {
         note_older(world, books, &older);
     }

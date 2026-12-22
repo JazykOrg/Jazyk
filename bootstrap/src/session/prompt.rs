@@ -57,14 +57,57 @@ const SERVING_PROTOCOL: &str = include_str!(concat!(
 pub enum Protocol {
     Worker,
     Serving,
+    // The same serving in a conversation, whose agent has its own way of working.
+    // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+    Conversation,
     OpenBatch,
 }
 
-// The agent contract with the feedback note in its `{feedback}` slot: the first
+// How much of the agent contract a batch needs. Each one says what the ones before it say.
+// Mirrors docs/compiler/sessions.md#the-prompt.
+#[derive(
+    Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize,
+)]
+#[serde(rename_all = "kebab-case")]
+pub enum Contract {
+    // A conversation reads sections.
+    Reading,
+    // Its goals can report a diagnostic.
+    Judging,
+    // A worker, ledger work, or a whole file.
+    Whole,
+}
+
+impl Contract {
+    pub fn of(store: &Store, batch: &[Goal], protocol: Protocol) -> Contract {
+        let ledger = |goal: &Goal| matches!(goal.kind.as_str(), "bind" | "generate" | "verify");
+        if protocol != Protocol::Conversation
+            || batch.iter().any(ledger)
+            || Form::of(store, batch) == Form::Blob
+        {
+            return Contract::Whole;
+        }
+        let kinds: Vec<&str> = batch.iter().map(|goal| goal.kind.as_str()).collect();
+        match crate::tools::toolset_for_kinds(&kinds).contains(&"report_diagnostic") {
+            true => Contract::Judging,
+            false => Contract::Reading,
+        }
+    }
+}
+
+// The agent contract, whole with the feedback note in its `{feedback}` slot: the first
 // paragraph says what the session is, the second how to report that the rest of the
 // prompt failed it. Mirrors docs/compiler/sessions.md#the-prompt.
-pub(crate) fn agent_contract() -> String {
-    crate::payload::fill(AGENT_CONTRACT, &[("feedback", FEEDBACK_NOTE.trim_end())])
+pub(crate) fn agent_contract(contract: Contract) -> String {
+    let values = serde_json::json!({
+        "feedback": FEEDBACK_NOTE.trim_end(),
+        "worker": contract == Contract::Whole,
+        "diagnostics": contract >= Contract::Judging,
+    });
+    let text = crate::payload::render_mustache(AGENT_CONTRACT, &values);
+    // A tag line right after another one leaves an empty line behind.
+    text.expect("valid embedded contract")
+        .replace("\n\n\n", "\n\n")
 }
 
 // ---- the assembled prompt ----
@@ -332,13 +375,29 @@ pub fn session_prompt(
 // What a serving's agent read in an earlier batch.
 #[derive(Clone, Debug, Default, serde::Serialize, serde::Deserialize)]
 pub struct Delivered {
+    // The whole agent contract, and the most a conversation read of it.
     pub contract: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub short_contract: Option<Contract>,
     #[serde(default)]
     pub generation_contract: bool,
     pub skills: BTreeSet<String>,
     // The goal kinds whose contract it read, each by its `Form::key`.
     #[serde(default)]
     pub kinds: BTreeSet<String>,
+}
+
+impl Delivered {
+    fn holds(&self, contract: Contract) -> bool {
+        self.contract || self.short_contract.is_some_and(|read| read >= contract)
+    }
+
+    pub fn read(&mut self, contract: Contract) {
+        match contract {
+            Contract::Whole => self.contract = true,
+            short => self.short_contract = self.short_contract.max(Some(short)),
+        }
+    }
 }
 
 const SECTION: &str = "reconcile-section";
@@ -405,8 +464,9 @@ pub fn session_prompt_elided(
     delivered: &Delivered,
     protocol: Protocol,
 ) -> String {
-    let mut s = if !delivered.contract {
-        agent_contract()
+    let contract = Contract::of(store, batch, protocol);
+    let mut s = if !delivered.holds(contract) {
+        agent_contract(contract)
     } else {
         BLOCKS.get("contract-elided").to_string() + "\n"
     };
@@ -529,7 +589,7 @@ pub fn session_prompt_elided(
     s.push('\n');
     let line = match protocol {
         Protocol::Worker => WORKER_PROTOCOL,
-        Protocol::Serving => SERVING_PROTOCOL,
+        Protocol::Serving | Protocol::Conversation => SERVING_PROTOCOL,
         Protocol::OpenBatch => OPEN_BATCH_PROTOCOL,
     };
     s.push_str(&crate::payload::fill(

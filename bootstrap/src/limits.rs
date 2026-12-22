@@ -165,6 +165,9 @@ pub const GRAPH_FINISH_REMINDERS: u32 = 3;
 pub const GOAL_ATTEMPTS: u32 = 4;
 pub const ROUNDS_PER_SECTION: u32 = 8;
 pub const SKILLS_PER_SESSION: usize = 9;
+// The new sentences a batch can hold before a conversation needs the extraction skill for
+// them. Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+pub const NEW_SENTENCES_WITHOUT_SKILL: usize = 10;
 // The most derive-criteria goals one batch packs: each lists several requirements
 // with their source sections and grows the changeset's mutation budget.
 // Mirrors docs/compiler/reconciler.md#batching.

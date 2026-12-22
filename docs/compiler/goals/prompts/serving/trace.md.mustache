@@ -36,7 +36,7 @@ last sync
 the first look at a project without git: from now on the change is what differs from this moment
 
 <!-- nothing-uncommitted -->
-nothing is uncommitted, and this branch has no upstream to compare with: name an older commit as `base` to see what the commits since then did
+nothing is uncommitted, and this branch has no upstream. An older commit as `base` (`--base` in a shell) shows what was done since
 
 <!-- waiting-text -->
 also {{{what}}} from earlier commits that no code followed yet: {{{commits}}}
@@ -234,7 +234,7 @@ link the parts you implemented. The files of this command are a guess from what 
 {{{place}}} took text over from {{{from}}}, and no link covers it there
 
 <!-- took-over-do -->
-link the code that implements it here too. The files of this command are linked where the text stood: take out the ones it is not about
+link the code that implements it here too. The command names every file that is linked where the text stood: keep the ones this text is about
 
 <!-- took-over-many-do -->
 link the code that implements it here too. It is among the files linked where the text stood
@@ -598,6 +598,9 @@ the component has no `paths`
 
 <!-- bad-pattern -->
 {{{name}}} is not a path pattern: {{{why}}}
+
+<!-- older-edits-do -->
+{{{do}}}. That also covers an edit of {{{files}}} from before this change that nobody confirmed, so read it first: `git log -p {{{commits}}} -- {{{paths}}}`
 
 <!-- confirmed-older-edits -->
 {{{places}}}: {{{files}}} had already changed before this change, after somebody last confirmed the link; the confirmation covers that older edit too. `git log -p {{{commits}}} -- {{{paths}}}` shows it

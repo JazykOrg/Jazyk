@@ -157,6 +157,7 @@ impl World {
             self.linked_requirements()
         };
         self.of_links(&mut out);
+        self.name_older(&mut out);
         self.of_rows(&settled, &mut out);
         self.of_edits(&settled, &mut out);
         let offered = self.of_code(&mut out);
@@ -285,6 +286,36 @@ impl World {
             parts.find_map(|p| p.sentences.first()).cloned()
         };
         self.added_at(state).or_else(first).unwrap_or_default()
+    }
+
+    // A confirmation covers older edits of the linked files too. Whoever is asked for one
+    // reads them first, and does not learn it from the reply.
+    // Mirrors docs/compiler/trace.md#confirming.
+    fn name_older(&self, out: &mut [(usize, FollowUp)]) {
+        let mut asked: BTreeMap<(usize, String), &mut FollowUp> = (out.iter_mut())
+            .filter(|(_, f)| f.kind == "intent-changed" && self.change.touches(&f.about))
+            .map(|(set, f)| ((*set, f.target.clone()), f))
+            .collect();
+        let links = asked.keys().map(|(set, id)| self.drifted(*set, id));
+        let older = self.older_edits(links.collect());
+        if older.is_empty() {
+            return;
+        }
+        let (_, each) = self.to_read(&older);
+        for (d, read) in older.iter().zip(each) {
+            let Some(f) = asked.get_mut(&(d.set, d.id.clone())) else {
+                continue;
+            };
+            f.action = TEXT.fill(
+                "older-edits-do",
+                &[
+                    ("do", &f.action),
+                    ("files", &read.files),
+                    ("commits", &read.commits),
+                    ("paths", &read.paths),
+                ],
+            );
+        }
     }
 
     fn of_links(&self, out: &mut Vec<(usize, FollowUp)>) {
@@ -1915,11 +1946,9 @@ impl Offered {
 
     fn take(&mut self, world: &World, s: &Stated) {
         self.mappings.insert(Self::key(s));
-        let title = world.docs[&s.doc]
-            .part(&s.section)
-            .map_or("", |p| p.title.as_str());
-        let named = world.entity_named(s.set, title).as_deref() == Some(s.component.as_str());
-        if named || s.component == place(&s.doc, Some(&s.section)) {
+        let part = world.docs[&s.doc].part(&s.section);
+        let entity = part.and_then(|p| world.entity_of(s.set, &s.doc, p));
+        if entity.as_ref() == Some(&s.component) || s.component == place(&s.doc, Some(&s.section)) {
             self.sections.insert((s.doc.clone(), s.section.clone()));
         }
     }

@@ -629,6 +629,11 @@ fn chat_release_unblocks_binding_and_empty_generation_names_prerequisites() {
     };
     let released = decode(compile_call("release_work", json!({"stage":"compile"})));
     assert_eq!(released["released"], "compile", "{released}");
+    assert!(released["next"]
+        .as_str()
+        .unwrap()
+        .starts_with("begin_goals"));
+    assert!(released.get("generation").is_none(), "{released}");
     let opened = decode(compile_call("begin_goals", json!({})));
     let batch = opened["batch"]
         .as_str()

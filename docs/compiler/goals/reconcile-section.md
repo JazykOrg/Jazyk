@@ -263,14 +263,23 @@ Computed by the harness and rendered under the goal block:
 - The diff summary from the record: lines added and removed; or `unprocessed`.
 - The count of requirements already sourced from the section, with the note that an
   unchanged statement is a no-op, not a re-extraction.
-- The requirements whose sentence moved here, by the section it left. The same words can
-  say something else under another heading, so the statement is read again in its new place.
+- The requirements whose sentence moved here, by the section it left, each with its criteria.
+  The same words can say something else under another heading, so the statement is read again
+  in its new place, and the criteria with it.
 - The words such a statement took from the heading its sentence left. They are in the
   statement, and neither in the sentence nor in a heading of its new place. E.g. "Files are
   deleted after ninety days." moved from Free plan to Team plan, and its statement still
-  says "On the free plan". An agent that only marked the section as read would keep it.
+  says "On the free plan". An agent that only marked the section as read would keep it. A
+  criterion of the requirement that says them is named too, unless it quotes a sentence of
+  another section. The words can be the name of an entity the requirement lists, when the
+  name holds the heading and more. E.g. "It never reads the clock." stood under Reminders,
+  and its statement says "The reminders module never reads the clock".
 - The requirements whose sentence moved away, by the section it went to. They explain removed
   lines, and that section looks after them.
+- For a section nobody read before: each requirement of the section above that names at least
+  two of its other sections and not this one. E.g. "The package has these modules." stands
+  above one section per module, and the statement names the modules. A new section leaves the
+  quote as it is, so nothing else shows that the list is out of date.
 - Each stale anchor: the id, its `statement` or the entity's name, the dead quote, and the
   text of the section that comes nearest to it, when one does. A requirement names the
   criteria that quote the same sentence.

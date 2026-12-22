@@ -495,6 +495,7 @@ mod tests {
                 ("several-components", &["name"]),
                 ("component-needs-paths", &[]),
                 ("bad-pattern", &["name", "why"]),
+                ("older-edits-do", &["do", "files", "commits", "paths"]),
                 (
                     "confirmed-older-edits",
                     &["places", "files", "commits", "paths"],
@@ -545,7 +546,9 @@ mod tests {
                 ("compile-waiting", &["count"]),
                 ("backlog-left", &["count"]),
                 ("batches-note", &[]),
+                ("batches-replanned", &[]),
                 ("batches-left", &["count"]),
+                ("board-compact", &["count"]),
                 ("counts-note", &[]),
                 ("compile-gated", &["count"]),
                 ("optional-ready", &["count"]),

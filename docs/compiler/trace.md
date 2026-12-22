@@ -436,7 +436,9 @@ background:
 - `ids` lists the requirements, the questions, and the suggestions the call created.
 - `notes` says what the call did that its arguments do not say, e.g. that a link of a
   changed section also vouches for a file the call did not name, or where a
-  [suggested text](./authority.md#suggestions) goes.
+  [suggested text](./authority.md#suggestions) goes. A link that the call also
+  [confirms](#confirming) needs no note about its other files, because the confirmation
+  covers them.
 - `newFiles` names the source files the change added to a [component](#components), under
   that component. At most five components and five files of each. The agent can check that
   the design text still describes them. A new file that no component owns is not in it.
@@ -507,9 +509,10 @@ where the text changed.
 - `confirm: [...]` takes link ids, anchors, files, and follow-up ids. A file confirms
   every link that names it, and a section every link at it or below it.
 - A linked file can have changed before this change too, after somebody last confirmed the
-  link. The confirmation covers that older edit as well. `notes` then names the place, the
-  file, and the git command that shows the commits since that confirmation, so the agent
-  knows what else it vouched for. Only a repository that holds the links can tell.
+  link. The confirmation covers that older edit as well. The follow-up that asks for it names
+  the file and the git command that shows the commits since then, because an agent that
+  learns it afterwards has confirmed an edit it never read. `notes` of the call names them
+  again, with the place. Only a repository that holds the links can tell.
 - A requirement that only the ledger binds is confirmed the same ways, and by its id. That
   records a link with the files and tests of its row
   ([existing bindings](#existing-bindings)). A row that reads `current` needs none.
@@ -579,16 +582,22 @@ name: Calendar
 paths: ["src/calendar/**"]
 ```
 
-- `id` is an entity id, or a design section before any extraction, e.g.
-  `docs/architecture.md#/calendar`. A section mapping reads as the entity's once an
-  entity with the heading's name exists.
+- `id` is what the call named: an entity, or a design section, e.g.
+  `docs/architecture.md#/calendar`.
+- A section reads as the entity that goes by its heading, once the graph has read the
+  section. Until then the graph knows such an entity from another document only, and it can
+  be a concept. E.g. `Quiet hours` are times a person sets, and the design section of that
+  name describes the module that keeps them.
+- Of several entities with that name, the component is the one called a module, component,
+  service, package, layer, or subsystem.
 - `name` is what the component was called when the mapping was recorded. It names the
   component after its id is gone.
 - `paths` are glob patterns relative to the project root. A folder stands for everything
   in it.
 - A file belongs to the component with the most specific matching pattern.
-- One mapping per component. Recording it again adds the paths. A path of it that matches
-  no file any more gives way to the new ones. `unlink` removes paths.
+- One mapping per component. Recording it again adds the paths, also when one call names
+  the entity and another its section. A path of it that matches no file any more gives way to
+  the new ones. `unlink` removes paths.
 - A mapping covers the text of the sections named after its component.
 - A mapping whose entity was deleted opens `dangling-reference`.
 
@@ -613,10 +622,10 @@ A design sentence that names a source path in a code span is a candidate mapping
 - A file, and a path that resolves by its end, count when the sentence starts with them.
   Further on they are only mentioned.
 - A folder that holds several documents and no source file beside them is no candidate.
-- The component is the entity named like the heading, else the entity the sentence is
-  about, else the section itself. A sentence is about an entity when it starts with its name
-  or names it right after the path, e.g. "`calendar/` holds the Calendar". An entity it
-  mentions further on does not count.
+- The component is the entity the section [reads as](#components), else the entity the
+  sentence is about, else the section itself. A sentence is about an entity when it starts
+  with its name or names it right after the path, e.g. "`calendar/` holds the Calendar". An
+  entity it mentions further on does not count.
 - A resolved path that no mapping confirms opens
   [`unmapped-component`](./follow-ups.md#architecture). `sync` confirms it.
 - A path that starts with an existing top-level folder and does not resolve opens

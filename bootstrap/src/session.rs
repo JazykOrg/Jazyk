@@ -24,8 +24,8 @@ pub(crate) use prompt::GATES;
 pub use prompt::{
     change_line, change_words, condense, contract_keys, full_payload, gate_line, initial_loaded,
     named_section, open_batch_prompt, preview, preview_with, provenance_line, refusal,
-    session_prompt, session_prompt_elided, with_opening_contract, Delivered, ProjectBlock,
-    Protocol,
+    session_prompt, session_prompt_elided, with_opening_contract, Contract, Delivered,
+    ProjectBlock, Protocol,
 };
 pub use skills::{skill_for_target, skill_payload, SkillEntry, SkillLoad, SkillState, SKILLS};
 pub use trace::{Trace, TraceEvent, TraceLevel, TraceSink};

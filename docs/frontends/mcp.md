@@ -483,7 +483,8 @@ Writable native and hosted `chat` servings expose
 `release_work({stage: "compile" | "generate", setId?})`. The tool records approval
 for the selected set's current work and leaves workflow modes unchanged. The agent uses it only for an explicit user request covering that stage. The
 serving refuses while it has an open graph batch. It records approval under
-the project settings lock. Other builds may keep running. Other servings retain
+the project settings lock. The reply is `{released, next}`: the stage, and the tool that goes
+on, `begin_goals` for a compile and `generation_tasks` for a generation. Other builds may keep running. Other servings retain
 the CLI and GUI release paths. A read-only chat cannot release work.
 
 The serving is a worker among workers, and says so:
@@ -598,14 +599,18 @@ several are open. The compile lifecycle uses the following tools.
   reason names up to eight goals the verdict waits for and counts the rest by kind. The
   counted ones that wait for other goals share one reason.
   `moreBatches` lists the next twelve of the other batches, those of the backlog too, as id,
-  locality, and goal counts by kind, and `batchesNote` says how many are left out. A 41-batch
+  locality, and goal counts by kind, and `batchesNote` says how many are left out. While
+  changed sections wait for a release, that note also says that the release plans the batches
+  anew. An agent once found its two changed sections under an id that had held a judgment
+  before the release. A 41-batch
   board once answered with ninety thousand characters, and a small project with five changed
   sections named each of its forty open judgments.
   A `countsNote` says which counts include optional goals (`open`,
   `ready`, `parked`, `failed` are the mandatory ones; `by_class` and `by_kind` include
   both), since a reader once tried to reconcile the block against itself. The counts are the
   ones of the verdict. A goal of the backlog reads `backlog: true` in place of
-  `mandatory: true`, because the verdict does not wait for it. `full: true` returns every goal whole: kind, class, `mandatory`,
+  `mandatory: true`, because the verdict does not wait for it. `full: true` returns every goal whole, and
+  the note of the compact reply says how many that are: kind, class, `mandatory`,
   target, `change`, `cause`, state, hints, [readiness](../compiler/reconciler.md#readiness)
   (`ready`, or the blocking reason as a sentence), `gated`, `openBy`, and for a parked
   goal `parkedReason`. `openBy` lists the workers with the goal open; the calling
@@ -773,6 +778,26 @@ several are open. The compile lifecycle uses the following tools.
   the refusal ([concurrency](../compiler/graph.md#concurrency)).
 
 Compilation over MCP: Compilation over MCP exposes readiness, scoped work opening, staged graph reconciliation and exact review evidence to compile clients.
+
+### A batch in a conversation
+
+A writable chat serving, e.g. `jazyk mcp all`, opens most batches for an agent that has just
+edited a few sentences. Its `begin_goals` reply is shorter than the one of a build's worker:
+
+- The [agent contract](../compiler/sessions.md#the-prompt) leaves out how a worker conducts a
+  session.
+- `package` is left out, because `instructions` holds the same block under `## Loaded`.
+- When the sections of the batch hold at most ten sentences that the graph lacks, the
+  `extraction` skill is offered and not active. The reply counts those sentences and says
+  that `load_skill` brings the method for one that is hard to record. The goal's contract
+  stays whole. An agent with one new sentence once had to read 25k characters about
+  extraction first.
+- Each line of a fenced block counts as a sentence. A section whose sentences cannot be
+  counted brings the skill as before: a diagram, a whole-file input, or an edit whose record
+  names only some of its lines.
+- `full: true` returns the skill in full.
+
+A serving without chat tools, e.g. `jazyk mcp compile`, is a worker and gets the whole reply.
 
 ## Generation and verification over MCP
 

@@ -745,7 +745,8 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   a second `goals` call. The claim reloads the store, syncs section trees in memory,
   opens a changeset, and returns the batch id, its goals, the assembled
   [session prompt](./sessions.md#the-prompt) as `instructions`, and the initially
-  [loaded set](./context.md#the-loaded-set) as `package`. The serving's toolset for the
+  [loaded set](./context.md#the-loaded-set) as `package`. In a
+  [conversation](../frontends/mcp.md#a-batch-in-a-conversation) the reply is shorter. The serving's toolset for the
   batch is the union of its goal kinds' [toolsets](#toolsets). The first batch of a
   serving ships the agent contract, the goal contracts, and the active skills in full; later
   batches elide what the agent already saw. `full: true` repeats everything for a client that lost
@@ -781,7 +782,8 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   ([checks](./compilation.md#checks), rendering, docsgen, verdict) and reports the
   verdict and the generation rows that became ready.
   - `edits` takes the last writes in the shape `stage` takes, so a small batch needs one
-    call. They are staged first, and `staged` answers for them as `stage` does. When one is
+    call. They are staged first, and `staged` answers for them as `stage` does. After a
+    commit it leaves the status block out, because the loaded set went with the batch. When one is
     refused nothing is committed and no claim under `goals` is taken. The accepted ones stay
     staged, so the next `done` sends only the refused ones again.
 - `abandon_goals({reason})`: discard the selected own changeset. Its goals remain

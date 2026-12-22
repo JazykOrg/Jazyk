@@ -508,6 +508,9 @@ fn a_statement_with_the_words_of_its_old_heading_is_pointed_out() {
         let mut s = read_planner();
         let mut held = req_at("plan.md", "/planner/quiet-hours", HELD);
         held.statement = statement.into();
+        held.entities = vec!["ent:keeper".into()];
+        let keeper = entity("Quiet hours keeper");
+        s.graph.entities.insert("ent:keeper".into(), keeper);
         s.graph.requirements.insert("req:held".into(), held);
         let text = PLAN.replace(&format!("{SPAN}\n"), "");
         let text = text.replace(&format!("{HELD}\n"), "");
@@ -531,6 +534,78 @@ fn a_statement_with_the_words_of_its_old_heading_is_pointed_out() {
     assert!(hints("Hours that are quiet", borrowed).len() == 1);
     assert!(hints("Quiet hour rules", borrowed).is_empty());
     assert!(hints("Night", "A held back reminder fires later.").is_empty());
+    // An entity can stand for the heading. The longest name that nothing says counts.
+    let named = "The quiet hours keeper fires a held back reminder when they end.";
+    let told = hints("Night", named);
+    assert_eq!(told.len(), 1, "{told:?}");
+    let begins = "\"Quiet hours keeper\" in the statement of req:held came from";
+    assert!(told[0].starts_with(begins), "{told:?}");
+    assert!(hints("Quiet hours keeper", named).is_empty());
+}
+
+// The criteria of a moved requirement restate what it said in its old place, so the goal
+// names them, and the ones that kept words of the old heading.
+// Mirrors docs/compiler/goals/reconcile-section.md#hints.
+#[test]
+fn the_criteria_of_a_moved_requirement_are_named_with_it() {
+    const HELD: &str = "A reminder that was held back fires when they end.";
+    let mut s = read_planner();
+    let held = mention("plan.md", "/planner/quiet-hours", HELD);
+    let requirement = req_at("plan.md", "/planner/quiet-hours", HELD);
+    s.graph.requirements.insert("req:held".into(), requirement);
+    let mut end = criterion("req:held", held);
+    end.statement = "The reminder fires at 07:00, the end of the quiet hours.".into();
+    s.graph.criteria.insert("crit:end".into(), end);
+    // A case that stands in a section of its own has its words from there.
+    let mut case = criterion("req:held", mention("plan.md", "/planner/reminders", CASE));
+    case.statement = "Outside the quiet hours a reminder is announced at once.".into();
+    s.graph.criteria.insert("crit:outside".into(), case);
+    let text = PLAN.replace(&format!("{HELD}\n"), "");
+    s.sync_docs(&parsed(&[(
+        "plan.md",
+        &format!("{text}\n## Night\n\n{HELD}\n"),
+    )]));
+    let goals = board(&s).goals.into_iter();
+    let goal = goals
+        .into_iter()
+        .find(|g| g.target == "plan.md#/planner/night");
+    let hints = goal.unwrap().hints;
+    let moved = "moved here from plan.md#/planner/quiet-hours: \
+        req:held (criteria: crit:end, crit:outside)";
+    assert!(hints.iter().any(|h| h == moved), "{hints:?}");
+    let told = "\"quiet hours\" in the statement of crit:end came from";
+    assert!(hints.iter().any(|h| h.starts_with(told)), "{hints:?}");
+}
+
+// A lead-in over one section per module stays as it is when a module joins, and only the
+// statement names them. Mirrors docs/compiler/goals/reconcile-section.md#hints.
+#[test]
+fn a_new_section_points_at_the_list_above_it() {
+    const KEEPS: &str = "The planner keeps the events of one person.";
+    let hints = |statement: &str, heading: &str| {
+        let mut s = read_planner();
+        let mut parts = req_at("plan.md", "/planner", KEEPS);
+        parts.statement = statement.into();
+        s.graph.requirements.insert("req:parts".into(), parts);
+        let text = format!("{PLAN}\n## {heading}\n\nThe screen is dark at night.\n");
+        s.sync_docs(&parsed(&[("plan.md", &text)]));
+        let goals = board(&s).goals.into_iter();
+        let place = format!("plan.md#/planner/{}", crate::ids::slug(heading));
+        let goal = goals.into_iter().find(|g| g.target == place).unwrap();
+        let told = goal.hints.into_iter();
+        told.filter(|h| h.contains("of the section above"))
+            .collect::<Vec<_>>()
+    };
+    let told = hints("The planner has reminders and quiet hours.", "Screen");
+    let begins = "req:parts of the section above names Reminders, Quiet hours and not";
+    assert_eq!(told.len(), 1, "{told:?}");
+    assert!(told[0].starts_with(begins), "{told:?}");
+    assert!(hints(
+        "The planner has reminders, quiet hours, and a screen.",
+        "Screen"
+    )
+    .is_empty());
+    assert!(hints("The planner has reminders.", "Screen").is_empty());
 }
 
 // The mark says that the section is in the graph. Without its last quote nothing shows that,

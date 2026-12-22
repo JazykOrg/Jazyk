@@ -434,12 +434,14 @@ fn section_text(v: &Value) -> String {
     if list(&v["components"]).iter().any(|c| own(&c)) {
         out.push_str("    a component of its own\n");
     }
+    let covering = list(&v["coveredBy"]);
     let others: Vec<Value> = list(&v["components"])
         .iter()
-        .filter(|c| !own(c))
+        .filter(|c| !own(c) && !covering.contains(c))
         .cloned()
         .collect();
     for (names, name) in [
+        (&v["coveredBy"], "covered by the mapping of"),
         (&json!(others), "component"),
         (&v["refines"], "refines"),
         (&v["refinedBy"], "refined by"),
@@ -1169,13 +1171,15 @@ mod tests {
             "links": [{"id": "lnk:a", "status": "current", "files": ["a.py"],
                 "note": "the bell"},
                 {"requirement": "req:x", "status": "current", "files": ["b.py"]}],
-            "components": [own, "ent:clock"],
+            "components": [own, "ent:clock", "ent:bell"],
+            "coveredBy": ["ent:bell"],
         }));
         assert_eq!(
             text,
             "  /a/b\n    3 requirements\n    outdated req:x  It rings.\n    and 2 more outdated\n    \
              current  lnk:a  a.py\n      note: the bell\n    current  bound req:x  b.py\n    \
-             a component of its own\n    component ent:clock\n"
+             a component of its own\n    covered by the mapping of ent:bell\n    \
+             component ent:clock\n"
         );
     }
 

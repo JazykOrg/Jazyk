@@ -5,50 +5,11 @@ impl ToolSession {
     // that fills every schema field with an empty value makes the same call as one
     // that omits them, and a fact the documents state keeps its quote as its one
     // provenance. Mirrors docs/compiler/tools.md#validation-and-errors.
-    pub fn dispatch(&mut self, name: &str, args: &Value) -> Result<Value, ToolError> {
-        let supplied = args;
-        let mut args = normalize_args(args);
-        own_names(name, &mut args);
-        // Literal file data and supplied guards must not disappear as filler.
-        // In particular, blank old_text must never become a full overwrite.
-        if name == "write_text_file" {
-            for key in ["content", "old_text", "expectedHash"] {
-                if let Some(value) = supplied.get(key) {
-                    args[key] = value.clone();
-                }
-            }
-        }
-        // An explicitly empty diagram collection is a replacement, not an unfilled
-        // model argument. Keep it so human and model edits can clear the definition.
-        if matches!(name, "upsert_view" | "update_view") {
-            for key in [
-                "members",
-                "collapse",
-                "exclude",
-                "excluded",
-                "labels",
-                "notes",
-                "groups",
-                "fragments",
-                "links",
-            ] {
-                if key == "members"
-                    && ["add_members", "remove_members"]
-                        .iter()
-                        .any(|key| args.get(*key).is_some())
-                {
-                    continue;
-                }
-                if supplied
-                    .get(key)
-                    .is_some_and(|v| v.as_array().is_some_and(Vec::is_empty))
-                {
-                    args[key] = json!([]);
-                }
-            }
-        }
+    pub fn dispatch(&mut self, name: &str, supplied: &Value) -> Result<Value, ToolError> {
+        let mut args = call_args(name, supplied);
         let note = prefer_quote(name, &mut args);
         let result = self.dispatch_normalized(name, &args);
+        let note = note.or_else(|| self.edges_kept(name, supplied, &args));
         match (result, note) {
             (Ok(mut v), Some(note)) => {
                 if v.is_object() {
@@ -58,6 +19,25 @@ impl ToolSession {
             }
             (r, _) => r,
         }
+    }
+
+    // The note of an update whose empty `edges` list was read as a filled-in blank, while
+    // the requirement has edges: the answer would say `updated` and leave them unmentioned.
+    // Mirrors docs/compiler/tools.md#validation-and-errors.
+    fn edges_kept(&self, name: &str, supplied: &Value, args: &Value) -> Option<String> {
+        let blank = supplied["edges"].is_array() && args.get("edges").is_none();
+        if name != "update_requirement" || !blank {
+            return None;
+        }
+        let id = self.canon_req_id(args["id"].as_str()?).ok()?;
+        let edges = self.requirement_after(&id)?.edges;
+        (!edges.is_empty()).then(|| {
+            include_str!(concat!(
+                env!("OUT_DIR"),
+                "/payloads/goals/prompts/inline/tools-args/empty-edges-kept.md"
+            ))
+            .into()
+        })
     }
 
     fn dispatch_normalized(&mut self, name: &str, args: &Value) -> Result<Value, ToolError> {

@@ -32,7 +32,7 @@ use self::args::*;
 use self::catalog::*;
 use self::open::Quoted;
 
-pub(crate) use self::args::normalize_args;
+pub(crate) use self::args::{call_args, normalize_args};
 pub use self::catalog::{
     catalog, toolset, toolset_for_kinds, ToolDef, BIND_TOOLS, CHAT_GRAPH_DESCRIPTION, CHAT_TOOLS,
     FEEDBACK_LIMIT, FEEDBACK_TOOL, FILE_TOOLS, GEN_TOOLS, GOAL_TOOLS, GRAPH_WRITE_TOOLS,

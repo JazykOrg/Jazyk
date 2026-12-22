@@ -153,6 +153,7 @@ midway stages neither the grouping nor any reparent).
   stand. `remove_attributes` takes attributes away by name: one the documents state no
   longer, or the old name of one that `attributes` records under another name in the same
   call. A name the entity does not have is refused, and the refusal lists the ones it has.
+  A call that gives no field to change is refused.
   `parent` obeys the same gates as on create. No gate compares `parent` with committed
   `composition` edges: composition consistency is the `containment-mismatch`
   [check](./compilation.md#checks).
@@ -165,7 +166,9 @@ midway stages neither the grouping nor any reparent).
   Use `edit_graph` to combine independent mention retractions with asset
   classification. A failed edit rolls the transaction back.
 - `delete_entity({id, reason})`: in a batch, rejected while any requirement references
-  the entity or any entity names it as `parent`; the error lists them. In a
+  the entity or any entity names it as `parent`; the error lists them. The batch's own
+  staged work counts: a requirement it deleted, or pointed at another entity, references
+  this one no longer. In a
   [conversational edit](#conversational-graph-edits) it applies: the children move to
   the entity's parent, and each requirement that names it dangles. A dangling reference
   from a requirement, a criterion, a view, a transition, or a `from` list is a
@@ -208,7 +211,8 @@ midway stages neither the grouping nor any reparent).
   `entities` ([transition](./model/requirement.md#transition)). Real revisions go through
   `update_requirement`.
 - `update_requirement({id, statement?, entities?, edges?, transition?, section?, quote?})`:
-  a revision keeps the id. A field given replaces the stored one whole. `section` plus
+  a revision keeps the id. A field given replaces the stored one whole. A call that gives
+  no field to change is refused. `section` plus
   `quote` re-anchor the provenance; the quote must locate verbatim in the section.
   This is the path for a stale anchor whose statement changed meaning: new
   `statement`, new `quote`, same id. Omitting both leaves the anchor untouched, which
@@ -220,6 +224,12 @@ midway stages neither the grouping nor any reparent).
   a swap: `entities` may replace the goal's target with a sub-entity and never drops
   another entity the statement names (`entities-dropped`); the refusal carries the
   list to send, the stored entities with the target swapped for the sub-entity.
+  - An entity taken off `entities` takes the stored edges that name it along, unless the
+    call gives `edges`. After such a swap those edges name the sub-entity instead.
+  - The subject of the stored `transition` stays on the list, unless the call gives
+    `transition`. `advice` says so.
+  - An empty `edges` list takes every edge off, unless another field of the call is empty
+    too ([validation and errors](#validation-and-errors)).
 - `delete_requirement({id, reason})`: allowed while views or `from` lists reference the
   requirement; the references left dangling derive `retrace`. The sweep
   prunes the mentions the requirement carried
@@ -345,7 +355,9 @@ variant of [`abstract-entity`](./goals/abstract-entity.md)
   and no mentions. Its children reparent to its parent (they become parentless when
   the grouping was at the scope root), and the entity tombstones with a redirect to
   its parent. Refused on an entity a document states (`stated-entity`): revise the
-  documents instead. The deterministic sweep applies the same operation to a derived
+  documents instead. Refused in a batch on an entity that requirements reference
+  (`not-a-grouping`), counted as for `delete_entity`.
+  The deterministic sweep applies the same operation to a derived
   grouping left with fewer than two children ([the sweep](./graph.md#the-sweep)). On
   an entity this session staged and has not committed, the call withdraws it from the
   changeset instead: the create, every move under it, and every requirement re-pointed
@@ -1053,6 +1065,10 @@ supplies empty values for fields it means to omit.
   additive `exclude` entries are applied.
 - A `transition` that names no state (`from` and `to` both empty) is a filled-in blank
   and counts as absent.
+- An empty `edges` list in `update_requirement` or `revise_requirement` takes every edge
+  off when no other field of the call is empty. Beside another empty field it is a
+  filled-in blank: the stored edges stay, and the reply's `note` says so. An empty `value`
+  for the field `edges`, in `edit_fact` or in the `facts` of an option, takes them off too.
 - A field also answers to the name another reply or entry gives it: `anchor` for the `id` of
   `place_anchor` and `orphan_anchor`, as in `alignmentProposals`, and `coverage` for the
   `state` of `set_coverage`, as in [an entry for a section](#an-entry-for-a-section). When

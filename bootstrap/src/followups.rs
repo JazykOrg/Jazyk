@@ -262,8 +262,10 @@ fn dangling_one(store: &Store, holder: &str, dead: &[DeadReference]) -> FollowUp
     let known = dead
         .iter()
         .all(|d| store.epitaph(&d.id).is_some() || store.graph.redirects.contains_key(&d.id));
+    let edges = dead.iter().all(|d| d.field == "edges");
     let action = match holder.split(':').next() {
         _ if rests => "dangling-from-do",
+        Some("req") if edges => "dangling-edges-do",
         Some("req") if known => "dangling-requirement-do",
         Some("req") => "dangling-requirement-new-do",
         Some("crit") => "dangling-criterion-do",

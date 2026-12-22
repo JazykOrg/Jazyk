@@ -26,6 +26,14 @@ pub struct Component {
     pub lost: bool,
 }
 
+impl Component {
+    // Whether its mapping covers the text of a section, which is named after it.
+    // Mirrors docs/compiler/trace.md#components.
+    pub fn covers(&self, doc: &str, section: &str) -> bool {
+        !self.paths.is_empty() && self.stated.iter().any(|(d, s)| d == doc && s == section)
+    }
+}
+
 // Drop the paths under a folder that is there too: the folder stands for them.
 pub fn topmost(paths: &mut BTreeSet<&str>) {
     let folders: Vec<&str> = paths.iter().copied().filter(|p| p.ends_with('/')).collect();

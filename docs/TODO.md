@@ -529,6 +529,8 @@ Left open, from the [live rounds](../plans/sidecar-compilation.md#live-rounds):
   searched.
 - [ ] A document that code embeds, e.g. a prompt, shows no source file that embeds it.
 - [ ] A section and one under it that both changed open two follow-ups when both are linked.
+- [ ] `update_requirement` can replace a `transition` and not take it off. A requirement whose
+  sentence states no state change any more keeps the old one until it is recorded again.
 - [ ] An editor that shows the new fields (links, follow-ups, answers, backlog).
 
 ## Evidence audit (2026-09-25)

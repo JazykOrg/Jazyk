@@ -259,6 +259,9 @@ components:
   ([background](./follow-ups.md#background)).
 - `unlinkedSentences` counts the sentences of a section that no link, ledger row, or
   component covers. It is a hint and not a goal.
+- `coveredBy` names the [components](#components) whose mapping covers the text of a
+  section, so a change of it needs no link. `components` also lists the ones its
+  requirements are about.
 - A file that no link and no component covers lists the sections that name its path as
   `namedIn`.
 - `intent` of a component names the sections whose requirements are about it, then the
@@ -453,8 +456,9 @@ where the text changed.
 - `confirm: [...]` takes link ids, anchors, files, and follow-up ids. A file confirms
   every link that names it, and a section every link at it or below it.
 - A linked file can have changed before this change too, after somebody last confirmed the
-  link. The confirmation covers that older edit as well. `notes` then names the file, so the
-  agent knows what else it vouched for. Only a repository that holds the links can tell.
+  link. The confirmation covers that older edit as well. `notes` then names the file, and the
+  git command that shows the edit, so the agent knows what else it vouched for. Only a
+  repository that holds the links can tell.
 - A requirement that only the ledger binds is confirmed the same ways, and by its id. That
   records a link with the files and tests of its row
   ([existing bindings](#existing-bindings)). A row that reads `current` needs none.

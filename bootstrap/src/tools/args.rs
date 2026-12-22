@@ -15,13 +15,27 @@ pub(super) fn hollow(v: &Value) -> Option<Value> {
                 .iter()
                 .filter_map(|(k, x)| hollow(x).map(|x| (k.clone(), x)))
                 .collect();
-            // An edit whose new text is empty takes the old one out.
-            if kept.contains_key("old_text") && o.get("new_text").is_some_and(Value::is_string) {
-                kept.entry("new_text").or_insert_with(|| json!(""));
-            }
+            meant(o, &mut kept);
             (!kept.is_empty()).then(|| Value::Object(kept))
         }
         _ => Some(v.clone()),
+    }
+}
+
+fn empty_list(v: &Value) -> bool {
+    v.as_array().is_some_and(Vec::is_empty)
+}
+
+// The empty values that an object means. An edit whose new text is empty takes the old
+// one out, and a change of `edges` to an empty list takes them off.
+// Mirrors docs/compiler/tools.md#validation-and-errors.
+fn meant(given: &serde_json::Map<String, Value>, kept: &mut serde_json::Map<String, Value>) {
+    if kept.contains_key("old_text") && given.get("new_text").is_some_and(Value::is_string) {
+        kept.entry("new_text").or_insert_with(|| json!(""));
+    }
+    if kept.get("field").is_some_and(|f| f == "edges") && given.get("value").is_some_and(empty_list)
+    {
+        kept.insert("value".into(), json!([]));
     }
 }
 
@@ -46,7 +60,62 @@ pub(crate) fn normalize_args(args: &Value) -> Value {
             out.remove("transition");
         }
     }
+    meant(o, &mut out);
     Value::Object(out)
+}
+
+// The arguments of a call as its tool reads them: filler gone, the tool's own field
+// names, and the values kept that are literal data or meant as empty.
+// Mirrors docs/compiler/tools.md#validation-and-errors.
+pub(crate) fn call_args(name: &str, supplied: &Value) -> Value {
+    let mut args = normalize_args(supplied);
+    own_names(name, &mut args);
+    // Literal file data and supplied guards must not disappear as filler.
+    // In particular, blank old_text must never become a full overwrite.
+    if name == "write_text_file" {
+        for key in ["content", "old_text", "expectedHash"] {
+            if let Some(value) = supplied.get(key) {
+                args[key] = value.clone();
+            }
+        }
+    }
+    // An explicitly empty diagram collection is a replacement, not an unfilled
+    // model argument. Keep it so human and model edits can clear the definition.
+    if matches!(name, "upsert_view" | "update_view") {
+        for key in [
+            "members",
+            "collapse",
+            "exclude",
+            "excluded",
+            "labels",
+            "notes",
+            "groups",
+            "fragments",
+            "links",
+        ] {
+            if key == "members"
+                && ["add_members", "remove_members"]
+                    .iter()
+                    .any(|key| args.get(*key).is_some())
+            {
+                continue;
+            }
+            if supplied.get(key).is_some_and(empty_list) {
+                args[key] = json!([]);
+            }
+        }
+    }
+    // An empty `edges` list is the new list, unless the call leaves another field empty
+    // too. A model that fills in every field leaves several.
+    if matches!(name, "update_requirement" | "revise_requirement")
+        && supplied.get("edges").is_some_and(empty_list)
+    {
+        let filled = |key: &String| key == "edges" || args.get(key).is_some_and(|v| !v.is_null());
+        if supplied.as_object().is_some_and(|o| o.keys().all(filled)) {
+            args["edges"] = json!([]);
+        }
+    }
+    args
 }
 
 // The fields that go by another name in the reply or the entry an agent copies from, as
@@ -439,6 +508,25 @@ impl ToolSession {
             Value::Object(o) => o.values().any(Self::present),
             _ => true,
         }
+    }
+
+    // An update names a field to change. One that names none would commit nothing, answer
+    // `updated`, and raise the generation. A list that is still empty after the arguments
+    // were normalized is meant, so it counts.
+    // Mirrors docs/compiler/tools.md#write-tools.
+    pub(super) fn names_a_field(
+        args: &Value,
+        fields: &[&str],
+        repair: &str,
+    ) -> Result<(), ToolError> {
+        let given = |field: &&str| {
+            let value = &args[*field];
+            value.is_array() || (Self::present(value) && *value != json!(false))
+        };
+        if fields.iter().any(given) {
+            return Ok(());
+        }
+        Err(ToolError::new("bad-args", repair.into()))
     }
 
     // Parse a provenance argument a session may stage: a derivation naming live nodes

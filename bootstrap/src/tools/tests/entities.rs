@@ -902,6 +902,156 @@ fn dissolve_entity_refuses_a_stated_entity_and_dissolves_a_grouping() {
     assert!(!t.staged_entities.contains_key("ent:compute"));
 }
 
+// A delete counts the requirements as its own batch leaves them: one it deleted or
+// pointed elsewhere holds the entity no longer, one it pointed at the entity does. The
+// edge goes along with the entity, the subject of a transition stays listed.
+// Mirrors docs/compiler/tools.md#write-tools.
+#[test]
+fn a_delete_counts_the_requirements_as_its_batch_leaves_them() {
+    let mut t = session();
+    let g = &mut t.snapshot.graph;
+    for (id, name) in [("ent:hours", "Quiet Hours"), ("ent:reminder", "Reminder")] {
+        g.entities.insert(id.into(), plain(name));
+    }
+    let edge = |a: &str, b: &str| ReqEdge {
+        a: a.into(),
+        b: b.into(),
+        rel_type: None,
+        cardinality: None,
+    };
+    let mut held = |id: &str, entities: &[&str], edges, transition| {
+        let r = Requirement {
+            edges,
+            transition,
+            ..quoted_req(id, entities, "holds items")
+        };
+        g.requirements.insert(id.into(), r);
+    };
+    held("req:shop-1", &["ent:hours"], vec![], None);
+    let ends = vec![
+        edge("ent:reminder", "ent:hours"),
+        edge("ent:customer", "ent:reminder"),
+    ];
+    let named = ["ent:reminder", "ent:hours", "ent:customer"];
+    held("req:shop-2", &named, ends, None);
+    let begins = Transition {
+        subject: "ent:hours".into(),
+        from: "off".into(),
+        to: "on".into(),
+        trigger: None,
+        guard: None,
+    };
+    let named = ["ent:customer", "ent:hours"];
+    held("req:shop-3", &named, vec![], Some(begins));
+
+    let gone = json!({"id": "ent:hours", "reason": "dropped"});
+    let err = t.dispatch("delete_entity", &gone).unwrap_err();
+    assert_eq!(err.rule, "still-referenced");
+    assert!(
+        err.message
+            .contains("req:shop-1, req:shop-2, req:shop-3 (its `transition` is about it)."),
+        "{}",
+        err.message
+    );
+    t.dispatch(
+        "delete_requirement",
+        &json!({"id": "req:shop-1", "reason": "dropped"}),
+    )
+    .unwrap();
+    t.dispatch(
+        "update_requirement",
+        &json!({"id": "req:shop-2", "entities": ["ent:reminder", "ent:customer"]}),
+    )
+    .unwrap();
+    let left = t.requirement_after("req:shop-2").unwrap();
+    assert_eq!(left.edges, [edge("ent:customer", "ent:reminder")]);
+    let v = t
+        .dispatch(
+            "update_requirement",
+            &json!({"id": "req:shop-3", "entities": ["ent:customer"]}),
+        )
+        .unwrap();
+    assert_eq!(v["advice"][0]["rule"], "transition-subject", "{v}");
+    let err = t.dispatch("delete_entity", &gone).unwrap_err();
+    assert!(
+        err.message
+            .contains("reference it: req:shop-3 (its `transition` is about it)."),
+        "{}",
+        err.message
+    );
+    t.dispatch(
+        "update_requirement",
+        &json!({"id": "req:shop-3", "entities": ["ent:customer"],
+                "transition": {"subject": "ent:customer", "from": "idle", "to": "paying"}}),
+    )
+    .unwrap();
+    let v = t.dispatch("delete_entity", &gone).unwrap();
+    assert_eq!(v["deleted"], true, "{v}");
+    // A staged edit that names the entity holds it.
+    let mut t = session();
+    t.snapshot
+        .graph
+        .entities
+        .insert("ent:hours".into(), plain("Quiet Hours"));
+    t.snapshot.graph.requirements.insert(
+        "req:shop-1".into(),
+        quoted_req("req:shop-1", &["ent:customer"], "holds items"),
+    );
+    t.dispatch(
+        "update_requirement",
+        &json!({"id": "req:shop-1", "entities": ["ent:customer", "ent:hours"]}),
+    )
+    .unwrap();
+    let err = t.dispatch("delete_entity", &gone).unwrap_err();
+    assert_eq!(err.rule, "still-referenced");
+}
+
+// A grouping dissolves once the batch took its requirements away, as its refusal says.
+// Mirrors docs/compiler/tools.md#grouping-tools.
+#[test]
+fn a_dissolve_counts_the_requirements_as_its_batch_leaves_them() {
+    let mut t = session();
+    let grouping = Entity {
+        provenance: Some(Provenance::Derived {
+            from: vec!["ent:customer".into()],
+            reasoning: "one level".into(),
+        }),
+        ..plain("Buying")
+    };
+    let g = &mut t.snapshot.graph;
+    g.entities.insert("ent:buying".into(), grouping);
+    g.requirements.insert(
+        "req:shop-1".into(),
+        quoted_req("req:shop-1", &["ent:buying", "ent:customer"], "holds items"),
+    );
+    let flat = json!({"id": "ent:buying", "reason": "flatten"});
+    let err = t.dispatch("dissolve_entity", &flat).unwrap_err();
+    assert_eq!(err.rule, "not-a-grouping");
+    t.dispatch(
+        "update_requirement",
+        &json!({"id": "req:shop-1", "entities": ["ent:customer"]}),
+    )
+    .unwrap();
+    let v = t.dispatch("dissolve_entity", &flat).unwrap();
+    assert_eq!(v["dissolved"], "ent:buying", "{v}");
+}
+
+// An update that names nothing to change is refused with the fields it could change.
+// Mirrors docs/compiler/tools.md#write-tools.
+#[test]
+fn an_entity_update_that_changes_nothing_is_refused() {
+    let mut t = session();
+    for args in [
+        json!({"id": "ent:customer"}),
+        json!({"id": "ent:customer", "name": "", "add_aliases": [], "remove_parent": false}),
+    ] {
+        let err = t.dispatch("update_entity", &args).unwrap_err();
+        assert_eq!(err.rule, "bad-args");
+        assert!(err.message.contains("`definition`"), "{}", err.message);
+    }
+    assert!(t.staged.is_empty());
+}
+
 // A caps split session: a service over its requirement limit with two statements
 // naming other entities beside it. Mirrors docs/compiler/goals/abstract-entity.md#gate.
 fn caps_session() -> ToolSession {
@@ -923,6 +1073,15 @@ fn caps_session() -> ToolSession {
             Requirement {
                 statement: format!("The Service persists record {} in the Database.", i),
                 entities: ents.iter().map(|e| e.to_string()).collect(),
+                edges: (ents.iter())
+                    .filter(|e| **e != "ent:db")
+                    .map(|e| ReqEdge {
+                        a: e.to_string(),
+                        b: "ent:db".into(),
+                        rel_type: Some("dependency".into()),
+                        cardinality: None,
+                    })
+                    .collect(),
                 sources: vec![SourceRef {
                     doc: "svc.md".into(),
                     section: "/svc".into(),
@@ -984,6 +1143,18 @@ fn caps_repoint_is_a_swap_that_keeps_the_other_entities() {
         &json!({"id": "req:svc-0", "entities": ["ent:data-model", "ent:session", "ent:db"]}),
     )
     .unwrap();
+    // An edge that names the target follows the swap to the sub-entity.
+    let ends = |t: &ToolSession, id: &str| -> Vec<(String, String)> {
+        let edges = t.requirement_after(id).unwrap().edges;
+        edges.into_iter().map(|e| (e.a, e.b)).collect()
+    };
+    assert_eq!(
+        ends(&t, "req:svc-0"),
+        [
+            ("ent:data-model".to_string(), "ent:db".to_string()),
+            ("ent:session".to_string(), "ent:db".to_string())
+        ]
+    );
     // Keeping the target while adding the sub-entity drops nothing either.
     t.dispatch(
         "update_requirement",

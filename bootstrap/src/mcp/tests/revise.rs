@@ -172,6 +172,43 @@ fn a_revision_carries_the_other_fields() {
     assert_eq!(stored.entities, ["ent:customer", "ent:receipt"]);
 }
 
+// The empty fields of a revision that a model filled in are absent. An empty edge list on
+// its own takes the edges off, in every tool that sets them.
+// Mirrors docs/compiler/tools.md#validation-and-errors.
+#[test]
+fn an_empty_edge_list_on_its_own_takes_the_edges_off() {
+    let desk = Desk::new("revise-blanks");
+    let text = "The Customer pays the total with one card, and the Receipt says so.";
+    let v = desk.call(
+        "revise_requirement",
+        json!({"id": desk.paid, "new_text": text,
+               "statement": "The Customer pays with one card.", "entities": [], "edges": [],
+               "transition": {"subject": "", "from": "", "to": ""}, "section": "", "quote": "",
+               "reason": ""}),
+    );
+    assert_eq!(v["unnamed"][0]["id"], "ent:gift-card", "{v}");
+    assert_eq!(desk.ends().len(), 2);
+    let text = "The Customer pays the total with one card, and the Receipt says when.";
+    desk.call(
+        "revise_requirement",
+        json!({"id": desk.paid, "new_text": text, "edges": []}),
+    );
+    assert_eq!(desk.ends(), []);
+    let tie = json!([{"a": "ent:customer", "b": "ent:receipt"}]);
+    for set in [
+        ("update_requirement", json!({"id": desk.paid, "edges": []})),
+        (
+            "edit_fact",
+            json!({"id": desk.paid, "field": "edges", "value": [], "decision": "No arrows here."}),
+        ),
+    ] {
+        desk.call("update_requirement", json!({"id": desk.paid, "edges": tie}));
+        assert_eq!(desk.ends().len(), 1);
+        desk.call(set.0, set.1);
+        assert_eq!(desk.ends(), [], "{}", set.0);
+    }
+}
+
 #[test]
 fn a_retracted_sentence_leaves_no_trace_in_the_text() {
     let desk = Desk::new("revise-retract");

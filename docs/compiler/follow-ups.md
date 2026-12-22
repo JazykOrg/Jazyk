@@ -177,8 +177,8 @@ A conversational edit is refused only when:
 
 - it is malformed, e.g. a grouping of fewer than two members, or an in-place edit names
   no existing node or section;
-- it has nothing left to apply, e.g. it gives an existing fact only a quote that its
-  section does not contain;
+- it has nothing left to apply, e.g. it names no field to change, or it gives an existing
+  fact only a quote that its section does not contain;
 - it carries a stale content hash, so applying it would overwrite newer work;
 - it would break an invariant the engine computes with: unique ids, an acyclic
   containment tree, an existing `parent`, exactly one provenance per fact;
@@ -207,7 +207,8 @@ Everything else applies:
 | Restate a requirement as a criterion | It is recorded. `advice` says so. |
 
 A goal batch keeps every gate. The gates protect the graph from an automated extraction
-nobody watches ([validation gates](./graph.md#validation-gates)).
+nobody watches ([validation gates](./graph.md#validation-gates)). The two rows on taking
+an entity off a requirement hold in a batch as well.
 
 ## Dismissing
 

@@ -391,6 +391,11 @@ fn a_confirmation_names_the_older_edits_it_covers() {
     assert_eq!(notes.len(), 1, "{v}");
     let note = notes[0].as_str().unwrap();
     assert!(note.starts_with(code) && note.contains("before this change"));
+    let shown = format!("-- {code}` shows it");
+    assert!(
+        note.contains("`git log -p ") && note.contains(&shown),
+        "{note}"
+    );
 
     // What the change itself recorded is no older edit, and neither is its own work.
     let v = both("five minutes", "four minutes", "LEAD = 4\n");
@@ -907,6 +912,20 @@ fn a_section_mapping_becomes_the_entity_of_its_name() {
     )]);
     let v = s.trace(json!({"paths": ["src/calendar/reminders.py"]}));
     assert_eq!(v["files"][0]["component"], "ent:calendar", "{v}");
+    // The mapping covers the section named after it, and no other.
+    let v = s.trace(json!({"paths": ["architecture.md"]}));
+    let covered: Vec<&Value> = v["documents"][0]["sections"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|at| !at["coveredBy"].is_null())
+        .map(|at| &at["section"])
+        .collect();
+    assert_eq!(
+        covered,
+        ["docs/architecture.md#/architecture/calendar"],
+        "{v}"
+    );
     let v = s.trace(json!({"paths": ["ent:calendar"]}));
     assert_eq!(v["components"][0]["component"], "ent:calendar", "{v}");
     assert!(

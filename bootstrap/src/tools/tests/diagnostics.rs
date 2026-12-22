@@ -321,6 +321,37 @@ fn a_prompt_edits_facts_pass_the_requirement_gates() {
         "{}",
         err.message
     );
+    // An entity a fact takes off takes its edge along, and an empty list takes them all.
+    let edge = |b: &str| ReqEdge {
+        a: "ent:customer".into(),
+        b: b.into(),
+        rel_type: None,
+        cardinality: None,
+    };
+    let r = t.snapshot.graph.requirements.get_mut("req:shop-1").unwrap();
+    r.entities = ["ent:customer", "ent:cart", "ent:line"]
+        .map(String::from)
+        .into();
+    r.edges = vec![edge("ent:cart"), edge("ent:line")];
+    let mut edges_of = |facts: Value| {
+        let entity = plain("Line");
+        t.snapshot.graph.entities.insert("ent:line".into(), entity);
+        let p = prompt("/shop/cart", facts);
+        let p = t.parse_prompt(&p["prompt"]).unwrap().unwrap();
+        let facts = &p.options[0].edit.as_ref().unwrap().facts;
+        let ops = t.fact_ops("shop.md", "/shop/cart", facts).unwrap();
+        match ops.into_iter().next() {
+            Some(Op::UpdateRequirement { edges, .. }) => edges,
+            other => panic!("{other:?}"),
+        }
+    };
+    let fewer = json!({"id": "req:shop-1", "field": "entities",
+                       "value": ["ent:customer", "ent:line"]});
+    let given = json!({"id": "req:shop-1", "field": "edges", "value": [{"a": "ent:customer", "b": "ent:line"}]});
+    assert_eq!(edges_of(json!([fewer])), Some(vec![edge("ent:line")]));
+    assert_eq!(edges_of(json!([fewer, given])), None);
+    let none = json!({"id": "req:shop-1", "field": "edges", "value": []});
+    assert_eq!(edges_of(json!([none])), Some(vec![]));
     let wrong_field = prompt(
         "/shop/cart",
         json!([{"id": "req:shop-1", "field": "definition", "value": "x"}]),

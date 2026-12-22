@@ -70,27 +70,80 @@ impl ToolSession {
             })
     }
 
-    // Whether a requirement names an entity after this session's staged updates.
-    fn requirement_names_entity(&self, rid: &str, entity: &str) -> bool {
-        let names = |es: &[String]| es.iter().any(|e| self.snapshot.resolve_id(e) == entity);
-        let staged = self.staged.iter().rev().find_map(|o| match o {
-            Op::UpdateRequirement {
-                id,
-                entities: Some(es),
-                ..
-            } if id == rid => Some(names(es)),
-            Op::CreateRequirement { id, requirement } if id == rid => {
-                Some(names(&requirement.entities))
+    // A requirement once the staged work applies, as far as what it ties together goes.
+    // None when it is unknown or deleted.
+    pub(super) fn requirement_after(&self, rid: &str) -> Option<Requirement> {
+        let mut after = self.snapshot.graph.requirements.get(rid).cloned();
+        for op in &self.staged {
+            match op {
+                Op::CreateRequirement { id, requirement } if id == rid => {
+                    after = Some(requirement.clone());
+                }
+                Op::DeleteRequirement { id, .. } if id == rid => after = None,
+                Op::UpdateRequirement {
+                    id,
+                    entities,
+                    edges,
+                    transition,
+                    ..
+                } if id == rid => {
+                    let Some(r) = after.as_mut() else {
+                        continue;
+                    };
+                    if let Some(x) = entities {
+                        r.entities = x.clone();
+                    }
+                    if let Some(x) = edges {
+                        r.edges = x.clone();
+                    }
+                    if transition.is_some() {
+                        r.transition = transition.clone();
+                    }
+                }
+                _ => {}
             }
+        }
+        after
+    }
+
+    // Whether a requirement names an entity once the staged work applies.
+    fn requirement_names_entity(&self, rid: &str, entity: &str) -> bool {
+        self.requirement_after(rid).is_some_and(|r| {
+            r.entities
+                .iter()
+                .any(|e| self.entity_after(e) == self.snapshot.resolve_id(entity))
+        })
+    }
+
+    // The entity a recorded id stands for, a merge staged in this session followed too.
+    fn entity_after(&self, id: &str) -> String {
+        let mut live = self.snapshot.resolve_id(id).to_string();
+        for op in &self.staged {
+            if let Op::MergeEntities { keep, absorb, .. } = op {
+                if *absorb == live {
+                    live = keep.clone();
+                }
+            }
+        }
+        live
+    }
+
+    // The requirements that name an entity once the staged work applies.
+    pub(super) fn requirements_after(&self, entity: &str) -> Vec<String> {
+        let absorbed = self.staged.iter().filter_map(|op| match op {
+            Op::MergeEntities { keep, absorb, .. } if keep == entity => Some(absorb.as_str()),
             _ => None,
         });
-        staged.unwrap_or_else(|| {
-            self.snapshot
-                .graph
-                .requirements
-                .get(rid)
-                .is_some_and(|r| names(&r.entities))
-        })
+        let mut ids: BTreeSet<String> = std::iter::once(entity)
+            .chain(absorbed)
+            .flat_map(|id| self.snapshot.requirements_referencing(id))
+            .collect();
+        ids.extend(self.staged.iter().filter_map(|op| match op {
+            Op::CreateRequirement { id, .. } | Op::UpdateRequirement { id, .. } => Some(id.clone()),
+            _ => None,
+        }));
+        ids.retain(|id| self.requirement_names_entity(id, entity));
+        ids.into_iter().collect()
     }
 
     fn unmarked_sections(&self, doc: &str, sections: &[String]) -> Vec<String> {

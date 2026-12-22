@@ -117,7 +117,8 @@ At `mark_goal_done` the harness checks over the staged state:
   it from the changeset ([grouping tools](../tools.md#grouping-tools)).
 - A re-point is a swap, checked as staged: `entities` replaces the target with the
   sub-entity and keeps every other entity the statement names (`entities-dropped`
-  otherwise, the refusal carrying the list to send). A statement about the Session
+  otherwise, the refusal carrying the list to send). The stored edges that name the
+  target name the sub-entity after it. A statement about the Session
   and the Database that moves to the data model still names the Session and the
   Database.
 - For the state limit: each staged sub-entity is the `transition.subject` of at least

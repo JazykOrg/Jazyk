@@ -70,7 +70,8 @@ Edges are plural, directional, typed, and carry cardinality:
   as seen from `a`. "A shopping cart holds one or more order items" yields
   `{a: ent:shopping-cart, b: ent:order-item, type: composition, cardinality: "1..*"}`.
 
-Only entities listed in `entities` may appear as `a` or `b` (a gate). Requirements are the
+Only entities listed in `entities` may appear as `a` or `b` (a gate). An entity taken off
+the list takes its edges along. Requirements are the
 only source of edges: a diagram arrow or a structural sentence ("A is part of B") is
 captured as a requirement, which yields the edge, so every arrow is backed by a statement
 and provenanced through it. On every commit the store recomputes relationships from all

@@ -631,10 +631,14 @@ impl World {
             })
             .collect();
         if !carried.is_empty() {
-            v["components"] = carried
-                .iter()
-                .map(|c| json!(self.wire(c.set, &c.id)))
-                .collect();
+            let named = |c: &&Component| json!(self.wire(c.set, &c.id));
+            v["components"] = carried.iter().map(named).collect();
+            // A section that is a component of its own says so by listing itself.
+            let covers = |c: &&&Component| c.id != at && c.covers(doc, &part.section);
+            let covering: Vec<Value> = carried.iter().filter(covers).map(named).collect();
+            if !covering.is_empty() {
+                v["coveredBy"] = json!(covering);
+            }
             for c in &carried {
                 asked.component(c);
             }

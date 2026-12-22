@@ -566,7 +566,8 @@ The gates of a batch:
   (or takes the call's quote).
 - A requirement must reference at least one entity.
 - `edges` are directional (`a` acts on `b`), `a` and `b` are distinct, and both are among
-  the requirement's own `entities`. `type`, when given, is a
+  the requirement's own `entities`. An entity taken off the list takes its edges along
+  ([write tools](./tools.md#write-tools)). `type`, when given, is a
   [relationship type](./model/relationship.md#types). The optional `cardinality` is
   `*`, a nonnegative count, or a range such as `0..1`, `2..3`, or `1..*`.
 - `transition.subject` must exist and be among the requirement's `entities`; `from` and
@@ -578,7 +579,7 @@ The gates of a batch:
   requirements for `timing`. `query.parent` resolves to an entity. See
   [membership](./model/view.md#membership).
 - `delete_entity` is rejected while any requirement references the entity or any entity
-  names it as `parent`. The error lists them.
+  names it as `parent`, as the changeset leaves them so far. The error lists them.
 - Diagnostic `subjects` must exist. A `decision` diagnostic carries a `prompt`.
 - `place_anchor` and `orphan_anchor` accept only the ids in the session's proposals, and
   a `quote` passed to `place_anchor` must locate in the target section.

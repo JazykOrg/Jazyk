@@ -34,6 +34,8 @@ const KEYS: [&str; 11] = [
 const CONFIRMED: usize = 20;
 // How many components one reply names with new files, and how many files of each.
 const NEW_FILES: usize = 5;
+// How much of a commit id a command in a reply shows.
+const SHOWN_COMMIT: usize = 10;
 
 // Records requirements as one conversational graph edit of a set, each by the arguments of
 // `upsert_requirement`. The serving that answers the call supplies it.
@@ -861,9 +863,17 @@ fn confirm(world: &mut World, books: &mut Books, what: &Value) {
     let older = edited_before(world, &drifted);
     if !older.is_empty() {
         let files = listed(&older);
-        books
-            .notes
-            .push(TEXT.fill("confirmed-older-edits", &[("files", &files)]));
+        let base = world.change.diff.commit.as_deref().unwrap_or("HEAD");
+        let base: String = base.chars().take(SHOWN_COMMIT).collect();
+        let paths: Vec<&str> = older.iter().take(3).map(String::as_str).collect();
+        books.notes.push(TEXT.fill(
+            "confirmed-older-edits",
+            &[
+                ("files", &files),
+                ("base", &base),
+                ("paths", &paths.join(" ")),
+            ],
+        ));
     }
     if !names.is_empty() && !books.done.contains_key("confirmed") {
         books.done.insert("confirmed".into(), json!(0));

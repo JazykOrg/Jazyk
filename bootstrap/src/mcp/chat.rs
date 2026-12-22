@@ -671,6 +671,9 @@ impl McpServer {
     }
 
     pub(super) fn revise_requirement(&self, args: &Value) -> Value {
+        // A field a model leaves empty is absent here too.
+        // Mirrors docs/compiler/tools.md#validation-and-errors.
+        let args = &crate::tools::call_args("revise_requirement", args);
         let rid = args["id"].as_str().unwrap_or_default();
         let new_text = args["new_text"].as_str().unwrap_or_default().trim();
         if new_text.is_empty() {

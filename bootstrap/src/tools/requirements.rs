@@ -603,6 +603,22 @@ impl ToolSession {
 
     pub(super) fn update_requirement_tool(&mut self, args: &Value) -> Result<Value, ToolError> {
         let id = self.canon_req_id(&Self::str_arg(args, "id")?)?;
+        const FIELDS: [&str; 6] = [
+            "statement",
+            "entities",
+            "edges",
+            "transition",
+            "section",
+            "quote",
+        ];
+        Self::names_a_field(
+            args,
+            &FIELDS,
+            include_str!(concat!(
+                env!("OUT_DIR"),
+                "/payloads/goals/prompts/inline/tools-requirements/name-a-field-to-change.md"
+            )),
+        )?;
         // An empty statement counts as absent: statement unchanged.
         let statement = Self::opt_str(args, "statement");
         // Empty means absent: [] (or [""]) leaves the entity list unchanged.
@@ -671,33 +687,28 @@ impl ToolSession {
             }
         }
         // The entities the edges and the transition are checked against: the
-        // revised list, or the stored one.
+        // revised list, or the one the requirement has by now.
         let listed: Vec<String> = entities.clone().unwrap_or_else(|| {
-            self.snapshot
-                .graph
-                .requirements
-                .get(&id)
-                .map(|r| r.entities.clone())
-                .unwrap_or_default()
+            let held = self.requirement_after(&id);
+            held.map(|r| r.entities).unwrap_or_default()
         });
-        // On the update path an empty edges list is a filled-in blank,
-        // not "replace the judged edges with nothing".
-        let edges = if !Self::present(&args["edges"]) {
-            None
-        } else {
-            args["edges"]
-                .as_array()
-                .map(|arr| parse_edges(self, arr, Some(&listed)))
-                .transpose()?
-        };
+        // A filled-in blank is gone by here, so an empty list takes the edges off.
+        // Mirrors docs/compiler/tools.md#validation-and-errors.
+        let edges = args["edges"]
+            .as_array()
+            .map(|arr| parse_edges(self, arr, Some(&listed)))
+            .transpose()?;
         let transition = if !Self::present(&args["transition"]) {
             None
         } else {
             Some(self.parse_transition(&args["transition"], &listed)?)
         };
         let (entities, edges) = match entities {
-            Some(listed) if self.open() => self.without_ends(&id, listed, edges, &transition),
-            entities => (entities, edges),
+            Some(listed) => {
+                let (listed, edges) = self.with_ends(&id, listed, edges, &transition);
+                (Some(listed), edges)
+            }
+            None => (None, edges),
         };
 
         // A revision may re-anchor its provenance: section plus quote, both or

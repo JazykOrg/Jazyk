@@ -1193,9 +1193,7 @@ impl World {
 
     // Whether a section says what a mapped component is, so its mapping covers it.
     fn describes_component(&self, doc: &str, section: &str) -> bool {
-        self.components()
-            .iter()
-            .any(|c| !c.paths.is_empty() && c.stated.iter().any(|(d, s)| d == doc && s == section))
+        self.components().iter().any(|c| c.covers(doc, section))
     }
 
     // The sentences of a section that nothing carries: no link, no ledger row, and no

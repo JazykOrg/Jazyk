@@ -666,6 +666,7 @@ round 2 on, `AGENTS.md` was the only text that told them about the loop.
 | 6 | Two: "implement what I wrote" after a person had committed a new section, and a compile over MCP | `trace` showed exactly the work, and the agent finished it in 47 s and 9 tool uses. The compile still sent one entry per fact. | An entry per section, one shared note for edited files, `newFiles`, and counts instead of long id lists |
 | 7 | Three: a feature in a compiled project whose request did not name Jazyk, a compile, and the small compile after that feature | The feature took 44 s and 6 tool uses. The small compile of 5 sections took 139 s and 25 tool uses, longer than the whole project (113 s and 20). Five of its nine `done` calls were refused. | An edit in place opens no placement goal, the gate compares sentences, claims come after all writes, and the board names only what the verdict waits for |
 | 8 | One: the small compile of round 7 again, from the same commit | 67 s and 15 tool uses. Three `done` calls committed everything, and none was refused. A skill the agent had loaded came again with the next batch, and a hint showed the wrong sentence for a lost quote. | Open batches and delivered skills are kept by the server of the document set, also behind `jazyk mcp all`. A longer sentence that took a quote in is what the quote reads as |
+| 9 | Two: a feature in a project nobody had compiled, and the removal of a feature from documents, code, tests, and graph | The feature took 50 s and 8 tool uses, the removal 110 s and 26. The second agent reported two defects itself: an empty `edges` list changed nothing and answered `updated`, and a batch refused to delete an entity whose requirements the same call had deleted. | A batch counts its own staged work, an entity that leaves a requirement takes its edges along, and an update that changes nothing is refused |
 
 Round 4 also explained a compilation that stops without a word. When changed sections
 waited for a release, `goals` and `jazyk status` reported `converged` and `clean`, so an
@@ -756,3 +757,11 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
     was sent. A server of the whole project holds none of its own.
 46. `begin_goals` that names no batch opens no second copy of the goals the session has open. It
     names the open batches instead.
+47. A gate counts what the batch staged before the call. A refusal that names a requirement the
+    same call deleted tells an agent nothing.
+48. An entity that leaves a requirement takes its edges along, in a batch as in a conversation.
+    When `abstract-entity` swaps an entity for a part of it, the edges follow to the part.
+49. Empty means absent, except where a call says nothing else. `edges: []` takes the edges off,
+    unless other fields are empty too. The reply says when an empty list was ignored.
+50. An update that names nothing to change is refused. Otherwise it answers `updated`, raises
+    the generation, and opens a goal in the background.

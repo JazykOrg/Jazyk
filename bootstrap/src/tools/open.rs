@@ -1,5 +1,6 @@
 // What a conversational edit does where a batch is refused: names no node answers to yet,
-// and quotes their section does not contain.
+// and quotes their section does not contain. Also what goes along with an entity taken off
+// a requirement.
 // Mirrors docs/compiler/follow-ups.md#what-an-edit-refuses.
 use super::*;
 
@@ -43,29 +44,43 @@ impl ToolSession {
         Ok(out)
     }
 
-    // A new entity list for a requirement, and the edges that go with it. An entity taken
-    // off takes the stored edges that name it along. The subject of the stored transition
-    // stays, as nothing else says what changes state.
-    pub(super) fn without_ends(
+    // A new entity list for a requirement, and what goes with it, in a batch as in a
+    // conversation. The subject of the recorded transition stays listed, as nothing else
+    // says what changes state. A recorded edge goes along with an end that leaves. Under a
+    // goal that swaps its entity for a part of it, the edge names the part.
+    // Mirrors docs/compiler/tools.md#write-tools.
+    pub(super) fn with_ends(
         &mut self,
         id: &str,
         mut listed: Vec<String>,
         edges: Option<Vec<ReqEdge>>,
         transition: &Option<Transition>,
-    ) -> (Option<Vec<String>>, Option<Vec<ReqEdge>>) {
-        let Some(stored) = self.snapshot.graph.requirements.get(id).cloned() else {
-            return (Some(listed), edges);
+    ) -> (Vec<String>, Option<Vec<ReqEdge>>) {
+        let Some(mut held) = self.requirement_after(id) else {
+            return (listed, edges);
         };
         let live = |raw: &str| self.snapshot.resolve_id(raw).to_string();
-        let subject = stored.transition.as_ref().map(|t| live(&t.subject));
-        let kept: Vec<ReqEdge> = stored
-            .edges
-            .iter()
-            .filter(|e| listed.contains(&live(&e.a)) && listed.contains(&live(&e.b)))
-            .cloned()
-            .collect();
-        let edges = edges.or_else(|| (kept.len() < stored.edges.len()).then_some(kept));
-        if let Some(subject) = subject.filter(|s| transition.is_none() && !listed.contains(s)) {
+        let subject = held.transition.as_ref().map(|t| live(&t.subject));
+        let kept = subject.filter(|s| transition.is_none() && !listed.contains(s));
+        listed.extend(kept.clone());
+        let edges = edges.or_else(|| {
+            let before: Vec<String> = held.entities.iter().map(|e| live(e)).collect();
+            let left: Vec<&String> = before.iter().filter(|e| !listed.contains(e)).collect();
+            let came: Vec<&String> = listed.iter().filter(|e| !before.contains(e)).collect();
+            let splits = (self.scope.goals.iter()).any(|g| g.kind == "abstract-entity");
+            let mut swapped = false;
+            if let (true, [whole], [part]) = (splits, left.as_slice(), came.as_slice()) {
+                for end in held.edges.iter_mut().flat_map(|e| [&mut e.a, &mut e.b]) {
+                    if live(end) == **whole {
+                        *end = (*part).clone();
+                        swapped = true;
+                    }
+                }
+            }
+            let fewer = held.edges_among(&listed, live);
+            fewer.or_else(|| swapped.then_some(held.edges))
+        });
+        if let Some(subject) = kept {
             self.advise(
                 "transition-subject",
                 &format!(
@@ -76,9 +91,8 @@ impl ToolSession {
                     subject, id
                 ),
             );
-            listed.push(subject);
         }
-        (Some(listed), edges)
+        (listed, edges)
     }
 
     // An entity or requirement a call names, by the same rule.

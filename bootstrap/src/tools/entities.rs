@@ -830,6 +830,25 @@ impl ToolSession {
         let Some(rid) = self.canon_entity_id(&id) else {
             return Err(self.unknown_entity_error(&id));
         };
+        const FIELDS: [&str; 9] = [
+            "name",
+            "definition",
+            "add_aliases",
+            "remove_aliases",
+            "stereotype",
+            "parent",
+            "remove_parent",
+            "attributes",
+            "remove_attributes",
+        ];
+        Self::names_a_field(
+            args,
+            &FIELDS,
+            include_str!(concat!(
+                env!("OUT_DIR"),
+                "/payloads/goals/prompts/inline/tools-entities/name-a-field-to-change.md"
+            )),
+        )?;
         let name = Self::opt_str(args, "name");
         if let Some(n) = &name {
             if let Some(why) = junk_name(n) {
@@ -930,27 +949,8 @@ impl ToolSession {
         let Some(rid) = self.canon_entity_id(&id) else {
             return Err(self.unknown_entity_error(&id));
         };
-        let mut refs = self.snapshot.requirements_referencing(&rid);
-        for op in &self.staged {
-            if let Op::CreateRequirement {
-                id: qid,
-                requirement,
-            } = op
-            {
-                if requirement.entities.contains(&rid) || requirement.entities.contains(&id) {
-                    refs.push(qid.clone());
-                }
-            }
-        }
-        if !refs.is_empty() && !self.open() {
-            return Err(ToolError::new(
-                "still-referenced",
-                format!(
-                    "cannot delete {}; requirements still reference it: {}",
-                    rid,
-                    refs.join(", ")
-                ),
-            ));
+        if let Some(refused) = self.still_referenced(&rid).filter(|_| !self.open()) {
+            return Err(refused);
         }
         // The parent gate holds at staging like every other: the children
         // are counted as this session's staged work leaves them (a staged
@@ -987,6 +987,41 @@ impl ToolSession {
         }
         self.stage(Op::DeleteEntity { id: rid, reason })?;
         Ok(reply)
+    }
+
+    // The refusal of a delete while requirements name the entity, counted as the staged
+    // work leaves them. One that only its transition ties to it says so, since no new
+    // entity list takes it off. Mirrors docs/compiler/tools.md#write-tools.
+    fn still_referenced(&self, rid: &str) -> Option<ToolError> {
+        let refs = self.requirements_after(rid);
+        let named = |q: &String| {
+            let after = self.requirement_after(q);
+            let subject = after.and_then(|r| r.transition).map(|t| t.subject);
+            if subject.is_some_and(|s| self.snapshot.resolve_id(&s) == rid) {
+                format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/tools-entities/still-referenced-by-transition.md"
+                    )),
+                    q
+                )
+            } else {
+                q.clone()
+            }
+        };
+        (!refs.is_empty()).then(|| {
+            ToolError::new(
+                "still-referenced",
+                format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/tools-entities/still-referenced.md"
+                    )),
+                    rid,
+                    refs.iter().map(named).collect::<Vec<_>>().join(", ")
+                ),
+            )
+        })
     }
 
     pub(super) fn merge_entities_tool(&mut self, args: &Value) -> Result<Value, ToolError> {
@@ -1298,7 +1333,7 @@ impl ToolSession {
                 ),
             ));
         }
-        let refs = self.snapshot.requirements_referencing(&rid);
+        let refs = self.requirements_after(&rid);
         if !refs.is_empty() && !self.open() {
             return Err(ToolError::new(
                 "not-a-grouping",

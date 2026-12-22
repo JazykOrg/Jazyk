@@ -409,6 +409,18 @@ impl Requirement {
             }
         }
     }
+    // The edges a new entity list leaves, when it takes one along: an edge goes with an
+    // end that is not listed any more. `live` follows an id through the redirects.
+    // Mirrors docs/compiler/model/requirement.md#edges.
+    pub fn edges_among(
+        &self,
+        listed: &[String],
+        live: impl Fn(&str) -> String,
+    ) -> Option<Vec<ReqEdge>> {
+        let holds = |e: &&ReqEdge| listed.contains(&live(&e.a)) && listed.contains(&live(&e.b));
+        let kept: Vec<ReqEdge> = self.edges.iter().filter(holds).cloned().collect();
+        (kept.len() < self.edges.len()).then_some(kept)
+    }
     pub fn anchored_at(&self, doc: &str, section: &str) -> bool {
         self.sources
             .iter()

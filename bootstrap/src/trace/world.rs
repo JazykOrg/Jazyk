@@ -114,6 +114,32 @@ impl Doc {
         self.part(section).is_some()
     }
 
+    // Whether another reference names the same headings as one of its sections. A repeated
+    // heading has a number there, and one more in front of it moves the number on.
+    pub fn is_same_heading(&self, section: &str, other: &str) -> bool {
+        let numbered = |name: &str, title: &str| {
+            let rest = name.strip_prefix(title);
+            rest.is_some_and(|rest| {
+                let number = rest.strip_prefix('-').unwrap_or_default();
+                rest.is_empty() || !number.is_empty() && number.bytes().all(|b| b.is_ascii_digit())
+            })
+        };
+        let mut above = String::new();
+        section.split('/').count() == other.split('/').count()
+            && section
+                .split('/')
+                .zip(other.split('/'))
+                .skip(1)
+                .all(|(name, was)| {
+                    above = format!("{above}/{name}");
+                    name == was
+                        || self.part(&above).is_some_and(|p| {
+                            let title = md::slug(&p.title);
+                            numbered(name, &title) && numbered(was, &title)
+                        })
+                })
+    }
+
     // A section and everything under its heading, or the whole document.
     pub fn under<'a>(&'a self, section: Option<&'a str>) -> impl Iterator<Item = &'a Part> {
         self.parts.iter().filter(move |p| {
@@ -228,6 +254,8 @@ pub struct World {
     pub(super) by_hash: OnceCell<HashMap<String, Vec<(String, Option<String>)>>>,
     // Where the text of the sections the change took away stands now.
     pub(super) moves: OnceCell<super::moves::Moves>,
+    // The sections that are gone, by the new one that took over their text.
+    pub(super) taken: OnceCell<HashMap<change::Place, Vec<change::Place>>>,
     // The sentences of the documents somebody looked for a nearest one in.
     pub(super) wordings: RefCell<HashMap<String, Rc<Vec<Wording>>>>,
     pub(super) stated: OnceCell<Stated>,
@@ -284,6 +312,7 @@ impl World {
             states: Default::default(),
             by_hash: Default::default(),
             moves: Default::default(),
+            taken: Default::default(),
             wordings: Default::default(),
             stated: Default::default(),
             replacing: Default::default(),

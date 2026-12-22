@@ -17,56 +17,65 @@ const QUOTED: usize = 200;
 impl World {
     // The edits of a section, and how many more there are.
     pub fn edits(&self, doc: &str, part: &Part) -> (Vec<Value>, usize) {
-        let key = (doc.to_string(), part.section.clone());
-        let added = self.change.sections.get(&key).into_iter().flatten();
-        let mut before = self.change.sentences_before(doc, &part.section).to_vec();
-        if !before.is_empty() {
-            // A sentence that stands somewhere in the changed documents only moved.
-            let standing: BTreeSet<String> = self
-                .change
-                .sections
-                .keys()
-                .map(|(doc, _)| doc)
-                .chain([&key.0])
-                .collect::<BTreeSet<_>>()
-                .into_iter()
-                .filter_map(|doc| self.docs.get(doc))
-                .flat_map(|d| d.parts.iter().flat_map(|p| &p.sentences))
-                .map(|s| sentence_hash(s))
-                .collect();
-            before.retain(|s| !standing.contains(&sentence_hash(s)));
-        }
+        let at = (doc.to_string(), part.section.clone());
+        let homes = self.homes(&at);
+        let here: BTreeSet<String> = part.sentences.iter().map(|s| sentence_hash(s)).collect();
+        let mut before: Vec<(&String, Option<String>)> = homes
+            .iter()
+            .flat_map(|(doc, section)| self.change.sentences_before(doc, section))
+            .filter(|s| !here.contains(&sentence_hash(s)))
+            .map(|s| (s, self.went(&at, s)))
+            .collect();
+        // What is gone tells more than what the reader finds elsewhere.
+        before.sort_by_key(|(_, to)| to.is_some());
+        let mut came = self.came(doc, part);
+        // All of a new section is new.
+        came.retain(|(_, from)| from.is_some() || !homes.is_empty());
+        came.sort_by_key(|(_, from)| from.is_none());
         let (mut out, mut new): (Vec<Value>, Vec<Value>) = (Vec::new(), Vec::new());
-        for now in added {
+        for (now, from) in came {
             let want = telling(now);
             let nearest = before
                 .iter()
                 .enumerate()
-                .map(|(i, was)| {
+                .map(|(i, (was, _))| {
                     let have = telling(was);
                     (want.intersection(&have).count(), want.len() + have.len(), i)
                 })
                 .filter(|(shared, words, _)| is_version(*shared, *words))
                 .max_by_key(|(shared, _, i)| (*shared, std::cmp::Reverse(*i)));
+            let mut edit = json!({"now": truncate(now, QUOTED)});
+            if let Some(from) = from {
+                edit["from"] = json!(from);
+            }
             match nearest {
                 Some((_, _, i)) => {
-                    let (was, now) = windows(&before.remove(i), now);
-                    out.push(json!({"was": was, "now": now}));
+                    let (was, to) = before.remove(i);
+                    let (was, now) = windows(was, now);
+                    edit["now"] = json!(now);
+                    out.push(with_was(edit, &was, to));
                 }
-                None => new.push(json!({"now": truncate(now, QUOTED)})),
+                None => new.push(edit),
             }
         }
         // The document still shows what came. What changed and what went it does not.
-        out.extend(
-            before
-                .iter()
-                .map(|was| json!({"was": truncate(was, QUOTED)})),
-        );
+        out.extend(before.into_iter().map(|(was, to)| {
+            let was = truncate(was, QUOTED);
+            with_was(json!({}), &was, to)
+        }));
         out.extend(new);
         let more = out.len().saturating_sub(SHOWN);
         out.truncate(SHOWN);
         (out, more)
     }
+}
+
+fn with_was(mut edit: Value, was: &str, to: Option<String>) -> Value {
+    edit["was"] = json!(was);
+    if let Some(to) = to {
+        edit["to"] = json!(to);
+    }
+    edit
 }
 
 // The sentences an edit takes out of a text, and the ones it brings.

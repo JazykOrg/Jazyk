@@ -544,3 +544,190 @@ fn text_that_only_resembles_what_went_is_no_place_for_it() {
         "{item}"
     );
 }
+
+// ---- sentences ----
+
+const NAMES: &str = "A reminder names the title of the event.";
+const ATTENDEES: &str = "docs/product.md#/calendar-app/attendees";
+const EXPANDS: &str = "The attendee editor expands a group into its members.";
+
+// The sections of a reply, by their references.
+fn sections(v: &Value) -> std::collections::BTreeMap<String, Value> {
+    let docs = v["documents"].as_array().unwrap().iter();
+    docs.flat_map(|d| d["sections"].as_array().unwrap())
+        .map(|x| (x["section"].as_str().unwrap().to_string(), x.clone()))
+        .collect()
+}
+
+fn excerpts(s: &Sample) -> Vec<(String, Value)> {
+    let v = s.follow_ups(json!({"kinds": ["intent-changed"]}));
+    let items = v["items"].as_array().unwrap().iter();
+    items
+        .map(|i| {
+            let note = i["note"].as_str().unwrap();
+            let place = note.split(' ').next().unwrap();
+            (place.to_string(), i["excerpt"].clone())
+        })
+        .collect()
+}
+
+fn both_linked(s: &Sample) {
+    s.sync(json!({"links": [
+        {"intent": REMINDERS, "files": [CODE]},
+        {"intent": ATTENDEES, "files": ["src/calendar/attendees.py"]},
+    ]}));
+    s.commit("linked");
+}
+
+#[test]
+fn a_sentence_that_moved_names_the_other_section() {
+    let s = Sample::new("sentence-moved");
+    let req = s.bind(NAMES, &[CODE]);
+    both_linked(&s);
+    s.edit("docs/product.md", &format!("\n{NAMES}"), "");
+    s.edit("docs/product.md", EXPANDS, &format!("{EXPANDS}\n{NAMES}"));
+    let v = s.trace(json!({}));
+    assert_eq!(v["change"]["sections"], 2, "{v}");
+    let found = sections(&v);
+    let (left, came) = (&found[REMINDERS], &found[ATTENDEES]);
+    assert_eq!(
+        left["edits"],
+        json!([{"was": NAMES, "to": ATTENDEES}]),
+        "{v}"
+    );
+    assert_eq!(
+        came["edits"],
+        json!([{"now": NAMES, "from": REMINDERS}]),
+        "{v}"
+    );
+    // What the graph says about it stands beside it, and the follow-up shows it.
+    assert_eq!(ids(&came["requirements"]), [req], "{v}");
+    assert_eq!(
+        excerpts(&s),
+        [
+            (ATTENDEES.to_string(), json!(NAMES)),
+            (REMINDERS.to_string(), Value::Null),
+        ]
+    );
+    // It is no new text, so nobody has to say which code it is in.
+    let v = s.follow_ups(json!({"kinds": ["unimplemented"]}));
+    assert_eq!(v["items"], json!([]), "{v}");
+}
+
+#[test]
+fn headings_that_trade_their_texts_are_both_changed() {
+    let s = Sample::new("traded");
+    both_linked(&s);
+    s.edit("docs/product.md", "## Reminders", "## Other");
+    s.edit("docs/product.md", "## Attendees", "## Reminders");
+    s.edit("docs/product.md", "## Other", "## Attendees");
+    let v = s.trace(json!({}));
+    assert_eq!(v["change"]["sections"], 2, "{v}");
+    let found = sections(&v);
+    assert_eq!(
+        found[REMINDERS]["edits"][2],
+        json!({"now": EXPANDS, "from": ATTENDEES}),
+        "{v}"
+    );
+    assert_eq!(found[ATTENDEES]["moreEdits"], Value::Null, "{v}");
+    let said = excerpts(&s);
+    assert!(
+        said.contains(&(REMINDERS.to_string(), json!(EXPANDS))),
+        "{said:?}"
+    );
+    assert!(
+        said.contains(&(ATTENDEES.to_string(), json!(FIRES))),
+        "{said:?}"
+    );
+}
+
+#[test]
+fn a_copy_under_another_heading_is_new_text() {
+    let s = Sample::new("copied");
+    both_linked(&s);
+    // The whole text under a new heading, and one sentence of it in a section that stands.
+    s.edit(
+        "docs/product.md",
+        &format!("{EXPANDS}\n"),
+        &format!("{EXPANDS}\n{NAMES}\n\n## Digests\n\n{FIRES}\n{NAMES}\n"),
+    );
+    let v = s.trace(json!({}));
+    let found = sections(&v);
+    let digests = &found["docs/product.md#/calendar-app/digests"];
+    assert_eq!(digests["changed"], "added", "{v}");
+    assert!(digests.get("edits").is_none(), "{v}");
+    assert_eq!(found[ATTENDEES]["edits"], json!([{"now": NAMES}]), "{v}");
+    assert!(!found.contains_key(REMINDERS), "{v}");
+    let v = s.follow_ups(json!({"kinds": ["unimplemented"]}));
+    let note = v["items"][0]["note"].as_str().unwrap();
+    assert!(note.contains("/calendar-app/digests"), "{v}");
+}
+
+#[test]
+fn a_section_in_front_of_its_namesake_changes_no_other() {
+    let s = Sample::new("namesake");
+    let notes = |text: &str| format!("\n## Notes\n\n{text}\n\n### Why\n\nBecause of {text}\n");
+    let text = format!("{PRODUCT}{}", notes("The old one."));
+    s.write("docs/product.md", &text);
+    s.write("src/calendar/notes.py", "NOTES = []\n");
+    s.commit("one");
+    let text = format!("{PRODUCT}{}{}", notes("A new one."), notes("The old one."));
+    s.write("docs/product.md", &text);
+    let v = s.trace(json!({}));
+    let found = sections(&v);
+    let first = "docs/product.md#/calendar-app/notes";
+    assert_eq!(
+        found.keys().collect::<Vec<_>>(),
+        [first, &format!("{first}/why")],
+        "{v}"
+    );
+    assert_eq!(
+        found[first]["edits"],
+        json!([
+            {"was": "The old one.", "to": format!("{first}-2")},
+            {"now": "A new one."},
+        ]),
+        "{v}"
+    );
+}
+
+#[test]
+fn a_new_section_is_compared_with_the_one_it_took_over() {
+    let s = Sample::new("carried");
+    drop_section(&s);
+    s.write("docs/reminders.md", &format!("{PAGE}{EXPANDS}\n"));
+    s.edit("docs/product.md", EXPANDS, "Groups come later.");
+    let v = s.trace(json!({}));
+    let found = sections(&v);
+    assert_eq!(found[THERE]["changed"], "added", "{v}");
+    assert_eq!(
+        found[THERE]["edits"],
+        json!([
+            {"was": FIRES, "now": "A reminder fires ten minutes before its event."},
+            {"now": EXPANDS, "from": ATTENDEES},
+        ]),
+        "{v}"
+    );
+    assert_eq!(
+        found[ATTENDEES]["edits"][0],
+        json!({"was": EXPANDS, "to": THERE}),
+        "{v}"
+    );
+}
+
+#[test]
+fn without_git_a_moved_sentence_says_where_it_came_from() {
+    let s = Sample::bare("moved-no-git");
+    s.trace(json!({}));
+    s.edit("docs/product.md", &format!("\n{NAMES}"), "");
+    s.edit("docs/product.md", EXPANDS, &format!("{EXPANDS}\n{NAMES}"));
+    let v = s.trace(json!({}));
+    let found = sections(&v);
+    assert_eq!(
+        found[ATTENDEES]["edits"],
+        json!([{"now": NAMES, "from": REMINDERS}]),
+        "{v}"
+    );
+    // Nobody kept the sentences that left.
+    assert!(found[REMINDERS].get("edits").is_none(), "{v}");
+}

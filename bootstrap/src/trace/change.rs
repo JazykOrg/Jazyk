@@ -8,6 +8,9 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
+// A document and one of its sections.
+pub type Place = (String, String);
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum How {
     Added,
@@ -47,6 +50,14 @@ pub fn said(doc: &Doc) -> Said {
         .collect()
 }
 
+fn text_of(line: &str) -> &str {
+    line.split(' ').next().unwrap_or_default()
+}
+
+fn sentences_of(line: &str) -> impl Iterator<Item = &str> {
+    line.split(' ').skip(1)
+}
+
 // What the base and the working tree differ in, before anyone asks what it means.
 #[derive(Debug, Default)]
 pub struct Diff {
@@ -69,6 +80,21 @@ pub struct Diff {
     pub said: BTreeMap<String, Said>,
     // The sentences behind those hashes, by section. Only git still has them.
     pub was: BTreeMap<String, BTreeMap<String, Vec<String>>>,
+}
+
+impl Diff {
+    // The path a document had before the change.
+    fn before<'a>(&'a self, doc: &'a str) -> &'a str {
+        self.moved
+            .iter()
+            .find(|(_, to)| *to == doc)
+            .map_or(doc, |(from, _)| from)
+    }
+
+    // A document of before as it stands now, also under another path.
+    fn now<'a>(&self, path: &str, docs: &'a BTreeMap<String, Doc>) -> Option<&'a Doc> {
+        docs.get(path).or_else(|| docs.get(self.moved.get(path)?))
+    }
 }
 
 // The text of the commits right before the base that no code followed yet.
@@ -461,8 +487,11 @@ impl Baseline {
 #[derive(Debug, Default)]
 pub struct Change {
     pub diff: Diff,
-    // The changed sections, each with the sentences the change added to it.
-    pub sections: BTreeMap<(String, String), Vec<String>>,
+    // The changed sections, each with the sentences that are new there. One that another
+    // section lost is not.
+    pub sections: BTreeMap<Place, Vec<String>>,
+    // The places of before that a sentence left, by its hash.
+    pub left: BTreeMap<String, Vec<Place>>,
     // `document#section` references the change took away.
     pub dropped: BTreeSet<String>,
     // The changed source and test files.
@@ -481,7 +510,7 @@ pub struct Change {
 // The text the change itself worked on, beside the waiting text it takes in.
 #[derive(Debug, Default)]
 pub struct Own {
-    sections: BTreeSet<(String, String)>,
+    sections: BTreeSet<Place>,
     dropped: BTreeSet<String>,
     // The commits the waiting text came with.
     commits: Vec<String>,
@@ -489,44 +518,61 @@ pub struct Own {
 
 impl Change {
     // Read the sections off the documents as they stand and as they were.
+    // Mirrors docs/compiler/trace.md#what-changed.
     pub fn of(diff: Diff, docs: &BTreeMap<String, Doc>) -> Change {
-        let mut texts: BTreeSet<&str> = BTreeSet::new();
-        let mut sentences: BTreeSet<&str> = BTreeSet::new();
-        for line in diff.said.values().flat_map(|said| said.values()) {
-            let mut words = line.split(' ');
-            texts.extend(words.next());
-            sentences.extend(words);
+        let mut dropped = BTreeSet::new();
+        let mut left: BTreeMap<String, Vec<Place>> = BTreeMap::new();
+        // The texts of the sections that are gone.
+        let mut gone: BTreeSet<&str> = BTreeSet::new();
+        for (path, said) in &diff.said {
+            let now = diff.now(path, docs);
+            let moved = !docs.contains_key(path);
+            for (section, line) in said {
+                let part = now.and_then(|d| d.part(section));
+                if moved || part.is_none() {
+                    dropped.insert(format!("{path}#{section}"));
+                }
+                let has: BTreeSet<String> = match part {
+                    Some(part) if part.hash == text_of(line) => continue,
+                    Some(part) => part.sentences.iter().map(|s| sentence_hash(s)).collect(),
+                    None => {
+                        gone.insert(text_of(line));
+                        BTreeSet::new()
+                    }
+                };
+                for hash in sentences_of(line).filter(|h| !has.contains(*h)) {
+                    let places = left.entry(hash.to_string()).or_default();
+                    places.push((path.clone(), section.clone()));
+                }
+            }
         }
         let mut sections = BTreeMap::new();
-        let mut dropped = BTreeSet::new();
-        for (path, how) in &diff.paths {
-            let was = diff.said.get(path);
-            let now = docs.get(path);
-            if let Some(said) = was {
-                dropped.extend(
-                    said.keys()
-                        .filter(|s| *how == How::Deleted || now.is_none_or(|d| !d.has(s)))
-                        .map(|s| format!("{path}#{s}")),
-                );
-            }
-            let Some(doc) = now else { continue };
+        for path in diff.paths.keys() {
+            let Some(doc) = docs.get(path) else { continue };
+            let was = diff.said.get(diff.before(path));
             for part in doc.parts.iter().filter(|p| !p.text.is_empty()) {
-                // A section whose text stood in the change's documents before has moved
-                // at most. A renamed heading is such a move.
-                if texts.contains(part.hash.as_str()) {
+                let own = was.and_then(|said| said.get(&part.section));
+                let same = |line: &String| text_of(line) == part.hash;
+                let moved = own.is_none() && gone.contains(part.hash.as_str());
+                let counted_on = || {
+                    let mut said = was.into_iter().flatten();
+                    said.any(|(s, line)| same(line) && doc.is_same_heading(&part.section, s))
+                };
+                if own.is_some_and(same) || moved || counted_on() {
                     continue;
                 }
-                let added = part
-                    .sentences
-                    .iter()
-                    .filter(|s| !sentences.contains(sentence_hash(s).as_str()))
-                    .cloned()
-                    .collect();
+                let had: BTreeSet<&str> = own.into_iter().flat_map(|l| sentences_of(l)).collect();
+                let is_new = |sentence: &&String| {
+                    let hash = sentence_hash(sentence);
+                    !had.contains(hash.as_str()) && !left.contains_key(&hash)
+                };
+                let added = part.sentences.iter().filter(is_new).cloned().collect();
                 sections.insert((path.clone(), part.section.clone()), added);
             }
         }
         Change {
             sections,
+            left,
             dropped,
             diff,
             ..Default::default()
@@ -543,16 +589,17 @@ impl Change {
         });
         self.sections.extend(all.sections);
         self.dropped.extend(all.dropped);
+        self.left = all.left;
         self.diff = all.diff;
     }
 
-    fn is_own(&self, at: &(String, String)) -> bool {
+    fn is_own(&self, at: &Place) -> bool {
         let own = self.own.as_ref();
         own.is_none_or(|own| own.sections.contains(at))
     }
 
     // The sections the change itself touched.
-    pub fn own_sections(&self) -> impl Iterator<Item = &(String, String)> {
+    pub fn own_sections(&self) -> impl Iterator<Item = &Place> {
         self.sections.keys().filter(|at| self.is_own(at))
     }
 
@@ -565,18 +612,24 @@ impl Change {
     }
 
     // Every changed section, the change's own before the waiting ones.
-    pub fn sections_in_order(&self) -> impl Iterator<Item = &(String, String)> {
+    pub fn sections_in_order(&self) -> impl Iterator<Item = &Place> {
         let waiting = self.sections.keys().filter(|at| !self.is_own(at));
         self.own_sections().chain(waiting)
     }
 
     // The path a document had before the change.
     pub(super) fn before<'a>(&'a self, doc: &'a str) -> &'a str {
-        self.diff
-            .moved
-            .iter()
-            .find(|(_, to)| *to == doc)
-            .map_or(doc, |(from, _)| from)
+        self.diff.before(doc)
+    }
+
+    // What a section of before said, as the hashes of its text and its sentences.
+    fn line_before(&self, doc: &str, section: &str) -> Option<&String> {
+        self.diff.said.get(self.before(doc))?.get(section)
+    }
+
+    // Whether a section stood before the change edited its document.
+    pub(super) fn had(&self, doc: &str, section: &str) -> bool {
+        self.line_before(doc, section).is_some()
     }
 
     // How a section changed. None when the change left its text alone.
@@ -587,8 +640,7 @@ impl Change {
         {
             return None;
         }
-        let was = self.diff.said.get(self.before(doc));
-        Some(if was.is_some_and(|said| said.contains_key(section)) {
+        Some(if self.had(doc, section) {
             How::Edited
         } else {
             How::Added
@@ -597,8 +649,13 @@ impl Change {
 
     // The hash of the text a section had before the change edited or removed it.
     pub fn text_before(&self, doc: &str, section: &str) -> Option<&str> {
-        let said = self.diff.said.get(self.before(doc))?;
-        said.get(section)?.split(' ').next()
+        self.line_before(doc, section).map(|line| text_of(line))
+    }
+
+    // The hashes of its sentences. Known without git too.
+    pub(super) fn hashes_before(&self, doc: &str, section: &str) -> impl Iterator<Item = &str> {
+        let line = self.line_before(doc, section);
+        line.into_iter().flat_map(|line| sentences_of(line))
     }
 
     // The sentences a section had before the change. Empty when nobody kept them.
@@ -615,7 +672,7 @@ impl Change {
         let hash = sentence_hash(sentence);
         self.diff.said.get(self.before(doc)).is_some_and(|said| {
             let mut lines = said.values();
-            lines.any(|line| line.split(' ').skip(1).any(|h| h == hash))
+            lines.any(|line| sentences_of(line).any(|h| h == hash))
         })
     }
 
@@ -657,7 +714,7 @@ impl Change {
 }
 
 // Whether a reference names one of some sections, or something above it.
-fn is_among<'a>(mut sections: impl Iterator<Item = &'a (String, String)>, what: &str) -> bool {
+fn is_among<'a>(mut sections: impl Iterator<Item = &'a Place>, what: &str) -> bool {
     let Some((doc, section)) = what.split_once('#') else {
         return false;
     };

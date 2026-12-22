@@ -1,22 +1,24 @@
-// Where the change put the text of a section it took away. Git still has the old text, so
-// a text that was reworded on its way is found as well.
-// Mirrors docs/compiler/trace.md#status.
-use super::change::{is_under, Change};
-use super::world::World;
+// Where the change put the text of a section it took away, and the sentences that went from
+// one section to another. Git still has the old text, so a text that was reworded on its
+// way is found as well.
+// Mirrors docs/compiler/trace.md#status and docs/compiler/trace.md#trace-tool.
+use super::change::{is_under, sentence_hash, Change, Place};
+use super::items::place;
+use super::world::{Part, World};
 use crate::align::{runs, Full};
 use crate::limits::ALIGN_MOVE_SIMILARITY;
 use crate::model::SourceRef;
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-type At = (String, String);
-
 // What the change brought to the sections of its documents.
 #[derive(Default)]
 pub struct Moves {
     // The sections a run of words is new in.
-    new_in: HashMap<u64, Vec<At>>,
-    known: RefCell<HashMap<At, Option<At>>>,
+    new_in: HashMap<u64, Vec<Place>>,
+    // The sections a sentence is new in, by its hash.
+    sentences: HashMap<String, Vec<Place>>,
+    known: RefCell<HashMap<Place, Option<Place>>>,
 }
 
 fn runs_of<'a>(sentences: impl IntoIterator<Item = &'a String>) -> BTreeSet<u64> {
@@ -35,7 +37,7 @@ fn and_above(section: &str) -> impl Iterator<Item = &str> {
 impl World {
     // The section that took over the text of one that is gone: the same text, or at least
     // half of it.
-    pub fn went_to(&self, doc: &str, section: &str) -> Option<At> {
+    pub fn went_to(&self, doc: &str, section: &str) -> Option<Place> {
         let moves = self.moves.get_or_init(|| self.brought());
         let at = (doc.to_string(), section.to_string());
         if let Some(known) = moves.known.borrow().get(&at) {
@@ -52,7 +54,7 @@ impl World {
     }
 
     // Where the graph saw a sentence, or where the change took the text around it.
-    pub fn standing(&self, s: &SourceRef) -> At {
+    pub fn standing(&self, s: &SourceRef) -> Place {
         let doc = self.path_now(&s.doc);
         let gone = !self.docs.get(doc).is_some_and(|d| d.has(&s.section));
         let went = gone.then(|| self.went_to(doc, &s.section)).flatten();
@@ -78,19 +80,99 @@ impl World {
             let parts = self.docs.get(path).into_iter().flat_map(|d| &d.parts);
             for part in parts.filter(|p| !p.text.is_empty()) {
                 let had = runs_of(self.change.sentences_before(path, &part.section));
+                let at = (path.clone(), part.section.clone());
                 for run in runs_of(&part.sentences).difference(&had) {
-                    let held = moves.new_in.entry(*run).or_default();
-                    held.push((path.clone(), part.section.clone()));
+                    moves.new_in.entry(*run).or_default().push(at.clone());
+                }
+                let had: BTreeSet<&str> = self.change.hashes_before(path, &at.1).collect();
+                for sentence in &part.sentences {
+                    let hash = sentence_hash(sentence);
+                    if !had.contains(hash.as_str()) {
+                        moves.sentences.entry(hash).or_default().push(at.clone());
+                    }
                 }
             }
         }
         moves
     }
 
+    // What a changed section is compared with: itself, or for a new one the sections that
+    // are gone and whose text it took over.
+    pub(super) fn homes(&self, at: &Place) -> Vec<Place> {
+        if self.change.had(&at.0, &at.1) {
+            return vec![at.clone()];
+        }
+        let taken = self.taken.get_or_init(|| {
+            let mut taken: HashMap<Place, Vec<Place>> = HashMap::new();
+            for gone in &self.change.dropped {
+                let Some((doc, section)) = gone.split_once('#') else {
+                    continue;
+                };
+                let now = self.docs.get(self.path_now(doc));
+                if now.is_some_and(|d| d.has(section)) {
+                    continue;
+                }
+                if let Some(to) = self.went_to(doc, section) {
+                    let from = (doc.to_string(), section.to_string());
+                    taken.entry(to).or_default().push(from);
+                }
+            }
+            taken
+        });
+        taken.get(at).cloned().unwrap_or_default()
+    }
+
+    fn held_before(&self, at: &Place, hash: &str) -> bool {
+        let mut homes = self.homes(at).into_iter();
+        homes.any(|(doc, section)| {
+            let mut said = self.change.hashes_before(&doc, &section);
+            said.any(|h| h == hash)
+        })
+    }
+
+    // The sentences a changed section did not have before, each with the place it left. A
+    // new one left none.
+    pub(super) fn came<'a>(&self, doc: &str, part: &'a Part) -> Vec<(&'a String, Option<String>)> {
+        let at = (doc.to_string(), part.section.clone());
+        if !self.change.sections.contains_key(&at) {
+            return Vec::new();
+        }
+        let homes = self.homes(&at);
+        let had: BTreeSet<&str> = homes
+            .iter()
+            .flat_map(|(doc, section)| self.change.hashes_before(doc, section))
+            .collect();
+        let mut out = Vec::new();
+        for sentence in &part.sentences {
+            let hash = sentence_hash(sentence);
+            if had.contains(hash.as_str()) {
+                continue;
+            }
+            let left = self.change.left.get(&hash).into_iter().flatten();
+            let from = left
+                .map(|(from, section)| (self.path_now(from), section))
+                .min_by_key(|(from, _)| *from != doc)
+                .map(|(from, section)| place(from, Some(section)));
+            out.push((sentence, from));
+        }
+        out
+    }
+
+    // Where a sentence went that a section no longer has.
+    pub(super) fn went(&self, at: &Place, sentence: &str) -> Option<String> {
+        let moves = self.moves.get_or_init(|| self.brought());
+        let hash = sentence_hash(sentence);
+        let places = moves.sentences.get(&hash)?.iter();
+        places
+            .filter(|to| *to != at && !self.held_before(to, &hash))
+            .min_by_key(|(doc, _)| *doc != at.0)
+            .map(|(doc, section)| place(doc, Some(section)))
+    }
+
     // The section that took over at least half of a text. One that has it only together
     // with the ones below it has to be about as much that text as the other way around,
     // or a page would stand in for whatever is scattered over it.
-    fn most_of(&self, moves: &Moves, doc: &str, section: &str) -> Option<At> {
+    fn most_of(&self, moves: &Moves, doc: &str, section: &str) -> Option<Place> {
         let was = runs_of(self.change.under_before(doc, section));
         // How many runs each place holds itself, and with the ones below it.
         let mut held: BTreeMap<(&str, &str), (usize, usize)> = BTreeMap::new();

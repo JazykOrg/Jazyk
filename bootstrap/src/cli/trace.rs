@@ -360,10 +360,21 @@ fn section_text(v: &Value) -> String {
         out.push_str(&format!("    \u{201c}{}\u{201d}\n", s(sentence)));
     }
     for edit in list(&v["edits"]) {
-        for key in ["was", "now"] {
-            if let Some(text) = edit[key].as_str() {
-                out.push_str(&format!("    {key} \u{201c}{text}\u{201d}\n"));
+        for (key, moved, other) in [("was", "moved to", "to"), ("now", "moved from", "from")] {
+            let Some(text) = edit[key].as_str() else {
+                continue;
+            };
+            out.push_str(&format!("    {key} \u{201c}{text}\u{201d}"));
+            if let Some(place) = edit[other].as_str() {
+                // The page stands above, so another section of it goes by its own name.
+                let page = at.split_once('#').map_or(at, |(page, _)| page);
+                let place = place
+                    .strip_prefix(page)
+                    .and_then(|rest| rest.strip_prefix('#'))
+                    .unwrap_or(place);
+                out.push_str(&format!(", {moved} {place}"));
             }
+            out.push('\n');
         }
     }
     if let Some(n) = v["moreEdits"].as_u64() {
@@ -1023,6 +1034,25 @@ mod tests {
         for text in shown("intent-changed") {
             assert!(text.contains("intent-changed  "), "{text}");
         }
+    }
+
+    #[test]
+    fn a_moved_sentence_names_the_other_section() {
+        let text = section_text(
+            &json!({"section": "docs/a.md#/a", "changed": "edited", "edits": [
+                {"was": "It rings.", "to": "docs/a.md#/a/bells", "now": "It is quiet."},
+                {"now": "It stops.", "from": "docs/b.md#/b"},
+            ]}),
+        );
+        let lines: Vec<&str> = text.lines().skip(1).collect();
+        assert_eq!(
+            lines,
+            [
+                "    was \u{201c}It rings.\u{201d}, moved to /a/bells",
+                "    now \u{201c}It is quiet.\u{201d}",
+                "    now \u{201c}It stops.\u{201d}, moved from docs/b.md#/b",
+            ]
+        );
     }
 
     #[test]

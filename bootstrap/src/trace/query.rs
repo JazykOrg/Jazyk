@@ -1,7 +1,6 @@
 // The `trace` call: what implements a document, what a file is for, or what the change
 // touches. Mirrors docs/compiler/trace.md#trace-tool.
 use super::candidates::Commit;
-use super::change::How;
 use super::components::Component;
 use super::files::is_test;
 use super::items::{place, Anchor};
@@ -573,14 +572,12 @@ impl World {
         let mut v = json!({"section": at, "title": part.title});
         if let Some(how) = self.change.how(doc, &part.section) {
             v["changed"] = json!(how.name());
-            if how == How::Edited {
-                let (edits, more) = self.edits(doc, part);
-                if !edits.is_empty() {
-                    v["edits"] = json!(edits);
-                }
-                if more > 0 {
-                    v["moreEdits"] = json!(more);
-                }
+            let (edits, more) = self.edits(doc, part);
+            if !edits.is_empty() {
+                v["edits"] = json!(edits);
+            }
+            if more > 0 {
+                v["moreEdits"] = json!(more);
             }
         }
         let room = if close {
@@ -658,7 +655,8 @@ impl World {
     }
 
     // The requirements of a section a reply lists. In the change they are the ones that
-    // quote an edited sentence. Those of a whole document would only repeat its text.
+    // quote a sentence it brought there. Those of a whole document would only repeat its
+    // text.
     fn worth_listing(
         &self,
         stated: &[(usize, String)],
@@ -671,12 +669,14 @@ impl World {
         if !asked.of_change {
             return Vec::new();
         }
-        let edited = self.change.sections.get(at).map_or(&[][..], Vec::as_slice);
-        let quotes_edited = |(set, id): &&(usize, String)| {
+        let part = self.docs.get(&at.0).and_then(|d| d.part(&at.1));
+        let came = part.map(|p| self.came(&at.0, p)).unwrap_or_default();
+        let quotes_one = |(set, id): &&(usize, String)| {
             let quotes = self.quotes_of(*set, id);
-            edited.iter().any(|s| quotes.iter().any(|q| overlap(q, s)))
+            came.iter()
+                .any(|(s, _)| quotes.iter().any(|q| overlap(q, s)))
         };
-        stated.iter().filter(quotes_edited).cloned().collect()
+        stated.iter().filter(quotes_one).cloned().collect()
     }
 
     // A link or a ledger row as a section lists it: whole the first time, by its id after.

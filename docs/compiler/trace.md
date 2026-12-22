@@ -178,6 +178,15 @@ under one heading does not mark its parent. It is `added` when its reference is 
 `edited`. A changed file is a source or test file that was added, changed, deleted, or
 renamed.
 
+- A new section that has the whole text of one that is gone has only moved, e.g. under a
+  renamed heading. That is no change.
+- Any other section that took the text of another one is changed. Two headings that trade
+  their texts say something else than before, and so does a copy under a second heading.
+- The number in the reference of a repeated heading does not count. A new section in front
+  of one with the same title changes no other.
+- A sentence is new in a section that did not have it before. When another section lost it,
+  it moved there and is not new.
+
 Source files are the files a set's `source` patterns select. A set without `source`
 takes every file with the extension of a programming, markup, style, query, or interface
 language. Configuration, data, and lock files are not source by default. Documents of
@@ -213,6 +222,8 @@ documents:
         edits:
           - was: Reminders fire five minutes before the event starts.
             now: Reminders fire ten minutes before the event starts.
+          - now: A muted event fires none.
+            from: docs/calendar.md#/calendar/events
         outdated:
           - {id: req:calendar-41c0aa12, statement: A reminder fires five minutes before the event.}
         links:
@@ -256,9 +267,14 @@ components:
 - `edits` holds what the change did to the sentences of a section: at most three, the
   changed and the removed ones first, each cut to the words around the difference. `was`
   needs git. `moreEdits` counts the rest.
+- A sentence that moved names the other section: `to` where it went, `from` where it came
+  from. Under another heading it can say something else.
+- All of a new section is new, so it lists only the sentences that moved there. One that
+  took over most of the text of a section that is gone is compared with that section.
 - A section asked for by name lists its requirements. In the current change a section lists
-  the ones that quote an edited sentence. A whole document or folder lists none, because
-  they repeat its text. `moreRequirements` counts the ones left out.
+  the ones that quote a sentence the change wrote or moved there. A whole document or
+  folder lists none, because they repeat its text. `moreRequirements` counts the ones left
+  out.
 - `outdated` lists the requirements of a section whose sentence is no longer there, and
   `moreOutdated` counts the rest. The text moved on and the graph did not.
 - `removed` lists the sections and documents that the change removed while requirements or

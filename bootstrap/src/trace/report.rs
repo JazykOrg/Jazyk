@@ -255,15 +255,18 @@ impl World {
         out
     }
 
-    // The first sentence the change wrote where a link stands.
-    fn added_at(&self, state: &State) -> Option<&str> {
+    // The first sentence the change wrote where a link stands, else the first one it moved
+    // there.
+    fn added_at(&self, state: &State) -> Option<String> {
         let (doc, section) = state.at.as_ref()?;
-        let parts = self.docs.get(doc)?.under(section.as_deref());
-        parts
+        let here = self.docs.get(doc)?;
+        let mut written = here
+            .under(section.as_deref())
             .filter_map(|p| self.change.sections.get(&(doc.clone(), p.section.clone())))
-            .flatten()
-            .map(String::as_str)
-            .next()
+            .flatten();
+        let mut parts = here.under(section.as_deref());
+        let moved = || parts.find_map(|p| Some(self.came(doc, p).first()?.0));
+        written.next().or_else(moved).cloned()
     }
 
     // The same, else the first one that stands there.
@@ -271,10 +274,9 @@ impl World {
         let first = || {
             let (doc, section) = state.at.as_ref()?;
             let mut parts = self.docs.get(doc)?.under(section.as_deref());
-            parts.find_map(|p| p.sentences.first()).map(String::as_str)
+            parts.find_map(|p| p.sentences.first()).cloned()
         };
-        let said = self.added_at(state).or_else(first);
-        said.unwrap_or_default().to_string()
+        self.added_at(state).or_else(first).unwrap_or_default()
     }
 
     fn of_links(&self, out: &mut Vec<(usize, FollowUp)>) {
@@ -537,7 +539,7 @@ impl World {
             "intent-changed-do"
         };
         f.says(TEXT.fill(note, &changed), TEXT.get(action).into())
-            .excerpt(self.added_at(state).unwrap_or_default())
+            .excerpt(&self.added_at(state).unwrap_or_default())
     }
 
     // The place a link names, when the documents no longer have it.

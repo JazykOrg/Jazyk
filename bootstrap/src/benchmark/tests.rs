@@ -234,9 +234,9 @@ fn a_case_batch_lists_the_sections_that_owe_a_mark() {
 #[test]
 fn parses_all_embedded_cases() {
     let cases = parse_cases();
-    // Thirty-two files; review, verify-judge, rejudge-pair, dedupe-candidates,
-    // abstract-entity, and declare-edges hold two blocks each.
-    assert_eq!(cases.len(), 38);
+    // Thirty-three files; review, verify-judge, rejudge-pair, dedupe-candidates,
+    // abstract-entity, and declare-edges hold two blocks each, feature-loop three.
+    assert_eq!(cases.len(), 41);
     // The new tiers parse with their pars and fixtures.
     let gen = cases.iter().find(|c| c.name == "gen-basic").unwrap();
     assert_eq!(gen.tier, "generation");
@@ -280,6 +280,24 @@ fn parses_all_embedded_cases() {
     assert_eq!(extract.tier, "extraction");
     assert_eq!(cases.iter().filter(|c| c.tier == "review").count(), 11);
     assert_eq!(cases.iter().filter(|c| c.tier == "structure").count(), 6);
+    // A conversation case has a request, and no goal to derive or assemble.
+    let loops: Vec<&Case> = cases.iter().filter(|c| c.tier == "loop").collect();
+    assert_eq!(loops.len(), 3);
+    for case in &loops {
+        assert!(
+            case.is_conversation() && !case.derives_goal(),
+            "{}",
+            case.name
+        );
+        assert!(
+            case.kind.is_empty() && !case.links.is_empty(),
+            "{}",
+            case.name
+        );
+    }
+    assert!(cases
+        .iter()
+        .all(|c| c.is_conversation() == (c.tier == "loop")));
     let lint = cases.iter().find(|c| c.name == "review-lint").unwrap();
     assert_eq!(lint.lint.warnings.len(), 1);
     // The derived-goal kinds keep their kind as the task and carry their views.
@@ -306,6 +324,7 @@ fn parses_all_embedded_cases() {
                 "viewExists" => arg["titlePattern"].as_str(),
                 "fileMatches" => arg["pattern"].as_str(),
                 "fileCount" => arg["pathPattern"].as_str(),
+                "linkTo" => arg["textPattern"].as_str(),
                 _ => None,
             };
             if let Some(pat) = pat {

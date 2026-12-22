@@ -39,6 +39,11 @@ Use for failed tools, conflicts, interrupted work, and blocked synchronization.
 
 - Inspect the actual error, active batch or run, current files, and returned
   repair. A failed write is not saved work. A stale hash needs a fresh read.
+- An applied edit that reports follow-ups did not fail. `follow_ups` names what it
+  broke or left open. Repair it, `dismiss` it with a reason, or undo the edit with
+  `revert` and the `generation` its reply gave.
+- A compile that is blocked, parked, or not converged stops no work on documents and
+  code. Go on, `sync`, and report the state of the compile separately.
 - Repair the named failure within the authorized scope. A suggested lifecycle
   does not authorize compilation, generation, task execution, or publication.
 - Preserve successful commits, completed evidence, and active ownership. Resume

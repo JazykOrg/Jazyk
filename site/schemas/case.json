@@ -2,14 +2,25 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://jazyk.org/schemas/case.json",
   "title": "Jazyk Benchmark Case",
-  "description": "One benchmark case: a sandbox fixture, one goal to run in one session, and deterministic assertions over the staged mutations and the resulting state. Embedded as a fenced yaml block in a case file under cases/",
+  "description": "One benchmark case: a sandbox fixture, one goal to run or one request to carry out in one session, and deterministic assertions over the staged mutations and the resulting state. Embedded as a fenced yaml block in a case file under cases/",
   "type": "object",
   "required": [
     "name",
     "description",
-    "goal",
     "given",
     "assert"
+  ],
+  "oneOf": [
+    {
+      "required": [
+        "goal"
+      ]
+    },
+    {
+      "required": [
+        "request"
+      ]
+    }
   ],
   "additionalProperties": false,
   "properties": {
@@ -92,7 +103,8 @@
         "review",
         "structure",
         "generation",
-        "verification"
+        "verification",
+        "loop"
       ],
       "default": "extraction"
     },
@@ -107,6 +119,10 @@
           "minimum": 1
         }
       }
+    },
+    "request": {
+      "description": "Loop cases: what a person asks a conversation to do. The session holds no goal (cases.md#conversation-cases)",
+      "type": "string"
     },
     "goal": {
       "description": "The goal the harness runs",
@@ -208,11 +224,69 @@
           }
         },
         "deliverable": {
-          "description": "Map of deliverable-relative path to content, written under the sandbox's deliverable directory. Verification cases: the implementing files the judged row names. Bind cases: the deliverable as the session finds it",
+          "description": "Map of deliverable-relative path to content, written under the sandbox's deliverable directory. Verification cases: the implementing files the judged row names. Bind cases: the deliverable as the session finds it. Loop cases: the code of the project",
           "type": "object",
           "additionalProperties": {
             "type": "string"
           }
+        },
+        "links": {
+          "description": "Loop cases: the links a sync recorded before the session, each as sync takes it",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "intent"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "intent": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tests": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "result": {
+                      "type": "string",
+                      "enum": [
+                        "pass",
+                        "fail"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "authority": {
+          "description": "Loop cases: who owns the documents. The default is agent",
+          "type": "string",
+          "enum": [
+            "agent",
+            "human"
+          ]
         },
         "lint": {
           "description": "Project lint rules the session runs under",
@@ -362,6 +436,93 @@
         },
         "fileCount": {
           "$ref": "#/definitions/fileCount"
+        },
+        "commandPasses": {
+          "$ref": "#/definitions/commandPasses"
+        },
+        "linkTo": {
+          "$ref": "#/definitions/linkTo"
+        },
+        "followUpCount": {
+          "$ref": "#/definitions/followUpCount"
+        }
+      }
+    },
+    "commandPasses": {
+      "description": "The shell command exits zero in the project's root",
+      "type": "object",
+      "required": [
+        "run"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "run": {
+          "type": "string"
+        }
+      }
+    },
+    "linkTo": {
+      "description": "A link names the file, is anchored in the document at a text that matches the pattern, and has the status, current when omitted",
+      "type": "object",
+      "required": [
+        "file",
+        "document"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "document": {
+          "type": "string"
+        },
+        "textPattern": {
+          "description": "Regular expression tested against the link's quote or its section",
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "current",
+            "intent-changed",
+            "code-changed",
+            "intent-gone",
+            "code-gone",
+            "suggested"
+          ]
+        }
+      }
+    },
+    "followUpCount": {
+      "description": "The number of open follow-ups of the project, optionally of these kinds or severities, is within bounds",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "kinds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "severities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "error",
+              "warning",
+              "info"
+            ]
+          }
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     },

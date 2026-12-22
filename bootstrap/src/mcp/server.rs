@@ -235,7 +235,7 @@ impl McpServer {
         server
     }
 
-    pub(super) fn without_transcript(
+    pub(crate) fn without_transcript(
         project: crate::project::Project,
         out: PathBuf,
         modes: Vec<String>,

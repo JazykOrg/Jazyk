@@ -240,7 +240,8 @@ confirm: change
 - `confirm` [confirms](#confirming) links.
 - `components` records [component mappings](#components).
 - `unlink` removes links and mappings by id or anchor. With `files` it removes only those
-  files from the link.
+  files from the link. A document or section that is gone still names the links that
+  stood there, and all of them go.
 - `refines` records `{from, to}`, the design anchor and the anchor it elaborates.
 - `requirements` records facts without a compile
   ([requirements in sync](#requirements-in-sync)).

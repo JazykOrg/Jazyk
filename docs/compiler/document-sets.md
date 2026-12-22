@@ -49,6 +49,8 @@ The example uses the minimum keys. A resolved set retains generation, lint, exec
 and workflow settings. The schema reserves the planned custom handler configuration.
 The deliverable root is the project folder. `source` selects its allowed paths. An empty source selection disables bind/generate/verify work. Choosing
 source does not release generation. Existing manual workflow gates still apply.
+A set without a source selection sets no boundary for a conversation: its file tools write
+any project file that is neither a document nor a protected path. A set with one keeps it.
 The old `[gen] deliverable` and `code` path settings are replaced by `source`.
 `[gen] worker` remains. Required manifests or support files outside selected paths
 need an explicit source selection before generation may write them.

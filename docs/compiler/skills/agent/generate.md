@@ -1,6 +1,6 @@
 ---
 name: generate
-description: "Implement documented requirements and record deliverables and tests."
+description: "Generate a deliverable from compiled requirements and record it in the ledger."
 requiredCapabilities: "generation and source writes"
 tools:
   - generation_tasks
@@ -38,13 +38,18 @@ tools:
 ---
 # Generate a deliverable
 
-Use for implementing documented behavior or recording an owned source repair.
+Use for a recorded generation: code built from compiled requirements, with a claim, a
+manifest, and a ledger row for each requirement. Implementing a feature in a conversation
+needs none of that. Read `change-code` for it.
 
-- A request to build or update the deliverable calls for implementation and
-  verification, including necessary reconciliation of the requested docs. Read
-  `compile` for that prerequisite. Classification and graph edits alone do not
-  complete a deliverable request. Continue independent requested work when one
-  part is blocked. Honor separate cost and publication rules.
+- Generation works from compiled requirements. When the documents in scope are not
+  extracted and the user asked for a generation, read `compile` for that prerequisite.
+  Classification and graph edits alone do not complete a deliverable request. Continue
+  independent requested work when one part is blocked. Honor separate cost and
+  publication rules.
+- A requirement that a current link settles reads `linked` and needs no generation.
+  `generation_tasks` leaves out an entity whose requirements are all settled. When you
+  record an entity, keep the files its links name in the manifest.
 - If the requested stage awaits release and `release_work` is available, call it
   for that stage under the user's explicit build request, then refresh the tasks.
   Finish graph repairs before releasing generation: releases name the current
@@ -67,8 +72,8 @@ Use for implementing documented behavior or recording an owned source repair.
 - Read existing source and tests. Develop real implementation and tests together
   in the order the work needs. A separate binding pass or failing baseline is
   not required. Do not invent observable behavior beyond requirements.
-- For an intended behavior change, read `edit-documentation` and reconcile the
-  affected graph when authorized before recording against changed requirements.
+- A row records the requirement as the graph has it. When the behavior changes, change
+  the document and its requirements before you record. Read `edit-documentation`.
 - Preserve existing assertions. Reuse related suite tasks with separate JUnit
   selectors where useful. Keep tests traceable to requirements and criteria.
 - Call `record_generation` with the package's `factHash` and the complete manifest
@@ -78,6 +83,8 @@ Use for implementing documented behavior or recording an owned source repair.
   Surface product or behavior gaps rather than silently deciding them.
 - Recording frees the claim. Complete other assigned entities only when in
   scope. Read `verify` to run programmatic checks at a useful milestone.
+- A recorded row counts as a link, so `sync` needs no link for it. `sync` still names
+  what the work left open.
 - Before ending a deliverable request, compare the requested scope with saved
   implementation files and links, recorded manifests, and verification evidence.
   Metadata edits or feedback alone do not establish a generated deliverable.

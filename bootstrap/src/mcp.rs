@@ -169,15 +169,28 @@ struct BenchRun {
 #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
 struct OpenCase {
     idx: usize,
-    item: WorkItem,
-    // The goal the fixture derived, when the kind derives one.
-    derived: Option<crate::model::Goal>,
+    work: CaseWork,
     // The sandbox master: staged work applies here at finish, checks read it.
     store: Store,
-    session: ToolSession,
     calls: u32,
     tmp: std::path::PathBuf,
     gs: crate::gen::GenSettings,
+}
+
+#[cfg_attr(target_arch = "wasm32", allow(dead_code))]
+enum CaseWork {
+    Goal(Box<CaseGoal>),
+    // The sandbox project's own chat serving, which answers the loop tools.
+    // Mirrors docs/benchmark/cases.md#conversation-cases.
+    Conversation(Box<McpServer>),
+}
+
+#[cfg_attr(target_arch = "wasm32", allow(dead_code))]
+struct CaseGoal {
+    item: WorkItem,
+    // The goal the fixture derived, when the kind derives one.
+    derived: Option<crate::model::Goal>,
+    session: ToolSession,
 }
 
 #[derive(serde::Serialize, serde::Deserialize)]

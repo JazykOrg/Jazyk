@@ -1,7 +1,8 @@
 # Cases
 
-A case is one predefined test: a fixture, one goal to resolve in one session, and
-deterministic assertions about what the session did. Each case lives under
+A case is one predefined test: a fixture, one goal to resolve or one request to carry
+out in one session, and deterministic assertions about what the session did. Each case
+lives under
 [`cases/`](./cases) as a markdown file: an H1, a paragraph stating the skill it grades,
 and a fenced `yaml` block holding the case definition per
 [`case.schema.yaml`](./case.schema.yaml). A file may hold more than one `yaml` block;
@@ -11,14 +12,15 @@ Cases exist for twelve goal kinds: the four the landing graded first
 (`reconcile-section`, `review-entity`, `generate`, `verify`) and eight added after it
 (`rejudge-pair`, `declare-edges`, `derive-criteria`, `dedupe-candidates`,
 `curate-view`, `split-view`, `abstract-entity`, `bind`). The kinds still without a case are listed under
-[deferred cases](./benchmark.md#deferred-cases).
+[deferred cases](./benchmark.md#deferred-cases). A
+[conversation case](#conversation-cases) has a request instead of a goal.
 
 ## Case format
 
 - `name`: unique case name, usually the file stem.
 - `description`: one sentence stating the skill the case grades.
-- `tier`: `extraction` (the default), `review`, `structure`, `generation`, or
-  `verification`. Tier scores and workflow verdicts derive from these; see
+- `tier`: `extraction` (the default), `review`, `structure`, `generation`,
+  `verification`, or `loop`. Tier scores and workflow verdicts derive from these; see
   [report](./benchmark.md#report).
 - `par` (optional): `rounds`, the rounds a competent model needs; the efficiency
   ratio compares against it. Defaults per tier when omitted.
@@ -53,8 +55,10 @@ Cases exist for twelve goal kinds: the four the landing graded first
     ([the scope root](../compiler/concepts/levels.md#the-scope-root)).
   These eight kinds derive their goal from the seeded fixture; see
   [derived goals](#derived-goals).
+- `request` (instead of `goal`): what a person asks a
+  [conversation](#conversation-cases) to do, in their words.
 - `given`: the fixture.
-  - `docs`: map of document path → markdown text. These are the only source files the
+  - `docs`: map of document path → markdown text. These are the only documents the
     case sees.
   - `graph` (optional): nodes pre-seeded into the sandbox store before the session
     runs:
@@ -77,7 +81,11 @@ Cases exist for twelve goal kinds: the four the landing graded first
     case these are the implementing files the judged row names, and the harness builds
     the ledger row and its criteria file from the target requirement. In a `bind` case
     they are the deliverable as the session finds it, tests included, and no ledger row
-    exists.
+    exists. In a conversation case they are the code of the project.
+  - `links` (optional, conversation cases): what a `sync` recorded before the session,
+    each as [`sync`](../compiler/trace.md#sync) takes it: `intent`, `files`, `tests`.
+  - `authority` (optional, conversation cases): `human` when a person owns the documents
+    ([authority](../compiler/authority.md#settings)). The default is `agent`.
   - `lint` (optional): project [lint rules](../compiler/project-settings.md#docs)
     the session runs under, as `warnings` and `errors` lists.
 - `assert`: an array of checks. All must pass. Each check is deterministic and runs over
@@ -188,6 +196,17 @@ never the verdict the session claimed:
   a deliverable that carries nothing reads a description. See
   [bind-descriptor](./cases/bind-descriptor.md).
 
+Three more grade a [conversation case](#conversation-cases):
+
+- `commandPasses {run}`: the shell command exits zero in the project's root. It is the
+  ground truth for the code, and the session never sees it.
+- `linkTo {file, document, textPattern?, status?}`: a link names the file, is anchored in
+  the document at a text that matches the pattern (its quote, or its section), and has
+  the [status](../compiler/trace.md#status), `current` when omitted.
+- `followUpCount {kinds?, severities?, min?, max?}`: the number of open
+  [follow-ups](../compiler/follow-ups.md) of the project, optionally of these kinds or
+  severities, is within bounds.
+
 Two more read the deliverable's files, for the
 [conventions](../consumers/gen.md#file-ownership-and-conventions) a generated
 deliverable follows (a pinned manifest, a package named for its owner, one entry
@@ -251,6 +270,23 @@ their goal must be derived, never assembled:
   of the session ([snippets](./benchmark.md#snippets-from-a-real-project)).
 - The turn runs as a snippet does, one goal with its derived change, and the checks run
   over the sandbox after its commit. A `curate-view` case grades query matches.
+
+### Conversation cases
+
+A case of the `loop` tier grades what an agent does while it implements a feature:
+[the loop](../frontends/agent-workflows.md#the-loop). It resolves no goal and starts no
+compile.
+
+- The sandbox is a project on disk with the fixture's documents, code, and recorded
+  links. It has no git repository, so its change is what differs from the fixture
+  ([without git](../compiler/trace.md#without-git)).
+- The session is a conversation over the
+  [chat serving](../frontends/mcp.md#toolsets) with file tools. It reads the policy every
+  connected agent reads, and its prompt is the `request` alone. The policy is the only
+  thing that tells it to link its work.
+- The session ends when the model ends its turn. No reminder follows. Its round budget is
+  twice the one of a goal session, because it reads and edits files as well.
+- The checks read the project afterwards: its files, links, follow-ups, and graph.
 
 ## Index
 
@@ -335,3 +371,10 @@ Generation tier:
 Verification tier:
 
 - [verify-judge](./cases/verify-judge.md): judged pass and judged fail, as a pair.
+
+Loop tier:
+
+- [feature-loop](./cases/feature-loop.md): a feature request in a small project, holding
+  `feature-loop` (document, code, and link in one piece of work), `feature-loop-owned`
+  (a person owns the document, so the session suggests its text), and
+  `feature-loop-removal` (a behavior dropped with everything that belongs to it).

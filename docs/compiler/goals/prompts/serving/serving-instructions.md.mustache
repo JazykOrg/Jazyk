@@ -178,3 +178,9 @@ Judge whether the implementing files satisfy the statement. Read them with your 
 
 <!-- benchmark-generate -->
 write real files into deliverableDir with your own tools; record_generation and run_tests act on this sandbox while the case is open
+
+<!-- benchmark-conversation -->
+Carry out the request in projectDir with your own file tools, as the instructions say. `trace`, `sync`, `follow_ups`, `dismiss`, and `revert` act on that project while the case is open. Then finish_case.
+
+<!-- benchmark-no-conversation -->
+This tool acts on the project of an open conversation case. benchmark_cases lists them under the tier `loop`, and begin_case opens one.

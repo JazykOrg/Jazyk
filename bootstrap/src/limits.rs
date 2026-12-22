@@ -118,6 +118,9 @@ pub const LOOKALIKE_DISTINCTIVE_HOLDERS: usize = 3;
 
 // Session budgets. Mirrors docs/compiler/sessions.md#budgets.
 pub const SESSION_ROUNDS: u32 = 24;
+// A benchmark conversation reads and edits files as well, often one call a round.
+// Mirrors docs/benchmark/cases.md#conversation-cases.
+pub const CONVERSATION_CASE_ROUNDS: u32 = 2 * SESSION_ROUNDS;
 // The embedded agent's flat runaway stop, in model round-trips (one may carry
 // several tool calls). `JAZYK_AGENT_MAX_ROUNDS` overrides.
 pub const AGENT_MAX_ROUNDS: u32 = 512;

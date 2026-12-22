@@ -1,6 +1,6 @@
 ---
 name: bind
-description: "Connect existing implementation and test evidence to requirements."
+description: "Record implementation and test evidence for compiled requirements in the ledger."
 requiredCapabilities: "binding"
 tools:
   - binding_tasks
@@ -28,8 +28,13 @@ tools:
 ---
 # Bind existing implementation
 
-Use when asked to connect existing code to documented requirements and criteria.
+Use for recorded bindings: ledger rows that tie a requirement and its criteria to code
+and to tests Jazyk can run.
 
+- To link code you know to the text it implements, `sync` is enough. A linked
+  requirement opens no bind goal. `trace` with `suggest: true` proposes files for text
+  without a link. Use the steps below when the user asks for bindings, for evidence per
+  criterion, or to cover many compiled requirements of existing code.
 - Inspect `binding_tasks` for the requested scope. Claim it with `begin_binding`.
 - In MCP, set `deferInstructions: true` on `begin_binding` when you can keep
   the bind skill body available. Follow the returned `instructionSkill` reference

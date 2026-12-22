@@ -346,7 +346,10 @@ verdict: unmeasured  the endpoint never produced a completion ({})",
             // Mirrors docs/benchmark/cases.md#derived-goals.
             let mut fixture_error: Option<String> = None;
             let mut derived_goal: Option<Goal> = None;
-            let mut store = if case.derives_goal() {
+            let mut store = if case.is_conversation() {
+                fixture_error = seed_conversation(case, &tmp).err();
+                Store::load(&tmp.join(".jazyk/ds_main"))
+            } else if case.derives_goal() {
                 match seed_derived(case, &tmp) {
                     Ok((s, g)) => {
                         derived_goal = Some(g);
@@ -420,31 +423,40 @@ verdict: unmeasured  the endpoint never produced a completion ({})",
                 aborted = true;
                 (0u32, 0usize)
             } else {
-                let (staged_ops, rounds_n, failed, commit) = run_case_turn(
-                    llm,
-                    store.clone(),
-                    &item,
-                    &case.lint,
-                    &gs,
-                    Some(
-                        &crate::layout::benchmark_dir(out)
-                            .join("trace")
-                            .join(format!("{}-{}.json", codec_name, case.name)),
-                    ),
-                    derived_goal.as_ref(),
-                );
-                let staged = staged_ops.len();
-                let failed = failed.or_else(|| {
-                    // A derived goal keeps the session's journal resolution.
-                    let commit = if derived_goal.is_some() {
-                        commit
-                    } else {
-                        item.commit(rounds_n, Some(0))
-                    };
-                    apply_case_mutations(&mut store, staged_ops, &commit)
-                        .err()
-                        .map(TurnFail::Abort)
-                });
+                let transcript = crate::layout::benchmark_dir(out)
+                    .join("trace")
+                    .join(format!("{}-{}.json", codec_name, case.name));
+                let (failed, rounds_n, staged) = if case.is_conversation() {
+                    let mut model = crate::harness::provider::DefaultModelHost::new(llm);
+                    let (rounds_n, failed) =
+                        run_conversation(llm, &mut model, case, &tmp, Some(&transcript));
+                    // The serving committed on its own; the checks read what it left.
+                    store = Store::load(&store.out);
+                    (failed, rounds_n, 0)
+                } else {
+                    let (staged_ops, rounds_n, failed, commit) = run_case_turn(
+                        llm,
+                        store.clone(),
+                        &item,
+                        &case.lint,
+                        &gs,
+                        Some(&transcript),
+                        derived_goal.as_ref(),
+                    );
+                    let staged = staged_ops.len();
+                    let failed = failed.or_else(|| {
+                        // A derived goal keeps the session's journal resolution.
+                        let commit = if derived_goal.is_some() {
+                            commit
+                        } else {
+                            item.commit(rounds_n, Some(0))
+                        };
+                        apply_case_mutations(&mut store, staged_ops, &commit)
+                            .err()
+                            .map(TurnFail::Abort)
+                    });
+                    (failed, rounds_n, staged)
+                };
                 match &failed {
                     // An aborted turn fails the case with the abort reason. Its checks
                     // are skipped and count as failed: an untouched fixture satisfying
@@ -473,12 +485,7 @@ verdict: unmeasured  the endpoint never produced a completion ({})",
             checks_total += case.checks.len();
             if !aborted {
                 for (kind, arg) in &case.checks {
-                    let verdict = if WORKFLOW_CHECKS.contains(&kind.as_str()) {
-                        eval_workflow_check(kind, arg, &store, &gs, &case.target)
-                    } else {
-                        eval_check(kind, arg, &store, staged)
-                    };
-                    match verdict {
+                    match check(case, (kind, arg), &store, &gs, staged) {
                         None => {
                             case_passed += 1;
                             checks_passed += 1;
@@ -595,6 +602,13 @@ verdict: unmeasured  the endpoint never produced a completion ({})",
         } else {
             "not-capable"
         };
+        let looped = if !measured("loop") {
+            "-"
+        } else if ok("loop") {
+            "capable"
+        } else {
+            "not-capable"
+        };
         any_usable |= ok("extraction");
         let secs = started.elapsed().as_secs_f64();
         let tokens = llm::tokens_spent() - tokens_before;
@@ -615,8 +629,8 @@ verdict: unmeasured  the endpoint never produced a completion ({})",
             eff_sum / eff_n as f64
         };
         println!(
-            "  verdicts: compilation {}  generation {}  verification {}",
-            compilation, generation, verification
+            "  verdicts: compilation {}  generation {}  verification {}  loop {}",
+            compilation, generation, verification, looped
         );
         let score_str = |t: &str| {
             if measured(t) {
@@ -626,12 +640,13 @@ verdict: unmeasured  the endpoint never produced a completion ({})",
             }
         };
         println!(
-            "  scores: extraction {}  review {}  structure {}  generation {}  verification {}  ({}/{} checks)",
+            "  scores: extraction {}  review {}  structure {}  generation {}  verification {}  loop {}  ({}/{} checks)",
             score_str("extraction"),
             score_str("review"),
             score_str("structure"),
             score_str("generation"),
             score_str("verification"),
+            score_str("loop"),
             checks_passed,
             checks_total
         );
@@ -642,13 +657,14 @@ verdict: unmeasured  the endpoint never produced a completion ({})",
         codec_reports.push((
             codec_name.to_string(),
             serde_json::json!({
-                "verdicts": {"compilation": compilation, "generation": generation, "verification": verification},
+                "verdicts": {"compilation": compilation, "generation": generation, "verification": verification, "loop": looped},
                 "scores": {
                     "extraction": score_json("extraction", &measured, &tier_score),
                     "review": score_json("review", &measured, &tier_score),
                     "structure": score_json("structure", &measured, &tier_score),
                     "generation": score_json("generation", &measured, &tier_score),
                     "verification": score_json("verification", &measured, &tier_score),
+                    "loop": score_json("loop", &measured, &tier_score),
                 },
                 "checks": format!("{}/{}", checks_passed, checks_total),
                 "efficiency": (efficiency * 100.0).round() / 100.0,

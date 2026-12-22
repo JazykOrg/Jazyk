@@ -423,6 +423,37 @@ fn text_and_code_that_are_gone_are_errors_with_a_repair() {
     assert_eq!(s.link_files().len(), 1);
 }
 
+// Text that is gone is still a name, so one call drops every link that stood on it.
+#[test]
+fn text_that_is_gone_names_the_links_it_left() {
+    let s = Sample::new("gone-name");
+    let links = json!({"links": [
+        {"intent": REMINDERS, "files": ["src/calendar/reminders.py"]},
+        {"intent": REMINDERS, "quote": "A reminder names the title of the event.",
+            "files": ["src/calendar/attendees.py"]},
+        {"intent": "product.md#attendees", "files": ["src/calendar/attendees.py"]},
+    ]});
+    s.sync(links);
+    s.commit("links");
+    s.edit(
+        "docs/product.md",
+        "## Reminders\n\nA reminder fires ten minutes before the event.\nA reminder names the title of the event.\n\n",
+        "",
+    );
+    assert_eq!(s.open("change").len(), 2);
+    let v = s.sync(json!({"unlink": ["product.md#reminders"]}));
+    assert!(v["rejected"].is_null(), "{v}");
+    assert_eq!(v["recorded"]["unlinked"], 1);
+    assert_eq!(s.link_files().len(), 1);
+    // The other section still stands, and a name that never was one is refused.
+    let v = s.sync(json!({"unlink": ["product.md#reminders"]}));
+    assert_eq!(v["rejected"].as_array().unwrap().len(), 1, "{v}");
+    std::fs::remove_file(s.root.join("docs/product.md")).unwrap();
+    let v = s.sync(json!({"unlink": ["docs/product.md"]}));
+    assert!(v["rejected"].is_null(), "{v}");
+    assert!(s.link_files().is_empty());
+}
+
 #[test]
 fn a_renamed_file_keeps_its_link() {
     let s = Sample::new("renamed");

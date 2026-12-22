@@ -153,8 +153,9 @@ request lists the task and verification tools.
 | Add or change behavior | None. `change-code` holds the details. | [The loop](#the-loop): documents and code in one piece of work, then `sync`. Follow-ups acted on or reported. |
 | Import or explain undocumented code | `reverse-compile` | Describe observed behavior and tests. Do not turn observation into invented intent. |
 | Compile or reconcile docs | `compile` | Use the serving's build path or goal loop. Report convergence and blockers. |
-| Generate implementation | `generate` | Follow requirements and criteria. Record the actual deliverable and tests. |
-| Bind existing implementation | `bind` | Inspect the code and evidence. Record observed bindings. |
+| Generate from compiled requirements | `generate` | Follow requirements and criteria. Record the actual deliverable and tests. |
+| Link existing code to documents | None | `trace` with `suggest`, check each candidate against the text, `sync` the links. |
+| Bind existing implementation | `bind` | Inspect the code and evidence. Record observed bindings in the ledger. |
 | Run tests or judge criteria | `verify` | Run authorized checks. Separate execution from judgment and record evidence. |
 | Run a saved task | `execute-task` | Read current task context. Preserve execution and approval gates. |
 | Diagnose a failed tool or workflow | `recover-workflow` | Repair the named failure within scope. Preserve completed evidence. |

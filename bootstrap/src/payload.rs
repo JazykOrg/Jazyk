@@ -473,6 +473,8 @@ mod tests {
                 ("benchmark-case", &[]),
                 ("benchmark-verify", &[]),
                 ("benchmark-generate", &[]),
+                ("benchmark-conversation", &[]),
+                ("benchmark-no-conversation", &[]),
             ],
         ),
         (

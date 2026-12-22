@@ -224,6 +224,62 @@ fn public_source_alias_cannot_overwrite_or_read_private_environment() {
     );
 }
 
+// A set that selects no sources sets no boundary for a conversation: it writes any file
+// that is neither a document nor protected. A generation session keeps the gate, and so
+// does a conversation in a set with a selection.
+// Mirrors docs/compiler/document-sets.md#project-configuration.
+#[test]
+fn a_conversation_writes_project_files_where_no_source_is_selected() {
+    let root = tempfile::tempdir().unwrap();
+    std::fs::create_dir_all(root.path().join(".jazyk")).unwrap();
+    let config = |sets: &str| {
+        std::fs::write(
+            root.path().join(crate::document_sets::CONFIG),
+            format!("version = 1\n{sets}"),
+        )
+        .unwrap();
+    };
+    let free = "[[sets]]\nid = 'ds_a'\nname = 'A'\ndocs = ['docs/**']\n";
+    config(free);
+    let workspace = crate::document_sets::Workspace::load(root.path()).unwrap();
+    let one = workspace.resolve(Some("ds_a")).unwrap();
+    let session = |project: &crate::project::Project, mode: &str, open: bool| {
+        let tools = ToolSession::new(
+            Store::load(&project.out),
+            WorkScope::serving(mode),
+            20,
+            8000,
+        );
+        let mut tools = if open { tools.conversational() } else { tools };
+        tools.gen = crate::gen::GenSettings::resolve(project);
+        tools
+    };
+    let write = |tools: &mut ToolSession, path: &str| {
+        tools
+            .dispatch("write_text_file", &json!({"path": path, "content": "x\n"}))
+            .map_or_else(|e| e.rule, |_| "written".to_string())
+    };
+    for project in [&one, &workspace.files_project()] {
+        let mut chat = session(project, "chat", true);
+        assert_eq!(write(&mut chat, "src/app.js"), "written");
+        assert_eq!(write(&mut chat, "package.json"), "written");
+        assert_eq!(write(&mut chat, "docs/new.md"), "source-selection");
+        assert_eq!(write(&mut chat, ".env"), "source-selection");
+        assert_eq!(write(&mut chat, "../out.js"), "source-selection");
+        assert!(!root.path().join("docs/new.md").exists());
+    }
+    let mut generation = session(&one, "generate", false);
+    assert_eq!(write(&mut generation, "src/other.js"), "source-selection");
+    // The selection is read when the file is written, so a new one counts at once.
+    let mut chat = session(&one, "chat", true);
+    config(&format!("{free}source = ['lib/**']\n"));
+    assert_eq!(write(&mut chat, "src/other.js"), "source-selection");
+    // A set that is gone from the configuration opens nothing.
+    config("[[sets]]\nid = 'ds_b'\nname = 'B'\ndocs = ['docs/**']\n");
+    assert_eq!(write(&mut chat, "src/other.js"), "source-selection");
+    assert!(!root.path().join("src/other.js").exists());
+}
+
 #[test]
 fn file_reads_bound_single_utf8_lines_and_resume_at_following_lines() {
     let root = std::env::temp_dir().join(format!(

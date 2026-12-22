@@ -200,7 +200,7 @@ impl McpServer {
         let serves = |mode: &str| self.modes.iter().any(|m| m == mode);
         if self.bridge.reader || (serves("graph") && !self.write && !serves("chat")) {
             &LOOP_READS
-        } else if serves("chat") || serves("graph") {
+        } else if serves("chat") || serves("graph") || serves("benchmark") {
             &LOOP_TOOLS
         } else {
             &[]
@@ -219,6 +219,9 @@ impl McpServer {
         }
         if !self.loop_tools().contains(&name) {
             return Some(Err((-32602, format!("{UNKNOWN_TOOL} `{name}`"))));
+        }
+        if self.modes.iter().any(|m| m == "benchmark") {
+            return Some(self.case_loop_call(params));
         }
         let own = self.project.set_id.as_deref();
         let set = params["arguments"]["setId"].as_str();
@@ -248,6 +251,24 @@ impl McpServer {
             }
             Err(v) => text_result(v, true),
         }))
+    }
+
+    // In a benchmark the tools act on the sandbox of an open conversation case, never on
+    // the project the serving runs in.
+    // Mirrors docs/benchmark/benchmark.md#agent-run-benchmarks.
+    fn case_loop_call(&self, params: &Value) -> Result<Value, (i64, String)> {
+        let mut bench = self.bench.lock().unwrap();
+        if let Some(open) = bench.open.as_mut() {
+            if let CaseWork::Conversation(serving) = &open.work {
+                open.calls += 1;
+                return serving.handle("tools/call", params);
+            }
+        }
+        Ok(text_result(
+            json!({"error": {"rule": "no-open-case",
+                "message": SERVING.get("benchmark-no-conversation")}}),
+            true,
+        ))
     }
 
     // The whole project, for a call that is about one of its documents.

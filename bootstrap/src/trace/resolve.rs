@@ -548,7 +548,7 @@ impl World {
     }
 }
 
-fn slugged(fragment: &str) -> String {
+pub(super) fn slugged(fragment: &str) -> String {
     fragment
         .trim_matches('/')
         .split('/')

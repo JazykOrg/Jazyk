@@ -1220,7 +1220,9 @@ the prose dual-write path. View curation does not decree an entity or requiremen
 
 ## Conversational repairs
 
-In a conversation the file tools write any selected source file. A read and a write
+In a conversation the file tools write any selected source file, and any project file
+that is no document where the set
+[selects no sources](./document-sets.md#project-configuration). A read and a write
 name the entity the ledger records the file for in `owner`. No claim comes first.
 [`sync`](./trace.md#sync) records the new state of the file and its links.
 

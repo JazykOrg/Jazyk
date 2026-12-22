@@ -50,7 +50,9 @@ separated; each adds its tools to the union:
   them in the docs tree. Decompilation stays outside the board.
 - `jazyk mcp benchmark`: the agent under test performs the
   [benchmark cases](../benchmark/benchmark.md#agent-run-benchmarks) against sandbox
-  stores and is graded by the same deterministic checks as an endpoint run. Built to
+  stores and is graded by the same deterministic checks as an endpoint run. Its
+  [loop tools](../compiler/tools.md#loop-tools) act on the sandbox of an open
+  [conversation case](../benchmark/cases.md#conversation-cases). Built to
   hand a subagent: the serving is self-contained and touches no project state beyond
   the machine-wide history its report appends.
 - `jazyk mcp graph`: the read tools, `trace`, and `follow_ups`, for retrieval consumers.

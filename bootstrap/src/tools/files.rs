@@ -202,7 +202,9 @@ impl ToolSession {
                     .as_str()
                     .ok_or_else(|| ToolError::new("bad-args", include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-files/content-must-be-a-string-c4b52.md")).into()))?
                     .to_owned();
-                if !self.gen.allows_source(&rel) {
+                if !self.gen.allows_source(&rel)
+                    && !(self.open() && self.gen.unbounded(&self.snapshot.out, &rel))
+                {
                     return Err(ToolError::new("source-selection",format!("{} is outside this document set's source selection or belongs to documents. Allowed source patterns: {:?}. Inspect list_document_sets; choose an included path or use update_document_set to include the intended source or criteria file. Do not substitute an unrelated file after a rejected write",rel,self.gen.code)));
                 }
                 let path = self.deliverable_path(&rel)?;

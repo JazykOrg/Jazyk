@@ -16,7 +16,7 @@ pub(super) fn compile(pattern: &str) -> Result<regex::Regex, String> {
 }
 
 // A count against a check's optional `min` and `max`.
-fn within(n: usize, arg: &Value, what: &str) -> Option<String> {
+pub(super) fn within(n: usize, arg: &Value, what: &str) -> Option<String> {
     if let Some(max) = arg["max"].as_u64() {
         if n as u64 > max {
             return Some(format!("{} {}, max {}", n, what, max));
@@ -102,6 +102,24 @@ fn requirement_merge_failure(arg: &Value, store: &Store) -> Option<String> {
         checked.push(source);
     }
     None
+}
+
+// One check of a case over what its session left: the staged count and the store, the
+// ledger and the deliverable, or a conversation's project.
+pub fn check(
+    case: &Case,
+    (kind, arg): (&str, &Value),
+    store: &Store,
+    gs: &crate::gen::GenSettings,
+    staged: usize,
+) -> Option<String> {
+    if CONVERSATION_CHECKS.contains(&kind) {
+        eval_conversation_check(kind, arg, &gs.deliverable)
+    } else if WORKFLOW_CHECKS.contains(&kind) {
+        eval_workflow_check(kind, arg, store, gs, &case.target)
+    } else {
+        eval_check(kind, arg, store, staged)
+    }
 }
 
 // Evaluate one check against the resulting store and the staged-mutation count.
@@ -694,6 +712,7 @@ pub fn tier_key(t: &str) -> &'static str {
         "structure" => "structure",
         "generation" => "generation",
         "verification" => "verification",
+        "loop" => "loop",
         _ => "extraction",
     }
 }

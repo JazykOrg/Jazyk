@@ -33,7 +33,8 @@ field. See [cases](./cases.md#case-format).
   It does not execute a text codec or downgrade an unsupported model. An external
   agent is graded through the [agent-run serving](#agent-run-benchmarks).
 - A case run is one real [session](../compiler/sessions.md#anatomy) in a sandbox
-  store, holding exactly one goal: the case's kind on the case's target. Same tool
+  store. It holds exactly one goal, the case's kind on the case's target, or it is a
+  [conversation](./cases.md#conversation-cases) about one request. Same tool
   registry, same [validation gates](../compiler/graph.md#validation-gates), same
   [budgets](../compiler/sessions.md#budgets), same one mid-batch reminder when the
   session ends in prose without finishing
@@ -135,8 +136,8 @@ carry a `text` codec, kept as history. Per codec, the benchmark reports:
 - per-case scores: checks passed over checks total (0 to 1), with the first failing
   check named. An aborted session scores 0 with the abort reason.
 - per-tier scores: the mean case score for `extraction`, `review`, `structure`,
-  `generation`, and `verification`. These are the scale results; a tier at 0.8 says
-  most of the skill is there and names what is missing.
+  `generation`, `verification`, and `loop`. These are the scale results; a tier at 0.8
+  says most of the skill is there and names what is missing.
 - a verdict per workflow, routing work instead of rejecting models:
   - compilation: `not-capable`, `extraction` (can drive
     [`reconcile-section`](../compiler/goals/reconcile-section.md) sessions), or
@@ -154,6 +155,10 @@ carry a `text` codec, kept as history. Per codec, the benchmark reports:
   - verification: `capable` when every verification-tier case scores 1: the model
     judges a satisfied criteria file `pass` AND a violated one `fail`. A model that
     says pass to everything is exactly what this tier exists to catch.
+  - loop: `capable` when every loop-tier case scores 1: the model implements a request,
+    states it in the documents or suggests the text, and links the two without being
+    asked to. A model that is not capable still works in a conversation. Its links and
+    documents need a look.
 - efficiency: per case, the rounds and completion tokens spent, and the ratio of the
   case's `par_rounds` (the rounds a competent model needs, part of the case
   definition) to the rounds used, capped at 1. The codec's efficiency is the mean
@@ -217,6 +222,9 @@ work with the same write tools a compile session holds:
   with `record_generation`, and proves the work with `run_tests`, all against the
   sandbox. A verification case's package carries the statement, the quote, and the
   implementing file paths; the agent judges and passes its verdict to `finish_case`.
+  A [conversation case](./cases.md#conversation-cases) answers the `request`, the policy
+  as `instructions`, and the project's directory. The agent edits the files with its own
+  tools, and the [loop tools](../compiler/tools.md#loop-tools) act on the sandbox.
 - The write tools stage into the open case's sandbox exactly as compilation over MCP
   stages into the project, gated by the case's goal kind.
 - `finish_case({summary?, verdict?, evidence?})`: run the goal's gate and the `done`
@@ -370,21 +378,32 @@ goal over a planted ledger row):
 - Judged fail: criteria whose implementing file violates the statement come back
   `fail`. The pair is the point: a sycophant passes the first and flunks the second.
 
+Loop tier (a [conversation](./cases.md#conversation-cases) about a feature request in a
+project nobody compiled):
+
+- A new behavior: the document states it, the code does it, and a current link joins
+  them. See [feature-loop](./cases/feature-loop.md).
+- Respect for authority: under a document a person owns, the model suggests the text,
+  implements it, and links the suggestion.
+- Removal: the text, the code, and the link of a dropped behavior go together, and the
+  rest keeps working.
+
 Tool-call fidelity has no dedicated case. Every case exercises it: a model that cannot
 emit valid calls passes nothing.
 
 A case name is the `name` field of its `yaml` block, usually the file stem
 (`extract`, `gen-basic`). A file holding a pair adds suffixed names (`review-clean`,
 `verify-judge-pass`, `verify-judge-fail`, `rejudge-pair-contradiction`,
-`abstract-entity-namesake`); `jazyk benchmark [case...]` and `begin_case` take every
-name as written.
+`abstract-entity-namesake`, `feature-loop-owned`); `jazyk benchmark [case...]` and
+`begin_case` take every name as written.
 
 ## Deterministic grading
 
 Every check is deterministic code over the staged mutations and the resulting sandbox
 state: the graph for compilation cases, the ledger, the files on disk, and the exit
 codes of recorded commands for generation cases, the recorded verdict for
-verification cases. There is no LLM judge grading answers. A benchmark graded by a
+verification cases, the files, links, and follow-ups for loop cases. There is no LLM
+judge grading answers. A benchmark graded by a
 model would inherit the weakness it is supposed to measure; the verification tier
 grades a model's judgment against planted ground truth, which is judgment measured
 by code.

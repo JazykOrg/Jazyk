@@ -670,8 +670,16 @@ impl McpServer {
                 {
                     let mut b = self.bench.lock().unwrap();
                     if let Some(o) = b.open.as_mut() {
+                        let CaseWork::Goal(goal) = &mut o.work else {
+                            // The loop tools reached the sandbox before this point.
+                            return Ok(text_result(
+                                json!({"error": {"rule": "wrong-toolset",
+                                    "message": SERVING.get("benchmark-conversation")}}),
+                                true,
+                            ));
+                        };
                         let allowed = {
-                            let mut t = toolset(&o.item.task);
+                            let mut t = toolset(&goal.item.task);
                             t.extend(crate::tools::GEN_TOOLS);
                             t.push("run_tests");
                             t
@@ -680,12 +688,12 @@ impl McpServer {
                         {
                             return Ok(text_result(
                                 json!({"error": {"rule": "wrong-toolset", "message": format!(
-                                    "`{}` is not part of a {} case", name, o.item.task)}}),
+                                    "`{}` is not part of a {} case", name, goal.item.task)}}),
                                 true,
                             ));
                         }
                         o.calls += 1;
-                        return match o.session.dispatch(&name, &args) {
+                        return match goal.session.dispatch(&name, &args) {
                             Ok(v) => Ok(text_result(v, false)),
                             Err(e) => Ok(text_result(e.to_value(), true)),
                         };

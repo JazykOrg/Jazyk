@@ -1,5 +1,36 @@
 use super::*;
 
+// A conversation case for an agent with its own editor: the request, the policy every
+// connected agent reads, and the project to work in.
+// Mirrors docs/benchmark/cases.md#conversation-cases.
+#[cfg(not(target_arch = "wasm32"))]
+fn open_conversation(
+    case: &crate::benchmark::Case,
+    idx: usize,
+    tmp: std::path::PathBuf,
+) -> Result<(OpenCase, Value), String> {
+    crate::benchmark::seed_conversation(case, &tmp)?;
+    let gs = crate::benchmark::fixture_gen_settings(&tmp)?;
+    let serving = crate::benchmark::conversation_serving(&tmp)?;
+    let reply = json!({
+        "case": {"name": case.name, "tier": case.tier, "task": case.task_type},
+        "request": case.request,
+        "projectDir": tmp.to_string_lossy(),
+        "instructions": crate::benchmark::conversation_policy(&serving)?,
+        "note": SERVING.get("benchmark-conversation"),
+        "next": SERVING.get("benchmark-case"),
+    });
+    let open = OpenCase {
+        idx,
+        work: CaseWork::Conversation(Box::new(serving)),
+        store: Store::load(&tmp.join(".jazyk/ds_main")),
+        calls: 0,
+        tmp,
+        gs,
+    };
+    Ok((open, reply))
+}
+
 impl McpServer {
     // ---- the agent-run benchmark ----
     // Mirrors docs/benchmark/benchmark.md#agent-run-benchmarks.
@@ -77,6 +108,15 @@ impl McpServer {
             case.name
         ));
         crate::vfs::remove_dir_all(&tmp).ok();
+        if case.is_conversation() {
+            return match open_conversation(case, idx, tmp) {
+                Ok((open, reply)) => {
+                    b.open = Some(open);
+                    reply
+                }
+                Err(e) => json!({"error": {"rule": "fixture", "message": e}}),
+            };
+        }
         // A derived-goal case seeds through a real commit and takes its goal off the
         // board, as an endpoint run does (docs/benchmark/benchmark.md#agent-run-benchmarks).
         let mut derived: Option<crate::model::Goal> = None;
@@ -150,12 +190,15 @@ impl McpServer {
         }
         session.gen = gs.clone();
         session.caller = self.caller("benchmark", &case.name);
-        b.open = Some(OpenCase {
-            idx,
+        let goal = CaseGoal {
             item,
             derived,
-            store,
             session,
+        };
+        b.open = Some(OpenCase {
+            idx,
+            work: CaseWork::Goal(Box::new(goal)),
+            store,
             calls: 0,
             tmp,
             gs,
@@ -179,30 +222,37 @@ impl McpServer {
         // Turn cases face the same done gates a turn does; a rejection keeps the case
         // open, same contract as done on a batch.
         let mut staged_count = 0usize;
-        // Every case but generation and verification commits through done
+        // Every goal case but generation and verification commits through done, and a
+        // conversation committed on its own
         // (docs/benchmark/benchmark.md#agent-run-benchmarks).
-        if !matches!(
-            case.task_type.as_str(),
-            "generate-entity" | "verify-requirement"
-        ) {
-            let summary = params["arguments"]["summary"]
-                .as_str()
-                .unwrap_or("(finish)")
-                .to_string();
-            if let Err(e) = o.session.dispatch("done", &json!({"summary": summary})) {
-                let v = e.to_value();
-                b.open = Some(o);
-                return v;
+        match &mut o.work {
+            CaseWork::Conversation(_) => o.store = Store::load(&o.store.out),
+            CaseWork::Goal(goal)
+                if !matches!(
+                    case.task_type.as_str(),
+                    "generate-entity" | "verify-requirement"
+                ) =>
+            {
+                let summary = params["arguments"]["summary"]
+                    .as_str()
+                    .unwrap_or("(finish)")
+                    .to_string();
+                if let Err(e) = goal.session.dispatch("done", &json!({"summary": summary})) {
+                    let v = e.to_value();
+                    b.open = Some(o);
+                    return v;
+                }
+                let staged = std::mem::take(&mut goal.session.staged);
+                staged_count = staged.len();
+                if !staged.is_empty() {
+                    let commit = match &goal.derived {
+                        Some(_) => goal.session.commit(o.calls, None),
+                        None => goal.item.commit(o.calls, None),
+                    };
+                    o.store.apply(staged, &commit);
+                }
             }
-            let staged = std::mem::take(&mut o.session.staged);
-            staged_count = staged.len();
-            if !staged.is_empty() {
-                let commit = match &o.derived {
-                    Some(_) => o.session.commit(o.calls, None),
-                    None => o.item.commit(o.calls, None),
-                };
-                o.store.apply(staged, &commit);
-            }
+            CaseWork::Goal(_) => {}
         }
         if case.task_type == "verify-requirement" {
             let verdict = params["arguments"]["verdict"].as_str().unwrap_or("");
@@ -230,21 +280,15 @@ impl McpServer {
         // with the model's reason; the checks are skipped and count as failed, as on
         // an abort: an untouched fixture satisfying a check is not evidence.
         // Mirrors docs/benchmark/benchmark.md#runs.
-        let goal_failed = o
-            .session
-            .failed_goals()
-            .into_iter()
-            .next()
-            .map(|(_, reason)| format!("goal marked failed: {}", reason));
+        let goal_failed = match &o.work {
+            CaseWork::Goal(goal) => goal.session.failed_goals().into_iter().next(),
+            CaseWork::Conversation(_) => None,
+        }
+        .map(|(_, reason)| format!("goal marked failed: {}", reason));
         let (mut passed, mut fail): (usize, Option<String>) = (0, goal_failed);
         if fail.is_none() {
             for (kind, arg) in &case.checks {
-                let verdict = if crate::benchmark::WORKFLOW_CHECKS.contains(&kind.as_str()) {
-                    crate::benchmark::eval_workflow_check(kind, arg, &o.store, &o.gs, &case.target)
-                } else {
-                    crate::benchmark::eval_check(kind, arg, &o.store, staged_count)
-                };
-                match verdict {
+                match crate::benchmark::check(case, (kind, arg), &o.store, &o.gs, staged_count) {
                     None => passed += 1,
                     Some(why) => {
                         if fail.is_none() {
@@ -358,8 +402,9 @@ impl McpServer {
                 },
                 "generation": if !ran("generation") { "unmeasured" } else if ok("generation") { "capable" } else { "not-capable" },
                 "verification": if !ran("verification") { "unmeasured" } else if ok("verification") { "capable" } else { "not-capable" },
+                "loop": if !ran("loop") { "unmeasured" } else if ok("loop") { "capable" } else { "not-capable" },
             },
-            "scores": {"extraction": ts("extraction"), "review": ts("review"), "generation": ts("generation"), "verification": ts("verification")},
+            "scores": {"extraction": ts("extraction"), "review": ts("review"), "generation": ts("generation"), "verification": ts("verification"), "loop": ts("loop")},
             "checks": format!("{}/{}", checks_p, checks_t),
             "efficiency": ((eff_sum / b.scored.len() as f64) * 100.0).round() / 100.0,
             "tokens": Value::Null,

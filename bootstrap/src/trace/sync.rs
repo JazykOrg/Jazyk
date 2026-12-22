@@ -556,7 +556,17 @@ fn named_links(world: &World, name: &str) -> Result<Vec<(usize, String)>, Reject
     if !out.is_empty() {
         return Ok(out);
     }
-    let found = world.find_intent(name, None)?;
+    let found = match world.find_intent(name, None) {
+        Ok(found) => found,
+        Err(why) => {
+            let stranded = links_at_gone(world, name);
+            return if stranded.is_empty() {
+                Err(why)
+            } else {
+                Ok(stranded)
+            };
+        }
+    };
     match &found.anchor {
         Anchor::Requirement(req) => {
             out.extend(
@@ -610,6 +620,34 @@ fn named_links(world: &World, name: &str) -> Result<Vec<(usize, String)>, Reject
     Ok(out)
 }
 
+// The links of a document or a section that is gone, named as the text was: by its path
+// and its reference, or by the end of either.
+fn links_at_gone(world: &World, name: &str) -> Vec<(usize, String)> {
+    let (doc, fragment) = match name.split_once('#') {
+        Some((doc, fragment)) => (doc, fragment.trim()),
+        None => (name, ""),
+    };
+    let doc = super::resolve::relative(&world.root, doc).unwrap_or_default();
+    let tail = super::resolve::slugged(fragment);
+    if doc.is_empty() {
+        return Vec::new();
+    }
+    let ends = |whole: &str, end: &str| whole == end || whole.ends_with(&format!("/{end}"));
+    world
+        .links()
+        .filter(|(set, id, link)| {
+            let there = link.doc.as_deref().is_some_and(|d| ends(d, &doc));
+            let named = tail.is_empty()
+                || link
+                    .section
+                    .as_deref()
+                    .is_some_and(|s| ends(s.trim_start_matches('/'), &tail));
+            there && named && world.state(*set, id, link).intent == Intent::Gone
+        })
+        .map(|(set, id, _)| (set, id.clone()))
+        .collect()
+}
+
 fn unlink(world: &mut World, books: &mut Books, item: &Value) -> Result<(), Reject> {
     let (name, quote, files) = match item {
         Value::String(name) => (name.trim().to_string(), None, Vec::new()),
@@ -655,6 +693,16 @@ fn unlink(world: &mut World, books: &mut Books, item: &Value) -> Result<(), Reje
         if !exact.is_empty() {
             links = exact;
         }
+    }
+    // Nothing of what stood on text that is gone is worth telling apart.
+    let gone = |(set, id): &(usize, String)| {
+        world.state(*set, id, &world.sets[*set].links[id]).intent == Intent::Gone
+    };
+    if links.len() > 1 && files.is_empty() && links.iter().all(gone) {
+        for (set, id) in links {
+            books.put_link(world, set, &id, None);
+        }
+        return Ok(());
     }
     match links.as_slice() {
         [] => Err(Reject::new(

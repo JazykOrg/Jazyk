@@ -22,6 +22,9 @@ tools:
 
 Use for running tests, checking requirements, or judging observable criteria.
 
+- For a change you made, run the project's own tests and pass each result with its link
+  in `sync`. The steps below record evidence in the ledger. Use them when the user asks
+  for verification, or for criteria that a model judges.
 - Identify the requested scope and current requirements, criteria, test source,
   and deliverable. Read `verification_tasks` when ledger work is involved.
 - Programmatic evidence comes from actual execution. Use `run_tests` for recorded

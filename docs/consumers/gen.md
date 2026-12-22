@@ -317,7 +317,8 @@ manifest.
   never through rewriting them. Test artifacts and criteria files are the rows', not
   an entity's: listing one is never an ownership conflict.
 - A conversation writes any file of the source selection, as an agent with its own
-  editor does. The reply names the entity the ledger records the file for in `owner`.
+  editor does. In a set [without a selection](../compiler/document-sets.md#project-configuration)
+  it writes any project file that is neither a document nor protected. The reply names the entity the ledger records the file for in `owner`.
   The changed file makes the recorded rows stale, and
   [`sync`](../compiler/trace.md#sync) records its new state.
 - A record names the files that realize the entity's requirements. `record_generation`

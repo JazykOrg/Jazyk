@@ -3,7 +3,7 @@
 use super::change::is_under;
 use super::files::{folder, folders, nearest};
 use super::items::place;
-use super::world::World;
+use super::world::{Part, World};
 use crate::project::glob_match;
 use crate::store::Store;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -368,6 +368,20 @@ impl World {
         out
     }
 
+    // The source files a section names, by a path or by a name only one file has.
+    pub fn files_named_at(&self, doc: &str, part: &Part) -> BTreeSet<String> {
+        let mut out = BTreeSet::new();
+        for span in part.sentences.iter().flat_map(|s| code_spans(s)) {
+            if let Resolved::Found(path) = self.resolve_path(doc, span) {
+                out.insert(path);
+            } else if let Some(paths) = self.by_last_segment().get(span) {
+                out.extend(paths.iter().filter(|_| paths.len() == 1).cloned());
+            }
+        }
+        out.retain(|path| !path.ends_with('/') && !super::files::is_test(path));
+        out
+    }
+
     fn read_stated_paths(&self) -> Vec<Stated> {
         let mut out: Vec<Stated> = Vec::new();
         for (doc, d) in &self.docs {
@@ -669,7 +683,7 @@ enum Resolved {
     Other,
 }
 
-fn code_spans(sentence: &str) -> impl Iterator<Item = &str> {
+pub(super) fn code_spans(sentence: &str) -> impl Iterator<Item = &str> {
     sentence
         .split('`')
         .skip(1)

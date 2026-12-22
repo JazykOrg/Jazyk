@@ -240,15 +240,17 @@ components:
 A candidate is a file that probably implements a section, or a section a file probably
 implements. No model finds them. These reasons count, and the best candidates come first:
 
-- [The change](#the-change) edited both, and few files besides.
+- The section names the file in a code span, e.g. `limits.rs`.
+- [The change](#the-change) edited both, and few files and sections besides.
 - The file contains a name the section writes in a code span, e.g. `doc-too-large`. A
   name that many files contain says nothing.
 - Both changed in the same commits, from the history of the document or the file. A
   commit that touched few files counts more.
 - The file's name or folder repeats the words of the section's heading.
 
-A candidate says why it was picked, e.g. `changed together in 3 commits`. It is not a
-link until `sync` records it.
+A candidate says why it was picked, e.g. `changed together in 3 commits`. Several reasons
+add up, and the reply gives the strongest. One section or file gets at most five
+candidates. A candidate is not a link until `sync` records it.
 
 ## Sync
 

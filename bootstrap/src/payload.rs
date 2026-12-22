@@ -373,6 +373,7 @@ mod tests {
                 ("written-for-review", &[]),
                 ("suggested-nothing", &[]),
                 ("suggestion-needs-text", &[]),
+                ("because-names-it", &[]),
                 ("because-change", &[]),
                 ("because-contains", &["name"]),
                 ("because-commit", &[]),

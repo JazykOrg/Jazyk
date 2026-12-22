@@ -532,7 +532,7 @@ impl World {
             let mut v = self.section(doc, part, close, asked);
             if suggest && v["unlinkedSentences"].is_number() {
                 let past = history.entry(doc).or_insert_with(|| self.history_of(doc));
-                let files = self.candidate_files(part, past);
+                let files = self.candidate_files(doc, part, past);
                 if !files.is_empty() {
                     v["candidates"] = json!(files);
                 }

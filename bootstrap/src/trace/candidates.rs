@@ -1,8 +1,12 @@
-// What probably belongs together: files and sections that changed in the same commits,
-// and files whose name repeats a heading. No model finds them, and none is a link until
-// `sync` records it. Mirrors docs/compiler/trace.md#candidates.
+// What probably belongs together: a file the section names, a file and a section the same
+// change or the same commits edited, a file that contains a name the section writes, and a
+// file whose name repeats a heading. No model finds them, and none is a link until `sync`
+// records it. Mirrors docs/compiler/trace.md#candidates.
+use super::change::How;
+use super::components::code_spans;
 use super::files::{is_test, words};
 use super::items::place;
+use super::links::Holder;
 #[cfg(not(target_arch = "wasm32"))]
 use super::world::Doc;
 use super::world::{Part, World};
@@ -12,13 +16,106 @@ use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 // How many candidates one section or one file gets.
-const SHOWN: usize = 3;
+const SHOWN: usize = 5;
+// What the reasons weigh. A commit or a change weighs one, and more the less it touched.
+const NAMES_IT: f64 = 3.0;
+const HOLDS_NAME: f64 = 2.0;
+const HOLDS_WORD: f64 = 0.6;
+// Less than this is a coincidence.
+const LEAST: f64 = 0.5;
 // A commit that touched more files than this says nothing about any of them.
 #[cfg(not(target_arch = "wasm32"))]
 const CROWDED: usize = 30;
-// One commit alone counts when it touched few files.
-#[cfg(not(target_arch = "wasm32"))]
+// One commit or change alone counts when it touched few files.
 const FOCUSED: usize = 5;
+// A file larger than this is generated or bundled, and holds every name.
+const READ_BYTES: usize = 1 << 20;
+
+// What speaks for each candidate: the sum of its reasons, and the strongest in words.
+#[derive(Default)]
+struct Cases(BTreeMap<String, Case>);
+
+#[derive(Default)]
+struct Case {
+    score: f64,
+    strongest: f64,
+    because: String,
+}
+
+impl Cases {
+    fn add(&mut self, candidate: &str, score: f64, because: impl FnOnce() -> String) {
+        let case = self.0.entry(candidate.to_string()).or_default();
+        case.score += score;
+        if score > case.strongest {
+            case.strongest = score;
+            case.because = because();
+        }
+    }
+
+    fn best(self, key: &str) -> Vec<Value> {
+        let mut list: Vec<(String, Case)> = self.0.into_iter().collect();
+        list.retain(|(_, case)| case.score >= LEAST);
+        // The names are in order already, and an equal score keeps them there.
+        list.sort_by(|a, b| b.1.score.total_cmp(&a.1.score));
+        list.into_iter()
+            .take(SHOWN)
+            .map(|(name, case)| json!({key: name, "because": case.because}))
+            .collect()
+    }
+}
+
+// The names the documents write in code spans, and the source files that contain each.
+#[derive(Default)]
+pub struct CodeNames {
+    written: BTreeMap<(String, String), BTreeSet<String>>,
+    // How many sections write a name.
+    sections: HashMap<String, usize>,
+    held: HashMap<String, Vec<String>>,
+}
+
+// The names of a code span: `trace({paths?})` holds `trace` and `paths`.
+fn names_in(span: &str) -> impl Iterator<Item = &str> {
+    span.split(|c: char| !(c.is_ascii_alphanumeric() || "_-./:".contains(c)))
+        .map(|name| name.trim_matches(|c: char| !c.is_ascii_alphanumeric()))
+        .filter(|name| name.len() > 3 && name.contains(|c: char| c.is_ascii_alphabetic()))
+}
+
+// Whether a name is none a sentence would hold: it joins words, or its case changes.
+fn is_coined(name: &str) -> bool {
+    let inner = name.get(1..).unwrap_or_default();
+    name.contains(['_', '-', '.', '/', ':'])
+        || inner.contains(|c: char| c.is_ascii_uppercase())
+            && name.contains(|c: char| c.is_ascii_lowercase())
+}
+
+// The names a text contains, each found by its first word.
+fn contained<'n>(text: &str, by_first: &HashMap<&'n str, Vec<&'n str>>) -> BTreeSet<&'n str> {
+    let bytes = text.as_bytes();
+    let of_word = |at: usize| {
+        bytes
+            .get(at)
+            .is_some_and(|b| b.is_ascii_alphanumeric() || *b == b'_')
+    };
+    let mut found = BTreeSet::new();
+    let mut at = 0;
+    while at < bytes.len() {
+        let start = at;
+        while of_word(at) {
+            at += 1;
+        }
+        if at == start {
+            at += 1;
+            continue;
+        }
+        for name in by_first.get(&text[start..at]).into_iter().flatten() {
+            let whole = bytes[start..].starts_with(name.as_bytes()) && !of_word(start + name.len());
+            if whole {
+                found.insert(*name);
+            }
+        }
+    }
+    found
+}
 
 #[derive(Clone, Debug, Default)]
 struct Shared {
@@ -43,19 +140,36 @@ fn because_history(commits: usize) -> String {
     }
 }
 
-// The telling words of a name, reduced to their stems.
-fn stems(text: &str) -> BTreeSet<String> {
+// The telling words of a name, by their stems.
+fn stems(text: &str) -> BTreeMap<String, String> {
     words(text)
-        .iter()
+        .into_iter()
         .filter(|w| w.len() > 2 && is_content_token(w))
-        .map(|w| content_stem(w))
+        .map(|w| (content_stem(&w), w))
         .collect()
 }
 
 impl World {
     // The files that probably implement a section, best first.
-    pub fn candidate_files(&self, part: &Part, history: &[Commit]) -> Vec<Value> {
-        let mut scored: BTreeMap<&str, (f64, String)> = BTreeMap::new();
+    pub fn candidate_files(&self, doc: &str, part: &Part, history: &[Commit]) -> Vec<Value> {
+        let mut cases = Cases::default();
+        for file in self.files_named_at(doc, part) {
+            cases.add(&file, NAMES_IT, || TEXT.get("because-names-it").into());
+        }
+        let edited = self.change.how(doc, &part.section).is_some();
+        if let Some(weight) = self.change_weight().filter(|_| edited) {
+            for file in self.changed_code() {
+                cases.add(file, weight, || TEXT.get("because-change").into());
+            }
+        }
+        for (name, files) in self.held_names(doc, &part.section) {
+            let score = held_weight(name) / files.len() as f64;
+            for file in files {
+                cases.add(file, score, || {
+                    TEXT.fill("because-contains", &[("name", name)])
+                });
+            }
+        }
         let mut shared: BTreeMap<&str, Shared> = BTreeMap::new();
         for commit in history
             .iter()
@@ -69,17 +183,106 @@ impl World {
         }
         for (file, s) in shared {
             if s.commits > 1 || s.focused {
-                scored.insert(file, (1.0 + s.weight, because_history(s.commits)));
+                cases.add(file, 1.0 + s.weight, || because_history(s.commits));
             }
         }
         for (file, score, word) in self.named_like(&part.title) {
-            let because = TEXT.fill("because-name", &[("word", &word)]);
-            scored
-                .entry(file)
-                .and_modify(|held| held.0 += score)
-                .or_insert((score, because));
+            cases.add(file, score, || {
+                TEXT.fill("because-name", &[("word", &word)])
+            });
         }
-        best(scored, "file")
+        for linked in self.linked_files(doc, &part.section) {
+            cases.0.remove(&linked);
+        }
+        cases.best("file")
+    }
+
+    // The files the links and the ledger rows of a section name.
+    fn linked_files(&self, doc: &str, section: &str) -> BTreeSet<String> {
+        let mut out = BTreeSet::new();
+        for holder in self.holders_at(doc, section) {
+            match holder {
+                Holder::Link(set, id) => {
+                    let link = &self.sets[set].links[&id];
+                    let state = self.state(set, &id, link);
+                    out.extend(link.paths().iter().map(|p| state.now(p).to_string()));
+                }
+                Holder::Row(set, n) => out.extend(self.sets[set].bound[n].files.iter().cloned()),
+            }
+        }
+        out
+    }
+
+    // The source files the change edited.
+    fn changed_code(&self) -> impl Iterator<Item = &String> {
+        let edited = self.change.files.iter();
+        edited
+            .filter(|(path, how)| **how != How::Deleted && !is_test(path))
+            .map(|(path, _)| path)
+    }
+
+    // What it says that the change edited a file and a section. None when it edited many.
+    fn change_weight(&self) -> Option<f64> {
+        let files = self.changed_code().count();
+        let sections = self.change.sections.len();
+        let few = (1..=FOCUSED).contains(&files) && (1..=2 * FOCUSED).contains(&sections);
+        few.then(|| 1.0 + 1.0 / (files * sections) as f64)
+    }
+
+    // The names a section writes that few files contain, with those files.
+    fn held_names(&self, doc: &str, section: &str) -> Vec<(&str, &Vec<String>)> {
+        let names = self.code_names();
+        let written = names.written.get(&(doc.to_string(), section.to_string()));
+        written
+            .into_iter()
+            .flatten()
+            .filter_map(|name| Some((name.as_str(), names.held.get(name)?)))
+            .collect()
+    }
+
+    // Read once, when the first candidate is asked for: every source file for every name.
+    fn code_names(&self) -> &CodeNames {
+        self.code_names.get_or_init(|| {
+            let mut names = CodeNames::default();
+            for (doc, d) in &self.docs {
+                for part in &d.parts {
+                    let spans = part.sentences.iter().flat_map(|s| code_spans(s));
+                    let own: BTreeSet<String> =
+                        spans.flat_map(names_in).map(str::to_string).collect();
+                    for name in &own {
+                        *names.sections.entry(name.clone()).or_default() += 1;
+                    }
+                    if !own.is_empty() {
+                        let at = (doc.clone(), part.section.clone());
+                        names.written.insert(at, own);
+                    }
+                }
+            }
+            let mut by_first: HashMap<&str, Vec<&str>> = HashMap::new();
+            for name in names.sections.keys() {
+                let end = name.find(|c: char| !(c.is_ascii_alphanumeric() || c == '_'));
+                let first = &name[..end.unwrap_or(name.len())];
+                by_first.entry(first).or_default().push(name);
+            }
+            // A name that many files contain says nothing about any of them.
+            let few = (self.files.len() / 20).clamp(3, 10);
+            let mut held: HashMap<String, Vec<String>> = HashMap::new();
+            for file in self.files.iter().filter(|f| !is_test(f)) {
+                let bytes = crate::vfs::read(self.root.join(file)).unwrap_or_default();
+                if bytes.len() > READ_BYTES {
+                    continue;
+                }
+                for name in contained(&String::from_utf8_lossy(&bytes), &by_first) {
+                    let files = held.entry(name.to_string()).or_default();
+                    if files.len() <= few {
+                        files.push(file.clone());
+                    }
+                }
+            }
+            held.retain(|_, files| files.len() <= few);
+            names.held = held;
+            names
+        })
     }
 
     // The files whose name or folder repeats the words of a heading, each with the word.
@@ -91,8 +294,8 @@ impl World {
         let index = self.name_words();
         let limit = (self.files.len() / 4).max(3);
         let mut held: HashMap<&str, (f64, String)> = HashMap::new();
-        for word in &want {
-            let Some(files) = index.get(word).filter(|f| f.len() <= limit) else {
+        for (stem, word) in &want {
+            let Some(files) = index.get(stem).filter(|f| f.len() <= limit) else {
                 continue;
             };
             for (file, in_name) in files {
@@ -116,17 +319,13 @@ impl World {
                 let (folder, name) = file.rsplit_once('/').unwrap_or(("", file));
                 let own = stems(name.rsplit_once('.').map_or(name, |(stem, _)| stem));
                 let last = stems(folder.rsplit('/').next().unwrap_or_default());
-                for word in &own {
-                    index
-                        .entry(word.clone())
-                        .or_default()
-                        .push((file.clone(), true));
+                for stem in own.keys() {
+                    let files = index.entry(stem.clone()).or_default();
+                    files.push((file.clone(), true));
                 }
-                for word in last.difference(&own) {
-                    index
-                        .entry(word.clone())
-                        .or_default()
-                        .push((file.clone(), false));
+                for stem in last.keys().filter(|stem| !own.contains_key(*stem)) {
+                    let files = index.entry(stem.clone()).or_default();
+                    files.push((file.clone(), false));
                 }
             }
             index
@@ -135,10 +334,33 @@ impl World {
 
     // The sections a file probably implements, best first.
     pub fn candidate_sections(&self, file: &str) -> Vec<Value> {
-        let mut scored: BTreeMap<String, (f64, String)> = BTreeMap::new();
+        let mut cases = Cases::default();
+        let edited = self.changed_code().any(|f| f == file);
+        if let Some(weight) = self.change_weight().filter(|_| edited) {
+            for (doc, section) in self.change.sections.keys() {
+                cases.add(&place(doc, Some(section)), weight, || {
+                    TEXT.get("because-change").into()
+                });
+            }
+        }
+        let names = self.code_names();
+        for ((doc, section), written) in &names.written {
+            for name in written {
+                let Some(files) = names.held.get(name) else {
+                    continue;
+                };
+                if files.iter().any(|f| f == file) {
+                    let spread = files.len() * names.sections[name];
+                    let score = held_weight(name) / spread as f64;
+                    cases.add(&place(doc, Some(section)), score, || {
+                        TEXT.fill("because-named", &[("name", name)])
+                    });
+                }
+            }
+        }
         for (at, s) in self.shared_sections(file) {
             if s.commits > 1 || s.focused {
-                scored.insert(at, (1.0 + s.weight, because_history(s.commits)));
+                cases.add(&at, 1.0 + s.weight, || because_history(s.commits));
             }
         }
         let name = file.rsplit('/').next().unwrap_or(file);
@@ -147,21 +369,20 @@ impl World {
             for (path, d) in &self.docs {
                 for part in d.parts.iter().filter(|p| !p.text.is_empty()) {
                     let want = stems(&part.title);
-                    let both: Vec<&String> = want.intersection(&own).collect();
+                    let shared = want.iter().filter(|(stem, _)| own.contains_key(*stem));
+                    let both: Vec<&String> = shared.map(|(_, word)| word).collect();
                     let Some(word) = both.first() else { continue };
                     let score = both.len() as f64 / want.len().max(own.len()) as f64;
                     if score < 0.5 {
                         continue;
                     }
-                    let because = TEXT.fill("because-heading", &[("word", word)]);
-                    scored
-                        .entry(place(path, Some(&part.section)))
-                        .and_modify(|held| held.0 += score)
-                        .or_insert((score, because));
+                    cases.add(&place(path, Some(&part.section)), score, || {
+                        TEXT.fill("because-heading", &[("word", word)])
+                    });
                 }
             }
         }
-        best(scored, "section")
+        cases.best("section")
     }
 
     #[cfg(target_arch = "wasm32")]
@@ -294,29 +515,17 @@ impl World {
     }
 }
 
-#[cfg(target_arch = "wasm32")]
-const FOCUSED: usize = 5;
-
 fn add(shared: &mut Shared, size: usize) {
     shared.commits += 1;
     shared.weight += 1.0 / size.max(1) as f64;
     shared.focused |= size <= FOCUSED;
 }
 
-fn best<K: AsRef<str>>(
-    scored: impl IntoIterator<Item = (K, (f64, String))>,
-    key: &str,
-) -> Vec<Value> {
-    let mut list: Vec<(K, f64, String)> = scored
-        .into_iter()
-        .map(|(k, (score, because))| (k, score, because))
-        .collect();
-    list.sort_by(|a, b| {
-        b.1.total_cmp(&a.1)
-            .then_with(|| a.0.as_ref().cmp(b.0.as_ref()))
-    });
-    list.into_iter()
-        .take(SHOWN)
-        .map(|(k, _, because)| json!({key: k.as_ref(), "because": because}))
-        .collect()
+// How much it says that one file alone contains a name.
+fn held_weight(name: &str) -> f64 {
+    if is_coined(name) {
+        HOLDS_NAME
+    } else {
+        HOLDS_WORD
+    }
 }

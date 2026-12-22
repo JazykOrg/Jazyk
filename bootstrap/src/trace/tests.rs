@@ -1015,6 +1015,101 @@ fn history_and_names_suggest_what_belongs_together() {
     );
 }
 
+// What the first look at an unlinked section offers, with the reason for each.
+fn offered(v: &Value, key: &str) -> Vec<(String, String)> {
+    let text = |c: &Value, key: &str| c[key].as_str().unwrap().to_string();
+    v["candidates"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|c| (text(c, key), text(c, "because")))
+        .collect()
+}
+
+#[test]
+fn the_names_a_section_writes_suggest_the_files_that_contain_them() {
+    let s = Sample::new("candidate-names");
+    for n in 0..5 {
+        s.write(&format!("src/part{n}.py"), "STATUS = 'draft-event'\n");
+    }
+    s.write("src/limits.py", "TOO_LONG = 'title-too-long'\n");
+    s.write("src/checks.py", "raise Finding('title-too-long')\n");
+    s.write("tests/test_checks.py", "assert 'title-too-long'\n");
+    s.edit(
+        "docs/product.md",
+        "The attendee editor",
+        "A title over eighty characters is a `title-too-long` finding, and a\n`draft-event` has none. `invite.py` sends the rest.\n\nThe attendee editor",
+    );
+    s.commit("everything at once, and then some more");
+    let section = |v: &Value| v["documents"][0]["sections"][0].clone();
+    let at = "docs/product.md#/calendar-app/attendees";
+    let v = s.trace(json!({"paths": [at], "suggest": true}));
+    let found = offered(&section(&v), "file");
+    let pair = |a: &str, b: &str| (a.to_string(), b.to_string());
+    let contains = "it contains `title-too-long`";
+    assert_eq!(
+        found,
+        [
+            pair("src/mail/invite.py", "the section names it"),
+            pair("src/calendar/attendees.py", "its name says \"attendees\""),
+            pair("src/checks.py", contains),
+            pair("src/limits.py", contains),
+        ],
+        "{v}"
+    );
+    // `draft-event` stands in too many files to say anything about one of them.
+    let v = s.trace(json!({"paths": ["src/checks.py"], "suggest": true}));
+    assert_eq!(
+        offered(&v["files"][0], "section")[0],
+        pair(at, "the section names `title-too-long`, which it contains"),
+        "{v}"
+    );
+}
+
+#[test]
+fn a_small_change_suggests_what_it_edited() {
+    let s = Sample::new("candidate-change");
+    s.edit(
+        "docs/product.md",
+        "\n## Attendees",
+        "\n## Quiet hours\n\nNothing fires at night.\n\n## Attendees",
+    );
+    s.write("src/calendar/night.py", "NIGHT = (22, 7)\n");
+    s.edit("src/calendar/reminders.py", "LEAD = 10", "LEAD = 15");
+    s.write("tests/test_night.py", "def test_night(): ...\n");
+    let at = "docs/product.md#/calendar-app/quiet-hours";
+    let of = |paths: Value| {
+        let v = s.trace(json!({"paths": paths, "suggest": true}));
+        offered(&v["documents"][0]["sections"][0], "file")
+    };
+    let because = "this change edited both".to_string();
+    assert_eq!(
+        of(json!([at])),
+        [
+            ("src/calendar/night.py".to_string(), because.clone()),
+            ("src/calendar/reminders.py".to_string(), because.clone()),
+        ]
+    );
+    let v = s.trace(json!({"paths": ["src/calendar/night.py"], "suggest": true}));
+    assert_eq!(
+        offered(&v["files"][0], "section"),
+        [(at.to_string(), because)],
+        "{v}"
+    );
+    // What a link names already is no candidate for the rest of the section.
+    s.edit(
+        "docs/product.md",
+        "Nothing fires at night.",
+        "Nothing fires at night.\nNight starts at ten.",
+    );
+    s.sync(
+        json!({"links": [{"intent": at, "quote": "Nothing fires at night.",
+                               "files": ["src/calendar/night.py"]}]}),
+    );
+    let left: Vec<String> = of(json!([at])).into_iter().map(|(f, _)| f).collect();
+    assert_eq!(left, ["src/calendar/reminders.py"]);
+}
+
 #[test]
 fn a_topic_finds_sections_and_a_wrong_path_says_so() {
     let s = Sample::new("query");

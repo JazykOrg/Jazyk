@@ -1,5 +1,6 @@
 // The project as the trace reads it: every set's graph, links, and mappings, the documents
 // and source files on disk, and the change. Mirrors docs/compiler/trace.md.
+use super::candidates::CodeNames;
 use super::change::{self, Baseline, Change, How, Said};
 use super::components::{Component, Stated as StatedPath};
 use super::files;
@@ -236,6 +237,8 @@ pub struct World {
     pub(super) stated_list: OnceCell<Vec<StatedPath>>,
     // The source files by the stems of their names (true) and folders (false).
     pub(super) name_words: OnceCell<HashMap<String, Vec<(String, bool)>>>,
+    // The names the documents write in code spans, and the files that contain them.
+    pub(super) code_names: OnceCell<CodeNames>,
     // The Markdown links between sections, from and to.
     pub(super) prose_links: OnceCell<Vec<(String, String)>>,
     // The tests the ledgers ran, by their files.
@@ -271,6 +274,7 @@ impl World {
             path_ends: Default::default(),
             stated_list: Default::default(),
             name_words: Default::default(),
+            code_names: Default::default(),
             prose_links: Default::default(),
             runs: Default::default(),
         }

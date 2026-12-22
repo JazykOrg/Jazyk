@@ -1,0 +1,327 @@
+// The tools an agent uses while it implements a feature: the trace between documents and
+// code, the follow-ups, and undo. They are about the whole project, so the router answers
+// them before it picks a document set. They need no batch and no compile, and none starts
+// a session. Mirrors docs/compiler/tools.md#loop-tools.
+use super::*;
+use crate::project::Project;
+use crate::store::EditPolicy;
+use crate::trace::At;
+
+pub(super) const LOOP_TOOLS: [&str; 5] = ["trace", "sync", "follow_ups", "dismiss", "revert"];
+const LOOP_READS: [&str; 2] = ["trace", "follow_ups"];
+
+// What the tool list says about them. Mirrors
+// docs/compiler/goals/prompts/serving/loop-tools.md.mustache.
+pub(crate) const TEXT: crate::payload::Fragments =
+    crate::payload::Fragments(include_str!(concat!(
+        env!("OUT_DIR"),
+        "/payloads/goals/prompts/serving/loop-tools.md.mustache"
+    )));
+
+// Record requirements of one set as one conversational graph edit.
+// Mirrors docs/compiler/trace.md#requirements-in-sync.
+pub fn record_requirements(project: &Project, facts: &[Value]) -> Value {
+    let edits: Vec<(String, Value)> = facts
+        .iter()
+        .map(|args| ("upsert_requirement".to_string(), args.clone()))
+        .collect();
+    McpServer::without_transcript(
+        project.clone(),
+        project.out.clone(),
+        vec!["chat".into()],
+        true,
+        BridgeFlags::default(),
+    )
+    .commit_graph_edits(&edits, EditPolicy::Open)
+}
+
+fn text(name: &str) -> Value {
+    json!({"type": "string", "description": TEXT.get(name)})
+}
+
+fn texts(name: &str) -> Value {
+    json!({"type": "array", "items": {"type": "string"}, "description": TEXT.get(name)})
+}
+
+fn flag(name: &str) -> Value {
+    json!({"type": "boolean", "description": TEXT.get(name)})
+}
+
+fn items(name: &str, properties: Value, required: &[&str]) -> Value {
+    json!({
+        "type": "array",
+        "description": TEXT.get(name),
+        "items": {
+            "type": "object",
+            "properties": properties,
+            "required": required,
+            "additionalProperties": false,
+        },
+    })
+}
+
+fn entry(name: &str) -> Value {
+    let string = json!({"type": "string"});
+    let strings = json!({"type": "array", "items": {"type": "string"}});
+    let limit = json!({
+        "type": "integer",
+        "minimum": 1,
+        "maximum": crate::limits::FOLLOW_UPS_PER_PAGE,
+    });
+    let (properties, required): (Value, &[&str]) = match name {
+        "trace" => (
+            json!({
+                "paths": texts("trace-paths"),
+                "query": text("trace-query"),
+                "suggest": flag("trace-suggest"),
+                "base": text("base"),
+                "cursor": text("cursor"),
+                "setId": text("set"),
+            }),
+            &[],
+        ),
+        "sync" => (
+            json!({
+                "links": items("sync-links", json!({
+                    "intent": text("sync-intent"),
+                    "quote": text("sync-quote"),
+                    "files": strings,
+                    "tests": items("sync-tests", json!({
+                        "path": string,
+                        "name": string,
+                        "result": {"type": "string", "enum": ["pass", "fail"]},
+                    }), &["path"]),
+                    "note": string,
+                }), &["intent"]),
+                "confirm": texts("sync-confirm"),
+                "components": items("sync-components", json!({
+                    "component": string,
+                    "paths": strings,
+                }), &["component", "paths"]),
+                "unlink": items("sync-unlink", json!({
+                    "intent": string,
+                    "quote": string,
+                    "files": strings,
+                }), &["intent"]),
+                "refines": items("sync-refines", json!({
+                    "from": string,
+                    "to": string,
+                }), &["from", "to"]),
+                "requirements": json!({
+                    "type": "array",
+                    "description": TEXT.get("sync-requirements"),
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "intent": string,
+                            "quote": string,
+                            "statement": string,
+                            "entities": strings,
+                        },
+                        "required": ["intent", "quote", "statement", "entities"],
+                    },
+                }),
+                "suggestions": items("sync-suggestions", json!({
+                    "section": string,
+                    "text": string,
+                    "old_text": string,
+                    "reason": string,
+                }), &["section", "text", "reason"]),
+                "authored": texts("sync-authored"),
+                "dryRun": flag("sync-dry-run"),
+                "base": text("base"),
+                "setId": text("set"),
+            }),
+            &[],
+        ),
+        "follow_ups" => (
+            json!({
+                "scope": text("follow-ups-scope"),
+                "kinds": texts("follow-ups-kinds"),
+                "severity": {
+                    "type": "string",
+                    "enum": ["error", "warning", "info"],
+                    "description": TEXT.get("follow-ups-severity"),
+                },
+                "base": text("base"),
+                "cursor": text("cursor"),
+                "limit": limit,
+                "setId": text("set"),
+            }),
+            &[],
+        ),
+        "dismiss" => (
+            json!({
+                "id": text("dismiss-id"),
+                "reason": string,
+                "undo": flag("dismiss-undo"),
+                "base": text("base"),
+                "setId": text("set"),
+            }),
+            &["id"],
+        ),
+        _ => (
+            json!({
+                "generation": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": TEXT.get("revert-generation"),
+                },
+                "setId": text("revert-set"),
+            }),
+            &["generation"],
+        ),
+    };
+    json!({
+        "name": name,
+        "description": TEXT.get(&name.replace('_', "-")),
+        "inputSchema": {
+            "type": "object",
+            "properties": properties,
+            "required": required,
+            "additionalProperties": false,
+        },
+    })
+}
+
+// The number of a generation, `42` or `g42`.
+pub fn generation(v: &Value) -> Option<u64> {
+    match v {
+        Value::Number(n) => n.as_u64(),
+        Value::String(s) => s.trim().trim_start_matches('g').parse().ok(),
+        _ => None,
+    }
+}
+
+impl McpServer {
+    // The loop tools this serving answers. A worker that holds one goal batch has none.
+    pub(super) fn loop_tools(&self) -> &'static [&'static str] {
+        let serves = |mode: &str| self.modes.iter().any(|m| m == mode);
+        if self.bridge.reader || (serves("graph") && !self.write && !serves("chat")) {
+            &LOOP_READS
+        } else if serves("chat") || serves("graph") {
+            &LOOP_TOOLS
+        } else {
+            &[]
+        }
+    }
+
+    pub(super) fn loop_catalog(&self) -> Vec<Value> {
+        self.loop_tools().iter().map(|name| entry(name)).collect()
+    }
+
+    // Answer a loop tool. None when the call is about another one.
+    pub(super) fn loop_call(&self, params: &Value) -> Option<Result<Value, (i64, String)>> {
+        let name = params["name"].as_str().unwrap_or_default();
+        if !LOOP_TOOLS.contains(&name) {
+            return None;
+        }
+        if !self.loop_tools().contains(&name) {
+            return Some(Err((-32602, format!("{UNKNOWN_TOOL} `{name}`"))));
+        }
+        let own = self.project.set_id.as_deref();
+        let set = params["arguments"]["setId"].as_str();
+        if own.is_some() && set.is_some() && set != own {
+            return Some(Err((
+                -32602,
+                "this worker is scoped to another document set".into(),
+            )));
+        }
+        let batches = self.stores_with_open_batch();
+        let empty = json!({});
+        let args = match &params["arguments"] {
+            Value::Null => &empty,
+            args => args,
+        };
+        let reply = self.loop_answer(name, args, set.or(own));
+        Some(Ok(match reply {
+            Ok(mut v) => {
+                // A commit beside an open batch: the batch rebases onto it at done.
+                if batches
+                    .iter()
+                    .any(|(out, before)| crate::store::read_generation(out) != *before)
+                {
+                    v["batchRebases"] = json!(true);
+                }
+                text_result(v, false)
+            }
+            Err(v) => text_result(v, true),
+        }))
+    }
+
+    fn loop_answer(&self, name: &str, args: &Value, set: Option<&str>) -> Result<Value, Value> {
+        // `sync` names a wrong argument beside what it recorded.
+        if name != "sync" {
+            let known = entry(name)["inputSchema"]["properties"].clone();
+            let wrong = args
+                .as_object()
+                .into_iter()
+                .flat_map(|fields| fields.keys())
+                .find(|key| known.get(key.as_str()).is_none());
+            if let Some(key) = wrong {
+                let known: Vec<&str> = known
+                    .as_object()
+                    .into_iter()
+                    .flat_map(|fields| fields.keys().map(String::as_str))
+                    .collect();
+                return Err(json!({"error": {
+                    "rule": "unknown-argument",
+                    "message": TEXT.fill("no-such-argument", &[
+                        ("tool", name),
+                        ("name", key),
+                        ("known", &known.join(", ")),
+                    ]),
+                }}));
+            }
+        }
+        let at = At {
+            root: &self.project.root,
+            project: Some(&self.project),
+            set,
+            base: args["base"].as_str().filter(|b| !b.trim().is_empty()),
+            looks: true,
+        };
+        let refused = |r: crate::trace::Refusal| r.to_value();
+        match name {
+            "trace" => crate::trace::trace(&at, args).map_err(refused),
+            "sync" => crate::trace::sync(&at, args, &record_requirements).map_err(refused),
+            "follow_ups" => crate::trace::follow_ups(&at, args).map_err(refused),
+            "dismiss" => crate::trace::dismiss(&at, args).map_err(refused),
+            _ => {
+                let generation = generation(&args["generation"]).ok_or_else(|| {
+                    json!({"error": {
+                        "rule": "missing-argument",
+                        "message": TEXT.get("bad-generation"),
+                    }})
+                })?;
+                crate::followups::revert(&self.set_project(set)?, generation)
+            }
+        }
+    }
+
+    // The project of one document set, for a call about one graph.
+    fn set_project(&self, set: Option<&str>) -> Result<Project, Value> {
+        let failed =
+            |rule: &str, message: String| json!({"error": {"rule": rule, "message": message}});
+        let workspace = crate::document_sets::Workspace::load(&self.project.root)
+            .map_err(|(_, m)| failed("project-unloadable", m))?;
+        if !workspace.exists {
+            return Ok(self.project.clone());
+        }
+        workspace
+            .resolve(set)
+            .map_err(|(_, m)| failed("unknown-set", m))
+    }
+
+    // The stores a batch is open on, and the generation each stands at.
+    fn stores_with_open_batch(&self) -> Vec<(PathBuf, u64)> {
+        let mut stores = Vec::new();
+        if self.open.lock().unwrap().is_some() {
+            stores.push((self.out.clone(), crate::store::read_generation(&self.out)));
+        }
+        for child in self.children.lock().unwrap().values() {
+            stores.extend(child.stores_with_open_batch());
+        }
+        stores
+    }
+}

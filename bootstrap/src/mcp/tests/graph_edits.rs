@@ -1,6 +1,6 @@
 use super::*;
 
-fn fixture(tag: &str) -> (std::path::PathBuf, crate::project::Project, McpServer) {
+pub(super) fn fixture(tag: &str) -> (std::path::PathBuf, crate::project::Project, McpServer) {
     let dir = bare_dir(tag);
     crate::vfs::write(
         dir.join("docs/domain.md"),
@@ -29,7 +29,7 @@ fn fixture(tag: &str) -> (std::path::PathBuf, crate::project::Project, McpServer
     (dir, project, server)
 }
 
-fn call(server: &McpServer, name: &str, arguments: Value) -> Value {
+pub(super) fn call(server: &McpServer, name: &str, arguments: Value) -> Value {
     let reply = server
         .handle("tools/call", &json!({"name":name,"arguments":arguments}))
         .unwrap();
@@ -38,7 +38,7 @@ fn call(server: &McpServer, name: &str, arguments: Value) -> Value {
     value
 }
 
-fn cart(server: &McpServer) {
+pub(super) fn cart(server: &McpServer) {
     call(
         server,
         "upsert_entity",
@@ -46,7 +46,7 @@ fn cart(server: &McpServer) {
     );
 }
 
-fn requirement(server: &McpServer) -> String {
+pub(super) fn requirement(server: &McpServer) -> String {
     call(server, "upsert_requirement", json!({"statement":"The Cart shows its items.","entities":["ent:cart"],"section":"docs/reader.md#/reader","quote":"The Cart shows its items."}))["id"].as_str().unwrap().to_string()
 }
 

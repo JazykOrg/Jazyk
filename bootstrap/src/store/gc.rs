@@ -2,6 +2,9 @@
 // diagnostics. Mirrors docs/compiler/graph.md#the-sweep.
 use super::*;
 
+// Why a node the sweep deleted went, as its tombstone says it.
+const SWEPT_REASON: &str = "no document states it any more";
+
 impl Store {
     // Deleting nodes settles the open judged diagnostics naming them: all subjects gone
     // resolves the diagnostic in place (the returned ops go to the journal); a surviving
@@ -68,7 +71,8 @@ impl Store {
     }
 
     // Records for the live nodes that still reference dead ones: a curated view's
-    // member (view-member-gone), a derived node's `from` (node-deleted).
+    // member (view-member-gone), a derived node's `from` and a requirement naming a
+    // deleted entity (node-deleted).
     // Mirrors docs/compiler/compilation.md#edit-paths.
     pub(super) fn deletion_ripple(
         &self,
@@ -110,6 +114,41 @@ impl Store {
                 via,
                 serde_json::json!({ "gone": gone }),
             );
+        }
+        // The requirements naming a deleted entity, in their own lists or through a
+        // criterion. Only a conversational edit or a merge of two branches leaves one.
+        // Mirrors docs/compiler/goals/retrace.md#created-when.
+        let mut orphaned: BTreeMap<&String, Vec<String>> = BTreeMap::new();
+        for (id, r) in &self.graph.requirements {
+            let mut named: Vec<String> = r.entities.clone();
+            named.extend(r.edges.iter().flat_map(|e| [e.a.clone(), e.b.clone()]));
+            named.extend(r.transition.iter().map(|t| t.subject.clone()));
+            let gone = dead(&named);
+            if !gone.is_empty() {
+                orphaned.insert(id, gone);
+            }
+        }
+        for c in self.graph.criteria.values() {
+            let gone = dead(&c.entities);
+            if !gone.is_empty() {
+                if let Some((id, _)) = self.graph.requirements.get_key_value(&c.requirement) {
+                    orphaned.entry(id).or_default().extend(gone);
+                }
+            }
+        }
+        for (id, mut gone) in orphaned {
+            gone.retain(|g| !self.node_alive(g));
+            gone.sort();
+            gone.dedup();
+            if !gone.is_empty() {
+                batch.push(
+                    mutation_of(&gone),
+                    CHANGE_NODE_DELETED,
+                    id,
+                    "entities",
+                    serde_json::json!({ "deleted": gone }),
+                );
+            }
         }
         let from_of = |p: &Option<Provenance>| -> Vec<String> {
             match p {
@@ -624,6 +663,7 @@ impl Store {
     // member is noted as view-member-gone. Journaled as one entry.
     // Mirrors docs/compiler/graph.md#the-sweep.
     pub fn gc(&mut self) -> Vec<String> {
+        let before = self.graph.clone();
         let mut actions = Vec::new();
         let generation = self.status.generation + 1;
         let mut batch = RecordBatch::new(generation);
@@ -898,6 +938,11 @@ impl Store {
             self.settle_lookalikes(&[], generation, &mut batch);
             self.prune_records();
             self.commit_records(batch);
+            let reasons = deleted
+                .keys()
+                .map(|id| (id.clone(), SWEPT_REASON.to_string()))
+                .collect();
+            self.bury(&before, &reasons, EditPolicy::Gated);
             let entry = self.journal_entry(
                 &build,
                 &Commit::store("gc"),

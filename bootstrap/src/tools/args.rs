@@ -101,13 +101,24 @@ pub(super) fn parse_edges(
         }
         let raw_a = e["a"].as_str().unwrap_or_default();
         let raw_b = e["b"].as_str().unwrap_or_default();
-        let a = session
-            .canon_entity_id(raw_a)
-            .unwrap_or_else(|| raw_a.to_string());
-        let b = session
-            .canon_entity_id(raw_b)
-            .unwrap_or_else(|| raw_b.to_string());
-        if let Some(listed) = entities {
+        // In a conversational edit an end the requirement does not list joins the list,
+        // so the end itself has to be an entity's id or name.
+        let end = |raw: &str| -> Result<String, ToolError> {
+            if session.open() {
+                return session.entity_ref(raw);
+            }
+            Ok(session
+                .canon_entity_id(raw)
+                .unwrap_or_else(|| raw.to_string()))
+        };
+        if session.open() && (raw_a.trim().is_empty() || raw_b.trim().is_empty()) {
+            return Err(ToolError::new(
+                "bad-edge",
+                "an edge names two entities, a and b".into(),
+            ));
+        }
+        let (a, b) = (end(raw_a)?, end(raw_b)?);
+        if let Some(listed) = entities.filter(|_| !session.open()) {
             if !listed.contains(&a) || !listed.contains(&b) {
                 return Err(ToolError::new(
                     "bad-edge",
@@ -269,14 +280,10 @@ impl ToolSession {
                 .into(),
             ));
         }
-        let Some(subject) = self.canon_entity_id(raw) else {
-            let e = self.unknown_entity_error(raw);
-            return Err(ToolError::new(
-                "unknown-id",
-                format!("transition subject: {}", e.message),
-            ));
-        };
-        if !entities.contains(&subject) {
+        let subject = self.entity_ref(raw).map_err(|e| {
+            ToolError::new("unknown-id", format!("transition subject: {}", e.message))
+        })?;
+        if !entities.contains(&subject) && !self.open() {
             return Err(ToolError::new(
                 "bad-transition",
                 format!(
@@ -324,7 +331,7 @@ impl ToolSession {
     pub(super) fn parse_attributes(
         &self,
         v: &Value,
-        default: Option<&SourceRef>,
+        default: Option<&Provenance>,
     ) -> Result<Vec<Attribute>, ToolError> {
         let Some(arr) = v.as_array() else {
             return Err(ToolError::new(
@@ -367,15 +374,13 @@ impl ToolSession {
                 let section = a["provenance"]["section"].as_str().unwrap_or_default();
                 let quote = a["provenance"]["quote"].as_str().unwrap_or_default();
                 let (doc, sec) = self.resolve_section(section)?;
-                let quote = self.check_quote(&doc, &sec, quote)?;
-                Provenance::Quote(SourceRef {
-                    doc,
-                    section: sec,
-                    quote,
-                })
+                match self.quoted(doc, sec, quote)? {
+                    Quoted::Found(source) => Provenance::Quote(source),
+                    Quoted::Missing(source) => Provenance::unquoted(Vec::new(), &source),
+                }
             } else {
                 match default {
-                    Some(src) => Provenance::Quote(src.clone()),
+                    Some(own) => own.clone(),
                     None => {
                         return Err(ToolError::new(
                             "bad-attribute",
@@ -435,7 +440,7 @@ impl ToolSession {
         }
         let mut from: Vec<String> = Vec::new();
         for raw in Self::str_list(d, "from") {
-            let Some(id) = self.node_known(&raw) else {
+            let Some(id) = self.node_ref(&raw) else {
                 // A section reference is no node: the fact it states is quoted.
                 // Mirrors docs/compiler/model.md#provenance.
                 if raw.contains('#') {

@@ -1,0 +1,115 @@
+//! Read-only questions to git, for the integration context and the trace. A question
+//! never runs a repository's configured monitor or diff driver, never takes an optional
+//! lock, and gives up at its limit. Mirrors docs/compiler/trace.md#the-change.
+use std::io::{Read, Write};
+use std::path::Path;
+use std::process::{Command, Stdio};
+use std::time::Duration;
+
+pub(crate) const LIMIT: Duration = Duration::from_secs(5);
+
+// One question, asked from `root`: git answers with paths relative to it.
+pub(crate) fn command(root: &Path, args: &[&str]) -> Command {
+    let mut command = Command::new("git");
+    command
+        .env("GIT_OPTIONAL_LOCKS", "0")
+        .args(["-c", "core.fsmonitor=false", "-C"])
+        .arg(root)
+        .args(args);
+    command
+}
+
+// The raw output of a question, or None when it fails or runs past the limit.
+pub(crate) fn ask(root: &Path, args: &[&str]) -> Option<Vec<u8>> {
+    output_within(command(root, args), LIMIT, None)
+}
+
+// The answer as trimmed text.
+pub(crate) fn text(root: &Path, args: &[&str]) -> Option<String> {
+    ask(root, args).map(|bytes| String::from_utf8_lossy(&bytes).trim().to_string())
+}
+
+// The `-z` records of an answer. A path that is not UTF-8 names nothing Jazyk reads.
+pub(crate) fn records(bytes: &[u8]) -> impl Iterator<Item = &str> {
+    bytes
+        .split(|b| *b == 0)
+        .filter_map(|r| std::str::from_utf8(r).ok())
+        .filter(|r| !r.is_empty())
+}
+
+// The contents of several objects in one process, each None when git has no such object.
+pub(crate) fn objects(root: &Path, names: &[String]) -> Option<Vec<Option<Vec<u8>>>> {
+    if names.is_empty() {
+        return Some(Vec::new());
+    }
+    let input = names.iter().flat_map(|n| [n.as_bytes(), b"\n"].concat());
+    let out = output_within(
+        command(root, &["cat-file", "--batch"]),
+        LIMIT,
+        Some(input.collect()),
+    )?;
+    let mut found = Vec::with_capacity(names.len());
+    let mut at = 0;
+    for _ in names {
+        let end = at + out.get(at..)?.iter().position(|b| *b == b'\n')?;
+        let head = std::str::from_utf8(&out[at..end]).ok()?;
+        at = end + 1;
+        // `<id> <type> <size>`, or `<name> missing`.
+        let size = match head.rsplit_once(' ') {
+            Some((_, "missing" | "ambiguous")) | None => None,
+            Some((_, size)) => Some(size.parse::<usize>().ok()?),
+        };
+        found.push(match size {
+            Some(size) => {
+                let bytes = out.get(at..at + size)?.to_vec();
+                at += size + 1;
+                Some(bytes)
+            }
+            None => None,
+        });
+    }
+    Some(found)
+}
+
+// A successful command's output, or None on failure or past the limit.
+pub(crate) fn output_within(
+    mut command: Command,
+    limit: Duration,
+    input: Option<Vec<u8>>,
+) -> Option<Vec<u8>> {
+    let mut child = command
+        .stdin(if input.is_some() {
+            Stdio::piped()
+        } else {
+            Stdio::null()
+        })
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()
+        .ok()?;
+    if let Some(input) = input {
+        let mut stdin = child.stdin.take()?;
+        // Written beside the read: two full pipes would wait for each other.
+        std::thread::spawn(move || {
+            let _ = stdin.write_all(&input);
+        });
+    }
+    let mut stdout = child.stdout.take()?;
+    let (send, answer) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let mut bytes = Vec::new();
+        let read = stdout.read_to_end(&mut bytes).is_ok();
+        let _ = send.send(read.then_some(bytes));
+    });
+    let Ok(bytes) = answer.recv_timeout(limit) else {
+        let _ = child.kill();
+        let _ = child.wait();
+        return None;
+    };
+    let status = child.wait().ok()?;
+    if status.success() {
+        bytes
+    } else {
+        None
+    }
+}

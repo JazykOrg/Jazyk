@@ -217,7 +217,7 @@ impl ToolSession {
                 "<nil>" | "nil" | "null" | "none" | "n/a" | "na" | "-"
             )
         });
-        if state == "non-normative" && note.is_none() {
+        if state == "non-normative" && note.is_none() && !self.open() {
             return Err(ToolError::new(
                 "note-required",
                 "non-normative requires a note saying why the section states no requirements"
@@ -273,7 +273,7 @@ impl ToolSession {
             if !yielded.is_empty() {
                 yielded.sort();
                 yielded.dedup();
-                return Err(ToolError::new(
+                self.gate(ToolError::new(
                     "contradicts-extraction",
                     format!(
                         "{}#{} already yielded {}; a section that states a requirement is covered, not non-normative. Mark it covered, or delete the statement first if it was a mistake",
@@ -281,7 +281,7 @@ impl ToolSession {
                         sec,
                         yielded.join(", ")
                     ),
-                ));
+                ))?;
             }
         }
         if crate::input::is_blob(&self.snapshot, &doc, &sec) {
@@ -299,7 +299,7 @@ impl ToolSession {
                 .gates(&self.snapshot, &projected)
                 .first()
             {
-                return Err(ToolError::new(&violation.rule, violation.message.clone()));
+                self.gate(ToolError::new(&violation.rule, violation.message.clone()))?;
             }
         }
         // One coverage mark per section per changeset: restaging replaces the

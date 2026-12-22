@@ -210,6 +210,7 @@ mod chat;
 mod dispatch;
 mod ledger;
 mod lifecycle;
+mod loop_tools;
 mod open_work;
 mod review_scope;
 mod router;
@@ -218,6 +219,9 @@ mod transport;
 mod watch;
 
 pub use chat::{toml_set, try_toml_set};
+#[cfg(test)]
+pub(crate) use loop_tools::TEXT as LOOP_TEXT;
+pub use loop_tools::{generation, record_requirements};
 pub use server::reader_instructions;
 pub(crate) use server::SERVING;
 

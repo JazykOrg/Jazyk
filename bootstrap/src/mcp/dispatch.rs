@@ -83,6 +83,7 @@ impl McpServer {
                     return Ok(json!({"tools": tools}));
                 }
                 tools.extend(crate::agent_workflows::tools());
+                tools.extend(self.loop_catalog());
                 #[cfg(not(target_arch = "wasm32"))]
                 if !self.bridge.reader && self.modes.iter().any(|m| m == "chat") {
                     tools.push(json!({
@@ -761,7 +762,10 @@ impl McpServer {
                     && crate::tools::GRAPH_WRITE_TOOLS.contains(&name.as_str())
                 {
                     drop(open);
-                    let reply = self.commit_graph_edits(&[(name.clone(), args)]);
+                    let reply = self.commit_graph_edits(
+                        &[(name.clone(), args)],
+                        crate::store::EditPolicy::Open,
+                    );
                     let is_err = !reply["error"].is_null();
                     return Ok(text_result(reply, is_err));
                 }
@@ -1147,6 +1151,10 @@ impl McpServer {
                 let unit = (!scope.target.is_empty()).then(|| scope.target.clone());
                 let mut session =
                     ToolSession::new(store, scope, self.mutation_limit, self.context_budget);
+                // `graph --write` edits the graph outside any batch.
+                if is_graph_write {
+                    session = session.conversational();
+                }
                 session.gen = self.current_gen_settings();
                 session.lint = self.project.linting.clone();
                 session.caller =
@@ -1202,15 +1210,18 @@ impl McpServer {
                             // The commit writes its change records, so the next
                             // build derives the goals the write opened.
                             let mut s = Store::load(&self.out);
+                            let standing = crate::followups::standing(&s);
                             let report = s.apply(
                                 session.staged,
-                                &crate::store::Commit::session(Vec::new(), 1, None),
+                                &crate::store::Commit::session(Vec::new(), 1, None).open(),
                             );
                             let mut v = v;
                             v["committed"] = json!(report.applied);
+                            v["generation"] = json!(report.generation);
                             if !report.skipped.is_empty() {
                                 v["skipped"] = json!(report.skipped);
                             }
+                            crate::followups::consequences(&mut v, &s, &standing, &report);
                             return Ok(text_result(v, false));
                         }
                         Ok(text_result(v, false))

@@ -375,6 +375,11 @@ impl McpServer {
                 false,
             ));
         }
+        if method == "tools/call" {
+            if let Some(reply) = self.loop_call(params) {
+                return reply;
+            }
+        }
         if self.project.set_id.is_some()
             || self.bridge.only.is_some()
             || self.bridge.build_token.is_some()
@@ -461,9 +466,12 @@ impl McpServer {
             let mut result = self.handle_local(method, params)?;
             let tools = result["tools"].as_array_mut().unwrap();
             for t in tools.iter_mut() {
-                // Project-wide tools take no set: project_context says so in its description.
-                if crate::agent_workflows::TOOLS.contains(&t["name"].as_str().unwrap_or_default())
-                    || t["name"] == "project_context"
+                // Project-wide tools take no set: project_context says so in its description,
+                // and the loop tools say what a set narrows.
+                let name = t["name"].as_str().unwrap_or_default();
+                if crate::agent_workflows::TOOLS.contains(&name)
+                    || super::loop_tools::LOOP_TOOLS.contains(&name)
+                    || name == "project_context"
                 {
                     continue;
                 }

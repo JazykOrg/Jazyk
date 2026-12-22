@@ -18,6 +18,7 @@ mod entities;
 mod files;
 mod guard;
 mod ledger;
+mod open;
 mod read;
 mod requirements;
 mod scope;
@@ -28,6 +29,7 @@ mod views;
 
 use self::args::*;
 use self::catalog::*;
+use self::open::Quoted;
 
 pub(crate) use self::args::normalize_args;
 pub use self::catalog::{

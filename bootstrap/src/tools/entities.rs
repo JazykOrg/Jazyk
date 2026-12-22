@@ -528,7 +528,7 @@ impl ToolSession {
         let note = Self::opt_str(args, "note");
         if let Some(why) = junk_name(&name_arg) {
             if note.is_none() && !self.proper_name_in_docs(&name_arg) {
-                return Err(ToolError::new(
+                self.gate(ToolError::new(
                     "junk-name",
                     format!(
                         include_str!(concat!(
@@ -537,7 +537,7 @@ impl ToolSession {
                         )),
                         name_arg, why
                     ),
-                ));
+                ))?;
             }
         }
         // Near-name gate: a qualifier variant of an existing entity is almost
@@ -556,7 +556,7 @@ impl ToolSession {
             .filter(|(eid, _)| !parent_is_lookalike(eid));
         if note.is_none() {
             if let Some((eid, ename)) = &lookalike {
-                return Err(ToolError::new(
+                self.gate(ToolError::new(
                     "near-duplicate",
                     format!(
                         include_str!(concat!(
@@ -565,7 +565,7 @@ impl ToolSession {
                         )),
                         name_arg, eid, ename
                     ),
-                ));
+                ))?;
             }
         }
         // The note that let the name through is the separate verdict on the
@@ -594,6 +594,9 @@ impl ToolSession {
                 .into(),
             ));
         }
+        // The sentence of a conversational edit that its section does not contain. A new
+        // entity is derived from it; an existing one keeps the provenance it has.
+        let mut missing: Option<SourceRef> = None;
         let mention_ref = if has_mention {
             let section = mention["section"].as_str().unwrap_or_default();
             let quote = mention["quote"].as_str().unwrap_or_default();
@@ -609,7 +612,7 @@ impl ToolSession {
                     ));
                 }
             }
-            let quote = self.check_quote(&doc, &sec, quote).map_err(|e| {
+            let found = self.quoted(doc, sec, quote).map_err(|e| {
                 // An entity named only by a heading enters from nothing: say so,
                 // so the model stops looking for another way to mint it.
                 // Mirrors docs/compiler/graph.md#validation-gates.
@@ -619,15 +622,17 @@ impl ToolSession {
                     e
                 }
             })?;
-            Some(SourceRef {
-                doc,
-                section: sec,
-                quote,
-            })
+            match found {
+                Quoted::Found(source) => Some(source),
+                Quoted::Missing(source) => {
+                    missing = Some(source);
+                    None
+                }
+            }
         } else {
             None
         };
-        let provenance = if has_derived {
+        let mut provenance = if has_derived {
             Some(self.parse_derived(&args["provenance"])?)
         } else {
             None
@@ -637,10 +642,21 @@ impl ToolSession {
             Some(p) => Some(self.check_parent(None, &p)?),
             None => None,
         };
-        let attributes = if args["attributes"].is_null() {
+        if let Some(source) = &missing {
+            provenance = Some(Provenance::unquoted(
+                parent.iter().cloned().collect(),
+                source,
+            ));
+        }
+        let mut attributes = if args["attributes"].is_null() {
             Vec::new()
         } else {
-            self.parse_attributes(&args["attributes"], mention_ref.as_ref())?
+            let own = mention_ref.clone().map(Provenance::Quote).or_else(|| {
+                missing
+                    .as_ref()
+                    .map(|source| Provenance::unquoted(Vec::new(), source))
+            });
+            self.parse_attributes(&args["attributes"], own.as_ref())?
         };
 
         // Lookup before create: the natural key may already exist in the graph or in
@@ -697,7 +713,7 @@ impl ToolSession {
                     named.extend(words(&a));
                 }
                 if !named.is_empty() && named.is_disjoint(&words(&m.quote)) {
-                    return Err(ToolError::new(
+                    self.gate(ToolError::new(
                         "mention-unnamed",
                         format!(
                             include_str!(concat!(
@@ -706,7 +722,7 @@ impl ToolSession {
                             )),
                             name_arg
                         ),
-                    ));
+                    ))?;
                 }
             }
         }
@@ -729,7 +745,7 @@ impl ToolSession {
                 })
                 .map(|(id, _)| id);
             if let Some(tid) = twin {
-                return Err(ToolError::new(
+                self.gate(ToolError::new(
                     "parentless-twin",
                     format!(
                         include_str!(concat!(
@@ -743,10 +759,14 @@ impl ToolSession {
                         parent.as_deref().unwrap_or(""),
                         name_arg
                     ),
-                ));
+                ))?;
             }
         }
         if let Some(id) = existing {
+            if let Some(source) = &missing {
+                self.kept_provenance(&id, source, args)?;
+            }
+            own_attributes(&mut attributes, &id);
             if let Some(p) = &parent {
                 self.staged_parents.insert(id.clone(), p.clone());
             }
@@ -767,8 +787,17 @@ impl ToolSession {
             })?;
             return Ok(json!({"id": id, "created": false}));
         }
-        let id = self.snapshot.mint_entity_id(&name_arg, &self.taken_ids);
+        // A create under a deleted entity's natural key brings that entity back.
+        // Mirrors docs/compiler/graph.md#tombstones.
+        let revived = self
+            .snapshot
+            .revivable_entity(&name_arg, &scope, parent.as_deref())
+            .filter(|id| !self.taken_ids.contains(id));
+        let back = revived.is_some();
+        let id =
+            revived.unwrap_or_else(|| self.snapshot.mint_entity_id(&name_arg, &self.taken_ids));
         self.taken_ids.insert(id.clone());
+        own_attributes(&mut attributes, &id);
         let entity = Entity {
             name: name_arg,
             aliases: Self::str_list(args, "aliases"),
@@ -788,7 +817,11 @@ impl ToolSession {
             id: id.clone(),
             entity,
         })?;
-        Ok(json!({"id": id, "created": true}))
+        let mut reply = json!({"id": id, "created": true});
+        if back {
+            reply["revived"] = json!(true);
+        }
+        Ok(reply)
     }
 
     pub(super) fn update_entity_tool(&mut self, args: &Value) -> Result<Value, ToolError> {
@@ -800,7 +833,7 @@ impl ToolSession {
         if let Some(n) = &name {
             if let Some(why) = junk_name(n) {
                 if !self.proper_name_in_docs(n) {
-                    return Err(ToolError::new("junk-name", format!("`{}` {}", n, why)));
+                    self.gate(ToolError::new("junk-name", format!("`{}` {}", n, why)))?;
                 }
             }
         }
@@ -820,11 +853,13 @@ impl ToolSession {
                     .get(&rid)
                     .and_then(|e| e.mentions.first().cloned())
             });
-        let attributes = if args["attributes"].is_null() {
+        let mut attributes = if args["attributes"].is_null() {
             Vec::new()
         } else {
-            self.parse_attributes(&args["attributes"], first_mention.as_ref())?
+            let own = first_mention.map(Provenance::Quote);
+            self.parse_attributes(&args["attributes"], own.as_ref())?
         };
+        own_attributes(&mut attributes, &rid);
         if let Some(p) = &parent {
             self.staged_parents.insert(rid.clone(), p.clone());
         }
@@ -880,7 +915,7 @@ impl ToolSession {
                 }
             }
         }
-        if !refs.is_empty() {
+        if !refs.is_empty() && !self.open() {
             return Err(ToolError::new(
                 "still-referenced",
                 format!(
@@ -899,7 +934,7 @@ impl ToolSession {
             .into_iter()
             .filter(|e| e != &rid && self.parent_of(e).as_deref() == Some(rid.as_str()))
             .collect();
-        if !children.is_empty() {
+        if !children.is_empty() && !self.open() {
             return Err(ToolError::new(
                 "still-a-parent",
                 format!(
@@ -909,8 +944,22 @@ impl ToolSession {
                 ),
             ));
         }
+        // Outside a batch the children move to the entity's parent, and what names the
+        // entity comes back as follow-ups.
+        // Mirrors docs/compiler/follow-ups.md#what-an-edit-refuses.
+        let mut reply = json!({"id": rid, "deleted": true});
+        if !children.is_empty() {
+            let parent = self.parent_of(&rid);
+            for child in &children {
+                match &parent {
+                    Some(p) => self.staged_parents.insert(child.clone(), p.clone()),
+                    None => self.staged_parents.remove(child),
+                };
+            }
+            reply["moved"] = json!({"children": children, "to": parent});
+        }
         self.stage(Op::DeleteEntity { id: rid, reason })?;
-        Ok(json!({"deleted": true}))
+        Ok(reply)
     }
 
     pub(super) fn merge_entities_tool(&mut self, args: &Value) -> Result<Value, ToolError> {
@@ -1017,11 +1066,11 @@ impl ToolSession {
         }
         // All members share one current parent, staged moves counted: a
         // grouping never crosses levels, and it takes that parent.
-        let parent = self.parent_of(&members[0]);
+        let mut parent = self.parent_of(&members[0]);
         if let Some(other) = members.iter().find(|m| self.parent_of(m) != parent) {
             let level =
                 |p: &Option<String>| p.clone().unwrap_or_else(|| "the scope root".to_string());
-            return Err(ToolError::new(
+            self.gate(ToolError::new(
                 "cross-level",
                 format!(
                     include_str!(concat!(
@@ -1033,7 +1082,10 @@ impl ToolSession {
                     other,
                     level(&self.parent_of(other))
                 ),
-            ));
+            ))?;
+            // The grouping sits where all of its members already are.
+            let parents: Vec<Option<String>> = members.iter().map(|m| self.parent_of(m)).collect();
+            parent = self.common_parent(&parents);
         }
         let scope = self
             .scope_of(&members[0])
@@ -1042,13 +1094,13 @@ impl ToolSession {
             .iter()
             .find(|m| self.scope_of(m).as_deref() != Some(scope.as_str()))
         {
-            return Err(ToolError::new(
+            self.gate(ToolError::new(
                 "scope-mismatch",
                 format!(
                     include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-entities/a-grouping-never-crosses-a-scope-is-2cf46.md")),
                     members[0], scope, other
                 ),
-            ));
+            ))?;
         }
         // The near-duplicate gate, as upsert_entity: a lookalike of an existing
         // area reuses that entity, and an exact name is that entity already.
@@ -1097,7 +1149,7 @@ impl ToolSession {
                     name_arg, eid, ename
                 )
             };
-            return Err(ToolError::new("near-duplicate", message));
+            self.gate(ToolError::new("near-duplicate", message))?;
         }
         // One changeset: the create and every move, or nothing.
         if self.staged.len() + members.len() + 1 > self.mutation_limit {
@@ -1204,7 +1256,7 @@ impl ToolSession {
             return Err(self.unknown_entity_error(&id));
         };
         let derived = matches!(e.provenance, Some(Provenance::Derived { .. }));
-        if !e.mentions.is_empty() || !derived {
+        if (!e.mentions.is_empty() || !derived) && !self.open() {
             return Err(ToolError::new(
                 "stated-entity",
                 format!(
@@ -1219,7 +1271,7 @@ impl ToolSession {
             ));
         }
         let refs = self.snapshot.requirements_referencing(&rid);
-        if !refs.is_empty() {
+        if !refs.is_empty() && !self.open() {
             return Err(ToolError::new(
                 "not-a-grouping",
                 format!(
@@ -1239,11 +1291,29 @@ impl ToolSession {
             parent: None,
             children: Vec::new(),
         })?;
-        Ok(json!({
+        let mut reply = json!({
             "dissolved": rid,
             "parent": parent,
             "children": children,
             "note": "a redirect to the parent stays; anything holding the old id resolves there",
-        }))
+        });
+        if !refs.is_empty() {
+            reply["requirements"] = json!(refs);
+        }
+        if parent.is_none() {
+            reply["note"] = json!("it had no parent, so the old id names nothing now");
+        }
+        Ok(reply)
+    }
+}
+
+// An attribute whose quote did not locate is derived from the entity that carries it.
+fn own_attributes(attributes: &mut [Attribute], owner: &str) {
+    for a in attributes {
+        if let Provenance::Derived { from, .. } = &mut a.provenance {
+            if from.is_empty() {
+                from.push(owner.to_string());
+            }
+        }
     }
 }

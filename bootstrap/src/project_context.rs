@@ -38,15 +38,7 @@ pub fn local(root: &Path) -> Result<Value, String> {
         // Git interprets its own standard metadata, including linked worktrees. A
         // read never runs a repository's configured monitor, never takes optional
         // locks, and gives up at its limit (docs/frontends/mcp.md#project-integration-context).
-        let git = |args: &[&str]| -> Option<String> {
-            let mut command = std::process::Command::new("git");
-            command
-                .env("GIT_OPTIONAL_LOCKS", "0")
-                .args(["-c", "core.fsmonitor=false", "-C"])
-                .arg(root)
-                .args(args);
-            output_within(command, GIT_LIMIT)
-        };
+        let git = |args: &[&str]| crate::git::text(root, args);
         let branch = git(&["symbolic-ref", "--quiet", "--short", "HEAD"]);
         let remote = git(&["config", "--get", "remote.origin.url"]);
         let repository = remote.as_deref().and_then(github_url);
@@ -68,43 +60,6 @@ pub fn local(root: &Path) -> Result<Value, String> {
             }))}),
         )
     }
-}
-
-#[cfg(not(target_arch = "wasm32"))]
-const GIT_LIMIT: std::time::Duration = std::time::Duration::from_secs(5);
-
-// A successful command's trimmed stdout, or None on failure or past the limit.
-#[cfg(not(target_arch = "wasm32"))]
-fn output_within(mut command: std::process::Command, limit: std::time::Duration) -> Option<String> {
-    use std::io::Read;
-    use std::process::Stdio;
-    let mut child = command
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::null())
-        .spawn()
-        .ok()?;
-    let mut stdout = child.stdout.take()?;
-    let reader = std::thread::spawn(move || {
-        let mut bytes = Vec::new();
-        stdout.read_to_end(&mut bytes).map(|_| bytes)
-    });
-    let started = std::time::Instant::now();
-    let status = loop {
-        if let Some(status) = child.try_wait().ok()? {
-            break status;
-        }
-        if started.elapsed() >= limit {
-            let _ = child.kill();
-            let _ = child.wait();
-            return None;
-        }
-        std::thread::sleep(std::time::Duration::from_millis(10));
-    };
-    let bytes = reader.join().ok()?.ok()?;
-    status
-        .success()
-        .then(|| String::from_utf8_lossy(&bytes).trim().to_owned())
 }
 
 // Publish only a canonical GitHub URL. Never echo remote credentials or query data.
@@ -212,19 +167,20 @@ mod tests {
     #[test]
     #[cfg(unix)]
     fn a_command_past_its_limit_yields_nothing() {
+        use crate::git::output_within;
         let mut command = std::process::Command::new("sh");
         command.args(["-c", "sleep 5; echo late"]);
         let started = std::time::Instant::now();
         assert_eq!(
-            output_within(command, std::time::Duration::from_millis(100)),
+            output_within(command, std::time::Duration::from_millis(100), None),
             None
         );
         assert!(started.elapsed() < std::time::Duration::from_secs(3));
         let mut command = std::process::Command::new("sh");
         command.args(["-c", "echo ok"]);
         assert_eq!(
-            output_within(command, std::time::Duration::from_secs(5)).as_deref(),
-            Some("ok")
+            output_within(command, std::time::Duration::from_secs(5), None).as_deref(),
+            Some("ok\n".as_bytes())
         );
     }
 

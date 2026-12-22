@@ -97,6 +97,14 @@ pub struct ToolSession {
     // Mirrors docs/compiler/goals/generate.md#file-and-command-tools.
     #[serde(default)]
     pub(super) file_hashes: std::collections::BTreeMap<String, String>,
+    // What a violated gate does: a batch refuses the mutation, a conversational edit
+    // applies it. Mirrors docs/compiler/graph.md#validation-gates.
+    #[serde(default)]
+    pub policy: crate::store::EditPolicy,
+    // The gate messages of the current call that did not refuse it.
+    // Mirrors docs/compiler/follow-ups.md#edit-replies.
+    #[serde(default)]
+    pub(super) advice: Vec<Value>,
 }
 
 // A begin_binding or begin_generation reply to a session whose opening prompt
@@ -165,6 +173,35 @@ impl ToolSession {
             lint: Default::default(),
             opening_contracts: false,
             file_hashes: Default::default(),
+            policy: Default::default(),
+            advice: Vec::new(),
+        }
+    }
+
+    // A session whose writes are conversational edits.
+    pub fn conversational(mut self) -> ToolSession {
+        self.policy = crate::store::EditPolicy::Open;
+        self
+    }
+
+    pub(super) fn open(&self) -> bool {
+        self.policy.open()
+    }
+
+    // A gate that protects the graph from a weak extraction. A batch is refused. A
+    // conversational edit goes on, and the reply carries the message as advice.
+    pub(super) fn gate(&mut self, error: ToolError) -> Result<(), ToolError> {
+        if !self.open() {
+            return Err(error);
+        }
+        self.advise(&error.rule, &error.message);
+        Ok(())
+    }
+
+    pub(super) fn advise(&mut self, rule: &str, message: &str) {
+        let entry = json!({"rule": rule, "message": message.trim_end()});
+        if !self.advice.contains(&entry) {
+            self.advice.push(entry);
         }
     }
 
@@ -235,6 +272,7 @@ impl ToolSession {
             tokens_source,
             all_or_nothing: false,
             rebased_from: None,
+            policy: self.policy,
             base: Some(Box::new(self.snapshot.clone())),
             actor: serde_json::to_value(&self.caller).ok(),
             work_id: None,

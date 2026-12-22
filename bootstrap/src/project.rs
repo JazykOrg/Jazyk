@@ -252,6 +252,7 @@ pub struct Project {
     pub llm: LlmSettings,
     pub acp: AcpSettings,
     pub linting: Linting,
+    pub authority: Authority,
     pub executors: Executors,
     // When set (ad-hoc `jazyk compile <paths>` with no jazyk.toml), these files are used
     // directly instead of resolving the docs glob.
@@ -279,10 +280,62 @@ impl Default for Project {
             llm: LlmSettings::default(),
             acp: AcpSettings::default(),
             linting: Linting::default(),
+            authority: Authority::default(),
             executors: Executors::default(),
             explicit_files: None,
             set_docs: None,
         }
+    }
+}
+
+// Who writes a set's documents: the agent, or a person whose documents get suggestions.
+// Mirrors docs/compiler/authority.md#settings.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Authority {
+    human: bool,
+    // The patterns of each override and whether a person owns what they select. The last
+    // one that selects a document decides.
+    paths: Vec<(Vec<String>, bool)>,
+}
+
+impl Authority {
+    fn from_settings(settings: &toml::Value) -> Authority {
+        let human = |v: &toml::Value| {
+            v.get("authority")
+                .and_then(toml::Value::as_str)
+                .map(|a| a == "human")
+        };
+        Authority {
+            human: human(settings).unwrap_or(false),
+            paths: settings
+                .get("authority_paths")
+                .and_then(toml::Value::as_array)
+                .into_iter()
+                .flatten()
+                .filter_map(|entry| {
+                    let patterns = entry
+                        .get("paths")?
+                        .as_array()?
+                        .iter()
+                        .filter_map(|p| p.as_str().map(str::to_string))
+                        .collect();
+                    Some((patterns, human(entry)?))
+                })
+                .collect(),
+        }
+    }
+
+    pub fn is_human(&self, doc: &str) -> bool {
+        self.paths
+            .iter()
+            .rev()
+            .find(|(patterns, _)| crate::document_sets::included(patterns, doc))
+            .map_or(self.human, |(_, human)| *human)
+    }
+
+    // Whether a person owns any document of the set.
+    pub fn any_human(&self) -> bool {
+        self.human || self.paths.iter().any(|(_, human)| *human)
     }
 }
 
@@ -494,6 +547,7 @@ impl Project {
         if let Some(v) = t.array("linting.rules.errors") {
             p.linting.errors = v;
         }
+        p.authority = Authority::from_settings(settings);
         p
     }
 

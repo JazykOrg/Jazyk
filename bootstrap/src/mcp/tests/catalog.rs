@@ -284,6 +284,7 @@ fn reader_serving_lists_only_the_read_tools() {
             .copied()
             .chain(std::iter::once("project_context"))
             .chain(crate::agent_workflows::TOOLS)
+            .chain(["trace", "follow_ups"])
             .chain(["open_work", "read_open_work"])
             .map(str::to_string)
             .collect::<Vec<_>>()
@@ -327,6 +328,8 @@ fn project_reader_keeps_read_only_instructions_and_set_discovery() {
             || name == "project_context"
             || name == "open_work"
             || name == "read_open_work"
+            || name == "trace"
+            || name == "follow_ups"
             || crate::tools::READ_TOOLS.contains(&name.as_str())
     ));
     #[cfg(all(feature = "native-documents", not(target_arch = "wasm32")))]

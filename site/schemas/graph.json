@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://jazyk.org/schemas/graph.json",
   "title": "Jazyk Graph Store",
-  "description": "Definitions for the files of one set directory (.jazyk/<set-id>/), store version 7.\nCommitted, at the top of the set directory: the current graph, its decisions, its\nsources, and the ledger. No work, history, or generation is committed.\n- store.yaml is one status object (the store version)\n- graph/entities/<file id>.yaml is one entity\n- graph/requirements/<file id>.yaml is one requirement\n- graph/criteria/<file id>.yaml is one criterion\n- graph/views/<file id>.yaml is one curated view\n- graph/diagnostics/<file id>.yaml is one diagnostic\n- graph/redirects/<file id>.yaml is one redirect\n- graph/decisions/lookalikes/<pair>.yaml is one lookalikeVerdict\n- graph/decisions/pairs/<pair>.yaml is one pairDecision\n- graph/decisions/reviews/<file id>.yaml is one reviewDecision\n- graph/decisions/conformance/<file id>.yaml is one conformanceDecision\n- graph/decisions/structure/<file id>.yaml is one structureDecision\n- sources/<mirrored doc path>.yaml is one docRecord per source document\nLocal, under local/ (never committed):\n- local/build.yaml is one buildState object\n- local/journal/g<generation>.yaml is one journalEntry per generation\nDerived, under derived/ (never committed, rebuilt from the committed files):\n- derived/graph/relationships/<file id>.yaml is one relationship\n- derived/graph/state-machines/<file id>.yaml is one stateMachine\nEvery file starts with two comment lines naming its kind and its schema. Every node\nfile then starts with the node's `id`. No committed file holds a generation, a\ngeneration marker, or a record cause: those are read from the local journal. An\nentity file omits the mentions requirements add by reference.\nA file id is the node id, `:` written as `~` and `/` as `+`, every byte outside\nlowercase ASCII letters, digits, `-`, `_`, and `.` (and a leading `.`) as `%XX`.\nA file id over 180 bytes is shortened to 160 bytes, `%~`, and a 16-digit hash; the\nload then reads the full id from the file's `id`.\nGoals and the change records behind them are computed from these files and the\ndocuments by every derivation and never stored; goal ids appear only in journal\nentries.",
+  "description": "Definitions for the files of one set directory (.jazyk/<set-id>/), store version 7.\nCommitted, at the top of the set directory: the current graph, its decisions, its\nsources, and the ledger. No work, history, or generation is committed.\n- store.yaml is one status object (the store version)\n- graph/entities/<file id>.yaml is one entity\n- graph/requirements/<file id>.yaml is one requirement\n- graph/criteria/<file id>.yaml is one criterion\n- graph/views/<file id>.yaml is one curated view\n- graph/diagnostics/<file id>.yaml is one diagnostic\n- graph/redirects/<file id>.yaml is one redirect\n- graph/decisions/lookalikes/<pair>.yaml is one lookalikeVerdict\n- graph/decisions/pairs/<pair>.yaml is one pairDecision\n- graph/decisions/reviews/<file id>.yaml is one reviewDecision\n- graph/decisions/conformance/<file id>.yaml is one conformanceDecision\n- graph/decisions/structure/<file id>.yaml is one structureDecision\n- graph/decisions/dismissed/<file id>.yaml is one dismissal\n- graph/tombstones/<file id>.yaml is one tombstone\n- gen/links/<file id>.yaml is one link\n- gen/components/<file id>.yaml is one componentMapping\n- sources/<mirrored doc path>.yaml is one docRecord per source document\nLocal, under local/ (never committed):\n- local/build.yaml is one buildState object\n- local/journal/g<generation>.yaml is one journalEntry per generation\nDerived, under derived/ (never committed, rebuilt from the committed files):\n- derived/graph/relationships/<file id>.yaml is one relationship\n- derived/graph/state-machines/<file id>.yaml is one stateMachine\nEvery file starts with two comment lines naming its kind and its schema. Every node\nfile then starts with the node's `id`. No committed file holds a generation, a\ngeneration marker, or a record cause: those are read from the local journal. An\nentity file omits the mentions requirements add by reference.\nA file id is the node id, `:` written as `~` and `/` as `+`, every byte outside\nlowercase ASCII letters, digits, `-`, `_`, and `.` (and a leading `.`) as `%XX`.\nA file id over 180 bytes is shortened to 160 bytes, `%~`, and a 16-digit hash; the\nload then reads the full id from the file's `id`.\nGoals and the change records behind them are computed from these files and the\ndocuments by every derivation and never stored; goal ids appear only in journal\nentries.",
   "x-files": {
     "store": "status",
     "lookalike": "lookalikeVerdict",
@@ -12,6 +12,10 @@
     "structure": "structureDecision",
     "input": "inputDecision",
     "curation": "curationDecision",
+    "dismissed": "dismissal",
+    "tombstone": "tombstone",
+    "link": "link",
+    "component": "componentMapping",
     "entity": "entity",
     "requirement": "requirement",
     "criterion": "criterion",
@@ -2104,6 +2108,202 @@
             "type": "string"
           },
           "description": "Node ids the query matched when reviewed"
+        }
+      }
+    },
+    "dismissal": {
+      "description": "One graph/decisions/dismissed/<id>.yaml file: a follow-up accepted as it is. Lapses when what the follow-up is about changes. See follow-ups.md#dismissing",
+      "type": "object",
+      "required": [
+        "id",
+        "reason",
+        "hash"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The follow-up id"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "hash": {
+          "type": "string",
+          "description": "The hash of what the follow-up was about"
+        }
+      }
+    },
+    "tombstone": {
+      "description": "One graph/tombstones/<id>.yaml file: a deleted node something still names, or a document still states. See graph.md#tombstones",
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The deleted node's id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "entity",
+            "requirement",
+            "criterion",
+            "view"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "description": "The entity's name, the statement, or the view's title"
+        },
+        "scope": {
+          "type": "string",
+          "description": "An entity's scope when it is not the default"
+        },
+        "parent": {
+          "type": "string",
+          "description": "An entity's parent"
+        },
+        "viewKind": {
+          "type": "string",
+          "description": "A view's kind"
+        },
+        "requirement": {
+          "type": "string",
+          "description": "A criterion's requirement"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why it was deleted"
+        },
+        "sources": {
+          "type": "array",
+          "description": "The sentences it was quoted from, after a conversational edit",
+          "items": {
+            "$ref": "#/definitions/sourceRef"
+          }
+        }
+      }
+    },
+    "link": {
+      "description": "One gen/links/<id>.yaml file: one piece of intent and the files and tests that carry it. Names either doc or requirement. See trace.md#links",
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^lnk:"
+        },
+        "doc": {
+          "type": "string",
+          "description": "Document path relative to the project root"
+        },
+        "section": {
+          "type": "string",
+          "description": "Absent when the link stands for the whole document"
+        },
+        "quote": {
+          "type": "string",
+          "description": "The one sentence the link stands for"
+        },
+        "requirement": {
+          "type": "string",
+          "description": "Requirement id"
+        },
+        "intentHash": {
+          "type": "string",
+          "description": "The hash of the anchored text or statement at confirmation"
+        },
+        "files": {
+          "type": "object",
+          "description": "Each path to the hash of its content at confirmation",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "hash"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "hash": {
+                "type": "string"
+              },
+              "result": {
+                "type": "string",
+                "enum": [
+                  "pass",
+                  "fail"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "agent",
+                  "jazyk"
+                ],
+                "description": "Who ran the test"
+              }
+            }
+          }
+        },
+        "refines": {
+          "type": "array",
+          "description": "The anchors this one elaborates",
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "suggestion": {
+          "type": "string",
+          "description": "The diagnostic whose suggested text the link stands on"
+        },
+        "authored": {
+          "type": "string",
+          "description": "The hash of text an agent wrote into a document a person owns"
+        }
+      }
+    },
+    "componentMapping": {
+      "description": "One gen/components/<id>.yaml file: the source paths one component owns. See trace.md#components",
+      "type": "object",
+      "required": [
+        "id",
+        "paths"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "An entity id, or a design section as doc.md#section"
+        },
+        "name": {
+          "type": "string",
+          "description": "What the component was called when it was mapped"
+        },
+        "paths": {
+          "type": "array",
+          "description": "Glob patterns relative to the project root",
+          "items": {
+            "type": "string"
+          }
         }
       }
     }

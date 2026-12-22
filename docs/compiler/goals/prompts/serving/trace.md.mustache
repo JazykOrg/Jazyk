@@ -1,0 +1,378 @@
+<!--
+Purpose: tell an agent that implements a feature what its change left open between the
+documents and the code, and answer the `trace`, `sync`, `follow_ups`, and `dismiss` calls.
+Nothing here stops the agent, so each text names one fact or one action.
+Used by: bootstrap/src/trace/, which picks the sections by the follow-up's kind or by what
+an item of a call got wrong.
+This is a fragment bundle. A `-note` section says what is wrong, and a `-do` section names
+the repair. Notes and errors are parts of a sentence: none starts with a capital letter or
+ends with a period. Lists of names are cut to three, so no text counts on a singular.
+-->
+<!-- and-more -->
+{{{named}}} and {{{count}}} more
+
+<!-- did-you-mean -->
+did you mean {{{name}}}?
+
+<!-- name-one -->
+name one of: {{{choices}}}
+
+<!-- unknown-base -->
+git knows no commit `{{{base}}}`: pass a branch, a tag, or a commit
+
+<!-- git-failed -->
+git did not answer, so the change is unknown: try again
+
+<!-- base-without-git -->
+this project is not in a git repository, so there is no base to name: leave `base` out
+
+<!-- base-last-sync -->
+last sync
+
+<!-- first-look -->
+the first look at a project without git: from now on the change is what differs from this moment
+
+<!-- no-document-set -->
+this project selects no documents yet: set one up with init_project or save_document_set
+
+<!-- intent-changed-note -->
+{{{place}}} changed and its code did not: {{{files}}}
+
+<!-- intent-changed-do -->
+check the code against the text, then sync confirm this id, or change the code
+
+<!-- intent-changed-both-note -->
+{{{place}}} and its code both changed, and nobody confirmed that they agree: {{{files}}}
+
+<!-- intent-changed-both-do -->
+sync with confirm: change once the code implements the new text
+
+<!-- quote-changed-note -->
+{{{place}}} no longer says the linked sentence
+
+<!-- quote-changed-do -->
+sync a link from the sentence as it reads now, and unlink this one
+
+<!-- quote-changed-near-do -->
+if {{{files}}} implements "{{{sentence}}}", sync confirm this id to link it to that sentence; otherwise unlink it
+
+<!-- gone-requirement -->
+{{{id}}} ("{{{name}}}")
+
+<!-- intent-gone-note -->
+{{{place}}} is gone, and code still implements it: {{{files}}}
+
+<!-- intent-gone-do -->
+sync a link from the text the code implements now and unlink this one, or remove the code
+
+<!-- code-gone-note -->
+linked files are gone: {{{files}}}
+
+<!-- code-gone-do -->
+sync a link to the file that implements it now, or unlink this one
+
+<!-- code-gone-near-do -->
+sync a link to the file that implements it now, maybe {{{file}}}, or unlink this one
+
+<!-- failing-test-note -->
+a test of {{{place}}} failed when it last ran: {{{tests}}}
+
+<!-- failing-test-do -->
+fix the code or the test, run it, and sync the new result
+
+<!-- untested-note -->
+no test is linked for {{{place}}}: {{{files}}}
+
+<!-- untested-do -->
+sync the test that checks it with its result; nothing to do when none is worth writing
+
+<!-- bound-changed-note -->
+its statement or its sentence changed since code was bound to it: {{{files}}}
+
+<!-- bound-changed-do -->
+check the code, then sync a link from its section to the files, or bind it again
+
+<!-- bound-code-gone-do -->
+sync a link from its section to the file that implements it now, or bind it again
+
+<!-- bound-failing-do -->
+fix the code or the test, then run the test again with run_tests or jazyk test
+
+<!-- unlinked-change-note -->
+changed, and no link or component says what for: {{{files}}}
+
+<!-- unlinked-change-do -->
+sync a link from the section each file implements, or map the folder to a component
+
+<!-- stated-owner-do -->
+{{{section}}} gives {{{path}}} to {{{component}}}: sync components with that pair
+
+<!-- stated-owner-itself-do -->
+{{{section}}} names {{{path}}} as its own: sync components with that pair
+
+<!-- unmapped-code-note -->
+new source folder that no component maps: {{{files}}}
+
+<!-- unmapped-code-do -->
+sync components with the component that owns it, by entity or design section; when no design document describes it yet, describe it there first
+
+<!-- unimplemented-note -->
+new text without linked code: {{{sections}}}
+
+<!-- unimplemented-do -->
+sync links for the parts you implemented; dismiss this id with a reason when the text needs no code
+
+<!-- mapping-empty-note -->
+its mapping matches no file: {{{paths}}}
+
+<!-- mapping-empty-do -->
+sync components with the paths it owns now, and unlink the old ones
+
+<!-- lost-component-note -->
+{{{component}}} is gone, and a mapping still gives it {{{paths}}}
+
+<!-- lost-component-do -->
+sync components with the component that owns the paths now, and unlink this one
+
+<!-- unmapped-component-note -->
+{{{sections}}} names source paths for it that no mapping confirms: {{{paths}}}
+
+<!-- unmapped-component-do -->
+sync components: component {{{component}}}, paths {{{paths}}}
+
+<!-- stated-path-missing-note -->
+names paths that are not in the project: {{{paths}}}
+
+<!-- stated-path-missing-do -->
+correct the document, or create the path
+
+<!-- stated-path-missing-near-do -->
+correct the document, maybe to {{{path}}}, or create the path
+
+<!-- unallocated-note -->
+changed, and no mapped component carries what it states about {{{entities}}}
+
+<!-- unallocated-do -->
+sync a link from it to its code, or map the component that owns the code
+
+<!-- dependency-rule-note -->
+line {{{line}}} uses {{{to}}}, and {{{stated}}} says "{{{rule}}}"
+
+<!-- dependency-rule-do -->
+remove the dependency, or change the rule where it is stated
+
+<!-- rejected-note -->
+a person declined the text {{{files}}} implements for {{{place}}}
+
+<!-- rejected-do -->
+remove the code and unlink this id, or link the code to text that stands
+
+<!-- pending-suggestion-note -->
+a suggestion for {{{place}}} waits for a person
+
+<!-- pending-suggestion-do -->
+nothing for the agent: a person answers it, e.g. with jazyk answer {{{id}}}
+
+<!-- review-intent-note -->
+an agent wrote this text into a document a person owns
+
+<!-- review-intent-do -->
+nothing for the agent: a person reads it, then edits the section or dismisses this id
+
+<!-- authored-by -->
+a person owns these documents, and their text changed: {{{sections}}}. If you wrote any of it, sync the sections as authored so the person can review them. Asked once.
+
+<!-- suggestion-message -->
+{{{place}}} could say: {{{text}}}
+
+<!-- suggestion-message-reason -->
+{{{place}}} could say: {{{text}}} Reason: {{{reason}}}
+
+<!-- suggestion-question -->
+Add this text to {{{place}}}?
+
+<!-- suggestion-accept -->
+Add the text
+
+<!-- suggestion-reject -->
+Leave the document as it is
+
+<!-- suggestion-needs-text -->
+the suggestion has no `text`
+
+<!-- because-commit -->
+changed together in one small commit
+
+<!-- because-commits -->
+changed together in {{{count}}} commits
+
+<!-- because-name -->
+its name says "{{{word}}}"
+
+<!-- because-heading -->
+the heading says "{{{word}}}"
+
+<!-- traces-nothing -->
+{{{name}}} names no document, section, source file, or folder of this project
+
+<!-- traces-nothing-near -->
+{{{name}}} names no document, section, source file, or folder of this project; near it: {{{near}}}
+
+<!-- no-such-argument -->
+sync takes no `{{{name}}}`
+
+<!-- no-such-key -->
+the item takes no `{{{name}}}`
+
+<!-- not-an-object -->
+the item is an object with {{{keys}}}
+
+<!-- missing-key -->
+the item has no `{{{key}}}`
+
+<!-- no-such-document -->
+no document {{{name}}}
+
+<!-- unselected-document -->
+the file exists and no document set selects it: add it with save_document_set
+
+<!-- several-documents -->
+{{{name}}} fits several documents
+
+<!-- no-such-section -->
+{{{document}}} has no section {{{name}}}
+
+<!-- several-sections -->
+{{{name}}} fits several sections
+
+<!-- quote-missing -->
+{{{place}}} does not contain the quote
+
+<!-- quote-missing-near -->
+quote the sentence as it reads there: "{{{sentence}}}"
+
+<!-- quote-missing-repair -->
+copy the sentence from the document as it reads now
+
+<!-- several-quotes -->
+several sections of {{{document}}} contain the quote
+
+<!-- entity-as-intent -->
+{{{name}}} is an entity, and a link starts at text
+
+<!-- entity-as-intent-repair -->
+name the section the code implements, or give the entity its paths under components
+
+<!-- no-such-requirement -->
+no requirement {{{name}}}
+
+<!-- no-such-requirement-repair -->
+name the section that states it; trace shows what each section holds
+
+<!-- no-such-link -->
+no link {{{name}}}
+
+<!-- nothing-linked -->
+nothing is linked at {{{place}}}
+
+<!-- several-links -->
+several links stand at {{{place}}}
+
+<!-- link-lacks-file -->
+{{{id}}} does not name {{{file}}}
+
+<!-- row-not-link -->
+{{{name}}} was bound through the ledger and has no link
+
+<!-- row-not-link-repair -->
+sync a link from its section to the files, or bind it again
+
+<!-- no-such-file -->
+no file {{{name}}}
+
+<!-- outside-project -->
+{{{name}}} is outside this project
+
+<!-- own-file -->
+{{{name}}} is one of jazyk's own files
+
+<!-- document-as-file -->
+{{{name}}} is a document, not code
+
+<!-- document-as-file-repair -->
+record how two documents relate under refines
+
+<!-- folder-as-file -->
+{{{name}}} is a folder
+
+<!-- folder-as-file-repair -->
+name its files, or give {{{name}}}/** to a component under components
+
+<!-- link-needs-files -->
+the link names no `files` and no `tests`
+
+<!-- bad-result -->
+a test result is pass or fail, not {{{name}}}
+
+<!-- no-such-component -->
+no entity or design section {{{name}}}
+
+<!-- no-such-component-repair -->
+name the design section that describes the component, e.g. docs/architecture.md#/calendar
+
+<!-- several-components -->
+{{{name}}} fits several components
+
+<!-- component-needs-paths -->
+the component has no `paths`
+
+<!-- bad-pattern -->
+{{{name}}} is not a path pattern: {{{why}}}
+
+<!-- confirm-code-gone -->
+the link names files that are gone: {{{files}}}
+
+<!-- confirm-intent-gone -->
+{{{place}}} is gone, so there is nothing to confirm
+
+<!-- confirm-quote-gone -->
+{{{place}}} no longer says the linked sentence, nor one like it
+
+<!-- confirm-rejected -->
+a person declined the text this link stands on
+
+<!-- authored-needs-section -->
+{{{name}}} is not a document section
+
+<!-- authored-own -->
+the agent owns {{{document}}}, so nobody has to review it
+
+<!-- bad-severity -->
+severity is error, warning, or info, not {{{name}}}
+
+<!-- unknown-kind -->
+no follow-up kind {{{name}}}; the kinds are {{{kinds}}}
+
+<!-- dismiss-needs-id -->
+pass the `id` of the follow-up to accept
+
+<!-- dismiss-needs-reason -->
+pass a `reason`: why the follow-up is fine as it is
+
+<!-- already-dismissed -->
+somebody accepted it before
+
+<!-- nothing-dismissed -->
+nothing is dismissed under {{{id}}}
+
+<!-- goal-as-follow-up -->
+goals belong to the background compiler, and nobody has to dismiss them
+
+<!-- several-follow-ups -->
+the id fits several follow-ups: {{{ids}}}
+
+<!-- no-such-follow-up -->
+no open follow-up {{{id}}}; follow_ups lists them
+
+<!-- no-such-follow-up-near -->
+no open follow-up {{{id}}}; open ones like it: {{{near}}}

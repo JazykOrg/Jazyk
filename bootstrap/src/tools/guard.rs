@@ -217,7 +217,9 @@ impl ToolSession {
                 self.taken_ids.clone(),
             )
         });
+        self.advice.clear();
         let result = self.dispatch_inner(name, args);
+        let advice = std::mem::take(&mut self.advice);
         if let (Err(_), Some(saved)) = (&result, saved) {
             self.staged.truncate(before);
             (
@@ -230,10 +232,14 @@ impl ToolSession {
             ) = saved;
         }
         let mut v = result?;
+        if !advice.is_empty() && v.is_object() {
+            v["advice"] = json!(advice);
+        }
         // A mutating reply previews the goals the mutation will open at commit and
-        // re-renders the condensed status block.
+        // re-renders the condensed status block. A conversational edit commits at once,
+        // and its reply says what it opened.
         // Mirrors docs/compiler/reconciler.md#bubbling.
-        if self.staged.len() > before && v.is_object() {
+        if self.staged.len() > before && v.is_object() && !self.open() {
             let mut opens = crate::board::staged_opens(&self.snapshot, &self.staged[before..]);
             // A grouping or a dissolve moves children between levels, so the levels it
             // touches face the fan-out limit in the same preview.

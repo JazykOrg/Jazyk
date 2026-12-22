@@ -24,9 +24,11 @@ An anchor names one piece of intent:
   [quote](./model.md#provenance).
 - A [requirement](./model/requirement.md) id. The id is followed through merges.
 
-A call may shorten an anchor. `docs/calendar.md#reminders` names the one section whose
-reference ends in `/reminders`. A quote given with a document alone finds its section. An
-anchor that fits several sections is rejected with the candidates.
+A call may shorten an anchor. A path ending names the one document it fits. A fragment
+names the one section whose reference ends in it, or whose heading it is, so
+`calendar.md#reminders` finds `docs/calendar.md#/calendar/reminders`. A quote finds the
+one section that holds it, even when the call names another one. An anchor that fits
+several places is rejected with the candidates.
 
 ## Links
 
@@ -60,9 +62,15 @@ tests:
 - `tests`: each test file, an optional test name, the hash of the file, and the last
   result with who ran it. `agent` means the agent reported the result. `jazyk` means
   `jazyk test` or `run_tests` ran it.
-- `refines`: another anchor this one elaborates, e.g. a design section that refines a
-  product section. A link can carry `refines` without files.
+- `refines`: the anchors this one elaborates, e.g. a design section that refines a
+  product section.
 - `note`: optional, why the link holds.
+- `suggestion`: the [suggestion](./authority.md#suggestions) the text comes from, until
+  the document says it.
+- `authored`: the hash of text an agent wrote into a document a person owns
+  ([edits by hand](./authority.md#edits-by-hand)).
+
+A link can hold `refines` or `authored` without files. It then covers nothing.
 
 Links are committed with the store. A merge of two branches that changed one link keeps
 the files and the tests of both.
@@ -91,6 +99,8 @@ is never stored.
   the section with the same text, or the one place its quote still locates. It reads
   `current` there, and the next confirmation rewrites the anchor.
 - A renamed heading with unchanged text below it is such a move.
+- A linked file that is gone is followed the same way: to the file git says it was
+  renamed to, or to the one file of the same name with the recorded content.
 
 ### Coverage
 
@@ -111,37 +121,42 @@ tree did.
   `origin/main`, `origin/master`, `main`, and `master` that exists.
 - On the default branch itself the change is the commits that are not pushed yet and the
   uncommitted edits. Without an upstream it is the uncommitted edits.
+- Before the first commit everything is the change.
 - `base` names another base, e.g. the target branch in CI.
-- Every reply names the root it serves and the base it compared with. A serving bound to
-  another checkout is visible that way.
+- Every reply starts with `change`: the root it serves, the base it compared with, and
+  how many sections and files changed. A serving bound to another checkout is visible
+  that way.
 
 A changed section is a section whose own text was added or changed. Adding a paragraph
 under one heading does not mark its parent. A changed file is a source or test file that
 was added, changed, deleted, or renamed.
 
 Source files are the files a set's `source` patterns select. A set without `source`
-takes every file with a programming language, markup, or build format extension.
-Documents of any set, `.jazyk/`, and ignored files are never source files. A file is a
-test when its folder or its name says so, e.g. `tests/`, `reminder_test.go`, or
-`ReminderTest.kt`.
+takes every file with the extension of a programming, markup, style, query, or interface
+language. Configuration, data, and lock files are not source by default. Documents of
+any set, `.jazyk/`, ignored files, and the files of a nested project are never source
+files. A file is a test when its folder or its name says so, e.g. `tests/`,
+`reminder_test.go`, or `ReminderTest.kt`.
 
 ### Without git
 
 - The first `trace`, `sync`, or `follow_ups` records the hashes of the documents and
-  source files under `local/sync.yaml`. The change is what differs from them.
+  source files in `.jazyk/local/sync.yaml`, and its `change` carries a note that says
+  so. The change is what differs from them.
 - A `sync` moves a section or a file out of the change once no follow-up of the change
   names it.
 - The file is local. It is never committed.
+- A project that its enclosing repository ignores counts as one without git.
 
 ## Trace tool
 
 `trace({paths?, query?, suggest?, base?, cursor?})` is a read. It takes documents,
-sections, source files, folders, or a topic, and shows both directions.
+sections, source files, folders, ids, or a topic, and shows both directions.
 
 For a document or a section:
 
 ```yaml
-root: /work/app
+change: {root: /work/app, base: origin/main, sections: 2, files: 5}
 documents:
   - path: docs/calendar.md
     sections:
@@ -156,7 +171,9 @@ documents:
             files: [src/calendar/reminder.go]
             tests: [{path: src/calendar/reminder_test.go, result: pass}]
         components: [ent:calendar]
-followUps: [...]
+followUps:
+  counts: {error: 0, warning: 1, info: 0}
+  top: [...]
 ```
 
 For a source file or a folder:
@@ -175,7 +192,6 @@ components:
     uses: [ent:contacts]
     usedBy: [ent:notifications]
     findings: 0
-followUps: [...]
 ```
 
 - With no arguments it shows the current [change](#the-change): the changed sections and
@@ -184,6 +200,10 @@ followUps: [...]
   graph.
 - `suggest: true` adds [candidates](#candidates) to sections and files that no link
   covers.
+- `uncovered` counts the sentences of a section that nothing covers.
+- `authority: human` marks a document [a person owns](./authority.md).
+- `followUps` holds the ones about what the reply shows.
+- A path that names nothing comes back under `unknown` with the nearest name.
 - One reply lists at most twenty sections and twenty files. `cursor` continues.
 
 ### Candidates
@@ -244,31 +264,43 @@ followUps:
   top:
     - id: f:intent-changed:lnk:calendar-reminders-1f0c2a9b
       severity: warning
-      note: docs/calendar.md#/calendar/reminders changed and src/calendar/reminder.go did not
+      note: "docs/calendar.md#/calendar/reminders changed and its code did not: src/calendar/reminder.go"
       excerpt: Reminders fire ten minutes before the event starts.
-      do: check the code, then sync confirm this id or change the code
+      do: check the code against the text, then sync confirm this id, or change the code
     - id: f:unlinked-change:app/calendar
       severity: warning
-      note: AttendeePicker.kt changed, no link names it and no component maps it
-      do: link it to the section it implements, or map its folder to a component
+      note: "changed, and no link or component says what for: AttendeePicker.kt"
+      do: sync a link from the section each file implements, or map the folder to a component
   more: 3
 background: {unextracted: 2, judgment: 11, restructuring: 0, human: 3}
 ```
 
-`top` lists at most five follow-ups of the change, the most severe first. `more` counts
-the rest, which [`follow_ups`](./follow-ups.md#reading-follow-ups) lists.
+- `top` lists at most five follow-ups of the change, the most severe first. `more` counts
+  the rest, which [`follow_ups`](./follow-ups.md#reading-follow-ups) lists.
+- `ids` lists the requirements and the suggestions the call created.
+
+Some follow-ups group what one edit left open, so a large change stays readable:
+
+- `unlinked-change` is one per folder and names its changed files. Tests and deleted
+  files are not reported.
+- `unmapped-code` is one per new folder, the topmost one that holds no mapped file.
+- `unimplemented` is one per document and names its sections.
+- `dependency-rule` is one per file and target component.
 
 ### Confirming
 
 Confirming says that the code implements the text as both stand now. It stores their
 current hashes.
 
-- Recording a link confirms it.
+- Recording a link confirms it. Files of it that are gone give way to the new ones.
 - `confirm: change` confirms every link whose code changed, alone or together with its
-  intent. The agent worked on both sides.
+  intent. The agent worked on both sides. It also confirms a link whose text or files
+  only moved. Editing a test alone does not answer a changed intent.
 - `confirm: change` leaves a link whose intent changed while its code did not. Someone
   has to look at the code once. It is confirmed by id.
 - `confirm: [...]` takes link ids, anchors, and follow-up ids.
+- Confirming a link whose quote was reworded moves it to the nearest sentence. The id of
+  a link follows its anchor, so it can change.
 - A link whose intent or code is gone cannot be confirmed. It is relinked or unlinked.
 
 ### Requirements in sync
@@ -287,7 +319,7 @@ requirements:
 ```
 
 - It is a [conversational graph edit](./tools.md#conversational-graph-edits): it applies
-  and reports its follow-ups.
+  and reports its follow-ups. The items of one set land in one commit.
 - It is optional. The background compiler extracts what nobody recorded.
 
 ## Components
@@ -298,18 +330,22 @@ depend on. A mapping says which source paths a component owns.
 
 ```yaml
 # .jazyk/<set>/gen/components/ent~calendar.yaml
-component: ent:calendar
+id: ent:calendar
 name: Calendar
 paths: ["src/calendar/**"]
 ```
 
-- `component` is an entity id, or a design section before any extraction, e.g.
+- `id` is an entity id, or a design section before any extraction, e.g.
   `docs/architecture.md#/calendar`. A section mapping reads as the entity's once an
   entity with the heading's name exists.
+- `name` is what the component was called when the mapping was recorded. It names the
+  component after its id is gone.
 - `paths` are glob patterns relative to the project root. A folder stands for everything
   in it.
 - A file belongs to the component with the most specific matching pattern.
 - One mapping per component. Recording it again adds the paths. `unlink` removes them.
+- A mapping covers the text of the sections named after its component.
+- A mapping whose entity was deleted opens `dangling-reference`.
 
 A mapped file has a trace without a link of its own:
 
@@ -381,10 +417,12 @@ reads as a link on its requirement. It is projected on every read and never copi
 ## Several document sets
 
 A trace covers the project, because one branch changes documents and code of several
-sets. The tools take no `setId`.
+sets.
 
 - A link is stored in the first set that selects its document. A component mapping of an
   entity is stored in the entity's set.
 - Graph ids carry their set, e.g. `ent:<set>::calendar`
   ([API and agents](./document-sets.md#api-and-agents)).
-- `setId` narrows a reply to one set.
+- `setId` narrows a reply to one set. It is optional, except for
+  [`revert`](./follow-ups.md#undo) in a project with several sets: a generation number
+  belongs to one set.

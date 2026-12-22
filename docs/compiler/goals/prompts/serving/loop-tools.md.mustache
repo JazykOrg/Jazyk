@@ -1,0 +1,103 @@
+<!--
+Purpose: describe the tools an agent uses while it implements a feature, and their
+arguments. The agent reads them in its tool list before every request, so they are short
+and say when a tool helps rather than when it is due.
+Used by: bootstrap/src/mcp/loop_tools.rs, one section per tool and one per argument. A
+section of an argument starts with its tool's name.
+This is a fragment bundle.
+-->
+<!-- trace -->
+Show what connects documents and code, in both directions. For a document or a section: the files and tests that implement it and the component that owns them. For a source file or folder: the sections it is for. Without arguments: everything this branch and working tree changed. Call it before changing a file to learn what the file is for. Reads only, needs no compile.
+
+<!-- trace-paths -->
+Documents, sections as `doc.md#section`, source files, folders, or ids. A short section name works when it is the only match.
+
+<!-- trace-query -->
+A topic: finds sections by their text, and requirements and components in the graph.
+
+<!-- trace-suggest -->
+Add candidate files to sections without code, and candidate sections to files without intent, from git history and names.
+
+<!-- sync -->
+Record what your change did, and see what it left open. Link the sections you implemented to their files and tests, map a component to its folders, confirm the links whose code still implements the text. One call at the end of the work is enough. Without arguments it only reports. Nothing here blocks: a wrong item comes back with its repair and the others are recorded. Runs no compile.
+
+<!-- sync-links -->
+What implements what. Files and tests are added to the link the section already has.
+
+<!-- sync-intent -->
+`doc.md#section`, a document, or a requirement id.
+
+<!-- sync-quote -->
+One sentence of the section, verbatim, when the code implements only that.
+
+<!-- sync-tests -->
+Tests that check it, with the result of your own run.
+
+<!-- sync-confirm -->
+`change` confirms every link whose code you changed. Otherwise link ids, follow-up ids, or sections you checked.
+
+<!-- sync-components -->
+Which source paths a component owns: an entity id or a design section, and globs or folders.
+
+<!-- sync-unlink -->
+Link ids, sections, or components to unlink. With `files`, only those files.
+
+<!-- sync-refines -->
+A design section and the section it elaborates, when the text does not link them.
+
+<!-- sync-requirements -->
+Facts you already know, so the compiler does not have to find them. Each names its section as `intent`, a `quote` of it, the `statement`, and the `entities` it is about.
+
+<!-- sync-suggestions -->
+Text for a document a person owns. It waits for their answer. With `old_text` it replaces that text, without it the text is added to the section.
+
+<!-- sync-authored -->
+Sections you wrote yourself in a document a person owns.
+
+<!-- sync-dry-run -->
+Say what would be recorded and write nothing.
+
+<!-- follow-ups -->
+List what is broken or open between documents, graph, and code, the worst first, each with one action that repairs it. By default only what this change left open. Follow-ups are advice: none of them stops your work.
+
+<!-- follow-ups-scope -->
+`change` (default), `project`, or a document, section, source file, folder, or id.
+
+<!-- follow-ups-kinds -->
+Keep only these kinds, e.g. `intent-changed`.
+
+<!-- follow-ups-severity -->
+The least severe one to list.
+
+<!-- dismiss -->
+Accept one follow-up as it is, with the reason. It leaves the lists until what it is about changes.
+
+<!-- dismiss-id -->
+The follow-up's id.
+
+<!-- dismiss-undo -->
+Take the decision back.
+
+<!-- revert -->
+Undo one of your graph edits: put back the nodes it changed. Nodes that changed again since then stay. Documents and code revert through git.
+
+<!-- revert-generation -->
+The `generation` the edit's reply gave.
+
+<!-- base -->
+The branch or commit the change is compared with. The default branch when left out.
+
+<!-- cursor -->
+The cursor of the previous reply.
+
+<!-- set -->
+Narrow to one document set, by its id from list_document_sets.
+
+<!-- revert-set -->
+The document set the edit was made in. Required when the project has several.
+
+<!-- no-such-argument -->
+{{{tool}}} takes no argument `{{{name}}}`. It takes: {{{known}}}
+
+<!-- bad-generation -->
+revert needs `generation`, the number the edit's reply gave

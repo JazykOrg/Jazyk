@@ -67,6 +67,11 @@ pub(super) fn header_for(path: &Path) -> Option<String> {
             Some("diagnostic"),
         ),
         ("graph", "redirects", _) => ("Jazyk redirect: an id merged into another.", EDIT, Some("redirect")),
+        ("graph", "tombstones", _) => (
+            "Jazyk tombstone: a deleted node something still names.",
+            PLAIN,
+            Some("tombstone"),
+        ),
         ("graph", "default-views", _) => (
             "Jazyk default view: what one diagram shows, by rule.",
             LOCAL,
@@ -116,6 +121,31 @@ pub(super) fn header_for(path: &Path) -> Option<String> {
             "Jazyk decision: the nodes a curated view's query matched, reviewed.",
             PLAIN,
             Some("curation"),
+        ),
+        ("decisions", "dismissed", _) => (
+            "Jazyk decision: a follow-up accepted as it is.",
+            PLAIN,
+            Some("dismissed"),
+        ),
+        ("gen", "links", _) => (
+            "Jazyk link: one piece of your docs and the files and tests that carry it.",
+            PLAIN,
+            Some("link"),
+        ),
+        ("gen", "components", _) => (
+            "Jazyk component: the source paths one component of your design owns.",
+            PLAIN,
+            Some("component"),
+        ),
+        (_, "local", "sync.yaml") => (
+            "Jazyk baseline: the documents and source files as the last sync left them.",
+            LOCAL,
+            None,
+        ),
+        ("local", "undo", _) => (
+            "Jazyk undo: the nodes one conversational edit changed, as they were before it.",
+            LOCAL,
+            None,
         ),
         _ if parts.iter().any(|p| p == "sources") && name.ends_with(".yaml") => (
             "Jazyk source: a document as the graph last reflected it, used to spot edits.",
@@ -842,6 +872,29 @@ impl Store {
                     ));
                 }
             }
+        }
+
+        // Requirements naming an entity that is gone: a conversational deletion or a
+        // merge of two branches left them. Mirrors docs/compiler/goals/retrace.md#created-when.
+        for (holder, dead) in self.dead_references() {
+            let owner = match self.graph.criteria.get(&holder) {
+                Some(c) => c.requirement.clone(),
+                None => holder,
+            };
+            let gone: Vec<String> = dead
+                .into_iter()
+                .filter(|d| matches!(d.field, "entities" | "edges" | "transition"))
+                .map(|d| d.id)
+                .collect();
+            if gone.is_empty() || !self.graph.requirements.contains_key(&owner) {
+                continue;
+            }
+            found.push(rec(
+                CHANGE_NODE_DELETED,
+                &owner,
+                "entities",
+                serde_json::json!({ "deleted": gone }),
+            ));
         }
 
         for (id, view) in &self.graph.views {

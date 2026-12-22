@@ -1,0 +1,452 @@
+// The change: what this branch and this working tree did, compared with a base. Git says
+// it; a project without git compares with the hashes of its last sync.
+// Mirrors docs/compiler/trace.md#the-change.
+use super::items::fold;
+use super::world::Doc;
+use crate::model::hash_hex;
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::{Path, PathBuf};
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum How {
+    Added,
+    Edited,
+    Deleted,
+}
+
+// What a document said: for each section the hash of its own text, then the hash of each
+// of its sentences, separated by spaces.
+pub type Said = BTreeMap<String, String>;
+
+pub fn sentence_hash(sentence: &str) -> String {
+    hash_hex(&fold(sentence))[..10].to_string()
+}
+
+pub fn said(doc: &Doc) -> Said {
+    doc.parts
+        .iter()
+        .map(|p| {
+            let mut line = p.hash.clone();
+            for s in &p.sentences {
+                line.push(' ');
+                line.push_str(&sentence_hash(s));
+            }
+            (p.section.clone(), line)
+        })
+        .collect()
+}
+
+// What the base and the working tree differ in, before anyone asks what it means.
+#[derive(Debug, Default)]
+pub struct Diff {
+    // What a reply says it compared with.
+    pub base: String,
+    // Whether git says it.
+    pub git: bool,
+    // The commit compared with. None without git.
+    pub commit: Option<String>,
+    // Every changed path, relative to the project root. A renamed file is an added one
+    // here, with where it came from in `moved`.
+    pub paths: BTreeMap<String, How>,
+    // Old path → new path.
+    pub moved: BTreeMap<String, String>,
+    // The files git knows and the ones it does not ignore. None without git.
+    pub listing: Option<BTreeSet<String>>,
+    // What each changed or deleted document said before, by its path then.
+    pub said: BTreeMap<String, Said>,
+}
+
+// ---- git ----
+
+#[cfg(not(target_arch = "wasm32"))]
+pub mod from_git {
+    use super::super::world::Refusal;
+    use super::*;
+    use crate::git;
+
+    // The commit to compare with, and the name a reply gives it.
+    fn base_of(root: &Path, named: Option<&str>) -> Result<(String, String), Refusal> {
+        let commit = |name: &str| {
+            git::text(
+                root,
+                &[
+                    "rev-parse",
+                    "--verify",
+                    "--quiet",
+                    "--end-of-options",
+                    &format!("{name}^{{commit}}"),
+                ],
+            )
+            .filter(|c| !c.is_empty())
+        };
+        let fork = |name: &str| {
+            git::text(root, &["merge-base", name, "HEAD"])
+                .and_then(|out| out.lines().next().map(str::to_string))
+        };
+        let Some(head) = commit("HEAD") else {
+            // Nothing is committed yet, so everything is the change.
+            let empty = git::text(root, &["hash-object", "-t", "tree", "--stdin"]);
+            return match (named, empty) {
+                (None, Some(tree)) => Ok(("no commit yet".into(), tree)),
+                _ => Err(unknown_base(named.unwrap_or("HEAD"))),
+            };
+        };
+        if let Some(name) = named {
+            let at = commit(name).ok_or_else(|| unknown_base(name))?;
+            // A shallow checkout may not reach the fork: the named commit stands in.
+            return Ok((name.to_string(), fork(&at).unwrap_or(at)));
+        }
+        let refs = git::text(
+            root,
+            &[
+                "for-each-ref",
+                "--format=%(refname) %(symref)",
+                "refs/remotes/origin/HEAD",
+                "refs/remotes/origin/main",
+                "refs/remotes/origin/master",
+                "refs/heads/main",
+                "refs/heads/master",
+            ],
+        )
+        .unwrap_or_default();
+        let have: BTreeMap<&str, &str> = refs
+            .lines()
+            .map(|l| l.split_once(' ').unwrap_or((l, "")))
+            .collect();
+        let default = have
+            .get("refs/remotes/origin/HEAD")
+            .copied()
+            .filter(|to| !to.is_empty())
+            .or_else(|| {
+                [
+                    "refs/remotes/origin/main",
+                    "refs/remotes/origin/master",
+                    "refs/heads/main",
+                    "refs/heads/master",
+                ]
+                .into_iter()
+                .find(|r| have.contains_key(r))
+            });
+        let short = |r: &str| {
+            r.trim_start_matches("refs/remotes/")
+                .trim_start_matches("refs/heads/")
+                .to_string()
+        };
+        let branch = git::text(root, &["symbolic-ref", "--quiet", "--short", "HEAD"]);
+        let on_default = default.is_none_or(|d| {
+            branch
+                .as_deref()
+                .is_some_and(|b| short(d).trim_start_matches("origin/") == b)
+        });
+        if on_default {
+            // The commits nobody pushed yet, and the uncommitted edits.
+            let upstream = git::text(
+                root,
+                &[
+                    "rev-parse",
+                    "--abbrev-ref",
+                    "--symbolic-full-name",
+                    "@{upstream}",
+                ],
+            )
+            .filter(|u| !u.is_empty());
+            return Ok(match upstream.and_then(|u| Some((fork(&u)?, u))) {
+                Some((at, upstream)) => (upstream, at),
+                None => ("HEAD".into(), head),
+            });
+        }
+        let default = short(default.unwrap_or_default());
+        Ok(match fork(&default) {
+            Some(at) => (default, at),
+            None => ("HEAD".into(), head),
+        })
+    }
+
+    fn unknown_base(name: &str) -> Refusal {
+        Refusal::new(
+            "unknown-base",
+            super::super::TEXT.fill("unknown-base", &[("base", name)]),
+        )
+    }
+
+    // None when the project is not in a repository, or the repository ignores all of it.
+    pub fn read(root: &Path, named: Option<&str>) -> Result<Option<Diff>, Refusal> {
+        if crate::vfs::is_scoped() {
+            return Ok(None);
+        }
+        let Some(listed) = git::ask(
+            root,
+            &[
+                "ls-files",
+                "-z",
+                "--cached",
+                "--others",
+                "--exclude-standard",
+            ],
+        ) else {
+            return Ok(None);
+        };
+        let listing: BTreeSet<String> = git::records(&listed).map(str::to_string).collect();
+        if listing.is_empty() {
+            return Ok(None);
+        }
+        let (base, commit) = base_of(root, named)?;
+        let changed = git::ask(
+            root,
+            &[
+                "diff",
+                "--relative",
+                "--no-ext-diff",
+                "--name-status",
+                "-z",
+                "-M",
+                &commit,
+                "--",
+            ],
+        )
+        .ok_or_else(|| Refusal::new("git-failed", super::super::TEXT.get("git-failed").into()))?;
+        let mut diff = Diff {
+            base,
+            git: true,
+            commit: Some(commit),
+            ..Default::default()
+        };
+        let mut records = git::records(&changed);
+        while let (Some(status), Some(path)) = (records.next(), records.next()) {
+            match status.as_bytes()[0] {
+                b'R' => {
+                    let Some(to) = records.next() else { break };
+                    diff.moved.insert(path.into(), to.into());
+                    diff.paths.insert(path.into(), How::Deleted);
+                    diff.paths.insert(to.into(), How::Added);
+                }
+                b'C' => {
+                    let Some(to) = records.next() else { break };
+                    diff.paths.insert(to.into(), How::Added);
+                }
+                b'A' => {
+                    diff.paths.insert(path.into(), How::Added);
+                }
+                b'D' => {
+                    diff.paths.insert(path.into(), How::Deleted);
+                }
+                _ => {
+                    diff.paths.insert(path.into(), How::Edited);
+                }
+            }
+        }
+        let untracked = git::ask(root, &["ls-files", "-z", "--others", "--exclude-standard"])
+            .unwrap_or_default();
+        for path in git::records(&untracked) {
+            diff.paths.insert(path.into(), How::Added);
+        }
+        diff.listing = Some(listing);
+        Ok(Some(diff))
+    }
+
+    // What the documents among the changed paths said at the base.
+    pub fn read_old_docs(root: &Path, diff: &mut Diff, is_doc: impl Fn(&str) -> bool) {
+        let Some(commit) = diff.commit.clone() else {
+            return;
+        };
+        let docs: Vec<String> = diff
+            .paths
+            .iter()
+            .filter(|(path, how)| **how != How::Added && is_doc(path))
+            .map(|(path, _)| path.clone())
+            .collect();
+        let prefix = git::text(root, &["rev-parse", "--show-prefix"]).unwrap_or_default();
+        let names: Vec<String> = docs
+            .iter()
+            .map(|path| format!("{commit}:{prefix}{path}"))
+            .collect();
+        let old = git::objects(root, &names).unwrap_or_default();
+        for (path, bytes) in docs.into_iter().zip(old) {
+            if let Some(doc) = bytes.and_then(|b| Doc::from_bytes(&path, &b)) {
+                diff.said.insert(path, super::said(&doc));
+            }
+        }
+    }
+}
+
+// ---- without git ----
+
+// The hashes of the documents and source files when they were last synced.
+// Mirrors docs/compiler/trace.md#without-git.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Baseline {
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub docs: BTreeMap<String, Said>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub files: BTreeMap<String, String>,
+    // The changed sections `sync` already asked the author of, each with its text's
+    // hash. Kept with git too. Mirrors docs/compiler/authority.md#edits-by-hand.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub asked: BTreeMap<String, String>,
+}
+
+impl Baseline {
+    pub fn file(local: &Path) -> PathBuf {
+        local.join("sync.yaml")
+    }
+
+    pub fn load(local: &Path) -> Option<Baseline> {
+        let bytes = crate::vfs::read(Self::file(local)).ok()?;
+        serde_norway::from_slice(&bytes).ok()
+    }
+
+    pub fn save(&self, local: &Path) -> Result<(), String> {
+        let path = Self::file(local);
+        crate::store::write_local_yaml(&path, self)
+            .map_err(|e| format!("cannot write {}: {}", path.display(), e))
+    }
+
+    // What the project holds now, compared with the baseline.
+    pub fn diff(&self, docs: &BTreeMap<String, Said>, files: &BTreeMap<String, String>) -> Diff {
+        let mut diff = Diff {
+            base: super::TEXT.get("base-last-sync").into(),
+            ..Default::default()
+        };
+        fn compare<T: PartialEq>(
+            old: &BTreeMap<String, T>,
+            new: &BTreeMap<String, T>,
+            diff: &mut Diff,
+        ) {
+            for (path, now) in new {
+                match old.get(path) {
+                    None => {
+                        // The same content under a path that is gone: the file moved.
+                        let from = old
+                            .iter()
+                            .find(|(p, was)| *was == now && !new.contains_key(*p))
+                            .map(|(p, _)| p.clone());
+                        if let Some(from) = from {
+                            diff.moved.insert(from, path.clone());
+                        }
+                        diff.paths.insert(path.clone(), How::Added);
+                    }
+                    Some(was) if was != now => {
+                        diff.paths.insert(path.clone(), How::Edited);
+                    }
+                    _ => {}
+                }
+            }
+            for path in old.keys().filter(|p| !new.contains_key(*p)) {
+                diff.paths.insert(path.clone(), How::Deleted);
+            }
+        }
+        compare(&self.docs, docs, &mut diff);
+        compare(&self.files, files, &mut diff);
+        diff.said = self
+            .docs
+            .iter()
+            .filter(|(path, _)| matches!(diff.paths.get(*path), Some(How::Edited | How::Deleted)))
+            .map(|(path, said)| (path.clone(), said.clone()))
+            .collect();
+        diff
+    }
+}
+
+// ---- what it means ----
+
+// The sections and source files the change touched.
+#[derive(Debug, Default)]
+pub struct Change {
+    pub diff: Diff,
+    // The changed sections, each with the sentences the change added to it.
+    pub sections: BTreeMap<(String, String), Vec<String>>,
+    // `document#section` references the change took away.
+    pub dropped: BTreeSet<String>,
+    // The changed source and test files.
+    pub files: BTreeMap<String, How>,
+    // The graph nodes whose files changed. None when the repository does not hold the
+    // graph, so nobody can tell.
+    pub nodes: Option<BTreeSet<String>>,
+    // The same for the links and the mappings.
+    pub records: Option<BTreeSet<String>>,
+    // The links and mappings this very call wrote.
+    pub written: BTreeSet<String>,
+}
+
+impl Change {
+    // Read the sections off the documents as they stand and as they were.
+    pub fn of(diff: Diff, docs: &BTreeMap<String, Doc>) -> Change {
+        let mut texts: BTreeSet<&str> = BTreeSet::new();
+        let mut sentences: BTreeSet<&str> = BTreeSet::new();
+        for line in diff.said.values().flat_map(|said| said.values()) {
+            let mut words = line.split(' ');
+            texts.extend(words.next());
+            sentences.extend(words);
+        }
+        let mut sections = BTreeMap::new();
+        let mut dropped = BTreeSet::new();
+        for (path, how) in &diff.paths {
+            let was = diff.said.get(path);
+            let now = docs.get(path);
+            if let Some(said) = was {
+                dropped.extend(
+                    said.keys()
+                        .filter(|s| *how == How::Deleted || now.is_none_or(|d| !d.has(s)))
+                        .map(|s| format!("{path}#{s}")),
+                );
+            }
+            let Some(doc) = now else { continue };
+            for part in doc.parts.iter().filter(|p| !p.text.is_empty()) {
+                // A section whose text stood in the change's documents before has moved
+                // at most. A renamed heading is such a move.
+                if texts.contains(part.hash.as_str()) {
+                    continue;
+                }
+                let added = part
+                    .sentences
+                    .iter()
+                    .filter(|s| !sentences.contains(sentence_hash(s).as_str()))
+                    .cloned()
+                    .collect();
+                sections.insert((path.clone(), part.section.clone()), added);
+            }
+        }
+        Change {
+            sections,
+            dropped,
+            diff,
+            ..Default::default()
+        }
+    }
+
+    pub fn added_files(&self) -> impl Iterator<Item = &str> {
+        self.files
+            .iter()
+            .filter(|(_, how)| **how == How::Added)
+            .map(|(path, _)| path.as_str())
+    }
+
+    // Whether the change touched one of the things a follow-up is about: a file, a graph
+    // node, a section, or something under it.
+    pub fn touches<'a>(&self, about: impl IntoIterator<Item = &'a String>) -> bool {
+        about.into_iter().any(|what| {
+            if self.files.contains_key(what)
+                || self.dropped.contains(what)
+                || self.nodes.as_ref().is_some_and(|n| n.contains(what))
+                || self.records.as_ref().is_some_and(|r| r.contains(what))
+                || self.written.contains(what)
+            {
+                return true;
+            }
+            let Some((doc, section)) = what.split_once('#') else {
+                return false;
+            };
+            // `document#` stands for the whole document.
+            self.sections.keys().any(|(d, s)| {
+                d == doc && (section.is_empty() || s == section || is_under(s, section))
+            })
+        })
+    }
+}
+
+pub fn is_under(section: &str, above: &str) -> bool {
+    section
+        .strip_prefix(above)
+        .is_some_and(|rest| rest.starts_with('/') && above != "/")
+}

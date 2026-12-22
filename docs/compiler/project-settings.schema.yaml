@@ -346,6 +346,34 @@ properties:
           type: array
           items:
             type: string
+        authority:
+          type: string
+          description: Who writes the set's documents. See authority.md
+          enum:
+          - agent
+          - human
+          default: agent
+        authority_paths:
+          type: array
+          description: Overrides authority for the documents the patterns select. The
+            last matching entry decides
+          items:
+            type: object
+            required:
+            - paths
+            - authority
+            properties:
+              paths:
+                type: array
+                items:
+                  type: string
+                minItems: 1
+              authority:
+                type: string
+                enum:
+                - agent
+                - human
+            additionalProperties: false
         llm:
           type: object
           description: 'LLM backend for the embedded agent, an OpenAI-compatible chat

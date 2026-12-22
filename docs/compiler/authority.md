@@ -44,8 +44,8 @@ writing.
   where every question is answered: in the editor, over the LSP, with `jazyk answer`, or
   in a chat.
 - Its message says what the text changes and why.
-- One suggestion covers one section. Suggesting the same section again replaces the
-  suggestion while nobody answered it.
+- One suggestion covers one section, which may be a new one. Suggesting the same section
+  again replaces the suggestion while nobody answered it.
 - The document does not change until someone accepts it.
 
 `sync` takes suggestions as `{section, text, old_text?, reason}`. With `old_text` the

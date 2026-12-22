@@ -23,6 +23,8 @@ mod rebase;
 mod recovery;
 mod status;
 mod sync;
+mod tombstones;
+mod undo;
 mod v5;
 
 use self::apply::*;
@@ -32,6 +34,8 @@ pub use self::lock::*;
 pub use self::neighbors::*;
 pub use self::read_scope::*;
 pub use self::status::*;
+pub use self::tombstones::*;
+pub use self::undo::*;
 
 // One staged mutation. Serialized into the journal as written.
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -101,6 +105,17 @@ pub enum Op {
         parent: Option<String>,
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         children: Vec<String>,
+    },
+    // Put one node back as it was before a conversational edit, or take away one that
+    // edit created (`node` absent). Staged by `revert` alone.
+    // Mirrors docs/compiler/follow-ups.md#undo.
+    RestoreNode {
+        id: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        node: Option<serde_json::Value>,
+        // What the id redirected to then; absent when it redirected nowhere.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        redirect: Option<String>,
     },
     CreateRequirement {
         id: String,
@@ -491,9 +506,29 @@ pub struct CommitProgress {
     pub finished: BTreeSet<String>,
 }
 
+// What a violated gate does to a changeset. A goal batch is gated: the mutation is
+// rejected. A conversational edit is open: a mutation the graph can represent applies,
+// and what it breaks comes back as follow-ups. The session that stages and the commit
+// that lands it carry the same policy, so they agree.
+// Mirrors docs/compiler/graph.md#validation-gates.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum EditPolicy {
+    #[default]
+    Gated,
+    Open,
+}
+
+impl EditPolicy {
+    pub fn open(self) -> bool {
+        self == EditPolicy::Open
+    }
+}
+
 #[derive(Clone, Default)]
 pub struct Commit {
     pub base: Option<Box<Store>>,
+    pub policy: EditPolicy,
     pub actor: Option<serde_json::Value>,
     pub work_id: Option<String>,
     pub validation: Option<serde_json::Value>,
@@ -526,6 +561,12 @@ impl Commit {
             kind: kind.to_string(),
             ..Default::default()
         }
+    }
+
+    // The same commit as a conversational edit: it lands what the graph can represent.
+    pub fn open(mut self) -> Commit {
+        self.policy = EditPolicy::Open;
+        self
     }
 
     pub fn session(batch: Vec<String>, rounds: u32, tokens: Option<u64>) -> Commit {
@@ -618,10 +659,13 @@ impl RecordBatch {
     }
 }
 
-#[derive(Debug)]
+#[derive(Debug, Default)]
 pub struct CommitReport {
     pub applied: usize,
     pub skipped: Vec<String>,
+    // The nodes this commit brought back under a tombstoned id.
+    // Mirrors docs/compiler/graph.md#tombstones.
+    pub revived: Vec<String>,
     // The generation this commit landed as.
     pub generation: u64,
     // The change records this commit wrote.
@@ -755,6 +799,10 @@ pub struct Store {
     // Mirrors docs/compiler/jazyk-folder.md#graphdecisionskindidyaml.
     #[serde(default)]
     pub decisions: Decisions,
+    // What a deleted node was, while something still names it or a document still
+    // states it (graph/tombstones/). Mirrors docs/compiler/graph.md#tombstones.
+    #[serde(default)]
+    pub tombstones: BTreeMap<String, Tombstone>,
     // Alignment thresholds, registry constants (docs/compiler/graph.md#budgets-and-thresholds).
     #[serde(skip)]
     pub align: crate::align::Thresholds,

@@ -229,6 +229,13 @@ pub fn dangling_references(store: &Store, id: &str) -> Vec<String> {
                 out.push(format!("transition.subject {}", t.subject));
             }
         }
+        for (cid, c) in &store.graph.criteria {
+            if c.requirement == id {
+                for e in c.entities.iter().filter(|e| !alive(e)) {
+                    out.push(format!("{} entities {}", cid, e));
+                }
+            }
+        }
         if let Some(Provenance::Derived { from, .. }) = &r.provenance {
             for (i, f) in from.iter().enumerate() {
                 if !alive(f) {
@@ -263,7 +270,10 @@ impl GoalKind for Retrace {
                 continue;
             }
             if rec.kind == store::CHANGE_NODE_DELETED
-                && !matches!(rec.via.as_str(), "from" | "edges" | "attributes")
+                && !matches!(
+                    rec.via.as_str(),
+                    "from" | "edges" | "attributes" | "entities"
+                )
             {
                 continue;
             }

@@ -46,6 +46,7 @@ pub fn answer(
         }
     }
     let ratify = d.rule == RATIFICATION;
+    let suggestion = d.rule == crate::trace::SUGGESTION;
     let subjects = d.subjects.clone();
     let prompt = d.prompt.clone();
     let (choice, text, edit, retract) = match reply {
@@ -303,6 +304,40 @@ pub fn answer(
         return Ok(json!({
             "status": "applied", "resolved": true, "retracted": subjects,
             "note": "the decree is withdrawn; the proposal resolved with it"
+        }));
+    }
+
+    // Declining a suggested text changes nothing else, so no model has to act on it.
+    // Mirrors docs/compiler/model/diagnostic.md#suggestions.
+    if suggestion && choice.is_some() {
+        let mut s = Store::load(out);
+        let ops = vec![
+            Op::AnswerDiagnostic {
+                id: rid.clone(),
+                answer: DiagnosticAnswer {
+                    choice,
+                    text,
+                    status: "applied".to_string(),
+                    error: None,
+                },
+            },
+            Op::ResolveDiagnostic {
+                id: rid.clone(),
+                reason: format!("suggestion declined: {label}"),
+            },
+        ];
+        let commit = Commit {
+            all_or_nothing: true,
+            resolved,
+            ..Commit::store("answer")
+        };
+        let report = s.apply(ops, &commit);
+        if !report.skipped.is_empty() {
+            return Err(report.skipped.join("; "));
+        }
+        return Ok(json!({
+            "status": "applied", "resolved": true,
+            "note": "the document stays as it is"
         }));
     }
 

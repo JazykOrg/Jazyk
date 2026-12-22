@@ -745,15 +745,23 @@ sections it is for. Without a path it shows the current
 
 ```
 $ jazyk trace src/calendar/reminder.go
-src/calendar/reminder.go  ent:calendar (Calendar)
+change against origin/main: 1 section, 0 files
+
+src/calendar/reminder.go  ent:calendar
   docs/calendar.md#/calendar/reminders  intent-changed  lnk:calendar-reminders-1f0c2a9b
+
+ent:calendar (Calendar)  src/calendar/**
+  stated in docs/architecture.md#/calendar
+
 follow-ups: 1 warning
-  warning  docs/calendar.md#/calendar/reminders changed and src/calendar/reminder.go did not
-           check the code, then sync confirm this id or change the code
-           f:intent-changed:lnk:calendar-reminders-1f0c2a9b
+  warning  f:intent-changed:lnk:calendar-reminders-1f0c2a9b
+           docs/calendar.md#/calendar/reminders changed and its code did not: src/calendar/reminder.go
+           “Reminders fire ten minutes before the event starts.”
+           → check the code against the text, then sync confirm this id, or change the code
 ```
 
-Exit `0`, or `2` when a path names nothing.
+Paths are read from the folder the command runs in. Exit `0`, or `2` when a path names
+nothing.
 
 ### jazyk sync
 
@@ -773,8 +781,11 @@ Exit `0`, or `2` when a path names nothing.
 
 ```
 $ jazyk sync --link 'docs/calendar.md#reminders=src/calendar/reminder.go' --confirm change
+change against origin/main: 2 sections, 5 files
 recorded: 1 link, 3 confirmed
-follow-ups of the change against origin/main: 0 errors, 1 warning, 2 info
+follow-ups: 1 warning, 2 info
+  ...
+background: 2 sections to extract, 11 to judge
 ```
 
 Exit `0`. Exit `1` when an item was rejected; the valid ones are recorded. A usage error
@@ -782,23 +793,24 @@ is `2`.
 
 ### jazyk follow-ups
 
-`jazyk follow-ups [path] [--project] [--kind KIND] [--severity LEVEL] [--base REF]
+`jazyk follow-ups [path] [--all] [--kind KIND[,KIND...]] [--severity LEVEL] [--base REF]
 [--json]` lists what the change left open
-([reading follow-ups](../compiler/follow-ups.md#reading-follow-ups)). `--project` lists
-the whole project's. A path lists the ones about that document, file, or folder. Exit
-`0` whatever it finds; [`jazyk check --strict`](#strict-check) is the gate.
+([reading follow-ups](../compiler/follow-ups.md#reading-follow-ups)). `--all` lists the
+whole project's. A path lists the ones about that document, file, or folder. Exit `0`
+whatever it finds; [`jazyk check --strict`](#strict-check) is the gate.
 
 ### jazyk dismiss
 
 `jazyk dismiss <follow-up> --reason TEXT` accepts one follow-up as it is, until what it
 is about changes ([dismissing](../compiler/follow-ups.md#dismissing)). `--undo`
-withdraws the decision.
+withdraws the decision and needs no reason. Exit `2` when no open follow-up has the id.
 
 ### jazyk revert
 
 `jazyk revert <generation>` restores the nodes one conversational graph edit changed and
 prints the follow-ups that leaves ([undo](../compiler/follow-ups.md#undo)). `g42` and
-`42` name the same generation. Exit `1` when the generation kept no copy.
+`42` name the same generation. A project with several sets needs `--set`. Exit `1` when
+the generation kept no copy.
 
 ### jazyk ripple
 

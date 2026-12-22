@@ -232,6 +232,120 @@ fn blocks(lines: &[&str], start: usize, end: usize) -> Vec<Block> {
     out
 }
 
+// The sentences of one run of text. A boundary is [.!?] followed by the end of the text,
+// or by whitespace and a sentence opener (an uppercase letter, a digit, a quote, a
+// bracket), so a dot inside `customer.md` or a versioned id never makes a phantom
+// sentence and an abbreviation running into lowercase (`vs. its member`, `e.g. the
+// cart`) never ends one (a naive split trained models to strip document names and plain
+// English from justifications, three bounced claims for one `vs.`).
+pub fn split_sentences(text: &str) -> Vec<&str> {
+    let chars: Vec<(usize, char)> = text.char_indices().collect();
+    let stop = |c: char| matches!(c, '.' | '!' | '?');
+    let mut out = Vec::new();
+    let mut start: Option<usize> = None;
+    let mut i = 0;
+    while i < chars.len() {
+        let (at, c) = chars[i];
+        if stop(c) {
+            let mut j = i + 1;
+            while j < chars.len() && stop(chars[j].1) {
+                j += 1;
+            }
+            let opener = chars[j..]
+                .iter()
+                .map(|(_, c)| *c)
+                .find(|c| !c.is_whitespace());
+            let boundary = j >= chars.len()
+                || (chars[j].1.is_whitespace()
+                    && opener.is_none_or(|c| {
+                        c.is_uppercase()
+                            || c.is_ascii_digit()
+                            || matches!(c, '"' | '\'' | '(' | '[' | '`' | '«')
+                    }));
+            if boundary {
+                let end = chars.get(j).map_or(text.len(), |(b, _)| *b);
+                if let Some(s) = start.take() {
+                    out.push(&text[s..end]);
+                }
+                i = j;
+                continue;
+            }
+        }
+        if !c.is_whitespace() && start.is_none() {
+            start = Some(at);
+        }
+        i += 1;
+    }
+    if let Some(s) = start {
+        out.push(text[s..].trim_end());
+    }
+    out
+}
+
+// The sentences a section's own text states: each paragraph, list item, and table row
+// split at its boundaries, its line breaks folded. Fenced code states none.
+pub fn sentences(raw: &str) -> Vec<String> {
+    fn flush(run: &mut String, out: &mut Vec<String>) {
+        out.extend(split_sentences(run).into_iter().map(String::from));
+        run.clear();
+    }
+    let mut out = Vec::new();
+    let mut run = String::new();
+    let mut open: Option<(char, usize)> = None;
+    for line in raw.lines() {
+        if let Some((c, n)) = open {
+            if closes(line, c, n) {
+                open = None;
+            }
+            continue;
+        }
+        if let Some((c, n, _)) = fence(line) {
+            flush(&mut run, &mut out);
+            open = Some((c, n));
+            continue;
+        }
+        let text = line.trim();
+        if text.is_empty() || text.starts_with('#') {
+            flush(&mut run, &mut out);
+            continue;
+        }
+        if let Some(row) = text.strip_prefix('|') {
+            flush(&mut run, &mut out);
+            if row.chars().any(|c| c.is_alphanumeric()) {
+                out.push(text.to_string());
+            }
+            continue;
+        }
+        let item = list_item(text);
+        if item.is_some() {
+            flush(&mut run, &mut out);
+        }
+        if !run.is_empty() {
+            run.push(' ');
+        }
+        run.push_str(item.unwrap_or(text));
+    }
+    flush(&mut run, &mut out);
+    out
+}
+
+// The text of a list item or a block quote line without its marker.
+fn list_item(text: &str) -> Option<&str> {
+    for marker in ["- ", "* ", "+ ", "> "] {
+        if let Some(rest) = text.strip_prefix(marker) {
+            return Some(rest.trim_start());
+        }
+    }
+    let digits = text.len() - text.trim_start_matches(|c: char| c.is_ascii_digit()).len();
+    if digits == 0 || digits > 3 {
+        return None;
+    }
+    text[digits..]
+        .strip_prefix(". ")
+        .or_else(|| text[digits..].strip_prefix(") "))
+        .map(str::trim_start)
+}
+
 pub fn parse_document_checked(
     path: &std::path::Path,
     text: &str,

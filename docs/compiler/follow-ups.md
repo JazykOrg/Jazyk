@@ -28,13 +28,11 @@ A follow-up has these fields:
 - `do`: one action that repairs it.
 - `excerpt`: optional. The text it is about, e.g. the sentence that changed.
 
-E.g.:
+A list leaves out `kind` and `target` when the `id` says them. E.g.:
 
 ```yaml
 id: f:dangling-reference:req:contacts-1f0c2a9b
-kind: dangling-reference
 severity: error
-target: req:contacts-1f0c2a9b
 note: names ent:contacts-resolver ("Contacts resolver"), which was deleted ("merged into the store")
 do: update_requirement to name another entity, or delete_requirement
 excerpt: The Contacts resolver merges two entries that share an address.
@@ -99,6 +97,8 @@ a warning of the change ([strict check](../frontends/cli.md#strict-check)).
   follow-up under its `diag:` id, with the severity it carries. The build's own
   bookkeeping (`goal-failed`, `ratification-pending`, `criterion-missing`, `unstable-*`)
   stays out, as does a triaged diagnostic.
+- An `unjustified-fact` stays out when `dangling-reference` or `unquoted-fact` already
+  names the same node.
 - Goals reach an agent as counts. `background` names how many goals the compiler has
   open, by [phase](#background). A judgment reaches the list when it filed a finding.
 
@@ -135,13 +135,20 @@ followUps:
   nothing for them.
 - `advice` holds the messages of [gates](./graph.md#validation-gates) that a goal batch
   would have enforced, e.g. `near-duplicate`. The edit applied.
+- `revived` lists nodes that came back under the id they had before their deletion
+  ([tombstones](./graph.md#tombstones)).
+- `swept` lists nodes the commit's garbage collection removed, e.g. a derived entity
+  nothing names yet.
 - `effects` is the [edit effects](../frontends/acp.md#edit-effects) block.
 
 ## What an edit refuses
 
 A conversational edit is refused only when:
 
-- it is malformed, or an in-place edit names no existing node or section;
+- it is malformed, e.g. a grouping of fewer than two members, or an in-place edit names
+  no existing node or section;
+- it has nothing left to apply, e.g. it gives an existing fact only a quote that its
+  section does not contain;
 - it carries a stale content hash, so applying it would overwrite newer work;
 - it would break an invariant the engine computes with: unique ids, an acyclic
   containment tree, an existing `parent`, exactly one provenance per fact;
@@ -155,7 +162,9 @@ Everything else applies:
 | Delete an entity that has children | It is deleted. Its children move to its parent. |
 | Dissolve an entity a document states, or one with requirements | It dissolves. Requirements that named it name its parent, and with no parent they dangle. The sentences that state it open `doc-graph-drift`. |
 | Delete a requirement its document still states | It is deleted. The sentence opens `doc-graph-drift`. |
-| Give a quote that does not locate in its section | The fact is recorded as derived, its reasoning keeps the quote, and `unquoted-fact` opens. A requirement that has a source that still locates keeps it. |
+| Give a new fact a quote that does not locate in its section | The fact is recorded as derived, its reasoning keeps the quote, and `unquoted-fact` opens. |
+| Give an existing fact such a quote | The rest of the edit applies. The fact keeps the provenance it has, and `advice` says so. |
+| Group entities of different levels or scopes | They are grouped under the nearest parent they share. |
 | Mention an entity with a sentence that does not name it | It applies. |
 | Create an entity with a name close to an existing one | It is created. `advice` names the lookalike, and the background compiler judges the pair. |
 | Create an entity whose name looks like syntax | It is created. `advice` says why the name looks wrong. |
@@ -175,8 +184,11 @@ lists and the counts.
 
 - The decision is committed under `graph/decisions/dismissed/`, with the reason and a
   hash of what the follow-up was about. When that changes, the follow-up returns.
+- The decision holds for as long as the follow-up is about the same thing. A dismissed
+  `unmapped-code` covers files the folder gets later. A dismissed `unlinked-change`
+  returns when another file of the folder changes.
 - A diagnostic is dismissed through its [triage](./model/diagnostic.md#lifecycle-and-triage)
-  as `suppressed`.
+  as `suppressed`. Triage keeps no reason.
 - Dismissing `intent-changed` does not confirm the link. Confirm it when the code is
   right ([confirming](./trace.md#confirming)).
 - `dismiss({id, undo: true})` withdraws the decision.
@@ -192,7 +204,9 @@ lists and the counts.
 - A node that changed again since then is left alone. The reply lists it under `kept`.
 - A revert is an edit like any other. It commits a generation, reports its follow-ups,
   and can be reverted.
-- Documents and code revert through git.
+- Documents and code revert through git. `documents` lists the ones the edit also wrote.
+- A generation without copies is refused as `nothing-to-revert`, with the generations
+  that have some.
 
 ## Reading follow-ups
 
@@ -205,19 +219,24 @@ first and the current change's before the rest of the project's.
 - One reply lists at most twenty. `cursor` continues.
 
 ```yaml
-change: {base: origin/main, sections: 2, files: 5}
+change: {root: /work/app, base: origin/main, sections: 2, files: 5}
 counts: {error: 1, warning: 2, info: 0}
 items:
-  - id: f:code-gone:docs/calendar.md#/calendar/reminders
+  - id: f:code-gone:lnk:calendar-reminders-1f0c2a9b
     severity: error
-    note: linked file src/calendar/reminder.go no longer exists
-    do: sync a link to the file that implements it now, or unlink it
+    note: "linked files are gone: src/calendar/reminder.go"
+    do: sync a link to the file that implements it now, or unlink this one
 background: {unextracted: 2, judgment: 11, restructuring: 0, human: 3}
+elsewhere: 4
 ```
 
-A follow-up belongs to the change when the change touched what it is about: its section,
-a linked file, or the graph file of a node it names. When the graph is not tracked by
-git, every graph integrity error belongs to the change.
+- `elsewhere` counts the follow-ups outside the change. It is there only for the scope
+  `change`.
+- A follow-up belongs to the change when the change touched what it is about: its
+  section, a linked file, or the stored file of its link, its mapping, or a node it
+  names.
+- When git does not track the graph, every `dangling-reference` belongs to the change.
+  When git does not track the links, so does every `failing-test`.
 
 `jazyk follow-ups` is the same list on the command line
 ([`jazyk follow-ups`](../frontends/cli.md#jazyk-follow-ups)).

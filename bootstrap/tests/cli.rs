@@ -12,6 +12,11 @@ const COMMANDS: &[&str] = &[
     "setup",
     "compile",
     "sets",
+    "trace",
+    "sync",
+    "follow-ups",
+    "dismiss",
+    "revert",
     "check",
     "watch",
     "decompile",
@@ -318,4 +323,109 @@ fn task_commands_answer_json_in_a_project_and_refuse_outside() {
     std::fs::create_dir_all(s.work().join("docs/deep")).unwrap();
     let out = s.run_in(&s.work().join("docs/deep"), &["tasks"]);
     assert_eq!(out.status.code(), Some(0), "{}", text(&out.stderr));
+}
+
+// The loop of a feature on the command line: what a file is for, a link, a text that
+// moves on without its code, and the gate a review runs. No model answers here, so
+// none is asked. Mirrors docs/frontends/cli.md#jazyk-trace and #strict-check.
+#[test]
+fn the_loop_links_documents_to_code_without_a_model() {
+    let s = Scratch::new("loop");
+    s.project();
+    let git = |args: &[&str]| {
+        let out = Command::new("git")
+            .arg("-C")
+            .arg(s.work())
+            .args(["-c", "user.name=T", "-c", "user.email=t@example.com"])
+            .args(["-c", "commit.gpgsign=false"])
+            .args(args)
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "{args:?}: {}", text(&out.stderr));
+    };
+    let write = |path: &str, content: &str| {
+        let file = s.work().join(path);
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::write(file, content).unwrap();
+    };
+    let ran = |code: i32, args: &[&str]| -> String {
+        let out = s.run(args);
+        let all = format!("{}{}", text(&out.stdout), text(&out.stderr));
+        assert_eq!(out.status.code(), Some(code), "{args:?}: {all}");
+        all
+    };
+    git(&["init", "-q", "-b", "main"]);
+    write(
+        "docs/alarm.md",
+        "# Alarm\n\n## Snooze\n\nAn alarm sleeps nine minutes.\n",
+    );
+    write("src/alarm/snooze.py", "NAP = 9\n");
+    git(&["add", "-A"]);
+    git(&["commit", "-qm", "start"]);
+    assert!(ran(0, &["trace"]).contains("change against HEAD: 0 sections, 0 files"));
+
+    let link = "docs/alarm.md#snooze=src/alarm/snooze.py";
+    assert!(ran(0, &["sync", "--link", link]).contains("recorded: 1 link"));
+    let shown = ran(0, &["trace", "src/alarm/snooze.py"]);
+    assert!(shown.contains("docs/alarm.md#/alarm/snooze"), "{shown}");
+    assert!(shown.contains("current"), "{shown}");
+    // From a folder below, a path is read from there.
+    let below = s.run_in(&s.work().join("src/alarm"), &["trace", "snooze.py"]);
+    assert!(text(&below.stdout).contains("docs/alarm.md#/alarm/snooze"));
+    assert!(ran(0, &["check", "--strict"]).contains("follow-ups: none"));
+
+    // The text moves on and its code does not: a review stops here.
+    write(
+        "docs/alarm.md",
+        "# Alarm\n\n## Snooze\n\nAn alarm sleeps five minutes.\n",
+    );
+    let open = ran(1, &["check", "--strict"]);
+    let id = open
+        .split_whitespace()
+        .find(|w| w.starts_with("f:intent-changed:lnk:"))
+        .unwrap_or_else(|| panic!("{open}"))
+        .to_string();
+    assert!(ran(2, &["dismiss", &id]).contains("--reason"));
+    ran(
+        0,
+        &["dismiss", &id, "--reason", "the code reads the document"],
+    );
+    ran(0, &["check", "--strict"]);
+    ran(0, &["dismiss", &id, "--undo"]);
+    let listed = ran(0, &["follow-ups", "--json"]);
+    let v: serde_json::Value = serde_json::from_str(&listed).unwrap();
+    assert_eq!(v["items"][0]["id"], id.as_str(), "{v}");
+    write("src/alarm/snooze.py", "NAP = 5\n");
+    ran(0, &["sync", "--confirm", "change"]);
+    ran(0, &["check", "--strict"]);
+
+    // A wrong item is an exit code, and the right one beside it is recorded.
+    let v = ran(
+        1,
+        &[
+            "sync",
+            "--link",
+            "docs/alarm.md=src/alarm/snoze.py",
+            "--link",
+            link,
+        ],
+    );
+    assert!(v.contains("src/alarm/snooze.py"), "{v}");
+    ran(2, &["trace", "src/alarm/snoze.py"]);
+    ran(1, &["revert", "g7"]);
+    // Only the link and the store's version were written.
+    let out = Command::new("git")
+        .arg("-C")
+        .arg(s.work())
+        .args(["status", "--porcelain", "-uall", "--", ".jazyk/ds_main"])
+        .output()
+        .unwrap();
+    let written = text(&out.stdout);
+    let written: Vec<&str> = written.lines().collect();
+    assert_eq!(written.len(), 2, "{written:?}");
+    assert!(
+        written[0].contains("gen/links/lnk~alarm-snooze-"),
+        "{written:?}"
+    );
+    assert!(written[1].ends_with("store.yaml"), "{written:?}");
 }

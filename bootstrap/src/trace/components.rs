@@ -1,0 +1,790 @@
+// Components and the code they own: mappings, the paths design documents state, and the
+// dependencies they deny. Mirrors docs/compiler/trace.md#components.
+use super::change::is_under;
+use super::files::{folder, folders, nearest};
+use super::items::place;
+use super::world::World;
+use crate::project::glob_match;
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+
+// One component as the project knows it now.
+#[derive(Clone, Debug)]
+pub struct Component {
+    pub set: usize,
+    // The id its mapping is stored under.
+    pub key: String,
+    // What it is called in replies: the entity, else the design section.
+    pub id: String,
+    pub name: String,
+    pub entity: Option<String>,
+    // The design sections named after it.
+    pub stated: Vec<(String, String)>,
+    pub paths: Vec<String>,
+    // The mapping's id names no entity and no section.
+    pub lost: bool,
+}
+
+// The part of a pattern before its first wildcard: the longer, the more specific.
+fn literal(pattern: &str) -> &str {
+    let end = pattern.find(['*', '?', '[', '{']).unwrap_or(pattern.len());
+    &pattern[..end]
+}
+
+// A name as headings and entities are compared: lowercase words without a leading
+// article or a trailing kind word a heading adds, e.g. "The calendar module".
+pub fn key_of(name: &str) -> String {
+    let mut words: Vec<String> = name
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|w| !w.is_empty())
+        .map(str::to_lowercase)
+        .collect();
+    if words.len() > 1 && matches!(words[0].as_str(), "the" | "a" | "an") {
+        words.remove(0);
+    }
+    if words.len() > 1
+        && matches!(
+            words[words.len() - 1].as_str(),
+            "module" | "component" | "service" | "package" | "layer" | "subsystem"
+        )
+    {
+        words.pop();
+    }
+    words.join(" ")
+}
+
+impl World {
+    pub fn components(&self) -> &[Component] {
+        self.component_list.get_or_init(|| {
+            let mut out = Vec::new();
+            for (set, view) in self.sets.iter().enumerate() {
+                for (key, mapping) in &view.mappings {
+                    out.push(self.component_of(set, key, mapping.name.as_deref(), &mapping.paths));
+                }
+            }
+            out
+        })
+    }
+
+    fn component_of(
+        &self,
+        set: usize,
+        key: &str,
+        name: Option<&str>,
+        paths: &[String],
+    ) -> Component {
+        let store = &self.sets[set].store;
+        let mut stated = Vec::new();
+        let (entity, title) = match key.split_once('#') {
+            Some((doc, section)) => {
+                let title = self
+                    .docs
+                    .get(doc)
+                    .and_then(|d| d.part(section))
+                    .map(|p| p.title.clone());
+                if title.is_some() {
+                    stated.push((doc.to_string(), section.to_string()));
+                }
+                // The entity named like the heading answers for the section from the
+                // moment it exists.
+                let entity = title
+                    .as_deref()
+                    .or(name)
+                    .and_then(|t| self.entity_named(set, t));
+                (entity, title)
+            }
+            None => {
+                let id = store.resolve_id(key).to_string();
+                (store.graph.entities.contains_key(&id).then_some(id), None)
+            }
+        };
+        let lost = entity.is_none() && stated.is_empty();
+        let name = entity
+            .as_ref()
+            .and_then(|id| store.graph.entities.get(id))
+            .map(|e| e.name.clone())
+            .or(title)
+            .or_else(|| name.map(str::to_string))
+            .unwrap_or_else(|| key.to_string());
+        for at in self.sections_named(set, entity.as_deref(), &name) {
+            if !stated.contains(&at) {
+                stated.push(at);
+            }
+        }
+        Component {
+            set,
+            key: key.to_string(),
+            id: entity.clone().unwrap_or_else(|| key.to_string()),
+            name,
+            entity,
+            stated,
+            paths: paths.to_vec(),
+            lost,
+        }
+    }
+
+    // The entities of a set by the key of each of their names.
+    fn names(&self, set: usize) -> &HashMap<String, BTreeSet<String>> {
+        &self.names.get_or_init(|| {
+            self.sets
+                .iter()
+                .map(|view| {
+                    let mut names: HashMap<String, BTreeSet<String>> = HashMap::new();
+                    for (id, e) in &view.store.graph.entities {
+                        for name in std::iter::once(&e.name).chain(&e.aliases) {
+                            names.entry(key_of(name)).or_default().insert(id.clone());
+                        }
+                    }
+                    names
+                })
+                .collect()
+        })[set]
+    }
+
+    // The one entity that goes by a name.
+    pub fn entity_named(&self, set: usize, name: &str) -> Option<String> {
+        let found = self.names(set).get(&key_of(name))?;
+        (found.len() == 1).then(|| found.first().cloned())?
+    }
+
+    // The sections whose heading is a component's name.
+    fn sections_named(
+        &self,
+        set: usize,
+        entity: Option<&str>,
+        name: &str,
+    ) -> Vec<(String, String)> {
+        let mut names = BTreeSet::from([key_of(name)]);
+        if let Some(e) = entity.and_then(|id| self.sets[set].store.graph.entities.get(id)) {
+            names.extend(e.aliases.iter().map(|a| key_of(a)));
+        }
+        self.docs
+            .iter()
+            .filter(|(_, d)| d.sets.contains(&set))
+            .flat_map(|(path, d)| {
+                d.parts
+                    .iter()
+                    .filter(|p| !p.title.is_empty() && names.contains(&key_of(&p.title)))
+                    .map(move |p| (path.clone(), p.section.clone()))
+            })
+            .collect()
+    }
+
+    // The component a file belongs to: the one with the most specific pattern.
+    pub fn owner(&self, path: &str) -> Option<&Component> {
+        let owners = self.owners.get_or_init(|| {
+            self.files
+                .iter()
+                .filter_map(|f| Some((f.clone(), self.match_owner(f)?)))
+                .collect()
+        });
+        let at = match owners.get(path) {
+            Some(at) => *at,
+            // A file that is gone, or one no set selects.
+            None if self.files.contains(path) => return None,
+            None => self.match_owner(path)?,
+        };
+        self.components().get(at)
+    }
+
+    fn match_owner(&self, path: &str) -> Option<usize> {
+        self.components()
+            .iter()
+            .enumerate()
+            .filter_map(|(i, c)| {
+                c.paths
+                    .iter()
+                    .filter(|p| glob_match(p, path))
+                    .map(|p| literal(p).len())
+                    .max()
+                    .map(|len| (len, std::cmp::Reverse(i)))
+            })
+            .max()
+            .map(|(_, i)| i.0)
+    }
+
+    pub fn files_of(&self, component: &Component) -> Vec<&str> {
+        self.files
+            .iter()
+            .filter(|f| {
+                self.owner(f)
+                    .is_some_and(|c| c.key == component.key && c.set == component.set)
+            })
+            .map(String::as_str)
+            .collect()
+    }
+
+    // An entity and everything it contains.
+    pub fn subtree(&self, set: usize, entity: &str) -> BTreeSet<String> {
+        let entities = &self.sets[set].store.graph.entities;
+        let mut out = BTreeSet::from([entity.to_string()]);
+        loop {
+            let more: Vec<String> = entities
+                .iter()
+                .filter(|(id, e)| {
+                    !out.contains(*id) && e.parent.as_ref().is_some_and(|p| out.contains(p))
+                })
+                .map(|(id, _)| id.clone())
+                .collect();
+            if more.is_empty() {
+                return out;
+            }
+            out.extend(more);
+        }
+    }
+
+    // The mapped component an entity belongs to, itself or the nearest one above it.
+    pub fn mapped_above(&self, set: usize, entity: &str) -> Option<&Component> {
+        let entities = &self.sets[set].store.graph.entities;
+        let mut at = Some(entity.to_string());
+        let mut seen = BTreeSet::new();
+        while let Some(id) = at.filter(|id| seen.insert(id.clone())) {
+            if let Some(c) = self
+                .components()
+                .iter()
+                .find(|c| c.set == set && c.entity.as_deref() == Some(id.as_str()))
+            {
+                return Some(c);
+            }
+            at = entities.get(&id).and_then(|e| e.parent.clone());
+        }
+        None
+    }
+
+    // What a component uses and what uses it, by the requirements' own directions. The
+    // other end is the mapped component it belongs to, else the entity itself.
+    pub fn neighbours(&self, component: &Component) -> (BTreeSet<String>, BTreeSet<String>) {
+        let (mut uses, mut used_by) = (BTreeSet::new(), BTreeSet::new());
+        let Some(entity) = &component.entity else {
+            return (uses, used_by);
+        };
+        let own = self.subtree(component.set, entity);
+        let lifted = |id: &str| {
+            self.mapped_above(component.set, id)
+                .map_or_else(|| id.to_string(), |c| c.id.clone())
+        };
+        for r in self.sets[component.set].store.graph.requirements.values() {
+            for e in &r.edges {
+                match (own.contains(&e.a), own.contains(&e.b)) {
+                    (true, false) => uses.insert(lifted(&e.b)),
+                    (false, true) => used_by.insert(lifted(&e.a)),
+                    _ => false,
+                };
+            }
+        }
+        for side in [&mut uses, &mut used_by] {
+            side.remove(&component.id);
+        }
+        (uses, used_by)
+    }
+
+    // The requirements a component's entities carry, by the section on disk that states
+    // them.
+    pub fn intent_of(&self, component: &Component) -> BTreeMap<String, Vec<String>> {
+        let mut out = match &component.entity {
+            Some(entity) => self.intent_of_entity(component.set, entity),
+            None => BTreeMap::new(),
+        };
+        for (doc, section) in &component.stated {
+            out.entry(place(doc, Some(section))).or_default();
+        }
+        out
+    }
+
+    pub fn intent_of_entity(&self, set: usize, entity: &str) -> BTreeMap<String, Vec<String>> {
+        let mut out: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        let own = self.subtree(set, entity);
+        for (id, r) in &self.sets[set].store.graph.requirements {
+            if !r.entities.iter().any(|e| own.contains(e)) {
+                continue;
+            }
+            for s in &r.sources {
+                if let Some((doc, section)) = self.locate(&s.doc, &s.section, &s.quote) {
+                    let held = out.entry(place(&doc, Some(&section))).or_default();
+                    if !held.contains(id) {
+                        held.push(id.clone());
+                    }
+                }
+            }
+        }
+        out
+    }
+
+    // ---- stated paths ----
+
+    // The source paths the documents name in code spans.
+    pub fn stated_paths(&self) -> Vec<Stated> {
+        let mut out: Vec<Stated> = Vec::new();
+        for (doc, d) in &self.docs {
+            for part in &d.parts {
+                for sentence in &part.sentences {
+                    for span in code_spans(sentence) {
+                        let found = match self.resolve_path(doc, span) {
+                            Resolved::Other => continue,
+                            Resolved::Missing => None,
+                            // A file a sentence mentions in passing is a reference. One it
+                            // starts with is what the sentence describes.
+                            Resolved::Found(path) if !path.ends_with('/') => {
+                                let start = sentence.trim_start_matches(['|', ' ', '*', '-']);
+                                if !start.starts_with(&format!("`{span}`")) {
+                                    continue;
+                                }
+                                Some(path)
+                            }
+                            Resolved::Found(path) => Some(path),
+                        };
+                        if out.iter().any(|s| {
+                            s.doc == *doc
+                                && s.section == part.section
+                                && s.span == span
+                                && s.found == found
+                        }) {
+                            continue;
+                        }
+                        let set = self.home(doc);
+                        let component = self
+                            .entity_named(set, &part.title)
+                            .or_else(|| self.only_entity_in(set, sentence))
+                            .unwrap_or_else(|| place(doc, Some(&part.section)));
+                        out.push(Stated {
+                            set,
+                            doc: doc.clone(),
+                            section: part.section.clone(),
+                            sentence: sentence.clone(),
+                            span: span.to_string(),
+                            found,
+                            component,
+                        });
+                    }
+                }
+            }
+        }
+        out
+    }
+
+    // The one entity a sentence names, by the longest of the names it holds.
+    fn only_entity_in(&self, set: usize, sentence: &str) -> Option<String> {
+        let names = self.names(set);
+        let text = key_words(sentence);
+        let words: Vec<&str> = text.split(' ').collect();
+        for length in (1..=4).rev() {
+            let found: BTreeSet<&String> = words
+                .windows(length)
+                .filter_map(|w| names.get(&w.join(" ")))
+                .flatten()
+                .collect();
+            match found.len() {
+                0 => continue,
+                1 => return found.first().map(|id| (*id).clone()),
+                _ => return None,
+            }
+        }
+        None
+    }
+
+    // Every source file and every folder that holds one, by the last segment of its path.
+    fn by_last_segment(&self) -> &HashMap<String, BTreeSet<String>> {
+        self.path_ends.get_or_init(|| {
+            let mut ends: HashMap<String, BTreeSet<String>> = HashMap::new();
+            for file in &self.files {
+                let mut path = file.as_str();
+                let mut slash = "";
+                while !path.is_empty() {
+                    let last = path.rsplit('/').next().unwrap_or(path);
+                    let new = ends
+                        .entry(last.to_string())
+                        .or_default()
+                        .insert(format!("{path}{slash}"));
+                    if !new {
+                        break;
+                    }
+                    path = folder(path);
+                    slash = "/";
+                }
+            }
+            ends
+        })
+    }
+
+    // What a code span names. A folder ends in `/`, or is one that holds source.
+    fn resolve_path(&self, doc: &str, span: &str) -> Resolved {
+        let shaped = span.contains('/')
+            && !span.starts_with(['/', '-', '@', '$', '~'])
+            && !span.contains("//")
+            && !span.contains(|c: char| c.is_whitespace() || "()<>{}|=:;,\"'\\*?#%&+!".contains(c));
+        if !shaped {
+            return Resolved::Other;
+        }
+        let folder_named = span.ends_with('/');
+        let bare = span.trim_start_matches("./").trim_matches('/');
+        if bare.is_empty() || bare.split('/').any(|s| s == "." || s == "..") {
+            return Resolved::Other;
+        }
+        let known = |path: &str| -> Option<String> {
+            if !folder_named && self.files.contains(path) {
+                return Some(path.to_string());
+            }
+            let folder = format!("{path}/");
+            self.files
+                .range(folder.clone()..)
+                .next()
+                .is_some_and(|f| f.starts_with(&folder))
+                .then_some(folder)
+        };
+        if let Some(path) = known(bare) {
+            return Resolved::Found(path);
+        }
+        if let Some(path) = crate::md::resolve_rel(doc, bare).and_then(|p| known(&p)) {
+            return Resolved::Found(path);
+        }
+        // The unique folder or file whose path ends in it.
+        let tail = format!("/{bare}");
+        let last = bare.rsplit('/').next().unwrap_or(bare);
+        let mut ends: BTreeSet<&String> = self
+            .by_last_segment()
+            .get(last)
+            .into_iter()
+            .flatten()
+            .filter(|p| match p.strip_suffix('/') {
+                Some(folder) => folder.ends_with(&tail),
+                None => !folder_named && p.ends_with(&tail),
+            })
+            .collect();
+        if ends.len() == 1 {
+            return ends
+                .pop_first()
+                .map_or(Resolved::Other, |p| Resolved::Found(p.clone()));
+        }
+        // Something else on disk answers to it: a document, an asset, an ignored folder.
+        if self.exists_at_all(bare) || !ends.is_empty() {
+            return Resolved::Other;
+        }
+        // A path is one the project lost only when it starts in a source folder it has.
+        let top = bare.split('/').next().unwrap_or_default();
+        let starts = format!("{top}/");
+        if self.files.iter().any(|f| f.starts_with(&starts)) {
+            Resolved::Missing
+        } else {
+            Resolved::Other
+        }
+    }
+
+    fn exists_at_all(&self, path: &str) -> bool {
+        use crate::vfs::VPathExt;
+        self.root.join(path).vexists()
+    }
+
+    // The nearest thing to a stated path the project does have.
+    pub fn nearest_path(&self, path: &str) -> Option<String> {
+        let bare = path.trim_matches('/');
+        nearest(bare, self.files.iter().map(String::as_str)).or_else(|| {
+            let all: BTreeSet<&str> = self.files.iter().flat_map(|f| folders(f)).collect();
+            nearest(bare, all.into_iter()).map(|f| format!("{f}/"))
+        })
+    }
+
+    // Whether a mapping owns a stated path.
+    pub fn confirmed(&self, path: &str) -> bool {
+        self.components().iter().any(|c| {
+            c.paths.iter().any(|p| match path.strip_suffix('/') {
+                Some(folder) => {
+                    p.trim_end_matches("/**") == folder
+                        || (p.ends_with("/**")
+                            && is_under(
+                                &format!("/{folder}"),
+                                &format!("/{}", literal(p).trim_matches('/')),
+                            ))
+                }
+                None => glob_match(p, path),
+            })
+        })
+    }
+
+    // ---- dependency rules ----
+
+    // The dependencies the documents deny between mapped components.
+    // Mirrors docs/compiler/trace.md#dependency-rules.
+    pub fn denied(&self) -> Vec<Denied> {
+        let mapped: Vec<&Component> = self.components().iter().filter(|c| !c.lost).collect();
+        if mapped.len() < 2 {
+            return Vec::new();
+        }
+        let mut out: Vec<Denied> = Vec::new();
+        let mut state =
+            |from: Option<&Component>, text: &str, target: String, about: Vec<String>| {
+                for (a, b) in denials(text, &mapped, from) {
+                    if !out.iter().any(|d| d.from == a.key && d.to == b.key) {
+                        out.push(Denied {
+                            from: a.key.clone(),
+                            to: b.key.clone(),
+                            rule: text.to_string(),
+                            stated: target.clone(),
+                            about: about.clone(),
+                        });
+                    }
+                }
+            };
+        for (doc, d) in &self.docs {
+            for part in &d.parts {
+                let at = place(doc, Some(&part.section));
+                // A sentence without a subject of its own speaks of the component its
+                // section is about, e.g. "Never imports the mail module."
+                let own = mapped
+                    .iter()
+                    .copied()
+                    .find(|c| c.stated.iter().any(|(d, s)| d == doc && *s == part.section));
+                for sentence in &part.sentences {
+                    state(own, sentence, at.clone(), vec![at.clone()]);
+                }
+            }
+        }
+        for view in &self.sets {
+            for (id, r) in &view.store.graph.requirements {
+                let about = r
+                    .sources
+                    .iter()
+                    .map(|s| place(&s.doc, Some(&s.section)))
+                    .collect();
+                state(None, &r.statement, id.clone(), about);
+            }
+        }
+        out
+    }
+
+    // The import lines of one component's files that refer to another's path: file, line
+    // number, and text.
+    pub fn violations(&self, from: &Component, to: &Component) -> Vec<(String, usize, String)> {
+        let targets: Vec<Vec<String>> = to
+            .paths
+            .iter()
+            .map(|p| literal(p).trim_matches('/'))
+            .filter(|p| !p.is_empty())
+            .map(|p| {
+                // A file's extension is not part of what an import names.
+                let p = match p.rsplit_once('.') {
+                    Some((stem, ext)) if !ext.contains('/') => stem,
+                    _ => p,
+                };
+                p.split('/').map(str::to_lowercase).collect()
+            })
+            .collect();
+        let mut out = Vec::new();
+        for file in self.files_of(from) {
+            let Ok(text) = crate::vfs::read_to_string(self.root.join(file)) else {
+                continue;
+            };
+            for (n, line) in text.lines().enumerate() {
+                if is_import(line) && targets.iter().any(|t| refers(line, t, file)) {
+                    out.push((file.to_string(), n + 1, line.trim().to_string()));
+                }
+            }
+        }
+        out
+    }
+}
+
+// A dependency a document denies.
+#[derive(Clone, Debug)]
+pub struct Denied {
+    pub from: String,
+    pub to: String,
+    pub rule: String,
+    // The section or the requirement that says so.
+    pub stated: String,
+    pub about: Vec<String>,
+}
+
+// A path a document names, and the component it names it for.
+#[derive(Clone, Debug)]
+pub struct Stated {
+    pub set: usize,
+    pub doc: String,
+    pub section: String,
+    pub sentence: String,
+    pub span: String,
+    // The file, or the folder with a trailing slash. None when the project lacks it.
+    pub found: Option<String>,
+    pub component: String,
+}
+
+enum Resolved {
+    Found(String),
+    Missing,
+    // Not a source path at all.
+    Other,
+}
+
+fn code_spans(sentence: &str) -> impl Iterator<Item = &str> {
+    sentence
+        .split('`')
+        .skip(1)
+        .step_by(2)
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+}
+
+fn key_words(text: &str) -> String {
+    text.split(|c: char| !c.is_alphanumeric())
+        .filter(|w| !w.is_empty())
+        .map(str::to_lowercase)
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+const DENIALS: [&str; 11] = [
+    "must not",
+    "must never",
+    "may not",
+    "may never",
+    "does not",
+    "do not",
+    "should not",
+    "should never",
+    "cannot",
+    "can not",
+    "never",
+];
+const USES: [&str; 14] = [
+    "depend on",
+    "depends on",
+    "import",
+    "imports",
+    "use",
+    "uses",
+    "call",
+    "calls",
+    "access",
+    "accesses",
+    "reference",
+    "references",
+    "reach into",
+    "know about",
+];
+
+// The pairs a sentence forbids: the component named before the denial, and the ones named
+// right after the verb.
+fn denials<'a>(
+    text: &str,
+    components: &[&'a Component],
+    own: Option<&'a Component>,
+) -> Vec<(&'a Component, &'a Component)> {
+    if !["not", "never", "Never"].iter().any(|no| text.contains(no)) {
+        return Vec::new();
+    }
+    let flat = format!(" {} ", key_words(text));
+    // The denial, with its verb at most one word on: "must not directly import".
+    let Some((start, end)) = DENIALS.iter().find_map(|no| {
+        let at = flat.find(&format!(" {no} "))?;
+        let after = at + no.len() + 1;
+        let rest = &flat[after..];
+        USES.iter().find_map(|verb| {
+            let v = rest.find(&format!(" {verb} "))?;
+            (rest[..v].split_whitespace().count() <= 1).then_some((at, after + v + verb.len() + 1))
+        })
+    }) else {
+        return Vec::new();
+    };
+    let names = |c: &Component| -> Vec<String> {
+        [key_of(&c.name), key_words(&c.name)]
+            .into_iter()
+            .filter(|n| !n.is_empty())
+            .collect()
+    };
+    let named = |part: &str, c: &Component| {
+        names(c)
+            .iter()
+            .filter_map(|n| part.rfind(&format!(" {n} ")).map(|at| (at, n.len())))
+            .max()
+    };
+    // The nearest name before the denial is its subject.
+    let before = format!("{} ", &flat[..start]);
+    let subject = components
+        .iter()
+        .copied()
+        .filter_map(|c| named(&before, c).map(|at| (at, c)))
+        .max_by_key(|(at, _)| *at)
+        .map(|(_, c)| c)
+        .or(own);
+    let Some(subject) = subject else {
+        return Vec::new();
+    };
+    // Its object stands before the next clause.
+    let after = &flat[end..];
+    let stop = [
+        " because ",
+        " but ",
+        " when ",
+        " unless ",
+        " so ",
+        " instead ",
+    ]
+    .iter()
+    .filter_map(|w| after.find(w))
+    .min()
+    .unwrap_or(after.len());
+    let after = format!(" {} ", after[..stop].trim());
+    components
+        .iter()
+        .copied()
+        .filter(|c| c.key != subject.key && named(&after, c).is_some())
+        .map(|c| (subject, c))
+        .collect()
+}
+
+// Whether a line brings other code in, in the languages that say so on a line.
+fn is_import(line: &str) -> bool {
+    let line = line.trim_start();
+    let starts = [
+        "import ",
+        "import(",
+        "import\"",
+        "from ",
+        "use ",
+        "pub use ",
+        "using ",
+        "require",
+        "include",
+        "#include",
+        "@import",
+        "@use",
+        "mod ",
+        "extern crate ",
+        "export * from",
+        "export {",
+        "open ",
+        "load(",
+    ];
+    starts.iter().any(|s| line.starts_with(s))
+        || line.contains("require(")
+        || line.contains(" import(")
+        // A line of a grouped import: a path in quotes and nothing else.
+        || (line.starts_with('"') || line.starts_with('\''))
+            && line.trim_end().trim_end_matches(',').ends_with(['"', '\''])
+}
+
+// Whether an import line names a path: the whole of it, or its last two segments, or for a
+// relative import its last one.
+fn refers(line: &str, target: &[String], file: &str) -> bool {
+    let words: Vec<String> = line
+        .split(|c: char| !(c.is_alphanumeric() || c == '_' || c == '-'))
+        .filter(|w| !w.is_empty())
+        .map(str::to_lowercase)
+        .collect();
+    let needed = target.len().min(2);
+    let tail = &target[target.len() - needed..];
+    if words.windows(needed).any(|w| w == tail) {
+        // One segment alone says little, unless it is the whole path.
+        return needed == 2 || line.contains('/') || line.contains("::") || line.contains('.');
+    }
+    // A relative import from beside the target, e.g. `../mail/client`.
+    let beside = target.len() > 1
+        && file
+            .to_lowercase()
+            .starts_with(&target[..target.len() - 1].join("/"));
+    let last = &target[target.len() - 1];
+    beside
+        && (line.contains("../")
+            || line.contains("super::")
+            || line.contains("crate::")
+            || line.contains(".."))
+        && words.contains(last)
+}

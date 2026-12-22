@@ -18,6 +18,7 @@ mod inspect_tests;
 mod ledger;
 #[cfg(test)]
 mod tests;
+mod trace;
 
 pub use build::{run_check, run_compile, run_watch};
 pub use control::{run_answer, run_monitor, run_release, run_spend};
@@ -28,6 +29,7 @@ pub use inspect::{
     shape_line,
 };
 pub use ledger::{run_decompile, run_gen, run_test};
+pub use trace::{run_dismiss, run_follow_ups, run_revert, run_strict, run_sync, run_trace};
 
 #[derive(Clone, Default)]
 pub struct Options {
@@ -99,6 +101,25 @@ pub struct Options {
     // (docs/frontends/cli.md#jazyk-answer).
     pub option: Option<usize>,
     pub text: Option<String>,
+    // The loop commands (docs/frontends/cli.md#jazyk-trace): what the change is compared
+    // with, what `trace` looks for, and what `sync` records.
+    pub base: Option<String>,
+    pub query: Option<String>,
+    pub suggest: bool,
+    pub links: Vec<String>,
+    pub components: Vec<String>,
+    pub confirm: Vec<String>,
+    pub unlink: Vec<String>,
+    pub input: Option<String>,
+    pub dry_run: bool,
+    // `jazyk follow-ups --all`, and the least severe follow-up it lists.
+    pub all: bool,
+    pub severity: Option<String>,
+    // `jazyk dismiss`: why, or `--undo`.
+    pub reason: Option<String>,
+    pub undo: bool,
+    // `jazyk check --strict` (docs/frontends/cli.md#strict-check).
+    pub strict: bool,
 }
 
 // Resolve the project (walking up to jazyk.toml, or ad hoc with explicit paths), the LLM

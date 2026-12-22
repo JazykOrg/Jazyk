@@ -215,7 +215,8 @@ answer:
   The handler resolves the diagnostic or updates its prompt and leaves it open.
   The standalone session records `handled` or `failed` with the failure in `error`.
   The retract option of a ratification proposal runs deterministically without a model.
-  A refused retract records no answer ([retract](../goals/ratify.md#retract)).
+  A refused retract records no answer ([retract](../goals/ratify.md#retract)). Declining
+  a [suggestion](#suggestions) runs no model either.
 - An `answer` is a human record, like `triage`: the compiler never overwrites it, and
   a re-detected condition on a node that carries one is not re-asked. A rejected
   suggestion stays rejected across rebuilds.
@@ -293,6 +294,7 @@ answer:
 | the store | `ratification-pending` | info | a `derived` or `decree` fact with no sentence in the documents; the `prompt` proposes one |
 | [generation](../../consumers/gen.md), [`derive-criteria`](../goals/derive-criteria.md) sessions | `invented-choice` | error, warning, or info | a choice generation made that the documents leave open, graded by the scope of the invention: error when the invention is the product, warning for an unspecified behavior, suppressible info for an unspecified detail |
 | [decompilation](../../consumers/decompile.md#ratification) | `unratified` | info | a drafted document no human has edited since the draft landed |
+| `sync`, `write_document` | `doc-suggestion` | info | text an agent suggests for a document a person owns; the `prompt` lands it or declines it ([suggestions](#suggestions)) |
 | [project settings](../project-settings.md) | lint rules | configurable | project-specific lint over the graph |
 
 ## Ratification proposals
@@ -396,6 +398,25 @@ target document together ([docsgen](../../consumers/docsgen.md)); the LSP shows 
 diagnostic at the target section with `Apply:` and `Answer:` code actions; the GUI board
 shows the goal blocked with the reason `awaiting ratification`. A `derived` or `decree`
 fact with no open proposal is `unjustified-fact`.
+
+## Suggestions
+
+A `doc-suggestion` holds text an agent proposes for a document a person owns
+([authority](../authority.md#suggestions)).
+
+- `subjects`: the section the text is for, as `doc.md#section`. The section may not
+  exist yet.
+- `message`: the text and the reason.
+- `prompt`: one `edit` option that lands the text and one `answer` option that declines
+  it, with `freeform: false`.
+- Landing it is a dual write, like every `edit` option.
+- Declining it records the answer with `status: applied`, resolves the diagnostic, and
+  leaves the document as it is. No model runs. Code linked to the text then has no
+  reason to exist: see [`rejected-intent`](../follow-ups.md#authority).
+- An unanswered suggestion is not in the diagnostic counts. It is the follow-up
+  `pending-suggestion`.
+- Another suggestion for the same section replaces an unanswered one and keeps its id.
+  An answered one stays as it is, and the new text gets its own diagnostic.
 
 ## Answers during a conversation
 

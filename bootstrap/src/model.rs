@@ -159,7 +159,37 @@ impl Provenance {
             Provenance::Decree { .. } => "decree",
         }
     }
+
+    // The provenance of a fact whose quote its section does not contain: derived, with
+    // the quote kept in the reasoning so a reader can put it right.
+    // Mirrors docs/compiler/follow-ups.md#what-an-edit-refuses.
+    pub fn unquoted(from: Vec<String>, source: &SourceRef) -> Provenance {
+        Provenance::Derived {
+            from,
+            reasoning: format!(
+                "{}{}#{}: \"{}\"",
+                UNQUOTED_PREFIX, source.doc, source.section, source.quote
+            ),
+        }
+    }
+
+    // The quote that did not locate, when that is why this fact is derived.
+    pub fn unquoted_source(&self) -> Option<SourceRef> {
+        let Provenance::Derived { reasoning, .. } = self else {
+            return None;
+        };
+        let rest = reasoning.strip_prefix(UNQUOTED_PREFIX)?;
+        let (place, quote) = rest.split_once(": \"")?;
+        let (doc, section) = place.split_once('#')?;
+        Some(SourceRef {
+            doc: doc.to_string(),
+            section: section.to_string(),
+            quote: quote.strip_suffix('"').unwrap_or(quote).to_string(),
+        })
+    }
 }
+
+const UNQUOTED_PREFIX: &str = "quote not found in ";
 
 // One named attribute of an entity: a type where prose states structure, a value where
 // the entity is an instance. Mirrors docs/compiler/model/entity.md#fields.
@@ -363,6 +393,21 @@ impl Requirement {
     }
     pub fn is_quoted(&self) -> bool {
         !self.sources.is_empty()
+    }
+    // The ends of its edges and the subject of its transition join the entities it
+    // names, so no fact of the requirement hangs off an unlisted one.
+    pub fn list_ends(&mut self) {
+        let ends: Vec<String> = self
+            .edges
+            .iter()
+            .flat_map(|e| [e.a.clone(), e.b.clone()])
+            .chain(self.transition.iter().map(|t| t.subject.clone()))
+            .collect();
+        for id in ends {
+            if !id.is_empty() && !self.entities.contains(&id) {
+                self.entities.push(id);
+            }
+        }
     }
     pub fn anchored_at(&self, doc: &str, section: &str) -> bool {
         self.sources

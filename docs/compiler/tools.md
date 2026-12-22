@@ -592,12 +592,18 @@ release, and no compile, and none starts a session. Each has a
 - `follow_ups({scope?, kinds?, severity?, base?, cursor?, limit?})`, a read: what the
   change or the project left open
   ([reading follow-ups](./follow-ups.md#reading-follow-ups)).
-- `dismiss({id, reason, undo?})`, a write: accept one follow-up as it is
+- `dismiss({id, reason, undo?, base?})`, a write: accept one follow-up as it is
   ([dismissing](./follow-ups.md#dismissing)).
 - `revert({generation})`, a write: undo one conversational graph edit
   ([undo](./follow-ups.md#undo)).
 
-A read-only serving lists `trace` and `follow_ups`.
+- Each takes an optional `setId` ([several sets](./trace.md#several-document-sets)).
+- A read-only serving lists `trace` and `follow_ups`. A worker that holds one goal batch
+  lists none of them.
+- An argument a tool does not know is refused as `unknown-argument`. `sync` names it
+  under `rejected` and records the rest.
+- A graph commit of a loop tool beside an open batch answers with `batchRebases`, like
+  every other [conversational edit](#conversational-graph-edits).
 
 ## Agent tools
 

@@ -33,6 +33,7 @@ impl McpServer {
             if self.conversational_graph_writer() {
                 names.insert("edit_graph");
                 names.insert("edit_fact");
+                names.extend(super::loop_tools::LOOP_TOOLS);
                 names.extend(crate::tools::GRAPH_WRITE_TOOLS);
             }
             if kinds

@@ -968,13 +968,14 @@ sources:
 ```
 
 - It holds the node's `kind`, its `name` (a requirement's or criterion's statement, a
-  view's title), the rest of its [natural key](#mutations), the `reason` of the
-  deletion, and the `sources` it was quoted from.
+  view's title), the `reason` of the deletion, and the `sources` it was quoted from.
+- The rest of its [natural key](#mutations) is in `scope` and `parent` for an entity, in
+  `requirement` for a criterion, and in `viewKind` for a view.
 - `sources` are recorded for a [conversational edit](./tools.md#conversational-graph-edits)
   only. A deletion the compiler made is a judgment about the text, not a drift from it.
 - The commit that deletes a node writes its tombstone when a requirement, a criterion, a
-  view, a derived fact, or a component mapping still names the id, or a document still
-  states one of its `sources`.
+  view, a derived fact, a [link](./trace.md#links), or a component mapping still names the
+  id, or a document still states one of its `sources`.
 - The same commit, and every later one, drops a tombstone nothing names and no document
   states. A dead source that a live fact quotes again counts as gone.
 - A revived node drops its tombstone.
@@ -1088,6 +1089,11 @@ The undo depth is one too: `UNDO_COMMITS` is 50, the latest conversational edits
 previous nodes stay under `local/undo/` for [`revert`](./follow-ups.md#undo). So are the
 [follow-up](./follow-ups.md) list sizes: `FOLLOW_UPS_IN_REPLY` is 5 and
 `FOLLOW_UPS_PER_PAGE` is 20.
+
+So are the sizes of a [trace](./trace.md#trace-tool) reply: `TRACE_SECTIONS` and
+`TRACE_FILES` are 20, and `TRACE_REQUIREMENTS` is 5, the requirements one section lists.
+`HISTORY_COMMITS` is 40, how many commits of one file's history the
+[candidates](./trace.md#candidates) read.
 
 The commit lock bounds are registry constants too: `STORE_LOCK_WAIT` is 30 seconds, the
 longest a writer waits for `.lock` before failing `store-busy`, and `STORE_LOCK_HOLD` is

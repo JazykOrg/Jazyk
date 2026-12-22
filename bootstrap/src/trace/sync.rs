@@ -1,0 +1,1020 @@
+// The `sync` call: record what an agent did, and answer with what is left. Each item
+// stands alone: a valid one is recorded, an invalid one comes back with its repair.
+// Mirrors docs/compiler/trace.md#sync.
+use super::authority;
+use super::files::is_test;
+use super::items::{self, components_dir, fold, links_dir, Anchor, Link, LinkTest, Mapping};
+use super::links::{Holder, Intent};
+use super::lists::{ignore, several, strings};
+use super::report::Item;
+use super::resolve::{Found, Reject};
+use super::world::{At, Refusal, World};
+use super::TEXT;
+use crate::model::hash_hex;
+use serde_json::{json, Map, Value};
+use std::collections::BTreeMap;
+
+const KEYS: [&str; 10] = [
+    "links",
+    "confirm",
+    "components",
+    "unlink",
+    "refines",
+    "requirements",
+    "suggestions",
+    "authored",
+    "base",
+    "dryRun",
+];
+
+// Records requirements as one conversational graph edit of a set, each by the arguments of
+// `upsert_requirement`. The serving that answers the call supplies it.
+pub type RecordFacts<'a> = &'a dyn Fn(&crate::project::Project, &[Value]) -> Value;
+
+// What a call changed, each item as the project held it when the call read it.
+#[derive(Default)]
+struct Books {
+    links: BTreeMap<(usize, String), Option<Link>>,
+    mappings: BTreeMap<(usize, String), Option<Mapping>>,
+    done: Map<String, Value>,
+    rejected: Vec<Value>,
+    created: Vec<String>,
+}
+
+impl Books {
+    fn count(&mut self, what: &str) {
+        let n = self.done.get(what).and_then(Value::as_u64).unwrap_or(0);
+        self.done.insert(what.into(), json!(n + 1));
+    }
+
+    fn settle<T>(&mut self, what: &str, item: &str, result: Result<T, Reject>) -> Option<T> {
+        match result {
+            Ok(value) => {
+                self.count(what);
+                Some(value)
+            }
+            Err(why) => {
+                self.rejected.push(why.to_value(item));
+                None
+            }
+        }
+    }
+
+    fn put_link(&mut self, world: &mut World, set: usize, id: &str, link: Option<Link>) {
+        let links = &mut world.sets[set].links;
+        let was = links.get(id).cloned();
+        self.links.entry((set, id.to_string())).or_insert(was);
+        match link {
+            Some(link) => links.insert(id.to_string(), link),
+            None => links.remove(id),
+        };
+        world.forget_links();
+    }
+
+    fn put_mapping(&mut self, world: &mut World, set: usize, key: &str, mapping: Option<Mapping>) {
+        let mappings = &mut world.sets[set].mappings;
+        let was = mappings.get(key).cloned();
+        self.mappings.entry((set, key.to_string())).or_insert(was);
+        match mapping {
+            Some(mapping) => mappings.insert(key.to_string(), mapping),
+            None => mappings.remove(key),
+        };
+        world.forget_links();
+    }
+
+    // Write every touched item, each set under its lock.
+    fn write(&self, world: &World) -> Result<(), Refusal> {
+        for (set, view) in world.sets.iter().enumerate() {
+            let own = |(s, _): &&(usize, String)| *s == set;
+            if !self.links.keys().any(|k| own(&k)) && !self.mappings.keys().any(|k| own(&k)) {
+                continue;
+            }
+            let out = view.out();
+            crate::store::with_store_lock(out, |_| {
+                let disk = items::load_links(out).0;
+                for ((_, id), was) in self.links.iter().filter(|(k, _)| own(k)) {
+                    let Some(link) = view.links.get(id) else {
+                        crate::store::remove_side(&links_dir(out), id)?;
+                        continue;
+                    };
+                    let mut link = link.clone();
+                    // Somebody else wrote it since this call read it.
+                    if let Some(theirs) = disk.get(id).filter(|d| Some(*d) != was.as_ref()) {
+                        link.absorb(theirs);
+                    }
+                    crate::store::write_side(&links_dir(out), id, &link)?;
+                }
+                let disk = items::load_mappings(out).0;
+                for ((_, key), was) in self.mappings.iter().filter(|(k, _)| own(k)) {
+                    let Some(mapping) = view.mappings.get(key) else {
+                        crate::store::remove_side(&components_dir(out), key)?;
+                        continue;
+                    };
+                    let mut mapping = mapping.clone();
+                    if let Some(theirs) = disk.get(key).filter(|d| Some(*d) != was.as_ref()) {
+                        for path in &theirs.paths {
+                            if !mapping.paths.contains(path) {
+                                mapping.paths.push(path.clone());
+                            }
+                        }
+                    }
+                    crate::store::write_side(&components_dir(out), key, &mapping)?;
+                }
+                Ok(())
+            })
+            .map_err(|m| Refusal::new("not-recorded", m))?;
+        }
+        Ok(())
+    }
+}
+
+pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal> {
+    let mut world = World::load(at)?;
+    let mut books = Books::default();
+    let dry = args["dryRun"].as_bool() == Some(true);
+    for key in args.as_object().into_iter().flat_map(Map::keys) {
+        if !KEYS.contains(&key.as_str()) && key != "setId" {
+            let why = Reject::new(TEXT.fill("no-such-argument", &[("name", key)]))
+                .repair(TEXT.fill("name-one", &[("choices", &KEYS.join(", "))]));
+            books.rejected.push(why.to_value(key));
+        }
+    }
+
+    // What the graph records comes first: a link can stand on a suggestion's text, and
+    // the project is read again once the graph has moved.
+    let mut committed = false;
+    for (i, item) in several(&args["suggestions"]).into_iter().enumerate() {
+        let result = world.suggest(item, dry);
+        if let Some(id) = books.settle("suggestions", &format!("suggestions[{i}]"), result) {
+            committed |= !dry;
+            books.created.push(id);
+        }
+    }
+    let mut facts: BTreeMap<usize, Vec<(String, Value)>> = BTreeMap::new();
+    for (i, item) in several(&args["requirements"]).into_iter().enumerate() {
+        let item_name = format!("requirements[{i}]");
+        match requirement(&world, item) {
+            Ok((set, fact)) => facts.entry(set).or_default().push((item_name, fact)),
+            Err(why) => books.rejected.push(why.to_value(&item_name)),
+        }
+    }
+    for (set, facts) in facts {
+        for (item, result) in record_all(&world, set, &facts, dry, record) {
+            if let Some(id) = books.settle("requirements", &item, result) {
+                committed |= !dry;
+                books.created.extend(id);
+            }
+        }
+    }
+    if committed {
+        world = World::load(at)?;
+    }
+
+    // Files move from one link to another in one call, so what is taken away goes first.
+    for (i, item) in several(&args["unlink"]).into_iter().enumerate() {
+        let result = unlink(&mut world, &mut books, item);
+        books.settle("unlinked", &format!("unlink[{i}]"), result);
+    }
+    for (i, item) in several(&args["components"]).into_iter().enumerate() {
+        let result = map_component(&mut world, &mut books, item);
+        books.settle("components", &format!("components[{i}]"), result);
+    }
+    for (i, item) in several(&args["links"]).into_iter().enumerate() {
+        let result = record_link(&mut world, &mut books, item);
+        books.settle("links", &format!("links[{i}]"), result);
+    }
+    for (i, item) in several(&args["refines"]).into_iter().enumerate() {
+        let result = refine(&mut world, &mut books, item);
+        books.settle("refines", &format!("refines[{i}]"), result);
+    }
+    for (i, item) in several(&args["authored"]).into_iter().enumerate() {
+        let result = author(&mut world, &mut books, item);
+        books.settle("authored", &format!("authored[{i}]"), result);
+    }
+    confirm(&mut world, &mut books, &args["confirm"]);
+
+    let touched = !books.links.is_empty() || !books.mappings.is_empty();
+    if touched && !dry {
+        books.write(&world)?;
+        ignore(&world);
+    }
+    let written = books.links.keys().chain(books.mappings.keys());
+    world.change.written = written.map(|(_, id)| id.clone()).collect();
+    let asks_nothing = KEYS
+        .iter()
+        .filter(|k| !matches!(**k, "base" | "dryRun"))
+        .all(|k| args[*k].is_null());
+    let all = world.report();
+    if !dry && !asks_nothing {
+        world.settle(&all)?;
+    }
+    let mine: Vec<&Item> = all.iter().filter(|i| i.change).collect();
+
+    let mut v = json!({"change": world.change_line()});
+    if !asks_nothing {
+        v["recorded"] = Value::Object(books.done);
+    }
+    if !books.created.is_empty() {
+        v["ids"] = json!(books.created);
+    }
+    if !books.rejected.is_empty() {
+        v["rejected"] = json!(books.rejected);
+    }
+    if dry {
+        v["dryRun"] = json!(true);
+    }
+    v["followUps"] = world.digest(&mine);
+    v["background"] = world.background();
+    let asked = world.unattributed();
+    if !asked.is_empty() && !dry {
+        v["authoredBy"] = world.author_question(&asked);
+        world.remember_asked(&asked)?;
+    }
+    Ok(v)
+}
+
+fn needed<'a>(item: &'a Value, key: &str) -> Result<&'a str, Reject> {
+    item[key]
+        .as_str()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .ok_or_else(|| Reject::new(TEXT.fill("missing-key", &[("key", key)])))
+}
+
+// A typing slip in an item's key would silently drop what it says.
+fn only(item: &Value, keys: &[&str]) -> Result<(), Reject> {
+    let Some(fields) = item.as_object() else {
+        return Err(Reject::new(
+            TEXT.fill("not-an-object", &[("keys", &keys.join(", "))]),
+        ));
+    };
+    match fields.keys().find(|k| !keys.contains(&k.as_str())) {
+        Some(other) => Err(Reject::new(TEXT.fill("no-such-key", &[("name", other)]))
+            .repair(TEXT.fill("name-one", &[("choices", &keys.join(", "))]))),
+        None => Ok(()),
+    }
+}
+
+// ---- links ----
+
+fn record_link(world: &mut World, books: &mut Books, item: &Value) -> Result<(), Reject> {
+    only(item, &["intent", "quote", "files", "tests", "note"])?;
+    let found = world.find_intent(needed(item, "intent")?, item["quote"].as_str())?;
+    let files: Vec<String> = strings(&item["files"])
+        .iter()
+        .map(|f| world.find_file(f))
+        .collect::<Result<_, _>>()?;
+    let tests: Vec<LinkTest> = several(&item["tests"])
+        .into_iter()
+        .map(|t| test(world, t))
+        .collect::<Result<_, _>>()?;
+    if files.is_empty() && tests.is_empty() {
+        return Err(Reject::new(TEXT.get("link-needs-files").into()));
+    }
+    let set = found.set;
+    let id = found.anchor.id(&world.sets[set].id);
+    let mut link = match world.sets[set].links.get(&id) {
+        Some(held) => {
+            // New files stand in for the ones that are gone.
+            let state = world.state(set, &id, held);
+            let mut link = held.clone();
+            link.files.retain(|path, _| !state.gone.contains(path));
+            link.tests.retain(|t| !state.gone.contains(&t.path));
+            link
+        }
+        None => Link::at(&found.anchor),
+    };
+    for path in files {
+        let hash = world.hash_of(&path).unwrap_or_default();
+        if !is_test(&path) {
+            link.files.insert(path, hash);
+        } else if !tests.iter().any(|t| t.path == path) {
+            link.put_test(LinkTest {
+                path,
+                hash,
+                ..Default::default()
+            });
+        }
+    }
+    for t in tests {
+        link.put_test(t);
+    }
+    if let Some(note) = item["note"]
+        .as_str()
+        .map(str::trim)
+        .filter(|n| !n.is_empty())
+    {
+        link.note = Some(note.into());
+    }
+    if let Some(from) = found.suggestion {
+        link.suggestion = Some(from.id);
+        link.intent_hash = from.intent_hash;
+    }
+    books.put_link(world, set, &id, Some(link));
+    confirm_link(world, books, set, &id)
+}
+
+// One test of a link: its file, its name in it, and how it last ran.
+fn test(world: &World, item: &Value) -> Result<LinkTest, Reject> {
+    let (path, name, result) = match item {
+        Value::String(text) => match text.split_once("::") {
+            Some((path, name)) => (path.to_string(), Some(name.to_string()), None),
+            None => (text.clone(), None, None),
+        },
+        _ => {
+            only(item, &["path", "name", "result"])?;
+            let result = match &item["result"] {
+                Value::Null => None,
+                Value::Bool(passed) => Some(if *passed { "pass" } else { "fail" }),
+                Value::String(s) => match s.to_lowercase().as_str() {
+                    "pass" | "passed" | "ok" => Some("pass"),
+                    "fail" | "failed" => Some("fail"),
+                    _ => return Err(bad_result(s)),
+                },
+                other => return Err(bad_result(&other.to_string())),
+            };
+            (
+                needed(item, "path")?.to_string(),
+                item["name"].as_str().map(str::to_string),
+                result,
+            )
+        }
+    };
+    let path = world.find_file(&path)?;
+    Ok(LinkTest {
+        hash: world.hash_of(&path).unwrap_or_default(),
+        path,
+        name: name.map(|n| n.trim().to_string()).filter(|n| !n.is_empty()),
+        source: result.map(|_| "agent".into()),
+        result: result.map(str::to_string),
+    })
+}
+
+fn bad_result(name: &str) -> Reject {
+    Reject::new(TEXT.fill("bad-result", &[("name", name)]))
+}
+
+// Say that a link's code implements its text as both stand now.
+// Mirrors docs/compiler/trace.md#confirming.
+fn confirm_link(world: &mut World, books: &mut Books, set: usize, id: &str) -> Result<(), Reject> {
+    let link = world.sets[set].links[id].clone();
+    let state = world.state(set, id, &link);
+    if !state.gone.is_empty() {
+        return Err(Reject::new(
+            TEXT.fill("confirm-code-gone", &[("files", &state.gone.join(", "))]),
+        )
+        .repair(TEXT.get("code-gone-do").into()));
+    }
+    let mut next = link.clone();
+    let now = |path: &String| state.moved.get(path).unwrap_or(path).clone();
+    next.files = link
+        .files
+        .iter()
+        .map(|(path, hash)| {
+            let path = now(path);
+            let hash = world.hash_of(&path).unwrap_or_else(|| hash.clone());
+            (path, hash)
+        })
+        .collect();
+    next.tests = link
+        .tests
+        .iter()
+        .map(|t| {
+            let path = now(&t.path);
+            LinkTest {
+                hash: world.hash_of(&path).unwrap_or_else(|| t.hash.clone()),
+                path,
+                ..t.clone()
+            }
+        })
+        .collect();
+    match state.intent {
+        Intent::Gone => {
+            return Err(Reject::new(
+                TEXT.fill("confirm-intent-gone", &[("place", &link.anchor().label())]),
+            )
+            .repair(TEXT.get("intent-gone-do").into()))
+        }
+        Intent::Rejected => {
+            return Err(Reject::new(TEXT.get("confirm-rejected").into())
+                .repair(TEXT.get("rejected-do").into()))
+        }
+        // The text waits for a person: only the code is confirmed.
+        Intent::Suggested => {
+            books.put_link(world, set, id, Some(next));
+            return Ok(());
+        }
+        Intent::Same | Intent::Changed => {}
+    }
+    if let Some(req) = &link.requirement {
+        let store = &world.sets[set].store;
+        let req = store.resolve_id(req).to_string();
+        next.intent_hash = store
+            .graph
+            .requirements
+            .get(&req)
+            .map(|r| hash_hex(&fold(&r.statement)));
+        next.requirement = Some(req);
+    } else if let Some((doc, section)) = state.at.clone() {
+        if let Some(quote) = &link.quote {
+            if state.intent == Intent::Changed {
+                let near = world
+                    .nearest_sentence(&doc, section.as_deref(), quote)
+                    .ok_or_else(|| {
+                        Reject::new(
+                            TEXT.fill("confirm-quote-gone", &[("place", &link.anchor().label())]),
+                        )
+                        .repair(TEXT.get("quote-changed-do").into())
+                    })?;
+                let flat = fold(&near);
+                next.section = world.docs[&doc]
+                    .under(section.as_deref())
+                    .chain(&world.docs[&doc].parts)
+                    .find(|p| p.flat.contains(&flat))
+                    .map(|p| p.section.clone());
+                next.quote = Some(flat);
+            } else {
+                next.section = section;
+            }
+        } else {
+            next.intent_hash = world.docs.get(&doc).map(|d| d.hash_at(section.as_deref()));
+            next.section = section;
+        }
+        next.doc = Some(doc);
+        // The document says it now, whoever landed it.
+        next.suggestion = None;
+    }
+    // The id follows the anchor.
+    let to = next.anchor().id(&world.sets[set].id);
+    if to != id {
+        if let Some(held) = world.sets[set].links.get(&to) {
+            next.absorb(held);
+        }
+        books.put_link(world, set, id, None);
+    }
+    books.put_link(world, set, &to, Some(next));
+    Ok(())
+}
+
+fn confirm(world: &mut World, books: &mut Books, what: &Value) {
+    let names = strings(what);
+    for (i, name) in names.iter().enumerate() {
+        let item = format!("confirm[{i}]");
+        if name == "change" {
+            for (set, id) in worked_on(world) {
+                let result = confirm_link(world, books, set, &id);
+                books.settle("confirmed", &id, result);
+            }
+            continue;
+        }
+        match named_links(world, name) {
+            Ok(ids) => {
+                for (set, id) in ids {
+                    // An earlier item of the call may have moved it.
+                    if world.sets[set].links.contains_key(&id) {
+                        let result = confirm_link(world, books, set, &id);
+                        books.settle("confirmed", &item, result);
+                    }
+                }
+            }
+            Err(why) => books.rejected.push(why.to_value(&item)),
+        }
+    }
+    if !names.is_empty() && !books.done.contains_key("confirmed") {
+        books.done.insert("confirmed".into(), json!(0));
+    }
+}
+
+// The links whose code the change edited, and the ones whose text or files only moved.
+fn worked_on(world: &World) -> Vec<(usize, String)> {
+    world
+        .links()
+        .filter(|(set, id, link)| {
+            let state = world.state(*set, id, link);
+            if !state.gone.is_empty() || !matches!(state.intent, Intent::Same | Intent::Changed) {
+                return false;
+            }
+            let edited = |path: &String| world.change.files.contains_key(path);
+            // Editing a test alone does not answer a change of the text.
+            let is_code = |path: &String| {
+                link.files.is_empty()
+                    || link
+                        .files
+                        .keys()
+                        .any(|f| f == path || state.moved.get(f) == Some(path))
+            };
+            match state.intent {
+                Intent::Changed => state.changed.iter().any(|f| edited(f) && is_code(f)),
+                _ => {
+                    let moved = !state.moved.is_empty()
+                        || (link.requirement.is_none()
+                            && state.place().is_some_and(|at| at != link.anchor().label()));
+                    moved || state.changed.iter().any(edited)
+                }
+            }
+        })
+        .map(|(set, id, _)| (set, id.clone()))
+        .collect()
+}
+
+// The links an id, a follow-up, or an anchor names.
+fn named_links(world: &World, name: &str) -> Result<Vec<(usize, String)>, Reject> {
+    if let Some(at) = name.find("lnk:") {
+        let id = &name[at..];
+        return match world.find_link(id) {
+            Some((set, _)) => Ok(vec![(set, id.to_string())]),
+            None => Err(world.no_link(id)),
+        };
+    }
+    let name = match name.strip_prefix("f:").and_then(|n| n.split_once(':')) {
+        Some((_, target)) => target,
+        None => name,
+    };
+    // What the stored anchor says still names a link whose text is gone.
+    let mut out: Vec<(usize, String)> = world
+        .links()
+        .filter(|(_, _, l)| l.anchor().label() == name)
+        .map(|(set, id, _)| (set, id.clone()))
+        .collect();
+    if !out.is_empty() {
+        return Ok(out);
+    }
+    let found = world.find_intent(name, None)?;
+    match &found.anchor {
+        Anchor::Requirement(req) => {
+            out.extend(
+                world
+                    .links()
+                    .filter(|(set, _, l)| {
+                        *set == found.set
+                            && l.requirement
+                                .as_deref()
+                                .is_some_and(|r| world.sets[*set].store.resolve_id(r) == req)
+                    })
+                    .map(|(set, id, _)| (set, id.clone())),
+            );
+            if out.is_empty()
+                && world.sets[found.set]
+                    .bound
+                    .iter()
+                    .any(|b| b.requirement == *req)
+            {
+                return Err(Reject::new(TEXT.fill("row-not-link", &[("name", name)]))
+                    .repair(TEXT.get("row-not-link-repair").into()));
+            }
+        }
+        Anchor::Text { doc, section, .. } => {
+            let d = &world.docs[doc];
+            for part in d.under(section.as_deref()) {
+                for holder in world.holders_at(doc, &part.section) {
+                    if let Holder::Link(set, id) = holder {
+                        let at = world
+                            .state(set, &id, &world.sets[set].links[&id])
+                            .at
+                            .clone();
+                        // A link of a section above stands for more than was named.
+                        let own = at.is_some_and(|(_, s)| {
+                            section.as_deref().is_none_or(|want| {
+                                s.as_deref()
+                                    .is_some_and(|s| s == want || super::change::is_under(s, want))
+                            })
+                        });
+                        if own && !out.contains(&(set, id.clone())) {
+                            out.push((set, id));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if out.is_empty() {
+        return Err(Reject::new(TEXT.fill("nothing-linked", &[("place", name)])));
+    }
+    Ok(out)
+}
+
+fn unlink(world: &mut World, books: &mut Books, item: &Value) -> Result<(), Reject> {
+    let (name, quote, files) = match item {
+        Value::String(name) => (name.trim().to_string(), None, Vec::new()),
+        _ => {
+            only(item, &["intent", "quote", "files"])?;
+            (
+                needed(item, "intent")?.to_string(),
+                item["quote"].as_str().map(fold),
+                strings(&item["files"]),
+            )
+        }
+    };
+    let mut links = match named_links(world, &name) {
+        Ok(links) => links,
+        Err(why) => {
+            // A mapping goes by its component.
+            if let Some((set, key)) = mapping_named(world, &name) {
+                return unmap(world, books, set, &key, &files);
+            }
+            return Err(why);
+        }
+    };
+    if let Some(quote) = &quote {
+        links.retain(|(set, id)| {
+            world.sets[*set].links[id]
+                .quote
+                .as_deref()
+                .is_some_and(|q| fold(q).contains(quote))
+        });
+    } else if !name.contains("lnk:") {
+        // A section names the link that stands for it, not the ones on its sentences.
+        let exact: Vec<(usize, String)> = links
+            .iter()
+            .filter(|(set, id)| {
+                let link = &world.sets[*set].links[id];
+                link.quote.is_none()
+                    && world.state(*set, id, link).place().unwrap_or_default()
+                        == world.scope_of(&name)
+                    || link.anchor().label() == name && link.quote.is_none()
+            })
+            .cloned()
+            .collect();
+        if !exact.is_empty() {
+            links = exact;
+        }
+    }
+    match links.as_slice() {
+        [] => Err(Reject::new(
+            TEXT.fill("nothing-linked", &[("place", &name)]),
+        )),
+        [(set, id)] => {
+            let (set, id) = (*set, id.clone());
+            if files.is_empty() {
+                books.put_link(world, set, &id, None);
+                return Ok(());
+            }
+            let mut link = world.sets[set].links[&id].clone();
+            for file in &files {
+                let path = super::resolve::relative(&world.root, file).unwrap_or_default();
+                let before = link.paths().len();
+                link.files.remove(&path);
+                link.tests.retain(|t| t.path != path);
+                if link.paths().len() == before {
+                    return Err(Reject::new(
+                        TEXT.fill("link-lacks-file", &[("id", &id), ("file", file)]),
+                    ));
+                }
+            }
+            let left = (!link.is_empty()).then_some(link);
+            books.put_link(world, set, &id, left);
+            Ok(())
+        }
+        several => Err(
+            Reject::new(TEXT.fill("several-links", &[("place", &name)])).repair(
+                TEXT.fill(
+                    "name-one",
+                    &[(
+                        "choices",
+                        &several
+                            .iter()
+                            .map(|(_, id)| id.as_str())
+                            .collect::<Vec<_>>()
+                            .join(", "),
+                    )],
+                ),
+            ),
+        ),
+    }
+}
+
+// ---- components ----
+
+fn mapping_named(world: &World, name: &str) -> Option<(usize, String)> {
+    let (set, id) = world.local(name);
+    if let Some(set) = set.filter(|s| world.sets[*s].mappings.contains_key(&id)) {
+        return Some((set, id));
+    }
+    let (set, key) = world.find_component(name).ok()?;
+    world.sets[set]
+        .mappings
+        .contains_key(&key)
+        .then_some((set, key))
+}
+
+fn unmap(
+    world: &mut World,
+    books: &mut Books,
+    set: usize,
+    key: &str,
+    paths: &[String],
+) -> Result<(), Reject> {
+    let mut mapping = world.sets[set].mappings[key].clone();
+    if paths.is_empty() {
+        books.put_mapping(world, set, key, None);
+        return Ok(());
+    }
+    for path in paths {
+        let pattern = world.find_pattern(path)?;
+        let before = mapping.paths.len();
+        mapping.paths.retain(|p| *p != pattern && p != path);
+        if mapping.paths.len() == before {
+            return Err(Reject::new(
+                TEXT.fill("link-lacks-file", &[("id", key), ("file", path)]),
+            ));
+        }
+    }
+    let left = (!mapping.paths.is_empty()).then_some(mapping);
+    books.put_mapping(world, set, key, left);
+    Ok(())
+}
+
+fn map_component(world: &mut World, books: &mut Books, item: &Value) -> Result<(), Reject> {
+    only(item, &["component", "paths"])?;
+    let (set, key) = world.find_component(needed(item, "component")?)?;
+    let paths: Vec<String> = strings(&item["paths"])
+        .iter()
+        .map(|p| world.find_pattern(p))
+        .collect::<Result<_, _>>()?;
+    if paths.is_empty() {
+        return Err(Reject::new(TEXT.get("component-needs-paths").into()));
+    }
+    let mut mapping = world.sets[set]
+        .mappings
+        .get(&key)
+        .cloned()
+        .unwrap_or_default();
+    mapping.name = Some(world.name_of(set, &key));
+    for path in paths {
+        if !mapping.paths.contains(&path) {
+            mapping.paths.push(path);
+        }
+    }
+    mapping.paths.sort();
+    books.put_mapping(world, set, &key, Some(mapping));
+    Ok(())
+}
+
+// ---- relations between documents ----
+
+fn refine(world: &mut World, books: &mut Books, item: &Value) -> Result<(), Reject> {
+    only(item, &["from", "to"])?;
+    let from = world.find_intent(needed(item, "from")?, None)?;
+    let to = world.find_intent(needed(item, "to")?, None)?;
+    let id = from.anchor.id(&world.sets[from.set].id);
+    let mut link = held_or_new(world, &from, &id);
+    let label = to.anchor.label();
+    if !link.refines.contains(&label) {
+        link.refines.push(label);
+    }
+    books.put_link(world, from.set, &id, Some(link));
+    Ok(())
+}
+
+// The link at an anchor, or a new one confirmed with the text as it stands.
+fn held_or_new(world: &World, found: &Found, id: &str) -> Link {
+    if let Some(link) = world.sets[found.set].links.get(id) {
+        return link.clone();
+    }
+    let mut link = Link::at(&found.anchor);
+    match &found.anchor {
+        Anchor::Text {
+            doc,
+            section,
+            quote: None,
+        } => {
+            link.intent_hash = world.docs.get(doc).map(|d| d.hash_at(section.as_deref()));
+        }
+        Anchor::Requirement(req) => {
+            link.intent_hash = world.sets[found.set]
+                .store
+                .graph
+                .requirements
+                .get(req)
+                .map(|r| hash_hex(&fold(&r.statement)));
+        }
+        _ => {}
+    }
+    link
+}
+
+// Mirrors docs/compiler/authority.md#edits-by-hand.
+fn author(world: &mut World, books: &mut Books, item: &Value) -> Result<(), Reject> {
+    let name = item
+        .as_str()
+        .or_else(|| item["intent"].as_str())
+        .unwrap_or_default();
+    let found = world.find_intent(name, None)?;
+    let Anchor::Text { doc, .. } = &found.anchor else {
+        return Err(Reject::new(
+            TEXT.fill("authored-needs-section", &[("name", name)]),
+        ));
+    };
+    if !world.is_human(doc) {
+        return Err(Reject::new(TEXT.fill("authored-own", &[("document", doc)])));
+    }
+    let id = found.anchor.id(&world.sets[found.set].id);
+    let mut link = held_or_new(world, &found, &id);
+    link.authored = world.authored_mark(&found.anchor);
+    books.put_link(world, found.set, &id, Some(link));
+    Ok(())
+}
+
+// ---- the graph ----
+
+// One fact the agent already knows, as the set it goes to and the arguments
+// `upsert_requirement` takes. Mirrors docs/compiler/trace.md#requirements-in-sync.
+fn requirement(world: &World, item: &Value) -> Result<(usize, Value), Reject> {
+    let intent = needed(item, "intent")?;
+    needed(item, "statement")?;
+    let quote = needed(item, "quote")?;
+    // A quote the document lacks is still a fact: the edit records it as derived.
+    let found = world
+        .find_intent(intent, Some(quote))
+        .or_else(|_| world.find_intent(intent, None))?;
+    let Anchor::Text { doc, section, .. } = &found.anchor else {
+        return Err(Reject::new(
+            TEXT.fill("authored-needs-section", &[("name", intent)]),
+        ));
+    };
+    let mut args = item.clone();
+    if let Some(fields) = args.as_object_mut() {
+        fields.remove("intent");
+    }
+    args["section"] = json!(items::place(doc, Some(section.as_deref().unwrap_or("/"))));
+    if let Some(list) = args["entities"].as_array_mut() {
+        for e in list {
+            if let Some(id) = e.as_str() {
+                *e = json!(world.local(id).1);
+            }
+        }
+    }
+    Ok((found.set, args))
+}
+
+type Recorded = Result<Option<String>, Reject>;
+
+// Record the facts of one set in one commit. When one of them is refused, each goes
+// alone, so a wrong one holds up none of the others.
+fn record_all(
+    world: &World,
+    set: usize,
+    facts: &[(String, Value)],
+    dry: bool,
+    record: RecordFacts,
+) -> Vec<(String, Recorded)> {
+    let label = |i: usize| facts[i].0.clone();
+    if dry {
+        return (0..facts.len()).map(|i| (label(i), Ok(None))).collect();
+    }
+    let write = |facts: &[(String, Value)]| -> Result<Vec<Option<String>>, Reject> {
+        let args: Vec<Value> = facts.iter().map(|(_, args)| args.clone()).collect();
+        let reply = record(&world.sets[set].project, &args);
+        if let Some(error) = reply.get("error").filter(|e| !e.is_null()) {
+            let message = error["message"].as_str().unwrap_or_default();
+            return Err(Reject::new(message.trim_end().to_string()));
+        }
+        Ok((0..facts.len())
+            .map(|i| {
+                reply["results"][i]["id"]
+                    .as_str()
+                    .map(|id| world.wire(set, id))
+            })
+            .collect())
+    };
+    match write(facts) {
+        Ok(ids) => ids
+            .into_iter()
+            .enumerate()
+            .map(|(i, id)| (label(i), Ok(id)))
+            .collect(),
+        Err(why) if facts.len() == 1 => vec![(label(0), Err(why))],
+        Err(_) => (0..facts.len())
+            .map(|i| {
+                let one = write(&facts[i..=i]).map(|mut ids| ids.pop().flatten());
+                (label(i), one)
+            })
+            .collect(),
+    }
+}
+
+impl World {
+    // What a component's mapping remembers it as, for the day its id names nothing.
+    fn name_of(&self, set: usize, key: &str) -> String {
+        let named = match key.split_once('#') {
+            Some((doc, section)) => self
+                .docs
+                .get(doc)
+                .and_then(|d| d.part(section))
+                .map(|p| p.title.clone()),
+            None => self.sets[set]
+                .store
+                .graph
+                .entities
+                .get(key)
+                .map(|e| e.name.clone()),
+        };
+        named.unwrap_or_else(|| key.to_string())
+    }
+
+    // What a writing `sync` leaves behind: decisions nothing asks for any more, marks
+    // that did their job, and without git the baseline the next change starts from.
+    fn settle(&mut self, all: &[Item]) -> Result<(), Refusal> {
+        let failed = |m: String| Refusal::new("not-recorded", m);
+        for (set, view) in self.sets.iter().enumerate() {
+            let out = view.out();
+            let done: Vec<&String> = view
+                .links
+                .iter()
+                .filter(|(id, link)| authority::is_settled(self, set, id, link))
+                .map(|(id, _)| id)
+                .collect();
+            if !done.is_empty() {
+                crate::store::with_store_lock(out, |_| {
+                    for id in &done {
+                        crate::store::remove_side(&links_dir(out), id)?;
+                    }
+                    Ok(())
+                })
+                .map_err(failed)?;
+            }
+            if crate::followups::Dismissals::load(out).0.is_empty() {
+                continue;
+            }
+            let open = self.open_ids(set);
+            crate::store::with_store_lock(out, |_| crate::followups::prune_dismissals(out, &open))
+                .map_err(failed)?;
+        }
+        if self.change.diff.git {
+            return Ok(());
+        }
+        self.move_baseline(all).map_err(failed)
+    }
+
+    // Without git a section or a file leaves the change once no follow-up of the change
+    // names it. Mirrors docs/compiler/trace.md#without-git.
+    fn move_baseline(&mut self, all: &[Item]) -> Result<(), String> {
+        let now = self.baseline_now();
+        let Some(mut kept) = self.baseline.clone() else {
+            return Ok(());
+        };
+        let open = |what: &str| {
+            all.iter()
+                .filter(|i| i.change)
+                .any(|i| World::concerns(&i.f, what))
+        };
+        for (doc, section) in self.change.sections.keys() {
+            if !open(&items::place(doc, Some(section))) {
+                if let Some(said) = now.docs.get(doc).and_then(|d| d.get(section)) {
+                    kept.docs
+                        .entry(doc.clone())
+                        .or_default()
+                        .insert(section.clone(), said.clone());
+                }
+            }
+        }
+        for (doc, said) in &mut kept.docs {
+            let there = now.docs.get(doc);
+            said.retain(|section, _| {
+                there.is_some_and(|d| d.contains_key(section))
+                    || open(&items::place(doc, Some(section)))
+            });
+        }
+        kept.docs.retain(|_, said| !said.is_empty());
+        for path in self.change.files.keys() {
+            if open(path) {
+                continue;
+            }
+            match now.files.get(path) {
+                Some(hash) => kept.files.insert(path.clone(), hash.clone()),
+                None => kept.files.remove(path),
+            };
+        }
+        // Documents and files that are as they were belong to the baseline too.
+        for (doc, said) in now.docs {
+            if !self.change.diff.paths.contains_key(&doc) {
+                kept.docs.insert(doc, said);
+            }
+        }
+        kept.save(&self.local_dir())?;
+        self.baseline = Some(kept);
+        Ok(())
+    }
+
+    fn remember_asked(&mut self, asked: &[(String, String)]) -> Result<(), Refusal> {
+        let mut baseline = self.baseline.clone().unwrap_or_default();
+        baseline.asked.extend(asked.iter().cloned());
+        // A section whose text moved on is asked about again under its new hash.
+        let live: Vec<String> = self
+            .docs
+            .iter()
+            .flat_map(|(doc, d)| {
+                d.parts
+                    .iter()
+                    .map(move |p| items::place(doc, Some(&p.section)))
+            })
+            .collect();
+        baseline.asked.retain(|at, _| live.contains(at));
+        baseline
+            .save(&self.local_dir())
+            .map_err(|m| Refusal::new("not-recorded", m))?;
+        ignore(self);
+        self.baseline = Some(baseline);
+        Ok(())
+    }
+}

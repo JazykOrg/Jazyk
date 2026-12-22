@@ -252,6 +252,73 @@ pub fn read_node_values(dir: &Path) -> serde_json::Map<String, serde_json::Value
         .collect()
 }
 
+// ---- files beside the graph ----
+// The trace links, the component mappings, and the dismissed follow-ups: one file per
+// item in folders the store's version does not name, written one at a time and never as
+// part of a commit. Mirrors docs/compiler/graph.md#storage-layout.
+
+// Every item of one folder, and the files that do not read.
+pub(crate) fn read_side<T: serde::de::DeserializeOwned>(
+    dir: &Path,
+) -> (BTreeMap<String, T>, Vec<String>) {
+    let mut errors = Vec::new();
+    let items = load_nodes(dir, &mut errors);
+    (items, errors)
+}
+
+pub(crate) fn write_side<T: Serialize>(dir: &Path, id: &str, item: &T) -> Result<(), String> {
+    let path = dir.join(format!("{}.yaml", node_stem(id).0));
+    write_yaml(&path, &node_value(id, item))
+        .map_err(|e| format!("cannot write {}: {}", path.display(), e))
+}
+
+// Whether the item was there.
+pub(crate) fn remove_side(dir: &Path, id: &str) -> Result<bool, String> {
+    let path = dir.join(format!("{}.yaml", node_stem(id).0));
+    match crate::vfs::remove_file(&path) {
+        Ok(()) => Ok(true),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(false),
+        Err(e) => Err(format!("cannot delete {}: {}", path.display(), e)),
+    }
+}
+
+// Change files beside the graph under the commit lock, against the store as it stands.
+// A store this release must not write refuses, like every other write.
+pub fn with_store_lock<T>(
+    out: &Path,
+    change: impl FnOnce(&Store) -> Result<T, String>,
+) -> Result<T, String> {
+    let _lock = FileLock::acquire(out);
+    let store = Store::load(out);
+    if let Some(why) = store.refusal() {
+        return Err(why);
+    }
+    stamp(out)?;
+    change(&store)
+}
+
+// A set nobody compiled names no version, and a build archives a folder that holds a
+// graph and names none. Mirrors docs/compiler/graph.md#store-version.
+fn stamp(out: &Path) -> Result<(), String> {
+    if disk_version(out)?.is_some() {
+        return Ok(());
+    }
+    if crate::layout::graph_dir(out).vis_dir() {
+        return Err(format!(
+            "store-version: {} holds a graph and names no store version; a build archives it",
+            out.display()
+        ));
+    }
+    let path = crate::layout::store_file(out);
+    write_yaml(
+        &path,
+        &super::status::StoreFile {
+            version: STORE_VERSION,
+        },
+    )
+    .map_err(|e| format!("cannot write {}: {}", path.display(), e))
+}
+
 // A node as its file holds it: `id` first, then its own fields.
 // Mirrors docs/compiler/graph.md#node-files.
 fn node_value<T: Serialize>(id: &str, node: &T) -> serde_norway::Value {
@@ -290,6 +357,7 @@ marked!(Entity, Requirement, Criterion, View, Diagnostic);
 impl Marked for Relationship {}
 impl Marked for StateMachine {}
 impl Marked for RedirectFile {}
+impl Marked for Tombstone {}
 
 // Write every node of one kind whose bytes changed; return the files of nodes that
 // left the graph, for the caller to delete after every write landed. The markers are
@@ -1159,6 +1227,7 @@ impl Store {
             docs: BTreeMap::new(),
             status,
             decisions: Decisions::default(),
+            tombstones: load_nodes(&g.join("tombstones"), &mut errors),
             align: Default::default(),
             load_errors: Vec::new(),
         };
@@ -1480,6 +1549,10 @@ impl Store {
             redirects.iter().map(borrowed),
         ));
         gone.extend(save_kind(
+            &g.join("tombstones"),
+            self.tombstones.iter().map(borrowed),
+        ));
+        gone.extend(save_kind(
             &crate::layout::derived_node_dir(&self.out, "relationships"),
             self.graph.relationships.iter().map(borrowed),
         ));
@@ -1587,6 +1660,7 @@ impl Store {
         normalize_mentions(&mut self.graph, &self.docs, &roots, false);
         if self.unreadable().is_none() {
             self.project_decisions();
+            self.prune_tombstones();
         }
         self.save_retiring_sources(retired_sources)
     }

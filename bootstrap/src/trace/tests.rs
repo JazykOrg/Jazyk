@@ -1,0 +1,1129 @@
+use super::*;
+use crate::store::{Commit, EditPolicy, Op, Store};
+use serde_json::{json, Value};
+use std::path::{Path, PathBuf};
+
+const CONFIG: &str = "version = 1\n\n[[sets]]\nid = \"app\"\nname = \"App\"\ndocs = [\"docs/**/*.md\"]\nroots = [\"docs/product.md\"]\n";
+
+const PRODUCT: &str = "# Calendar app
+
+The app keeps events and reminds people of them.
+
+## Reminders
+
+A reminder fires ten minutes before the event.
+A reminder names the title of the event.
+
+## Attendees
+
+The attendee editor expands a group into its members.
+";
+
+const DESIGN: &str = "# Architecture
+
+The app has two modules.
+
+## Calendar
+
+`calendar/` owns reminders. See [reminders](product.md#reminders).
+The calendar never imports the mail module.
+
+## Mail
+
+`src/mail/` sends invitations.
+";
+
+const REMINDERS: &str = "docs/product.md#/calendar-app/reminders";
+
+// A small project with documents, code, and its own repository.
+struct Sample {
+    root: PathBuf,
+}
+
+impl Drop for Sample {
+    fn drop(&mut self) {
+        std::fs::remove_dir_all(&self.root).ok();
+    }
+}
+
+impl Sample {
+    fn bare(tag: &str) -> Sample {
+        static N: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+        let root = std::env::temp_dir().join(format!(
+            "jazyk-trace-{tag}-{}-{}",
+            std::process::id(),
+            N.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+        ));
+        std::fs::remove_dir_all(&root).ok();
+        let sample = Sample { root };
+        sample.write(".jazyk/jazyk.toml", CONFIG);
+        sample.write("docs/product.md", PRODUCT);
+        sample.write("docs/architecture.md", DESIGN);
+        sample.write("src/calendar/reminders.py", "LEAD = 10\n");
+        sample.write("src/calendar/attendees.py", "def expand(group): ...\n");
+        sample.write("src/mail/invite.py", "def invite(): ...\n");
+        sample.write("tests/test_reminders.py", "def test_lead(): ...\n");
+        sample
+    }
+
+    // The same with everything committed, so the change starts empty.
+    fn new(tag: &str) -> Sample {
+        let sample = Sample::bare(tag);
+        sample.git(&["init", "-q", "-b", "main"]);
+        sample.commit("start");
+        sample
+    }
+
+    fn write(&self, path: &str, text: &str) {
+        let file = self.root.join(path);
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::write(file, text).unwrap();
+    }
+
+    fn edit(&self, path: &str, from: &str, to: &str) {
+        let text = std::fs::read_to_string(self.root.join(path)).unwrap();
+        assert!(text.contains(from), "{path} lacks {from:?}");
+        self.write(path, &text.replace(from, to));
+    }
+
+    fn git(&self, args: &[&str]) {
+        let done = std::process::Command::new("git")
+            .arg("-C")
+            .arg(&self.root)
+            .args([
+                "-c",
+                "user.name=Test",
+                "-c",
+                "user.email=test@example.com",
+                "-c",
+                "commit.gpgsign=false",
+                "-c",
+                "core.hooksPath=/dev/null",
+            ])
+            .args(args)
+            .output()
+            .unwrap();
+        assert!(
+            done.status.success(),
+            "git {args:?}: {}",
+            String::from_utf8_lossy(&done.stderr)
+        );
+    }
+
+    fn commit(&self, message: &str) {
+        self.git(&["add", "-A"]);
+        self.git(&["commit", "-q", "--allow-empty", "-m", message]);
+    }
+
+    fn at(&self) -> At<'_> {
+        At {
+            root: &self.root,
+            project: None,
+            set: None,
+            base: None,
+            looks: true,
+        }
+    }
+
+    fn sync(&self, args: Value) -> Value {
+        sync::sync(&self.at(), &args, &crate::mcp::record_requirements).unwrap()
+    }
+
+    fn trace(&self, args: Value) -> Value {
+        query::trace(&self.at(), &args).unwrap()
+    }
+
+    fn follow_ups(&self, args: Value) -> Value {
+        lists::follow_ups(&self.at(), &args).unwrap()
+    }
+
+    // The ids of the change's follow-ups, or of the project's.
+    fn open(&self, scope: &str) -> Vec<String> {
+        ids(&self.follow_ups(json!({"scope": scope}))["items"])
+    }
+
+    fn out(&self) -> PathBuf {
+        self.root.join(".jazyk/app")
+    }
+
+    fn link_files(&self) -> Vec<String> {
+        let dir = self.out().join("gen/links");
+        let mut names: Vec<String> = std::fs::read_dir(dir)
+            .map(|d| {
+                d.flatten()
+                    .map(|e| e.file_name().to_string_lossy().to_string())
+                    .collect()
+            })
+            .unwrap_or_default();
+        names.sort();
+        names
+    }
+
+    fn project(&self) -> crate::project::Project {
+        crate::document_sets::Workspace::load(&self.root)
+            .unwrap()
+            .resolve(Some("app"))
+            .unwrap()
+    }
+
+    // Record graph facts the way a chat does.
+    fn graph(&self, ops: Vec<Op>) -> Store {
+        let mut store = Store::load(&self.out());
+        let (parsed, _) = crate::reconcile::parse_all(&self.project());
+        let report = store.apply_with_docs(
+            ops,
+            &Commit {
+                policy: EditPolicy::Open,
+                ..Commit::store("chat-graph-edit")
+            },
+            &parsed,
+        );
+        assert!(report.skipped.is_empty(), "{:?}", report.skipped);
+        store
+    }
+}
+
+fn ids(items: &Value) -> Vec<String> {
+    items
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|i| i["id"].as_str().unwrap_or_default().to_string())
+        .collect()
+}
+
+fn one(ids: &[String], kind: &str) -> String {
+    let found: Vec<&String> = ids
+        .iter()
+        .filter(|id| id.starts_with(&format!("f:{kind}:")))
+        .collect();
+    assert_eq!(found.len(), 1, "one {kind} in {ids:?}");
+    found[0].clone()
+}
+
+fn entity(id: &str, name: &str, mentions: &[(&str, &str, &str)]) -> Op {
+    Op::CreateEntity {
+        id: id.into(),
+        entity: crate::model::Entity {
+            name: name.into(),
+            mentions: mentions
+                .iter()
+                .map(|(doc, section, quote)| source(doc, section, quote))
+                .collect(),
+            ..Default::default()
+        },
+    }
+}
+
+fn source(doc: &str, section: &str, quote: &str) -> crate::model::SourceRef {
+    crate::model::SourceRef {
+        doc: doc.into(),
+        section: section.into(),
+        quote: quote.into(),
+    }
+}
+
+// ---- links ----
+
+#[test]
+fn a_link_reads_current_until_one_of_its_sides_moves() {
+    let s = Sample::new("status");
+    let v = s.sync(json!({"links": [
+        {"intent": "product.md#reminders", "files": ["src/calendar/reminders.py"],
+         "tests": [{"path": "tests/test_reminders.py", "name": "test_lead", "result": "pass"}]},
+    ]}));
+    assert_eq!(v["recorded"], json!({"links": 1}), "{v}");
+    assert!(v.get("rejected").is_none(), "{v}");
+    let status = || {
+        let v = s.trace(json!({"paths": ["src/calendar/reminders.py"]}));
+        v["files"][0]["intent"][0]["status"]
+            .as_str()
+            .unwrap()
+            .to_string()
+    };
+    assert_eq!(status(), "current");
+    s.commit("linked");
+
+    // Code changes without a change of intent all the time.
+    s.write("src/calendar/reminders.py", "LEAD = 10  # minutes\n");
+    assert_eq!(status(), "code-changed");
+    assert_eq!(s.open("change"), Vec::<String>::new());
+    s.git(&["checkout", "-q", "--", "src"]);
+
+    s.edit("docs/product.md", "ten minutes", "five minutes");
+    assert_eq!(status(), "intent-changed");
+    let v = s.follow_ups(json!({}));
+    assert_eq!(v["counts"], json!({"error": 0, "warning": 1, "info": 0}));
+    assert_eq!(v["change"]["sections"], 1, "{v}");
+    assert_eq!(
+        v["items"][0]["excerpt"],
+        "A reminder fires five minutes before the event."
+    );
+
+    // Nobody touched the code, so the change alone confirms nothing.
+    let v = s.sync(json!({"confirm": "change"}));
+    assert_eq!(v["recorded"], json!({"confirmed": 0}), "{v}");
+    assert_eq!(status(), "intent-changed");
+
+    // Both sides moved: the agent says they agree.
+    s.write("src/calendar/reminders.py", "LEAD = 5\n");
+    let v = s.follow_ups(json!({}));
+    assert_eq!(v["items"][0]["severity"], "info", "{v}");
+    let v = s.sync(json!({"confirm": "change"}));
+    assert_eq!(v["recorded"], json!({"confirmed": 1}), "{v}");
+    assert_eq!(status(), "current");
+    assert_eq!(s.open("change"), Vec::<String>::new());
+}
+
+#[test]
+fn a_link_is_confirmed_by_its_id_its_anchor_or_its_follow_up() {
+    let s = Sample::new("confirm");
+    s.sync(json!({"links": {"intent": REMINDERS, "files": "src/calendar/reminders.py"}}));
+    for (lead, by) in [
+        ("five", "link"),
+        ("six", "anchor"),
+        ("seven", "follow-up"),
+        ("eight", "short"),
+    ] {
+        let text = PRODUCT.replace("ten minutes", &format!("{lead} minutes"));
+        s.write("docs/product.md", &text);
+        let id = one(&s.open("change"), "intent-changed");
+        let name = match by {
+            "link" => id
+                .rsplit_once("lnk:")
+                .map(|(_, t)| format!("lnk:{t}"))
+                .unwrap(),
+            "anchor" => REMINDERS.to_string(),
+            "short" => "product.md#reminders".to_string(),
+            _ => id,
+        };
+        let v = s.sync(json!({"confirm": [name]}));
+        assert_eq!(v["recorded"], json!({"confirmed": 1}), "{by}: {v}");
+    }
+}
+
+#[test]
+fn an_anchor_follows_text_that_moved() {
+    let s = Sample::new("moved");
+    s.sync(json!({"links": [
+        {"intent": REMINDERS, "files": ["src/calendar/reminders.py"]},
+        {"intent": "product.md#attendees",
+         "quote": "The attendee editor expands a group into its members.",
+         "files": ["src/calendar/attendees.py"]},
+    ]}));
+    let before = s.link_files();
+    s.commit("linked");
+    // A renamed heading, and a sentence that went to another section.
+    s.edit("docs/product.md", "## Reminders", "## Alerts");
+    s.edit(
+        "docs/product.md",
+        "## Attendees\n\nThe attendee editor expands a group into its members.\n",
+        "",
+    );
+    s.edit(
+        "docs/product.md",
+        "The app keeps events and reminds people of them.",
+        "The app keeps events and reminds people of them.\nThe attendee editor expands a group into its members.",
+    );
+    let v = s.trace(json!({"paths": ["src/calendar"]}));
+    let at: Vec<(&str, &str)> = v["files"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|f| {
+            (
+                f["intent"][0]["section"].as_str().unwrap(),
+                f["intent"][0]["status"].as_str().unwrap(),
+            )
+        })
+        .collect();
+    assert_eq!(
+        at,
+        [
+            ("docs/product.md#/calendar-app", "current"),
+            ("docs/product.md#/calendar-app/alerts", "current"),
+        ]
+    );
+    // The next confirmation rewrites the anchors.
+    let v = s.sync(json!({"confirm": "change"}));
+    assert_eq!(v["recorded"], json!({"confirmed": 2}), "{v}");
+    let after = s.link_files();
+    assert_eq!(after.len(), 2);
+    assert!(after.iter().all(|f| !before.contains(f)), "{after:?}");
+    let v = s.trace(json!({"paths": ["product.md#alerts"]}));
+    assert_eq!(
+        v["documents"][0]["sections"][0]["links"][0]["status"],
+        "current"
+    );
+}
+
+#[test]
+fn a_reworded_sentence_offers_the_nearest_one() {
+    let s = Sample::new("reworded");
+    s.sync(json!({"links": {"intent": REMINDERS,
+        "quote": "A reminder fires ten minutes before the event.",
+        "files": ["src/calendar/reminders.py"]}}));
+    s.commit("linked");
+    // An edit beside the sentence leaves the link as it is.
+    s.edit("docs/product.md", "names the title", "shows the title");
+    let open = s.open("change");
+    assert!(
+        !open.iter().any(|id| id.contains("intent-changed")),
+        "{open:?}"
+    );
+    s.edit("docs/product.md", "fires ten minutes", "rings ten minutes");
+    let v = s.follow_ups(json!({"kinds": ["intent-changed"]}));
+    let item = &v["items"][0];
+    assert!(
+        item["do"]
+            .as_str()
+            .unwrap()
+            .contains("A reminder rings ten minutes before the event."),
+        "{v}"
+    );
+    let id = item["id"].as_str().unwrap().to_string();
+    let v = s.sync(json!({"confirm": [id]}));
+    assert_eq!(v["recorded"], json!({"confirmed": 1}), "{v}");
+    let v = s.trace(json!({"paths": ["src/calendar/reminders.py"]}));
+    assert_eq!(
+        v["files"][0]["intent"][0]["quote"],
+        "A reminder rings ten minutes before the event."
+    );
+    assert_eq!(v["files"][0]["intent"][0]["status"], "current");
+}
+
+#[test]
+fn text_and_code_that_are_gone_are_errors_with_a_repair() {
+    let s = Sample::new("gone");
+    s.sync(json!({"links": [
+        {"intent": REMINDERS, "files": ["src/calendar/reminders.py"]},
+        {"intent": "product.md#attendees", "files": ["src/calendar/attendees.py"]},
+    ]}));
+    s.commit("linked");
+    std::fs::remove_file(s.root.join("src/calendar/reminders.py")).unwrap();
+    let text = PRODUCT.split("## Attendees").next().unwrap().to_string();
+    s.write("docs/product.md", &text);
+    let open = s.open("change");
+    let (code, intent) = (one(&open, "code-gone"), one(&open, "intent-gone"));
+    // Neither can be confirmed.
+    let v = s.sync(json!({"confirm": [code, intent]}));
+    assert_eq!(v["recorded"], json!({"confirmed": 0}), "{v}");
+    assert_eq!(v["rejected"].as_array().unwrap().len(), 2, "{v}");
+    assert!(v["rejected"][0]["repair"].is_string(), "{v}");
+    // A new file takes the place of the one that is gone.
+    s.write("src/calendar/alerts.py", "LEAD = 10\n# other\n");
+    let v = s.sync(json!({
+        "links": {"intent": REMINDERS, "files": ["src/calendar/alerts.py"]},
+        "unlink": ["docs/product.md#/calendar-app/attendees"],
+    }));
+    assert_eq!(v["recorded"], json!({"links": 1, "unlinked": 1}), "{v}");
+    assert_eq!(v["followUps"]["counts"]["error"], 0, "{v}");
+    assert_eq!(s.link_files().len(), 1);
+}
+
+#[test]
+fn a_renamed_file_keeps_its_link() {
+    let s = Sample::new("renamed");
+    let code = "LEAD = 10\n\ndef fires_at(event):\n    return event.start - LEAD\n";
+    s.write("src/calendar/reminders.py", code);
+    s.sync(json!({"links": {"intent": REMINDERS, "files": ["src/calendar/reminders.py"]}}));
+    s.commit("linked");
+    s.git(&["mv", "src/calendar/reminders.py", "src/calendar/alerts.py"]);
+    let open = s.open("change");
+    assert!(
+        !open.iter().any(|id| id.starts_with("f:code-gone")),
+        "{open:?}"
+    );
+    let v = s.sync(json!({"confirm": "change"}));
+    assert_eq!(v["recorded"], json!({"confirmed": 1}), "{v}");
+    let v = s.trace(json!({"paths": ["src/calendar/alerts.py"]}));
+    assert_eq!(v["files"][0]["intent"][0]["status"], "current", "{v}");
+}
+
+// ---- sync ----
+
+#[test]
+fn a_wrong_item_comes_back_with_its_repair_and_the_others_are_recorded() {
+    let s = Sample::new("rejected");
+    let v = s.sync(json!({
+        "links": [
+            {"intent": REMINDERS, "files": ["src/calendar/reminders.py"]},
+            {"intent": "product.md#attendees", "files": ["src/calendar/attendes.py"]},
+            {"intent": "product.md#attendants", "files": ["src/calendar/attendees.py"]},
+            {"intent": "product.md#attendees", "file": "src/calendar/attendees.py"},
+            {"intent": "product.md#attendees"},
+        ],
+        "link": [],
+    }));
+    assert_eq!(v["recorded"], json!({"links": 1}), "{v}");
+    let rejected = v["rejected"].as_array().unwrap();
+    assert_eq!(rejected.len(), 5, "{v}");
+    let repair = |item: &str| {
+        rejected
+            .iter()
+            .find(|r| r["item"] == item)
+            .unwrap_or_else(|| panic!("{item} in {v}"))["repair"]
+            .as_str()
+            .unwrap_or_default()
+            .to_string()
+    };
+    assert!(
+        repair("links[1]").contains("src/calendar/attendees.py"),
+        "{v}"
+    );
+    assert!(
+        repair("links[2]").contains("/calendar-app/attendees"),
+        "{v}"
+    );
+    assert!(repair("links[3]").contains("files"), "{v}");
+    assert!(repair("link").contains("links"), "{v}");
+}
+
+#[test]
+fn a_dry_run_and_a_call_without_arguments_write_nothing() {
+    let s = Sample::new("dry");
+    let v = s.sync(json!({}));
+    assert!(v.get("recorded").is_none(), "{v}");
+    let v = s.sync(json!({
+        "links": {"intent": REMINDERS, "files": ["src/calendar/reminders.py"]},
+        "components": {"component": "architecture.md#calendar", "paths": ["src/calendar"]},
+        "dryRun": true,
+    }));
+    assert_eq!(v["dryRun"], true);
+    assert_eq!(v["recorded"], json!({"components": 1, "links": 1}), "{v}");
+    let mut left = Vec::new();
+    for entry in std::fs::read_dir(s.root.join(".jazyk")).unwrap().flatten() {
+        left.push(entry.file_name().to_string_lossy().to_string());
+    }
+    assert_eq!(left, ["jazyk.toml"]);
+}
+
+#[test]
+fn a_test_file_is_recorded_as_a_test() {
+    let s = Sample::new("tests");
+    s.sync(json!({"links": {"intent": REMINDERS,
+        "files": ["src/calendar/reminders.py", "tests/test_reminders.py"]}}));
+    let v = s.trace(json!({"paths": [REMINDERS]}));
+    let link = &v["documents"][0]["sections"][0]["links"][0];
+    assert_eq!(link["files"], json!(["src/calendar/reminders.py"]), "{v}");
+    assert_eq!(
+        link["tests"],
+        json!([{"path": "tests/test_reminders.py"}]),
+        "{v}"
+    );
+    // A result the agent reports joins the same test, and a failure is an error.
+    let v = s.sync(json!({"links": {"intent": REMINDERS,
+        "tests": [{"path": "tests/test_reminders.py", "result": "fail"}]}}));
+    let v = &v["followUps"]["top"];
+    assert!(
+        ids(v).iter().any(|id| id.starts_with("f:failing-test:")),
+        "{v}"
+    );
+}
+
+// ---- the change ----
+
+#[test]
+fn the_change_is_what_the_branch_did() {
+    let s = Sample::new("branch");
+    s.git(&["checkout", "-q", "-b", "feature"]);
+    s.edit("docs/product.md", "ten minutes", "five minutes");
+    s.commit("the text");
+    s.git(&["checkout", "-q", "main"]);
+    s.write("src/calendar/other.py", "x = 1\n");
+    s.commit("elsewhere");
+    s.git(&["checkout", "-q", "feature"]);
+    s.write("src/export/ics.py", "def ics(): ...\n");
+    let v = s.trace(json!({}));
+    assert_eq!(v["change"]["base"], "main", "{v}");
+    assert_eq!(v["change"]["sections"], 1, "{v}");
+    // The untracked file belongs to it, and what main did meanwhile does not.
+    assert_eq!(v["change"]["files"], 1, "{v}");
+    assert_eq!(v["files"][0]["path"], "src/export/ics.py");
+    let against_itself = At {
+        base: Some("HEAD"),
+        ..s.at()
+    };
+    let v = query::trace(&against_itself, &json!({})).unwrap();
+    assert_eq!(v["change"]["sections"], 0, "{v}");
+    let unknown = At {
+        base: Some("nowhere"),
+        ..s.at()
+    };
+    assert_eq!(
+        query::trace(&unknown, &json!({})).unwrap_err().rule,
+        "unknown-base"
+    );
+}
+
+#[test]
+fn new_text_and_new_code_ask_to_be_linked() {
+    let s = Sample::new("unlinked");
+    s.write(
+        "docs/product.md",
+        &format!("{PRODUCT}\n## Snooze\n\nA person can snooze a reminder.\n"),
+    );
+    s.write("src/calendar/snooze.py", "def snooze(): ...\n");
+    s.write("src/export/ics.py", "def ics(): ...\n");
+    let open = s.open("change");
+    assert_eq!(
+        one(&open, "unimplemented"),
+        "f:unimplemented:docs/product.md"
+    );
+    assert_eq!(
+        one(&open, "unlinked-change"),
+        "f:unlinked-change:src/calendar"
+    );
+    assert_eq!(one(&open, "unmapped-code"), "f:unmapped-code:src/export");
+    let v = s.sync(json!({
+        "links": [
+            {"intent": "product.md#snooze", "files": ["src/calendar/snooze.py"]},
+        ],
+    }));
+    let open = ids(&v["followUps"]["top"]);
+    assert!(!open.iter().any(|id| id.contains("unlinked-change")), "{v}");
+    assert!(!open.iter().any(|id| id.contains("unimplemented")), "{v}");
+    one(&open, "unmapped-code");
+    // Nobody has to map it: accepted, it stays away with whatever the folder gets.
+    let v = lists::dismiss(
+        &s.at(),
+        &json!({"id": "f:unmapped-code:src/export", "reason": "a trial"}),
+    )
+    .unwrap();
+    assert_eq!(v["dismissed"], "f:unmapped-code:src/export");
+    assert_eq!(s.open("change"), [one(&s.open("change"), "untested")]);
+    s.write("src/export/csv.py", "def csv(): ...\n");
+    let open = s.open("change");
+    assert!(!open.iter().any(|id| id.contains("src/export")), "{open:?}");
+}
+
+#[test]
+fn a_dismissal_can_be_withdrawn_and_goes_with_its_follow_up() {
+    let s = Sample::new("dismiss");
+    s.sync(json!({"links": {"intent": REMINDERS, "files": ["src/calendar/reminders.py"]}}));
+    s.commit("linked");
+    s.edit("docs/product.md", "ten minutes", "five minutes");
+    let id = one(&s.open("change"), "intent-changed");
+    let dismiss = |args: Value| lists::dismiss(&s.at(), &args);
+    assert_eq!(
+        dismiss(json!({"id": id})).unwrap_err().rule,
+        "missing-argument"
+    );
+    dismiss(json!({"id": id, "reason": "the code reads the setting"})).unwrap();
+    assert_eq!(s.open("change"), Vec::<String>::new());
+    // The link still says that its text moved on.
+    let v = s.trace(json!({"paths": [REMINDERS]}));
+    assert_eq!(
+        v["documents"][0]["sections"][0]["links"][0]["status"],
+        "intent-changed"
+    );
+    dismiss(json!({"id": id, "undo": true})).unwrap();
+    assert_eq!(s.open("change"), std::slice::from_ref(&id));
+    assert_eq!(
+        dismiss(json!({"id": id, "undo": true})).unwrap_err().rule,
+        "unknown-follow-up"
+    );
+    // Once the follow-up is gone, the next sync drops the decision.
+    dismiss(json!({"id": id, "reason": "for now"})).unwrap();
+    let kept = s.out().join("graph/decisions/dismissed");
+    assert_eq!(std::fs::read_dir(&kept).unwrap().count(), 1);
+    s.sync(json!({"confirm": [REMINDERS]}));
+    assert_eq!(std::fs::read_dir(&kept).map_or(0, |d| d.count()), 0);
+}
+
+#[test]
+fn without_git_the_change_is_what_differs_from_the_last_sync() {
+    let s = Sample::bare("no-git");
+    let v = s.trace(json!({}));
+    assert_eq!(v["change"]["base"], "last sync", "{v}");
+    assert!(v["change"]["note"].is_string(), "{v}");
+    assert_eq!(v["change"]["files"], 0, "{v}");
+    s.edit("docs/product.md", "ten minutes", "five minutes");
+    s.write("src/calendar/reminders.py", "LEAD = 5\n");
+    let v = s.trace(json!({}));
+    assert!(v["change"].get("note").is_none(), "{v}");
+    assert_eq!(v["change"]["sections"], 1, "{v}");
+    assert_eq!(v["change"]["files"], 1, "{v}");
+    // A sync closes what is linked, and the rest stays in the change.
+    s.write("src/mail/digest.py", "def digest(): ...\n");
+    let v = s.sync(json!({"links": {"intent": REMINDERS,
+        "files": ["src/calendar/reminders.py"], "tests": ["tests/test_reminders.py"]}}));
+    assert_eq!(v["change"]["files"], 2, "{v}");
+    let v = s.trace(json!({}));
+    assert_eq!(v["change"]["sections"], 0, "{v}");
+    assert_eq!(v["change"]["files"], 1, "{v}");
+    assert_eq!(v["files"][0]["path"], "src/mail/digest.py");
+    let named = At {
+        base: Some("main"),
+        ..s.at()
+    };
+    assert_eq!(query::trace(&named, &json!({})).unwrap_err().rule, "no-git");
+}
+
+#[test]
+fn a_look_that_leaves_no_trace_writes_nothing() {
+    let s = Sample::bare("strict");
+    let at = At {
+        looks: false,
+        ..s.at()
+    };
+    lists::all_follow_ups(&at, &json!({"severity": "warning"})).unwrap();
+    assert!(!s.root.join(".jazyk/local").exists());
+}
+
+// ---- components ----
+
+#[test]
+fn a_component_owns_the_code_its_design_names() {
+    let s = Sample::new("components");
+    let open = s.open("project");
+    assert_eq!(
+        open,
+        [
+            "f:unmapped-component:docs/architecture.md#/architecture/calendar",
+            "f:unmapped-component:docs/architecture.md#/architecture/mail",
+        ]
+    );
+    let v = s.sync(json!({"components": [
+        {"component": "architecture.md#calendar", "paths": ["src/calendar"]},
+        {"component": "architecture.md#mail", "paths": ["src/mail/**"]},
+    ]}));
+    assert_eq!(v["recorded"], json!({"components": 2}), "{v}");
+    assert_eq!(s.open("project"), Vec::<String>::new());
+    // A change in mapped code needs no link of its own.
+    s.write("src/calendar/ledger.py", "x = 1\n");
+    assert_eq!(s.open("change"), Vec::<String>::new());
+    let v = s.trace(json!({"paths": ["src/calendar/ledger.py"]}));
+    assert_eq!(
+        v["files"][0]["component"],
+        "docs/architecture.md#/architecture/calendar"
+    );
+    let card = &v["components"][0];
+    assert_eq!(card["name"], "Calendar", "{v}");
+    assert_eq!(card["paths"], json!(["src/calendar/**"]), "{v}");
+    // A mapping that matches nothing any more is a warning.
+    std::fs::remove_dir_all(s.root.join("src/mail")).unwrap();
+    one(&s.open("project"), "stated-path-missing");
+    let v = s.sync(json!({"unlink": ["docs/architecture.md#/architecture/mail"]}));
+    assert_eq!(v["recorded"], json!({"unlinked": 1}), "{v}");
+}
+
+#[test]
+fn a_section_mapping_becomes_the_entity_of_its_name() {
+    let s = Sample::new("entity");
+    s.sync(json!({"components":
+        {"component": "architecture.md#calendar", "paths": ["src/calendar"]}}));
+    s.graph(vec![entity(
+        "ent:calendar",
+        "Calendar",
+        &[(
+            "docs/architecture.md",
+            "/architecture/calendar",
+            "The calendar never imports the mail module.",
+        )],
+    )]);
+    let v = s.trace(json!({"paths": ["src/calendar/reminders.py"]}));
+    assert_eq!(v["files"][0]["component"], "ent:calendar", "{v}");
+    let v = s.trace(json!({"paths": ["ent:calendar"]}));
+    assert_eq!(v["components"][0]["component"], "ent:calendar", "{v}");
+    assert!(
+        v["files"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|f| f["path"] == "src/calendar/reminders.py"),
+        "{v}"
+    );
+}
+
+#[test]
+fn a_denied_dependency_is_found_in_the_import_lines() {
+    let s = Sample::new("rule");
+    s.sync(json!({"components": [
+        {"component": "architecture.md#calendar", "paths": ["src/calendar"]},
+        {"component": "architecture.md#mail", "paths": ["src/mail"]},
+    ]}));
+    s.commit("mapped");
+    // The other way round nothing denies it.
+    s.write(
+        "src/mail/invite.py",
+        "from src.calendar.reminders import LEAD\n",
+    );
+    s.write(
+        "src/calendar/reminders.py",
+        "LEAD = 10  # src.mail is no import here\n",
+    );
+    assert_eq!(s.open("change"), Vec::<String>::new());
+    s.write(
+        "src/calendar/reminders.py",
+        "from src.mail.invite import invite\nLEAD = 10\n",
+    );
+    let v = s.follow_ups(json!({}));
+    let id = one(&ids(&v["items"]), "dependency-rule");
+    assert!(id.contains("src/calendar/reminders.py"), "{id}");
+    assert!(
+        v["items"][0]["note"]
+            .as_str()
+            .unwrap()
+            .contains("The calendar never imports the mail module."),
+        "{v}"
+    );
+}
+
+// ---- the graph ----
+
+#[test]
+fn a_requirement_joins_the_trace_of_its_section() {
+    let s = Sample::new("requirements");
+    s.graph(vec![entity(
+        "ent:reminder",
+        "Reminder",
+        &[(
+            "docs/product.md",
+            "/calendar-app/reminders",
+            "A reminder fires ten minutes before the event.",
+        )],
+    )]);
+    let v = s.sync(json!({"requirements": [
+        {"intent": "product.md#reminders",
+         "quote": "A reminder fires ten minutes before the event.",
+         "statement": "A reminder fires ten minutes before its event starts.",
+         "entities": ["ent:reminder"]},
+        {"intent": "product.md#nowhere", "quote": "Nothing says this.",
+         "statement": "Nothing.", "entities": ["ent:reminder"]},
+    ]}));
+    assert_eq!(v["recorded"], json!({"requirements": 1}), "{v}");
+    assert_eq!(v["rejected"].as_array().unwrap().len(), 1, "{v}");
+    let req = v["ids"][0].as_str().unwrap().to_string();
+    let v = s.sync(json!({"links": {"intent": req, "files": ["src/calendar/reminders.py"]}}));
+    assert_eq!(v["recorded"], json!({"links": 1}), "{v}");
+    let v = s.trace(json!({"paths": ["product.md#reminders"]}));
+    let section = &v["documents"][0]["sections"][0];
+    assert_eq!(section["requirements"][0]["id"], json!(req), "{v}");
+    assert_eq!(section["links"][0]["requirement"], json!(req), "{v}");
+    // The link covers the sentence the requirement quotes, and not the other one.
+    assert_eq!(section["uncovered"], 1, "{v}");
+    // Deleting it leaves the link standing for nothing, and says what it was.
+    s.graph(vec![Op::DeleteRequirement {
+        id: req.clone(),
+        reason: "merged into the design".into(),
+    }]);
+    let v = s.follow_ups(json!({"kinds": ["intent-gone"], "scope": "project"}));
+    let note = v["items"][0]["note"].as_str().unwrap_or_default();
+    assert!(
+        note.contains("A reminder fires ten minutes before its event starts."),
+        "{v}"
+    );
+}
+
+#[test]
+fn a_row_of_the_ledger_reads_as_a_link() {
+    let s = Sample::new("ledger");
+    s.graph(vec![entity(
+        "ent:reminder",
+        "Reminder",
+        &[(
+            "docs/product.md",
+            "/calendar-app/reminders",
+            "A reminder names the title of the event.",
+        )],
+    )]);
+    let v = s.sync(json!({"requirements":
+        {"intent": "product.md#reminders",
+         "quote": "A reminder names the title of the event.",
+         "statement": "A reminder names the title of its event.",
+         "entities": ["ent:reminder"]}}));
+    let req = v["ids"][0].as_str().unwrap().to_string();
+    let gs = crate::gen::GenSettings::resolve(&s.project());
+    let files = vec!["src/calendar/reminders.py".to_string()];
+    let row: crate::gen::ReqRow = serde_json::from_value(json!({
+        "entity": "ent:reminder",
+        "files": files,
+        "test": {"kind": "llm", "label": "review", "artifact": "", "name": "", "run": ""},
+        "hashes": {
+            "requirement": crate::model::hash_hex("A reminder names the title of its event."),
+            "files": crate::gen::hash_implementing(&s.out(), &gs, &files),
+            "test": "",
+        },
+    }))
+    .unwrap();
+    crate::gen::Ledger::update(&s.out(), |ledger| {
+        ledger.requirements.insert(req.clone(), row);
+        Ok(())
+    })
+    .unwrap();
+    let v = s.trace(json!({"paths": ["src/calendar/reminders.py"]}));
+    let intent = &v["files"][0]["intent"][0];
+    assert_eq!(intent["requirement"], json!(req), "{v}");
+    assert_eq!(intent["section"], REMINDERS, "{v}");
+    // The ledger's own workflow confirms it, not the trace.
+    let v = s.sync(json!({"confirm": [req]}));
+    assert_eq!(v["rejected"].as_array().map(Vec::len), Some(1), "{v}");
+}
+
+// ---- candidates ----
+
+#[test]
+fn history_and_names_suggest_what_belongs_together() {
+    let s = Sample::new("candidates");
+    s.edit("docs/product.md", "expands a group", "expands each group");
+    s.write("src/people/groups.py", "GROUPS = {}\n");
+    s.commit("groups");
+    let v = s.trace(json!({"paths": ["docs/product.md"], "suggest": true}));
+    let sections = v["documents"][0]["sections"].as_array().unwrap();
+    let of = |title: &str| {
+        sections
+            .iter()
+            .find(|x| x["title"] == title)
+            .unwrap_or_else(|| panic!("{title} in {v}"))["candidates"]
+            .clone()
+    };
+    assert_eq!(
+        of("Reminders")[0]["file"],
+        "src/calendar/reminders.py",
+        "{v}"
+    );
+    let attendees: Vec<String> = of("Attendees")
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| c["file"].as_str().unwrap().to_string())
+        .collect();
+    assert!(
+        attendees.contains(&"src/people/groups.py".to_string()),
+        "{v}"
+    );
+    let v = s.trace(json!({"paths": ["src/people/groups.py"], "suggest": true}));
+    assert_eq!(
+        v["files"][0]["candidates"][0]["section"], "docs/product.md#/calendar-app/attendees",
+        "{v}"
+    );
+}
+
+#[test]
+fn a_topic_finds_sections_and_a_wrong_path_says_so() {
+    let s = Sample::new("query");
+    let v = s.trace(json!({"query": "expands a group"}));
+    assert_eq!(
+        v["documents"][0]["sections"][0]["section"],
+        "docs/product.md#/calendar-app/attendees"
+    );
+    let e = query::trace(&s.at(), &json!({"paths": ["src/calender"]})).unwrap_err();
+    assert_eq!(e.rule, "unknown-path");
+    let v = s.trace(json!({"paths": ["src/mail", "src/calender/reminders.py"]}));
+    assert_eq!(v["files"].as_array().unwrap().len(), 1);
+    assert_eq!(v["unknown"][0]["path"], "src/calender/reminders.py", "{v}");
+    assert!(
+        v["unknown"][0]["repair"]
+            .as_str()
+            .unwrap()
+            .contains("src/calendar/reminders.py"),
+        "{v}"
+    );
+}
+
+#[test]
+fn a_design_section_names_the_product_section_it_elaborates() {
+    let s = Sample::new("refines");
+    let v = s.trace(json!({"paths": ["architecture.md#calendar"]}));
+    assert_eq!(
+        v["documents"][0]["sections"][0]["refines"],
+        json!([REMINDERS]),
+        "{v}"
+    );
+    s.sync(json!({"refines": {"from": "architecture.md#mail", "to": "product.md#attendees"}}));
+    let v = s.trace(json!({"paths": ["product.md#attendees"]}));
+    assert_eq!(
+        v["documents"][0]["sections"][0]["refinedBy"],
+        json!(["docs/architecture.md#/architecture/mail"]),
+        "{v}"
+    );
+    // A relation implements nothing.
+    assert_eq!(s.open("change"), Vec::<String>::new());
+}
+
+// ---- several sets ----
+
+#[test]
+fn one_call_covers_the_documents_of_several_sets() {
+    let s = Sample::new("sets");
+    s.write(
+        ".jazyk/jazyk.toml",
+        "version = 1\n\n[[sets]]\nid = \"app\"\nname = \"App\"\ndocs = [\"docs/product.md\"]\n\n[[sets]]\nid = \"design\"\nname = \"Design\"\ndocs = [\"docs/architecture.md\"]\n",
+    );
+    let v = s.sync(json!({
+        "links": {"intent": REMINDERS, "files": ["src/calendar/reminders.py"]},
+        "components": {"component": "architecture.md#calendar", "paths": ["src/calendar"]},
+    }));
+    assert_eq!(v["recorded"], json!({"components": 1, "links": 1}), "{v}");
+    assert_eq!(s.link_files().len(), 1);
+    let mapped = s.root.join(".jazyk/design/gen/components");
+    assert_eq!(std::fs::read_dir(mapped).unwrap().count(), 1);
+    let v = s.trace(json!({"paths": ["src/calendar/reminders.py"]}));
+    assert_eq!(v["files"][0]["intent"][0]["status"], "current", "{v}");
+    assert_eq!(
+        v["files"][0]["component"],
+        "docs/architecture.md#/architecture/calendar"
+    );
+    // One set alone.
+    let narrow = At {
+        set: Some("design"),
+        ..s.at()
+    };
+    let v = query::trace(&narrow, &json!({"paths": ["src/calendar/reminders.py"]})).unwrap();
+    assert!(v["files"][0].get("intent").is_none(), "{v}");
+}
+
+// ---- authority ----
+
+fn human(s: &Sample) {
+    s.write(
+        ".jazyk/jazyk.toml",
+        &format!(
+            "{CONFIG}\n[[sets.authority_paths]]\npaths = [\"docs/product.md\"]\nauthority = \"human\"\n"
+        ),
+    );
+    s.commit("people own the product");
+}
+
+#[test]
+fn a_suggestion_waits_for_its_person() {
+    let s = Sample::new("suggestion");
+    human(&s);
+    let v = s.trace(json!({"paths": ["docs"]}));
+    let owners: Vec<(&str, &Value)> = v["documents"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|d| (d["path"].as_str().unwrap(), &d["authority"]))
+        .collect();
+    assert_eq!(
+        owners,
+        [
+            ("docs/architecture.md", &Value::Null),
+            ("docs/product.md", &json!("human"))
+        ]
+    );
+    s.write("src/calendar/snooze.py", "def snooze(): ...\n");
+    let v = s.sync(json!({
+        "suggestions": {"section": "docs/product.md#/calendar-app/snooze",
+            "text": "A person can snooze a reminder.", "reason": "support asks for it"},
+        "links": {"intent": "docs/product.md#/calendar-app/snooze",
+            "quote": "A person can snooze a reminder.", "files": ["src/calendar/snooze.py"]},
+    }));
+    assert_eq!(v["recorded"], json!({"links": 1, "suggestions": 1}), "{v}");
+    let diag = v["ids"][0].as_str().unwrap().to_string();
+    // A link can stand on the whole section before anybody accepted it.
+    s.write("src/calendar/snooze_ui.py", "def button(): ...\n");
+    let v = s.sync(json!({"links": {"intent": "product.md#snooze",
+        "files": ["src/calendar/snooze_ui.py"]}}));
+    assert_eq!(v["recorded"], json!({"links": 1}), "{v}");
+    // The document stays as it is, and the link says what it stands on.
+    let text = std::fs::read_to_string(s.root.join("docs/product.md")).unwrap();
+    assert_eq!(text, PRODUCT);
+    let v = s.trace(json!({"paths": ["src/calendar/snooze_ui.py"]}));
+    assert_eq!(v["files"][0]["intent"][0]["status"], "suggested", "{v}");
+    let v = s.trace(json!({"paths": ["src/calendar/snooze.py"]}));
+    assert_eq!(v["files"][0]["intent"][0]["status"], "suggested", "{v}");
+    let open = s.open("change");
+    assert_eq!(
+        one(&open, "pending-suggestion"),
+        format!("f:pending-suggestion:{diag}")
+    );
+    // The diagnostic itself is not a second follow-up.
+    assert!(!open.contains(&diag), "{open:?}");
+
+    // Accepted: the text lands and the link stands on the document.
+    let v = crate::answer::answer(
+        &s.project(),
+        &s.out(),
+        &diag,
+        crate::answer::Reply::Choice(0),
+        None,
+    )
+    .unwrap();
+    assert_eq!(v["status"], "applied", "{v}");
+    let text = std::fs::read_to_string(s.root.join("docs/product.md")).unwrap();
+    assert!(
+        text.contains("## Snooze\n\nA person can snooze a reminder.\n"),
+        "{text}"
+    );
+    for file in ["src/calendar/snooze.py", "src/calendar/snooze_ui.py"] {
+        let v = s.trace(json!({"paths": [file]}));
+        assert_eq!(v["files"][0]["intent"][0]["status"], "current", "{v}");
+        assert_eq!(
+            v["files"][0]["intent"][0]["section"],
+            "docs/product.md#/calendar-app/snooze"
+        );
+    }
+    let open = s.open("change");
+    assert!(!open.iter().any(|id| id.contains("suggestion")), "{open:?}");
+}
+
+#[test]
+fn a_rejected_suggestion_leaves_its_code_without_a_reason() {
+    let s = Sample::new("rejected-suggestion");
+    human(&s);
+    let suggest = |text: &str| {
+        s.sync(json!({
+            "suggestions": {"section": "product.md#reminders", "text": text, "reason": "r"},
+            "links": {"intent": REMINDERS, "quote": text, "files": ["src/calendar/reminders.py"]},
+        }))
+    };
+    let first = suggest("A reminder can repeat.")["ids"][0].clone();
+    // A second one for the same section replaces the first while nobody answered.
+    let v = suggest("A reminder can repeat daily.");
+    assert_eq!(v["ids"][0], first, "{v}");
+    let v = crate::answer::answer(
+        &s.project(),
+        &s.out(),
+        first.as_str().unwrap(),
+        crate::answer::Reply::Choice(1),
+        None,
+    )
+    .unwrap();
+    assert_eq!(v["status"], "applied", "{v}");
+    let text = std::fs::read_to_string(s.root.join("docs/product.md")).unwrap();
+    assert_eq!(text, PRODUCT);
+    let store = Store::load(&s.out());
+    assert_eq!(
+        store.graph.diagnostics[first.as_str().unwrap()].lifecycle,
+        "resolved"
+    );
+    let open = s.open("change");
+    assert!(
+        open.iter().any(|id| id.starts_with("f:rejected-intent:")),
+        "{open:?}"
+    );
+}
+
+#[test]
+fn text_an_agent_wrote_for_a_person_asks_for_a_review() {
+    let s = Sample::new("authored");
+    human(&s);
+    s.edit("docs/product.md", "ten minutes", "five minutes");
+    // Asked once per text.
+    let v = s.sync(json!({}));
+    assert_eq!(v["authoredBy"]["sections"], json!([REMINDERS]), "{v}");
+    assert!(s.sync(json!({})).get("authoredBy").is_none());
+    let v = s.sync(json!({"authored": [REMINDERS, "architecture.md#mail"]}));
+    assert_eq!(v["recorded"], json!({"authored": 1}), "{v}");
+    assert_eq!(v["rejected"].as_array().unwrap().len(), 1, "{v}");
+    let id = format!("f:review-intent:{REMINDERS}");
+    assert!(s.open("change").contains(&id));
+    // A person who edits it has read it.
+    s.edit("docs/product.md", "five minutes", "six minutes");
+    assert!(!s.open("change").contains(&id));
+    s.sync(json!({"confirm": "change"}));
+    assert_eq!(s.link_files(), Vec::<String>::new());
+}
+
+// ---- helpers of the module ----
+
+#[test]
+fn a_moved_checkout_is_named_in_every_reply() {
+    let s = Sample::new("root");
+    let v = s.follow_ups(json!({}));
+    assert_eq!(v["change"]["root"], json!(s.root.to_string_lossy()));
+    assert!(Path::new(v["change"]["root"].as_str().unwrap()).is_dir());
+}

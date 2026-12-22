@@ -2738,3 +2738,142 @@ definitions:
       absorb: {type: string}
       reason: {type: string}
     additionalProperties: false
+
+  traceRequest:
+    description: What links documents and code. Without arguments, the current change
+    type: object
+    properties:
+      paths:
+        type: array
+        description: Documents, sections, source files, folders, or ids
+        items: {type: string}
+      query: {type: string, description: A topic}
+      suggest: {type: boolean, description: Add candidates to what no link covers}
+      base: {type: string, description: The branch or commit the change is compared with}
+      cursor: {type: string}
+      setId: {type: string}
+    additionalProperties: false
+  linkItem:
+    type: object
+    required: [intent]
+    properties:
+      intent: {type: string, description: 'doc.md#section, a document, or a requirement id'}
+      quote: {type: string}
+      files: {type: array, items: {type: string}}
+      tests:
+        type: array
+        items:
+          type: object
+          required: [path]
+          properties:
+            path: {type: string}
+            name: {type: string}
+            result: {type: string, enum: [pass, fail]}
+          additionalProperties: false
+      note: {type: string}
+    additionalProperties: false
+  syncRequest:
+    description: >-
+      Record what an agent did and report what is left. Each item stands alone: a wrong
+      one comes back under rejected and the others are recorded
+    type: object
+    properties:
+      links: {type: array, items: {$ref: '#/definitions/linkItem'}}
+      confirm:
+        type: array
+        description: change, link ids, follow-up ids, or anchors
+        items: {type: string}
+      components:
+        type: array
+        items:
+          type: object
+          required: [component, paths]
+          properties:
+            component: {type: string}
+            paths: {type: array, items: {type: string}}
+          additionalProperties: false
+      unlink:
+        type: array
+        items:
+          type: object
+          required: [intent]
+          properties:
+            intent: {type: string}
+            quote: {type: string}
+            files: {type: array, items: {type: string}}
+          additionalProperties: false
+      refines:
+        type: array
+        items:
+          type: object
+          required: [from, to]
+          properties:
+            from: {type: string}
+            to: {type: string}
+          additionalProperties: false
+      requirements:
+        type: array
+        description: Each takes the fields of upsertRequirementRequest beside its anchor
+        items:
+          type: object
+          required: [intent, quote, statement, entities]
+          properties:
+            intent: {type: string}
+            quote: {type: string}
+            statement: {type: string}
+            entities: {type: array, items: {type: string}}
+      suggestions:
+        type: array
+        items:
+          type: object
+          required: [section, text, reason]
+          properties:
+            section: {type: string}
+            text: {type: string}
+            old_text: {type: string}
+            reason: {type: string}
+          additionalProperties: false
+      authored: {type: array, items: {type: string}}
+      dryRun: {type: boolean}
+      base: {type: string}
+      setId: {type: string}
+  followUpsRequest:
+    type: object
+    properties:
+      scope: {type: string, description: 'change, project, or a path or id'}
+      kinds: {type: array, items: {type: string}}
+      severity: {type: string, enum: [error, warning, info]}
+      base: {type: string}
+      cursor: {type: string}
+      limit: {type: integer, minimum: 1, maximum: 20}
+      setId: {type: string}
+    additionalProperties: false
+  dismissRequest:
+    type: object
+    required: [id]
+    properties:
+      id: {type: string}
+      reason: {type: string, description: Required without undo}
+      undo: {type: boolean}
+      base: {type: string}
+      setId: {type: string}
+    additionalProperties: false
+  revertRequest:
+    type: object
+    required: [generation]
+    properties:
+      generation: {type: integer, minimum: 1, description: The number the reply of the edit gave}
+      setId: {type: string, description: Required when the project has several sets}
+    additionalProperties: false
+  followUp:
+    type: object
+    required: [id, severity, note, do]
+    properties:
+      id: {type: string}
+      severity: {type: string, enum: [error, warning, info]}
+      kind: {type: string, description: There when the id does not say it}
+      target: {type: string, description: There when the id does not say it}
+      note: {type: string}
+      do: {type: string}
+      excerpt: {type: string}
+      setId: {type: string}

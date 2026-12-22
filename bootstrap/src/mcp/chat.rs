@@ -1,5 +1,7 @@
 use super::*;
+use crate::followups::consequences;
 use crate::model::SourceRef;
+use crate::store::EditPolicy;
 use std::path::Path;
 
 fn select_requirement_source<'a>(
@@ -226,7 +228,8 @@ impl McpServer {
         let mut scope = WorkScope::serving("mcp-write");
         scope.target = target.to_string();
         let mut session =
-            ToolSession::new(snapshot, scope, self.mutation_limit, self.context_budget);
+            ToolSession::new(snapshot, scope, self.mutation_limit, self.context_budget)
+                .conversational();
         session.gen = self.current_gen_settings();
         session.lint = self.project.linting.clone();
         session.caller = self.caller("chat", target);
@@ -247,16 +250,19 @@ impl McpServer {
         let write =
             |doc: &str, old: &str, new: &str, full: &str| self.write_edit(doc, old, new, full);
         let before = s.graph.clone();
+        let standing = crate::followups::standing(&s);
         match s.dual_write(
             &self.project.root,
             edit,
             ops,
-            &crate::store::Commit::store(kind),
+            &crate::store::Commit::store(kind).open(),
             Some(&write),
         ) {
             Ok(report) => {
                 let mut v = json!({"committed": true, "applied": report.applied, "doc": edit.doc,
+                   "generation": report.generation,
                    "note": "the prose and the graph moved together; no recompile is owed for this edit"});
+                consequences(&mut v, &s, &standing, &report);
                 self.attach_effects(
                     &mut v,
                     &before,
@@ -298,8 +304,14 @@ impl McpServer {
     }
 
     // Independent chat edits use compiler validators without claiming build goals.
-    // All entries share one snapshot and changeset, including staging budgets.
-    pub(crate) fn commit_graph_edits(&self, edits: &[(String, Value)]) -> Value {
+    // All entries share one snapshot and changeset, including staging budgets. An agent's
+    // edit is open: it applies and reports what it broke. A person editing in a frontend
+    // keeps the gates. Mirrors docs/compiler/graph.md#validation-gates.
+    pub(crate) fn commit_graph_edits(
+        &self,
+        edits: &[(String, Value)],
+        policy: EditPolicy,
+    ) -> Value {
         let mut store = Store::load(&self.out);
         let (parsed, _) = crate::reconcile::parse_all(&self.project);
         let mut snapshot = store.clone();
@@ -310,6 +322,7 @@ impl McpServer {
             self.mutation_limit,
             self.context_budget,
         );
+        session.policy = policy;
         session.gen = self.current_gen_settings();
         session.lint = self.project.linting.clone();
         session.caller = self.caller("chat", "graph-edit");
@@ -340,6 +353,7 @@ impl McpServer {
             }
         }
         let before = store.graph.clone();
+        let standing = policy.open().then(|| crate::followups::standing(&store));
         let kind = if results.iter().any(|reply| reply["path"] == "decree") {
             "decree"
         } else {
@@ -349,6 +363,7 @@ impl McpServer {
             std::mem::take(&mut session.staged),
             &crate::store::Commit {
                 all_or_nothing: true,
+                policy,
                 ..crate::store::Commit::store(kind)
             },
             &parsed,
@@ -365,6 +380,9 @@ impl McpServer {
         reply["committed"] = json!(true);
         reply["applied"] = json!(report.applied);
         reply["generation"] = json!(report.generation);
+        if let Some(standing) = &standing {
+            consequences(&mut reply, &store, standing, &report);
+        }
         self.attach_effects(&mut reply, &before, &store.graph, &[]);
         reply
     }
@@ -385,14 +403,15 @@ impl McpServer {
                 )
             })
             .collect::<Vec<_>>();
-        self.commit_graph_edits(&entries)
+        self.commit_graph_edits(&entries, EditPolicy::Open)
     }
 
     // One authored field on one node: a dual write when the fact is quoted and a
     // sentence rewrite was accepted, otherwise explicit provenance with a proposal. Mirrors docs/compiler/tools.md#chat-tools.
     pub(super) fn edit_fact(&self, args: &Value) -> Value {
         if !args["provenance"].is_null() || !args["decision"].is_null() {
-            return self.commit_graph_edits(&[("edit_fact".into(), args.clone())]);
+            return self
+                .commit_graph_edits(&[("edit_fact".into(), args.clone())], EditPolicy::Open);
         }
         let target = args["id"].as_str().unwrap_or_default().to_string();
         let (parsed, _) = crate::reconcile::parse_all(&self.project);
@@ -432,7 +451,7 @@ impl McpServer {
             }
             return v;
         }
-        self.commit_graph_edits(&[("edit_fact".into(), args.clone())])
+        self.commit_graph_edits(&[("edit_fact".into(), args.clone())], EditPolicy::Open)
     }
 
     // The reply's `effects`: the file hunks written and the graph as it differs from
@@ -503,12 +522,13 @@ impl McpServer {
             return json!({"error": {"rule": "not-a-decree", "message": format!(
                 "{} is quoted from the documents, not decreed; retract_requirement or edit_fact changes it", rid)}});
         }
+        let standing = crate::followups::standing(&s);
         let report = s.apply(
             vec![crate::store::Op::RetractDecree {
                 id: rid.clone(),
                 reason: reason.to_string(),
             }],
-            &crate::store::Commit::store("decree"),
+            &crate::store::Commit::store("decree").open(),
         );
         if !report.skipped.is_empty() {
             let msg = report.skipped.join("; ");
@@ -519,10 +539,13 @@ impl McpServer {
             };
             return json!({"error": {"rule": rule, "message": msg}});
         }
-        json!({
+        let mut v = json!({
             "id": rid, "retracted": true, "path": "decree",
-            "generation": report.generation, "swept": report.swept,
-        })
+            "generation": report.generation,
+        });
+        consequences(&mut v, &s, &standing, &report);
+        v["swept"] = json!(report.swept);
+        v
     }
 
     // Raise one node's own threshold, recorded with decree provenance, as its own
@@ -575,6 +598,7 @@ impl McpServer {
             at: crate::verify::now_iso(),
             note: Some(note),
         };
+        let standing = crate::followups::standing(&s);
         let report = s.apply(
             vec![crate::store::Op::BumpLimit {
                 id: rid.clone(),
@@ -582,15 +606,17 @@ impl McpServer {
                 value,
                 provenance,
             }],
-            &crate::store::Commit::store("decree"),
+            &crate::store::Commit::store("decree").open(),
         );
         if !report.skipped.is_empty() {
             return json!({"error": {"rule": "bad-limit", "message": report.skipped.join("; ")}});
         }
-        json!({
+        let mut v = json!({
             "id": rid, "limit": limit, "value": value, "path": "bump",
             "generation": report.generation,
-        })
+        });
+        consequences(&mut v, &s, &standing, &report);
+        v
     }
 
     // Record a human answer relayed from conversation. An edit option is applied by

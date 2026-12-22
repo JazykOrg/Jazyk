@@ -45,7 +45,7 @@ impl ToolSession {
     ) -> Result<Vec<String>, ToolError> {
         let mut out = Vec::new();
         for r in raw {
-            let Some(id) = self.node_known(r) else {
+            let Some(id) = self.node_ref(r) else {
                 return Err(ToolError::new(
                     "unknown-id",
                     format!(
@@ -60,7 +60,7 @@ impl ToolSession {
     }
 
     fn is_entity_id(&self, id: &str) -> bool {
-        self.known_entity(id)
+        self.known_entity(id) || (self.open() && id.starts_with("ent:"))
     }
 
     // Gate a view's membership: unique ordered members that follow the kind's rule,
@@ -144,8 +144,7 @@ impl ToolSession {
             ));
         }
         let parent = match Self::opt_str(v, "parent") {
-            Some(p) => Some(self.canon_entity_id(&p).ok_or_else(|| {
-                let e = self.unknown_entity_error(&p);
+            Some(p) => Some(self.entity_ref(&p).map_err(|e| {
                 ToolError::new("unknown-id", format!("query.parent: {}", e.message))
             })?),
             None => None,
@@ -178,7 +177,7 @@ impl ToolSession {
                 continue;
             }
             let raw = x["id"].as_str().unwrap_or_default().trim().to_string();
-            let Some(id) = self.node_known(&raw) else {
+            let Some(id) = self.node_ref(&raw) else {
                 return Err(ToolError::new(
                     "unknown-id",
                     format!("excluded `{}` does not exist", raw),
@@ -221,8 +220,12 @@ impl ToolSession {
                 authored
                     .entry("purpose".into())
                     .or_insert_with(|| json!(reasoning));
-                crate::diagrams::validate_fields(&self.diagram_snapshot(), &kind, &authored)
-                    .map_err(|message| ToolError::new("diagram-fields", message))?;
+                crate::diagrams::validate_fields(
+                    &self.diagram_snapshot(&authored),
+                    &kind,
+                    &authored,
+                )
+                .map_err(|message| ToolError::new("diagram-fields", message))?;
                 let members = self.canon_members(&Self::str_list(args, "members"), "member")?;
                 let collapse = self.canon_members(&Self::str_list(args, "collapse"), "collapse")?;
                 let excluded = self.parse_exclusions(&args["excluded"])?;
@@ -311,16 +314,13 @@ impl ToolSession {
                     })?;
                     if let Some(section) = args["section"].as_str() {
                         let (doc, section) = self.resolve_section(section)?;
-                        let quote =
-                            self.check_quote(&doc, &section, &Self::str_arg(args, "quote")?)?;
-                        self.stage(Op::RatifyProvenance {
-                            id: id.clone(),
-                            source: SourceRef {
-                                doc,
-                                section,
-                                quote,
-                            },
-                        })?;
+                        match self.quoted(doc, section, &Self::str_arg(args, "quote")?)? {
+                            Quoted::Found(source) => self.stage(Op::RatifyProvenance {
+                                id: id.clone(),
+                                source,
+                            })?,
+                            Quoted::Missing(source) => self.kept_provenance(&id, &source, args)?,
+                        }
                     }
                     if let Some(provenance) = human {
                         self.stage(Op::SetViewProvenance {
@@ -349,12 +349,10 @@ impl ToolSession {
                 }
                 let provenance = if let Some(section) = args["section"].as_str() {
                     let (doc, sec) = self.resolve_section(section)?;
-                    let quote = self.check_quote(&doc, &sec, &Self::str_arg(args, "quote")?)?;
-                    Provenance::Quote(SourceRef {
-                        doc,
-                        section: sec,
-                        quote,
-                    })
+                    match self.quoted(doc, sec, &Self::str_arg(args, "quote")?)? {
+                        Quoted::Found(source) => Provenance::Quote(source),
+                        Quoted::Missing(source) => Provenance::unquoted(from, &source),
+                    }
                 } else if let Some(provenance) = human {
                     provenance
                 } else {
@@ -411,8 +409,12 @@ impl ToolSession {
                         merged.insert(key.clone(), value.clone());
                     }
                 }
-                crate::diagrams::validate_fields(&self.diagram_snapshot(), &current.kind, &merged)
-                    .map_err(|message| ToolError::new("diagram-fields", message))?;
+                crate::diagrams::validate_fields(
+                    &self.diagram_snapshot(&merged),
+                    &current.kind,
+                    &merged,
+                )
+                .map_err(|message| ToolError::new("diagram-fields", message))?;
                 let title = Self::opt_str(args, "title");
                 // A supplied list replaces the whole ordered membership, including
                 // an explicitly empty list.
@@ -554,7 +556,9 @@ impl ToolSession {
         }
         Ok(Some(self.decree(Some(decision))))
     }
-    fn diagram_snapshot(&self) -> Store {
+    // The graph the authored fields of a diagram are checked against. A conversational
+    // edit may name nodes that do not exist, so each one stands in as an empty node.
+    fn diagram_snapshot(&self, authored: &BTreeMap<String, Value>) -> Store {
         let mut available = self.snapshot.clone();
         available
             .graph
@@ -567,6 +571,25 @@ impl ToolSession {
                     .graph
                     .requirements
                     .insert(id.clone(), requirement.clone());
+            }
+        }
+        if self.open() {
+            let named = View {
+                authored: authored.clone(),
+                ..Default::default()
+            };
+            for id in crate::diagrams::authored_references(&named) {
+                if crate::diagrams::reference_exists(&available, &id) {
+                    continue;
+                }
+                let g = &mut available.graph;
+                match id.split(':').next() {
+                    Some("ent") => drop(g.entities.insert(id, Entity::default())),
+                    Some("req") => drop(g.requirements.insert(id, Requirement::default())),
+                    Some("crit") => drop(g.criteria.insert(id, Criterion::default())),
+                    Some("view") => drop(g.views.insert(id, View::default())),
+                    _ => {}
+                }
             }
         }
         crate::derive::recompute_relationships(&mut available);

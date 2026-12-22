@@ -241,6 +241,33 @@ pub fn record_kinds(kind: &str) -> &'static [&'static str] {
     }
 }
 
+// How many goals a commit's change records open for the compiler: one per goal kind and
+// subject, without the ones a human resolves.
+// Mirrors docs/compiler/follow-ups.md#edit-replies.
+pub fn opened_by(changes: &[ChangeRecord]) -> usize {
+    let mut goals: BTreeSet<(&str, &str)> = BTreeSet::new();
+    for c in changes {
+        let subject = c.subject.as_str();
+        // A deletion reaches the nodes that rest on the dead one, and the judgments
+        // that were about it.
+        if c.kind == store::CHANGE_NODE_DELETED {
+            let kind = match (c.via.as_str(), subject.starts_with("ent:")) {
+                ("subjects", true) => "review-entity",
+                ("subjects", false) => "rejudge-pair",
+                _ => "retrace",
+            };
+            goals.insert((kind, subject));
+            continue;
+        }
+        for k in REGISTRY.iter().map(|k| k.kind()) {
+            if !blocked_on_human(k) && record_kinds(k).contains(&c.kind.as_str()) {
+                goals.insert((k, subject));
+            }
+        }
+    }
+    goals.len()
+}
+
 pub const CHANGE_LEDGER_STALE: &str = "ledger-stale";
 pub const CHANGE_LOOKALIKE: &str = "lookalike";
 

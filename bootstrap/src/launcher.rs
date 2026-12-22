@@ -43,7 +43,8 @@ pub(crate) const COMMAND_GROUPS: &[(&str, &[(&str, &str)])] = &[
         ("benchmark [case...]", "grade the configured agent and model"),
     ]),
     ("actions on the project", &[
-        ("check", "compile, exit non-zero on error diagnostics (CI)"),
+        ("sync [--link INTENT=FILE] [--confirm change]", "link the change's sections to their code, and list what it left open"),
+        ("check [--strict]", "compile, exit non-zero on error diagnostics (CI); --strict checks the change without a model"),
         ("watch", "recompile on change, one line per goal"),
         ("gen [entity...]", "resolve the bind and generate goals into the deliverable (--force)"),
         ("test [target...]", "resolve the verify goals (--kind programmatic|llm, --list, --audit, --force)"),
@@ -51,6 +52,8 @@ pub(crate) const COMMAND_GROUPS: &[(&str, &[(&str, &str)])] = &[
         ("docsgen", "render the requirements documents, entity cards, level and diagram pages"),
         ("release [compile|generate]", "approve gated goals in manual mode without running anything"),
         ("answer <diag|goal> [--option N | --text T]", "answer a prompted diagnostic; without a reply, list its options"),
+        ("dismiss <follow-up> --reason TEXT", "accept one follow-up as it is, until what it is about changes"),
+        ("revert <generation>", "undo one conversational graph edit"),
         ("spend <generation> <tokens> [--cached N]", "record what an external agent's session billed on its journal entry"),
         ("replay [file|dir...]", "run scripted tool-call replays against the harness, no model"),
         ("tasks | runs", "the project's task definitions (runs: with recent run history), as JSON"),
@@ -58,6 +61,8 @@ pub(crate) const COMMAND_GROUPS: &[(&str, &[(&str, &str)])] = &[
         ("run-status | run-log | run-cancel <run-id>", "inspect, read the log of, or cancel one task run"),
     ]),
     ("inspect", &[
+        ("trace [path...] [--suggest]", "what implements a document, and what a source file is for"),
+        ("follow-ups [path] [--all]", "what the change, or the project, left open"),
         ("preview [goal|target|batch]", "the next session's prompt, exactly as the model receives it"),
         ("explain [goal|target]", "why a goal exists, or what a change to a target opens"),
         ("ripple [root] [--back]", "walk a change's cascade through the journal (id, g412, or doc)"),
@@ -182,6 +187,15 @@ const VALUE_OPTIONS: &[&str] = &[
     "--cancel-file",
     "--edit-sink",
     "--cached",
+    "--base",
+    "--query",
+    "--link",
+    "--component",
+    "--confirm",
+    "--unlink",
+    "--input",
+    "--severity",
+    "--reason",
 ];
 
 // How many positional arguments a command takes (None: any number), and the
@@ -198,7 +212,28 @@ pub(crate) fn command_shape(cmd: &str) -> Option<(Option<usize>, &'static [&'sta
             Some(2),
             &["--docs", "--source", "--roots", "--name", "--json"],
         ),
-        "check" | "watch" => (Some(0), &[]),
+        "check" => (Some(0), &["--strict", "--base", "--json"]),
+        "watch" => (Some(0), &[]),
+        "trace" => (None, &["--query", "--suggest", "--base", "--json"]),
+        "sync" => (
+            Some(0),
+            &[
+                "--link",
+                "--component",
+                "--confirm",
+                "--unlink",
+                "--input",
+                "--dry-run",
+                "--base",
+                "--json",
+            ],
+        ),
+        "follow-ups" => (
+            Some(1),
+            &["--all", "--kind", "--severity", "--base", "--json"],
+        ),
+        "dismiss" => (Some(1), &["--reason", "--undo", "--base", "--json"]),
+        "revert" => (Some(1), &["--json"]),
         "decompile" => (None, &[]),
         "status" => (Some(0), &["--json", "--costs"]),
         "version" => (Some(0), &["--json"]),
@@ -324,15 +359,103 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
             COMMON_LLM
         ),
         "check" => format!(
-            "usage: jazyk check [--set ID]\n\n\
+            "usage: jazyk check [--set ID]\n       jazyk check --strict [--base REF] [--json]\n\n\
              Compile, then exit non-zero if the build ends incomplete or open\n\
              diagnostics of severity error remain. The CI gate.\n\n\
+             With --strict: check what this branch and working tree changed instead.\n\
+             It runs no session, calls no model, and writes nothing. It lists the\n\
+             follow-ups of the change that are errors or warnings.\n\n\
              options:\n  \
+             --strict        check the change instead of compiling\n  \
+             --base REF      the branch or commit the change is compared with\n                  \
+             (the default branch when left out)\n  \
+             --json          with --strict, one JSON object instead of text\n  \
              --verbose, -v   every session's prompt, the goal cascade, raw payloads\n  \
              --quiet, -q     only the board summary, gc bursts, and the verdict\n\
              {}\n\n\
-             exit: 0 converged and clean, 1 otherwise",
+             exit: 0 converged and clean, 1 otherwise; with --strict 0 when the change\n\
+             left no error and no warning, 1 when it did, 2 on a usage error",
             COMMON_LLM
+        ),
+        "trace" => format!(
+            "usage: jazyk trace [path...] [--query TEXT] [--suggest] [--base REF] [--json]\n\n\
+             Show what connects documents and code. A document or doc.md#section shows\n\
+             the files and tests that implement it. A source file or folder shows the\n\
+             sections it is for and the component that owns it. Without a path: what\n\
+             this branch and working tree changed. Works without a compile, calls no\n\
+             model, and writes nothing.\n\n\
+             options:\n  \
+             --query TEXT   find sections by their text, and requirements and components\n  \
+             --suggest      add candidate files and sections, from git history and names\n  \
+             --base REF     the branch or commit the change is compared with\n  \
+             --json         the reply of the trace tool instead of text\n\
+             {}\n\n\
+             exit: 0; 2 when a path names nothing or on a usage error",
+            COMMON_OUT
+        ),
+        "sync" => format!(
+            "usage: jazyk sync [--link INTENT=FILE[,FILE...]]... [--component NAME=GLOB[,GLOB...]]...\n                  \
+             [--confirm change|ID]... [--unlink ID]... [--input FILE] [--dry-run]\n                  \
+             [--base REF] [--json]\n\n\
+             Record which code implements which section, and list what the change left\n\
+             open. Without options it only lists. Starts no session.\n\n\
+             options:\n  \
+             --link INTENT=FILE      link a section (doc.md#section), a document, or a\n                          \
+             requirement to files; a test file is recorded as a test\n  \
+             --component NAME=GLOB   map a component to the source paths it owns\n  \
+             --confirm change|ID     say that the code implements the text as both stand:\n                          \
+             every link whose code changed, or one link, section, or follow-up\n  \
+             --unlink ID             remove a link or a mapping\n  \
+             --input FILE            the arguments of the sync tool as YAML or JSON, for\n                          \
+             quotes, tests, and requirements; - reads standard input\n  \
+             --dry-run               say what would be recorded and write nothing\n  \
+             --base REF              the branch or commit the change is compared with\n  \
+             --json                  the reply of the sync tool instead of text\n\
+             {}\n\n\
+             exit: 0; 1 when an item was rejected (the valid ones are recorded); 2 on a usage error",
+            COMMON_OUT
+        ),
+        "follow-ups" => format!(
+            "usage: jazyk follow-ups [path] [--all] [--kind KIND[,KIND...]] [--severity LEVEL]\n                        \
+             [--base REF] [--json]\n\n\
+             List what is broken or open between documents, graph, and code, each with\n\
+             one action that repairs it: what this change left open, what the whole\n\
+             project holds (--all), or what is about one document, file, or folder.\n\
+             Calls no model.\n\n\
+             options:\n  \
+             --all              the whole project instead of the change\n  \
+             --kind KIND        only these kinds, e.g. intent-changed,code-gone\n  \
+             --severity LEVEL   the least severe one to list: error, warning, or info\n  \
+             --base REF         the branch or commit the change is compared with\n  \
+             --json             the reply of the follow_ups tool instead of text\n\
+             {}\n\n\
+             exit: 0 whatever it finds (`jazyk check --strict` is the gate); 2 on a usage error",
+            COMMON_OUT
+        ),
+        "dismiss" => format!(
+            "usage: jazyk dismiss <follow-up> --reason TEXT [--json]\n       jazyk dismiss <follow-up> --undo\n\n\
+             Accept one follow-up as it is. It leaves the lists until what it is about\n\
+             changes. The decision is committed with the project.\n\n\
+             options:\n  \
+             --reason TEXT   why it stays as it is\n  \
+             --undo          take the decision back\n  \
+             --base REF      the branch or commit the change is compared with\n  \
+             --json          the reply of the dismiss tool instead of text\n\
+             {}\n\n\
+             exit: 0; 2 when nothing has this id or on a usage error",
+            COMMON_OUT
+        ),
+        "revert" => format!(
+            "usage: jazyk revert <generation> [--set ID] [--json]\n\n\
+             Undo one conversational graph edit: put back the nodes it changed. A node\n\
+             that changed again since then stays. Documents and code revert through git.\n\n\
+             arguments:\n  \
+             <generation>   the generation the edit committed, g42 or 42\n\n\
+             options:\n  \
+             --json   the reply of the revert tool instead of text\n\
+             {}\n\n\
+             exit: 0; 1 when the generation kept no copy; 2 on a usage error",
+            COMMON_OUT
         ),
         "watch" => format!(
             "usage: jazyk watch [--set ID]\n\n\
@@ -747,6 +870,15 @@ pub fn run() {
                 "--cancel-file" => opts.cancel_file = Some(v),
                 "--edit-sink" => opts.edit_sink = Some(v),
                 "--cached" => opts.cached = number(arg, &v, &mut errors),
+                "--base" => opts.base = Some(v),
+                "--query" => opts.query = Some(v),
+                "--link" => opts.links.push(v),
+                "--component" => opts.components.push(v),
+                "--confirm" => opts.confirm.push(v),
+                "--unlink" => opts.unlink.push(v),
+                "--input" => opts.input = Some(v),
+                "--severity" => opts.severity = Some(v),
+                "--reason" => opts.reason = Some(v),
                 _ => unreachable!("every value option is matched"),
             }
             i += 1;
@@ -775,6 +907,11 @@ pub fn run() {
             "--force" => opts.force = true,
             "--list" => opts.list = true,
             "--audit" => opts.audit = true,
+            "--suggest" => opts.suggest = true,
+            "--dry-run" => opts.dry_run = true,
+            "--all" => opts.all = true,
+            "--undo" => opts.undo = true,
+            "--strict" => opts.strict = true,
             // LSP clients append it to name the transport; `lsp` honors it and it
             // changes nothing (docs/frontends/cli.md#jazyk-lsp).
             "--stdio" => {}
@@ -882,8 +1019,14 @@ pub fn run() {
         "run-status",
         "run-log",
         "run-cancel",
+        // One change edits documents and code of several sets.
+        "trace",
+        "sync",
+        "follow-ups",
+        "dismiss",
     ]
     .contains(&cmd.as_str())
+        && !opts.strict
         && crate::start::choice(&cmd).is_none()
     {
         let (proj, _, _) = cli::resolve(&[], &opts);
@@ -925,6 +1068,7 @@ pub fn run() {
         "decompile",
         "docsgen",
         "viewer",
+        "revert",
     ]
     .contains(&cmd.as_str())
     {
@@ -938,7 +1082,31 @@ pub fn run() {
         "setup" => crate::setup::run(&positional, &opts),
         c if c != "gui" && crate::start::choice(c).is_some() => crate::start::run(&opts, Some(c)),
         "compile" => cli::run_compile(&positional, &opts),
-        "check" => cli::run_check(&positional, &opts),
+        "check" if opts.strict => cli::run_strict(&opts),
+        "check" => {
+            if let Some(stray) = seen.iter().find(|o| *o == "--base" || *o == "--json") {
+                usage_error("check", &format!("{} needs --strict", stray));
+            }
+            cli::run_check(&positional, &opts)
+        }
+        "trace" => cli::run_trace(&positional, &opts),
+        "sync" => cli::run_sync(&opts),
+        "follow-ups" => cli::run_follow_ups(&positional, &opts),
+        "dismiss" => {
+            if positional.is_empty() {
+                usage_error("dismiss", "`dismiss` takes the id of a follow-up");
+            }
+            if opts.reason.is_none() && !opts.undo {
+                usage_error("dismiss", "`dismiss` needs --reason TEXT");
+            }
+            cli::run_dismiss(&positional, &opts)
+        }
+        "revert" => {
+            if positional.is_empty() {
+                usage_error("revert", "`revert` takes a generation, e.g. g42");
+            }
+            cli::run_revert(&positional, &opts)
+        }
         "watch" => cli::run_watch(&positional, &opts),
         "status" => cli::run_status(&opts),
         "version" => {

@@ -129,7 +129,7 @@ pub fn catalog() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "delete_entity",
-            description: "Delete an entity that no requirement references.",
+            description: include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-catalog/delete-an-entity.md")),
             parameters: obj(json!({"id": {"type": "string"}, "reason": {"type": "string"}}), &["id", "reason"]),
         },
         ToolDef {
@@ -153,7 +153,7 @@ pub fn catalog() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "dissolve_entity",
-            description: "Unbuild one level: a grouping with derived provenance and no mentions dissolves; its children reparent to its parent (parentless when it was at the scope root) and it tombstones with a redirect to its parent. Refused on an entity a document states (stated-entity): revise the documents instead. Not a delete: a redirect stays.",
+            description: include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-catalog/unbuild-one-level.md")),
             parameters: obj(json!({"id": {"type": "string"}, "reason": {"type": "string"}}), &["id", "reason"]),
         },
         ToolDef {
@@ -205,7 +205,7 @@ pub fn catalog() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "delete_requirement",
-            description: "Delete a requirement.",
+            description: "Delete a requirement and its criteria. A criterion, a view, or a derived fact that still names it comes back as a follow-up in a conversation.",
             parameters: obj(json!({"id": {"type": "string"}, "reason": {"type": "string"}}), &["id", "reason"]),
         },
         ToolDef {

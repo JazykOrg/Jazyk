@@ -169,7 +169,8 @@ impl World {
             return;
         };
         let doc = self.path_now(&doc);
-        if self.docs.get(doc).is_some_and(|d| d.has(&section)) {
+        let stands = self.docs.get(doc).is_some_and(|d| d.has(&section));
+        if stands || self.went_to(doc, &section).is_some() {
             return;
         }
         let at = place(doc, Some(&section));
@@ -244,10 +245,9 @@ impl World {
             .into_iter()
             .flat_map(|r| &r.sources)
         {
-            let at = match self.locate(&s.doc, &s.section, &s.quote) {
-                Some((doc, section)) => place(&doc, Some(&section)),
-                None => place(&s.doc, Some(&s.section)),
-            };
+            let stands = self.locate(&s.doc, &s.section, &s.quote);
+            let (doc, section) = stands.unwrap_or_else(|| self.standing(s));
+            let at = place(&doc, Some(&section));
             if !out.contains(&at) {
                 out.push(at);
             }
@@ -304,11 +304,11 @@ impl World {
                 Intent::Gone if link.implements() => {
                     let store = &self.sets[set].store;
                     let mut f = lost_link(store, id, link).about(about).excerpt(quote);
-                    // Text and code went together: only the link is left. Code that changed
-                    // may have lost what the text said.
+                    // Text and code went together: only the link is left. Code the change
+                    // edited may have lost what the text said.
                     let paths = link.paths();
                     let all_gone = paths.iter().all(|p| state.gone.iter().any(|g| g == p));
-                    if all_gone || !state.changed.is_empty() || !state.gone.is_empty() {
+                    if all_gone || self.edited_code(&state) || !state.gone.is_empty() {
                         let (note, action) = match all_gone {
                             true => ("both-gone-note", "both-gone-do"),
                             false => ("intent-gone-changed-note", "intent-gone-changed-do"),
@@ -484,6 +484,9 @@ impl World {
             .and_then(|(doc, section)| Some(self.docs.get(doc)?.hash_at(section.as_deref())))
             .unwrap_or_default();
         let f = new("intent-changed", severity).part(now);
+        let moved = self.place_before(link).filter(|was| was != at);
+        let moved = moved.map(|was| TEXT.fill("moved-place", &[("place", at), ("was", &was)]));
+        let at = moved.as_deref().unwrap_or(at);
         let files = files_named(link);
         let changed = [("place", at), ("files", &files)];
         // A sentence that is gone, and the one that reads in its place.
@@ -535,6 +538,14 @@ impl World {
         };
         f.says(TEXT.fill(note, &changed), TEXT.get(action).into())
             .excerpt(self.added_at(state).unwrap_or_default())
+    }
+
+    // The place a link names, when the documents no longer have it.
+    fn place_before(&self, link: &Link) -> Option<String> {
+        let (doc, section) = (link.doc.as_ref()?, link.section.as_ref()?);
+        let now = self.path_now(doc);
+        let stands = self.docs.get(now).is_some_and(|d| d.has(section));
+        (!stands).then(|| place(doc, Some(section)))
     }
 
     pub fn nearest_file(&self, path: &str) -> Option<String> {
@@ -696,7 +707,7 @@ impl World {
             .flat_map(|r| &r.sources)
             .map(|s| {
                 self.locate(&s.doc, &s.section, &s.quote)
-                    .unwrap_or_else(|| (s.doc.clone(), s.section.clone()))
+                    .unwrap_or_else(|| self.standing(s))
             })
             .collect();
         places.extend(

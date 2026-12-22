@@ -648,6 +648,9 @@ Checked on the branch on 2026-12-22:
 - A compile by an agent over MCP: 12 sections from nothing took 153 s and about 100 calls in
   round 4, and 92 to 113 s and at most 20 tool uses since. Bringing five changed sections up
   to date took 139 s and 25 tool uses in round 7, and 67 s and 15 in round 8.
+- Removing a feature from the documents, code, tests, and graph of a compiled project took
+  110 s in round 9, 404 s in round 10, and 97 s in round 11. The graph part of round 11 was
+  three batches. A replay with the rules of today needs one and ends with the same graph.
 - No build with a model of its own was measured. The new order of background work is covered
   by tests, and by the agents that compiled over MCP.
 
@@ -668,6 +671,8 @@ round 2 on, `AGENTS.md` was the only text that told them about the loop.
 | 8 | One: the small compile of round 7 again, from the same commit | 67 s and 15 tool uses. Three `done` calls committed everything, and none was refused. A skill the agent had loaded came again with the next batch, and a hint showed the wrong sentence for a lost quote. | Open batches and delivered skills are kept by the server of the document set, also behind `jazyk mcp all`. A longer sentence that took a quote in is what the quote reads as |
 | 9 | Two: a feature in a project nobody had compiled, and the removal of a feature from documents, code, tests, and graph | The feature took 50 s and 8 tool uses, the removal 110 s and 26. The second agent reported two defects itself: an empty `edges` list changed nothing and answered `updated`, and a batch refused to delete an entity whose requirements the same call had deleted. | A batch counts its own staged work, an entity that leaves a requirement takes its edges along, and an update that changes nothing is refused |
 | 10 | Two: a restructuring that prepares reminders for other channels, and the removal of round 9 again, from the same commit | The restructuring took 66 s and 8 tool uses: a new design section, a component mapped to its folder, a link with its tests, and a question recorded instead of guessed. The removal took 404 s and 35. Its agent deleted the requirements before the build had read the edited sections. Their placements stayed pending, and the batch that held them could not be finished. It reported that itself, took its edits back with `revert`, and went the other way round. | A pending placement goes with its source and returns with a revert, a conversation can decide one, and a quote lent by a deleted requirement leaves with it |
+| 11 | One: the removal of round 9 a third time, with the fixes of round 10 | 97 s and 18 tool uses. The agent compiled the edited sections at once. Two of its three batches only asked where deleted sentences belong now, and offered sections nobody had edited. A link whose text was gone said that code still implements it, although the change had edited that code. | A removed sentence is looked for only in text the edit wrote, so the same removal is one batch. A link whose text and code both went offers its `unlink`, a question says when its section is gone, and `done` names what its sweep deleted |
+| 12 | One: a page split. Reminders and quiet hours moved from the product page to a page of their own, in tighter words, with the graph brought up to date | 115 s and 20 tool uses. All twelve requirements kept their ids. Alignment asked for twelve placements, and every one went to the section of the same name. What hung on the moved text did not come along: a criterion was deleted and written again under a new id, two quoted attributes disappeared without a word, two questions kept naming the old section, and the trace called the text of the links gone. Every release has part of this: renaming one heading deletes the quoted criteria of its section at the next commit | A section that keeps its title and half of its text is the same section, wherever it stands. Criteria, quoted attributes, questions, and links go along with their text, and the reply names what a sweep removes |
 
 Round 4 also explained a compilation that stops without a word. When changed sections
 waited for a release, `goals` and `jazyk status` reported `converged` and `clean`, so an
@@ -772,3 +777,16 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
 52. A quote an entity had only through a requirement leaves with that requirement, once its
     document no longer holds the sentence. When nothing else holds the entity, the quote stays
     and the sweep decides about both.
+53. A sentence can only have moved into text an edit wrote. Everywhere else only the sentence
+    itself counts as its new home. On the documents of this repository, with 88 files edited,
+    every fact that had moved kept its true home as the first candidate.
+54. A question goes along with its text. One whose text is gone stays open and says so. Only
+    whoever took the text away knows whether the question went with it.
+55. A section that keeps its title and at least half of its text is the same section,
+    wherever it stands. Its anchors move without a question, and its own goal records the
+    sentences that changed. A section that also changed its title stays a proposal.
+56. What quotes the sentence of a requirement goes where the requirement goes. In the graph of
+    this repository 3,696 of 3,713 criteria do, so one placement decides about both.
+57. A link follows reworded text by what git says the text was. It reads `intent-changed` at
+    the new place, so somebody looks before it counts. Without git only unchanged text is
+    found again.

@@ -106,8 +106,8 @@ is never stored.
   result, it opens `test-gone`, and no confirmation renews it.
 - A quote anchor stays `current` while its quote locates, whatever changes around it.
 - A requirement anchor changes when the requirement's statement changes or its source
-  quotes stop locating in the documents on disk. When their sections are gone too, it reads
-  `intent-gone`.
+  quotes stop locating in the documents on disk. When their sections are gone too and
+  nothing took over the text, it reads `intent-gone`.
 - The sentence that reads in place of a lost quote is the nearest one by its words. It
   shares half of them, or it is a longer sentence that took all of them in. A sentence that
   stood in the document before the change is another one.
@@ -115,6 +115,13 @@ is never stored.
   the section with the same text, or the one place its quote still locates. It reads
   `current` there, and the next confirmation rewrites the anchor.
 - A renamed heading with unchanged text below it is such a move.
+- Text that was reworded on its way is followed too, as long as git shows what it said
+  before. The link finds the section of the change that took over at least half of the old
+  text, counted in runs of three words. It reads `intent-changed` there. The follow-up
+  names both places, and confirming it rewrites the anchor.
+- A section that has the old text only together with the ones below it takes it over when
+  it is about as much that text as the other way around. A page the sentences are
+  scattered over takes over nothing.
 - A linked file that is gone is followed the same way: to the file git says it was
   renamed to, or to the one file of the same name with the recorded content.
 
@@ -256,7 +263,8 @@ components:
   `moreOutdated` counts the rest. The text moved on and the graph did not.
 - `removed` lists the sections and documents that the change removed while requirements or
   links still stand on them. The next compile settles the requirements
-  ([background](./follow-ups.md#background)).
+  ([background](./follow-ups.md#background)). `now` names the section that holds most of
+  the text.
 - `unlinkedSentences` counts the sentences of a section that no link, ledger row, or
   component covers. It is a hint and not a goal.
 - `coveredBy` names the [components](#components) whose mapping covers the text of a
@@ -506,6 +514,8 @@ questions:
   [dismissed](./follow-ups.md#dismissing). It stops nobody: the agent takes the smallest
   option and goes on.
 - A section can hold several questions. The same question about it is recorded once.
+- A question goes along when its section is renamed or its text
+  [moves](#status). The next `sync` that writes, or the next compile, rewrites its subject.
 - A question whose section is gone says so and stays open. Whoever took the text away
   knows whether the question went with it, and dismisses it then.
 - The answer starts no model session. It waits for the agent that works on the project
@@ -609,8 +619,8 @@ point to.
   too.
 - Only the headings of Markdown documents that a set selects are checked. The anchor of a
   source line and of a text fragment is not.
-- `do` names what stands in for it: the path a document moved to, the heading that has the
-  text of the section now, else the nearest name.
+- `do` names what stands in for it: the path a document moved to, the heading that
+  [took over the text](#status), else the nearest name.
 - It belongs to the change when the change edited a section that holds such a link, or took
   away what the link names.
 

@@ -279,6 +279,11 @@ impl World {
             .get(doc)
             .filter(|d| section.is_none_or(|s| d.has(s)));
         let here = || Some((doc.to_string(), section.map(str::to_string)));
+        // The section is gone. Its text can stand elsewhere in other words.
+        let left = || match section.and_then(|s| self.went_to(doc, s)) {
+            Some((doc, section)) => (Intent::Changed, Some((doc, Some(section)))),
+            None => (Intent::Gone, None),
+        };
         if let Some(quote) = &link.quote {
             let flat = fold(quote);
             if let Some(part) =
@@ -298,12 +303,12 @@ impl World {
                     Suggestion::Declined => (Intent::Rejected, here()),
                     // It landed, and the text moved on since.
                     Suggestion::Landed if there.is_some() => (Intent::Changed, here()),
-                    Suggestion::Landed => (Intent::Gone, None),
+                    Suggestion::Landed => left(),
                 };
             }
             return match there {
                 Some(_) => (Intent::Changed, here()),
-                None => (Intent::Gone, None),
+                None => left(),
             };
         }
         let hash = link.intent_hash.as_deref();
@@ -321,7 +326,7 @@ impl World {
         {
             Some(Suggestion::Open) => (Intent::Suggested, here()),
             Some(Suggestion::Declined) => (Intent::Rejected, here()),
-            Some(Suggestion::Landed) | None => (Intent::Gone, None),
+            Some(Suggestion::Landed) | None => left(),
         }
     }
 
@@ -349,7 +354,7 @@ impl World {
 
     // The one place that holds the text a link was confirmed with, in its own document
     // first. A renamed heading is such a move.
-    fn moved_text(&self, doc: &str, hash: &str) -> Option<(String, Option<String>)> {
+    pub(super) fn moved_text(&self, doc: &str, hash: &str) -> Option<(String, Option<String>)> {
         let index = self.by_hash.get_or_init(|| {
             let mut index: std::collections::HashMap<String, Vec<(String, Option<String>)>> =
                 Default::default();
@@ -389,7 +394,7 @@ impl World {
             .sources
             .iter()
             .find_map(|s| self.locate(&s.doc, &s.section, &s.quote))
-            .or_else(|| r.sources.first().map(|s| self.remembered(s)))
+            .or_else(|| r.sources.first().map(|s| self.standing(s)))
             .map(|(doc, section)| (doc, Some(section)));
         let restated = hash.is_some_and(|h| h != hash_hex(&fold(&r.statement)));
         (if restated { Intent::Changed } else { found }, at)
@@ -404,7 +409,7 @@ impl World {
             return Some(Intent::Same);
         }
         let left = |s: &crate::model::SourceRef| {
-            let (doc, section) = self.remembered(s);
+            let (doc, section) = self.standing(s);
             self.docs.get(&doc).is_some_and(|d| d.has(&section))
         };
         r.sources.iter().any(left).then_some(Intent::Changed)
@@ -440,9 +445,9 @@ impl World {
             .requirements
             .get(store.resolve_id(requirement))?;
         r.sources.iter().find_map(|s| {
-            let doc = self.path_now(&s.doc);
-            let sentence = self.nearest_sentence(doc, Some(&s.section), &s.quote)?;
-            let (doc, section) = self.locate(doc, &s.section, &sentence)?;
+            let (doc, section) = self.standing(s);
+            let sentence = self.nearest_sentence(&doc, Some(&section), &s.quote)?;
+            let (doc, section) = self.locate(&doc, &section, &sentence)?;
             Some((doc, section, sentence))
         })
     }

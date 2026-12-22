@@ -169,6 +169,18 @@ fn a_link_whose_text_is_gone_offers_to_go_once_its_code_changed() {
     let item = only();
     assert_eq!(item["severity"], "error", "{item}");
     assert!(item.get("call").is_none(), "{item}");
+    // An edit from before the change says nothing about it.
+    s.write("docs/product.md", PRODUCT);
+    s.write(
+        "src/calendar/attendees.py",
+        "def expand(group): ...  # all\n",
+    );
+    s.commit("tidied");
+    s.write(
+        "docs/product.md",
+        PRODUCT.split("## Attendees").next().unwrap(),
+    );
+    assert!(only().get("call").is_none(), "{}", only());
     s.write("src/calendar/attendees.py", "# one attendee at a time\n");
     let item = only();
     assert_eq!(item["severity"], "error", "{item}");

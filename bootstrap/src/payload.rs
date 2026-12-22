@@ -314,6 +314,7 @@ mod tests {
                 ("waiting-removed", &[]),
                 ("no-document-set", &[]),
                 ("intent-changed-note", &["place", "files"]),
+                ("moved-place", &["place", "was"]),
                 ("intent-changed-do", &[]),
                 ("intent-changed-both-note", &["place", "files"]),
                 ("intent-changed-both-do", &[]),

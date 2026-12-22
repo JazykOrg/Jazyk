@@ -321,7 +321,7 @@ There is no write tool for relationships or state machines. They are
   together to link a pending derived criterion to existing supporting prose without
   editing that prose. The quote must locate verbatim. This clears derived provenance
   and resolves its ratification proposal (or removes that member from a shared
-  proposal). Already quoted criteria must be re-sourced through `upsert_criterion`.
+  proposal). On a criterion that already has a quote, `section` and `quote` replace it.
 - `delete_criterion({id, reason})`: a criterion the documents no longer support.
 
 MCP write tools: MCP write tools stage, validate and commit changes to authored graph facts and their provenance.

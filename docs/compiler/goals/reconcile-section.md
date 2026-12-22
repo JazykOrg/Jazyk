@@ -28,18 +28,21 @@ The board derives reconciliation goals from section change records and coverage
   hash against the prior [source record](../jazyk-folder.md#sourcesdoc-pathyaml).
   An exact move carries references without adding dirtiness
   ([section diffing](../parsing.md#section-diffing)). When a previous section exists,
-  intake records its hash and a bounded diff in `detail`. The record includes the
-  counts of lines `added` and `removed`, with up to twenty nonblank lines in each
-  of `addedLines` and `removedLines`. `addedSentences` holds up to twenty sentences the
-  edit added or changed, each of them whole. Each line of a fenced block counts as a
-  sentence of its own. A line that only wraps unchanged sentences anew is no difference.
-  The source tree can hold the current text
-  before section coverage is recorded. Use the outstanding change record for the
-  diff and the coverage state to track unfinished reconciliation.
-- `anchor-stale`: a requirement `source` or an entity mention whose quote no longer
-  locates in the section on disk, or a requirement anchor pending reevaluation from
-  `place_anchor` ([place-anchors](./place-anchors.md#gate)). A pending anchor can
-  already have a quote that locates. Read it in context to decide whether the
+  intake records its hash and a bounded diff in `detail`. The previous section of a renamed
+  or [carried](../alignment.md#what-applies-and-what-is-proposed) one is the section it was.
+  The record includes the counts of lines `added` and `removed`, with up to twenty nonblank
+  lines in each of `addedLines` and `removedLines`. `addedSentences` holds up to twenty
+  sentences the edit added or changed, each of them whole. Each line of a fenced block
+  counts as a sentence of its own. A line that only wraps unchanged sentences anew is no
+  difference. The source tree can hold the current text before section coverage is
+  recorded. Use the outstanding change record for the diff and the coverage state to track
+  unfinished reconciliation.
+- `anchor-stale`: a requirement's or a criterion's `source` or an entity mention whose
+  quote no longer locates in the section on disk, or a requirement anchor pending
+  reevaluation from `place_anchor` ([place-anchors](./place-anchors.md#gate)). A criterion
+  that quotes the same sentence as its requirement
+  [goes along](../alignment.md#what-goes-along) and is not listed apart. A pending anchor
+  can already have a quote that locates. Read it in context to decide whether the
   requirement still holds. An orphaned anchor lands on the nearest surviving
   ancestor of its old section. `detail.anchors` lists the anchor IDs.
 - Unprocessed coverage: a section with a body of its own whose coverage is
@@ -194,6 +197,9 @@ what the session has staged:
   statement-only `update_requirement` on the same ID. A stale mention is refreshed by an
   `upsert_entity` carrying a fresh `mention` in the section; a mention left dead is
   pruned by the sweep at commit.
+- Every stale criterion is addressed: quoted anew with `update_criterion`, or deleted with
+  `delete_criterion`. One that quotes the same sentence as its requirement needs a call only
+  when the requirement's `statement` changes.
 - Every staged quote locates whitespace-insensitively in the section it names, and
   that section belongs to the document the quote claims (`wrong-document`).
 
@@ -230,7 +236,10 @@ Computed by the harness and rendered under the goal block:
 - The count of requirements already sourced from the section, with the note that an
   unchanged statement is a no-op, not a re-extraction.
 - Each stale anchor: the id, its `statement` or the entity's name, the dead quote, and the
-  text of the section that comes nearest to it, when one does.
+  text of the section that comes nearest to it, when one does. A requirement names the
+  criteria that quote the same sentence.
+- Each attribute the section stated whose quote is gone, with the nearest text. No gate asks
+  about it, and it opens no goal of its own.
 - The subject: `primarySubject: ent:<slug>` when the loaded set resolves exactly one
   entity another document introduced for this document, `candidateSubjects` when
   several, so the session never guesses what "the system" means

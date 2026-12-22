@@ -1,0 +1,364 @@
+// What names a section goes with it, and what quotes a requirement's sentence goes with the
+// requirement. Mirrors docs/compiler/alignment.md#what-goes-along.
+use super::*;
+
+const LEAD: &str = "A reminder fires ten minutes before its event starts.";
+const CASE: &str = "E.g.: a meeting at 09:00 is announced at 08:50 on every device.";
+const SPAN: &str = "Quiet hours last from 22:00 to 07:00.";
+
+const PLAN: &str = "# Planner
+
+The planner keeps the events of one person.
+
+## Reminders
+
+A reminder fires ten minutes before its event starts.
+It names the event and the place where the event happens.
+The reader dismisses a reminder with one tap on the screen.
+E.g.: a meeting at 09:00 is announced at 08:50 on every device.
+
+## Quiet hours
+
+Quiet hours last from 22:00 to 07:00.
+No reminder fires while quiet hours last.
+A reminder that was held back fires when they end.
+";
+
+fn parsed(files: &[(&str, &str)]) -> crate::reconcile::ParsedDocs {
+    let parse = |text: &str| (hash_hex(text), crate::md::parse_sections(text));
+    files
+        .iter()
+        .map(|(doc, text)| (doc.to_string(), parse(text)))
+        .collect()
+}
+
+fn criterion(requirement: &str, source: SourceRef) -> Criterion {
+    Criterion {
+        requirement: requirement.into(),
+        statement: format!("Observed: {}", source.quote),
+        kind: "positive".into(),
+        source: Some(source),
+        ..Default::default()
+    }
+}
+
+// A compiled planner: two requirements, a criterion on the sentence of one of them, one
+// with a quote of its own, a quoted attribute, and a question about a section.
+fn planner() -> Store {
+    let mut s = Store {
+        out: tmp(),
+        ..Default::default()
+    };
+    s.sync_docs(&parsed(&[("plan.md", PLAN)]));
+    let reminders = "/planner/reminders";
+    let quiet = "/planner/quiet-hours";
+    let mut hours = entity("Quiet hours");
+    hours.mentions = vec![mention("plan.md", quiet, SPAN)];
+    hours.attributes = vec![Attribute {
+        name: "start".into(),
+        r#type: None,
+        value: Some("22:00".into()),
+        provenance: Provenance::Quote(mention("plan.md", quiet, SPAN)),
+    }];
+    s.graph.entities.insert("ent:quiet".into(), hours);
+    let mut span = req_at("plan.md", quiet, SPAN);
+    span.entities = vec!["ent:quiet".into()];
+    s.graph.requirements.insert("req:span".into(), span);
+    let lead = req_at("plan.md", reminders, LEAD);
+    s.graph.requirements.insert("req:lead".into(), lead);
+    let lead = criterion("req:lead", mention("plan.md", reminders, LEAD));
+    s.graph.criteria.insert("crit:lead".into(), lead);
+    let case = criterion("req:lead", mention("plan.md", reminders, CASE));
+    s.graph.criteria.insert("crit:case".into(), case);
+    let question = Diagnostic {
+        rule: "question".into(),
+        severity: "info".into(),
+        subjects: vec![format!("plan.md#{quiet}")],
+        message: "Do quiet hours follow the reader's time zone?".into(),
+        reasoning: None,
+        lifecycle: "open".into(),
+        triage: None,
+        prompt: Some(DiagnosticPrompt {
+            question: "Which one?".into(),
+            options: vec![PromptOption {
+                label: "Say so".into(),
+                edit: Some(SuggestedEdit {
+                    doc: "plan.md".into(),
+                    section: quiet.into(),
+                    old_text: SPAN.into(),
+                    new_text: "Quiet hours last from 22:00 to 07:00 local time.".into(),
+                    facts: Vec::new(),
+                }),
+                answer: None,
+            }],
+            freeform: false,
+        }),
+        answer: None,
+        goal: None,
+        created: None,
+        updated: None,
+    };
+    s.graph.diagnostics.insert("diag:zone".into(), question);
+    s
+}
+
+// Where the quote of a criterion stands.
+fn at(s: &Store, id: &str) -> String {
+    let source = s.graph.criteria[id].source.as_ref().unwrap();
+    format!("{}#{}", source.doc, source.section)
+}
+
+fn start(s: &Store) -> &SourceRef {
+    match &s.graph.entities["ent:quiet"].attributes[0].provenance {
+        Provenance::Quote(source) => source,
+        other => panic!("{other:?}"),
+    }
+}
+
+fn commit(s: &mut Store, ops: Vec<Op>) -> CommitReport {
+    let report = s.apply(ops, &Commit::store("chat-graph-edit"));
+    assert!(report.skipped.is_empty(), "{:?}", report.skipped);
+    report
+}
+
+fn restate(id: &str, statement: Option<&str>, source: SourceRef) -> Op {
+    Op::UpdateRequirement {
+        id: id.into(),
+        statement: statement.map(String::from),
+        entities: None,
+        edges: None,
+        transition: None,
+        source: Some(source),
+        provenance: None,
+    }
+}
+
+#[test]
+fn a_renamed_heading_takes_its_criteria_attributes_and_questions_along() {
+    let mut s = planner();
+    let text = PLAN
+        .replace("## Reminders", "## Reminder rules")
+        .replace("## Quiet hours", "## Silent hours");
+    s.sync_docs(&parsed(&[("plan.md", &text)]));
+    assert!(s.sweep().is_empty());
+    assert_eq!(at(&s, "crit:lead"), "plan.md#/planner/reminder-rules");
+    assert_eq!(at(&s, "crit:case"), "plan.md#/planner/reminder-rules");
+    assert_eq!(start(&s).section, "/planner/silent-hours");
+    let question = &s.graph.diagnostics["diag:zone"];
+    assert_eq!(question.subjects, vec!["plan.md#/planner/silent-hours"]);
+    let edit = question.prompt.as_ref().unwrap().options[0].edit.as_ref();
+    assert_eq!(edit.unwrap().section, "/planner/silent-hours");
+    assert!(s.stale_extras("plan.md").0.is_empty());
+}
+
+#[test]
+fn a_section_carried_to_another_page_asks_for_no_placement() {
+    let mut s = planner();
+    let page = "# Reminders and quiet hours
+
+## Reminders
+
+A reminder fires ten minutes before the event.
+It names the event and the place where the event happens.
+The reader dismisses a reminder with one tap on the screen.
+E.g.: a meeting at 09:00 is announced at 08:50 on every device.
+
+## Quiet hours
+
+Quiet hours last from 22:00 to 07:00.
+No reminder fires while quiet hours last.
+Held reminders fire when they end.
+";
+    let front = "# Planner\n\nThe planner keeps the events of one person.\n";
+    s.sync_docs(&parsed(&[("plan.md", front), ("reminders.md", page)]));
+    assert!(s.status.alignment.is_empty(), "{:?}", s.status.alignment);
+    assert!(s.sweep().is_empty());
+    let reminders = "reminders.md#/reminders-and-quiet-hours/reminders";
+    let quiet = "reminders.md#/reminders-and-quiet-hours/quiet-hours";
+    assert!(s.graph.requirements["req:lead"]
+        .anchored_at("reminders.md", "/reminders-and-quiet-hours/reminders"));
+    // The sentence of the first criterion was reworded with its requirement's, so the
+    // requirement's entry stands for both. The other one's stands as it was.
+    assert_eq!(at(&s, "crit:lead"), reminders);
+    assert_eq!(at(&s, "crit:case"), reminders);
+    assert_eq!(s.stale_extras("reminders.md").0, vec!["req:lead"]);
+    assert_eq!(start(&s).doc, "reminders.md");
+    assert_eq!(s.graph.diagnostics["diag:zone"].subjects, vec![quiet]);
+    // The reader of the moved section sees what changed in it, and the journal the move.
+    let dirty = s.status.changes.iter().find(|c| c.subject == reminders);
+    let detail = &dirty.expect("the carried section is dirty").detail;
+    assert_eq!(
+        detail["removedLines"],
+        serde_json::json!([LEAD]),
+        "{detail}"
+    );
+    assert!(!(s.status.changes.iter()).any(|c| c.kind == CHANGE_SECTION_REMOVED));
+    let entry: JournalEntry = yaml_to(&crate::layout::journal_file(&s.out, 3)).unwrap();
+    assert_eq!(entry.kind, "align");
+    assert_eq!(entry.mutations[0]["op"], "move");
+    assert_eq!(entry.mutations[0]["to"], quiet);
+}
+
+// Two sections of the same title trade their pages, and each quote goes with its text.
+#[test]
+fn sections_that_trade_places_keep_their_own_quotes() {
+    let mut s = Store {
+        out: tmp(),
+        ..Default::default()
+    };
+    let page = |body: &str| format!("# Page\n\n## Notes\n\n{body}\n");
+    let red = "Red lamps are switched off at midnight by the night porter.";
+    let blue = "Blue doors open outward so that nobody is caught behind one.";
+    s.sync_docs(&parsed(&[("a.md", &page(red)), ("b.md", &page(blue))]));
+    for (id, doc, quote) in [("red", "a.md", red), ("blue", "b.md", blue)] {
+        let source = mention(doc, "/page/notes", quote);
+        let requirement = req_at(doc, "/page/notes", quote);
+        (s.graph.requirements).insert(format!("req:{id}"), requirement);
+        let criterion = criterion(&format!("req:{id}"), source);
+        s.graph.criteria.insert(format!("crit:{id}"), criterion);
+    }
+    s.sync_docs(&parsed(&[("a.md", &page(blue)), ("b.md", &page(red))]));
+    for (id, doc) in [("red", "b.md"), ("blue", "a.md")] {
+        assert!(s.graph.requirements[&format!("req:{id}")].anchored_at(doc, "/page/notes"));
+        assert_eq!(at(&s, &format!("crit:{id}")), format!("{doc}#/page/notes"));
+    }
+}
+
+#[test]
+fn a_criterion_takes_the_new_quote_of_its_requirement_while_the_statement_stays() {
+    let reworded = "A reminder fires ten minutes ahead of its event.";
+    let text = PLAN.replace(LEAD, reworded);
+    let new = mention("plan.md", "/planner/reminders", reworded);
+    let edited = || {
+        let mut s = planner();
+        s.sync_docs(&parsed(&[("plan.md", &text)]));
+        s
+    };
+
+    let mut s = edited();
+    commit(&mut s, vec![restate("req:lead", None, new.clone())]);
+    assert_eq!(s.graph.criteria["crit:lead"].source.as_ref(), Some(&new));
+    assert_eq!(
+        s.graph.criteria["crit:case"].source.as_ref().unwrap().quote,
+        CASE
+    );
+    assert!(s.stale_extras("plan.md").0.is_empty());
+
+    // Another obligation leaves the old evidence behind, where the section's goal lists it.
+    let mut s = edited();
+    let other = Some("A reminder fires ahead of the event.");
+    commit(&mut s, vec![restate("req:lead", other, new.clone())]);
+    assert_eq!(
+        s.graph.criteria["crit:lead"].source.as_ref().unwrap().quote,
+        LEAD
+    );
+    assert_eq!(s.stale_extras("plan.md").0, vec!["crit:lead"]);
+
+    // Revised with it, the criterion follows.
+    let mut s = edited();
+    let revised = Op::UpdateCriterion {
+        id: "crit:lead".into(),
+        statement: Some("Ten minutes before the event the reminder is on the screen.".into()),
+        kind: None,
+        measure: None,
+        given: None,
+        when: None,
+        then: None,
+        entities: None,
+    };
+    let ops = vec![restate("req:lead", other, new.clone()), revised];
+    commit(&mut s, ops);
+    assert_eq!(s.graph.criteria["crit:lead"].source.as_ref(), Some(&new));
+    assert!(s.stale_extras("plan.md").0.is_empty());
+}
+
+// The text went to a section with another title. Nothing of it is swept while the placement
+// is open, and all of it goes where the requirement goes.
+#[test]
+fn what_quotes_the_same_sentence_waits_for_the_placement_and_follows_it() {
+    let mut s = planner();
+    let moved = "# Planner
+
+The planner keeps the events of one person.
+
+## Alerts
+
+A reminder fires ten minutes before the event begins.
+It names the event and the place where the event happens.
+The reader dismisses a reminder with one tap on the screen.
+E.g.: a meeting at 09:00 is announced at 08:50 on every device.
+
+## Silence
+
+Quiet hours last from 22:00 until 07:00.
+No reminder fires while quiet hours last.
+A reminder that was held back fires when they end.
+";
+    s.sync_docs(&parsed(&[("plan.md", moved)]));
+    let asked: Vec<&str> = s.pending_placements().map(|p| p.anchor.as_str()).collect();
+    assert_eq!(asked, vec!["req:span", "req:lead"]);
+    // The quote of its own stands word for word in the new section.
+    assert_eq!(at(&s, "crit:case"), "plan.md#/planner/alerts");
+    assert_eq!(at(&s, "crit:lead"), "plan.md#/planner/reminders");
+    assert!(s.sweep().is_empty());
+    assert!(s.stale_criteria("plan.md").is_empty());
+
+    let place = |s: &Store, id: &str, section: &str, quote: &str| Op::PlaceAnchor {
+        id: id.into(),
+        from: s.graph.requirements[id].sources[0].clone(),
+        to: mention("plan.md", section, quote),
+        reevaluate: false,
+    };
+    let lead = "A reminder fires ten minutes before the event begins.";
+    let span = "Quiet hours last from 22:00 until 07:00.";
+    let ops = vec![
+        place(&s, "req:lead", "/planner/alerts", lead),
+        place(&s, "req:span", "/planner/silence", span),
+    ];
+    let report = commit(&mut s, ops);
+    assert!(report.swept.is_empty(), "{:?}", report.swept);
+    let followed = s.graph.criteria["crit:lead"].source.as_ref();
+    assert_eq!(followed, Some(&mention("plan.md", "/planner/alerts", lead)));
+    assert_eq!(start(&s), &mention("plan.md", "/planner/silence", span));
+}
+
+#[test]
+fn the_sweep_names_a_criterion_and_an_attribute_whose_text_is_gone() {
+    let mut s = planner();
+    // The question keeps its subject, and what else holds the entity stays.
+    s.graph.entities.get_mut("ent:quiet").unwrap().provenance = Some(Provenance::Derived {
+        from: vec!["req:lead".into()],
+        reasoning: "The planner needs a span without reminders.".into(),
+    });
+    let front = "# Planner\n\nThe planner keeps the events of one person.\n";
+    s.sync_docs(&parsed(&[("plan.md", front)]));
+    let swept = s.sweep();
+    let has = |line: &str| assert!(swept.iter().any(|l| l == line), "{line}: {swept:?}");
+    has("deleted req:lead (source section gone)");
+    has("deleted crit:lead (requirement gone)");
+    has("deleted start of ent:quiet (source section gone)");
+    let question = &s.graph.diagnostics["diag:zone"];
+    assert_eq!(question.subjects, vec!["plan.md#/planner/quiet-hours"]);
+}
+
+// A revert puts back what followed the edit as well.
+#[test]
+fn a_revert_takes_the_followers_back_too() {
+    let mut s = planner();
+    let reworded = "A reminder fires ten minutes ahead of its event.";
+    let text = PLAN.replace(CASE, &format!("{CASE} {reworded}"));
+    s.sync_docs(&parsed(&[("plan.md", &text)]));
+    // The old sentence is no longer there when the requirement takes the new one.
+    let text = text.replace(LEAD, "");
+    s.sync_docs(&parsed(&[("plan.md", &text)]));
+    let new = mention("plan.md", "/planner/reminders", reworded);
+    let edit = Commit::store("chat-graph-edit").open();
+    let report = s.apply(vec![restate("req:lead", None, new.clone())], &edit);
+    assert_eq!(s.graph.criteria["crit:lead"].source.as_ref(), Some(&new));
+    let plan = s
+        .plan_revert(report.generation)
+        .expect("the edit can be undone");
+    s.apply(plan.ops, &edit);
+    let back = s.graph.criteria["crit:lead"].source.as_ref().unwrap();
+    assert_eq!(back.quote, LEAD);
+}

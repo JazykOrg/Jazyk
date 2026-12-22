@@ -54,6 +54,9 @@ For a stale quote, call `update_requirement` with the requirement's ID, this sec
 
 Stale anchors are a contract: for each one listed, re-record it when the document still states the fact, revise it when the fact changed, delete it when the fact is gone; an untouched anchor parks the goal and drops the section's coverage mark with it.
 
+{{! A page split once lost a criterion with its sentence, and the agent wrote it again under a new ID (plans/sidecar-compilation.md, round 12). }}
+A stale ID that starts with `crit:` is a criterion whose own sentence is gone. Call `update_criterion` with its ID, this section, and the sentence as it reads now, or `delete_criterion` when the document no longer gives that case. The criteria that a hint lists under `the same sentence` need no call while the obligation stays as it was: they take the requirement's new quote. When you change the requirement's `statement`, update or delete each of them too, because they are evidence for the old one.
+
 `place_anchor` with `reevaluate: true` can save a quote that already locates. A structured opening lists requirements with a flagged source owned by this section in `pendingReevaluation`. Review sibling quotes as context for the obligation. Read the quote in context to decide what the text now requires. If the obligation stays on the same requirement ID, stage its exact current quote in this reconcile batch. Include `statement` only when it needs revision.
 
 For example, if the existing hold expiry changes from 21 to 14 days, the requirement has exactly one source in this section, and no other source still states 21 days, call `update_requirement` with these arguments.
@@ -81,7 +84,7 @@ The one exception is the extraction skill's area rule: when the entity is an are
 
 Record the facts as stated, even when sections disagree: judging contradictions and duplicates belongs to the rejudge-pair and review-entity goals that follow, and report_diagnostic is not in this goal's toolset.
 
-Then call set_coverage for the section exactly once, after its extraction: covered when a requirement sourced from it is staged or already recorded; non-normative is the exception, allowed only when no sentence passed the test (navigation that only links elsewhere, a glossary that only defines terms whose rules the component pages own, a changelog, a roadmap wish list; a section that declares itself non-authoritative and defers to the pages that own its facts is this case, and its definitions are not extracted twice), and it needs a real note; a body that is only a lead-in to the child sections ("The system supports the following operations:" above headings, not bullets) is this case too, with the note naming the children that carry the facts.
+Then call set_coverage for the section exactly once, after its extraction, with its `state`: covered when a requirement sourced from it is staged or already recorded; non-normative is the exception, allowed only when no sentence passed the test (navigation that only links elsewhere, a glossary that only defines terms whose rules the component pages own, a changelog, a roadmap wish list; a section that declares itself non-authoritative and defers to the pages that own its facts is this case, and its definitions are not extracted twice), and it needs a real note; a body that is only a lead-in to the child sections ("The system supports the following operations:" above headings, not bullets) is this case too, with the note naming the children that carry the facts.
 
 These three reasons for non-normative are always wrong and are rejected: "it states a fact, not a requirement", "it describes content or appearance, not behavior", "it is not a requirement on the system".
 

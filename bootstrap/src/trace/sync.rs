@@ -187,6 +187,14 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
         }
     }
 
+    let asks_nothing = KEYS
+        .iter()
+        .filter(|k| !matches!(**k, "base" | "dryRun"))
+        .all(|k| args[*k].is_null());
+    if !dry && !asks_nothing && world.follow_questions()? {
+        world = World::load(at)?;
+    }
+
     // What the graph records comes first: a link can stand on a suggestion's text, and
     // the project is read again once the graph has moved.
     let mut committed = false;
@@ -265,10 +273,6 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
     }
     let written = books.links.keys().chain(books.mappings.keys());
     world.change.written = written.map(|(_, id)| id.clone()).chain(filed).collect();
-    let asks_nothing = KEYS
-        .iter()
-        .filter(|k| !matches!(**k, "base" | "dryRun"))
-        .all(|k| args[*k].is_null());
     let all = world.report();
     if !dry && !asks_nothing {
         world.settle(&all)?;
@@ -675,7 +679,7 @@ fn confirm_link(
             if state.intent == Intent::Changed {
                 let near = world
                     .nearest_sentence(&doc, section.as_deref(), quote)
-                    .ok_or_else(|| sentence_gone(&link.anchor().label()))?;
+                    .ok_or_else(|| sentence_gone(&state.place().unwrap_or_default()))?;
                 let flat = fold(&near);
                 next.section = world.docs[&doc]
                     .under(section.as_deref())

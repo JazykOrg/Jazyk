@@ -60,12 +60,27 @@ pub struct AlignPlan {
     // Headings renamed in place (same body, same position, new title): the anchors
     // follow the new reference without a model, the section is dirty as an edit.
     pub renames: Vec<(Full, Full)>,
+    // Sections at a new place under their old title, with at least half of their text:
+    // the same as a rename for the anchors, edited for the reader.
+    pub carried: Vec<(Full, Full)>,
+    // Quotes that no placement asks about, and the section their text went to.
+    pub along: Vec<Along>,
     // New sections whose reference and hash are unchanged.
     pub unchanged: BTreeSet<Full>,
     // Anchors the model must place.
     pub proposals: Vec<AnchorProposal>,
     // Anchors with no candidate at all: stale anchors on their old document.
     pub homeless: Vec<(String, Full)>,
+}
+
+// The quote of a criterion or of an attribute, by the node that holds it, with its section
+// before and after. Mirrors docs/compiler/alignment.md#what-goes-along.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Along {
+    pub id: String,
+    pub quote: String,
+    pub from: Full,
+    pub to: Full,
 }
 
 // One section's derived features, computed on demand.
@@ -118,6 +133,22 @@ fn shingles(tokens: &[String]) -> BTreeSet<String> {
         return s;
     }
     tokens.windows(3).map(|w| w.join(" ")).collect()
+}
+
+// The runs of three words a text holds, as numbers to compare it with many others.
+pub(crate) fn runs(text: &str) -> BTreeSet<u64> {
+    use std::hash::{DefaultHasher, Hash, Hasher};
+    let (_, tokens) = tokenize(text);
+    let number = |run: &[String]| {
+        let mut hasher = DefaultHasher::new();
+        run.hash(&mut hasher);
+        hasher.finish()
+    };
+    match tokens.len() {
+        0 => BTreeSet::new(),
+        1 | 2 => BTreeSet::from([number(&tokens)]),
+        _ => tokens.windows(3).map(number).collect(),
+    }
 }
 
 fn dice(a: &BTreeSet<String>, b: &BTreeSet<String>) -> f64 {
@@ -717,6 +748,21 @@ pub fn align(
     }
     take_moves(&mut old_free, &mut new_free, &mut matched_old);
 
+    // A title kept together with most of the text makes it the same section.
+    let carried: BTreeMap<usize, usize> = matched_old
+        .iter()
+        .filter(|(_, (op, _, _))| op == "moved")
+        .map(|(i, (_, js, _))| (*i, js[0]))
+        .filter(|(i, j)| {
+            let (o, n) = (&old_pool[*i], &new_pool[*j]);
+            o.slug == n.slug && dice(&o.shingles, &n.shingles) >= th.move_similarity
+        })
+        .collect();
+    plan.carried = carried
+        .iter()
+        .map(|(i, j)| (old_pool[*i].full.clone(), new_pool[*j].full.clone()))
+        .collect();
+
     // Record the ops.
     let pct = |s: f64| (s * 100.0).round() / 100.0;
     for (i, (op, js, sim)) in &matched_old {
@@ -763,11 +809,13 @@ pub fn align(
         }
     }
 
-    // Anchor relocation. Section matching supplied the candidates; the quote decides.
-    let written: BTreeMap<Full, Vec<Run>> = changed
-        .iter()
-        .flat_map(|d| written(old.get(d), in_doc(&new_pool, d)))
+    // The sections that stand as they were, at their old place or a new one.
+    let settled: BTreeSet<&Full> = (plan.unchanged.iter())
+        .chain(plan.exact_moves.iter().map(|(_, to)| to))
         .collect();
+
+    // Anchor relocation. Section matching supplied the candidates; the quote decides.
+    let mut fresh: BTreeMap<&str, BTreeMap<Full, Vec<Run>>> = BTreeMap::new();
     for (i, o) in old_pool.iter().enumerate() {
         if plan.unchanged.contains(&o.full) {
             continue;
@@ -779,13 +827,14 @@ pub fn align(
         if matches!(matched, Some((op, _, _)) if op == "moved-exact" || op == "renamed") {
             continue;
         }
+        // Where the anchors stand without a decision.
+        let home = carried.get(&i).map_or(&o.full, |j| &new_pool[*j].full);
+        let own = new_pool.iter().find(|n| n.full == *home);
         for (anchor, quote) in anchors_in(graph, &o.full) {
             // A quote that still locates under its own reference has not moved,
             // whatever happened around it (an edit, or a split that kept the heading).
-            if let Some(n) = new_pool.iter().find(|n| n.full == o.full) {
-                if text_contains(&n.normalized, &quote) {
-                    continue;
-                }
+            if own.is_some_and(|n| text_contains(&n.normalized, &quote)) {
+                continue;
             }
             let mut pool = Vec::new();
             if let Some((_, js, _)) = matched {
@@ -795,10 +844,13 @@ pub fn align(
                 );
             }
             // The other sections of the document count where the edit wrote them.
-            pool.extend(in_doc(&new_pool, &o.full.doc).map(|n| Place {
+            let doc = o.full.doc.as_str();
+            let fresh =
+                (fresh.entry(doc)).or_insert_with(|| written(old.get(doc), in_doc(&new_pool, doc)));
+            pool.extend(in_doc(&new_pool, doc).map(|n| Place {
                 location: CandidateLocation::OriginalDocument,
                 print: n,
-                loose: (n.full != o.full).then(|| written[&n.full].as_slice()),
+                loose: (n.full != o.full).then(|| fresh[&n.full].as_slice()),
             }));
             // Elsewhere, only a quote hit counts (whitespace-insensitive, like every
             // location): a fuzzy window in an unrelated document is noise, and scoring
@@ -812,10 +864,12 @@ pub fn align(
             );
             let candidates = rank_candidates(pool, &quote);
             if candidates.is_empty() {
-                plan.homeless.push((anchor, o.full.clone()));
+                if !carried.contains_key(&i) {
+                    plan.homeless.push((anchor, o.full.clone()));
+                }
                 continue;
             }
-            if stays(&o.full.render(), &candidates) {
+            if stays(&home.render(), &candidates) {
                 continue;
             }
             plan.proposals.push(AnchorProposal {
@@ -826,8 +880,94 @@ pub fn align(
                 candidates,
             });
         }
+        // What goes along looks for its quote where the edit wrote, the matched sections
+        // first. Mirrors docs/compiler/alignment.md#what-goes-along.
+        let matched: Vec<&Print> = matched
+            .iter()
+            .flat_map(|(_, js, _)| js.iter().map(|j| &new_pool[*j]))
+            .collect();
+        let wrote = |n: &&Print| !settled.contains(&n.full);
+        for (id, quote) in along_in(graph, &o.full) {
+            let deciding = || deciding(graph, &plan.proposals, &id, &o.full);
+            if deciding().any(|p| p.quote == quote) {
+                continue;
+            }
+            let here = in_doc(&new_pool, &o.full.doc).filter(wrote);
+            let elsewhere = (new_pool.iter()).filter(|n| n.full.doc != o.full.doc);
+            let mut places = (own.into_iter())
+                .chain(matched.iter().copied())
+                .chain(here)
+                .chain(elsewhere.filter(wrote));
+            let to = places
+                .find(|n| text_contains(&n.normalized, &quote))
+                .map(|n| n.full.clone())
+                .or_else(|| {
+                    // Its section stands where it was, or a placement decides about its owner.
+                    let stands = own.is_some_and(|n| n.full == o.full);
+                    if stands || deciding().next().is_some() {
+                        return None;
+                    }
+                    let places = (matched.iter())
+                        .map(|n| Place::whole(CandidateLocation::MatchedSection, n));
+                    let best = rank_candidates(places, &quote).into_iter().next();
+                    let best = best.and_then(|c| split_section_ref(&c.section));
+                    best.map(|(doc, section)| Full::new(&doc, &section))
+                        .or_else(|| matched.first().map(|n| n.full.clone()))
+                });
+            if let Some(to) = to.filter(|to| *to != o.full) {
+                plan.along.push(Along {
+                    id,
+                    quote,
+                    from: o.full.clone(),
+                    to,
+                });
+            }
+        }
     }
     plan
+}
+
+// The quotes of one section that no placement asks about: a criterion's by its id, an
+// attribute's by its entity.
+fn along_in(graph: &Graph, at: &Full) -> Vec<(String, String)> {
+    let here = |s: &&SourceRef| s.doc == at.doc && s.section == at.section;
+    let criteria = graph.criteria.iter().filter_map(|(id, c)| {
+        let source = c.source.as_ref().filter(here)?;
+        Some((id.clone(), source.quote.clone()))
+    });
+    let attributes = graph.entities.iter().flat_map(|(id, e)| {
+        let quoted = e.attributes.iter().filter_map(|a| match &a.provenance {
+            Provenance::Quote(s) => Some(s),
+            _ => None,
+        });
+        let quotes: BTreeSet<&str> = quoted.filter(here).map(|s| s.quote.as_str()).collect();
+        quotes.into_iter().map(move |q| (id.clone(), q.to_string()))
+    });
+    criteria.chain(attributes).collect()
+}
+
+// The placements from the same section that decide about the owner of such a quote: the
+// requirement of a criterion, and for an attribute its entity or a requirement that names
+// it. Mirrors docs/compiler/alignment.md#what-goes-along.
+pub(crate) fn deciding<'a>(
+    graph: &'a Graph,
+    pending: impl IntoIterator<Item = &'a AnchorProposal>,
+    id: &'a str,
+    from: &Full,
+) -> impl Iterator<Item = &'a AnchorProposal> {
+    let from = from.render();
+    let criterion = graph.criteria.get(id);
+    pending.into_iter().filter(move |p| {
+        let named = || {
+            let requirement = graph.requirements.get(&p.anchor);
+            requirement.is_some_and(|r| r.entities.iter().any(|e| e == id))
+        };
+        p.from == from
+            && match criterion {
+                Some(c) => c.requirement == p.anchor,
+                None => p.anchor == id || named(),
+            }
+    })
 }
 
 // Replan from the original anchor and follow historical section matches and earlier
@@ -1405,8 +1545,51 @@ mod tests {
         assert_eq!(moved.len(), 1, "{:?}", plan.ops);
         assert_eq!(moved[0].from, vec!["a.md#/a/cart"]);
         assert_eq!(moved[0].to, vec!["b.md#/b/cart"]);
-        assert_eq!(plan.proposals[0].candidates[0].section, "b.md#/b/cart");
-        assert_eq!(target_doc(&plan.proposals[0]), "b.md");
+        // Its title and most of its text make it the same section.
+        let pair = (Full::new("a.md", "/a/cart"), Full::new("b.md", "/b/cart"));
+        assert_eq!(plan.carried, vec![pair]);
+        assert!(plan.proposals.is_empty(), "{:?}", plan.proposals);
+    }
+
+    // A sentence of a carried section that another section took word for word is still a
+    // question, and one of a criterion simply goes there.
+    // Mirrors docs/compiler/alignment.md#what-goes-along.
+    #[test]
+    fn a_sentence_that_left_a_carried_section_is_asked_about() {
+        let left = "Items stay until checkout.";
+        let gone = "Totals are rounded to two decimal places.";
+        let body = format!("{BODY_A} {gone}");
+        let before = docs(&[("a.md", &format!("# A\n\n## Cart\n{body}\n"))]);
+        let after = docs(&[(
+            "b.md",
+            &format!("# B\n\n## Cart\n{BODY_A}\n\n## Money\n{gone}\n"),
+        )]);
+        let mut g = graph_with(&[
+            ("req:1", "a.md", "/a/cart", left),
+            ("req:2", "a.md", "/a/cart", gone),
+        ]);
+        let criterion = |requirement: &str, quote: &str| Criterion {
+            requirement: requirement.into(),
+            source: Some(SourceRef {
+                doc: "a.md".into(),
+                section: "/a/cart".into(),
+                quote: quote.into(),
+            }),
+            ..Default::default()
+        };
+        g.criteria
+            .insert("crit:own".into(), criterion("req:1", gone));
+        g.criteria
+            .insert("crit:same".into(), criterion("req:2", gone));
+        let plan = align(&stored(&before), &after, &g, &Thresholds::default());
+        assert_eq!(plan.carried.len(), 1, "{:?}", plan.ops);
+        let asked: Vec<&str> = plan.proposals.iter().map(|p| p.anchor.as_str()).collect();
+        assert_eq!(asked, vec!["req:2"]);
+        assert_eq!(plan.proposals[0].candidates[0].section, "b.md#/b/money");
+        let went: Vec<(&str, String)> = (plan.along.iter())
+            .map(|a| (a.id.as_str(), a.to.render()))
+            .collect();
+        assert_eq!(went, vec![("crit:own", "b.md#/b/money".to_string())]);
     }
 
     // The cross-document quote search locates whitespace-insensitively, like every

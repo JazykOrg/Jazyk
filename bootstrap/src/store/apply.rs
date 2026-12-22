@@ -197,6 +197,7 @@ impl Store {
         let doc_sync = parsed
             .map(|parsed| self.sync_docs_for_commit(parsed))
             .unwrap_or_default();
+        let stood = self.stood();
         // A dual write can rebase after another answer or triage. Journal only
         // goals still live in the store where the answer actually lands.
         if current_commit.kind == "answer" {
@@ -2818,6 +2819,7 @@ impl Store {
         if let Some(borrowed) = &borrowed {
             self.release_mentions(borrowed);
         }
+        self.follow_requirements(&stood, &applied, &build);
 
         // Deletion propagation: the ops above may have removed diagnostic subjects, view
         // members, and derivation sources.

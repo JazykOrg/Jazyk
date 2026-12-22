@@ -927,7 +927,8 @@ commit swept. Nothing waits for the next build: the graph is honest between buil
 
 - The sweep removes disappeared source locations unless alignment still proposes them.
   It deletes a quoted requirement and its criteria when no source location remains.
-  A quoted criterion whose own section disappears is also deleted.
+  A quoted criterion whose own section disappears is also deleted when its text
+  [went nowhere](./alignment.md#what-goes-along).
 - A requirement whose `statement` changed marks its derived criteria revised
   (`criterion-revised`, via `requirement`): the evidence was written against the old
   text. An anchor named by a pending
@@ -937,7 +938,8 @@ commit swept. Nothing waits for the next build: the graph is honest between buil
   in it (a stale mention leaks statements the documents no longer make into later
   loaded sets). While the section waits for its own session the mention stays, because
   that session refreshes it. The commit that reads the section prunes what is left.
-  Quoted attributes pointing at removed sections are pruned.
+  Quoted attributes pointing at removed sections are pruned under the same condition as
+  criteria.
 - An entity with zero mentions, zero requirements, zero attributes, zero children, and no
   derived or decree provenance is deleted, with a tombstone redirect.
 - A derived grouping (derived provenance, no mentions,

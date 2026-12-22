@@ -109,6 +109,24 @@ fn requirements_per_section(store: &Store) -> BTreeMap<String, usize> {
     out
 }
 
+// The attributes whose quote is gone from a section that stands, by entity and name.
+fn unquoted_attributes(store: &Store) -> Vec<(&str, &str, &SourceRef)> {
+    let attributes = store.graph.entities.iter().flat_map(|(id, e)| {
+        let named = e.attributes.iter();
+        named.map(move |a| (id.as_str(), a.name.as_str(), &a.provenance))
+    });
+    let quoted = attributes.filter_map(|(id, name, provenance)| match provenance {
+        Provenance::Quote(s) => Some((id, name, s)),
+        _ => None,
+    });
+    quoted
+        .filter(|(_, _, s)| {
+            store.has_section(&s.doc, &s.section)
+                && !store.quote_locates(&s.doc, &s.section, &s.quote)
+        })
+        .collect()
+}
+
 // The hint lines every section goal of one document shares: its subjects and the
 // known entities its text names. Computed once per document, not per section (a
 // store with two hundred dirty sections once lowercased its documents and searched
@@ -691,30 +709,20 @@ impl GoalKind for ReconcileSection {
         // their section whether or not a record names them.
         for doc in store.docs.keys() {
             let (stale, _) = store.stale_extras(doc);
-            for rid in stale {
-                let Some(requirement) = store.graph.requirements.get(&rid) else {
-                    continue;
-                };
-                for src in requirement
-                    .sources
-                    .iter()
-                    .filter(|source| source.doc == *doc)
-                {
+            for id in stale {
+                let quotes = store.graph.quotes_of(&id).iter();
+                for src in quotes.filter(|source| source.doc == *doc) {
                     if store.quote_locates(&src.doc, &src.section, &src.quote)
-                        && !store.source_needs_reevaluation(&rid, src)
+                        && !store.source_needs_reevaluation(&id, src)
                     {
                         continue;
                     }
-                    if !store
-                        .docs
-                        .get(&src.doc)
-                        .is_some_and(|r| r.sections.contains_key(&src.section))
-                    {
+                    if !store.has_section(&src.doc, &src.section) {
                         continue;
                     }
                     let sec = owning_section(store, &src.doc, &src.section);
                     let w = work.entry(format!("{}#{}", src.doc, sec)).or_default();
-                    if w.stale.insert(rid.clone()) && w.causes.is_empty() {
+                    if w.stale.insert(id.clone()) && w.causes.is_empty() {
                         w.causes.push(Cause {
                             generation: store.status.generation,
                             mutation: 0,
@@ -744,6 +752,7 @@ impl GoalKind for ReconcileSection {
             return Vec::new();
         }
         let per_section = requirements_per_section(store);
+        let unquoted = unquoted_attributes(store);
         let linked = linked_subjects_all(store);
         let names = EntityNames::build(store);
         let mut doc_lines: BTreeMap<String, DocHintLines> = BTreeMap::new();
@@ -796,43 +805,52 @@ impl GoalKind for ReconcileSection {
                 "{} requirement(s) already sourced here; an unchanged statement is a no-op",
                 sourced
             ));
-            let sentences = if stale.is_empty() {
-                Vec::new()
-            } else {
-                crate::md::sentences(&sec.raw)
+            let sentences = std::cell::OnceCell::new();
+            let here = |s: &&SourceRef| {
+                s.doc == doc && owning_section(store, &s.doc, &s.section) == sec_ref
+            };
+            let dead = |s: &&SourceRef| !store.quote_locates(&s.doc, &s.section, &s.quote);
+            // What stands nearest to a quote that is gone. A flagged quote still locates.
+            let was = |s: Option<&SourceRef>| {
+                let quote = s.map_or("", |s| s.quote.as_str());
+                let mut was = format!("\"{}\"", truncate(quote, 60));
+                let sentences = || sentences.get_or_init(|| crate::md::sentences(&sec.raw));
+                let near = s
+                    .filter(dead)
+                    .and_then(|s| crate::trace::version_of(&s.quote, sentences()));
+                if let Some(near) = near {
+                    was.push_str(&format!(", nearest now \"{}\"", truncate(near, 240)));
+                }
+                was
             };
             for a in &stale {
-                let here = |s: &&SourceRef| {
-                    s.doc == doc && owning_section(store, &s.doc, &s.section) == sec_ref
-                };
-                let dead = |s: &&SourceRef| !store.quote_locates(&s.doc, &s.section, &s.quote);
-                // What stands nearest to a quote that is gone. A flagged quote still locates.
-                let was = |s: Option<&SourceRef>| {
-                    let quote = s.map_or("", |s| s.quote.as_str());
-                    let mut was = format!("\"{}\"", truncate(quote, 60));
-                    let near = s
-                        .filter(dead)
-                        .and_then(|s| crate::trace::version_of(&s.quote, &sentences));
-                    if let Some(near) = near {
-                        was.push_str(&format!(", nearest now \"{}\"", truncate(near, 240)));
+                let owes =
+                    |s: &&SourceRef| here(s) && (store.source_needs_reevaluation(a, s) || dead(s));
+                let was = was(store.graph.quotes_of(a).iter().find(owes));
+                let statement = |text: &str| format!("\"{}\" was quoted {was}", truncate(text, 80));
+                let what = if let Some(r) = store.graph.requirements.get(a) {
+                    let mut what = statement(&r.statement);
+                    let along = store.criteria_along(a, owes);
+                    if !along.is_empty() {
+                        what.push_str(&format!("; the same sentence: {}", along.join(", ")));
                     }
-                    was
+                    what
+                } else if let Some(c) = store.graph.criteria.get(a) {
+                    format!(
+                        "{} (evidence for {})",
+                        statement(&c.statement),
+                        c.requirement
+                    )
+                } else if let Some(e) = store.graph.entities.get(a) {
+                    format!("entity {} was mentioned in {was}", e.name)
+                } else {
+                    String::new()
                 };
-                let requirement = store.graph.requirements.get(a).map(|r| {
-                    let owes = |s: &&SourceRef| {
-                        here(s) && (store.source_needs_reevaluation(a, s) || dead(s))
-                    };
-                    let statement = truncate(&r.statement, 80);
-                    let was = was(r.sources.iter().find(owes));
-                    format!("\"{statement}\" was quoted {was}")
-                });
-                let entity = || {
-                    let e = store.graph.entities.get(a)?;
-                    let was = was(e.mentions.iter().find(|m| here(m) && dead(m)));
-                    Some(format!("entity {} was mentioned in {was}", e.name))
-                };
-                let what = requirement.or_else(entity).unwrap_or_default();
                 hints.push(format!("stale {} {}", a, what));
+            }
+            for (id, name, s) in unquoted.iter().filter(|(_, _, s)| here(s)) {
+                let was = was(Some(s));
+                hints.push(format!("attribute {name} of {id} was quoted {was}"));
             }
             // The document-level lines, once per document.
             // Mirrors docs/compiler/goals/reconcile-section.md#what-the-model-sees.
@@ -915,7 +933,10 @@ impl GoalKind for ReconcileSection {
                 g.target
             ));
             for a in str_list(&g.change["staleAnchors"]) {
-                lines.push(format!("- {} full (stale anchor)", a));
+                lines.push(match store.graph.criteria.get(&a) {
+                    Some(c) => format!("- {} full (its {} is stale)", c.requirement, a),
+                    None => format!("- {} full (stale anchor)", a),
+                });
             }
             if let Some((doc, _)) = split_section_ref(&g.target) {
                 docs.insert(doc);

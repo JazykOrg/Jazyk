@@ -58,8 +58,9 @@ fn a_question_whose_section_is_gone_says_so_and_stays() {
     let s = Sample::new("question-gone");
     s.sync(ask(ASKED));
     s.commit("asked");
-    s.edit("docs/product.md", "## Reminders", "## Alerts");
-    s.edit("docs/product.md", "ten minutes", "five minutes");
+    let (above, below) = PRODUCT.split_once("## Reminders").unwrap();
+    let (_, below) = below.split_once("## Attendees").unwrap();
+    s.write("docs/product.md", &format!("{above}## Attendees{below}"));
     let v = s.follow_ups(json!({"scope": "project", "kinds": ["question"]}));
     let (note, action) = (&v["items"][0]["note"], &v["items"][0]["do"]);
     let note = note.as_str().unwrap();
@@ -68,6 +69,45 @@ fn a_question_whose_section_is_gone_says_so_and_stays() {
     let action = action.as_str().unwrap();
     assert!(action.starts_with("dismiss this id when"), "{action}");
     assert_eq!(asked(&s)[0].1.lifecycle, "open");
+}
+
+#[test]
+fn a_question_goes_along_with_its_section() {
+    // Under another title, or as it was called but on a page of its own.
+    for (title, page) in [
+        ("Alerts", "docs/product.md"),
+        ("Reminders", "docs/reminders.md"),
+    ] {
+        let s = Sample::new("question-moved");
+        let id = s.sync(ask(ASKED))["ids"][0].clone();
+        s.commit("asked");
+        let (above, rest) = PRODUCT.split_once("## Reminders").unwrap();
+        let (text, below) = rest.split_once("## Attendees").unwrap();
+        let text = text.replace("ten minutes", "five minutes");
+        let there = if page == "docs/product.md" {
+            s.write(page, &format!("{above}## {title}{text}## Attendees{below}"));
+            "docs/product.md#/calendar-app/alerts"
+        } else {
+            s.write("docs/product.md", &format!("{above}## Attendees{below}"));
+            s.write(page, &format!("# {title}{text}"));
+            "docs/reminders.md#/reminders"
+        };
+        // Looking says nothing is gone, and writes nothing.
+        let v = s.follow_ups(json!({"scope": "project", "kinds": ["question"]}));
+        assert_eq!(v["items"][0]["note"], ASKED, "{v}");
+        s.sync(json!({}));
+        s.sync(json!({"confirm": "change", "dryRun": true}));
+        assert_eq!(asked(&s)[0].1.subjects, [REMINDERS]);
+        // The next call that writes takes the question along, under its id.
+        s.sync(json!({"links": {"intent": "product.md#attendees",
+            "files": ["src/calendar/attendees.py"]}}));
+        let found = asked(&s);
+        assert_eq!(found.len(), 1);
+        let (now, d) = &found[0];
+        assert_eq!(json!(now), id);
+        assert_eq!(d.subjects, [there]);
+        assert_eq!((d.lifecycle.as_str(), d.message.as_str()), ("open", ASKED));
+    }
 }
 
 fn reply(s: &Sample, id: &str, text: &str) -> Value {

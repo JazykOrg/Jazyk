@@ -4,14 +4,51 @@ use super::authority::record;
 use super::items::{fold, Anchor};
 use super::resolve::Reject;
 use super::sync::{needed, only};
-use super::world::World;
+use super::world::{Refusal, World};
 use crate::model::{Diagnostic, DiagnosticPrompt};
+use crate::store::{Commit, Op, Store};
 use serde_json::Value;
 
 // The rule of a question. Mirrors docs/compiler/model/diagnostic.md#rules-catalog.
 pub const RULE: &str = "question";
 
 impl World {
+    // Take the open questions and suggestions along with the sections they are about.
+    // Whether one moved. Mirrors docs/compiler/trace.md#questions-in-sync.
+    pub fn follow_questions(&self) -> Result<bool, Refusal> {
+        let mut any = false;
+        for view in &self.sets {
+            let moved: Vec<Op> = view
+                .asked
+                .iter()
+                .filter_map(|(id, was)| {
+                    let mut now = view.store.graph.diagnostics.get(id)?.clone();
+                    now.follow(|doc, section| self.moved_section(doc, section));
+                    let stays = now.subjects == was.subjects && now.prompt == was.prompt;
+                    (!stays).then(|| Op::RestoreNode {
+                        id: id.clone(),
+                        node: serde_json::to_value(now).ok(),
+                        redirect: None,
+                        placements: Vec::new(),
+                    })
+                })
+                .collect();
+            if moved.is_empty() {
+                continue;
+            }
+            let commit = Commit {
+                all_or_nothing: true,
+                ..Commit::store("chat-graph-edit")
+            };
+            let report = Store::load(view.out()).apply(moved, &commit.open());
+            if !report.skipped.is_empty() {
+                return Err(Refusal::new("not-recorded", report.skipped.join("; ")));
+            }
+            any = true;
+        }
+        Ok(any)
+    }
+
     // File one question. The answer is the set and the id it has there, which the same
     // question about the same place keeps.
     pub fn question(&self, item: &Value, dry: bool) -> Result<(usize, String), Reject> {

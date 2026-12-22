@@ -14,6 +14,7 @@ use super::world::{At, Part, Refusal, World};
 use super::TEXT;
 use crate::limits::{TRACE_FILES, TRACE_MATCHES, TRACE_REQUIREMENTS, TRACE_SECTIONS};
 use crate::llm::truncate;
+use crate::model::split_section_ref;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -379,6 +380,10 @@ impl World {
                     "document"
                 };
                 let mut v = json!({key: at});
+                let went = split_section_ref(&at).and_then(|(d, s)| self.went_to(&d, &s));
+                if let Some((doc, section)) = went {
+                    v["now"] = json!(place(&doc, Some(&section)));
+                }
                 if !held.requirements.is_empty() {
                     v["requirements"] = self.stated_list(&held.requirements, TRACE_SECTIONS);
                 }

@@ -89,6 +89,9 @@ The [criteria skill](../skills/criteria.md) carries the method.
 - A requirement statement change marks its derived criteria stale and leaves quoted
   criteria anchored to their own quotes. Deleting a requirement deletes its
   criteria in [the sweep](../graph.md#the-sweep).
+- A quoted criterion [goes along](../alignment.md#what-goes-along) with its text and keeps
+  its id. When its sentence is no longer there, the section's
+  [`reconcile-section`](../goals/reconcile-section.md) goal lists it as stale.
 - A criterion whose content differs from the hash its ledger test was written against
   invalidates that test ([the ledger](../../consumers/gen.md#the-ledger)).
 

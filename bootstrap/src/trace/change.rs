@@ -571,7 +571,7 @@ impl Change {
     }
 
     // The path a document had before the change.
-    fn before<'a>(&'a self, doc: &'a str) -> &'a str {
+    pub(super) fn before<'a>(&'a self, doc: &'a str) -> &'a str {
         self.diff
             .moved
             .iter()

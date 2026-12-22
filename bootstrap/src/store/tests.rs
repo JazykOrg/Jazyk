@@ -4,6 +4,7 @@ mod anchor_candidate_priority;
 mod anchor_relocation;
 mod entities;
 mod files;
+mod followers;
 mod gc;
 mod journal;
 mod lock;

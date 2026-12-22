@@ -527,7 +527,11 @@ fn component_text(v: &Value) -> String {
 // Text that is gone, with what still stands on it.
 fn removed_text(v: &Value) -> String {
     let at = [&v["section"], &v["document"]].into_iter().map(s);
-    let mut out = format!("\nremoved {}\n", at.collect::<String>());
+    let mut out = format!("\nremoved {}", at.collect::<String>());
+    if let Some(now) = v["now"].as_str() {
+        out.push_str(&format!("  now {now}"));
+    }
+    out.push('\n');
     for r in list(&v["requirements"]) {
         out.push_str(&format!("    {}  {}\n", s(&r["id"]), s(&r["statement"])));
     }

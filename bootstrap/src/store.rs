@@ -12,6 +12,7 @@ use std::sync::{Arc, Mutex};
 
 mod apply;
 mod files;
+mod followers;
 mod gc;
 mod journal;
 mod lock;

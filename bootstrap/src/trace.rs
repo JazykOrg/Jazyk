@@ -11,6 +11,7 @@ mod items;
 mod links;
 mod lists;
 mod meters;
+mod moves;
 mod prose;
 mod query;
 mod questions;

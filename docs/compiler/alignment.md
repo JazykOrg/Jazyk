@@ -3,8 +3,9 @@
 Alignment is the step between [parsing](./parsing.md) and the
 [dirty set](./reconciler.md#dirty-set). It matches the fresh section trees against the
 stored ones, classifies every change, and carries each anchored node (a requirement's
-`source`, an entity's `mentions`) to the section that now holds its text. It runs in two
-passes: a deterministic pass that applies what is certain and proposes the rest, and a
+`source`, an entity's `mentions`) to the section that now holds its text. Criteria, quoted
+attributes, and questions [go along](#what-goes-along). It runs in two passes: a
+deterministic pass that applies what is certain and proposes the rest, and a
 [`place-anchors` goal](./goals/place-anchors.md) that decides the proposals. Only then does
 [ingest](./compilation.md#a-build) run.
 
@@ -67,7 +68,9 @@ Each phase consumes its matches. A section is matched at most once.
      same title slug, `0.05` for the same document, and `0.05` for the same parent,
      capped at `1.0`. Pairs at or above the move threshold (`0.5`) are taken greedily
      by descending score, one to one, the rule git uses for rename
-     detection,
+     detection. A pair with the same title slug whose coefficient alone reaches the
+     threshold is `carried`: a section that keeps its title and at least half of its text
+     is the same section, wherever it stands now,
    - what remains: old → `deleted`, new → `added`.
 
 The result is one operation per section: `unchanged`, `edited`, `moved`, `split`,
@@ -120,6 +123,13 @@ or `homeless`.
   from the unchanged body still locates. A quote taken from the old heading
   surfaces as a stale anchor. The renamed section is dirty (`section-dirty`,
   outcome `edited`) and the `reconcile-section` session marks coverage again.
+- A carried move is an edit at a new place. Its anchors move to the new reference in the
+  same `align` entry. The section is dirty like an edited one, with the diff against its
+  old text. A quote that no longer locates there is stale, and the section's own goal
+  re-records it with the `nearest` text beside it. An anchor that another section holds
+  word for word, or fits better, is proposed as below. A page split that reworded five
+  of thirteen sentences once asked an agent for twelve placements, and every one went to
+  the section of the same name.
 - An anchor whose quote still locates under its own reference has not moved, whatever
   happened around it (an `edited` section, or the half of a `split` that kept its
   heading): no proposal, and the dirty section's ingest sees it as an extracted
@@ -132,9 +142,10 @@ or `homeless`.
   so the anchor is proposed. Two quotes that had each gained a clause once cost an agent a
   placement batch of its own before it could read the first changed section.
 - Every other relocation is a proposal: an anchor that another section fits better than its
-  own, the anchors of a fuzzy `moved` or a `merged` section, and those of a `deleted` section
-  with at least one candidate. The section itself is dirty by its hash, as always; the
-  proposal concerns where the anchor belongs and whether its statement must be re-judged.
+  own, the anchors of a fuzzy `moved` section with another title or of a `merged` one, and
+  those of a `deleted` section with at least one candidate. The section itself is dirty by
+  its hash, as always; the proposal concerns where the anchor belongs and whether its
+  statement must be re-judged.
 - A homeless anchor with no candidate stays stale while its old section exists.
   A pending placement protects its exact source location. When the section is gone
   and no placement is pending for that location, the [sweep](./graph.md#the-sweep)
@@ -170,6 +181,30 @@ A placement is about one source of one node, and it goes when that source goes:
 On an older checkout, local pending proposals remain readable and enter the
 canonical record on the next save. If two Git branches change that record
 incompatibly, the merge reports a conflict.
+
+### What goes along
+
+A criterion's `source`, a quoted attribute, and a diagnostic about a section are no anchors
+of their own. A placement never asks about them.
+
+- An exact move, a rename, and a carried move take them to the new reference.
+- A criterion or an attribute that quotes the same sentence as its requirement follows the
+  requirement: to its placement and to its new quote. Nearly every criterion of a real
+  project does. When the same edit changes the requirement's `statement`, a criterion it
+  does not revise stays behind, because its evidence was written against the old one.
+- A quote of its own goes to the section that holds it word for word. A matched section
+  comes first, then another section the edit wrote, in its own document before the others.
+- A quote that no section holds waits while its requirement waits for a placement from the
+  same section. It then goes to the section that took the requirement. Without such a
+  placement it goes to the matched section.
+- A criterion whose quote does not locate where it ended up is a stale anchor of that
+  section ([created when](./goals/reconcile-section.md#created-when)).
+- When its section is gone and nothing took it over, the [sweep](./graph.md#the-sweep)
+  removes the criterion or the attribute, and the commit's reply names it.
+- A diagnostic keeps its subject when nothing took the section over.
+
+Renaming a heading once deleted every quoted criterion of its section, and the tests bound
+to them lost what they were evidence for.
 
 Anchor relocation: The Reconciler uses anchor relocation and placement to preserve the sources of facts when sections move or change.
 

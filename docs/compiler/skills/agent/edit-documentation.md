@@ -72,10 +72,7 @@ Use for prose, requirements, criteria, and intended behavior changes.
   and `value` for an identified entity, requirement, or view fact.
 - Use `update_criterion` for a criterion. It can commit in chat without
   opening a compile batch. `edit_fact` does not accept criterion IDs.
-  To change an existing criterion's quote anchor, use `upsert_criterion` with its
-  current requirement and statement, then `update_criterion` for wording changes
-  in the same `edit_graph` transaction. `update_criterion` cannot re-source an
-  already quoted criterion.
+  `section` and `quote` together replace the criterion's quote.
 - For relevant graph repairs, use the authored mutation tools directly in writable
   chat. No build goal or compile release is needed. Use `edit_graph` for related
   mutations that must commit together or for an edit independent of an open batch.

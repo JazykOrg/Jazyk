@@ -72,9 +72,9 @@ or a warning that the change opened ([strict check](../frontends/cli.md#strict-c
 
 | Kind | Severity | Exists while |
 |---|---|---|
-| `intent-changed` | warning | a linked section or requirement changed and its linked code did not. `info` when the change edited both and nobody confirmed the link yet. |
+| `intent-changed` | warning | a linked section or requirement changed and its linked code did not. A section whose text [moved with other words](./trace.md#status) counts as changed. `info` when the change edited both and nobody confirmed the link yet. |
 | `code-changed` | info | the change edited a linked source file, and the linked text did not change. It asks for no record ([status](./trace.md#status)). |
-| `intent-gone` | error | a link names a section, quote, or requirement that no longer exists. `info` when the linked files are gone too. When they changed since the link was confirmed, the `unlink` stands ready in its `call`. For a [ledger row](./trace.md#existing-bindings): its sentence is gone and its code is as it was. |
+| `intent-gone` | error | a link names a section, quote, or requirement that no longer exists. `info` when the linked files are gone too. When the change edited them, the `unlink` stands ready in its `call`. For a [ledger row](./trace.md#existing-bindings): its sentence is gone and its code is as it was. |
 | `code-gone` | error | a link names a file that no longer exists, whether its text changed or not |
 | `test-gone` | warning | a link names a test that its test file no longer contains |
 | `unlinked-change` | warning | the change edited source files that no link and no component covers |
@@ -165,8 +165,8 @@ followUps:
 - `revived` lists nodes that came back under the id they had before their deletion
   ([tombstones](./graph.md#tombstones)).
 - `swept` lists what the commit's [sweep](./graph.md#the-sweep) deleted or dissolved, e.g.
-  a derived entity nothing names yet. It lists at most twenty, and `moreSwept` counts the
-  rest.
+  a derived entity nothing names yet, and the attributes it removed. It lists at most
+  twenty, and `moreSwept` counts the rest.
 - `unnamed` lists, for a [revised sentence](./tools.md#chat-tools), the entities the
   requirement still lists although the sentence no longer names them, as `{id, name}`.
   `unnamedNote` says how to take one off.

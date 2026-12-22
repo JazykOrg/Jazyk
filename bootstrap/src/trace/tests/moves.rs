@@ -396,3 +396,151 @@ fn a_row_follows_a_file_git_saw_move() {
     let link = &v["documents"][0]["sections"][0]["links"][0];
     assert_eq!(link["files"], json!([to]), "{v}");
 }
+
+// ---- text ----
+
+// The reminders on a page of their own, in slightly other words.
+const PAGE: &str = "# Reminders
+
+A reminder fires ten minutes before its event.
+A reminder names the title of the event.
+";
+const THERE: &str = "docs/reminders.md#/reminders";
+
+// Take the section away from its page, whatever becomes of its text.
+fn drop_section(s: &Sample) {
+    let (above, below) = PRODUCT.split_once("## Reminders").unwrap();
+    let (_, below) = below.split_once("## Attendees").unwrap();
+    s.write("docs/product.md", &format!("{above}## Attendees{below}"));
+}
+
+fn changed_text(s: &Sample) -> Value {
+    let v = s.follow_ups(json!({"kinds": ["intent-changed", "intent-gone"]}));
+    let items = v["items"].as_array().unwrap();
+    assert_eq!(items.len(), 1, "{v}");
+    items[0].clone()
+}
+
+#[test]
+fn a_link_follows_text_that_was_reworded_on_its_way() {
+    for quote in [None, Some(FIRES)] {
+        let s = Sample::new("moved-reworded");
+        let mut link = json!({"intent": REMINDERS, "files": [CODE]});
+        if let Some(quote) = quote {
+            link["quote"] = json!(quote);
+        }
+        s.sync(json!({ "links": link }));
+        s.commit("linked");
+        drop_section(&s);
+        s.write("docs/reminders.md", PAGE);
+
+        // The code still has to be looked at, and the note says where the text went.
+        let item = changed_text(&s);
+        assert_eq!(item["severity"], "warning", "{item}");
+        let note = item["note"].as_str().unwrap();
+        let both = format!("{THERE} (was {REMINDERS})");
+        assert!(note.starts_with(&both), "{note}");
+        let v = s.trace(json!({}));
+        assert!(v.get("removed").is_none(), "{v}");
+        assert_eq!(status_at(&s), "intent-changed");
+
+        // Whoever looked confirms it, and the link stands there from then on.
+        let v = confirm(&s, &item);
+        assert_eq!(v["recorded"], json!({"confirmed": 1}), "{v}");
+        assert_eq!(v["confirmed"], json!([THERE]), "{v}");
+        assert_eq!(status_at(&s), "current");
+        assert_eq!(s.link_files().len(), 1, "{:?}", s.link_files());
+        let v = s.follow_ups(json!({"kinds": ["intent-changed", "intent-gone"]}));
+        assert_eq!(v["items"], json!([]), "{v}");
+    }
+}
+
+fn status_at(s: &Sample) -> String {
+    let v = s.trace(json!({"paths": ["docs/reminders.md"]}));
+    let link = &v["documents"][0]["sections"][0]["links"][0];
+    link["status"].as_str().unwrap_or_default().to_string()
+}
+
+#[test]
+fn a_requirement_whose_section_moved_reads_at_the_new_place() {
+    for title in ["Reminders", "Alerts"] {
+        let (s, req) = bound("requirement-moved");
+        s.sync(json!({"links": {"intent": req, "files": [CODE]}}));
+        s.commit("linked");
+        drop_section(&s);
+        let page = PAGE.replace("# Reminders", &format!("# {title}"));
+        s.write("docs/reminders.md", &page);
+        let there = format!("docs/reminders.md#/{}", title.to_lowercase());
+        let item = changed_text(&s);
+        let note = item["note"].as_str().unwrap();
+        assert!(note.starts_with(&there), "{item}");
+        let action = item["do"].as_str().unwrap();
+        assert!(action.contains("ten minutes before its event"), "{item}");
+        // Under its old title the section only moved, and the next compile takes the
+        // requirement along. Under another one the reply says where the text is now.
+        let v = s.trace(json!({}));
+        let stated = |held: &Value| ids(&held["requirements"]);
+        if title == "Reminders" {
+            assert!(v.get("removed").is_none(), "{v}");
+        } else {
+            let removed = &v["removed"][0];
+            assert_eq!(removed["section"], REMINDERS, "{v}");
+            assert_eq!(removed["now"], json!(there), "{v}");
+            assert_eq!(stated(removed), std::slice::from_ref(&req), "{v}");
+        }
+        let v = confirm(&s, &item);
+        assert_eq!(v["recorded"], json!({"confirmed": 1}), "{v}");
+        assert_eq!(status_at(&s), "current");
+    }
+}
+
+#[test]
+fn a_row_of_the_ledger_follows_its_section_too() {
+    let (s, _) = bound("row-moved");
+    drop_section(&s);
+    s.write("docs/reminders.md", PAGE);
+    let item = changed_text(&s);
+    assert_eq!(item["id"], format!("f:intent-changed:{THERE}"), "{item}");
+    let v = confirm(&s, &item);
+    assert_eq!(v["recorded"], json!({"confirmed": 1}), "{v}");
+    assert_eq!(status_at(&s), "current");
+}
+
+#[test]
+fn text_that_only_resembles_what_went_is_no_place_for_it() {
+    let s = Sample::new("moved-nowhere");
+    // The other page said it before already, and only its last line is new.
+    s.write("docs/reminders.md", PAGE);
+    s.write("src/calendar/notes.py", "NOTES = []\n");
+    s.commit("notes");
+    s.sync(json!({"links": {"intent": REMINDERS, "files": [CODE]}}));
+    s.commit("linked");
+    drop_section(&s);
+    s.write(
+        "docs/reminders.md",
+        &format!("{PAGE}It is quiet at night.\n"),
+    );
+    let item = changed_text(&s);
+    assert!(
+        item["id"].as_str().unwrap().contains("intent-gone"),
+        "{item}"
+    );
+    // Neither is a page the sentences are scattered over.
+    s.commit("gone");
+    let s = Sample::new("moved-scattered");
+    s.sync(json!({"links": {"intent": REMINDERS, "files": [CODE]}}));
+    s.commit("linked");
+    drop_section(&s);
+    let (fires, title) = PAGE.trim_end().rsplit_once('\n').unwrap();
+    let (_, fires) = fires.rsplit_once('\n').unwrap();
+    let filler = "Nobody has written down yet how this part of the calendar should work.\n        Whoever builds it first asks the people who are going to use it every day.\n        Their answers belong on this page, before anybody writes a line of code.\n";
+    s.write(
+        "docs/ideas.md",
+        &format!("# Ideas\n\n{filler}\n## When\n\n{fires}\n\n## Words\n\n{title}\n"),
+    );
+    let item = changed_text(&s);
+    assert!(
+        item["id"].as_str().unwrap().contains("intent-gone"),
+        "{item}"
+    );
+}

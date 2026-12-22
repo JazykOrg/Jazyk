@@ -745,11 +745,7 @@ impl Store {
                     return Some((cid.clone(), "requirement gone"));
                 }
                 let section_gone = c.source.as_ref().is_some_and(|s| {
-                    !self
-                        .docs
-                        .get(&s.doc)
-                        .map(|d| d.sections.contains_key(&s.section))
-                        .unwrap_or(false)
+                    !self.has_section(&s.doc, &s.section) && !self.waits_for_placement(cid, s)
                 });
                 section_gone.then(|| (cid.clone(), "source section gone"))
             })
@@ -782,6 +778,18 @@ impl Store {
         };
         let mentions = self.graph.entities.values().flat_map(|e| &e.mentions);
         protected.extend(mentions.filter(|m| waits(m)).cloned().collect::<Vec<_>>());
+        // An attribute goes with its section, unless a placement decides where it belongs.
+        let mut unquoted: Vec<(String, String)> = Vec::new();
+        for (id, e) in &self.graph.entities {
+            for a in &e.attributes {
+                let Provenance::Quote(s) = &a.provenance else {
+                    continue;
+                };
+                if !self.has_section(&s.doc, &s.section) && !self.waits_for_placement(id, s) {
+                    unquoted.push((id.clone(), a.name.clone()));
+                }
+            }
+        }
         for (id, e) in self.graph.entities.iter_mut() {
             if proposed.contains(id) {
                 continue;
@@ -806,18 +814,20 @@ impl Store {
                     id
                 ));
             }
-            let attrs_before = e.attributes.len();
-            e.attributes.retain(|a| match &a.provenance {
-                Provenance::Quote(s) => docs
-                    .get(&s.doc)
-                    .map(|d| d.sections.contains_key(&s.section))
-                    .unwrap_or(false),
-                _ => true,
-            });
-            if e.attributes.len() < attrs_before {
+            let gone = |a: &Attribute| {
+                unquoted
+                    .iter()
+                    .any(|(of, name)| of == id && *name == a.name)
+            };
+            let names: Vec<String> = (e.attributes.iter())
+                .filter(|a| gone(a))
+                .map(|a| a.name.clone())
+                .collect();
+            if !names.is_empty() {
+                e.attributes.retain(|a| !gone(a));
                 actions.push(format!(
-                    "pruned {} attribute(s) on {}",
-                    attrs_before - e.attributes.len(),
+                    "deleted {} of {} (source section gone)",
+                    names.join(", "),
                     id
                 ));
             }

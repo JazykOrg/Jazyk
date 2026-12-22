@@ -240,30 +240,6 @@ impl ToolSession {
             None => None,
         };
         let source = if Self::present(&args["section"]) || Self::present(&args["quote"]) {
-            let criterion = self
-                .staged
-                .iter()
-                .rev()
-                .find_map(|op| match op {
-                    Op::CreateCriterion { id: cid, criterion } if cid == &id => Some(criterion),
-                    _ => None,
-                })
-                .or_else(|| self.snapshot.graph.criteria.get(&id));
-            if criterion.is_some_and(|c| c.source.is_some())
-                || self
-                    .staged
-                    .iter()
-                    .any(|op| matches!(op, Op::RatifyProvenance { id: cid, .. } if cid == &id))
-            {
-                return Err(ToolError::new(
-                    "already-quoted",
-                    include_str!(concat!(
-                        env!("OUT_DIR"),
-                        "/payloads/goals/prompts/inline/tools-requirements/this-criterion-already-has-a-source-quote-74795.md"
-                    ))
-                    .into(),
-                ));
-            }
             if self.staged.len() + 2 > self.mutation_limit {
                 return Err(ToolError::new("mutation-budget", "Linking a criterion needs room for its update and provenance change; finish this batch first.".into()));
             }
@@ -290,11 +266,28 @@ impl ToolSession {
             then: Self::opt_str(args, "then"),
             entities,
         })?;
-        if let Some(source) = source {
-            self.stage(Op::RatifyProvenance {
-                id: id.clone(),
-                source,
-            })?;
+        if let Some(to) = source {
+            // The quote it stands on, as this changeset leaves it.
+            let staged = self.staged.iter().rev().find_map(|op| match op {
+                Op::CreateCriterion { id: x, criterion } if *x == id => {
+                    Some(criterion.source.clone())
+                }
+                Op::PlaceAnchor { id: x, to, .. } if *x == id => Some(Some(to.clone())),
+                Op::RatifyProvenance { id: x, source } if *x == id => Some(Some(source.clone())),
+                _ => None,
+            });
+            let recorded = || self.snapshot.graph.criteria.get(&id)?.source.clone();
+            let id = id.clone();
+            match staged.unwrap_or_else(recorded) {
+                Some(from) if from == to => {}
+                Some(from) => self.stage(Op::PlaceAnchor {
+                    id,
+                    from,
+                    to,
+                    reevaluate: false,
+                })?,
+                None => self.stage(Op::RatifyProvenance { id, source: to })?,
+            }
         }
         Ok(json!({"id": id, "updated": true}))
     }

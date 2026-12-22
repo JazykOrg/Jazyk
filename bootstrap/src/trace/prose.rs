@@ -202,28 +202,30 @@ impl World {
     }
 
     // What stands where a missing document or heading stood, and whether that is sure: it
-    // has the same text. Otherwise only its name is near.
+    // took over the text. Otherwise only its name is near.
     fn in_place_of(&self, missing: &Missing) -> Option<(String, bool)> {
-        let Some(heading) = &missing.heading else {
-            if let Some(to) = self.change.diff.moved.get(&missing.doc) {
+        if let Some(to) = self.change.diff.moved.get(&missing.doc) {
+            if missing.heading.is_none() {
                 return Some((to.clone(), true));
             }
-            let near = nearest(&missing.doc, self.docs.keys().map(String::as_str))?;
-            return Some((near, false));
-        };
+        }
         let named = |doc: &str, d: &Doc, p: &Part| place(doc, Some(&anchor_of(d, p)));
         let gone = self.taken_away(missing);
         let moved = gone.iter().find_map(|at| {
             let (doc, section) = at.split_once('#')?;
-            let hash = self.change.text_before(doc, section)?;
-            let holds = |p: &&Part| p.hash == hash && !p.text.is_empty();
-            let here = self.docs.get_key_value(doc).into_iter();
-            here.chain(&self.docs)
-                .find_map(|(doc, d)| Some(named(doc, d, d.parts.iter().find(holds)?)))
+            // A document went where the text under its title did.
+            let whole = missing.heading.is_some() || section.rfind('/') == Some(0);
+            let (doc, section) = whole.then(|| self.went_to(doc, section))??;
+            let d = self.docs.get(&doc)?;
+            Some(named(&doc, d, d.part(&section)?))
         });
         if let Some(name) = moved {
             return Some((name, true));
         }
+        let Some(heading) = &missing.heading else {
+            let near = nearest(&missing.doc, self.docs.keys().map(String::as_str))?;
+            return Some((near, false));
+        };
         let want = last(heading).to_lowercase();
         let words = |name: &str| -> BTreeSet<String> {
             let long = name.split('-').filter(|w| w.len() > 2);

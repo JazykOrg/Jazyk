@@ -10,7 +10,7 @@ use super::TEXT;
 use crate::document_sets::{included, Workspace};
 use crate::gen::Ledger;
 use crate::md;
-use crate::model::{hash_hex, Section};
+use crate::model::{hash_hex, Diagnostic, Section};
 use crate::project::Project;
 use crate::store::Store;
 use crate::vfs::VPathExt;
@@ -180,6 +180,9 @@ pub struct SetView {
     // The sections somebody marked as stating nothing to implement. An edit takes the
     // mark away until the next extraction, and an introduction stays one.
     pub quiet: BTreeSet<String>,
+    // The open questions and suggestions as the store holds them. The graph itself is read
+    // against the documents on disk, which can have moved their sections.
+    pub asked: BTreeMap<String, Diagnostic>,
     ledger: OnceCell<Rc<Ledger>>,
 }
 
@@ -194,6 +197,7 @@ impl SetView {
             mappings: BTreeMap::new(),
             bound: Vec::new(),
             quiet: BTreeSet::new(),
+            asked: BTreeMap::new(),
             ledger: OnceCell::new(),
             project,
         }
@@ -222,6 +226,8 @@ pub struct World {
     hashes: RefCell<HashMap<String, Option<String>>>,
     pub(super) states: RefCell<HashMap<String, Rc<State>>>,
     pub(super) by_hash: OnceCell<HashMap<String, Vec<(String, Option<String>)>>>,
+    // Where the text of the sections the change took away stands now.
+    pub(super) moves: OnceCell<super::moves::Moves>,
     // The sentences of the documents somebody looked for a nearest one in.
     pub(super) wordings: RefCell<HashMap<String, Rc<Vec<Wording>>>>,
     pub(super) stated: OnceCell<Stated>,
@@ -277,6 +283,7 @@ impl World {
             hashes: Default::default(),
             states: Default::default(),
             by_hash: Default::default(),
+            moves: Default::default(),
             wordings: Default::default(),
             stated: Default::default(),
             replacing: Default::default(),
@@ -611,6 +618,10 @@ fn read_docs(sets: &mut [SetView]) -> BTreeMap<String, Doc> {
                 }
             }
         }
+        let asked = set.store.graph.diagnostics.iter().filter(|(_, d)| {
+            d.lifecycle == "open" && [super::QUESTION, super::SUGGESTION].contains(&d.rule.as_str())
+        });
+        set.asked = asked.map(|(id, d)| (id.clone(), d.clone())).collect();
         let (parsed, _) = crate::reconcile::parse_all(&set.project);
         set.store.sync_docs_in_memory(&parsed);
         for (path, (_, sections)) in parsed {

@@ -303,6 +303,11 @@ impl Store {
     }
 
     // Whether a quote locates inside the named section (whitespace-insensitive).
+    pub fn has_section(&self, doc: &str, section: &str) -> bool {
+        let record = self.docs.get(doc);
+        record.is_some_and(|d| d.sections.contains_key(section))
+    }
+
     pub fn quote_locates(&self, doc: &str, section: &str, quote: &str) -> bool {
         self.docs
             .get(doc)

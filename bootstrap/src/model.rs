@@ -252,6 +252,16 @@ pub struct Entity {
     pub updated: Option<String>,
 }
 
+impl Entity {
+    // The quotes its attributes stand on.
+    pub fn attribute_quotes_mut(&mut self) -> impl Iterator<Item = &mut SourceRef> {
+        (self.attributes.iter_mut()).filter_map(|a| match &mut a.provenance {
+            Provenance::Quote(s) => Some(s),
+            _ => None,
+        })
+    }
+}
+
 impl Default for Entity {
     fn default() -> Self {
         Entity {
@@ -614,6 +624,33 @@ pub struct Diagnostic {
     pub created: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub updated: Option<String>,
+}
+
+impl Diagnostic {
+    // Take an open finding along with the sections it is about, in its subjects and in the
+    // edits it suggests. The report of a failed goal keeps the goal as it was.
+    // Mirrors docs/compiler/alignment.md#what-goes-along.
+    pub fn follow(&mut self, to: impl Fn(&str, &str) -> Option<crate::align::Full>) -> bool {
+        if self.lifecycle != "open" || self.goal.is_some() {
+            return false;
+        }
+        let mut moved = false;
+        for subject in &mut self.subjects {
+            let at = split_section_ref(subject);
+            if let Some(to) = at.and_then(|(doc, section)| to(&doc, &section)) {
+                *subject = to.render();
+                moved = true;
+            }
+        }
+        let options = self.prompt.iter_mut().flat_map(|p| &mut p.options);
+        for edit in options.filter_map(|o| o.edit.as_mut()) {
+            if let Some(to) = to(&edit.doc, &edit.section) {
+                (edit.doc, edit.section) = (to.doc, to.section);
+                moved = true;
+            }
+        }
+        moved
+    }
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
@@ -1634,6 +1671,18 @@ impl Graph {
     // and the record of a build does not.
     pub fn holds_facts(&self) -> bool {
         !self.entities.is_empty() || !self.requirements.is_empty()
+    }
+
+    // The sources of a requirement, the mentions of an entity, or the source of a
+    // criterion.
+    pub fn quotes_of(&self, id: &str) -> &[SourceRef] {
+        if let Some(r) = self.requirements.get(id) {
+            return &r.sources;
+        }
+        if let Some(c) = self.criteria.get(id) {
+            return c.source.as_slice();
+        }
+        self.entities.get(id).map_or(&[], |e| &e.mentions)
     }
 }
 

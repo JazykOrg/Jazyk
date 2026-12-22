@@ -251,7 +251,7 @@ pub fn catalog() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "update_criterion",
-            description: "Update an existing criterion's statement, kind, measure, given, when, then, or entities; pass section and quote together to link a pending derived criterion to existing supporting prose without editing the document, clearing its ratification proposal; a field given replaces the stored one. The id and the owning requirement stay. In chat without an open compiler batch, commits immediately without opening a compile batch. Within a batch, remains staged until done.",
+            description: "Update an existing criterion's statement, kind, measure, given, when, then, or entities; pass section and quote together to replace its quote, or to link a pending derived criterion to existing supporting prose without editing the document, clearing its ratification proposal; a field given replaces the stored one. The id and the owning requirement stay. In chat without an open compiler batch, commits immediately without opening a compile batch. Within a batch, remains staged until done.",
             parameters: obj(
                 json!({
                     "id": {"type": "string"},

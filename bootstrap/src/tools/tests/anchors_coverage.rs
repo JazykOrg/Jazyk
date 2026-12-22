@@ -498,3 +498,61 @@ fn reconcile_done_holds_a_flagged_anchor_whose_quote_locates() {
     .unwrap();
     assert!(s.dispatch("done", &json!({"summary": "x"})).is_ok());
 }
+
+// `section` and `quote` replace the quote a criterion has, the one an earlier call of the
+// same batch gave it too. Mirrors docs/compiler/tools.md#write-tools.
+#[test]
+fn update_criterion_replaces_the_quote_of_a_quoted_criterion() {
+    let mut t = session();
+    let quote = |quote: &str| SourceRef {
+        doc: "shop.md".into(),
+        section: "/shop/cart".into(),
+        quote: quote.into(),
+    };
+    let gone = quote("The cart keeps two items.");
+    let items = "The Shopping Cart holds items a Customer intends to buy.";
+    t.snapshot.graph.requirements.insert(
+        "req:shop-1".into(),
+        Requirement {
+            statement: "The cart holds items.".into(),
+            sources: vec![quote(items)],
+            ..Default::default()
+        },
+    );
+    t.snapshot.graph.criteria.insert(
+        "crit:shop-1".into(),
+        Criterion {
+            requirement: "req:shop-1".into(),
+            statement: "Two items added stay in the cart.".into(),
+            kind: "positive".into(),
+            source: Some(gone.clone()),
+            ..Default::default()
+        },
+    );
+    let gadget = "A Gadget and a Line sit beside a Sprocket";
+    let mut call = |text: &str| {
+        let args = json!({"id": "crit:shop-1", "section": "/shop/cart", "quote": text});
+        t.dispatch("update_criterion", &args)
+    };
+    assert_eq!(
+        call("The cart is red.").unwrap_err().rule,
+        "quote-not-found"
+    );
+    call(items).unwrap();
+    call(gadget).unwrap();
+    let placed: Vec<(&SourceRef, &SourceRef)> = (t.staged.iter())
+        .filter_map(|op| match op {
+            Op::PlaceAnchor { from, to, .. } => Some((from, to)),
+            _ => None,
+        })
+        .collect();
+    let (items, gadget) = (quote(items), quote(gadget));
+    assert_eq!(placed, vec![(&gone, &items), (&items, &gadget)]);
+    let mut store = t.snapshot.clone();
+    store.out =
+        std::env::temp_dir().join(format!("jazyk-tool-requote-{}", crate::sys::process_id()));
+    let report = store.apply(t.staged.clone(), &crate::store::Commit::store("test"));
+    assert!(report.skipped.is_empty(), "{:?}", report.skipped);
+    assert_eq!(store.graph.criteria["crit:shop-1"].source, Some(gadget));
+    crate::vfs::remove_dir_all(&store.out).ok();
+}

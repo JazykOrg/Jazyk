@@ -54,6 +54,7 @@ pub fn untouched_stale(
         );
         anchors.extend(store.status.reevaluate.iter().map(String::as_str));
     }
+    untouched.extend(untouched_criteria(store, staged, &anchors, in_scope));
     for a in anchors {
         let Some(r) = store.graph.requirements.get(a) else {
             continue;
@@ -98,6 +99,61 @@ pub fn untouched_stale(
     untouched.sort();
     untouched.dedup();
     untouched
+}
+
+// The criteria a changeset leaves on a sentence that is gone: the stale ones it was given,
+// and the ones on the sentence of a requirement whose statement it changes.
+// Mirrors docs/compiler/goals/reconcile-section.md#gate.
+fn untouched_criteria(
+    store: &Store,
+    staged: &[Op],
+    stale: &BTreeSet<&str>,
+    in_scope: impl Fn(&SourceRef) -> bool,
+) -> Vec<String> {
+    let restated = |requirement: &str| {
+        let said = store.graph.requirements.get(requirement);
+        staged.iter().any(|op| {
+            let now = match op {
+                Op::UpdateRequirement {
+                    id,
+                    statement: Some(statement),
+                    ..
+                } if id == requirement => statement,
+                Op::CreateRequirement {
+                    id,
+                    requirement: now,
+                } if id == requirement => &now.statement,
+                _ => return false,
+            };
+            let changed = |r: &Requirement| {
+                store::normalize_statement(&r.statement) != store::normalize_statement(now)
+            };
+            said.is_some_and(changed)
+        })
+    };
+    let quoted = store.graph.criteria.iter().filter(|(_, c)| {
+        let gone = |s: &SourceRef| !store.quote_locates(&s.doc, &s.section, &s.quote);
+        c.source.as_ref().is_some_and(|s| in_scope(s) && gone(s))
+    });
+    let untouched = quoted.filter(|(id, c)| {
+        // One that shares the sentence takes the requirement's new quote, revised or not.
+        let shared = store.shares_sentence(c);
+        let owed = match shared {
+            true => restated(&c.requirement),
+            false => stale.contains(id.as_str()),
+        };
+        let settled = |op: &Op| match op {
+            Op::PlaceAnchor { id: x, .. } | Op::DeleteCriterion { id: x, .. } => x == *id,
+            Op::CreateCriterion { id: x, criterion } => {
+                x == *id && (shared || criterion.source.is_some())
+            }
+            Op::UpdateCriterion { id: x, .. } => shared && x == *id,
+            Op::DeleteRequirement { id: x, .. } => *x == c.requirement,
+            _ => false,
+        };
+        owed && !staged.iter().any(settled)
+    });
+    untouched.map(|(id, _)| id.clone()).collect()
 }
 
 // ---- place-anchors ----

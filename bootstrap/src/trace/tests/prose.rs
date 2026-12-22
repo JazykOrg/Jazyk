@@ -79,11 +79,38 @@ fn a_renamed_heading_and_a_moved_document_name_the_new_place() {
 }
 
 #[test]
+fn text_that_was_reworded_on_its_way_names_the_new_place_too() {
+    let s = Sample::new("moved-reworded-text");
+    s.edit("docs/product.md", "## Reminders", "## Alerts");
+    s.edit("docs/product.md", "ten minutes", "five minutes");
+    let instead = format!("link {} instead", product("alerts"));
+    assert!(does(&only(&s)).starts_with(&instead), "{}", only(&s));
+    // A page that became a section of another one is found the same way.
+    let s = Sample::new("moved-page");
+    let quiet = "Nothing rings between ten in the evening and seven in the morning.";
+    s.write("docs/quiet.md", &format!("# Quiet hours\n\n{quiet}\n"));
+    s.edit("docs/architecture.md", "product.md#reminders", "quiet.md");
+    s.write("src/calendar/quiet.py", "FROM, TO = 22, 7\n");
+    s.commit("quiet hours");
+    std::fs::remove_file(s.root.join("docs/quiet.md")).unwrap();
+    s.edit(
+        "docs/product.md",
+        "## Attendees",
+        &format!(
+            "## At night\n\n{}\n\n## Attendees",
+            quiet.replace("Nothing", "No reminder")
+        ),
+    );
+    let instead = format!("link {} instead", product("at-night"));
+    assert!(does(&only(&s)).starts_with(&instead), "{}", only(&s));
+}
+
+#[test]
 fn a_heading_that_is_near_is_only_a_maybe() {
     let s = Sample::new("near-heading");
     s.edit(
         "docs/product.md",
-        "## Reminders\n\nA reminder fires ten minutes before the event.",
+        "## Reminders\n\nA reminder fires ten minutes before the event.\nA reminder names the title of the event.",
         "## Reminders and alarms\n\nA reminder fires at once.",
     );
     let maybe = |anchor: &str| format!("maybe {},", product(anchor));

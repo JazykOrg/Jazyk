@@ -3,7 +3,7 @@
 use super::change::How;
 use super::components::{Component, Stated};
 use super::files::{folder, folders, is_test, nearest};
-use super::items::{place, Anchor, Link};
+use super::items::{self, place, Anchor, Link};
 use super::links::{Bound, Holder, Intent, State, Status};
 use super::world::World;
 use super::TEXT;
@@ -16,12 +16,13 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 // How many names one note spells out.
 const NAMED: usize = 3;
 
-// One follow-up in its project: the set whose folder keeps its dismissal, and whether the
-// change touched what it is about.
+// One follow-up in its project: the set whose folder keeps its dismissal, whether the
+// change touched what it is about, and whether it was open before all the same.
 #[derive(Clone, Debug)]
 pub struct Item {
     pub set: usize,
     pub change: bool,
+    pub before: bool,
     pub f: FollowUp,
 }
 
@@ -46,8 +47,9 @@ pub fn listed<S: AsRef<str>>(names: impl IntoIterator<Item = S>) -> String {
 }
 
 impl World {
-    // Every follow-up nobody accepted: the change's before the rest, the most severe
-    // first. Mirrors docs/compiler/follow-ups.md#reading-follow-ups.
+    // Every follow-up nobody accepted: the ones the change opened, then the older ones
+    // where it worked, then the rest, each the most severe first.
+    // Mirrors docs/compiler/follow-ups.md#reading-follow-ups.
     pub fn report(&self) -> Vec<Item> {
         let mut out = self.open();
         let dismissed: Vec<Dismissals> = self
@@ -58,15 +60,20 @@ impl World {
         out.retain(|(set, f)| !dismissed[*set].covers(f));
         let mut items: Vec<Item> = out
             .into_iter()
-            .map(|(set, f)| Item {
-                change: self.is_of_change(&f),
-                set,
-                f,
+            .map(|(set, f)| {
+                let change = self.is_of_change(&f);
+                Item {
+                    before: change && self.was_open(&f),
+                    change,
+                    set,
+                    f,
+                }
             })
             .collect();
         items.sort_by(|a, b| {
-            (!a.change, a.f.severity, &a.f.kind, &a.f.id, a.set).cmp(&(
+            (!a.change, a.before, a.f.severity, &a.f.kind, &a.f.id, a.set).cmp(&(
                 !b.change,
+                b.before,
                 b.f.severity,
                 &b.f.kind,
                 &b.f.id,
@@ -74,6 +81,25 @@ impl World {
             ))
         });
         items
+    }
+
+    // Whether a finding of the graph is older than the change, which only worked on the
+    // same section. Nobody can tell when the repository does not hold the graph.
+    fn was_open(&self, f: &FollowUp) -> bool {
+        let Some(nodes) = &self.change.nodes else {
+            return false;
+        };
+        let stored = f.id.starts_with("diag:");
+        let of_graph = matches!(
+            f.kind.as_str(),
+            "dangling-reference" | "unquoted-fact" | "unattached-requirement" | "doc-graph-drift"
+        );
+        let edited = |id: &String| {
+            nodes.contains(id)
+                || self.change.written.contains(id)
+                || self.change.records.as_ref().is_some_and(|r| r.contains(id))
+        };
+        (stored || of_graph) && !edited(&f.id) && !f.about.iter().any(edited)
     }
 
     // One set's follow-ups, the accepted ones among them.
@@ -96,11 +122,17 @@ impl World {
             let findings = followups::findings(&view.store, &broken);
             out.extend(broken.into_iter().chain(findings).map(|f| (i, f)));
         }
+        let settled = if self.sets.iter().all(|view| view.bound.is_empty()) {
+            BTreeMap::new()
+        } else {
+            self.linked_requirements()
+        };
         self.of_links(&mut out);
-        self.of_rows(&mut out);
-        self.of_code(&mut out);
-        self.of_text(&mut out);
-        self.of_design(&mut out);
+        self.of_rows(&settled, &mut out);
+        self.of_edits(&settled, &mut out);
+        let offered = self.of_code(&mut out);
+        self.of_text(&offered, &mut out);
+        self.of_design(&offered, &mut out);
         self.of_authority(&mut out);
         joined(out)
     }
@@ -189,11 +221,7 @@ impl World {
             let new = |kind: &str, severity: Severity| {
                 FollowUp::new(kind, severity, id).about(about.iter().cloned())
             };
-            let files = listed(if link.files.is_empty() {
-                link.paths()
-            } else {
-                link.files.keys().map(String::as_str).collect()
-            });
+            let files = files_named(link);
             let at = state.place().unwrap_or_else(|| link.anchor().label());
             let quote = link.quote.as_deref().unwrap_or_default();
             match state.intent {
@@ -211,20 +239,24 @@ impl World {
                     continue;
                 }
                 Intent::Gone if link.implements() => {
-                    let was = self.named_anchor(set, link);
-                    out.push((
-                        set,
-                        new("intent-gone", Severity::Error)
+                    let store = &self.sets[set].store;
+                    let mut f = lost_link(store, id, link).about(about).excerpt(quote);
+                    // Text and code went together: only the link is left.
+                    if link
+                        .paths()
+                        .iter()
+                        .all(|p| state.gone.iter().any(|g| g == p))
+                    {
+                        let was = named_anchor(store, link);
+                        f.severity = Severity::Info;
+                        f = f
                             .says(
-                                TEXT.fill(
-                                    "intent-gone-note",
-                                    &[("place", &was), ("files", &files)],
-                                ),
-                                TEXT.get("intent-gone-do").into(),
+                                TEXT.fill("both-gone-note", &[("place", &was), ("files", &files)]),
+                                TEXT.get("both-gone-do").into(),
                             )
-                            .excerpt(quote)
-                            .part(link.anchor().label()),
-                    ));
+                            .synced_by(json!({"unlink": [id]}));
+                    }
+                    out.push((set, f));
                     continue;
                 }
                 Intent::Gone => continue,
@@ -240,16 +272,43 @@ impl World {
                     },
                 );
                 f.parts = state.gone.iter().cloned().collect();
+                if let Some(file) = near {
+                    let mut item = json!({"intent": self.wire(set, &link.anchor().label())});
+                    if link.quote.is_some() {
+                        item["quote"] = json!(quote);
+                    }
+                    item["files"] = json!([file]);
+                    f = f.synced_by(json!({"links": [item]}));
+                }
+                out.push((set, f));
+            }
+            if !state.lost.is_empty() {
+                let lost: Vec<String> = state
+                    .lost
+                    .iter()
+                    .map(|(path, name)| test_label(path, name))
+                    .collect();
+                let mut f = new("test-gone", Severity::Warning)
+                    .says(
+                        TEXT.fill(
+                            "test-gone-note",
+                            &[("place", &at), ("tests", &listed(&lost))],
+                        ),
+                        TEXT.get("test-gone-do").into(),
+                    )
+                    .synced_by(json!({"unlink": [{"intent": id, "tests": lost}]}));
+                f.parts = lost.into_iter().collect();
                 out.push((set, f));
             }
             if state.intent == Intent::Changed && link.implements() {
-                out.push((set, self.intent_changed(link, &state, new, &files, &at)));
+                let f = self.intent_changed(id, link, &state, new, &files, &at);
+                out.push((set, f));
             }
             let failed: Vec<String> = link
                 .tests
                 .iter()
-                .filter(|t| self.result_of(t).0.as_deref() == Some("fail"))
-                .map(|t| test_label(&t.path, t.name.as_deref().unwrap_or_default()))
+                .filter(|t| self.result_of(&state, t).0.as_deref() == Some("fail"))
+                .map(|t| test_label(state.now(&t.path), t.name.as_deref().unwrap_or_default()))
                 .collect();
             if !failed.is_empty() {
                 let mut f = new("failing-test", Severity::Error).says(
@@ -282,22 +341,9 @@ impl World {
         }
     }
 
-    // An anchor that is gone, with what the graph remembers of it.
-    fn named_anchor(&self, set: usize, link: &Link) -> String {
-        match link.anchor() {
-            Anchor::Requirement(id) => match self.sets[set].store.epitaph(&id) {
-                Some(t) if !t.name.is_empty() => TEXT.fill(
-                    "gone-requirement",
-                    &[("id", &id), ("name", &crate::llm::truncate(&t.name, 120))],
-                ),
-                _ => id,
-            },
-            anchor => anchor.label(),
-        }
-    }
-
     fn intent_changed(
         &self,
+        id: &str,
         link: &Link,
         state: &State,
         new: impl Fn(&str, Severity) -> FollowUp,
@@ -323,6 +369,10 @@ impl World {
                 .at
                 .as_ref()
                 .and_then(|(doc, section)| self.nearest_sentence(doc, section.as_deref(), quote));
+            let f = match &near {
+                Some(_) => f.synced_by(json!({"confirm": [id]})),
+                None => f,
+            };
             return f
                 .says(
                     TEXT.fill("quote-changed-note", &[("place", at)]),
@@ -350,6 +400,7 @@ impl World {
             "intent-changed-do"
         };
         f.says(TEXT.fill(note, &changed), TEXT.get(action).into())
+            .synced_by(json!({"confirm": [id]}))
             .excerpt(&self.excerpt_at(state))
     }
 
@@ -411,19 +462,96 @@ impl World {
         out
     }
 
-    // What `bind` and `generate` recorded, until a link says it again.
-    fn of_rows(&self, out: &mut Vec<(usize, FollowUp)>) {
-        if self.sets.iter().all(|view| view.bound.is_empty()) {
-            return;
-        }
-        let linked = self.linked_requirements();
-        for (set, view) in self.sets.iter().enumerate() {
-            for row in &view.bound {
+    // The ledger rows no link says again, each with its requirement.
+    pub fn lone_rows<'a>(
+        &'a self,
+        settled: &'a BTreeMap<(usize, String), String>,
+    ) -> impl Iterator<Item = (usize, usize, &'a Bound, String)> {
+        self.sets.iter().enumerate().flat_map(move |(set, view)| {
+            view.bound.iter().enumerate().filter_map(move |(n, row)| {
                 let req = view.store.resolve_id(&row.requirement).to_string();
-                if !linked.contains_key(&(set, req.clone())) {
-                    self.of_row(set, row, &req, out);
-                }
+                let said = settled.contains_key(&(set, req.clone())) || self.has_link(set, &req);
+                (!said).then_some((set, n, row, req))
+            })
+        })
+    }
+
+    // What `bind` and `generate` recorded, until a link says it again.
+    fn of_rows(
+        &self,
+        settled: &BTreeMap<(usize, String), String>,
+        out: &mut Vec<(usize, FollowUp)>,
+    ) {
+        for (set, _, row, req) in self.lone_rows(settled) {
+            self.of_row(set, row, &req, out);
+        }
+    }
+
+    // ---- edited code ----
+
+    // Whether the change edited a source file. Editing a test says nothing about the code.
+    pub fn is_edited(&self, path: &str) -> bool {
+        !is_test(path) && matches!(self.change.files.get(path), Some(How::Added | How::Edited))
+    }
+
+    // The ledger rows whose code the change edited and that nobody looked at since.
+    pub fn edited_rows(&self, settled: &BTreeMap<(usize, String), String>) -> Vec<(usize, usize)> {
+        self.lone_rows(settled)
+            .filter(|(_, _, row, _)| {
+                row.status == Status::CodeChanged && row.files.iter().any(|f| self.is_edited(f))
+            })
+            .map(|(set, n, _, _)| (set, n))
+            .collect()
+    }
+
+    // One question per edited file, whatever number of sections it implements.
+    // Mirrors docs/compiler/trace.md#sync.
+    fn of_edits(
+        &self,
+        settled: &BTreeMap<(usize, String), String>,
+        out: &mut Vec<(usize, FollowUp)>,
+    ) {
+        // Each file with the places it is linked to, and everything else it is about.
+        let mut edited: BTreeMap<String, (BTreeSet<String>, BTreeSet<String>)> = BTreeMap::new();
+        let mut note = |path: &str, at: String, ids: Vec<String>| {
+            let held = edited.entry(path.to_string()).or_default();
+            held.0.insert(at);
+            held.1.extend(ids);
+        };
+        for (set, id, link) in self.links() {
+            let state = self.state(set, id, link);
+            if !link.implements() || state.status() != Status::CodeChanged {
+                continue;
             }
+            let at = state.place().unwrap_or_else(|| link.anchor().label());
+            for path in state.changed.iter().filter(|p| self.is_edited(p)) {
+                note(path, at.clone(), vec![id.clone()]);
+            }
+        }
+        for (set, n) in self.edited_rows(settled) {
+            let row = &self.sets[set].bound[n];
+            let places = self.places_of(set, &row.requirement);
+            let at = places
+                .first()
+                .cloned()
+                .unwrap_or_else(|| self.wire(set, &row.requirement));
+            for path in row.files.iter().filter(|p| self.is_edited(p)) {
+                note(path, at.clone(), vec![row.requirement.clone()]);
+            }
+        }
+        for (path, (places, ids)) in edited {
+            out.push((
+                0,
+                FollowUp::new("code-changed", Severity::Info, &path)
+                    .says(
+                        TEXT.fill("code-changed-note", &[("places", &listed(&places))]),
+                        TEXT.get("code-changed-do").into(),
+                    )
+                    .synced_by(json!({"confirm": [path]}))
+                    .part(self.hash_of(&path).unwrap_or_default())
+                    .about(places)
+                    .about(ids),
+            ));
         }
     }
 
@@ -466,6 +594,7 @@ impl World {
                         TEXT.fill("bound-changed-note", &[("files", &listed(&row.files))]),
                         TEXT.get("bound-changed-do").into(),
                     )
+                    .synced_by(json!({"confirm": [self.wire(set, req)]}))
                     .excerpt(&statement)
                     .part(hash_hex(&statement)),
             )),
@@ -536,38 +665,75 @@ impl World {
         out
     }
 
-    fn of_code(&self, out: &mut Vec<(usize, FollowUp)>) {
-        let new = self.new_folders();
-        // What a document says a folder is for is the first thing to offer.
-        let stated: Vec<Stated> = if self.change.files.is_empty() {
-            Vec::new()
-        } else {
-            self.stated_paths()
-        };
-        let said_of = |folder: &str| {
-            stated
+    // The document that says who owns each of some files: the one that names the file,
+    // else the one that names the nearest folder above it. None when a file has none.
+    fn stated_owners(&self, files: &[String]) -> Option<Vec<&Stated>> {
+        let mut out: Vec<&Stated> = Vec::new();
+        for file in files {
+            let nearest = self
+                .stated_paths()
                 .iter()
-                .filter_map(|s| {
-                    let path = s.found.as_deref()?.strip_suffix('/')?;
-                    (path == folder || folder.starts_with(&format!("{path}/"))).then_some((path, s))
+                .filter(|s| {
+                    s.found.as_deref().is_some_and(|path| {
+                        path == file || path.ends_with('/') && file.starts_with(path)
+                    })
                 })
-                .max_by_key(|(path, _)| path.len())
-        };
-        let offer = |folder: &str, otherwise: &str| {
-            let Some((path, s)) = said_of(folder) else {
-                return TEXT.get(otherwise).into();
-            };
-            let (section, path) = (place(&s.doc, Some(&s.section)), format!("{path}/"));
-            let said = [("section", section.as_str()), ("path", &path)];
-            if s.component == section {
-                return TEXT.fill("stated-owner-itself-do", &said);
+                .max_by_key(|s| s.found.as_ref().map_or(0, String::len))?;
+            if !out.iter().any(|s| std::ptr::eq(*s, nearest)) {
+                out.push(nearest);
             }
-            let owner = self.wire(s.set, &s.component);
-            TEXT.fill(
-                "stated-owner-do",
-                &[said[0], said[1], ("component", &owner)],
-            )
+        }
+        Some(out).filter(|o| !o.is_empty())
+    }
+
+    // What a document says some code is for is the first thing to offer.
+    fn offer(
+        &self,
+        f: FollowUp,
+        note: String,
+        files: &[String],
+        otherwise: &str,
+        offered: &mut Offered,
+    ) -> FollowUp {
+        let Some(owners) = self.stated_owners(files) else {
+            return f.says(note, TEXT.get(otherwise).into());
         };
+        let mut paths: BTreeMap<String, BTreeSet<&str>> = BTreeMap::new();
+        for s in &owners {
+            let path = s.found.as_deref().unwrap_or_default();
+            paths
+                .entry(self.wire(s.set, &s.component))
+                .or_default()
+                .insert(path);
+            offered.take(self, s);
+        }
+        let mut sections: Vec<String> = owners
+            .iter()
+            .map(|s| place(&s.doc, Some(&s.section)))
+            .collect();
+        sections.dedup();
+        let named = listed(paths.values().flatten());
+        let said = [("section", sections[0].as_str()), ("path", &named)];
+        let action = match (sections.as_slice(), paths.keys().next()) {
+            ([section], Some(owner)) if paths.len() == 1 && owner == section => {
+                TEXT.fill("stated-owner-itself-do", &said)
+            }
+            ([_], Some(owner)) if paths.len() == 1 => {
+                TEXT.fill("stated-owner-do", &[said[0], said[1], ("component", owner)])
+            }
+            _ => TEXT.fill("stated-owners-do", &[("sections", &listed(&sections))]),
+        };
+        let components: Vec<Value> = paths
+            .iter()
+            .map(|(component, paths)| json!({"component": component, "paths": paths}))
+            .collect();
+        f.says(note, action)
+            .synced_by(json!({"components": components}))
+    }
+
+    fn of_code(&self, out: &mut Vec<(usize, FollowUp)>) -> Offered {
+        let mut offered = Offered::default();
+        let new = self.new_folders();
         for (folder, files) in &new {
             let linked = files.iter().all(|f| !self.holders_of_file(f).is_empty());
             let severity = if linked {
@@ -575,15 +741,12 @@ impl World {
             } else {
                 Severity::Warning
             };
-            let mut f = FollowUp::new("unmapped-code", severity, folder)
-                .says(
-                    TEXT.fill(
-                        "unmapped-code-note",
-                        &[("files", &listed(names_in(folder, files)))],
-                    ),
-                    offer(folder, "unmapped-code-do"),
-                )
-                .about(files.iter().cloned());
+            let note = TEXT.fill(
+                "unmapped-code-note",
+                &[("files", &listed(names_in(folder, files)))],
+            );
+            let f = FollowUp::new("unmapped-code", severity, folder).about(files.iter().cloned());
+            let mut f = self.offer(f, note, files, "unmapped-code-do", &mut offered);
             // A file more in the folder is the same question.
             f.parts = BTreeSet::from([folder.clone()]);
             out.push((0, f));
@@ -602,18 +765,17 @@ impl World {
         }
         for (folder, files) in loose {
             let target = if folder.is_empty() { "." } else { folder };
-            let mut f = FollowUp::new("unlinked-change", Severity::Warning, target)
-                .says(
-                    TEXT.fill(
-                        "unlinked-change-note",
-                        &[("files", &listed(names_in(folder, &files)))],
-                    ),
-                    offer(folder, "unlinked-change-do"),
-                )
+            let note = TEXT.fill(
+                "unlinked-change-note",
+                &[("files", &listed(names_in(folder, &files)))],
+            );
+            let f = FollowUp::new("unlinked-change", Severity::Warning, target)
                 .about(files.iter().cloned());
+            let mut f = self.offer(f, note, &files, "unlinked-change-do", &mut offered);
             f.parts = files.into_iter().collect();
             out.push((0, f));
         }
+        offered
     }
 
     // ---- the change's text ----
@@ -637,12 +799,21 @@ impl World {
         {
             return Vec::new();
         }
-        self.uncovered(doc, part, sentences)
+        let stating: Vec<String> = sentences
+            .iter()
+            .filter(|s| !only_points(s))
+            .cloned()
+            .collect();
+        self.uncovered(doc, part, &stating)
     }
 
-    fn of_text(&self, out: &mut Vec<(usize, FollowUp)>) {
+    fn of_text(&self, offered: &Offered, out: &mut Vec<(usize, FollowUp)>) {
         let mut bare: BTreeMap<&str, Vec<(String, Vec<String>)>> = BTreeMap::new();
         for ((doc, section), added) in &self.change.sections {
+            // The mapping somebody already offers would cover it.
+            if offered.sections.contains(&(doc.clone(), section.clone())) {
+                continue;
+            }
             let rest = self.bare_sentences(doc, section, added);
             if !rest.is_empty() {
                 bare.entry(doc).or_default().push((section.clone(), rest));
@@ -668,8 +839,8 @@ impl World {
 
     // ---- the design ----
 
-    fn of_design(&self, out: &mut Vec<(usize, FollowUp)>) {
-        self.of_stated_paths(out);
+    fn of_design(&self, offered: &Offered, out: &mut Vec<(usize, FollowUp)>) {
+        self.of_stated_paths(offered, out);
         for c in self.components() {
             if c.lost {
                 self.of_lost_component(c, out);
@@ -699,30 +870,21 @@ impl World {
     }
 
     fn of_lost_component(&self, c: &Component, out: &mut Vec<(usize, FollowUp)>) {
-        let named = match self.sets[c.set].store.epitaph(&c.key) {
-            Some(t) if !t.name.is_empty() => {
-                TEXT.fill("gone-requirement", &[("id", &c.key), ("name", &t.name)])
-            }
-            _ => c.key.clone(),
-        };
-        let mut f = FollowUp::new("dangling-reference", Severity::Error, &c.key).says(
-            TEXT.fill(
-                "lost-component-note",
-                &[("component", &named), ("paths", &listed(&c.paths))],
-            ),
-            TEXT.get("lost-component-do").into(),
-        );
-        f.parts = c.paths.iter().cloned().collect();
+        let mut f = lost_mapping(&self.sets[c.set].store, &c.key, &c.paths);
+        if self.files_of(c).is_empty() {
+            f.action = TEXT.get("lost-component-empty-do").into();
+            f = f.synced_by(json!({"unlink": [self.wire(c.set, &c.key)]}));
+        }
         out.push((c.set, f));
     }
 
-    fn of_stated_paths(&self, out: &mut Vec<(usize, FollowUp)>) {
+    fn of_stated_paths(&self, offered: &Offered, out: &mut Vec<(usize, FollowUp)>) {
         // A document names several paths for one component: one follow-up asks for all.
-        let mut open: BTreeMap<(usize, String), Vec<Stated>> = BTreeMap::new();
-        let mut missing: BTreeMap<(usize, String), Vec<Stated>> = BTreeMap::new();
+        let mut open: BTreeMap<(usize, String), Vec<&Stated>> = BTreeMap::new();
+        let mut missing: BTreeMap<(usize, String), Vec<&Stated>> = BTreeMap::new();
         for s in self.stated_paths() {
             match &s.found {
-                Some(path) if self.confirmed(path) => {}
+                Some(path) if self.confirmed(path) || offered.has(s) => {}
                 Some(_) => open
                     .entry((s.set, s.component.clone()))
                     .or_default()
@@ -756,8 +918,12 @@ impl World {
                         ],
                     ),
                 )
+                .synced_by(json!({"components": [
+                    {"component": self.wire(set, &component), "paths": paths},
+                ]}))
                 .excerpt(&stated[0].sentence)
-                .about(sections);
+                .about(sections)
+                .about(paths.iter().copied());
             f.parts = paths.into_iter().map(str::to_string).collect();
             out.push((set, f));
         }
@@ -883,6 +1049,9 @@ impl World {
     pub fn show(&self, item: &Item) -> Value {
         let store = &self.sets[item.set].store;
         let mut v = followups::spelled_out(store, &item.f).brief();
+        if item.before {
+            v["before"] = json!(true);
+        }
         if self.several() {
             v["id"] = json!(self.wire_id(item));
             v["setId"] = json!(self.sets[item.set].id);
@@ -911,6 +1080,146 @@ impl World {
     }
 }
 
+// The links and mappings of a set that stand on a node its graph no longer has, as an
+// edit's reply names them: under the ids `World::open` gives them, and without a look at
+// the files. Mirrors docs/compiler/follow-ups.md#edit-replies.
+pub fn orphans(store: &crate::store::Store) -> Vec<FollowUp> {
+    let mut out = Vec::new();
+    for (id, link) in &items::load_links(&store.out).0 {
+        let Some(req) = link.requirement.as_deref().filter(|_| link.implements()) else {
+            continue;
+        };
+        if store.graph.requirements.contains_key(store.resolve_id(req)) {
+            continue;
+        }
+        out.push(lost_link(store, id, link).about([req.to_string()]));
+    }
+    for (key, mapping) in &items::load_mappings(&store.out).0 {
+        if key.starts_with("ent:") && !store.graph.entities.contains_key(store.resolve_id(key)) {
+            out.push(lost_mapping(store, key, &mapping.paths));
+        }
+    }
+    out
+}
+
+// The files a link names, else its tests.
+fn files_named(link: &Link) -> String {
+    listed(if link.files.is_empty() {
+        link.paths()
+    } else {
+        link.files.keys().map(String::as_str).collect()
+    })
+}
+
+fn lost_link(store: &crate::store::Store, id: &str, link: &Link) -> FollowUp {
+    FollowUp::new("intent-gone", Severity::Error, id)
+        .says(
+            TEXT.fill(
+                "intent-gone-note",
+                &[
+                    ("place", &named_anchor(store, link)),
+                    ("files", &files_named(link)),
+                ],
+            ),
+            TEXT.get("intent-gone-do").into(),
+        )
+        .part(link.anchor().label())
+}
+
+fn lost_mapping(store: &crate::store::Store, key: &str, paths: &[String]) -> FollowUp {
+    let named = match store.epitaph(key) {
+        Some(t) if !t.name.is_empty() => {
+            TEXT.fill("gone-requirement", &[("id", key), ("name", &t.name)])
+        }
+        _ => key.to_string(),
+    };
+    let mut f = FollowUp::new("dangling-reference", Severity::Error, key).says(
+        TEXT.fill(
+            "lost-component-note",
+            &[("component", &named), ("paths", &listed(paths))],
+        ),
+        TEXT.get("lost-component-do").into(),
+    );
+    f.parts = paths.iter().cloned().collect();
+    f
+}
+
+// An anchor that is gone, with what the graph remembers of it.
+fn named_anchor(store: &crate::store::Store, link: &Link) -> String {
+    match link.anchor() {
+        Anchor::Requirement(id) => match store.epitaph(&id) {
+            Some(t) if !t.name.is_empty() => TEXT.fill(
+                "gone-requirement",
+                &[("id", &id), ("name", &crate::llm::truncate(&t.name, 120))],
+            ),
+            _ => id,
+        },
+        anchor => anchor.label(),
+    }
+}
+
+// The mappings the follow-ups about new code already offer, so nothing else repeats them.
+#[derive(Default)]
+struct Offered {
+    // By set, component, and path.
+    mappings: BTreeSet<(usize, String, String)>,
+    // The sections such a mapping would cover.
+    sections: BTreeSet<(String, String)>,
+}
+
+impl Offered {
+    fn key(s: &Stated) -> (usize, String, String) {
+        (
+            s.set,
+            s.component.clone(),
+            s.found.clone().unwrap_or_default(),
+        )
+    }
+
+    fn has(&self, s: &Stated) -> bool {
+        self.mappings.contains(&Self::key(s))
+    }
+
+    fn take(&mut self, world: &World, s: &Stated) {
+        self.mappings.insert(Self::key(s));
+        let title = world.docs[&s.doc]
+            .part(&s.section)
+            .map_or("", |p| p.title.as_str());
+        let named = world.entity_named(s.set, title).as_deref() == Some(s.component.as_str());
+        if named || s.component == place(&s.doc, Some(&s.section)) {
+            self.sections.insert((s.doc.clone(), s.section.clone()));
+        }
+    }
+}
+
+// Whether a sentence only sends the reader somewhere else, e.g. "See [receipts](r.md)."
+// It states nothing to implement.
+fn only_points(sentence: &str) -> bool {
+    let mut rest = String::new();
+    let mut links = 0;
+    let mut text = sentence;
+    while let Some((before, after)) = text.split_once('[') {
+        let Some((_, target)) = after.split_once("](") else {
+            break;
+        };
+        let Some((_, after)) = target.split_once(')') else {
+            break;
+        };
+        rest.push_str(before);
+        rest.push(' ');
+        links += 1;
+        text = after;
+    }
+    rest.push_str(text);
+    let words: Vec<String> = rest
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|w| !w.is_empty())
+        .map(str::to_lowercase)
+        .collect();
+    let sends = words.first().is_some_and(|w| w == "see") && words.len() <= 12;
+    sends || (links > 0 && words.len() <= 2)
+}
+
 // One target can be open under one kind for two reasons, e.g. a component whose mapping
 // matches nothing and whose stated path is missing. The first says it for both.
 fn joined(found: Vec<(usize, FollowUp)>) -> Vec<(usize, FollowUp)> {
@@ -932,10 +1241,17 @@ fn joined(found: Vec<(usize, FollowUp)>) -> Vec<(usize, FollowUp)> {
     out
 }
 
+// How many items each severity has. The ones that were open before the change are none
+// of its doing, so they count apart.
 pub fn counts(items: &[&Item]) -> Value {
     let mut v = json!({});
     for s in Severity::ALL {
-        v[s.name()] = json!(items.iter().filter(|i| i.f.severity == s).count());
+        let own = items.iter().filter(|i| i.f.severity == s && !i.before);
+        v[s.name()] = json!(own.count());
+    }
+    let before = items.iter().filter(|i| i.before).count();
+    if before > 0 {
+        v["before"] = json!(before);
     }
     v
 }

@@ -103,6 +103,7 @@ fn entry(name: &str) -> Value {
                     "intent": string,
                     "quote": string,
                     "files": strings,
+                    "tests": strings,
                 }), &["intent"]),
                 "refines": items("sync-refines", json!({
                     "from": string,

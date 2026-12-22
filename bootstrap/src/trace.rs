@@ -5,6 +5,7 @@ mod authority;
 mod candidates;
 mod change;
 mod components;
+mod edits;
 mod files;
 mod items;
 mod links;
@@ -26,6 +27,7 @@ pub use items::{named_nodes, Link};
 pub use lists::{all_follow_ups, dismiss, follow_ups};
 pub use meters::meters;
 pub use query::trace;
+pub use report::orphans;
 pub use settled::{linked_paths, settled, Linked, Settled};
 #[cfg(not(target_arch = "wasm32"))]
 pub use surface::{surface, Mark, ShownComponent, ShownLink, Spot, Surface};

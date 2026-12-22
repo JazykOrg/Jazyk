@@ -2805,7 +2805,7 @@ definitions:
       links: {type: array, items: {$ref: '#/definitions/linkItem'}}
       confirm:
         type: array
-        description: change, link ids, follow-up ids, or anchors
+        description: change, link ids, follow-up ids, anchors, or source files
         items: {type: string}
       components:
         type: array
@@ -2825,6 +2825,7 @@ definitions:
             intent: {type: string}
             quote: {type: string}
             files: {type: array, items: {type: string}}
+            tests: {type: array, items: {type: string}, description: 'A name, or path::name'}
           additionalProperties: false
       refines:
         type: array

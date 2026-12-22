@@ -5,7 +5,7 @@ use super::change::How;
 use super::components::Component;
 use super::files::is_test;
 use super::items::{place, Anchor};
-use super::links::Holder;
+use super::links::{overlap, Holder, Intent};
 use super::lists::strings;
 use super::report::Item;
 use super::resolve::relative;
@@ -36,6 +36,20 @@ struct Asked {
     unknown: Vec<(String, String)>,
     // The call names sections, so the reply has room for more of each.
     close: bool,
+    // The call names nothing, so it is about the change.
+    of_change: bool,
+    // The words of a query.
+    words: BTreeSet<String>,
+    // The links the reply already spelled out.
+    shown: BTreeSet<String>,
+}
+
+// What stands on text that is gone.
+#[derive(Default)]
+struct Removed {
+    // By set and id.
+    requirements: Vec<(usize, String)>,
+    links: Vec<String>,
 }
 
 impl Asked {
@@ -66,9 +80,11 @@ pub fn trace(at: &At, args: &Value) -> Result<Value, Refusal> {
     let paths = strings(&args["paths"]);
     let query = args["query"].as_str().unwrap_or_default().trim();
     let suggest = args["suggest"].as_bool() == Some(true);
-    let mut asked = Asked::default();
-    let of_change = paths.is_empty() && query.is_empty();
-    if of_change {
+    let mut asked = Asked {
+        of_change: paths.is_empty() && query.is_empty(),
+        ..Default::default()
+    };
+    if asked.of_change {
         for (doc, section) in world.change.sections.keys() {
             asked.section(doc, section);
         }
@@ -104,8 +120,17 @@ pub fn trace(at: &At, args: &Value) -> Result<Value, Refusal> {
     let files = asked.files.get(f..f_end).unwrap_or_default().to_vec();
 
     let mut v = json!({"change": world.change_line()});
+    if !query.is_empty() && asked.sections.is_empty() && asked.components.is_empty() {
+        v["note"] = json!(TEXT.fill("matches-nothing", &[("query", query)]));
+    }
     if !sections.is_empty() {
         v["documents"] = world.documents(&sections, suggest, &mut asked);
+    }
+    if s == 0 {
+        let removed = world.removed_text(&asked);
+        if !removed.is_empty() {
+            v["removed"] = json!(removed);
+        }
     }
     if !files.is_empty() {
         let list: Vec<Value> = files
@@ -114,7 +139,9 @@ pub fn trace(at: &At, args: &Value) -> Result<Value, Refusal> {
             .collect();
         v["files"] = json!(list);
     }
-    if !asked.components.is_empty() {
+    // A change touches the sections and files of many components, and says little about
+    // any of them.
+    if !asked.components.is_empty() && !asked.of_change {
         let cards: Vec<Value> = asked
             .components
             .iter()
@@ -145,7 +172,7 @@ pub fn trace(at: &At, args: &Value) -> Result<Value, Refusal> {
     let about: Vec<&Item> = all
         .iter()
         .filter(|i| {
-            if of_change {
+            if asked.of_change {
                 i.change
             } else {
                 asked.scopes.iter().any(|s| World::concerns(&i.f, s))
@@ -188,6 +215,7 @@ impl World {
                         }
                     }
                 }
+                Err(_) if self.ask_removed(bare, asked) => {}
                 Err(why) => asked
                     .unknown
                     .push((name.into(), why.repair.unwrap_or_default())),
@@ -230,6 +258,9 @@ impl World {
             asked.scopes.push(path);
             return;
         }
+        if self.ask_removed(&path, asked) {
+            return;
+        }
         if let Ok(doc) = self.find_doc(plain) {
             return self.ask(&doc, asked);
         }
@@ -241,6 +272,100 @@ impl World {
         }
         let near = self.nearest_path(&path).unwrap_or_default();
         asked.unknown.push((name.into(), near));
+    }
+
+    // Whether a name is a section or a document that is gone and that something still
+    // stands on.
+    fn ask_removed(&self, name: &str, asked: &mut Asked) -> bool {
+        let held = self
+            .removed()
+            .into_keys()
+            .any(|at| at == name || at.starts_with(&format!("{name}#")));
+        if held {
+            asked.scopes.push(name.to_string());
+        }
+        held
+    }
+
+    // The sections that are gone while the graph or a link still names them. A document
+    // that is gone goes by its path.
+    fn removed(&self) -> BTreeMap<String, Removed> {
+        let mut out: BTreeMap<String, Removed> = BTreeMap::new();
+        let at = |doc: &str, section: Option<&str>| {
+            let known = self.docs.contains_key(doc);
+            place(doc, section.filter(|_| known))
+        };
+        for ((doc, section), stated) in self.outdated() {
+            if !self.docs.get(doc).is_some_and(|d| d.has(section)) {
+                let held = out.entry(at(doc, Some(section))).or_default();
+                held.requirements.extend(stated.iter().cloned());
+            }
+        }
+        for (set, id, link) in self.links().filter(|(_, _, l)| l.implements()) {
+            let Some(doc) = link.doc.as_deref() else {
+                continue;
+            };
+            if self.state(set, id, link).intent == Intent::Gone {
+                let held = out.entry(at(doc, link.section.as_deref())).or_default();
+                held.links.push(id.clone());
+            }
+        }
+        out
+    }
+
+    // The removed text of a reply: what the change took away, else what the call named.
+    fn removed_text(&self, asked: &Asked) -> Vec<Value> {
+        let of_change = |at: &str| {
+            let below = format!("{at}#");
+            let mut dropped = self.change.dropped.iter();
+            dropped.any(|d| d == at || (!at.contains('#') && d.starts_with(&below)))
+        };
+        let named = |at: &str| {
+            asked
+                .scopes
+                .iter()
+                .any(|s| s == at || at.starts_with(&format!("{s}#")))
+        };
+        self.removed()
+            .into_iter()
+            .filter(|(at, _)| {
+                if asked.of_change {
+                    of_change(at)
+                } else {
+                    named(at)
+                }
+            })
+            .take(TRACE_SECTIONS)
+            .map(|(at, held)| {
+                let key = if at.contains('#') {
+                    "section"
+                } else {
+                    "document"
+                };
+                let mut v = json!({key: at});
+                if !held.requirements.is_empty() {
+                    v["requirements"] = self.stated_list(&held.requirements, TRACE_SECTIONS);
+                }
+                if !held.links.is_empty() {
+                    v["links"] = json!(held.links);
+                }
+                v
+            })
+            .collect()
+    }
+
+    // Requirements as a section lists them.
+    fn stated_list(&self, ids: &[(usize, String)], room: usize) -> Value {
+        ids.iter()
+            .take(room)
+            .filter_map(|(set, id)| {
+                let r = self.sets[*set].store.graph.requirements.get(id)?;
+                Some(json!({
+                    "id": self.wire(*set, id),
+                    "statement": truncate(&r.statement, QUOTED),
+                }))
+            })
+            .collect()
     }
 
     fn ask_id(&self, kind: &str, id: &str, asked: &mut Asked) -> bool {
@@ -387,6 +512,7 @@ impl World {
                 }
             }
         }
+        asked.words = words;
     }
 
     // ---- the documents ----
@@ -394,8 +520,6 @@ impl World {
     fn documents(&self, sections: &[(String, String)], suggest: bool, asked: &mut Asked) -> Value {
         let mut order: Vec<&String> = Vec::new();
         let mut by_doc: BTreeMap<&String, Vec<Value>> = BTreeMap::new();
-        // A link that stands for several of these sections is spelled out once.
-        let mut shown: BTreeSet<String> = BTreeSet::new();
         let mut history: BTreeMap<&String, Vec<Commit>> = BTreeMap::new();
         let close = asked.close || sections.len() <= 3;
         for (doc, section) in sections {
@@ -405,8 +529,8 @@ impl World {
             if !order.contains(&doc) {
                 order.push(doc);
             }
-            let mut v = self.section(doc, part, close, &mut shown, asked);
-            if suggest && v["uncovered"].is_number() {
+            let mut v = self.section(doc, part, close, asked);
+            if suggest && v["unlinkedSentences"].is_number() {
                 let past = history.entry(doc).or_insert_with(|| self.history_of(doc));
                 let files = self.candidate_files(part, past);
                 if !files.is_empty() {
@@ -428,60 +552,59 @@ impl World {
             .collect()
     }
 
-    fn section(
-        &self,
-        doc: &str,
-        part: &Part,
-        close: bool,
-        shown: &mut BTreeSet<String>,
-        asked: &mut Asked,
-    ) -> Value {
+    fn section(&self, doc: &str, part: &Part, close: bool, asked: &mut Asked) -> Value {
         let at = place(doc, Some(&part.section));
+        let key = (doc.to_string(), part.section.clone());
         let mut v = json!({"section": at, "title": part.title});
-        if self
-            .change
-            .sections
-            .contains_key(&(doc.to_string(), part.section.clone()))
-        {
-            v["changed"] = json!(true);
+        if let Some(how) = self.change.how(doc, &part.section) {
+            v["changed"] = json!(how.name());
+            if how == How::Edited {
+                let (edits, more) = self.edits(doc, part);
+                if !edits.is_empty() {
+                    v["edits"] = json!(edits);
+                }
+                if more > 0 {
+                    v["moreEdits"] = json!(more);
+                }
+            }
         }
-        let stated = self.requirements_at(doc, &part.section);
         let room = if close {
             TRACE_SECTIONS
         } else {
             TRACE_REQUIREMENTS
         };
-        if !stated.is_empty() {
-            v["requirements"] = stated
-                .iter()
-                .take(room)
-                .filter_map(|(set, id)| {
-                    let r = self.sets[*set].store.graph.requirements.get(id)?;
-                    Some(json!({
-                        "id": self.wire(*set, id),
-                        "statement": truncate(&r.statement, QUOTED),
-                    }))
-                })
-                .collect();
-            if stated.len() > room {
-                v["moreRequirements"] = json!(stated.len() - room);
+        let stated = self.requirements_at(doc, &part.section);
+        let listed = self.worth_listing(stated, &key, asked);
+        if !listed.is_empty() {
+            v["requirements"] = self.stated_list(&listed, room);
+        }
+        let more = stated.len() - listed.len().min(room);
+        if more > 0 {
+            v["moreRequirements"] = json!(more);
+        }
+        if let Some(gone) = self.outdated().get(&key) {
+            v["outdated"] = self.stated_list(gone, room);
+            if gone.len() > room {
+                v["moreOutdated"] = json!(gone.len() - room);
             }
         }
         let links: Vec<Value> = self
             .holders_at(doc, &part.section)
             .iter()
-            .map(|h| self.holder(h, &at, shown))
+            .map(|h| self.holder(h, &at, &mut asked.shown))
             .collect();
         if !links.is_empty() {
             v["links"] = json!(links);
         }
         let rest = self.bare_sentences(doc, &part.section, &part.sentences);
         if !rest.is_empty() {
-            v["uncovered"] = json!(rest.len());
+            v["unlinkedSentences"] = json!(rest.len());
         }
         let carried: Vec<&Component> = self
             .components()
             .iter()
+            // A section that is a component of its own says so by its name.
+            .filter(|c| c.id != at)
             .filter(|c| {
                 c.stated.iter().any(|(d, s)| d == doc && *s == part.section)
                     || stated.iter().any(|(set, id)| {
@@ -517,6 +640,33 @@ impl World {
         v
     }
 
+    // The requirements of a section a reply lists. In the change they are the ones that
+    // quote an edited sentence. The ones a query matches come first.
+    fn worth_listing(
+        &self,
+        stated: &[(usize, String)],
+        at: &(String, String),
+        asked: &Asked,
+    ) -> Vec<(usize, String)> {
+        let mut out = stated.to_vec();
+        if asked.of_change {
+            let edited = self.change.sections.get(at).map_or(&[][..], Vec::as_slice);
+            out.retain(|(set, id)| {
+                let quotes = self.quotes_of(*set, id);
+                edited.iter().any(|s| quotes.iter().any(|q| overlap(q, s)))
+            });
+        }
+        if !asked.words.is_empty() {
+            out.sort_by_key(|(set, id)| {
+                let r = self.sets[*set].store.graph.requirements.get(id);
+                let text = r.map(|r| r.statement.to_lowercase()).unwrap_or_default();
+                let held = asked.words.iter().filter(|w| text.contains(w.as_str()));
+                std::cmp::Reverse(held.count())
+            });
+        }
+        out
+    }
+
     // A link or a ledger row as a section lists it: whole the first time, by its id after.
     fn holder(&self, holder: &Holder, here: &str, shown: &mut BTreeSet<String>) -> Value {
         match holder {
@@ -549,7 +699,7 @@ impl World {
                             if let Some(name) = &t.name {
                                 one["name"] = json!(name);
                             }
-                            if let (Some(result), source) = self.result_of(t) {
+                            if let (Some(result), source) = self.result_of(&state, t) {
                                 one["result"] = json!(result);
                                 if source.as_deref() == Some("jazyk") {
                                     one["source"] = json!("jazyk");
@@ -645,11 +795,8 @@ impl World {
 
     fn file(&self, path: &str, suggest: bool, asked: &mut Asked) -> Value {
         let mut v = json!({"path": path});
-        match self.change.files.get(path) {
-            Some(How::Added) => v["changed"] = json!("added"),
-            Some(How::Edited) => v["changed"] = json!("edited"),
-            Some(How::Deleted) => v["changed"] = json!("deleted"),
-            None => {}
+        if let Some(how) = self.change.files.get(path) {
+            v["changed"] = json!(how.name());
         }
         if is_test(path) {
             v["test"] = json!(true);
@@ -669,7 +816,9 @@ impl World {
                             "status": state.status().name(),
                         });
                         if let Some(q) = &link.quote {
-                            one["quote"] = json!(truncate(q, QUOTED));
+                            if !asked.shown.contains(id) {
+                                one["quote"] = json!(truncate(q, QUOTED));
+                            }
                         }
                         one
                     }
@@ -693,6 +842,11 @@ impl World {
         if let Some(c) = self.owner(path) {
             v["component"] = json!(self.wire(c.set, &c.id));
             asked.component(c);
+        } else if holders.is_empty() && !is_test(path) {
+            let named = self.named_in(path);
+            if !named.is_empty() {
+                v["namedIn"] = json!(named.iter().take(RELATED).collect::<Vec<_>>());
+            }
         }
         if suggest && holders.is_empty() && !is_test(path) {
             let sections = self.candidate_sections(path);
@@ -727,6 +881,19 @@ impl World {
             .filter(|(_, ids)| !ids.is_empty())
             .map(|(at, ids)| (at, ids.len()))
             .collect();
+        // Then the ones linked to its files.
+        for (set, id, link) in self.links().filter(|(_, _, l)| l.implements()) {
+            let state = self.state(set, id, link);
+            let own = link.paths().iter().any(|p| {
+                self.owner(state.now(p))
+                    .is_some_and(|o| o.set == c.set && o.key == c.key)
+            });
+            if let Some(at) = state.place().filter(|_| own) {
+                if !intent.iter().any(|(held, _)| *held == at) {
+                    intent.push((at, 0));
+                }
+            }
+        }
         intent.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
         if !intent.is_empty() {
             v["intent"] = intent
@@ -743,7 +910,10 @@ impl World {
                 v[key] = json!(ids);
             }
         }
-        v["findings"] = json!(self.findings_on(c, all));
+        let open = self.findings_on(c, all);
+        if open > 0 {
+            v["openFollowUps"] = json!(open);
+        }
         v
     }
 

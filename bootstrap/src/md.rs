@@ -268,6 +268,7 @@ pub fn split_sentences(text: &str) -> Vec<&str> {
                         c.is_uppercase()
                             || c.is_ascii_digit()
                             || matches!(c, '"' | '\'' | '(' | '[' | '`' | '«')
+                            || opens_with_name(&text[..at], &text[chars[j].0..])
                     }));
             if boundary {
                 let end = chars.get(j).map_or(text.len(), |(b, _)| *b);
@@ -287,6 +288,17 @@ pub fn split_sentences(text: &str) -> Vec<&str> {
         out.push(text[s..].trim_end());
     }
     out
+}
+
+// Whether a sentence opens with a name that keeps its small first letter, e.g. iCalendar.
+// After an abbreviation such a name stands inside a sentence.
+fn opens_with_name(before: &str, after: &str) -> bool {
+    let word = after.split_whitespace().next().unwrap_or_default();
+    let named = word.starts_with(|c: char| c.is_lowercase())
+        && word.chars().skip(1).any(char::is_uppercase);
+    let last = before.split_whitespace().next_back().unwrap_or_default();
+    let last = last.trim_start_matches(|c: char| !c.is_alphanumeric());
+    named && !matches!(last, "e.g" | "i.e" | "cf" | "vs" | "etc" | "approx")
 }
 
 // The sentences a section's own text states: each paragraph, list item, and table row
@@ -736,6 +748,42 @@ mod crlf_tests;
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_sentence_can_open_with_a_name_in_small_letters() {
+        let split = super::split_sentences;
+        assert_eq!(
+            split("The export writes a file. iCalendar is its format. It has no time zone."),
+            [
+                "The export writes a file.",
+                "iCalendar is its format.",
+                "It has no time zone."
+            ]
+        );
+        for whole in [
+            "It runs on a desktop, e.g. macOS or Windows.",
+            "It reads 2.5 files. and goes on",
+        ] {
+            assert_eq!(split(whole), [whole]);
+        }
+    }
+
+    // A paragraph, list items, and table rows are cut apart, and code states nothing.
+    #[test]
+    fn the_sentences_of_a_section_leave_its_marks_and_its_code_out() {
+        let raw = "## Alerts\n\nAn alert rings once.\nIt stops\nafter a minute.\n\n- One tone.\n2. A quiet mode.\n\n```\nring()\n```\n\n| Tone | Use |\n|---|---|\n| low | night |\n";
+        assert_eq!(
+            super::sentences(raw),
+            [
+                "An alert rings once.",
+                "It stops after a minute.",
+                "One tone.",
+                "A quiet mode.",
+                "| Tone | Use |",
+                "| low | night |",
+            ]
+        );
+    }
+
     #[test]
     fn source_locations_stay_within_their_section() {
         let text = "# Rules\n\n## First\n\nUse blue. Use #1E40AF.\n\n## Second\n\nUse blue.\nUse #1E40AF.\n";

@@ -3,6 +3,7 @@ use crate::store::{Commit, EditPolicy, Op, Store};
 use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 
+mod changes;
 mod settled;
 
 const CONFIG: &str = "version = 1\n\n[[sets]]\nid = \"app\"\nname = \"App\"\ndocs = [\"docs/**/*.md\"]\nroots = [\"docs/product.md\"]\n";
@@ -246,11 +247,18 @@ fn a_link_reads_current_until_one_of_its_sides_moves() {
     assert_eq!(status(), "current");
     s.commit("linked");
 
-    // Code changes without a change of intent all the time.
+    // An edit of the code asks once whether both still agree, and an older one never.
     s.write("src/calendar/reminders.py", "LEAD = 10  # minutes\n");
     assert_eq!(status(), "code-changed");
-    assert_eq!(s.open("change"), Vec::<String>::new());
-    s.git(&["checkout", "-q", "--", "src"]);
+    assert_eq!(
+        s.open("change"),
+        ["f:code-changed:src/calendar/reminders.py"]
+    );
+    s.commit("tidied");
+    assert_eq!(status(), "code-changed");
+    assert_eq!(s.open("project").len(), 2, "{:?}", s.open("project"));
+    s.write("src/calendar/reminders.py", "LEAD = 10\n");
+    s.commit("as it was");
 
     s.edit("docs/product.md", "ten minutes", "five minutes");
     assert_eq!(status(), "intent-changed");
@@ -522,8 +530,12 @@ fn a_dry_run_and_a_call_without_arguments_write_nothing() {
         "components": {"component": "architecture.md#calendar", "paths": ["src/calendar"]},
         "dryRun": true,
     }));
-    assert_eq!(v["dryRun"], true);
-    assert_eq!(v["recorded"], json!({"components": 1, "links": 1}), "{v}");
+    assert_eq!(
+        v["wouldRecord"],
+        json!({"components": 1, "links": 1}),
+        "{v}"
+    );
+    assert!(v.get("recorded").is_none(), "{v}");
     let mut left = Vec::new();
     for entry in std::fs::read_dir(s.root.join(".jazyk")).unwrap().flatten() {
         left.push(entry.file_name().to_string_lossy().to_string());
@@ -835,7 +847,7 @@ fn a_requirement_joins_the_trace_of_its_section() {
     assert_eq!(section["requirements"][0]["id"], json!(req), "{v}");
     assert_eq!(section["links"][0]["requirement"], json!(req), "{v}");
     // The link covers the sentence the requirement quotes, and not the other one.
-    assert_eq!(section["uncovered"], 1, "{v}");
+    assert_eq!(section["unlinkedSentences"], 1, "{v}");
     // Deleting it leaves the link standing for nothing, and says what it was.
     s.graph(vec![Op::DeleteRequirement {
         id: req.clone(),
@@ -889,9 +901,29 @@ fn a_row_of_the_ledger_reads_as_a_link() {
     let intent = &v["files"][0]["intent"][0];
     assert_eq!(intent["requirement"], json!(req), "{v}");
     assert_eq!(intent["section"], REMINDERS, "{v}");
-    // The ledger's own workflow confirms it, not the trace.
+    // Its code changed: one question per file, and the answer is a link beside the row.
+    s.commit("bound");
+    s.write("src/calendar/reminders.py", "LEAD = 10  # minutes\n");
+    let edited = "f:code-changed:src/calendar/reminders.py".to_string();
+    assert_eq!(s.open("change"), std::slice::from_ref(&edited));
+    let v = s.sync(json!({"confirm": "change"}));
+    assert_eq!(v["recorded"], json!({"confirmed": 1}), "{v}");
+    assert_eq!(v["confirmed"], json!([REMINDERS]), "{v}");
+    let v = s.trace(json!({"paths": ["src/calendar/reminders.py"]}));
+    let intent = v["files"][0]["intent"].as_array().unwrap();
+    assert_eq!(intent.len(), 1, "{v}");
+    assert_eq!(intent[0]["status"], "current", "{v}");
+    assert!(intent[0]["link"].is_string(), "{v}");
+    // The row itself stays as the ledger wrote it.
+    let ledger = crate::gen::Ledger::load(&s.out());
+    assert_eq!(ledger.requirements[&req].files, files);
+    // By its id it can be confirmed too, e.g. after its text changed.
+    s.sync(json!({"unlink": [intent[0]["link"]]}));
+    let v = s.sync(json!({"confirm": [edited]}));
+    assert_eq!(v["recorded"], json!({"confirmed": 1}), "{v}");
+    s.sync(json!({"unlink": [req]}));
     let v = s.sync(json!({"confirm": [req]}));
-    assert_eq!(v["rejected"].as_array().map(Vec::len), Some(1), "{v}");
+    assert_eq!(v["recorded"], json!({"confirmed": 1}), "{v}");
 }
 
 // ---- meters ----

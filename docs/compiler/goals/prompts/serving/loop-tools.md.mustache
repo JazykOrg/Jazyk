@@ -7,19 +7,19 @@ section of an argument starts with its tool's name.
 This is a fragment bundle.
 -->
 <!-- trace -->
-Show what connects documents and code, in both directions. For a document or a section: the files and tests that implement it and the component that owns them. For a source file or folder: the sections it is for. Without arguments: everything this branch and working tree changed. Call it before changing a file to learn what the file is for. Reads only, needs no compile.
+Show what connects documents and code, in both directions. For a document or a section: the files and tests that implement it and the component that owns them. For a source file or folder: the sections it is for. Without arguments: everything this branch and working tree changed. Call it before changing a file to learn what the file is for. It does not find contradictions: read the text around the section you change. Reads only, needs no compile.
 
 <!-- trace-paths -->
 Documents, sections as `doc.md#section`, source files, folders, or ids. A short section name works when it is the only match.
 
 <!-- trace-query -->
-A topic: finds sections by their text, and requirements and components in the graph.
+A topic, in the words the documents use: finds sections by their text, and requirements and components in the graph. It matches words, not meaning.
 
 <!-- trace-suggest -->
 Add candidate files to sections without code, and candidate sections to files without intent, from git history and names.
 
 <!-- sync -->
-Record what your change did, and see what it left open. Link the sections you implemented to their files and tests, map a component to its folders, confirm the links whose code still implements the text. One call at the end of the work is enough. Without arguments it only reports. Nothing here blocks: a wrong item comes back with its repair and the others are recorded. Runs no compile.
+Record what your change did, and see what it left open. Link the sections you implemented to their files and tests, map a component to its folders, confirm the links whose code still implements the text. One call before you finish is enough; long work gains from one after each finished part. Without arguments it only reports. Nothing here blocks: a wrong item comes back with its repair and the others are recorded. It writes small files under .jazyk/: commit them with your change. Runs no compile.
 
 <!-- sync-links -->
 What implements what. Files and tests are added to the link the section already has.
@@ -31,16 +31,16 @@ What implements what. Files and tests are added to the link the section already 
 One sentence of the section, verbatim, when the code implements only that.
 
 <!-- sync-tests -->
-Tests that check it, with the result of your own run.
+Tests that check it, with the result of your own run. A name is optional; when given, it is the name the file writes.
 
 <!-- sync-confirm -->
-`change` confirms every link whose code you changed. Otherwise link ids, follow-up ids, or sections you checked.
+`change` says that the code you edited still does what every section it is linked to says, and that the linked tests pass. When one of those sections no longer holds, name the others instead: link ids, sections, files, or follow-up ids.
 
 <!-- sync-components -->
 Which source paths a component owns: an entity id or a design section, and globs or folders.
 
 <!-- sync-unlink -->
-Link ids, sections, or components to unlink. With `files`, only those files.
+Link ids, sections, or components to unlink. With `files` or `tests`, only those; a test as `path::name`.
 
 <!-- sync-refines -->
 A design section and the section it elaborates, when the text does not link them.
@@ -55,10 +55,10 @@ Text for a document a person owns. It waits for their answer. With `old_text` it
 Sections you wrote yourself in a document a person owns.
 
 <!-- sync-dry-run -->
-Say what would be recorded and write nothing.
+Say what would be recorded and what would stay open, and write nothing.
 
 <!-- follow-ups -->
-List what is broken or open between documents, graph, and code, the worst first, each with one action that repairs it. By default only what this change left open. Follow-ups are advice: none of them stops your work.
+List what is broken or open between documents, graph, and code, the worst first, each with one action that repairs it, and the call when there is only one. Linking, mapping, confirming, and unlinking are `sync` arguments. By default only what this change left open. Follow-ups are advice: none of them stops your work.
 
 <!-- follow-ups-scope -->
 `change` (default), `project`, or a document, section, source file, folder, or id.
@@ -79,7 +79,7 @@ The follow-up's id.
 Take the decision back.
 
 <!-- revert -->
-Undo one of your graph edits: put back the nodes it changed. Nodes that changed again since then stay. Documents and code revert through git.
+Undo one of your graph edits: put back the nodes it changed. Nodes that changed again since then stay. When the edit also wrote a sentence into a document, git restores the document: this brings back only the graph.
 
 <!-- revert-generation -->
 The `generation` the edit's reply gave.

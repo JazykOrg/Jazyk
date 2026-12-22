@@ -290,12 +290,15 @@ diagnostic remains after it, `0` otherwise.
 
 #### Strict check
 
-`jazyk check --strict [--base REF] [--json]` checks the
+`jazyk follow-ups --strict [--base REF] [--json]` checks the
 [change](../compiler/trace.md#the-change) instead. It runs no session, calls no model,
-and writes nothing.
+and writes nothing, so it is free. `jazyk check --strict` is another name for it. Plain
+`jazyk check` compiles.
 
-- It prints the [follow-ups](../compiler/follow-ups.md) of the change and exits `1` when
-  one is an `error` or a `warning`. It exits `0` otherwise, `info` items included.
+- It prints the errors and warnings among the [follow-ups](../compiler/follow-ups.md) of
+  the change and exits `1` when there is one. It exits `0` otherwise.
+- A follow-up that was open [before the
+  change](../compiler/follow-ups.md#reading-follow-ups) does not count.
 - `--base` names the branch or commit to compare with, e.g. the target branch of a
   review. A CI checkout needs the history back to it.
 - It does not ask for a current graph. A project that compiles rarely can use it.
@@ -584,10 +587,12 @@ The meters say how far each part of the project is, without starting work:
 
 - `extraction`: the share of sections the graph reflects
   ([coverage](../compiler/compilation.md#coverage)).
-- `links`: the [trace](../compiler/trace.md) links that are current, those to review
-  because their text or code changed since, those broken because they name something
-  gone, and those on a suggestion nobody answered. A ledger row no link repeats counts as
-  one ([existing bindings](../compiler/trace.md#existing-bindings)). Left out while the
+- `links`: the [trace](../compiler/trace.md) links that are current, those to review,
+  those broken because they name something gone, and those on a suggestion nobody
+  answered. A link is to review when its text changed, or when the
+  [change](../compiler/trace.md#the-change) edited its code. Each one has a follow-up. A
+  ledger row no link repeats counts as one
+  ([existing bindings](../compiler/trace.md#existing-bindings)). Left out while the
   project has none.
 - `backlog`: what the compiler still has to judge and to restructure
   ([background](../compiler/follow-ups.md#background)). Left out when empty.
@@ -824,9 +829,10 @@ sections it is for. Without a path it shows the current
 
 ```
 $ jazyk trace src/calendar/reminder.go
-change against origin/main: 1 section, 0 files
+change against origin/main: 1 section, 0 source files
 
-src/calendar/reminder.go  ent:calendar
+src/calendar/reminder.go
+  part of ent:calendar
   docs/calendar.md#/calendar/reminders  intent-changed  lnk:calendar-reminders-1f0c2a9b
 
 ent:calendar (Calendar)  src/calendar/**
@@ -836,8 +842,15 @@ follow-ups: 1 warning
   warning  f:intent-changed:lnk:calendar-reminders-1f0c2a9b
            docs/calendar.md#/calendar/reminders changed and its code did not: src/calendar/reminder.go
            “Reminders fire ten minutes before the event starts.”
-           → check the code against the text, then sync confirm this id, or change the code
+           → check the code against the text, then confirm this id, or change the code
+           $ jazyk sync --confirm lnk:calendar-reminders-1f0c2a9b
 ```
+
+A follow-up with a `call` prints it as a command after `$`
+([what a follow-up is](../compiler/follow-ups.md#what-a-follow-up-is)). Below the list
+stand the command that links code, when an item without a command asks for a link, and the
+one that dismisses an item. The commands [`sync`](#jazyk-sync) and
+[`follow-ups`](#jazyk-follow-ups) print the same way.
 
 Paths are read from the folder the command runs in. Exit `0`, or `2` when a path names
 nothing.
@@ -850,21 +863,35 @@ nothing.
 - `--link INTENT=FILE[,FILE...]`: link a section, a document, or a requirement to files.
   Repeatable. A test file is recorded as a test.
 - `--component COMPONENT=GLOB[,GLOB...]`: map a component to source paths. Repeatable.
-- `--confirm change|ID`: confirm the links whose code changed, or one link, anchor, or
-  follow-up. Repeatable.
+- `--confirm change|ID|FILE`: confirm the links whose code the change edited, or one
+  link, anchor, or follow-up, or every link of a file. Repeatable.
 - `--unlink ID`: remove a link or a mapping. Repeatable.
-- `--input FILE`: the tool's arguments as YAML or JSON, for quotes, tests, and
-  requirements. `-` reads standard input. It combines with the options above.
+- `--input FILE`: the tool's arguments as YAML or JSON, for quotes, test names and
+  results, suggestions, and requirements. `-` reads standard input. It combines with the
+  options above.
 - `--dry-run`: report what would be recorded and write nothing.
 - `--base REF`, `--json`.
 
 ```
 $ jazyk sync --link 'docs/calendar.md#reminders=src/calendar/reminder.go' --confirm change
-change against origin/main: 2 sections, 5 files
-recorded: 1 link, 3 confirmed
+recorded in .jazyk/, commit it with your change: 1 link, 1 confirmed
+confirmed: docs/calendar.md#/calendar/attendees
+change against origin/main: 2 sections, 5 source files
 follow-ups: 1 warning, 2 info
   ...
-background: 2 sections to extract, 11 to judge
+left for the compiler, nothing for you to do: 2 sections to extract, 1 outdated fact
+```
+
+An input file with a quote, a named test, and its result:
+
+```yaml
+links:
+  - intent: docs/calendar.md#/calendar/attendees
+    quote: The editor expands each group into its members.
+    files: [src/calendar/attendees.go]
+    tests:
+      - {path: src/calendar/attendees_test.go, name: TestExpandGroups, result: pass}
+confirm: change
 ```
 
 Exit `0`. Exit `1` when an item was rejected; the valid ones are recorded. A usage error
@@ -872,11 +899,12 @@ is `2`.
 
 ### jazyk follow-ups
 
-`jazyk follow-ups [path] [--all] [--kind KIND[,KIND...]] [--severity LEVEL] [--base REF]
-[--json]` lists what the change left open
+`jazyk follow-ups [path] [--all] [--kind KIND[,KIND...]] [--severity LEVEL] [--strict]
+[--base REF] [--json]` lists what the change left open
 ([reading follow-ups](../compiler/follow-ups.md#reading-follow-ups)). `--all` lists the
-whole project's. A path lists the ones about that document, file, or folder. Exit `0`
-whatever it finds; [`jazyk check --strict`](#strict-check) is the gate.
+whole project's. A path lists the ones about that document, file, or folder. Questions
+and proposals that wait for a person get a line of their own. Exit `0` whatever it finds.
+With `--strict` it is the gate of a change ([strict check](#strict-check)).
 
 ### jazyk dismiss
 

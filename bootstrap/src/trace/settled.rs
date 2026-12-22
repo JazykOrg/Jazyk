@@ -194,7 +194,7 @@ impl World {
                     Some(LinkedTest {
                         path: in_deliverable(&t.path)?,
                         name: t.name.clone(),
-                        result: self.result_of(t).0,
+                        result: self.result_of(&state, t).0,
                     })
                 })
                 .collect(),

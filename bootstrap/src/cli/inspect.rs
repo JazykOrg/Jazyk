@@ -649,15 +649,15 @@ pub fn run_preview(args: &[String], opts: &Options) -> i32 {
     }
 }
 
-// The store with the documents on disk synced in, the control plane, and the board
-// derived from them: what `preview` and `explain` read. Nothing is committed.
+// The store read against the documents on disk, the control plane, and the board derived
+// from them: what `preview` and `explain` read. Nothing is written.
 pub(super) fn board_from_disk(
     proj: &Project,
     out: &std::path::Path,
 ) -> (Store, crate::control::Control, crate::board::Board) {
     let mut store = Store::load(out);
     let (parsed, _) = reconcile::parse_all(proj);
-    store.sync_docs(&parsed);
+    store.sync_docs_in_memory(&parsed);
     let control = crate::control::Control::load(proj, out);
     let board = crate::board::Board::derive(&store, proj, &control);
     (store, control, board)

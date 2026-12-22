@@ -175,6 +175,49 @@ pub fn is_test(path: &str) -> bool {
             .any(|folder| named(folder, &["spec", "specs", "e2e"]))
 }
 
+// Whether a test file holds a test of this name, as the file writes it or as its runner
+// reports it: `TestGroups::test_expand[two]`, `TestExpand/two_groups`, or
+// `groups > expands each member`. Mirrors docs/compiler/trace.md#sync.
+pub fn names_test(text: &str, name: &str) -> bool {
+    let name = name.trim();
+    // A runner adds the case it ran: a parameter, or a number of its own.
+    let bare = match name.find(['[', '(']) {
+        Some(at) if at > 0 => name[..at].trim_end(),
+        _ => name,
+    };
+    let bare = match bare.rsplit_once("::") {
+        Some((test, case)) if case.starts_with("case") => test,
+        _ => bare,
+    };
+    let last = |separator: &str| bare.rsplit(separator).next().unwrap_or(bare).trim();
+    let mut names = vec![name, bare];
+    names.extend(["::", " > ", " \u{203a} ", "#", ".", "/"].map(last));
+    // A Go subtest writes its own name in words.
+    names.extend(bare.split_once('/').map(|(test, _)| test));
+    // A runner joins a group and a test with a space.
+    let words: Vec<&str> = bare.split(' ').collect();
+    let joined: Vec<String> = (1..=words.len() / 2)
+        .map(|n| words[n..].join(" "))
+        .collect();
+    names.extend(joined.iter().map(String::as_str));
+    let plain = text.replace('\\', "");
+    names
+        .into_iter()
+        .filter(|n| !n.is_empty())
+        .any(|n| holds_name(text, n) || holds_name(&plain, n))
+}
+
+// Whether a text holds a name that is not part of a longer one.
+fn holds_name(text: &str, name: &str) -> bool {
+    let inside = |c: Option<char>| c.is_some_and(|c| c.is_alphanumeric() || c == '_');
+    let (first, last) = (name.chars().next(), name.chars().next_back());
+    text.match_indices(name).any(|(at, _)| {
+        let (before, after) = (&text[..at], &text[at + name.len()..]);
+        !(inside(first) && inside(before.chars().next_back())
+            || inside(last) && inside(after.chars().next()))
+    })
+}
+
 // The words of a name: split at punctuation and at the humps of a camel case name, in
 // lowercase.
 pub fn words(text: &str) -> Vec<String> {
@@ -260,4 +303,44 @@ pub fn close(a: &str, b: &str) -> bool {
         }
     }
     row[b.len()] <= limit
+}
+
+#[cfg(test)]
+mod tests {
+    use super::names_test;
+
+    #[test]
+    fn a_test_goes_by_its_name_in_the_file_or_in_its_runner() {
+        let python = "class TestGroups:\n    def test_expand(self): ...\n";
+        for name in [
+            "test_expand",
+            "TestGroups::test_expand",
+            "tests.test_groups.TestGroups.test_expand",
+            "TestGroups::test_expand[two-3]",
+        ] {
+            assert!(names_test(python, name), "{name}");
+        }
+        for name in [
+            "test_expands",
+            "test_exp",
+            "TestGroups::test_merge",
+            "expand",
+        ] {
+            assert!(!names_test(python, name), "{name}");
+        }
+        let go = "func TestExpand(t *testing.T) { t.Run(\"two groups\", ...) }";
+        assert!(names_test(go, "TestExpand/two_groups"));
+        assert!(!names_test(go, "TestMerge/two_groups"));
+        let js = "describe('groups', () => { it('doesn\\'t expand itself', () => {}) })";
+        for name in [
+            "doesn't expand itself",
+            "groups > doesn't expand itself",
+            "groups doesn't expand itself",
+        ] {
+            assert!(names_test(js, name), "{name}");
+        }
+        assert!(!names_test(js, "groups > expands each member"));
+        let rust = "#[rstest]\nfn expands(#[case] n: u8) {}\n";
+        assert!(names_test(rust, "groups::tests::expands::case_1_two"));
+    }
 }

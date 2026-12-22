@@ -1,6 +1,6 @@
-// The loop on the command line: `trace`, `sync`, `follow-ups`, `dismiss`, `revert`, and
-// `check --strict`. Each is the tool of its name, for an agent without MCP and for a
-// person. Mirrors docs/frontends/cli.md#jazyk-trace.
+// The loop on the command line: `trace`, `sync`, `follow-ups`, `dismiss`, and `revert`.
+// Each is the tool of its name, for an agent without MCP and for a person.
+// Mirrors docs/frontends/cli.md#jazyk-trace.
 use super::{resolve, Options};
 use crate::project::Project;
 use crate::trace::{self, At, Refusal};
@@ -119,13 +119,13 @@ pub(super) fn severities(counts: &Value) -> String {
         .join(", ")
 }
 
-// What the change is, e.g. `change against origin/main: 2 sections, 5 files`.
+// What the change is, e.g. `change against origin/main: 2 sections, 5 source files`.
 fn change_line(change: &Value) -> String {
     let mut line = format!(
         "change against {}: {}, {}",
         s(&change["base"]),
         counted(change["sections"].as_u64().unwrap_or(0), "section"),
-        counted(change["files"].as_u64().unwrap_or(0), "file"),
+        counted(change["files"].as_u64().unwrap_or(0), "source file"),
     );
     if let Some(note) = change["note"].as_str() {
         line.push_str(&format!("\n{note}"));
@@ -133,8 +133,55 @@ fn change_line(change: &Value) -> String {
     line
 }
 
+// One word of a shell command, quoted when the shell would read more into it.
+fn word(text: &str) -> String {
+    let plain = |c: char| c.is_ascii_alphanumeric() || "_./:@%+=,-".contains(c);
+    if !text.is_empty() && text.chars().all(plain) {
+        text.to_string()
+    } else {
+        format!("'{}'", text.replace('\'', "'\\''"))
+    }
+}
+
+// A follow-up's call as a command to paste. What no option of `sync` says goes in as its
+// input. Mirrors docs/frontends/cli.md#jazyk-trace.
+fn command(call: &Value) -> Option<String> {
+    let args = call.get("sync")?.as_object()?;
+    let options: Option<Vec<String>> = args
+        .iter()
+        .flat_map(|(key, items)| list(items).iter().map(move |item| (key.as_str(), item)))
+        .map(|(key, item)| {
+            let pair = |name: &str, paths: &str| {
+                let fields = item.as_object().filter(|o| o.len() == 2)?;
+                let paths = joined(fields.get(paths)?).replace(", ", ",");
+                Some(format!("{}={paths}", s(fields.get(name)?)))
+            };
+            let (option, value) = match key {
+                "confirm" => ("--confirm", item.as_str().map(str::to_string)),
+                "unlink" => ("--unlink", item.as_str().map(str::to_string)),
+                "components" => ("--component", pair("component", "paths")),
+                "links" => ("--link", pair("intent", "files")),
+                _ => return None,
+            };
+            Some(format!("{option} {}", word(&value?)))
+        })
+        .collect();
+    Some(match options {
+        Some(options) => format!("jazyk sync {}", options.join(" ")),
+        None => format!(
+            "echo {} | jazyk sync --input -",
+            word(&Value::Object(args.clone()).to_string())
+        ),
+    })
+}
+
 fn follow_up(f: &Value) -> String {
-    let mut out = format!("  {:<8} {}\n", s(&f["severity"]), s(&f["id"]));
+    let older = if f["before"] == true {
+        "  (open before this change)"
+    } else {
+        ""
+    };
+    let mut out = format!("  {:<8} {}{older}\n", s(&f["severity"]), s(&f["id"]));
     for (key, mark) in [("note", ""), ("excerpt", "\u{201c}"), ("do", "\u{2192} ")] {
         let text = s(&f[key]);
         if text.is_empty() {
@@ -143,11 +190,23 @@ fn follow_up(f: &Value) -> String {
         let close = if key == "excerpt" { "\u{201d}" } else { "" };
         out.push_str(&format!("           {mark}{text}{close}\n"));
     }
+    if let Some(command) = command(&f["call"]) {
+        out.push_str(&format!("           $ {command}\n"));
+    }
     out
 }
 
 fn follow_ups_text(counts: &Value, items: &Value, more: u64) -> String {
-    let total = severities(counts);
+    let mut total = severities(counts);
+    let before = counts["before"].as_u64().unwrap_or(0);
+    if before > 0 {
+        let older = format!("{before} open before this change");
+        total = if total.is_empty() {
+            older
+        } else {
+            format!("{total}, {older}")
+        };
+    }
     if total.is_empty() {
         return "follow-ups: none\n".into();
     }
@@ -158,6 +217,23 @@ fn follow_ups_text(counts: &Value, items: &Value, more: u64) -> String {
     if more > 0 {
         out.push_str(&format!("  and {more} more: jazyk follow-ups\n"));
     }
+    // What the items without a command of their own need.
+    let links = |f: &&Value| {
+        let id = s(&f["id"]);
+        id.starts_with("f:unimplemented:") || id.starts_with("f:unlinked-change:")
+    };
+    if list(items)
+        .iter()
+        .filter(links)
+        .any(|f| f["call"].is_null())
+    {
+        out.push_str(
+            "link code: jazyk sync --link 'docs/a.md#/section=src/file.py,tests/test_file.py'\n",
+        );
+    }
+    if list(items).iter().any(|f| s(&f["id"]).starts_with("f:")) {
+        out.push_str("accept one as it is: jazyk dismiss ID --reason TEXT\n");
+    }
     out
 }
 
@@ -165,24 +241,30 @@ fn digest_text(v: &Value) -> String {
     follow_ups_text(&v["counts"], &v["top"], v["more"].as_u64().unwrap_or(0))
 }
 
-// What the compiler has left, or nothing when it has nothing.
+// What the compiler and people have left, or nothing when they have nothing.
 fn background_text(v: &Value) -> String {
+    let count = |key: &str| v[key].as_u64().filter(|n| *n > 0);
     let parts: Vec<String> = [
-        ("unextracted", "sections to extract"),
-        ("judgment", "to judge"),
-        ("restructuring", "to restructure"),
-        ("human", "for a person"),
+        count("unextracted").map(|n| format!("{} to extract", counted(n, "section"))),
+        count("outdated").map(|n| counted(n, "outdated fact")),
+        count("judgment").map(|n| format!("{n} to judge")),
+        count("restructuring").map(|n| format!("{n} to restructure")),
     ]
-    .iter()
-    .filter_map(|(key, what)| {
-        let n = v[*key].as_u64().unwrap_or(0);
-        (n > 0).then(|| format!("{n} {what}"))
-    })
+    .into_iter()
+    .flatten()
     .collect();
-    if parts.is_empty() {
-        return String::new();
+    let mut out = String::new();
+    if !parts.is_empty() {
+        out.push_str(&format!(
+            "left for the compiler, nothing for you to do: {}\n",
+            parts.join(", ")
+        ));
     }
-    format!("background: {}\n", parts.join(", "))
+    if let Some(n) = count("human") {
+        let one = if n == 1 { "question" } else { "questions" };
+        out.push_str(&format!("waiting for a person: {n} {one} (jazyk status)\n"));
+    }
+    out
 }
 
 fn tests_text(tests: &Value) -> String {
@@ -205,19 +287,35 @@ fn tests_text(tests: &Value) -> String {
 fn section_text(v: &Value) -> String {
     let at = s(&v["section"]);
     let mut out = format!(
-        "  {}{}\n",
-        at.split_once('#').map_or(at, |(_, section)| section),
-        if v["changed"] == true {
-            "  changed"
-        } else {
-            ""
-        }
+        "  {}",
+        at.split_once('#').map_or(at, |(_, section)| section)
     );
+    if let Some(how) = v["changed"].as_str() {
+        out.push_str(&format!("  {how}"));
+    }
+    out.push('\n');
+    for edit in list(&v["edits"]) {
+        for key in ["was", "now"] {
+            if let Some(text) = edit[key].as_str() {
+                out.push_str(&format!("    {key} \u{201c}{text}\u{201d}\n"));
+            }
+        }
+    }
+    if let Some(n) = v["moreEdits"].as_u64() {
+        out.push_str(&format!("    and {}\n", counted(n, "more edit")));
+    }
     for r in list(&v["requirements"]) {
         out.push_str(&format!("    {}  {}\n", s(&r["id"]), s(&r["statement"])));
     }
     if let Some(n) = v["moreRequirements"].as_u64() {
-        out.push_str(&format!("    and {n} more requirements\n"));
+        out.push_str(&format!("    and {}\n", counted(n, "more requirement")));
+    }
+    for r in list(&v["outdated"]) {
+        out.push_str(&format!(
+            "    outdated {}  {}\n",
+            s(&r["id"]),
+            s(&r["statement"])
+        ));
     }
     for l in list(&v["links"]) {
         let id = [&l["id"], &l["requirement"]]
@@ -239,8 +337,16 @@ fn section_text(v: &Value) -> String {
             out.push_str(&format!("      \u{201c}{quote}\u{201d}\n"));
         }
     }
-    if let Some(n) = v["uncovered"].as_u64() {
-        out.push_str(&format!("    {} without a link\n", counted(n, "sentence")));
+    if let Some(n) = v["unlinkedSentences"].as_u64() {
+        if list(&v["links"]).is_empty() {
+            out.push_str(&format!(
+                "    no linked code ({})\n",
+                counted(n, "sentence")
+            ));
+        } else {
+            let more = counted(n, "more sentence");
+            out.push_str(&format!("    {more} without linked code\n"));
+        }
     }
     for c in list(&v["candidates"]) {
         out.push_str(&format!(
@@ -267,10 +373,14 @@ fn file_text(v: &Value) -> String {
     if let Some(how) = v["changed"].as_str() {
         out.push_str(&format!("  {how}"));
     }
-    if let Some(c) = v["component"].as_str() {
-        out.push_str(&format!("  {c}"));
-    }
     out.push('\n');
+    if let Some(c) = v["component"].as_str() {
+        out.push_str(&format!("  part of {c}\n"));
+    }
+    let named = joined(&v["namedIn"]);
+    if !named.is_empty() {
+        out.push_str(&format!("  named in {named}\n"));
+    }
     for i in list(&v["intent"]) {
         let id = [&i["link"], &i["requirement"]]
             .into_iter()
@@ -318,12 +428,31 @@ fn component_text(v: &Value) -> String {
             out.push_str(&format!("  {name} {names}\n"));
         }
     }
+    if let Some(n) = v["openFollowUps"].as_u64() {
+        out.push_str(&format!("  {}\n", counted(n, "open follow-up")));
+    }
+    out
+}
+
+// Text that is gone, with what still stands on it.
+fn removed_text(v: &Value) -> String {
+    let at = [&v["section"], &v["document"]].into_iter().map(s);
+    let mut out = format!("\nremoved {}\n", at.collect::<String>());
+    for r in list(&v["requirements"]) {
+        out.push_str(&format!("    {}  {}\n", s(&r["id"]), s(&r["statement"])));
+    }
+    for l in list(&v["links"]) {
+        out.push_str(&format!("    {}\n", s(l)));
+    }
     out
 }
 
 fn trace_text(v: &Value) -> String {
     let mut out = change_line(&v["change"]);
     out.push('\n');
+    if let Some(note) = v["note"].as_str() {
+        out.push_str(&format!("\n{note}\n"));
+    }
     for d in list(&v["documents"]) {
         out.push_str(&format!("\n{}", s(&d["path"])));
         if let Some(owner) = d["authority"].as_str() {
@@ -333,6 +462,9 @@ fn trace_text(v: &Value) -> String {
         for section in list(&d["sections"]) {
             out.push_str(&section_text(section));
         }
+    }
+    for one in list(&v["removed"]) {
+        out.push_str(&removed_text(one));
     }
     for (key, text) in [
         ("files", file_text as fn(&Value) -> String),
@@ -366,7 +498,13 @@ fn trace_text(v: &Value) -> String {
 
 fn sync_text(v: &Value) -> String {
     let mut out = String::new();
-    if let Some(done) = v["recorded"].as_object() {
+    let dry = v["wouldRecord"].is_object();
+    let done = if dry {
+        &v["wouldRecord"]
+    } else {
+        &v["recorded"]
+    };
+    if let Some(done) = done.as_object() {
         let parts: Vec<String> = [
             ("links", "link"),
             ("components", "component"),
@@ -376,7 +514,7 @@ fn sync_text(v: &Value) -> String {
             ("authored", "section written by an agent"),
         ]
         .iter()
-        .filter_map(|(key, one)| Some((done.get(*key)?.as_u64()?, one)))
+        .filter_map(|(key, one)| Some((done.get(*key)?.as_u64().filter(|n| *n > 0)?, one)))
         .map(|(n, one)| match one.strip_prefix("section ") {
             Some(rest) if n != 1 => format!("{n} sections {rest}"),
             _ => counted(n, one),
@@ -384,13 +522,17 @@ fn sync_text(v: &Value) -> String {
         .chain(
             [("confirmed", "confirmed"), ("unlinked", "unlinked")]
                 .iter()
-                .filter_map(|(key, name)| Some(format!("{} {name}", done.get(*key)?.as_u64()?))),
+                .filter_map(|(key, name)| {
+                    let n = done.get(*key)?.as_u64().filter(|n| *n > 0)?;
+                    Some(format!("{n} {name}"))
+                }),
         )
         .collect();
-        let what = if v["dryRun"] == true {
-            "would record"
-        } else {
-            "recorded"
+        // The records belong to the change like its code does.
+        let what = match (dry, parts.is_empty()) {
+            (true, _) => "would record",
+            (false, true) => "recorded",
+            (false, false) => "recorded in .jazyk/, commit it with your change",
         };
         let parts = if parts.is_empty() {
             "nothing".into()
@@ -398,6 +540,10 @@ fn sync_text(v: &Value) -> String {
             parts.join(", ")
         };
         out.push_str(&format!("{what}: {parts}\n"));
+    }
+    let confirmed = joined(&v["confirmed"]);
+    if !confirmed.is_empty() {
+        out.push_str(&format!("confirmed: {confirmed}\n"));
     }
     for r in list(&v["rejected"]) {
         out.push_str(&format!("rejected {}: {}", s(&r["item"]), s(&r["error"])));
@@ -583,26 +729,20 @@ pub fn run_follow_ups(args: &[String], opts: &Options) -> i32 {
         None if opts.all => "project".into(),
         None => "change".into(),
     };
-    answer(
-        trace::all_follow_ups(&here.at(opts), &list_args(&scope, opts)),
-        opts,
-        list_text,
-        |_| 0,
-    )
-}
-
-// The gate of a change: no session, no model, and nothing written.
-// Mirrors docs/frontends/cli.md#strict-check.
-pub fn run_strict(opts: &Options) -> i32 {
-    let here = Here::of(opts);
     let mut at = here.at(opts);
-    at.looks = false;
-    answer(
-        trace::all_follow_ups(&at, &json!({"scope": "change", "severity": "warning"})),
-        opts,
-        list_text,
-        |v| i32::from(!list(&v["items"]).is_empty()),
-    )
+    let mut args = list_args(&scope, opts);
+    if opts.strict {
+        // The gate of a change: no session, no model, and nothing written.
+        // Mirrors docs/frontends/cli.md#strict-check.
+        at.looks = false;
+        if args["severity"].is_null() {
+            args["severity"] = json!("warning");
+        }
+    }
+    answer(trace::all_follow_ups(&at, &args), opts, list_text, |v| {
+        let new = |f: &Value| f["before"] != true && f["severity"] != "info";
+        i32::from(opts.strict && list(&v["items"]).iter().any(new))
+    })
 }
 
 // Mirrors docs/frontends/cli.md#jazyk-dismiss.
@@ -714,6 +854,54 @@ mod tests {
         assert_eq!(from_root(&root, &docs, "ent:order"), "ent:order");
         assert_eq!(from_root(&root, &docs, "src/**"), "src/**");
         std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn a_call_reads_as_a_command_to_paste() {
+        let said = |args: Value| command(&json!({"sync": args})).unwrap();
+        assert_eq!(
+            said(json!({"confirm": ["lnk:a-1", "src/x.go"]})),
+            "jazyk sync --confirm lnk:a-1 --confirm src/x.go"
+        );
+        assert_eq!(
+            said(json!({"components": [{"component": "docs/a.md#/a", "paths": ["src/a/", "b"]}]})),
+            "jazyk sync --component 'docs/a.md#/a=src/a/,b'"
+        );
+        assert_eq!(
+            said(json!({"links": [{"intent": "req:a", "files": ["src/a.go"]}]})),
+            "jazyk sync --link req:a=src/a.go"
+        );
+        // A quote and a test have no option of their own.
+        assert_eq!(
+            said(json!({"unlink": [{"intent": "lnk:a-1", "tests": ["it isn't"]}]})),
+            r#"echo '{"unlink":[{"intent":"lnk:a-1","tests":["it isn'\''t"]}]}' | jazyk sync --input -"#
+        );
+        assert_eq!(command(&Value::Null), None);
+    }
+
+    #[test]
+    fn a_list_ends_with_what_its_items_need() {
+        let item = |id: &str, call: Value| {
+            let mut f = json!({"id": id, "severity": "warning", "note": "n", "do": "d"});
+            if call.is_object() {
+                f["call"] = call;
+            }
+            f
+        };
+        let counts = json!({"error": 0, "warning": 1, "info": 0, "before": 1});
+        let bare = item("f:unimplemented:docs/a.md", Value::Null);
+        let text = follow_ups_text(&counts, &json!([bare]), 0);
+        assert!(
+            text.starts_with("follow-ups: 1 warning, 1 open before this change\n"),
+            "{text}"
+        );
+        assert!(text.contains("link code: jazyk sync --link"), "{text}");
+        let call = json!({"sync": {"confirm": ["lnk:a"]}});
+        let ready = item("f:intent-changed:lnk:a", call);
+        let text = follow_ups_text(&counts, &json!([ready]), 0);
+        assert!(text.contains("$ jazyk sync --confirm lnk:a"), "{text}");
+        assert!(!text.contains("link code:"), "{text}");
+        assert!(text.ends_with("jazyk dismiss ID --reason TEXT\n"), "{text}");
     }
 
     #[test]

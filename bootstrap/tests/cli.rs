@@ -362,10 +362,14 @@ fn the_loop_links_documents_to_code_without_a_model() {
     write("src/alarm/snooze.py", "NAP = 9\n");
     git(&["add", "-A"]);
     git(&["commit", "-qm", "start"]);
-    assert!(ran(0, &["trace"]).contains("change against HEAD: 0 sections, 0 files"));
+    assert!(ran(0, &["trace"]).contains("change against HEAD: 0 sections, 0 source files"));
 
     let link = "docs/alarm.md#snooze=src/alarm/snooze.py";
-    assert!(ran(0, &["sync", "--link", link]).contains("recorded: 1 link"));
+    let done = ran(0, &["sync", "--link", link]);
+    assert!(
+        done.contains("commit it with your change: 1 link"),
+        "{done}"
+    );
     let shown = ran(0, &["trace", "src/alarm/snooze.py"]);
     assert!(shown.contains("docs/alarm.md#/alarm/snooze"), "{shown}");
     assert!(shown.contains("current"), "{shown}");
@@ -385,6 +389,13 @@ fn the_loop_links_documents_to_code_without_a_model() {
         .find(|w| w.starts_with("f:intent-changed:lnk:"))
         .unwrap_or_else(|| panic!("{open}"))
         .to_string();
+    let answer = id.trim_start_matches("f:intent-changed:");
+    assert!(
+        open.contains(&format!("$ jazyk sync --confirm {answer}\n")),
+        "{open}"
+    );
+    ran(1, &["follow-ups", "--strict"]);
+    ran(0, &["follow-ups"]);
     assert!(ran(2, &["dismiss", &id]).contains("--reason"));
     ran(
         0,

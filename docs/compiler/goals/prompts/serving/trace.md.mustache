@@ -7,6 +7,9 @@ an item of a call got wrong.
 This is a fragment bundle. A `-note` section says what is wrong, and a `-do` section names
 the repair. Notes and errors are parts of a sentence: none starts with a capital letter or
 ends with a period. Lists of names are cut to three, so no text counts on a singular.
+In a `-do` text the verbs link, map, confirm, and unlink stand for the arguments `links`,
+`components`, `confirm`, and `unlink` of `sync`. A follow-up with one sensible call also
+carries that call, so its text does not repeat the arguments.
 -->
 <!-- and-more -->
 {{{named}}} and {{{count}}} more
@@ -39,22 +42,28 @@ this project selects no documents yet: set one up with init_project or save_docu
 {{{place}}} changed and its code did not: {{{files}}}
 
 <!-- intent-changed-do -->
-check the code against the text, then sync confirm this id, or change the code
+check the code against the text, then confirm this id, or change the code
 
 <!-- intent-changed-both-note -->
 {{{place}}} and its code both changed, and nobody confirmed that they agree: {{{files}}}
 
 <!-- intent-changed-both-do -->
-sync with confirm: change once the code implements the new text
+confirm it once the code implements the new text
+
+<!-- code-changed-note -->
+changed, and nobody confirmed that it still does what these say: {{{places}}}
+
+<!-- code-changed-do -->
+confirm it when it does and the linked tests pass, or every file of the change with confirm: change; otherwise correct the code or the text
 
 <!-- quote-changed-note -->
 {{{place}}} no longer says the linked sentence
 
 <!-- quote-changed-do -->
-sync a link from the sentence as it reads now, and unlink this one
+link the sentence as it reads now, and unlink this one
 
 <!-- quote-changed-near-do -->
-if {{{files}}} implements "{{{sentence}}}", sync confirm this id to link it to that sentence; otherwise unlink it
+if {{{files}}} implements "{{{sentence}}}", confirm this id to link it to that sentence; otherwise unlink it
 
 <!-- gone-requirement -->
 {{{id}}} ("{{{name}}}")
@@ -63,16 +72,28 @@ if {{{files}}} implements "{{{sentence}}}", sync confirm this id to link it to t
 {{{place}}} is gone, and code still implements it: {{{files}}}
 
 <!-- intent-gone-do -->
-sync a link from the text the code implements now and unlink this one, or remove the code
+link the text the code implements now and unlink this one, or remove the code
+
+<!-- both-gone-note -->
+{{{place}}} is gone, and so is the code that implemented it: {{{files}}}
+
+<!-- both-gone-do -->
+unlink it
 
 <!-- code-gone-note -->
 linked files are gone: {{{files}}}
 
 <!-- code-gone-do -->
-sync a link to the file that implements it now, or unlink this one
+link the file that implements it now, or unlink this one
 
 <!-- code-gone-near-do -->
-sync a link to the file that implements it now, maybe {{{file}}}, or unlink this one
+link the file that implements it now, maybe {{{file}}}, or unlink this one
+
+<!-- test-gone-note -->
+{{{place}}} lists tests that are no longer in their files: {{{tests}}}
+
+<!-- test-gone-do -->
+link the tests that check it now, and unlink these
 
 <!-- failing-test-note -->
 a test of {{{place}}} failed when it last ran: {{{tests}}}
@@ -90,10 +111,10 @@ sync the test that checks it with its result; nothing to do when none is worth w
 its statement or its sentence changed since code was bound to it: {{{files}}}
 
 <!-- bound-changed-do -->
-check the code, then sync a link from its section to the files, or bind it again
+check the code against the text, then confirm this id, or change the code
 
 <!-- bound-code-gone-do -->
-sync a link from its section to the file that implements it now, or bind it again
+link its section to the file that implements it now, or bind it again
 
 <!-- bound-failing-do -->
 fix the code or the test, then run the test again with run_tests or jazyk test
@@ -102,43 +123,49 @@ fix the code or the test, then run the test again with run_tests or jazyk test
 changed, and no link or component says what for: {{{files}}}
 
 <!-- unlinked-change-do -->
-sync a link from the section each file implements, or map the folder to a component
+link the section each file implements, or map the folder to a component
 
 <!-- stated-owner-do -->
-{{{section}}} gives {{{path}}} to {{{component}}}: sync components with that pair
+{{{section}}} gives {{{path}}} to {{{component}}}: map it
 
 <!-- stated-owner-itself-do -->
-{{{section}}} names {{{path}}} as its own: sync components with that pair
+{{{section}}} names {{{path}}} as its own: map it
+
+<!-- stated-owners-do -->
+{{{sections}}} say who owns them: map each
 
 <!-- unmapped-code-note -->
 new source folder that no component maps: {{{files}}}
 
 <!-- unmapped-code-do -->
-sync components with the component that owns it, by entity or design section; when no design document describes it yet, describe it there first
+map it to the entity or design section that owns it; when no design document describes it yet, describe it there first
 
 <!-- unimplemented-note -->
-new text without linked code: {{{sections}}}
+text of this change without linked code: {{{sections}}}
 
 <!-- unimplemented-do -->
-sync links for the parts you implemented; dismiss this id with a reason when the text needs no code
+link the parts you implemented; dismiss this id with a reason when the text needs no code
 
 <!-- mapping-empty-note -->
 its mapping matches no file: {{{paths}}}
 
 <!-- mapping-empty-do -->
-sync components with the paths it owns now, and unlink the old ones
+map the paths it owns now, and unlink the old ones
 
 <!-- lost-component-note -->
-{{{component}}} is gone, and a mapping still gives it {{{paths}}}
+{{{component}}} is gone, and its mapping still holds {{{paths}}}
 
 <!-- lost-component-do -->
-sync components with the component that owns the paths now, and unlink this one
+map the paths to the component that owns them now, and unlink this mapping
+
+<!-- lost-component-empty-do -->
+unlink this mapping: no source file is left there
 
 <!-- unmapped-component-note -->
-{{{sections}}} names source paths for it that no mapping confirms: {{{paths}}}
+{{{sections}}} says which code belongs to it, and no mapping records that: {{{paths}}}
 
 <!-- unmapped-component-do -->
-sync components: component {{{component}}}, paths {{{paths}}}
+map it when that is right: {{{component}}} owns {{{paths}}}
 
 <!-- stated-path-missing-note -->
 names paths that are not in the project: {{{paths}}}
@@ -153,7 +180,7 @@ correct the document, maybe to {{{path}}}, or create the path
 changed, and no mapped component carries what it states about {{{entities}}}
 
 <!-- unallocated-do -->
-sync a link from it to its code, or map the component that owns the code
+link it to its code, or map the component that owns the code
 
 <!-- dependency-rule-note -->
 line {{{line}}} uses {{{to}}}, and {{{stated}}} says "{{{rule}}}"
@@ -180,7 +207,7 @@ an agent wrote this text into a document a person owns
 nothing for the agent: a person reads it, then edits the section or dismisses this id
 
 <!-- authored-by -->
-a person owns these documents, and their text changed: {{{sections}}}. If you wrote any of it, sync the sections as authored so the person can review them. Asked once.
+a person owns these documents, and their text changed: {{{sections}}}. If you wrote any of it, sync the sections as authored so the person can review them. If not, there is nothing to do. Asked once.
 
 <!-- suggestion-add-message -->
 {{{place}}} could also say: {{{text}}}
@@ -227,6 +254,12 @@ The text says what the document says already, so there is nothing to suggest.
 <!-- suggestion-needs-text -->
 the suggestion has no `text`
 
+<!-- because-change -->
+this change edited both
+
+<!-- because-contains -->
+it contains `{{{name}}}`
+
 <!-- because-commit -->
 changed together in one small commit
 
@@ -239,11 +272,20 @@ its name says "{{{word}}}"
 <!-- because-heading -->
 the heading says "{{{word}}}"
 
+<!-- because-named -->
+the section names `{{{name}}}`, which it contains
+
 <!-- traces-nothing -->
 {{{name}}} names no document, section, source file, or folder of this project
 
 <!-- traces-nothing-near -->
 {{{name}}} names no document, section, source file, or folder of this project; near it: {{{near}}}
+
+<!-- matches-nothing -->
+nothing matches "{{{query}}}": no section, requirement, or component contains these words
+
+<!-- background-note -->
+left for the compiler, which runs when somebody starts it; nothing for you to do
 
 <!-- no-such-argument -->
 sync takes no `{{{name}}}`
@@ -308,11 +350,20 @@ several links stand at {{{place}}}
 <!-- link-lacks-file -->
 {{{id}}} does not name {{{file}}}
 
+<!-- link-lacks-test -->
+{{{id}}} names no test {{{test}}}
+
+<!-- no-such-test -->
+{{{path}}} contains no test named "{{{name}}}"
+
+<!-- no-such-test-repair -->
+the file is linked without a name; name a test as the file writes it to record its result
+
 <!-- row-not-link -->
 {{{name}}} was bound through the ledger and has no link
 
 <!-- row-not-link-repair -->
-sync a link from its section to the files, or bind it again
+the ledger keeps it: link its section to the right files instead, or bind it again
 
 <!-- no-such-file -->
 no file {{{name}}}
@@ -399,7 +450,7 @@ goals belong to the background compiler, and nobody has to dismiss them
 the id fits several follow-ups: {{{ids}}}
 
 <!-- no-such-follow-up -->
-no open follow-up {{{id}}}; follow_ups lists them
+no open follow-up {{{id}}}; list them first
 
 <!-- no-such-follow-up-near -->
 no open follow-up {{{id}}}; open ones like it: {{{near}}}

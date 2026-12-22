@@ -61,6 +61,9 @@ pub struct FollowUp {
     pub note: String,
     #[serde(rename = "do")]
     pub action: String,
+    // The arguments of the one sensible call that does it, under the name of its tool.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub call: Option<Value>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub excerpt: Option<String>,
     // What it is about, beyond its id: the dead ids, the quote, the files. Two states
@@ -85,6 +88,7 @@ impl FollowUp {
             target: target.to_string(),
             note: String::new(),
             action: String::new(),
+            call: None,
             excerpt: None,
             parts: BTreeSet::new(),
             about: BTreeSet::from([target.to_string()]),
@@ -95,6 +99,12 @@ impl FollowUp {
     pub fn says(mut self, note: String, action: String) -> FollowUp {
         self.note = note;
         self.action = action;
+        self
+    }
+
+    // The `sync` call that does it.
+    pub fn synced_by(mut self, args: Value) -> FollowUp {
+        self.call = Some(json!({"sync": args}));
         self
     }
 
@@ -473,16 +483,19 @@ pub fn spelled_out(store: &Store, f: &FollowUp) -> FollowUp {
 
 // ---- edit replies ----
 
-// The graph integrity follow-ups nobody accepted.
+// What the graph alone holds open and nobody accepted: its integrity, and the links and
+// mappings that stand on a node it no longer has.
 pub fn standing(store: &Store) -> Vec<FollowUp> {
     let dismissed = Dismissals::load(&store.out);
     let mut list = integrity(store);
+    list.extend(crate::trace::orphans(store));
     list.retain(|f| !dismissed.covers(f));
+    sort(&mut list);
     list
 }
 
-// What an edit reply says about its consequences: the graph integrity follow-ups that
-// stood before the commit, compared with the ones that stand after it.
+// What an edit reply says about its consequences: the follow-ups that stood before the
+// commit, compared with the ones that stand after it.
 // Mirrors docs/compiler/follow-ups.md#edit-replies.
 pub fn reply(store: &Store, before: &[FollowUp], goals: usize) -> Value {
     let after = standing(store);
@@ -505,7 +518,7 @@ pub fn reply(store: &Store, before: &[FollowUp], goals: usize) -> Value {
         "counts": {
             "opened": opened.len(),
             "resolved": resolved.len(),
-            "open": counts(&after),
+            "openInGraph": counts(&after),
         },
     });
     if !resolved.is_empty() {

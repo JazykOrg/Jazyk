@@ -346,7 +346,29 @@ impl World {
     // ---- stated paths ----
 
     // The source paths the documents name in code spans.
-    pub fn stated_paths(&self) -> Vec<Stated> {
+    pub fn stated_paths(&self) -> &[Stated] {
+        self.stated_list.get_or_init(|| self.read_stated_paths())
+    }
+
+    // The sections that name a source file, by its path or the end of one.
+    pub fn named_in(&self, path: &str) -> Vec<String> {
+        let name = path.rsplit('/').next().unwrap_or(path);
+        let mut out = Vec::new();
+        for (doc, d) in &self.docs {
+            for part in d.parts.iter().filter(|p| p.raw.contains(name)) {
+                let named = code_spans(&part.raw).into_iter().any(|span| {
+                    span == name
+                        || matches!(self.resolve_path(doc, span), Resolved::Found(p) if p == path)
+                });
+                if named {
+                    out.push(place(doc, Some(&part.section)));
+                }
+            }
+        }
+        out
+    }
+
+    fn read_stated_paths(&self) -> Vec<Stated> {
         let mut out: Vec<Stated> = Vec::new();
         for (doc, d) in &self.docs {
             for part in &d.parts {

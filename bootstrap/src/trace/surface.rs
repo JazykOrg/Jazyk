@@ -62,8 +62,8 @@ pub struct Mark {
     pub action: String,
     pub excerpt: Option<String>,
     pub spots: Vec<Spot>,
-    // The link somebody can confirm to close it.
-    pub link: Option<String>,
+    // What somebody can confirm to close it: a link, a requirement, or a file.
+    pub confirms: Option<String>,
 }
 
 pub fn surface(at: &At) -> Result<Surface, Refusal> {
@@ -169,7 +169,7 @@ impl World {
                 .map(|t| ShownTest {
                     path: now(&t.path),
                     name: t.name.clone(),
-                    result: self.result_of(t).0,
+                    result: self.result_of(&state, t).0,
                 })
                 .collect(),
         }
@@ -190,7 +190,10 @@ impl World {
                 spots.push(self.spot(path, None, None));
             }
         }
-        let confirms = f.kind == "intent-changed" && f.target.starts_with("lnk:");
+        let confirms = f
+            .call
+            .as_ref()
+            .and_then(|c| c["sync"]["confirm"][0].as_str());
         Mark {
             id: self.wire_id(item),
             kind: f.kind.clone(),
@@ -199,7 +202,7 @@ impl World {
             action: f.action.clone(),
             excerpt: f.excerpt.clone(),
             spots,
-            link: confirms.then(|| f.target.clone()),
+            confirms: confirms.map(str::to_string),
         }
     }
 }

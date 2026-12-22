@@ -15,6 +15,16 @@ pub enum How {
     Deleted,
 }
 
+impl How {
+    pub fn name(self) -> &'static str {
+        match self {
+            How::Added => "added",
+            How::Edited => "edited",
+            How::Deleted => "deleted",
+        }
+    }
+}
+
 // What a document said: for each section the hash of its own text, then the hash of each
 // of its sentences, separated by spaces.
 pub type Said = BTreeMap<String, String>;
@@ -55,6 +65,8 @@ pub struct Diff {
     pub listing: Option<BTreeSet<String>>,
     // What each changed or deleted document said before, by its path then.
     pub said: BTreeMap<String, Said>,
+    // The sentences behind those hashes, by section. Only git still has them.
+    pub was: BTreeMap<String, BTreeMap<String, Vec<String>>>,
 }
 
 // ---- git ----
@@ -264,7 +276,9 @@ pub mod from_git {
         let old = git::objects(root, &names).unwrap_or_default();
         for (path, bytes) in docs.into_iter().zip(old) {
             if let Some(doc) = bytes.and_then(|b| Doc::from_bytes(&path, &b)) {
-                diff.said.insert(path, super::said(&doc));
+                diff.said.insert(path.clone(), super::said(&doc));
+                let sentences = doc.parts.into_iter().map(|p| (p.section, p.sentences));
+                diff.was.insert(path, sentences.collect());
             }
         }
     }
@@ -415,11 +429,38 @@ impl Change {
         }
     }
 
-    pub fn added_files(&self) -> impl Iterator<Item = &str> {
-        self.files
+    // The path a document had before the change.
+    fn before<'a>(&'a self, doc: &'a str) -> &'a str {
+        self.diff
+            .moved
             .iter()
-            .filter(|(_, how)| **how == How::Added)
-            .map(|(path, _)| path.as_str())
+            .find(|(_, to)| *to == doc)
+            .map_or(doc, |(from, _)| from)
+    }
+
+    // How a section changed. None when the change left its text alone.
+    pub fn how(&self, doc: &str, section: &str) -> Option<How> {
+        if !self
+            .sections
+            .contains_key(&(doc.to_string(), section.to_string()))
+        {
+            return None;
+        }
+        let was = self.diff.said.get(self.before(doc));
+        Some(if was.is_some_and(|said| said.contains_key(section)) {
+            How::Edited
+        } else {
+            How::Added
+        })
+    }
+
+    // The sentences a section had before the change. Empty when nobody kept them.
+    pub fn sentences_before(&self, doc: &str, section: &str) -> &[String] {
+        self.diff
+            .was
+            .get(self.before(doc))
+            .and_then(|sections| sections.get(section))
+            .map_or(&[], Vec::as_slice)
     }
 
     // Whether the change touched one of the things a follow-up is about: a file, a graph

@@ -26,7 +26,12 @@ A follow-up has these fields:
 - `target`: the node, section, file, folder, or link it is about.
 - `note`: what is wrong, in one sentence.
 - `do`: one action that repairs it.
+- `call`: optional. The arguments of the tool call that does it, when there is only one
+  sensible call, e.g. `{sync: {unlink: [lnk:calendar-reminders-1f0c2a9b]}}`. The command
+  line prints it as a command to paste.
 - `excerpt`: optional. The text it is about, e.g. the sentence that changed.
+- `before`: optional. `true` when it was open before the [change](./trace.md#the-change)
+  and the change only touched the same section.
 
 A list leaves out `kind` and `target` when the `id` says them. E.g.:
 
@@ -46,8 +51,8 @@ excerpt: The Contacts resolver merges two entries that share an address.
   that changed while its linked code did not.
 - `info`: worth knowing, e.g. a link without a test.
 
-Interactive work never stops on any of them. `jazyk check --strict` fails on an error or
-a warning of the change ([strict check](../frontends/cli.md#strict-check)).
+Interactive work never stops on any of them. `jazyk follow-ups --strict` fails on an error
+or a warning that the change opened ([strict check](../frontends/cli.md#strict-check)).
 
 ## Catalog
 
@@ -66,8 +71,10 @@ a warning of the change ([strict check](../frontends/cli.md#strict-check)).
 | Kind | Severity | Exists while |
 |---|---|---|
 | `intent-changed` | warning | a linked section or requirement changed and its linked code did not. `info` when both changed and the link is not confirmed yet. |
-| `intent-gone` | error | a link names a section, quote, or requirement that no longer exists |
+| `code-changed` | info | the change edited a source file that is linked, the linked text did not change, and nobody confirmed that both still agree |
+| `intent-gone` | error | a link names a section, quote, or requirement that no longer exists. `info` when the linked files are gone too. |
 | `code-gone` | error | a link names a file that no longer exists |
+| `test-gone` | warning | a link names a test that its test file no longer contains |
 | `unlinked-change` | warning | the change edited source files that no link and no component covers |
 | `unimplemented` | warning | the change added or rewrote sections that no link covers |
 | `untested` | info | a link the change touched names no test |
@@ -123,14 +130,18 @@ followUps:
   counts:
     opened: 14
     resolved: 1
-    open: {error: 14, warning: 3, info: 0}
+    openInGraph: {error: 14, warning: 3, info: 0}
   background: 4 goals opened for the background compiler
 ```
 
-- `opened` compares the [graph integrity](#graph-integrity) follow-ups before and after
-  the commit. It lists at most five, the most severe first. `counts.opened` has them all.
+- `opened` compares two states of the graph, before and after the commit: its
+  [integrity](#graph-integrity), and the links and component mappings that stand on a node
+  that is gone. It lists at most five, the most severe first. `counts.opened` has them
+  all.
 - `resolved` lists at most twenty ids that no longer hold.
-- `counts.open` counts the graph integrity follow-ups that hold now, across the set.
+- `counts.openInGraph` counts the ones of this kind that hold now, across the set.
+  [`follow_ups`](#reading-follow-ups) also reads the documents and the code, so it can
+  list more.
 - `background` says how many goals the edit opened for the compiler. The agent owes
   nothing for them.
 - `advice` holds the messages of [gates](./graph.md#validation-gates) that a goal batch
@@ -225,8 +236,11 @@ items:
   - id: f:code-gone:lnk:calendar-reminders-1f0c2a9b
     severity: error
     note: "linked files are gone: src/calendar/reminder.go"
-    do: sync a link to the file that implements it now, or unlink this one
-background: {unextracted: 2, judgment: 11, restructuring: 0, human: 3}
+    do: link the file that implements it now, or unlink this one
+background:
+  note: left for the compiler, which runs when somebody starts it
+  unextracted: 2
+  judgment: 11
 elsewhere: 4
 ```
 
@@ -235,6 +249,11 @@ elsewhere: 4
 - A follow-up belongs to the change when the change touched what it is about: its
   section, a linked file, or the stored file of its link, its mapping, or a node it
   names.
+- A finding of a section the change touched can be older than the change. When git tracks
+  the graph and the stored finding did not change, it reads `before: true`. It is listed
+  after the change's own. `counts` keeps it apart, under `before`. The
+  [strict check](../frontends/cli.md#strict-check) ignores it. The same holds for a graph
+  integrity follow-up whose nodes did not change.
 - When git does not track the graph, every `dangling-reference` belongs to the change.
   When git does not track the links, so does every `failing-test`.
 
@@ -247,12 +266,18 @@ elsewhere: 4
 is:
 
 - `unextracted`: sections whose text the graph does not reflect yet.
+- `outdated`: requirements whose sentence is no longer in the documents. `trace` lists
+  the ones of a section it shows ([trace tool](./trace.md#trace-tool)).
 - `judgment`: open compile goals that judge facts or review diagrams.
 - `restructuring`: open garbage collection goals.
 - `human`: questions and ratifications that wait for a person.
 
-An agent never has to empty them. The [compiler](./compilation.md) does, when someone
-runs it. It extracts and judges the newest changes first
+A count of zero is left out. So is the whole block when nothing is left, and for a set
+nobody compiled yet, whose graph has nothing to fall behind.
+
+An agent never has to empty them, and `note` says so. The [compiler](./compilation.md)
+does, when someone runs it. The next compile rewrites an outdated requirement or deletes
+it. It extracts and judges the newest changes first
 ([batch order](./reconciler.md#batch-order)), so a project with a backlog keeps up with
 current work. Criteria, binding, and generation are not in these counts: they start on
 request.

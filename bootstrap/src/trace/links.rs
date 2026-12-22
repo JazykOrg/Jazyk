@@ -3,6 +3,7 @@
 // Mirrors docs/compiler/trace.md#status.
 use super::authority::{outcome, Suggestion};
 use super::change::is_under;
+use super::files::names_test;
 use super::items::{fold, place, Link, LinkTest};
 use super::world::{Doc, Part, World};
 use crate::gen::GenSettings;
@@ -50,11 +51,16 @@ pub struct State {
     pub intent: Intent,
     // The document and section the anchor stands at now.
     pub at: Option<(String, Option<String>)>,
-    // The linked files whose content changed, as they are named now.
+    // The implementing files whose content changed, as they are named now. In a link that
+    // names tests alone, the tests are what implements it.
     pub changed: Vec<String>,
+    // The other linked test files whose content changed.
+    pub retested: Vec<String>,
     // Old path → new path.
     pub moved: BTreeMap<String, String>,
     pub gone: Vec<String>,
+    // The named tests their file no longer contains, by its path now.
+    pub lost: Vec<(String, String)>,
 }
 
 impl State {
@@ -74,6 +80,25 @@ impl State {
             .as_ref()
             .map(|(doc, section)| place(doc, section.as_deref()))
     }
+
+    // The path a linked file has now.
+    pub fn now<'a>(&'a self, path: &'a str) -> &'a str {
+        self.moved.get(path).map_or(path, String::as_str)
+    }
+
+    pub fn lacks(&self, test: &LinkTest) -> bool {
+        let path = self.now(&test.path);
+        test.name
+            .as_ref()
+            .is_some_and(|name| self.lost.iter().any(|(p, n)| p == path && n == name))
+    }
+}
+
+// The requirements by the document and section that state them.
+#[derive(Debug, Default)]
+pub struct Stated {
+    on_disk: std::collections::HashMap<(String, String), Vec<(usize, String)>>,
+    outdated: BTreeMap<(String, String), Vec<(usize, String)>>,
 }
 
 // A ledger row read as a link on its requirement.
@@ -142,18 +167,21 @@ impl World {
             intent,
             at,
             changed: Vec::new(),
+            retested: Vec::new(),
             moved: BTreeMap::new(),
             gone: Vec::new(),
+            lost: Vec::new(),
         };
-        let mut paths: Vec<(&String, &String)> = link.files.iter().collect();
-        for t in &link.tests {
-            if !paths.iter().any(|(p, _)| **p == t.path) {
-                paths.push((&t.path, &t.hash));
+        let files = link.files.iter().map(|(path, hash)| (path, hash, None));
+        let tests = link.tests.iter().map(|t| (&t.path, &t.hash, Some(t)));
+        for (path, hash, test) in files.chain(tests) {
+            if state.gone.contains(path) {
+                continue;
             }
-        }
-        for (path, hash) in paths {
             let now = if self.exists(path) {
                 path.clone()
+            } else if let Some(to) = state.moved.get(path) {
+                to.clone()
             } else if let Some(to) = self.moved_to(path, hash) {
                 state.moved.insert(path.clone(), to.clone());
                 to
@@ -161,11 +189,37 @@ impl World {
                 state.gone.push(path.clone());
                 continue;
             };
-            if self.hash_of(&now).is_some_and(|h| h != *hash) {
-                state.changed.push(now);
+            if self.hash_of(&now).is_none_or(|h| h == *hash) {
+                continue;
+            }
+            // A name that was there when somebody recorded it is missing only from a file
+            // that changed since.
+            if let Some(name) = test.and_then(|t| t.name.as_ref()) {
+                if !self.contains_test(&now, name) {
+                    state.lost.push((now, name.clone()));
+                    continue;
+                }
+            }
+            let list = if test.is_none() || link.files.is_empty() {
+                &mut state.changed
+            } else {
+                &mut state.retested
+            };
+            if !list.contains(&now) {
+                list.push(now);
             }
         }
         state
+    }
+
+    // Whether a test file holds a test of this name.
+    pub fn contains_test(&self, path: &str, name: &str) -> bool {
+        let mut texts = self.texts.borrow_mut();
+        let text = texts.entry(path.to_string()).or_insert_with(|| {
+            let bytes = crate::vfs::read(self.root.join(path)).unwrap_or_default();
+            String::from_utf8_lossy(&bytes).into_owned().into()
+        });
+        names_test(text, name)
     }
 
     // Where a file went: git saw the rename, or one file of the same name has the content
@@ -344,26 +398,43 @@ impl World {
 
     // The requirements each section on disk states, by set and id.
     pub fn requirements_at(&self, doc: &str, section: &str) -> &[(usize, String)] {
-        self.by_section
-            .get_or_init(|| {
-                let mut index: std::collections::HashMap<(String, String), Vec<(usize, String)>> =
-                    Default::default();
-                for (i, set) in self.sets.iter().enumerate() {
-                    for (id, r) in &set.store.graph.requirements {
-                        for s in &r.sources {
-                            if let Some(at) = self.locate(&s.doc, &s.section, &s.quote) {
-                                let held = index.entry(at).or_default();
-                                if !held.contains(&(i, id.clone())) {
-                                    held.push((i, id.clone()));
-                                }
+        self.stated()
+            .on_disk
+            .get(&(doc.to_string(), section.to_string()))
+            .map_or(&[], Vec::as_slice)
+    }
+
+    // The requirements none of whose sentences stands in the documents any more, by the
+    // place the graph remembers.
+    pub fn outdated(&self) -> &BTreeMap<(String, String), Vec<(usize, String)>> {
+        &self.stated().outdated
+    }
+
+    fn stated(&self) -> &Stated {
+        self.stated.get_or_init(|| {
+            let mut out = Stated::default();
+            for (i, set) in self.sets.iter().enumerate() {
+                for (id, r) in &set.store.graph.requirements {
+                    let mut stands = r.sources.is_empty();
+                    for s in &r.sources {
+                        if let Some(at) = self.locate(&s.doc, &s.section, &s.quote) {
+                            stands = true;
+                            let held = out.on_disk.entry(at).or_default();
+                            if !held.contains(&(i, id.clone())) {
+                                held.push((i, id.clone()));
                             }
                         }
                     }
+                    if let Some(s) = r.sources.first().filter(|_| !stands) {
+                        out.outdated
+                            .entry((s.doc.clone(), s.section.clone()))
+                            .or_default()
+                            .push((i, id.clone()));
+                    }
                 }
-                index
-            })
-            .get(&(doc.to_string(), section.to_string()))
-            .map_or(&[], Vec::as_slice)
+            }
+            out
+        })
     }
 
     // ---- the ledger ----
@@ -383,10 +454,23 @@ impl World {
     }
 
     // A link's test and what it said last: the ledger's run over the files as they are
-    // now, else what the agent reported. The result and who ran it.
+    // now, else what the agent reported. The result and who ran it. A pass of a test file
+    // that changed since says nothing, and a failure stands until a newer result.
     // Mirrors docs/compiler/trace.md#what-a-link-settles.
-    pub fn result_of(&self, test: &LinkTest) -> (Option<String>, Option<String>) {
-        let told = || (test.result.clone(), test.source.clone());
+    pub fn result_of(&self, state: &State, test: &LinkTest) -> (Option<String>, Option<String>) {
+        if state.lacks(test) {
+            return (Some("gone".into()), None);
+        }
+        let now = state.now(&test.path);
+        let told = || {
+            let stands = test.result.as_deref() == Some("fail")
+                || self.hash_of(now).is_some_and(|h| h == test.hash);
+            if stands {
+                (test.result.clone(), test.source.clone())
+            } else {
+                (None, None)
+            }
+        };
         let Some(name) = test.name.as_deref() else {
             return told();
         };
@@ -522,14 +606,29 @@ impl World {
             .collect();
         for (i, set) in self.sets.iter().enumerate() {
             for (n, row) in set.bound.iter().enumerate() {
-                if row.files.iter().any(|f| f == path)
-                    || row.tests.iter().any(|(t, _, _)| t == path)
-                {
+                let names = row.files.iter().any(|f| f == path)
+                    || row.tests.iter().any(|(t, _, _)| t == path);
+                if names && !self.has_link(i, &row.requirement) {
                     out.push(Holder::Row(i, n));
                 }
             }
         }
         out
+    }
+
+    // Whether a link stands on this very requirement, so its ledger row says nothing more.
+    pub fn has_link(&self, set: usize, requirement: &str) -> bool {
+        let linked = self.on_requirement.get_or_init(|| {
+            self.links()
+                .filter(|(_, _, link)| link.implements())
+                .filter_map(|(set, _, link)| {
+                    let id = link.requirement.as_deref()?;
+                    Some((set, self.sets[set].store.resolve_id(id).to_string()))
+                })
+                .collect()
+        });
+        let id = self.sets[set].store.resolve_id(requirement).to_string();
+        linked.contains(&(set, id))
     }
 
     // The links and rows that stand at a section, or above it.
@@ -548,6 +647,9 @@ impl World {
             }
         }
         for (set, req) in self.requirements_at(doc, section) {
+            if self.has_link(*set, req) {
+                continue;
+            }
             let rows = &self.sets[*set].bound;
             if let Some(n) = rows
                 .iter()
@@ -613,7 +715,7 @@ impl World {
 }
 
 // The words that count when two sentences are compared.
-fn telling(text: &str) -> std::collections::BTreeSet<String> {
+pub fn telling(text: &str) -> std::collections::BTreeSet<String> {
     text.split(|c: char| !c.is_alphanumeric())
         .filter(|w| w.len() > 2)
         .map(str::to_lowercase)
@@ -640,16 +742,22 @@ fn nearest_sentence(d: &Doc, section: Option<&str>, quote: &str) -> Option<Strin
 // Whether a quote and a sentence share text: one holds the other, or the end of one is
 // the start of the other.
 pub fn overlap(quote: &str, sentence: &str) -> bool {
-    // The marks of a list item or an emphasis are no text.
+    // Punctuation and the marks of a list item or an emphasis are no text, so a clause
+    // of a sentence covers it.
     let plain = |t: &str| -> Vec<String> {
-        t.split(|c: char| c.is_whitespace() || matches!(c, '*' | '_' | '`' | '|' | '>' | '#'))
-            .filter(|w| !w.is_empty() && !matches!(*w, "-" | "+"))
+        t.split(|c: char| !c.is_alphanumeric())
+            .filter(|w| !w.is_empty())
             .map(str::to_string)
             .collect()
     };
     let (q, s) = (plain(quote), plain(sentence));
     if q.is_empty() || s.is_empty() {
         return false;
+    }
+    // A script without spaces has no word boundaries to compare at.
+    let (flat, whole) = (fold(quote), fold(sentence));
+    if whole.contains(&flat) || flat.contains(&whole) {
+        return true;
     }
     let holds = |long: &[String], short: &[String]| long.windows(short.len()).any(|w| w == short);
     if holds(&q, &s) || holds(&s, &q) {

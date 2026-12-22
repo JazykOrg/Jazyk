@@ -70,7 +70,7 @@ fn a_deletion_with_dependents_applies_and_names_what_it_broke() {
         opened.contains(&format!("f:dangling-reference:{}", view.as_str().unwrap())),
         "{v}"
     );
-    assert_eq!(v["followUps"]["counts"]["open"]["error"], 2, "{v}");
+    assert_eq!(v["followUps"]["counts"]["openInGraph"]["error"], 2, "{v}");
     let first = &v["followUps"]["opened"][0];
     let note = first["note"].as_str().unwrap();
     assert!(
@@ -102,8 +102,45 @@ fn a_deletion_with_dependents_applies_and_names_what_it_broke() {
     assert_eq!(v["id"], "ent:cart", "{v}");
     assert_eq!(v["revived"], json!(["ent:cart"]), "{v}");
     assert!(ids(&v["followUps"]["resolved"]).contains(&broken), "{v}");
-    assert_eq!(v["followUps"]["counts"]["open"]["error"], 0, "{v}");
+    assert_eq!(v["followUps"]["counts"]["openInGraph"]["error"], 0, "{v}");
     assert!(Store::load(&project.out).tombstones.is_empty());
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// What stands on the graph from outside is broken by the same edit.
+#[test]
+fn a_deletion_names_the_links_and_mappings_it_left_behind() {
+    let (dir, _, server) = fixture("follow-orphans");
+    cart(&server);
+    let rid = requirement(&server);
+    crate::vfs::create_dir_all(dir.join("src/cart")).unwrap();
+    crate::vfs::write(dir.join("src/cart/cart.py"), "ITEMS = []\n").unwrap();
+    let v = call(
+        &server,
+        "sync",
+        json!({
+            "links": [{"intent": rid, "files": ["src/cart/cart.py"]}],
+            "components": [{"component": "ent:cart", "paths": ["src/cart"]}],
+        }),
+    );
+    assert!(v["rejected"].is_null(), "{v}");
+    let v = delete_cart(&server);
+    let lost = "f:dangling-reference:ent:cart".to_string();
+    assert!(ids(&v["followUps"]["opened"]).contains(&lost), "{v}");
+    let v = call(
+        &server,
+        "delete_requirement",
+        json!({"id": rid, "reason": "nobody asked for it"}),
+    );
+    let opened = ids(&v["followUps"]["opened"]);
+    let gone = opened
+        .iter()
+        .find(|id| id.starts_with("f:intent-gone:lnk:"))
+        .unwrap_or_else(|| panic!("{v}"));
+    // The project's list has both under the same ids.
+    let v = call(&server, "follow_ups", json!({"scope": "project"}));
+    let open = ids(&v["items"]);
+    assert!(open.contains(gone) && open.contains(&lost), "{v}");
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
@@ -124,7 +161,7 @@ fn a_reference_can_be_repaired_by_naming_another_entity() {
         "update_requirement",
         json!({"id": rid, "entities": [v["id"]]}),
     );
-    assert_eq!(v["followUps"]["counts"]["open"]["error"], 0, "{v}");
+    assert_eq!(v["followUps"]["counts"]["openInGraph"]["error"], 0, "{v}");
     // Nothing names the old entity any more, and its document still states it.
     let v = call(
         &server,

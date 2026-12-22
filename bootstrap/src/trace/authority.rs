@@ -107,20 +107,24 @@ fn file_all(
 
 impl World {
     // File a suggestion for one section. A second one for the same section replaces the
-    // first while nobody answered it. Mirrors docs/compiler/authority.md#suggestions.
-    pub fn suggest(&self, item: &Value, dry: bool) -> Result<String, Reject> {
-        let proposal = self.proposal(item)?;
-        if dry {
-            return Ok(proposal.at);
-        }
+    // first while nobody answered it. A dry run only holds it in memory, so the rest of
+    // the call reads as if it were filed. Mirrors docs/compiler/authority.md#suggestions.
+    // The answer is the set and the id it has there.
+    pub fn suggest(&mut self, item: &Value, dry: bool) -> Result<(usize, String), Reject> {
+        let Proposal { set, edit, at } = self.proposal(item)?;
         let reason = item["reason"].as_str().unwrap_or_default().trim();
-        file(
-            self.sets[proposal.set].out(),
-            &proposal.at,
-            proposal.edit,
-            reason,
-        )
-        .map_err(Reject::new)
+        if !dry {
+            let id = file(self.sets[set].out(), &at, edit, reason).map_err(Reject::new)?;
+            return Ok((set, id));
+        }
+        let store = &mut self.sets[set].store;
+        let id = open_at(store, &at).unwrap_or_else(|| {
+            store.mint_diag_id(RULE, std::slice::from_ref(&at), &Default::default())
+        });
+        let diagnostic = suggestion(&at, edit, reason);
+        store.graph.diagnostics.insert(id.clone(), diagnostic);
+        self.forget_links();
+        Ok((set, id))
     }
 
     fn proposal(&self, item: &Value) -> Result<Proposal, Reject> {
@@ -355,8 +359,8 @@ fn tail_of(raw: &str) -> Option<String> {
     })
 }
 
-// Write a suggestion down as the question it is.
-fn file(out: &Path, at: &str, edit: SuggestedEdit, reason: &str) -> Result<String, String> {
+// A suggestion as the question it is.
+fn suggestion(at: &str, edit: SuggestedEdit, reason: &str) -> Diagnostic {
     // What the person reads: the text that comes, or the text that goes.
     let (old, new) = (fold(&edit.old_text), fold(&edit.new_text));
     let (does, shown) = match new.strip_prefix(&old) {
@@ -374,7 +378,7 @@ fn file(out: &Path, at: &str, edit: SuggestedEdit, reason: &str) -> Result<Strin
         message.push(' ');
         message.push_str(&TEXT.fill("suggestion-reason", &[("reason", reason)]));
     }
-    let diagnostic = Diagnostic {
+    Diagnostic {
         rule: RULE.into(),
         severity: "info".into(),
         subjects: vec![at.to_string()],
@@ -402,22 +406,11 @@ fn file(out: &Path, at: &str, edit: SuggestedEdit, reason: &str) -> Result<Strin
         goal: None,
         created: None,
         updated: None,
-    };
-    let mut store = Store::load(out);
-    let report = store.apply(
-        vec![Op::ReportDiagnostic {
-            id: String::new(),
-            diagnostic,
-        }],
-        &Commit {
-            all_or_nothing: true,
-            ..Commit::store("chat-graph-edit")
-        }
-        .open(),
-    );
-    if !report.skipped.is_empty() {
-        return Err(report.skipped.join("; "));
     }
+}
+
+// The open suggestion for a section.
+fn open_at(store: &Store, at: &str) -> Option<String> {
     store
         .graph
         .diagnostics
@@ -428,5 +421,23 @@ fn file(out: &Path, at: &str, edit: SuggestedEdit, reason: &str) -> Result<Strin
                 && d.subjects.first().map(String::as_str) == Some(at)
         })
         .map(|(id, _)| id.clone())
-        .ok_or_else(|| "the suggestion was not recorded".into())
+}
+
+fn file(out: &Path, at: &str, edit: SuggestedEdit, reason: &str) -> Result<String, String> {
+    let mut store = Store::load(out);
+    let report = store.apply(
+        vec![Op::ReportDiagnostic {
+            id: String::new(),
+            diagnostic: suggestion(at, edit, reason),
+        }],
+        &Commit {
+            all_or_nothing: true,
+            ..Commit::store("chat-graph-edit")
+        }
+        .open(),
+    );
+    if !report.skipped.is_empty() {
+        return Err(report.skipped.join("; "));
+    }
+    open_at(&store, at).ok_or_else(|| "the suggestion was not recorded".into())
 }

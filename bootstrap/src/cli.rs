@@ -29,7 +29,7 @@ pub use inspect::{
     shape_line,
 };
 pub use ledger::{run_decompile, run_gen, run_test};
-pub use trace::{run_dismiss, run_follow_ups, run_revert, run_strict, run_sync, run_trace};
+pub use trace::{run_dismiss, run_follow_ups, run_revert, run_sync, run_trace};
 
 #[derive(Clone, Default)]
 pub struct Options {
@@ -121,7 +121,7 @@ pub struct Options {
     // `jazyk dismiss`: why, or `--undo`.
     pub reason: Option<String>,
     pub undo: bool,
-    // `jazyk check --strict` (docs/frontends/cli.md#strict-check).
+    // `jazyk follow-ups --strict` (docs/frontends/cli.md#strict-check).
     pub strict: bool,
 }
 

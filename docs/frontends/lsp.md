@@ -205,9 +205,10 @@ the CLI and ACP chat.
     test with its last result. Without a link either, they read as not generated.
     Nothing is invented: the card shows what the ledger and the links record, never a
     guess at which file implements what.
-- Code actions on a follow-up: `intent-changed` offers "The code still matches", which
-  [confirms](../compiler/trace.md#confirming) the link. `review-intent` offers "Reviewed",
-  which dismisses it. Both are a person's click.
+- Code actions on a follow-up: `intent-changed` and `code-changed` offer "The code still
+  matches", which [confirms](../compiler/trace.md#confirming) the link, or every link of
+  the edited file. `review-intent` offers "Reviewed", which dismisses it. Both are a
+  person's click.
 - Code actions: a published diagnostic that carries a
   [prompt](../compiler/model/diagnostic.md#prompts) offers its options as code
   actions on the anchored range, so the question sits inline in the file where the
@@ -299,8 +300,9 @@ request.
   `{link, side: code | intent}` (see the code lenses under [capabilities](#capabilities)).
   With a [component's](../compiler/trace.md#components) id it opens the section that
   describes the component, or its entity's defining mention.
-- `jazyk.confirmLink`: [confirm](../compiler/trace.md#confirming) one link, `{link}`. The
-  reply is the reply of [`sync`](../compiler/trace.md#sync).
+- `jazyk.confirmLink`: [confirm](../compiler/trace.md#confirming) one link, or every link
+  of a source file, `{link}`. The reply is the reply of
+  [`sync`](../compiler/trace.md#sync).
 - `jazyk.dismissFollowUp`: [dismiss](../compiler/follow-ups.md#dismissing) one follow-up,
   `{id, reason}`. Without a `reason` only `review-intent` is accepted, as `reviewed`.
 - `jazyk.documentSets`: the project's [document sets](../compiler/document-sets.md) and

@@ -88,6 +88,8 @@ fn temp_project(name: &str) -> (Project, std::path::PathBuf) {
 fn preview_names_the_boards_own_batch() {
     let (proj, out) = temp_project("preview");
     let (store, control, board) = board_from_disk(&proj, &out);
+    // Reading the documents writes none of them down.
+    assert!(Store::load(&out).docs.is_empty());
     let batch = board.batches.first().expect("a ready batch").clone();
     assert!(
         !batch.id.ends_with("-0"),

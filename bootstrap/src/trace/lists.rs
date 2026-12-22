@@ -10,15 +10,17 @@ use serde_json::{json, Value};
 use std::collections::BTreeSet;
 
 // Every kind of the catalog, in its order. A diagnostic is listed under its own rule.
-pub const KINDS: [&str; 20] = [
+pub const KINDS: [&str; 22] = [
     "dangling-reference",
     "unquoted-fact",
     "unattached-requirement",
     "doc-graph-drift",
     "unexplained-non-normative",
     "intent-changed",
+    "code-changed",
     "intent-gone",
     "code-gone",
+    "test-gone",
     "unlinked-change",
     "unimplemented",
     "untested",
@@ -136,8 +138,10 @@ fn list(at: &At, args: &Value, paged: bool) -> Result<Value, Refusal> {
         "change": world.change_line(),
         "counts": counts(&items),
         "items": shown.iter().map(|i| world.show(i)).collect::<Vec<_>>(),
-        "background": world.background(),
     });
+    if let Some(left) = world.background() {
+        v["background"] = left;
+    }
     if let Some(next) = next {
         v["cursor"] = json!(next);
     }

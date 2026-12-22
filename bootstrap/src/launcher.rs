@@ -231,7 +231,14 @@ pub(crate) fn command_shape(cmd: &str) -> Option<(Option<usize>, &'static [&'sta
         ),
         "follow-ups" => (
             Some(1),
-            &["--all", "--kind", "--severity", "--base", "--json"],
+            &[
+                "--all",
+                "--kind",
+                "--severity",
+                "--strict",
+                "--base",
+                "--json",
+            ],
         ),
         "dismiss" => (Some(1), &["--reason", "--undo", "--base", "--json"]),
         "revert" => (Some(1), &["--json"]),
@@ -364,9 +371,9 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
             "usage: jazyk check [--set ID]\n       jazyk check --strict [--base REF] [--json]\n\n\
              Compile, then exit non-zero if the build ends incomplete or open\n\
              diagnostics of severity error remain. The CI gate.\n\n\
-             With --strict: check what this branch and working tree changed instead.\n\
-             It runs no session, calls no model, and writes nothing. It lists the\n\
-             follow-ups of the change that are errors or warnings.\n\n\
+             With --strict: the same as `jazyk follow-ups --strict`. It checks what this\n\
+             branch and working tree changed, runs no session, calls no model, and\n\
+             writes nothing.\n\n\
              options:\n  \
              --strict        check the change instead of compiling\n  \
              --base REF      the branch or commit the change is compared with\n                  \
@@ -397,7 +404,7 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
         ),
         "sync" => format!(
             "usage: jazyk sync [--link INTENT=FILE[,FILE...]]... [--component NAME=GLOB[,GLOB...]]...\n                  \
-             [--confirm change|ID]... [--unlink ID]... [--input FILE] [--dry-run]\n                  \
+             [--confirm change|ID|FILE]... [--unlink ID]... [--input FILE] [--dry-run]\n                  \
              [--base REF] [--json]\n\n\
              Record which code implements which section, and list what the change left\n\
              open. Without options it only lists. Starts no session.\n\n\
@@ -406,7 +413,8 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              requirement to files; a test file is recorded as a test\n  \
              --component NAME=GLOB   map a component to the source paths it owns\n  \
              --confirm change|ID     say that the code implements the text as both stand:\n                          \
-             every link whose code changed, or one link, section, or follow-up\n  \
+             every link whose code changed, one link, section, or follow-up,\n                          \
+             or every link of a file\n  \
              --unlink ID             remove a link or a mapping\n  \
              --input FILE            the arguments of the sync tool as YAML or JSON, for\n                          \
              quotes, tests, and requirements; - reads standard input\n  \
@@ -414,12 +422,18 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              --base REF              the branch or commit the change is compared with\n  \
              --json                  the reply of the sync tool instead of text\n\
              {}\n\n\
+             an --input file:\n  \
+             links:\n    \
+             - intent: docs/calendar.md#/calendar/attendees\n      \
+             quote: The editor expands each group into its members.\n      \
+             files: [src/attendees.go]\n      \
+             tests: [{{path: src/attendees_test.go, name: TestExpand, result: pass}}]\n\n\
              exit: 0; 1 when an item was rejected (the valid ones are recorded); 2 on a usage error",
             COMMON_OUT
         ),
         "follow-ups" => format!(
             "usage: jazyk follow-ups [path] [--all] [--kind KIND[,KIND...]] [--severity LEVEL]\n                        \
-             [--base REF] [--json]\n\n\
+             [--strict] [--base REF] [--json]\n\n\
              List what is broken or open between documents, graph, and code, each with\n\
              one action that repairs it: what this change left open, what the whole\n\
              project holds (--all), or what is about one document, file, or folder.\n\
@@ -428,10 +442,13 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              --all              the whole project instead of the change\n  \
              --kind KIND        only these kinds, e.g. intent-changed,code-gone\n  \
              --severity LEVEL   the least severe one to list: error, warning, or info\n  \
+             --strict           the gate of a change: list errors and warnings, write\n                     \
+             nothing, and fail on one the change opened\n  \
              --base REF         the branch or commit the change is compared with\n  \
              --json             the reply of the follow_ups tool instead of text\n\
              {}\n\n\
-             exit: 0 whatever it finds (`jazyk check --strict` is the gate); 2 on a usage error",
+             exit: 0 whatever it finds; with --strict 1 when the change opened an error or a\n\
+             warning; 2 on a usage error",
             COMMON_OUT
         ),
         "dismiss" => format!(
@@ -1102,7 +1119,7 @@ pub fn run() {
         "setup" => crate::setup::run(&positional, &opts),
         c if c != "gui" && crate::start::choice(c).is_some() => crate::start::run(&opts, Some(c)),
         "compile" => cli::run_compile(&positional, &opts),
-        "check" if opts.strict => cli::run_strict(&opts),
+        "check" if opts.strict => cli::run_follow_ups(&[], &opts),
         "check" => {
             if let Some(stray) = seen.iter().find(|o| *o == "--base" || *o == "--json") {
                 usage_error("check", &format!("{} needs --strict", stray));

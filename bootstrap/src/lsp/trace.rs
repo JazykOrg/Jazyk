@@ -255,11 +255,11 @@ impl Lsp {
             if range.0 > lines.1 || range.2 < lines.0 {
                 continue;
             }
-            let (title, command, argument) = match (&m.link, m.kind.as_str()) {
-                (Some(link), _) => (
+            let (title, command, argument) = match (&m.confirms, m.kind.as_str()) {
+                (Some(what), _) => (
                     "The code still matches",
                     "jazyk.confirmLink",
-                    json!({"link": link}),
+                    json!({"link": what}),
                 ),
                 (None, "review-intent") => {
                     ("Reviewed", "jazyk.dismissFollowUp", json!({"id": m.id}))
@@ -585,7 +585,8 @@ impl Lsp {
         json!({"uri": uri})
     }
 
-    // `jazyk.confirmLink {link}`: a person says that the code still matches.
+    // `jazyk.confirmLink {link}`: a person says that the code still matches. A file stands
+    // for every link that names it.
     pub(super) fn on_confirm_link<W: Write>(&mut self, arg: &Value, out: &mut W) -> Value {
         let Some(id) = arg["link"].as_str().map(str::to_string) else {
             return json!({"error": "jazyk.confirmLink needs {link}"});
@@ -598,7 +599,7 @@ impl Lsp {
             self.reading
                 .seen
                 .marks
-                .retain(|m| m.link.as_ref() != Some(&id));
+                .retain(|m| m.confirms.as_ref() != Some(&id));
         }
         self.acted(reply, out)
     }

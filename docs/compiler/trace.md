@@ -61,7 +61,8 @@ tests:
   the project root.
 - `tests`: each test file, an optional test name, the hash of the file, and the last
   result with who ran it. `agent` means the agent reported the result. `jazyk` means
-  `jazyk test` or `run_tests` ran it.
+  `jazyk test` or `run_tests` ran it. A `pass` counts while the test file is as it was.
+  A `fail` counts until a newer result is recorded.
 - `refines`: the anchors this one elaborates, e.g. a design section that refines a
   product section.
 - `note`: optional, why the link holds.
@@ -82,16 +83,22 @@ is never stored.
 
 | Status | Meaning |
 |---|---|
-| `current` | the text and the files are as they were at confirmation |
+| `current` | the text and the implementing files are as they were at confirmation |
 | `intent-changed` | the section or requirement changed, or the quote no longer locates |
-| `code-changed` | a linked file changed and the intent did not |
+| `code-changed` | an implementing file changed and the intent did not |
 | `intent-gone` | the section, quote, or requirement no longer exists |
 | `code-gone` | a linked file no longer exists |
 | `suggested` | the anchor is a [suggestion](./authority.md#suggestions) nobody accepted yet |
 
 - `intent-changed`, `intent-gone`, and `code-gone` are
-  [follow-ups](./follow-ups.md#trace). `code-changed` is not. Code changes without a
-  change of intent all the time.
+  [follow-ups](./follow-ups.md#trace). `code-changed` is one only while the edit belongs
+  to [the change](#the-change): one `info` per edited file, until somebody confirms its
+  links. An older edit opens nothing. Code changes without a change of intent all the
+  time.
+- Editing a linked test file alone leaves the link `current`. In a link that names tests
+  only, the tests are the implementing files.
+- A named test that its file no longer contains is gone. `trace` shows `gone` as its
+  result, it opens `test-gone`, and no confirmation renews it.
 - A quote anchor stays `current` while its quote locates, whatever changes around it.
 - A requirement anchor changes when the requirement's statement changes or its source
   quotes stop locating in the documents on disk.
@@ -128,8 +135,9 @@ tree did.
   that way.
 
 A changed section is a section whose own text was added or changed. Adding a paragraph
-under one heading does not mark its parent. A changed file is a source or test file that
-was added, changed, deleted, or renamed.
+under one heading does not mark its parent. It is `added` when its reference is new, else
+`edited`. A changed file is a source or test file that was added, changed, deleted, or
+renamed.
 
 Source files are the files a set's `source` patterns select. A set without `source`
 takes every file with the extension of a programming, markup, style, query, or interface
@@ -162,15 +170,22 @@ documents:
     sections:
       - section: docs/calendar.md#/calendar/reminders
         title: Reminders
-        changed: true
-        requirements:
-          - {id: req:calendar-41c0aa12, statement: A reminder fires ten minutes before the event.}
+        changed: edited
+        edits:
+          - was: Reminders fire five minutes before the event starts.
+            now: Reminders fire ten minutes before the event starts.
+        outdated:
+          - {id: req:calendar-41c0aa12, statement: A reminder fires five minutes before the event.}
         links:
           - id: lnk:calendar-reminders-1f0c2a9b
             status: intent-changed
             files: [src/calendar/reminder.go]
             tests: [{path: src/calendar/reminder_test.go, result: pass}]
         components: [ent:calendar]
+removed:
+  - section: docs/calendar.md#/calendar/faxes
+    requirements:
+      - {id: req:calendar-faxes-2b71, statement: The app faxes a daily agenda.}
 followUps:
   counts: {error: 0, warning: 1, info: 0}
   top: [...]
@@ -191,16 +206,30 @@ components:
     stated: [docs/architecture.md#/calendar]
     uses: [ent:contacts]
     usedBy: [ent:notifications]
-    findings: 0
 ```
 
 - With no arguments it shows the current [change](#the-change): the changed sections and
-  files with their links.
+  files with their links. It leaves the components out.
 - `query` finds sections by their text on disk, and requirements and components in the
-  graph.
+  graph. The requirements that match come first. When nothing matches, `note` says so. A
+  query matches words, not meaning, so it finds no contradiction.
 - `suggest: true` adds [candidates](#candidates) to sections and files that no link
   covers.
-- `uncovered` counts the sentences of a section that nothing covers.
+- `edits` holds what the change did to the sentences of a section: at most three, each cut
+  to the words around the difference. `was` needs git. `moreEdits` counts the rest.
+- In the current change a section lists the requirements that quote an edited sentence.
+  `moreRequirements` counts the others.
+- `outdated` lists the requirements of a section whose sentence is no longer there, and
+  `moreOutdated` counts the rest. The text moved on and the graph did not.
+- `removed` lists the sections and documents that the change removed while requirements or
+  links still stand on them. The next compile settles the requirements
+  ([background](./follow-ups.md#background)).
+- `unlinkedSentences` counts the sentences of a section that no link, ledger row, or
+  component covers. It is a hint and not a goal.
+- A file that no link and no component covers lists the sections that name its path as
+  `namedIn`.
+- `openFollowUps` of a component counts the ones about it, its files, and its sections.
+  It is left out at zero.
 - `authority: human` marks a document [a person owns](./authority.md).
 - `followUps` holds the ones about what the reply shows.
 - A path that names nothing comes back under `unknown` with the nearest name.
@@ -209,11 +238,14 @@ components:
 ### Candidates
 
 A candidate is a file that probably implements a section, or a section a file probably
-implements. No model finds them:
+implements. No model finds them. These reasons count, and the best candidates come first:
 
-- Files and sections that changed in the same commits, from the history of the document
-  or the file. A commit that touched few files counts more.
-- Files whose name or folder repeats the words of the section's heading.
+- [The change](#the-change) edited both, and few files besides.
+- The file contains a name the section writes in a code span, e.g. `doc-too-large`. A
+  name that many files contain says nothing.
+- Both changed in the same commits, from the history of the document or the file. A
+  commit that touched few files counts more.
+- The file's name or folder repeats the words of the section's heading.
 
 A candidate says why it was picked, e.g. `changed together in 3 commits`. It is not a
 link until `sync` records it.
@@ -239,23 +271,29 @@ confirm: change
   the link is confirmed. A test file given under `files` is recorded as a test.
 - `confirm` [confirms](#confirming) links.
 - `components` records [component mappings](#components).
-- `unlink` removes links and mappings by id or anchor. With `files` it removes only those
-  files from the link. A document or section that is gone still names the links that
-  stood there, and all of them go.
+- `unlink` removes links and mappings by id or anchor. With `files` or `tests` it removes
+  only those from the link. A test goes by its name, or by `path::name`. A document or
+  section that is gone still names the links that stood there, and all of them go.
 - `refines` records `{from, to}`, the design anchor and the anchor it elaborates.
 - `requirements` records facts without a compile
   ([requirements in sync](#requirements-in-sync)).
 - `suggestions` and `authored` serve documents a person owns
   ([authority](./authority.md)).
-- `dryRun` reports what would be recorded and writes nothing.
+- `dryRun` writes nothing. Its reply counts under `wouldRecord` instead of `recorded`,
+  and its follow-ups are the ones the real call would leave. It only counts the items of
+  `requirements`.
 - With no arguments it writes nothing and only reports.
+- A named test is recorded only when its file contains the name. The last part of a
+  runner's name is enough, e.g. `test_expand` of `TestGroups::test_expand`. Otherwise the
+  file is recorded without the name, and `rejected` says so.
 
 Each item stands alone. A valid item is recorded. An invalid one comes back under
 `rejected` with a repair, e.g. the nearest existing path or section.
 
 ```yaml
 change: {root: /work/app, base: origin/main, sections: 2, files: 5}
-recorded: {links: 1, components: 1, confirmed: 3}
+recorded: {links: 1, components: 1, confirmed: 1}
+confirmed: [docs/calendar.md#/calendar/reminders]
 rejected:
   - item: links[1]
     error: no file src/calendar/attendes.go
@@ -267,42 +305,62 @@ followUps:
       severity: warning
       note: "docs/calendar.md#/calendar/reminders changed and its code did not: src/calendar/reminder.go"
       excerpt: Reminders fire ten minutes before the event starts.
-      do: check the code against the text, then sync confirm this id, or change the code
+      do: check the code against the text, then confirm this id, or change the code
+      call: {sync: {confirm: [lnk:calendar-reminders-1f0c2a9b]}}
     - id: f:unlinked-change:app/calendar
       severity: warning
       note: "changed, and no link or component says what for: AttendeePicker.kt"
       do: sync a link from the section each file implements, or map the folder to a component
   more: 3
-background: {unextracted: 2, judgment: 11, restructuring: 0, human: 3}
+background:
+  note: left for the compiler, which runs when somebody starts it
+  unextracted: 2
+  outdated: 1
 ```
 
 - `top` lists at most five follow-ups of the change, the most severe first. `more` counts
   the rest, which [`follow_ups`](./follow-ups.md#reading-follow-ups) lists.
+- `confirmed` names the places whose links the call confirmed, at most twenty.
 - `ids` lists the requirements and the suggestions the call created.
 
 Some follow-ups group what one edit left open, so a large change stays readable:
 
+- `code-changed` is one per edited source file and names the sections it is linked to.
+  Tests and deleted files are not reported.
 - `unlinked-change` is one per folder and names its changed files. Tests and deleted
   files are not reported.
 - `unmapped-code` is one per new folder, the topmost one that holds no mapped file.
-- `unimplemented` is one per document and names its sections.
+- `unimplemented` is one per document and names its sections. A sentence that only points
+  somewhere else, e.g. `See [receipts](receipts.md).`, states nothing to implement.
 - `dependency-rule` is one per file and target component.
+- When design sections name the path of every changed file, or of a folder above it,
+  `unlinked-change` or `unmapped-code` offers that mapping. `unmapped-component` and
+  `unimplemented` do not repeat it.
 
 ### Confirming
 
-Confirming says that the code implements the text as both stand now. It stores their
-current hashes.
+Confirming says that the code implements the text as both stand now, and that the linked
+tests pass. It stores their current hashes.
 
-- Recording a link confirms it. Files of it that are gone give way to the new ones.
-- `confirm: change` confirms every link whose code changed, alone or together with its
-  intent. The agent worked on both sides. It also confirms a link whose text or files
-  only moved. Editing a test alone does not answer a changed intent.
+- Recording a link confirms it. Files and tests of it that are gone give way to the new
+  ones.
+- `confirm: change` confirms every link whose code the change edited, alone or together
+  with its intent. The agent worked on both sides. It also confirms a link whose text or
+  files only moved. Editing a test alone does not answer a changed intent.
 - `confirm: change` leaves a link whose intent changed while its code did not. Someone
   has to look at the code once. It is confirmed by id.
-- `confirm: [...]` takes link ids, anchors, and follow-up ids.
+- An agent that knows its code contradicts one of the sections does not use
+  `confirm: change`. It confirms the others by name and reports that one.
+- `confirm: [...]` takes link ids, anchors, files, and follow-up ids. A file confirms
+  every link that names it.
+- A requirement that only the ledger binds can be confirmed too, by its id, by its file,
+  or with the change when its code changed. That records a link with the files and tests of
+  its row ([existing bindings](#existing-bindings)).
 - Confirming a link whose quote was reworded moves it to the nearest sentence. The id of
   a link follows its anchor, so it can change.
 - A link whose intent or code is gone cannot be confirmed. It is relinked or unlinked.
+- A named test that is gone keeps its place in the link, without a new hash. It is
+  relinked or unlinked.
 
 ### Requirements in sync
 
@@ -412,6 +470,9 @@ reads as a link on its requirement. It is projected on every read and never copi
   whose requirement changed reads `intent-changed`, one whose files changed reads
   `code-changed`.
 - `confirm` and `unlink` do not change ledger rows. `bind`, `generate`, and `verify` do.
+- Confirming a row records a link beside it. The link says that somebody looked. The row
+  waits for its tests to run again, e.g. with `jazyk test`.
+- `trace` shows the link and not the row when both stand on one requirement.
 
 ### What a link settles
 

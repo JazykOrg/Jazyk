@@ -1,10 +1,10 @@
 // The project as the trace reads it: every set's graph, links, and mappings, the documents
 // and source files on disk, and the change. Mirrors docs/compiler/trace.md.
 use super::change::{self, Baseline, Change, How, Said};
-use super::components::Component;
+use super::components::{Component, Stated as StatedPath};
 use super::files;
 use super::items::{self, fold, Link, Mapping};
-use super::links::{Bound, Run, State};
+use super::links::{Bound, Run, State, Stated};
 use super::TEXT;
 use crate::document_sets::{included, Workspace};
 use crate::gen::Ledger;
@@ -221,13 +221,19 @@ pub struct World {
     hashes: RefCell<HashMap<String, Option<String>>>,
     pub(super) states: RefCell<HashMap<String, Rc<State>>>,
     pub(super) by_hash: OnceCell<HashMap<String, Vec<(String, Option<String>)>>>,
-    pub(super) by_section: OnceCell<HashMap<(String, String), Vec<(usize, String)>>>,
+    pub(super) stated: OnceCell<Stated>,
+    // The requirements a link stands on, by set and id.
+    pub(super) on_requirement: OnceCell<BTreeSet<(usize, String)>>,
+    // The text of the files somebody looked into.
+    pub(super) texts: RefCell<HashMap<String, Rc<str>>>,
     pub(super) component_list: OnceCell<Vec<Component>>,
     // Each file's component, by its place in the list.
     pub(super) owners: OnceCell<HashMap<String, usize>>,
     // Per set, the entities by the key of their names.
     pub(super) names: OnceCell<Vec<HashMap<String, BTreeSet<String>>>>,
     pub(super) path_ends: OnceCell<HashMap<String, BTreeSet<String>>>,
+    // The source paths the documents name.
+    pub(super) stated_list: OnceCell<Vec<StatedPath>>,
     // The source files by the stems of their names (true) and folders (false).
     pub(super) name_words: OnceCell<HashMap<String, Vec<(String, bool)>>>,
     // The Markdown links between sections, from and to.
@@ -256,11 +262,14 @@ impl World {
             hashes: Default::default(),
             states: Default::default(),
             by_hash: Default::default(),
-            by_section: Default::default(),
+            stated: Default::default(),
+            on_requirement: Default::default(),
+            texts: Default::default(),
             component_list: Default::default(),
             owners: Default::default(),
             names: Default::default(),
             path_ends: Default::default(),
+            stated_list: Default::default(),
             name_words: Default::default(),
             prose_links: Default::default(),
             runs: Default::default(),
@@ -482,6 +491,7 @@ impl World {
     // Everything computed from the links is stale once they change.
     pub fn forget_links(&mut self) {
         self.states.borrow_mut().clear();
+        self.on_requirement = Default::default();
         self.component_list = Default::default();
         self.owners = Default::default();
     }

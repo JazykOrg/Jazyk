@@ -277,6 +277,11 @@ prompt. Graph access stays explicit and subject to existing context budgets.
   store already holds their text. A graph edit, a generate release, or the commit of an
   agent brings the documents into the store without anybody reading them. The all-dirty
   compile action includes such a set, and running it approves the sections.
+- `state` says it in one word, for a status line. It is `empty` without documents, `clean`
+  when nothing is left, and `backlog` when every section is read and only the
+  [backlog](./compilation.md#convergence) is left. `dirty` is the rest: text to read, an
+  answer to process, or failed work. The flag `dirty` is also `true` for `backlog`, because
+  a compile still has work.
 - The engine refreshes disk and goal state before selecting dirty sets. Browser
   backends refresh their authorized filesystem mirror using the same UI action.
   Clients drain pending saves first. A failed save prevents submission against old

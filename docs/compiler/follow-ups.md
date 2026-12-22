@@ -31,8 +31,9 @@ A follow-up has these fields:
   line prints it as a command to paste.
 - `excerpt`: optional. The text it is about, e.g. the sentence that changed.
 - `answer`: optional. What a person [answered](./model/diagnostic.md#answers).
-- `before`: optional. `true` when it was open before the [change](./trace.md#the-change)
-  and the change only touched the same section.
+- `before`: optional. `true` when it was open before the [change](./trace.md#the-change):
+  the change only touched the same section, or only [waiting text](./trace.md#waiting-text)
+  opened it.
 
 A list leaves out `kind` and `target` when the `id` says them. E.g.:
 
@@ -71,7 +72,7 @@ or a warning that the change opened ([strict check](../frontends/cli.md#strict-c
 
 | Kind | Severity | Exists while |
 |---|---|---|
-| `intent-changed` | warning | a linked section or requirement changed and its linked code did not. `info` when the code changed with it and nobody confirmed the link yet. |
+| `intent-changed` | warning | a linked section or requirement changed and its linked code did not. `info` when the change edited both and nobody confirmed the link yet. |
 | `code-changed` | info | the change edited a linked source file, and the linked text did not change. It asks for no record ([status](./trace.md#status)). |
 | `intent-gone` | error | a link names a section, quote, or requirement that no longer exists. `info` when the linked files are gone too. For a [ledger row](./trace.md#existing-bindings): its sentence is gone and its code is as it was. |
 | `code-gone` | error | a link names a file that no longer exists, whether its text changed or not |
@@ -111,7 +112,8 @@ or a warning that the change opened ([strict check](../frontends/cli.md#strict-c
   answers it and what to do then.
 - A finding a person answered is at least a `warning` until somebody acted on it. Its
   `answer` is an instruction: bring the text and the code in line with it, then
-  [dismiss](#dismissing) the finding. While an
+  [dismiss](#dismissing) the finding. In a document a person owns, a
+  [suggestion](./authority.md#suggestions) is enough for that. While an
   [answer session](../frontends/acp.md#answer-sessions) works on the reply, it asks for
   nothing.
 - An `unjustified-fact` stays out when `dangling-reference` or `unquoted-fact` already
@@ -209,8 +211,8 @@ nobody watches ([validation gates](./graph.md#validation-gates)).
 
 ## Dismissing
 
-`dismiss({id, reason})` records that a follow-up is accepted as it is. It leaves the
-lists and the counts.
+`dismiss({id, reason})` records that a follow-up is accepted as it is, or that somebody
+acted on an answer. It leaves the lists and the counts.
 
 - The decision is committed under `graph/decisions/dismissed/`, with the reason and a
   hash of what the follow-up was about. When that changes, the follow-up returns.
@@ -258,6 +260,12 @@ items:
     severity: error
     note: "linked files are gone: src/calendar/reminder.go"
     do: link the file that implements it now, or unlink this one
+answers:
+  - id: diag:question-6nym
+    severity: warning
+    note: Should a reminder of a cancelled event still fire?
+    answer: No, a cancelled event is silent.
+    do: bring the text and the code in line with the answer, then dismiss this id. Where a person owns the document, a suggestion is enough for the text
 background:
   note: left for the compiler, which runs when somebody starts it and also looks for contradictions
   unextracted: 2
@@ -265,9 +273,11 @@ background:
 elsewhere: 4
 ```
 
-- `elsewhere` counts the follow-ups outside the change. It is there only for the scope
-  `change`.
-- `answered` counts the ones among them that a person answered and nobody acted on yet.
+- `answers` lists what a person answered outside the change and nobody acted on yet. It
+  waits for the next agent, whatever that agent works on. `counts` leaves it out, and so
+  does the [strict check](../frontends/cli.md#strict-check).
+- `elsewhere` counts the other follow-ups outside the change. Both are there only for the
+  scope `change`.
 - A follow-up belongs to the change when the change touched what it is about: its
   section, a linked file, or the stored file of its link, its mapping, or a node it
   names.
@@ -275,7 +285,9 @@ elsewhere: 4
   the graph and the stored finding did not change, it reads `before: true`. It is listed
   after the change's own. `counts` keeps it apart, under `before`. The
   [strict check](../frontends/cli.md#strict-check) ignores it. The same holds for a graph
-  integrity follow-up whose nodes did not change.
+  integrity follow-up whose nodes did not change, and for what only
+  [waiting text](./trace.md#waiting-text) opened, e.g. a section a person committed and
+  nobody implemented yet.
 - When git does not track the graph, every `dangling-reference` belongs to the change.
   When git does not track the links, so does every `failing-test`.
 

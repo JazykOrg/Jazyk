@@ -19,6 +19,32 @@ impl CheckpointBoard {
     }
 }
 
+// The write tools of a batch: its goal kinds' toolset without the reads and the goal
+// tools.
+fn write_tools(kinds: &[String]) -> Vec<&'static str> {
+    let refs: Vec<&str> = kinds.iter().map(String::as_str).collect();
+    let mut tools = toolset_for_kinds(&refs);
+    tools.retain(|t| {
+        !crate::tools::READ_TOOLS.contains(t)
+            && !crate::tools::GOAL_TOOLS.contains(t)
+            && *t != crate::tools::FEEDBACK_TOOL
+            && *t != crate::tools::SPEND_TOOL
+    });
+    tools
+}
+
+// The refusal of a write that no goal of the batch may make.
+pub(super) fn not_of_batch(tool: &str, kinds: &[String]) -> crate::tools::ToolError {
+    crate::tools::ToolError::new(
+        "wrong-toolset",
+        format!(
+            "`{tool}` is not part of a {} batch; this batch's write tools: {}",
+            kinds.join("+"),
+            write_tools(kinds).join(", ")
+        ),
+    )
+}
+
 // The structured opening carries the same evidence as the session snapshot.
 // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
 fn opening_goal_row(goal: &Goal, store: &Store) -> Value {
@@ -463,8 +489,9 @@ impl McpServer {
         let known_open: BTreeSet<String> =
             board.open_goals().iter().map(|g| g.id.clone()).collect();
         // The assembled prompt and the loaded set, before the store moves into the
-        // session. The first batch of a serving ships the agent contract and the
-        // skills in full; later batches elide what the agent already saw.
+        // session. The first batch of a serving ships the agent contract, the goal
+        // contracts, and the skills in full; later batches elide what the agent
+        // already saw.
         let (loaded, mut skills) = if let Some(review) = &review {
             match review.initial_context(&store, &goals, self.context_budget) {
                 Ok(context) => context,
@@ -482,19 +509,9 @@ impl McpServer {
         .with_lint(&self.project.linting);
         pb.batch = batch.id.clone();
         let full = args["full"].as_bool() == Some(true);
-        let (include_contract, skip_skills) = {
-            let d = self.delivered.lock().unwrap();
-            let include = full || !d.contract;
-            let skip: BTreeSet<String> = if full {
-                BTreeSet::new()
-            } else {
-                skills
-                    .rendered_names()
-                    .into_iter()
-                    .filter(|n| d.skills.contains(n))
-                    .collect()
-            };
-            (include, skip)
+        let seen = match full {
+            true => Delivered::default(),
+            false => self.delivered.lock().unwrap().clone(),
         };
         let mut instructions = crate::session::session_prompt_elided(
             &store,
@@ -502,8 +519,7 @@ impl McpServer {
             &loaded,
             &skills,
             &pb,
-            include_contract,
-            &skip_skills,
+            &seen,
             crate::session::Protocol::Serving,
         );
         // A first reply over the client's inline limit ships the skills as pointers
@@ -512,7 +528,7 @@ impl McpServer {
         let inline_skills: Vec<String> = skills
             .rendered_names()
             .into_iter()
-            .filter(|n| !skip_skills.contains(n))
+            .filter(|n| !seen.skills.contains(n))
             .collect();
         if instructions.len() > INLINE_LIMIT && !inline_skills.is_empty() {
             // An omitted payload has not entered this serving's model context.
@@ -525,8 +541,7 @@ impl McpServer {
                 &loaded,
                 &skills,
                 &pb,
-                include_contract,
-                &skip_skills,
+                &seen,
                 crate::session::Protocol::Serving,
             );
             instructions = format!(
@@ -539,20 +554,12 @@ impl McpServer {
             );
         }
         let delivered_skills = skills.rendered_names();
+        let delivered_kinds = crate::session::contract_keys(&store, &goals);
         let pinned: BTreeSet<String> = goals.iter().map(|g| g.target.clone()).collect();
         let package = loaded.render_status(&skills.index_line(), skills.rendered_chars(), &pinned);
         let scope = WorkScope::for_batch(&batch.id, &goals);
         let kinds = scope.kinds();
-        let kind_refs: Vec<&str> = kinds.iter().map(String::as_str).collect();
-        let write_tools: Vec<&str> = toolset_for_kinds(&kind_refs)
-            .into_iter()
-            .filter(|t| {
-                !crate::tools::READ_TOOLS.contains(t)
-                    && !crate::tools::GOAL_TOOLS.contains(t)
-                    && *t != crate::tools::FEEDBACK_TOOL
-                    && *t != crate::tools::SPEND_TOOL
-            })
-            .collect();
+        let write_tools = write_tools(&kinds);
         let mut reply = if self.bridge.packaged {
             // The bridge already delivered the contract as the session prompt.
             json!({
@@ -648,6 +655,7 @@ impl McpServer {
         let mut delivered = self.delivered.lock().unwrap();
         delivered.contract = true;
         delivered.skills.extend(delivered_skills);
+        delivered.kinds.extend(delivered_kinds);
         reply
     }
 
@@ -657,6 +665,78 @@ impl McpServer {
         if let Some(h) = self.worker.lock().unwrap().as_mut() {
             h.refresh(Some(batch));
         }
+    }
+
+    // The `stage` tool: several writes of the open batch in one call. Each entry faces the
+    // gates of a call of its own, and a refused one leaves the others staged.
+    // Mirrors docs/compiler/tools.md#compilation-tools.
+    pub(super) fn stage(&self, args: &Value) -> Value {
+        let mut open = self.open.lock().unwrap();
+        let Some(o) = open.as_mut() else {
+            return self.session_complete_closed().unwrap_or_else(|| {
+                json!({"error": {"rule": "no-open-batch", "message": "no batch is open; begin_goals first"}})
+            });
+        };
+        self.stage_into(o, &args["edits"])
+    }
+
+    fn stage_into(&self, o: &mut OpenBatch, edits: &Value) -> Value {
+        let Some(edits) = edits.as_array().filter(|edits| !edits.is_empty()) else {
+            return json!({"error": {"rule": "bad-args", "message": "edits must be a non-empty list of {tool, arguments}"}});
+        };
+        let kinds = o.session.scope.kinds();
+        let allowed = write_tools(&kinds);
+        o.rounds += 1;
+        crate::control::refresh_lease(&self.out, &o.id, &self.worker_id());
+        let (mut results, mut rejected) = (Vec::new(), Vec::new());
+        let (mut opens, mut status): (Vec<Value>, Value) = Default::default();
+        for (index, edit) in edits.iter().enumerate() {
+            let tool = edit["tool"].as_str().unwrap_or_default();
+            let result = if !allowed.contains(&tool) {
+                Err(not_of_batch(tool, &kinds))
+            } else if !edit["arguments"].is_object() {
+                Err(crate::tools::ToolError::new(
+                    "bad-args",
+                    "arguments must be an object".into(),
+                ))
+            } else {
+                o.session.dispatch(tool, &edit["arguments"])
+            };
+            match result {
+                Ok(mut reply) => {
+                    if let Some(fields) = reply.as_object_mut() {
+                        for goal in fields.remove("opens").iter().flat_map(Value::as_array) {
+                            for goal in goal {
+                                if !opens.contains(goal) {
+                                    opens.push(goal.clone());
+                                }
+                            }
+                        }
+                        status = fields.remove("status").unwrap_or(status);
+                        fields.remove("opensRepeated");
+                    }
+                    results.push(reply);
+                }
+                Err(why) => {
+                    let mut entry = json!({"edit": index, "tool": tool});
+                    entry["error"] = why.to_value()["error"].take();
+                    rejected.push(entry);
+                }
+            }
+        }
+        let mut reply = json!({"accepted": results.len(), "results": results});
+        if rejected.len() > 1 {
+            reply["note"] = json!(SERVING.get("stage-refused-several"));
+        }
+        for (key, list) in [("rejected", rejected), ("opens", opens)] {
+            if !list.is_empty() {
+                reply[key] = json!(list);
+            }
+        }
+        if !status.is_null() {
+            reply["status"] = status;
+        }
+        reply
     }
 
     // The `done` tool: run the batch gates, commit atomically, re-derive the board,
@@ -671,15 +751,42 @@ impl McpServer {
         let Some(mut o) = open.take() else {
             return json!({"error": {"rule": "no-open-batch", "message": "no batch is open; begin_goals first"}});
         };
+        // The last writes can come with the finish. A refused one commits nothing.
+        // Mirrors docs/compiler/tools.md#compilation-tools.
+        let mut arguments = params["arguments"].clone();
+        let edits = arguments
+            .as_object_mut()
+            .and_then(|arguments| arguments.remove("edits"))
+            .filter(|edits| !edits.is_null() && edits.as_array().is_none_or(|e| !e.is_empty()));
+        let mut staged = edits.map(|edits| self.stage_into(&mut o, &edits));
+        if let Some(staged) = staged.as_mut() {
+            let refused = staged["rejected"].as_array().map_or(0, Vec::len);
+            if !staged["error"].is_null() {
+                *open = Some(o);
+                return staged.take();
+            }
+            if refused > 0 {
+                *open = Some(o);
+                let why = SERVING.fill("done-edits-refused", &[("count", &refused.to_string())]);
+                return json!({
+                    "error": {"rule": "edits-refused", "message": why},
+                    "staged": staged.take(),
+                });
+            }
+        }
         // The same batch gates an in-process session faces: every goal resolved or
         // failed, coverage contract, stale anchors, undecided proposals.
-        if let Err(e) = o.session.dispatch("done", &params["arguments"]) {
-            let v = e.to_value();
+        if let Err(e) = o.session.dispatch("done", &arguments) {
+            let mut v = e.to_value();
+            if let Some(staged) = staged {
+                v["staged"] = staged;
+            }
             crate::control::refresh_lease(&self.out, &o.id, &self.worker_id());
             *open = Some(o); // the changeset stays open; repair and finish again
             return v;
         }
         let batch_id = o.id.clone();
+        let read_sections = o.goals.iter().any(|g| crate::goals::is_extraction(&g.kind));
         let mut post_commit_board = None;
         let reuse_pair_scoring = o.session.staged.is_empty()
             && !o.goals.is_empty()
@@ -691,20 +798,26 @@ impl McpServer {
         } else {
             commit()
         };
+        if let Some(staged) = staged {
+            reply["staged"] = staged;
+        }
         if !reply["error"].is_null() {
             *open = Some(o);
             return reply;
         }
         *self.finished.lock().unwrap() = Some(batch_id);
         drop(open);
-        // The consumer that empties the board of mandatory work runs the deterministic
-        // tail; optional goals stand aside, as blocked ones do.
+        // The consumer that reads the last changed section, or empties the board of
+        // mandatory work, runs the deterministic tail; optional goals stand aside, as
+        // blocked ones do. A build runs the tail of its own sessions.
         // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
         let graph_kinds = crate::board::Board::graph_kinds();
+        let ends = read_sections && self.bridge.only.is_none();
         let mandatory_ready = |b: &crate::board::Board| {
             b.ready_goals()
                 .iter()
                 .filter(|g| g.mandatory && graph_kinds.contains(&g.kind.as_str()))
+                .filter(|g| !ends || crate::goals::is_extraction(&g.kind))
                 .count()
         };
         let project = self.current_project();
@@ -772,16 +885,25 @@ impl McpServer {
                 // (docs/frontends/mcp.md#compilation-over-mcp).
                 let failed = s2.status.failed.len();
                 let gated = board2.compile_gated();
+                let counts = board2.counts();
+                let waiting = counts.open - counts.backlog - counts.unread;
+                let converged = failed == 0 && waiting == 0 && gated.is_none();
                 let mut parts: Vec<String> = Vec::new();
                 if failed > 0 {
                     parts.push(
                         SERVING.fill("compile-incomplete", &[("failed", &failed.to_string())]),
                     );
-                } else if gated.is_none() {
+                } else if waiting > 0 {
+                    parts.push(SERVING.fill("compile-waiting", &[("count", &waiting.to_string())]));
+                } else if converged {
                     parts.push(SERVING.get("compile-converged").to_string());
                 }
                 parts.extend(gated.clone());
-                if optional_ready > 0 {
+                if converged && counts.backlog > 0 {
+                    parts.push(
+                        SERVING.fill("backlog-left", &[("count", &counts.backlog.to_string())]),
+                    );
+                } else if optional_ready > 0 {
                     parts.push(
                         SERVING.fill("optional-ready", &[("count", &optional_ready.to_string())]),
                     );
@@ -792,7 +914,7 @@ impl McpServer {
                         &[("count", &generate.len().to_string())],
                     ));
                 }
-                if parts.len() == 1 && gated.is_none() {
+                if parts.len() == 1 && gated.is_none() && waiting == 0 {
                     parts.push(SERVING.get("nothing-pending").to_string());
                 }
                 reply["next"] = json!(parts.join("; "));

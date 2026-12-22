@@ -38,6 +38,9 @@ the first look at a project without git: from now on the change is what differs 
 <!-- nothing-uncommitted -->
 nothing is uncommitted, and this branch has no upstream to compare with: name an older commit as `base` to see what the commits since then did
 
+<!-- waiting-text -->
+includes the text of earlier commits that no code followed yet: {{{commits}}}
+
 <!-- no-document-set -->
 this project selects no documents yet: set one up with init_project or save_document_set
 
@@ -248,6 +251,9 @@ a suggestion for {{{place}}} waits for a person
 <!-- pending-suggestion-do -->
 nothing for the agent: a person answers it, e.g. with jazyk answer {{{id}}}
 
+<!-- pending-suggestion-link-do -->
+a person answers it, e.g. with jazyk answer {{{id}}}. If the code does it already, link the code to the suggestion
+
 <!-- review-intent-note -->
 an agent wrote this text into a document a person owns
 
@@ -260,17 +266,47 @@ a person owns these documents, and their text changed: {{{sections}}}. If you wr
 <!-- suggestion-add-message -->
 {{{place}}} could also say: {{{text}}}
 
+<!-- suggestion-after-message -->
+{{{place}}} could also say, after "{{{beside}}}": {{{text}}}
+
+<!-- suggestion-open-message -->
+a new section {{{place}}} could say: {{{text}}}
+
 <!-- suggestion-change-message -->
-{{{place}}} could say: {{{text}}}
+{{{place}}} could say, in place of "{{{beside}}}": {{{text}}}
 
 <!-- suggestion-remove-message -->
 {{{place}}} could lose: {{{text}}}
+
+<!-- suggestion-add-goes -->
+the text suggested for {{{place}}} goes to its end
+
+<!-- suggestion-after-goes -->
+the text suggested for {{{place}}} goes after "{{{beside}}}"
+
+<!-- suggestion-open-goes -->
+the text suggested for {{{place}}} becomes a new section
+
+<!-- suggestion-change-goes -->
+the text suggested for {{{place}}} replaces "{{{beside}}}"
+
+<!-- suggestion-remove-goes -->
+the suggestion takes this out of {{{place}}}: "{{{beside}}}"
+
+<!-- suggestion-goes-link -->
+{{{goes}}}. To link code that does it already, name {{{id}}} as the intent
+
+<!-- suggestion-beside -->
+the link of {{{place}}} says nothing about the text that {{{id}}} suggests. To link code that does it already, name that id as the intent
 
 <!-- suggestion-reason -->
 Reason: {{{reason}}}
 
 <!-- suggestion-add-question -->
 Add this text to {{{place}}}?
+
+<!-- suggestion-open-question -->
+Add the section {{{place}}}?
 
 <!-- suggestion-change-question -->
 Change {{{place}}} this way?
@@ -280,6 +316,9 @@ Remove this text from {{{place}}}?
 
 <!-- suggestion-add-accept -->
 Add the text
+
+<!-- suggestion-open-accept -->
+Add the section
 
 <!-- suggestion-change-accept -->
 Change the text
@@ -291,7 +330,7 @@ Remove the text
 Leave the document as it is
 
 <!-- suggested-instead -->
-A person owns this document, so the change waits for their answer and the file stays as it is. You can implement it now: link the code to the suggested sentence as `quote`.
+A person owns this document, so the change waits for their answer and the file stays as it is. You can implement it now: link the code with the id of the suggestion as the intent.
 
 <!-- written-for-review -->
 A person owns this document, so they are asked to review what you wrote.
@@ -301,6 +340,36 @@ The text says what the document says already, so there is nothing to suggest.
 
 <!-- suggestion-needs-text -->
 the suggestion has no `text`
+
+<!-- suggestion-shape -->
+{section: document.md#section, text: the text to add, old_text: only when the text replaces one, reason: why}
+
+<!-- suggestion-old-missing -->
+{{{place}}} does not hold the text `old_text` names
+
+<!-- suggestion-old-near -->
+copy it as it reads there: "{{{sentence}}}"
+
+<!-- no-such-suggestion -->
+no suggestion {{{name}}}
+
+<!-- no-such-suggestion-repair -->
+name the section, and the suggested sentence as `quote`
+
+<!-- suggestion-answered -->
+a person answered {{{id}}} already
+
+<!-- suggestion-answered-repair -->
+link the code to the text as it reads now, e.g. {{{place}}}
+
+<!-- suggestion-unfit -->
+{{{id}}} no longer fits its document, which changed since
+
+<!-- suggestion-unfit-repair -->
+suggest the text again
+
+<!-- suggestion-adds-nothing -->
+{{{id}}} only takes text out, so no code can do what it says
 
 <!-- because-names-it -->
 the section names it

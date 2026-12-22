@@ -813,7 +813,8 @@ this delete will open: retrace view:usecase/holds (member gone), retrace ent:ord
 
 A goal line previewed once in a session is not repeated on later replies: the reply
 counts it under `opensRepeated` instead, since an extraction batch of nineteen
-statements about one entity once read the same review line on every upsert.
+statements about one entity once read the same review line on every upsert. A
+[`stage`](./tools.md#compilation-tools) call leaves the count out.
 
 - At commit the previews become real goals with causes, recorded as `opened_goals` in
   the journal entry, and the trace prints a `goal` event per goal
@@ -946,7 +947,8 @@ stored: the journal is the history, and tombstone redirects mark deletions
 
 - Recreation within one class is caught on tombstoned slugs. A deleted entity leaves a
   tombstone redirect on its slug, so recreating the natural key mints the new id with a
-  collision suffix. An entity id carrying a collision suffix while a tombstone holds
+  collision suffix, unless its [tombstone](./graph.md#tombstones) still stands and
+  revives the old id. An entity id carrying a collision suffix while a tombstone holds
   the base slug files `unstable-extraction` ([checks](./compilation.md#checks)).
 - A flip between the classes is a GC commit undoing what a compile commit established on
   a key, or the reverse: `abstract-entity` introduces `ent:order-pricing` with derived

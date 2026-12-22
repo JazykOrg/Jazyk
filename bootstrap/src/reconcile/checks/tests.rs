@@ -688,11 +688,11 @@ fn duplicate_requirement_splits_warning_and_info() {
     assert!(hits[0].1.iter().any(|s| s == "req:a-1"));
 }
 
-// Mirrors docs/compiler/compilation.md#checks: a requirement without a criterion is
-// information without a deliverable and a warning with one; a restating criterion
-// is a finding of its own.
+// Mirrors docs/compiler/compilation.md#checks: a requirement without a criterion is a
+// finding while its binding waits for one, and none in a set that binds nothing or before
+// the generate release; a restating criterion is a finding of its own.
 #[test]
-fn criterion_checks_follow_the_deliverable() {
+fn a_missing_criterion_is_a_finding_while_binding_waits_for_it() {
     let mut s = Store::default();
     s.graph.entities.insert(
         "ent:one".into(),
@@ -727,18 +727,21 @@ fn criterion_checks_follow_the_deliverable() {
         },
     );
     let f = checks(&s, &Project::default());
-    let missing = rules_for(&f, "criterion-missing");
-    assert_eq!(missing.len(), 1, "{:?}", missing);
-    assert_eq!(missing[0].2, "info");
-    assert!(missing[0].1.iter().any(|x| x == "req:a-1"));
+    assert!(rules_for(&f, "criterion-missing").is_empty());
     let restates = rules_for(&f, "criterion-restates");
     assert_eq!(restates.len(), 1, "{:?}", restates);
-    let p = Project {
+    let mut p = Project {
         gen_deliverable: Some("product".into()),
         ..Default::default()
     };
+    assert_eq!(p.workflow.generate, "manual");
+    assert!(rules_for(&checks(&s, &p), "criterion-missing").is_empty());
+    p.workflow.generate = "auto".into();
     let f = checks(&s, &p);
-    assert_eq!(rules_for(&f, "criterion-missing")[0].2, "warning");
+    let missing = rules_for(&f, "criterion-missing");
+    assert_eq!(missing.len(), 1, "{:?}", missing);
+    assert_eq!(missing[0].2, "warning");
+    assert!(missing[0].1.iter().any(|x| x == "req:a-1"));
 }
 
 // The same situation observed two ways is flagged; a different situation is not.

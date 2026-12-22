@@ -194,6 +194,13 @@ fn project_block_counts_from_a_board_without_deriving_again() {
         counted.elsewhere + counted.here + counted.blocked,
         derived.len()
     );
+    // The board line says how many of them have text to extract.
+    let text = |all: &[Goal]| all.iter().filter(|g| goals::is_extraction(&g.kind)).count();
+    assert_eq!(counted.reading, text(&derived) - text(batch));
+    assert!(counted.render().contains(&format!(
+        "{} elsewhere, {} of them text to extract;",
+        counted.elsewhere, counted.reading
+    )));
 }
 
 #[test]

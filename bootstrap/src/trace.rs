@@ -24,7 +24,7 @@ mod sync;
 mod topic;
 mod world;
 
-pub use authority::{suggest_edit, suggest_text, why, RULE as SUGGESTION};
+pub use authority::{landed, suggest_edit, suggest_text, why, RULE as SUGGESTION};
 pub use components::mapped_code;
 pub use edits::replaced;
 pub use items::{named_nodes, Link};

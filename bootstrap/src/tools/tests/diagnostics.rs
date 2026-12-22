@@ -233,6 +233,43 @@ fn edit_fact_dual_writes_a_quoted_fact_and_decrees_otherwise() {
     assert_eq!(err.rule, "not-resolvable");
 }
 
+// An option can propose to take text out: its new text is empty and its old one is not.
+// Mirrors docs/compiler/model/diagnostic.md#prompts.
+#[test]
+fn a_prompt_can_propose_to_take_text_out() {
+    let mut t = session();
+    let mut report = |old: &str, new: Value| {
+        t.dispatch(
+            "report_diagnostic",
+            &json!({"rule": "ambiguity", "severity": "warning",
+                "subjects": ["shop.md#/shop/cart"], "message": "Nobody says what it holds.",
+                "prompt": {"question": "Does the cart hold items?", "options": [
+                    {"label": "No", "edit": {"doc": "shop.md", "section": "/shop/cart",
+                        "old_text": old, "new_text": new}},
+                    {"label": "Yes", "answer": "it does"}]}}),
+        )
+    };
+    // What nobody wrote is still missing.
+    for (old, new) in [("", json!("")), ("holds items", Value::Null)] {
+        let refused = report(old, new).unwrap_err();
+        assert!(
+            refused.message.contains("edit.new_text"),
+            "{}",
+            refused.message
+        );
+    }
+    report("holds items", json!("")).unwrap();
+    let Some(Op::ReportDiagnostic { diagnostic, .. }) = t.staged.last() else {
+        panic!("{:?}", t.staged);
+    };
+    let options = &diagnostic.prompt.as_ref().unwrap().options;
+    let edit = options[0].edit.as_ref().unwrap();
+    assert_eq!(
+        (edit.old_text.as_str(), edit.new_text.as_str()),
+        ("holds items", "")
+    );
+}
+
 // An edit option's facts are gated at report time: a requirement quoted from the
 // edit's section, an editable field, a value the update_requirement gates accept.
 // Mirrors docs/compiler/model/diagnostic.md#prompts.

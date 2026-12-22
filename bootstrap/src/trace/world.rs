@@ -391,6 +391,13 @@ impl World {
             &listing,
             &change,
         );
+        #[cfg(not(target_arch = "wasm32"))]
+        if at.base.is_none() && !sources.is_empty() {
+            if let Some(text) = change::from_git::waiting(at.root, &change.diff, is_doc, is_source)
+            {
+                change.take_in(text, &docs);
+            }
+        }
         for set in &mut sets {
             set.links = items::load_links(set.out()).0;
             set.mappings = items::load_mappings(set.out()).0;
@@ -494,6 +501,9 @@ impl World {
         });
         if self.fresh {
             v["note"] = json!(TEXT.get("first-look"));
+        } else if let Some(own) = &self.change.own {
+            let commits = super::report::listed(&own.commits);
+            v["note"] = json!(TEXT.fill("waiting-text", &[("commits", &commits)]));
         } else if self.change.diff.ends && self.change.diff.paths.is_empty() {
             v["note"] = json!(TEXT.get("nothing-uncommitted"));
         }

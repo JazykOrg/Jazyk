@@ -1,8 +1,12 @@
 # Plan: sidecar compilation
 
-Status: in implementation since 2026-12-21, on the branch `feat/sidecar-compilation`.
-Every phase lands docs first, then code and tests. The
-[decision log](#decision-log) holds what is settled and why.
+Status: implemented on the branch `feat/sidecar-compilation`, every phase and every
+optional item. It is not merged, because the merge publishes jazyk.org
+([risks](#risks)). The pages under `docs/` specify the behavior, starting with
+[follow-ups](../docs/compiler/follow-ups.md), the [trace](../docs/compiler/trace.md), and
+[authority](../docs/compiler/authority.md). This plan keeps the reasons.
+[Results](#results) says what was checked, and the [decision log](#decision-log) what is
+settled and why.
 
 ## Goal
 
@@ -124,12 +128,14 @@ The causes:
    closes when the state is fixed. No claim, justification, or `done` resolves one.
 5. Work waits only for what it reads. A judgment waits for the sections it judges, not
    for the set.
-6. Guidance is local and capped: the current change's follow-ups, ranked, at most five
+6. Guidance is local and capped: the current change's follow-ups, ranked, at most eight
    listed, counts for the rest, one action each.
 7. Authority is a project setting, not a workflow. A write the setting does not allow
    becomes a suggestion.
 8. Strictness is a profile. CI can require a clean change. Interactive work never does.
 9. Never open a queue nobody can empty. Derived debt is a count, not a gate.
+10. Ask for a record only where it says something new. A confirmation given by reflex is
+    noise, and it teaches people to stop reading.
 
 ## The model
 
@@ -168,7 +174,8 @@ Status is a pure function of the link, the documents, and the files on disk:
 - `current`.
 - `intent-changed`: the section hash moved, or the quote stopped locating, since the
   link was confirmed.
-- `code-changed`: a linked file's hash moved since confirmation.
+- `code-changed`: a linked file's hash moved since confirmation. It asks nobody for a
+  record, because code changes without a change of intent all the time.
 - `intent-gone` and `code-gone`.
 - `suggested`: the link points at a doc suggestion nobody accepted yet.
 
@@ -261,10 +268,10 @@ followUps:
       severity: error
       note: names ent:contacts-resolver ("Contacts resolver"), deleted by this call
       do: update_requirement to name another entity, or delete it
-    # at most five listed
+    # at most eight listed
   resolved: [f:unattached-requirement:req:contacts-9]
-  counts: {opened: 14, resolved: 1, change: {error: 3, warning: 6}}
-  background: 4 judgment goals opened for the background compiler
+  counts: {opened: 14, resolved: 1, openInGraph: {error: 14, warning: 3, info: 0}}
+  background: 4 goals opened for the background compiler; no step of yours waits for them
 ```
 
 The reply compares the derived follow-ups before and after the commit. `effects` is the
@@ -341,14 +348,14 @@ derived and diagnostics stay stored.
 
 | Group | Kinds | Resolved by |
 |---|---|---|
-| Trace | `intent-changed`, `intent-gone`, `code-gone`, `unlinked-change`, `unimplemented`, `untested`, `failing-test` | an edit, `sync`, or `dismiss` |
+| Trace | `intent-changed`, `code-changed`, `intent-gone`, `code-gone`, `test-gone`, `unlinked-change`, `unimplemented`, `untested`, `failing-test`, `broken-link` | an edit, `sync`, or `dismiss` |
 | Architecture | the [architecture kinds](#architecture-follow-ups) | an edit, `sync`, or `dismiss` |
 | Graph integrity | `dangling-reference`, `unquoted-fact`, `unattached-requirement`, `doc-graph-drift`, `unexplained-non-normative` | an edit or the background compiler |
 | Authority | `review-intent`, `pending-suggestion`, `rejected-intent` | a person, or an edit |
 | Extraction | `place-anchors`, `reconcile-section` goals | the background compiler, or `sync` with requirements |
 | Judgment | every other compile and restructuring goal | the background compiler |
 | Human | `answer`, `ratify` goals | a person |
-| Findings | stored diagnostics: contradictions, ambiguity, check results | an answer, a resolution, or an edit |
+| Findings | stored diagnostics: contradictions, ambiguity, check results, questions an agent left | an answer, a resolution, or an edit |
 
 Extraction, judgment, and human follow-ups reach an agent as counts. A judgment reaches
 the agent's list once it produced a finding on something the change touches, e.g. a
@@ -356,27 +363,29 @@ contradiction.
 
 Severity in short: `error` for something that is broken now (a dangling reference, a
 link whose code or intent is gone, a failing linked test, rejected intent),
-`warning` for a likely gap in this change, `info` for the rest.
+`warning` for a likely gap in this change, `info` for the rest. An `info` can stay open.
 
 ## The agent loop
 
 ### Tools
 
-Four tools are listed in every writable serving without reading a skill, and each has a
+Five tools are listed in every writable serving without reading a skill, and each has a
 CLI twin with `--json` for agents without MCP:
 
-- `trace({paths?, query?, suggest?, cursor?})`, read. For a document: its sections,
+- `trace({paths?, query?, suggest?, base?, cursor?})`, read. For a document: its sections,
   requirements once extracted, linked code and tests with status, components, and open
   follow-ups. For a source path: the intent it implements through links and mappings.
-  For a query: matching sections, requirements, and components. With no arguments: the
-  current change. `suggest` adds link candidates mined from git history and names.
-- `sync({links?, confirm?, components?, refines?, requirements?, suggestions?,
-  authored?, unlink?, dryRun?})`, write. It computes the change, applies the valid
-  items, returns rejected items with a repair, and returns the change's follow-ups.
+  For a query: the sections that say the topic, best first, with the sentence that says
+  it, their requirements, code, and components. With no arguments: the current change.
+  `suggest` adds link candidates from names, the change, and git history.
+- `sync({links?, confirm?, components?, unlink?, refines?, requirements?, questions?,
+  suggestions?, authored?, base?, dryRun?})`, write. It computes the change, applies the
+  valid items, returns rejected items with a repair, and returns the change's follow-ups.
   With no arguments it only reports.
 - `follow_ups({scope?, kinds?, severity?, cursor?})`, read. `scope` is `change` (the
   default), `project`, or a path.
 - `dismiss({id, reason})`, write.
+- `revert({generation})`, write ([undo](#undo)).
 
 CLI: `jazyk trace`, `jazyk sync`, `jazyk follow-ups`, `jazyk dismiss`, `jazyk revert`.
 
@@ -403,28 +412,31 @@ sync:
 ```
 
 ```yaml
-change: {base: origin/main, sections: 2, files: 5}
-recorded: {links: 1, components: 1, confirmed: 3}
-rejected: []
+change: {root: /work/app, base: origin/main, sections: 2, files: 5}
+recorded: {links: 1, components: 1, confirmed: 1}
+confirmed: [docs/calendar.md#/calendar/agenda]
 followUps:
   counts: {error: 0, warning: 2, info: 3}
   top:
-    - id: f:intent-changed:docs/calendar.md#/calendar/reminders
+    - id: f:intent-changed:lnk:calendar-reminders-1f0c2a9b
       severity: warning
-      note: changed in this change; linked src/calendar/reminder.go is untouched
+      note: "docs/calendar.md#/calendar/reminders changed and its code did not: src/calendar/reminder.go"
       excerpt: Reminders fire ten minutes before the event starts.
-      do: check the code, then sync confirm this link or fix the code
-    - id: f:unlinked-change:app/calendar/AttendeePicker.kt
+      do: change the code to match and link it again, or confirm this id when it already does what the text says
+      call: {sync: {confirm: [lnk:calendar-reminders-1f0c2a9b]}}
+    - id: f:unlinked-change:app/calendar
       severity: warning
-      note: changed, linked to nothing, outside every mapped component
-      do: link it, map its component, or describe it in the design docs
-  more: {change: 3}
+      note: "changed, and no link or component says what for: AttendeePicker.kt"
+      do: link the section each file implements, or map the folder to a component
+  more: 3
 background: {unextracted: 2, judgment: 11}
 ```
 
-`confirm: change` confirms every link whose code and intent both moved in the change, or
-whose code alone moved. A link whose intent moved while its code did not stays a
-follow-up until it is confirmed by id. That is the one case worth a second look.
+`confirm: change` confirms every link whose text and code the change both edited, and the
+ones whose text or files only moved. A link whose text changed while its code did not
+stays a follow-up until it is confirmed by id. That is the one case worth a second look.
+A link whose code alone changed needs no confirmation: `code-changed` names the other
+sections an edited file implements, and their tests.
 
 Test evidence records its source. `agent` means the agent ran the test. `jazyk` means
 `jazyk test` or `run_tests` ran it.
@@ -433,22 +445,31 @@ Test evidence records its source. `agent` means the agent ran the test. `jazyk` 
 
 ```
 Jazyk links this project's documents (intent) to its code.
-- Before changing behavior, `trace` the files or topic you touch.
+- Before changing behavior, `trace` the files or topic you touch. It matches words and
+  finds no contradiction, so read the text around what you change too.
 - Change documents and code in the order the work needs. For a structural change,
   think through the design and record it in the design documents.
-- After a meaningful step and before you finish, `sync`: link what you implemented to
-  the sections it implements, then act on the follow-ups or report them.
+- When a piece of work is done, `sync`: link each section that states the behavior to its
+  files and tests, and map a new module to the design section or entity that describes it.
+- `sync` answers with follow-ups. Repair the errors and warnings, or report them. An
+  `info` can stay open.
 - Edits are accepted. Follow-ups show what an edit broke or left open.
-- Contradictions and questions go to the user. Do not pick silently.
-- Semantic compilation runs separately. Start it only when asked.
+- Contradictions and questions go to the user. Do not pick silently. When nobody can
+  answer while you work, take the smallest option, record the question with `sync`, and
+  repeat it in your final message.
+- `sync` and graph edits write small files under `.jazyk/`. Commit them with the change.
+- Semantic compilation runs separately, and only when asked.
 ```
 
-A line per document set states its authority.
+A block of ready commands for the command line follows, then a line per document set with
+who owns its documents. The [template](../docs/compiler/goals/prompts/conversation/agent-main.md.mustache)
+holds the full text.
 
 ### The change boundary
 
 - In git: the uncommitted edits plus the commits since the merge base with the default
-  branch. `--base REF` names another base, e.g. in CI.
+  branch. On the default branch itself: the uncommitted edits plus the commits that are
+  not pushed. `--base REF` names another base, e.g. in CI.
 - Without git: the edits since the last `sync`, recorded under `local/`.
 - Every reply names the root it serves and its base, so a serving bound to another
   checkout is visible.
@@ -489,7 +510,8 @@ authority = "human"
 - Within a tier the newest cause goes first, so a project with a backlog keeps up with
   current work before old debt. `--sessions` bounds a run as today.
 - `converged` means extraction reflects the documents and nothing failed. Judgment and
-  restructuring goals are counted as `backlog`. The build still works on them.
+  restructuring goals are counted as `backlog`. The build still works on them. A section
+  whose compile waits for a release is unread and holds the verdict.
 - `derive-criteria` joins `bind` and `generate` in the generation release stage. The
   default workflow mode is already `manual`, so none of them run until
   `jazyk release generate`, `jazyk gen`, or an equivalent request.
@@ -497,8 +519,8 @@ authority = "human"
 - Ratification is a queue grouped by document, with accept and retract for a whole
   document. Nothing waits for it.
 - `jazyk status` prints meters: extraction, trace, backlog, and findings by severity.
-- `jazyk check --strict [--base REF]` serves CI. It runs no session and fails on an
-  error or warning follow-up of the change. `jazyk check` keeps running a compile.
+- `jazyk follow-ups --strict [--base REF]` serves CI. It runs no session and fails on an
+  error or a warning the change opened. `jazyk check` keeps running a compile.
 - The background compiler can run in its own worktree on the default branch and land
   graph-only commits. Agents keep working meanwhile.
 
@@ -529,19 +551,19 @@ Paths are under `bootstrap/src/`.
 |---|---|---|
 | `tools/session.rs`, `tools/entities.rs`, `tools/requirements.rs`, `tools/args.rs`, `tools/anchors_coverage.rs`, `tools/views.rs` | An edit policy on the session. Conversations use the open policy, batches the gated one. | 1 |
 | `store/apply.rs`, `store.rs` (`Commit`) | The commit carries the same policy, so stage and commit agree. | 1 |
-| `store/minting.rs`, `store/gc.rs`, `store/files.rs` | Tombstones, revival, and their sweep | 1 |
+| `store/minting.rs`, `store/gc.rs`, `store/files.rs` | Revival and the sweep of tombstones | 1 |
 | `goals/retrace.rs` | Covers requirements naming a dead entity | 1 |
 | New `followups.rs` | Kinds, severities, integrity findings, the before-and-after comparison, dismissals | 1 |
 | `mcp/chat.rs`, `mcp/dispatch.rs`, `mcp/router.rs` | `followUps` beside `effects`, the new tools | 1, 2 |
-| New `undo.rs` | Copies for `revert` | 1 |
+| New `store/tombstones.rs`, `store/undo.rs` | Deleted nodes, and copies for `revert` | 1 |
 | New `trace/` | Links, anchors, status, the change, `trace`, `sync`, candidates | 2 |
-| `tools/catalog.rs`, `mcp/catalog.rs`, `agent_workflows.rs` | The four loop tools are always listed | 2 |
+| `tools/catalog.rs`, `mcp/catalog.rs`, `agent_workflows.rs` | The loop tools are always listed | 2 |
 | `agents_md.rs`, `agent-main.md.mustache` | The project block states the loop | 2 |
 | New `trace/components.rs` | Mappings, stated paths, architecture follow-ups, dependency rules | 3 |
 | `card.rs`, `render.rs` | A component's mapped code on its card and in component views | 3 |
 | `goals/*.rs` (`ready`), `board/readiness.rs`, `board/derivation.rs` | Scoped readiness, the backlog count, `converged` | 4 |
 | `board/batching.rs` | Newest cause first within a tier | 4 |
-| `cli/build.rs`, `cli/inspect.rs` | `--strict`, meters | 4 |
+| New `cli/trace.rs`, `cli/inspect.rs` | The CLI twins, `--strict`, meters | 2, 4 |
 | `answer.rs`, `cli/control.rs` | Ratification by document | 4 |
 | `document_sets.rs`, `project.rs` | `authority` and `authority_paths` | 5 |
 | `verify/status.rs`, `bind.rs` | A linked requirement counts as bound | 6 |
@@ -605,6 +627,39 @@ Paths are under `bootstrap/src/`.
 - Published schemas live under `site/`. Pushing them to `master` publishes jazyk.org, so
   the merge waits for the owner.
 
+## Results
+
+Checked on the branch on 2026-12-22:
+
+- Repository validation passes: library and command tests, formatting, Clippy with
+  warnings denied, the WASM check, and the release build.
+- Compatibility: on a clone of a compiled project with about 31,000 files under `.jazyk/`,
+  every reading command of the new binary leaves every committed file as it was. A link, a
+  dismissal, and a deletion write only the files the pages name. Release 0.2.3 opens the
+  store afterwards, works on it, and leaves the new folders alone.
+- Scale: on the same clone (3,600 requirements) `trace` answers in 1.2 s, `follow-ups` in
+  1.5 s, and `sync --dry-run` in 1.7 s. `jazyk status` takes 4.1 s, where release 0.2.3 takes
+  10.8 s.
+- No build with a model of its own was measured. The new order of background work is covered
+  by tests, and by an agent that compiled a document set over MCP.
+
+### Live rounds
+
+Agents worked on a real request in a sample project and wrote a field report afterwards. From
+round 2 on, `AGENTS.md` was the only text that told them about the loop.
+
+| Round | Agents | What it showed | What changed |
+|---|---|---|---|
+| 1 | Four: a shop, a kiosk, a planner, and a copy of this repository | All four finished and linked their work. One asked which of two contradicting sentences holds. One removed a feature from documents, code, tests, and graph. They had to guess what some replies meant. | Replies that say what changed and give the next command |
+| 2 | Five, two of them in one checkout | All linked their work unasked. Four of the five called confirming a reflex. Open questions had no place. | `code-changed` as a note that asks for no record, a narrower `confirm: change`, `--ask`, and test names in `--link` |
+| 3 | Two: a document a person owns, and a large project with ledger rows | A ready command would have confirmed a sentence the code did not follow. An answered question reached nobody. | Ready confirms only where text and code changed, suggested links that quote the new passage, answers that wait for the next agent, and dead links read from disk |
+| 4 | Two: work beside a suggestion nobody had answered, and a compile over MCP | Code ahead of its document had no link. A compile of 12 sections took about 100 calls and went on after it converged. | Links by suggestion id, `stage`, contracts and receipts once, and an end at convergence |
+
+Round 4 also explained a compilation that stops without a word. When changed sections
+waited for a release, `goals` and `jazyk status` reported `converged` and `clean`, so an
+agent had nothing left to do. Release 0.2.3 does the same. A project left in that state
+repairs itself: the new binary reports the unread sections, and the next build reads them.
+
 ## Decision log
 
 Settled 2026-12-21, after the owner asked whether the plan removes functionality and
@@ -633,3 +688,37 @@ reverse any of them.
     agent wrote, which repeats the ratification debt.
 14. `--strict` looks at follow-ups only. It does not require extraction, so a project
     that compiles rarely can still use it.
+
+Settled 2026-12-22, from the [live rounds](#live-rounds):
+
+15. `code-changed` asks for no record, and `confirm: change` covers only links whose text
+    and code the change both edited. Asked for more, agents confirmed by reflex.
+16. A link settles the requirements it covers. A reworded sentence belongs to the link that
+    quotes it.
+17. Follow-ups of ledger rows are grouped: one per section for changed text, one per
+    missing file for gone code.
+18. A question left with `sync` outlives the final message and stops nobody. Its answer
+    waits for the next agent and starts no session.
+19. A topic search matches words. Finding a contradiction stays the compiler's work, and
+    the project block says so.
+20. A path a design sentence names is a candidate mapping only where the sentence is about
+    that path.
+21. A dead link between documents is read from disk. A finding about a text closes with
+    the text.
+22. A ready confirm call appears only when text and code both changed. A suggested link
+    quotes the passage the change added.
+23. Work that waits for an approval is never reported as converged or clean.
+24. The counts of the board are the ones of the verdict. An unread section is open work.
+25. A compile an agent runs ends at convergence with the checks and the verdict of a build.
+    The backlog reads as backlog and opens on request.
+26. A serving sends each contract and skill once, and the receipt of a batch once.
+27. `stage` sends several writes of a batch in one call. It is a call with entries, not a
+    transaction: a refused entry leaves the others staged.
+28. `criterion-missing` is filed only while a binding waits for a criterion. Criteria come
+    with the generation release, so a compile used to store one finding per requirement.
+29. A question somebody asked can carry a contradiction. The same conflict is not filed
+    twice.
+30. The id of a suggestion is an intent. Code linked to it stays linked when the text
+    lands, and a link of the section around it is not confirmed for it.
+31. `follow-ups` lists the answers a person gave, wherever they are. A count in a footer was
+    overlooked.

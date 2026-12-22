@@ -1,6 +1,6 @@
 ---
 purpose: Explain accepted overlapping writes and later commit conflicts.
-consumer: Staging and read replies for persisted open work.
+consumer: Staging and read replies for persisted open work, one per overlap.
 ---
 Staged work overlaps another open changeset. This warning does not reject your
 change or require an override. Inspect its mutations with `read_open_work`,

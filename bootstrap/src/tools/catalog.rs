@@ -29,6 +29,15 @@ pub(crate) fn done_parameters(begin_next: bool) -> Value {
     obj(properties, &["summary"])
 }
 
+/// The writes `stage` takes, and `done` over MCP beside its claims.
+/// Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+pub(crate) fn staged_edits() -> Value {
+    json!({"type": "array", "minItems": 1, "items": obj(
+        json!({"tool": {"type": "string", "description": "one of the batch's write tools"}, "arguments": {"type": "object"}}),
+        &["tool", "arguments"],
+    )})
+}
+
 pub fn catalog() -> Vec<ToolDef> {
     vec![
         ToolDef {

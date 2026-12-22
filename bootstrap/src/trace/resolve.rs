@@ -183,6 +183,7 @@ impl World {
                     .ok_or_else(|| self.no_link(intent));
             }
             Some("req") => return self.find_requirement(intent),
+            Some("diag") => return self.find_suggestion(intent),
             Some("ent") => {
                 return Err(
                     Reject::new(TEXT.fill("entity-as-intent", &[("name", intent)]))
@@ -275,6 +276,60 @@ impl World {
                     quote: quote.map(str::to_string),
                 },
             })
+        })
+    }
+
+    // The text a suggestion would add: its section when it opens one, else the first
+    // passage the section does not hold yet.
+    // Mirrors docs/compiler/authority.md#working-against-a-suggestion.
+    fn find_suggestion(&self, name: &str) -> Result<Found, Reject> {
+        let (named, id) = self.local(name);
+        let held = self.sets.iter().enumerate().find_map(|(set, view)| {
+            let d = view.store.graph.diagnostics.get(&id)?;
+            let edit = super::authority::suggested_edit(d)?;
+            (named.is_none_or(|n| n == set)).then_some((set, d, edit))
+        });
+        let Some((set, d, edit)) = held else {
+            return Err(
+                Reject::new(TEXT.fill("no-such-suggestion", &[("name", name)]))
+                    .repair(TEXT.get("no-such-suggestion-repair").into()),
+            );
+        };
+        let own = place(&edit.doc, Some(&edit.section));
+        let at = d.subjects.first().unwrap_or(&own);
+        if d.lifecycle != "open" || d.answer.is_some() {
+            return Err(
+                Reject::new(TEXT.fill("suggestion-answered", &[("id", name)]))
+                    .repair(TEXT.fill("suggestion-answered-repair", &[("place", at)])),
+            );
+        }
+        let after = self.with_edit(edit).ok_or_else(|| {
+            Reject::new(TEXT.fill("suggestion-unfit", &[("id", name)]))
+                .repair(TEXT.get("suggestion-unfit-repair").into())
+        })?;
+        let section = at.split_once('#').map_or(edit.section.as_str(), |(_, s)| s);
+        let nothing = || Reject::new(TEXT.fill("suggestion-adds-nothing", &[("id", name)]));
+        let part = after.part(section).ok_or_else(nothing)?;
+        let quote = match self.docs[&edit.doc].part(section) {
+            Some(now) => Some(
+                runs(part, |s| !now.sentences.contains(s))
+                    .into_iter()
+                    .find(|run| part.flat.contains(run.as_str()))
+                    .ok_or_else(nothing)?,
+            ),
+            None => None,
+        };
+        Ok(Found {
+            set,
+            suggestion: Some(Suggested {
+                id,
+                intent_hash: quote.is_none().then(|| after.hash_at(Some(section))),
+            }),
+            anchor: Anchor::Text {
+                doc: edit.doc.clone(),
+                section: Some(section.to_string()),
+                quote,
+            },
         })
     }
 
@@ -557,6 +612,26 @@ impl World {
         }
         Ok(pattern)
     }
+}
+
+// The sentences of a section that are asked for, each run of them in one piece where the
+// section holds it so.
+pub(super) fn runs(part: &Part, asked: impl Fn(&String) -> bool) -> Vec<String> {
+    let mut runs: Vec<String> = Vec::new();
+    let mut open = false;
+    for sentence in &part.sentences {
+        if !asked(sentence) {
+            open = false;
+            continue;
+        }
+        let longer = runs.last().map(|run| format!("{run} {sentence}"));
+        match longer.filter(|run| open && part.flat.contains(run.as_str())) {
+            Some(run) => *runs.last_mut().expect("a run is open") = run,
+            None => runs.push(sentence.clone()),
+        }
+        open = true;
+    }
+    runs
 }
 
 pub(super) fn slugged(fragment: &str) -> String {

@@ -75,7 +75,7 @@ impl GoalKind for DeriveCriteria {
     }
     fn derive_goals(&self, store: &Store, gen: &GenSettings) -> Vec<Goal> {
         // No deliverable, no generation scope: stated criteria still enter through
-        // extraction and the criterion-missing check reports the gaps.
+        // extraction, and nothing binds to the ones that are missing.
         if !gen.configured {
             return Vec::new();
         }

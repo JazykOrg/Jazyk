@@ -2,6 +2,18 @@
 // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
 use super::*;
 
+// One goal of a listing. The verdict does not wait for the backlog, so a goal of it does
+// not read as mandatory. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+fn goal_row(g: &Goal) -> Value {
+    let mut row = json!({"id": g.id, "kind": g.kind, "target": g.target});
+    if g.mandatory && !goals::is_extraction(&g.kind) {
+        row["backlog"] = json!(true);
+    } else {
+        row["mandatory"] = json!(g.mandatory);
+    }
+    row
+}
+
 impl Board {
     // ---- the answer the MCP serving and the GUI render ----
 
@@ -73,9 +85,7 @@ impl Board {
             "tier": b.tier,
             "executor": b.executor,
             "locality": b.locality,
-            "goals": b.goals.iter().filter_map(|id| self.goal(id)).map(|g| json!({
-                "id": g.id, "kind": g.kind, "target": g.target, "mandatory": g.mandatory,
-            })).collect::<Vec<_>>(),
+            "goals": b.goals.iter().filter_map(|id| self.goal(id)).map(goal_row).collect::<Vec<_>>(),
         })
     }
 
@@ -98,9 +108,7 @@ impl Board {
             }
             if is_open(g) && self.is_ready(&g.id) {
                 if !batched.contains(g.id.as_str()) {
-                    ready_loose.push(json!({
-                        "id": g.id, "kind": g.kind, "target": g.target, "mandatory": g.mandatory,
-                    }));
+                    ready_loose.push(goal_row(g));
                 }
                 continue;
             }
@@ -118,7 +126,12 @@ impl Board {
                 });
             waiting.entry(reason).or_default().push(g.id.clone());
         }
-        full["goals"] = json!(ready_loose);
+        // An empty list above the batches reads as if nothing were open.
+        if ready_loose.is_empty() {
+            full.as_object_mut().and_then(|full| full.remove("goals"));
+        } else {
+            full["goals"] = json!(ready_loose);
+        }
         // Past the first few batches only the shape travels, and a reason lists a
         // handful of ids: a 41-batch board once answered with ninety thousand
         // characters. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
@@ -160,7 +173,7 @@ impl Board {
             })
             .collect();
         full["notReady"] = json!({"byKind": by_kind, "byReason": waiting});
-        full["countsNote"] = json!("open, ready, parked, and failed count mandatory goals; optional counts the rest; by_class and by_kind include both; blocked are the goals waiting on a release or a human answer, gated the subset a release opens, unread the gated ones with a changed section nobody has read");
+        full["countsNote"] = json!(crate::mcp::SERVING.get("counts-note"));
         full["note"] = json!(match full.get("note").and_then(Value::as_str) {
             Some(n) => format!(
                 "{}; goals {{full: true}} lists every goal with its hints",

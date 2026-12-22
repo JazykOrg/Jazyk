@@ -62,8 +62,8 @@ prompt, so it can be shown before it is spent. The parts, in order:
 2. The active skills, each as `[skill: <name> (active)]` followed by its payload.
 3. `## Project`: the generation number, the workflow mode, the open
    diagnostic counts (the judgment findings on the graph; the deterministic checks'
-   findings arrive with the build's tail, and the line says so), the board counts (goals in this session, goals elsewhere, goals
-   blocked on a human), and the project's lint rules with their severities when it
+   findings arrive with the build's tail, and the line says so), the board counts (goals in this session, goals elsewhere and how many of
+   them have text to extract, goals blocked on a human), and the project's lint rules with their severities when it
    declares any, numbered ([linting](./project-settings.md#linting)), so a `lint`
    diagnostic names a rule the model has read and a review's evidence names each rule
    by its number ([the gate](./goals/review-entity.md#gate)).
@@ -111,7 +111,7 @@ shortened here; the real ones are the payload files):
 ## Project
 - generation 413, manual mode
 - diagnostics: 1 error (contradiction diag:contradiction-3), 4 warnings
-- board: 2 goals in this session; 19 elsewhere; 3 blocked on human answers (2 ratification proposals among them)
+- board: 2 goal(s) in this session; 19 elsewhere, 4 of them text to extract; 3 blocked on human answers (2 ratification proposals among them)
 - lint: [1] warning: An em dash appears in prose. Use commas, periods, parentheses, or colons instead.
 
 ## Goals

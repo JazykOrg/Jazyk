@@ -254,9 +254,15 @@ impl ToolSession {
                             ));
                         }
                     }
-                    // An empty old_text appends new_text to the section's body.
+                    // An empty old_text appends new_text to the section's body, and an empty
+                    // new_text takes old_text out.
                     let old_text = e["old_text"].as_str().unwrap_or_default().to_string();
-                    let new_text = get("new_text")?;
+                    let new_text = match e["new_text"].as_str() {
+                        Some(new) if new.trim().is_empty() && !old_text.trim().is_empty() => {
+                            String::new()
+                        }
+                        _ => get("new_text")?,
+                    };
                     let Some(rec) = self.snapshot.docs.get(&doc) else {
                         return Err(ToolError::new(
                             "bad-prompt",

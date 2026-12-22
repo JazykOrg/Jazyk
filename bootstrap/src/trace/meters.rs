@@ -3,7 +3,7 @@
 // Mirrors docs/compiler/follow-ups.md#background and docs/frontends/cli.md#meters.
 use super::authority::RULE;
 use super::links::Status;
-use super::report::counts;
+use super::report::by_severity;
 use super::world::{At, Refusal, SetView, World};
 use super::TEXT;
 use serde_json::{json, Value};
@@ -13,6 +13,8 @@ use serde_json::{json, Value};
 struct Waiting {
     judgment: usize,
     restructuring: usize,
+    // How many of both are only advice.
+    optional: usize,
     ratify: usize,
     answer: usize,
 }
@@ -51,9 +53,14 @@ impl World {
                     ("ratify", _) => found.ratify += 1,
                     ("answer", _) => found.answer += 1,
                     _ if !compiled => {}
-                    (_, Some(2 | 3)) => found.judgment += 1,
-                    (_, Some(_)) => {}
-                    (_, None) => found.restructuring += 1,
+                    (_, tier @ (Some(2 | 3) | None)) => {
+                        match tier {
+                            Some(_) => found.judgment += 1,
+                            None => found.restructuring += 1,
+                        }
+                        found.optional += usize::from(!goal.mandatory);
+                    }
+                    _ => {}
                 }
             }
         }
@@ -111,14 +118,18 @@ impl World {
             "links": {
                 "current": current, "review": review, "broken": broken, "suggested": suggested,
             },
-            "backlog": {"judgment": waiting.judgment, "restructuring": waiting.restructuring},
+            "backlog": {
+                "judgment": waiting.judgment,
+                "restructuring": waiting.restructuring,
+                "optional": waiting.optional,
+            },
             "person": {
                 "proposals": waiting.ratify,
                 "documents": documents,
                 "questions": waiting.answer,
                 "suggestions": suggestions,
             },
-            "followUps": counts(&all.iter().collect::<Vec<_>>()),
+            "followUps": by_severity(all.iter()),
         })
     }
 

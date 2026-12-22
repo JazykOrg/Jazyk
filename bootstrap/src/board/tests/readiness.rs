@@ -259,11 +259,11 @@ fn an_unread_section_holds_the_verdict_and_gated_ledger_work_does_not() {
     let b = Board::derive(&s, &project, &control);
     assert!(b.gated.contains(refunds));
     let c = b.counts();
-    assert_eq!((c.open, c.unread), (0, 1), "{c:?}");
+    assert_eq!((c.open, c.unread), (1, 1), "{c:?}");
     assert!(c.gated > c.unread, "{c:?}");
     let v = b.verdict();
     assert_eq!((v.state.as_str(), v.open), ("incomplete", 1), "{v}");
-    assert_eq!(v.blocked as usize, c.blocked - c.unread);
+    assert_eq!(v.blocked as usize, c.blocked);
 
     // Released, the section is ordinary open work. Read, it holds nothing.
     control

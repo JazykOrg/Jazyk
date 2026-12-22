@@ -114,10 +114,20 @@ impl McpServer {
                             "reviewScope": {"type":"array","minItems":1,"description":"Open exactly the fingerprinted pairs returned by goals with reviewPairs. Exclusive selector on an unscoped serving.","items":{"type":"object","properties":{"goal":{"type":"string"},"fingerprint":{"type":"string","pattern":"^[0-9a-f]{64}$"}},"required":["goal","fingerprint"],"additionalProperties":false}}
                         }, "additionalProperties": false}
                     }));
+                    let mut done = crate::tools::done_parameters(true);
+                    if !self.bridge.packaged {
+                        let edits = crate::tools::staged_edits();
+                        tools.push(json!({
+                            "name": "stage",
+                            "description": SERVING.get("stage-description"),
+                            "inputSchema": {"type": "object", "properties": {"edits": edits.clone()}, "required": ["edits"], "additionalProperties": false}
+                        }));
+                        done["properties"]["edits"] = edits;
+                    }
                     tools.push(json!({
                         "name": "done",
                         "description": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/resolve-final-goals-and-finish-the-open-70cf2.md")),
-                        "inputSchema": crate::tools::done_parameters(true)
+                        "inputSchema": done
                     }));
                     tools.push(json!({
                         "name": "abandon_goals",
@@ -476,6 +486,11 @@ impl McpServer {
                         let is_err = !v["error"].is_null();
                         return Ok(text_result(v, is_err));
                     }
+                    "stage" if self.modes.iter().any(|m| m == "compile" || m == "chat") => {
+                        let v = self.stage(&params["arguments"]);
+                        let is_err = !v["error"].is_null();
+                        return Ok(text_result(v, is_err));
+                    }
                     // `done` is what every batch's instructions say; on a compile
                     // serving it is the finish. One verb everywhere.
                     "done"
@@ -753,15 +768,9 @@ impl McpServer {
                         ));
                     }
                     let kind_refs: Vec<&str> = kinds.iter().map(String::as_str).collect();
-                    let allowed = toolset_for_kinds(&kind_refs);
-                    if is_graph_write && !allowed.contains(&name.as_str()) {
-                        return Ok(text_result(
-                            json!({"error": {"rule": "wrong-toolset", "message": format!(
-                                "`{}` is not part of a {} batch; this batch's write tools: {}",
-                                name, kinds.join("+"),
-                                allowed.iter().filter(|t| !crate::tools::READ_TOOLS.contains(t) && !crate::tools::GOAL_TOOLS.contains(t) && **t != crate::tools::FEEDBACK_TOOL && **t != crate::tools::SPEND_TOOL).cloned().collect::<Vec<_>>().join(", "))}}),
-                            true,
-                        ));
+                    if is_graph_write && !toolset_for_kinds(&kind_refs).contains(&name.as_str()) {
+                        let refusal = super::lifecycle::not_of_batch(&name, &kinds);
+                        return Ok(text_result(refusal.to_value(), true));
                     }
                     o.rounds += 1;
                     // Activity on the open batch keeps its lease alive.

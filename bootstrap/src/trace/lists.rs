@@ -126,13 +126,14 @@ fn list(at: &At, args: &Value, paged: bool) -> Result<Value, Refusal> {
         "" | "change" | "project" => None,
         path => Some(world.scope_of(path)),
     };
+    let asked = |i: &&Item| kinds.is_empty() || kinds.contains(&i.f.kind);
     let items: Vec<&Item> = all
         .iter()
         .filter(|i| match &named {
             Some(path) => World::concerns(&i.f, path),
             None => scope == "project" || i.change,
         })
-        .filter(|i| kinds.is_empty() || kinds.contains(&i.f.kind))
+        .filter(asked)
         .collect();
     let (items, milder): (Vec<&Item>, Vec<&Item>) = items
         .into_iter()
@@ -163,11 +164,21 @@ fn list(at: &At, args: &Value, paged: bool) -> Result<Value, Refusal> {
     }
     // Nothing in the change is not nothing at all.
     if scope == "change" || scope.is_empty() {
-        let rest = all.iter().filter(|i| !i.change).count();
+        // An answer waits for the next agent, whatever it works on.
+        let waits = |i: &&Item| {
+            i.f.answer.is_some() && asked(i) && severity.is_none_or(|s| i.f.severity <= s)
+        };
+        let (answers, rest): (Vec<&Item>, Vec<&Item>) =
+            all.iter().filter(|i| !i.change).partition(waits);
+        let top = answers.len().min(crate::limits::FOLLOW_UPS_IN_REPLY);
+        if top > 0 && args["cursor"].is_null() {
+            let shown = answers[..top].iter().map(|i| world.show(i));
+            v["answers"] = shown.collect::<Vec<_>>().into();
+        }
+        let rest = rest.len() + answers.len() - top;
         if rest > 0 {
             v["elsewhere"] = json!(rest);
         }
-        note_answers(&all, &mut v);
     }
     Ok(v)
 }

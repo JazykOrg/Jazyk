@@ -64,6 +64,42 @@ fn pair_id(p: &str) -> String {
     goal_id("rejudge-pair", &pair_target("req:hub", p))
 }
 
+// A pair names the open question about the text one of its sides is quoted from, and only
+// that one. Mirrors docs/compiler/goals/rejudge-pair.md#hints.
+#[test]
+fn a_pair_names_the_open_question_about_its_text() {
+    let mut s = fanned_store();
+    let quoted = s.graph.requirements.get_mut("req:p12").unwrap();
+    quoted.sources = vec![SourceRef {
+        doc: "gateway.md".into(),
+        section: "/gateway/reports".into(),
+        quote: "rejects reports and metrics".into(),
+    }];
+    let question = |subject: &str| -> Diagnostic {
+        serde_json::from_value(json!({
+            "rule": "question", "severity": "info", "lifecycle": "open",
+            "subjects": [subject], "message": format!("What about {subject}?")}))
+        .unwrap()
+    };
+    for (id, subject) in [
+        ("diag:question-1", "gateway.md#/gateway/reports"),
+        ("diag:question-2", "gateway.md#/gateway/keys"),
+    ] {
+        s.graph.diagnostics.insert(id.into(), question(subject));
+    }
+    let asked = |partner: &str| -> Vec<String> {
+        let plan = pair_plan(&s);
+        let goal = plan.open.iter().find(|g| g.id == pair_id(partner)).unwrap();
+        let named = goal.hints.iter().filter(|h| h.contains("question"));
+        named.cloned().collect()
+    };
+    let hints = asked("req:p12");
+    assert_eq!(hints.len(), 1, "{hints:?}");
+    assert!(hints[0].contains("diag:question-1 about gateway.md#/gateway/reports"));
+    assert!(hints[0].contains("What about gateway.md#/gateway/reports?"));
+    assert!(asked("req:p01").is_empty());
+}
+
 // (a) Twelve partners open eight and wait four: the best score first, then by
 // target; the hub's open degree is the cap; the hints carry the score and the
 // waiting count per side. Mirrors docs/compiler/reconciler.md#pairs.

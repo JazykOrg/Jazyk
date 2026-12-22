@@ -192,6 +192,21 @@ impl ToolSession {
             .collect()
     }
 
+    // Whether the open diagnostic with this id already states the conflict of a pair: a
+    // contradiction that names one side, or a question about one side or its section.
+    // Mirrors docs/compiler/goals/rejudge-pair.md#gate.
+    fn states_conflict(&self, id: &str, a: &str, b: &str) -> bool {
+        let r = |x: &str| self.snapshot.resolve_id(x).to_string();
+        self.open_diagnostics().iter().any(|(held, d)| {
+            held == id
+                && match d.rule.as_str() {
+                    "contradiction" => d.subjects.iter().any(|s| r(s) == a || r(s) == b),
+                    crate::trace::QUESTION => crate::goals::about(&self.snapshot, d, &[a, b]),
+                    _ => false,
+                }
+        })
+    }
+
     fn staged_merge_of(&self, a: &str, b: &str) -> bool {
         let r = |x: &str| self.snapshot.resolve_id(x).to_string();
         let (a, b) = (r(a), r(b));
@@ -636,12 +651,7 @@ impl ToolSession {
                     }
                     Some("contradiction") => {
                         let carried = Self::evidence_id(evidence, "carried_by");
-                        let named = open.iter().any(|(id, d)| {
-                            *id == carried
-                                && d.rule == "contradiction"
-                                && d.subjects.iter().any(|s| r(s) == a || r(s) == b)
-                        });
-                        if !named && !pair_open("contradiction") {
+                        if !self.states_conflict(&carried, &a, &b) && !pair_open("contradiction") {
                             return Err(ToolError::new(
                                 "contradiction-unbacked",
                                 format!("{} claims contradiction, but no open contradiction names both {} and {}; report_diagnostic rule contradiction on the pair, or name the standing one in carried_by", goal, a, b),
@@ -1501,17 +1511,9 @@ impl ToolSession {
         // The arguments a filing verdict needs, checked before anything stages; a
         // contradiction already standing on the pair, or one the entry names as
         // carried_by, needs none.
-        let carried = Self::opt_str(entry, "carried_by").is_some_and(|cid| {
-            self.staged_diags
-                .get(&cid)
-                .or_else(|| self.snapshot.graph.diagnostics.get(&cid))
-                .is_some_and(|d| {
-                    d.lifecycle == "open"
-                        && d.rule == "contradiction"
-                        && d.subjects.iter().any(|s| *s == a || *s == b)
-                })
-        });
-        if verdict == "contradiction" && standing_contradiction.is_none() && !carried {
+        let carried =
+            Self::opt_str(entry, "carried_by").filter(|cid| self.states_conflict(cid, &a, &b));
+        if verdict == "contradiction" && standing_contradiction.is_none() && carried.is_none() {
             match Self::opt_str(entry, "severity").as_deref() {
                 None => {
                     return Err(ToolError::new(
@@ -1552,24 +1554,11 @@ impl ToolSession {
                     json!({"verdict":"duplicate", "carried_by": a})
                 }
                 "contradiction" => {
-                    // A standing contradiction the entry names carries the verdict even
-                    // when it names one side only: the same threshold conflict across
-                    // several pairs is one finding (rejudge-pair.md#tools).
-                    let named = Self::opt_str(entry, "carried_by").filter(|cid| {
-                        self.staged_diags
-                            .get(cid)
-                            .or_else(|| self.snapshot.graph.diagnostics.get(cid))
-                            .is_some_and(|d| {
-                                d.lifecycle == "open"
-                                    && d.rule == "contradiction"
-                                    && d.subjects.iter().any(|s| *s == a || *s == b)
-                            })
-                    });
-                    if let Some(id) = named.as_ref().or(standing_contradiction.as_ref()) {
+                    // The diagnostic the entry names carries the verdict before the one
+                    // that stands on the pair (docs/compiler/goals/rejudge-pair.md#gate).
+                    if let Some(id) = carried.as_ref().or(standing_contradiction.as_ref()) {
                         result["diagnostic"] = json!(id);
-                        result["note"] = json!(
-                            "the contradiction already stood on the pair; no second one filed"
-                        );
+                        result["note"] = json!("the conflict already stood; nothing filed");
                         json!({"verdict": "contradiction", "carried_by": id})
                     } else {
                         let mut call = json!({

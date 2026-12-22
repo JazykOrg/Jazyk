@@ -505,10 +505,17 @@ impl Workspace {
         let counts = board.counts();
         // The store can hold the text of a section nobody has read: a graph edit or a
         // release brings it in. Mirrors docs/compiler/document-sets.md#dirty-state-and-execution.
-        let dirty = behind || counts.open > 0 || counts.unread > 0 || counts.failed > 0;
+        let dirty = behind || counts.open > 0 || counts.failed > 0;
+        let read = !behind && counts.failed == 0 && counts.open == counts.backlog;
+        let state = match (docs.is_empty(), dirty, read) {
+            (true, _, _) => "empty",
+            (_, false, _) => "clean",
+            (_, _, true) => "backlog",
+            _ => "dirty",
+        };
         json!({"id": set.id, "name": set.name, "docs": set.docs, "roots": set.roots, "source": set.source,
             "documents": docs, "sourceFiles": source, "dirty": dirty,
-            "state": if docs.is_empty() { "empty" } else if dirty { "dirty" } else { "clean" },
+            "state": state,
             "generation": generation, "verdict": verdict, "hasGraph": has_graph, "counts": counts, "warnings": warnings})
     }
 }
@@ -1915,7 +1922,7 @@ mod tests {
         let summary = Workspace::load(&f.0).unwrap().summary();
         let set = &summary["sets"][0];
         assert!(set["counts"]["unread"].as_u64().unwrap() > 0, "{set}");
-        assert_eq!(set["counts"]["open"], 0, "{set}");
+        assert_eq!(set["counts"]["open"], set["counts"]["unread"], "{set}");
         assert_eq!(set["dirty"], true, "{set}");
         assert_eq!(set["state"], "dirty", "{set}");
     }

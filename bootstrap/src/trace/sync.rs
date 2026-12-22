@@ -1,7 +1,8 @@
 // The `sync` call: record what an agent did, and answer with what is left. Each item
 // stands alone: a valid one is recorded, an invalid one comes back with its repair.
 // Mirrors docs/compiler/trace.md#sync.
-use super::authority;
+use super::authority::{self, Filed};
+use super::change::is_under;
 use super::files::is_test;
 use super::items::{self, components_dir, fold, links_dir, Anchor, Link, LinkTest, Mapping};
 use super::links::{Holder, Intent, Status};
@@ -55,6 +56,8 @@ struct Books {
     // The links the call confirmed, and the places they stand at.
     agreed: BTreeSet<(usize, String)>,
     confirmed: Vec<String>,
+    // The links whose code somebody vouched for, by recording or confirming them.
+    vouched: BTreeSet<(usize, String)>,
 }
 
 impl Books {
@@ -184,14 +187,16 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
     // the project is read again once the graph has moved.
     let mut committed = false;
     let mut filed = Vec::new();
+    let mut suggested: Vec<Filed> = Vec::new();
     for (i, item) in several(&args["suggestions"]).into_iter().enumerate() {
         let result = world.suggest(item, dry);
-        if let Some((set, id)) = books.settle("suggestions", &format!("suggestions[{i}]"), result) {
+        if let Some(one) = books.settle("suggestions", &format!("suggestions[{i}]"), result) {
             if !dry {
                 committed = true;
-                books.created.push(world.wire(set, &id));
+                books.created.push(world.wire(one.set, &one.id));
             }
-            filed.push(id);
+            filed.push(one.id.clone());
+            suggested.push(one);
         }
     }
     for (i, item) in several(&args["questions"]).into_iter().enumerate() {
@@ -247,6 +252,7 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
         books.settle("authored", &format!("authored[{i}]"), result);
     }
     confirm(&mut world, &mut books, &args["confirm"]);
+    note_suggestions(&world, &mut books, &suggested, dry);
 
     let touched = !books.links.is_empty() || !books.mappings.is_empty();
     if touched && !dry {
@@ -294,6 +300,42 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
         world.remember_asked(&asked)?;
     }
     Ok(v)
+}
+
+// Say where each suggested text goes, how code is linked to it, and which confirmed
+// section says nothing about one that waits. Mirrors docs/compiler/authority.md#suggestions.
+fn note_suggestions(world: &World, books: &mut Books, filed: &[Filed], dry: bool) {
+    let loose = world.unlinked_suggestions();
+    let is = |set: usize, id: &str, one: &Filed| one.set == set && one.id == id;
+    let mut notes = Vec::new();
+    for one in filed {
+        // The id of a dry run is nobody's.
+        let linked = dry || !loose.iter().any(|(set, id, _)| is(*set, id, one));
+        notes.push(if linked {
+            one.goes.clone()
+        } else {
+            let id = world.wire(one.set, &one.id);
+            TEXT.fill("suggestion-goes-link", &[("goes", &one.goes), ("id", &id)])
+        });
+    }
+    for (set, id, edit) in loose {
+        if filed.iter().any(|one| is(set, id, one)) {
+            continue;
+        }
+        let around = books.vouched.iter().find_map(|(s, link)| {
+            let link = world.sets[*s].links.get(link)?;
+            let section = link.section.as_deref();
+            let holds = link.quote.is_none()
+                && link.doc.as_deref() == Some(edit.doc.as_str())
+                && section.is_none_or(|s| s == edit.section || is_under(&edit.section, s));
+            holds.then(|| link.anchor().label())
+        });
+        if let Some(place) = around {
+            let id = world.wire(set, id);
+            notes.push(TEXT.fill("suggestion-beside", &[("place", &place), ("id", &id)]));
+        }
+    }
+    books.notes.extend(notes);
 }
 
 // Remember that an agent wrote a whole document a person owns.
@@ -420,6 +462,8 @@ fn record_link(
             });
         }
     }
+    // The named ones first: beside them their file adds nothing.
+    tests.sort_by_key(|t| t.name.is_none());
     for t in tests {
         link.put_test(t);
     }
@@ -609,6 +653,7 @@ fn confirm_link(
     };
     // The id follows the anchor.
     let to = next.anchor().id(&world.sets[set].id);
+    books.vouched.insert((set, to.clone()));
     if to != id {
         if let Some(held) = world.sets[set].links.get(&to) {
             next.absorb(held);
@@ -810,7 +855,8 @@ fn holders_named(world: &World, name: &str) -> Result<Vec<Holder>, Reject> {
 
 // The requirements only the ledger binds at a section or below it.
 fn rows_named(world: &World, name: &str) -> Vec<Holder> {
-    let by_id = ["lnk:", "req:", "ent:"].iter().any(|k| name.starts_with(k));
+    let by_id = ["lnk:", "req:", "ent:", "diag:"];
+    let by_id = by_id.iter().any(|k| name.starts_with(k));
     let found = match world.find_intent(name, None) {
         Ok(found) if !by_id => found.anchor,
         _ => return Vec::new(),
@@ -848,6 +894,19 @@ fn named_links(world: &World, name: &str) -> Result<Vec<(usize, String)>, Reject
         };
     }
     let name = target_of(name);
+    // The links that stand on a suggestion, whatever became of it.
+    if name.starts_with("diag:") {
+        let (named, id) = world.local(name);
+        let on: Vec<(usize, String)> = world
+            .links()
+            .filter(|(set, _, l)| {
+                l.suggestion.as_ref() == Some(&id) && named.is_none_or(|n| n == *set)
+            })
+            .map(|(set, id, _)| (set, id.clone()))
+            .collect();
+        let nothing = || Reject::new(TEXT.fill("nothing-linked", &[("place", name)]));
+        return (!on.is_empty()).then_some(on).ok_or_else(nothing);
+    }
     // What the stored anchor says still names a link whose text is gone.
     let mut out: Vec<(usize, String)> = world
         .links()

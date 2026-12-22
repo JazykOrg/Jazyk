@@ -151,7 +151,7 @@ pub fn answer(
                     },
                 },
                 Op::ResolveDiagnostic {
-                    id: rid,
+                    id: rid.clone(),
                     reason: format!("suggested edit applied: {label}"),
                 },
             ];
@@ -162,6 +162,8 @@ pub fn answer(
             Store::load(out)
                 .write_beside(&project.root, &prose, ops, &commit, write)
                 .map_err(|e| format!("commit skipped: {e}"))?;
+            // The text stands either way: a link nobody renewed asks for a look.
+            crate::trace::landed(out, &rid, &e.doc, &old_full, &prose.full).ok();
             return Ok(json!({
                 "status": "applied", "resolved": true, "doc": e.doc,
                 "edit": {"doc": e.doc, "section": e.section, "newText": prose.new_text},
@@ -266,6 +268,9 @@ pub fn answer(
         };
         s.dual_write(&project.root, &prose, ops, &commit, write)
             .map_err(|e| format!("commit skipped: {}", e))?;
+        if suggestion {
+            crate::trace::landed(out, &rid, &e.doc, &old_full, &prose.full).ok();
+        }
         // The edit as it landed, so a frontend can mark the changed text in an open
         // editor (docs/frontends/gui.md#api, `POST /api/questions/{id}/answer`;
         // the marking is jazyk-cloud docs/editor/editor.md#questions).

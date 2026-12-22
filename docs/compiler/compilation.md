@@ -253,9 +253,13 @@ Every check run journals a `checks` entry under its own generation.
 - `failing-binding`: a ledger row whose implementing files exist and whose tests fail,
   the deliverable contradicting the statement, or whose criterion tests stay red after
   a generation over the current facts ([what the verdict means](../consumers/bind.md#what-the-verdict-means)).
-- Criteria: `criterion-missing` for a requirement with no
-  [criterion](./model/criterion.md), `warning` when the set has a nonempty `source`
-  (binding waits on it) and `info` otherwise; `criterion-restates` for a
+- Criteria: `criterion-missing` for a requirement that has no
+  [criterion](./model/criterion.md) while its binding waits for one: the set has a
+  nonempty `source`, the generate [release](./control-plane.md#modes-and-releases)
+  covers it, and no [link settles it](./trace.md#what-a-link-settles). Before the release
+  the waiting `derive-criteria` goal says the same, and a set without `source` binds
+  nothing. A finding for every requirement once added 51 files to a compile of twelve
+  sections. `criterion-restates` for a
   criterion whose normalized text equals its requirement's statement;
   `criteria-conflict` (`warning`) for two criteria about one entity whose `given` and
   `when` are the same and whose `then` differ: the same situation observed two ways is
@@ -365,8 +369,9 @@ The verdict in `local/build.yaml` is
   diagnostics on mandatory work), `blocked`, and `optional`. Printed as
   `incomplete: 15 open (12 backlog), 1 failed, 2 blocked, 5 optional advised`.
 
-A changed section is unread while its compile waits for a release. The verdict counts it
-under `open`, never under `blocked`, because the graph does not reflect it. An agent asked
+A changed section is unread while its compile waits for a release. The verdict and the
+counts of the board carry it under `open`, never under `blocked`, because the graph does not
+reflect it. An agent asked
 to compile a `manual` project once read `converged, 12 blocked` and "the graph reflects
 the docs". It stopped, and none of the twelve sections had been read.
 

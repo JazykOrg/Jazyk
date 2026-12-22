@@ -9,6 +9,8 @@ mod prose;
 mod questions;
 mod replies;
 mod settled;
+mod suggestions;
+mod waiting;
 
 const CONFIG: &str = "version = 1\n\n[[sets]]\nid = \"app\"\nname = \"App\"\ndocs = [\"docs/**/*.md\"]\nroots = [\"docs/product.md\"]\n";
 

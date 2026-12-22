@@ -73,7 +73,8 @@ reworded sentence refreshes it in place ([mutations](../graph.md#mutations)).
   or a file: the deliverable's shape is generation's business.
 - One per requirement is the norm, the shape of the statement adding the rest (a
   bound's edge, a conditional's negative, a quality's measure); one is the floor
-  [bind](../../consumers/bind.md) waits for; none is a `criterion-missing` finding.
+  [bind](../../consumers/bind.md) waits for; none is a `criterion-missing` finding while
+  it waits.
 
 The [criteria skill](../skills/criteria.md) carries the method.
 

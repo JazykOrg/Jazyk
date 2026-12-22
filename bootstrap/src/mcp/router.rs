@@ -205,7 +205,7 @@ impl McpServer {
         crate::tools::GRAPH_WRITE_TOOLS.contains(&name)
             || crate::tools::GOAL_TOOLS.contains(&name)
             || name == crate::tools::PAIR_SETTLE_TOOL
-            || matches!(name, "abandon_goals" | "done" | "unstage")
+            || matches!(name, "abandon_goals" | "done" | "stage" | "unstage")
     }
 
     // Move the active batch aside before another opens. True when one was moved.
@@ -889,6 +889,9 @@ impl McpServer {
                         .collect(),
                 );
             }
+            if matches!(name, "goals" | "begin_goals" | "stage" | "done") {
+                without_id_parts(&mut result);
+            }
             if let Some(Value::Object(endpoints)) = endpoints {
                 // Qualify endpoint IDs without interpreting the verbatim evidence as IDs.
                 result["reviewEndpoints"] = Value::Object(
@@ -913,6 +916,22 @@ impl McpServer {
         } else {
             Ok(result_value(json!({"sets":replies})))
         }
+    }
+}
+
+// The set and the local spelling of an ID, which the ID itself says. They made a third of a
+// long listing. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+fn without_id_parts(value: &mut Value) {
+    match value {
+        Value::Array(values) => values.iter_mut().for_each(without_id_parts),
+        Value::Object(fields) => {
+            if fields.contains_key("id") {
+                fields.remove("setId");
+                fields.remove("localId");
+            }
+            fields.values_mut().for_each(without_id_parts);
+        }
+        _ => {}
     }
 }
 

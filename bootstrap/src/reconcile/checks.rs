@@ -366,23 +366,24 @@ pub fn checks(store: &Store, proj: &Project) -> Vec<Finding> {
             }
         }
     }
-    // Criteria: a requirement with none, and a criterion that restates its
-    // requirement. Neither holds the verdict (docs/compiler/compilation.md#checks).
-    let gen_configured = proj.gen_deliverable.is_some();
+    // Criteria: a requirement whose binding waits for its first one, and a criterion that
+    // restates its requirement. Neither holds the verdict
+    // (docs/compiler/compilation.md#checks).
+    let binding = proj.gen_deliverable.is_some()
+        && crate::control::Control::load(proj, &proj.out)
+            .allows_generation(store.status.generation);
+    let settled =
+        binding.then(|| crate::trace::settled(store, &crate::gen::GenSettings::resolve(proj)));
     for (rid, r) in &store.graph.requirements {
-        if store.criteria_of(rid).is_empty() {
+        let waits = settled.as_ref().is_some_and(|s| !s.contains_key(rid));
+        if waits && store.criteria_of(rid).is_empty() {
             f.push(finding(
                 "criterion-missing",
                 rid,
-                if gen_configured { "warning" } else { "info" },
+                "warning",
                 format!(
-                    "{} has no acceptance criterion; {}",
-                    rid,
-                    if gen_configured {
-                        "bind waits for one (derive-criteria writes them)"
-                    } else {
-                        "nothing says how one would know it holds"
-                    }
+                    "{} has no acceptance criterion; bind waits for one (derive-criteria writes them)",
+                    rid
                 ),
             ));
         }

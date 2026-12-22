@@ -252,6 +252,7 @@ fn new_text_in_many_places_names_the_section() {
         "## Attendees\n",
         "## Sounds\n\nA sound plays once.\nA person picks it.\nIt can be silent.\n\n## Attendees\n",
     );
+    s.write("src/mail/invite.py", "def invite(who): ...\n");
     s.commit("sounds");
     s.write("src/calendar/sounds.py", "SOUND = 'bell'\n");
     let at = "docs/product.md#/calendar-app/sounds";
@@ -333,6 +334,29 @@ fn a_test_can_be_named_among_the_files() {
         "files": [format!("{test}::test_lead")]}}));
     assert_eq!(v["recorded"], json!({"unlinked": 1}), "{v}");
     assert_eq!(tests(), json!([{"path": test, "name": "test_title"}]));
+}
+
+#[test]
+fn a_whole_test_file_stays_when_one_of_its_tests_is_named() {
+    let s = Sample::new("whole-tests");
+    let test = "tests/test_reminders.py";
+    let lead = format!("{test}::test_lead");
+    let tests = || {
+        let v = s.trace(json!({"paths": [REMINDERS]}));
+        first_section(&v)["links"][0]["tests"].clone()
+    };
+    s.sync(json!({"links": {"intent": REMINDERS, "files": [CODE, test]}}));
+    s.sync(json!({"links": {"intent": REMINDERS, "files": [lead]}}));
+    let one = json!({"path": test, "name": "test_lead"});
+    assert_eq!(tests(), json!([{"path": test}, one]));
+    // Only `unlink` takes the rest away.
+    s.sync(json!({"unlink": {"intent": REMINDERS, "tests": [test]}}));
+    assert_eq!(tests(), json!([one]));
+    // A name its file lacks is no reason to list the file.
+    let none = format!("{test}::test_none");
+    let v = s.sync(json!({"links": {"intent": REMINDERS, "tests": [none, lead]}}));
+    assert_eq!(v["rejected"].as_array().map(Vec::len), Some(1), "{v}");
+    assert_eq!(tests(), json!([one]));
 }
 
 // ---- components ----

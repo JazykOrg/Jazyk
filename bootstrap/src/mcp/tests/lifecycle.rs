@@ -130,6 +130,8 @@ fn begin_goals_exposes_document_alignment_proposals_verbatim() {
     expected[0]["anchor"] = json!("req:ds_main::a");
     assert_eq!(row["alignmentProposals"], expected);
     assert!(row.get("pendingReevaluation").is_none());
+    // The id says its set.
+    assert!(row.get("setId").is_none() && row.get("localId").is_none());
 
     let packaged = workspace_anchor_opening(&workspace, goal, true);
     let ids = packaged["goals"].as_array().unwrap();
@@ -897,6 +899,233 @@ fn begin_goals_claims_the_next_batch_and_done_wants_marks() {
     crate::vfs::remove_dir_all(&dir).ok();
 }
 
+// A document of two sections that compile in one batch, without a release.
+fn cart_project(tag: &str) -> (std::path::PathBuf, crate::project::Project, McpServer) {
+    let dir = bare_dir(tag);
+    let text = "# Shop\n\nA Cart holds items.\n\n## Page\n\nThe Cart shows its items.\n";
+    crate::vfs::write(dir.join("docs/shop.md"), text).unwrap();
+    let project = crate::project::Project::load(&dir);
+    let mut control = crate::control::Control::load(&project, &project.out);
+    control.compile = "auto".into();
+    control.save(&project.out);
+    let server = McpServer::with_bridge(
+        project.clone(),
+        project.out.clone(),
+        vec!["compile".into()],
+        true,
+        BridgeFlags {
+            ephemeral: true,
+            ..Default::default()
+        },
+    );
+    (dir, project, server)
+}
+
+// The writes that read both sections, as the entries of one `stage` call.
+fn cart_edits() -> Value {
+    let (shop, page) = ("docs/shop.md#/shop", "docs/shop.md#/shop/page");
+    let (holds, shows) = ("A Cart holds items.", "The Cart shows its items.");
+    let requirement = |section: &str, text: &str| {
+        json!({"tool": "upsert_requirement", "arguments": {
+            "statement": text, "entities": ["ent:cart"], "section": section, "quote": text}})
+    };
+    let covered = |section: &str| json!({"tool": "set_coverage", "arguments": {"section": section, "state": "covered"}});
+    json!([
+        {"tool": "upsert_entity", "arguments": {
+            "name": "Cart", "mention": {"section": shop, "quote": holds}}},
+        requirement(shop, holds),
+        requirement(page, shows),
+        covered(shop),
+        covered(page)
+    ])
+}
+
+fn claims(goals: &Value, justification: &str) -> Value {
+    let goals = goals.as_array().unwrap().iter();
+    json!(goals
+        .map(|g| json!({"goal": g["id"], "justification": justification}))
+        .collect::<Vec<_>>())
+}
+
+// `stage` runs the writes of a batch in one call: each entry faces its own gates, a
+// refused one leaves the others staged, and the goals they open are named once. The
+// receipt of the batch comes with its opening alone.
+// Mirrors docs/compiler/tools.md#compilation-tools.
+#[test]
+fn stage_runs_several_writes_and_each_stands_alone() {
+    let (dir, project, server) = cart_project("stage-edits");
+    let call = |arguments: Value| super::graph_edits::call(&server, "stage", arguments);
+    let closed = server.stage(&json!({"edits": cart_edits()}));
+    assert_eq!(closed["error"]["rule"], "no-open-batch", "{closed}");
+    let opened = super::graph_edits::call(&server, "begin_goals", json!({}));
+    assert!(opened["workId"].is_string(), "{opened}");
+    assert_eq!(opened["goals"].as_array().unwrap().len(), 2, "{opened}");
+    for empty in [json!({}), json!({"edits": []})] {
+        assert_eq!(server.stage(&empty)["error"]["rule"], "bad-args");
+    }
+
+    let mut edits = cart_edits();
+    edits[1]["arguments"]["quote"] = json!("A Cart loses items.");
+    let edits = edits.as_array_mut().unwrap();
+    edits.push(json!({"tool": "settle_pairs", "arguments": {"verdicts": []}}));
+    edits.push(json!({"tool": "set_coverage"}));
+    let v = call(json!({"edits": edits}));
+    assert_eq!(v["accepted"], 4, "{v}");
+    assert_eq!(v["results"].as_array().unwrap().len(), 4, "{v}");
+    assert_eq!(v["results"][0]["id"], "ent:cart", "{v}");
+    let refused: Vec<_> = v["rejected"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| (r["edit"].as_u64().unwrap(), r["tool"].as_str().unwrap()))
+        .collect();
+    let expected = [
+        (1, "upsert_requirement"),
+        (5, "settle_pairs"),
+        (6, "set_coverage"),
+    ];
+    assert_eq!(refused, expected, "{v}");
+    assert_eq!(v["rejected"][1]["error"]["rule"], "wrong-toolset", "{v}");
+    let why = v["rejected"][1]["error"]["message"].as_str().unwrap();
+    assert!(why.contains("upsert_requirement"), "{why}");
+    assert_eq!(v["rejected"][2]["error"]["rule"], "bad-args", "{v}");
+    assert!(v.get("workId").is_none() && v.get("ownerToken").is_none());
+    let note = v["note"].as_str().unwrap();
+    assert!(note.contains("because an earlier one was"), "{note}");
+    assert!(!v.to_string().contains("opensRepeated"), "{v}");
+
+    // The repaired entry alone is sent again. Nothing reached the store before `done`.
+    let v = call(json!({"edits": [cart_edits()[1]]}));
+    assert_eq!(v["accepted"], 1, "{v}");
+    assert!(v.get("rejected").is_none(), "{v}");
+    assert!(Store::load(&project.out).graph.requirements.is_empty());
+    let why = "Each sentence of the section is recorded.";
+    let done = json!({"summary": "Read both.", "goals": claims(&opened["goals"], why)});
+    let v = super::graph_edits::call(&server, "done", done);
+    assert_eq!(v["committed"], true, "{v}");
+    assert_eq!(Store::load(&project.out).graph.requirements.len(), 2);
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// `done` takes the last writes of a batch. A refused one commits nothing, and the accepted
+// ones stay staged. Mirrors docs/compiler/tools.md#compilation-tools.
+#[test]
+fn done_takes_the_last_writes_of_a_batch() {
+    let (dir, project, server) = cart_project("done-edits");
+    let opened = super::graph_edits::call(&server, "begin_goals", json!({}));
+    let goals = claims(
+        &opened["goals"],
+        "Each sentence of the section is recorded.",
+    );
+    let mut edits = cart_edits();
+    edits[0]["arguments"]["mention"]["quote"] = json!("A Cart loses items.");
+    let finish = |edits: Value| {
+        let v = json!({"summary": "Read both.", "edits": edits, "goals": goals});
+        let reply = server
+            .handle("tools/call", &json!({"name": "done", "arguments": v}))
+            .unwrap();
+        let text = reply["content"][0]["text"].as_str().unwrap();
+        (
+            reply["isError"] == true,
+            serde_json::from_str::<Value>(text).unwrap(),
+        )
+    };
+    let (failed, v) = finish(edits);
+    assert!(failed, "{v}");
+    assert_eq!(v["error"]["rule"], "edits-refused", "{v}");
+    // Without its entity no requirement stands either.
+    let staged = &v["staged"];
+    assert_eq!(staged["rejected"].as_array().unwrap().len(), 3, "{v}");
+    assert_eq!(staged["accepted"], 2, "{v}");
+    assert!(staged["note"].is_string(), "{v}");
+    assert!(Store::load(&project.out).graph.entities.is_empty());
+    // An empty list counts as absent, so the gates of the batch answer.
+    let (failed, v) = finish(json!([]));
+    assert!(failed && v.get("staged").is_none(), "{v}");
+
+    let again = cart_edits().as_array().unwrap()[..3].to_vec();
+    let (failed, v) = finish(json!(again));
+    assert!(!failed, "{v}");
+    assert_eq!(v["committed"], true, "{v}");
+    assert_eq!(v["staged"]["accepted"], 3, "{v}");
+    assert!(v["verdict"].as_str().unwrap().starts_with("converged"));
+    assert_eq!(Store::load(&project.out).graph.requirements.len(), 2);
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// A compile an agent runs ends when the graph reflects the documents: the checks ran, the
+// verdict is on record, and nothing of the backlog is claimed. The backlog reads as such,
+// and a batch the agent opens for it goes on through it.
+// Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+#[test]
+fn a_compile_ends_when_the_graph_reflects_the_documents() {
+    let (dir, project, server) = cart_project("compile-ends");
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    let opened = call("begin_goals", json!({}));
+    let read = opened["goals"].as_array().unwrap();
+    assert!(read.iter().all(|g| g["mandatory"] == true), "{opened}");
+    call("stage", json!({"edits": cart_edits()}));
+    let why = "Each sentence of the section is recorded.";
+    let v = call(
+        "done",
+        json!({"summary": "Read both.", "goals": claims(&opened["goals"], why), "beginNext": true}),
+    );
+    assert_eq!(v["committed"], true, "{v}");
+    assert!(v.get("began").is_none(), "{v}");
+    let verdict = v["verdict"].as_str().unwrap();
+    assert!(verdict.starts_with("converged"), "{v}");
+    let next = v["next"].as_str().unwrap();
+    assert!(next.contains("reflects the docs"), "{next}");
+    let stored = Store::load(&project.out).status.verdict.to_string();
+    assert_eq!(stored, verdict);
+    assert!(crate::open_work::list(&project.out)
+        .unwrap()
+        .iter()
+        .all(|work| work.state != "open"));
+
+    // The board lists what is left as backlog, and a batch of it opens on request.
+    let board = call("goals", json!({}));
+    let backlog = board["counts"]["backlog"].as_u64().unwrap();
+    assert!(backlog > 0, "{board}");
+    assert_eq!(board["counts"]["open"], backlog, "{board}");
+    assert!(board.get("goals").is_none(), "no list for no goal: {board}");
+    let workspace = crate::document_sets::Workspace::load(&dir).unwrap();
+    let set = workspace.summary()["sets"][0].clone();
+    assert_eq!(set["state"], "backlog", "{set}");
+    assert_eq!(set["dirty"], true, "a compile still has work: {set}");
+    let rows = board["batches"][0]["goals"].as_array().unwrap();
+    for row in rows {
+        assert_eq!(row["backlog"], true, "{board}");
+        assert!(row.get("mandatory").is_none(), "{board}");
+    }
+    let opened = call("begin_goals", json!({}));
+    assert_eq!(opened["goals"][0]["id"], rows[0]["id"], "{opened}");
+    call("abandon_goals", json!({"reason": "test complete"}));
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// A serving sends the contract of a goal kind once. `full: true` repeats it.
+// Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+#[test]
+fn a_goal_contract_is_delivered_once() {
+    let (dir, _project, server) = cart_project("contract-once");
+    let begin = |args: Value| {
+        let v = super::graph_edits::call(&server, "begin_goals", args);
+        super::graph_edits::call(&server, "abandon_goals", json!({"reason": "test"}));
+        v["instructions"].as_str().unwrap().to_string()
+    };
+    let once = "Contract: as the reconcile-section goals of an earlier batch";
+    let first = begin(json!({}));
+    assert!(!first.contains(once), "{first}");
+    let second = begin(json!({}));
+    assert!(second.contains(once), "{second}");
+    assert!(second.len() < first.len() / 2, "{second}");
+    let whole = begin(json!({"full": true}));
+    assert!(!whole.contains(once), "{whole}");
+    assert_eq!(whole.len(), first.len());
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 // report_spend is served with every toolset, the read-only graph serving included,
 // and outside an open batch it is refused toward `jazyk spend`.
 // Mirrors docs/compiler/tools.md#spend-tool.
@@ -1123,7 +1352,7 @@ fn two_servings_overlap_warn_and_both_commit_with_recorded_overwrite() {
         .contains("commits first"));
     let read = call(&one, "graph_status", json!({}));
     assert_eq!(read["warnings"].as_array().unwrap().len(), 1, "{read}");
-    assert_eq!(read["conflictNotices"], json!([]), "{read}");
+    assert!(read.get("conflictNotices").is_none(), "{read}");
     let finish = |server: &McpServer| {
         let goals = server.open.lock().unwrap().as_ref().unwrap().goals.clone();
         let claims = goals
@@ -1726,7 +1955,7 @@ fn native_opening_publishes_one_event_and_resumes_from_its_receipt() {
         json!({"section":"docs/a.md#/a","state":"non-normative","note":"Navigation index."}),
     );
     assert!(staged["error"].is_null(), "{staged}");
-    assert_eq!(staged["workId"], opened["workId"]);
+    assert!(staged.get("workId").is_none(), "{staged}");
     let latest = work::read(&out, id).unwrap();
     assert_eq!(latest.sequence, 2);
     assert_eq!(latest.mutation_ids, [0]);

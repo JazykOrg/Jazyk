@@ -163,7 +163,7 @@ request lists the task and verification tools.
 | Remove a feature | `change-code` | `trace` it, delete its text, code, and tests, then `sync` the links and mappings that are left. |
 | Change, merge, or delete graph nodes | `edit-documentation` | One `edit_graph` for edits that belong together. Report the follow-ups. |
 | Import or explain undocumented code | `reverse-compile` | Describe observed behavior and tests. Do not turn observation into invented intent. |
-| Compile or reconcile docs | `compile` | Use the serving's build path or goal loop. Report convergence and blockers. |
+| Compile or reconcile docs | `compile` | Read a few changed sections in the goal loop, or start the serving's build for a large set. Report convergence and blockers. |
 | Generate from compiled requirements | `generate` | Follow requirements and criteria. Record the actual deliverable and tests. |
 | Link existing code to documents | None | `trace` with `suggest`, check each candidate against the text, `sync` the links. |
 | Bind existing implementation | `bind` | Inspect the code and evidence. Record observed bindings in the ledger. |

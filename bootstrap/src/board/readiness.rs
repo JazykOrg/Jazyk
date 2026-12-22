@@ -204,11 +204,24 @@ impl Board {
             .collect()
     }
 
+    // The counts of the board, which are the ones of the verdict: an unread section is open
+    // work here, and not one of the goals that only wait on a human.
+    // Mirrors docs/compiler/compilation.md#convergence.
     pub fn counts(&self) -> Counts {
         let mut c = Counts::default();
         for g in &self.goals {
+            let unread = goals::is_extraction(&g.kind) && self.gated.contains(&g.id);
+            c.unread += usize::from(unread);
             match &g.state {
-                GoalState::Open | GoalState::Parked => {
+                GoalState::Blocked { .. } if !unread => c.blocked += 1,
+                GoalState::Failed { .. } => {
+                    if g.mandatory {
+                        c.failed += 1;
+                    } else {
+                        c.optional += 1;
+                    }
+                }
+                _ => {
                     if g.mandatory {
                         c.open += 1;
                         if !goals::is_extraction(&g.kind) {
@@ -228,39 +241,28 @@ impl Board {
                         c.ready += 1;
                     }
                 }
-                GoalState::Blocked { .. } => c.blocked += 1,
-                GoalState::Failed { .. } => {
-                    if g.mandatory {
-                        c.failed += 1;
-                    } else {
-                        c.optional += 1;
-                    }
-                }
             }
         }
         c.gated = self.gated.len();
-        c.unread = self.unread();
         c.claimed = self.open_by.len();
         c
     }
 
     // The verdict the board implies: converged once the graph reflects the documents
-    // and nothing mandatory failed, with the backlog beside it. An unread section is open
-    // work here, and not one of the goals that only wait on a human.
+    // and nothing mandatory failed, with the backlog beside it.
     // Mirrors docs/compiler/compilation.md#convergence.
     pub fn verdict(&self) -> Verdict {
         let c = self.counts();
-        let open = c.open + c.unread;
         Verdict {
-            state: if open == c.backlog && c.failed == 0 {
+            state: if c.open == c.backlog && c.failed == 0 {
                 "converged".into()
             } else {
                 "incomplete".into()
             },
-            open: open as u64,
+            open: c.open as u64,
             backlog: c.backlog as u64,
             failed: c.failed as u64,
-            blocked: c.blocked.saturating_sub(c.unread) as u64,
+            blocked: c.blocked as u64,
             optional: c.optional as u64,
         }
     }

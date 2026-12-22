@@ -58,6 +58,7 @@ pub fn pair_plan(store: &Store) -> PairPlan {
     let mut pairs: BTreeMap<String, PairWork> = BTreeMap::new();
     // The scorer's inputs once for the pass (docs/compiler/reconciler.md#pairs).
     let scoring = store.pair_scoring();
+    let questions = open_questions(store);
     for rec in records_of(
         store,
         &[store::CHANGE_REQ_CREATED, store::CHANGE_REQ_REVISED],
@@ -156,6 +157,19 @@ pub fn pair_plan(store: &Store) -> PairPlan {
                         d.rule,
                         d.severity,
                         truncate(&d.message, 100)
+                    ));
+                }
+            }
+            for (id, d) in &questions {
+                if about(store, d, &[rid, &nbr]) {
+                    hints.push(format!(
+                        include_str!(concat!(
+                            env!("OUT_DIR"),
+                            "/payloads/goals/prompts/inline/goals-rejudge_pair/open-question.md"
+                        )),
+                        id,
+                        d.subjects.join(", "),
+                        truncate(&d.message, 160)
                     ));
                 }
             }

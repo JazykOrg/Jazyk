@@ -511,27 +511,29 @@ Without `--set` it is the aggregate read over every
 indented `warning:` line per selection that matches no file. The
 [meters](#meters) of the project follow. A set's line has its name, then:
 
-- its state (`clean`, `dirty`, or `empty`), the generation, and the last verdict. Before
-  the first build it says `not compiled` instead, and that a compile is optional. The
+- its [state](../compiler/document-sets.md#dirty-state-and-execution) (`clean`, `backlog`,
+  `dirty`, or `empty`), the generation, and the last verdict. `backlog` means that every
+  section is read and only judgment or restructuring is left. Before the first build it says `not compiled` instead, and that a compile is optional. The
   [loop](./agent-workflows.md#the-loop) needs none. A fresh clone or worktree of a
   compiled project says `holds a graph, no build here yet`: the graph travels with git,
   and the record of a build is local.
 - the board counts that are not zero: goals `to compile`, i.e. changed sections nobody
   read yet because their compile waits for a [release](#jazyk-release), goals `ready`,
-  goals `waiting` for other goals, goals `on request` that a release or a command starts,
-  goals `for a person`, and the ones `parked` and `failed`.
+  goals `waiting` for other goals, goals `on request` that
+  [`jazyk release generate`](#jazyk-release) or their own command starts, goals
+  `for a person`, and the ones `parked` and `failed`.
 
 A project without sets says so and names `jazyk sets add`. `--json` prints the
 [sets summary](../compiler/document-sets.md#cli-and-lsp) instead, the same object
 `jazyk sets list` prints, with the meters under `meters`. E.g.:
 
 ```
-Documents: clean, generation 32, verdict converged; 31 on request, 2 for a person
+Documents: backlog, generation 32, verdict converged; 11 ready, 31 on request (`jazyk release generate`), 2 for a person
 Orders: not compiled (optional: `jazyk compile` starts model sessions); 12 to compile
   warning: No files match docs/orders/**/*.md
 extraction: 96% (185 of 193 sections)
 links: 41 current, 3 to review, 1 broken
-backlog: 11 to judge, 2 to restructure
+backlog: 11 to judge, 6 to restructure (6 of them optional)
 waits on a person: 12 proposals in 3 documents, 2 questions
 follow-ups: 1 error, 4 warnings, 9 info (`jazyk follow-ups --all`)
 ```
@@ -626,14 +628,15 @@ The meters say how far each part of the project is, without starting work:
   nothing left to do ([existing bindings](../compiler/trace.md#existing-bindings)). Left
   out while the project has none.
 - `backlog`: what the compiler still has to judge
-  ([background](../compiler/follow-ups.md#background)) and to restructure. Left out when
-  empty.
+  ([background](../compiler/follow-ups.md#background)) and to restructure, with the number
+  of optional ones among them, e.g. advice at a soft limit. The set's line counts only the
+  others. Left out when empty.
 - `waits on a person`: the ratification proposals with the number of documents they
   target ([`jazyk ratify`](#jazyk-ratify)), the open questions, and the text
   [suggestions](../compiler/authority.md) for a person's documents
   ([`jazyk answer`](#jazyk-answer)). Left out when empty.
 - `follow-ups`: the open [follow-ups](../compiler/follow-ups.md) of the whole project by
-  severity. Left out when there are none.
+  severity, whichever change opened them. Left out when there are none.
 
 The counts are the ones `jazyk follow-ups`, `jazyk trace`, and an agent's replies carry.
 In JSON a count of zero stays:
@@ -642,7 +645,7 @@ In JSON a count of zero stays:
 {
   "extraction": {"percent": 96, "covered": 185, "total": 193},
   "links": {"current": 41, "review": 3, "broken": 1, "suggested": 0},
-  "backlog": {"judgment": 11, "restructuring": 2},
+  "backlog": {"judgment": 11, "restructuring": 6, "optional": 6},
   "person": {"proposals": 12, "documents": 3, "questions": 2, "suggestions": 0},
   "followUps": {"error": 1, "warning": 4, "info": 9}
 }
@@ -895,7 +898,8 @@ nothing.
 `jazyk sync` records links and reports what the change left open
 ([sync](../compiler/trace.md#sync)). Without options it only reports.
 
-- `--link INTENT=FILE[,FILE...]`: link a section, a document, or a requirement to files.
+- `--link INTENT=FILE[,FILE...]`: link a section, a document, a requirement, or a waiting
+  [suggestion](../compiler/authority.md#working-against-a-suggestion) to files.
   Repeatable. A test file is recorded as a test, and `FILE::NAME` as one test in it. A
   name that holds a comma goes into `--input`.
 - `--component COMPONENT=GLOB[,GLOB...]`: map a component to source paths. The component is
@@ -906,6 +910,9 @@ nothing.
   paths of it. Repeatable.
 - `--ask INTENT=QUESTION`: leave a question about a section for a person
   ([questions in sync](../compiler/trace.md#questions-in-sync)). Repeatable.
+- `--propose SECTION=TEXT`: suggest a text for a section of a document a person owns
+  ([suggestions](../compiler/authority.md#suggestions)). It would be added at the end of the
+  section. A text that replaces another goes into `--input`. Repeatable.
 - `--authored SECTION`: name a section you wrote in a document a person owns
   ([edits by hand](../compiler/authority.md#edits-by-hand)). Repeatable.
 - `--input FILE`: the tool's arguments as YAML or JSON, for quotes, test results,
@@ -924,7 +931,7 @@ follow-ups: 1 warning, 2 info
 left for the compiler, which also looks for contradictions: 2 sections to extract, 1 outdated fact
 ```
 
-An input file with a quote, a named test, and its result:
+An input file with a quote, a named test and its result, and a suggested text:
 
 ```yaml
 links:
@@ -933,6 +940,11 @@ links:
     files: [src/calendar/attendees.go]
     tests:
       - {path: src/calendar/attendees_test.go, name: TestExpandGroups, result: pass}
+suggestions:
+  - section: docs/calendar.md#/calendar/reminders
+    old_text: Reminders fire ten minutes before the event starts.
+    text: Reminders fire fifteen minutes before the event starts.
+    reason: The new default.
 confirm: change
 ```
 
@@ -944,9 +956,9 @@ is `2`.
 `jazyk follow-ups [path] [--all] [--kind KIND[,KIND...]] [--severity LEVEL] [--strict]
 [--base REF] [--json]` lists what the change left open
 ([reading follow-ups](../compiler/follow-ups.md#reading-follow-ups)). `--all` lists the
-whole project's. A path lists the ones about that document, file, or folder. Questions
-and proposals that wait for a person get a line of their own, and so do answers of a
-person that wait for an agent. Exit `0` whatever it finds.
+whole project's. A path lists the ones about that document, file, or folder. Answers of a
+person that wait for an agent follow the list, wherever they stand. Questions and proposals
+that wait for a person get a line of their own. Exit `0` whatever it finds.
 With `--strict` it is the gate of a change ([strict check](#strict-check)). A list that a
 severity narrows says how many milder ones it left out, e.g. `follow-ups: only 3 milder
 ones` when nothing else is open.
@@ -954,7 +966,8 @@ ones` when nothing else is open.
 ### jazyk dismiss
 
 `jazyk dismiss <follow-up> --reason TEXT` accepts one follow-up as it is, until what it
-is about changes ([dismissing](../compiler/follow-ups.md#dismissing)). `--undo`
+is about changes, or closes an answer somebody acted on
+([dismissing](../compiler/follow-ups.md#dismissing)). `--undo`
 withdraws the decision and needs no reason. Exit `2` when no open follow-up has the id.
 
 ### jazyk revert

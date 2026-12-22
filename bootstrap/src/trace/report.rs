@@ -73,9 +73,11 @@ impl World {
         let mut items: Vec<Item> = out
             .into_iter()
             .map(|(set, f)| {
-                let change = self.is_of_change(&f);
+                let untold = self.is_untold(&f);
+                let change = untold || self.change.touches(&f.about);
+                let own = untold || self.change.touches_itself(&f.about);
                 Item {
-                    before: change && self.was_open(&f),
+                    before: change && (!own || self.was_open(&f)),
                     change,
                     set,
                     f,
@@ -156,15 +158,14 @@ impl World {
 
     // Nobody can tell which edit broke a graph the repository does not hold, or when a
     // test failed, so what is broken there always counts.
-    fn is_of_change(&self, f: &FollowUp) -> bool {
-        let untold = match f.kind.as_str() {
+    fn is_untold(&self, f: &FollowUp) -> bool {
+        match f.kind.as_str() {
             "dangling-reference" => self.change.nodes.is_none(),
             "failing-test" => self.change.records.is_none(),
             // A document that moved took no section away.
             "broken-link" => self.change.diff.moved.contains_key(&f.target),
             _ => false,
-        };
-        untold || self.change.touches(&f.about)
+        }
     }
 
     // ---- links ----
@@ -230,23 +231,26 @@ impl World {
         out
     }
 
-    // What the change wrote where a link stands, else what stands there.
-    pub fn excerpt_at(&self, state: &State) -> String {
-        let Some((doc, section)) = &state.at else {
-            return String::new();
-        };
-        let Some(d) = self.docs.get(doc) else {
-            return String::new();
-        };
-        let parts: Vec<_> = d.under(section.as_deref()).collect();
+    // The first sentence the change wrote where a link stands.
+    fn added_at(&self, state: &State) -> Option<&str> {
+        let (doc, section) = state.at.as_ref()?;
+        let parts = self.docs.get(doc)?.under(section.as_deref());
         parts
-            .iter()
             .filter_map(|p| self.change.sections.get(&(doc.clone(), p.section.clone())))
             .flatten()
+            .map(String::as_str)
             .next()
-            .or_else(|| parts.iter().flat_map(|p| &p.sentences).next())
-            .cloned()
-            .unwrap_or_default()
+    }
+
+    // The same, else the first one that stands there.
+    pub fn excerpt_at(&self, state: &State) -> String {
+        let first = || {
+            let (doc, section) = state.at.as_ref()?;
+            let mut parts = self.docs.get(doc)?.under(section.as_deref());
+            parts.find_map(|p| p.sentences.first()).map(String::as_str)
+        };
+        let said = self.added_at(state).or_else(first);
+        said.unwrap_or_default().to_string()
     }
 
     fn of_links(&self, out: &mut Vec<(usize, FollowUp)>) {
@@ -432,13 +436,15 @@ impl World {
         at: &str,
     ) -> FollowUp {
         // Both sides moved: whoever changed them has to say that they still agree. An
-        // older edit of the code does not answer what the change did to the text.
-        let both = if self.change.touches(&self.text_of(set, link, state)) {
+        // older edit of the code does not answer what the change did to the text, and
+        // nobody can tell which of two older edits came last.
+        let recent = self.change.touches(&self.text_of(set, link, state));
+        let both = if recent {
             self.edited_code(state)
         } else {
             !state.changed.is_empty()
         };
-        let severity = if both {
+        let severity = if both && recent {
             Severity::Info
         } else {
             Severity::Warning
@@ -499,7 +505,7 @@ impl World {
             "intent-changed-do"
         };
         f.says(TEXT.fill(note, &changed), TEXT.get(action).into())
-            .excerpt(&self.excerpt_at(state))
+            .excerpt(self.added_at(state).unwrap_or_default())
     }
 
     pub fn nearest_file(&self, path: &str) -> Option<String> {
@@ -851,6 +857,11 @@ impl World {
                 .about(rows.places.iter().cloned())
                 .about(rows.reqs.iter().cloned())
         };
+        // Nobody can tell which of two edits before the change came last.
+        let both = match self.change.touches(&rows.places) {
+            true => Severity::Info,
+            false => Severity::Warning,
+        };
         let mut f = match why {
             Open::TextChanged => new("intent-changed", Severity::Warning)
                 .says(
@@ -858,7 +869,7 @@ impl World {
                     TEXT.get("bound-changed-do").into(),
                 )
                 .about(rows.files.iter().cloned()),
-            Open::BothChanged => new("intent-changed", Severity::Info)
+            Open::BothChanged => new("intent-changed", both)
                 .says(
                     TEXT.fill("bound-changed-both-note", &changed),
                     TEXT.get("intent-changed-both-do").into(),
@@ -1267,21 +1278,8 @@ impl World {
     // one piece. None when they are all the section says, or lie in many places.
     fn passages(&self, doc: &str, section: &str, some: &[String]) -> Option<Vec<String>> {
         let part = self.docs.get(doc)?.part(section)?;
-        let mut runs: Vec<String> = Vec::new();
-        let (mut open, mut all) = (false, true);
-        for sentence in &part.sentences {
-            if !some.contains(sentence) {
-                all &= only_points(sentence);
-                open = false;
-                continue;
-            }
-            let longer = runs.last().map(|run| format!("{run} {sentence}"));
-            match longer.filter(|run| open && part.flat.contains(run.as_str())) {
-                Some(run) => *runs.last_mut()? = run,
-                None => runs.push(sentence.clone()),
-            }
-            open = true;
-        }
+        let all = (part.sentences.iter()).all(|s| some.contains(s) || only_points(s));
+        let runs = super::resolve::runs(part, |s| some.contains(s));
         let quotable = runs.iter().all(|run| part.flat.contains(run.as_str()));
         (!all && quotable && (1..=PASSAGES).contains(&runs.len())).then_some(runs)
     }
@@ -1785,14 +1783,19 @@ fn joined(found: Vec<(usize, FollowUp)>) -> Vec<(usize, FollowUp)> {
     out
 }
 
-// How many items each severity has. The ones that were open before the change are none
-// of its doing, so they count apart.
-pub fn counts(items: &[&Item]) -> Value {
+// How many items each severity has.
+pub fn by_severity<'a>(items: impl Iterator<Item = &'a Item> + Clone) -> Value {
     let mut v = json!({});
     for s in Severity::ALL {
-        let own = items.iter().filter(|i| i.f.severity == s && !i.before);
-        v[s.name()] = json!(own.count());
+        v[s.name()] = json!(items.clone().filter(|i| i.f.severity == s).count());
     }
+    v
+}
+
+// The counts of a list. The items that were open before the change are none of its doing,
+// so they count apart.
+pub fn counts(items: &[&Item]) -> Value {
+    let mut v = by_severity(items.iter().copied().filter(|i| !i.before));
     let before = items.iter().filter(|i| i.before).count();
     if before > 0 {
         v["before"] = json!(before);

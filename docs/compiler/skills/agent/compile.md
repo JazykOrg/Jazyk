@@ -10,6 +10,7 @@ tools:
   - unstage
   - goals
   - begin_goals
+  - stage
   - done
   - abandon_goals
   - mark_goal_done
@@ -51,39 +52,59 @@ tools:
 ---
 # Compile documentation
 
-Use when the user asks to compile, reconcile, or build the semantic graph.
+Use when the user asks to compile, reconcile, or build the semantic graph. Compilation
+resolves the documents into the graph. It does not generate or deploy the deliverable.
+Check explicit authority and project cost rules.
 
-- Compilation resolves docs into the graph. It does not by itself generate or
-  deploy the deliverable. Check explicit authority and project cost rules.
-- Use `compile_document_sets` when available for an internal compile. Omit
-  `setIds` for all dirty sets, or pass the requested IDs. This can start model
-  sessions. Do not launch it as a side effect of answering or editing prose.
+There are two routes:
+
+- You read the sections in this conversation, with the goal loop below. No other model runs.
+  Take this route for about a dozen changed sections or fewer, and whenever the user wants
+  you to do it.
+- `compile_document_sets` starts model sessions that read them, as `jazyk compile` does. Take
+  it for a large document set or when the user asks for a build. Omit `setIds` for all dirty
+  sets, or pass the requested IDs. Do not launch it as a side effect of answering or editing
+  prose.
+
+If this serving offers neither, identify the available CLI or UI build path. Do not claim
+that merely reading this skill enables a build.
+
+## The goal loop
+
+1. `goals` says what is open. An `awaiting release` result is a gate, e.g. for changed
+   sections nobody has read yet. A request to compile authorizes the compile stage: call
+   `release_work` with it. Without such a request or without the tool, report what waits.
+   Human decisions and paid actions still need their own authority. Never edit the control
+   files.
+2. `begin_goals` opens the next ready batch, or the assigned one. Its reply holds the
+   sections, the contract, the skills, and the gate. Follow them. It says a contract or a
+   skill once, and later batches refer to it.
+3. Search before you create graph facts. Then write what the sections say with one `stage`
+   call: their entities, their requirements, and their coverage. Each entry stands alone, so
+   send only a refused one again. `load`, `expand`, `unload`, and `graph_status` manage the
+   context.
+4. `done` validates and commits the batch. It takes the same writes as `edits`, so a small
+   batch needs no `stage`. Give every goal its evidence or a one-line
+   justification there under `goals`, or earlier with `mark_goal_done`. Use
+   `mark_goal_failed` for a concrete failure. With `beginNext: true` the reply opens the next
+   batch.
+5. The verdict reads `converged` once the graph reflects the documents, and `done` claims
+   nothing more. Judgment and restructuring still open are its backlog. Stop there unless the
+   user asked to work the backlog too. A later build takes it.
+
+Continue only within the requested compile scope. Use `abandon_goals` to release unfinished
+work when it cannot continue.
+
+## Limits
+
+- Criteria, binding, and generation are not part of a compile. They start when the user asks
+  for them. A gap between the documents and the code is no reason to start them.
 - When document writes are available, use the
-  [edit-documentation skill](./edit-documentation.md) for an authorized wording
-  repair to an identified quoted requirement before opening a compile batch.
-  Check that other sources still support any proposed statement change. Use the
-  normal reconcile path for prose edits already on disk.
-- When acting as the compiler worker, or when the serving offers the goal loop,
-  call `goals`, then `begin_goals` for the next ready or assigned batch. Follow
-  the returned contract, skills, loaded context, and gate.
-- Use `load`, `expand`, `unload`, and `graph_status` to manage context. Stage
-  findings with the allowed tools. Search before creating graph facts.
-- Resolve each goal with `mark_goal_done` and evidence or a one-line
-  justification as required. Use `mark_goal_failed` for a concrete failure.
-- Call `done` to validate and commit the batch. Follow its result. Continue only
-  within the requested compile scope. Use `abandon_goals` to release unfinished
-  work when it cannot continue.
-- The verdict reads `converged` once the graph reflects the documents. Judgment and
-  restructuring still open are its backlog. Stop there unless the user asked to work
-  the backlog too. A later build takes it.
-- Criteria, binding, and generation are not part of a compile. They start when the
-  user asks for them. A gap between the documents and the code is no reason to start
-  them.
-- An `awaiting release` result is a gate, e.g. for changed sections nobody has read yet.
-  A request to compile authorizes the compile stage: call `release_work` with it, then
-  `begin_goals`. Without such a request or without the tool, report what waits. Human
-  decisions and paid actions still need their own authority. Never edit the control files.
-- If this serving cannot run compilation, identify the available CLI or UI build
-  path. Do not claim that merely reading this skill enables a build.
-- Report the actual verdict, the backlog, failed and parked goals, diagnostics, and
-  cost evidence. Do not claim convergence from a successful tool call.
+  [edit-documentation skill](./edit-documentation.md) for an authorized wording repair to an
+  identified quoted requirement before opening a compile batch. Check that other sources
+  still support any proposed statement change. Use the normal reconcile path for prose edits
+  already on disk.
+- A compile writes many files under `.jazyk/`. Commit them apart from the edits of documents
+  and code. Where others work in the same checkout, compile in a worktree of your own.
+- Report the actual verdict, the backlog, failed and parked goals, diagnostics, and cost
+  evidence. Do not claim convergence from a successful tool call.

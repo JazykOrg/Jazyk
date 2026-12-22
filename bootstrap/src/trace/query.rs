@@ -97,7 +97,7 @@ pub fn trace(at: &At, args: &Value) -> Result<Value, Refusal> {
         ..Default::default()
     };
     if asked.of_change {
-        for (doc, section) in world.change.sections.keys() {
+        for (doc, section) in world.change.sections_in_order() {
             asked.section(doc, section);
         }
         for path in world.change.files.keys() {

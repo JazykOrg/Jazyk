@@ -73,14 +73,25 @@ fn an_answer_waits_for_the_next_agent() {
     reply(&s, &id, text);
     s.commit("answered");
 
-    // Every first look counts it, wherever the agent works.
+    // Every first look counts it, wherever the agent works, and the list shows it.
     s.edit("docs/product.md", "expands a group", "expands each group");
-    for v in [
-        s.trace(json!({})),
-        s.sync(json!({})),
-        s.follow_ups(json!({})),
-    ] {
+    for v in [s.trace(json!({})), s.sync(json!({}))] {
         assert_eq!(v["answered"], 1, "{v}");
+    }
+    let v = s.follow_ups(json!({}));
+    assert_eq!(ids(&v["answers"]), [id.as_str()], "{v}");
+    assert_eq!(v["answers"][0]["answer"], text, "{v}");
+    assert!(!ids(&v["items"]).contains(&id), "{v}");
+    assert_eq!(v["counts"]["before"], Value::Null, "{v}");
+    let elsewhere = v["elsewhere"].as_u64().unwrap();
+    // A list that asks for something else leaves it out, and counts it.
+    for args in [
+        json!({"kinds": ["unimplemented"]}),
+        json!({"severity": "error"}),
+    ] {
+        let v = s.follow_ups(args);
+        assert!(v.get("answers").is_none(), "{v}");
+        assert_eq!(v["elsewhere"], elsewhere + 1, "{v}");
     }
     let v = s.trace(json!({"query": "group"}));
     assert!(v.get("answered").is_none(), "{v}");
@@ -98,7 +109,8 @@ fn an_answer_waits_for_the_next_agent() {
     s.edit("docs/product.md", "ten minutes", "five minutes");
     let v = s.follow_ups(json!({}));
     assert!(ids(&v["items"]).contains(&id), "{v}");
-    assert!(v.get("answered").is_none(), "{v}");
+    assert!(v.get("answers").is_none(), "{v}");
+    assert!(s.trace(json!({})).get("answered").is_none());
 
     // Whoever acted on it dismisses it, and that settles the question.
     let done = json!({"id": id, "reason": "the document says so now"});

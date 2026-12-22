@@ -84,9 +84,9 @@ prompt:
 - `options`: up to 4 choices. Each has a `label` and exactly one of:
   - `edit`: a suggested edit, `{doc, section, old_text, new_text, facts?}`, the
     same shape the [dual-write tools](../../frontends/acp.md#dual-write-tools) use.
-    `old_text` non-empty: `new_text` overwrites it; `old_text` empty: `new_text` is
-    appended to the end of the section's body. Choosing an `edit` is
-    deterministic: no model runs.
+    `old_text` non-empty: `new_text` overwrites it, and an empty `new_text` takes it out;
+    `old_text` empty: `new_text` is appended to the end of the section's body. Choosing an
+    `edit` is deterministic: no model runs.
     - `facts`: optional, the fact changes the rewrite implies for the requirements it
       touches, each `{id, field, value}`. `id` is a requirement quoted from the
       edit's section; `field` is one of `statement`, `entities`, `edges`,
@@ -268,7 +268,7 @@ answer:
 | `review-entity`, [`dedupe-candidates`](../goals/dedupe-candidates.md) sessions | `duplicate-entity` | warning | two entities that look like one concept |
 | `rejudge-pair`, `review-entity` sessions, checks | `duplicate-requirement` | warning or info | warning: the same obligation recorded twice; info: the same fact intentionally restated in different documents (both kept) |
 | checks | `failing-binding` | warning | a bound requirement whose implementing files exist and whose tests fail: the deliverable contradicts the statement |
-| checks | `criterion-missing` | warning or info | a requirement with no criterion: warning when the set has a nonempty `source`, info otherwise |
+| checks | `criterion-missing` | warning | a requirement with no criterion while its binding waits for one: the set has a nonempty `source`, generation is released, and no link settles it |
 | checks, `upsert_criterion` gate | `criterion-restates` | warning | a criterion whose normalized text equals its requirement's statement |
 | checks | `criteria-conflict` | warning | two criteria about one entity with the same `given` and `when` and different `then`: one situation observed two ways |
 | `review-entity` sessions | `missing-link` | warning | a concept the documents rely on but never define; a dead file link is `broken-link`'s finding, never this rule's |
@@ -419,6 +419,8 @@ A `doc-suggestion` holds text an agent proposes for a document a person owns
   it, with `freeform: false`.
 - Landing it writes the document, as a person's own edit does. The changed section is
   then owed extraction like any other. No model runs for the answer.
+- When code is linked to the landed text, the links of the section around it stay as they
+  were ([working against a suggestion](../authority.md#working-against-a-suggestion)).
 - A suggestion that carries `facts` is a revised requirement. Landing it is a dual
   write, like every `edit` option, and owes nothing.
 - Declining it records the answer with `status: applied`, resolves the diagnostic, and

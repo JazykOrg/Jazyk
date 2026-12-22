@@ -316,7 +316,6 @@ pub fn aggregate(root: &Path, workspace: &Workspace, path: &str) -> Value {
             json!(if summary["sets"].as_array().unwrap().iter().all(|s| {
                 // A backlog holds no verdict (docs/compiler/compilation.md#convergence).
                 s["counts"]["open"] == s["counts"]["backlog"]
-                    && s["counts"]["unread"] == 0
                     && s["counts"]["failed"] == 0
                     && s["verdict"]["state"] == "converged"
             }) {

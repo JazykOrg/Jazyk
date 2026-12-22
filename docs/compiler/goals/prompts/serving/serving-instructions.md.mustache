@@ -67,15 +67,41 @@ You cannot start a build: the Build button at the top of the page builds the doc
 <!-- begin-goals-next -->
 load what the goals name, stage findings, then done with a one-line summary and final goals claims ({goal, justification, evidence?}) in the same call
 
+<!-- stage-description -->
+Stage several writes of the open batch in one call: edits is an ordered list of {tool, arguments}
+with the batch's write tools, e.g. the entities, the requirements, and the coverage mark of one
+section. A later edit can name an entity an earlier one creates, by its name or by its id, which is
+ent: and the name in kebab case, e.g. ent:quiet-hours. Each stands alone: a refused edit comes back
+under rejected with its index and the others stay staged, so send only that one again. done takes
+the same edits, so the last writes of a batch need no call of their own.
+
+<!-- stage-refused-several -->
+An edit can be refused because an earlier one was, e.g. when it names an entity nobody created.
+Repair the first one, then send the others again as they are.
+
+<!-- done-edits-refused -->
+{{{count}}} of the edits were refused, so nothing was committed and no goal was marked. The others are
+staged. Call done again with only the refused edits, repaired, and with the goals.
+
 <!-- compile-incomplete -->
 compilation incomplete: {{{failed}}} failed goal(s) stand; a change on a goal's subject or a human retry from the board reopens it, and jazyk explain <goal> shows the reason
 
 <!-- compile-converged -->
 compilation converged
 
+<!-- compile-waiting -->
+compilation incomplete: {{{count}}} goal(s) that read changed sections are parked or wait; goals says why
+
 <!-- backlog-left -->
-the graph reflects the docs; the {{{count}}} open goal(s) judge or restructure it. A later build can
-take them, so stopping here is right unless you were asked to empty the board
+the graph reflects the docs; the {{{count}}} open goal(s) judge it, e.g. for contradictions, or
+restructure it. A later build can take them, so stopping here is right unless the user asked for that
+too. begin_goals goes on with them
+
+<!-- counts-note -->
+open, ready, parked, and failed count mandatory goals, optional counts the rest, by_class and by_kind
+include both. open includes unread, the changed sections that wait for a compile release, and backlog,
+the goals the verdict does not wait for. blocked are the goals that wait for a generate release or a
+person, gated every goal a release opens
 
 <!-- compile-gated -->
 {{{count}}} goal(s) read changed sections and wait for approval, so the graph does not reflect the

@@ -211,15 +211,15 @@ impl Link {
         self.authored = self.authored.take().or_else(|| other.authored.clone());
     }
 
-    // Record one test, replacing what the link said of it before.
+    // Record one test, replacing what the link said of it before. A file whose tests it
+    // names adds nothing without a name. A whole file stays beside one of its tests.
     pub fn put_test(&mut self, test: LinkTest) {
-        // A file listed without a test name gives way to one of its tests by name.
         let named = |t: &LinkTest| t.path == test.path && t.name.is_some();
         if test.name.is_none() && test.result.is_none() && self.tests.iter().any(named) {
             return;
         }
         self.tests
-            .retain(|t| t.path != test.path || (t.name.is_some() && t.name != test.name));
+            .retain(|t| t.path != test.path || t.name != test.name);
         self.tests.push(test);
         self.tests
             .sort_by(|a, b| (&a.path, &a.name).cmp(&(&b.path, &b.name)));

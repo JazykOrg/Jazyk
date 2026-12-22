@@ -134,6 +134,8 @@ Graph Provenance: Graph provenance links facts to verbatim sources, upstream sup
 | contribution groups | relationship (derived) | entities |
 | transitions | state machine (derived) | requirements |
 | `verifies` | ledger row | requirement |
+| [link](./trace.md#links) | `gen/links/` | section, sentence, requirement, or suggestion → files and tests |
+| [component mapping](./trace.md#components) | `gen/components/` | entity or section → source paths |
 | `subjects` | diagnostic | any node |
 | `from` | derived provenance | upstream nodes |
 
@@ -141,7 +143,12 @@ The [loaded set](./context.md#axes) walks `parents`, `mentions`, `requirements`,
 (relationships, `instantiation` included), and `members` under a budget. The
 [dirty set](./reconciler.md#dirty-set) walks the same edges plus view membership, so a
 change reaches exactly the nodes with a justification path through it. The
-[ledger](../consumers/gen.md#the-ledger) is not part of the graph. Its rows point into it.
+[ledger](../consumers/gen.md#the-ledger), the links, and the component mappings are not part
+of the graph. They point into it.
+
+A node somebody deleted in a conversation can stay named by others. Such an edge ends at a
+[tombstone](./graph.md#tombstones), and a [follow-up](./follow-ups.md) names it until the
+edge or the node is repaired. Readers skip the missing end.
 
 ## Identifiers
 

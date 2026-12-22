@@ -40,8 +40,8 @@ the changeset's mutation budget grows by three per listed requirement
 against one budget once failed three of them unstaged; one goal per batch then cost a
 session per entity, seventeen sessions for seven entities on one build, most of them
 spent on the same fixed opening. A set without source mapping derives none:
-stated criteria still enter through extraction, and the `criterion-missing` check
-reports the gaps as information ([checks](../compilation.md#checks)).
+stated criteria still enter through extraction. Nothing there binds to a criterion, so
+a requirement without one is no finding ([checks](../compilation.md#checks)).
 
 ## Readiness
 

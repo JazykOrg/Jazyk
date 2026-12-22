@@ -498,7 +498,7 @@ The serving is a worker among workers, and says so:
   later `done` reports [field overwrites](../compiler/graph.md#commit-conflicts).
   Ledger `record_*` retains its evidence guards. The board's `openBy` per goal names the
   workers with it open, so an agent can pick other work.
-- A serving holds any number of open batches. With one open, the write tools,
+- A serving holds any number of open batches. With one open, the write tools, `stage`,
   `mark_goal_done`, `done`, and `abandon_goals` act on it. With several, they take
   `batch`, the id `begin_goals` returned; a call without it is refused with
   `batch-required` listing the open ids. Several open batches let an agent's own
@@ -586,14 +586,16 @@ several are open. The compile lifecycle uses the following tools.
   synchronization can advance the board generation without advancing the committed
   store. The default reply is compact: the counts, the batches the scheduler would form
   (each with its id, its resolved [executor](./acp.md#executors), and its goals as
-  id, kind, target, `mandatory`), one line per ready goal outside a batch, and the
-  goals that are not ready summarized by kind and by blocking reason with their ids,
+  id, kind, target, `mandatory`), one line per ready goal outside a batch under `goals`,
+  which is left out when there is none, and the goals that are not ready summarized by kind and by blocking reason with their ids,
   never their hints. Past the first six batches only the shape travels: `moreBatches`
   lists the rest as id, locality, and goal counts by kind, and a blocking reason lists
   eight ids and a count of the rest, since a 41-batch board once answered with ninety
   thousand characters. A `countsNote` says which counts include optional goals (`open`,
   `ready`, `parked`, `failed` are the mandatory ones; `by_class` and `by_kind` include
-  both), since a reader once tried to reconcile the block against itself. `full: true` returns every goal whole: kind, class, `mandatory`,
+  both), since a reader once tried to reconcile the block against itself. The counts are the
+  ones of the verdict. A goal of the backlog reads `backlog: true` in place of
+  `mandatory: true`, because the verdict does not wait for it. `full: true` returns every goal whole: kind, class, `mandatory`,
   target, `change`, `cause`, state, hints, [readiness](../compiler/reconciler.md#readiness)
   (`ready`, or the blocking reason as a sentence), `gated`, `openBy`, and for a parked
   goal `parkedReason`. `openBy` lists the workers with the goal open; the calling
@@ -606,8 +608,8 @@ several are open. The compile lifecycle uses the following tools.
   verdict reads `converged` once the graph reflects the documents, and it carries the
   [backlog](../compiler/compilation.md#convergence) while judgment or restructuring is
   open. The note then says the rest can wait for a later build. While changed sections wait
-  for a release the verdict reads `incomplete`, the counts carry them as `unread`, and the
-  note says how to approve them. On a board with no mandatory goal
+  for a release the verdict reads `incomplete`, the counts carry them under `open` and name
+  them as `unread`, and the note says how to approve them. On a board with no mandatory goal
   that still lists optional batches, the note says how many
   optional goals stay claimable and `next` reads `optional: begin_goals claims <batch>
   or stop here`, since a reader once weighed the verdict against a line inviting a
@@ -621,6 +623,8 @@ several are open. The compile lifecycle uses the following tools.
   goals a listed ID names without changing the graph generation. A commit also
   changes the generation used in newly scheduled IDs. When no goal is open the
   reply carries the verdict with its counts instead.
+- An `id` in the replies of `goals`, `begin_goals`, `stage`, and `done` names its document
+  set. They leave out the separate `setId` and `localId` that other replies carry.
 - `begin_goals({batch?, goals?, full?})` opens the named batch on the current board,
   the entire scheduled batch containing all named `goals`, or (with neither)
   the next ready batch (the highest ready tier, one locality, filled to the
@@ -664,7 +668,8 @@ several are open. The compile lifecycle uses the following tools.
   [Exact pair review scope](#exact-pair-review-scope) is available by explicit selection.
 - The write tools stage into the changeset, validated by the same
   [gates](../compiler/graph.md#validation-gates) a session faces, scoped to the
-  batch's locality the same way. A mutating reply previews the goals the mutation
+  batch's locality the same way. [`stage`](../compiler/tools.md#compilation-tools) sends
+  several of them in one call, each judged on its own. A mutating reply previews the goals the mutation
   will open ([bubbling](../compiler/reconciler.md#bubbling)) and re-renders the
   condensed status block.
 - `mark_goal_done({goal, justification, evidence?})` is validated against the goal
@@ -676,7 +681,9 @@ several are open. The compile lifecycle uses the following tools.
 - Write tools and goal tools outside an open batch are rejected toward
   `begin_goals`. Identity, provenance, and scope rules hold because they are the
   same code path.
-- `done({summary, goals?, beginNext?, checkpoint?})` accepts final goal claims with the same
+- `done({summary, edits?, goals?, beginNext?, checkpoint?})` stages its `edits` first, as
+  [`stage`](../compiler/tools.md#compilation-tools) would, and commits nothing when one of
+  them is refused. It accepts final goal claims with the same
   `{goal, justification, evidence?}` shape and gates as `mark_goal_done`. It checks
   every inline claim before accepting the combined finish. A rejected claim or
   batch gate leaves none of this call's claims or staged effects behind. Earlier
@@ -694,15 +701,20 @@ several are open. The compile lifecycle uses the following tools.
   reply, saving a round trip per batch; the default reply only names it. A `beganNote`
   beside the claim says that `abandon_goals` releases the batch untouched, since a
   session capped at a number of commits once found itself holding a batch it had not
-  meant to take. The claim goes on through the backlog and stops when the commit leaves only optional goals ready: the reply
-  carries the verdict and says so in words (`beginNext stops at convergence, so
-  begin_goals takes the next batch when you want it`), since an agent told to converge
-  once held an optional batch it had not asked for, and an agent that wanted it once
-  read a bare "stay claimable" as a skipped claim. The first
-  batch of a serving ships the agent contract and the active skills in full; later
-  batches elide the contract and any skill already delivered (the agent saw them
-  earlier in the same session), while the project block, the goals block, and the
-  loaded block always ship whole. When that first reply would pass 45k characters, the
+  meant to take.
+- `beginNext` ends at convergence. The commit that reads the last changed section carries
+  the verdict, and claims nothing: `next` says that the graph reflects the documents, how
+  many goals of the [backlog](../compiler/compilation.md#convergence) are open, and that
+  `begin_goals` goes on with them. An agent told to compile once held twelve reviews that
+  way and had to release them. A batch of the backlog goes on through the backlog, and ends
+  when only optional goals are ready. The reply says that in words too, since an agent that
+  wanted one of them once read a bare "stay claimable" as a skipped claim.
+- The first batch of a serving ships the agent contract, the contract of each goal kind, and
+  the active skills in full. A later batch names the ones that were already delivered and
+  leaves their text out, because the agent read it earlier in the same session. The
+  extraction contract alone is eight times as long as the sections of an ordinary batch. The
+  project block, the goals with their change, gate, and hints, and the loaded block always
+  ship whole. When that first reply would pass 45k characters, the
   skills ship as `load_skill` pointers instead of bodies and the reply opens with a
   line saying to load them, since a client once spilled a 58k reply to a file and
   spent four calls reading it back. A skill shipped as a pointer is not rendered:
@@ -720,10 +732,11 @@ several are open. The compile lifecycle uses the following tools.
   The board offers them in the same order the internal scheduler would, so an
   external agent runs the same bursts: a GC goal whose locality matches the batch
   just committed is the next batch.
-- When a commit leaves no open goal on the board (blocked and optional goals aside),
-  the serving runs the deterministic tail itself
+- When a commit converges the graph, or leaves no open goal on the board (blocked and
+  optional goals aside), the serving runs the deterministic tail itself
   ([checks](../compiler/compilation.md#checks), rendering, docsgen, verdict),
-  because none of it needs a model. The final `done` reply carries the
+  because none of it needs a model. `jazyk status` then reports that verdict as it does
+  after a build. The `done` reply carries the
   [verdict](../compiler/compilation.md#convergence) with its counts and, under
   `ready`, the generation rows that became ready (`ready: {generate: [...]}`);
   `generation` stays the counter in every reply. A verdict that counts blocked goals
@@ -977,8 +990,10 @@ reported as unavailable, never as proof that the project is unlinked.
 
 ## Recoverable changesets
 
-`begin_goals` returns a stable `workId`. Each accepted staged call persists before
-its reply. Disconnect, HTTP shutdown, EOF and Stop retain work without committing.
+`begin_goals` returns a stable `workId` with the `ownerToken` and the `epoch` of its owner.
+A `done` that began the next batch returns those of that batch. Other replies leave them
+out, and carry `warnings` and `conflictNotices` only when there are any. Each accepted staged
+call persists before its reply. Disconnect, HTTP shutdown, EOF and Stop retain work without committing.
 The owner resumes with `begin_goals({workId, ownerToken})`. Discovery exposes `open_work` and
 `read_open_work`. Expired work is explicitly adopted or discarded; active foreign
 work cannot be discarded. `abandon_goals` explicitly discards own work.

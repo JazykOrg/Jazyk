@@ -15,7 +15,7 @@ fn status_without_a_set_is_one_line_per_set() {
         {"name": "Orders", "state": "dirty", "generation": 4, "verdict": {"state": "in-progress"},
          "counts": {"open": 4, "ready": 1, "parked": 1, "failed": 4}, "warnings": ["No files match x/**"]},
         {"name": "Notes", "state": "dirty", "generation": 0, "verdict": {"state": ""},
-         "counts": {"blocked": 14, "gated": 14, "unread": 12}, "warnings": []},
+         "counts": {"open": 12, "blocked": 2, "gated": 14, "unread": 12}, "warnings": []},
         {"name": "Cloned", "state": "dirty", "generation": 0, "verdict": {"state": ""},
          "hasGraph": true, "counts": {"open": 3, "ready": 3}, "warnings": []},
         {"name": "Empty", "state": "clean", "generation": 1, "verdict": {"state": "converged"},
@@ -23,10 +23,10 @@ fn status_without_a_set_is_one_line_per_set() {
     ]});
     assert_eq!(
         render_sets_overview(&summary),
-        "Documents: clean, generation 32, verdict converged; 31 on request, 2 for a person\n\
+        "Documents: clean, generation 32, verdict converged; 31 on request (`jazyk release generate`), 2 for a person\n\
          Orders: dirty, generation 4, verdict in-progress; 1 ready, 2 waiting, 1 parked, 4 failed\n  \
          warning: No files match x/**\n\
-         Notes: not compiled (optional: `jazyk compile` starts model sessions); 12 to compile, 2 on request\n\
+         Notes: not compiled (optional: `jazyk compile` starts model sessions); 12 to compile, 2 on request (`jazyk release generate`)\n\
          Cloned: holds a graph, no build here yet; 3 ready\n\
          Empty: clean, generation 1, verdict converged\n"
     );
@@ -41,7 +41,7 @@ fn meters_are_one_line_each_and_empty_ones_are_left_out() {
     let full = json!({
         "extraction": {"percent": 96, "covered": 185, "total": 193},
         "links": {"current": 41, "review": 3, "broken": 1, "suggested": 0},
-        "backlog": {"judgment": 11, "restructuring": 2},
+        "backlog": {"judgment": 11, "restructuring": 6, "optional": 5},
         "person": {"proposals": 12, "documents": 3, "questions": 2, "suggestions": 1},
         "followUps": {"error": 1, "warning": 4, "info": 9},
     });
@@ -49,14 +49,14 @@ fn meters_are_one_line_each_and_empty_ones_are_left_out() {
         render_meters(&full),
         "extraction: 96% (185 of 193 sections)\n\
          links: 41 current, 3 to review, 1 broken\n\
-         backlog: 11 to judge, 2 to restructure\n\
+         backlog: 11 to judge, 6 to restructure (5 of them optional)\n\
          waits on a person: 12 proposals in 3 documents, 2 questions, 1 suggestion\n\
          follow-ups: 1 error, 4 warnings, 9 info (`jazyk follow-ups --all`)\n"
     );
     let quiet = json!({
         "extraction": {"percent": 100, "covered": 1, "total": 1},
         "links": {"current": 0, "review": 0, "broken": 0, "suggested": 0},
-        "backlog": {"judgment": 0, "restructuring": 0},
+        "backlog": {"judgment": 0, "restructuring": 0, "optional": 0},
         "person": {"proposals": 1, "documents": 0, "questions": 0, "suggestions": 0},
         "followUps": {"error": 0, "warning": 0, "info": 0},
     });

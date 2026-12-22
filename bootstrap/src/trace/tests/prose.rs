@@ -136,6 +136,10 @@ fn a_link_that_was_broken_before_counts_apart() {
         "product.md#snoozing",
     );
     s.commit("broken");
+    let item = only(&s);
+    assert_eq!(item["before"], true, "no code followed: {item}");
+    s.write("src/mail/invite.py", "def invite(who): ...\n");
+    s.commit("code");
     assert_eq!(broken(&s, "change"), Vec::<Value>::new());
     assert_eq!(broken(&s, "project").len(), 1);
     s.edit("docs/architecture.md", "never imports", "does not import");

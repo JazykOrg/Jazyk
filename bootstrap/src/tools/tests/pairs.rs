@@ -114,6 +114,49 @@ fn settle_pairs_carried_by_reuses_a_one_sided_contradiction() {
     assert!(t.staged_diags.is_empty());
 }
 
+// A question about the text one side is quoted from carries the verdict in either call; a
+// question about another section does not. Mirrors docs/compiler/goals/rejudge-pair.md#gate.
+#[test]
+fn an_open_question_about_the_text_carries_a_contradiction() {
+    let claim = |t: &mut ToolSession, by: &str| {
+        t.dispatch(
+            "mark_goal_done",
+            &json!({"goal": "g:rejudge-pair:req:a~req:c",
+                    "justification": "The question already asks which of the two holds.",
+                    "evidence": {"verdict": "contradiction", "carried_by": by}}),
+        )
+    };
+    let mut t = pair_session();
+    let asked = |subject: &str| Diagnostic {
+        severity: "info".into(),
+        ..open_diag(crate::trace::QUESTION, &[subject])
+    };
+    let held = &mut t.snapshot.graph.diagnostics;
+    held.insert("diag:question-1".into(), asked("shop.md#/shop/cart"));
+    held.insert("diag:question-2".into(), asked("shop.md#/shop/orders"));
+    let refused = claim(&mut t, "diag:question-2").unwrap_err();
+    assert_eq!(refused.rule, "contradiction-unbacked");
+    let v = t
+        .dispatch(
+            PAIR_SETTLE_TOOL,
+            &json!({"verdicts": [
+                {"goal": "g:rejudge-pair:req:a~req:c", "verdict": "contradiction",
+                 "carried_by": "diag:question-1",
+                 "justification": "The question already asks which of the two holds."}
+            ]}),
+        )
+        .unwrap();
+    assert_eq!(v["results"][0]["diagnostic"], "diag:question-1", "{}", v);
+    assert!(t.staged.is_empty() && t.staged_diags.is_empty());
+
+    let mut t = pair_session();
+    t.snapshot
+        .graph
+        .diagnostics
+        .insert("diag:question-1".into(), asked("shop.md"));
+    claim(&mut t, "diag:question-1").unwrap();
+}
+
 // Mirrors docs/compiler/goals/rejudge-pair.md#tools: a contradiction already
 // standing on the pair carries the verdict; the entry needs no severity or
 // message, and nothing new is filed.

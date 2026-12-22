@@ -71,6 +71,16 @@ pub struct Diff {
     pub was: BTreeMap<String, BTreeMap<String, Vec<String>>>,
 }
 
+// The text of the commits right before the base that no code followed yet.
+// Mirrors docs/compiler/trace.md#waiting-text.
+#[derive(Debug, Default)]
+pub struct Waiting {
+    // What differs from the state before them.
+    pub diff: Diff,
+    // The latest first, each as its short id and its subject.
+    pub commits: Vec<String>,
+}
+
 // ---- git ----
 
 #[cfg(not(target_arch = "wasm32"))]
@@ -101,8 +111,7 @@ pub mod from_git {
         };
         let Some(head) = commit("HEAD") else {
             // Nothing is committed yet, so everything is the change.
-            let empty = git::text(root, &["hash-object", "-t", "tree", "--stdin"]);
-            return match (named, empty) {
+            return match (named, empty_tree(root)) {
                 (None, Some(tree)) => Ok(("no commit yet".into(), tree, false)),
                 _ => Err(unknown_base(named.unwrap_or("HEAD"))),
             };
@@ -178,6 +187,11 @@ pub mod from_git {
         })
     }
 
+    // What stands for the state before the first commit.
+    fn empty_tree(root: &Path) -> Option<String> {
+        git::text(root, &["hash-object", "-t", "tree", "--stdin"])
+    }
+
     fn unknown_base(name: &str) -> Refusal {
         Refusal::new(
             "unknown-base",
@@ -207,6 +221,22 @@ pub mod from_git {
             return Ok(None);
         }
         let (base, commit, ends) = base_of(root, named)?;
+        let mut diff = Diff {
+            base,
+            git: true,
+            commit: Some(commit),
+            ends,
+            ..Default::default()
+        };
+        compare(root, &mut diff).ok_or_else(|| {
+            Refusal::new("git-failed", super::super::TEXT.get("git-failed").into())
+        })?;
+        diff.listing = Some(listing);
+        Ok(Some(diff))
+    }
+
+    // Fill in the paths that differ from the commit of a diff.
+    fn compare(root: &Path, diff: &mut Diff) -> Option<()> {
         let changed = git::ask(
             root,
             &[
@@ -216,18 +246,10 @@ pub mod from_git {
                 "--name-status",
                 "-z",
                 "-M",
-                &commit,
+                diff.commit.as_deref()?,
                 "--",
             ],
-        )
-        .ok_or_else(|| Refusal::new("git-failed", super::super::TEXT.get("git-failed").into()))?;
-        let mut diff = Diff {
-            base,
-            git: true,
-            commit: Some(commit),
-            ends,
-            ..Default::default()
-        };
+        )?;
         let mut records = git::records(&changed);
         while let (Some(status), Some(path)) = (records.next(), records.next()) {
             match status.as_bytes()[0] {
@@ -257,8 +279,70 @@ pub mod from_git {
         for path in git::records(&untracked) {
             diff.paths.insert(path.into(), How::Added);
         }
-        diff.listing = Some(listing);
-        Ok(Some(diff))
+        Some(())
+    }
+
+    // The commits right before the base that touched documents and no source file. None
+    // when the last one already touched code. Mirrors docs/compiler/trace.md#waiting-text.
+    pub fn waiting(
+        root: &Path,
+        own: &Diff,
+        is_doc: impl Fn(&str) -> bool,
+        is_source: impl Fn(&str) -> bool,
+    ) -> Option<Waiting> {
+        let count = crate::limits::WAITING_COMMITS.to_string();
+        let log = git::ask(
+            root,
+            &[
+                "log",
+                "-n",
+                &count,
+                "--first-parent",
+                "-m",
+                "--no-ext-diff",
+                "--relative",
+                "--name-only",
+                "-z",
+                "--format=%x01%h%x09%P%x09%s",
+                own.commit.as_deref()?,
+                "--",
+            ],
+        )?;
+        let log = String::from_utf8_lossy(&log);
+        let mut before: Option<&str> = None;
+        let mut commits = Vec::new();
+        for commit in log.split('\u{1}').skip(1) {
+            let (head, names) = commit.split_once('\0').unwrap_or((commit, ""));
+            let mut names = names
+                .split('\0')
+                .map(|n| n.trim_start_matches('\n'))
+                .filter(|n| !n.is_empty());
+            if names.clone().any(&is_source) {
+                break;
+            }
+            if !names.any(&is_doc) {
+                continue;
+            }
+            let (id, rest) = head.split_once('\t')?;
+            let (parents, subject) = rest.split_once('\t')?;
+            before = Some(parents.split(' ').next().unwrap_or_default());
+            commits.push(format!("{id} {subject}"));
+        }
+        // The first commit of a history has no parent.
+        let before = match before? {
+            "" => empty_tree(root)?,
+            parent => parent.to_string(),
+        };
+        let mut diff = Diff {
+            base: own.base.clone(),
+            git: true,
+            commit: Some(before),
+            ends: own.ends,
+            ..Default::default()
+        };
+        compare(root, &mut diff)?;
+        read_old_docs(root, &mut diff, is_doc);
+        Some(Waiting { diff, commits })
     }
 
     // What the documents among the changed paths said at the base.
@@ -385,6 +469,17 @@ pub struct Change {
     pub records: Option<BTreeSet<String>>,
     // The links and mappings this very call wrote.
     pub written: BTreeSet<String>,
+    // What of the text is the change's own. None when nothing waited before it.
+    pub own: Option<Own>,
+}
+
+// The text the change itself worked on, beside the waiting text it takes in.
+#[derive(Debug, Default)]
+pub struct Own {
+    sections: BTreeSet<(String, String)>,
+    dropped: BTreeSet<String>,
+    // The commits the waiting text came with.
+    pub commits: Vec<String>,
 }
 
 impl Change {
@@ -431,6 +526,35 @@ impl Change {
             diff,
             ..Default::default()
         }
+    }
+
+    // Count waiting text in, and remember what the change itself did.
+    pub fn take_in(&mut self, waiting: Waiting, docs: &BTreeMap<String, Doc>) {
+        let all = Change::of(waiting.diff, docs);
+        self.own = Some(Own {
+            sections: self.sections.keys().cloned().collect(),
+            dropped: self.dropped.clone(),
+            commits: waiting.commits,
+        });
+        self.sections.extend(all.sections);
+        self.dropped.extend(all.dropped);
+        self.diff = all.diff;
+    }
+
+    fn is_own(&self, at: &(String, String)) -> bool {
+        let own = self.own.as_ref();
+        own.is_none_or(|own| own.sections.contains(at))
+    }
+
+    // The sections the change itself touched.
+    pub fn own_sections(&self) -> impl Iterator<Item = &(String, String)> {
+        self.sections.keys().filter(|at| self.is_own(at))
+    }
+
+    // Every changed section, the change's own before the waiting ones.
+    pub fn sections_in_order(&self) -> impl Iterator<Item = &(String, String)> {
+        let waiting = self.sections.keys().filter(|at| !self.is_own(at));
+        self.own_sections().chain(waiting)
     }
 
     // The path a document had before the change.
@@ -496,23 +620,36 @@ impl Change {
     // node, a section, or something under it.
     pub fn touches<'a>(&self, about: impl IntoIterator<Item = &'a String>) -> bool {
         about.into_iter().any(|what| {
-            if self.files.contains_key(what)
-                || self.dropped.contains(what)
-                || self.nodes.as_ref().is_some_and(|n| n.contains(what))
-                || self.records.as_ref().is_some_and(|r| r.contains(what))
-                || self.written.contains(what)
-            {
-                return true;
-            }
-            let Some((doc, section)) = what.split_once('#') else {
-                return false;
-            };
-            // `document#` stands for the whole document.
-            self.sections.keys().any(|(d, s)| {
-                d == doc && (section.is_empty() || s == section || is_under(s, section))
-            })
+            self.wrote(what) || self.dropped.contains(what) || is_among(self.sections.keys(), what)
         })
     }
+
+    // The same without the waiting text.
+    pub fn touches_itself<'a>(&self, about: impl IntoIterator<Item = &'a String>) -> bool {
+        let Some(own) = &self.own else {
+            return self.touches(about);
+        };
+        about.into_iter().any(|what| {
+            self.wrote(what) || own.dropped.contains(what) || is_among(own.sections.iter(), what)
+        })
+    }
+
+    // Whether the change wrote a file or an item of the graph.
+    fn wrote(&self, what: &String) -> bool {
+        self.files.contains_key(what)
+            || self.nodes.as_ref().is_some_and(|n| n.contains(what))
+            || self.records.as_ref().is_some_and(|r| r.contains(what))
+            || self.written.contains(what)
+    }
+}
+
+// Whether a reference names one of some sections, or something above it.
+fn is_among<'a>(mut sections: impl Iterator<Item = &'a (String, String)>, what: &str) -> bool {
+    let Some((doc, section)) = what.split_once('#') else {
+        return false;
+    };
+    // `document#` stands for the whole document.
+    sections.any(|(d, s)| d == doc && (section.is_empty() || s == section || is_under(s, section)))
 }
 
 pub fn is_under(section: &str, above: &str) -> bool {

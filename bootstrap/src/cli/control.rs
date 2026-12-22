@@ -478,12 +478,13 @@ pub fn run_monitor(opts: &Options) -> i32 {
         } else {
             let counts = board.counts();
             let mut s = String::new();
-            if board.open_goals().is_empty() && counts.blocked == 0 {
+            if board.open_goals().is_empty() && counts.unread + counts.blocked == 0 {
                 s.push_str(&format!("jazyk: nothing to do ({})\n", board.verdict));
             } else {
                 s.push_str(&format!(
                     "jazyk: {} goals ready, {} blocked\n",
-                    counts.ready, counts.blocked
+                    counts.ready,
+                    counts.unread + counts.blocked
                 ));
                 for g in ready.iter().take(5) {
                     s.push_str(&format!(

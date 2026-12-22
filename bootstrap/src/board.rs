@@ -62,6 +62,7 @@ pub struct Batch {
 
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize)]
 pub struct Counts {
+    // The open mandatory goals, with the `unread` ones a release holds.
     pub open: usize,
     // The open mandatory goals that are not extraction (tiers 0 and 1).
     // Mirrors docs/compiler/compilation.md#convergence.

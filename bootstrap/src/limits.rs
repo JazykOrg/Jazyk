@@ -262,6 +262,9 @@ pub const TRACE_MATCHES: usize = 8;
 pub const TRACE_FILES: usize = 20;
 pub const TRACE_REQUIREMENTS: usize = 5;
 pub const HISTORY_COMMITS: usize = 40;
+// How far back the text counts that no code followed yet. Mirrors
+// docs/compiler/trace.md#waiting-text.
+pub const WAITING_COMMITS: usize = 20;
 
 #[cfg(test)]
 mod tests {

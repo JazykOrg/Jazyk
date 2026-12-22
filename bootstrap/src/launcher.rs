@@ -195,6 +195,7 @@ const VALUE_OPTIONS: &[&str] = &[
     "--confirm",
     "--unlink",
     "--ask",
+    "--propose",
     "--authored",
     "--input",
     "--severity",
@@ -226,6 +227,7 @@ pub(crate) fn command_shape(cmd: &str) -> Option<(Option<usize>, &'static [&'sta
                 "--confirm",
                 "--unlink",
                 "--ask",
+                "--propose",
                 "--authored",
                 "--input",
                 "--dry-run",
@@ -409,8 +411,8 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
         "sync" => format!(
             "usage: jazyk sync [--link INTENT=FILE[,FILE...]]... [--component NAME=GLOB[,GLOB...]]...\n                  \
              [--confirm change|ID|SECTION|FILE]... [--unlink ID[=FILE,...]]...\n                  \
-             [--ask INTENT=QUESTION]... [--authored SECTION]... [--input FILE]\n                  \
-             [--dry-run] [--base REF] [--json]\n\n\
+             [--ask INTENT=QUESTION]... [--propose SECTION=TEXT]... [--authored SECTION]...\n                  \
+             [--input FILE] [--dry-run] [--base REF] [--json]\n\n\
              Record which code implements which section, and list what the change left\n\
              open. Without options it only lists. Starts no session.\n\n\
              options:\n  \
@@ -425,10 +427,13 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              --unlink ID[=FILE]      remove a link or a mapping, or only the named files,\n                          \
              tests, or paths of it\n  \
              --ask INTENT=QUESTION   leave a question about a section for a person\n  \
+             --propose SECTION=TEXT  suggest a text to add to a section of a document a\n                          \
+             person owns\n  \
              --authored SECTION      say that you wrote a section of a document a person\n                          \
              owns, so they are asked to review it\n  \
              --input FILE            the arguments of the sync tool as YAML or JSON, for\n                          \
-             quotes, test results, and requirements; - reads standard input\n  \
+             quotes, test results, requirements, and suggestions that replace\n                          \
+             a text; - reads standard input\n  \
              --dry-run               say what would be recorded and write nothing\n  \
              --base REF              the branch or commit the change is compared with\n  \
              --json                  the reply of the sync tool instead of text\n\
@@ -438,7 +443,11 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              - intent: calendar.md#attendees\n      \
              quote: The editor expands each group into its members.\n      \
              files: [src/attendees.go]\n      \
-             tests: [{{path: src/attendees_test.go, name: TestExpand, result: pass}}]\n\n\
+             tests: [{{path: src/attendees_test.go, name: TestExpand, result: pass}}]\n  \
+             suggestions:\n    \
+             - section: calendar.md#reminders\n      \
+             old_text: Reminders fire ten minutes before the event.\n      \
+             text: Reminders fire fifteen minutes before the event.\n\n\
              exit: 0; 1 when an item was rejected (the valid ones are recorded); 2 on a usage error",
             COMMON_OUT
         ),
@@ -923,6 +932,7 @@ pub fn run() {
                 "--confirm" => opts.confirm.push(v),
                 "--unlink" => opts.unlink.push(v),
                 "--ask" => opts.ask.push(v),
+                "--propose" => opts.propose.push(v),
                 "--authored" => opts.authored.push(v),
                 "--input" => opts.input = Some(v),
                 "--severity" => opts.severity = Some(v),

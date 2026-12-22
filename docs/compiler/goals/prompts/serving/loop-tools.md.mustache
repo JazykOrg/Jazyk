@@ -25,7 +25,7 @@ Record what your change did, and see what it left open. Link the sections you im
 What implements what. Link the section that states the behavior; it covers the sections below it too. Files and tests are added to the link the section already has.
 
 <!-- sync-intent -->
-`doc.md#section`, a document, or a requirement id.
+`doc.md#section`, a document, a requirement id, or the id of a suggestion that waits.
 
 <!-- sync-quote -->
 One sentence of the section, verbatim, when the code implements only that.
@@ -58,7 +58,7 @@ Facts you already know, so the compiler does not have to find them. Each names i
 What the documents leave open and you could not ask anybody. It waits for a person, and outlives your last message. `intent` is the section it is about.
 
 <!-- sync-suggestions -->
-Text for a document a person owns. It waits for their answer. With `old_text` it replaces that text, without it the text is added to the section.
+Text for a document a person owns. It waits for their answer. With `old_text` it replaces that text, without it the text is added to the section. Code that does it already is linked to the id of the suggestion.
 
 <!-- sync-authored -->
 Sections you wrote yourself in a document a person owns.
@@ -79,7 +79,7 @@ Keep only these kinds, e.g. `intent-changed`.
 The least severe one to list.
 
 <!-- dismiss -->
-Accept one follow-up as it is, with the reason. It leaves the lists until what it is about changes.
+Close one follow-up with a reason: it is fine as it is, or you did what a person answered. It leaves the lists until what it is about changes.
 
 <!-- dismiss-id -->
 The follow-up's id.

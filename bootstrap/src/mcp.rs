@@ -4,6 +4,7 @@ use crate::vfs::VPathExt;
 // graph); compilation claims goal batches and holds an open changeset between calls,
 // exactly one at a time. Mirrors docs/frontends/mcp.md.
 use crate::model::{Goal, OpenedGoal, WorkItem};
+use crate::session::Delivered;
 use crate::store::{ProseEdit, Store};
 use crate::tools::{catalog, toolset, toolset_for_kinds, ToolSession, WorkScope};
 use serde_json::{json, Value};
@@ -46,7 +47,7 @@ pub struct McpServer {
     // Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
     bridge: BridgeFlags,
     // What this serving already delivered: the agent contract after the first batch,
-    // and each skill payload once. Later batches elide them; full: true repeats.
+    // and each goal contract and skill payload once. Later batches elide them; full: true repeats.
     // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
     delivered: std::sync::Mutex<Delivered>,
     // The batch this serving already committed through done: a scoped serving asking
@@ -116,14 +117,6 @@ impl Interrupts {
                 .as_ref()
                 .is_some_and(|id| self.cancelled.lock().unwrap().contains(id))
     }
-}
-
-#[derive(Default, serde::Serialize, serde::Deserialize)]
-struct Delivered {
-    contract: bool,
-    #[serde(default)]
-    generation_contract: bool,
-    skills: BTreeSet<String>,
 }
 
 // Flags of a serving injected into an ACP session by the bridge. Not for standalone
@@ -215,7 +208,7 @@ struct OpenBatch {
 
 // The compilation lifecycle: served beside the catalog, implemented on the server
 // because they own the board and the open changeset.
-const LIFECYCLE: [&str; 4] = ["goals", "begin_goals", "done", "abandon_goals"];
+const LIFECYCLE: [&str; 5] = ["goals", "begin_goals", "stage", "done", "abandon_goals"];
 
 mod benchmark;
 mod catalog;

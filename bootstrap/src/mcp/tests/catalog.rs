@@ -62,7 +62,7 @@ fn active_catalog_follows_batch_scope_and_keeps_hidden_write_gates() {
         expected.extend(crate::agent_workflows::TOOLS);
         assert_eq!(
             names.len(),
-            count + 6 + crate::agent_workflows::TOOLS.len(),
+            count + 7 + crate::agent_workflows::TOOLS.len(),
             "{kind}"
         );
         assert_eq!(

@@ -184,6 +184,32 @@ pub(super) fn open_diags_naming<'a>(
         .collect()
 }
 
+// The questions a coding agent left open.
+// Mirrors docs/compiler/trace.md#questions-in-sync.
+pub(super) fn open_questions(store: &Store) -> Vec<(&String, &Diagnostic)> {
+    store
+        .graph
+        .diagnostics
+        .iter()
+        .filter(|(_, d)| d.lifecycle == "open" && d.rule == crate::trace::QUESTION)
+        .collect()
+}
+
+// Whether a diagnostic is about one of these requirements: one of them, or the document
+// or section it is quoted from, is a subject.
+pub fn about(store: &Store, d: &Diagnostic, ids: &[&str]) -> bool {
+    let sources = || {
+        ids.iter()
+            .filter_map(|id| store.graph.requirements.get(store.resolve_id(id)))
+            .flat_map(|r| &r.sources)
+    };
+    d.subjects.iter().any(|s| {
+        let (doc, section) = s.split_once('#').unwrap_or((s, ""));
+        ids.contains(&store.resolve_id(s))
+            || sources().any(|at| at.doc == doc && (section.is_empty() || at.section == section))
+    })
+}
+
 pub(super) fn node_label(store: &Store, id: &str) -> String {
     if let Some(e) = store.graph.entities.get(id) {
         return format!("{} ({})", id, e.name);

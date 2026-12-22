@@ -23,6 +23,8 @@ An anchor names one piece of intent:
   obligation. The quote is matched ignoring whitespace, like every
   [quote](./model.md#provenance).
 - A [requirement](./model/requirement.md) id. The id is followed through merges.
+- The id of a [suggestion](./authority.md#working-against-a-suggestion) that waits for a
+  person. It stands for the suggested text.
 
 A call may shorten an anchor. A path ending names the one document it fits. A fragment
 names the one section whose reference ends in it, or whose heading it is, so
@@ -140,6 +142,25 @@ tree did.
 - Every reply starts with `change`: the root it serves, the base it compared with, and
   how many sections and files changed. A serving bound to another checkout is visible
   that way.
+
+### Waiting text
+
+People often write the text first and commit it, and an agent implements it later. So text
+that no code followed yet counts as part of the change:
+
+- When the commits right before the base touched documents and no source file, their
+  documents belong to the change.
+- Jazyk looks at most twenty commits back. It stops at the first one that touched a source
+  or test file. It passes over a commit that touched neither, e.g. one that only holds the
+  graph.
+- `change` carries a note that names those commits.
+- What only they opened reads `before: true`
+  ([reading follow-ups](./follow-ups.md#reading-follow-ups)).
+- The next commit that touches a source file ends it. What that commit left out stays
+  visible where a link stands on the text.
+- A named `base` is taken as it is. So is every base while the project has no source file.
+
+### What changed
 
 A changed section is a section whose own text was added or changed. Adding a paragraph
 under one heading does not mark its parent. It is `added` when its reference is new, else
@@ -306,7 +327,8 @@ confirm: change
   the link is confirmed. A test file given under `files` is recorded as a test, and
   `path::name` as one test in it.
 - A link that names tests of a file keeps those when the file comes without a name. When
-  the file changed since, `notes` says how to add another one.
+  the file changed since, `notes` says how to add another one. A link that lists the whole
+  file keeps that when one of its tests is named. Only `unlink` takes something away.
 - `confirm` [confirms](#confirming) links.
 - `components` records [component mappings](#components).
 - `unlink` removes links and mappings by id or anchor. With `files` or `tests` it removes
@@ -362,7 +384,8 @@ background:
 - `confirmed` names the places whose links the call confirmed, at most twenty.
 - `ids` lists the requirements, the questions, and the suggestions the call created.
 - `notes` says what the call did that its arguments do not say, e.g. that a link of a
-  changed section also vouches for a file the call did not name.
+  changed section also vouches for a file the call did not name, or where a
+  [suggested text](./authority.md#suggestions) goes.
 - `answered` counts the answers of a person outside the change that wait for an agent
   ([questions in sync](#questions-in-sync)).
 

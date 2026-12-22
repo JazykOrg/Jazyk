@@ -11,10 +11,14 @@ pub(super) fn hollow(v: &Value) -> Option<Value> {
             (!kept.is_empty()).then(|| Value::Array(kept))
         }
         Value::Object(o) => {
-            let kept: serde_json::Map<String, Value> = o
+            let mut kept: serde_json::Map<String, Value> = o
                 .iter()
                 .filter_map(|(k, x)| hollow(x).map(|x| (k.clone(), x)))
                 .collect();
+            // An edit whose new text is empty takes the old one out.
+            if kept.contains_key("old_text") && o.get("new_text").is_some_and(Value::is_string) {
+                kept.entry("new_text").or_insert_with(|| json!(""));
+            }
             (!kept.is_empty()).then(|| Value::Object(kept))
         }
         _ => Some(v.clone()),

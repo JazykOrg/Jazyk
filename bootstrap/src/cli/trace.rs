@@ -246,6 +246,14 @@ fn digest_text(v: &Value) -> String {
     follow_ups_text(&v["counts"], &v["top"], v["more"].as_u64().unwrap_or(0))
 }
 
+// Nothing in the change is not nothing at all.
+fn none_of_change(text: String, others: bool) -> String {
+    match text.strip_prefix("follow-ups: none\n") {
+        Some(rest) if others => format!("follow-ups: none from this change\n{rest}"),
+        _ => text,
+    }
+}
+
 // A list, with what it left out because it asked for more severe ones.
 fn narrowed_text(v: &Value) -> String {
     let listed = follow_ups_text(&v["counts"], &v["items"], 0);
@@ -264,11 +272,22 @@ fn narrowed_text(v: &Value) -> String {
 fn answered_text(v: &Value) -> String {
     match v["answered"].as_u64() {
         Some(n) => format!(
-            "{} by a person, for an agent to act on: jazyk follow-ups --all\n",
+            "{} by a person, for an agent to act on: jazyk follow-ups\n",
             counted(n, "answer"),
         ),
         None => String::new(),
     }
+}
+
+// The same answers, in a list of follow-ups.
+fn answers_text(v: &Value) -> String {
+    let answers = list(&v["answers"]);
+    if answers.is_empty() {
+        return String::new();
+    }
+    let mut out = String::from("answered by a person, for an agent to act on:\n");
+    out.extend(answers.iter().map(follow_up));
+    out
 }
 
 // What the compiler and people have left, or nothing when they have nothing.
@@ -546,8 +565,10 @@ fn trace_text(v: &Value) -> String {
         out.push('\n');
     }
     out.push('\n');
+    let answered = answered_text(v);
     if v["followUps"]["top"].is_array() {
-        out.push_str(&digest_text(&v["followUps"]));
+        let digest = digest_text(&v["followUps"]);
+        out.push_str(&none_of_change(digest, !answered.is_empty()));
     } else {
         // A topic is a question about the project, so the change only gets a count.
         let open = severities(&v["followUps"]["counts"]);
@@ -555,7 +576,7 @@ fn trace_text(v: &Value) -> String {
             out.push_str(&format!("the change has {open}: jazyk follow-ups\n"));
         }
     }
-    out.push_str(&answered_text(v));
+    out.push_str(&answered);
     if let Some(more) = v.get("more") {
         let left: Vec<String> = [("sections", "section"), ("files", "file")]
             .iter()
@@ -631,8 +652,10 @@ fn sync_text(v: &Value) -> String {
     }
     out.push_str(&change_line(&v["change"]));
     out.push('\n');
-    out.push_str(&digest_text(&v["followUps"]));
-    out.push_str(&answered_text(v));
+    let answered = answered_text(v);
+    let digest = digest_text(&v["followUps"]);
+    out.push_str(&none_of_change(digest, !answered.is_empty()));
+    out.push_str(&answered);
     out.push_str(&background_text(&v["background"]));
     if let Some(question) = v["authoredBy"]["question"].as_str() {
         out.push_str(&format!("{question}\n"));
@@ -643,14 +666,16 @@ fn sync_text(v: &Value) -> String {
 fn list_text(v: &Value) -> String {
     let mut out = change_line(&v["change"]);
     out.push('\n');
-    out.push_str(&narrowed_text(v));
+    let answers = answers_text(v);
+    let others = !answers.is_empty() || !v["elsewhere"].is_null();
+    out.push_str(&none_of_change(narrowed_text(v), others));
+    out.push_str(&answers);
     if let Some(n) = v["elsewhere"].as_u64() {
         out.push_str(&format!(
             "{} outside the change: jazyk follow-ups --all\n",
             counted(n, "follow-up")
         ));
     }
-    out.push_str(&answered_text(v));
     out.push_str(&background_text(&v["background"]));
     out
 }
@@ -770,11 +795,17 @@ fn sync_args(here: &Here, opts: &Options) -> Result<Value, String> {
         let (intent, question) = halves("--ask", "INTENT=QUESTION", question)?;
         questions.push(json!({"intent": intent, "question": question}));
     }
+    let mut suggestions = Vec::new();
+    for suggestion in &opts.propose {
+        let (section, text) = halves("--propose", "SECTION=TEXT", suggestion)?;
+        suggestions.push(json!({"section": section, "text": text}));
+    }
     add("links", links);
     add("components", components);
     add("confirm", each(&opts.confirm));
     add("unlink", unlink);
     add("questions", questions);
+    add("suggestions", suggestions);
     add("authored", each(&opts.authored));
     if opts.dry_run {
         args.insert("dryRun".into(), json!(true));
@@ -834,7 +865,12 @@ pub fn run_follow_ups(args: &[String], opts: &Options) -> i32 {
             args["severity"] = json!("warning");
         }
     }
-    answer(trace::all_follow_ups(&at, &args), opts, list_text, |v| {
+    let mut reply = trace::all_follow_ups(&at, &args);
+    // The gate is about this change alone.
+    if let (true, Ok(Value::Object(v))) = (opts.strict, &mut reply) {
+        v.remove("answers");
+    }
+    answer(reply, opts, list_text, |v| {
         let new = |f: &Value| f["before"] != true && f["severity"] != "info";
         i32::from(opts.strict && list(&v["items"]).iter().any(new))
     })
@@ -1038,6 +1074,7 @@ mod tests {
             confirm: vec!["lnk:b".into()],
             unlink: vec!["lnk:c".into(), "lnk:d=y.go,t.py::test_b".into()],
             ask: vec!["b.md#one=Is a=b on purpose?".into()],
+            propose: vec!["b.md#two=A holds when a=b.".into()],
             authored: vec!["b.md#two".into()],
             dry_run: true,
             ..Default::default()
@@ -1053,6 +1090,7 @@ mod tests {
                 "confirm": ["change", "lnk:b"],
                 "unlink": ["lnk:c", {"intent": "lnk:d", "files": ["y.go", "t.py::test_b"]}],
                 "questions": [{"intent": "b.md#one", "question": "Is a=b on purpose?"}],
+                "suggestions": [{"section": "b.md#two", "text": "A holds when a=b."}],
                 "authored": ["b.md#two"],
                 "dryRun": true,
             })
@@ -1136,26 +1174,45 @@ mod tests {
             text.ends_with("\nfollow-ups: only 2 milder ones: jazyk follow-ups\n"),
             "{text}"
         );
+        // Neither is what stands outside the change.
+        let text = list_text(&json!({
+            "change": {"base": "main", "sections": 0, "files": 0},
+            "counts": counts, "items": [], "elsewhere": 2,
+        }));
+        assert!(
+            text.contains("\nfollow-ups: none from this change\n2 follow-ups outside the change"),
+            "{text}"
+        );
         let item = json!({"id": "diag:question-1", "severity": "warning",
             "note": "At night too?", "answer": "No.", "do": "act on it"});
+        let mut other = item.clone();
+        other["id"] = json!("diag:question-2");
         let text = list_text(&json!({
             "change": {"base": "main", "sections": 1, "files": 1},
             "counts": {"error": 0, "warning": 1, "info": 0}, "items": [item],
-            "milder": 1, "answered": 2, "background": {"human": 1},
+            "milder": 1, "answers": [other], "elsewhere": 3, "background": {"human": 1},
+        }));
+        let shown = |id: &str| {
+            format!(
+                "  warning  {id}\n           At night too?\n           \
+                 answered: \u{201c}No.\u{201d}\n           \u{2192} act on it\n"
+            )
+        };
+        assert!(text.contains(&shown("diag:question-1")), "{text}");
+        let rest = format!(
+            "1 milder one not listed: jazyk follow-ups\n\
+             answered by a person, for an agent to act on:\n{}\
+             3 follow-ups outside the change: jazyk follow-ups --all\n\
+             waiting for a person: 1 question (jazyk answer)\n",
+            shown("diag:question-2")
+        );
+        assert!(text.ends_with(&rest), "{text}");
+        let text = trace_text(&json!({
+            "change": {"base": "main", "sections": 1, "files": 1}, "answered": 2,
+            "followUps": {"counts": counts, "top": []},
         }));
         assert!(
-            text.contains(
-                "  warning  diag:question-1\n           At night too?\n           \
-                 answered: \u{201c}No.\u{201d}\n           \u{2192} act on it\n"
-            ),
-            "{text}"
-        );
-        assert!(
-            text.ends_with(
-                "1 milder one not listed: jazyk follow-ups\n\
-                 2 answers by a person, for an agent to act on: jazyk follow-ups --all\n\
-                 waiting for a person: 1 question (jazyk answer)\n"
-            ),
+            text.contains("2 answers by a person, for an agent to act on: jazyk follow-ups\n"),
             "{text}"
         );
     }

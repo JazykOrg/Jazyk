@@ -604,8 +604,8 @@ release, and no compile, and none starts a session. Each has a
 - `follow_ups({scope?, kinds?, severity?, base?, cursor?, limit?})`, a read: what the
   change or the project left open
   ([reading follow-ups](./follow-ups.md#reading-follow-ups)).
-- `dismiss({id, reason, undo?, base?})`, a write: accept one follow-up as it is
-  ([dismissing](./follow-ups.md#dismissing)).
+- `dismiss({id, reason, undo?, base?})`, a write: accept one follow-up as it is, or close an
+  answer you acted on ([dismissing](./follow-ups.md#dismissing)).
 - `revert({generation})`, a write: undo one conversational graph edit
   ([undo](./follow-ups.md#undo)).
 
@@ -723,22 +723,42 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   [session prompt](./sessions.md#the-prompt) as `instructions`, and the initially
   [loaded set](./context.md#the-loaded-set) as `package`. The serving's toolset for the
   batch is the union of its goal kinds' [toolsets](#toolsets). The first batch of a
-  serving ships the agent contract and the active skills in full; later batches elide
-  what the agent already saw. `full: true` repeats everything for a client that lost
+  serving ships the agent contract, the goal contracts, and the active skills in full; later
+  batches elide what the agent already saw. `full: true` repeats everything for a client that lost
   its context. Claiming under a `manual` mode without a release is rejected
   `awaiting-release`. In a session's serving, which already holds its batch, the
   protocol line's `begin_goals({batch})` names that batch and answers with a short
   acknowledgement ([execution](./sessions.md#execution)).
   [Exact pair review scope](../frontends/mcp.md#exact-pair-review-scope) opens a
   caller-selected set of pair goals with verified evidence fingerprints.
-- `done({summary, beginNext?})`: the same tool as in [goal tools](#goal-tools): run the
-  batch gates, commit atomically, write the journal entry with `resolved_goals` and
+- `stage({edits})`: stage several writes of the open batch in one call, e.g. everything one
+  section states: its entities, its requirements, and its coverage mark. An agent that sent
+  one call per fact once made ninety calls for twelve short sections, and wrote scripts to
+  send them.
+  - `edits` is an ordered list of `{tool, arguments}` with the batch's write tools.
+  - Each entry stands alone and faces the gates it faces as a call of its own. `results`
+    holds the replies of the accepted ones in order. A refused one stages nothing and comes
+    back under `rejected`, as `{edit, tool, error}` with its zero-based index. The others
+    stay staged. When several are refused, `note` says that an earlier one can be the reason
+    for a later one, e.g. an entity that nobody created.
+  - A later entry can name an entity an earlier one creates, by its name or by the id it will
+    get, `ent:` and the name in kebab case.
+  - `opens` lists the goals all of them will open, and the status block comes once.
+  - A session's own serving does not list it, because its batch comes with the toolset the
+    [benchmark](../benchmark/benchmark.md) measures.
+- `done({summary, edits?, beginNext?})`: the same tool as in [goal tools](#goal-tools): run
+  the batch gates, commit atomically, write the journal entry with `resolved_goals` and
   `opened_goals`, re-derive the board, and return `{committed, next}` naming the next
   ready batch. `beginNext: true` claims it in the same call and carries its
-  `instructions` and `package` in the reply. The commit that leaves no open goal on the
-  board (blocked and optional goals aside) also runs the deterministic tail
+  `instructions` and `package` in the reply. The commit that
+  [converges](./compilation.md#convergence) the graph, or leaves no open goal on the
+  board (blocked and optional goals aside), claims nothing. It runs the deterministic tail
   ([checks](./compilation.md#checks), rendering, docsgen, verdict) and reports the
   verdict and the generation rows that became ready.
+  - `edits` takes the last writes in the shape `stage` takes, so a small batch needs one
+    call. They are staged first, and `staged` answers for them as `stage` does. When one is
+    refused nothing is committed and no goal is marked. The accepted ones stay staged, so
+    the next `done` sends only the refused ones again.
 - `abandon_goals({reason})`: discard the selected own changeset. Its goals remain
   derivable. Only an identity-only lifecycle receipt remains.
 
@@ -989,6 +1009,8 @@ supplies empty values for fields it means to omit.
   additive `exclude` entries are applied.
 - A `transition` that names no state (`from` and `to` both empty) is a filled-in blank
   and counts as absent.
+- An empty `new_text` beside a nonempty `old_text` takes that text out, e.g. in an option of
+  a finding's `prompt`. It does not count as absent.
 - A fact that arrives with its quote and a derivation both (an entity's `mention`, a
   requirement's or a criterion's `section` and `quote`, beside `provenance.derived`)
   keeps the quote, its one provenance, and the derivation is dropped. The reply says
@@ -1099,7 +1121,7 @@ carry the read tools, `report_feedback`, `report_spend`, `await_changes`
 ([watching edits](../frontends/mcp.md#watching-edits)):
 
 - `jazyk mcp compile`: the [compilation tools](#compilation-tools) (`goals`,
-  `begin_goals`, `done`, `abandon_goals`), the [goal tools](#goal-tools), and the
+  `begin_goals`, `stage`, `done`, `abandon_goals`), the [goal tools](#goal-tools), and the
   write tools and view tools, gated behind an open batch and narrowed to the batch's
   goal kinds.
 - `jazyk mcp generate`: the [binding tools](#binding-tools), the
@@ -1314,7 +1336,8 @@ records derived provenance with the area's sources and reasoning.
 remaining changeset. Whole atomic calls are withdrawn together. Dependent
 creates cannot be withdrawn without their consumers. Withdrawal invalidates goal
 claims, which must be marked again against the retained work. `begin_goals({workId, ownerToken})` resumes owned persisted work.
-The opening reply supplies `ownerToken`; discovery never reveals it. Adoption
+The opening reply supplies `ownerToken`, and later replies of the batch leave it out;
+discovery never reveals it. Adoption
 rotates the token and advances the owner epoch.
 
 Accepted writes return overlap warnings with foreign identity and staged changes.

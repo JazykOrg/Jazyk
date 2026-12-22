@@ -45,7 +45,8 @@ writing.
   where every question is answered: in the editor, over the LSP, with
   [`jazyk answer`](../frontends/cli.md#jazyk-answer), or in a chat. Neither option starts
   a model session.
-- Its message says what the text changes and why.
+- Its message says which text comes, after which sentence it goes or what it replaces,
+  and why.
 - One suggestion covers one section, which may be a new one. Suggesting the same section
   again replaces the suggestion while nobody answered it.
 - The document does not change until someone accepts it.
@@ -64,18 +65,43 @@ either. A revised statement lands with the accepted sentence, as one
 [dual write](./compilation.md#edit-paths). Every other accepted text reaches the graph
 with the next extraction.
 
-`sync` takes suggestions as `{section, text, old_text?, reason}`. With `old_text` the
-text replaces it. Without it the text is added at the end of the section. A section that
-does not exist yet is added under the nearest heading that does.
+`sync` takes suggestions as `{section, text, old_text?, reason}`:
+
+- With `old_text` the text replaces it, and an empty `text` takes it out. Without it the
+  text is added at the end of the section. A section that does not exist yet is added under
+  the nearest heading that does. The edit keeps the [shape of the document](./graph.md#mutations),
+  e.g. the width its paragraphs wrap at.
+- `intent` also names the section, `document` its document, `new_text` the text, and
+  `quote` the old text, as other tools spell them. Any other key rejects the item, and the
+  rejection shows the shape.
+- An `old_text` that the document does not hold rejects the item with the nearest sentence.
+- `notes` says where each text goes. A dry run says it too.
+- On the command line, `jazyk sync --propose SECTION=TEXT` adds a text without a reason
+  ([`jazyk sync`](../frontends/cli.md#jazyk-sync)).
 
 ### Working against a suggestion
 
 The agent may implement what it suggested without waiting. It links the code to the
-suggested sentence, as `quote`. The link reads `suggested`, and the suggestion is a
-`pending-suggestion` [follow-up](./follow-ups.md#authority).
+suggestion, whose id stands for the suggested text:
 
+```yaml
+links:
+  - intent: diag:doc-suggestion-7k2p
+    files: [src/calendar/repeat.py]
+```
+
+`jazyk sync --link diag:doc-suggestion-7k2p=src/calendar/repeat.py` does the same. The
+suggested sentence as `quote` works too, also in the call that files the suggestion. The
+link reads `suggested`, and the suggestion is a `pending-suggestion`
+[follow-up](./follow-ups.md#authority).
+
+- A link of the section around it says nothing about the suggested text. `notes` says so
+  when a `sync` confirms that section and no code is linked to the suggestion. When the
+  change edited code of the section, the follow-up offers to link it.
 - Accepting the suggestion lands the text. The link then locates its quote and reads
-  `current`.
+  `current`. So does a link of the section around it that was `current` before, because the
+  new text has a link of its own. Without one, the link of the section reads
+  `intent-changed`: someone has to check that the code does what the text adds.
 - Rejecting it opens `rejected-intent` on the link, an error: the code implements
   something a person declined. It closes when the link is removed or moved to other
   intent.
@@ -94,4 +120,5 @@ the engine cannot tell its text from a person's.
   the command line. Each opens `review-intent`, an `info` follow-up for a person.
 - A person closes it with `dismiss`, or by editing the section.
 - When a document a person owns changed in the change and `sync` was not told who wrote
-  it, its reply asks once, as `authoredBy`.
+  it, its reply asks once, as `authoredBy`. It does not ask about
+  [waiting text](./trace.md#waiting-text), which somebody committed before.

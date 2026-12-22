@@ -164,13 +164,17 @@ pub(crate) fn render_meters(m: &serde_json::Value) -> String {
             plain("links", "suggested", "on a suggestion"),
         ],
     );
-    line(
-        "backlog",
-        vec![
-            plain("backlog", "judgment", "to judge"),
-            plain("backlog", "restructuring", "to restructure"),
-        ],
-    );
+    let mut left = vec![
+        plain("backlog", "judgment", "to judge"),
+        plain("backlog", "restructuring", "to restructure"),
+    ];
+    if let Some(last) = left.iter_mut().rfind(|part| !part.is_empty()) {
+        last.push_str(&some(
+            of("backlog", "optional"),
+            format!(" ({} of them optional)", of("backlog", "optional")),
+        ));
+    }
+    line("backlog", left);
     let documents = of("person", "documents");
     let proposals = counted(of("person", "proposals"), "proposal");
     line(
@@ -234,16 +238,17 @@ pub(crate) fn render_sets_overview(summary: &serde_json::Value) -> String {
             )
         };
         let n = |k: &str| set["counts"][k].as_u64().unwrap_or(0);
+        let on_request = n("gated").saturating_sub(n("unread"));
         let counts: Vec<String> = [
             (n("unread"), "to compile"),
             (n("ready"), "ready"),
-            // The open ones count the parked too.
+            // The open ones count the unread and the parked too.
             (
-                n("open").saturating_sub(n("ready") + n("parked")),
+                n("open").saturating_sub(n("unread") + n("ready") + n("parked")),
                 "waiting",
             ),
-            (n("gated").saturating_sub(n("unread")), "on request"),
-            (n("blocked").saturating_sub(n("gated")), "for a person"),
+            (on_request, "on request (`jazyk release generate`)"),
+            (n("blocked").saturating_sub(on_request), "for a person"),
             (n("parked"), "parked"),
             (n("failed"), "failed"),
         ]
@@ -384,17 +389,14 @@ fn add_status_board(
     use serde_json::json;
     let counts = board.counts();
     let open_of = |class: &str| {
-        board
-            .goals
-            .iter()
-            .filter(|g| {
-                matches!(
-                    g.state,
-                    crate::model::GoalState::Open | crate::model::GoalState::Parked
-                ) && g.mandatory
-                    && g.class == class
-            })
-            .count()
+        let open = board.goals.iter().filter(|g| {
+            matches!(
+                g.state,
+                crate::model::GoalState::Open | crate::model::GoalState::Parked
+            ) && g.mandatory
+                && g.class == class
+        });
+        open.count()
     };
     // What moves the board from here, one line per owed action, the human's first.
     let human: Vec<&crate::model::Goal> = board
@@ -468,7 +470,7 @@ fn add_status_board(
     }
     report["board"] = json!({
         "open": counts.open,
-        "compile": open_of("compile"),
+        "compile": open_of("compile") + counts.unread,
         "gc": open_of("gc"),
         "blocked": counts.blocked,
         "parked": counts.parked,

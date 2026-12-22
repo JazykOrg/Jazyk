@@ -111,6 +111,7 @@ pub struct Options {
     pub confirm: Vec<String>,
     pub unlink: Vec<String>,
     pub ask: Vec<String>,
+    pub propose: Vec<String>,
     pub authored: Vec<String>,
     pub input: Option<String>,
     pub dry_run: bool,

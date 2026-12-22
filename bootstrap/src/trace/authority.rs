@@ -1,7 +1,8 @@
 // Documents a person owns: the text an agent suggests for them, and the text it wrote
 // into them itself. Mirrors docs/compiler/authority.md.
 use super::change::is_under;
-use super::items::{fold, place, Anchor, Link};
+use super::items::{self, fold, place, Anchor, Link};
+use super::links::Holder;
 use super::report::listed;
 use super::resolve::Reject;
 use super::rewrites::{rewrites, Rewrite};
@@ -9,6 +10,7 @@ use super::world::{At, Doc, Refusal, World};
 use super::TEXT;
 use crate::followups::{FollowUp, Severity};
 use crate::llm::truncate;
+use crate::md;
 use crate::model::{Diagnostic, DiagnosticPrompt, PromptOption, SuggestedEdit};
 use crate::store::{Commit, Op, Store};
 use serde_json::{json, Value};
@@ -65,6 +67,53 @@ struct Proposal {
     edit: SuggestedEdit,
     // The section it is about, which may not exist yet.
     at: String,
+}
+
+// A suggestion one call filed: its set, its id there, and where its text goes.
+pub struct Filed {
+    pub set: usize,
+    pub id: String,
+    pub goes: String,
+}
+
+// The keys of a suggestion, the ones other tools use for the same things included.
+const KEYS: [&str; 11] = [
+    "section", "intent", "document", "doc", "text", "new_text", "newText", "old_text", "oldText",
+    "quote", "reason",
+];
+
+// What an edit does to its section: the text that comes or goes, and the text it stands
+// after or replaces.
+struct Shown {
+    does: &'static str,
+    text: String,
+    beside: String,
+}
+
+fn shown(at: &str, edit: &SuggestedEdit) -> Shown {
+    let (old, new) = (fold(&edit.old_text), fold(&edit.new_text));
+    let opens = at != place(&edit.doc, Some(&edit.section));
+    let last = md::sentences(&edit.old_text).pop().unwrap_or_default();
+    let (does, text, beside) = match new.strip_prefix(&old) {
+        Some(added) if opens => ("open", added.trim(), String::new()),
+        Some(added) if last.is_empty() => ("add", added.trim(), String::new()),
+        Some(added) => ("after", added.trim(), fold(&last)),
+        None if new.is_empty() => ("remove", old.as_str(), old.clone()),
+        None => ("change", new.as_str(), old.clone()),
+    };
+    Shown {
+        does,
+        text: truncate(text, 400),
+        beside: truncate(&beside, 120),
+    }
+}
+
+// Where the text of a suggestion goes, for whoever filed it.
+fn goes(at: &str, edit: &SuggestedEdit) -> String {
+    let Shown { does, beside, .. } = shown(at, edit);
+    let about = [("place", at), ("beside", beside.as_str())];
+    let known = usize::from(!matches!(does, "add" | "open")) + 1;
+    TEXT.fill(&format!("suggestion-{does}-goes"), &about[..known])
 }
 
 // A new version of a document a person owns, as one suggestion per section it changes.
@@ -125,13 +174,13 @@ impl World {
     // File a suggestion for one section. A second one for the same section replaces the
     // first while nobody answered it. A dry run only holds it in memory, so the rest of
     // the call reads as if it were filed. Mirrors docs/compiler/authority.md#suggestions.
-    // The answer is the set and the id it has there.
-    pub fn suggest(&mut self, item: &Value, dry: bool) -> Result<(usize, String), Reject> {
+    pub fn suggest(&mut self, item: &Value, dry: bool) -> Result<Filed, Reject> {
         let Proposal { set, edit, at } = self.proposal(item)?;
         let reason = item["reason"].as_str().unwrap_or_default().trim();
+        let goes = goes(&at, &edit);
         if !dry {
             let id = file(self.sets[set].out(), &at, edit, reason).map_err(Reject::new)?;
-            return Ok((set, id));
+            return Ok(Filed { set, id, goes });
         }
         let store = &mut self.sets[set].store;
         let id = open_at(store, &at).unwrap_or_else(|| {
@@ -140,37 +189,76 @@ impl World {
         let diagnostic = suggestion(&at, edit, reason);
         store.graph.diagnostics.insert(id.clone(), diagnostic);
         self.forget_links();
-        Ok((set, id))
+        Ok(Filed { set, id, goes })
+    }
+
+    // The suggestions that wait for a person and that no code is linked to: the set, the
+    // id, and the edit of each.
+    pub fn unlinked_suggestions(&self) -> Vec<(usize, &String, &SuggestedEdit)> {
+        let mut out = Vec::new();
+        for (set, view) in self.sets.iter().enumerate() {
+            for (id, d) in &view.store.graph.diagnostics {
+                if d.lifecycle != "open" || d.answer.is_some() || d.triage.is_some() {
+                    continue;
+                }
+                let mut links = view.links.values();
+                if let Some(edit) = suggested_edit(d) {
+                    if !links.any(|l| l.implements() && l.suggestion.as_ref() == Some(id)) {
+                        out.push((set, id, edit));
+                    }
+                }
+            }
+        }
+        out
     }
 
     fn proposal(&self, item: &Value) -> Result<Proposal, Reject> {
-        let text = item["text"].as_str().unwrap_or_default().trim();
-        if text.is_empty() {
-            return Err(Reject::new(TEXT.get("suggestion-needs-text").into()));
+        let shape = |error: String| Reject::new(error).repair(TEXT.get("suggestion-shape").into());
+        // What nobody reads would be lost without a word.
+        let mut keys = item
+            .as_object()
+            .into_iter()
+            .flat_map(|fields| fields.keys());
+        if let Some(other) = keys.find(|k| !KEYS.contains(&k.as_str())) {
+            return Err(shape(TEXT.fill("no-such-key", &[("name", other)])));
         }
-        let name = item["section"]
-            .as_str()
-            .or_else(|| item["intent"].as_str())
-            .unwrap_or_default();
+        // The spellings of the other tools are understood too.
+        let any = |names: &[&str]| names.iter().find_map(|n| item[*n].as_str());
+        let old = any(&["old_text", "oldText", "quote"]).unwrap_or("").trim();
+        let text = match any(&["text", "new_text", "newText"]).map(str::trim) {
+            Some(text) if !text.is_empty() || !old.is_empty() => text,
+            _ => return Err(shape(TEXT.get("suggestion-needs-text").into())),
+        };
+        let any = |names: &[&str]| any(names).unwrap_or("");
+        let mut name = any(&["section", "intent"]).to_string();
+        let document = any(&["document", "doc"]);
+        if !document.is_empty() && !name.starts_with(document) {
+            name = format!("{document}#{}", name.trim_start_matches('#'));
+        }
+        let name = name.as_str();
         let (doc, fragment) = name.split_once('#').unwrap_or((name, ""));
         let doc = self.find_doc(doc)?;
         let set = self.home(&doc);
         let d = &self.docs[&doc];
-        let old = item["old_text"].as_str().map(str::trim).unwrap_or_default();
         let section = if fragment.trim().is_empty() {
             d.parts.first().map(|p| p.section.clone())
         } else {
             self.find_section(&doc, fragment).ok()
         };
         if !old.is_empty() {
+            let flat = fold(old);
             let part = section
                 .as_deref()
                 .and_then(|s| d.part(s))
-                .filter(|p| p.raw.contains(old))
-                .or_else(|| d.parts.iter().find(|p| p.raw.contains(old)))
+                .filter(|p| p.flat.contains(&flat))
+                .or_else(|| d.parts.iter().find(|p| p.flat.contains(&flat)))
                 .ok_or_else(|| {
-                    Reject::new(TEXT.fill("quote-missing", &[("place", name)]))
-                        .repair(TEXT.get("quote-missing-repair").into())
+                    let near = self.nearest_sentence(&doc, section.as_deref(), old);
+                    let near = near.map(|s| {
+                        TEXT.fill("suggestion-old-near", &[("sentence", &truncate(&s, 240))])
+                    });
+                    Reject::new(TEXT.fill("suggestion-old-missing", &[("place", name)]))
+                        .repair(near.unwrap_or_else(|| TEXT.get("quote-missing-repair").into()))
                 })?;
             return Ok(Proposal {
                 set,
@@ -184,8 +272,11 @@ impl World {
                 },
             });
         }
+        // New text wraps where its document does, as every edit of prose.
+        let raw: Vec<&str> = d.parts.iter().map(|p| p.raw.as_str()).collect();
+        let text = &crate::store::paragraph(&raw.join("\n"), text);
         let (part, text, at) = match section.as_deref().and_then(|s| d.part(s)) {
-            Some(part) => (part, text.to_string(), part.section.clone()),
+            Some(part) => (part, text.clone(), part.section.clone()),
             // A section nobody wrote yet goes under the nearest heading that exists.
             None => {
                 let wanted = format!("/{}", fragment.trim().trim_matches('/'));
@@ -227,6 +318,29 @@ impl World {
 
     // ---- what waits for a person ----
 
+    // The code of a suggestion's section that the change edited, when nothing is linked to
+    // the suggestion yet: it may do what the suggestion says.
+    fn code_beside(&self, id: &str, set: usize, at: &str, edit: &SuggestedEdit) -> Vec<String> {
+        let mut loose = self.unlinked_suggestions().into_iter();
+        if at != place(&edit.doc, Some(&edit.section))
+            || !loose.any(|(s, other, _)| s == set && other == id)
+        {
+            return Vec::new();
+        }
+        let mut files: Vec<String> = Vec::new();
+        for holder in self.holders_at(&edit.doc, &edit.section) {
+            let Holder::Link(set, id) = holder else {
+                continue;
+            };
+            for path in self.sets[set].links[&id].paths() {
+                if self.is_edited(path) && self.exists(path) && !files.iter().any(|f| f == path) {
+                    files.push(path.to_string());
+                }
+            }
+        }
+        files
+    }
+
     pub(super) fn of_authority(&self, out: &mut Vec<(usize, FollowUp)>) {
         for (set, view) in self.sets.iter().enumerate() {
             for (id, d) in &view.store.graph.diagnostics {
@@ -241,17 +355,24 @@ impl World {
                     .first()
                     .cloned()
                     .unwrap_or_else(|| place(&edit.doc, Some(&edit.section)));
-                out.push((
-                    set,
-                    FollowUp::new("pending-suggestion", Severity::Info, id)
-                        .says(
-                            TEXT.fill("pending-suggestion-note", &[("place", &at)]),
-                            TEXT.fill("pending-suggestion-do", &[("id", &self.wire(set, id))]),
-                        )
-                        .excerpt(&d.message)
-                        .part(d.message.clone())
-                        .about([at, place(&edit.doc, Some(&edit.section))]),
-                ));
+                let known = self.wire(set, id);
+                let files = self.code_beside(id, set, &at, edit);
+                let action = match files.is_empty() {
+                    true => "pending-suggestion-do",
+                    false => "pending-suggestion-link-do",
+                };
+                let mut f = FollowUp::new("pending-suggestion", Severity::Info, id)
+                    .says(
+                        TEXT.fill("pending-suggestion-note", &[("place", &at)]),
+                        TEXT.fill(action, &[("id", &known)]),
+                    )
+                    .excerpt(&shown(&at, edit).text)
+                    .part(d.message.clone())
+                    .about([at, place(&edit.doc, Some(&edit.section))]);
+                if !files.is_empty() {
+                    f = f.synced_by(json!({"links": [{"intent": known, "files": files}]}));
+                }
+                out.push((set, f));
             }
         }
         for (set, id, link) in self.links() {
@@ -288,8 +409,7 @@ impl World {
     // Mirrors docs/compiler/authority.md#edits-by-hand.
     pub fn unattributed(&self) -> Vec<(String, String)> {
         self.change
-            .sections
-            .keys()
+            .own_sections()
             .filter(|(doc, _)| self.is_human(doc))
             .filter_map(|(doc, section)| {
                 let part = self.docs.get(doc)?.part(section)?;
@@ -380,19 +500,18 @@ fn tail_of(raw: &str) -> Option<String> {
 
 // A suggestion as the question it is.
 fn suggestion(at: &str, edit: SuggestedEdit, reason: &str) -> Diagnostic {
-    // What the person reads: the text that comes, or the text that goes.
-    let (old, new) = (fold(&edit.old_text), fold(&edit.new_text));
-    let (does, shown) = match new.strip_prefix(&old) {
-        Some(added) => ("add", added.trim()),
-        None if new.is_empty() => ("remove", old.as_str()),
-        None => ("change", new.as_str()),
-    };
+    // What the person reads: the text that comes and where, or the text that goes.
+    let Shown { does, text, beside } = shown(at, &edit);
+    let about = [
+        ("place", at),
+        ("text", text.as_str()),
+        ("beside", beside.as_str()),
+    ];
+    let known = usize::from(matches!(does, "after" | "change")) + 2;
+    let mut message = TEXT.fill(&format!("suggestion-{does}-message"), &about[..known]);
+    // Where an addition goes changes nothing about what is asked.
+    let does = if does == "after" { "add" } else { does };
     let says = |part: &str| TEXT.get(&format!("suggestion-{does}-{part}"));
-    let shown = truncate(shown, 400);
-    let mut message = TEXT.fill(
-        &format!("suggestion-{does}-message"),
-        &[("place", at), ("text", &shown)],
-    );
     if !reason.is_empty() {
         message.push(' ');
         message.push_str(&TEXT.fill("suggestion-reason", &[("reason", reason)]));
@@ -426,6 +545,36 @@ fn suggestion(at: &str, edit: SuggestedEdit, reason: &str) -> Diagnostic {
         created: None,
         updated: None,
     }
+}
+
+// A suggestion's text landed. When code is linked to it, that text has a link of its own,
+// so a link of the section around it stays as current as it was.
+// Mirrors docs/compiler/authority.md#working-against-a-suggestion.
+pub fn landed(out: &Path, id: &str, path: &str, was: &str, now: &str) -> Result<(), String> {
+    let read = |text: &str| Doc::from_bytes(path, text.as_bytes());
+    let (Some(was), Some(now)) = (read(was), read(now)) else {
+        return Ok(());
+    };
+    crate::store::with_store_lock(out, |_| {
+        let links = items::load_links(out).0;
+        let stands = |l: &Link| l.implements() && l.suggestion.as_deref() == Some(id);
+        if !links.values().any(stands) {
+            return Ok(());
+        }
+        for (id, mut link) in links {
+            let section = link.section.clone();
+            let section = section.as_deref();
+            let current = link.doc.as_deref() == Some(path)
+                && link.quote.is_none()
+                && link.intent_hash == Some(was.hash_at(section))
+                && section.is_none_or(|s| now.has(s));
+            if current {
+                link.intent_hash = Some(now.hash_at(section));
+                crate::store::write_side(&items::links_dir(out), &id, &link)?;
+            }
+        }
+        Ok(())
+    })
 }
 
 // The open suggestion for a section.

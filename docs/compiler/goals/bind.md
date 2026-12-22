@@ -36,6 +36,9 @@ disagree about a requirement, with the reason in `detail.reason`:
 - `source-selection-changed`: a recorded implementing file or deliverable test
   artifact is outside current Source, including any set's Documents.
 
+A requirement that a [link settles](../trace.md#what-a-link-settles) opens no goal, with
+or without a row.
+
 E.g.:
 
 ```yaml

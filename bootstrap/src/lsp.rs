@@ -16,6 +16,7 @@ mod document;
 mod navigation;
 #[cfg(test)]
 mod tests;
+mod trace;
 mod traceability;
 
 pub use commands::Compiler;
@@ -36,6 +37,10 @@ pub struct Lsp {
     next_srv_id: u64,
     // Where `jazyk.compile` sends a build (lsp.md#commands).
     compiler: Compiler,
+    // The links and follow-ups as of the last read.
+    reading: trace::Reading,
+    // What the client fetches again when it is asked to: lenses, hints.
+    fetches: Vec<&'static str>,
 }
 
 impl Lsp {
@@ -56,6 +61,8 @@ impl Lsp {
                 opts: Default::default(),
                 running: None,
             },
+            reading: Default::default(),
+            fetches: Vec::new(),
         }
     }
 
@@ -97,20 +104,19 @@ impl Lsp {
         });
         spawn_store_watcher(self.root.clone(), self.out.clone(), tx);
         let stdout = io::stdout();
-        loop {
-            let msg = match rx.recv() {
-                Ok(Event::Client(m)) => m,
-                Ok(Event::StoreChanged) => {
-                    let mut out = stdout.lock();
-                    self.refresh(&mut out);
-                    continue;
-                }
-                Ok(Event::Eof) | Err(_) => break,
-            };
+        while let Ok(event) = self.wait(&rx) {
             let mut out = stdout.lock();
-            if !self.handle(msg, &mut out) {
-                break;
+            match event {
+                Some(Event::Client(m)) => {
+                    if !self.handle(m, &mut out) {
+                        break;
+                    }
+                }
+                Some(Event::StoreChanged) => self.refresh(&mut out),
+                Some(Event::Eof) => break,
+                None => {}
             }
+            self.follow(&mut out);
         }
         // A build started here stops at a boundary, never cut off mid-commit.
         self.compiler.finish();
@@ -134,8 +140,16 @@ impl Lsp {
         let params = msg.get("params").cloned().unwrap_or(Value::Null);
         // The store is the single source of truth: reload when a compile moved it.
         self.refresh(out);
+        self.keep_fresh();
         match method.as_str() {
-            "initialize" => reply(out, id, self.capabilities()),
+            "initialize" => {
+                let can = &params["capabilities"]["workspace"];
+                self.fetches = ["codeLens", "inlayHint"]
+                    .into_iter()
+                    .filter(|kind| can[*kind]["refreshSupport"] == true)
+                    .collect();
+                reply(out, id, self.capabilities());
+            }
             "jazyk/document" => {
                 let result = params["uri"]
                     .as_str()
@@ -168,10 +182,12 @@ impl Lsp {
                     self.publish(out, &doc);
                 }
             }
-            "textDocument/didSave" => self.publish_all(out),
             // A new or removed link target changes source diagnostics even when
             // no build has changed the graph generation.
-            "workspace/didChangeWatchedFiles" => self.publish_all(out),
+            "textDocument/didSave" | "workspace/didChangeWatchedFiles" => {
+                self.publish_all(out);
+                self.reread();
+            }
             "textDocument/didClose" => {
                 if let Some(doc) = self.param_doc(&params) {
                     self.overlay.remove(&doc);
@@ -187,6 +203,10 @@ impl Lsp {
             }
             "textDocument/typeDefinition" => {
                 let r = self.on_type_definition(&params);
+                reply(out, id, r);
+            }
+            "textDocument/implementation" => {
+                let r = self.on_implementation(&params);
                 reply(out, id, r);
             }
             "textDocument/hover" => {
@@ -248,6 +268,7 @@ impl Lsp {
                 "textDocumentSync": 1, // full
                 "definitionProvider": true,
                 "typeDefinitionProvider": true,
+                "implementationProvider": true,
                 "referencesProvider": true,
                 "hoverProvider": true,
                 "completionProvider": { "triggerCharacters": ["`", "["] },
@@ -262,7 +283,7 @@ impl Lsp {
                 "documentHighlightProvider": true,
                 "documentSymbolProvider": true,
                 "workspaceSymbolProvider": true,
-                "executeCommandProvider": { "commands": ["jazyk.openRequirement", "jazyk.showLastBuild", "jazyk.answerDiagnostic", "jazyk.documentSets", "jazyk.previewDocumentSet", "jazyk.saveDocumentSet", "jazyk.compile"] }
+                "executeCommandProvider": { "commands": ["jazyk.openRequirement", "jazyk.showLastBuild", "jazyk.answerDiagnostic", "jazyk.documentSets", "jazyk.previewDocumentSet", "jazyk.saveDocumentSet", "jazyk.compile", "jazyk.openLink", "jazyk.confirmLink", "jazyk.dismissFollowUp"] }
             },
             "serverInfo": { "name": "jazyk", "version": crate::version::VERSION }
         })
@@ -285,6 +306,37 @@ impl Lsp {
         self.generation = current.status.generation;
         self.store = current;
         self.publish_all(out);
+        self.repaint(out);
+        self.reread();
+    }
+
+    // A client fetches lenses and hints when a text changes. This asks for them when
+    // something else did. Mirrors docs/frontends/lsp.md#rebuilds-and-refresh.
+    fn repaint<W: Write>(&mut self, out: &mut W) {
+        for kind in self.fetches.clone() {
+            self.request(&format!("workspace/{kind}/refresh"), Value::Null, out);
+        }
+    }
+
+    fn request<W: Write>(&mut self, method: &str, params: Value, out: &mut W) {
+        let mut msg = json!({
+            "jsonrpc": "2.0",
+            "id": format!("jazyk-srv-{}", self.next_srv_id),
+            "method": method,
+        });
+        if !params.is_null() {
+            msg["params"] = params;
+        }
+        self.next_srv_id += 1;
+        write_message(out, &msg);
+    }
+
+    fn show_document<W: Write>(&mut self, uri: &str, selection: Option<Value>, out: &mut W) {
+        let mut params = json!({"uri": uri, "takeFocus": true});
+        if let Some(selection) = selection {
+            params["selection"] = selection;
+        }
+        self.request("window/showDocument", params, out);
     }
 
     fn on_completion(&self) -> Value {

@@ -248,7 +248,7 @@ impl World {
             let failed: Vec<String> = link
                 .tests
                 .iter()
-                .filter(|t| t.result.as_deref() == Some("fail"))
+                .filter(|t| self.result_of(t).0.as_deref() == Some("fail"))
                 .map(|t| test_label(&t.path, t.name.as_deref().unwrap_or_default()))
                 .collect();
             if !failed.is_empty() {
@@ -359,18 +359,31 @@ impl World {
 
     // ---- ledger rows ----
 
-    // The requirements a link covers, each with one link that does.
-    // Mirrors docs/compiler/trace.md#existing-bindings.
+    // The requirements a link settles, each with the link that says the most about it.
+    // Mirrors docs/compiler/trace.md#what-a-link-settles.
     pub fn linked_requirements(&self) -> BTreeMap<(usize, String), String> {
+        let mut links: Vec<(usize, &String, &Link)> = self
+            .links()
+            .filter(|(set, id, link)| {
+                link.implements()
+                    && matches!(
+                        self.state(*set, id, link).status(),
+                        Status::Current | Status::CodeChanged
+                    )
+            })
+            .collect();
+        // The requirement itself, then a quote, then the deepest section.
+        links.sort_by_key(|(_, _, link)| {
+            let section = link.section.as_deref().unwrap_or_default();
+            (
+                link.requirement.is_none(),
+                link.quote.is_none(),
+                std::cmp::Reverse(section.matches('/').count()),
+            )
+        });
         let mut out = BTreeMap::new();
-        for (set, id, link) in self.links() {
-            if !link.implements() {
-                continue;
-            }
+        for (set, id, link) in links {
             let state = self.state(set, id, link);
-            if !matches!(state.status(), Status::Current | Status::CodeChanged) {
-                continue;
-            }
             if let Some(req) = &link.requirement {
                 let req = self.sets[set].store.resolve_id(req).to_string();
                 out.entry((set, req)).or_insert_with(|| id.clone());

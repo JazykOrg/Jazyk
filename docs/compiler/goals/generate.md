@@ -47,6 +47,10 @@ entity with no ledger entry becomes generation work through missing bindings or
 `unimplemented` rows. An adopted entity whose bindings are current and whose rows
 all read `verified` or `failing` derives nothing unless it needs that referenced-input
 baseline. An entity with no requirement derives nothing.
+
+[Links](../trace.md#what-a-link-settles) take work off this list. An entity whose
+requirements links settle derives nothing. In any other entity a settled requirement
+counts neither as changed facts nor as an incomplete or unimplemented binding.
 `jazyk gen --force` regenerates the named entities against the recorded decision
 regardless of the ledger
 ([incremental regeneration](../../consumers/gen.md#incremental-regeneration)).

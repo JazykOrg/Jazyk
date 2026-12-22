@@ -534,6 +534,32 @@ Diagnostics:
   applies and resolves in the reply; any other answer records handling and an
   [answer session](./acp.md#answer-sessions) acts on it.
 
+<a id="links-and-follow-ups"></a>Links and follow-ups, what an agent does with the
+[loop tools](../compiler/tools.md#loop-tools). They are about the whole project, and
+`setId` picks one document set. The replies are the tools' replies. A refusal is `400`
+with its message:
+
+- `GET /api/follow-ups?scope=&kind=&severity=&base=&cursor=&limit=`:
+  [`follow_ups`](../compiler/follow-ups.md#reading-follow-ups). `kind` can repeat.
+- `POST /api/follow-ups/dismiss` with `{id, reason}` or `{id, undo: true}`:
+  [`dismiss`](../compiler/follow-ups.md#dismissing).
+- `GET /api/links?path=&query=&suggest=&base=&cursor=`:
+  [`trace`](../compiler/trace.md#trace-tool). `path` can repeat. (`/api/trace` holds the
+  [transcripts](#api).)
+- `POST /api/links` with the arguments of [`sync`](../compiler/trace.md#sync).
+- `POST /api/graph/revert` with `{generation}`:
+  [`revert`](../compiler/follow-ups.md#undo). A project of several sets needs `setId`.
+- `GET /api/proposals`: the [ratification queue](../compiler/goals/ratify.md#by-document)
+  as `documents`: `document`, the number of `proposals`, and how many `criteria`,
+  `requirements`, and `entities` they are about. `unplaced` lists the proposals without a
+  section to go to. With `document=` the reply holds that document's `proposals` as one
+  draft: `id`, `subjects`, `section`, `sentence`, and the text it `replaces`.
+- `POST /api/proposals` with `{document, decision: accept | retract}`: answer every open
+  proposal of a document at once. The reply lists the ids as `answered`, and as `open`
+  with a `reason` for each that stayed. In a project of several sets every entry of the
+  queue carries its `setId`. The answer needs it when two sets hold proposals for the
+  document.
+
 Transcripts:
 
 - `GET /api/trace`: past runs from the transcripts on disk under `<set-id>/trace/` in the [log directory](../compiler/jazyk-folder.md#logs),
@@ -673,6 +699,9 @@ every snapshot. When the drop turns out to be a rejected token (the polling answ
   [unclaimed report](../consumers/bind.md#the-unclaimed-report) changed size. Bind and
   generate work sits on the board, so its counts travel as `board.changed`.
 - `watch.state`: the workflow modes changed (compile or generation). Carries both.
+- `follow-ups.changed`: a link, a component, a dismissal, or an answer for a document
+  was recorded through [these routes](#links-and-follow-ups). The client refetches the
+  lists it shows.
 - `control.changed`: the [control plane](../compiler/control-plane.md)
   moved: a release landed, a worker registered or dropped, a worker opened or
   ended a batch. Carries the workers snapshot the workers strip renders. The event is
@@ -710,6 +739,7 @@ renders against it:
     `compile`, `gen`, `verify`, `audit`, `decompile`, and `benchmark`.
   - `selection`: whether compile and workflow jobs take a
     [selection](#selected-builds).
+  - `links`: whether the routes for [links and follow-ups](#links-and-follow-ups) exist.
   - `agent`: `embedded`, `external`, or `none`. Without an agent the chat column
     shows build threads only and says why. In a tab, `embedded` is the
     [chat loop in the worker](./wasm.md#chat) on the page's model. It holds whether

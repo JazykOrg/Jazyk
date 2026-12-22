@@ -36,18 +36,18 @@ pub(crate) use judge::{judge_files, judge_input, JUDGE};
 use judge::{judge_llm_criteria, parse_verdict, record_llm_failure, JudgmentError};
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) use mark::mark_with_origin;
-pub(crate) use mark::rebaseline_files;
+use mark::rebaseline_files;
 pub use mark::{mark, mark_llm};
 pub(crate) use runners::run_test_ref;
 use runners::task_case_outcome;
 pub use runners::{record_runner_failure, run_criterion_tests, run_programmatic, ProgRun};
 pub use select::{run_all, run_selected, select_rows};
 pub(crate) use select::{run_selected_after_build, run_without_build};
-pub(crate) use status::artifact_names;
 use status::ensure_current_source;
+pub(crate) use status::{artifact_names, rebaseline};
 pub use status::{
-    gate, pending, pending_counts, questioned, repair_for, status_map, status_of, status_with,
-    status_word,
+    gate, pending, pending_counts, questioned, repair_for, status_beside, status_map, status_of,
+    status_with, status_word,
 };
 
 // UTC ISO 8601 from the system clock, no dependencies. Civil-from-days per Howard

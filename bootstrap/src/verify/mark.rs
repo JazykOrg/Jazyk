@@ -51,8 +51,7 @@ pub(crate) fn mark_with_origin(
         return Err(format!("no ledger row for `{}`", rid));
     };
     ensure_current_source(store, gs, row)?;
-    let files = crate::gen::hash_implementing(&store.out, gs, &row.files);
-    rebaseline_files(row, files);
+    rebaseline(store, gs, &rid, row);
     row.verdict = verdict.to_string();
     row.evidence_origin = Some(origin.clone());
     row.exit_code = exit_code;
@@ -233,8 +232,7 @@ pub(super) fn mark_llm_with_origin(
             combined = combined
         ));
     }
-    let files = crate::gen::hash_implementing(&store.out, gs, &row.files);
-    rebaseline_files(row, files);
+    rebaseline(store, gs, &rid, row);
     let now = Some(now_iso());
     for (cid, (value, observed)) in judgments {
         let test = row.tests.get_mut(&cid).unwrap();

@@ -3,6 +3,8 @@ use crate::store::{Commit, EditPolicy, Op, Store};
 use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 
+mod settled;
+
 const CONFIG: &str = "version = 1\n\n[[sets]]\nid = \"app\"\nname = \"App\"\ndocs = [\"docs/**/*.md\"]\nroots = [\"docs/product.md\"]\n";
 
 const PRODUCT: &str = "# Calendar app
@@ -36,8 +38,8 @@ The calendar never imports the mail module.
 const REMINDERS: &str = "docs/product.md#/calendar-app/reminders";
 
 // A small project with documents, code, and its own repository.
-struct Sample {
-    root: PathBuf,
+pub(crate) struct Sample {
+    pub(crate) root: PathBuf,
 }
 
 impl Drop for Sample {
@@ -67,20 +69,20 @@ impl Sample {
     }
 
     // The same with everything committed, so the change starts empty.
-    fn new(tag: &str) -> Sample {
+    pub(crate) fn new(tag: &str) -> Sample {
         let sample = Sample::bare(tag);
         sample.git(&["init", "-q", "-b", "main"]);
         sample.commit("start");
         sample
     }
 
-    fn write(&self, path: &str, text: &str) {
+    pub(crate) fn write(&self, path: &str, text: &str) {
         let file = self.root.join(path);
         std::fs::create_dir_all(file.parent().unwrap()).unwrap();
         std::fs::write(file, text).unwrap();
     }
 
-    fn edit(&self, path: &str, from: &str, to: &str) {
+    pub(crate) fn edit(&self, path: &str, from: &str, to: &str) {
         let text = std::fs::read_to_string(self.root.join(path)).unwrap();
         assert!(text.contains(from), "{path} lacks {from:?}");
         self.write(path, &text.replace(from, to));
@@ -110,7 +112,7 @@ impl Sample {
         );
     }
 
-    fn commit(&self, message: &str) {
+    pub(crate) fn commit(&self, message: &str) {
         self.git(&["add", "-A"]);
         self.git(&["commit", "-q", "--allow-empty", "-m", message]);
     }
@@ -125,7 +127,7 @@ impl Sample {
         }
     }
 
-    fn sync(&self, args: Value) -> Value {
+    pub(crate) fn sync(&self, args: Value) -> Value {
         sync::sync(&self.at(), &args, &crate::mcp::record_requirements).unwrap()
     }
 
@@ -167,7 +169,7 @@ impl Sample {
     }
 
     // Record graph facts the way a chat does.
-    fn graph(&self, ops: Vec<Op>) -> Store {
+    pub(crate) fn graph(&self, ops: Vec<Op>) -> Store {
         let mut store = Store::load(&self.out());
         let (parsed, _) = crate::reconcile::parse_all(&self.project());
         let report = store.apply_with_docs(
@@ -1176,4 +1178,16 @@ fn a_moved_checkout_is_named_in_every_reply() {
     let v = s.follow_ups(json!({}));
     assert_eq!(v["change"]["root"], json!(s.root.to_string_lossy()));
     assert!(Path::new(v["change"]["root"].as_str().unwrap()).is_dir());
+}
+
+// The ids of the links or mappings a sample holds.
+pub(crate) fn ids_of(s: &Sample, what: &str) -> Vec<String> {
+    let (links, mappings) = (
+        items::load_links(&s.out()).0,
+        items::load_mappings(&s.out()).0,
+    );
+    match what {
+        "links" => links.into_keys().collect(),
+        _ => mappings.into_keys().collect(),
+    }
 }

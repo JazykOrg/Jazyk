@@ -1025,7 +1025,9 @@ filters; `--force` also reruns `verified` rows;
 status, and for a row that is not `verified` the reason and the repair the ledger
 names, e.g. `stale-test  the test file changed  rerun: jazyk test req:orders-6`)
 without running; `--audit` rebuilds the ledger from the artifact markers. Exit
-0 when every targeted row is `verified`, 1 otherwise.
+0 when every targeted row is `verified`, 1 otherwise. A requirement that a
+[link settles](../compiler/trace.md#what-a-link-settles) has no recorded test to run.
+`--list --force` shows it as `linked`.
 
 ### jazyk decompile
 

@@ -549,8 +549,11 @@ impl World {
                             if let Some(name) = &t.name {
                                 one["name"] = json!(name);
                             }
-                            if let Some(result) = &t.result {
+                            if let (Some(result), source) = self.result_of(t) {
                                 one["result"] = json!(result);
+                                if source.as_deref() == Some("jazyk") {
+                                    one["source"] = json!("jazyk");
+                                }
                             }
                             one
                         })

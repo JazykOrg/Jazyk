@@ -19,6 +19,7 @@ pub(crate) struct ScopeIndex {
     instance_types: std::cell::OnceCell<BTreeMap<String, String>>,
     children: std::cell::OnceCell<BTreeMap<String, Vec<String>>>,
     scope_roots: std::cell::OnceCell<BTreeMap<String, Vec<String>>>,
+    settled: std::cell::OnceCell<std::rc::Rc<crate::trace::Settled>>,
 }
 
 thread_local! {
@@ -79,6 +80,16 @@ impl ScopeIndex {
         compute: impl FnOnce() -> BTreeMap<String, String>,
     ) -> &BTreeMap<String, String> {
         self.instance_types.get_or_init(compute)
+    }
+
+    // The requirements a link settles (docs/compiler/trace.md#what-a-link-settles).
+    pub(crate) fn settled(
+        &self,
+        compute: impl FnOnce() -> crate::trace::Settled,
+    ) -> std::rc::Rc<crate::trace::Settled> {
+        self.settled
+            .get_or_init(|| std::rc::Rc::new(compute()))
+            .clone()
     }
 
     // Parent id to its direct children, by id.

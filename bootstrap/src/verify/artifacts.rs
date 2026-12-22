@@ -704,8 +704,7 @@ fn record(store: &Store, gs: &GenSettings, bound: &Bound, result: &Observed) -> 
         .get_mut(&bound.requirement)
         .ok_or("Test binding disappeared")?;
     ensure_current_source(store, gs, row)?;
-    let files = crate::gen::hash_implementing(&store.out, gs, &row.files);
-    rebaseline_files(row, files);
+    rebaseline(store, gs, &bound.requirement, row);
     let now = Some(now_iso());
     if let Some(cid) = &bound.criterion {
         let test = row

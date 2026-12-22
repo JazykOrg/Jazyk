@@ -86,8 +86,7 @@ pub fn run_criterion_tests(store: &Store, rid: &str, gs: &GenSettings) -> Vec<Va
         return vec![json!({"requirement":rid,"note":reason})];
     }
     if row.tests.values().any(|t| t.test.kind == "programmatic") {
-        let files = crate::gen::hash_implementing(&store.out, gs, &row.files);
-        rebaseline_files(row, files);
+        rebaseline(store, gs, &rid, row);
     }
     let headline_run = row.test.run.clone();
     let headline_name = row.test.name.clone();
@@ -200,8 +199,7 @@ pub fn run_criterion_tests(store: &Store, rid: &str, gs: &GenSettings) -> Vec<Va
                 "the ledger row for `{rid}` left while its criterion tests ran"
             ));
         };
-        let files = crate::gen::hash_implementing(&store.out, gs, &row.files);
-        rebaseline_files(row, files);
+        rebaseline(store, gs, &rid, row);
         for line in &lines {
             let Some(cid) = line["criterion"].as_str() else {
                 continue;

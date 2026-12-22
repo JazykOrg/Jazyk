@@ -20,7 +20,8 @@ when the selected document set has a nonempty `source` selection
   changed since the criterion was written ([criterion fields](../model/criterion.md#fields)).
 
 Work is computed, never stored ([what needs building](../graph.md#what-needs-building)):
-both conditions are read from the graph at every derivation.
+both conditions are read from the graph at every derivation. A requirement that a
+[link settles](../trace.md#what-a-link-settles) is not listed: nothing will bind it.
 
 A requirement with no criterion that waits on an open question is not listed: an open
 `invented-choice`, or an open `contradiction`, `decision`, or `ambiguity` with a prompt,

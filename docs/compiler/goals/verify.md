@@ -22,6 +22,9 @@ whose `detail.goal` is `verify`, present whenever a row's derived status says ac
 - `code-changed`: the manifest files hash differs from `hashes.files` (`stale-code`).
 - `runner-failed`: the last run could not execute, so the row is `unverified` with
   its output as evidence.
+- `linked`: the row waited for an implementation, and a
+  [link](../trace.md#what-a-link-settles) names one now (`unverified`). The run records
+  the link's files in the row.
 
 Rows the other ledger goals own derive no `verify` goal: `missing` and
 `stale-requirement` rows, and artifacts that lost their declared test name, are

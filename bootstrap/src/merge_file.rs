@@ -37,6 +37,8 @@ pub fn merge(base: &str, ours: &str, theirs: &str, path: &str) -> Result<Merged,
     let mut conflicts = Vec::new();
     let value = if path.contains("/gen/requirements/") {
         merge_ledger_row(&b, &o, &t)
+    } else if path.contains("/gen/links/") || path.contains("/gen/components/") {
+        merge_trace_item(&b, &o, &t)
     } else {
         merge_value(Some(&b), Some(&o), Some(&t), "", &mut conflicts).unwrap_or(Value::Null)
     };
@@ -125,18 +127,7 @@ fn merge_value(
             Some(Value::Mapping(merge_mapping(b, o, t, at, conflicts)))
         }
         (Some(Value::Sequence(o)), Some(Value::Sequence(t))) if SET_LISTS.contains(&key) => {
-            let b: Vec<Value> = match base {
-                Some(Value::Sequence(b)) => b.clone(),
-                _ => Vec::new(),
-            };
-            let removed = |v: &Value| b.contains(v) && (!o.contains(v) || !t.contains(v));
-            let mut out: Vec<Value> = Vec::new();
-            for v in o.iter().chain(t.iter()) {
-                if !out.contains(v) && !removed(v) {
-                    out.push(v.clone());
-                }
-            }
-            Some(Value::Sequence(out))
+            Some(Value::Sequence(union(items(base), o, t)))
         }
         _ => {
             conflicts.push(if at.is_empty() {
@@ -147,6 +138,25 @@ fn merge_value(
             ours.cloned()
         }
     }
+}
+
+fn items(list: Option<&Value>) -> &[Value] {
+    match list {
+        Some(Value::Sequence(items)) => items,
+        _ => &[],
+    }
+}
+
+// What either side lists, without what one of them removed.
+fn union(base: &[Value], ours: &[Value], theirs: &[Value]) -> Vec<Value> {
+    let removed = |v: &Value| base.contains(v) && (!ours.contains(v) || !theirs.contains(v));
+    let mut out: Vec<Value> = Vec::new();
+    for v in ours.iter().chain(theirs) {
+        if !out.contains(v) && !removed(v) {
+            out.push(v.clone());
+        }
+    }
+    out
 }
 
 fn merge_mapping(
@@ -201,6 +211,59 @@ fn merge_ledger_row(base: &Value, ours: &Value, theirs: &Value) -> Value {
         (None, Some(_)) => theirs.clone(),
         _ => ours.clone(),
     }
+}
+
+// A link or a component mapping: the files, tests, and paths of both sides. A hash or a
+// note both sides changed stays this branch's, and what no longer fits shows by itself.
+// Mirrors docs/compiler/jazyk-folder.md#merging-through-git.
+fn merge_trace_item(base: &Value, ours: &Value, theirs: &Value) -> Value {
+    let (Value::Mapping(o), Value::Mapping(t)) = (ours, theirs) else {
+        return merge_value(Some(base), Some(ours), Some(theirs), "", &mut Vec::new())
+            .unwrap_or(Value::Null);
+    };
+    let mut out = merge_mapping(base.as_mapping(), o, t, "", &mut Vec::new());
+    for key in ["tests", "refines", "paths"] {
+        let sides = (items(base.get(key)), items(o.get(key)), items(t.get(key)));
+        let merged = match key {
+            "tests" => merge_tests(sides.0, sides.1, sides.2),
+            _ => union(sides.0, sides.1, sides.2),
+        };
+        if merged.is_empty() {
+            out.remove(key);
+        } else {
+            out.insert(key.into(), Value::Sequence(merged));
+        }
+    }
+    Value::Mapping(out)
+}
+
+// A link's tests, each known by its file and name.
+fn merge_tests(base: &[Value], ours: &[Value], theirs: &[Value]) -> Vec<Value> {
+    let key = |t: &Value| {
+        let text = |k: &str| t.get(k).and_then(Value::as_str).unwrap_or_default();
+        (text("path").to_string(), text("name").to_string())
+    };
+    let side = |list: &[Value]| -> std::collections::BTreeMap<(String, String), Value> {
+        list.iter().map(|t| (key(t), t.clone())).collect()
+    };
+    let (b, o, t) = (side(base), side(ours), side(theirs));
+    let mut out = std::collections::BTreeMap::new();
+    for at in o.keys().chain(t.keys()) {
+        let merged = merge_value(b.get(at), o.get(at), t.get(at), "", &mut Vec::new());
+        if let Some(test) = merged {
+            out.insert(at.clone(), test);
+        }
+    }
+    // A file listed without a test name gives way to one of its tests by name.
+    let named: Vec<String> = out
+        .keys()
+        .filter(|(_, name)| !name.is_empty())
+        .map(|(path, _)| path.clone())
+        .collect();
+    out.into_iter()
+        .filter(|((path, name), _)| !name.is_empty() || !named.contains(path))
+        .map(|(_, test)| test)
+        .collect()
 }
 
 // The `doc#section` references a node's facts quote: a requirement's or criterion's
@@ -420,6 +483,65 @@ mod tests {
         let v: Value = serde_norway::from_str(&m.text).unwrap();
         assert_eq!(v["verdict"].as_str(), Some("pass"));
         assert!(m.dirty_sections.is_empty());
+    }
+
+    #[test]
+    fn a_link_keeps_the_files_and_tests_of_both_sides() {
+        let base = "id: lnk:a-1\ndoc: docs/a.md\nintentHash: t0\nfiles:\n  src/a.py: h0\n  src/old.py: h1\n\
+            tests:\n- {path: tests/a.py, name: test_a, hash: h2, result: pass}\n- {path: tests/b.py, hash: h3}\n";
+        // This branch confirmed again, dropped a file, and named the test of b.py.
+        let ours = "id: lnk:a-1\ndoc: docs/a.md\nintentHash: t1\nfiles:\n  src/a.py: h4\n  src/new.py: h5\n\
+            tests:\n- {path: tests/a.py, name: test_a, hash: h2, result: pass}\n- {path: tests/b.py, name: test_b, hash: h3}\n";
+        let theirs = "id: lnk:a-1\ndoc: docs/a.md\nintentHash: t2\nfiles:\n  src/a.py: h6\n  src/old.py: h1\n  src/more.py: h7\n\
+            tests:\n- {path: tests/a.py, name: test_a, hash: h2, result: fail}\n- {path: tests/b.py, hash: h3}\n\
+            refines: [docs/p.md#/x]\n";
+        let m = merge(base, ours, theirs, ".jazyk/s/gen/links/lnk~a-1.yaml").unwrap();
+        assert!(m.conflicts.is_empty() && m.dirty_sections.is_empty());
+        let v: Value = serde_norway::from_str(&m.text).unwrap();
+        assert_eq!(v["intentHash"].as_str(), Some("t1"));
+        let files: Vec<(&str, &str)> = v["files"]
+            .as_mapping()
+            .unwrap()
+            .iter()
+            .map(|(k, h)| (k.as_str().unwrap(), h.as_str().unwrap()))
+            .collect();
+        assert_eq!(
+            files,
+            vec![
+                ("src/a.py", "h4"),
+                ("src/new.py", "h5"),
+                ("src/more.py", "h7")
+            ]
+        );
+        let tests: Vec<(Option<&str>, Option<&str>)> = v["tests"]
+            .as_sequence()
+            .unwrap()
+            .iter()
+            .map(|t| (t["name"].as_str(), t["result"].as_str()))
+            .collect();
+        assert_eq!(
+            tests,
+            vec![(Some("test_a"), Some("fail")), (Some("test_b"), None)]
+        );
+        assert_eq!(v["refines"].as_sequence().unwrap().len(), 1);
+        let link: crate::trace::Link = serde_norway::from_str(&m.text).unwrap();
+        assert_eq!(link.files.len(), 3);
+    }
+
+    // Both branches linked the same section for the first time, or mapped one component.
+    #[test]
+    fn two_new_links_or_mappings_of_one_id_meet() {
+        let ours = "id: lnk:a-1\ndoc: docs/a.md\nintentHash: t0\nfiles:\n  src/a.py: h0\n";
+        let theirs = "id: lnk:a-1\ndoc: docs/a.md\nintentHash: t0\nfiles:\n  src/b.py: h1\n";
+        let m = merge("", ours, theirs, ".jazyk/s/gen/links/lnk~a-1.yaml").unwrap();
+        let v: Value = serde_norway::from_str(&m.text).unwrap();
+        assert_eq!(v["files"].as_mapping().unwrap().len(), 2, "{}", m.text);
+        assert!(v.get("tests").is_none());
+        let ours = "id: ent:mail\npaths: [src/mail/**]\n";
+        let theirs = "id: ent:mail\npaths: [src/mail/**, lib/smtp.py]\n";
+        let m = merge("", ours, theirs, ".jazyk/s/gen/components/ent~mail.yaml").unwrap();
+        let v: Value = serde_norway::from_str(&m.text).unwrap();
+        assert_eq!(v["paths"].as_sequence().unwrap().len(), 2, "{}", m.text);
     }
 
     #[test]

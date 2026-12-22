@@ -41,16 +41,23 @@ pub fn locate_in_section(
     section: &str,
     quote: &str,
 ) -> Option<(usize, usize, usize, usize)> {
-    let sections = parse_sections(text);
-    let section = sections.get(section)?;
+    locate_in_lines(text, parse_sections(text).get(section)?.lines, quote)
+}
+
+// The same between two lines of a text whose sections are known.
+pub fn locate_in_lines(
+    text: &str,
+    [from, to]: [usize; 2],
+    quote: &str,
+) -> Option<(usize, usize, usize, usize)> {
     let body = text
         .lines()
-        .skip(section.lines[0])
-        .take(section.lines[1] - section.lines[0])
+        .skip(from)
+        .take(to.saturating_sub(from))
         .collect::<Vec<_>>()
         .join("\n");
     let (sl, sc, el, ec) = locate(&body, quote)?;
-    Some((sl + section.lines[0], sc, el + section.lines[0], ec))
+    Some((sl + from, sc, el + from, ec))
 }
 
 // Match the needle's whitespace-separated tokens in order, any whitespace between.

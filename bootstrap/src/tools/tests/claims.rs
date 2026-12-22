@@ -758,7 +758,8 @@ fn derive_criteria_requires_refreshing_every_stale_criterion() {
             let loaded = Store::load(&store.out);
             assert!(!loaded.graph.criteria.is_empty());
             assert!(loaded.graph.criteria.values().all(|c| !c.stale));
-            assert!(!crate::goals::criteria_owed(&loaded).contains_key("ent:sort"));
+            let gs = crate::gen::GenSettings::from_out(&store.out);
+            assert!(!crate::goals::criteria_owed(&loaded, &gs).contains_key("ent:sort"));
         }
     }
 }

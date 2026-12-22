@@ -51,7 +51,7 @@ fn with_criteria(store: &Store) -> BTreeSet<String> {
 #[test]
 fn a_generation_writes_the_criteria_of_its_own_targets_first() {
     let (dir, project, runner) = compiled("criteria-first");
-    let owed = goals::criteria_owed(&Store::load(&project.out));
+    let owed = goals::criteria_owed(&Store::load(&project.out), &GenSettings::resolve(&project));
     assert!(owed.len() > 1, "{owed:?}");
     let one = owed.keys().next().unwrap().clone();
     let run = before_generating(&project, &runner, std::slice::from_ref(&one));
@@ -59,7 +59,10 @@ fn a_generation_writes_the_criteria_of_its_own_targets_first() {
     let store = Store::load(&project.out);
     assert_eq!(with_criteria(&store), BTreeSet::from([one.clone()]));
     // Every other entity still owes them, and the project's mode is as it was.
-    assert_eq!(goals::criteria_owed(&store).len(), owed.len() - 1);
+    assert_eq!(
+        goals::criteria_owed(&store, &GenSettings::resolve(&project)).len(),
+        owed.len() - 1
+    );
     assert_eq!(Control::load(&project, &project.out).generate, "manual");
     // Nothing is owed for the same target again.
     let again = before_generating(&project, &runner, &[one]);
@@ -67,7 +70,10 @@ fn a_generation_writes_the_criteria_of_its_own_targets_first() {
     // An unnamed run covers every entity it will generate, over as many batches as needed.
     let rest = before_generating(&project, &runner, &[]);
     assert!(rest.left.is_empty(), "{rest:?}");
-    assert!(goals::criteria_owed(&Store::load(&project.out)).is_empty());
+    assert!(
+        goals::criteria_owed(&Store::load(&project.out), &GenSettings::resolve(&project))
+            .is_empty()
+    );
     assert!(crate::control::leases(&project.out).is_empty());
     crate::vfs::remove_dir_all(&dir).ok();
 }
@@ -76,7 +82,7 @@ fn a_generation_writes_the_criteria_of_its_own_targets_first() {
 #[test]
 fn criteria_a_session_cannot_finish_are_reported_and_the_command_goes_on() {
     let (dir, project, runner) = compiled("criteria-left");
-    let one = goals::criteria_owed(&Store::load(&project.out))
+    let one = goals::criteria_owed(&Store::load(&project.out), &GenSettings::resolve(&project))
         .into_keys()
         .next()
         .unwrap();
@@ -107,7 +113,7 @@ fn a_release_outlives_the_criteria_it_paid_for_and_ends_with_a_document_edit() {
     };
     assert!(released(&project.out));
     let before = crate::store::read_generation(&project.out);
-    let one = goals::criteria_owed(&Store::load(&project.out))
+    let one = goals::criteria_owed(&Store::load(&project.out), &GenSettings::resolve(&project))
         .into_keys()
         .next()
         .unwrap();

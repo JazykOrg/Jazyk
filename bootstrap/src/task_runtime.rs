@@ -2266,15 +2266,15 @@ pub fn import_evidence(
     let mut ledger = crate::gen::Ledger::load(&store.out);
     let mut count = 0;
     let reference = format!("task:{}", task.id);
-    for row in ledger.requirements.values_mut() {
+    let _scope = crate::store::ReadScope::enter(store);
+    for (rid, row) in ledger.requirements.iter_mut() {
         if (row.test.kind == "programmatic" && row.test.run == reference)
             || row
                 .tests
                 .values()
                 .any(|t| t.test.kind == "programmatic" && t.test.run == reference)
         {
-            let files = crate::gen::hash_implementing(&store.out, gs, &row.files);
-            crate::verify::rebaseline_files(row, files);
+            crate::verify::rebaseline(store, gs, rid, row);
         }
         let mut touched = false;
         for test in row

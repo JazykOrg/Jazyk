@@ -3,8 +3,9 @@
 // Mirrors docs/compiler/trace.md#status.
 use super::authority::{outcome, Suggestion};
 use super::change::is_under;
-use super::items::{fold, place, Link};
+use super::items::{fold, place, Link, LinkTest};
 use super::world::{Doc, Part, World};
+use crate::gen::GenSettings;
 use crate::model::hash_hex;
 use crate::vfs::VPathExt;
 use std::collections::BTreeMap;
@@ -84,6 +85,19 @@ pub struct Bound {
     pub files: Vec<String>,
     // The path, the test's name, and the last verdict.
     pub tests: Vec<(String, String, String)>,
+}
+
+// One test a ledger row ran, with what it stood on then.
+#[derive(Clone, Debug)]
+pub struct Run {
+    set: usize,
+    name: String,
+    verdict: String,
+    hash: String,
+    // The files the row judged, as the ledger writes them, and their hash.
+    files: Vec<String>,
+    files_hash: String,
+    at: Option<String>,
 }
 
 // Who covers a piece of intent or a file.
@@ -354,26 +368,93 @@ impl World {
 
     // ---- the ledger ----
 
-    pub(super) fn read_ledger(&self, set: usize) -> Vec<Bound> {
-        let view = &self.sets[set];
-        let ledger = crate::gen::Ledger::load(view.out());
-        if ledger.requirements.is_empty() {
-            return Vec::new();
-        }
-        let gs = crate::gen::GenSettings::resolve(&view.project);
-        // The ledger's paths are relative to the deliverable.
+    // A path of a set's ledger, relative to the project instead of the deliverable.
+    fn deliverable_file(&self, gs: &GenSettings, path: &str) -> String {
         let base = gs
             .deliverable
             .strip_prefix(&self.root)
             .map(|p| p.to_string_lossy().replace('\\', "/"))
             .unwrap_or_default();
-        let relative = |path: &str| {
-            let path = path.trim_start_matches("./");
-            match base.trim_matches(['.', '/']) {
-                "" => path.to_string(),
-                base => format!("{base}/{path}"),
-            }
+        let path = path.trim_start_matches("./");
+        match base.trim_matches(['.', '/']) {
+            "" => path.to_string(),
+            base => format!("{base}/{path}"),
+        }
+    }
+
+    // A link's test and what it said last: the ledger's run over the files as they are
+    // now, else what the agent reported. The result and who ran it.
+    // Mirrors docs/compiler/trace.md#what-a-link-settles.
+    pub fn result_of(&self, test: &LinkTest) -> (Option<String>, Option<String>) {
+        let told = || (test.result.clone(), test.source.clone());
+        let Some(name) = test.name.as_deref() else {
+            return told();
         };
+        // A runner's name can carry the module path the agent left out.
+        let same = |a: &str, b: &str| {
+            a == b || a.ends_with(&format!("::{b}")) || b.ends_with(&format!("::{a}"))
+        };
+        let latest = self
+            .runs()
+            .get(&test.path)
+            .into_iter()
+            .flatten()
+            .filter(|run| same(&run.name, name) && self.is_fresh(&test.path, run))
+            .max_by(|a, b| a.at.cmp(&b.at));
+        match latest {
+            Some(run) => (Some(run.verdict.clone()), Some("jazyk".into())),
+            None => told(),
+        }
+    }
+
+    fn is_fresh(&self, path: &str, run: &Run) -> bool {
+        let view = &self.sets[run.set];
+        let gs = GenSettings::resolve(&view.project);
+        crate::gen::hash_file(&self.root.join(path)) == run.hash
+            && crate::gen::hash_implementing_in(view.ledger(), &gs, &run.files) == run.files_hash
+    }
+
+    fn runs(&self) -> &std::collections::HashMap<String, Vec<Run>> {
+        self.runs.get_or_init(|| {
+            let mut runs: std::collections::HashMap<String, Vec<Run>> = Default::default();
+            for (set, view) in self.sets.iter().enumerate() {
+                let gs = GenSettings::resolve(&view.project);
+                for row in view.ledger().requirements.values() {
+                    let headline = (&row.test, &row.verdict, &row.hashes.test, &row.last_run);
+                    let criteria = row
+                        .tests
+                        .values()
+                        .map(|t| (&t.test, &t.verdict, &t.test_hash, &t.last_run));
+                    for (test, verdict, hash, at) in std::iter::once(headline).chain(criteria) {
+                        if test.kind == "llm" || !matches!(verdict.as_str(), "pass" | "fail") {
+                            continue;
+                        }
+                        runs.entry(self.deliverable_file(&gs, &test.artifact))
+                            .or_default()
+                            .push(Run {
+                                set,
+                                name: test.name.clone(),
+                                verdict: verdict.clone(),
+                                hash: hash.clone(),
+                                files: row.files.clone(),
+                                files_hash: row.hashes.files.clone(),
+                                at: at.clone(),
+                            });
+                    }
+                }
+            }
+            runs
+        })
+    }
+
+    pub(super) fn read_ledger(&self, set: usize) -> Vec<Bound> {
+        let view = &self.sets[set];
+        let ledger = view.ledger();
+        if ledger.requirements.is_empty() {
+            return Vec::new();
+        }
+        let gs = GenSettings::resolve(&view.project);
+        let relative = |path: &str| self.deliverable_file(&gs, path);
         ledger
             .requirements
             .iter()
@@ -406,7 +487,7 @@ impl World {
                     Status::CodeGone
                 } else if restated || intent == Intent::Changed {
                     Status::IntentChanged
-                } else if crate::gen::hash_implementing(view.out(), &gs, &row.files)
+                } else if crate::gen::hash_implementing_in(ledger, &gs, &row.files)
                     != row.hashes.files
                 {
                     Status::CodeChanged

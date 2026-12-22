@@ -1,6 +1,7 @@
 mod annotations;
 mod document;
 mod navigation;
+mod trace;
 
 use super::document::{occurrences, path_to_uri, section_anchor, section_lead, uri_to_path};
 use super::*;
@@ -29,6 +30,8 @@ fn lsp_at(root: std::path::PathBuf, out: std::path::PathBuf, store: Store) -> Ls
             opts: Default::default(),
             running: None,
         },
+        reading: Default::default(),
+        fetches: Vec::new(),
     }
 }
 

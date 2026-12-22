@@ -577,6 +577,11 @@ field by field:
 - Fields only one side changed take that side.
 - Lists that are sets (`aliases`, `entities`, `members`) take the union.
 - A ledger row takes the side with the newer verdict (`lastRun`).
+- A [link](./trace.md#links) keeps the files, the tests, and the `refines` of both sides,
+  and a [component](./trace.md#components) the paths of both. What one side removed and
+  the other left alone stays removed. Where both sides recorded a different hash, the
+  current branch's stays. If it no longer fits the merged text or code, the link reads
+  `intent-changed` or `code-changed` like after any other edit.
 - A decision both sides changed differently keeps the current branch's value. A
   decision whose hashes no longer match the merged graph simply lapses, and its
   question comes back.

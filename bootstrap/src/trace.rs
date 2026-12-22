@@ -14,15 +14,21 @@ mod query;
 mod report;
 mod resolve;
 mod rewrites;
+mod settled;
+#[cfg(not(target_arch = "wasm32"))]
+mod surface;
 mod sync;
 mod world;
 
 pub use authority::{suggest_edit, suggest_text, RULE as SUGGESTION};
 pub use components::mapped_code;
-pub use items::named_nodes;
+pub use items::{named_nodes, Link};
 pub use lists::{all_follow_ups, dismiss, follow_ups};
 pub use meters::meters;
 pub use query::trace;
+pub use settled::{linked_paths, settled, Linked, Settled};
+#[cfg(not(target_arch = "wasm32"))]
+pub use surface::{surface, Mark, ShownComponent, ShownLink, Spot, Surface};
 pub use sync::{sync, wrote};
 pub use world::{At, Refusal, World};
 
@@ -35,4 +41,4 @@ pub(crate) const TEXT: crate::payload::Fragments =
     )));
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

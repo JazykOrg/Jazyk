@@ -24,9 +24,17 @@ pub fn awaits_answer(store: &Store, rid: &str) -> bool {
     })
 }
 
-pub fn criteria_owed(store: &Store) -> BTreeMap<String, Vec<(String, &'static str)>> {
+pub fn criteria_owed(
+    store: &Store,
+    gs: &GenSettings,
+) -> BTreeMap<String, Vec<(String, &'static str)>> {
+    let settled = crate::trace::settled(store, gs);
     let mut out: BTreeMap<String, Vec<(String, &'static str)>> = BTreeMap::new();
     for (rid, r) in &store.graph.requirements {
+        // Nothing will bind it (docs/compiler/trace.md#what-a-link-settles).
+        if settled.contains_key(rid) {
+            continue;
+        }
         let Some(first) = r.entities.first() else {
             continue;
         };
@@ -72,7 +80,7 @@ impl GoalKind for DeriveCriteria {
             return Vec::new();
         }
         let mut out = Vec::new();
-        for (entity, reqs) in criteria_owed(store) {
+        for (entity, reqs) in criteria_owed(store, gen) {
             let none = reqs.iter().filter(|(_, why)| *why == "none").count();
             let revised = reqs.len() - none;
             let none_ids: Vec<&str> = reqs

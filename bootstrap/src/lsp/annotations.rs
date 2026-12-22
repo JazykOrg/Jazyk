@@ -53,6 +53,7 @@ impl Lsp {
                 "command": {"title": title, "command": "jazyk.openRequirement", "arguments": [rid]}
             })));
         }
+        lenses.extend(self.link_lenses(&doc));
         // A section whose text moved since the last build lenses on its heading.
         // Mirrors docs/frontends/lsp.md#capabilities.
         for line in self.changed_sections(&doc, &text) {
@@ -86,7 +87,7 @@ impl Lsp {
         };
         let start = params["range"]["start"]["line"].as_u64().unwrap_or(0) as usize;
         let end = params["range"]["end"]["line"].as_u64().unwrap_or(u64::MAX) as usize;
-        let mut actions: Vec<Value> = Vec::new();
+        let mut actions: Vec<Value> = self.follow_up_actions(&doc, (start, end));
         for (did, d) in &self.store.graph.diagnostics {
             if !crate::diagnostic_locations::visible(d) {
                 continue;
@@ -146,7 +147,7 @@ impl Lsp {
     }
 
     // Each requirement's derived status, reason, and status word. A project-wide
-    // server reads each set's own ledger, loading a set only when it has one.
+    // server reads each set's own ledger and links, loading a set only when it has some.
     // Mirrors docs/consumers/gen.md#status-words.
     fn requirement_statuses(&self) -> HashMap<String, ReqStatus> {
         let mut raw = crate::verify::status_map(&self.store, &self.gen);
@@ -156,7 +157,9 @@ impl Lsp {
                     let Ok(p) = w.resolve(Some(&set.id)) else {
                         continue;
                     };
-                    if crate::gen::Ledger::load(&p.out).requirements.is_empty() {
+                    if crate::gen::Ledger::load(&p.out).requirements.is_empty()
+                        && crate::trace::linked_paths(&self.root, &p.out).is_empty()
+                    {
                         continue;
                     }
                     let store = Store::load(&p.out);
@@ -231,11 +234,11 @@ impl Lsp {
         let to = at(&params["range"]["end"], usize::MAX);
         let text = self.doc_text(&doc);
         let statuses = self.requirement_statuses();
-        // A project that never generated has nothing to tell apart: every hint would
-        // read `not built`. Only questions show there.
-        let built = statuses
-            .values()
-            .any(|s| !(s.status == "missing" && s.reason == "not-generated"));
+        // A project that never generated would read `not built` at every hint. Only
+        // questions and linked requirements show there.
+        let built = statuses.values().any(|s| {
+            s.status != "linked" && !(s.status == "missing" && s.reason == "not-generated")
+        });
         let mut hints: Vec<Value> = Vec::new();
         for (rid, (_, _, el, ec)) in self.located_requirements(&doc, &text) {
             if (el, ec) < from || (el, ec) > to {

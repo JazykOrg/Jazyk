@@ -195,6 +195,10 @@ The goal exists exactly while the row is absent or stale and disappears the mome
 current row lands. A requirement that left the graph derives nothing: its row is
 [pruned](./gen.md#deletion-prunes-the-ledger), never bound.
 
+A requirement that a [link settles](../compiler/trace.md#what-a-link-settles) derives
+nothing either, whatever its row says: an agent already joined it to the code.
+`begin_binding` still takes it when somebody asks for a recorded test.
+
 A `bind` goal sits in the ledger tier (tier 4): it becomes ready when the sections the
 requirement is quoted from are extracted, so the statement reflects the documents before
 a test encodes it ([readiness](../compiler/reconciler.md#readiness)). Batches group by locality:
@@ -245,8 +249,9 @@ derives no `generate` goal.
 
 ## The unclaimed report
 
-The inverse of coverage. Every binding names its files; the deliverable files named
-by no binding are unclaimed: behavior the code carries that no requirement describes.
+The inverse of coverage. Every binding names its files, and so does every
+[link](../compiler/trace.md#links); the deliverable files named by neither are
+unclaimed: behavior the code carries that no requirement describes.
 
 - The scope is the set's [`source`](../compiler/project-settings.md#generation)
   selection minus the files any set claims as documents and the standard exclusions.
@@ -256,7 +261,8 @@ by no binding are unclaimed: behavior the code carries that no requirement descr
 - The report surfaces in `jazyk status`, in the [GUI](../frontends/gui.md), in the
   whole-build report, and in `monitor` and `await_changes` payloads.
 - It is the worklist [decompilation](./decompile.md) consumes: unclaimed territory is
-  exactly what has no docs yet.
+  exactly what has no docs yet. A [component](../compiler/trace.md#components) that maps
+  a folder says who owns it, not what it does, so its files stay on the list.
 - Its per-entity slice is the `files` part of the
   [unattached remainder](./gen.md#the-unattached-remainder) generation measures.
 

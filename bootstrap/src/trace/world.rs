@@ -4,9 +4,10 @@ use super::change::{self, Baseline, Change, How, Said};
 use super::components::Component;
 use super::files;
 use super::items::{self, fold, Link, Mapping};
-use super::links::{Bound, State};
+use super::links::{Bound, Run, State};
 use super::TEXT;
 use crate::document_sets::{included, Workspace};
+use crate::gen::Ledger;
 use crate::md;
 use crate::model::{hash_hex, Section};
 use crate::project::Project;
@@ -178,9 +179,30 @@ pub struct SetView {
     // The sections somebody marked as stating nothing to implement. An edit takes the
     // mark away until the next extraction, and an introduction stays one.
     pub quiet: BTreeSet<String>,
+    ledger: OnceCell<Rc<Ledger>>,
 }
 
 impl SetView {
+    // A set with nothing read beside its graph.
+    pub fn of(project: Project, store: Store) -> SetView {
+        SetView {
+            id: project.set_id.clone().unwrap_or_default(),
+            name: project.set_name.clone().unwrap_or_default(),
+            store,
+            links: BTreeMap::new(),
+            mappings: BTreeMap::new(),
+            bound: Vec::new(),
+            quiet: BTreeSet::new(),
+            ledger: OnceCell::new(),
+            project,
+        }
+    }
+
+    pub fn ledger(&self) -> &Ledger {
+        self.ledger
+            .get_or_init(|| Rc::new(Ledger::load(self.out())))
+    }
+
     pub fn out(&self) -> &Path {
         &self.project.out
     }
@@ -210,9 +232,41 @@ pub struct World {
     pub(super) name_words: OnceCell<HashMap<String, Vec<(String, bool)>>>,
     // The Markdown links between sections, from and to.
     pub(super) prose_links: OnceCell<Vec<(String, String)>>,
+    // The tests the ledgers ran, by their files.
+    pub(super) runs: OnceCell<HashMap<String, Vec<Run>>>,
 }
 
 impl World {
+    // What links alone need: no change, no baseline, and no ledger read before a link
+    // asks for one of its tests.
+    pub fn bare(
+        root: PathBuf,
+        sets: Vec<SetView>,
+        docs: BTreeMap<String, Doc>,
+        files: BTreeSet<String>,
+    ) -> World {
+        World {
+            root,
+            sets,
+            docs,
+            files,
+            change: Change::default(),
+            baseline: None,
+            fresh: false,
+            hashes: Default::default(),
+            states: Default::default(),
+            by_hash: Default::default(),
+            by_section: Default::default(),
+            component_list: Default::default(),
+            owners: Default::default(),
+            names: Default::default(),
+            path_ends: Default::default(),
+            name_words: Default::default(),
+            prose_links: Default::default(),
+            runs: Default::default(),
+        }
+    }
+
     pub fn load(at: &At) -> Result<World, Refusal> {
         let mut sets = open_sets(at)?;
         let docs = read_docs(&mut sets);
@@ -323,23 +377,11 @@ impl World {
             set.mappings = items::load_mappings(set.out()).0;
         }
         let mut world = World {
-            root: at.root.to_path_buf(),
-            sets,
-            docs,
-            files: sources,
             change,
             baseline,
             fresh,
             hashes,
-            states: Default::default(),
-            by_hash: Default::default(),
-            by_section: Default::default(),
-            component_list: Default::default(),
-            owners: Default::default(),
-            names: Default::default(),
-            path_ends: Default::default(),
-            name_words: Default::default(),
-            prose_links: Default::default(),
+            ..World::bare(at.root.to_path_buf(), sets, docs, sources)
         };
         for i in 0..world.sets.len() {
             world.sets[i].bound = world.read_ledger(i);
@@ -479,15 +521,9 @@ fn open_sets(at: &At) -> Result<Vec<SetView>, Refusal> {
     }
     Ok(projects
         .into_iter()
-        .map(|project| SetView {
-            id: project.set_id.clone().unwrap_or_default(),
-            name: project.set_name.clone().unwrap_or_default(),
-            store: Store::load(&project.out),
-            links: BTreeMap::new(),
-            mappings: BTreeMap::new(),
-            bound: Vec::new(),
-            quiet: BTreeSet::new(),
-            project,
+        .map(|project| {
+            let store = Store::load(&project.out);
+            SetView::of(project, store)
         })
         .collect())
 }

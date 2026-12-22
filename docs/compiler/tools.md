@@ -828,7 +828,8 @@ tools; jazyk holds the ledger. These tools never mutate the graph.
   works per entity and a session once bound an entity's rows by hand to make its task
   useful): requirements owing a binding, the targets of the open
   [`bind`](./goals/bind.md) goals, with a deterministic `reason` from
-  [when binding runs](../consumers/bind.md#when-binding-runs).
+  [when binding runs](../consumers/bind.md#when-binding-runs). Requirements that a
+  [link settles](./trace.md#what-a-link-settles) are not listed.
 - `begin_binding({requirement, deferInstructions?})`: the package for one requirement: the instructions
   (the [bind contract](../consumers/bind.md#the-bind-goal): search before write, both
   directions get a test, the two test kinds, falsifiability, the naming scheme), the
@@ -892,7 +893,9 @@ only the ledger, never the graph.
   `test-changed`, `code-changed`, `runner-failed`). A `failing` row is a finding for
   the author, never a reason: it is listed again only when its test or files change
   ([created when](./goals/verify.md#created-when)). Requirements the graph holds but the
-  ledger does not appear as `missing`, so ungenerated work is never silent. Rows whose
+  ledger does not appear as `missing`, so ungenerated work is never silent. A
+  requirement that a [link settles](./trace.md#what-a-link-settles) reads `linked` and
+  is listed only under `filter: all`. Rows whose
   requirement left the graph are not listed: they are not work, and the next
   `record_generation` [prunes them](../consumers/gen.md#deletion-prunes-the-ledger).
   Deterministic; no model involved.

@@ -411,8 +411,34 @@ reads as a link on its requirement. It is projected on every read and never copi
   whose requirement changed reads `intent-changed`, one whose files changed reads
   `code-changed`.
 - `confirm` and `unlink` do not change ledger rows. `bind`, `generate`, and `verify` do.
-- A requirement that a current link covers needs no `bind`
-  ([bind](./goals/bind.md)).
+
+### What a link settles
+
+A link also stands in for a ledger row. A link that names files or tests and reads
+`current` or `code-changed` settles the requirements it [covers](#coverage).
+
+- They open no [`bind`](./goals/bind.md), [`generate`](./goals/generate.md), or
+  [`derive-criteria`](./goals/derive-criteria.md) goal.
+- A requirement without a current row reads `linked`
+  ([derived status](../consumers/gen.md#status-is-derived-never-stored)).
+- An entity whose requirements are all settled opens no `generate` goal. An entity that
+  was generated before opens none for requirements that were added or reworded since,
+  while links settle those.
+- A file or test that a link names is not
+  [unclaimed](../consumers/bind.md#the-unclaimed-report).
+- When the text changes, the link settles nothing until it is
+  [confirmed](#confirming) again.
+
+A current row keeps its own status, because Jazyk ran its tests. A row that waited for
+an implementation reads `unverified` once a link names one, so its test runs again. That
+run records the link's files in the row.
+
+A test of a link that the ledger holds too, with the same file and name, shows the
+result of the ledger's last run over the file as it is now, with the source `jazyk`.
+Otherwise it shows what the agent reported.
+
+Somebody can still bind or generate a settled requirement by name. `begin_binding` takes
+any requirement, and `jazyk gen <entity> --force` generates any entity.
 
 ## Several document sets
 

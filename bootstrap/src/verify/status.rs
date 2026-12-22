@@ -1,4 +1,5 @@
 use super::*;
+use crate::trace::{settled, Linked};
 
 // Derived status, first match wins. Mirrors
 // docs/consumers/gen.md#status-is-derived-never-stored.
@@ -46,7 +47,7 @@ pub fn status_with(
     }
     // Implementing files alone: a rebuilt artifact among the files is not a code change
     // (docs/consumers/gen.md#status-is-derived-never-stored).
-    if crate::gen::hash_implementing(&store.out, gs, &row.files) != row.hashes.files {
+    if crate::gen::hash_implementing_in(ledger, gs, &row.files) != row.hashes.files {
         return ("stale-code".into(), "code-changed".into());
     }
     for cid in store.criteria_of(rid) {
@@ -131,6 +132,63 @@ pub fn status_with(
     }
 }
 
+// The status of a requirement: its row's while the row is current, else what the link
+// that settles it says, else the row's or the missing row's.
+// Mirrors docs/consumers/gen.md#status-is-derived-never-stored.
+pub fn status_beside(
+    store: &Store,
+    rid: &str,
+    row: Option<&ReqRow>,
+    gs: &GenSettings,
+    ledger: &Ledger,
+    linked: Option<&Linked>,
+) -> (String, String) {
+    let own = |row: &ReqRow| status_with(store, rid, row, gs, ledger);
+    let Some(link) = linked else {
+        return match row {
+            Some(row) => own(row),
+            None => ("missing".into(), "not-generated".into()),
+        };
+    };
+    match row.filter(|row| crate::bind::is_bound(store, gs, rid, row, ledger)) {
+        // The row waited for an implementation, and the link names one: its test says
+        // whether that is so.
+        Some(row) => match own(row) {
+            (status, _) if status == "unimplemented" && !adopted(gs, row, link).is_empty() => {
+                ("unverified".into(), "linked".into())
+            }
+            status => status,
+        },
+        None => ("linked".into(), link.reason().into()),
+    }
+}
+
+// The files a run records in a row that names none: those of the link, as far as they
+// are implementation.
+fn adopted(gs: &GenSettings, row: &ReqRow, link: &Linked) -> Vec<String> {
+    let is_test = |file: &String| {
+        row.test.artifact == *file || row.tests.values().any(|t| t.test.artifact == *file)
+    };
+    link.files
+        .iter()
+        .filter(|file| !is_test(file) && gs.allows_source(file))
+        .cloned()
+        .collect()
+}
+
+// Bring a row's files hash to the disk before a verdict lands on it. A row without
+// files takes those of the link that settles its requirement, so the verdict is about
+// them. Mirrors docs/compiler/trace.md#what-a-link-settles.
+pub(crate) fn rebaseline(store: &Store, gs: &GenSettings, rid: &str, row: &mut ReqRow) {
+    if row.files.is_empty() {
+        if let Some(link) = settled(store, gs).get(store.resolve_id(rid)) {
+            row.files = adopted(gs, row, link);
+        }
+    }
+    let files = crate::gen::hash_implementing(&store.out, gs, &row.files);
+    rebaseline_files(row, files);
+}
+
 // Whether a test artifact carries the declared test name. An empty name matches
 // nothing: a row without one names no test.
 pub(crate) fn artifact_names(artifact: &std::path::Path, name: &str) -> bool {
@@ -200,6 +258,10 @@ pub fn repair_for(status: &str, reason: &str, rid: &str, entity: &str) -> String
                 env!("OUT_DIR"),
                 "/payloads/goals/prompts/inline/verify-status/the-last-run-could-not-execute-the-ad871.md"
             )),
+            rid
+        ),
+        ("unverified", "linked") => format!(
+            "a link names its implementation now; run its test: `jazyk test {}`",
             rid
         ),
         ("unverified", _) => format!("never run; `jazyk test {}`", rid),
@@ -279,6 +341,7 @@ pub fn pending(
     entity: Option<&str>,
 ) -> Vec<Value> {
     let ledger = Ledger::load(&store.out);
+    let links = settled(store, gs);
     let mut out = Vec::new();
     for (rid, row) in &ledger.requirements {
         if let Some(ent) = entity {
@@ -286,7 +349,8 @@ pub fn pending(
                 continue;
             }
         }
-        let (status, reason) = status_with(store, rid, row, gs, &ledger);
+        let linked = links.get(store.resolve_id(rid));
+        let (status, reason) = status_beside(store, rid, Some(row), gs, &ledger, linked);
         // A row whose requirement left the graph is not work: no repair applies, and
         // the next record_generation prunes it. Listing it as actionable is a livelock
         // (docs/consumers/gen.md#deletion-prunes-the-ledger).
@@ -295,6 +359,8 @@ pub fn pending(
         }
         let actionable = match filter.unwrap_or("stale") {
             "all" => true,
+            // An agent joined it to the code: nothing here is left to do.
+            _ if status == "linked" => false,
             "failing" => status == "failing",
             "runnable" => status != "verified" && status != "unimplemented" && status != "partial",
             // Default: everything that needs a verifier's hand. Verified rows are
@@ -345,31 +411,44 @@ pub fn pending(
         if matches!(filter, Some("failing")) {
             continue;
         }
-        out.push(json!({
+        let linked = links.get(rid);
+        if linked.is_some() && filter != Some("all") {
+            continue;
+        }
+        let (status, reason) = status_beside(store, rid, None, gs, &ledger, linked);
+        let mut item = json!({
             "requirement": rid,
             "entity": owner,
-            "status": "missing",
-            "reason": "not-generated",
-            "repair": repair_for("missing", "not-generated", rid, &owner),
+            "status": status,
+            "reason": reason,
+            "repair": repair_for(&status, &reason, rid, &owner),
             "test": Value::Null,
             "lastVerdict": "none",
-        }));
+        });
+        if let Some(link) = linked {
+            item["link"] = json!(link.link);
+        }
+        out.push(item);
     }
     out
 }
 
 // The reader-facing word for a requirement, first match wins: an open question,
-// then failing, stale, verified, and everything else not built.
+// then failing, stale, verified, linked, and everything else not built.
 // Mirrors docs/consumers/gen.md#status-words.
 pub fn status_word(status: &str, reason: &str, question: bool) -> &'static str {
     if question {
         "question"
-    } else if matches!(status, "failing" | "partial") {
+    } else if matches!(status, "failing" | "partial")
+        || (status == "linked" && reason == "test-failed")
+    {
         "failing"
     } else if status.starts_with("stale-") || (status == "missing" && reason == "artifact-gone") {
         "stale"
     } else if status == "verified" {
         "verified"
+    } else if status == "linked" {
+        "linked"
     } else {
         "not built"
     }
@@ -393,9 +472,11 @@ pub fn questioned(store: &Store) -> std::collections::BTreeSet<String> {
 }
 
 // One status entry per graph requirement, for renderers (viewer, docsgen, LSP hover).
-// Requirements without a ledger row read missing/not-generated.
+// Without a ledger row a requirement reads what its link says, else
+// missing/not-generated.
 pub fn status_map(store: &Store, gs: &GenSettings) -> std::collections::BTreeMap<String, Value> {
     let ledger = Ledger::load(&store.out);
+    let links = settled(store, gs);
     let mut out = std::collections::BTreeMap::new();
     let project_root = crate::project::find_root(&store.out);
     let project_path = |test: &crate::gen::TestRef| {
@@ -407,9 +488,21 @@ pub fn status_map(store: &Store, gs: &GenSettings) -> std::collections::BTreeMap
         })
     };
     for rid in store.graph.requirements.keys() {
-        let entry = match ledger.requirements.get(rid) {
-            Some(row) => {
-                let (status, reason) = status_with(store, rid, row, gs, &ledger);
+        let row = ledger.requirements.get(rid);
+        let linked = links.get(rid);
+        let (status, reason) = status_beside(store, rid, row, gs, &ledger, linked);
+        let entry = match (row, linked) {
+            (_, Some(link)) if status == "linked" => json!({
+                "status": status,
+                "reason": reason,
+                "repair": "",
+                "link": link.link,
+                "files": link.files,
+                "tests": link.tests.iter().map(|t| json!({
+                    "path": t.path, "name": t.name, "result": t.result,
+                })).collect::<Vec<_>>(),
+            }),
+            (Some(row), _) => {
                 json!({
                     "status": status,
                     "reason": reason,
@@ -436,10 +529,10 @@ pub fn status_map(store: &Store, gs: &GenSettings) -> std::collections::BTreeMap
                     "sites": row.sites.iter().map(|s| json!({ "file": s.file, "line": s.line })).collect::<Vec<_>>(),
                 })
             }
-            None => json!({
-                "status": "missing",
-                "reason": "not-generated",
-                "repair": repair_for("missing", "not-generated", rid, ""),
+            (None, _) => json!({
+                "status": status,
+                "reason": reason,
+                "repair": repair_for(&status, &reason, rid, ""),
             }),
         };
         out.insert(rid.clone(), entry);

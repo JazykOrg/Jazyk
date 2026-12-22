@@ -11,6 +11,7 @@ pub mod docs;
 pub mod facts;
 pub mod find;
 pub mod inbox;
+pub mod links;
 pub mod outfiles;
 pub mod overview;
 pub mod product;

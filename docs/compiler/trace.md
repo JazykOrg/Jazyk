@@ -497,6 +497,9 @@ A design sentence that names a source path in a code span is a candidate mapping
 - The path resolves against the project root, then against the document's folder, then as
   the unique folder or file whose path ends in it. `calendar/` resolves to
   `src/calendar/`.
+- A file, and a path that resolves by its end, count when the sentence starts with them.
+  Further on they are only mentioned.
+- A folder that holds several documents and no source file beside them is no candidate.
 - The component is the entity named like the heading, else the entity the sentence is
   about, else the section itself. A sentence is about an entity when it starts with its name
   or names it right after the path, e.g. "`calendar/` holds the Calendar". An entity it
@@ -504,7 +507,8 @@ A design sentence that names a source path in a code span is a candidate mapping
 - A resolved path that no mapping confirms opens
   [`unmapped-component`](./follow-ups.md#architecture). `sync` confirms it.
 - A path that starts with an existing top-level folder and does not resolve opens
-  `stated-path-missing`. So does a mapping that matches no file.
+  `stated-path-missing`, unless a set selects it as a document. So does a mapping that
+  matches no file.
 
 ### Architecture guidance
 

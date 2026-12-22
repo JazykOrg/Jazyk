@@ -3,7 +3,8 @@
 use super::change::is_under;
 use super::files::{folder, folders, nearest};
 use super::items::place;
-use super::world::{Part, World};
+use super::world::{Part, SetView, World};
+use crate::document_sets::included;
 use crate::project::glob_match;
 use crate::store::Store;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -363,8 +364,7 @@ impl World {
         for (doc, d) in &self.docs {
             for part in d.parts.iter().filter(|p| p.raw.contains(name)) {
                 let named = code_spans(&part.raw).into_iter().any(|span| {
-                    span == name
-                        || matches!(self.resolve_path(doc, span), Resolved::Found(p) if p == path)
+                    span == name || self.resolve_path(doc, span).path().as_deref() == Some(path)
                 });
                 if named {
                     out.push(place(doc, Some(&part.section)));
@@ -378,7 +378,7 @@ impl World {
     pub fn files_named_at(&self, doc: &str, part: &Part) -> BTreeSet<String> {
         let mut out = BTreeSet::new();
         for span in part.sentences.iter().flat_map(|s| code_spans(s)) {
-            if let Resolved::Found(path) = self.resolve_path(doc, span) {
+            if let Some(path) = self.resolve_path(doc, span).path() {
                 out.insert(path);
             } else if let Some(paths) = self.by_last_segment().get(span) {
                 out.extend(paths.iter().filter(|_| paths.len() == 1).cloned());
@@ -394,20 +394,21 @@ impl World {
             for part in &d.parts {
                 for sentence in &part.sentences {
                     for span in code_spans(sentence) {
+                        let leads = sentence
+                            .trim_start_matches(['|', ' ', '*', '-'])
+                            .starts_with(&format!("`{span}`"));
+                        // A folder named in full is where something lives. A file, and the
+                        // end of a path, are only mentioned unless the sentence starts with
+                        // them.
                         let found = match self.resolve_path(doc, span) {
-                            Resolved::Other => continue,
                             Resolved::Missing => None,
-                            // A file a sentence mentions in passing is a reference. One it
-                            // starts with is what the sentence describes.
-                            Resolved::Found(path) if !path.ends_with('/') => {
-                                let start = sentence.trim_start_matches(['|', ' ', '*', '-']);
-                                if !start.starts_with(&format!("`{span}`")) {
-                                    continue;
-                                }
-                                Some(path)
-                            }
-                            Resolved::Found(path) => Some(path),
+                            Resolved::Found(path) if leads || path.ends_with('/') => Some(path),
+                            Resolved::Ends(path) if leads => Some(path),
+                            _ => continue,
                         };
+                        if found.as_deref().is_some_and(|p| self.holds_documents(p)) {
+                            continue;
+                        }
                         if out.iter().any(|s| {
                             s.doc == *doc
                                 && s.section == part.section
@@ -435,6 +436,18 @@ impl World {
             }
         }
         out
+    }
+
+    // Whether a folder is one of documents: several right in it, and no source file beside
+    // them.
+    fn holds_documents(&self, path: &str) -> bool {
+        let Some(top) = path.strip_suffix('/') else {
+            return false;
+        };
+        let inside = |f: &&String| f.starts_with(path);
+        let mut files = self.files.range(path.to_string()..).take_while(inside);
+        self.docs.keys().filter(|doc| folder(doc) == top).count() > 1
+            && !files.any(|f| folder(f) == top)
     }
 
     // The entity a sentence gives a path to: the one it starts with, else the one it names
@@ -534,10 +547,12 @@ impl World {
         if ends.len() == 1 {
             return ends
                 .pop_first()
-                .map_or(Resolved::Other, |p| Resolved::Found(p.clone()));
+                .map_or(Resolved::Other, |p| Resolved::Ends(p.clone()));
         }
         // Something else on disk answers to it: a document, an asset, an ignored folder.
-        if self.exists_at_all(bare) || !ends.is_empty() {
+        // Or it would be a document.
+        let documents = |view: &SetView| included(&view.project.docs_glob, bare);
+        if !ends.is_empty() || self.exists_at_all(bare) || self.sets.iter().any(documents) {
             return Resolved::Other;
         }
         // A path is one the project lost only when it starts in a source folder it has.
@@ -688,11 +703,24 @@ pub struct Stated {
     pub component: String,
 }
 
+// What a code span names. The path of a folder ends in `/`.
 enum Resolved {
+    // By its path from the root or from the document's folder.
     Found(String),
+    // The only one whose path ends in it.
+    Ends(String),
     Missing,
     // Not a source path at all.
     Other,
+}
+
+impl Resolved {
+    fn path(self) -> Option<String> {
+        match self {
+            Resolved::Found(path) | Resolved::Ends(path) => Some(path),
+            Resolved::Missing | Resolved::Other => None,
+        }
+    }
 }
 
 pub(super) fn code_spans(sentence: &str) -> impl Iterator<Item = &str> {

@@ -792,6 +792,34 @@ fn a_component_owns_the_code_its_design_names() {
 }
 
 #[test]
+fn only_a_path_a_sentence_is_about_is_a_component() {
+    let s = Sample::new("stated-paths");
+    s.write("docs/examples/run.py", "print('hi')\n");
+    s.write(
+        "docs/architecture.md",
+        "# Architecture\n\n## Files\n\n\
+         An export copies `calendar/` and all pages below `docs/`.\n\
+         `docs/old.md` was one of them.\n\n\
+         ## Mail\n\nThe module that sends invitations lives in `src/mail/`.\n",
+    );
+    let stated = |s: &Sample| -> Vec<String> {
+        let kinds = ["unmapped-component", "stated-path-missing"];
+        let v = s.follow_ups(json!({"scope": "project", "kinds": kinds}));
+        ids(&v["items"])
+    };
+    // The end of a path in passing, a folder of documents, and a document name no code.
+    let mail = "f:unmapped-component:docs/architecture.md#/architecture/mail";
+    assert_eq!(stated(&s), [mail]);
+    s.edit(
+        "docs/architecture.md",
+        "`docs/old.md` was one of them.",
+        "`docs/examples/walk.py` was one of them.",
+    );
+    let files = "f:stated-path-missing:docs/architecture.md#/architecture/files";
+    assert_eq!(stated(&s), [files, mail]);
+}
+
+#[test]
 fn a_section_mapping_becomes_the_entity_of_its_name() {
     let s = Sample::new("entity");
     s.sync(json!({"components":

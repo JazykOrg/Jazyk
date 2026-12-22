@@ -7,7 +7,7 @@ This is a fragment bundle: marker names are selected by code, not a sequence of 
 every proposal decided: place_anchor or orphan_anchor staged for each
 
 <!-- reconcile-section -->
-a coverage mark staged or recorded; stale anchors addressed; every covered claim honest; every + line accounted for
+a coverage mark staged or recorded; stale anchors addressed; every covered claim honest; every added or changed sentence accounted for
 
 <!-- rejudge-pair -->
 a verdict for the pair in evidence; for an acting verdict, the mutation or diagnostic that carried it

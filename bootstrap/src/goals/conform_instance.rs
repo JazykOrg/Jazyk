@@ -204,6 +204,7 @@ impl GoalKind for ConformInstance {
                     clear_parent,
                     set_attributes,
                     add_attributes,
+                    remove_attributes,
                     provenance,
                     ..
                 } => {
@@ -217,6 +218,7 @@ impl GoalKind for ConformInstance {
                         && !clear_parent
                         && set_attributes.is_none()
                         && add_attributes.is_empty()
+                        && remove_attributes.is_empty()
                         && provenance.is_none();
                     let on_type = ty
                         .as_deref()

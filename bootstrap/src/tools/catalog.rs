@@ -137,7 +137,8 @@ pub fn catalog() -> Vec<ToolDef> {
                     "remove_parent": {"type": "boolean"},
                     "stereotype": {"type": "string"},
                     "parent": {"type": "string"},
-                    "attributes": {"type": "array", "items": attribute_schema()}
+                    "attributes": {"type": "array", "items": attribute_schema()},
+                    "remove_attributes": {"type": "array", "items": {"type": "string"}}
                 }),
                 &["id"],
             ),

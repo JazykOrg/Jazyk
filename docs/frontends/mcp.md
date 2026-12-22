@@ -584,14 +584,18 @@ several are open. The compile lifecycle uses the following tools.
   store and `previewGeneration` from that same snapshot after synchronizing pending
   documents in memory. `generation` remains equal to `previewGeneration`. Preview
   synchronization can advance the board generation without advancing the committed
-  store. The default reply is compact: the counts, the batches the scheduler would form
-  (each with its id, its resolved [executor](./acp.md#executors), and its goals as
-  id, kind, target, `mandatory`), one line per ready goal outside a batch under `goals`,
-  which is left out when there is none, and the goals that are not ready summarized by kind and by blocking reason with their ids,
-  never their hints. Past the first six batches only the shape travels: `moreBatches`
-  lists the rest as id, locality, and goal counts by kind, and a blocking reason lists
-  eight ids and a count of the rest, since a 41-batch board once answered with ninety
-  thousand characters. A `countsNote` says which counts include optional goals (`open`,
+  store. The default reply is compact and names the goals the verdict waits for. `batches`
+  holds up to six batches with such a goal, each with its id, its resolved
+  [executor](./acp.md#executors), and its goals as id, kind, target, `mandatory`. `goals`
+  lists the ready ones outside a batch and is left out when there is none. The goals that
+  are not ready are summarized by kind and by blocking reason, never with their hints. A
+  reason names up to eight goals the verdict waits for and counts the rest by kind. The
+  counted ones that wait for other goals share one reason.
+  `moreBatches` lists the next twelve of the other batches, those of the backlog too, as id,
+  locality, and goal counts by kind, and `batchesNote` says how many are left out. A 41-batch
+  board once answered with ninety thousand characters, and a small project with five changed
+  sections named each of its forty open judgments.
+  A `countsNote` says which counts include optional goals (`open`,
   `ready`, `parked`, `failed` are the mandatory ones; `by_class` and `by_kind` include
   both), since a reader once tried to reconcile the block against itself. The counts are the
   ones of the verdict. A goal of the backlog reads `backlog: true` in place of
@@ -609,7 +613,9 @@ several are open. The compile lifecycle uses the following tools.
   [backlog](../compiler/compilation.md#convergence) while judgment or restructuring is
   open. The note then says the rest can wait for a later build. While changed sections wait
   for a release the verdict reads `incomplete`, the counts carry them under `open` and name
-  them as `unread`, and the note says how to approve them. On a board with no mandatory goal
+  them as `unread`, and the note says how to approve them. The reply then names no `next`
+  batch, because a judgment about text that nobody has read yet has to be made again. On a
+  board with no mandatory goal
   that still lists optional batches, the note says how many
   optional goals stay claimable and `next` reads `optional: begin_goals claims <batch>
   or stop here`, since a reader once weighed the verdict against a line inviting a
@@ -695,12 +701,11 @@ several are open. The compile lifecycle uses the following tools.
   leaves the changeset open and names the repair. `opened` names the goals the commit opened.
   More than 5 are counted by kind under `openedByKind` instead, because a commit that reads
   twelve sections opens dozens of judgments and the journal keeps them all. The reply is
-  `{committed, next}`,
-  `next` naming the next ready batch by id with its goals, and a `ratificationNote`
-  when the commit landed derived facts, saying how many ratify goals they opened and
-  that they wait on a human (a session once watched the blocked count climb from 17 to
-  46 across three criteria batches with no word why). The opened goals and the
-  suggested next batch can come from the same board snapshot. A later claim
+  `{committed, next}`, `next` naming the next ready batch by id with its goals, and a
+  `ratificationNote` when the commit landed derived facts, saying how many ratify goals
+  they opened and that they wait on a human (a session once watched the blocked count
+  climb from 17 to 46 across three criteria batches with no word why). The opened goals
+  and the suggested next batch can come from the same board snapshot. A later claim
   checks the current board. `beginNext: true` claims
   that batch in the same call and carries its `instructions` and `package` in the
   reply, saving a round trip per batch; the default reply only names it. A `beganNote`

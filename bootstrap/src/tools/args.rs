@@ -49,6 +49,25 @@ pub(crate) fn normalize_args(args: &Value) -> Value {
     Value::Object(out)
 }
 
+// The fields that go by another name in the reply or the entry an agent copies from, as
+// (tool, the other name, the tool's own). Mirrors docs/compiler/tools.md#validation-and-errors.
+const OTHER_NAMES: [(&str, &str, &str); 3] = [
+    ("place_anchor", "anchor", "id"),
+    ("orphan_anchor", "anchor", "id"),
+    ("set_coverage", "coverage", "state"),
+];
+
+pub(super) fn own_names(tool: &str, args: &mut Value) {
+    let Some(fields) = args.as_object_mut() else {
+        return;
+    };
+    for (_, other, own) in OTHER_NAMES.iter().filter(|(of, _, _)| *of == tool) {
+        if let Some(value) = fields.remove(*other) {
+            fields.entry(*own).or_insert(value);
+        }
+    }
+}
+
 // A fact that arrives with its quote and a derivation both keeps the quote: the one
 // provenance of a stated fact is the sentence that states it. The derivation is
 // dropped and the reply says so. Mirrors docs/compiler/tools.md#validation-and-errors.

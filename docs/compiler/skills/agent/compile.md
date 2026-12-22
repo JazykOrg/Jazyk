@@ -94,7 +94,8 @@ that merely reading this skill enables a build.
    user asked to work the backlog too. A later build takes it.
 6. When you noticed that two documents disagree, leave it as a question with `sync` before
    you stop, and name it in your answer. Nothing else keeps it until somebody works the
-   backlog.
+   backlog. When the documents answer a question that is still open, `dismiss` it and give
+   the sentence that answers it as the reason.
 
 Continue only within the requested compile scope. Use `abandon_goals` to release unfinished
 work when it cannot continue.

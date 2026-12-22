@@ -790,8 +790,42 @@ fn confirm_row(
     confirm_link(world, books, set, &id)
 }
 
+// A linked file that changed since somebody last confirmed its link: its path and hash
+// then, and its path now.
+type Drift = (String, String, String);
+
+// The changed files of a link the change did not record. The hash of any other can be
+// from within the change, and so can that of a link git does not hold.
+fn drift(world: &World, set: usize, id: &str) -> Vec<Drift> {
+    let recorded = |known: &BTreeSet<String>| known.contains(id);
+    if world.change.records.as_ref().is_none_or(recorded) {
+        return Vec::new();
+    }
+    let link = &world.sets[set].links[id];
+    let state = world.state(set, id, link);
+    let files = link.files.iter();
+    let tests = link.tests.iter().map(|t| (&t.path, &t.hash));
+    files
+        .chain(tests)
+        .map(|(path, hash)| (path.clone(), hash.clone(), state.now(path).to_string()))
+        .filter(|(_, _, now)| state.changed.contains(now))
+        .collect()
+}
+
+// The files that had drifted before the change already.
+fn edited_before(world: &World, drifted: &BTreeSet<Drift>) -> BTreeSet<String> {
+    let paths: BTreeSet<String> = drifted.iter().map(|(path, ..)| path.clone()).collect();
+    let before = world.hashes_before(&paths.into_iter().collect::<Vec<_>>());
+    drifted
+        .iter()
+        .filter(|(path, hash, _)| before.get(path).is_some_and(|was| was != hash))
+        .map(|(_, _, now)| now.clone())
+        .collect()
+}
+
 fn confirm(world: &mut World, books: &mut Books, what: &Value) {
     let names = strings(what);
+    let mut drifted: BTreeSet<Drift> = BTreeSet::new();
     for (i, name) in names.iter().enumerate() {
         let item = format!("confirm[{i}]");
         let named = if name == "change" {
@@ -806,7 +840,11 @@ fn confirm(world: &mut World, books: &mut Books, what: &Value) {
                         // An earlier item of the call may have moved it.
                         Holder::Link(set, id) if !world.sets[set].links.contains_key(&id) => {}
                         Holder::Link(set, id) => {
+                            let seen = drift(world, set, &id);
                             let result = confirm_link(world, books, set, &id);
+                            if result.is_ok() {
+                                drifted.extend(seen);
+                            }
                             books.agree(if name == "change" { &id } else { &item }, set, result);
                         }
                         Holder::Row(set, n) => {
@@ -819,6 +857,13 @@ fn confirm(world: &mut World, books: &mut Books, what: &Value) {
             }
             Err(why) => books.rejected.push(why.to_value(&item)),
         }
+    }
+    let older = edited_before(world, &drifted);
+    if !older.is_empty() {
+        let files = listed(&older);
+        books
+            .notes
+            .push(TEXT.fill("confirmed-older-edits", &[("files", &files)]));
     }
     if !names.is_empty() && !books.done.contains_key("confirmed") {
         books.done.insert("confirmed".into(), json!(0));

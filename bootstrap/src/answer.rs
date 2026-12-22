@@ -690,6 +690,7 @@ fn ratify_ops(s: &Store, did: &str, subject: &str, source: &SourceRef) -> Vec<Op
                     parent: None,
                     set_attributes: None,
                     add_attributes: vec![a],
+                    remove_attributes: Vec::new(),
                     provenance: None,
                 });
                 ops.push(Op::ResolveDiagnostic {
@@ -734,6 +735,7 @@ fn retract_ops(s: &Store, did: &str, subject: &str) -> Vec<Op> {
                         parent: None,
                         set_attributes: Some(kept),
                         add_attributes: Vec::new(),
+                        remove_attributes: Vec::new(),
                         provenance: None,
                     },
                     Op::ResolveDiagnostic {

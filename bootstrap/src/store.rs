@@ -75,6 +75,9 @@ pub enum Op {
         set_attributes: Option<Vec<Attribute>>,
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         add_attributes: Vec<Attribute>,
+        // Names the documents do not state (docs/compiler/tools.md#write-tools).
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        remove_attributes: Vec<String>,
         // A decree or derivation landing on the entity (docs/compiler/model/entity.md#fields).
         #[serde(default, skip_serializing_if = "Option::is_none")]
         provenance: Option<Provenance>,
@@ -381,49 +384,67 @@ pub fn readable_version(v: u32) -> bool {
 // Change record kinds. Mirrors docs/compiler/graph.md#change-records.
 pub const CHANGE_SECTION_DIRTY: &str = "section-dirty";
 
-// The most lines of each side a `section-dirty` record keeps.
+// The most lines of each side, and the most sentences, a `section-dirty` record keeps.
 pub const SECTION_DIFF_LINES: usize = 20;
 
-// A line that counts in a section diff: not blank. Lines compare trimmed.
-fn diff_lines(raw: &str) -> Vec<&str> {
-    raw.lines()
-        .map(str::trim)
-        .filter(|l| !l.is_empty())
-        .collect()
+// The lines that count in a section diff, with their numbers: not blank. They compare
+// trimmed.
+fn diff_lines(raw: &str) -> impl Iterator<Item = (usize, &str)> {
+    let lines = raw.lines().map(str::trim).enumerate();
+    lines.filter(|(_, l)| !l.is_empty())
 }
 
-// The diff a `section-dirty` record carries: the previous hash, the counts, and the
-// added and removed lines (a multiset difference of trimmed, non-blank lines), each list
-// capped. Mirrors docs/compiler/goals/reconcile-section.md#created-when.
-pub fn section_diff_detail(prev: &crate::model::Section, cur: &str) -> serde_json::Value {
-    let one_side = |from: &str, minus: &str| -> Vec<String> {
-        let mut pool: BTreeMap<&str, usize> = BTreeMap::new();
-        for l in diff_lines(minus) {
-            *pool.entry(l).or_default() += 1;
-        }
-        let mut out = Vec::new();
-        for l in diff_lines(from) {
-            match pool.get_mut(l) {
-                Some(n) if *n > 0 => *n -= 1,
-                _ => out.push(l.to_string()),
+// What one version of a section says that the other does not: its lines (a multiset
+// difference), and its sentences. A line that only wraps sentences of the other version
+// anew is no difference.
+fn only_in(own: &str, other: &str) -> (Vec<String>, Vec<String>) {
+    let mut pool: BTreeMap<&str, usize> = BTreeMap::new();
+    for (_, l) in diff_lines(other) {
+        *pool.entry(l).or_default() += 1;
+    }
+    let texts = |raw: &str| {
+        let stated = md::stated(raw).into_iter();
+        stated.map(|s| (collapsed(&s.text), s.lines))
+    };
+    let held: BTreeSet<String> = texts(other).map(|(text, _)| text).collect();
+    let (mut spoken, mut fresh) = (BTreeSet::new(), BTreeSet::new());
+    let mut sentences = Vec::new();
+    for (text, lines) in texts(own) {
+        spoken.extend(lines.clone());
+        if !held.contains(&text) {
+            fresh.extend(lines);
+            if !sentences.contains(&text) {
+                sentences.push(text);
             }
         }
-        out
-    };
-    let added = one_side(cur, &prev.raw);
-    let removed = one_side(&prev.raw, cur);
-    let cap = |v: &[String]| {
-        v.iter()
-            .take(SECTION_DIFF_LINES)
-            .cloned()
-            .collect::<Vec<_>>()
-    };
+    }
+    let mut out = Vec::new();
+    for (n, l) in diff_lines(own) {
+        match pool.get_mut(l) {
+            Some(left) if *left > 0 => *left -= 1,
+            _ if spoken.contains(&n) && !fresh.contains(&n) => {}
+            _ => out.push(l.to_string()),
+        }
+    }
+    (out, sentences)
+}
+
+// The diff a `section-dirty` record carries: the previous hash, the counts, the added
+// and removed lines, and the sentences the edit added or changed, each list capped.
+// Mirrors docs/compiler/goals/reconcile-section.md#created-when.
+pub fn section_diff_detail(prev: &crate::model::Section, cur: &str) -> serde_json::Value {
+    let (added, mut sentences) = only_in(cur, &prev.raw);
+    let (removed, _) = only_in(&prev.raw, cur);
+    let cap = |v: &[String]| v.iter().take(SECTION_DIFF_LINES).cloned().collect();
+    let (added_lines, removed_lines): (Vec<String>, Vec<String>) = (cap(&added), cap(&removed));
+    sentences.truncate(SECTION_DIFF_LINES);
     serde_json::json!({
         "previous": prev.hash,
         "added": added.len(),
         "removed": removed.len(),
-        "addedLines": cap(&added),
-        "removedLines": cap(&removed),
+        "addedLines": added_lines,
+        "removedLines": removed_lines,
+        "addedSentences": sentences,
     })
 }
 pub const CHANGE_SECTION_REMOVED: &str = "section-removed";

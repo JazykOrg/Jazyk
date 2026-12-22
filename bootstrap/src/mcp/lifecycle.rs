@@ -55,6 +55,15 @@ struct Staging {
     rejected: Vec<Value>,
     opens: Vec<Value>,
     status: Value,
+    claims: Vec<Claim>,
+}
+
+// The claim an entry for a section makes, and the result that names its goal.
+struct Claim {
+    edit: usize,
+    result: usize,
+    section: String,
+    why: String,
 }
 
 impl Staging {
@@ -111,7 +120,7 @@ impl Staging {
         self.rejected.push(entry);
     }
 
-    // Everything one section states, and then the claim of its goal.
+    // Everything one section states. The claim of its goal waits for the other entries.
     // Mirrors docs/compiler/tools.md#an-entry-for-a-section.
     fn section(&mut self, session: &mut ToolSession, edit: usize, entry: &Value) {
         let writes = match crate::tools::section_writes(entry) {
@@ -158,33 +167,46 @@ impl Staging {
                 }
             }
         }
-        let justified = entry["justification"].as_str().map(str::trim);
-        if let Some(why) = justified.filter(|why| !why.is_empty() && self.rejected.len() == refused)
-        {
-            match self.claim(session, entry["section"].as_str().unwrap_or_default(), why) {
-                Ok(goal) => result["goal"] = json!(goal),
-                Err(why) => self.refuse(edit, "justification", "mark_goal_done", why),
-            }
+        let why = entry["justification"].as_str().map_or("", str::trim);
+        let claims = !why.is_empty() && self.rejected.len() == refused;
+        if claims {
+            self.claims.push(Claim {
+                edit,
+                result: self.results.len(),
+                section: entry["section"].as_str().unwrap_or_default().to_string(),
+                why: why.to_string(),
+            });
         }
-        if self.accepted > accepted || !result["goal"].is_null() {
+        if claims || self.accepted > accepted {
             self.results.push(result);
         }
     }
 
-    fn claim(
-        &mut self,
-        session: &mut ToolSession,
-        section: &str,
-        why: &str,
-    ) -> Result<String, ToolError> {
-        let Some(goal) = session.section_goal(section)? else {
+    // The claims come after every write of the call, so an entry can rest on a later one.
+    fn claim_all(&mut self, session: &mut ToolSession) {
+        for claim in std::mem::take(&mut self.claims) {
+            match self.claim(session, &claim) {
+                Ok(goal) => self.results[claim.result]["goal"] = json!(goal),
+                Err(why) => self.refuse(claim.edit, "justification", "mark_goal_done", why),
+            }
+        }
+        // An entry that held a claim alone and lost it did nothing.
+        let empty = |result: &Value| {
+            let fields = result.as_object();
+            fields.is_some_and(|fields| fields.len() == 1 && fields.contains_key("section"))
+        };
+        self.results.retain(|result| !empty(result));
+    }
+
+    fn claim(&mut self, session: &mut ToolSession, claim: &Claim) -> Result<String, ToolError> {
+        let Some(goal) = session.section_goal(&claim.section)? else {
             let goals = session.scope.goal_ids().join(", ");
-            let fields = [("section", section), ("goals", goals.as_str())];
+            let fields = [("section", claim.section.as_str()), ("goals", &goals)];
             let why = SERVING.fill("stage-section-goal", &fields);
             return Err(ToolError::new("unknown-goal", why));
         };
-        let claim = json!({"goal": goal, "justification": why});
-        self.run(session, "mark_goal_done", &claim)?;
+        let arguments = json!({"goal": goal, "justification": claim.why});
+        self.run(session, "mark_goal_done", &arguments)?;
         Ok(goal)
     }
 
@@ -865,6 +887,7 @@ impl McpServer {
                 Err(why) => staging.refuse(index, "", tool, why),
             }
         }
+        staging.claim_all(&mut o.session);
         staging.reply()
     }
 
@@ -896,7 +919,14 @@ impl McpServer {
             }
             if refused > 0 {
                 *open = Some(o);
-                let why = SERVING.fill("done-edits-refused", &[("count", &refused.to_string())]);
+                let fields = [
+                    ("count", refused.to_string()),
+                    ("staged", staged["accepted"].to_string()),
+                ];
+                let fields = fields
+                    .each_ref()
+                    .map(|(name, value)| (*name, value.as_str()));
+                let why = SERVING.fill("done-edits-refused", &fields);
                 return json!({
                     "error": {"rule": "edits-refused", "message": why},
                     "staged": staged.take(),

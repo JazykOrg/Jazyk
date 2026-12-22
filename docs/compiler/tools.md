@@ -143,14 +143,16 @@ midway stages neither the grouping nor any reparent).
   article passes when a document writes it capitalized mid-sentence ("upstairs at The
   Lantern Room"), since the article is then part of a proper name. Omit `scope` unless the
   documents explicitly name a bounded context.
-- `update_entity({id, name?, definition?, add_aliases?, remove_aliases?, stereotype?, parent?, remove_parent?, attributes?})`:
+- `update_entity({id, name?, definition?, add_aliases?, remove_aliases?, stereotype?, parent?, remove_parent?, attributes?, remove_attributes?})`:
   a rename keeps the id. `add_aliases` records a wording; `remove_aliases` takes one
   back, so a session repairs an alias it judged unsupported instead of leaving an
   invented wording in the graph. `remove_parent: true` takes the entity out of the
   containment tree: the judgment skill keeps a generic rule-carrier (Department beside
   Operations, Sales, Finance) parentless, and a session that had set one could not
   undo it, since the contract forbids an empty string as a value. `attributes` upserts by name; attributes not named
-  stand.
+  stand. `remove_attributes` takes attributes away by name: one the documents state no
+  longer, or the old name of one that `attributes` records under another name in the same
+  call. A name the entity does not have is refused, and the refusal lists the ones it has.
   `parent` obeys the same gates as on create. No gate compares `parent` with committed
   `composition` edges: composition consistency is the `containment-mismatch`
   [check](./compilation.md#checks).
@@ -793,9 +795,9 @@ section and every claim repeated the goal. E.g.:
   requirement.
 - `coverage` and `note` are the `state` and the `note` of `set_coverage`. A `non-normative`
   section without a `note` takes the `justification` for it.
-- `justification` marks the section's goal done, as `mark_goal_done` does. The entry claims it
-  after its writes, and only when none of them was refused. A repair of a stale anchor is an
-  ordinary entry before it.
+- `justification` marks the section's goal done, as `mark_goal_done` does. The claims come
+  after every write of the call, so the order of the entries does not matter. An entry of
+  which a write was refused claims nothing. A repair of a stale anchor is an ordinary entry.
 - Its result is `{section, entities, requirements, criteria, coverage, goal}` with the IDs,
   and leaves out what the entry did not hold. `notes` carries what else the replies said, each
   with its `at`.
@@ -1051,6 +1053,10 @@ supplies empty values for fields it means to omit.
   additive `exclude` entries are applied.
 - A `transition` that names no state (`from` and `to` both empty) is a filled-in blank
   and counts as absent.
+- A field also answers to the name another reply or entry gives it: `anchor` for the `id` of
+  `place_anchor` and `orphan_anchor`, as in `alignmentProposals`, and `coverage` for the
+  `state` of `set_coverage`, as in [an entry for a section](#an-entry-for-a-section). When
+  both are given, the tool's own name counts.
 - An empty `new_text` beside a nonempty `old_text` takes that text out, e.g. in an option of
   a finding's `prompt`. It does not count as absent.
 - A fact that arrives with its quote and a derivation both (an entity's `mention`, a

@@ -208,7 +208,7 @@ pub(crate) fn statement_rewords(a: &str, b: &str) -> bool {
             .any(|t| NEGATIONS.contains(&t.as_str()))
 }
 
-fn collapsed(text: &str) -> String {
+pub(crate) fn collapsed(text: &str) -> String {
     text.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 

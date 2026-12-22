@@ -110,14 +110,21 @@ impl Store {
             .retain(|doc, _| parsed.contains_key(doc));
         let mut entries: Vec<JournalEntry> = Vec::new();
         let mut removed_docs: Vec<String> = Vec::new();
+        // The hash alone does not settle it: git can take `sources/` back while the
+        // document stays. Mirrors docs/compiler/graph.md#storage-layout.
+        let recorded = |rec: &DocRecord, sections: &BTreeMap<String, Section>| {
+            let same = |(at, s): (&String, &Section)| {
+                (rec.sections.get(at)).is_some_and(|known| known.hash == s.hash)
+            };
+            rec.sections.len() == sections.len() && sections.iter().all(same)
+        };
         let changed: BTreeSet<String> = self
             .docs
             .iter()
             .filter(|(d, rec)| {
                 parsed
                     .get(*d)
-                    .map(|(h, _)| h != &rec.content_hash)
-                    .unwrap_or(true)
+                    .is_none_or(|(h, now)| h != &rec.content_hash || !recorded(rec, now))
             })
             .map(|(d, _)| d.clone())
             .chain(
@@ -306,26 +313,12 @@ impl Store {
                     if covered(&a, &at) {
                         continue;
                     }
-                    let ok = match self.graph.requirements.get(&a) {
-                        Some(q) => q
-                            .sources
-                            .first()
-                            .as_ref()
-                            .map(|s| text_contains(&sec.raw, &s.quote))
-                            .unwrap_or(true),
-                        None => self
-                            .graph
-                            .entities
-                            .get(&a)
-                            .map(|e| {
-                                e.mentions
-                                    .iter()
-                                    .filter(|m| &m.doc == doc && m.section == *r)
-                                    .all(|m| text_contains(&sec.raw, &m.quote))
-                            })
-                            .unwrap_or(true),
+                    let quoted: &[SourceRef] = match self.graph.requirements.get(&a) {
+                        Some(q) => &q.sources,
+                        None => (self.graph.entities.get(&a)).map_or(&[], |e| &e.mentions),
                     };
-                    if !ok {
+                    let mut here = quoted.iter().filter(|s| &s.doc == doc && s.section == *r);
+                    if !here.all(|s| text_contains(&sec.raw, &s.quote)) {
                         stale_at.push((at.render(), a.clone()));
                         stale.push(a);
                     }

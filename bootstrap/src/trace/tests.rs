@@ -368,6 +368,38 @@ fn a_link_is_confirmed_by_its_id_its_anchor_or_its_follow_up() {
     }
 }
 
+// A confirmation covers whatever changed since the last one, and says which files had
+// changed before this change already. Mirrors docs/compiler/trace.md#confirming.
+#[test]
+fn a_confirmation_names_the_older_edits_it_covers() {
+    let s = Sample::new("older-edits");
+    let code = "src/calendar/reminders.py";
+    s.sync(json!({"links": [{"intent": "product.md#reminders", "files": [code]}]}));
+    s.commit("linked");
+    s.write(code, "LEAD = 10  # minutes\n");
+    s.commit("an edit that asked for nothing");
+
+    let both = |was: &str, lead: &str, code_now: &str| {
+        s.edit("docs/product.md", was, lead);
+        s.write(code, code_now);
+        let v = s.sync(json!({"confirm": "change"}));
+        assert_eq!(v["recorded"]["confirmed"], 1, "{v}");
+        v
+    };
+    let v = both("ten minutes", "five minutes", "LEAD = 5\n");
+    let notes = v["notes"].as_array().unwrap();
+    assert_eq!(notes.len(), 1, "{v}");
+    let note = notes[0].as_str().unwrap();
+    assert!(note.starts_with(code) && note.contains("before this change"));
+
+    // What the change itself recorded is no older edit, and neither is its own work.
+    let v = both("five minutes", "four minutes", "LEAD = 4\n");
+    assert!(v.get("notes").is_none(), "{v}");
+    s.commit("four minutes");
+    let v = both("four minutes", "three minutes", "LEAD = 3\n");
+    assert!(v.get("notes").is_none(), "{v}");
+}
+
 #[test]
 fn an_anchor_follows_text_that_moved() {
     let s = Sample::new("moved");

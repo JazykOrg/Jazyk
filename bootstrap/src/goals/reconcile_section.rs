@@ -396,8 +396,20 @@ pub(crate) fn linked_subjects_scan(store: &Store, doc: &str) -> Vec<(String, Str
     out
 }
 
-// Folds one `section-dirty` record's detail into the goal's: the line lists join
-// without repeats, an added line the body no longer holds drops out, and each count is
+// The sentences a record says the edit added or changed. A record of an older version
+// lists lines only, and each prose line stands for one.
+fn added_sentences(rec: &Value) -> Vec<String> {
+    match rec.get("addedSentences") {
+        Some(sentences) => str_list(sentences),
+        None => (str_list(&rec["addedLines"]).iter())
+            .map(|line| prose_text(line))
+            .filter(|text| !text.is_empty())
+            .collect(),
+    }
+}
+
+// Folds one `section-dirty` record's detail into the goal's: the lists join without
+// repeats, an added line or sentence the body no longer holds drops out, and each count is
 // its list's length plus the lines the record cap left out.
 // Mirrors docs/compiler/goals/reconcile-section.md#created-when.
 fn fold_dirty_detail(acc: Option<Value>, rec: &Value, body: &str) -> Value {
@@ -439,22 +451,38 @@ fn fold_dirty_detail(acc: Option<Value>, rec: &Value, body: &str) -> Value {
         out[count] = json!(lines.len() as u64 + extra);
         out[list] = json!(lines);
     }
+    let mut sentences = acc.as_ref().map(added_sentences).unwrap_or_default();
+    for sentence in added_sentences(rec) {
+        if !sentences.contains(&sentence) {
+            sentences.push(sentence);
+        }
+    }
+    if !sentences.is_empty() {
+        let stated: BTreeSet<String> = (crate::md::stated(body).iter())
+            .map(|s| store::collapsed(&s.text))
+            .collect();
+        sentences.retain(|s| stated.contains(s) || store::text_contains(body, s));
+    }
+    if out.get("addedLines").is_some() {
+        out["addedSentences"] = json!(sentences);
+    }
     out
 }
 
-// The added prose lines of a section that nothing in the session accounts for: no
-// staged quote for the section overlaps the line, and the coverage note does not repeat
-// it. Mirrors docs/compiler/goals/reconcile-section.md#gate.
-fn unaccounted_added_lines(
+// The sentences an edit added to a section or changed in it that nothing accounts for:
+// no quote staged for the section overlaps the sentence, no quote recorded for it holds
+// the sentence whole, and the coverage note does not repeat it.
+// Mirrors docs/compiler/goals/reconcile-section.md#gate.
+fn unaccounted_sentences(
     store: &Store,
     staged: &[Op],
     doc: &str,
     section: &str,
     note: &str,
 ) -> Vec<String> {
-    let added = section_added_lines(store, doc, section);
+    let mut added = section_added_sentences(store, doc, section);
     if added.is_empty() {
-        return Vec::new();
+        return added;
     }
     let mut quotes = Vec::new();
     for op in staged {
@@ -462,18 +490,31 @@ fn unaccounted_added_lines(
             staged_quotes(&v, doc, section, &mut quotes);
         }
     }
+    let recorded = recorded_quotes(store, doc, section);
+    added.retain(|sentence| {
+        let said = sentence.trim_end_matches(['.', ':', ';', '!', '?']);
+        !quotes.iter().any(|q| crate::trace::overlap(q, sentence))
+            && !recorded.iter().any(|q| store::text_contains(q, sentence))
+            && !store::text_contains(note, said)
+    });
     added
-        .into_iter()
-        .filter(|l| {
-            let text = prose_text(l);
-            if text.is_empty() {
-                return false;
-            }
-            let carried = quotes
-                .iter()
-                .any(|q| store::text_contains(&text, q) || store::text_contains(q, &text));
-            !carried && !store::text_contains(note, &text)
+}
+
+// The quotes the graph holds for a section that still locate in it.
+fn recorded_quotes<'a>(store: &'a Store, doc: &str, section: &str) -> Vec<&'a str> {
+    let graph = &store.graph;
+    let requirements = graph.requirements.values().flat_map(|r| &r.sources);
+    let criteria = graph.criteria.values().filter_map(|c| c.source.as_ref());
+    let mentions = graph.entities.values().flat_map(|e| &e.mentions);
+    requirements
+        .chain(criteria)
+        .chain(mentions)
+        .filter(|s| {
+            s.doc == doc
+                && owning_section(store, doc, &s.section) == section
+                && store.quote_locates(&s.doc, &s.section, &s.quote)
         })
+        .map(|s| s.quote.as_str())
         .collect()
 }
 
@@ -507,8 +548,8 @@ fn staged_quotes(v: &Value, doc: &str, section: &str, out: &mut Vec<String>) {
     }
 }
 
-// An added line as prose: the markdown prefix (quote marker, bullet, ordered number)
-// stripped; empty for a heading, a fence, or a line without a letter or digit.
+// A line as prose: the markdown prefix (quote marker, bullet, ordered number) stripped;
+// empty for a heading, a fence, or a line without a letter or digit.
 fn prose_text(line: &str) -> String {
     let t = line.trim();
     if t.starts_with('#') || t.starts_with("```") || t.starts_with("~~~") {
@@ -545,11 +586,13 @@ pub(crate) fn dirty_detail_lines(d: &Value) -> Option<(Vec<String>, Vec<String>)
     Some((str_list(&d["addedLines"]), str_list(&d["removedLines"])))
 }
 
-// The lines an edit added to a section, still in its body, as its records carry them.
-pub fn section_added_lines(store: &Store, doc: &str, section: &str) -> Vec<String> {
-    section_dirty_detail(store, doc, section)
-        .map(|d| str_list(&d["addedLines"]))
-        .unwrap_or_default()
+// The sentences an edit added to a section or changed in it, still in its body, as its
+// records carry them. One without a letter or digit states nothing.
+pub fn section_added_sentences(store: &Store, doc: &str, section: &str) -> Vec<String> {
+    let detail = section_dirty_detail(store, doc, section);
+    let mut sentences = detail.map(|d| added_sentences(&d)).unwrap_or_default();
+    sentences.retain(|s| s.chars().any(char::is_alphanumeric));
+    sentences
 }
 
 // A block's dirt follows its owner's coverage. The record subject is its
@@ -753,39 +796,42 @@ impl GoalKind for ReconcileSection {
                 "{} requirement(s) already sourced here; an unchanged statement is a no-op",
                 sourced
             ));
+            let sentences = if stale.is_empty() {
+                Vec::new()
+            } else {
+                crate::md::sentences(&sec.raw)
+            };
             for a in &stale {
-                let what = store
-                    .graph
-                    .requirements
-                    .get(a)
-                    .map(|r| {
-                        format!(
-                            "\"{}\" was quoted \"{}\"",
-                            truncate(&r.statement, 80),
-                            truncate(
-                                r.sources
-                                    .iter()
-                                    .find(|s| {
-                                        s.doc == doc
-                                            && owning_section(store, &s.doc, &s.section) == sec_ref
-                                            && (store.source_needs_reevaluation(a, s)
-                                                || !store
-                                                    .quote_locates(&s.doc, &s.section, &s.quote))
-                                    })
-                                    .map(|s| s.quote.as_str())
-                                    .unwrap_or(""),
-                                60
-                            )
-                        )
-                    })
-                    .or_else(|| {
-                        store
-                            .graph
-                            .entities
-                            .get(a)
-                            .map(|e| format!("entity {}: a mention's quote died", e.name))
-                    })
-                    .unwrap_or_default();
+                let here = |s: &&SourceRef| {
+                    s.doc == doc && owning_section(store, &s.doc, &s.section) == sec_ref
+                };
+                let dead = |s: &&SourceRef| !store.quote_locates(&s.doc, &s.section, &s.quote);
+                // What stands nearest to a quote that is gone. A flagged quote still locates.
+                let was = |s: Option<&SourceRef>| {
+                    let quote = s.map_or("", |s| s.quote.as_str());
+                    let mut was = format!("\"{}\"", truncate(quote, 60));
+                    let near = s
+                        .filter(dead)
+                        .and_then(|s| crate::trace::version_of(&s.quote, &sentences));
+                    if let Some(near) = near {
+                        was.push_str(&format!(", nearest now \"{}\"", truncate(near, 240)));
+                    }
+                    was
+                };
+                let requirement = store.graph.requirements.get(a).map(|r| {
+                    let owes = |s: &&SourceRef| {
+                        here(s) && (store.source_needs_reevaluation(a, s) || dead(s))
+                    };
+                    let statement = truncate(&r.statement, 80);
+                    let was = was(r.sources.iter().find(owes));
+                    format!("\"{statement}\" was quoted {was}")
+                });
+                let entity = || {
+                    let e = store.graph.entities.get(a)?;
+                    let was = was(e.mentions.iter().find(|m| here(m) && dead(m)));
+                    Some(format!("entity {} was mentioned in {was}", e.name))
+                };
+                let what = requirement.or_else(entity).unwrap_or_default();
                 hints.push(format!("stale {} {}", a, what));
             }
             // The document-level lines, once per document.
@@ -998,26 +1044,21 @@ impl GoalKind for ReconcileSection {
                                 ),
                             ));
                         }
-                        let missing = unaccounted_added_lines(
-                            store,
-                            staged,
-                            doc,
-                            section,
-                            note.as_deref().unwrap_or(""),
-                        );
+                        let note = note.as_deref().unwrap_or("");
+                        let missing = unaccounted_sentences(store, staged, doc, section, note);
                         if !missing.is_empty() {
+                            let missing: Vec<String> = (missing.iter())
+                                .map(|s| format!("\"{}\"", truncate(s, 300)))
+                                .collect();
                             out.push(Violation::new(
                                 "added-line-unaccounted",
                                 format!(
-                                    "{}#{} is claimed covered but the edit added {} that no quote staged in this session carries: {}. The requirements recorded before the edit never carry an added line. Extract what each states, or repeat the line in the coverage note and say why it states nothing.",
-                                    doc,
-                                    section,
-                                    if missing.len() == 1 { "a line" } else { "lines" },
-                                    missing
-                                        .iter()
-                                        .map(|l| format!("\"{}\"", truncate(l, 160)))
-                                        .collect::<Vec<_>>()
-                                        .join(", ")
+                                    include_str!(concat!(
+                                        env!("OUT_DIR"),
+                                        "/payloads/goals/prompts/inline/goals-reconcile_section/added-sentences.md"
+                                    )),
+                                    format_args!("{doc}#{section}"),
+                                    missing.join(", ")
                                 ),
                             ));
                         }

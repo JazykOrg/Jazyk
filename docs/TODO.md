@@ -485,6 +485,45 @@ implemented the code. Reported:
   in `change-code`, worktree-aware status, and one model-free view mapping a docs diff
   to affected requirements and evidence.
 
+## Sidecar compilation (2026-12-22)
+
+Compilation moved off the path of feature work ([plan](../plans/sidecar-compilation.md)).
+The field reports above asked for these, and they exist now:
+
+- What a diff affects, without a model: [`jazyk trace`](./compiler/trace.md#trace-tool) and
+  [`jazyk sync`](./compiler/trace.md#sync). They read the checkout they run in, and
+  `change.root` names the one an MCP server serves.
+- A link from code to a section without a compile: `jazyk sync --link`.
+- The section that owns a feature: [`jazyk trace --query`](./compiler/trace.md#topics).
+- A short recipe with ready commands in the project block, and an answer to whether a
+  document edit obliges a compile: it does not.
+- What a workflow costs, per skill in `list_jazyk_skills`.
+- `jazyk status` in a fresh worktree: `holds a graph, no build here yet`.
+- Judgment and pairs hold neither generation nor `converged`. A parked goal holds the goals
+  of its own documents only.
+- Many ratifications at once: [`jazyk ratify`](./frontends/cli.md#jazyk-ratify).
+
+Left open, from the [live rounds](../plans/sidecar-compilation.md#live-rounds):
+
+- [ ] A build with models on `f1` and `f2` under the new order of work, measured against the
+  last one.
+- [ ] A short extraction method for a handful of sections. The skill is 25k characters, and
+  the contract holds parts that no batch of sections needs (the ledger, tasks, assets).
+  Shorten either only against the [benchmark](./benchmark/benchmark.md).
+- [ ] `begin_goals` repeats in JSON what its instructions say.
+- [ ] `stage` for the sessions of a build. Their toolset is what the benchmark measures.
+- [ ] A cheap look for contradictions between documents within a small compile.
+- [ ] The backlog is mostly pairs. Fewer candidates per requirement would help more than a
+  faster judgment.
+- [ ] Served file tools cannot delete or move a file.
+- [ ] `release_work` covers what is dirty when it is called, so a document written later needs
+  another release.
+- [ ] A finding of a graph check that a conversation repaired stays until the next build.
+- [ ] Text left out by a commit that also touched code shows only where a link stands on it.
+- [ ] The project block and the MCP instructions say the same, so a client that reads both
+  pays twice.
+- [ ] An editor that shows the new fields (links, follow-ups, answers, backlog).
+
 ## Evidence audit (2026-09-25)
 
 Every model-executed kind's contract was read against its gate: each duty the hints make

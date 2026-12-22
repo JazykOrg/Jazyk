@@ -86,8 +86,8 @@ A write can be refused because an earlier one was, e.g. when it names an entity 
 Repair the first one, then send the others again as they are.
 
 <!-- done-edits-refused -->
-Refused writes: {{{count}}}. So nothing was committed and no claim under goals was taken. The others
-are staged. Call done again with only the refused ones, repaired, and with the same goals.
+Refused writes: {{{count}}}, staged: {{{staged}}}. Nothing was committed and no claim under goals was
+taken. Call done again with only the refused ones, repaired, and with the same goals.
 
 <!-- stage-section-fields -->
 an entry for a section holds {{{known}}}; it does not know {{{unknown}}}. One write of its own is
@@ -109,6 +109,12 @@ compilation incomplete: {{{count}}} goal(s) that read changed sections are parke
 the graph reflects the docs; the {{{count}}} open goal(s) judge it, e.g. for contradictions, or
 restructure it. A later build can take them, so stopping here is right unless the user asked for that
 too. begin_goals goes on with them
+
+<!-- batches-note -->
+batches name the goals the verdict waits for, moreBatches count the others by kind
+
+<!-- batches-left -->
+; further batches left out: {{{count}}}
 
 <!-- counts-note -->
 open, ready, parked, and failed count mandatory goals, optional counts the rest, by_class and by_kind

@@ -1415,9 +1415,9 @@ fn editing_one_sentence_of_f1_reconciles_only_its_section_and_keeps_the_other_id
     assert_clean_build(&report, &events);
     assert!(report.sessions >= 1, "{:?}", report);
 
-    // The dirty set: the board opens with work on the edited section alone, the
-    // document's anchor placement (tier 0) and the section's reconcile goal, and
-    // every batch the build ran holds one of the two kinds or the judgment they open.
+    // The dirty set: the board opens with the reconcile goal of the edited section alone.
+    // An edit in place leaves no anchor to place. Every other batch the build ran holds
+    // the judgment that goal opens.
     let opening = events
         .iter()
         .find_map(|e| match e {
@@ -1425,16 +1425,7 @@ fn editing_one_sentence_of_f1_reconciles_only_its_section_and_keeps_the_other_id
             _ => None,
         })
         .expect("a board event");
-    assert_eq!(opening.0, 2, "{:?}", opening);
-    assert_eq!(
-        opening.1,
-        vec![
-            ("place-anchors".to_string(), 1),
-            ("reconcile-section".to_string(), 1)
-        ],
-        "{:?}",
-        opening
-    );
+    assert_eq!(opening, (1, vec![("reconcile-section".to_string(), 1)]));
     let batches: Vec<Vec<Value>> = events
         .iter()
         .filter_map(|e| match e {
@@ -1443,16 +1434,14 @@ fn editing_one_sentence_of_f1_reconciles_only_its_section_and_keeps_the_other_id
         })
         .collect();
     assert_eq!(batches.len() as u32, report.sessions);
-    for g in batches.iter().take(2).flatten() {
-        let kind = g["kind"].as_str().unwrap();
-        let target = g["target"].as_str().unwrap();
-        assert!(
-            (kind == "reconcile-section" && target == "docs/system.md#/shop/customer")
-                || (kind == "place-anchors" && target == "docs/system.md"),
-            "{:?}",
-            batches
-        );
-    }
+    let first: Vec<_> = (batches[0].iter())
+        .map(|g| (g["kind"].as_str().unwrap(), g["target"].as_str().unwrap()))
+        .collect();
+    assert_eq!(
+        first,
+        [("reconcile-section", "docs/system.md#/shop/customer")],
+        "{batches:?}"
+    );
     let marks: Vec<String> = runner.calls()[calls_before..]
         .iter()
         .filter(|c| {

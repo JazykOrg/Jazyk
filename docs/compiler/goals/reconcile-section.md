@@ -30,7 +30,10 @@ The board derives reconciliation goals from section change records and coverage
   ([section diffing](../parsing.md#section-diffing)). When a previous section exists,
   intake records its hash and a bounded diff in `detail`. The record includes the
   counts of lines `added` and `removed`, with up to twenty nonblank lines in each
-  of `addedLines` and `removedLines`. The source tree can hold the current text
+  of `addedLines` and `removedLines`. `addedSentences` holds up to twenty sentences the
+  edit added or changed, each of them whole. Each line of a fenced block counts as a
+  sentence of its own. A line that only wraps unchanged sentences anew is no difference.
+  The source tree can hold the current text
   before section coverage is recorded. Use the outstanding change record for the
   diff and the coverage state to track unfinished reconciliation.
 - `anchor-stale`: a requirement `source` or an entity mention whose quote no longer
@@ -50,7 +53,8 @@ saw the change, when this machine's journal holds one. An unmarked section still
 derives work on a fresh store or after an incomplete session.
 
 Several findings on one section fold into one goal whose `change` merges their details
-(the line lists join, a line the body no longer holds drops out of `addedLines`)
+(the lists join, and what the body no longer holds drops out of `addedLines` and
+`addedSentences`)
 ([change records](../reconciler.md#change-records)).
 A section without a body of its own (a bare heading, a document title whose content
 sits in child sections) derives no goal from its dirt or from unprocessed coverage:
@@ -79,6 +83,7 @@ E.g.:
     removed: 1
     addedLines: [Held orders expire after 14 days.]
     removedLines: [Held orders expire after 21 days.]
+    addedSentences: [Held orders expire after 14 days.]
 ```
 
 ## Readiness
@@ -154,22 +159,22 @@ what the session has staged:
   ([coverage](../compilation.md#coverage)).
 - A `covered` prose claim has a requirement or [criterion](../model/criterion.md)
   sourced from the section, staged in the session or already recorded.
-- A `covered` claim accounts for every line the edit added (`addedLines` in the
-  goal's `change`, still in the body, prose only: not a heading, a fence, or a line
-  without a letter or digit). A line is accounted for when a quote staged in this
-  session for the section overlaps it (the quote sits inside the line, or the line
-  inside the quote). For a genuinely non-normative line, repeat the exact line in
-  the `set_coverage` note and explain why it imposes no obligation. For a normative
-  line, stage the quote in this session even when a prior placement already saved
-  it. If an attached quote covers the added text, stage the same `section` and
-  verbatim `quote` with `add_requirement_source` on the existing ID. This supplies
-  staged evidence and preserves the source list. Use
-  `update_requirement({id, statement})` if the statement needs revision, then call
-  `set_coverage({section, state: "covered"})`. A statement-only update supplies no
-  quote (`added-line-unaccounted`). A section edited by adding "Written as separate
-  paragraphs:" above three quoted paragraphs was
+- A `covered` claim accounts for every sentence the edit added or changed
+  (`addedSentences` in the goal's `change`, still in the body). A sentence is accounted
+  for in one of three ways:
+  - A quote staged in this session for the section overlaps it.
+  - A quote the graph already holds for the section contains it whole, e.g. one that a
+    placement or a conversation saved after the edit. A quote from before the edit holds
+    only a part of a sentence that gained a clause.
+  - The `set_coverage` note repeats it and says why it imposes no obligation.
+
+  The refusal (`added-line-unaccounted`) quotes the sentences that are left and nothing
+  else. A gate that compared lines once refused a good quote because a paragraph was
+  wrapped differently, and an agent shortened the quote to get past it. A section edited
+  by adding "Written as separate paragraphs:" above three quoted paragraphs was
   once marked covered with the note "no new or changed sentences", and the deliverable
-  kept one paragraph per sentence.
+  kept one paragraph per sentence. A record of an older version lists no sentences. Its
+  `addedLines` count in their place.
 - A `non-normative` note is not one of the three rejected reasons ("it states a fact,
   not a requirement", "it describes content or appearance, not behavior", "it is not a
   requirement on the system"). The `suspicious-non-normative` check judges the rest
@@ -193,8 +198,10 @@ what the session has staged:
   that section belongs to the document the quote claims (`wrong-document`).
 
 `mark_goal_done({goal, justification})` is validated against these and rejected naming
-the failing rule and the section. `done` runs the same gate over every goal in the
-batch ([validation gates](../graph.md#validation-gates)) and returns the rule to repair.
+the failing rule and the section. It answers for its own section only: a mark on a section
+that another goal of the batch reads is checked with that goal. `done` runs the same gate
+over every goal in the batch ([validation gates](../graph.md#validation-gates)) and returns
+the rule to repair.
 See [completion and parking](../sessions.md#resolving-failing-parking) and
 [commit](../sessions.md#commit).
 
@@ -222,7 +229,8 @@ Computed by the harness and rendered under the goal block:
 - The diff summary from the record: lines added and removed; or `unprocessed`.
 - The count of requirements already sourced from the section, with the note that an
   unchanged statement is a no-op, not a re-extraction.
-- Each stale anchor: the id, its `statement` or the entity's name, and the dead quote.
+- Each stale anchor: the id, its `statement` or the entity's name, the dead quote, and the
+  text of the section that comes nearest to it, when one does.
 - The subject: `primarySubject: ent:<slug>` when the loaded set resolves exactly one
   entity another document introduced for this document, `candidateSubjects` when
   several, so the session never guesses what "the system" means
@@ -288,10 +296,10 @@ E.g.:
   [contract paragraph]
   Change: 1 line added, 1 removed (edit g412); 1 stale anchor.
   Gate: coverage mark staged or recorded; stale anchors addressed; every quote locates;
-  every added line accounted for.
+  every added sentence accounted for.
   Hints: 3 requirements already sourced; stale req:orders-6 "held orders expire after
-  21 days"; primarySubject: ent:order (Order); 14 known entities, search before create;
-  skill extraction
+  21 days", nearest now "Held orders expire after 14 days."; primarySubject: ent:order
+  (Order); 14 known entities, search before create; skill extraction
 
 ## Loaded (9.8k of 24k chars)
 - docs/orders.md#/orders/holds   section body, with the diff marked; 3 requirements sourced

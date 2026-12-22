@@ -476,6 +476,27 @@ impl World {
         hash
     }
 
+    // The hashes some files had where the change begins, by their paths then. Only git
+    // still has them.
+    pub fn hashes_before(&self, paths: &[String]) -> HashMap<String, String> {
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(commit) = self
+            .change
+            .diff
+            .commit
+            .as_deref()
+            .filter(|_| !paths.is_empty())
+        {
+            let old = change::from_git::files_at(&self.root, commit, paths);
+            let had = |(path, bytes): (&String, Option<Vec<u8>>)| {
+                Some((path.clone(), hash_of_bytes(&bytes?)))
+            };
+            return paths.iter().zip(old).filter_map(had).collect();
+        }
+        let _ = paths;
+        HashMap::new()
+    }
+
     // Whether a person writes a document, so the agent only suggests text for it.
     // Mirrors docs/compiler/authority.md.
     pub fn is_human(&self, doc: &str) -> bool {
@@ -610,10 +631,13 @@ fn read_docs(sets: &mut [SetView]) -> BTreeMap<String, Doc> {
 }
 
 fn content_hash(file: &Path) -> Option<String> {
-    let bytes = crate::vfs::read(file).ok()?;
-    Some(hash_hex(
-        &String::from_utf8_lossy(&bytes).replace("\r\n", "\n"),
-    ))
+    crate::vfs::read(file)
+        .ok()
+        .map(|bytes| hash_of_bytes(&bytes))
+}
+
+fn hash_of_bytes(bytes: &[u8]) -> String {
+    hash_hex(&String::from_utf8_lossy(bytes).replace("\r\n", "\n"))
 }
 
 fn local_dir(root: &Path, sets: &[SetView]) -> PathBuf {

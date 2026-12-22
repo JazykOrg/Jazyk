@@ -96,7 +96,9 @@ got there: the [graph](./model.md) under `graph/`, its decisions under
 - `docs`: map of document path → the content hash of the source file at last
   reconcile. A document without an entry (a fresh checkout, a document another branch
   changed) takes part in [alignment](./alignment.md) as changed. Its unchanged sections
-  match their records exactly, so nothing dirties.
+  match their records exactly, so nothing dirties. So does a document whose sections are
+  not the recorded ones although the hash matches. Git took `sources/` back then, e.g.
+  somebody discarded the changes under `.jazyk/`, and the sections are unread again.
 
 A load reads the committed files and `local/build.yaml`. Two branches that built without
 changing the graph commit the same bytes.
@@ -925,7 +927,9 @@ commit swept. Nothing waits for the next build: the graph is honest between buil
   the `place-anchors` session decides it.
 - An entity mention is pruned when its section is gone or its quote no longer locates
   in it (a stale mention leaks statements the documents no longer make into later
-  loaded sets). Quoted attributes pointing at removed sections are pruned.
+  loaded sets). While the section waits for its own session the mention stays, because
+  that session refreshes it. The commit that reads the section prunes what is left.
+  Quoted attributes pointing at removed sections are pruned.
 - An entity with zero mentions, zero requirements, zero attributes, zero children, and no
   derived or decree provenance is deleted, with a tombstone redirect.
 - A derived grouping (derived provenance, no mentions,

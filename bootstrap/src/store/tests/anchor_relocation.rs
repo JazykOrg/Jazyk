@@ -124,7 +124,11 @@ fn orphan_placement_preserves_the_stale_anchor_in_a_surviving_section() {
     let mut store = fixture(&[(DOC, BEFORE)]);
     let source = mention(DOC, RULE, FIRST_QUOTE);
     requirement(&mut store, FIRST, vec![source.clone()]);
-    let edited = BEFORE.replace("stale tickets", "expired tickets");
+    // The old sentence stands in another section too, so its placement is a choice.
+    let edited = format!(
+        "{}\n## History\n\nThe first release said this. {FIRST_QUOTE}\n",
+        BEFORE.replace("stale tickets", "expired tickets")
+    );
     store.sync_docs(&parse(&[(DOC, &edited)]));
     assert_eq!(store.status.alignment[0].proposals[0].anchor, FIRST);
     let report = store.apply(

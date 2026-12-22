@@ -59,6 +59,10 @@ impl Replay {
                     if !m["set_attributes"].is_null() {
                         node.insert("attributes".into(), m["set_attributes"].clone());
                     }
+                    let list = node.get_mut("attributes").and_then(Value::as_array_mut);
+                    if let (Some(gone), Some(list)) = (m["remove_attributes"].as_array(), list) {
+                        list.retain(|a| !gone.contains(&a["name"]));
+                    }
                     if let Some(aliases) = m["add_aliases"].as_array() {
                         let list = node.entry("aliases").or_insert_with(|| json!([]));
                         if let Some(a) = list.as_array_mut() {

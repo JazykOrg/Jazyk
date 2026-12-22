@@ -345,6 +345,16 @@ pub mod from_git {
         Some(Waiting { diff, commits })
     }
 
+    // The files a commit holds at some paths, each None where it holds none.
+    pub fn files_at(root: &Path, commit: &str, paths: &[String]) -> Vec<Option<Vec<u8>>> {
+        let prefix = git::text(root, &["rev-parse", "--show-prefix"]).unwrap_or_default();
+        let names: Vec<String> = paths
+            .iter()
+            .map(|path| format!("{commit}:{prefix}{path}"))
+            .collect();
+        git::objects(root, &names).unwrap_or_default()
+    }
+
     // What the documents among the changed paths said at the base.
     pub fn read_old_docs(root: &Path, diff: &mut Diff, is_doc: impl Fn(&str) -> bool) {
         let Some(commit) = diff.commit.clone() else {
@@ -356,12 +366,7 @@ pub mod from_git {
             .filter(|(path, how)| **how != How::Added && is_doc(path))
             .map(|(path, _)| path.clone())
             .collect();
-        let prefix = git::text(root, &["rev-parse", "--show-prefix"]).unwrap_or_default();
-        let names: Vec<String> = docs
-            .iter()
-            .map(|path| format!("{commit}:{prefix}{path}"))
-            .collect();
-        let old = git::objects(root, &names).unwrap_or_default();
+        let old = files_at(root, &commit, &docs);
         for (path, bytes) in docs.into_iter().zip(old) {
             if let Some(doc) = bytes.and_then(|b| Doc::from_bytes(&path, &b)) {
                 diff.said.insert(path.clone(), super::said(&doc));

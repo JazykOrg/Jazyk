@@ -340,50 +340,92 @@ fn opens_with_name(before: &str, after: &str) -> bool {
     named && last_word(before) != "etc"
 }
 
-// The sentences a section's own text states: each paragraph, list item, and table row
-// split at its boundaries, its line breaks folded. Fenced code states none.
+// The sentences a section's own text states. Fenced code states none.
 pub fn sentences(raw: &str) -> Vec<String> {
-    fn flush(run: &mut String, out: &mut Vec<String>) {
-        out.extend(split_sentences(run).into_iter().map(String::from));
-        run.clear();
+    let prose = stated(raw).into_iter().filter(|s| !s.code);
+    prose.map(|s| s.text).collect()
+}
+
+// One sentence of a text, its line breaks folded, and the lines it stands on.
+#[derive(Debug, PartialEq)]
+pub struct Stated {
+    pub text: String,
+    pub lines: std::ops::RangeInclusive<usize>,
+    pub code: bool,
+}
+
+// What a text states, in order: each paragraph, list item, and table row split at its
+// sentence boundaries, and each line of a fenced block.
+pub fn stated(raw: &str) -> Vec<Stated> {
+    // The paragraph or list item being read, and where in it each of its lines starts.
+    #[derive(Default)]
+    struct Run {
+        text: String,
+        lines: Vec<(usize, usize)>,
     }
+    impl Run {
+        fn flush(&mut self, out: &mut Vec<Stated>) {
+            let run = std::mem::take(self);
+            let line_of = |at: usize| {
+                let before = run.lines.iter().rev().find(|(start, _)| *start <= at);
+                before.map_or(0, |(_, line)| *line)
+            };
+            for sentence in split_sentences(&run.text) {
+                let start = sentence.as_ptr() as usize - run.text.as_ptr() as usize;
+                let end = start + sentence.len().saturating_sub(1);
+                out.push(Stated {
+                    text: sentence.to_string(),
+                    lines: line_of(start)..=line_of(end),
+                    code: false,
+                });
+            }
+        }
+    }
+    let alone = |text: &str, line: usize, code: bool| Stated {
+        text: text.to_string(),
+        lines: line..=line,
+        code,
+    };
     let mut out = Vec::new();
-    let mut run = String::new();
+    let mut run = Run::default();
     let mut open: Option<(char, usize)> = None;
-    for line in raw.lines() {
-        if let Some((c, n)) = open {
-            if closes(line, c, n) {
+    for (n, line) in raw.lines().enumerate() {
+        let text = line.trim();
+        if let Some((c, count)) = open {
+            if closes(line, c, count) {
                 open = None;
+            } else if !text.is_empty() {
+                out.push(alone(text, n, true));
             }
             continue;
         }
-        if let Some((c, n, _)) = fence(line) {
-            flush(&mut run, &mut out);
-            open = Some((c, n));
+        if let Some((c, count, _)) = fence(line) {
+            run.flush(&mut out);
+            open = Some((c, count));
             continue;
         }
-        let text = line.trim();
         if text.is_empty() || text.starts_with('#') {
-            flush(&mut run, &mut out);
+            run.flush(&mut out);
             continue;
         }
         if let Some(row) = text.strip_prefix('|') {
-            flush(&mut run, &mut out);
+            run.flush(&mut out);
             if row.chars().any(|c| c.is_alphanumeric()) {
-                out.push(text.to_string());
+                out.push(alone(text, n, false));
             }
             continue;
         }
         let item = list_item(text);
         if item.is_some() {
-            flush(&mut run, &mut out);
+            run.flush(&mut out);
         }
-        if !run.is_empty() {
-            run.push(' ');
+        if !run.text.is_empty() {
+            run.text.push(' ');
         }
-        run.push_str(item.unwrap_or(text));
+        run.lines.push((run.text.len(), n));
+        run.text.push_str(item.unwrap_or(text));
     }
-    flush(&mut run, &mut out);
+    run.flush(&mut out);
     out
 }
 
@@ -858,6 +900,24 @@ mod tests {
                 "A quiet mode.",
                 "| Tone | Use |",
                 "| low | night |",
+            ]
+        );
+    }
+
+    #[test]
+    fn a_sentence_knows_the_lines_it_stands_on() {
+        let raw =
+            "An alert rings once. It\nstops after\na minute.\n\n```\nring()\n```\n- One tone.\n";
+        let stated: Vec<_> = (super::stated(raw).into_iter())
+            .map(|s| (s.text, s.lines, s.code))
+            .collect();
+        assert_eq!(
+            stated,
+            [
+                ("An alert rings once.".to_string(), 0..=0, false),
+                ("It stops after a minute.".to_string(), 0..=2, false),
+                ("ring()".to_string(), 5..=5, true),
+                ("One tone.".to_string(), 7..=7, false),
             ]
         );
     }

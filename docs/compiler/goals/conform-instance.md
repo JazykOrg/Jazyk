@@ -213,8 +213,10 @@ The `conform-instance` toolset ([toolsets](../tools.md#toolsets)):
   `search`, `read_section`, `get_entity`, `get_view`, `diagnostics`.
 - The [goal tools](../tools.md#goal-tools): `mark_goal_done`, `mark_goal_failed`,
   `load_skill`, `done`.
-- `update_entity({id, attributes?})`: the instance only; a value misread or an
-  attribute name drifted from the type, each attribute quoting the example sentence.
+- `update_entity({id, attributes?, remove_attributes?})`: the instance only; a value
+  misread or an attribute name drifted from the type, each attribute quoting the example
+  sentence. A drifted name takes both: the type's name in `attributes`, the old one in
+  `remove_attributes`.
 - `update_requirement({id, edges?, statement?, quote?})`: the example's requirement
   only; a link the sentence states but the requirement omitted, passing only `id` and
   `edges`; a value restated in the statement with the quote that carries it.

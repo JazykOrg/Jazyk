@@ -21,8 +21,9 @@ diagnostics: it moves provenance and sets a flag, and the
 
 The board derives placement goals from pending alignment evidence
 ([what needs building](../graph.md#what-needs-building)). Alignment compares the
-stored sections with the current document and records a proposal when an anchor
-still has candidates but needs a decision. Store evidence in
+stored sections with the current document and records a proposal when an anchor may
+belong to another section. A sentence that was edited within its section opens no
+placement goal, because the section's own goal re-records it. Store evidence in
 [`graph/alignment.yaml`](../jazyk-folder.md#graphalignmentyaml). Later edits
 refresh candidates from the current sections. The `alignment-pending` finding
 counts the proposals, and the goal's `change` carries the proposals for its

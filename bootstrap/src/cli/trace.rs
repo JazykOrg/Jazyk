@@ -394,7 +394,7 @@ fn section_text(v: &Value) -> String {
         out.push_str(&format!("    in {files}{}\n", more.unwrap_or_default()));
     }
     for l in list(&v["links"]) {
-        out.push_str(&format!("    {}  {}", s(&l["status"]), holder(l, "id")));
+        out.push_str(&format!("    {}  {}", status(l), holder(l, "id")));
         let files = joined(&l["files"]);
         if !files.is_empty() {
             out.push_str(&format!("  {files}"));
@@ -452,6 +452,15 @@ fn section_text(v: &Value) -> String {
     out
 }
 
+// Where a link stands. Changed code alone asks nobody to record anything.
+// Mirrors docs/compiler/trace.md#status.
+fn status(link: &Value) -> String {
+    match s(&link["status"]) {
+        "code-changed" => "code-changed (nothing to do)".into(),
+        other => other.into(),
+    }
+}
+
 fn file_text(v: &Value) -> String {
     let mut out = s(&v["path"]).to_string();
     if let Some(how) = v["changed"].as_str() {
@@ -469,7 +478,7 @@ fn file_text(v: &Value) -> String {
         out.push_str(&format!(
             "  {}  {}  {}\n",
             s(&i["section"]),
-            s(&i["status"]),
+            status(i),
             holder(i, "link")
         ));
         if let Some(quote) = i["quote"].as_str() {
@@ -991,6 +1000,23 @@ mod tests {
         assert_eq!(from_root(&root, &docs, "ent:order"), "ent:order");
         assert_eq!(from_root(&root, &docs, "src/**"), "src/**");
         std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn changed_code_alone_says_that_nothing_is_to_do() {
+        let link = |status: &str| json!({"id": "lnk:a", "link": "lnk:a", "section": "docs/a.md#/a", "status": status});
+        let shown = |status: &str| {
+            let file = file_text(&json!({"path": "src/a.go", "intent": [link(status)]}));
+            let section =
+                section_text(&json!({"section": "docs/a.md#/a", "links": [link(status)]}));
+            [file, section]
+        };
+        for text in shown("code-changed") {
+            assert!(text.contains("code-changed (nothing to do)  "), "{text}");
+        }
+        for text in shown("intent-changed") {
+            assert!(text.contains("intent-changed  "), "{text}");
+        }
     }
 
     #[test]

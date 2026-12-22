@@ -8,6 +8,7 @@ impl ToolSession {
     pub fn dispatch(&mut self, name: &str, args: &Value) -> Result<Value, ToolError> {
         let supplied = args;
         let mut args = normalize_args(args);
+        own_names(name, &mut args);
         // Literal file data and supplied guards must not disappear as filler.
         // In particular, blank old_text must never become a full overwrite.
         if name == "write_text_file" {

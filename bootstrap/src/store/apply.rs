@@ -379,6 +379,7 @@ impl Store {
                             parent: None,
                             set_attributes: None,
                             add_attributes: entity.attributes,
+                            remove_attributes: Vec::new(),
                             provenance: None,
                         });
                     } else {
@@ -428,6 +429,7 @@ impl Store {
                     not_about_add,
                     set_attributes,
                     add_attributes,
+                    remove_attributes,
                     provenance,
                 } => {
                     let rid = resolve(&remap, self, &id);
@@ -536,6 +538,7 @@ impl Store {
                             None => e.attributes.push(attr.clone()),
                         }
                     }
+                    (e.attributes).retain(|a| !remove_attributes.contains(&a.name));
                     if let Some(p) = &provenance {
                         e.provenance = Some(p.clone());
                         dirt.pending(&rid, m, p);
@@ -559,6 +562,7 @@ impl Store {
                         && stereotype.is_none()
                         && set_attributes.is_none()
                         && add_attributes.is_empty()
+                        && remove_attributes.is_empty()
                         && provenance.is_none();
                     if !move_only {
                         dirt.entity(&rid, m, "fields");
@@ -576,6 +580,7 @@ impl Store {
                         parent,
                         set_attributes,
                         add_attributes,
+                        remove_attributes,
                         provenance,
                     });
                 }
@@ -673,6 +678,7 @@ impl Store {
                             parent: parent.clone(),
                             set_attributes: None,
                             add_attributes: Vec::new(),
+                            remove_attributes: Vec::new(),
                             provenance: None,
                         });
                     }

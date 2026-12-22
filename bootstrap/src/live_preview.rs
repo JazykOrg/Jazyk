@@ -108,12 +108,17 @@ pub fn staged(graph: &Graph, ops: &[Op]) -> Option<Value> {
                             }
                         }
                     }
-                    "remove_aliases" => {
-                        if let Some(values) =
-                            target.get_mut("aliases").and_then(Value::as_array_mut)
-                        {
+                    "remove_aliases" | "remove_attributes" => {
+                        // An alias is its own name.
+                        let (list, name) = match key.as_str() {
+                            "remove_aliases" => ("aliases", ""),
+                            _ => ("attributes", "/name"),
+                        };
+                        let removed = field.as_array();
+                        if let Some(values) = target.get_mut(list).and_then(Value::as_array_mut) {
                             values.retain(|v| {
-                                !field.as_array().is_some_and(|removed| removed.contains(v))
+                                let named = v.pointer(name);
+                                !removed.is_some_and(|r| r.iter().any(|n| Some(n) == named))
                             });
                         }
                     }

@@ -730,19 +730,8 @@ impl ToolSession {
                         ));
                     }
                     let Some(mut a) = e.attributes.iter().find(|a| a.name == aname).cloned() else {
-                        return Err(ToolError::new(
-                            "unknown-attribute",
-                            format!(
-                                "{} has no attribute `{}`; its attributes: {}",
-                                eid,
-                                aname,
-                                e.attributes
-                                    .iter()
-                                    .map(|a| a.name.as_str())
-                                    .collect::<Vec<_>>()
-                                    .join(", ")
-                            ),
-                        ));
+                        let known = e.attributes.iter().map(|a| &a.name);
+                        return Err(super::entities::unknown_attribute(&eid, aname, known));
                     };
                     let v = text_value()?;
                     let s = if sub == "type" {
@@ -802,6 +791,7 @@ impl ToolSession {
                         parent,
                         set_attributes: None,
                         add_attributes,
+                        remove_attributes: Vec::new(),
                         provenance: None,
                     })?;
                     Ok(json!({
@@ -845,6 +835,7 @@ impl ToolSession {
                         parent,
                         set_attributes: None,
                         add_attributes,
+                        remove_attributes: Vec::new(),
                         provenance,
                     })?;
                     let question = proposal.prompt.as_ref().map(|p| p.question.clone());

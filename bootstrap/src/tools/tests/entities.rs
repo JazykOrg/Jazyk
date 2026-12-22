@@ -292,6 +292,44 @@ fn update_entity_remove_aliases_takes_a_wording_back() {
     assert_eq!(v["aliases"], json!(["Shopper"]), "{}", v);
 }
 
+// Mirrors docs/compiler/tools.md#write-tools: remove_attributes takes attributes away by
+// name, so a drifted name is repaired in one call, and a name nobody recorded is refused.
+#[test]
+fn update_entity_remove_attributes_takes_an_attribute_away() {
+    let mut t = session();
+    let quote = json!({"section": "/shop/cart", "quote": "The Shopping Cart holds items"});
+    let level = json!({"name": "level", "value": "gold", "provenance": quote});
+    let tier = json!({"name": "tier", "value": "gold", "provenance": quote});
+    let mut update = |fields: Value| {
+        let mut args = json!({"id": "ent:customer"});
+        for (key, value) in fields.as_object().unwrap() {
+            args[key] = value.clone();
+        }
+        t.dispatch("update_entity", &args)?;
+        let v = t.dispatch("get_entity", &json!({"id": "ent:customer"}))?;
+        let names = v["attributes"].as_array().unwrap().iter();
+        Ok::<_, ToolError>(json!(names.map(|a| a["name"].clone()).collect::<Vec<_>>()))
+    };
+    assert_eq!(
+        update(json!({"attributes": [level]})).unwrap(),
+        json!(["level"])
+    );
+    let renamed = json!({"attributes": [tier], "remove_attributes": ["level"]});
+    assert_eq!(update(renamed.clone()).unwrap(), json!(["tier"]));
+    assert_eq!(
+        update(renamed).unwrap(),
+        json!(["tier"]),
+        "a repeat is harmless"
+    );
+    let err = update(json!({"remove_attributes": ["rank"]})).unwrap_err();
+    assert_eq!(err.rule, "unknown-attribute");
+    assert!(
+        err.message.ends_with("its attributes: level, tier"),
+        "{}",
+        err.message
+    );
+}
+
 // Mirrors docs/compiler/tools.md#write-tools: remove_parent takes an entity out of
 // the containment tree in the same session.
 #[test]

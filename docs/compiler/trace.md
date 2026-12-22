@@ -97,7 +97,9 @@ is never stored.
   [follow-ups](./follow-ups.md#trace).
 - `code-changed` asks nobody to record anything. Code changes without a change of intent
   all the time. While the edit belongs to [the change](#the-change), one `info` per edited
-  file names the other sections it implements and their tests. An older edit opens nothing.
+  file names the other sections it implements and their tests. An older edit opens nothing,
+  so a clean tree can show the status without a follow-up. The command line adds `(nothing
+  to do)` to it.
 - Editing a linked test file alone leaves the link `current`. In a link that names tests
   only, the tests are the implementing files.
 - A named test that its file no longer contains is gone. `trace` shows `gone` as its
@@ -449,6 +451,9 @@ where the text changed.
   `confirm: change`. It confirms the others by name and reports that one.
 - `confirm: [...]` takes link ids, anchors, files, and follow-up ids. A file confirms
   every link that names it, and a section every link at it or below it.
+- A linked file can have changed before this change too, after somebody last confirmed the
+  link. The confirmation covers that older edit as well. `notes` then names the file, so the
+  agent knows what else it vouched for. Only a repository that holds the links can tell.
 - A requirement that only the ledger binds is confirmed the same ways, and by its id. That
   records a link with the files and tests of its row
   ([existing bindings](#existing-bindings)). A row that reads `current` needs none.

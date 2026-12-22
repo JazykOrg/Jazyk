@@ -922,6 +922,24 @@ pub fn resembles(a: &str, b: &str) -> bool {
     is_version(in_both(&a, &b), a.len() + b.len())
 }
 
+// The sentence that says most of what a quote says, when one is a version of it.
+pub fn version_of<'a>(
+    quote: &str,
+    among: impl IntoIterator<Item = &'a String>,
+) -> Option<&'a String> {
+    let want = hashed(quote);
+    let mut best: Option<(usize, &String)> = None;
+    for sentence in among {
+        let words = hashed(sentence);
+        let shared = in_both(&want, &words);
+        let version = is_version(shared, want.len() + words.len());
+        if version && best.is_none_or(|(most, _)| shared > most) {
+            best = Some((shared, sentence));
+        }
+    }
+    best.map(|(_, sentence)| sentence)
+}
+
 // The same as sorted numbers, to compare one text with many.
 fn hashed(text: &str) -> Vec<u64> {
     use std::hash::{DefaultHasher, Hash, Hasher};

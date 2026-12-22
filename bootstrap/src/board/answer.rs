@@ -89,90 +89,99 @@ impl Board {
         })
     }
 
-    // The compact `goals` reply: the counts, the batches, the ready goals outside a
-    // batch, and the rest summarized by kind and blocking reason with their ids.
-    // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+    // The compact `goals` reply: the counts, the goals the verdict waits for by name, and the
+    // rest counted by kind. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
     pub fn answer_compact(&self) -> Value {
+        // A 41-batch board once answered with ninety thousand characters.
+        const BATCHES: usize = 6;
+        const MORE_BATCHES: usize = 12;
+        const IDS: usize = 8;
+        let awaited = |g: &&Goal| g.mandatory && goals::is_extraction(&g.kind);
+        let by_kind = |goals: &mut dyn Iterator<Item = &Goal>| {
+            let mut kinds: BTreeMap<String, usize> = BTreeMap::new();
+            for g in goals {
+                *kinds.entry(g.kind.clone()).or_insert(0) += 1;
+            }
+            kinds
+        };
         let mut full = self.answer();
-        let batched: BTreeSet<&str> = self
-            .batches
-            .iter()
-            .flat_map(|b| b.goals.iter().map(String::as_str))
-            .collect();
-        let mut ready_loose: Vec<Value> = Vec::new();
-        let mut by_kind: BTreeMap<String, usize> = BTreeMap::new();
-        let mut waiting: BTreeMap<String, Vec<String>> = BTreeMap::new();
+
+        let (mut batches, mut more) = (Vec::new(), Vec::new());
+        let mut batched: BTreeSet<&str> = BTreeSet::new();
+        for b in &self.batches {
+            batched.extend(b.goals.iter().map(String::as_str));
+            let mut goals = b.goals.iter().filter_map(|id| self.goal(id));
+            if batches.len() < BATCHES && goals.clone().any(|g| awaited(&g)) {
+                batches.push(self.batch_json(b));
+            } else {
+                let kinds = by_kind(&mut goals);
+                more.push(json!({"id": b.id, "locality": b.locality, "goals": kinds}));
+            }
+        }
+        full["batches"] = json!(batches);
+        if !more.is_empty() {
+            let left = more.len().saturating_sub(MORE_BATCHES);
+            more.truncate(MORE_BATCHES);
+            full["moreBatches"] = json!(more);
+            let mut note = crate::mcp::SERVING.get("batches-note").to_string();
+            if left > 0 {
+                let count = left.to_string();
+                note.push_str(&crate::mcp::SERVING.fill("batches-left", &[("count", &count)]));
+            }
+            full["batchesNote"] = json!(note);
+        }
+
+        let mut loose: Vec<Value> = Vec::new();
+        let mut not_ready: Vec<&Goal> = Vec::new();
+        let mut waiting: BTreeMap<String, Vec<&Goal>> = BTreeMap::new();
         for g in &self.goals {
             if matches!(g.state, GoalState::Failed { .. }) {
                 continue;
             }
             if is_open(g) && self.is_ready(&g.id) {
-                if !batched.contains(g.id.as_str()) {
-                    ready_loose.push(goal_row(g));
+                if awaited(&g) && !batched.contains(g.id.as_str()) {
+                    loose.push(goal_row(g));
                 }
                 continue;
             }
             // Open goals that are not ready and blocked goals (a release, a human
             // answer) both land here, so the counts and the summary agree.
-            *by_kind.entry(g.kind.clone()).or_insert(0) += 1;
-            let reason = self
-                .readiness
-                .get(&g.id)
-                .and_then(|r| r.reason())
+            let reason = self.readiness.get(&g.id).and_then(|r| r.reason());
+            let reason = reason
                 .map(|r| r.to_string())
                 .unwrap_or_else(|| match &g.state {
                     GoalState::Blocked { on } => format!("blocked on {}", on),
                     _ => "not ready".to_string(),
                 });
-            waiting.entry(reason).or_default().push(g.id.clone());
+            // Each counted goal waits for goals of its own, which would be one line each.
+            let reason = match reason.contains("g:") && !awaited(&g) {
+                true => "other goals come first".to_string(),
+                false => reason,
+            };
+            waiting.entry(reason).or_default().push(g);
+            not_ready.push(g);
         }
         // An empty list above the batches reads as if nothing were open.
-        if ready_loose.is_empty() {
+        if loose.is_empty() {
             full.as_object_mut().and_then(|full| full.remove("goals"));
         } else {
-            full["goals"] = json!(ready_loose);
+            full["goals"] = json!(loose);
         }
-        // Past the first few batches only the shape travels, and a reason lists a
-        // handful of ids: a 41-batch board once answered with ninety thousand
-        // characters. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
-        const COMPACT_BATCHES: usize = 6;
-        const COMPACT_IDS: usize = 8;
-        if let Some(arr) = full["batches"].as_array_mut() {
-            if arr.len() > COMPACT_BATCHES {
-                let rest: Vec<Value> = arr
-                    .split_off(COMPACT_BATCHES)
-                    .iter()
-                    .map(|b| {
-                        let mut kinds: BTreeMap<String, usize> = BTreeMap::new();
-                        for g in b["goals"].as_array().into_iter().flatten() {
-                            let k = g["kind"].as_str().unwrap_or("?").to_string();
-                            *kinds.entry(k).or_insert(0) += 1;
-                        }
-                        json!({"id": b["id"], "locality": b["locality"], "goals": kinds})
-                    })
-                    .collect();
-                full["moreBatches"] = json!(rest);
-                full["batchesNote"] = json!(format!(
-                    "the first {} batches in full; moreBatches lists the rest as counts by kind (begin_goals takes them in order)",
-                    COMPACT_BATCHES
-                ));
-            }
-        }
-        let waiting: BTreeMap<String, Value> = waiting
+        let waiting: BTreeMap<String, Vec<String>> = waiting
             .into_iter()
-            .map(|(reason, ids)| {
-                let v = if ids.len() > COMPACT_IDS {
-                    let mut shown: Vec<Value> =
-                        ids[..COMPACT_IDS].iter().map(|i| json!(i)).collect();
-                    shown.push(json!(format!("and {} more", ids.len() - COMPACT_IDS)));
-                    json!(shown)
-                } else {
-                    json!(ids)
-                };
-                (reason, v)
+            .map(|(reason, goals)| {
+                let (named, rest): (Vec<&Goal>, Vec<&Goal>) = goals.into_iter().partition(awaited);
+                let mut shown: Vec<String> = named.iter().take(IDS).map(|g| g.id.clone()).collect();
+                if named.len() > IDS {
+                    shown.push(format!("and {} more", named.len() - IDS));
+                }
+                let rest = by_kind(&mut rest.into_iter());
+                shown.extend(rest.into_iter().map(|(kind, n)| format!("{n} {kind}")));
+                (reason, shown)
             })
             .collect();
-        full["notReady"] = json!({"byKind": by_kind, "byReason": waiting});
+        let kinds = by_kind(&mut not_ready.into_iter());
+        full["notReady"] = json!({"byKind": kinds, "byReason": waiting});
         full["countsNote"] = json!(crate::mcp::SERVING.get("counts-note"));
         full["note"] = json!(match full.get("note").and_then(Value::as_str) {
             Some(n) => format!(
@@ -240,8 +249,10 @@ impl Board {
                         .fill("backlog-left", &[("count", &counts.backlog.to_string())]),
                 );
             }
+            // A judgment about text that nobody has read yet has to be made again, so no
+            // batch is next while sections wait.
             match self.batches.first() {
-                None if waits => {}
+                _ if waits => {}
                 None => notes.push("no goal is ready; blockedBy says why".to_string()),
                 Some(b) => {
                     v["next"] = json!(format!("begin_goals claims the next batch ({})", b.id));

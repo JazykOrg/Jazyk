@@ -1,4 +1,5 @@
 use super::*;
+use std::borrow::Cow;
 
 impl ToolSession {
     fn undecided_proposals(&self, proposals: &[String]) -> Vec<String> {
@@ -111,12 +112,28 @@ impl ToolSession {
         let Some(k) = crate::goals::kind(&gs.kind) else {
             return Ok(());
         };
-        if let Some(v) = k.gates(&self.snapshot, &self.staged).into_iter().next() {
+        // A claim answers for its own section. A mark on one that another goal of the
+        // batch reads is checked with that goal, and every mark at `done`.
+        // Mirrors docs/compiler/goals/reconcile-section.md#gate.
+        let mut staged = Cow::Borrowed(self.staged.as_slice());
+        if gs.kind == "reconcile-section" {
+            let others = |op: &Op| match op {
+                Op::SetCoverage { doc, section, .. } => {
+                    let reader = self.scope.section_goal(doc, section);
+                    reader.is_some_and(|goal| goal != gs.goal)
+                }
+                _ => false,
+            };
+            if staged.iter().any(others) {
+                staged.to_mut().retain(|op| !others(op));
+            }
+        }
+        if let Some(v) = k.gates(&self.snapshot, &staged).into_iter().next() {
             return Err(ToolError::new(&v.rule, v.message));
         }
         let cx = crate::goals::GateContext {
             store: &self.snapshot,
-            staged: &self.staged,
+            staged: &staged,
             gen: &self.gen,
             goal: gs,
             batch: &self.scope.goals,
@@ -1274,6 +1291,7 @@ impl ToolSession {
                         not_about_add: word_matches,
                         set_attributes: None,
                         add_attributes: Vec::new(),
+                        remove_attributes: Vec::new(),
                         provenance: None,
                     })?;
                 }

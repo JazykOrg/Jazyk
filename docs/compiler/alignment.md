@@ -99,7 +99,8 @@ similarity. At equal similarity, matched sections come first, then other section
 in the original document, then sections in other documents. Candidates with the same
 score and location priority sort by section reference. The session sees at most three
 candidates per anchor (`alignment-candidates`). The outcome per anchor is a
-relocation (`anchor`, `from`, `to`, `quoteLocates`, `similarity`, `nearest`)
+relocation (`anchor`, `from`, `to`, `quoteLocates`, `similarity`, `nearest`),
+nothing when it [stays in its section](#what-applies-and-what-is-proposed),
 or `homeless`.
 
 ### What applies and what is proposed
@@ -119,10 +120,17 @@ or `homeless`.
   happened around it (an `edited` section, or the half of a `split` that kept its
   heading): no proposal, and the dirty section's ingest sees it as an extracted
   statement as usual.
-- Every other relocation is a proposal: anchors leaving an `edited`, fuzzy `moved`,
-  `split`, or `merged` section, and anchors of a `deleted` section with at least one
-  candidate. The section itself is dirty by its hash, as always; the proposal concerns
-  where the anchor belongs and whether its statement must be re-judged.
+- An anchor whose best candidate is its own section has not moved either. Its sentence was
+  edited where it stands, so there is nothing to place and no proposal. The anchor is stale
+  in its section. The section's own `reconcile-section` goal re-records it, with the
+  `nearest` text beside it ([hints](./goals/reconcile-section.md#hints)). A quote that
+  another section holds word for word is the exception: the sentence can have moved there,
+  so the anchor is proposed. Two quotes that had each gained a clause once cost an agent a
+  placement batch of its own before it could read the first changed section.
+- Every other relocation is a proposal: an anchor that another section fits better than its
+  own, the anchors of a fuzzy `moved` or a `merged` section, and those of a `deleted` section
+  with at least one candidate. The section itself is dirty by its hash, as always; the
+  proposal concerns where the anchor belongs and whether its statement must be re-judged.
 - A homeless anchor with no candidate stays stale while its old section exists.
   A pending placement protects its exact source location. When the section is gone
   and no placement is pending for that location, the [sweep](./graph.md#the-sweep)
@@ -140,8 +148,9 @@ the sweep, including on a fresh checkout with no local run files.
 A later edit refreshes pending candidates from the current sections. It follows
 section matches through the new edit and searches the original document and exact
 quote hits elsewhere. The old location, quote and historical excerpt stay fixed.
-An anchor that locates again at its old reference clears its proposal. A fresh
-search with no candidate clears protection and ordinary stale-source rules apply.
+An anchor that locates again at its old reference clears its proposal, and so does
+one that fits its own section best again. A fresh search with no candidate clears
+protection and ordinary stale-source rules apply.
 Placement or orphaning clears the exact decided source. Pending sources require
 an explicit placement even when a candidate section moves mechanically again.
 

@@ -515,6 +515,7 @@ impl ToolSession {
                 clear_parent,
                 set_attributes,
                 add_attributes,
+                remove_attributes,
                 ..
             } = op
             else {
@@ -556,6 +557,7 @@ impl ToolSession {
                     None => e.attributes.push(a.clone()),
                 }
             }
+            (e.attributes).retain(|a| !remove_attributes.contains(&a.name));
         }
         let e = &e;
         let reqs: Vec<Value> = self

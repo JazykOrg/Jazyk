@@ -390,6 +390,56 @@ fn unread_text_holds_the_verdict_and_open_judgment_is_backlog() {
     assert!(reply["next"].is_string(), "{reply}");
 }
 
+// The compact board names what the verdict waits for, and counts everything else by kind.
+// Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+#[test]
+fn the_compact_board_names_only_what_the_verdict_waits_for() {
+    let mut s = read_store();
+    for n in 10..30 {
+        let (doc, section) = (format!("part-{n}.md"), format!("/part-{n}"));
+        let text = format!("# Part {n}\n\nA part has a number.\n");
+        add_doc(&mut s, &doc, &text);
+        mark(&mut s, &doc, &section, 3);
+        edited(&mut s, &format!("{doc}#{section}"), 5);
+    }
+    // The review of the order waits for the section that states it.
+    edited(&mut s, "orders.md#/orders", 5);
+    touched(&mut s, "ent:order", 4);
+    touched(&mut s, "ent:product", 4);
+    let b = derive(&s);
+    let reply = b.answer_compact();
+    let awaited = |id: &str| id.starts_with("g:reconcile-section:");
+    let batches = reply["batches"].as_array().unwrap();
+    assert_eq!(batches.len(), 6, "{reply}");
+    for batch in batches {
+        let goals = batch["goals"].as_array().unwrap();
+        assert!(goals.iter().any(|g| awaited(g["id"].as_str().unwrap())));
+    }
+    let more = reply["moreBatches"].as_array().unwrap();
+    assert_eq!(more.len(), 12, "{reply}");
+    let left = b.batches.len() - batches.len() - more.len();
+    let note = reply["batchesNote"].as_str().unwrap();
+    assert!(left > 0 && note.ends_with(&format!("left out: {left}")));
+    for batch in more {
+        assert!(batch["goals"]
+            .as_object()
+            .unwrap()
+            .values()
+            .all(Value::is_u64));
+    }
+    assert!(reply.get("goals").is_none(), "{reply}");
+    let waiting = reply["notReady"]["byReason"].as_object().unwrap().values();
+    let first = &reply["notReady"]["byReason"]["other goals come first"];
+    assert_eq!(first, &json!(["1 review-entity"]), "{reply}");
+    for named in waiting.flat_map(|goals| goals.as_array().unwrap()) {
+        let named = named.as_str().unwrap();
+        assert!(awaited(named) || !named.starts_with("g:"), "{reply}");
+    }
+    let shown = reply.to_string();
+    assert!(!shown.contains("g:review-entity:"), "{reply}");
+    assert!(shown.len() < b.answer().to_string().len(), "{reply}");
+}
+
 // Mirrors docs/consumers/gen.md#command.
 #[test]
 fn a_focused_board_batches_only_the_goals_it_names() {

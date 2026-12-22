@@ -916,7 +916,7 @@
       "additionalProperties": false
     },
     "updateEntity": {
-      "description": "Request payload of update_entity. A rename keeps the id; attributes upsert by name",
+      "description": "Request payload of update_entity. A rename keeps the id; attributes upsert by name, and remove_attributes takes attributes away by name",
       "type": "object",
       "required": [
         "id"
@@ -959,6 +959,13 @@
           "items": {
             "$ref": "#/definitions/attributeInput"
           }
+        },
+        "remove_attributes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Names of attributes the documents do not state, or state under another name"
         }
       },
       "additionalProperties": false

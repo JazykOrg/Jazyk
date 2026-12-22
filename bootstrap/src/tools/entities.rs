@@ -783,6 +783,7 @@ impl ToolSession {
                 parent,
                 set_attributes: None,
                 add_attributes: attributes,
+                remove_attributes: Vec::new(),
                 provenance: None,
             })?;
             return Ok(json!({"id": id, "created": false}));
@@ -860,6 +861,11 @@ impl ToolSession {
             self.parse_attributes(&args["attributes"], own.as_ref())?
         };
         own_attributes(&mut attributes, &rid);
+        let remove_attributes = Self::str_list(args, "remove_attributes");
+        let known = self.attribute_names(&rid);
+        if let Some(name) = remove_attributes.iter().find(|n| !known.contains(*n)) {
+            return Err(unknown_attribute(&rid, name, &known));
+        }
         if let Some(p) = &parent {
             self.staged_parents.insert(rid.clone(), p.clone());
         }
@@ -876,9 +882,30 @@ impl ToolSession {
             parent,
             set_attributes: None,
             add_attributes: attributes,
+            remove_attributes,
             provenance: None,
         })?;
         Ok(json!({"id": rid, "updated": true}))
+    }
+
+    // The names of an entity's attributes, committed and staged. One that a staged edit
+    // takes away still counts, so a repeated call does no harm.
+    fn attribute_names(&self, id: &str) -> BTreeSet<String> {
+        let entities = [&self.snapshot.graph.entities, &self.staged_entities];
+        let held = entities.into_iter().filter_map(|of| of.get(id));
+        let staged = self.staged.iter().filter_map(|op| match op {
+            Op::UpdateEntity {
+                id: of,
+                add_attributes,
+                ..
+            } if self.snapshot.resolve_id(of) == id => Some(add_attributes),
+            _ => None,
+        });
+        held.map(|e| &e.attributes)
+            .chain(staged)
+            .flatten()
+            .map(|a| a.name.clone())
+            .collect()
     }
 
     pub(super) fn retract_entity_mention_tool(&mut self, args: &Value) -> Result<Value, ToolError> {
@@ -1199,6 +1226,7 @@ impl ToolSession {
                 parent: Some(id.clone()),
                 set_attributes: None,
                 add_attributes: Vec::new(),
+                remove_attributes: Vec::new(),
                 provenance: None,
             })?;
         }
@@ -1308,6 +1336,21 @@ impl ToolSession {
 }
 
 // An attribute whose quote did not locate is derived from the entity that carries it.
+pub(super) fn unknown_attribute<'a>(
+    id: &str,
+    name: &str,
+    known: impl IntoIterator<Item = &'a String>,
+) -> ToolError {
+    let known: Vec<&str> = known.into_iter().map(String::as_str).collect();
+    ToolError::new(
+        "unknown-attribute",
+        format!(
+            "{id} has no attribute `{name}`; its attributes: {}",
+            known.join(", ")
+        ),
+    )
+}
+
 fn own_attributes(attributes: &mut [Attribute], owner: &str) {
     for a in attributes {
         if let Provenance::Derived { from, .. } = &mut a.provenance {

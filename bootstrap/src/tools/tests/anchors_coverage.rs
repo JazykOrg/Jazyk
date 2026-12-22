@@ -324,6 +324,33 @@ fn align_session() -> ToolSession {
     )
 }
 
+// The reply and the entry an agent copies from name these fields otherwise.
+// Mirrors docs/compiler/tools.md#validation-and-errors.
+#[test]
+fn a_field_goes_by_the_name_an_agent_copies_too() {
+    let mut s = align_session();
+    let placed = json!({"anchor": "req:shop-1", "section": "/shop/basket", "reevaluate": false});
+    s.dispatch("place_anchor", &placed).unwrap();
+    s.dispatch("orphan_anchor", &json!({"anchor": "req:shop-2"}))
+        .unwrap();
+    assert_eq!(s.staged.len(), 2);
+
+    let mut t = session();
+    let mark = json!({"section": "/shop", "coverage": "non-normative", "note": "navigation only"});
+    t.dispatch("set_coverage", &mark).unwrap();
+    // The field's own name wins, and another tool knows no such name.
+    let both = json!({"section": "/shop", "coverage": "covered", "state": "non-normative", "note": "navigation only"});
+    t.dispatch("set_coverage", &both).unwrap();
+    let states = t.staged.iter().filter_map(|op| match op {
+        Op::SetCoverage { state, .. } => Some(state.as_str()),
+        _ => None,
+    });
+    assert_eq!(states.collect::<Vec<_>>(), ["non-normative"]);
+    assert!(t
+        .dispatch("load", &json!({"anchor": "ent:customer"}))
+        .is_err());
+}
+
 #[test]
 fn align_done_rejects_an_undecided_proposal() {
     let mut s = align_session();

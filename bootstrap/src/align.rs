@@ -351,6 +351,14 @@ fn rank_candidates<'a>(
         .collect()
 }
 
+// Whether an anchor stays where it stands: its own section fits it best, and no other
+// section holds its quote word for word. Its sentence was edited in place, so there is
+// nothing to decide. Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
+fn stays(from: &str, candidates: &[AnchorCandidate]) -> bool {
+    candidates.first().is_some_and(|best| best.section == from)
+        && !candidates.iter().any(|c| c.quote_locates)
+}
+
 // Every anchor sourced from one old section: requirement ids by source, entity ids by
 // mention, each with the quote it carries. A mention that coincides with a requirement's
 // source was derived from it at commit and follows the requirement when it is placed;
@@ -737,6 +745,9 @@ pub fn align(
                 plan.homeless.push((anchor, o.full.clone()));
                 continue;
             }
+            if stays(&o.full.render(), &candidates) {
+                continue;
+            }
             plan.proposals.push(AnchorProposal {
                 anchor,
                 from: o.full.render(),
@@ -850,7 +861,7 @@ pub(crate) fn refresh_pending(
                     }
                 }));
             let candidates = rank_candidates(pool, &p.quote);
-            if !candidates.is_empty() {
+            if !candidates.is_empty() && !stays(&p.from, &candidates) {
                 proposals.push(AnchorProposal {
                     candidates,
                     ..p.clone()
@@ -1353,7 +1364,7 @@ mod tests {
         let after = docs(&[
             (
                 "a.md",
-                "# Queue\n\n## Rule\n\nAmber bronze copper denim gold.\n",
+                "# Queue\n\n## Rule\n\nThe handbook explains it.\n\n## Colors\n\nAmber bronze copper denim gold.\n",
             ),
             ("b.md", "# Other\n\nAmber bronze copper denim flax.\n"),
         ]);
@@ -1367,7 +1378,7 @@ mod tests {
         assert_eq!(plan.proposals.len(), 1);
         let candidates = &plan.proposals[0].candidates;
         assert_eq!(candidates.len(), 1);
-        assert_eq!(candidates[0].section, "a.md#/queue/rule");
+        assert_eq!(candidates[0].section, "a.md#/queue/colors");
         assert_eq!(candidates[0].similarity, 0.8);
         assert_eq!(
             candidates[0].nearest.as_deref(),
@@ -1461,8 +1472,9 @@ mod tests {
         assert!(plan.ops.is_empty());
     }
 
+    // Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
     #[test]
-    fn edited_in_place_keeps_locating_quotes_and_proposes_the_rest() {
+    fn an_anchor_edited_in_place_is_no_placement_to_decide() {
         let before = docs(&[("a.md", &format!("# T\n\n## Cart\n{}\n", BODY_A))]);
         let after = docs(&[(
             "a.md",
@@ -1479,9 +1491,23 @@ mod tests {
         ]);
         let plan = align(&stored(&before), &after, &g, &Thresholds::default());
         assert_eq!(op(&plan, "edited").len(), 1);
-        assert_eq!(plan.proposals.len(), 1);
+        assert!(plan.proposals.is_empty(), "{:?}", plan.proposals);
+        assert!(plan.homeless.is_empty(), "{:?}", plan.homeless);
+
+        // Another section that says the old sentence word for word leaves a choice.
+        let copied = docs(&[(
+            "a.md",
+            &format!(
+                "# T\n\n## Cart\n{}\n\n## History\nThe first release said this. A cart may hold up to fifty items at once.\n",
+                BODY_A.replace("fifty", "sixty")
+            ),
+        )]);
+        let plan = align(&stored(&before), &copied, &g, &Thresholds::default());
+        assert_eq!(plan.proposals.len(), 1, "{:?}", plan.proposals);
         assert_eq!(plan.proposals[0].anchor, "req:2");
-        assert!(!plan.proposals[0].candidates[0].quote_locates);
+        let exact = &plan.proposals[0].candidates[0];
+        assert_eq!(exact.section, "a.md#/t/history");
+        assert!(exact.quote_locates);
     }
 
     #[test]

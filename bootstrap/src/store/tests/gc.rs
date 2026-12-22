@@ -779,6 +779,59 @@ fn settle_dangling_diags_heals_a_stranded_graph() {
     assert!(s.settle_dangling_diags().is_empty());
 }
 
+// An edited sentence takes the place of a mention away. The sweep leaves the mention until
+// the session that reads the section says what stands there now.
+// Mirrors docs/compiler/graph.md#the-sweep.
+#[test]
+fn a_dead_mention_waits_until_its_section_is_read() {
+    let parse = |text: &str| {
+        let sections = crate::md::parse_sections(text);
+        BTreeMap::from([("t.md".to_string(), (hash_hex(text), sections))])
+    };
+    let mut s = Store {
+        out: own_dir("waiting-mention"),
+        ..Default::default()
+    };
+    let (old, new) = ("A Cart holds items.", "A Cart holds ten items.");
+    s.sync_docs(&parse(&format!("# T\n\n{old}\n")));
+    let cart = Entity {
+        name: "Cart".into(),
+        mentions: vec![mention("t.md", "/t", old)],
+        ..Default::default()
+    };
+    s.graph.entities.insert("ent:cart".into(), cart);
+    s.sync_docs(&parse(&format!("# T\n\n{new}\n")));
+    let quotes = |s: &Store| -> Vec<String> {
+        let mentions = s.graph.entities["ent:cart"].mentions.iter();
+        mentions.map(|m| m.quote.clone()).collect()
+    };
+    s.gc();
+    assert_eq!(quotes(&s), [old]);
+
+    let requirement = Requirement {
+        statement: new.into(),
+        entities: vec!["ent:cart".into()],
+        sources: vec![mention("t.md", "/t", new)],
+        ..Default::default()
+    };
+    let read = vec![
+        Op::CreateRequirement {
+            id: "req:t-1".into(),
+            requirement,
+        },
+        Op::SetCoverage {
+            doc: "t.md".into(),
+            section: "/t".into(),
+            state: "covered".into(),
+            note: None,
+        },
+    ];
+    let report = s.apply(read, &session());
+    assert_eq!(report.applied, 2, "{:?}", report.skipped);
+    assert_eq!(quotes(&s), [new]);
+    crate::vfs::remove_dir_all(s.out).unwrap();
+}
+
 // Legacy progress markers settle at the sweep even for unprocessed sections.
 // Mirrors docs/compiler/graph.md#the-sweep.
 #[test]

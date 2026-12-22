@@ -535,6 +535,7 @@ fn via_names_the_view_list_and_a_types_change_reaches_instances_as_attributes() 
             parent: None,
             set_attributes: None,
             add_attributes: Vec::new(),
+            remove_attributes: Vec::new(),
             provenance: None,
         }],
         &session(),

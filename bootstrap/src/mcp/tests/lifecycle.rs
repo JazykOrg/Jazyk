@@ -353,7 +353,8 @@ fn unread_sections_are_reported_until_their_release() {
     let board = call("goals", json!({}));
     says_unread(&board);
     assert_eq!(board["counts"]["backlog"], 1, "{board}");
-    assert!(board["next"].as_str().unwrap().starts_with("begin_goals"));
+    // Judging text that nobody read would be made again, so no batch is next.
+    assert!(board.get("next").is_none(), "{board}");
 
     // Work counts under the release that opens it: the criteria are not a compile's.
     let gated = || {
@@ -1173,6 +1174,63 @@ fn a_refused_part_of_a_section_is_sent_again_alone() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// A claim comes after every write of its call and answers for its own section, so neither
+// the order of the entries nor the mark of another section refuses it.
+// Mirrors docs/compiler/tools.md#an-entry-for-a-section.
+#[test]
+fn a_claim_rests_on_every_write_of_its_call() {
+    let (dir, project, server) = cart_project("claim-order");
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    let page = "docs/shop.md#/shop/page";
+    let mark = json!({"tool": "set_coverage", "arguments": {"section": page, "state": "covered"}});
+    let claim = json!({"section": page, "justification": "Its one sentence is recorded."});
+    let shows = &cart_edits()[2];
+    let shop = &cart_sections()[0];
+
+    call("begin_goals", json!({}));
+    let v = call("stage", json!({"edits": [mark, claim, shop, shows]}));
+    assert!(v.get("rejected").is_none(), "{v}");
+    let claimed: Vec<_> = (v["results"].as_array().unwrap().iter())
+        .filter_map(|r| r["goal"].as_str())
+        .collect();
+    assert_eq!(claimed.len(), 2, "{v}");
+    call("abandon_goals", json!({"reason": "once more, in parts"}));
+
+    // The page is marked and nothing of it is recorded yet: its claim waits, and the
+    // claim of the other section does not.
+    call("begin_goals", json!({}));
+    let v = call("stage", json!({"edits": [mark, shop]}));
+    assert!(v.get("rejected").is_none(), "{v}");
+    let v = call("stage", json!({"edits": [claim]}));
+    assert_eq!(v["rejected"][0]["at"], "justification", "{v}");
+    assert_eq!(v["results"], json!([]), "a lost claim did nothing: {v}");
+    let v = call(
+        "done",
+        json!({"summary": "Read both.", "edits": [shows, claim]}),
+    );
+    assert_eq!(v["committed"], true, "{v}");
+    assert_eq!(Store::load(&project.out).graph.requirements.len(), 2);
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// What was refused and what is staged are both counted, so an agent sends the one again and
+// not the other. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+#[test]
+fn a_refused_write_of_done_says_what_is_staged() {
+    let (dir, _project, server) = cart_project("done-counts");
+    super::graph_edits::call(&server, "begin_goals", json!({}));
+    let mut edits = cart_edits();
+    edits[2]["arguments"]["quote"] = json!("The Cart hides its items.");
+    let done = json!({"summary": "Read both.", "edits": edits});
+    let call = json!({"name": "done", "arguments": done});
+    let reply = server.handle("tools/call", &call).unwrap();
+    let v: Value = serde_json::from_str(reply["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(v["error"]["rule"], "edits-refused", "{v}");
+    let why = v["error"]["message"].as_str().unwrap();
+    assert!(why.contains("Refused writes: 1, staged: 4."), "{why}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 // A commit that opens many judgments counts them by kind, and the journal names them all.
 // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
 #[test]
@@ -1259,7 +1317,7 @@ fn a_compile_ends_when_the_graph_reflects_the_documents() {
         .iter()
         .all(|work| work.state != "open"));
 
-    // The board lists what is left as backlog, and a batch of it opens on request.
+    // The board counts what is left as backlog, and a batch of it opens on request.
     let board = call("goals", json!({}));
     let backlog = board["counts"]["backlog"].as_u64().unwrap();
     assert!(backlog > 0, "{board}");
@@ -1269,11 +1327,19 @@ fn a_compile_ends_when_the_graph_reflects_the_documents() {
     let set = workspace.summary()["sets"][0].clone();
     assert_eq!(set["state"], "backlog", "{set}");
     assert_eq!(set["dirty"], true, "a compile still has work: {set}");
-    let rows = board["batches"][0]["goals"].as_array().unwrap();
+    assert_eq!(board["batches"], json!([]), "{board}");
+    assert!(board["next"].as_str().unwrap().starts_with("begin_goals"));
+    let full = call("goals", json!({"full": true}));
+    let rows = full["batches"][0]["goals"].as_array().unwrap();
     for row in rows {
-        assert_eq!(row["backlog"], true, "{board}");
-        assert!(row.get("mandatory").is_none(), "{board}");
+        assert_eq!(row["backlog"], true, "{full}");
+        assert!(row.get("mandatory").is_none(), "{full}");
     }
+    let more = &board["moreBatches"][0];
+    assert_eq!(more["id"], full["batches"][0]["id"], "{board}");
+    let counted = more["goals"].as_object().unwrap().values();
+    let counted: u64 = counted.map(|n| n.as_u64().unwrap()).sum();
+    assert_eq!(counted, rows.len() as u64, "{board}");
     let opened = call("begin_goals", json!({}));
     assert_eq!(opened["goals"][0]["id"], rows[0]["id"], "{opened}");
     call("abandon_goals", json!({"reason": "test complete"}));

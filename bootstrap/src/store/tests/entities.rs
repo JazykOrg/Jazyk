@@ -466,6 +466,7 @@ fn clearing_a_parent_is_journaled_as_a_move() {
             parent: None,
             set_attributes: None,
             add_attributes: Vec::new(),
+            remove_attributes: Vec::new(),
             provenance: None,
         }],
         &session(),
@@ -499,6 +500,55 @@ fn clearing_a_parent_is_journaled_as_a_move() {
 // A move alone writes `parent` on the parent left and the one joined and no
 // `fields` record on the child; a move with a definition still reviews the child.
 // Mirrors docs/compiler/goals/review-entity.md#created-when.
+// Mirrors docs/compiler/tools.md#write-tools.
+#[test]
+fn an_attribute_taken_away_is_a_change_of_the_entity() {
+    let mut s = Store {
+        out: own_dir("remove-attribute"),
+        ..Default::default()
+    };
+    seed_doc(&mut s, "t.md", "# T\nEach parcel is gold.\n");
+    let attribute = |name: &str| Attribute {
+        name: name.into(),
+        r#type: None,
+        value: Some("gold".into()),
+        provenance: Provenance::Quote(mention("t.md", "/t", "Each parcel is gold.")),
+    };
+    let mut parcel = entity("Parcel");
+    parcel.attributes = vec![attribute("level"), attribute("size")];
+    let create = Op::CreateEntity {
+        id: "ent:parcel".into(),
+        entity: parcel,
+    };
+    s.apply(vec![create], &session());
+    let mut update = move_to("ent:parcel", "");
+    if let Op::UpdateEntity {
+        parent,
+        add_attributes,
+        remove_attributes,
+        ..
+    } = &mut update
+    {
+        *parent = None;
+        add_attributes.push(attribute("tier"));
+        remove_attributes.push("level".into());
+    }
+    let r = s.apply(vec![update], &session());
+    assert_eq!(r.applied, 1, "{:?}", r.skipped);
+    let names = |s: &Store| -> Vec<String> {
+        let attributes = s.graph.entities["ent:parcel"].attributes.iter();
+        attributes.map(|a| a.name.clone()).collect()
+    };
+    assert_eq!(names(&s), ["size", "tier"]);
+    assert_eq!(names(&Store::load(&s.out)), ["size", "tier"]);
+    let changed = r.changes.iter().filter(|c| c.kind == CHANGE_ENTITY);
+    let changed: Vec<_> = changed
+        .map(|c| (c.subject.as_str(), c.via.as_str()))
+        .collect();
+    assert_eq!(changed, [("ent:parcel", "fields")]);
+    crate::vfs::remove_dir_all(s.out).unwrap();
+}
+
 #[test]
 fn a_move_alone_records_parent_on_both_parents_and_nothing_on_the_child() {
     let mut s = Store {
@@ -533,6 +583,7 @@ fn a_move_alone_records_parent_on_both_parents_and_nothing_on_the_child() {
         parent: Some(parent.into()),
         set_attributes: None,
         add_attributes: Vec::new(),
+        remove_attributes: Vec::new(),
         provenance: None,
     };
     let r = s.apply(vec![update("ent:parcel", "ent:shipping", None)], &session());
@@ -604,6 +655,7 @@ fn commit_gates_refuse_cycles_unknown_members_and_deleting_a_parent() {
         parent: Some(parent.into()),
         set_attributes: None,
         add_attributes: Vec::new(),
+        remove_attributes: Vec::new(),
         provenance: None,
     };
     let r = s.apply(

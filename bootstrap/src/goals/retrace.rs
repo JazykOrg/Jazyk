@@ -16,6 +16,7 @@ fn references_after(store: &Store, staged: &[Op]) -> Store {
                 clear_parent,
                 set_attributes,
                 add_attributes,
+                remove_attributes,
                 provenance,
                 ..
             } => {
@@ -34,6 +35,7 @@ fn references_after(store: &Store, staged: &[Op]) -> Store {
                             .retain(|x| !x.name.eq_ignore_ascii_case(&a.name));
                         e.attributes.push(a.clone());
                     }
+                    (e.attributes).retain(|a| !remove_attributes.contains(&a.name));
                     if let Some(p) = provenance {
                         e.provenance = Some(p.clone());
                     }

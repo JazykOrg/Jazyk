@@ -451,6 +451,7 @@ Jazyk links this project's documents (intent) to its code.
   think through the design and record it in the design documents.
 - When a piece of work is done, `sync`: link each section that states the behavior to its
   files and tests, and map a new module to the design section or entity that describes it.
+  New files join what a link already names.
 - `sync` answers with follow-ups. Repair the errors and warnings, or report them. An
   `info` can stay open.
 - Edits are accepted. Follow-ups show what an edit broke or left open.
@@ -458,7 +459,8 @@ Jazyk links this project's documents (intent) to its code.
   answer while you work, take the smallest option, record the question with `sync`, and
   repeat it in your final message.
 - `sync` and graph edits write small files under `.jazyk/`. Commit them with the change.
-- Semantic compilation runs separately, and only when asked.
+- Semantic compilation runs separately, and only when asked. With the MCP tools an agent can
+  compile without another model.
 ```
 
 A block of ready commands for the command line follows, then a line per document set with
@@ -470,6 +472,9 @@ holds the full text.
 - In git: the uncommitted edits plus the commits since the merge base with the default
   branch. On the default branch itself: the uncommitted edits plus the commits that are
   not pushed. `--base REF` names another base, e.g. in CI.
+- Text a person committed before anybody wrote its code belongs to the change too, until a
+  commit touches code ([waiting text](../docs/compiler/trace.md#waiting-text)). So the next
+  agent sees it as work. It is counted apart, and `--strict` leaves it out.
 - Without git: the edits since the last `sync`, recorded under `local/`.
 - Every reply names the root it serves and its base, so a serving bound to another
   checkout is visible.
@@ -533,7 +538,7 @@ authority = "human"
 | Goal board, tiers | Unchanged, as the background compiler's schedule |
 | Readiness across the set | Readiness over what the goal reads |
 | `mandatory` | Order and display. Only extraction and failures hold `converged`. |
-| `begin_goals` and `done` | Unchanged, the batch protocol |
+| `begin_goals` and `done` | Unchanged, the batch protocol. `stage` and `done` also take several writes, or a whole section, in one call. |
 | Semantic gate refusals | Unchanged in batches. Applied with follow-ups in conversations. |
 | Bubbling preview | Unchanged on staged writes. `followUps` on committed ones. |
 | `retrace` | Unchanged. It also covers requirements naming a dead entity. |

@@ -772,6 +772,16 @@ impl Store {
                 }
             }
         }
+        // A section that waits for its session refreshes its mentions itself.
+        let waits = |m: &SourceRef| {
+            let owner = crate::goals::owning_section(self, &m.doc, &m.section);
+            self.docs.get(&m.doc).is_some_and(|d| {
+                !d.coverage.contains_key(&owner)
+                    && (d.sections.get(&owner)).is_some_and(crate::goals::section_has_body)
+            })
+        };
+        let mentions = self.graph.entities.values().flat_map(|e| &e.mentions);
+        protected.extend(mentions.filter(|m| waits(m)).cloned().collect::<Vec<_>>());
         for (id, e) in self.graph.entities.iter_mut() {
             if proposed.contains(id) {
                 continue;

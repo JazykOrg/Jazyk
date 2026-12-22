@@ -11,7 +11,7 @@ Load the instance, its type, and the linked instances' types in full and compare
 
 The mechanical check already files an attribute name the type does not declare; this goal owns values, links, omissions, and the example against the type's statements.
 
-When the example sentence supports a repair (a value misread, a link naming the wrong entity, an attribute name drifted from the type), conform the instance with update_entity, or add the edge the sentence states to the requirement that stated the example with update_requirement passing only id and edges, never section or quote.
+When the example sentence supports a repair (a value misread, a link naming the wrong entity, an attribute name drifted from the type), conform the instance with update_entity (for a drifted name, the type's name in attributes and the old one in remove_attributes), or add the edge the sentence states to the requirement that stated the example with update_requirement passing only id and edges, never section or quote.
 
 When the documents themselves disagree (a value the type does not allow, a link the type does not have), file report_diagnostic rule nonconformant-instance, subjects the instance and the type, message naming the offending value or link and what the type says, severity error when the two sentences cannot both hold and warning otherwise, with a prompt offering the edit on either sentence when the repair is enumerable; a pattern shared by every sibling instance is one finding on the type, not one per instance.
 

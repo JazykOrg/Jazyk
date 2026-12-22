@@ -106,6 +106,15 @@ pub struct Stated {
 // What stands at a document and section.
 pub type Placed<T> = HashMap<(String, String), Vec<T>>;
 
+// A test of a ledger row, its last verdict, and the day it ran.
+#[derive(Clone, Debug, PartialEq)]
+pub struct BoundTest {
+    pub path: String,
+    pub name: String,
+    pub verdict: String,
+    pub ran: Option<String>,
+}
+
 // A ledger row read as a link on its requirement.
 // Mirrors docs/compiler/trace.md#existing-bindings.
 #[derive(Clone, Debug)]
@@ -113,8 +122,7 @@ pub struct Bound {
     pub requirement: String,
     pub status: Status,
     pub files: Vec<String>,
-    // The path, the test's name, and the last verdict.
-    pub tests: Vec<(String, String, String)>,
+    pub tests: Vec<BoundTest>,
     // Whether its files are not what the ledger recorded, and whether git saw one move.
     pub edited: bool,
     pub moved: bool,
@@ -618,13 +626,22 @@ impl World {
             .iter()
             .map(|(id, row)| {
                 let files: Vec<String> = row.files.iter().map(|f| relative(f)).collect();
-                let mut tests = Vec::new();
-                for (test, verdict) in std::iter::once((&row.test, &row.verdict))
-                    .chain(row.tests.values().map(|t| (&t.test, &t.verdict)))
-                {
+                let mut tests: Vec<BoundTest> = Vec::new();
+                let headline = (&row.test, &row.verdict, &row.last_run);
+                let criteria = row.tests.values();
+                let criteria = criteria.map(|t| (&t.test, &t.verdict, &t.last_run));
+                for (test, verdict, at) in std::iter::once(headline).chain(criteria) {
+                    let one = BoundTest {
+                        path: relative(&test.artifact),
+                        name: test.name.clone(),
+                        verdict: verdict.clone(),
+                        ran: at.as_deref().and_then(|at| at.get(..10)).map(String::from),
+                    };
+                    let known = |t: &BoundTest| {
+                        (&t.path, &t.name, &t.verdict) == (&one.path, &one.name, &one.verdict)
+                    };
                     // A judged test lives in the store, not among the project's files.
-                    let one = (relative(&test.artifact), test.name.clone(), verdict.clone());
-                    if test.kind != "llm" && !test.artifact.is_empty() && !tests.contains(&one) {
+                    if test.kind != "llm" && !test.artifact.is_empty() && !tests.iter().any(known) {
                         tests.push(one);
                     }
                 }
@@ -642,7 +659,7 @@ impl World {
                     Status::IntentGone
                 } else if files
                     .iter()
-                    .chain(tests.iter().map(|(path, _, _)| path))
+                    .chain(tests.iter().map(|t| &t.path))
                     .any(|f| !self.root.join(f).vexists())
                 {
                     Status::CodeGone
@@ -683,8 +700,8 @@ impl World {
             .collect();
         for (i, set) in self.sets.iter().enumerate() {
             for (n, row) in set.bound.iter().enumerate() {
-                let names = row.files.iter().any(|f| f == path)
-                    || row.tests.iter().any(|(t, _, _)| t == path);
+                let names =
+                    row.files.iter().any(|f| f == path) || row.tests.iter().any(|t| t.path == path);
                 if names && !self.has_link(i, &row.requirement) {
                     out.push(Holder::Row(i, n));
                 }

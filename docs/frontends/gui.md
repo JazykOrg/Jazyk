@@ -285,7 +285,10 @@ Project and store reads:
 - `GET /api/inbox`: the [Inbox](#inbox) rollup: the counts of open questions,
   pending proposals, open problems by severity, documents awaiting a release, and
   drafts, plus the sum the top bar shows, and the ids each section lists
-  (`sections`).
+  (`sections`). A question or a proposal an answer session works on stays in its section
+  and counts under `handling` instead. A
+  [`question`](../compiler/trace.md#questions-in-sync) of an agent whose answer nobody
+  acted on yet counts under `answered`.
 
 The board and causality:
 
@@ -532,7 +535,8 @@ Diagnostics:
   (a freeform reply): answer a prompted diagnostic, the same engine every frontend
   uses ([answers](../compiler/model/diagnostic.md#answers)). An `edit` option
   applies and resolves in the reply; any other answer records handling and an
-  [answer session](./acp.md#answer-sessions) acts on it.
+  [answer session](./acp.md#answer-sessions) acts on it. A reply to a
+  [`question`](../compiler/trace.md#questions-in-sync) is only recorded.
 
 <a id="links-and-follow-ups"></a>Links and follow-ups, what an agent does with the
 [loop tools](../compiler/tools.md#loop-tools). They are about the whole project, and

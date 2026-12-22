@@ -652,7 +652,8 @@ re-prompts the diagnostic. Recording the reply sets `answer.status` to `handling
 The standalone session records `handled` or `failed` when it lands. Every frontend
 reads its progress from the store. Recording a human reply resolves the `answer` goal.
 A browser tab runs the handling session in its next build
-([the Inbox in a tab](./wasm.md#the-inbox)).
+([the Inbox in a tab](./wasm.md#the-inbox)). A reply to a
+[`question`](../compiler/trace.md#questions-in-sync) starts no session.
 
 ### Slash commands
 

@@ -224,6 +224,11 @@ fn a_project_nobody_compiled_has_no_background() {
     let s = Sample::new("no-background");
     let v = s.sync(json!({}));
     assert!(v.get("background").is_none(), "{v}");
+    // A question waits for a person there too.
+    let v = s.sync(json!({"questions": {"intent": REMINDERS, "question": "At night too?"}}));
+    let mut left = v["background"].clone();
+    left.as_object_mut().unwrap().remove("note");
+    assert_eq!(left, json!({"human": 1}), "{v}");
 }
 
 // ---- older findings ----

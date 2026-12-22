@@ -290,22 +290,6 @@ pub(super) fn embed(store: &Store, view_id: &str, view: &View, from: &str) -> St
     s
 }
 
-// The GitHub anchor of the heading "### `req:x`" in a requirements document: the
-// backticks and the colon drop, the rest lowercases.
-// GitHub's heading anchor: lowercased, punctuation dropped, spaces to hyphens, so a
-// heading `main.ts` anchors as `maints`. Mirrors docs/consumers/docsgen.md#glossary.
-pub(super) fn github_anchor(title: &str) -> String {
-    let mut out = String::new();
-    for c in title.trim().to_lowercase().chars() {
-        if c.is_alphanumeric() || c == '_' || c == '-' {
-            out.push(c);
-        } else if c.is_whitespace() {
-            out.push('-');
-        }
-    }
-    out
-}
-
 // A quote's relative links resolve from the source document; on the page they must
 // resolve from `docsgen/`, two levels under the project root when the out directory
 // sits where the default puts it. Mirrors docs/consumers/docsgen.md#the-requirements-document.

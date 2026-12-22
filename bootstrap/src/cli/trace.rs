@@ -184,13 +184,16 @@ fn follow_up(f: &Value) -> String {
         ""
     };
     let mut out = format!("  {:<8} {}{older}\n", s(&f["severity"]), s(&f["id"]));
-    for (key, mark) in [("note", ""), ("excerpt", "\u{201c}"), ("do", "\u{2192} ")] {
+    for (key, open, close) in [
+        ("note", "", ""),
+        ("excerpt", "\u{201c}", "\u{201d}"),
+        ("answer", "answered: \u{201c}", "\u{201d}"),
+        ("do", "\u{2192} ", ""),
+    ] {
         let text = s(&f[key]);
-        if text.is_empty() {
-            continue;
+        if !text.is_empty() {
+            out.push_str(&format!("           {open}{text}{close}\n"));
         }
-        let close = if key == "excerpt" { "\u{201d}" } else { "" };
-        out.push_str(&format!("           {mark}{text}{close}\n"));
     }
     if let Some(command) = command(&f["call"]) {
         out.push_str(&format!("           $ {command}\n"));
@@ -243,12 +246,26 @@ fn digest_text(v: &Value) -> String {
     follow_ups_text(&v["counts"], &v["top"], v["more"].as_u64().unwrap_or(0))
 }
 
-// What a list left out because it asked for more severe ones.
-fn milder_text(v: &Value) -> String {
-    match v["milder"].as_u64() {
+// A list, with what it left out because it asked for more severe ones.
+fn narrowed_text(v: &Value) -> String {
+    let listed = follow_ups_text(&v["counts"], &v["items"], 0);
+    let Some(n) = v["milder"].as_u64() else {
+        return listed;
+    };
+    let milder = counted(n, "milder one");
+    if list(&v["items"]).is_empty() {
+        format!("follow-ups: only {milder}: jazyk follow-ups\n")
+    } else {
+        format!("{listed}{milder} not listed: jazyk follow-ups\n")
+    }
+}
+
+// Answers of a person elsewhere, for whoever works here next.
+fn answered_text(v: &Value) -> String {
+    match v["answered"].as_u64() {
         Some(n) => format!(
-            "{} not listed: jazyk follow-ups\n",
-            counted(n, "milder one")
+            "{} by a person, for an agent to act on: jazyk follow-ups --all\n",
+            counted(n, "answer"),
         ),
         None => String::new(),
     }
@@ -261,7 +278,6 @@ fn background_text(v: &Value) -> String {
         count("unextracted").map(|n| format!("{} to extract", counted(n, "section"))),
         count("outdated").map(|n| counted(n, "outdated fact")),
         count("judgment").map(|n| format!("{n} to judge")),
-        count("restructuring").map(|n| format!("{n} to restructure")),
     ]
     .into_iter()
     .flatten()
@@ -275,7 +291,7 @@ fn background_text(v: &Value) -> String {
     }
     if let Some(n) = count("human") {
         let one = if n == 1 { "question" } else { "questions" };
-        out.push_str(&format!("waiting for a person: {n} {one} (jazyk status)\n"));
+        out.push_str(&format!("waiting for a person: {n} {one} (jazyk answer)\n"));
     }
     out
 }
@@ -292,12 +308,21 @@ fn tests_text(tests: &Value) -> String {
             let seen = t["source"] == "jazyk" || t["result"] == "gone";
             if let Some(result) = t["result"].as_str() {
                 let how = if seen { "" } else { "reported " };
-                one.push_str(&format!(" ({how}{result})"));
+                let day = t["ran"].as_str().map(|day| format!(" on {day}"));
+                one.push_str(&format!(" ({how}{result}{})", day.unwrap_or_default()));
             }
             one
         })
         .collect::<Vec<_>>()
         .join(", ")
+}
+
+// What names a link: its id, or for a ledger row the requirement it is bound to.
+fn holder(v: &Value, key: &str) -> String {
+    match v[key].as_str() {
+        Some(id) => id.to_string(),
+        None => format!("bound {}", s(&v["requirement"])),
+    }
 }
 
 fn section_text(v: &Value) -> String {
@@ -348,12 +373,7 @@ fn section_text(v: &Value) -> String {
         out.push_str(&format!("    in {files}{}\n", more.unwrap_or_default()));
     }
     for l in list(&v["links"]) {
-        let id = [&l["id"], &l["requirement"]]
-            .into_iter()
-            .map(s)
-            .find(|id| !id.is_empty())
-            .unwrap_or_default();
-        out.push_str(&format!("    {}  {}", s(&l["status"]), id));
+        out.push_str(&format!("    {}  {}", s(&l["status"]), holder(l, "id")));
         let files = joined(&l["files"]);
         if !files.is_empty() {
             out.push_str(&format!("  {files}"));
@@ -425,16 +445,11 @@ fn file_text(v: &Value) -> String {
         out.push_str(&format!("  named in {named}\n"));
     }
     for i in list(&v["intent"]) {
-        let id = [&i["link"], &i["requirement"]]
-            .into_iter()
-            .map(s)
-            .find(|id| !id.is_empty())
-            .unwrap_or_default();
         out.push_str(&format!(
             "  {}  {}  {}\n",
             s(&i["section"]),
             s(&i["status"]),
-            id
+            holder(i, "link")
         ));
         if let Some(quote) = i["quote"].as_str() {
             out.push_str(&format!("    \u{201c}{quote}\u{201d}\n"));
@@ -531,7 +546,16 @@ fn trace_text(v: &Value) -> String {
         out.push('\n');
     }
     out.push('\n');
-    out.push_str(&digest_text(&v["followUps"]));
+    if v["followUps"]["top"].is_array() {
+        out.push_str(&digest_text(&v["followUps"]));
+    } else {
+        // A topic is a question about the project, so the change only gets a count.
+        let open = severities(&v["followUps"]["counts"]);
+        if !open.is_empty() {
+            out.push_str(&format!("the change has {open}: jazyk follow-ups\n"));
+        }
+    }
+    out.push_str(&answered_text(v));
     if let Some(more) = v.get("more") {
         let left: Vec<String> = [("sections", "section"), ("files", "file")]
             .iter()
@@ -608,6 +632,7 @@ fn sync_text(v: &Value) -> String {
     out.push_str(&change_line(&v["change"]));
     out.push('\n');
     out.push_str(&digest_text(&v["followUps"]));
+    out.push_str(&answered_text(v));
     out.push_str(&background_text(&v["background"]));
     if let Some(question) = v["authoredBy"]["question"].as_str() {
         out.push_str(&format!("{question}\n"));
@@ -618,14 +643,14 @@ fn sync_text(v: &Value) -> String {
 fn list_text(v: &Value) -> String {
     let mut out = change_line(&v["change"]);
     out.push('\n');
-    out.push_str(&follow_ups_text(&v["counts"], &v["items"], 0));
-    out.push_str(&milder_text(v));
+    out.push_str(&narrowed_text(v));
     if let Some(n) = v["elsewhere"].as_u64() {
         out.push_str(&format!(
             "{} outside the change: jazyk follow-ups --all\n",
             counted(n, "follow-up")
         ));
     }
+    out.push_str(&answered_text(v));
     out.push_str(&background_text(&v["background"]));
     out
 }
@@ -1061,6 +1086,10 @@ mod tests {
             tests_text(&test("gone", Value::Null)),
             "t.py::test_a (gone)"
         );
+        // A run of Jazyk has a day, because the code can be newer.
+        let mut dated = test("pass", json!("jazyk"));
+        dated[0]["ran"] = json!("2026-11-30");
+        assert_eq!(tests_text(&dated), "t.py::test_a (pass on 2026-11-30)");
         let own = "docs/a.md#/a/b";
         let text = section_text(&json!({
             "section": own,
@@ -1068,13 +1097,15 @@ mod tests {
             "moreOutdated": 2,
             "moreRequirements": 3,
             "links": [{"id": "lnk:a", "status": "current", "files": ["a.py"],
-                "note": "the bell"}],
+                "note": "the bell"},
+                {"requirement": "req:x", "status": "current", "files": ["b.py"]}],
             "components": [own, "ent:clock"],
         }));
         assert_eq!(
             text,
             "  /a/b\n    3 requirements\n    outdated req:x  It rings.\n    and 2 more outdated\n    \
-             current  lnk:a  a.py\n      note: the bell\n    a component of its own\n    component ent:clock\n"
+             current  lnk:a  a.py\n      note: the bell\n    current  bound req:x  b.py\n    \
+             a component of its own\n    component ent:clock\n"
         );
     }
 
@@ -1100,9 +1131,49 @@ mod tests {
             "change": {"base": "main", "sections": 1, "files": 1},
             "counts": counts, "items": [], "milder": 2,
         }));
+        // What is left out is no "none".
         assert!(
-            text.ends_with("2 milder ones not listed: jazyk follow-ups\n"),
+            text.ends_with("\nfollow-ups: only 2 milder ones: jazyk follow-ups\n"),
             "{text}"
         );
+        let item = json!({"id": "diag:question-1", "severity": "warning",
+            "note": "At night too?", "answer": "No.", "do": "act on it"});
+        let text = list_text(&json!({
+            "change": {"base": "main", "sections": 1, "files": 1},
+            "counts": {"error": 0, "warning": 1, "info": 0}, "items": [item],
+            "milder": 1, "answered": 2, "background": {"human": 1},
+        }));
+        assert!(
+            text.contains(
+                "  warning  diag:question-1\n           At night too?\n           \
+                 answered: \u{201c}No.\u{201d}\n           \u{2192} act on it\n"
+            ),
+            "{text}"
+        );
+        assert!(
+            text.ends_with(
+                "1 milder one not listed: jazyk follow-ups\n\
+                 2 answers by a person, for an agent to act on: jazyk follow-ups --all\n\
+                 waiting for a person: 1 question (jazyk answer)\n"
+            ),
+            "{text}"
+        );
+    }
+
+    // A topic is a question about the project: the follow-ups of the change are a number.
+    #[test]
+    fn a_topic_ends_with_a_count_or_nothing() {
+        let reply = |warnings: u64| {
+            trace_text(&json!({
+                "change": {"base": "main", "sections": 1, "files": 1},
+                "followUps": {"counts": {"error": 0, "warning": warnings, "info": 0}},
+            }))
+        };
+        let text = reply(2);
+        assert!(
+            text.ends_with("the change has 2 warnings: jazyk follow-ups\n"),
+            "{text}"
+        );
+        assert!(!reply(0).contains("follow-ups"), "{}", reply(0));
     }
 }

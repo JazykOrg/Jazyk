@@ -458,6 +458,12 @@ impl Change {
         })
     }
 
+    // The hash of the text a section had before the change edited or removed it.
+    pub fn text_before(&self, doc: &str, section: &str) -> Option<&str> {
+        let said = self.diff.said.get(self.before(doc))?;
+        said.get(section)?.split(' ').next()
+    }
+
     // The sentences a section had before the change. Empty when nobody kept them.
     pub fn sentences_before(&self, doc: &str, section: &str) -> &[String] {
         self.diff

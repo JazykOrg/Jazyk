@@ -120,8 +120,9 @@ pub fn surface(at: &At) -> Result<Surface, Refusal> {
             .report()
             .iter()
             // A stored finding is published from the graph it is stored in, and so is a
-            // suggestion.
+            // suggestion. The editor checks links to documents while somebody types.
             .filter(|i| i.f.id.starts_with("f:") && i.f.kind != "pending-suggestion")
+            .filter(|i| i.f.kind != "broken-link" || i.f.target.contains('#'))
             .filter(|i| i.change || i.f.severity < Severity::Info)
             .map(|i| world.mark(i))
             .filter(|m| !m.spots.is_empty())
@@ -216,10 +217,10 @@ impl World {
             tests: row
                 .tests
                 .iter()
-                .map(|(path, name, verdict)| ShownTest {
-                    path: path.clone(),
-                    name: Some(name.clone()).filter(|n| !n.is_empty()),
-                    result: Some(verdict.clone()).filter(|v| !v.is_empty()),
+                .map(|t| ShownTest {
+                    path: t.path.clone(),
+                    name: Some(t.name.clone()).filter(|n| !n.is_empty()),
+                    result: Some(t.verdict.clone()).filter(|v| !v.is_empty()),
                     reported: false,
                 })
                 .collect(),
@@ -245,10 +246,7 @@ impl World {
         // A person can wave an edited file through, although nobody asks for it.
         let confirms = match f.kind.as_str() {
             "code-changed" => Some(f.target.as_str()),
-            _ => f
-                .call
-                .as_ref()
-                .and_then(|c| c["sync"]["confirm"][0].as_str()),
+            _ => f.confirms.as_deref(),
         };
         Mark {
             id: self.wire_id(item),

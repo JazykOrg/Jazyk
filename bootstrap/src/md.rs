@@ -167,6 +167,32 @@ pub fn slug(s: &str) -> String {
     out.trim_matches('-').to_string()
 }
 
+// The text a Markdown heading shows: without its marks, link targets, and HTML.
+pub fn heading_text(title: &str) -> String {
+    use pulldown_cmark::Event::{Code, Text};
+    pulldown_cmark::Parser::new(&format!("# {title}"))
+        .filter_map(|event| match event {
+            Text(text) | Code(text) => Some(text.into_string()),
+            _ => None,
+        })
+        .collect()
+}
+
+// The anchor GitHub gives a heading: its text lowercased, punctuation dropped, spaces to
+// hyphens, so a heading `main.ts` anchors as `maints`. A section's reference has a dash
+// where the punctuation was. Mirrors docs/consumers/docsgen.md#glossary.
+pub fn github_anchor(title: &str) -> String {
+    let mut out = String::new();
+    for c in heading_text(title).trim().to_lowercase().chars() {
+        if c.is_alphanumeric() || c == '_' || c == '-' {
+            out.push(c);
+        } else if c.is_whitespace() {
+            out.push('-');
+        }
+    }
+    out
+}
+
 pub(crate) struct Head {
     pub(crate) level: usize,
     pub(crate) title: String,
@@ -242,9 +268,9 @@ fn blocks(lines: &[&str], start: usize, end: usize) -> Vec<Block> {
 // The sentences of one run of text. A boundary is [.!?] followed by the end of the text,
 // or by whitespace and a sentence opener (an uppercase letter, a digit, a quote, a
 // bracket), so a dot inside `customer.md` or a versioned id never makes a phantom
-// sentence and an abbreviation running into lowercase (`vs. its member`, `e.g. the
-// cart`) never ends one (a naive split trained models to strip document names and plain
-// English from justifications, three bounced claims for one `vs.`).
+// sentence and an abbreviation (`vs. its member`, `e.g. `30``) never ends one (a naive
+// split trained models to strip document names and plain English from justifications,
+// three bounced claims for one `vs.`).
 pub fn split_sentences(text: &str) -> Vec<&str> {
     let chars: Vec<(usize, char)> = text.char_indices().collect();
     let stop = |c: char| matches!(c, '.' | '!' | '?');
@@ -264,6 +290,7 @@ pub fn split_sentences(text: &str) -> Vec<&str> {
                 .find(|c| !c.is_whitespace());
             let boundary = j >= chars.len()
                 || (chars[j].1.is_whitespace()
+                    && !leads_on(&text[..at])
                     && opener.is_none_or(|c| {
                         c.is_uppercase()
                             || c.is_ascii_digit()
@@ -290,15 +317,27 @@ pub fn split_sentences(text: &str) -> Vec<&str> {
     out
 }
 
+fn last_word(text: &str) -> String {
+    let last = text.split_whitespace().next_back().unwrap_or_default();
+    let last = last.trim_start_matches(|c: char| !c.is_alphanumeric());
+    last.to_lowercase()
+}
+
+// Whether a text before a dot ends in an abbreviation that something always follows.
+fn leads_on(before: &str) -> bool {
+    matches!(
+        last_word(before).as_str(),
+        "e.g" | "i.e" | "cf" | "vs" | "approx"
+    )
+}
+
 // Whether a sentence opens with a name that keeps its small first letter, e.g. iCalendar.
-// After an abbreviation such a name stands inside a sentence.
+// After `etc.` such a name stands inside a sentence.
 fn opens_with_name(before: &str, after: &str) -> bool {
     let word = after.split_whitespace().next().unwrap_or_default();
     let named = word.starts_with(|c: char| c.is_lowercase())
         && word.chars().skip(1).any(char::is_uppercase);
-    let last = before.split_whitespace().next_back().unwrap_or_default();
-    let last = last.trim_start_matches(|c: char| !c.is_alphanumeric());
-    named && !matches!(last, "e.g" | "i.e" | "cf" | "vs" | "etc" | "approx")
+    named && last_word(before) != "etc"
 }
 
 // The sentences a section's own text states: each paragraph, list item, and table row
@@ -687,6 +726,42 @@ pub fn document_links(text: &str, from_doc: &str) -> Vec<DocumentLink> {
         .collect()
 }
 
+pub fn is_markdown(path: &str) -> bool {
+    let path = path.to_ascii_lowercase();
+    path.ends_with(".md") || path.ends_with(".markdown")
+}
+
+// The document and the fragment each link of a text names. A Markdown link that is only a
+// fragment names a heading of its own document.
+pub fn heading_links(text: &str, from_doc: &str) -> Vec<(String, String)> {
+    let fragment = |href: &str| {
+        let (_, fragment) = href.split_once('#').unwrap_or_default();
+        percent_encoding::percent_decode_str(fragment)
+            .decode_utf8_lossy()
+            .into_owned()
+    };
+    if !is_markdown(from_doc) {
+        return document_links(text, from_doc)
+            .into_iter()
+            .map(|link| (link.target, fragment(&link.href)))
+            .collect();
+    }
+    pulldown_cmark::Parser::new(text)
+        .filter_map(|event| {
+            let pulldown_cmark::Event::Start(pulldown_cmark::Tag::Link { dest_url, .. }) = event
+            else {
+                return None;
+            };
+            let target = if dest_url.starts_with('#') {
+                from_doc.to_string()
+            } else {
+                resolve_document_link(from_doc, &dest_url)?
+            };
+            Some((target, fragment(&dest_url)))
+        })
+        .collect()
+}
+
 // The same document link graph feeds scheduling and missing-target diagnostics.
 pub fn doc_links(text: &str, from_doc: &str) -> Vec<String> {
     let mut out: Vec<_> = document_links(text, from_doc)
@@ -761,10 +836,13 @@ mod tests {
         );
         for whole in [
             "It runs on a desktop, e.g. macOS or Windows.",
+            "It has the field `lead`, in minutes, e.g. `30`.",
+            "A shop (e.g. Corner Books) opens at nine, i.e. 9:00.",
             "It reads 2.5 files. and goes on",
         ] {
             assert_eq!(split(whole), [whole]);
         }
+        assert_eq!(split("Tea, coffee, etc. It is cold.").len(), 2);
     }
 
     // A paragraph, list items, and table rows are cut apart, and code states nothing.

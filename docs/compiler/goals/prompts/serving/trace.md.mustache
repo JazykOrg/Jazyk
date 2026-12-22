@@ -113,6 +113,18 @@ a test of {{{place}}} failed when it last ran: {{{tests}}}
 <!-- failing-test-do -->
 fix the code or the test, run it, and sync the new result
 
+<!-- broken-link-note -->
+{{{target}}} does not exist and is linked from {{{places}}}
+
+<!-- broken-link-do -->
+link what replaced it, or take the link out
+
+<!-- broken-link-near-do -->
+link what replaced it, maybe {{{name}}}, or take the link out
+
+<!-- broken-link-moved-do -->
+link {{{name}}} instead: the text stands there now
+
 <!-- untested-note -->
 no test is linked for {{{place}}}: {{{files}}}
 
@@ -314,6 +326,9 @@ the heading says "{{{word}}}"
 <!-- because-named -->
 the section names `{{{name}}}`, which it contains
 
+<!-- because-titled -->
+the heading reads as `{{{name}}}`, which it contains
+
 <!-- traces-nothing -->
 {{{name}}} names no document, section, source file, or folder of this project
 
@@ -437,6 +452,9 @@ the link names no `files` and no `tests`
 <!-- bad-result -->
 a test result is pass or fail, not {{{name}}}
 
+<!-- vouches-for -->
+{{{place}}} changed, and its link also vouches for {{{files}}}, which this call did not name: read them, or unlink what does not belong there
+
 <!-- keeps-named-tests -->
 {{{place}}} still names only these tests of {{{path}}}: {{{tests}}}. Link another one as {{{path}}}::NAME
 
@@ -483,7 +501,7 @@ the agent owns {{{document}}}, so nobody has to review it
 severity is error, warning, or info, not {{{name}}}
 
 <!-- unknown-kind -->
-no follow-up kind {{{name}}}; the kinds are {{{kinds}}}
+no follow-up kind {{{name}}}; the kinds are {{{kinds}}}, and the rules of findings, e.g. contradiction or question
 
 <!-- dismiss-needs-id -->
 pass the `id` of the follow-up to accept

@@ -48,9 +48,12 @@ pub fn answer(
     if d.lifecycle != "open" {
         return Err(format!("`{}` is already resolved; nothing to answer", rid));
     }
+    // A coding agent asked it, and the next one acts on the answer: no session does, so
+    // a person can still correct it. Mirrors docs/compiler/trace.md#questions-in-sync.
+    let asked = d.rule == crate::trace::QUESTION;
     if let Some(a) = &d.answer {
         // A failed handling attempt may be retried; anything else is final.
-        if a.status != "failed" {
+        if a.status != "failed" && !asked {
             return Err(format!("`{}` already has an answer ({})", rid, a.status));
         }
     }
@@ -339,6 +342,7 @@ pub fn answer(
         }));
     }
 
+    let status = if asked { "handled" } else { "handling" };
     let mut s = Store::load(out);
     let report = s.apply(
         vec![Op::AnswerDiagnostic {
@@ -346,7 +350,7 @@ pub fn answer(
             answer: DiagnosticAnswer {
                 choice,
                 text: text.clone(),
-                status: "handling".to_string(),
+                status: status.to_string(),
                 error: None,
             },
         }],
@@ -358,7 +362,32 @@ pub fn answer(
     if !report.skipped.is_empty() {
         return Err(report.skipped.join("; "));
     }
-    Ok(json!({"status": "handling", "id": rid, "reply": text}))
+    let mut v = json!({"status": status, "id": rid, "reply": text});
+    if asked {
+        v["note"] = json!("recorded; the next agent finds it in its follow-ups");
+    }
+    Ok(v)
+}
+
+// Whether a reply still needs somebody to act on it: an answer session, or the agent of
+// the conversation it was given in.
+pub fn asks_an_agent(reply: &Value) -> bool {
+    matches!(reply["status"].as_str(), Some("handling" | "handled"))
+}
+
+// Somebody acted on an answer, so what it was about is settled.
+// Mirrors docs/compiler/follow-ups.md#dismissing.
+pub fn acted_on(out: &Path, id: &str, reason: &str) -> Result<(), String> {
+    let mut s = Store::load(out);
+    let op = Op::ResolveDiagnostic {
+        id: s.resolve_id(id).to_string(),
+        reason: reason.to_string(),
+    };
+    let report = s.apply(vec![op], &Commit::store("answer"));
+    match report.skipped.is_empty() {
+        true => Ok(()),
+        false => Err(report.skipped.join("; ")),
+    }
 }
 
 // What a rewrite does to a requirement's transition. Mirrors
@@ -790,7 +819,11 @@ pub fn handling_prompt(out: &Path, id: &str) -> Result<String, String> {
         }
     }
     s.push('\n');
-    s.push_str(&HANDLING.fill("act", &[("id", &rid)]));
+    let act = match d.rule == crate::trace::QUESTION {
+        true => "act-question",
+        false => "act",
+    };
+    s.push_str(&HANDLING.fill(act, &[("id", &rid)]));
     Ok(s)
 }
 

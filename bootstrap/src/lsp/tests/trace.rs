@@ -258,6 +258,30 @@ fn a_follow_up_shows_on_both_sides_until_somebody_confirms() {
     assert_eq!(e.marks(CODE), []);
 }
 
+// A link to a heading that is gone shows where it stands. The one to a document that is
+// gone is checked while somebody types, so it shows once.
+#[test]
+fn a_dead_link_shows_where_it_stands() {
+    let mut e = Editor::new(Sample::new("lsp-dead-link"));
+    let design = "docs/architecture.md";
+    e.open(design);
+    assert_eq!(e.marks(design), []);
+    e.s.edit(DOC, "## Reminders", "## Alerts");
+    e.save(DOC);
+    assert_eq!(e.marks(design), [mark("broken-link", 6, 2)]);
+    std::fs::remove_file(e.s.root.join(DOC)).unwrap();
+    e.save(design);
+    assert_eq!(e.marks(design), []);
+    let uri = e.uri(design);
+    let said = e
+        .said
+        .iter()
+        .rfind(|m| m["params"]["uri"] == uri.as_str() && m["params"]["diagnostics"].is_array());
+    let found = said.unwrap()["params"]["diagnostics"].as_array().unwrap();
+    let dead = found.iter().filter(|d| d["code"] == "broken-link");
+    assert_eq!(dead.count(), 1, "{found:?}");
+}
+
 // What only the ledger binds shows at its code, and the document shows its requirement.
 #[test]
 fn a_bound_requirement_shows_at_its_code() {

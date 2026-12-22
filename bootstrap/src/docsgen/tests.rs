@@ -1,4 +1,4 @@
-use super::links::{github_anchor, relink_quote};
+use super::links::relink_quote;
 use super::*;
 use crate::model::*;
 use crate::vfs::VPathExt;
@@ -40,8 +40,12 @@ fn quoted_links_relink_and_section_anchors_take_the_heading() {
         ),
         "see [the spec](https://x.org/a.md) and [top](../../docs/backend.md#top)"
     );
-    assert_eq!(github_anchor("main.ts"), "maints");
-    assert_eq!(github_anchor("API Endpoints"), "api-endpoints");
+    assert_eq!(crate::md::github_anchor("main.ts"), "maints");
+    assert_eq!(crate::md::github_anchor("API Endpoints"), "api-endpoints");
+    assert_eq!(
+        crate::md::github_anchor("1. A *build's* [log](log.md) & `x_y`"),
+        "1-a-builds-log--x_y"
+    );
     let text = "# main.ts\n\nThe entry point.\n";
     s.docs.insert(
         "docs/main.js.md".into(),

@@ -15,6 +15,12 @@ fn call(item: &Value) -> Value {
     args
 }
 
+// Confirms a follow-up whose text changed alone. No ready call offers that.
+fn confirm(s: &Sample, item: &Value) -> Value {
+    assert!(item.get("call").is_none(), "{item}");
+    s.sync(json!({"confirm": [item["id"]]}))
+}
+
 fn only(s: &Sample, scope: &str) -> Value {
     let v = s.follow_ups(json!({"scope": scope, "severity": "warning"}));
     let items = v["items"].as_array().unwrap();
@@ -176,7 +182,7 @@ fn a_reworded_sentence_of_the_ledger_is_answered_once() {
         item["excerpt"], "A reminder fires five minutes before the event.",
         "{item}"
     );
-    let v = s.sync(call(&item));
+    let v = confirm(&s, &item);
     assert_eq!(v["recorded"], json!({"confirmed": 1}), "{v}");
     assert_eq!(v["confirmed"], json!([REMINDERS]), "{v}");
     assert!(is_calm(&s), "{:?}", s.open("change"));
@@ -197,12 +203,11 @@ fn the_change_answers_a_row_whose_text_and_code_it_edited() {
     s.edit("docs/product.md", "ten minutes", "five minutes");
     s.write(CODE, "LEAD = 5\n");
     let v = s.follow_ups(json!({}));
-    assert_eq!(
-        ids(&v["items"]),
-        [format!("f:intent-changed:{REMINDERS}")],
-        "{v}"
-    );
+    let id = format!("f:intent-changed:{REMINDERS}");
+    assert_eq!(ids(&v["items"]), [id.as_str()], "{v}");
     assert_eq!(v["items"][0]["severity"], "info", "{v}");
+    // Text and code both changed, so confirming is the likely step.
+    assert_eq!(call(&v["items"][0]), json!({"confirm": [id]}), "{v}");
     let v = s.sync(json!({"confirm": "change"}));
     assert_eq!(v["recorded"], json!({"confirmed": 1}), "{v}");
     assert!(is_calm(&s), "{:?}", s.open("change"));
@@ -252,7 +257,7 @@ fn a_link_on_a_requirement_moves_to_the_text_that_replaced_it() {
     let item = only(&s, "change");
     let action = item["do"].as_str().unwrap();
     assert!(action.contains("five minutes before the event"), "{item}");
-    let v = s.sync(call(&item));
+    let v = confirm(&s, &item);
     assert_eq!(v["recorded"], json!({"confirmed": 1}), "{v}");
     assert!(is_calm(&s), "{:?}", s.open("change"));
     let after = s.link_files();
@@ -303,7 +308,7 @@ fn a_section_speaks_once_for_all_its_rows() {
         "files": ["src/calendar/attendees.py"]}}));
     assert_eq!(v["recorded"], json!({"links": 1}), "{v}");
     let item = only(&s, "change");
-    let v = s.sync(call(&item));
+    let v = confirm(&s, &item);
     assert_eq!(v["recorded"], json!({"confirmed": 1}), "{v}");
     assert!(is_calm(&s), "{:?}", s.open("change"));
     let v = s.sync(json!({"confirm": [item["id"]]}));

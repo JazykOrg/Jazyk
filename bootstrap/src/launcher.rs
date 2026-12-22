@@ -595,12 +595,14 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
             COMMON_OUT
         ),
         "answer" => format!(
-            "usage: jazyk answer <diagnostic|goal> [--option N | --text \"...\"]\n\n\
+            "usage: jazyk answer [diagnostic|goal] [--option N | --text \"...\"]\n\n\
              Answer one question from the terminal: a diagnostic id, a ratify goal\n\
-             (resolved to its proposal), or an answer goal. Without a reply, print\n\
+             (resolved to its proposal), or an answer goal. Without an argument,\n\
+             list the questions that wait for a person. Without a reply, print\n\
              the question, why it is asked, and its options numbered from 0, and\n\
              exit 1. An option that edits a document lands the edit. The listing\n\
-             says which options start a model session, which then runs here.\n\n\
+             says which options start a model session, which then runs here.\n\
+             The answer to a question an agent left is recorded for the next agent.\n\n\
              options:\n  \
              --option N     choose option N (numbered from 0 in the listing)\n  \
              --text \"...\"   a freeform reply; one of --option and --text, never both\n\

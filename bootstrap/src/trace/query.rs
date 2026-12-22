@@ -7,7 +7,7 @@ use super::files::is_test;
 use super::items::{place, Anchor};
 use super::links::{overlap, Holder, Intent};
 use super::lists::strings;
-use super::report::Item;
+use super::report::{counts, Item};
 use super::resolve::relative;
 use super::topic::Topic;
 use super::world::{At, Part, Refusal, World};
@@ -208,7 +208,14 @@ pub fn trace(at: &At, args: &Value) -> Result<Value, Refusal> {
             ours && (asked.of_change || asked.scopes.iter().any(|s| World::concerns(&i.f, s)))
         })
         .collect();
-    v["followUps"] = world.digest(&about);
+    v["followUps"] = match asked.topic.is_some() {
+        // Somebody who looks a topic up does not work on what it finds yet.
+        true => json!({"counts": counts(&about)}),
+        false => world.digest(&about),
+    };
+    if asked.of_change {
+        super::lists::note_answers(&all, &mut v);
+    }
     if s_end < asked.sections.len() || f_end < asked.files.len() {
         v["cursor"] = json!(format!("{s_end}/{f_end}"));
         v["more"] = json!({
@@ -721,11 +728,15 @@ impl World {
                     v["tests"] = row
                         .tests
                         .iter()
-                        .map(|(path, name, verdict)| {
-                            json!({
-                                "path": path, "name": name, "result": verdict,
+                        .map(|t| {
+                            let mut one = json!({
+                                "path": t.path, "name": t.name, "result": t.verdict,
                                 "source": "jazyk",
-                            })
+                            });
+                            if let Some(day) = &t.ran {
+                                one["ran"] = json!(day);
+                            }
+                            one
                         })
                         .collect();
                 }
@@ -762,32 +773,6 @@ impl World {
             }
         }
         (refines, refined_by)
-    }
-
-    // Every link from one document's section to a section of another document.
-    fn prose_links(&self) -> &[(String, String)] {
-        self.prose_links.get_or_init(|| {
-            let mut out = Vec::new();
-            for (doc, d) in &self.docs {
-                for part in d.parts.iter().filter(|p| p.raw.contains('#')) {
-                    for link in crate::md::document_links(&part.raw, doc) {
-                        if link.target == *doc || !self.docs.contains_key(&link.target) {
-                            continue;
-                        }
-                        let Some((_, fragment)) = link.href.split_once('#') else {
-                            continue;
-                        };
-                        if let Ok(section) = self.find_section(&link.target, fragment) {
-                            out.push((
-                                place(doc, Some(&part.section)),
-                                place(&link.target, Some(&section)),
-                            ));
-                        }
-                    }
-                }
-            }
-            out
-        })
     }
 
     // ---- the code ----

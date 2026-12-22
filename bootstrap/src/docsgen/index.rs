@@ -1,8 +1,7 @@
 use super::levels::{level_link, level_page, level_targets};
-use super::links::{
-    card_path, diagram_rel, embed, github_anchor, over_limit_goal, rel, source_prefix, DOCS_DIR,
-};
+use super::links::{card_path, diagram_rel, embed, over_limit_goal, rel, source_prefix, DOCS_DIR};
 use crate::ids::entity_slug;
+use crate::md;
 use crate::model::View;
 use crate::store::Store;
 use std::collections::{BTreeMap, BTreeSet};
@@ -212,7 +211,13 @@ pub(super) fn write_reports(store: &Store, dir: &std::path::Path) -> usize {
                 .and_then(|d| d.sections.get(section))
                 .map(|s| s.title.clone())
                 .unwrap_or_else(|| section.rsplit('/').next().unwrap_or(section).to_string());
-            format!("[{}]({}{}#{})", text, prefix, doc, github_anchor(&title))
+            format!(
+                "[{}]({}{}#{})",
+                text,
+                prefix,
+                doc,
+                md::github_anchor(&title)
+            )
         } else {
             format!("`{}`", text)
         }

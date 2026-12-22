@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 
 mod changes;
 mod moves;
+mod prose;
 mod questions;
 mod replies;
 mod settled;
@@ -256,6 +257,21 @@ fn entity(id: &str, name: &str, mentions: &[(&str, &str, &str)]) -> Op {
     }
 }
 
+// A finding as a check or a session files it.
+fn finding(rule: &str, subjects: &[&str]) -> Op {
+    let diagnostic = json!({
+        "rule": rule, "subjects": subjects, "severity": "warning", "lifecycle": "open",
+        "message": format!("{rule} of {}", subjects.join(", ")),
+    });
+    Op::ReportDiagnostic {
+        id: format!(
+            "diag:{rule}-{}",
+            &crate::model::hash_hex(&subjects.join(" "))[..4]
+        ),
+        diagnostic: serde_json::from_value(diagnostic).unwrap(),
+    }
+}
+
 fn source(doc: &str, section: &str, quote: &str) -> crate::model::SourceRef {
     crate::model::SourceRef {
         doc: doc.into(),
@@ -486,7 +502,10 @@ fn text_that_is_gone_names_the_links_it_left() {
         "## Reminders\n\nA reminder fires ten minutes before the event.\nA reminder names the title of the event.\n\n",
         "",
     );
-    assert_eq!(s.open("change").len(), 2);
+    let open = s.open("change");
+    assert_eq!(open.len(), 3, "{open:?}");
+    // The other document still links to the section.
+    one(&open, "broken-link");
     let v = s.sync(json!({"unlink": ["product.md#reminders"]}));
     assert!(v["rejected"].is_null(), "{v}");
     assert_eq!(v["recorded"]["unlinked"], 1);
@@ -1109,6 +1128,48 @@ fn the_names_a_section_writes_suggest_the_files_that_contain_them() {
     );
 }
 
+// A heading is a name in code too, in the ways code writes one.
+#[test]
+fn the_heading_of_a_section_suggests_the_files_that_write_it() {
+    let s = Sample::new("candidate-titles");
+    s.edit(
+        "docs/product.md",
+        "\n## Attendees",
+        "\n## Quiet hours\n\nNothing fires at night.\n\n## Attendees",
+    );
+    s.commit("the text");
+    for (path, text) in [
+        ("src/people/config.py", "def load(quiet_hours): ...\n"),
+        ("src/people/view.js", "const quietHours = 1\n"),
+        ("src/people/other.py", "# quiet, for hours\n"),
+    ] {
+        s.write(path, text);
+        s.commit("some code");
+    }
+    let at = "docs/product.md#/calendar-app/quiet-hours";
+    let v = s.trace(json!({"paths": [at], "suggest": true}));
+    let pair = |a: &str, b: &str| (a.to_string(), b.to_string());
+    assert_eq!(
+        offered(&v["documents"][0]["sections"][0], "file")[..2],
+        [
+            pair("src/people/config.py", "it contains `quiet_hours`"),
+            pair("src/people/view.js", "it contains `quietHours`"),
+        ],
+        "{v}"
+    );
+    let v = s.trace(json!({"paths": ["src/people/view.js"], "suggest": true}));
+    let (section, because) = &offered(&v["files"][0], "section")[0];
+    assert_eq!(section, at, "{v}");
+    assert!(because.contains("`quietHours`"), "{v}");
+    // One word of a heading says nothing.
+    let v = s.trace(json!({"paths": ["src/people/other.py"], "suggest": true}));
+    let found = offered(&v["files"][0], "section");
+    assert!(
+        !found.iter().any(|(at, _)| at.ends_with("/quiet-hours")),
+        "{v}"
+    );
+}
+
 #[test]
 fn a_small_change_suggests_what_it_edited() {
     let s = Sample::new("candidate-change");
@@ -1186,6 +1247,27 @@ fn a_topic_finds_sections_and_a_wrong_path_says_so() {
             .as_str()
             .unwrap()
             .contains("src/calendar/reminders.py"),
+        "{v}"
+    );
+}
+
+// Sentences that say the same thing differently have to stand side by side, in the order
+// somebody reads them.
+#[test]
+fn a_topic_shows_every_sentence_that_says_it() {
+    let s = Sample::new("topic-sentences");
+    s.edit(
+        "docs/product.md",
+        "The attendee editor",
+        "A group expands on a click, e.g. in the editor.\nNobody pays for it.\nThe attendee editor",
+    );
+    let v = s.trace(json!({"query": "group expands"}));
+    assert_eq!(
+        v["documents"][0]["sections"][0]["says"],
+        json!([
+            "A group expands on a click, e.g. in the editor.",
+            "The attendee editor expands a group into its members.",
+        ]),
         "{v}"
     );
 }

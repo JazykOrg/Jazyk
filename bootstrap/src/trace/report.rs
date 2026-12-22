@@ -21,6 +21,8 @@ const READ: usize = 10;
 const SUCCESSORS: usize = 5;
 // The most files a call offers for text nothing implements yet.
 const GUESSED: usize = 5;
+// How many passages of a section a ready call quotes. More say that the section is meant.
+const PASSAGES: usize = 2;
 
 // One follow-up in its project: the set whose folder keeps its dismissal, whether the
 // change touched what it is about, and whether it was open before all the same.
@@ -96,6 +98,9 @@ impl World {
     // Whether a finding of the graph is older than the change, which only worked on the
     // same section. Nobody can tell when the repository does not hold the graph.
     fn was_open(&self, f: &FollowUp) -> bool {
+        if f.kind == "broken-link" {
+            return self.was_broken(f);
+        }
         let Some(nodes) = &self.change.nodes else {
             return false;
         };
@@ -129,7 +134,8 @@ impl World {
                 continue;
             }
             let broken = followups::integrity(&view.store);
-            let findings = followups::findings(&view.store, &broken);
+            let mut findings = followups::findings(&view.store, &broken);
+            findings.retain(|f| self.still_reads(f));
             out.extend(broken.into_iter().chain(findings).map(|f| (i, f)));
         }
         let settled = if self.sets.iter().all(|view| view.bound.is_empty()) {
@@ -142,6 +148,7 @@ impl World {
         self.of_edits(&settled, &mut out);
         let offered = self.of_code(&mut out);
         self.of_text(&offered, &mut out);
+        self.of_prose(&mut out);
         self.of_design(&offered, &mut out);
         self.of_authority(&mut out);
         joined(out)
@@ -153,6 +160,8 @@ impl World {
         let untold = match f.kind.as_str() {
             "dangling-reference" => self.change.nodes.is_none(),
             "failing-test" => self.change.records.is_none(),
+            // A document that moved took no section away.
+            "broken-link" => self.change.diff.moved.contains_key(&f.target),
             _ => false,
         };
         untold || self.change.touches(&f.about)
@@ -456,11 +465,13 @@ impl World {
             }
             _ => None,
         };
+        // Without a sentence in its place there is nothing to confirm. Where the code did not
+        // change, the likely step is to change it.
+        let f = match &lost {
+            Some((_, None)) => f,
+            _ => f.confirmed_by(id, both),
+        };
         if let Some((quote, near)) = &lost {
-            let f = match near {
-                Some(_) => f.synced_by(json!({"confirm": [id]})),
-                None => f,
-            };
             return f
                 .says(
                     TEXT.fill("quote-changed-note", &[("place", at)]),
@@ -488,7 +499,6 @@ impl World {
             "intent-changed-do"
         };
         f.says(TEXT.fill(note, &changed), TEXT.get(action).into())
-            .synced_by(json!({"confirm": [id]}))
             .excerpt(&self.excerpt_at(state))
     }
 
@@ -676,7 +686,7 @@ impl World {
             text && link
                 .paths()
                 .iter()
-                .any(|p| row.files.iter().any(|f| f == p) || row.tests.iter().any(|t| t.0 == *p))
+                .any(|p| row.files.iter().any(|f| f == p) || row.tests.iter().any(|t| t.path == *p))
         };
         places
             .iter()
@@ -758,8 +768,8 @@ impl World {
             let failed: Vec<String> = row
                 .tests
                 .iter()
-                .filter(|(_, _, verdict)| verdict == "fail")
-                .map(|(path, name, _)| test_label(path, name))
+                .filter(|t| t.verdict == "fail")
+                .map(|t| test_label(&t.path, &t.name))
                 .collect();
             if matches!(row.status, Status::Current | Status::CodeChanged) && failed.is_empty() {
                 continue;
@@ -782,7 +792,7 @@ impl World {
             match row.status {
                 _ if spent => {}
                 Status::CodeGone => {
-                    let tests = row.tests.iter().map(|(path, _, _)| path);
+                    let tests = row.tests.iter().map(|t| &t.path);
                     let gone: BTreeSet<&String> = row
                         .files
                         .iter()
@@ -897,7 +907,7 @@ impl World {
                 true => f.id.clone(),
                 false => self.wire(home, at),
             };
-            f = f.synced_by(json!({"confirm": [what]}));
+            f = f.confirmed_by(&what, why == Open::BothChanged);
         }
         f.parts = match why {
             Open::Failed => rows.files,
@@ -959,7 +969,7 @@ impl World {
                 .first()
                 .cloned()
                 .unwrap_or_else(|| self.wire(set, &row.requirement));
-            let tests: Vec<String> = row.tests.iter().map(|(path, _, _)| path.clone()).collect();
+            let tests: Vec<String> = row.tests.iter().map(|t| t.path.clone()).collect();
             for path in row.files.iter().filter(|p| self.is_edited(p)) {
                 note(path, &at, row.files.len(), &tests, &row.requirement);
             }
@@ -1221,10 +1231,26 @@ impl World {
                 )
                 .excerpt(&sections[0].1[0]);
             if near {
-                let links: Vec<Value> = tops
-                    .iter()
-                    .map(|top| json!({"intent": place(doc, Some(top)), "files": guess}))
-                    .collect();
+                let mut links: Vec<Value> = Vec::new();
+                for top in &tops {
+                    let at = json!({"intent": place(doc, Some(top)), "files": guess});
+                    let below = sections.iter().any(|(s, _)| is_under(s, top));
+                    let rest = sections
+                        .iter()
+                        .find(|(s, _)| s == top)
+                        .map(|(_, rest)| rest);
+                    let quotes = rest
+                        .filter(|_| !below)
+                        .and_then(|rest| self.passages(doc, top, rest));
+                    match quotes {
+                        Some(quotes) => links.extend(quotes.into_iter().map(|quote| {
+                            let mut link = at.clone();
+                            link["quote"] = json!(quote);
+                            link
+                        })),
+                        None => links.push(at),
+                    }
+                }
                 f = f.synced_by(json!({"links": links}));
             }
             // The whole document's name would put every edit of it in this scope.
@@ -1235,6 +1261,29 @@ impl World {
                 .collect();
             out.push((self.home(doc), f));
         }
+    }
+
+    // What some sentences of a section read as when they are quoted: each run of them in
+    // one piece. None when they are all the section says, or lie in many places.
+    fn passages(&self, doc: &str, section: &str, some: &[String]) -> Option<Vec<String>> {
+        let part = self.docs.get(doc)?.part(section)?;
+        let mut runs: Vec<String> = Vec::new();
+        let (mut open, mut all) = (false, true);
+        for sentence in &part.sentences {
+            if !some.contains(sentence) {
+                all &= only_points(sentence);
+                open = false;
+                continue;
+            }
+            let longer = runs.last().map(|run| format!("{run} {sentence}"));
+            match longer.filter(|run| open && part.flat.contains(run.as_str())) {
+                Some(run) => *runs.last_mut()? = run,
+                None => runs.push(sentence.clone()),
+            }
+            open = true;
+        }
+        let quotable = runs.iter().all(|run| part.flat.contains(run.as_str()));
+        (!all && quotable && (1..=PASSAGES).contains(&runs.len())).then_some(runs)
     }
 
     // Whether a section is the title of a new document, whose text introduces the sections
@@ -1251,8 +1300,8 @@ impl World {
     }
 
     // The files the change edited that some sections of a document can be about: not the
-    // ones linked to another text it edited, because that says what they carry. None when
-    // there are many, because nobody would check them.
+    // ones linked to another text it edited, because that says what they carry, unless they
+    // name the section too. None when there are many, because nobody would check them.
     fn guessed_for(&self, doc: &str, sections: &[&str]) -> Vec<String> {
         if self.change.files.len() > 4 * GUESSED {
             return Vec::new();
@@ -1272,12 +1321,18 @@ impl World {
             };
             self.change.touches(&text) && !text.iter().any(here)
         };
+        let titles: Vec<String> = (self.docs[doc].parts.iter())
+            .filter(|p| sections.contains(&p.section.as_str()))
+            .map(|p| p.title.clone())
+            .collect();
         let files: Vec<String> = self
             .change
             .files
             .iter()
             .filter(|(path, how)| {
-                **how != How::Deleted && !self.holders_of_file(path).iter().any(told)
+                **how != How::Deleted
+                    && (!self.holders_of_file(path).iter().any(told)
+                        || self.holds_title(path, &titles))
             })
             .map(|(path, _)| path.clone())
             .collect();

@@ -389,11 +389,12 @@ fn the_loop_links_documents_to_code_without_a_model() {
         .find(|w| w.starts_with("f:intent-changed:lnk:"))
         .unwrap_or_else(|| panic!("{open}"))
         .to_string();
-    let answer = id.trim_start_matches("f:intent-changed:");
-    assert!(
-        open.contains(&format!("$ jazyk sync --confirm {answer}\n")),
-        "{open}"
+    // Confirming is offered once the code changed too.
+    let offer = format!(
+        "$ jazyk sync --confirm {}\n",
+        id.trim_start_matches("f:intent-changed:")
     );
+    assert!(!open.contains(&offer), "{open}");
     ran(1, &["follow-ups", "--strict"]);
     ran(0, &["follow-ups"]);
     assert!(ran(2, &["dismiss", &id]).contains("--reason"));
@@ -407,6 +408,8 @@ fn the_loop_links_documents_to_code_without_a_model() {
     let v: serde_json::Value = serde_json::from_str(&listed).unwrap();
     assert_eq!(v["items"][0]["id"], id.as_str(), "{v}");
     write("src/alarm/snooze.py", "NAP = 5\n");
+    let listed = ran(0, &["follow-ups"]);
+    assert!(listed.contains(&offer), "{listed}");
     ran(0, &["sync", "--confirm", "change"]);
     ran(0, &["check", "--strict"]);
 
@@ -439,4 +442,27 @@ fn the_loop_links_documents_to_code_without_a_model() {
         "{written:?}"
     );
     assert!(written[1].ends_with("store.yaml"), "{written:?}");
+
+    // An agent asks, a person answers, and the next agent acts on it. No session starts.
+    let waiting = |s: &str| ran(0, &["answer"]).contains(s);
+    assert!(waiting("no question waits for a person"));
+    let ask = "docs/alarm.md#snooze=Does it sleep twice?";
+    ran(0, &["sync", "--ask", ask]);
+    let listed = ran(0, &["answer"]);
+    let id = listed.split_whitespace().next().unwrap().to_string();
+    assert!(id.starts_with("diag:question-"), "{listed}");
+    assert!(listed.contains("Does it sleep twice?"), "{listed}");
+    assert!(ran(1, &["answer", &id]).contains("for the next agent"));
+    ran(2, &["answer", "--text", "No."]);
+    ran(1, &["answer", "diag:none", "--text", "No."]);
+    let done = ran(0, &["answer", &id, "--text", "No, once."]);
+    assert!(done.contains("the next agent finds it"), "{done}");
+    assert!(waiting("no question waits for a person"));
+    let listed = ran(1, &["follow-ups", "--strict"]);
+    assert!(
+        listed.contains("answered: \u{201c}No, once.\u{201d}"),
+        "{listed}"
+    );
+    ran(0, &["dismiss", &id, "--reason", "the document says so"]);
+    ran(0, &["follow-ups", "--strict"]);
 }

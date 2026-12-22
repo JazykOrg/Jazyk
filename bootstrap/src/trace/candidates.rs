@@ -64,10 +64,12 @@ impl Cases {
     }
 }
 
-// The names the documents write in code spans, and the source files that contain each.
+// The names the documents write in code spans and the ones their headings make, and the
+// source files that contain each.
 #[derive(Default)]
 pub struct CodeNames {
     written: BTreeMap<(String, String), BTreeSet<String>>,
+    titled: BTreeMap<(String, String), Vec<String>>,
     // How many sections write a name.
     sections: HashMap<String, usize>,
     held: HashMap<String, Vec<String>>,
@@ -86,6 +88,49 @@ fn is_coined(name: &str) -> bool {
     name.contains(['_', '-', '.', '/', ':'])
         || inner.contains(|c: char| c.is_ascii_uppercase())
             && name.contains(|c: char| c.is_ascii_lowercase())
+}
+
+// The names code gives what a heading says: `quiet_hours`, `quietHours`, and so on for
+// "Quiet hours". One word is too common to be such a name, and many are a sentence.
+fn names_of(title: &str) -> Vec<String> {
+    let mut words: Vec<String> = title
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|w| !w.is_empty())
+        .map(str::to_lowercase)
+        .collect();
+    if words
+        .first()
+        .is_some_and(|w| matches!(w.as_str(), "a" | "an" | "the"))
+    {
+        words.remove(0);
+    }
+    if !(2..=4).contains(&words.len()) || !words.iter().all(|w| w.is_ascii()) {
+        return Vec::new();
+    }
+    let humps = |words: &[String]| -> String {
+        words
+            .iter()
+            .map(|w| w[..1].to_uppercase() + &w[1..])
+            .collect()
+    };
+    let snake = words.join("_");
+    vec![
+        snake.to_uppercase(),
+        snake,
+        words.join("-"),
+        words[0].clone() + &humps(&words[1..]),
+        humps(&words),
+    ]
+}
+
+fn by_first<'n>(names: impl IntoIterator<Item = &'n String>) -> HashMap<&'n str, Vec<&'n str>> {
+    let mut by_first: HashMap<&str, Vec<&str>> = HashMap::new();
+    for name in names {
+        let end = name.find(|c: char| !(c.is_ascii_alphanumeric() || c == '_'));
+        let first = &name[..end.unwrap_or(name.len())];
+        by_first.entry(first).or_default().push(name);
+    }
+    by_first
 }
 
 // The names a text contains, each found by its first word.
@@ -170,6 +215,11 @@ impl World {
                 });
             }
         }
+        for (file, name, score) in self.titled_in(doc, &part.section) {
+            cases.add(file, score, || {
+                TEXT.fill("because-contains", &[("name", name)])
+            });
+        }
         let mut shared: BTreeMap<&str, Shared> = BTreeMap::new();
         for commit in history
             .iter()
@@ -240,6 +290,37 @@ impl World {
             .collect()
     }
 
+    // The files that contain a section's heading as a name, each with that name and what it
+    // says.
+    fn titled_in(&self, doc: &str, section: &str) -> Vec<(&String, &str, f64)> {
+        let names = self.code_names();
+        let at = (doc.to_string(), section.to_string());
+        let written = names.written.get(&at);
+        let mut found: BTreeMap<&String, &str> = BTreeMap::new();
+        for name in names.titled.get(&at).into_iter().flatten() {
+            // A name in a code span counts already.
+            if !written.is_some_and(|own| own.contains(name)) {
+                for file in names.held.get(name).into_iter().flatten() {
+                    found.entry(file).or_insert(name);
+                }
+            }
+        }
+        let score = HOLDS_NAME / found.len().max(1) as f64;
+        let found = found.into_iter();
+        found.map(|(file, name)| (file, name, score)).collect()
+    }
+
+    // Whether a file contains one of some headings as a name.
+    pub(super) fn holds_title(&self, path: &str, titles: &[String]) -> bool {
+        let names: Vec<String> = titles.iter().flat_map(|title| names_of(title)).collect();
+        if names.is_empty() {
+            return false;
+        }
+        let bytes = crate::vfs::read(self.root.join(path)).unwrap_or_default();
+        let text = String::from_utf8_lossy(&bytes);
+        bytes.len() <= READ_BYTES && !contained(&text, &by_first(&names)).is_empty()
+    }
+
     // Read once, when the first candidate is asked for: every source file for every name.
     fn code_names(&self) -> &CodeNames {
         self.code_names.get_or_init(|| {
@@ -249,21 +330,23 @@ impl World {
                     let spans = part.sentences.iter().flat_map(|s| code_spans(s));
                     let own: BTreeSet<String> =
                         spans.flat_map(names_in).map(str::to_string).collect();
-                    for name in &own {
+                    let titled = names_of(&part.title);
+                    for name in own
+                        .iter()
+                        .chain(titled.iter().filter(|n| !own.contains(*n)))
+                    {
                         *names.sections.entry(name.clone()).or_default() += 1;
                     }
+                    let at = (doc.clone(), part.section.clone());
+                    if !titled.is_empty() {
+                        names.titled.insert(at.clone(), titled);
+                    }
                     if !own.is_empty() {
-                        let at = (doc.clone(), part.section.clone());
                         names.written.insert(at, own);
                     }
                 }
             }
-            let mut by_first: HashMap<&str, Vec<&str>> = HashMap::new();
-            for name in names.sections.keys() {
-                let end = name.find(|c: char| !(c.is_ascii_alphanumeric() || c == '_'));
-                let first = &name[..end.unwrap_or(name.len())];
-                by_first.entry(first).or_default().push(name);
-            }
+            let by_first = by_first(names.sections.keys());
             // A name that many files contain says nothing about any of them.
             let few = (self.files.len() / 20).clamp(3, 10);
             let mut held: HashMap<String, Vec<String>> = HashMap::new();
@@ -356,6 +439,20 @@ impl World {
                         TEXT.fill("because-named", &[("name", name)])
                     });
                 }
+            }
+        }
+        for ((doc, section), titled) in &names.titled {
+            let own = names.written.get(&(doc.clone(), section.clone()));
+            let held = titled.iter().find_map(|name| {
+                let files = names.held.get(name)?;
+                let new = !own.is_some_and(|own| own.contains(name));
+                (new && files.iter().any(|f| f == file)).then_some((name, files.len()))
+            });
+            if let Some((name, files)) = held {
+                let score = HOLDS_NAME / (files * names.sections[name]) as f64;
+                cases.add(&place(doc, Some(section)), score, || {
+                    TEXT.fill("because-titled", &[("name", name)])
+                });
             }
         }
         for (at, s) in self.shared_sections(file) {

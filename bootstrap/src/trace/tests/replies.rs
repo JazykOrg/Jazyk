@@ -163,6 +163,7 @@ fn a_topic_brings_only_the_follow_ups_of_the_change() {
     let v = s.trace(json!({"query": "reminder title"}));
     assert_eq!(first_section(&v)["section"], REMINDERS, "{v}");
     assert_eq!(v["followUps"]["counts"]["error"], 0, "{v}");
+    assert!(v["followUps"].get("top").is_none(), "{v}");
     // The name of the section asks for all of them.
     let v = s.trace(json!({"paths": [REMINDERS]}));
     assert_eq!(v["followUps"]["counts"]["error"], 1, "{v}");
@@ -234,8 +235,72 @@ fn new_text_may_be_in_the_code_the_section_already_has() {
     s.edit("docs/product.md", "into its members", "into its people");
     s.write("src/calendar/attendees.py", "PEOPLE = []\n");
     assert_eq!(offer(), Value::Null);
+    // The call quotes what is new, so the link does not claim the rest of the section.
     s.write(CODE, "LEAD = 10\nSNOOZE = 9\n");
-    assert_eq!(offer(), json!([{"intent": REMINDERS, "files": [CODE]}]));
+    let snoozes = "A snoozed reminder fires again after nine minutes.";
+    assert_eq!(
+        offer(),
+        json!([{"intent": REMINDERS, "files": [CODE], "quote": snoozes}])
+    );
+}
+
+#[test]
+fn new_text_in_many_places_names_the_section() {
+    let s = Sample::new("passages");
+    s.edit(
+        "docs/product.md",
+        "## Attendees\n",
+        "## Sounds\n\nA sound plays once.\nA person picks it.\nIt can be silent.\n\n## Attendees\n",
+    );
+    s.commit("sounds");
+    s.write("src/calendar/sounds.py", "SOUND = 'bell'\n");
+    let at = "docs/product.md#/calendar-app/sounds";
+    let offer = || {
+        let v = s.follow_ups(json!({"kinds": ["unimplemented"]}));
+        v["items"][0]["call"]["sync"]["links"].clone()
+    };
+    let files = json!(["src/calendar/sounds.py"]);
+    // Two sentences that follow each other are one passage.
+    s.edit(
+        "docs/product.md",
+        "plays once.",
+        "plays once.\nIt lasts a second.\nIt never loops.",
+    );
+    assert_eq!(
+        offer(),
+        json!([{"intent": at, "files": files, "quote": "It lasts a second. It never loops."}])
+    );
+    s.edit(
+        "docs/product.md",
+        "picks it.",
+        "picks it.\nThe bell is the default.",
+    );
+    let v = offer();
+    assert_eq!(v.as_array().map(Vec::len), Some(2), "{v}");
+    assert_eq!(v[1]["quote"], "The bell is the default.", "{v}");
+    s.edit(
+        "docs/product.md",
+        "be silent.",
+        "be silent.\nA muted phone stays silent too.",
+    );
+    assert_eq!(offer(), json!([{"intent": at, "files": files}]));
+}
+
+#[test]
+fn a_changed_section_vouches_for_the_files_its_link_has() {
+    let s = Sample::new("vouches");
+    let title = "src/calendar/titles.py";
+    s.write(title, "def title(event): ...\n");
+    s.sync(json!({"links": {"intent": REMINDERS, "files": [CODE, title]}}));
+    s.commit("linked");
+    s.edit("docs/product.md", "ten minutes", "five minutes");
+    s.write(CODE, "LEAD = 5\n");
+    let v = s.sync(json!({"links": {"intent": REMINDERS, "files": [CODE]}}));
+    let note = v["notes"][0].as_str().unwrap();
+    assert!(note.contains(title) && !note.contains(CODE), "{v}");
+    // Said once: the link holds the text as it is now.
+    let v = s.sync(json!({"links": {"intent": REMINDERS, "files": [CODE]}}));
+    assert!(v.get("notes").is_none(), "{v}");
 }
 
 // ---- tests by name ----

@@ -1,0 +1,192 @@
+// Links between documents that lead nowhere, and findings the text on disk no longer
+// shows. Mirrors docs/compiler/trace.md#links-between-documents.
+use super::*;
+
+// A heading of the product document as a link names it.
+fn product(anchor: &str) -> String {
+    format!("docs/product.md#{anchor}")
+}
+
+fn broken(s: &Sample, scope: &str) -> Vec<Value> {
+    let v = s.follow_ups(json!({"scope": scope, "kinds": ["broken-link"]}));
+    v["items"].as_array().unwrap().clone()
+}
+
+fn only(s: &Sample) -> Value {
+    let items = broken(s, "change");
+    assert_eq!(items.len(), 1, "{items:?}");
+    items[0].clone()
+}
+
+fn does(item: &Value) -> &str {
+    item["do"].as_str().unwrap()
+}
+
+#[test]
+fn a_removed_section_names_what_links_to_it() {
+    let s = Sample::new("dead-heading");
+    assert_eq!(broken(&s, "project"), Vec::<Value>::new());
+    let text = "## Reminders\n\nA reminder fires ten minutes before the event.\nA reminder names the title of the event.\n\n";
+    s.edit("docs/product.md", text, "");
+    let item = only(&s);
+    let id = format!("f:broken-link:{}", product("reminders"));
+    assert_eq!(item["id"], id, "{item}");
+    assert_eq!(item["severity"], "warning", "{item}");
+    let note = item["note"].as_str().unwrap();
+    assert!(
+        note.contains("docs/architecture.md#/architecture/calendar"),
+        "{note}"
+    );
+    assert!(
+        item["excerpt"]
+            .as_str()
+            .unwrap()
+            .contains("(product.md#reminders)"),
+        "{item}"
+    );
+    // No other heading is near, so nothing is suggested.
+    assert!(!does(&item).contains("docs/"), "{item}");
+    s.edit(
+        "docs/product.md",
+        "## Attendees",
+        &format!("{text}## Attendees"),
+    );
+    assert_eq!(broken(&s, "change"), Vec::<Value>::new());
+}
+
+#[test]
+fn a_renamed_heading_and_a_moved_document_name_the_new_place() {
+    let s = Sample::new("moved-text");
+    s.edit("docs/product.md", "## Reminders", "## Alerts");
+    let instead = format!("link {} instead", product("alerts"));
+    assert!(does(&only(&s)).starts_with(&instead));
+    s.edit(
+        "docs/architecture.md",
+        "product.md#reminders",
+        "product.md#alerts",
+    );
+    assert_eq!(broken(&s, "change"), Vec::<Value>::new());
+    s.commit("renamed");
+    s.git(&["mv", "docs/product.md", "docs/app.md"]);
+    let item = only(&s);
+    assert_eq!(item["id"], "f:broken-link:docs/product.md", "{item}");
+    assert!(
+        does(&item).starts_with("link docs/app.md instead"),
+        "{item}"
+    );
+    s.edit("docs/architecture.md", "product.md#alerts", "app.md#alerts");
+    assert_eq!(broken(&s, "project"), Vec::<Value>::new());
+}
+
+#[test]
+fn a_heading_that_is_near_is_only_a_maybe() {
+    let s = Sample::new("near-heading");
+    s.edit(
+        "docs/product.md",
+        "## Reminders\n\nA reminder fires ten minutes before the event.",
+        "## Reminders and alarms\n\nA reminder fires at once.",
+    );
+    let maybe = |anchor: &str| format!("maybe {},", product(anchor));
+    assert!(does(&only(&s)).contains(&maybe("reminders-and-alarms")));
+    // The name is the one a link needs, without the punctuation and with the number.
+    s.edit(
+        "docs/product.md",
+        "## Reminders and alarms",
+        "## Notes\n\n### Reminder's rules\n\nNone.\n\n## Reminder's rules",
+    );
+    assert!(does(&only(&s)).contains(&maybe("reminders-rules-1")));
+}
+
+#[test]
+fn an_anchor_that_leads_somewhere_is_no_finding() {
+    let s = Sample::new("anchors");
+    s.write("README.md", "# Read me\n");
+    s.write(
+        "docs/links.md",
+        "# Links\n\n<a id=\"kept\"></a>\n\n\
+         [One](#kept), [two](#top), [three](#notes-1), [four](product.md#L3), \
+         [five](product.md#/calendar-app/reminders), [six](../README.md#nothing), \
+         [seven](product.md), [eight](#a--b), [nine](https://example.com/x.md#y), \
+         `[ten](gone.md)`, [eleven](#a-builds-log), [twelve](#graphnotesyaml), \
+         and [thirteen](#a-builds-log-1).\n\n\
+         ## Notes\n\n## A & B\n\n### Notes\n\n## A build's [log](product.md)\n\n\
+         ### `graph/notes.yaml`\n\n### A *build's* log\n",
+    );
+    assert_eq!(broken(&s, "project"), Vec::<Value>::new());
+    // A call can name a section by the same anchor.
+    let links = |anchor: &str| format!("docs/links.md#{anchor}");
+    let v = s.trace(json!({"paths": [links("graphnotesyaml")]}));
+    let section = "/links/a-build-s-log-product-md/graph-notes-yaml";
+    assert!(v.to_string().contains(section), "{v}");
+    // One of its own document counts, and so does a third heading of that name.
+    s.edit("docs/links.md", "(#top)", "(#bottom)");
+    s.edit("docs/links.md", "(#notes-1)", "(#notes-2)");
+    assert_eq!(
+        ids(&json!(broken(&s, "change"))),
+        ["bottom", "notes-2"].map(|a| format!("f:broken-link:{}", links(a)))
+    );
+}
+
+#[test]
+fn a_link_that_was_broken_before_counts_apart() {
+    let s = Sample::new("old-dead");
+    s.edit(
+        "docs/architecture.md",
+        "product.md#reminders",
+        "product.md#snoozing",
+    );
+    s.commit("broken");
+    assert_eq!(broken(&s, "change"), Vec::<Value>::new());
+    assert_eq!(broken(&s, "project").len(), 1);
+    s.edit("docs/architecture.md", "never imports", "does not import");
+    let item = only(&s);
+    assert_eq!(item["before"], true, "{item}");
+    // Somebody accepts it, and another link to the same place asks again.
+    let id = item["id"].as_str().unwrap();
+    lists::dismiss(&s.at(), &json!({"id": id, "reason": "planned"})).unwrap();
+    assert_eq!(broken(&s, "change"), Vec::<Value>::new());
+    s.edit(
+        "docs/product.md",
+        "of the event.",
+        "of the event, see [snoozing](#snoozing).",
+    );
+    assert!(only(&s)["before"].is_null());
+}
+
+#[test]
+fn a_finding_about_text_closes_when_the_text_is_repaired() {
+    let s = Sample::new("stale-finding");
+    let at = |section: &str| format!("docs/product.md#/calendar-app{section}");
+    let long = "The app keeps every event of a person. ".repeat(200);
+    s.edit(
+        "docs/product.md",
+        "The attendee editor",
+        &format!("{long}\nThe attendee editor"),
+    );
+    s.graph(vec![
+        finding("section-too-large", &[&at("/attendees")]),
+        finding("section-too-large", &[&at("/reminders")]),
+        finding("doc-too-large", &["docs/product.md#/calendar-app"]),
+        finding("empty-file", &["docs/architecture.md"]),
+        finding("broken-link", &["docs/architecture.md", "docs/gone.md"]),
+        finding("missing-link", &["docs/architecture.md"]),
+    ]);
+    let kinds = |s: &Sample| -> Vec<String> {
+        let v = s.follow_ups(json!({"scope": "project"}));
+        let of = |i: &Value| Some(i["id"].as_str()?.strip_prefix("diag:")?.to_string());
+        v["items"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(of)
+            .collect()
+    };
+    let open = kinds(&s);
+    assert_eq!(open.len(), 2, "{open:?}");
+    assert!(
+        open.iter().any(|id| id.starts_with("missing-link")),
+        "{open:?}"
+    );
+    s.edit("docs/product.md", &long, "");
+    assert_eq!(kinds(&s).len(), 1);
+}

@@ -722,6 +722,37 @@ fn chat_serving_answers_a_documents_proposals_at_once() {
     crate::vfs::remove_dir_all(dir).ok();
 }
 
+// An answer given in the conversation comes back with what to do about it, also for a
+// question an agent left. Mirrors docs/compiler/trace.md#questions-in-sync.
+#[test]
+fn an_answer_in_the_conversation_is_the_agents_to_act_on() {
+    use super::graph_edits::{call, fixture};
+    let (dir, project, server) = fixture("chat-question");
+    let question = "Can a Cart be empty?";
+    let asked = json!({"questions": {"intent": "docs/domain.md#/domain", "question": question}});
+    let v = call(&server, "sync", asked);
+    let id = v["ids"][0].as_str().unwrap_or_else(|| panic!("{v}"));
+    let v = call(
+        &server,
+        "answer_diagnostic",
+        json!({"id": id, "text": "No."}),
+    );
+    assert_eq!(v["status"], "handled", "{v}");
+    let next = v["next"].as_str().unwrap();
+    for part in [question, "No.", "dismiss", id] {
+        assert!(next.contains(part), "{part} in {next}");
+    }
+    let v = call(
+        &server,
+        "dismiss",
+        json!({"id": id, "reason": "the document says so now"}),
+    );
+    assert_eq!(v["dismissed"], json!(id), "{v}");
+    let store = Store::load(&project.out);
+    assert_eq!(store.graph.diagnostics[id].lifecycle, "resolved");
+    crate::vfs::remove_dir_all(dir).ok();
+}
+
 // The chat serving carries the two decree tools beside edit_fact: bump_limit
 // records a node's own threshold with decree provenance as its own changeset
 // and refuses a limit that does not apply; retract_decree deletes a node created

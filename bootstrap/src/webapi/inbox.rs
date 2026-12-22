@@ -22,11 +22,12 @@ pub fn section_of(d: &Diagnostic) -> Option<&'static str> {
         return Some("drafts");
     }
     // Absent, handling, or failed: the question still stands. An answer that
-    // landed (applied, handled) on a finding that still stands leaves a problem.
-    let asking = d
-        .answer
-        .as_ref()
-        .is_none_or(|a| a.status == "handling" || a.status == "failed");
+    // landed (applied, handled) on a finding that still stands leaves a problem. One to
+    // a question of an agent waits for the next agent, and a person can still correct it.
+    let asking = d.rule == crate::trace::QUESTION
+        || d.answer
+            .as_ref()
+            .is_none_or(|a| a.status == "handling" || a.status == "failed");
     if PROPOSAL_RULES.contains(&d.rule.as_str()) && asking {
         return Some("proposals");
     }
@@ -36,10 +37,23 @@ pub fn section_of(d: &Diagnostic) -> Option<&'static str> {
     Some("problems")
 }
 
-// Whether a listed question or proposal waits on a person: a `handling` answer is
-// listed with its progress and not counted.
+// Whether a listed question or proposal waits on a person: one with an answer somebody
+// has to act on is listed with it and not counted.
 fn waiting(d: &Diagnostic) -> bool {
     d.answer.as_ref().is_none_or(|a| a.status == "failed")
+}
+
+// What a person answers one at a time: the questions, the suggestions, and the invented
+// choices. Ratification proposals have a queue of their own.
+// Mirrors docs/frontends/cli.md#jazyk-answer.
+pub fn unanswered(store: &Store) -> Vec<(&String, &Diagnostic)> {
+    let asked = |d: &Diagnostic| {
+        matches!(section_of(d), Some("questions" | "proposals"))
+            && d.rule != crate::answer::RATIFICATION
+            && waiting(d)
+    };
+    let all = store.graph.diagnostics.iter();
+    all.filter(|(_, d)| asked(d)).collect()
 }
 
 pub fn inbox_value(
@@ -51,6 +65,7 @@ pub fn inbox_value(
     let mut questions = 0usize;
     let mut proposals = 0usize;
     let mut handling = 0usize;
+    let mut answered = 0usize;
     let mut problems: BTreeMap<String, usize> = BTreeMap::new();
     let mut sections: BTreeMap<&str, Vec<&str>> = ["questions", "proposals", "problems", "drafts"]
         .into_iter()
@@ -63,8 +78,11 @@ pub fn inbox_value(
         sections.entry(section).or_default().push(id);
         match section {
             "questions" | "proposals" => {
-                if !waiting(d) {
+                let status = d.answer.as_ref().map(|a| a.status.as_str());
+                if status == Some("handling") {
                     handling += 1;
+                } else if !waiting(d) {
+                    answered += 1;
                 } else if section == "questions" {
                     questions += 1;
                 } else {
@@ -95,6 +113,7 @@ pub fn inbox_value(
         "questions": questions,
         "proposals": proposals,
         "handling": handling,
+        "answered": answered,
         "problems": problems,
         "pending": { "docs": pending_docs, "entities": pending_entities },
         "drafts": drafts,
@@ -454,6 +473,55 @@ mod tests {
                 .0,
             400
         );
+    }
+
+    // An agent asked it and the next one acts on it, so the reply starts no session.
+    // Mirrors docs/compiler/trace.md#questions-in-sync.
+    #[test]
+    fn an_answer_to_an_agents_question_waits_among_the_questions() {
+        let (proj, out) = fixture("asked");
+        let id = "diag:question-1";
+        let asked = Diagnostic {
+            goal: None,
+            rule: crate::trace::QUESTION.into(),
+            severity: "info".into(),
+            subjects: vec!["docs/arc.md#/arc".into()],
+            message: "Is Theo in the last scene?".into(),
+            reasoning: None,
+            lifecycle: "open".into(),
+            triage: None,
+            prompt: Some(DiagnosticPrompt {
+                question: "Is Theo in the last scene?".into(),
+                options: vec![],
+                freeform: true,
+            }),
+            answer: None,
+            created: None,
+            updated: None,
+        };
+        let op = Op::ReportDiagnostic {
+            id: id.into(),
+            diagnostic: asked,
+        };
+        Store::load(&out).apply(vec![op], &Commit::store("sync"));
+        let before = rollup(&proj, &out);
+        let v = answer_value(&proj, &out, id, &json!({"text": "Yes."})).unwrap();
+        assert_eq!(v["status"], "handled", "{v}");
+        assert!(v["note"].is_string(), "{v}");
+        assert!(crate::answer::handling_ids(&out).is_empty());
+        let r = rollup(&proj, &out);
+        assert_eq!(
+            r["questions"].as_u64().unwrap() + 1,
+            before["questions"].as_u64().unwrap()
+        );
+        // No build acts on it, so it is not among the ones a build would.
+        assert_eq!((&r["handling"], &r["answered"]), (&json!(0), &json!(1)));
+        let listed = r["sections"]["questions"].as_array().unwrap();
+        assert!(listed.contains(&json!(id)), "{r}");
+        // A person can still say it better.
+        answer_value(&proj, &out, id, &json!({"text": "Yes, alone."})).unwrap();
+        let d = Store::load(&out).graph.diagnostics[id].clone();
+        assert_eq!(d.answer.unwrap().text, "Yes, alone.");
     }
 
     #[test]

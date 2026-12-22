@@ -11,7 +11,7 @@ use serde_json::{json, Value};
 use std::collections::BTreeSet;
 
 // How many sentences show why a section matches, and how much of each.
-const SAYS: usize = 2;
+const SAYS: usize = 3;
 const QUOTED: usize = 200;
 // How many equal words stay before the first one a long sentence is shown for.
 const BEFORE: usize = 6;
@@ -111,8 +111,9 @@ impl Topic {
         said * 2.0 > self.total()
     }
 
-    // The sentences of a section that say the topic between them, and what the first of
-    // them says alone. A short sentence says it more plainly than a long one.
+    // The sentences of a section that say the topic between them, then the others that say
+    // it, in the order of the text, and what the best one says alone. A short sentence says
+    // it more plainly than a long one.
     fn says(&self, part: &Part) -> (Vec<String>, f64) {
         let sentences: Vec<(Vec<bool>, f64)> = (part.sentences.iter())
             .map(|sentence| {
@@ -121,7 +122,7 @@ impl Topic {
             })
             .collect();
         let mut said = vec![false; self.words.len()];
-        let mut out = Vec::new();
+        let mut out: BTreeSet<usize> = BTreeSet::new();
         let mut best = 0.0;
         while out.len() < SAYS {
             let mut next: Option<(usize, f64)> = None;
@@ -136,12 +137,19 @@ impl Topic {
             if out.is_empty() {
                 best = adds;
             }
-            out.push(self.cut(&part.sentences[n]));
+            out.insert(n);
             for (said, held) in said.iter_mut().zip(&sentences[n].0) {
                 *said |= *held;
             }
         }
-        (out, best)
+        let whole = |n: &usize| self.is_enough(self.weigh(&sentences[*n].0));
+        for n in (0..sentences.len()).filter(whole) {
+            if out.len() < SAYS {
+                out.insert(n);
+            }
+        }
+        let out = out.iter().map(|n| self.cut(&part.sentences[*n]));
+        (out.collect(), best)
     }
 
     // A long sentence starts a few words before the first one of the topic.

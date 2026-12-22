@@ -66,6 +66,9 @@ pub struct FollowUp {
     pub call: Option<Value>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub excerpt: Option<String>,
+    // What a person answered, for whoever acts on it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub answer: Option<String>,
     // What it is about, beyond its id: the dead ids, the quote, the files. Two states
     // compare by it, and a dismissal lapses when it changes.
     #[serde(skip)]
@@ -77,6 +80,9 @@ pub struct FollowUp {
     // The quote that did not locate, for the hint a listed item adds to `do`.
     #[serde(skip)]
     pub missing: Option<(SourceRef, &'static str)>,
+    // What somebody can confirm to close it, whether or not a call offers it.
+    #[serde(skip)]
+    pub confirms: Option<String>,
 }
 
 impl FollowUp {
@@ -90,9 +96,11 @@ impl FollowUp {
             action: String::new(),
             call: None,
             excerpt: None,
+            answer: None,
             parts: BTreeSet::new(),
             about: BTreeSet::from([target.to_string()]),
             missing: None,
+            confirms: None,
         }
     }
 
@@ -106,6 +114,16 @@ impl FollowUp {
     pub fn synced_by(mut self, args: Value) -> FollowUp {
         self.call = Some(json!({"sync": args}));
         self
+    }
+
+    // What closes it when the code already does what the text says. A call offers that only
+    // where it is the likely step.
+    pub fn confirmed_by(mut self, what: &str, likely: bool) -> FollowUp {
+        self.confirms = Some(what.to_string());
+        match likely {
+            true => self.synced_by(json!({"confirm": [what]})),
+            false => self,
+        }
     }
 
     pub fn excerpt(mut self, text: &str) -> FollowUp {
@@ -657,6 +675,12 @@ pub fn findings(store: &Store, integrity: &[FollowUp]) -> Vec<FollowUp> {
                 Some(p) => p.question.clone(),
                 None => d.reasoning.clone().unwrap_or_default(),
             };
+            // A session that works on the reply right now needs no second hand.
+            if let Some(reply) = d.answer.as_ref().filter(|a| a.status != "handling") {
+                f.severity = f.severity.min(Severity::Warning);
+                f.action = TEXT.get("answered-do").into();
+                f.answer = Some(reply.text.clone());
+            }
             for s in &d.subjects {
                 for source in described(store, s).1 {
                     f = f.about_source(&source);

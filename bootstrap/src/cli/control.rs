@@ -235,7 +235,9 @@ fn question_text(id: &str, d: &crate::model::Diagnostic) -> String {
                     }
                 }
             }
-            if p.freeform {
+            if p.freeform && d.rule == crate::trace::QUESTION {
+                out.push_str("  --text \"...\" answers it for the next agent\n");
+            } else if p.freeform {
                 out.push_str(&format!(
                     "  --text \"...\" tells an agent what to do instead{SESSION}\n"
                 ));
@@ -249,56 +251,130 @@ fn question_text(id: &str, d: &crate::model::Diagnostic) -> String {
     out
 }
 
-// Answer one prompted diagnostic from the terminal: print the prompt with its options
-// numbered, or hand the reply to the one answer engine every frontend calls. A
+// The document sets a question can be in: the one an option names, else all of them.
+fn sets_of(opts: &Options) -> Vec<crate::project::Project> {
+    let (proj, _, _) = resolve(&[], opts);
+    if opts.set.is_none() && opts.out.is_none() {
+        if let Ok(w) = crate::document_sets::Workspace::load(&proj.root) {
+            let sets = w.sets.iter().filter_map(|s| w.resolve(Some(&s.id)).ok());
+            let sets: Vec<_> = sets.collect();
+            if sets.len() > 1 {
+                return sets;
+            }
+        }
+    }
+    vec![proj]
+}
+
+// What a person can answer now, one paragraph each.
+// Mirrors docs/frontends/cli.md#jazyk-answer.
+fn waiting_text(sets: &[(crate::project::Project, crate::store::Store)]) -> String {
+    let mut out = String::new();
+    for (proj, store) in sets {
+        for (id, d) in crate::webapi::inbox::unanswered(store) {
+            let set = match &proj.set_name {
+                Some(name) if sets.len() > 1 => format!("  ({name})"),
+                _ => String::new(),
+            };
+            out.push_str(&format!("{id}  {}{set}\n", d.subjects.join(", ")));
+            let asked = d.prompt.as_ref().map_or(&d.message, |p| &p.question);
+            out.push_str(&format!("  {asked}\n"));
+            if let Some(why) = crate::trace::why(d) {
+                out.push_str(&format!("  why: {why}\n"));
+            }
+        }
+    }
+    if out.is_empty() {
+        out.push_str("no question waits for a person\n");
+    } else {
+        out.push_str("`jazyk answer ID` shows how to answer one\n");
+    }
+    let proposals = |(_, store): &(_, _)| crate::ratify::proposals(store).len() as u64;
+    let proposals: u64 = sets.iter().map(proposals).sum();
+    if proposals > 0 {
+        let waiting = super::trace::counted(proposals, "ratification proposal");
+        out.push_str(&format!("{waiting}: `jazyk ratify`\n"));
+    }
+    out
+}
+
+// The diagnostic a target names in one set: itself, or the one its goal asks about.
+fn asked_in(proj: &crate::project::Project, target: &str) -> Option<String> {
+    let id = match target.strip_prefix("g:answer:") {
+        Some(id) => id.to_string(),
+        None if target.starts_with("g:ratify:") => {
+            let board = crate::board::Board::compute(proj, &proj.out);
+            board.goal(target)?.change["proposal"].as_str()?.to_string()
+        }
+        None => target.to_string(),
+    };
+    let store = crate::store::Store::load(&proj.out);
+    let id = store.resolve_id(&id).to_string();
+    store.graph.diagnostics.contains_key(&id).then_some(id)
+}
+
+// Answer one prompted diagnostic from the terminal: list what waits, print one prompt with
+// its options numbered, or hand the reply to the one answer engine every frontend calls. A
 // `handling` reply runs its answer session in the foreground.
 // Mirrors docs/frontends/cli.md#jazyk-answer.
 pub fn run_answer(args: &[String], opts: &Options) -> i32 {
-    let Some(target) = args.first() else {
-        eprintln!("jazyk: `answer` takes a diagnostic id, a ratify goal, or an answer goal; `jazyk explain` lists the goals blocked on a human");
-        return 2;
-    };
     if opts.option.is_some() && opts.text.is_some() {
         eprintln!("jazyk: `answer` takes one reply: --option N or --text \"...\", not both");
         return 2;
     }
-    let (proj, _llm, out) = resolve(&[], opts);
-    let did = if let Some(rest) = target.strip_prefix("g:answer:") {
-        rest.to_string()
-    } else if target.starts_with("g:ratify:") {
-        let board = crate::board::Board::compute(&proj, &out);
-        match board
-            .goal(target)
-            .and_then(|g| g.change["proposal"].as_str().map(String::from))
-        {
-            Some(p) => p,
-            None => {
-                eprintln!("jazyk: `{}` names no ratify goal with a proposal", target);
-                return 1;
-            }
+    let sets = sets_of(opts);
+    let Some(target) = args.first() else {
+        if opts.option.is_some() || opts.text.is_some() {
+            eprintln!("jazyk: name the question to answer; `jazyk answer` lists them");
+            return 2;
         }
-    } else {
-        target.clone()
+        let load = |p: crate::project::Project| {
+            let store = crate::store::Store::load(&p.out);
+            (p, store)
+        };
+        let sets: Vec<_> = sets.into_iter().map(load).collect();
+        print!("{}", waiting_text(&sets));
+        return 0;
     };
-    let store = crate::store::Store::load(&out);
-    let rid = store.resolve_id(&did).to_string();
-    let Some(d) = store.graph.diagnostics.get(&rid) else {
-        eprintln!("jazyk: unknown diagnostic `{}`", did);
+    let mut found = sets
+        .iter()
+        .filter_map(|p| Some((p, asked_in(p, target)?)))
+        .collect::<Vec<_>>();
+    if found.len() > 1 {
+        let sets: Vec<&str> = found
+            .iter()
+            .filter_map(|(p, _)| p.set_id.as_deref())
+            .collect();
+        eprintln!(
+            "jazyk: `{target}` is in more than one document set; name one with --set: {}",
+            sets.join(", ")
+        );
+        return 2;
+    }
+    let Some((proj, rid)) = found.pop() else {
+        match target.starts_with("g:ratify:") {
+            true => eprintln!("jazyk: `{target}` names no ratify goal with a proposal"),
+            false => eprintln!(
+                "jazyk: unknown diagnostic `{}`; `jazyk answer` lists what waits for a person",
+                target.strip_prefix("g:answer:").unwrap_or(target)
+            ),
+        }
         return 1;
     };
+    let out = &proj.out;
     let reply = match (opts.option, opts.text.as_ref()) {
         (Some(i), _) => crate::answer::Reply::Choice(i),
         (None, Some(t)) => crate::answer::Reply::Text(t.clone()),
         (None, None) => {
-            print!("{}", question_text(&rid, d));
+            let store = crate::store::Store::load(out);
+            print!("{}", question_text(&rid, &store.graph.diagnostics[&rid]));
             return 1;
         }
     };
-    drop(store);
-    match crate::answer::answer(&proj, &out, &rid, reply, None) {
+    match crate::answer::answer(proj, out, &rid, reply, None) {
         Ok(v) if v["status"] == "handling" => {
             println!("jazyk: recorded; an answer session acts on it");
-            match crate::answer::run_handler(&proj, &out, &rid) {
+            match crate::answer::run_handler(proj, out, &rid) {
                 Ok(()) => {
                     println!("jazyk: handled");
                     0
@@ -308,6 +384,10 @@ pub fn run_answer(args: &[String], opts: &Options) -> i32 {
                     1
                 }
             }
+        }
+        Ok(v) if v["status"] == "handled" => {
+            println!("jazyk: {}", v["note"].as_str().unwrap_or_default());
+            0
         }
         Ok(v) => {
             println!("jazyk: applied: {}", v["note"].as_str().unwrap_or_default());
@@ -636,6 +716,74 @@ mod tests {
             "{text}"
         );
         assert!(text.contains("  --text \"...\" tells an agent"), "{text}");
+        // An agent asked this one, and the next one acts on the answer.
+        let d: crate::model::Diagnostic = serde_json::from_value(json!({
+            "rule": "question", "severity": "info", "lifecycle": "open",
+            "subjects": ["docs/shop.md#/payments"], "message": "Is it 14 or 30 days?",
+            "prompt": {"question": "Is it 14 or 30 days?", "freeform": true, "options": []},
+        }))
+        .unwrap();
+        let text = question_text("diag:question-3", &d);
+        assert!(text.ends_with("answers it for the next agent\n"), "{text}");
+        assert!(!text.contains("session"), "{text}");
+    }
+
+    // Mirrors docs/frontends/cli.md#jazyk-answer.
+    #[test]
+    fn what_waits_for_a_person_is_listed_with_its_reason() {
+        let set = |name: &str, found: serde_json::Value| {
+            let mut store = crate::store::Store::default();
+            for (id, d) in found.as_object().unwrap() {
+                let mut d = d.clone();
+                d["lifecycle"] = json!("open");
+                d["message"] = d["prompt"]["question"].clone();
+                let d = serde_json::from_value(d).unwrap();
+                store.graph.diagnostics.insert(id.clone(), d);
+            }
+            let project = crate::project::Project {
+                set_name: Some(name.into()),
+                ..Default::default()
+            };
+            (project, store)
+        };
+        let prompt = |question: &str| json!({"question": question, "freeform": true});
+        let app = set(
+            "App",
+            json!({
+                "diag:question-1": {"rule": "question", "severity": "info",
+                    "subjects": ["docs/shop.md#/payments"], "reasoning": "Refunds say 30.",
+                    "prompt": prompt("Is it 14 or 30 days?")},
+                // Answered, declined, and a proposal: none of them waits here.
+                "diag:question-2": {"rule": "question", "severity": "info",
+                    "subjects": ["docs/shop.md"], "prompt": prompt("Which one?"),
+                    "answer": {"text": "The first.", "status": "handled"}},
+                "diag:question-3": {"rule": "question", "severity": "info",
+                    "subjects": ["docs/shop.md"], "prompt": prompt("And here?"),
+                    "triage": "suppressed"},
+                "diag:ratification-pending-1": {"rule": "ratification-pending",
+                    "severity": "info", "subjects": ["req:pay"], "prompt": prompt("Keep it?")},
+            }),
+        );
+        let text = waiting_text(std::slice::from_ref(&app));
+        assert_eq!(
+            text,
+            "diag:question-1  docs/shop.md#/payments\n  \
+             Is it 14 or 30 days?\n  \
+             why: Refunds say 30.\n\
+             `jazyk answer ID` shows how to answer one\n\
+             1 ratification proposal: `jazyk ratify`\n"
+        );
+        // Several sets say which one a question is in.
+        let site = set("Site", json!({}));
+        assert_eq!(
+            waiting_text(std::slice::from_ref(&site)),
+            "no question waits for a person\n"
+        );
+        let text = waiting_text(&[app, site]);
+        assert!(
+            text.starts_with("diag:question-1  docs/shop.md#/payments  (App)\n"),
+            "{text}"
+        );
     }
 
     // Mirrors docs/frontends/cli.md#jazyk-ratify.

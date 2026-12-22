@@ -78,7 +78,9 @@ the CLI and ACP chat.
   files, even before compilation. The shared `broken-link` check highlights each
   link with UTF-16 ranges and names the missing target. Saved targets and file
   watcher notifications refresh open documents without requiring a graph change.
-  A stored suppression for that source-target pair remains respected.
+  A stored suppression for that source-target pair remains respected. A link to a
+  heading that does not exist shows as the
+  [follow-up](../compiler/trace.md#links-between-documents) of the same name.
 - Diagnostic ranges use the shared [location resolver](../compiler/model/diagnostic.md#locations).
   Every located quote in the document is published once per finding and range.
 - A finding about a whole section (e.g. `suspicious-non-normative`) is published on

@@ -186,6 +186,8 @@ Choosing an `answer` option or replying freeform records the text on the node wi
   The handler acts on the reply and resolves or re-prompts. It runs without a goal
   batch or goal tools. Its writes follow the ordinary [commit rules](../graph.md#concurrency).
   The recorded answer is its cause.
+- A reply to a [`question`](../trace.md#questions-in-sync) starts no session. The next
+  agent finds the answer among its [follow-ups](../follow-ups.md#findings-and-goals).
 - In a browser tab nothing runs in the background: the reply waits with `handling`,
   and the next build runs the answer session before its first batch
   ([the Inbox in a tab](../../frontends/wasm.md#the-inbox)).

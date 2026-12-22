@@ -41,13 +41,16 @@ impl World {
             .filter(|view| view.store.graph.holds_facts())
     }
 
+    // A question can wait for a person in a set nobody compiled.
     fn waiting(&self) -> Waiting {
         let mut found = Waiting::default();
-        for view in self.compiled() {
+        for view in self.readable() {
+            let compiled = view.store.graph.holds_facts();
             for goal in crate::board::Board::graph_goals(&view.store, &view.project) {
                 match (goal.kind.as_str(), crate::goals::tier(&goal.kind)) {
                     ("ratify", _) => found.ratify += 1,
                     ("answer", _) => found.answer += 1,
+                    _ if !compiled => {}
                     (_, Some(2 | 3)) => found.judgment += 1,
                     (_, Some(_)) => {}
                     (_, None) => found.restructuring += 1,
@@ -58,7 +61,7 @@ impl World {
     }
 
     // How far the graph is behind the documents, and what waits for whom. None when
-    // nothing is left, or nobody compiled the project yet.
+    // nothing is left.
     // Mirrors docs/compiler/follow-ups.md#background.
     pub fn background(&self) -> Option<Value> {
         let (covered, total) = extracted(self.compiled());
@@ -68,7 +71,6 @@ impl World {
             ("unextracted", total - covered),
             ("outdated", self.outdated().values().map(Vec::len).sum()),
             ("judgment", waiting.judgment),
-            ("restructuring", waiting.restructuring),
             ("human", waiting.ratify + waiting.answer),
         ];
         for (name, count) in left.iter().filter(|(_, count)| *count > 0) {

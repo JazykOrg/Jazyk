@@ -30,6 +30,7 @@ A follow-up has these fields:
   sensible call, e.g. `{sync: {unlink: [lnk:calendar-reminders-1f0c2a9b]}}`. The command
   line prints it as a command to paste.
 - `excerpt`: optional. The text it is about, e.g. the sentence that changed.
+- `answer`: optional. What a person [answered](./model/diagnostic.md#answers).
 - `before`: optional. `true` when it was open before the [change](./trace.md#the-change)
   and the change only touched the same section.
 
@@ -79,6 +80,7 @@ or a warning that the change opened ([strict check](../frontends/cli.md#strict-c
 | `unimplemented` | warning | the change added or rewrote sections that no link covers |
 | `untested` | info | a link the change touched names no test |
 | `failing-test` | error | a linked test failed when it last ran |
+| `broken-link` | warning | a document links to a document or a heading that does not exist ([links between documents](./trace.md#links-between-documents)) |
 
 ### Architecture
 
@@ -105,10 +107,19 @@ or a warning that the change opened ([strict check](../frontends/cli.md#strict-c
   bookkeeping (`goal-failed`, `ratification-pending`, `criterion-missing`, `unstable-*`)
   stays out, as does a triaged diagnostic.
 - A question somebody left for a person
-  ([questions in sync](./trace.md#questions-in-sync)) is one of them. Its `do` says that a
-  person answers it.
+  ([questions in sync](./trace.md#questions-in-sync)) is one of them. Its `do` says who
+  answers it and what to do then.
+- A finding a person answered is at least a `warning` until somebody acted on it. Its
+  `answer` is an instruction: bring the text and the code in line with it, then
+  [dismiss](#dismissing) the finding. While an
+  [answer session](../frontends/acp.md#answer-sessions) works on the reply, it asks for
+  nothing.
 - An `unjustified-fact` stays out when `dangling-reference` or `unquoted-fact` already
   names the same node.
+- A `section-too-large`, `doc-too-large`, or `empty-file` stays out once the text on disk
+  no longer shows it. The next compile resolves it.
+- A `broken-link` comes from the text on disk and closes with it. The one a check filed is
+  not listed beside it, and its triage holds for both.
 - Goals reach an agent as counts. `background` names how many goals the compiler has
   open, by [phase](#background). A judgment reaches the list when it filed a finding.
 
@@ -207,7 +218,7 @@ lists and the counts.
   `unmapped-code` covers files the folder gets later. A dismissed `unlinked-change`
   returns when another file of the folder changes.
 - A diagnostic is dismissed through its [triage](./model/diagnostic.md#lifecycle-and-triage)
-  as `suppressed`. Triage keeps no reason.
+  as `suppressed`. Triage keeps no reason. One that a person answered is resolved instead.
 - Dismissing `intent-changed` does not confirm the link. Confirm it when the code is
   right ([confirming](./trace.md#confirming)).
 - `dismiss({id, undo: true})` withdraws the decision.
@@ -234,8 +245,9 @@ first and the current change's before the rest of the project's.
 
 - `scope` is `change` (the default), `project`, or a path. A path selects the follow-ups
   about a document, a source file, or a folder.
-- `kinds` and `severity` narrow the list. `severity: warning` keeps warnings and errors,
-  and `milder` counts the ones it leaves out.
+- `kinds` and `severity` narrow the list. A finding is listed under its
+  [rule](./model/diagnostic.md#rules-catalog), e.g. `question`. `severity: warning` keeps
+  warnings and errors, and `milder` counts the ones it leaves out.
 - One reply lists at most twenty. `cursor` continues.
 
 ```yaml
@@ -255,6 +267,7 @@ elsewhere: 4
 
 - `elsewhere` counts the follow-ups outside the change. It is there only for the scope
   `change`.
+- `answered` counts the ones among them that a person answered and nobody acted on yet.
 - A follow-up belongs to the change when the change touched what it is about: its
   section, a linked file, or the stored file of its link, its mapping, or a node it
   names.
@@ -278,18 +291,19 @@ is:
 - `outdated`: requirements whose sentence is no longer in the documents. `trace` lists
   the ones of a section it shows ([trace tool](./trace.md#trace-tool)).
 - `judgment`: open compile goals that judge facts or review diagrams.
-- `restructuring`: open garbage collection goals.
 - `human`: questions and ratifications that wait for a person.
 
-A count of zero is left out. So is the whole block when nothing is left, and for a set
-nobody compiled yet, whose graph has nothing to fall behind.
+A count of zero is left out. So is the whole block when nothing is left. A set nobody
+compiled yet only counts what waits for a person, because its graph has nothing to fall
+behind.
 
 An agent never has to empty them, and `note` says so. The [compiler](./compilation.md)
 does, when someone runs it. The next compile rewrites an outdated requirement or deletes
 it. It extracts and judges the newest changes first
 ([batch order](./reconciler.md#batch-order)), so a project with a backlog keeps up with
 current work. Criteria, binding, and generation are not in these counts: they start on
-request.
+request. Restructuring is not either, because it changes no fact.
+[`jazyk status`](../frontends/cli.md#meters) counts it.
 
 A build can run in a worktree of its own on the default branch and commit only
 `.jazyk/`. Agents keep working in theirs, and git merges the graph

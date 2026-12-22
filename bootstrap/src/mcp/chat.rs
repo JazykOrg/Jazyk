@@ -643,7 +643,7 @@ impl McpServer {
             |doc: &str, old: &str, new: &str, full: &str| self.write_edit(doc, old, new, full);
         match crate::answer::answer(&self.project, &self.out, &id, reply, Some(&write)) {
             Ok(mut v) => {
-                if v["status"] == "handling" {
+                if crate::answer::asks_an_agent(&v) {
                     if let Ok(p) = crate::answer::handling_prompt(&self.out, &id) {
                         v["next"] = json!(p);
                     }

@@ -399,13 +399,19 @@ Exit `0`; `2` when the stage is not `compile` or `generate`.
 
 ### jazyk answer
 
-`jazyk answer <diagnostic|goal> [--option N | --text "..."]` answers one prompted
+`jazyk answer [diagnostic|goal] [--option N | --text "..."]` answers one prompted
 diagnostic from the terminal: the scriptable form of the LSP code action, the GUI
 questions panel, and chat's `answer_diagnostic`
 ([answers](../compiler/model/diagnostic.md#answers)). The argument is a diagnostic id
 (`diag:ratification-pending-6`), a `ratify` goal (`g:ratify:ent:funds`, resolved to
 its proposal), or an `answer` goal (`g:answer:diag:decision-2`).
 
+- Without an argument: list what a person can answer one at a time, i.e. the questions, the
+  [suggestions](../compiler/authority.md), and the invented choices. Each comes with its id,
+  what it is about, and why it is asked. The last line counts the ratification proposals,
+  which [`jazyk ratify`](#jazyk-ratify) lists. Exit `0`.
+- Without `--set` the argument is looked up in every document set. A name that more than
+  one set holds needs `--set`, exit `2`.
 - Without `--option` or `--text`: print the question, why it is asked, its options
   numbered from 0, and whether freeform is accepted, then exit 1. Nothing is written.
   An option that edits a document shows the sentences that go with `-` and the ones that
@@ -425,7 +431,9 @@ its proposal), or an `answer` goal (`g:answer:diag:decision-2`).
   outcome.
 - `--text "..."`: instructions for the agent, including on a ratification proposal.
   It records `handling` and runs the answer session. It never inserts the reply
-  directly into a document.
+  directly into a document. A reply to a
+  [`question`](../compiler/trace.md#questions-in-sync) is only recorded: no session starts,
+  and the next agent finds it in its [follow-ups](#jazyk-follow-ups).
 
 E.g.:
 
@@ -616,8 +624,9 @@ The meters say how far each part of the project is, without starting work:
   ledger row counts as a link, unless a link repeats it or its sentence is gone with
   nothing left to do ([existing bindings](../compiler/trace.md#existing-bindings)). Left
   out while the project has none.
-- `backlog`: what the compiler still has to judge and to restructure
-  ([background](../compiler/follow-ups.md#background)). Left out when empty.
+- `backlog`: what the compiler still has to judge
+  ([background](../compiler/follow-ups.md#background)) and to restructure. Left out when
+  empty.
 - `waits on a person`: the ratification proposals with the number of documents they
   target ([`jazyk ratify`](#jazyk-ratify)), the open questions, and the text
   [suggestions](../compiler/authority.md) for a person's documents
@@ -865,11 +874,11 @@ follow-ups: 1 warning
            docs/calendar.md#/calendar/reminders changed and its code did not: src/calendar/reminder.go
            “Reminders fire ten minutes before the event starts.”
            → change the code to match and link it again, or confirm this id when it already does what the text says
-           $ jazyk sync --confirm lnk:calendar-reminders-1f0c2a9b
 ```
 
-A test stands with its last result: `pass` when Jazyk ran it, `reported pass` when an agent
-said so ([links](../compiler/trace.md#links)).
+A test stands with its last result: `pass` with the day when Jazyk ran it, `reported pass`
+when an agent said so ([links](../compiler/trace.md#links)). A ledger row stands as `bound`
+before its requirement ([existing bindings](../compiler/trace.md#existing-bindings)).
 
 A follow-up with a `call` prints it as a command after `$`
 ([what a follow-up is](../compiler/follow-ups.md#what-a-follow-up-is)). Below the list
@@ -935,9 +944,11 @@ is `2`.
 [--base REF] [--json]` lists what the change left open
 ([reading follow-ups](../compiler/follow-ups.md#reading-follow-ups)). `--all` lists the
 whole project's. A path lists the ones about that document, file, or folder. Questions
-and proposals that wait for a person get a line of their own. Exit `0` whatever it finds.
+and proposals that wait for a person get a line of their own, and so do answers of a
+person that wait for an agent. Exit `0` whatever it finds.
 With `--strict` it is the gate of a change ([strict check](#strict-check)). A list that a
-severity narrows says how many milder ones it left out.
+severity narrows says how many milder ones it left out, e.g. `follow-ups: only 3 milder
+ones` when nothing else is open.
 
 ### jazyk dismiss
 

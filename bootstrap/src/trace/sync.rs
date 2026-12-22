@@ -284,6 +284,7 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
         v["rejected"] = json!(books.rejected);
     }
     v["followUps"] = world.digest(&mine);
+    super::lists::note_answers(&all, &mut v);
     if let Some(left) = world.background() {
         v["background"] = left;
     }
@@ -371,8 +372,18 @@ fn record_link(
     let id = found.anchor.id(&world.sets[set].id);
     let mut link = match world.sets[set].links.get(&id) {
         Some(held) => {
-            // New files stand in for the ones that are gone.
             let state = world.state(set, &id, held);
+            let others = held.files.keys().map(|path| state.now(path));
+            let others: Vec<&str> = others
+                .filter(|path| !state.gone.iter().any(|gone| gone == path))
+                .filter(|path| !files.iter().any(|f| f == path) && !world.is_edited(path))
+                .collect();
+            if state.intent == Intent::Changed && !others.is_empty() {
+                let place = found.anchor.label();
+                let about = [("place", place.as_str()), ("files", &listed(&others))];
+                books.notes.push(TEXT.fill("vouches-for", &about));
+            }
+            // New files stand in for the ones that are gone.
             let mut link = held.clone();
             link.files.retain(|path, _| !state.gone.contains(path));
             link.tests.retain(|t| !state.gone.contains(&t.path));
@@ -637,7 +648,7 @@ fn confirm_row(
             );
         }
         Status::CodeGone => {
-            let tests = row.tests.iter().map(|(path, _, _)| path);
+            let tests = row.tests.iter().map(|t| &t.path);
             let mut gone: Vec<&str> = row
                 .files
                 .iter()
@@ -669,11 +680,12 @@ fn confirm_row(
         let hash = world.hash_of(path).unwrap_or_default();
         link.files.insert(path.clone(), hash);
     }
-    for (path, name, _) in &row.tests {
-        let name = Some(name.clone()).filter(|n| !n.is_empty() && world.contains_test(path, n));
+    for test in &row.tests {
+        let path = &test.path;
+        let known = |n: &String| !n.is_empty() && world.contains_test(path, n);
         link.put_test(LinkTest {
             path: path.clone(),
-            name,
+            name: Some(test.name.clone()).filter(known),
             hash: world.hash_of(path).unwrap_or_default(),
             ..Default::default()
         });

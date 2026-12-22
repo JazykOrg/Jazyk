@@ -216,7 +216,8 @@ components:
 ```
 
 - With no arguments it shows the current [change](#the-change): the changed sections and
-  files with their links. It leaves the components out.
+  files with their links. It leaves the components out. `answered` counts the answers of a
+  person elsewhere that wait for an agent ([questions in sync](#questions-in-sync)).
 - `query` looks a [topic](#topics) up.
 - `suggest: true` adds [candidates](#candidates) to sections and files that no link
   covers. `note` says so when there is none.
@@ -240,8 +241,8 @@ components:
   its sections. It is left out at zero.
 - A design section that is a component of its own lists itself under `components`.
 - `authority: human` marks a document [a person owns](./authority.md).
-- `followUps` holds the ones about what the reply shows, for a topic only those of the
-  change.
+- `followUps` holds the ones about what the reply shows. For a topic it only counts those
+  of the change.
 - A path that names nothing comes back under `unknown` with the nearest name.
 - One reply lists at most twenty sections and twenty files, or eight sections of a topic.
   `cursor` continues. It describes at most five components, and `moreComponents` counts
@@ -252,9 +253,10 @@ components:
 `query` finds the sections whose text on disk says a topic, the requirements that state
 it, and the components it names.
 
-- `says` holds the sentences of a section that say the topic, at most two. `requirements`
-  lists the ones that say it, and `moreRequirements` counts the others. `files` names the
-  code behind the section. The name of the section asks for its links and tests.
+- `says` holds the sentences of a section that say the topic, at most three, in the order
+  of the text. `requirements` lists the ones that say it, and `moreRequirements` counts the
+  others. `files` names the code behind the section. The name of the section asks for its
+  links and tests.
 - A word matches its other forms, e.g. `log` finds `logs` and not `catalog`. Words like
   `the` and `before` do not count.
 - A word that few texts contain counts more. A section says the topic when it holds more
@@ -272,6 +274,8 @@ implements. No model finds them. These reasons count, and the best candidates co
 - [The change](#the-change) edited both, and few files and sections besides.
 - The file contains a name the section writes in a code span, e.g. `doc-too-large`. A
   name that many files contain says nothing.
+- The file contains the section's heading as a name, e.g. `quiet_hours` or `quietHours` for
+  a section called Quiet hours. A single word is no such name.
 - Both changed in the same commits, from the history of the document or the file. A
   commit that touched few files counts more.
 - The file's name or folder repeats the words of the section's heading.
@@ -357,7 +361,10 @@ background:
   the rest, which [`follow_ups`](./follow-ups.md#reading-follow-ups) lists.
 - `confirmed` names the places whose links the call confirmed, at most twenty.
 - `ids` lists the requirements, the questions, and the suggestions the call created.
-- `notes` says what the call did that its arguments do not say.
+- `notes` says what the call did that its arguments do not say, e.g. that a link of a
+  changed section also vouches for a file the call did not name.
+- `answered` counts the answers of a person outside the change that wait for an agent
+  ([questions in sync](#questions-in-sync)).
 
 Some follow-ups group what one edit left open, so a large change stays readable:
 
@@ -377,9 +384,16 @@ Some follow-ups group what one edit left open, so a large change stays readable:
   implement. Neither does the text under the title of a new document with sections, because
   it introduces them.
 - When the change edited few files, the `call` of `unimplemented` links its sections to
-  the source and test files the change edited, except the ones linked to another text it
-  edited. `do` says that these files are a guess.
+  the source and test files the change edited. It leaves out a file that is linked to
+  another text of the change, unless the file contains the section's heading as a
+  [name](#candidates). `do` says that these files are a guess.
+- That `call` quotes the passage the change added to a section with other text, so the link
+  does not claim the rest. With more than two such passages it names the section.
+- A `call` that confirms is there only when text and code both changed. Where the code did
+  not change, `do` names both ways out.
 - `dependency-rule` is one per file and target component.
+- `broken-link` is one per document or heading that is missing, and names the sections
+  that link to it.
 - When design sections name the path of every changed file, or of a folder above it,
   `unlinked-change` or `unmapped-code` offers that mapping. `unmapped-component` and
   `unimplemented` do not repeat it.
@@ -452,6 +466,10 @@ questions:
   [dismissed](./follow-ups.md#dismissing). It stops nobody: the agent takes the smallest
   option and goes on.
 - A section can hold several questions. The same question about it is recorded once.
+- The answer starts no model session. It waits for the agent that works on the project
+  next: the question becomes a `warning` with the `answer`
+  ([findings](./follow-ups.md#findings-and-goals)). An agent that is told the answer acts on
+  it and dismisses the question.
 
 ## Components
 
@@ -538,6 +556,22 @@ A design section that links to a product section with a Markdown link elaborates
 `trace` shows the relation in both directions, as `refines` and `refinedBy`. `sync`
 records an explicit `refines` where the prose has no link.
 
+### Links between documents
+
+A Markdown link to a document or a heading that does not exist opens
+[`broken-link`](./follow-ups.md#trace). E.g. somebody deletes a section other documents
+point to.
+
+- A link names a heading by its anchor as GitHub writes it, by an `id` or a `name` in the
+  text, or by its [reference](./parsing.md#references). A link inside one document counts
+  too.
+- Only the headings of Markdown documents that a set selects are checked. The anchor of a
+  source line and of a text fragment is not.
+- `do` names what stands in for it: the path a document moved to, the heading that has the
+  text of the section now, else the nearest name.
+- It belongs to the change when the change edited a section that holds such a link, or took
+  away what the link names.
+
 ## Existing bindings
 
 A row of the [ledger](../consumers/gen.md#the-ledger) that `bind` or `generate` wrote
@@ -561,6 +595,8 @@ reads as a link on its requirement. It is projected on every read and never copi
 - Confirming a row records a link beside it. The link says that somebody looked. The row
   waits for its tests to run again, e.g. with `jazyk test`.
 - `trace` shows the link and not the row when both stand on one requirement.
+- `trace` gives the day a test of a row ran as `ran`. The code can be newer, and then the
+  row reads `code-changed`.
 
 ### What a link settles
 

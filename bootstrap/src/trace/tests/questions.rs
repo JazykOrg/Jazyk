@@ -27,9 +27,10 @@ fn a_question_waits_for_a_person_and_stops_nobody() {
     assert_eq!(item["note"], ASKED, "{v}");
     let action = item["do"].as_str().unwrap();
     assert!(
-        action.starts_with("nothing for the agent") && action.contains(&id),
+        action.starts_with("name it in your last message") && action.contains(&id),
         "{v}"
     );
+    assert!(item.get("answer").is_none(), "{v}");
     // It is listed under its own rule, and the section shows it too.
     let v = s.follow_ups(json!({"kinds": ["question"], "scope": REMINDERS}));
     assert_eq!(ids(&v["items"]), std::slice::from_ref(&id), "{v}");
@@ -50,6 +51,89 @@ fn a_question_waits_for_a_person_and_stops_nobody() {
     let gone = lists::dismiss(&s.at(), &json!({"id": id, "reason": "no such events"})).unwrap();
     assert_eq!(gone["dismissed"], json!(id));
     assert_eq!(s.open("change"), Vec::<String>::new());
+}
+
+fn reply(s: &Sample, id: &str, text: &str) -> Value {
+    let said = crate::answer::Reply::Text(text.into());
+    crate::answer::answer(&s.project(), &s.out(), id, said, None).unwrap()
+}
+
+#[test]
+fn an_answer_waits_for_the_next_agent() {
+    let s = Sample::new("answered");
+    let id = s.sync(ask(ASKED))["ids"][0].as_str().unwrap().to_string();
+    s.commit("asked");
+    let v = s.trace(json!({}));
+    assert!(v.get("answered").is_none(), "{v}");
+    // No session starts, and a person can still say it better.
+    let v = reply(&s, &id, "Yes.");
+    assert_eq!(v["status"], "handled", "{v}");
+    assert!(v["note"].as_str().unwrap().contains("next agent"), "{v}");
+    let text = "No, a cancelled event is silent.";
+    reply(&s, &id, text);
+    s.commit("answered");
+
+    // Every first look counts it, wherever the agent works.
+    s.edit("docs/product.md", "expands a group", "expands each group");
+    for v in [
+        s.trace(json!({})),
+        s.sync(json!({})),
+        s.follow_ups(json!({})),
+    ] {
+        assert_eq!(v["answered"], 1, "{v}");
+    }
+    let v = s.trace(json!({"query": "group"}));
+    assert!(v.get("answered").is_none(), "{v}");
+    let v = s.follow_ups(json!({"scope": "project", "kinds": ["question"]}));
+    let item = &v["items"][0];
+    assert_eq!(item["severity"], "warning", "{v}");
+    assert_eq!(item["note"], ASKED, "{v}");
+    assert_eq!(item["answer"], text, "{v}");
+    let action = item["do"].as_str().unwrap();
+    assert!(
+        action.contains("answer") && action.contains("dismiss"),
+        "{v}"
+    );
+    // The section it is about shows it too, and then nothing is counted elsewhere.
+    s.edit("docs/product.md", "ten minutes", "five minutes");
+    let v = s.follow_ups(json!({}));
+    assert!(ids(&v["items"]).contains(&id), "{v}");
+    assert!(v.get("answered").is_none(), "{v}");
+
+    // Whoever acted on it dismisses it, and that settles the question.
+    let done = json!({"id": id, "reason": "the document says so now"});
+    lists::dismiss(&s.at(), &done).unwrap();
+    let (_, d) = &asked(&s)[0];
+    assert_eq!((d.lifecycle.as_str(), &d.triage), ("resolved", &None));
+    let v = s.follow_ups(json!({"scope": "project", "kinds": ["question"]}));
+    assert_eq!(v["items"], json!([]), "{v}");
+}
+
+// A session of its own works on the reply to another finding, so nobody else has to.
+#[test]
+fn an_answer_a_session_works_on_asks_for_nothing() {
+    let s = Sample::new("answer-session");
+    let mut found = finding("naming-mismatch", &[REMINDERS]);
+    let Op::ReportDiagnostic { id, diagnostic } = &mut found else {
+        unreachable!()
+    };
+    diagnostic.prompt = Some(crate::model::DiagnosticPrompt {
+        question: "Which name is right?".into(),
+        options: Vec::new(),
+        freeform: true,
+    });
+    let id = id.clone();
+    s.graph(vec![found]);
+    let v = reply(&s, &id, "The first.");
+    assert_eq!(v["status"], "handling", "{v}");
+    let listed = || {
+        let v = s.follow_ups(json!({"scope": "project", "kinds": ["naming-mismatch"]}));
+        v["items"][0].clone()
+    };
+    assert!(listed().get("answer").is_none(), "{}", listed());
+    crate::answer::record_outcome(&s.out(), &id, &Err("no model".into()));
+    assert_eq!(listed()["answer"], "The first.", "{}", listed());
+    assert_eq!(listed()["severity"], "warning", "{}", listed());
 }
 
 #[test]

@@ -214,6 +214,10 @@ answer:
   handler nor [accepted input to a named active conversation](#answers-during-a-conversation).
   The handler resolves the diagnostic or updates its prompt and leaves it open.
   The standalone session records `handled` or `failed` with the failure in `error`.
+- A reply to a [`question`](../trace.md#questions-in-sync) starts no session, because a
+  coding agent asked it. It is recorded as `handled`, and the question stays open as a
+  [follow-up](../follow-ups.md#findings-and-goals) until an agent acted on the answer. A
+  named active conversation gets it like any other reply.
   The retract option of a ratification proposal runs deterministically without a model.
   A refused retract records no answer ([retract](../goals/ratify.md#retract)). Declining
   a [suggestion](#suggestions) runs no model either.
@@ -281,7 +285,7 @@ answer:
 | checks | `section-too-large` | warning | a section body over 6000 chars; split it |
 | checks | `doc-too-large` | warning | a document over 40 sections; split it |
 | checks | `empty-file` | warning | a matched file with no content |
-| checks | `broken-link` | warning | a relative link to a missing document in a supported format. Subjects are the source document and normalized target, with current source locations in the message. The check ignores links that escape the project root |
+| checks | `broken-link` | warning | a relative link to a missing document in a supported format. Subjects are the source document and normalized target, with current source locations in the message. The check ignores links that escape the project root. A missing heading is a [follow-up](../trace.md#links-between-documents) and is never stored |
 | checks | `pinned-fact-drift` | warning | a literal the docs pin (a path, id, or value in a code span) that the requirement's bound files never mention |
 | checks | `unjustified-fact` | error | a fact or rendered element whose provenance walk ends in neither a verbatim quote in a live section nor a `derived` or `decree` fact with live upstream nodes and an open ratification proposal |
 | checks | `containment-mismatch` | warning | a `composition` edge whose part sits in a different branch of the containment tree than its whole |

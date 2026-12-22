@@ -7,6 +7,7 @@ use super::items::{fold, place, Anchor};
 use super::world::{Doc, Part, World};
 use super::TEXT;
 use crate::ids;
+use crate::md;
 use crate::model::SuggestedEdit;
 use crate::store::ProseEdit;
 use crate::vfs::VPathExt;
@@ -134,7 +135,7 @@ impl World {
                 let error = Reject::new(TEXT.fill("no-such-document", &[("name", name)]));
                 // The file is there and no set selects it.
                 if !path.is_empty()
-                    && crate::md::supported_format(Path::new(&path))
+                    && md::supported_format(Path::new(&path))
                     && self.root.join(&path).vis_file()
                 {
                     return Err(error.repair(TEXT.get("unselected-document").into()));
@@ -432,7 +433,7 @@ impl World {
             });
         }
         let is_place = name.contains('#')
-            || crate::md::supported_format(Path::new(name)) && self.find_doc(name).is_ok();
+            || md::supported_format(Path::new(name)) && self.find_doc(name).is_ok();
         if is_place {
             let Found {
                 set,
@@ -562,14 +563,21 @@ pub(super) fn slugged(fragment: &str) -> String {
     fragment
         .trim_matches('/')
         .split('/')
-        .map(crate::md::slug)
+        .map(md::slug)
         .collect::<Vec<_>>()
         .join("/")
 }
 
+// The letters and digits of a heading or an anchor. GitHub drops a heading's punctuation
+// from its anchor, a reference has a dash there.
+pub(super) fn letters(name: &str) -> String {
+    let kept = name.chars().filter(|c| c.is_alphanumeric());
+    kept.flat_map(char::to_lowercase).collect()
+}
+
 // The sections a fragment can mean: the one with that reference, else every one whose
-// reference ends in it, else every one with that heading.
-fn named_sections<'a>(d: &'a Doc, fragment: &str) -> Vec<&'a Part> {
+// reference ends in it, else every one whose heading or whose anchor it is.
+pub(super) fn named_sections<'a>(d: &'a Doc, fragment: &str) -> Vec<&'a Part> {
     if let Some(part) = d.part(fragment) {
         return vec![part];
     }
@@ -585,12 +593,10 @@ fn named_sections<'a>(d: &'a Doc, fragment: &str) -> Vec<&'a Part> {
     if found.is_empty() {
         found = ends(&slugged(fragment));
     }
-    if found.is_empty() {
-        found = d
-            .parts
-            .iter()
-            .filter(|p| !p.title.is_empty() && fold(&p.title).eq_ignore_ascii_case(bare))
-            .collect();
+    let name = letters(bare);
+    if found.is_empty() && !name.is_empty() {
+        let titled = |p: &&Part| letters(&md::heading_text(&p.title)) == name;
+        found = d.parts.iter().filter(titled).collect();
     }
     found
 }

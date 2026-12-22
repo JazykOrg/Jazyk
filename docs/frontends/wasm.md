@@ -193,6 +193,8 @@ What an answer does in a tab:
   a session makes are dual writes: an open editor takes them in place and marks
   them "changed by your answer" ([editor](./gui.md#editor)).
 - A build needs a model, so without one the answer waits with `handling`.
+- A reply to a [`question`](../compiler/trace.md#questions-in-sync) is only recorded. No
+  build acts on it.
 - A [chat](#chat) answers the same way a native chat session does: the agent
   records a reply relayed in conversation with `answer_diagnostic` and acts on it
   in the same turn ([questions in chat](./acp.md#questions-in-chat)).

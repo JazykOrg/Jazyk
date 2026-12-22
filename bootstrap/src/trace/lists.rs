@@ -10,7 +10,7 @@ use serde_json::{json, Value};
 use std::collections::BTreeSet;
 
 // Every kind of the catalog, in its order. A diagnostic is listed under its own rule.
-pub const KINDS: [&str; 22] = [
+pub const KINDS: [&str; 23] = [
     "dangling-reference",
     "unquoted-fact",
     "unattached-requirement",
@@ -25,6 +25,7 @@ pub const KINDS: [&str; 22] = [
     "unimplemented",
     "untested",
     "failing-test",
+    "broken-link",
     "unmapped-code",
     "unmapped-component",
     "stated-path-missing",
@@ -80,6 +81,16 @@ impl World {
 }
 
 // Mirrors docs/compiler/follow-ups.md#reading-follow-ups.
+// Whether something can be listed under a name: a kind of the catalog, or the rule of a
+// finding, also when none is open.
+fn is_kind(name: &str) -> bool {
+    use crate::store::{CHECK_RULES, JUDGED_RULES};
+    KINDS.contains(&name)
+        || CHECK_RULES.contains(&name)
+        || JUDGED_RULES.contains(&name)
+        || name == super::questions::RULE
+}
+
 pub fn follow_ups(at: &At, args: &Value) -> Result<Value, Refusal> {
     list(at, args, true)
 }
@@ -100,7 +111,7 @@ fn list(at: &At, args: &Value, paged: bool) -> Result<Value, Refusal> {
     let all = world.report();
     let kinds = strings(&args["kinds"]);
     for kind in &kinds {
-        if !KINDS.contains(&kind.as_str()) && !all.iter().any(|i| i.f.kind == *kind) {
+        if !is_kind(kind) && !all.iter().any(|i| i.f.kind == *kind) {
             return Err(Refusal::new(
                 "unknown-kind",
                 TEXT.fill(
@@ -156,8 +167,19 @@ fn list(at: &At, args: &Value, paged: bool) -> Result<Value, Refusal> {
         if rest > 0 {
             v["elsewhere"] = json!(rest);
         }
+        note_answers(&all, &mut v);
     }
     Ok(v)
+}
+
+// The answers outside the change that wait for an agent.
+// Mirrors docs/compiler/trace.md#questions-in-sync.
+pub fn note_answers(all: &[Item], v: &mut Value) {
+    let answered = |i: &&Item| !i.change && i.f.answer.is_some();
+    let count = all.iter().filter(answered).count();
+    if count > 0 {
+        v["answered"] = json!(count);
+    }
 }
 
 // Mirrors docs/compiler/follow-ups.md#dismissing.
@@ -205,7 +227,10 @@ pub fn dismiss(at: &At, args: &Value) -> Result<Value, Refusal> {
         }
     };
     let out = world.sets[item.set].out().to_path_buf();
-    if item.f.id.starts_with("diag:") {
+    if item.f.answer.is_some() {
+        crate::answer::acted_on(&out, &item.f.id, reason)
+            .map_err(|m| Refusal::new("not-dismissed", m))?;
+    } else if item.f.id.starts_with("diag:") {
         crate::webapi::inbox::triage_value(&out, &item.f.id, &json!({"triage": "suppressed"}))
             .map_err(|(_, m)| Refusal::new("not-dismissed", m))?;
     } else {

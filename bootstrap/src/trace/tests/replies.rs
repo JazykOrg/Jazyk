@@ -212,6 +212,32 @@ fn new_sections_are_named_from_the_top_with_the_files_they_may_be_in() {
     );
 }
 
+#[test]
+fn new_text_may_be_in_the_code_the_section_already_has() {
+    let s = Sample::new("more-text");
+    let people = "docs/product.md#/calendar-app/attendees";
+    s.bind("A reminder fires ten minutes before the event.", &[CODE]);
+    s.sync(json!({"links": {"intent": people, "files": ["src/calendar/attendees.py"]}}));
+    s.commit("bound");
+    let names = "names the title of the event.";
+    s.edit(
+        "docs/product.md",
+        names,
+        &format!("{names}\nA snoozed reminder fires again after nine minutes."),
+    );
+    let offer = || {
+        let v = s.follow_ups(json!({"kinds": ["unimplemented"]}));
+        assert_eq!(v["items"].as_array().map(Vec::len), Some(1), "{v}");
+        v["items"][0]["call"]["sync"]["links"].clone()
+    };
+    // The code of another edited text says nothing about this one.
+    s.edit("docs/product.md", "into its members", "into its people");
+    s.write("src/calendar/attendees.py", "PEOPLE = []\n");
+    assert_eq!(offer(), Value::Null);
+    s.write(CODE, "LEAD = 10\nSNOOZE = 9\n");
+    assert_eq!(offer(), json!([{"intent": REMINDERS, "files": [CODE]}]));
+}
+
 // ---- tests by name ----
 
 #[test]

@@ -114,6 +114,23 @@ fn a_mapping_follows_its_file_into_a_folder() {
 }
 
 #[test]
+fn a_mapping_takes_the_folder_when_git_saw_one_part_move() {
+    let s = Sample::new("mapping-git-split");
+    s.edit("docs/architecture.md", "`calendar/` owns", "It owns");
+    s.sync(json!({"components": {"component": "architecture.md#calendar", "paths": [CODE]}}));
+    s.commit("mapped");
+    std::fs::create_dir_all(s.root.join("src/calendar/reminders")).unwrap();
+    s.git(&["mv", CODE, "src/calendar/reminders/fire.py"]);
+    s.write("src/calendar/reminders/lead.py", "LEAD = 5\n");
+    let v = s.follow_ups(json!({"kinds": ["stated-path-missing"]}));
+    assert_eq!(
+        call(&v["items"][0])["components"][0]["paths"],
+        json!(["src/calendar/reminders/"]),
+        "{v}"
+    );
+}
+
+#[test]
 fn a_mapping_follows_its_folder_into_a_file() {
     let s = Sample::new("mapping-joined");
     s.write("src/calendar/leads/lead.py", "LEAD = 10\n");

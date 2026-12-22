@@ -37,10 +37,8 @@ impl World {
     // The sets somebody compiled. The graph of another one has nothing to fall behind and
     // holds nothing to judge.
     fn compiled(&self) -> impl Iterator<Item = &SetView> {
-        self.readable().filter(|view| {
-            let graph = &view.store.graph;
-            !graph.entities.is_empty() || !graph.requirements.is_empty()
-        })
+        self.readable()
+            .filter(|view| view.store.graph.holds_facts())
     }
 
     fn waiting(&self) -> Waiting {

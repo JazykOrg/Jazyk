@@ -471,7 +471,7 @@ impl Workspace {
         if let Some(why) = crate::store::newer_store(&p.out) {
             return json!({"id": set.id, "name": set.name, "docs": set.docs, "roots": set.roots, "source": set.source,
                 "documents": docs, "sourceFiles": source, "dirty": true, "state": "store-newer", "error": why,
-                "generation": 0, "verdict": crate::model::Verdict::default(), "counts": crate::board::Counts::default(), "warnings": warnings});
+                "generation": 0, "verdict": crate::model::Verdict::default(), "hasGraph": true, "counts": crate::board::Counts::default(), "warnings": warnings});
         }
         let hashes = crate::control::current_doc_hashes(&p);
         let committed = |store: &crate::store::Store| {
@@ -490,23 +490,24 @@ impl Workspace {
                 behind,
                 store.status.generation,
                 store.status.verdict.clone(),
+                store.graph.holds_facts(),
             )
         };
         // The browser engine keeps the last board and the last store of an unchanged tree.
         #[cfg(target_arch = "wasm32")]
-        let (board, (behind, generation, verdict)) = (
+        let (board, (behind, generation, verdict, has_graph)) = (
             crate::board::Board::compute(&p, &p.out),
             committed(&crate::store::Store::load(&p.out)),
         );
         #[cfg(not(target_arch = "wasm32"))]
-        let (board, (behind, generation, verdict)) =
+        let (board, (behind, generation, verdict, has_graph)) =
             crate::board::Board::compute_with_committed(&p, &p.out, |store, _, _| committed(store));
         let counts = board.counts();
         let dirty = behind || counts.open > 0 || counts.failed > 0;
         json!({"id": set.id, "name": set.name, "docs": set.docs, "roots": set.roots, "source": set.source,
             "documents": docs, "sourceFiles": source, "dirty": dirty,
             "state": if docs.is_empty() { "empty" } else if dirty { "dirty" } else { "clean" },
-            "generation": generation, "verdict": verdict, "counts": counts, "warnings": warnings})
+            "generation": generation, "verdict": verdict, "hasGraph": has_graph, "counts": counts, "warnings": warnings})
     }
 }
 

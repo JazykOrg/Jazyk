@@ -1376,7 +1376,7 @@ impl Verdict {
 impl std::fmt::Display for Verdict {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         if self.state.is_empty() {
-            return write!(f, "(no build yet)");
+            return write!(f, "(no build here yet)");
         }
         if self.converged() {
             write!(f, "converged")?;
@@ -1617,6 +1617,14 @@ pub struct Graph {
     pub redirects: BTreeMap<String, String>,
 }
 
+impl Graph {
+    // Whether somebody compiled the documents or wrote facts. The graph travels with git
+    // and the record of a build does not.
+    pub fn holds_facts(&self) -> bool {
+        !self.entities.is_empty() || !self.requirements.is_empty()
+    }
+}
+
 // Relationship types. The first six rank, strongest first: a collapsed or lifted arrow
 // shows the strongest ranked type beneath it. Instantiation stands outside the ranking
 // and never promotes. Mirrors docs/compiler/model/relationship.md#types.
@@ -1796,7 +1804,7 @@ mod tests {
             v.to_string(),
             "incomplete: 15 open (12 backlog), 1 failed, 2 blocked, 5 optional advised"
         );
-        assert_eq!(Verdict::default().to_string(), "(no build yet)");
+        assert_eq!(Verdict::default().to_string(), "(no build here yet)");
     }
 
     #[test]

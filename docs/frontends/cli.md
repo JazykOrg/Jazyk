@@ -505,7 +505,9 @@ indented `warning:` line per selection that matches no file. The
 
 - its state (`clean`, `dirty`, or `empty`), the generation, and the last verdict. Before
   the first build it says `not compiled` instead, and that a compile is optional. The
-  [loop](./agent-workflows.md#the-loop) needs none.
+  [loop](./agent-workflows.md#the-loop) needs none. A fresh clone or worktree of a
+  compiled project says `holds a graph, no build here yet`: the graph travels with git,
+  and the record of a build is local.
 - the board counts that are not zero: goals `ready`, goals `waiting` for other goals,
   goals `on request` that a [release](#jazyk-release) or a command starts, goals `for a
   person`, and the ones `parked` and `failed`.
@@ -566,7 +568,7 @@ store at the working directory. The lines, in order:
 - the [unclaimed report](../consumers/bind.md#the-unclaimed-report): deliverable
   files no binding names,
 - `next:` lines, one per owed action, naming the command that moves the board: the
-  first build when none has run, the goals blocked on a human with the `answer`
+  first build when none has run and there is no graph, the goals blocked on a human with the `answer`
   command for the first of them, the ready goals with the command that runs them
   (`compile` for graph goals, `gen` and `test` for ledger goals), the gated goals
   with the `release` that approves them, the failed goals with the `explain` that

@@ -537,7 +537,7 @@ impl World {
     }
 
     // The path that stands in for one of a mapping that matches nothing any more. Git may
-    // have seen its files move.
+    // have seen its files move. Of a file that was split into a folder it saw one part.
     fn stand_in(&self, pattern: &str) -> Option<String> {
         let mut now: Vec<String> = self
             .change
@@ -547,8 +547,9 @@ impl World {
             .filter(|(from, to)| glob_match(pattern, from) && self.files.contains(*to))
             .map(|(_, to)| to.clone())
             .collect();
-        if now.is_empty() {
-            now = self.successors(literal(pattern).trim_matches('/'));
+        let parts = self.successors(literal(pattern).trim_matches('/'));
+        if now.iter().all(|f| parts.contains(f)) {
+            now = parts;
         }
         let path = match now.as_slice() {
             [] => return None,
@@ -1187,11 +1188,6 @@ impl World {
                 bare.entry(doc).or_default().push((section, rest));
             }
         }
-        let guess = if bare.is_empty() {
-            Vec::new()
-        } else {
-            self.unexplained()
-        };
         for (doc, mut sections) in bare {
             // As the document has them, each before the ones under it.
             let parts = &self.docs[doc].parts;
@@ -1211,6 +1207,7 @@ impl World {
                     ),
                 }
             });
+            let guess = self.guessed_for(doc, &tops);
             let near = !guess.is_empty() && tops.len() <= NAMED;
             let mut f = FollowUp::new("unimplemented", Severity::Warning, doc)
                 .says(
@@ -1253,22 +1250,27 @@ impl World {
                 .any(|((d, s), added)| d == doc && is_under(s, section) && !added.is_empty())
     }
 
-    // The files the change edited although it edited no text they are linked to: they
-    // carry something new. None when there are many, because nobody would check them.
-    fn unexplained(&self) -> Vec<String> {
+    // The files the change edited that some sections of a document can be about: not the
+    // ones linked to another text it edited, because that says what they carry. None when
+    // there are many, because nobody would check them.
+    fn guessed_for(&self, doc: &str, sections: &[&str]) -> Vec<String> {
         if self.change.files.len() > 4 * GUESSED {
             return Vec::new();
         }
-        let told = |holder: &Holder| match holder {
-            Holder::Link(set, id) => {
-                let link = &self.sets[*set].links[id];
-                let state = self.state(*set, id, link);
-                self.change.touches(&self.text_of(*set, link, &state))
-            }
-            Holder::Row(set, n) => {
-                let req = &self.sets[*set].bound[*n].requirement;
-                self.change.touches(&self.places_of(*set, req))
-            }
+        let here = |at: &String| {
+            at.split_once('#').is_some_and(|(d, s)| {
+                d == doc && sections.iter().any(|top| s == *top || is_under(s, top))
+            })
+        };
+        let told = |holder: &Holder| {
+            let text = match holder {
+                Holder::Link(set, id) => {
+                    let link = &self.sets[*set].links[id];
+                    self.text_of(*set, link, &self.state(*set, id, link))
+                }
+                Holder::Row(set, n) => self.places_of(*set, &self.sets[*set].bound[*n].requirement),
+            };
+            self.change.touches(&text) && !text.iter().any(here)
         };
         let files: Vec<String> = self
             .change

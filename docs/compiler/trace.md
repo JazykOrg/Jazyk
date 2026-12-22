@@ -377,8 +377,8 @@ Some follow-ups group what one edit left open, so a large change stays readable:
   implement. Neither does the text under the title of a new document with sections, because
   it introduces them.
 - When the change edited few files, the `call` of `unimplemented` links its sections to
-  the source and test files the change edited without editing a text they are linked to.
-  `do` says that these files are a guess.
+  the source and test files the change edited, except the ones linked to another text it
+  edited. `do` says that these files are a guess.
 - `dependency-rule` is one per file and target component.
 - When design sections name the path of every changed file, or of a folder above it,
   `unlinked-change` or `unmapped-code` offers that mapping. `unmapped-component` and

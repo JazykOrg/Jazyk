@@ -222,7 +222,9 @@ pub(crate) fn render_sets_overview(summary: &serde_json::Value) -> String {
             continue;
         }
         let verdict = set["verdict"]["state"].as_str().unwrap_or_default();
-        let state = if verdict.is_empty() {
+        let state = if verdict.is_empty() && set["hasGraph"] == true {
+            "holds a graph, no build here yet".to_string()
+        } else if verdict.is_empty() {
             "not compiled (optional: `jazyk compile` starts model sessions)".to_string()
         } else {
             format!(
@@ -285,7 +287,7 @@ pub(super) fn status_report(proj: &Project, out: &Path) -> serde_json::Value {
         crate::board::Board::compute_with_committed(proj, out, |store, _, _| {
             (
                 committed_status(proj, store),
-                store.status.verdict.state.is_empty(),
+                store.status.verdict.state.is_empty() && !store.graph.holds_facts(),
             )
         });
     add_status_board(&mut report, &board, first_build);
@@ -408,7 +410,7 @@ fn add_status_board(
         .filter(|g| matches!(g.state, crate::model::GoalState::Failed { .. }))
         .collect();
     let mut next: Vec<String> = Vec::new();
-    // No verdict on record: no build has run here yet.
+    // No verdict on record and no graph: nobody compiled this set yet.
     if first_build {
         next.push("`jazyk compile` runs the first build".to_string());
     }

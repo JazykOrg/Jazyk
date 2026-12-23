@@ -160,11 +160,12 @@ fn the_tool_schema_matches_the_catalog() {
     };
     let mut drift: Vec<String> = Vec::new();
     for mut tool in catalog() {
-        // The catalog's done is a worker's; the schema's adds what MCP adds: beginNext
-        // and the batch's last writes.
+        // The catalog's done is a worker's; the schema's adds what MCP adds: beginNext,
+        // the batch's last writes, and what becomes of the ones that wait.
         if tool.name == "done" {
             tool.parameters = done_parameters(true);
             tool.parameters["properties"]["edits"] = staged_edits();
+            tool.parameters["properties"]["leaveOut"] = json!({"type": "boolean"});
         }
         let base = camel(tool.name);
         let Some(def) = defs

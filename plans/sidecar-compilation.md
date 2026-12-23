@@ -1031,3 +1031,6 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
     `search` (`trace` has them, and the reply points there), an explanation of why the backlog
     of judgments grew (nobody in a conversation waits for it), and larger batches (the agent
     found three sections right, because a refusal stayed local).
+139. The published schema describes the batch tools as they are: what they take, down to
+    `select` and `leaveOut`, and what they answer. The pages had both arguments and the schema
+    had neither. Tests now compare the requests, and real replies, with it.

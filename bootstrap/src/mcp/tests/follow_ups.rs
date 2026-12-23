@@ -766,54 +766,6 @@ fn each_serving_lists_the_loop_tools_it_may_answer() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
-// docs/compiler/tools.schema.yaml specifies every loop tool's request, down to the fields
-// of its items.
-#[test]
-fn the_loop_tools_match_their_documented_requests() {
-    let text = include_str!("../../../../docs/compiler/tools.schema.yaml");
-    let schema: Value = serde_norway::from_str(text).unwrap();
-    let defs = &schema["definitions"];
-    // The fields and the required ones of a shape, items and references followed.
-    fn shape(v: &Value, defs: &Value, at: &str, out: &mut std::collections::BTreeSet<String>) {
-        if let Some(name) = v["$ref"].as_str() {
-            return shape(&defs[name.rsplit('/').next().unwrap()], defs, at, out);
-        }
-        for (name, field) in v["properties"].as_object().into_iter().flatten() {
-            let needed = v["required"]
-                .as_array()
-                .is_some_and(|r| r.contains(&json!(name)));
-            let at = format!("{at}.{name}{}", if needed { "!" } else { "" });
-            shape(field, defs, &at, out);
-            out.insert(at);
-        }
-        if v["items"].is_object() {
-            shape(&v["items"], defs, at, out);
-        }
-    }
-    let (dir, _, server) = fixture("loop-schema");
-    let list = server.handle("tools/list", &json!({})).unwrap();
-    for (tool, def) in [
-        ("trace", "traceRequest"),
-        ("sync", "syncRequest"),
-        ("follow_ups", "followUpsRequest"),
-        ("dismiss", "dismissRequest"),
-        ("revert", "revertRequest"),
-    ] {
-        let served = list["tools"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .find(|t| t["name"] == tool)
-            .unwrap();
-        let (mut want, mut have) = Default::default();
-        shape(&served["inputSchema"], defs, "", &mut want);
-        shape(&defs[def], defs, "", &mut have);
-        assert_eq!(want, have, "{tool}");
-        assert!(!want.is_empty());
-    }
-    crate::vfs::remove_dir_all(dir).unwrap();
-}
-
 #[test]
 fn an_argument_nobody_knows_is_named() {
     let (dir, _, server) = fixture("loop-arguments");

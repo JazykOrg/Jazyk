@@ -1698,11 +1698,11 @@ fn the_writes_that_name_a_refused_entity_wait_for_it() {
 
 // The page of the tests about writes that wait: two entities with names a gate stops, and a
 // section that only lacks them.
-const LINKS: &str = "# Links\n\nA Link opens a page. A Table lists every Link.\n\n## Sheet\n\nThe sheet shows the Link. The sheet holds a Table.\n";
+pub(super) const LINKS: &str = "# Links\n\nA Link opens a page. A Table lists every Link.\n\n## Sheet\n\nThe sheet shows the Link. The sheet holds a Table.\n";
 const HEAD: &str = "docs/links.md#/links";
 const SHEET: &str = "docs/links.md#/links/sheet";
 
-fn links_edits() -> Value {
+pub(super) fn links_edits() -> Value {
     let stated = |text: &str, entities: &[&str]| json!({"statement": text, "quote": text, "entities": entities});
     json!([
         {"section": HEAD, "coverage": "covered", "justification": "Both sentences are recorded.",
@@ -1715,7 +1715,7 @@ fn links_edits() -> Value {
     ])
 }
 
-fn noted(name: &str, quote: &str) -> Value {
+pub(super) fn noted(name: &str, quote: &str) -> Value {
     json!({"section": HEAD, "entities": [
         {"name": name, "quote": quote, "note": "a thing of the product"}]})
 }

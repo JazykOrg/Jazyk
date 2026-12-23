@@ -11,6 +11,7 @@ mod lifecycle;
 mod project;
 mod review_scope;
 mod revise;
+mod schema;
 mod selection;
 mod transport;
 mod workers;

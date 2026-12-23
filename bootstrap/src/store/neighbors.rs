@@ -833,8 +833,12 @@ impl Store {
     // Open diagnostic counts by severity, suppressed excluded: the health line that
     // rides beside every verdict. Mirrors docs/compiler/compilation.md#convergence.
     pub fn open_diag_counts(&self) -> BTreeMap<String, u64> {
+        self.open_diag_counts_of(|_| true)
+    }
+
+    pub fn open_diag_counts_of(&self, mine: impl Fn(&Diagnostic) -> bool) -> BTreeMap<String, u64> {
         let mut m: BTreeMap<String, u64> = BTreeMap::new();
-        for d in self.graph.diagnostics.values() {
+        for d in self.graph.diagnostics.values().filter(|d| mine(d)) {
             // Proposals are questions, counted on their own line
             // (docs/compiler/model/diagnostic.md#ratification-proposals).
             if d.lifecycle == "open"

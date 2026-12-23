@@ -100,7 +100,7 @@ pub fn flow_participants(store: &Store, members: &[String]) -> BTreeSet<String> 
 
 // Every count over its node's soft threshold. Mirrors docs/compiler/graph.md#limits.
 pub fn threshold_crossings(store: &Store) -> Vec<Crossing> {
-    threshold_crossings_with(store, &Indices::build(store))
+    threshold_crossings_with(store, &Indices::of(store))
 }
 
 fn threshold_crossings_with(store: &Store, ix: &Indices) -> Vec<Crossing> {
@@ -235,7 +235,7 @@ fn threshold_crossings_with(store: &Store, ix: &Indices) -> Vec<Crossing> {
 // union of the members' initiators and receivers.
 // Mirrors docs/compiler/goals/split-view.md#created-when.
 pub fn flow_view_participant_count(store: &Store, view_id: &str, v: &View) -> usize {
-    let ix = Indices::build(store);
+    let ix = Indices::of(store);
     let flow_levels = flow_view_level_index(store, &ix);
     flow_view_participant_count_with(store, &ix, &flow_levels, view_id, v)
 }

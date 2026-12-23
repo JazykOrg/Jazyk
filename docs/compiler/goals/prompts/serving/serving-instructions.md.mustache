@@ -153,8 +153,33 @@ person, gated every goal a release opens
 <!-- compile-gated -->
 {{{count}}} goal(s) read changed sections and wait for approval, so the graph does not reflect the
 docs yet. If the user asked for this compile and release_work is available, call release_work with
-stage compile, then begin_goals. Otherwise `jazyk release compile` or the GUI records the approval.
-Without such a request, leave them and say that they wait
+stage compile, then begin_goals. When the request is about one change or some documents, pass them as
+select, and the rest keeps waiting. Otherwise `jazyk release compile` or the GUI records the
+approval. Without such a request, leave them and say that they wait
+
+<!-- selected-gated -->
+{{{count}}} goal(s) read changed sections of your selection and wait for approval. If the user asked
+for this compile, call release_work with stage compile and the same select, then begin_goals. Without
+such a request, leave them and say that they wait
+
+<!-- selection-read -->
+the graph reflects the selected text. {{{count}}} changed section(s) elsewhere wait to be read, which
+is work of another request
+
+<!-- took-in -->
+the change left nothing to read, and the graph has it now
+
+<!-- select-description -->
+The part of the documents to work on, for a request about one change or some documents: a document, a
+folder, lines as docs/orders.md:12-40, a section as docs/orders.md#/orders/holds, or change for the
+sections your change touched. It holds for the calls after it until another select, and [] ends it.
+
+<!-- select-with-generate -->
+select goes with the stage compile
+
+<!-- board-cut -->
+{{{shown}}} of {{{count}}} goals, and leftOut counts the others. A select narrows the board to some
+documents or to your change
 
 <!-- optional-ready -->
 {{{count}}} optional goal(s) stay claimable; beginNext stops at convergence, so begin_goals takes the

@@ -492,8 +492,8 @@ a previous resolution alone does not refuse a commit.
 A batch commits what it read. Its gates judge the text it opened with, also when the
 document on disk says something else by then.
 
-- The commit leaves the documents alone. It lands the facts and marks each section of the
-  batch as read with the text the batch saw. What somebody wrote since is the next change
+- The commit does not read the documents again. It lands the facts and marks each section of
+  the batch as read with the text the batch saw. What somebody wrote since is the next change
   of that section, so its goal opens again and names only the new lines.
 - Another writer can have taken the newer text into the store before the commit. The
   section then keeps that text and gets no mark, because nobody read it. The facts of the
@@ -504,6 +504,34 @@ document on disk says something else by then.
 A commit once took over the text on disk. A sentence written while a session read its
 section then counted as read, and the graph never learned of it. A build that runs for an
 hour beside somebody who edits the documents loses sentences that way.
+
+### The documents a commit takes in
+
+Before a graph write lands, the store takes in the documents that changed: their sections, the
+facts that [moved](./alignment.md#what-applies-and-what-is-proposed) with them, and the facts
+that went. A build takes in all of them when it starts. In a conversation the write itself does
+it, in one commit, and opening a batch writes nothing.
+
+While changed sections elsewhere wait to be read, a write in a conversation takes in a part:
+
+- the documents it is about, i.e. the ones its goals read, its quotes come from, or it edits,
+- and every document that exchanged a section or a fact with one of them since the last commit.
+
+The others keep the text and the facts the store has of them, and their placements stay as they
+are. Their text on disk is still what everybody sees: the board, `trace`, and the graph reads of
+a conversation [align the documents in memory](./reconciler.md#goal-derivation). So the files
+that change under `.jazyk/` belong to the work, and a commit of it can be read. The batch whose
+commit leaves nothing to read takes in all the rest.
+
+Two writes outside a batch take in a part too, whoever sends them:
+
+- [the answer of a person](./model/diagnostic.md#answers), the one that accepts a proposal
+  included,
+- and a [dual write](#mutations), which edits one document with its facts.
+
+An agent was once asked for the graph of one page in a project with a backlog of 1,197
+sections. Its commit had 1,139 files, among them the facts of other pages and the settled
+findings of the whole project.
 
 ## Validation gates
 
@@ -665,6 +693,8 @@ from the facts because it is a function of them.
   - A requirement that is deleted, or that gives a source up, takes along the mentions of a
     sentence its document no longer holds. One that is all that holds its entity stays, so
     the [sweep](#the-sweep) decides about both together.
+  - A requirement that quotes more of its section than before (e.g. the whole sentence
+    instead of a part of it) takes the shorter quote along. The longer one holds it.
 - Limit counts: requirements per entity, children per entity (the scope root's
   parentless entities counted under the same limit, the record written on
   `scope:<scope>`), members and rendered edges per view, participants per sequence
@@ -946,7 +976,9 @@ alignment, since the `edit` and `align` entries are no changeset. What it did la
 entries of its own (`gc` for deletions and dissolutions, `settle-diagnostics` for the
 settles below), each a generation; a sweep with nothing to do writes nothing. The
 commit's reply lists the sweep's actions, so a serving or a frontend can say what a
-commit swept. Nothing waits for the next build: the graph is honest between builds.
+commit swept. Nothing waits for the next build: the graph is honest between builds. The sweep
+of a commit that [takes in a part](#the-documents-a-commit-takes-in) covers the facts of the
+documents it is about, and leaves the others to the commit that takes them in.
 
 - The sweep removes disappeared source locations unless alignment still proposes them.
   It deletes a quoted requirement and its criteria when no source location remains.
@@ -1141,7 +1173,8 @@ resolved and re-opened with the same `change` in one build before it parks
 The undo depth is one too: `UNDO_COMMITS` is 50, the latest conversational edits whose
 previous nodes stay under `local/undo/` for [`revert`](./follow-ups.md#undo). So are the
 [follow-up](./follow-ups.md) list sizes: `FOLLOW_UPS_IN_REPLY` is 8 and
-`FOLLOW_UPS_PER_PAGE` is 20. `OPENED_IN_REPLY` is 5, the opened goals a `done` reply names one
+`FOLLOW_UPS_PER_PAGE` is 20. `BOARD_CHARS` is 100000, the characters of the
+goals a whole board lists. `OPENED_IN_REPLY` is 5, the opened goals a `done` reply names one
 by one ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
 A [small batch](../frontends/mcp.md#a-small-batch) of a conversation holds at most
 `SMALL_BATCH_SENTENCES` (10) new sentences, `SMALL_BATCH_SECTIONS` (12) sections, and

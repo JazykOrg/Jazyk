@@ -74,7 +74,9 @@ that merely reading this skill enables a build.
 
 1. Changed sections nobody has read yet can wait for a release. A request to compile
    authorizes the compile stage: call `release_work` with `stage: compile`, and go on with
-   `begin_goals`. Without such a request or without the tool, report what waits. Human
+   `begin_goals`. A request about one change or some documents authorizes only that part. Name it
+   with `select`, e.g. `["change"]` or `["docs/orders.md"]`, and the later calls stay inside.
+   Without a request to compile or without the tool, report what waits. Human
    decisions and paid actions still need their own authority. Never edit the control files.
 2. `begin_goals` opens the next ready batch, or the assigned one. After a small edit one
    batch holds all of it. Its reply holds the sections, the contract, and what the gate
@@ -92,7 +94,8 @@ that merely reading this skill enables a build.
    batch.
 5. The verdict reads `converged` once the graph reflects the documents, and `done` claims
    nothing more. Judgment and restructuring still open are its backlog. Stop there unless the
-   user asked to work the backlog too. A later build takes it.
+   user asked to work the backlog too. A later build takes it. With `select`, `next` says that
+   the selected text is read and how many sections wait elsewhere. That ends the request.
 6. When you noticed that two documents disagree, leave it as a question with `sync` before
    you stop, and name it in your answer. Nothing else keeps it until somebody works the
    backlog. When the documents answer a question that is still open, `dismiss` it and give
@@ -111,9 +114,11 @@ work when it cannot continue.
   identified quoted requirement before opening a compile batch. Check that other sources
   still support any proposed statement change. Use the normal reconcile path for prose edits
   already on disk.
-- A compile writes many files under `.jazyk/`. Commit the documents, the code, and their
-  links first, so that everything uncommitted under `.jazyk/` afterwards comes from the
-  compile. Where others work in the same checkout, compile in a worktree of your own.
+- While other sections wait, `done` writes only what belongs to the documents of its batch.
+  The batch that reads the last one brings in the rest, which can be many files under
+  `.jazyk/`. Commit the documents, the code, and their links first, so that everything
+  uncommitted there afterwards comes from the compile. Where others work in the same checkout,
+  compile in a worktree of your own.
 - A graph edit outside a batch, e.g. with `sync`, does not mark a section as read. Its goal
   stays open until a batch reads the section.
 - Report the actual verdict, failed and parked goals, diagnostics, and cost evidence. Do not

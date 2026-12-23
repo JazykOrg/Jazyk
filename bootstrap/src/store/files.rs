@@ -792,7 +792,8 @@ impl Store {
     // The mentions entities had only through a requirement, `borrowed` before a commit,
     // that no requirement gives them after it. One whose sentence is gone goes, unless it
     // is all that holds the entity. One whose sentence stands goes when a requirement
-    // dropped the entity, and the sentence does not name it.
+    // dropped the entity, and the sentence does not name it, or when a requirement gives
+    // the entity a quote that holds it.
     // Mirrors docs/compiler/graph.md#derived-data.
     pub(super) fn release_mentions(&mut self, borrowed: &BTreeMap<String, Vec<SourceRef>>) {
         let live = reference_sources(&self.graph);
@@ -819,9 +820,16 @@ impl Store {
             if !gone.is_empty() && !held() {
                 gone.clear();
             }
+            let grown = |m: &SourceRef| {
+                has.iter().any(|s| {
+                    (&s.doc, &s.section) == (&m.doc, &m.section)
+                        && text_contains(&s.quote, &m.quote)
+                })
+            };
             gone.extend(standing.into_iter().filter(|m| {
-                !names_entity(&m.quote, entity)
-                    && (self.graph.requirements.values()).any(|r| r.sources.contains(m))
+                grown(m)
+                    || !names_entity(&m.quote, entity)
+                        && (self.graph.requirements.values()).any(|r| r.sources.contains(m))
             }));
             if !gone.is_empty() {
                 released.push((id.to_string(), gone.into_iter().cloned().collect()));

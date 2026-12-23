@@ -288,7 +288,7 @@ pub(crate) fn command_shape(cmd: &str) -> Option<(Option<usize>, &'static [&'sta
             ],
         ),
         "monitor" => (Some(0), &["--json", "--once"]),
-        "release" => (Some(1), &[]),
+        "release" => (Some(1), &["--select"]),
         "answer" => (Some(1), &["--option", "--text"]),
         "ratify" => (None, &["--accept", "--retract", "--json"]),
         "spend" => (Some(2), &["--cached"]),
@@ -355,7 +355,7 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              exit: 0 when something was set up, 1 when nothing was written"
             .to_string(),
         "compile" => format!(
-            "usage: jazyk compile [path...] [--set ID] [--sessions N] [--select PATH[:A-B]]... [--record]\n\n\
+            "usage: jazyk compile [path...] [--set ID] [--sessions N] [--select PART]... [--record]\n\n\
              Run one build per document set: the set --set names, else every set\n\
              claiming one of the paths (a path no set claims is a usage error), else\n\
              every dirty set. The reconciler derives the goal board from the documents\n\
@@ -366,6 +366,8 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              options:\n  \
              --sessions N    run at most N sessions, then stop with an honest incomplete\n  \
              \x20               (0 derives the board and parks every goal without an LLM call)\n  \
+             --select PART   only a part of the documents: PATH, PATH:12-40 (lines),\n  \
+             \x20               PATH#SECTION, or `change` for what your change touched\n  \
              --verbose, -v   every session's prompt, the goal cascade, raw payloads\n  \
              --quiet, -q     only the board summary, gc bursts, and the verdict\n  \
              --record        write a graph snapshot per batch to the log directory, for replays\n\
@@ -641,12 +643,15 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
             COMMON_OUT
         ),
         "release" => format!(
-            "usage: jazyk release [compile|generate]\n\n\
+            "usage: jazyk release [compile|generate] [--select PART]...\n\n\
              Record a release: approve the gated goals for the named stage (both when\n\
              unnamed) without running anything. The watchers wake, whichever worker\n\
              is attached does the work. The generate stage covers binding too;\n\
              decompilation releases through `jazyk decompile`. Prints how many gated\n\
              goals the release approved and what is ready now.\n\n\
+             options:\n  \
+             --select PART   with `compile`, approve only a part of the documents, as in\n  \
+             \x20               `jazyk compile --select`\n\n\
              {}\n\n\
              exit: 0; 2 on an unknown stage",
             COMMON_OUT

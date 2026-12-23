@@ -31,6 +31,7 @@ mod views;
 use self::args::*;
 use self::catalog::*;
 use self::open::Quoted;
+use self::scope::each_once;
 
 pub(crate) use self::args::{call_args, normalize_args};
 pub use self::catalog::{

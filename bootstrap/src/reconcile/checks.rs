@@ -368,7 +368,7 @@ pub fn cleared(store: &Store, proj: &Project, ids: &[&str]) -> BTreeSet<String> 
 fn checks_of(store: &Store, proj: &Project, asked: &dyn Fn(&str) -> bool) -> Vec<Finding> {
     // The indices every check below reads, built once.
     // Mirrors docs/compiler/graph.md#derived-data.
-    let ix = Indices::build(store);
+    let ix = Indices::of(store);
     let mut f: Vec<Finding> = Vec::new();
     if asked("parse-error") {
         f.extend(format_checks(proj));
@@ -1197,7 +1197,7 @@ pub fn fan_out_thresholds(store: &Store, target: &str) -> (u64, u64) {
 // (a sub-entity the caps variant minted holds statements; a grouping holds a level).
 // Mirrors docs/compiler/concepts/levels.md#groupings.
 pub fn is_derived_grouping(store: &Store, id: &str) -> bool {
-    is_derived_grouping_with(store, &Indices::build(store), id)
+    is_derived_grouping_with(store, &Indices::of(store), id)
 }
 
 fn is_derived_grouping_with(store: &Store, ix: &Indices, id: &str) -> bool {

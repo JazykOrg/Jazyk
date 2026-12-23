@@ -27,7 +27,8 @@ The service owns project scheduling and snapshot persistence.
   first moves it aside to `control.yaml.bad`, replacing an older one, and warns naming
   both files, so the human's text survives for repair.
 - `released.compile`: a map of document to the content hash approved for
-  reconciliation. `released.generate`: the graph generation number approved for
+  reconciliation. `released.sections`: the same for a part of a document, a map of a section
+  reference to the hash of its text. `released.generate`: the graph generation number approved for
   generation and [binding](../consumers/bind.md). `released.decompile`: the list of
   scopes approved for [decompilation](../consumers/decompile.md#triggering).
 
@@ -41,7 +42,8 @@ In `auto` mode nothing is gated. In `manual` mode a change still updates the boa
 until a release approves them:
 
 - A `place-anchors` or `reconcile-section` goal is blocked until `released.compile`
-  maps its document to the document's current content hash. Editing after a release
+  maps its document to the document's current content hash, or `released.sections` maps its
+  section to the current hash. Editing after a release
   re-gates exactly that document. A batch that opened before the edit still commits,
   because the release covers the text
   [it read](./graph.md#a-document-that-changes-while-a-batch-is-open). A dual write
@@ -53,12 +55,14 @@ until a release approves them:
   generation. At generation zero, the control file must also record an explicit
   generation release in `released.generate_zero_approved`. A missing marker or a
   legacy zero alone leaves manual work gated. A commit moves the generation, so new graph facts gate new generation
-  work until the next release. The generate release first syncs the documents on disk
-  into the store, writing the pending `edit` entry a build would write, and approves
+  work until the next release. The generate release of a person first syncs the documents on
+  disk into the store, writing the pending `edit` entry a build would write, and approves
   the generation that results, so the approval covers the state the human sees. A
   release once approved generation 31 while four deleted documents waited to be
   journaled; the next serving wrote the entry, the store moved to 32, and every bind
-  goal re-gated one command after its release.
+  goal re-gated one command after its release. In a conversation `release_work` approves the
+  graph as it stands and takes in no document, because what the agent does next
+  [writes only what it is about](./graph.md#the-documents-a-commit-takes-in).
 - A `bind` goal gates with generation: it writes test files into the deliverable, so
   the same `released.generate` opens it
   ([binding](../consumers/bind.md#when-binding-runs)).
@@ -84,6 +88,13 @@ until a release approves them:
   ratification. The fix-fail-reverify loop stays self-driving.
 - `ratify` and `answer` goals wait on a human in every mode; a release does not touch
   them.
+
+A compile release can cover a part of the set, with a
+[selection](./compilation.md#selected-builds): `jazyk release compile --select <path>`, the
+`select` of `release_work`, and every `jazyk compile --select`. It approves the text of that
+part as it stands, and the placements its documents wait for. It adds to what is approved
+already, and everything else keeps waiting. A request to read one changed section once
+approved all 1,197 of a project.
 
 A release records the approval: `jazyk release [compile|generate]` from the CLI, the
 compile and generate actions in the [GUI](../frontends/gui.md#workflow-modes), or an

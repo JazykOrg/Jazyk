@@ -120,6 +120,7 @@ fn graph_transaction_rolls_back_validation_commit_and_document_sync_failures() {
     let before = Store::load(&project.out);
     crate::vfs::write(dir.join("docs/new.md"), "# New\n\nAnother input.\n").unwrap();
     let edit = json!({"tool":"update_entity","arguments":{"id":"ent:cart","definition":"A changed definition."}});
+    let quote = json!({"tool":"upsert_entity","arguments":{"name":"Input","mention":{"section":"docs/new.md#/new","quote":"Another input."}}});
     for last in [
         json!({"tool":"update_entity","arguments":{"id":"ent:missing","definition":"Must fail."}}),
         json!({"tool":"classify_input","arguments":{"path":"docs/reader.md","mode":"asset","sha256":crate::task_runtime::digest(b"# Reader\n\nThe Cart shows its items.\n"),"reason":"Reader-facing asset."}}),
@@ -129,7 +130,7 @@ fn graph_transaction_rolls_back_validation_commit_and_document_sync_failures() {
     ] {
         refusal(server.handle(
             "tools/call",
-            &json!({"name":"edit_graph","arguments":{"edits":[edit,last]}}),
+            &json!({"name":"edit_graph","arguments":{"edits":[quote,edit,last]}}),
         ));
         let after = Store::load(&project.out);
         assert_eq!(after.status.generation, before.status.generation);
@@ -146,12 +147,13 @@ fn graph_transaction_rolls_back_validation_commit_and_document_sync_failures() {
         &server,
         "edit_graph",
         json!({"edits":[
+            quote,
             {"tool":"delete_requirement","arguments":{"id":rid,"reason":"This reader-facing content is an asset."}},
             {"tool":"classify_input","arguments":{"path":"docs/reader.md","mode":"asset","sha256":crate::task_runtime::digest(b"# Reader\n\nThe Cart shows its items.\n"),"reason":"Reader-facing asset."}}
         ]}),
     );
     assert_eq!(result["committed"], true);
-    assert_eq!(result["results"].as_array().unwrap().len(), 2);
+    assert_eq!(result["results"].as_array().unwrap().len(), 3);
     let after = Store::load(&project.out);
     assert!(!after.graph.requirements.contains_key(&rid));
     assert_eq!(after.decisions.inputs["docs/reader.md"].mode, "asset");

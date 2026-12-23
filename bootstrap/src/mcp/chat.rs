@@ -228,18 +228,18 @@ impl McpServer {
         }
         let (parsed, _) = crate::reconcile::parse_all(&self.project);
         let mut s = Store::load(&self.out);
-        s.sync_docs(&parsed);
+        let mut about = crate::store::documents_of(&ops, &s);
+        about.insert(edit.doc.clone());
+        s.sync_part(&parsed, Some(&about), true);
         let write =
             |doc: &str, old: &str, new: &str, full: &str| self.write_edit(doc, old, new, full);
         let before = s.graph.clone();
         let standing = crate::followups::standing(&s);
-        match s.dual_write(
-            &self.project.root,
-            edit,
-            ops,
-            &crate::store::Commit::store(kind).open(),
-            Some(&write),
-        ) {
+        let commit = crate::store::Commit {
+            intake: Some(crate::store::Intake::part(about)),
+            ..crate::store::Commit::store(kind).open()
+        };
+        match s.dual_write(&self.project.root, edit, ops, &commit, Some(&write)) {
             Ok(report) => {
                 let mut v = json!({"committed": true, "applied": report.applied, "doc": edit.doc,
                    "generation": report.generation,
@@ -353,18 +353,30 @@ impl McpServer {
                 }
             }
         }
-        let before = store.graph.clone();
-        let standing = policy.open().then(|| crate::followups::standing(&store));
+        let staged = std::mem::take(&mut session.staged);
+        // An agent's edit takes in the documents it is about, and its consequences are the
+        // ones of the edit. Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+        let about = policy
+            .open()
+            .then(|| crate::store::documents_of(&staged, &session.snapshot));
+        let mut found = store.clone();
+        found.sync_part(&parsed, about.as_ref(), false);
+        let before = found.graph.clone();
+        let standing = policy.open().then(|| crate::followups::standing(&found));
         let kind = if results.iter().any(|reply| reply["path"] == "decree") {
             "decree"
         } else {
             "chat-graph-edit"
         };
         let report = store.apply_with_docs(
-            std::mem::take(&mut session.staged),
+            staged,
             &crate::store::Commit {
                 all_or_nothing: true,
                 policy,
+                intake: Some(crate::store::Intake {
+                    about,
+                    opened: None,
+                }),
                 ..crate::store::Commit::store(kind)
             },
             &parsed,
@@ -500,9 +512,7 @@ impl McpServer {
         if id.is_empty() || reason.is_empty() {
             return json!({"error": {"rule": "missing-argument", "message": "pass id (the decreed node) and reason (one line, journaled)"}});
         }
-        let (parsed, _) = crate::reconcile::parse_all(&self.project);
         let mut s = Store::load(&self.out);
-        s.sync_docs(&parsed);
         let rid = s.resolve_id(id).to_string();
         // The store's predicate, asked first so a refusal writes no generation: a
         // decree or derivation is any provenance but a quote, on a node with no
@@ -567,9 +577,7 @@ impl McpServer {
                 "pass id (an entity or view) and limit, one of: {}",
                 crate::limits::LIMITS.iter().map(|l| l.name).collect::<Vec<_>>().join(", "))}});
         }
-        let (parsed, _) = crate::reconcile::parse_all(&self.project);
         let mut s = Store::load(&self.out);
-        s.sync_docs(&parsed);
         let rid = s.resolve_id(id).to_string();
         let is_entity = s.graph.entities.contains_key(&rid);
         let is_view = s.graph.views.contains_key(&rid);

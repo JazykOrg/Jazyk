@@ -204,12 +204,27 @@ impl Board {
         full
     }
 
-    // What an agent is told while changed sections wait for their compile release.
-    // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+    // What an agent is told while changed sections of its selection wait for their compile
+    // release. Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
     pub fn compile_gated(&self) -> Option<String> {
-        let unread = self.unread();
-        (unread > 0)
-            .then(|| crate::mcp::SERVING.fill("compile-gated", &[("count", &unread.to_string())]))
+        let unread = |id: &&String| {
+            let kind = goals::parse_goal_id(id).map_or("", |(kind, _)| kind);
+            goals::is_extraction(kind) && !self.outside.contains(*id)
+        };
+        let count = self.gated.iter().filter(unread).count();
+        let text = match self.selected {
+            true => "selected-gated",
+            false => "compile-gated",
+        };
+        (count > 0).then(|| crate::mcp::SERVING.fill(text, &[("count", &count.to_string())]))
+    }
+
+    // What it is told once every section of its selection is read.
+    // Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
+    pub fn selection_read(&self) -> Option<String> {
+        let count = self.elsewhere().to_string();
+        let read = self.selected && self.to_read() == 0 && count != "0";
+        read.then(|| crate::mcp::SERVING.fill("selection-read", &[("count", &count)]))
     }
 
     // The `goals` reply: every goal with readiness, the batches the scheduler would

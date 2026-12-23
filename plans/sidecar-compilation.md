@@ -933,3 +933,33 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
     rules that ask less help a new edit only, and that project had its 72 questions already.
 109. A placement goal shows its evidence once in a conversation, in the instructions. It stood
     there and in the row of the goal, and an opening with 29 questions had 230,000 characters.
+110. A request about one change or some documents is a selection. `release_work`, `goals`, and
+    `begin_goals` take `select`, and a release approves only that part. Asked for one small
+    change, the agent of round 20 had approved 1,197 sections and got a batch with two foreign
+    ones.
+111. A commit in a conversation takes in the documents it is about, and those that exchanged a
+    section, a fact, or a placement question with them. The batch that leaves nothing to read
+    takes in the rest. In round 20 the commit for one section had 1,139 files, nearly all of
+    them about other pages. A build still takes everything in, because it reads everything.
+112. `begin_goals` in a conversation writes no committed file. It had written 126 before the
+    agent had read a sentence.
+113. `done` answers for the goals it resolves and the sections it marks. A goal that failed,
+    or that a checkpoint leaves open, holds nothing up. This was the first point of the owner's
+    report about a stuck goal.
+114. The checks and the sweep of such a commit look at what it wrote and at its documents. What
+    is wrong elsewhere belongs to the request that reads it.
+115. The graph reads of a conversation align the documents in memory. An answer and an edit that
+    writes text and graph together take in their own documents, in every frontend.
+    `release_work` for generation approves the graph as it stands.
+116. A change that leaves nothing to read is taken in by `begin_goals`, before a batch for
+    judgment opens. A deleted sentence had brought twelve unrelated questions.
+117. A selection includes the placement questions about its own facts, also when they stand on
+    the page the sentence left for.
+118. A sentence that a quote holds only in part is new text, and its line names the facts with
+    such a quote. Without the names the agent wrote a second requirement for the same sentence.
+119. The board has a bound in characters and says what it leaves out. The agent of round 20
+    asked for all goals and got 9.2 MB.
+120. A later decision of a batch about a placement replaces the earlier one. Both had been
+    staged, and the second one was lost with `source not found`.
+121. A requirement that comes to quote more of its section takes the shorter quote along. Five
+    entity files had kept the short one as a mention of their own.

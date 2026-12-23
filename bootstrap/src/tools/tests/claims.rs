@@ -1362,7 +1362,7 @@ fn checkpoint_keeps_stale_anchor_integrity_and_refuses_empty_progress() {
     t.scope = reconcile_scope("shop.md", &["/shop", "/shop/cart"], &["req:stale"]);
     t.dispatch(
         "set_coverage",
-        &json!({"section":"/shop", "state":"non-normative", "note":"Introduction only."}),
+        &json!({"section":"/shop/cart", "state":"covered"}),
     )
     .unwrap();
     assert_eq!(
@@ -1371,4 +1371,55 @@ fn checkpoint_keeps_stale_anchor_integrity_and_refuses_empty_progress() {
             .rule,
         "stale-anchor"
     );
+}
+
+// The stale anchor stands in /shop/cart, and only /shop is read.
+fn one_section_read() -> ToolSession {
+    let mut t = session();
+    t.snapshot.graph.requirements.insert(
+        "req:stale".into(),
+        quoted_req(
+            "The Cart holds items.",
+            &["ent:customer"],
+            "The old missing quote.",
+        ),
+    );
+    t.scope = reconcile_scope("shop.md", &["/shop", "/shop/cart"], &[]);
+    t.scope.goals[1].stale_anchors = vec!["req:stale".into()];
+    t.dispatch(
+        "set_coverage",
+        &json!({"section":"/shop", "state":"non-normative", "note":"Introduction only."}),
+    )
+    .unwrap();
+    t.dispatch(
+        "mark_goal_done",
+        &json!({"goal":"g:reconcile-section:shop.md#/shop", "justification":"It only introduces the page."}),
+    )
+    .unwrap();
+    t
+}
+
+#[test]
+fn a_checkpoint_answers_for_the_goals_it_finished() {
+    let mut t = one_section_read();
+    // Without it every goal of the batch needs an outcome.
+    let why = t
+        .dispatch("done", &json!({"summary": "Save the introduction"}))
+        .unwrap_err();
+    assert_eq!(why.rule, "open-goal");
+    t.dispatch(
+        "done",
+        &json!({"summary": "Save the introduction", "checkpoint": true}),
+    )
+    .unwrap();
+}
+
+#[test]
+fn a_failed_goal_keeps_its_stale_anchors() {
+    let mut t = one_section_read();
+    let failed = json!({"goal": "g:reconcile-section:shop.md#/shop/cart",
+        "reason": "The text contradicts itself sentence by sentence."});
+    t.dispatch("mark_goal_failed", &failed).unwrap();
+    t.dispatch("done", &json!({"summary": "Read the introduction"}))
+        .unwrap();
 }

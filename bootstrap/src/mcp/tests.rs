@@ -6,10 +6,12 @@ mod catalog;
 mod chat;
 mod follow_ups;
 mod graph_edits;
+mod intake;
 mod lifecycle;
 mod project;
 mod review_scope;
 mod revise;
+mod selection;
 mod transport;
 mod workers;
 

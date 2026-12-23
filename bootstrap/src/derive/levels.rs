@@ -496,7 +496,7 @@ pub(super) fn level_members_of_scan(store: &Store, level: &Level, ix: &Indices) 
 // with a lifted edge into the level, in document order. Empty for a target that has
 // no level view. Mirrors docs/compiler/model/view.md#membership.
 pub fn level_view_members(store: &Store, target: &str) -> Vec<String> {
-    level_view_members_with(store, &Indices::build(store), target)
+    level_view_members_with(store, &Indices::of(store), target)
 }
 
 pub fn level_view_members_with(store: &Store, ix: &Indices, target: &str) -> Vec<String> {
@@ -511,7 +511,7 @@ pub fn level_view_members_with(store: &Store, ix: &Indices, target: &str) -> Vec
 // parentless entities, the kind by the kind rule. None otherwise.
 // Mirrors docs/compiler/model/view.md#membership.
 pub fn level_view_id(store: &Store, target: &str) -> Option<String> {
-    level_view_id_with(store, &Indices::build(store), target)
+    level_view_id_with(store, &Indices::of(store), target)
 }
 
 pub fn level_view_id_with(store: &Store, ix: &Indices, target: &str) -> Option<String> {
@@ -708,8 +708,7 @@ pub(super) fn level_flow_views_scan(store: &Store, ix: &Indices) -> Vec<(String,
 // The explicit area of an authored flow view: the node id, or `scope:<scope>` for
 // the root form. None for a flow view no level's rule names (a curated flow).
 pub fn flow_view_level(store: &Store, view_id: &str) -> Option<String> {
-    let ix = Indices::build(store);
-    flow_view_level_index(store, &ix).remove(view_id)
+    flow_view_level_index(store, &Indices::of(store)).remove(view_id)
 }
 
 // The level of every lifted flow view, the first rule instance naming an id winning,
@@ -730,7 +729,7 @@ pub(super) fn flow_view_level_index(store: &Store, ix: &Indices) -> BTreeMap<Str
 // Every lifted flow view with the level it belongs to, computed once for a walk over
 // the whole project. Mirrors docs/consumers/docsgen.md#entity-cards.
 pub fn flow_view_levels(store: &Store) -> BTreeMap<String, String> {
-    flow_view_level_index(store, &Indices::build(store))
+    flow_view_level_index(store, &Indices::of(store))
 }
 
 // Diagram review uses graph evidence, independently of requirement classifications.

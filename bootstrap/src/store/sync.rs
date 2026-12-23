@@ -8,6 +8,45 @@ pub(super) struct DocSync {
     pub entries: Vec<JournalEntry>,
     // Exact paths removed from the committed document roster during intake.
     pub retired_sources: Vec<String>,
+    // The documents whose records changed, for the report of the commit.
+    #[serde(skip)]
+    pub docs: BTreeSet<String>,
+}
+
+// Take the placements of the facts that stood outside a scope out of the blocks.
+fn set_aside(blocks: &mut Vec<DocAlignment>, scope: &BTreeSet<String>) -> Vec<DocAlignment> {
+    let inside = |p: &AnchorProposal| {
+        split_section_ref(&p.from).is_some_and(|(doc, _)| scope.contains(&doc))
+    };
+    let mut aside = Vec::new();
+    for block in blocks.iter_mut() {
+        let (mine, others): (Vec<_>, Vec<_>) = std::mem::take(&mut block.proposals)
+            .into_iter()
+            .partition(inside);
+        block.proposals = mine;
+        if !others.is_empty() {
+            aside.push(DocAlignment {
+                proposals: others,
+                ..block.clone()
+            });
+        }
+    }
+    blocks.retain(|block| !block.proposals.is_empty());
+    aside
+}
+
+// Put such a block back beside what the scope left of it.
+fn put_back(blocks: &mut Vec<DocAlignment>, block: DocAlignment) {
+    let Some(mine) = blocks.iter_mut().find(|b| b.doc == block.doc) else {
+        blocks.push(block);
+        return;
+    };
+    mine.proposals.extend(block.proposals);
+    for op in block.changes {
+        if !mine.changes.contains(&op) {
+            mine.changes.push(op);
+        }
+    }
 }
 
 impl Store {
@@ -72,7 +111,19 @@ impl Store {
     // journal an `align` entry. Both write their change records.
     // Mirrors docs/compiler/reconciler.md#dirty-set.
     pub fn sync_docs(&mut self, parsed: &crate::reconcile::ParsedDocs) -> Vec<DirtyDoc> {
-        self.sync_docs_inner(parsed, true, None)
+        self.sync_docs_inner(parsed, None, true, None)
+    }
+
+    // Either of the two for the documents a write is about, and the ones they exchanged
+    // something with. The others stay as the store has them.
+    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    pub(crate) fn sync_part(
+        &mut self,
+        parsed: &crate::reconcile::ParsedDocs,
+        about: Option<&BTreeSet<String>>,
+        persist: bool,
+    ) -> Vec<DirtyDoc> {
+        self.sync_docs_inner(parsed, about, persist, None)
     }
 
     // The same alignment without a write: the section trees, the dirty set, the
@@ -83,22 +134,24 @@ impl Store {
     // them, since it approves a generation number: control.rs).
     // Mirrors docs/compiler/reconciler.md#goal-derivation.
     pub fn sync_docs_in_memory(&mut self, parsed: &crate::reconcile::ParsedDocs) -> Vec<DirtyDoc> {
-        self.sync_docs_inner(parsed, false, None)
+        self.sync_docs_inner(parsed, None, false, None)
     }
 
     // Defer alignment persistence until the enclosing graph transaction succeeds.
     pub(super) fn sync_docs_for_commit(
         &mut self,
         parsed: &crate::reconcile::ParsedDocs,
+        about: Option<&BTreeSet<String>>,
     ) -> DocSync {
         let mut sync = DocSync::default();
-        self.sync_docs_inner(parsed, false, Some(&mut sync));
+        self.sync_docs_inner(parsed, about, false, Some(&mut sync));
         sync
     }
 
     fn sync_docs_inner(
         &mut self,
         parsed: &crate::reconcile::ParsedDocs,
+        about: Option<&BTreeSet<String>>,
         persist: bool,
         pending: Option<&mut DocSync>,
     ) -> Vec<DirtyDoc> {
@@ -107,26 +160,13 @@ impl Store {
         // generation it loaded. Mirrors docs/compiler/graph.md#concurrency.
         let _flock = persist.then(|| FileLock::acquire(&self.out));
         let persist = persist && self.refuse("align").is_none();
-        self.decisions
-            .inputs
-            .retain(|doc, _| parsed.contains_key(doc));
+        if about.is_none() {
+            let inputs = &mut self.decisions.inputs;
+            inputs.retain(|doc, _| parsed.contains_key(doc));
+        }
         let mut entries: Vec<JournalEntry> = Vec::new();
         let mut removed_docs: Vec<String> = Vec::new();
-        let changed: BTreeSet<String> = self
-            .docs
-            .iter()
-            .filter(|(d, rec)| {
-                let now = parsed.get(*d);
-                now.is_none_or(|(hash, sections)| !crate::align::stands(rec, hash, sections))
-            })
-            .map(|(d, _)| d.clone())
-            .chain(
-                parsed
-                    .keys()
-                    .filter(|d| !self.docs.contains_key(*d))
-                    .cloned(),
-            )
-            .collect();
+        let mut changed = self.changed_docs(parsed);
         let mut out = Vec::new();
         if changed.is_empty() {
             return self.reevaluate_items(out);
@@ -139,13 +179,26 @@ impl Store {
             .flat_map(|block| &block.proposals)
             .map(|p| (p.anchor.clone(), p.from.clone(), p.quote.clone()))
             .collect();
-        let refreshed = crate::align::refresh_pending(
+        let mut refreshed = crate::align::refresh_pending(
             &self.status.alignment,
             &self.docs,
             parsed,
             &self.graph,
             &plan.ops,
         );
+        // A write takes in a part, with the placements of its documents. The rest of the
+        // plan waits. Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+        let mut aside: Vec<DocAlignment> = Vec::new();
+        if let Some(about) = about {
+            let scope = plan.reach(&refreshed, about);
+            changed.retain(|doc| scope.contains(doc));
+            if changed.is_empty() {
+                return self.reevaluate_items(out);
+            }
+            plan.keep(&scope);
+            refreshed.keep(&scope);
+            aside = set_aside(&mut self.status.alignment, &scope);
+        }
         plan.proposals
             .retain(|p| !held.contains(&(p.anchor.clone(), p.from.clone(), p.quote.clone())));
         plan.proposals.extend(refreshed.proposals);
@@ -268,7 +321,7 @@ impl Store {
         let gone: Vec<String> = self
             .docs
             .keys()
-            .filter(|d| !parsed.contains_key(*d))
+            .filter(|d| !parsed.contains_key(*d) && changed.contains(*d))
             .cloned()
             .collect();
         for doc in gone {
@@ -439,6 +492,15 @@ impl Store {
                 proposals,
             });
         }
+        let asks: BTreeSet<String> = self
+            .status
+            .alignment
+            .iter()
+            .map(|b| b.doc.clone())
+            .collect();
+        for block in aside {
+            put_back(&mut self.status.alignment, block);
+        }
         self.status.alignment.sort_by(|a, b| a.doc.cmp(&b.doc));
 
         // The human save is a generation of its own: one mutation per dirtied or removed
@@ -517,7 +579,12 @@ impl Store {
         for (section, anchor) in &stale_at {
             self.push_stale_anchor(&mut batch, 0, section, anchor);
         }
-        for b in &self.status.alignment {
+        for b in self
+            .status
+            .alignment
+            .iter()
+            .filter(|b| asks.contains(&b.doc))
+        {
             let anchors: BTreeSet<String> = b.proposals.iter().map(|p| p.anchor.clone()).collect();
             batch.push(
                 0,
@@ -542,6 +609,7 @@ impl Store {
         if let Some(pending) = pending {
             pending.entries = entries;
             pending.retired_sources = removed_docs;
+            pending.docs = changed;
         }
         self.reevaluate_items(out)
     }
@@ -557,7 +625,7 @@ impl Store {
         now: &Section,
     ) -> bool {
         let mark = old.coverage.get(&at.section);
-        let Some(mark) = mark.filter(|_| plan.thinned.contains(at)) else {
+        let Some(mark) = mark.filter(|_| plan.thinned.contains_key(at)) else {
             return false;
         };
         let place = at.render();

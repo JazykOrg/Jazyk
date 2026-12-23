@@ -263,7 +263,8 @@ impl GoalKind for PlaceAnchors {
         &["place_anchor", "orphan_anchor"]
     }
     fn gates(&self, store: &Store, staged: &[Op]) -> Vec<Violation> {
-        // Every proposal of a document the changeset touches is decided.
+        // Every proposal is decided in a document where the changeset decides one. The anchor
+        // can come from another document.
         let decided: BTreeSet<(String, String, String)> = staged
             .iter()
             .filter_map(|o| match o {
@@ -275,29 +276,18 @@ impl GoalKind for PlaceAnchors {
                 _ => None,
             })
             .collect();
-        let docs: BTreeSet<&str> = staged
-            .iter()
-            .filter_map(|o| match o {
-                Op::PlaceAnchor { from, .. } | Op::OrphanAnchor { from, .. } => {
-                    Some(from.doc.as_str())
-                }
-                _ => None,
-            })
-            .collect();
+        let is_decided = |p: &&crate::model::AnchorProposal| {
+            decided.contains(&(p.anchor.clone(), p.from.clone(), p.quote.clone()))
+        };
         let mut out = Vec::new();
-        for b in store
-            .status
-            .alignment
-            .iter()
-            .filter(|b| docs.contains(b.doc.as_str()))
-        {
+        for b in &store.status.alignment {
             let undecided: Vec<String> = b
                 .proposals
                 .iter()
-                .filter(|p| !decided.contains(&(p.anchor.clone(), p.from.clone(), p.quote.clone())))
+                .filter(|p| !is_decided(p))
                 .map(|p| p.anchor.clone())
                 .collect();
-            if !undecided.is_empty() {
+            if !undecided.is_empty() && undecided.len() < b.proposals.len() {
                 out.push(Violation::new(
                     "undecided-proposal",
                     format!(

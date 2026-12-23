@@ -17,6 +17,26 @@ pub fn run_release(paths: &[String], opts: &Options) -> i32 {
         }
     }
     let (proj, _llm, out) = resolve(&[], opts);
+    // Mirrors docs/compiler/control-plane.md#modes-and-releases.
+    let part = !opts.select.is_empty();
+    if part && stage != Some("compile") {
+        eprintln!("jazyk: --select goes with `jazyk release compile`");
+        return 2;
+    }
+    let cwd = std::env::current_dir().unwrap_or_default();
+    let items = match super::build::selection_in(&proj, &cwd, &opts.select) {
+        Ok(items) if items.is_empty() && part => {
+            eprintln!("jazyk: --select: the change touched no section");
+            return 2;
+        }
+        Ok(items) => items,
+        Err(e) => {
+            eprintln!("jazyk: --select {e}");
+            return 2;
+        }
+    };
+    use crate::selection::{enter, Handle};
+    let _selection = part.then(|| enter(Handle::new(Some(items))));
     let gated_before = crate::board::Board::compute(&proj, &out).counts().gated;
     crate::control::release(&proj, &out, stage);
     let board = crate::board::Board::compute(&proj, &out);
@@ -37,9 +57,11 @@ pub fn run_release(paths: &[String], opts: &Options) -> i32 {
         println!("jazyk: nothing was gated; in auto mode a release changes nothing");
     }
     if ready_compile > 0 {
-        println!(
-            "next: `jazyk compile` runs the compile goals (or an attached worker claims them)"
-        );
+        let run = match part {
+            true => "`jazyk compile` with the same --select",
+            false => "`jazyk compile`",
+        };
+        println!("next: {run} runs the compile goals (or an attached worker claims them)");
     }
     if ready_bind + ready_generate > 0 {
         println!("next: `jazyk gen` runs the bind and generate goals");

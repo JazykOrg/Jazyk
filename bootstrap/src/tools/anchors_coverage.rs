@@ -175,6 +175,7 @@ impl ToolSession {
             });
         }
         if name == "orphan_anchor" {
+            self.undecide(&id, &froms);
             for from in froms {
                 self.stage(Op::OrphanAnchor {
                     id: id.clone(),
@@ -203,6 +204,7 @@ impl ToolSession {
         };
         let reevaluate = args["reevaluate"].as_bool().unwrap_or(false);
         let mut all_locate = true;
+        self.undecide(&id, &froms);
         for from in froms {
             let quote = given.clone().unwrap_or_else(|| from.quote.clone());
             all_locate &= self.snapshot.quote_locates(&doc, &sec, &quote);
@@ -223,6 +225,16 @@ impl ToolSession {
             "reevaluate": reevaluate || !all_locate,
             "note": if all_locate { "quote locates in the new section" } else { "the stored quote does not locate there; the extraction turn will re-anchor or delete it" },
         }))
+    }
+
+    // Take back what the batch decided about an anchor. The next decision replaces it.
+    fn undecide(&mut self, id: &str, froms: &[SourceRef]) {
+        self.staged.retain(|op| match op {
+            Op::PlaceAnchor { id: x, from, .. } | Op::OrphanAnchor { id: x, from } => {
+                x != id || !froms.contains(from)
+            }
+            _ => true,
+        });
     }
 
     pub(super) fn set_coverage_tool(&mut self, args: &Value) -> Result<Value, ToolError> {

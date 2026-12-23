@@ -20,6 +20,7 @@ pub(crate) struct ScopeIndex {
     children: std::cell::OnceCell<BTreeMap<String, Vec<String>>>,
     scope_roots: std::cell::OnceCell<BTreeMap<String, Vec<String>>>,
     settled: std::cell::OnceCell<std::rc::Rc<crate::trace::Settled>>,
+    indices: std::cell::OnceCell<std::rc::Rc<crate::derive::Indices>>,
 }
 
 thread_local! {
@@ -57,6 +58,12 @@ impl ScopeIndex {
                 .filter(|ix| ix.store == store as *const Store as usize)
                 .cloned()
         })
+    }
+
+    // The indices of `derive`. The link levels in them read every document.
+    pub(crate) fn indices(&self, store: &Store) -> std::rc::Rc<crate::derive::Indices> {
+        let build = || std::rc::Rc::new(crate::derive::Indices::build(store));
+        self.indices.get_or_init(build).clone()
     }
 
     // Entity id (redirects followed) to the requirements naming it, by id.

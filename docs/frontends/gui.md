@@ -953,10 +953,11 @@ including questions, proposals, and drafts. Findings without locations remain vi
 
 The capability descriptor advertises `selection: true` when compile and workflow jobs
 take a selection. `POST /api/jobs` with `kind: compile` or `kind: workflow` accepts
-`selection`, a nonempty list of items (`{path}` or `{path, lines: [first, last]}`,
+`selection`, a nonempty list of items (`{path}`, `{path, lines: [first, last]}`, or
+`{path, section}`,
 see [selected builds](../compiler/compilation.md#selected-builds)), with an explicit
 `setId`. Every path must be a document of that set or a folder holding one; lines are
-one-based and `first <= last`. A malformed list, an unknown path, or a selection
+one-based and `first <= last`. A malformed list, an unknown path or section, or a selection
 without `setId` is refused with `400` and the reason. The job carries the selection
 in force as `kind.selection`. Older engines do not advertise the capability, so an
 editor must not send the field to them.

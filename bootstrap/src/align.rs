@@ -71,12 +71,70 @@ pub struct AlignPlan {
     pub along: Vec<Went>,
     // New sections whose reference and hash are unchanged.
     pub unchanged: BTreeSet<Full>,
-    // Sections that only lost sentences to other sections.
-    pub thinned: BTreeSet<Full>,
+    // Sections that only lost sentences to other sections, with the documents of those.
+    pub thinned: BTreeMap<Full, BTreeSet<String>>,
     // Anchors the model must place.
     pub proposals: Vec<AnchorProposal>,
     // Anchors with no candidate at all: stale anchors on their old document.
     pub homeless: Vec<(String, Full)>,
+}
+
+impl AlignPlan {
+    // The documents that exchanged something with the named ones, and these.
+    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    pub(crate) fn reach(
+        &self,
+        refreshed: &Refreshed,
+        about: &BTreeSet<String>,
+    ) -> BTreeSet<String> {
+        let doc = |at: &String| split_section_ref(at).map(|(doc, _)| doc);
+        let sections = [&self.exact_moves, &self.renames, &self.carried];
+        let sections = sections.into_iter().flatten();
+        let went = [&self.placed, &self.along, &refreshed.placed];
+        let went = went.into_iter().flatten().map(|w| (&w.from, &w.to));
+        let pairs = sections.map(|(from, to)| (from, to)).chain(went);
+        let pairs = pairs.map(|(from, to)| vec![from.doc.clone(), to.doc.clone()]);
+        let matched = self.ops.iter().map(|op| {
+            let sections = op.from.iter().chain(&op.to);
+            sections.filter_map(doc).collect()
+        });
+        let asked = self.proposals.iter().chain(&refreshed.proposals).map(|p| {
+            let sections = p.candidates.iter().map(|c| &c.section);
+            sections.chain([&p.from]).filter_map(doc).collect()
+        });
+        let thinned = self.thinned.iter();
+        let thinned = thinned.map(|(from, to)| to.iter().chain([&from.doc]).cloned().collect());
+        let mut groups: Vec<Vec<String>> =
+            pairs.chain(matched).chain(asked).chain(thinned).collect();
+        let mut reached = about.clone();
+        loop {
+            let (near, far): (Vec<_>, Vec<_>) =
+                (groups.into_iter()).partition(|docs| docs.iter().any(|doc| reached.contains(doc)));
+            if near.is_empty() {
+                return reached;
+            }
+            reached.extend(near.into_iter().flatten());
+            groups = far;
+        }
+    }
+
+    // Leave out what lies outside a scope that `reach` found.
+    pub(crate) fn keep(&mut self, scope: &BTreeSet<String>) {
+        let inside =
+            |at: &String| split_section_ref(at).is_some_and(|(doc, _)| scope.contains(&doc));
+        let sections = [&mut self.exact_moves, &mut self.renames, &mut self.carried];
+        for pairs in sections {
+            pairs.retain(|(from, _)| scope.contains(&from.doc));
+        }
+        for went in [&mut self.placed, &mut self.along] {
+            went.retain(|w| scope.contains(&w.from.doc));
+        }
+        self.ops
+            .retain(|op| op.from.iter().chain(&op.to).any(inside));
+        self.proposals.retain(|p| inside(&p.from));
+        self.thinned.retain(|at, _| scope.contains(&at.doc));
+        self.homeless.retain(|(_, at)| scope.contains(&at.doc));
+    }
 }
 
 // One quote of a node, with its section before and after.
@@ -375,8 +433,8 @@ fn written<'a>(
 // The sections that are what they were without the sentences that left them. Each of those
 // stands in a section now that did not have it, and nor did any other.
 // Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
-fn thinned(old_pool: &[Print], new_pool: &[Print]) -> BTreeSet<Full> {
-    let mut out = BTreeSet::new();
+fn thinned(old_pool: &[Print], new_pool: &[Print]) -> BTreeMap<Full, BTreeSet<String>> {
+    let mut out = BTreeMap::new();
     if old_pool.is_empty() {
         return out;
     }
@@ -408,7 +466,10 @@ fn thinned(old_pool: &[Print], new_pool: &[Print]) -> BTreeSet<Full> {
             && old.iter().filter(|sentence| stays(sentence)).eq(&left)
             && lost.all(|run| tells(&run.join(" ")) && run.iter().all(taken))
         {
-            out.insert(was.full.clone());
+            let gone = old.iter().filter(|sentence| !stays(sentence));
+            let there = gone.filter_map(|sentence| after.get(sentence)).flatten();
+            let docs = there.map(|full| full.doc.clone()).collect();
+            out.insert(was.full.clone(), docs);
         }
     }
     out
@@ -1184,6 +1245,16 @@ pub(crate) struct Refreshed {
     pub placed: Vec<Went>,
 }
 
+impl Refreshed {
+    // The same as `AlignPlan::keep`.
+    pub(crate) fn keep(&mut self, scope: &BTreeSet<String>) {
+        let inside =
+            |at: &String| split_section_ref(at).is_some_and(|(doc, _)| scope.contains(&doc));
+        self.proposals.retain(|p| inside(&p.from));
+        self.placed.retain(|w| scope.contains(&w.from.doc));
+    }
+}
+
 // The section an earlier question can only mean by now, and whether it says the sentence in
 // other words. What the documents said before the edit that asked is not known any more, so
 // a section with an anchor of its own on the sentence leaves the question open.
@@ -1486,6 +1557,77 @@ mod tests {
             &Thresholds::default(),
         );
         assert!(plan.ops.is_empty() && plan.proposals.is_empty() && plan.exact_moves.is_empty());
+    }
+
+    // A sentence went from one page to the next, and a section from there to a third. The
+    // fourth page only changed at the same time.
+    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    #[test]
+    fn documents_that_exchanged_something_go_together() {
+        let sentence = "Items stay in the cart until checkout.";
+        let page = |title: &str, text: &str| format!("# {title}\n\n{title} is a page.\n\n{text}\n");
+        let before = docs(&[
+            ("a.md", &page("A", sentence)),
+            ("b.md", &page("B", &format!("## Orders\n\n{BODY_B}"))),
+            ("c.md", &page("C", "The third page says little.")),
+            ("d.md", &page("D", "The fourth page is short.")),
+        ]);
+        let after = docs(&[
+            ("a.md", &page("A", "Nothing else is here.")),
+            ("b.md", &page("B", sentence)),
+            (
+                "c.md",
+                &page(
+                    "C",
+                    &format!("The third page says little.\n\n## Orders\n\n{BODY_B}"),
+                ),
+            ),
+            ("d.md", &page("D", "The fourth page is long.")),
+        ]);
+        let g = graph_with(&[
+            ("req:1", "a.md", "/a", sentence),
+            ("req:4", "d.md", "/d", "The fourth page is short."),
+        ]);
+        let mut plan = align(&stored(&before), &after, &g, &Thresholds::default());
+        assert_eq!(places(&plan.placed), [("req:1", "b.md#/b".to_string())]);
+        let docs = |names: &[&str]| names.iter().map(|n| n.to_string()).collect::<BTreeSet<_>>();
+        let near = |about: &str| plan.reach(&Refreshed::default(), &docs(&[about]));
+        for about in ["a.md", "b.md", "c.md"] {
+            assert_eq!(near(about), docs(&["a.md", "b.md", "c.md"]), "{about}");
+        }
+        assert_eq!(near("d.md"), docs(&["d.md"]));
+        // An open question holds two pages together as well.
+        let question = |at: &str| AnchorProposal {
+            anchor: "req:4".into(),
+            from: "d.md#/d".into(),
+            quote: "The fourth page is short.".into(),
+            excerpt: String::new(),
+            candidates: vec![AnchorCandidate {
+                section: at.into(),
+                similarity: 0.5,
+                quote_locates: false,
+                nearest: None,
+                excerpt: String::new(),
+            }],
+        };
+        let asked = Refreshed {
+            proposals: vec![question("e.md#/e")],
+            ..Default::default()
+        };
+        assert_eq!(
+            plan.reach(&asked, &docs(&["d.md"])),
+            docs(&["d.md", "e.md"])
+        );
+
+        plan.keep(&docs(&["d.md"]));
+        assert!(plan.placed.is_empty() && plan.exact_moves.is_empty());
+        let edited: Vec<&str> = plan
+            .ops
+            .iter()
+            .flat_map(|op| &op.to)
+            .map(|at| at.as_str())
+            .collect();
+        assert_eq!(edited, ["d.md#/d"]);
     }
 
     #[test]

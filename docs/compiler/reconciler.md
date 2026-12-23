@@ -651,6 +651,12 @@ outside the selection is never ready: its readiness reads `outside the selection
 it forms no batch. Its state does not change, so it is neither parked nor failed by the
 build. A session cap that parks the remaining work parks only selected goals.
 
+In a [conversation](../frontends/mcp.md#a-part-of-the-documents) the goals outside the
+selection are off the board that its agent sees. The board says how many of them read a
+section, as `elsewhere`. While there is one, the judgments about the selected text wait, as
+they do for [unread text](../frontends/mcp.md#the-control-plane-over-mcp). They are ready when
+somebody names them.
+
 ### GC gating
 
 A GC goal is ready when no compile goal of tiers 0 to 2 is open or parked in its

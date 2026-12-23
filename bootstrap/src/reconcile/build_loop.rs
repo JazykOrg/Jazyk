@@ -376,8 +376,13 @@ impl Loop<'_> {
     // commits carried it, and limited to the goals the loop works.
     pub(super) fn derive(&self, store: &Store) -> Board {
         let mut control = self.control.clone();
-        let carried = Control::load(self.proj, self.out).released.generate;
-        control.released.generate = control.released.generate.max(carried);
+        let now = Control::load(self.proj, self.out).released;
+        control.released.generate = control.released.generate.max(now.generate);
+        // What a widened selection approved.
+        if crate::selection::current().is_some() {
+            control.released.compile = now.compile;
+            control.released.sections = now.sections;
+        }
         let mut board = Board::derive(store, self.proj, &control);
         if let Some(only) = &self.work.only {
             board.focus(only, store, self.proj);
@@ -410,6 +415,7 @@ impl Loop<'_> {
                         selection: json!(handle.items()),
                     });
                 }
+                crate::control::release(self.proj, self.out, Some("compile"));
                 *board = self.derive(store);
             }
         }
@@ -1139,6 +1145,23 @@ pub fn sweep_tasks(
         trace.line("build", &format!("tasks retired: {}", removed.join(", ")));
     }
     removed
+}
+
+// The checks of a commit that took in a part: what they find about the nodes, sections, and
+// documents it wrote. Answers with the open findings about them, by severity.
+// Mirrors docs/compiler/compilation.md#checks.
+pub(crate) fn check_written(
+    s: &mut Store,
+    proj: &Project,
+    wrote: &BTreeSet<String>,
+) -> BTreeMap<String, u64> {
+    let written = |id: &String| {
+        let doc = crate::model::split_section_ref(id).map(|(doc, _)| doc);
+        wrote.contains(id) || doc.is_some_and(|doc| wrote.contains(&doc))
+    };
+    let mine = |subjects: &[String]| subjects.iter().any(written);
+    s.reconcile_findings(checks(s, proj), &mine);
+    s.open_diag_counts_of(|d| mine(&d.subjects))
 }
 
 pub fn finalize(

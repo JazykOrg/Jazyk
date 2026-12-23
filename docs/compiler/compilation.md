@@ -80,7 +80,7 @@ each other and beside agents; commits are the only synchronization
 ## Selected builds
 
 A build can carry a selection: the part of one document set it runs. A selection is a
-list of items, each a project-relative path with optional lines:
+list of items, each a project-relative path that can name a part of its document:
 
 - A document path selects every section of the document.
 - A folder path selects every document of the set under it, at path boundaries.
@@ -89,18 +89,29 @@ list of items, each a project-relative path with optional lines:
   to the next heading. A range inside a fenced block selects the section that holds
   the block. Selecting part of a section selects the whole section: the section is the
   unit a session reconciles.
+- A document path with `section`, a section reference, selects that section and every
+  section under it.
 
 E.g.:
 
 ```json
-[{"path": "docs/orders.md"}, {"path": "docs/billing.md", "lines": [12, 40]}, {"path": "docs/api"}]
+[{"path": "docs/orders.md"}, {"path": "docs/billing.md", "lines": [12, 40]},
+ {"path": "docs/billing.md", "section": "/billing/refunds"}, {"path": "docs/api"}]
 ```
+
+The command line and an agent write an item as text: `docs/orders.md`,
+`docs/billing.md:12-40`, `docs/billing.md#/billing/refunds`. The word `change` stands for the
+sections of the set that [the change](./trace.md#what-changed) touched, without the
+[waiting text](./trace.md#waiting-text). A document or a folder with that name comes first. A
+change that touched no section of the set selects nothing, and the call is refused.
 
 The whole set still parses and aligns, and the dirty set lands for every document
 ([dirty set](./reconciler.md#dirty-set)). Only goal execution narrows. A goal is in the
 selection when its target lies in the selected sections or on a node anchored there:
 
-- `place-anchors` on a document with a selected section.
+- `place-anchors` on a document with a selected section, or with a proposal for a fact that
+  stands in one. The sentence of such a fact went to another document, and the section cannot
+  be read before somebody says where the fact belongs.
 - `reconcile-section` on a selected section.
 - A goal on a node anchored in a selected section: a requirement whose `source` points
   into one, an entity with a mention in one, a criterion of such a requirement, and a
@@ -119,8 +130,11 @@ work stays open. Its report carries `selection` with the items and the counts of
 selected goals resolved and remaining.
 
 A selection takes effect in [`jazyk compile --select`](../frontends/cli.md#jazyk-compile),
+in the [goal loop of a conversation](../frontends/mcp.md#a-part-of-the-documents),
 in compile and workflow jobs ([selected builds](../frontends/gui.md#selected-builds)), and
-in the selected board the editor reads before it runs one.
+in the selected board the editor reads before it runs one. The
+[approval](./control-plane.md#modes-and-releases) that comes with it covers the selection and
+nothing else.
 
 A build may contain a build selection that identifies the part of one document set whose goals the build runs.
 
@@ -245,6 +259,10 @@ sticky diagnostics ([rules catalog](./model/diagnostic.md#rules-catalog)), and n
 re-ask a question a person already answered. Sessions never see them: an empty file has
 no section to schedule, and a link only feeds levels, so both are invisible to the model.
 Every check run journals a `checks` entry under its own generation.
+
+A commit that [takes in a part](./graph.md#the-documents-a-commit-takes-in) runs them too. It
+files and settles only the findings about what it wrote: about a node it changed, or about a
+section or a document it took in. The others wait for the run at the end of the work.
 
 - Coverage: `suspicious-non-normative` for a `non-normative` section whose text
   still looks normative ([coverage](#coverage)). Unprocessed sections are pending

@@ -578,10 +578,10 @@ The batch gates check:
 
 - every goal in the batch is resolved or failed, unless `checkpoint: true`,
 - every resolution's gate still holds over the final changeset,
-- the kinds' batch gates: the coverage contract for `reconcile-section` (every section
-  in the batch carries a mark, staged in this session or already recorded, and every
-  `covered` claim is honest), stale anchors addressed, no alignment proposal left
-  undecided for `place-anchors`,
+- the kinds' batch gates for every goal the commit answers for: the coverage contract for
+  `reconcile-section` (every section of the goal carries a mark, staged in this session or
+  already recorded, and every `covered` claim is honest), stale anchors addressed, no
+  alignment proposal left undecided for `place-anchors`,
 - the store's gates over the changeset as a whole.
 
 A failure names the repair, and the model gets up to two repair rounds. A clean batch
@@ -597,16 +597,22 @@ from a section and never marks it is sent back to set the mark, not committed ar
 and a `done` without `checkpoint: true` that leaves a goal open is rejected naming the goal. A batch that cannot be
 repaired within its rounds remains persisted for resume or adoption.
 
-One thing the harness never commits around: an untouched stale anchor. Stale anchors are
-a contract only the model can honor. A `reconcile-section` goal whose section carries a
-stale anchor the session neither re-anchored, revised, nor deleted refuses
-completion. Staged mutations remain available for repair.
+One thing the harness never commits around: an untouched stale anchor in a section that
+counts as read afterwards. Stale anchors are a contract only the model can honor. A
+`reconcile-section` goal whose section carries a stale anchor the session neither
+re-anchored, revised, nor deleted refuses completion. Staged mutations remain available for
+repair.
+
+A commit answers for the goals it resolves, and for every goal whose section it marks with a
+coverage state. A failed goal without such a mark keeps its stale anchors and undecided
+proposals: they stay where they are, and the work of the other goals lands.
 
 An explicit `checkpoint: true` saves valid staged work and accepted outcomes while
-leaving unclaimed goals open. It does not require coverage marks for those open goals.
-All accepted resolutions, honest coverage claims, stale-anchor and proposal contracts,
-and store integrity gates still apply. A checkpoint cannot declare incomplete work done.
-An empty checkpoint with no mutations or recorded outcomes is refused.
+leaving unclaimed goals open. It does not answer for those open goals: their coverage marks,
+stale anchors, and undecided proposals wait for the session that takes them. All accepted
+resolutions, honest coverage claims, and store integrity gates still apply. A checkpoint
+cannot declare incomplete work done. An empty checkpoint with no mutations or recorded
+outcomes is refused.
 
 Session Changeset: A session changeset holds staged mutations and goal outcomes until validated publication or explicit abandonment.
 

@@ -4,9 +4,52 @@ use super::{resolve, set_claims, trace_for, verdict_line, Options};
 use crate::llm;
 use crate::project::{self, Project};
 use crate::reconcile;
+use crate::selection::{self, Item};
 use crate::session::{Trace, TraceLevel};
 use crate::store::Store;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
+
+// What `--select` names in one set: a path from the working directory, a section by the end
+// of its reference, or the change. Mirrors docs/frontends/cli.md#jazyk-compile.
+pub(super) fn selection_in(
+    proj: &Project,
+    cwd: &Path,
+    args: &[String],
+) -> Result<Vec<Item>, String> {
+    let is_change = |arg: &&String| *arg == selection::CHANGE && !cwd.join(arg).exists();
+    let (mut items, mut sections) = (Vec::new(), Vec::new());
+    for arg in args.iter().filter(|arg| !is_change(arg)) {
+        if arg.contains('#') {
+            sections.push(super::trace::from_root(&proj.root, cwd, arg));
+            continue;
+        }
+        let mut item = selection::parse_arg(arg)?;
+        let abs = cwd.join(&item.path);
+        let rel = abs.strip_prefix(&proj.root).unwrap_or(&abs);
+        item.path = rel.to_string_lossy().replace('\\', "/");
+        items.push(item);
+    }
+    selection::validate(proj, &items)?;
+    let change = args.iter().any(|arg| is_change(&arg));
+    if change || !sections.is_empty() {
+        let at = crate::trace::At {
+            root: &proj.root,
+            project: Some(proj),
+            set: proj.set_id.as_deref(),
+            base: None,
+            looks: false,
+        };
+        let world = crate::trace::World::load(&at).map_err(|why| why.message)?;
+        items.extend(world.select(&sections).map_err(|why| {
+            let repair = why.repair.map(|repair| format!("; {repair}"));
+            why.error + &repair.unwrap_or_default()
+        })?);
+        if change {
+            items.extend(world.changed());
+        }
+    }
+    Ok(selection::normalize(items))
+}
 
 pub fn run_compile(paths: &[String], opts: &Options) -> i32 {
     use crate::document_sets::Workspace;
@@ -24,30 +67,19 @@ pub fn run_compile(paths: &[String], opts: &Options) -> i32 {
         eprintln!("jazyk: no document sets; use `jazyk sets add NAME --docs PATH`");
         return 2;
     }
-    // Selected paths are relative to the working directory, like positional ones;
-    // the selection holds them relative to the project root.
-    let mut selection: Vec<crate::selection::Item> = Vec::new();
+    // Selected paths are relative to the working directory, like positional ones, and
+    // choose the sets with them. The change can touch every set.
+    let mut paths: Vec<String> = paths.to_vec();
     for arg in &opts.select {
-        match crate::selection::parse_arg(arg) {
-            Ok(mut item) => {
-                let abs = cwd.join(&item.path);
-                let rel = abs.strip_prefix(&root).unwrap_or(&abs);
-                item.path = rel.to_string_lossy().replace('\\', "/");
-                selection.push(item);
-            }
+        match selection::parse_arg(arg) {
+            Ok(_) if arg == selection::CHANGE && !cwd.join(arg).exists() => {}
+            Ok(item) => paths.push(item.path),
             Err(e) => {
                 eprintln!("jazyk: --select {}", e);
                 return 2;
             }
         }
     }
-    let selection = (!selection.is_empty()).then(|| crate::selection::normalize(selection));
-    let select_paths: Vec<String> = opts
-        .select
-        .iter()
-        .filter_map(|a| crate::selection::parse_arg(a).ok().map(|i| i.path))
-        .collect();
-    let paths: Vec<String> = paths.iter().cloned().chain(select_paths).collect();
     let paths = &paths[..];
     // A path selects the sets claiming it; one no set claims selects nothing and is
     // a usage error, never a silent no-op (docs/frontends/cli.md#jazyk-compile).
@@ -90,7 +122,6 @@ pub fn run_compile(paths: &[String], opts: &Options) -> i32 {
         {
             continue;
         }
-        selected += 1;
         let mut options = opts.clone();
         options.set = Some(set.id.clone());
         let (proj, llm, out) = resolve(&[], &options);
@@ -103,21 +134,27 @@ pub fn run_compile(paths: &[String], opts: &Options) -> i32 {
         if let Some(why) = crate::store::newer_store(&out) {
             eprintln!("jazyk: {}: {}", set.name, why);
             code = 2;
+            selected += 1;
             continue;
         }
+        let items = match selection_in(&proj, &cwd, &opts.select) {
+            Ok(items) => items,
+            Err(e) => {
+                eprintln!("jazyk: --select {}", e);
+                return 2;
+            }
+        };
+        // The change touched nothing of this set.
+        if items.is_empty() && !opts.select.is_empty() {
+            continue;
+        }
+        selected += 1;
         println!("{}", set.name);
         if opts.verbose {
             llm::set_verbose(true);
         }
-        if let Some(items) = &selection {
-            if let Err(e) = crate::selection::validate(&proj, items) {
-                eprintln!("jazyk: --select {}", e);
-                return 2;
-            }
-        }
-        let _selection = selection
-            .clone()
-            .map(|items| crate::selection::enter(crate::selection::Handle::new(Some(items))));
+        let _selection =
+            (!items.is_empty()).then(|| selection::enter(selection::Handle::new(Some(items))));
         let trace = trace_for(opts).with_transcript(&out, "compile");
         let report = reconcile::compile_with(&proj, &llm, &out, &trace, opts.sessions);
         trace.finish_transcript("done", &serde_json::json!(report));
@@ -125,6 +162,10 @@ pub fn run_compile(paths: &[String], opts: &Options) -> i32 {
         if !report.converged() {
             code = 1;
         }
+    }
+    if selected == 0 && !opts.select.is_empty() {
+        eprintln!("jazyk: --select: the change touched no section that waits to be read");
+        return 2;
     }
     if selected == 0 {
         println!("No dirty document sets.");

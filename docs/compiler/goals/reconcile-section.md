@@ -270,13 +270,13 @@ See [completion and parking](../sessions.md#resolving-failing-parking) and
 - Ending an MCP session without `done` retains accepted staging for
   [recovery](../../frontends/mcp.md#recoverable-changesets).
 - An explicit `done({checkpoint: true})` can save valid staged work and accepted outcomes
-  while other goals remain open. Coverage honesty, provenance, stale-anchor and
-  store integrity gates still apply.
+  while other goals remain open, with their stale anchors as they are. Coverage honesty,
+  provenance, and store integrity gates still apply.
 - `mark_goal_failed({goal, reason})` is for a section that cannot honestly be
   reconciled: its stale anchors match nothing it says and nothing it deletes, or its
   text contradicts itself sentence by sentence. A failed goal becomes a `goal-failed`
   [diagnostic](../model/diagnostic.md) on the section. It holds convergence and no other
-  goal ([readiness](../reconciler.md#readiness)).
+  goal ([readiness](../reconciler.md#readiness)), and `done` commits the rest of the batch.
 
 Extraction order inside the goal is deliberate: requirements first, entities only as
 requirements need them. An entity that no statement needs is noise

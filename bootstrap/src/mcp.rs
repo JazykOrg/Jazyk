@@ -54,6 +54,9 @@ pub struct McpServer {
     // for more work afterwards is told the session is complete instead of bouncing
     // between wrong-target and stale-batch refusals.
     finished: std::sync::Mutex<Option<String>>,
+    // The part of the documents a conversation works on, until it names another one.
+    // Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
+    selection: std::sync::Mutex<Option<Vec<crate::selection::Item>>>,
     // Ownership for optional file tools between a ledger begin and successful record.
     ledger_target: std::sync::Mutex<Option<String>>,
     // Each ledger row as this serving last saw it (at begin or its own record), so a
@@ -202,6 +205,13 @@ struct OpenBatch {
     records: BTreeMap<String, Vec<String>>,
     // Open goal ids on the board when claimed; the diff after commit is `opened`.
     known_open: BTreeSet<String>,
+    // A batch of a conversation opens in memory: the store it found, and every goal on the
+    // board that waited to read a section. Its commit takes in what it worked on.
+    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    #[serde(default)]
+    opened: Option<crate::store::Opened>,
+    #[serde(default)]
+    unread: BTreeSet<String>,
     session: ToolSession,
     rounds: u32,
 }
@@ -218,6 +228,7 @@ mod ledger;
 mod lifecycle;
 mod loop_tools;
 mod open_work;
+mod part;
 mod review_scope;
 mod router;
 mod server;

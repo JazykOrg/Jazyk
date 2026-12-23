@@ -787,6 +787,32 @@ fn section_news(store: &Store, doc: &str, section: &str, detail: Option<&Value>)
     Some(News { sentences, whole })
 }
 
+// The requirements and criteria of a section whose quote holds a part of a sentence.
+// Mirrors docs/frontends/mcp.md#a-small-batch.
+pub fn quoted_in_part(store: &Store, target: &str, sentence: &str) -> Vec<String> {
+    let Some((doc, section)) = split_section_ref(target) else {
+        return Vec::new();
+    };
+    let graph = &store.graph;
+    let requirements = graph.requirements.iter();
+    let requirements = requirements.flat_map(|(id, r)| r.sources.iter().map(move |s| (id, s)));
+    let criteria = graph.criteria.iter();
+    let criteria = criteria.filter_map(|(id, c)| Some((id, c.source.as_ref()?)));
+    let mut ids: Vec<String> = requirements
+        .chain(criteria)
+        .filter(|(_, source)| {
+            source.doc == doc
+                && crate::trace::overlap(&source.quote, sentence)
+                && !store::text_contains(&source.quote, sentence)
+                && owning_section(store, &doc, &source.section) == section
+                && store.quote_locates(&source.doc, &source.section, &source.quote)
+        })
+        .map(|(id, _)| id.clone())
+        .collect();
+    ids.dedup();
+    ids
+}
+
 // How many sentences the section goals of a batch can bring to the graph. `None` when one of
 // them holds more than sentences. Mirrors docs/frontends/mcp.md#a-small-batch.
 pub fn new_sentences(store: &Store, batch: &[Goal]) -> Option<usize> {

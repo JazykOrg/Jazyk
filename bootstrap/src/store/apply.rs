@@ -171,11 +171,15 @@ impl Store {
         }
         // The documents as the batch read them.
         // Mirrors docs/compiler/graph.md#a-document-that-changes-while-a-batch-is-open.
-        let read = commit.base.as_deref().map(|base| &base.docs);
+        let base = commit.base.as_deref();
+        let read = base.map(|base| &base.docs);
+        let intake = commit.intake.as_ref();
+        let opened = intake.and_then(|intake| intake.opened.as_ref());
         let mut current_commit = commit.clone();
         if let Some(base) = &current_commit.base {
-            if base.status.generation != self.status.generation {
-                current_commit.rebased_from = Some(base.status.generation);
+            let since = opened.map_or(base.status.generation, |opened| opened.generation);
+            if since != self.status.generation {
+                current_commit.rebased_from = Some(since);
             }
         }
         let commit = &current_commit;
@@ -186,6 +190,17 @@ impl Store {
                 ..Default::default()
             };
         }
+        let recovery_before = self.clone();
+        self.scope_legacy_reevaluation();
+        // What the ops start from: the documents of the write, taken in.
+        // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+        let as_read = opened
+            .zip(read)
+            .map(|(opened, read)| self.as_read(read, opened));
+        let about = intake.and_then(|intake| intake.about.as_ref());
+        let doc_sync = (as_read.as_ref().or(parsed))
+            .map(|parsed| self.sync_docs_for_commit(parsed, about))
+            .unwrap_or_default();
         if let Some(value) = &commit.validation {
             let validation = (|| -> Result<(), String> {
                 let mut session: crate::tools::ToolSession =
@@ -204,6 +219,7 @@ impl Store {
                 Ok(())
             })();
             if let Err(error) = validation {
+                *self = recovery_before;
                 return CommitReport {
                     skipped: vec![error],
                     generation: self.status.generation,
@@ -211,13 +227,14 @@ impl Store {
                 };
             }
         }
-        let recovery_before = self.clone();
-        let before_fields = super::rebase::facts(self);
-        let snapshot = commit.all_or_nothing.then(|| self.clone());
-        self.scope_legacy_reevaluation();
-        let doc_sync = parsed
-            .map(|parsed| self.sync_docs_for_commit(parsed))
-            .unwrap_or_default();
+        let synced = (!doc_sync.entries.is_empty()).then(|| self.clone());
+        let before = synced.as_ref().unwrap_or(&recovery_before);
+        let before_fields = super::rebase::facts(before);
+        if let Some((base, opened)) = base.zip(opened) {
+            if let Some(progress) = &mut current_commit.progress {
+                self.renumber(progress, base, opened);
+            }
+        }
         let stood = self.stood();
         // A dual write can rebase after another answer or triage. Journal only
         // goals still live in the store where the answer actually lands.
@@ -2838,17 +2855,15 @@ impl Store {
             }
         }
 
-        // An all-or-nothing changeset with a skipped op lands nothing: the graph
-        // returns to the snapshot and the refusals are the whole report.
-        if let Some(snapshot) = snapshot {
-            if !skipped.is_empty() {
-                *self = snapshot;
-                return CommitReport {
-                    skipped,
-                    generation: self.status.generation,
-                    ..Default::default()
-                };
-            }
+        // An all-or-nothing changeset with a skipped op lands nothing: the store
+        // returns to what it was and the refusals are the whole report.
+        if commit.all_or_nothing && !skipped.is_empty() {
+            *self = recovery_before;
+            return CommitReport {
+                skipped,
+                generation: self.status.generation,
+                ..Default::default()
+            };
         }
 
         if rejoined {
@@ -3146,13 +3161,13 @@ impl Store {
         let review_base = commit
             .base
             .as_deref()
-            .filter(|base| base.status.generation != recovery_before.status.generation);
+            .filter(|_| commit.rebased_from.is_some());
         self.mark_pairs_judged(&commit.resolved, |id| {
             revised(id)
                 || dirt.created.contains_key(id)
                 || review_base.is_some_and(|base| {
                     let reviewed = base.graph.requirements.get(id);
-                    let current = recovery_before.graph.requirements.get(id);
+                    let current = before.graph.requirements.get(id);
                     !reviewed.zip(current).is_some_and(|(reviewed, current)| {
                         normalize_statement(&reviewed.statement)
                             == normalize_statement(&current.statement)
@@ -3179,7 +3194,7 @@ impl Store {
         // What the commit deleted stays known while something names it, and a node
         // that came back drops its tombstone at the save below.
         // Mirrors docs/compiler/graph.md#tombstones.
-        self.bury(&recovery_before.graph, &reasons_of(&applied), commit.policy);
+        self.bury(&before.graph, &reasons_of(&applied), commit.policy);
         let revived: Vec<String> = self
             .tombstones
             .keys()
@@ -3206,6 +3221,11 @@ impl Store {
         let mut entry = self.journal_entry(&build, commit, mutations);
         entry.work_id = commit.work_id.clone();
         entry.actor = commit.actor.clone();
+        let moved = doc_sync.entries.iter().flat_map(|synced| &synced.mutations);
+        let wrote = (field_changes.iter().map(|change| &change["node"]))
+            .chain(moved.map(|mutation| &mutation["anchor"]))
+            .filter_map(|id| id.as_str().map(str::to_string))
+            .collect();
         entry.field_changes = field_changes;
         entry.overwrites = overwrites;
         let publication = crate::sys::CheckpointTrace::phase("publication");
@@ -3255,21 +3275,17 @@ impl Store {
         // lands behind this commit's entry under the same lock, as entries of its
         // own when it did anything. Mirrors docs/compiler/graph.md#changesets.
         let kept = if open {
-            self.not_emptied_since(&recovery_before.graph)
+            self.not_emptied_since(&before.graph)
         } else {
             BTreeSet::new()
         };
-        let swept = self.sweep_locked(&kept);
+        let part: Option<BTreeSet<String>> =
+            about.map(|about| about.union(&doc_sync.docs).cloned().collect());
+        let swept = self.sweep_locked(&kept, part.as_ref());
         // The copies a revert restores, taken after the sweep so they cover it.
         // Mirrors docs/compiler/follow-ups.md#undo.
         if open {
-            self.keep_undo(
-                &recovery_before,
-                &pending_before,
-                generation,
-                commit,
-                &applied,
-            );
+            self.keep_undo(before, &pending_before, generation, commit, &applied);
         }
         if doc_sync.entries.is_empty() && finishes_requested_work(commit) {
             crate::control::carry_generate(
@@ -3292,6 +3308,8 @@ impl Store {
                 .cloned()
                 .collect(),
             swept,
+            took_in: doc_sync.docs,
+            wrote,
         }
     }
 }

@@ -213,6 +213,50 @@ fn an_entity_taken_off_a_requirement_keeps_only_a_sentence_that_names_it() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// A requirement that comes to quote its whole sentence leaves no second, shorter quote on
+// the entities it names, so their files stay as they are.
+#[test]
+fn a_quote_that_grows_takes_the_shorter_one_along() {
+    let (dir, project, server) = fixture("follow-grown");
+    cart(&server);
+    let v = call(
+        &server,
+        "upsert_requirement",
+        json!({"statement": "The Cart shows its items.", "entities": ["ent:cart"],
+               "section": "docs/reader.md#/reader", "quote": "Cart shows its items"}),
+    );
+    let rid = v["id"].as_str().unwrap().to_string();
+    let state = || {
+        let store = Store::load(&project.out);
+        let mentions = store.graph.entities["ent:cart"].mentions.iter();
+        let quotes: Vec<String> = mentions.map(|m| m.quote.clone()).collect();
+        let file = project.out.join("graph/entities/ent~cart.yaml");
+        (quotes, crate::vfs::read_to_string(file).unwrap())
+    };
+    let (quotes, file) = state();
+    assert!(quotes.contains(&"Cart shows its items".to_string()));
+    let quote = |quote: &str| {
+        call(
+            &server,
+            "update_requirement",
+            json!({"id": rid, "section": "docs/reader.md#/reader", "quote": quote}),
+        )
+    };
+    quote("The Cart shows its items.");
+    let (grown, after) = state();
+    assert!(grown.contains(&"The Cart shows its items.".to_string()));
+    assert_eq!(grown.len(), quotes.len(), "{grown:?}");
+    assert_eq!(after, file);
+    // A shorter quote says less, and the sentence stays with the entity it names.
+    quote("shows its items");
+    let (shrunk, _) = state();
+    assert!(
+        shrunk.contains(&"The Cart shows its items.".to_string()),
+        "{shrunk:?}"
+    );
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 #[test]
 fn a_reference_can_be_repaired_by_naming_another_entity() {
     let (dir, project, server) = fixture("follow-repair");

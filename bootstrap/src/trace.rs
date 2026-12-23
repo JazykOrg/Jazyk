@@ -19,6 +19,7 @@ mod questions;
 mod report;
 mod resolve;
 mod rewrites;
+mod select;
 mod settled;
 #[cfg(not(target_arch = "wasm32"))]
 mod surface;
@@ -28,6 +29,7 @@ mod waiting;
 mod world;
 
 pub use authority::{landed, suggest_edit, suggest_text, why, RULE as SUGGESTION};
+pub use change::is_under;
 pub use components::mapped_code;
 pub use edits::replaced;
 pub use items::{named_nodes, Link};

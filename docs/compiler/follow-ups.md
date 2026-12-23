@@ -238,6 +238,9 @@ acted on an answer. It leaves the lists and the counts.
 - The commit keeps a copy of every node it changed under `local/undo/`, for the latest
   [fifty edits](./graph.md#budgets-and-thresholds). The copies are never committed to a
   repository.
+- The copies show the nodes as they stood once the commit had
+  [taken in its documents](./graph.md#the-documents-a-commit-takes-in). So a fact stays at the
+  place it moved to with a renamed heading or a moved sentence.
 - A node that changed again since then is left alone. The reply lists it under `kept`.
 - A [placement](./alignment.md#what-applies-and-what-is-proposed) that was pending for a
   node comes back with it.

@@ -171,7 +171,11 @@ pub fn answer(
             }));
         }
         let mut s = Store::load(out);
-        s.sync_docs(&parsed);
+        // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+        let facts = subjects.iter().chain(e.facts.iter().map(|fact| &fact.id));
+        let mut about = crate::store::documents_behind(facts.map(String::as_str), &s);
+        about.insert(e.doc.clone());
+        s.sync_part(&parsed, Some(&about), true);
         let mut ops = Vec::new();
         // The fact changes the rewrite implies: the option's listed facts through the
         // update_requirement gates, then the mechanical transition follow for every
@@ -265,6 +269,7 @@ pub fn answer(
         let commit = Commit {
             all_or_nothing: !ratify || subjects.len() > 1,
             resolved,
+            intake: Some(crate::store::Intake::part(about)),
             ..Commit::store(kind)
         };
         s.dual_write(&project.root, &prose, ops, &commit, write)

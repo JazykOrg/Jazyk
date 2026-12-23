@@ -135,7 +135,7 @@ impl Board {
     // graph they work on has yet to take that text in.
     // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
     pub(super) fn left_for_later(&self) -> impl Fn(&str) -> bool {
-        let waits = self.unread() > 0;
+        let waits = self.unread() > 0 || self.elsewhere() > 0;
         move |kind| waits && !goals::is_extraction(kind) && !on_request(kind)
     }
 
@@ -211,6 +211,43 @@ impl Board {
             .iter()
             .filter(|g| goals::is_extraction(&g.kind) && self.gated.contains(&g.id))
             .count()
+    }
+
+    // The extraction goals of the selection in any state: what somebody still has to read.
+    // Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
+    pub fn to_read(&self) -> usize {
+        let reads = |g: &&Goal| goals::is_extraction(&g.kind);
+        let selected = |g: &&Goal| !self.outside.contains(&g.id);
+        self.goals.iter().filter(reads).filter(selected).count()
+    }
+
+    // Every goal on the board that waits to read a section, for a reader, a release, or
+    // another goal. A failed one waits for a change.
+    // Mirrors docs/frontends/mcp.md#what-a-commit-writes.
+    pub fn waiting_to_read(&self) -> BTreeSet<String> {
+        let waits = |g: &&Goal| {
+            goals::is_extraction(&g.kind) && !matches!(g.state, GoalState::Failed { .. })
+        };
+        let goals = self.goals.iter().filter(waits);
+        goals.map(|g| g.id.clone()).collect()
+    }
+
+    // The ones outside it.
+    pub fn elsewhere(&self) -> usize {
+        let outside = self.outside.iter().filter_map(|id| self.goal(id));
+        let reads = outside.filter(|g| goals::is_extraction(&g.kind)).count();
+        reads + self.read_elsewhere
+    }
+
+    // Take the goals outside the selection off the board.
+    pub fn keep_selected(&mut self) {
+        self.read_elsewhere = self.elsewhere();
+        let outside = std::mem::take(&mut self.outside);
+        self.goals.retain(|g| !outside.contains(&g.id));
+        self.gated.retain(|id| !outside.contains(id));
+        self.open_by.retain(|id, _| !outside.contains(id));
+        let ids = self.goals.iter().enumerate();
+        self.by_id = ids.map(|(i, g)| (g.id.clone(), i)).collect();
     }
 
     pub fn graph_kinds() -> Vec<&'static str> {

@@ -85,7 +85,7 @@ fn did_you_mean(name: &str) -> String {
 }
 
 // A path as the project's root sees it. None when it leaves the project.
-pub fn relative(root: &Path, path: &str) -> Option<String> {
+pub(super) fn relative(root: &Path, path: &str) -> Option<String> {
     let path = path.trim().replace('\\', "/");
     let path = Path::new(&path);
     let inside = if path.is_absolute() {

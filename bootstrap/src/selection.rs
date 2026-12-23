@@ -10,22 +10,56 @@ use std::collections::BTreeSet;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
-// One selected path: a document, a folder, or lines of a document (one-based,
-// inclusive).
-#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+// One selected path: a document, a folder, lines of a document (one-based, inclusive), or
+// a section of one with the sections under it.
+#[derive(Clone, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Item {
     pub path: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lines: Option<[usize; 2]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub section: Option<String>,
 }
 
 impl Item {
-    pub fn label(&self) -> String {
-        match self.lines {
-            Some([a, b]) => format!("{}:{}-{}", self.path, a, b),
-            None => self.path.clone(),
+    // A whole document, or a folder.
+    pub fn whole(path: &str) -> Item {
+        Item {
+            path: path.to_string(),
+            ..Default::default()
         }
+    }
+
+    pub fn section(path: &str, section: &str) -> Item {
+        Item {
+            section: Some(section.to_string()),
+            ..Item::whole(path)
+        }
+    }
+
+    // Its text spelling. Mirrors docs/compiler/compilation.md#selected-builds.
+    pub fn label(&self) -> String {
+        match (&self.section, self.lines) {
+            (Some(section), _) => format!("{}#{}", self.path, section),
+            (None, Some([a, b])) => format!("{}:{}-{}", self.path, a, b),
+            (None, None) => self.path.clone(),
+        }
+    }
+
+    pub fn is_whole(&self) -> bool {
+        self.lines.is_none() && self.section.is_none()
+    }
+
+    // Whether everything the other one selects is selected here too.
+    fn covers(&self, other: &Item) -> bool {
+        if self.is_whole() {
+            return under(&other.path, &self.path);
+        }
+        let above =
+            |(mine, its): (&String, &String)| mine == its || crate::trace::is_under(its, mine);
+        let sections = self.section.as_ref().zip(other.section.as_ref());
+        self.path == other.path && sections.is_some_and(above)
     }
 }
 
@@ -65,15 +99,43 @@ pub fn parse(value: &Value) -> Result<Option<Vec<Item>>, String> {
                     path, a, b
                 ));
             }
+            if item.section.is_some() {
+                return Err(format!("`{path}` selects lines or a section, not both."));
+            }
         }
+        item.section = item.section.filter(|section| !section.is_empty());
         item.path = path;
         out.push(item);
     }
     Ok(Some(normalize(out)))
 }
 
-// `docs/a.md:12-40` or `docs/a.md`: the CLI spelling.
+// The word for the sections the change touched.
+// Mirrors docs/compiler/compilation.md#selected-builds.
+pub const CHANGE: &str = "change";
+
+// `docs/a.md`, `docs/a.md:12-40`, or `docs/a.md#/a/part`: the text spelling.
 pub fn parse_arg(arg: &str) -> Result<Item, String> {
+    let (path, part) = split_arg(arg)?;
+    let items = parse(&serde_json::json!([Item {
+        path: path.to_string(),
+        ..part
+    }]))?;
+    Ok(items.into_iter().flatten().next().unwrap())
+}
+
+// The path an argument names, and the lines or the section of it.
+pub fn split_arg(arg: &str) -> Result<(&str, Item), String> {
+    if let Some((path, section)) = arg.split_once('#') {
+        let section = Some(section.trim().to_string()).filter(|s| !s.is_empty());
+        return Ok((
+            path,
+            Item {
+                section,
+                ..Default::default()
+            },
+        ));
+    }
     let (path, lines) = match arg.rsplit_once(':') {
         Some((p, r)) if r.contains('-') && r.chars().all(|c| c.is_ascii_digit() || c == '-') => {
             let (a, b) = r.split_once('-').unwrap();
@@ -87,28 +149,26 @@ pub fn parse_arg(arg: &str) -> Result<Item, String> {
         }
         _ => (arg, None),
     };
-    let items = parse(&serde_json::json!([{"path": path, "lines": lines}]))?.unwrap();
-    Ok(items.into_iter().next().unwrap())
+    Ok((
+        path,
+        Item {
+            lines,
+            ..Default::default()
+        },
+    ))
 }
 
-// Sorted, deduplicated; a whole document or folder absorbs the ranges under it.
+// Sorted, deduplicated; a whole document or folder absorbs what is under it, and a section
+// the sections under it.
 pub fn normalize(mut items: Vec<Item>) -> Vec<Item> {
     items.sort();
     items.dedup();
-    let wholes: Vec<String> = items
-        .iter()
-        .filter(|i| i.lines.is_none())
-        .map(|i| i.path.clone())
-        .collect();
-    items.retain(|i| {
-        !wholes
-            .iter()
-            .any(|w| (w != &i.path || i.lines.is_some()) && under(&i.path, w))
-    });
+    let all = items.clone();
+    items.retain(|i| !all.iter().any(|other| other != i && other.covers(i)));
     items
 }
 
-fn under(path: &str, prefix: &str) -> bool {
+pub fn under(path: &str, prefix: &str) -> bool {
     path == prefix || path.starts_with(&format!("{prefix}/"))
 }
 
@@ -124,14 +184,28 @@ pub fn validate(proj: &Project, items: &[Item]) -> Result<(), String> {
                 .replace('\\', "/")
         })
         .collect();
+    let parsed = match items.iter().any(|item| item.section.is_some()) {
+        true => crate::reconcile::parse_all(proj).0,
+        false => Default::default(),
+    };
     for item in items {
         let is_doc = docs.iter().any(|d| d == &item.path);
-        if item.lines.is_some() && !is_doc {
+        if !item.is_whole() && !is_doc {
             return Err(format!(
-                "`{}` is not a document of set `{}`; a line range needs a document.",
+                "`{}` is not a document of set `{}`; a {} needs a document.",
                 item.path,
-                proj.set_id.as_deref().unwrap_or("main")
+                proj.set_id.as_deref().unwrap_or("main"),
+                match item.section {
+                    Some(_) => "section",
+                    None => "line range",
+                }
             ));
+        }
+        if let Some(section) = &item.section {
+            let read = parsed.get(&item.path);
+            if read.is_none_or(|(_, sections)| !sections.contains_key(section)) {
+                return Err(format!("`{}` has no section `{section}`.", item.path));
+            }
         }
         if !is_doc && !docs.iter().any(|d| under(d, &item.path)) {
             return Err(format!(
@@ -169,6 +243,8 @@ pub struct Resolved {
     // `<doc>#<ref>`
     pub sections: BTreeSet<String>,
     pub nodes: BTreeSet<String>,
+    // The documents with a proposal for a fact that stands in a selected section.
+    pub placing: BTreeSet<String>,
 }
 
 impl Resolved {
@@ -177,6 +253,23 @@ impl Resolved {
         for (doc, rec) in &store.docs {
             for item in items {
                 if !under(doc, &item.path) {
+                    continue;
+                }
+                let owner = |r: &str| {
+                    let owner = crate::goals::owning_section(store, doc, r);
+                    format!("{doc}#{owner}")
+                };
+                if let Some(above) = &item.section {
+                    let below = |r: &&String| crate::trace::is_under(r, above);
+                    sections.extend(
+                        rec.sections
+                            .keys()
+                            .filter(below)
+                            .map(|r| format!("{doc}#{r}")),
+                    );
+                    if rec.sections.contains_key(above) {
+                        sections.insert(owner(above));
+                    }
                     continue;
                 }
                 match item.lines {
@@ -194,8 +287,7 @@ impl Resolved {
                                 l0 >= from && l0 < to
                             };
                             if hit {
-                                let owner = crate::goals::owning_section(store, doc, r);
-                                sections.insert(format!("{doc}#{owner}"));
+                                sections.insert(owner(r));
                             }
                         }
                     }
@@ -250,10 +342,17 @@ impl Resolved {
             }
         }
         nodes.extend(derived);
+        let waits = |block: &&crate::model::DocAlignment| {
+            let mut proposals = block.proposals.iter();
+            proposals.any(|proposal| sections.contains(&proposal.from))
+        };
+        let placing = store.status.alignment.iter().filter(waits);
+        let placing = placing.map(|block| block.doc.clone()).collect();
         Resolved {
             docs,
             sections,
             nodes,
+            placing,
         }
     }
 
@@ -264,7 +363,10 @@ impl Resolved {
         if let Some((a, b)) = crate::goals::pair_members(target) {
             return self.nodes.contains(a) || self.nodes.contains(b);
         }
-        if self.sections.contains(target) || self.docs.contains(target) {
+        if [&self.sections, &self.docs, &self.placing]
+            .iter()
+            .any(|part| part.contains(target))
+        {
             return true;
         }
         self.nodes.contains(target)
@@ -422,13 +524,10 @@ mod tests {
         assert_eq!(
             items,
             vec![
+                Item::whole("docs"),
                 Item {
-                    path: "docs".into(),
-                    lines: None
-                },
-                Item {
-                    path: "other/b.md".into(),
-                    lines: Some([1, 1])
+                    lines: Some([1, 1]),
+                    ..Item::whole("other/b.md")
                 },
             ]
         );
@@ -445,23 +544,39 @@ mod tests {
         assert_eq!(
             parse_arg("docs/a.md:12-40").unwrap(),
             Item {
-                path: "docs/a.md".into(),
-                lines: Some([12, 40])
+                lines: Some([12, 40]),
+                ..Item::whole("docs/a.md")
             }
         );
         assert_eq!(parse_arg("docs").unwrap().lines, None);
         assert!(parse_arg("docs/a.md:9-2").is_err());
+        let section = parse_arg("docs/a.md#/a/part").unwrap();
+        assert_eq!(section, Item::section("docs/a.md", "/a/part"));
+        assert_eq!(section.label(), "docs/a.md#/a/part");
+        assert_eq!(parse_arg("docs/a.md#").unwrap(), Item::whole("docs/a.md"));
+    }
+
+    // Mirrors docs/compiler/compilation.md#selected-builds.
+    #[test]
+    fn a_section_takes_in_the_ones_under_it() {
+        let items = ["/a/part", "/a/part/deep", "/a/part-two"];
+        let items: Vec<Item> = (items.iter())
+            .map(|section| Item::section("docs/a.md", section))
+            .collect();
+        let kept = [items[0].clone(), items[2].clone()];
+        assert_eq!(normalize(items.clone()), kept);
+        let with_doc = [items, vec![Item::whole("docs/a.md")]].concat();
+        assert_eq!(normalize(with_doc), [Item::whole("docs/a.md")]);
+        let both = serde_json::json!([{"path": "a.md", "lines": [1, 2], "section": "/a"}]);
+        assert!(parse(&both).is_err());
     }
 
     #[test]
     fn widening_merges_and_reports() {
-        let doc = |p: &str| Item {
-            path: p.into(),
-            lines: None,
-        };
+        let doc = |p: &str| Item::whole(p);
         let h = Handle::new(Some(vec![Item {
-            path: "docs/a.md".into(),
             lines: Some([1, 4]),
+            ..Item::whole("docs/a.md")
         }]));
         assert_eq!(h.widen(Some(vec![doc("docs/b.md")])), Widen::Widened);
         assert_eq!(h.widen(Some(vec![doc("docs/b.md")])), Widen::Covered);

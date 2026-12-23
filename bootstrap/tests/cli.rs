@@ -466,3 +466,73 @@ fn the_loop_links_documents_to_code_without_a_model() {
     ran(0, &["dismiss", &id, "--reason", "the document says so"]);
     ran(0, &["follow-ups", "--strict"]);
 }
+
+// An approval of one section, of the change, and of nothing that does not exist.
+// Mirrors docs/frontends/cli.md#jazyk-release.
+#[test]
+fn a_release_can_cover_a_part() {
+    let s = Scratch::new("release");
+    s.project();
+    let git = |args: &[&str]| {
+        let out = Command::new("git")
+            .arg("-C")
+            .arg(s.work())
+            .args(["-c", "user.name=T", "-c", "user.email=t@example.com"])
+            .args(["-c", "commit.gpgsign=false"])
+            .args(args)
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "{args:?}: {}", text(&out.stderr));
+    };
+    let page = s.work().join("docs/alarm.md");
+    let write = |rings: &str| {
+        let alarm =
+            format!("# Alarm\n\nIt rings.\n\n## Snooze\n\nIt sleeps.\n\n## Sound\n\n{rings}\n");
+        std::fs::create_dir_all(page.parent().unwrap()).unwrap();
+        std::fs::write(&page, alarm).unwrap();
+    };
+    let ran = |code: i32, args: &[&str]| -> String {
+        let out = s.run(args);
+        let all = format!("{}{}", text(&out.stdout), text(&out.stderr));
+        assert_eq!(out.status.code(), Some(code), "{args:?}: {all}");
+        all
+    };
+    let approved = || {
+        let set = std::fs::read_dir(s.work().join(".jazyk")).unwrap();
+        let mut sets = set.filter_map(|e| Some(e.ok()?.path().join("local/control.yaml")));
+        let control = sets.find(|path| path.is_file()).unwrap();
+        std::fs::read_to_string(control).unwrap()
+    };
+    git(&["init", "-q", "-b", "main"]);
+    write("It rings.");
+    git(&["add", "-A"]);
+    git(&["commit", "-qm", "start"]);
+
+    let v = ran(2, &["release", "compile", "--select", "change"]);
+    assert!(v.contains("the change touched no section"), "{v}");
+    let v = ran(2, &["release", "generate", "--select", "docs/alarm.md"]);
+    assert!(v.contains("jazyk release compile"), "{v}");
+    ran(2, &["release", "compile", "--select", "docs/none.md"]);
+    let v = ran(
+        2,
+        &["release", "compile", "--select", "docs/alarm.md#snoze"],
+    );
+    assert!(v.contains("/alarm/snooze"), "{v}");
+
+    let v = ran(
+        0,
+        &["release", "compile", "--select", "docs/alarm.md#snooze"],
+    );
+    assert!(v.contains("1 gated goal(s) approved"), "{v}");
+    let one = approved();
+    assert!(one.contains("docs/alarm.md#/alarm/snooze:"), "{one}");
+    assert!(!one.contains("/alarm/sound"), "{one}");
+    write("It rings twice.");
+    let v = ran(0, &["release", "compile", "--select", "change"]);
+    assert!(v.contains("same --select"), "{v}");
+    let both = approved();
+    assert!(
+        both.contains("/alarm/snooze:") && both.contains("/alarm/sound:"),
+        "{both}"
+    );
+}

@@ -93,6 +93,17 @@ impl GoalScope {
     }
 }
 
+// The ids that the lists of several goals hold.
+pub(super) fn each_once<'a>(lists: impl Iterator<Item = &'a Vec<String>>) -> Vec<String> {
+    let mut ids: Vec<String> = Vec::new();
+    for id in lists.flatten() {
+        if !ids.contains(id) {
+            ids.push(id.clone());
+        }
+    }
+    ids
+}
+
 // The scope a session works in: one goal batch, or a serving surface outside one.
 #[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct WorkScope {
@@ -202,27 +213,11 @@ impl WorkScope {
     }
 
     pub fn stale_anchors(&self) -> Vec<String> {
-        let mut v: Vec<String> = Vec::new();
-        for g in &self.goals {
-            for a in &g.stale_anchors {
-                if !v.contains(a) {
-                    v.push(a.clone());
-                }
-            }
-        }
-        v
+        each_once(self.goals.iter().map(|g| &g.stale_anchors))
     }
 
     pub fn proposals(&self) -> Vec<String> {
-        let mut v: Vec<String> = Vec::new();
-        for g in &self.goals {
-            for p in &g.proposals {
-                if !v.contains(p) {
-                    v.push(p.clone());
-                }
-            }
-        }
-        v
+        each_once(self.goals.iter().map(|g| &g.proposals))
     }
 
     // The entity a generation session owns; file ownership checks name it.

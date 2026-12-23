@@ -353,9 +353,7 @@ impl Board {
                 else {
                     return false;
                 };
-                let text = store.docs.get(&doc).map(|r| r.content_hash.as_str());
-                let released = control.released.compile.get(&doc).map(String::as_str);
-                released != Some(text.unwrap_or_default())
+                !crate::control::covers(&control.released, store, &doc, &goal.target)
             }
             Some(_) => !control.allows_generation(store.status.generation),
             None => false,
@@ -584,7 +582,7 @@ impl Board {
         }
         let mut view_levels: BTreeMap<String, String> = BTreeMap::new();
         if goals.iter().any(|g| g.kind == "split-view") {
-            let ix = crate::derive::Indices::build(store);
+            let ix = crate::derive::Indices::of(store);
             let levels = crate::derive::view_levels(store, &ix);
             for g in goals.iter().filter(|g| g.kind == "split-view") {
                 if let Some(l) = levels.get(&g.target) {
@@ -647,6 +645,8 @@ impl Board {
             open_kinds,
             waiting,
             outside,
+            read_elsewhere: 0,
+            selected: crate::selection::current().is_some(),
         };
 
         // Readiness per kind, then the control plane: a release gate and a lease both

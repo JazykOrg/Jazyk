@@ -261,6 +261,11 @@ pub const OPEN_WORK_HEARTBEAT_SECS: u64 = 30;
 pub const UNDO_COMMITS: usize = 50;
 pub const FOLLOW_UPS_IN_REPLY: usize = 8;
 pub const FOLLOW_UPS_PER_PAGE: usize = 20;
+// The characters of the goals a whole board lists.
+pub const BOARD_CHARS: usize = 100_000;
+// The documents that a commit in a conversation names beside the ones of its batch.
+// Mirrors docs/frontends/mcp.md#what-a-commit-writes.
+pub const TOOK_IN_NAMES: usize = 10;
 // The opened goals a `done` reply names one by one; more are counted by kind.
 pub const OPENED_IN_REPLY: usize = 5;
 

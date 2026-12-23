@@ -208,10 +208,13 @@ send some sessions to a different agent.
 
 `--select <path>` runs a [selected build](../compiler/compilation.md#selected-builds):
 only the goals in the selection run. The flag repeats. A path is a document or a
-folder; `<path>:<first>-<last>` selects lines of a document (one-based, inclusive).
+folder; `<path>:<first>-<last>` selects lines of a document (one-based, inclusive), and
+`<path>#<section>` a section with the sections under it. `--select change` selects the
+sections that [the change](../compiler/trace.md#the-change) touched, in every set.
 E.g.: `jazyk compile --select docs/orders.md --select docs/billing.md:12-40`.
 Selected paths choose the set like positional paths. A selected path that is not a
-document of the set, or a malformed range, is a usage error. The board summary
+document of the set, an unknown section, a malformed range, or a change that touched no
+section is a usage error. The board summary
 line names the selection (`compile (selection): 4 goals ...`), and goals outside it
 stay open.
 
@@ -377,7 +380,7 @@ the [backlog](../compiler/compilation.md#convergence) prompts nobody and does no
 
 ### jazyk release
 
-`jazyk release [compile|generate]` records a
+`jazyk release [compile|generate] [--select <path>]` records a
 [release](../compiler/control-plane.md#modes-and-releases): approve the pending changes
 for the named stage (both when unnamed) without running anything. The watchers wake,
 whichever worker is attached does the work. This is the scriptable form of the GUI's
@@ -397,7 +400,11 @@ jazyk: released generate: 73 gated goal(s) approved; ready now: 63 compile, 0 bi
 next: `jazyk compile` runs the compile goals (or an attached worker claims them)
 ```
 
-Exit `0`; `2` when the stage is not `compile` or `generate`.
+`--select` approves a part of the documents, written as for
+[`jazyk compile`](#jazyk-compile), and everything else keeps waiting. It goes with the
+`compile` stage alone.
+
+Exit `0`; `2` when the stage is not `compile` or `generate`, or the selection names nothing.
 
 ### jazyk answer
 

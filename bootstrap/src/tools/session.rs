@@ -235,6 +235,11 @@ impl ToolSession {
 
     // The commit this session lands as: kind `session`, the batch's goal ids, and the
     // resolutions with their justifications. Mirrors docs/compiler/graph.md#journal.
+    // Whether a goal of the batch has its outcome.
+    pub(crate) fn settled(&self, goal: &str) -> bool {
+        self.outcomes.contains_key(goal)
+    }
+
     pub fn commit(&self, rounds: u32, tokens: Option<u64>) -> crate::store::Commit {
         let resolved = self
             .outcomes
@@ -274,6 +279,7 @@ impl ToolSession {
             rebased_from: None,
             policy: self.policy,
             base: Some(Box::new(self.snapshot.clone())),
+            intake: None,
             actor: serde_json::to_value(&self.caller).ok(),
             work_id: None,
             validation: None,

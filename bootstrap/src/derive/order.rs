@@ -126,6 +126,14 @@ pub struct Indices {
 }
 
 impl Indices {
+    // The ones of the derivation at hand, built once for all its steps.
+    pub fn of(store: &Store) -> std::rc::Rc<Indices> {
+        match crate::store::ScopeIndex::of(store) {
+            Some(scope) => scope.indices(store),
+            None => std::rc::Rc::new(Indices::build(store)),
+        }
+    }
+
     pub fn build(store: &Store) -> Indices {
         let doc_levels = doc_levels_from(store, &store.status.roots);
         let document_order = document_order_with(store, &doc_levels);

@@ -112,7 +112,7 @@ pub fn drawn_entities_of(store: &Store, view_id: &str) -> Vec<String> {
     let Some(v) = store.graph.views.get(view_id) else {
         return Vec::new();
     };
-    let ix = Indices::build(store);
+    let ix = Indices::of(store);
     let flow_levels = flow_view_level_index(store, &ix);
     drawn_entities(store, &ix, &flow_levels, view_id, v)
 }
@@ -161,7 +161,7 @@ pub fn children_of_view(store: &Store, view_id: &str) -> Vec<(String, String)> {
     let Some(v) = store.graph.views.get(view_id) else {
         return Vec::new();
     };
-    let ix = Indices::build(store);
+    let ix = Indices::of(store);
     let flow_levels = flow_view_level_index(store, &ix);
     drawn_entities(store, &ix, &flow_levels, view_id, v)
         .into_iter()

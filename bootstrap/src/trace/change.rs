@@ -700,6 +700,12 @@ impl Change {
         self.sections.keys().filter(|at| self.is_own(at))
     }
 
+    // The references of the sections the change itself took away.
+    pub(super) fn own_dropped(&self) -> impl Iterator<Item = &String> {
+        let own = self.own.as_ref();
+        own.map_or(&self.dropped, |own| &own.dropped).iter()
+    }
+
     // The commits of the text that waits, when the change did not write all of it anew.
     pub fn waiting_commits(&self) -> Option<&[String]> {
         let own = self.own.as_ref()?;

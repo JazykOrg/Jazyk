@@ -14,6 +14,7 @@ mod apply;
 mod files;
 mod followers;
 mod gc;
+mod intake;
 mod journal;
 mod lock;
 mod minting;
@@ -32,6 +33,7 @@ mod v5;
 
 use self::apply::*;
 pub use self::files::*;
+pub use self::intake::*;
 pub use self::journal::*;
 pub use self::lock::*;
 pub use self::neighbors::*;
@@ -590,6 +592,8 @@ pub struct Commit {
     // The generation the changeset was staged against, when commits landed since and it
     // rebased onto them (docs/compiler/graph.md#commit-conflicts).
     pub rebased_from: Option<u64>,
+    // The part of the documents that a write in a conversation takes in.
+    pub intake: Option<Intake>,
 }
 
 impl Commit {
@@ -718,6 +722,10 @@ pub struct CommitReport {
     // dissolutions, and settled diagnostics, one line each), empty when nothing was
     // due. Mirrors docs/compiler/graph.md#the-sweep.
     pub swept: Vec<String>,
+    // The documents the commit took in, and the nodes and sections it wrote.
+    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    pub took_in: BTreeSet<String>,
+    pub wrote: BTreeSet<String>,
 }
 
 // A document that changed, with what a reconcile session needs to know.

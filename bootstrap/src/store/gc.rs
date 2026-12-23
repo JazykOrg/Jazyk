@@ -641,16 +641,26 @@ impl Store {
     // `edit` entry is no changeset. Returns one line per action.
     // Mirrors docs/compiler/graph.md#the-sweep.
     pub fn sweep(&mut self) -> Vec<String> {
+        self.sweep_part(None)
+    }
+
+    // The sweep behind a write that took in some documents: the facts of the others stay.
+    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    pub(crate) fn sweep_part(&mut self, part: Option<&BTreeSet<String>>) -> Vec<String> {
         let _flock = FileLock::acquire(&self.out);
         if self.refuse("sweep").is_some() {
             return Vec::new();
         }
-        self.sweep_locked(&BTreeSet::new())
+        self.sweep_locked(&BTreeSet::new(), part)
     }
 
     // `kept` names the entities the dissolve rule leaves alone.
-    pub(super) fn sweep_locked(&mut self, kept: &BTreeSet<String>) -> Vec<String> {
-        let mut actions = self.gc_keeping(kept);
+    pub(super) fn sweep_locked(
+        &mut self,
+        kept: &BTreeSet<String>,
+        part: Option<&BTreeSet<String>>,
+    ) -> Vec<String> {
+        let mut actions = self.gc_keeping(kept, part);
         actions.extend(self.settle_dangling_diags_locked());
         actions.extend(self.settle_cleared_markers_locked());
         actions
@@ -664,7 +674,7 @@ impl Store {
     // member is noted as view-member-gone. Journaled as one entry.
     // Mirrors docs/compiler/graph.md#the-sweep.
     pub fn gc(&mut self) -> Vec<String> {
-        self.gc_keeping(&BTreeSet::new())
+        self.gc_keeping(&BTreeSet::new(), None)
     }
 
     // The entities that hold at least as many children as they did: what a conversation
@@ -687,8 +697,13 @@ impl Store {
             .collect()
     }
 
-    fn gc_keeping(&mut self, kept: &BTreeSet<String>) -> Vec<String> {
+    fn gc_keeping(
+        &mut self,
+        kept: &BTreeSet<String>,
+        part: Option<&BTreeSet<String>>,
+    ) -> Vec<String> {
         let before = self.graph.clone();
+        let left_alone = |doc: &String| part.is_some_and(|part| !part.contains(doc));
         let mut actions = Vec::new();
         let generation = self.status.generation + 1;
         let mut batch = RecordBatch::new(generation);
@@ -706,13 +721,15 @@ impl Store {
             let before = r.sources.len();
             let was_quoted = before > 0;
             r.sources.retain(|s| {
-                proposed_sources.contains(&(
-                    id.clone(),
-                    format!("{}#{}", s.doc, s.section),
-                    s.quote.clone(),
-                )) || docs
-                    .get(&s.doc)
-                    .is_some_and(|d| d.sections.contains_key(&s.section))
+                left_alone(&s.doc)
+                    || proposed_sources.contains(&(
+                        id.clone(),
+                        format!("{}#{}", s.doc, s.section),
+                        s.quote.clone(),
+                    ))
+                    || docs
+                        .get(&s.doc)
+                        .is_some_and(|d| d.sections.contains_key(&s.section))
             });
             if r.sources.len() != before {
                 actions.push(format!(
@@ -745,7 +762,9 @@ impl Store {
                     return Some((cid.clone(), "requirement gone"));
                 }
                 let section_gone = c.source.as_ref().is_some_and(|s| {
-                    !self.has_section(&s.doc, &s.section) && !self.waits_for_placement(cid, s)
+                    !left_alone(&s.doc)
+                        && !self.has_section(&s.doc, &s.section)
+                        && !self.waits_for_placement(cid, s)
                 });
                 section_gone.then(|| (cid.clone(), "source section gone"))
             })
@@ -785,7 +804,10 @@ impl Store {
                 let Provenance::Quote(s) = &a.provenance else {
                     continue;
                 };
-                if !self.has_section(&s.doc, &s.section) && !self.waits_for_placement(id, s) {
+                if !left_alone(&s.doc)
+                    && !self.has_section(&s.doc, &s.section)
+                    && !self.waits_for_placement(id, s)
+                {
                     unquoted.push((id.clone(), a.name.clone()));
                 }
             }
@@ -800,7 +822,8 @@ impl Store {
             // is stale prose: left in place it leaks statements the documents no longer
             // make into later loaded sets.
             e.mentions.retain(|m| {
-                protected.contains(m)
+                left_alone(&m.doc)
+                    || protected.contains(m)
                     || docs
                         .get(&m.doc)
                         .and_then(|d| d.sections.get(&m.section))
@@ -1021,6 +1044,16 @@ impl Store {
     // vanished ones resolved. Keyed by rule plus subjects, like the sticky rule in apply().
     // A run that changed anything is a `checks` generation of its own.
     pub fn reconcile_check_diags(&mut self, findings: Vec<crate::reconcile::Finding>) {
+        self.reconcile_findings(findings, &|_| true);
+    }
+
+    // The same for the findings whose subjects `mine` accepts. The others stay as they are.
+    pub(crate) fn reconcile_findings(
+        &mut self,
+        mut findings: Vec<crate::reconcile::Finding>,
+        mine: &dyn Fn(&[String]) -> bool,
+    ) {
+        findings.retain(|(_, subjects, ..)| mine(subjects));
         let _flock = FileLock::acquire(&self.out);
         if self.refuse("checks").is_some() {
             return;
@@ -1103,6 +1136,7 @@ impl Store {
         for (id, d) in self.graph.diagnostics.iter_mut() {
             if d.lifecycle == "open"
                 && is_of_checks(d)
+                && mine(&d.subjects)
                 && !seen.contains(&(d.rule.clone(), d.subjects.clone()))
             {
                 d.lifecycle = "resolved".to_string();

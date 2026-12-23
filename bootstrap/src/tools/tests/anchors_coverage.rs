@@ -380,6 +380,48 @@ fn align_done_rejects_an_undecided_proposal() {
     assert_eq!(s.staged.len(), 2);
 }
 
+// The last decision about an anchor counts. Two of them in one changeset once made `done`
+// refuse the whole batch. Mirrors docs/compiler/tools.md#write-tools.
+#[test]
+fn a_placement_can_be_decided_again() {
+    let mut s = align_session();
+    let place =
+        |again: bool| json!({"id": "req:shop-1", "section": "/shop/basket", "reevaluate": again});
+    let other = json!({"id": "req:shop-2"});
+    s.dispatch("orphan_anchor", &other).unwrap();
+    s.dispatch("place_anchor", &place(true)).unwrap();
+    s.dispatch("place_anchor", &place(false)).unwrap();
+    assert_eq!(s.staged.len(), 2);
+    assert!(
+        matches!(&s.staged[1], Op::PlaceAnchor { id, reevaluate: false, .. } if id == "req:shop-1")
+    );
+    s.dispatch("orphan_anchor", &json!({"id": "req:shop-1"}))
+        .unwrap();
+    assert!(matches!(
+        &s.staged[..],
+        [Op::OrphanAnchor { .. }, Op::OrphanAnchor { .. }]
+    ));
+}
+
+// The placement it could decide lands, and the other one waits with the failed goal.
+#[test]
+fn a_failed_placement_goal_does_not_hold_up_its_batch() {
+    let mut s = align_session();
+    s.dispatch(
+        "place_anchor",
+        &json!({"id": "req:shop-1", "section": "/shop/basket", "reevaluate": false}),
+    )
+    .unwrap();
+    s.dispatch(
+        "mark_goal_failed",
+        &json!({"goal": "g:place-anchors:shop.md",
+                "reason": "Two sections could state the second one."}),
+    )
+    .unwrap();
+    s.dispatch("done", &json!({"summary": "x"})).unwrap();
+    assert_eq!(s.staged.len(), 1);
+}
+
 // Another edit can take the requirement of a proposal away while a batch lists it.
 // Mirrors docs/compiler/goals/place-anchors.md#gate.
 #[test]

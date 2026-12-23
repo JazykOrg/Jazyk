@@ -3,6 +3,9 @@ use crate::tools::ToolError;
 use std::path::Path;
 
 struct CheckpointBoard {
+    // What the commit before it wrote, nodes, sections, and documents, while the checks
+    // about it did not run yet.
+    unchecked: BTreeSet<String>,
     board: crate::board::Board,
     config_hash: String,
     doc_hashes: BTreeMap<String, String>,
@@ -12,11 +15,12 @@ struct CheckpointBoard {
 impl CheckpointBoard {
     fn inputs_match(&self, project: &crate::project::Project, out: &Path) -> bool {
         let _phase = crate::sys::CheckpointTrace::phase("post_commit_input_check");
-        Store::matches_committed_generation(out, self.board.generation)
+        let committed = self.board.committed_generation;
+        Store::matches_committed_generation(out, committed)
             && self.config_hash == project.config_hash
             && self.control == crate::control::Control::load(project, out)
             && self.doc_hashes == crate::control::current_doc_hashes(project)
-            && Store::matches_committed_generation(out, self.board.generation)
+            && Store::matches_committed_generation(out, committed)
     }
 }
 
@@ -347,6 +351,47 @@ fn opening_goal_row(goal: &Goal, store: &Store) -> Value {
     row
 }
 
+// Every goal of the board, up to what one reply can hold.
+// Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+fn whole_board(board: &crate::board::Board) -> Value {
+    let mut v = board.answer();
+    let Some(goals) = v["goals"].as_array_mut() else {
+        return v;
+    };
+    let count = goals.len();
+    goals.sort_by_key(|goal| goal["ready"] != true);
+    let mut size = 0;
+    let fits = goals.iter().position(|goal| {
+        size += serde_json::to_string_pretty(goal).map_or(0, |text| text.len());
+        size > crate::limits::BOARD_CHARS
+    });
+    let Some(shown) = fits.map(|fits| fits.max(1)).filter(|fits| *fits < count) else {
+        return v;
+    };
+    let mut kinds: BTreeMap<String, usize> = BTreeMap::new();
+    for goal in goals.split_off(shown) {
+        let kind = goal["kind"].as_str().unwrap_or_default();
+        *kinds.entry(kind.to_string()).or_default() += 1;
+    }
+    v["leftOut"] = json!(kinds);
+    // The batches name every goal once more.
+    let mut compact = board.answer_compact();
+    for list in ["batches", "moreBatches", "batchesNote"] {
+        if let Some(short) = compact.get_mut(list) {
+            v[list] = short.take();
+        }
+    }
+    let cut = SERVING.fill(
+        "board-cut",
+        &[("shown", &shown.to_string()), ("count", &count.to_string())],
+    );
+    v["note"] = json!(match v["note"].as_str() {
+        Some(note) => format!("{note}; {cut}"),
+        None => cut,
+    });
+    v
+}
+
 impl McpServer {
     pub(crate) fn unfinished_work(&self) -> Option<Value> {
         if !self.modes.iter().any(|mode| mode == "compile") {
@@ -384,7 +429,14 @@ impl McpServer {
     // The `goals` tool: the board with readiness sentences, gated and claimedBy, the
     // batches the scheduler would form, and the verdict with its counts when nothing
     // is open. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
-    pub(super) fn goals_answer(&self, full: bool) -> Value {
+    pub(super) fn goals_answer(&self, args: &Value) -> Value {
+        if self.conversational_graph_writer() {
+            if let Err(refused) = self.hold_selection(args) {
+                return refused;
+            }
+        }
+        let full = args["full"].as_bool() == Some(true);
+        let selection = self.held_selection();
         let mut board = self.own_board(&self.current_project());
         // An empty board with a stale `incomplete` verdict settles here: the tail is
         // deterministic and idempotent, and a lister that finds nothing to do may as
@@ -392,6 +444,7 @@ impl McpServer {
         // Sections that wait for their release leave nothing to settle.
         let settles = !board.verdict.converged() && board.unread() == 0;
         if board.open_mandatory() == 0
+            && selection.is_none()
             && (settles || board.dangling_diags)
             && self.open.lock().unwrap().is_none()
         {
@@ -401,11 +454,27 @@ impl McpServer {
             board = self.own_board(&self.current_project());
         }
         board.mark_own(&self.worker_id());
+        board.keep_selected();
         let mut v = if full {
-            board.answer()
+            whole_board(&board)
         } else {
             board.answer_compact()
         };
+        if let Some(items) = &selection {
+            v["selection"] = super::part::labels(items);
+            v["elsewhere"] = json!(board.elsewhere());
+            if let Some(read) = board.selection_read() {
+                let whole = SERVING.fill(
+                    "board-compact",
+                    &[("count", &board.goals.len().to_string())],
+                );
+                v["note"] = match full {
+                    true => json!(read),
+                    false => json!(format!("{read}; {whole}")),
+                };
+                v.as_object_mut().and_then(|v| v.remove("verdict"));
+            }
+        }
         v["committedGeneration"] = json!(board.committed_generation);
         v["previewGeneration"] = json!(board.generation);
         if self.bridge.only.is_some() {
@@ -430,6 +499,7 @@ impl McpServer {
     // The board this serving works from. A conversation takes the small batches of an edit in
     // one. Mirrors docs/frontends/mcp.md#one-batch-for-an-edit.
     fn own_board(&self, project: &crate::project::Project) -> crate::board::Board {
+        let _selected = self.enter_selection();
         let held = self
             .conversational_graph_writer()
             .then(|| self.held_goals());
@@ -589,7 +659,15 @@ impl McpServer {
                     "this session is complete: batch `{}` committed. Goals reopened since belong to the next session; finish without claiming more", fin)}});
             }
         }
+        let conversation = self.conversational_graph_writer();
+        if conversation && exact.is_none() {
+            if let Err(refused) = self.hold_selection(args) {
+                return refused;
+            }
+        }
+        let _selected = exact.is_none().then(|| self.enter_selection());
         // The snapshot and the board derive from the same synced store.
+        let mut opened = None;
         let super::review_scope::ReviewSnapshot {
             store,
             project,
@@ -607,6 +685,9 @@ impl McpServer {
             let committed = store.status.generation;
             let project = self.current_project();
             let (parsed, _) = crate::reconcile::parse_all(&project);
+            // In a conversation the documents wait for the commit.
+            // Mirrors docs/frontends/mcp.md#what-a-commit-writes.
+            opened = conversation.then(|| store.opened(&parsed));
             store.sync_docs_in_memory(&parsed);
             let control = crate::control::Control::load(&project, &self.out);
             let board = crate::board::Board::derive(&store, &project, &control);
@@ -629,10 +710,17 @@ impl McpServer {
         // An agent in a conversation has mostly edited a few sentences, so it takes them in
         // one batch, and its opening is short.
         // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
-        let conversation = self.conversational_graph_writer();
         let listed = board.batches.clone();
         if conversation && review.is_none() {
             board.join_small(&store, &self.held_goals());
+        }
+        // A change that left nothing to read needs no batch, and what judges the graph is
+        // other work. Mirrors docs/frontends/mcp.md#what-a-commit-writes.
+        let named = |key: &str| !args[key].is_null();
+        if conversation && review.is_none() && !named("batch") && !named("goals") {
+            if let Some(reply) = self.take_in(&board) {
+                return reply;
+            }
         }
         let wanted_batch = args["batch"].as_str();
         let wanted_goals: Vec<String> = args["goals"]
@@ -705,6 +793,11 @@ impl McpServer {
             next
         };
         let Some(batch) = selected else {
+            let unnamed = wanted_batch.is_none() && wanted_goals.is_empty();
+            if let Some(read) = board.selection_read().filter(|_| unnamed) {
+                return json!({"generation": board.generation,
+                    "error": {"rule": "selection-done", "message": read}});
+            }
             let mut v = board.answer_compact();
             // The board holds nothing to open because its sections wait for a release:
             // the refusal names it. Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
@@ -815,7 +908,9 @@ impl McpServer {
             {
                 return json!({"error": {"rule": "store-newer", "message": why}});
             }
-            self.journal_pending_docs(&pending_docs);
+            if opened.is_none() {
+                self.journal_pending_docs(&pending_docs);
+            }
             self.note_opening(&batch.id);
         }
         let goals: Vec<Goal> = batch
@@ -955,6 +1050,8 @@ impl McpServer {
             goals,
             records,
             known_open,
+            unread: board.waiting_to_read(),
+            opened,
             session,
             rounds: 0,
         };
@@ -1162,20 +1259,43 @@ impl McpServer {
                 .filter(|g| !ends || crate::goals::is_extraction(&g.kind))
                 .count()
         };
+        // While other changed sections wait for a reader, the rest of the project keeps the
+        // state it has. Mirrors docs/frontends/mcp.md#what-a-commit-writes.
+        let reads_on = |b: &crate::board::Board| conversation && !b.waiting_to_read().is_empty();
         let project = self.current_project();
-        let board = post_commit_board
+        let next_board = || {
+            let _phase = crate::sys::CheckpointTrace::phase("next_board");
+            self.own_board(&project)
+        };
+        let unchecked = post_commit_board
+            .as_mut()
+            .map(|b| std::mem::take(&mut b.unchecked))
+            .unwrap_or_default();
+        let mut board = post_commit_board
             .filter(|snapshot| {
                 params["arguments"]["beginNext"].as_bool() != Some(true)
-                    && mandatory_ready(&snapshot.board) > 0
+                    && (conversation || mandatory_ready(&snapshot.board) > 0)
                     && snapshot.inputs_match(&project, &self.out)
             })
             .map(|snapshot| snapshot.board)
-            .unwrap_or_else(|| {
-                let _phase = crate::sys::CheckpointTrace::phase("next_board");
-                self.own_board(&project)
-            });
-        if mandatory_ready(&board) == 0 {
+            .unwrap_or_else(next_board);
+        let waits = reads_on(&board);
+        if waits && !unchecked.is_empty() {
+            let mut s = Store::load(&self.out);
+            if self.check_written(&mut s, &mut reply, &unchecked) {
+                board = next_board();
+            }
+        }
+        if !waits && mandatory_ready(&board) == 0 {
             let mut s2 = Store::load(&self.out);
+            if conversation {
+                // The last commit left alone what others changed while its batch was open.
+                let committed = s2.status.generation;
+                s2.sync_docs(&crate::reconcile::parse_all(&project).0);
+                if s2.status.generation != committed {
+                    s2.sweep();
+                }
+            }
             let quiet = crate::session::Trace::stderr(crate::session::TraceLevel::Quiet);
             let report = crate::reconcile::finalize(
                 &mut s2,
@@ -1327,11 +1447,16 @@ impl McpServer {
                 v["note"] = json!(SERVING.fill("next-batch", &[("batch", &b.id)]));
                 v
             }
-            None if self.holds_all(board) => json!({"note": self.batches_held()}),
-            None => json!({"note": match board.compile_gated() {
-                Some(waits) => waits,
-                None => SERVING.get("no-batch-ready").to_string(),
-            }}),
+            None => {
+                let held = self.holds_all(board).then(|| self.batches_held());
+                let waits = held.or_else(|| board.compile_gated());
+                let waits = waits.or_else(|| board.selection_read());
+                let note = waits.unwrap_or_else(|| SERVING.get("no-batch-ready").to_string());
+                match self.conversational_graph_writer() {
+                    true => json!(note),
+                    false => json!({"note": note}),
+                }
+            }
         }
     }
 
@@ -1425,9 +1550,12 @@ impl McpServer {
             o.config_hash = config;
             return json!({"error": {"rule": "config-moved", "message": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-lifecycle/config-moved-4b2d9.md"))}});
         }
+        // What the store was when the batch opened. One that opened in memory read ahead of it.
+        let snapshot = o.session.snapshot.status.generation;
+        let since = o.opened.as_ref().map_or(snapshot, |o| o.generation);
         if let Some(receipt) = &o.work {
             let generation = crate::store::read_generation(&self.out);
-            for g in o.session.snapshot.status.generation + 1..=generation {
+            for g in since + 1..=generation {
                 if let Some(e) =
                     crate::goals::read_journal_entry(&crate::layout::journal_file(&self.out, g), g)
                 {
@@ -1449,6 +1577,7 @@ impl McpServer {
             .and_then(|r| crate::open_work::read(&self.out, &r.id).ok())
             .map(|r| r.identity);
         commit.validation = serde_json::to_value(&o.session).ok();
+        commit.intake = self.intake(o);
         let resolved_ids: Vec<String> = commit.resolved.iter().map(|r| r.goal.clone()).collect();
         let failed = o.session.failed_goals();
         commit.progress = Some(crate::store::CommitProgress {
@@ -1470,11 +1599,11 @@ impl McpServer {
                 .collect(),
             finished: o.goals.iter().map(|g| g.id.clone()).collect(),
         });
-        // The documents stay as they are: the store holds what the batch read, and newer text is
-        // the next change.
+        // Nobody reads the documents again: the commit takes in what the batch read, and newer
+        // text is the next change.
         // Mirrors docs/compiler/graph.md#a-document-that-changes-while-a-batch-is-open.
         commit.all_or_nothing = true;
-        let since = o.session.snapshot.status.generation;
+        let mut wrote = BTreeSet::new();
         let mut reply = json!({"committed": true, "batch": o.id, "applied": 0});
         let mut generation = None;
         // Commits are the only synchronization: a changeset staged against an older
@@ -1511,6 +1640,17 @@ impl McpServer {
             reply["applied"] = json!(report.applied);
             reply["generation"] = json!(report.generation);
             crate::followups::name_swept(&mut reply, &report);
+            let own = o
+                .goals
+                .iter()
+                .filter_map(|g| crate::board::target_doc(&g.target));
+            let own: BTreeSet<String> = own.collect();
+            let beside: Vec<&String> = report.took_in.difference(&own).collect();
+            if !beside.is_empty() {
+                reply["tookIn"] = super::part::took_in(beside.into_iter());
+            }
+            wrote.extend(report.took_in);
+            wrote.extend(report.wrote);
             if let Some(from) = commit.rebased_from {
                 reply["rebasedFrom"] = json!(from);
             }
@@ -1561,12 +1701,18 @@ impl McpServer {
         if !failed.is_empty() {
             reply["failed"] = json!(failed.iter().map(|(id, _)| id.clone()).collect::<Vec<_>>());
         }
+        // The checks about a part run before the board reads what they found.
+        let part = commit.intake.as_ref().is_some_and(|i| i.about.is_some());
+        if part && generation.is_some() {
+            self.check_written(&mut s, &mut reply, &std::mem::take(&mut wrote));
+        }
         let post_commit = crate::sys::CheckpointTrace::phase("post_commit_board");
         let project = self.current_project();
         // `done` holds the batch it commits, and its goals are no longer held.
         let held = self
             .conversational_graph_writer()
             .then(|| self.parked_goals());
+        let _selected = self.enter_selection();
         let (board, (doc_hashes, control)) = crate::board::Board::compute_for(
             &project,
             &self.out,
@@ -1624,6 +1770,7 @@ impl McpServer {
             s.record_opened_goals(g, opened.collect());
         }
         *post_commit_board = Some(CheckpointBoard {
+            unchecked: wrote,
             board,
             config_hash: project.config_hash,
             doc_hashes,

@@ -84,12 +84,13 @@ impl McpServer {
                 }
                 tools.extend(crate::agent_workflows::tools());
                 tools.extend(self.loop_catalog());
+                let select = json!({"type": "array", "items": {"type": "string"}, "description": SERVING.get("select-description")});
                 #[cfg(not(target_arch = "wasm32"))]
                 if !self.bridge.reader && self.modes.iter().any(|m| m == "chat") {
                     tools.push(json!({
                         "name": "release_work",
-                        "description": "Approve the selected set's current compile or generate stage only when the user explicitly requested that work. Leaves manual workflow settings unchanged. Does not approve human decisions, credentials, or publication.",
-                        "inputSchema": {"type":"object","properties":{"stage":{"type":"string","enum":["compile","generate"]}},"required":["stage"],"additionalProperties":false}
+                        "description": "Approve the selected set's current compile or generate stage only when the user explicitly requested that work. With select, a compile release approves that part of the documents alone. Leaves manual workflow settings unchanged. Does not approve human decisions, credentials, or publication.",
+                        "inputSchema": {"type":"object","properties":{"stage":{"type":"string","enum":["compile","generate"]},"select":select.clone()},"required":["stage"],"additionalProperties":false}
                     }));
                 }
                 // The compilation lifecycle: the compile serving's own, and the chat
@@ -99,24 +100,38 @@ impl McpServer {
                 // its API when a name repeats.
                 if !self.bridge.reader && self.modes.iter().any(|m| m == "compile" || m == "chat") {
                     tools.retain(|t| !LIFECYCLE.contains(&t["name"].as_str().unwrap_or_default()));
-                    tools.push(json!({
-                        "name": "goals",
-                        "description": "The goal board, compact by default: counts, scheduled batches, ready goals outside a batch, and summaries of blocked goals. full: true lists every goal with its hints, change, cause, readiness, gated and openBy. Zero open goals carries the build verdict with its counts. Next: begin_goals.",
-                        "inputSchema": {"type": "object", "properties": {
-                            "full": {"type": "boolean", "description": "every goal whole, hints included"},
-                            "reviewPairs": {"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"},"description":"Preview exactly these rejudge-pair goal IDs on an unscoped serving. Returns reviewScope and full endpoint evidence."}
-                        }, "additionalProperties": false}
-                    }));
-                    tools.push(json!({
-                        "name": "begin_goals",
-                        "description": match self.conversational_graph_writer() {
-                            true => "Claim the named batch (batch, an id from goals), the named goals as one batch (goals, when one scheduled batch holds them all), or the next ready batch. Opens the changeset and returns what the batch needs as instructions. With several batches open, a call names its batch.",
-                            false => "Claim the named batch (batch, an id from goals), the named goals as one batch (goals, when one scheduled batch holds them all), or the next ready batch. Opens the changeset and returns the assembled session prompt as instructions and the initially loaded set as package. One batch open at a time.",
-                        },
-                        "inputSchema": {"type": "object", "properties": {"batch": {"type": "string", "description": "a batch id from goals, e.g. b412-1"}, "goals": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "goal ids sharing one locality and one executor"}, "workId":{"type":"string"},"ownerToken":{"type":"string"},"full": {"type": "boolean", "description": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/repeat-the-agent-contract-and-the-skills-8b332.md"))},
-                            "reviewScope": {"type":"array","minItems":1,"description":"Open exactly the fingerprinted pairs returned by goals with reviewPairs. Exclusive selector on an unscoped serving.","items":{"type":"object","properties":{"goal":{"type":"string"},"fingerprint":{"type":"string","pattern":"^[0-9a-f]{64}$"}},"required":["goal","fingerprint"],"additionalProperties":false}}
-                        }, "additionalProperties": false}
-                    }));
+                    // A conversation can keep to a part of the documents.
+                    // Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
+                    let push = |tools: &mut Vec<Value>, mut tool: Value| {
+                        if self.conversational_graph_writer() {
+                            tool["inputSchema"]["properties"]["select"] = select.clone();
+                        }
+                        tools.push(tool);
+                    };
+                    push(
+                        &mut tools,
+                        json!({
+                            "name": "goals",
+                            "description": "The goal board, compact by default: counts, scheduled batches, ready goals outside a batch, and summaries of blocked goals. full: true lists every goal with its hints, change, cause, readiness, gated and openBy. Zero open goals carries the build verdict with its counts. Next: begin_goals.",
+                            "inputSchema": {"type": "object", "properties": {
+                                "full": {"type": "boolean", "description": "every goal whole, hints included"},
+                                "reviewPairs": {"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"},"description":"Preview exactly these rejudge-pair goal IDs on an unscoped serving. Returns reviewScope and full endpoint evidence."}
+                            }, "additionalProperties": false}
+                        }),
+                    );
+                    push(
+                        &mut tools,
+                        json!({
+                            "name": "begin_goals",
+                            "description": match self.conversational_graph_writer() {
+                                true => "Claim the named batch (batch, an id from goals), the named goals as one batch (goals, when one scheduled batch holds them all), or the next ready batch. Opens the changeset and returns what the batch needs as instructions. With several batches open, a call names its batch.",
+                                false => "Claim the named batch (batch, an id from goals), the named goals as one batch (goals, when one scheduled batch holds them all), or the next ready batch. Opens the changeset and returns the assembled session prompt as instructions and the initially loaded set as package. One batch open at a time.",
+                            },
+                            "inputSchema": {"type": "object", "properties": {"batch": {"type": "string", "description": "a batch id from goals, e.g. b412-1"}, "goals": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "goal ids sharing one locality and one executor"}, "workId":{"type":"string"},"ownerToken":{"type":"string"},"full": {"type": "boolean", "description": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/repeat-the-agent-contract-and-the-skills-8b332.md"))},
+                                "reviewScope": {"type":"array","minItems":1,"description":"Open exactly the fingerprinted pairs returned by goals with reviewPairs. Exclusive selector on an unscoped serving.","items":{"type":"object","properties":{"goal":{"type":"string"},"fingerprint":{"type":"string","pattern":"^[0-9a-f]{64}$"}},"required":["goal","fingerprint"],"additionalProperties":false}}
+                            }, "additionalProperties": false}
+                        }),
+                    );
                     let mut done = crate::tools::done_parameters(true);
                     if !self.bridge.packaged {
                         let edits = crate::tools::staged_edits();
@@ -433,17 +448,10 @@ impl McpServer {
                             ));
                         }
                         drop(open);
-                        let _lock = crate::document_sets::ProjectLock::acquire(
-                            &self.project.root,
-                            "project.lock",
-                        )
-                        .map_err(|e| (-32602, e.1))?;
-                        crate::control::release(&self.project, &self.out, Some(stage));
-                        let next = SERVING.get(match stage {
-                            "generate" => "released-generate",
-                            _ => "released-compile",
+                        return Ok(match self.release_work(stage, &params["arguments"])? {
+                            Ok(reply) => text_result(reply, false),
+                            Err(refused) => text_result(refused, true),
                         });
-                        return Ok(text_result(json!({"released": stage, "next": next}), false));
                     }
                     "await_changes" => {
                         // Waiting makes no sense mid-task, and on an ephemeral
@@ -484,8 +492,7 @@ impl McpServer {
                                 true,
                             ));
                         }
-                        let full = params["arguments"]["full"].as_bool() == Some(true);
-                        let v = self.goals_answer(full);
+                        let v = self.goals_answer(&params["arguments"]);
                         let is_err = !v["error"].is_null();
                         return Ok(text_result(v, is_err));
                     }
@@ -1146,7 +1153,7 @@ impl McpServer {
                         )),
                     };
                 }
-                let store = Store::load(&self.out);
+                let mut store = Store::load(&self.out);
                 if store.docs.is_empty()
                     && store.graph.entities.is_empty()
                     && !self.modes.iter().any(|m| m == "compile")
@@ -1166,6 +1173,14 @@ impl McpServer {
                         json!({"error": {"rule": "no-build", "message": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/no-graph-found-run-jazyk-compile-first-62ec5.md"))}}),
                         true,
                     ));
+                }
+                // A conversation reads the documents as they are on disk, the ones too that
+                // no commit took in yet.
+                // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+                let talks = self.bridge.only.is_none() && self.modes.iter().any(|m| m == "chat");
+                if talks && crate::tools::READ_TOOLS.contains(&name.as_str()) {
+                    let (parsed, _) = crate::reconcile::parse_all(&self.current_project());
+                    store.sync_docs_in_memory(&parsed);
                 }
                 let mut scope = WorkScope::serving(if is_write { "mcp-write" } else { "mcp-read" });
                 // A ledger session's serving holds its batch by id: the batch target is

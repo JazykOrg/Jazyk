@@ -2382,10 +2382,7 @@ fn a_selected_build_runs_only_its_selection_and_takes_a_widening() {
     use crate::selection::{Handle, Item};
     let (_dir, project) = f1_copy("selected");
     let runner = ScriptedRunner::new(&project);
-    let doc = |p: &str| Item {
-        path: p.into(),
-        lines: None,
-    };
+    let doc = |p: &str| Item::whole(p);
     let handle = Handle::new(Some(vec![doc("docs/catalog.md")]));
     let (report, events) = {
         let _g = crate::selection::enter(handle.clone());
@@ -2423,15 +2420,21 @@ fn a_selected_build_runs_only_its_selection_and_takes_a_widening() {
     )));
     assert!(!report.converged(), "verdict: {}", report.verdict);
     assert!(handle.sealed());
+    // The other document keeps waiting, for its release too.
     let board = crate::board::Board::compute(&project, &project.out);
-    assert!(board
-        .open_goals()
-        .iter()
-        .any(|g| g.kind == "reconcile-section" && g.target.starts_with("docs/system.md")));
-    assert!(!board
-        .open_goals()
-        .iter()
-        .any(|g| g.kind == "reconcile-section" && g.target.starts_with("docs/catalog.md")));
+    let unread = |doc: &str| {
+        let mut goals = board.goals.iter();
+        goals.any(|g| g.kind == "reconcile-section" && g.target.starts_with(doc))
+    };
+    assert!(unread("docs/system.md"));
+    assert!(!unread("docs/catalog.md"));
+    let released = crate::control::Control::load(&project, &project.out).released;
+    let approved = released.compile.keys().chain(released.sections.keys());
+    let approved: Vec<&String> = approved.collect();
+    assert!(
+        approved.iter().all(|at| at.starts_with("docs/catalog.md")),
+        "{approved:?}"
+    );
 
     // A second selected build, widened to the whole set before it derives.
     let handle = Handle::new(Some(vec![doc("docs/catalog.md")]));

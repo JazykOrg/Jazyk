@@ -6,14 +6,37 @@ impl ToolSession {
         crate::goals::undecided_proposals(&self.snapshot, &self.staged, proposals)
     }
 
-    fn untouched_stale(&self, anchors: &[String]) -> Vec<String> {
-        let scopes: Vec<_> = self
-            .scope
-            .reconcile_scopes()
-            .into_iter()
-            .filter_map(|g| g.doc.as_deref().map(|doc| (doc, g.sections.as_slice())))
+    // The goals a `done` answers for. A failed goal keeps its stale anchors and undecided
+    // placements for whoever takes it up again, and so does one that a checkpoint leaves
+    // open. A section that the changeset marks as read has had its reader.
+    // Mirrors docs/compiler/sessions.md#commit.
+    fn answered_for(&self, checkpoint: bool) -> Vec<&GoalScope> {
+        let marked = |g: &GoalScope| {
+            self.staged.iter().any(|op| match op {
+                Op::SetCoverage { doc, section, .. } => {
+                    g.doc.as_ref() == Some(doc) && g.sections.contains(section)
+                }
+                _ => false,
+            })
+        };
+        let answers = |g: &&GoalScope| match self.outcomes.get(&g.goal) {
+            Some(GoalOutcome::Done { .. }) => true,
+            Some(GoalOutcome::Failed { .. }) => marked(g),
+            None => !checkpoint || marked(g),
+        };
+        self.scope.goals.iter().filter(answers).collect()
+    }
+
+    fn untouched_stale(&self, goals: &[&GoalScope]) -> Vec<String> {
+        let reads = goals.iter().filter(|g| g.kind == "reconcile-section");
+        let scopes: Vec<_> = reads
+            .filter_map(|g| Some((g.doc.as_deref()?, g.sections.as_slice())))
             .collect();
-        crate::goals::untouched_stale(&self.snapshot, &self.staged, anchors, &scopes)
+        if scopes.is_empty() && !self.scope.reconcile_scopes().is_empty() {
+            return Vec::new();
+        }
+        let anchors = each_once(goals.iter().map(|g| &g.stale_anchors));
+        crate::goals::untouched_stale(&self.snapshot, &self.staged, &anchors, &scopes)
     }
 
     // A name that starts with an article is a proper name when a document writes it
@@ -166,21 +189,22 @@ impl ToolSession {
         let Some(k) = crate::goals::kind(&gs.kind) else {
             return Ok(());
         };
-        // A claim answers for its own section. A mark on one that another goal of the
-        // batch reads is checked with that goal, and every mark at `done`.
+        // A claim answers for its own section or document. A mark on a section that another
+        // goal of the batch reads is checked with that goal, and every mark at `done`.
         // Mirrors docs/compiler/goals/reconcile-section.md#gate.
         let mut staged = Cow::Borrowed(self.staged.as_slice());
-        if gs.kind == "reconcile-section" {
-            let others = |op: &Op| match op {
-                Op::SetCoverage { doc, section, .. } => {
-                    let reader = self.scope.section_goal(doc, section);
-                    reader.is_some_and(|goal| goal != gs.goal)
-                }
-                _ => false,
-            };
-            if staged.iter().any(others) {
-                staged.to_mut().retain(|op| !others(op));
+        let others = |op: &Op| match (gs.kind.as_str(), op) {
+            ("reconcile-section", Op::SetCoverage { doc, section, .. }) => {
+                let reader = self.scope.section_goal(doc, section);
+                reader.is_some_and(|goal| goal != gs.goal)
             }
+            ("place-anchors", Op::PlaceAnchor { id, .. } | Op::OrphanAnchor { id, .. }) => {
+                !gs.proposals.contains(id)
+            }
+            _ => false,
+        };
+        if staged.iter().any(others) {
+            staged.to_mut().retain(|op| !others(op));
         }
         if let Some(v) = k.gates(&self.snapshot, &staged).into_iter().next() {
             return Err(ToolError::new(&v.rule, v.message));
@@ -1820,8 +1844,13 @@ impl ToolSession {
                 ));
             }
         }
-        // Batch gate: every proposal of the batch is decided.
-        let undecided = self.undecided_proposals(&self.scope.proposals());
+        // Batch gate: every proposal of its goals is decided.
+        let goals = self.answered_for(checkpoint);
+        let answered: BTreeSet<&str> = goals.iter().map(|g| g.goal.as_str()).collect();
+        let places = |g: &&GoalScope| g.kind == "place-anchors";
+        let mut placing = self.scope.goals.iter().filter(places);
+        let all_placed = placing.all(|g| answered.contains(g.goal.as_str()));
+        let undecided = self.undecided_proposals(&each_once(goals.iter().map(|g| &g.proposals)));
         if !undecided.is_empty() {
             return Err(ToolError::new(
                 "undecided-proposal",
@@ -1833,7 +1862,7 @@ impl ToolSession {
         }
         // Batch gate: stale anchors are a contract the harness never commits
         // around, implicit path included.
-        let untouched = self.untouched_stale(&self.scope.stale_anchors());
+        let untouched = self.untouched_stale(&goals);
         if !untouched.is_empty() {
             return Err(ToolError::new(
                 "stale-anchor",
@@ -1892,8 +1921,12 @@ impl ToolSession {
                 self.claim_evidence(gs, &gs.goal, &evidence)?;
             }
         }
-        // The union of the batch's kinds' gates over the whole changeset.
+        // The union of the batch's kinds' gates over the whole changeset. The one of the
+        // placements asks for every proposal of a document, and a goal can stay open.
         for kind in self.scope.kinds() {
+            if kind == "place-anchors" && !all_placed {
+                continue;
+            }
             if let Some(k) = crate::goals::kind(&kind) {
                 if let Some(v) = k.gates(&self.snapshot, &self.staged).into_iter().next() {
                     return Err(ToolError::new(&v.rule, v.message));

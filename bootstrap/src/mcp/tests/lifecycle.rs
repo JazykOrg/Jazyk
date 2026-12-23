@@ -1413,8 +1413,59 @@ fn a_goal_contract_is_delivered_once() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// A quote can hold a part of a sentence. The sentence is new then, and its line names the
+// fact, because the statement can miss what the rest says.
+// Mirrors docs/frontends/mcp.md#a-small-batch.
+#[test]
+fn a_new_sentence_names_what_quotes_a_part_of_it() {
+    let text = "# Shop\n\nA Cart holds items, and it expires after a day.\n\n\
+        ## Page\n\nThe Cart shows its items. It shows the total, and the tax beside it.\n";
+    let (dir, _, server) = served("quoted-in-part", &[("docs/shop.md", text)], &TALK);
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    call(
+        "upsert_entity",
+        json!({"name": "Cart", "mention":
+        {"section": SHOP, "quote": "A Cart holds items"}}),
+    );
+    let state = |section: &str, statement: &str, quote: &str| {
+        let args = json!({"statement": statement, "entities": ["ent:cart"],
+            "section": section, "quote": quote});
+        call("upsert_requirement", args)["id"]
+            .as_str()
+            .unwrap()
+            .to_string()
+    };
+    let page = "docs/shop.md#/shop/page";
+    let expires = state(SHOP, "A Cart expires.", "it expires after a day.");
+    let shows = state(
+        page,
+        "The Cart shows its items.",
+        "The Cart shows its items.",
+    );
+    let total = state(page, "The Cart shows the total.", "It shows the total");
+    let criterion = json!({"requirement": total, "statement": "A Cart of two items shows their sum.",
+        "kind": "positive", "provenance": {"derived": {"from": [total], "reasoning": "A concrete case."}}});
+    let criterion = call("upsert_criterion", criterion)["id"].clone();
+
+    let v = call("begin_goals", json!({}));
+    let asked = v["instructions"].as_str().unwrap();
+    let part = |id: &str| format!(", quoted in part by {id}: compare each statement");
+    let whole = format!("- New: the whole text{}", part(&expires));
+    assert!(asked.contains(&whole), "{asked}");
+    let rest = "- New: \"It shows the total, and the tax beside it.\"";
+    assert!(
+        asked.contains(&format!("{rest}{}", part(&total))),
+        "{asked}"
+    );
+    assert!(!asked.contains(&part(&shows)), "{asked}");
+    // Its statement can change, so what hangs on it stands below it.
+    let row = format!("  - {}: A Cart of two items", criterion.as_str().unwrap());
+    assert!(asked.contains(&row), "{asked}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 // A project that compiles on its own, served to an agent in a conversation or to a worker.
-fn served(
+pub(super) fn served(
     tag: &str,
     docs: &[(&str, &str)],
     modes: &[&str],
@@ -1441,7 +1492,7 @@ fn served(
     (dir, project, server)
 }
 
-const TALK: [&str; 2] = ["chat", "compile"];
+pub(super) const TALK: [&str; 2] = ["chat", "compile"];
 
 // An agent in a conversation has mostly edited a few sentences, so its batch says what it
 // needs once, and nothing about conducting a session. A worker reads all of it.
@@ -1631,7 +1682,7 @@ fn the_writes_that_name_a_refused_entity_wait_for_it() {
 }
 
 // The document of the tests below, with one sentence or with two.
-const HOLDS: &str = "A Cart holds items.";
+pub(super) const HOLDS: &str = "A Cart holds items.";
 const EMPTIED: &str = "An abandoned Cart is emptied after a day.";
 const SHOP: &str = "docs/shop.md#/shop";
 

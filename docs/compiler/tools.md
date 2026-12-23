@@ -261,7 +261,8 @@ midway stages neither the grouping nor any reparent).
   delete. The [sweep](./graph.md#the-sweep) behind the commit removes a vanished source
   location once no pending placement protects it. It records `requirement-deleted`
   only when no other source or independent provenance remains. The sweep also
-  prunes vanished mention anchors. Same `id` rule.
+  prunes vanished mention anchors. Same `id` rule. A later decision of a batch about an
+  anchor replaces the earlier one.
 - `report_diagnostic({rule, severity, subjects, message, reasoning?, prompt?})`. `rule`
   is one of the judged rules: `contradiction`, `duplicate-entity`,
   `duplicate-requirement`, `missing-link`, `ambiguity`, `lint` for violations of the
@@ -512,12 +513,13 @@ graph mutation ([resolving, failing, parking](./sessions.md#resolving-failing-pa
   in one call. A repeated goal or an invalid claim refuses the call. If any claim
   or batch gate fails, none of this call's claims or staged effects remain. Earlier
   staged work and claims stay available for repair. `checkpoint: true` saves valid
-  staged work and accepted outcomes while unclaimed goals remain open, retaining
-  evidence, stale-anchor, proposal and store integrity checks. Runs the batch
+  staged work and accepted outcomes while unclaimed goals remain open. Runs the batch
   gates per goal kind: every goal of the batch marked done or failed, every stale
-  anchor from the batch addressed (its quote locates again, or a staged mutation
-  re-records, revises, or deletes it), every dirty section of the batch carrying a
-  coverage mark, staged or already recorded, and every `covered` claim honest. A gate
+  anchor addressed (its quote locates again, or a staged mutation
+  re-records, revises, or deletes it), every proposal decided, every dirty section carrying a
+  coverage mark, staged or already recorded, and every `covered` claim honest. Failed goals
+  and the ones a checkpoint leaves open
+  [keep theirs](./sessions.md#commit) for later. A gate
   failure leaves the changeset open and names the repair. Goals neither marked done
   nor failed when `done` commits park. A session ending without `done` retains staging
   without committing ([budgets](./sessions.md#budgets)). Over MCP, `beginNext: true` claims the next
@@ -722,7 +724,7 @@ Compilation over MCP is goal-based: the agent claims goal batches from
 changeset exactly as an in-process session does. Several batches may be open per
 serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
 
-- `goals({full?})` returns the board. The default compact reply summarizes counts,
+- `goals({full?, select?})` returns the board. The default compact reply summarizes counts,
   ready batches, and blocked goals. `full: true` lists every goal with its kind,
   class (`compile` or `gc`), `mandatory`, target, unit, `change`, `cause`, state, hints, and
   [readiness](./reconciler.md#readiness) (`ready`, or the blocking reason as a
@@ -734,12 +736,14 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   id from an earlier generation names nothing. When no goal is open the reply carries
   the build [verdict](./compilation.md#convergence) with its counts instead; nothing
   to do is an answer.
-- `begin_goals({batch?, goals?, full?})` claims the named batch (`batch`, an ID from
+- `begin_goals({batch?, goals?, select?, full?})` claims the named batch (`batch`, an ID from
   the `goals` reply) or the scheduled batch containing all named `goals`. The reply
   includes every goal in that batch. With neither selector it takes the next ready
   batch (the highest ready tier, one locality, filled to the context budget:
   [batching](./reconciler.md#batching)), and none of the backlog while changed sections wait
-  for a release ([the control plane](../frontends/mcp.md#the-control-plane-over-mcp)). A
+  for a release ([the control plane](../frontends/mcp.md#the-control-plane-over-mcp)). In a
+  conversation `select` keeps it, and `goals`, inside
+  [a part of the documents](../frontends/mcp.md#a-part-of-the-documents). A
   `batch` the current board does not hold is
   refused, and the reply carries the current batches so the agent picks again without
   a second `goals` call. The claim reloads the store, syncs section trees in memory,
@@ -1116,7 +1120,8 @@ The named errors a caller meets beyond the gates:
 - `unknown-anchor`: `place_anchor` or `orphan_anchor` on an id outside the batch's
   proposals, or on one with no pending placement.
 - `wrong-document`: a quote from a document the reconciled section merely links to.
-- `undecided-proposal`: `done` in a `place-anchors` session with a proposal undecided.
+- `undecided-proposal`: `done` in a `place-anchors` session with a proposal undecided, unless
+  its goal is marked failed.
 - `stated-entity`: `dissolve_entity` in a batch on an entity a document states; revise
   the documents instead ([grouping tools](#grouping-tools)).
 - `nothing-to-revert`: `revert` on a generation that kept no copy, e.g. one a batch

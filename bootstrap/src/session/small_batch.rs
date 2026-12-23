@@ -128,17 +128,32 @@ fn block(store: &Store, goal: &Goal, said: &mut BTreeSet<String>) -> Option<Stri
     let folded = |text: &String| text.split_whitespace().collect::<Vec<_>>().join(" ");
     let left: Vec<String> = goals::left_behind(goal).into_iter().map(folded).collect();
     let news = goals::news(store, &goal.target)?;
+    let again = goals::read_again(store, goal);
+    // The facts that say only a part of some sentences.
+    let partly = |sentences: &[String]| -> BTreeSet<String> {
+        let ids = sentences.iter();
+        let ids = ids.flat_map(|s| goals::quoted_in_part(store, &goal.target, s));
+        ids.filter(|id| !again.contains(id)).collect()
+    };
+    let new = |mut text: String, sentences: &[String]| {
+        let ids = Vec::from_iter(partly(sentences)).join(", ");
+        if !ids.is_empty() {
+            text.push_str(&BLOCKS.fill("small-new-partly", &[("ids", &ids)]));
+        }
+        text
+    };
     if news.sentences.is_empty() {
         line(BLOCKS.get("small-new-nothing"));
     } else if news.whole {
-        line(BLOCKS.get("small-new-whole"));
+        line(&new(BLOCKS.get("small-new-whole").into(), &news.sentences));
     } else {
         for sentence in &news.sentences {
             // A line below shows it beside the quote it stands in for.
             let shown = format!("nearest now \"{}\"", folded(sentence));
             let mut stale = (left.iter()).filter(|l| STALE.iter().any(|b| l.starts_with(b)));
             if !stale.any(|line| line.contains(&shown)) {
-                line(&BLOCKS.fill("small-new", &[("sentence", sentence)]));
+                let text = BLOCKS.fill("small-new", &[("sentence", sentence)]);
+                line(&new(text, std::slice::from_ref(sentence)));
             }
         }
     }
@@ -147,7 +162,6 @@ fn block(store: &Store, goal: &Goal, said: &mut BTreeSet<String>) -> Option<Stri
             line(&hint);
         }
     }
-    let again = goals::read_again(store, goal);
     if !again.is_empty() {
         line(&BLOCKS.fill("small-read-again", &[("ids", &again.join(", "))]));
     }
@@ -160,7 +174,13 @@ fn block(store: &Store, goal: &Goal, said: &mut BTreeSet<String>) -> Option<Stri
         BLOCKS.fill("small-text", &[("title", title)])
     ));
     s.push_str(&format!("{}\n\n", body(part)));
-    let named = named(goal);
+    let partly = partly(&news.sentences);
+    let criteria = &store.graph.criteria;
+    let mut named = named(goal);
+    named.extend(partly.iter().map(|id| match criteria.get(id) {
+        Some(criterion) => criterion.requirement.as_str(),
+        None => id.as_str(),
+    }));
     let requirements = &store.graph.requirements;
     let here = requirements.iter().filter(|(_, r)| {
         let mut sources = r.sources.iter().filter(|s| s.doc == doc);

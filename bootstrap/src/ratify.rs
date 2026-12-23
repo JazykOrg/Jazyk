@@ -272,7 +272,11 @@ fn accept(
 ) -> Result<(), String> {
     let mut s = Store::load(out);
     let (parsed, _) = crate::reconcile::parse_all(project);
-    s.sync_docs(&parsed);
+    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    let facts = waiting.iter().flat_map(|p| &p.subjects);
+    let mut about = crate::store::documents_behind(facts.map(String::as_str), &s);
+    about.insert(document.to_string());
+    s.sync_part(&parsed, Some(&about), true);
     let path = project.root.join(document);
     let mut text =
         crate::vfs::read_to_string(&path).map_err(|e| format!("read {}: {}", path.display(), e))?;
@@ -307,7 +311,11 @@ fn accept(
     if edits.is_empty() {
         return Ok(());
     }
-    s.dual_write_all(&project.root, &edits, ops, &Commit::store("ratify"), write)
+    let commit = Commit {
+        intake: Some(crate::store::Intake::part(about)),
+        ..Commit::store("ratify")
+    };
+    s.dual_write_all(&project.root, &edits, ops, &commit, write)
         .map(|_| ())
 }
 

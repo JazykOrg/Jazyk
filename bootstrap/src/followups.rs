@@ -634,11 +634,18 @@ pub fn revert(project: &crate::project::Project, generation: u64) -> Result<Valu
         return Ok(v);
     }
     let (parsed, _) = crate::reconcile::parse_all(project);
-    let before = standing(&store);
+    let about = Some(crate::store::documents_of(&plan.ops, &store));
+    let mut found = store.clone();
+    found.sync_part(&parsed, about.as_ref(), false);
+    let before = standing(&found);
     let report = store.apply_with_docs(
         plan.ops,
         &crate::store::Commit {
             all_or_nothing: true,
+            intake: Some(crate::store::Intake {
+                about,
+                opened: None,
+            }),
             ..crate::store::Commit::store("chat-graph-edit")
         }
         .open(),

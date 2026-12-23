@@ -280,16 +280,15 @@ pub(crate) fn set_claims(
     cwd: &std::path::Path,
     path: &str,
 ) -> bool {
-    use crate::document_sets::included;
+    use crate::document_sets::{files_matching, included};
     cwd.join(path)
         .strip_prefix(&workspace.root)
         .ok()
         .is_some_and(|rel| {
             let rel = rel.to_string_lossy().replace('\\', "/");
             included(&set.docs, &rel)
-                || workspace
-                    .files()
+                || files_matching(&workspace.root, &[&set.docs])
                     .iter()
-                    .any(|f| f.starts_with(&format!("{}/", rel)) && included(&set.docs, f))
+                    .any(|f| f.starts_with(&format!("{}/", rel)))
         })
 }

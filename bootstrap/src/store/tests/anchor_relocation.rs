@@ -14,11 +14,13 @@ const BEFORE: &str = concat!(
     "The queue rejects stale tickets. The queue keeps every accepted ticket in order. ",
     "The implementation records queue events beside the ticket history.\n"
 );
-// Both sentences were reworded on their way, so both are a question.
+// Two sections say both sentences in other words, so both are a question.
 const MOVED: &str = concat!(
     "# T\n\n## Handling\n\n",
     "The queue rejects expired tickets. The queue keeps each accepted ticket in order. ",
-    "The implementation records queue events beside the ticket history.\n"
+    "The implementation records queue events beside the ticket history.\n",
+    "\n## Summary\n\n",
+    "The queue rejects old tickets. The queue keeps accepted tickets in order.\n"
 );
 
 fn parse(docs: &[(&str, &str)]) -> crate::reconcile::ParsedDocs {
@@ -328,4 +330,89 @@ fn a_load_leaves_out_a_placement_whose_source_nothing_holds() {
     assert_eq!(report.applied, 1, "{:?}", report.skipped);
     assert!(!crate::vfs::read_to_string(&file).unwrap().contains(FIRST));
     crate::vfs::remove_dir_all(store.out).unwrap();
+}
+
+// The question an older version asked about a sentence that left its section. A candidate
+// names a section and its text next to the sentence, unless it holds the sentence itself.
+fn question(store: &mut Store, id: &str, quote: &str, candidates: &[(&str, Option<&str>)]) {
+    let candidate = |(section, nearest): &(&str, Option<&str>)| crate::model::AnchorCandidate {
+        section: format!("{DOC}#{section}"),
+        similarity: 0.5,
+        quote_locates: nearest.is_none(),
+        nearest: nearest.map(String::from),
+        excerpt: String::new(),
+    };
+    store.status.alignment.push(DocAlignment {
+        doc: DOC.into(),
+        changes: Vec::new(),
+        proposals: vec![AnchorProposal {
+            anchor: id.into(),
+            from: format!("{DOC}#{RULE}"),
+            quote: quote.into(),
+            excerpt: String::new(),
+            candidates: candidates.iter().map(candidate).collect(),
+        }],
+    });
+}
+
+// A placement that an older version left behind goes with the next edit of any document,
+// once it has one possible answer.
+// Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
+#[test]
+fn an_earlier_question_with_one_answer_is_answered_by_the_next_edit() {
+    let now = |handling: &str, summary: &str| {
+        format!("# T\n\n## Rule\n\nTickets wait.\n\n## Handling\n\n{handling}\n\n## Summary\n\n{summary}\n")
+    };
+    let plain = "The queue has a history.";
+    let exact = format!("{FIRST_QUOTE} It has a history.");
+    let worded = "The queue rejects expired tickets. It has a history.";
+    let handling = "/t/handling";
+    // The first sentence of a section, unless it is the quote.
+    fn near(text: &str) -> Option<&str> {
+        let mut said = text.split_inclusive('.');
+        said.next().filter(|said| *said != FIRST_QUOTE)
+    }
+    // What the sections say, whether the target has a fact of its own, and where the
+    // sentence is afterwards.
+    for (at_handling, at_summary, own_fact, place) in [
+        (exact.as_str(), plain, false, handling),
+        (worded, plain, false, handling),
+        (exact.as_str(), plain, true, RULE),
+        (worded, plain, true, RULE),
+        (exact.as_str(), exact.as_str(), false, RULE),
+        (worded, "The queue rejects old tickets.", false, RULE),
+    ] {
+        let text = now(at_handling, at_summary);
+        let mut store = fixture(&[(DOC, &text), ("index.md", "# Index\n")]);
+        requirement(&mut store, FIRST, vec![mention(DOC, RULE, FIRST_QUOTE)]);
+        let criterion = Criterion {
+            requirement: FIRST.into(),
+            statement: "A stale ticket is refused.".into(),
+            source: Some(mention(DOC, RULE, FIRST_QUOTE)),
+            ..Criterion::default()
+        };
+        store.graph.criteria.insert("crit:queue".into(), criterion);
+        if own_fact {
+            let said = at_handling.split_inclusive('.').next().unwrap();
+            requirement(&mut store, SECOND, vec![mention(DOC, handling, said)]);
+        }
+        let candidates = [
+            (handling, near(at_handling)),
+            ("/t/summary", near(at_summary)),
+        ];
+        question(&mut store, FIRST, FIRST_QUOTE, &candidates);
+        // An unchanged project is left as it is.
+        store.sync_docs(&parse(&[(DOC, &text), ("index.md", "# Index\n")]));
+        assert_eq!(pending(&store), [(FIRST, FIRST_QUOTE)]);
+        let text = text.replace("Tickets wait.", "Tickets wait in line.");
+        store.sync_docs(&parse(&[(DOC, &text), ("index.md", "# Index\n")]));
+        let case = format!("{at_handling} | {at_summary} | {own_fact}");
+        assert_eq!(pending(&store).is_empty(), place == handling, "{case}");
+        let source = &store.graph.requirements[FIRST].sources[0];
+        assert_eq!(source, &mention(DOC, place, FIRST_QUOTE), "{case}");
+        // What quotes the sentence goes along.
+        let evidence = store.graph.criteria["crit:queue"].source.as_ref();
+        assert_eq!(evidence, Some(source), "{case}");
+        crate::vfs::remove_dir_all(store.out).unwrap();
+    }
 }

@@ -736,7 +736,6 @@ impl ToolSession {
                             .is_some_and(|source| source.doc == doc && source.section == sec)
                         && crate::input::staged_requirement_links(
                             &self.snapshot,
-                            &wd,
                             &[Op::UpdateRequirement {
                                 id: id.clone(),
                                 source: Some(SourceRef { doc: doc.clone(), section: sec.clone(), quote: q.clone() }),
@@ -744,7 +743,7 @@ impl ToolSession {
                                 transition: None,
                                 clear_transition: false,  provenance: None,
                             }],
-                        ).contains(&id);
+                        ).get(&wd).is_some_and(|linking| linking.contains(&id));
                     if !reference_repair {
                         return Err(ToolError::new(
                             "wrong-document",

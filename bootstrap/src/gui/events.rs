@@ -447,7 +447,7 @@ pub fn spawn_docs_watcher(st: SharedState) {
                 w.hash.clone(),
             )]);
             for f in w
-                .files()
+                .selected_files()
                 .into_iter()
                 .filter(|f| !w.memberships(f).is_empty())
             {

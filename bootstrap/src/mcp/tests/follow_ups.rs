@@ -427,7 +427,7 @@ fn a_revert_restores_what_nobody_changed_since() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
-// The document drops the section a requirement quotes, and another one says something like
+// The document drops the section a requirement quotes, and two others say something like
 // it: a placement nobody decided yet.
 fn move_the_sentence(dir: &std::path::Path) {
     let text = "\
@@ -438,6 +438,10 @@ The page opens on the shelf.
 ## Details
 
 The Cart shows its items in order.
+
+## Summary
+
+The Cart shows all its items.
 ";
     crate::vfs::write(dir.join("docs/reader.md"), text).unwrap();
 }
@@ -511,7 +515,13 @@ fn a_batch_places_an_anchor_that_a_conversation_deleted_meanwhile() {
     move_the_sentence(&dir);
     let goal = "g:place-anchors:docs/reader.md";
     let v = call(&server, "begin_goals", json!({"goals": [goal]}));
-    assert_eq!(v["goals"][0]["alignmentProposals"][0]["anchor"], rid, "{v}");
+    // The instructions hold the proposal, and the row does not repeat it.
+    // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+    let row =
+        json!({"id": goal, "kind": "place-anchors", "target": "docs/reader.md", "mandatory": true});
+    assert_eq!(v["goals"], json!([row]));
+    let said = v["instructions"].as_str().unwrap();
+    assert!(said.contains(&format!("\"anchor\": \"{rid}\"")), "{said}");
     // Another edit of the conversation deletes the requirement while the batch is open.
     let v = call(
         &server,

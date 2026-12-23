@@ -485,16 +485,74 @@ impl McpServer {
         )
     }
 
-    // An opened batch writes the pending document edits it was derived from, unless
-    // another commit moved the store since: that one brought them in. A refused call
-    // writes nothing. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+    // An opened batch writes the pending document edits it was derived from, so its commit
+    // finds the text it read. When another commit moved the store since, the documents are
+    // read again, because that commit can have brought newer ones. A refused call writes
+    // nothing. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
     fn journal_pending_docs(&self, pending: &Option<(u64, crate::reconcile::ParsedDocs)>) {
-        if let Some((generation, parsed)) = pending {
-            let mut current = Store::load_read_only(&self.out);
-            if current.load_errors.is_empty() && current.status.generation == *generation {
-                current.sync_docs(parsed);
-            }
+        let Some((generation, parsed)) = pending else {
+            return;
+        };
+        let mut current = Store::load_read_only(&self.out);
+        if !current.load_errors.is_empty() {
+            return;
         }
+        if current.status.generation == *generation {
+            current.sync_docs(parsed);
+        } else {
+            current.sync_docs(&crate::reconcile::parse_all(&self.current_project()).0);
+        }
+    }
+
+    // Says beside a refused quote that its document changed after the batch read it.
+    // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+    pub(super) fn note_newer_text(&self, o: &OpenBatch, reply: &mut Value) {
+        let rejected = reply["rejected"].as_array().into_iter().flatten();
+        let refused: Vec<&str> = std::iter::once(&reply["error"])
+            .chain(rejected.map(|entry| &entry["error"]))
+            .filter(|error| error["rule"] == "quote-not-found")
+            .filter_map(|error| error["message"].as_str())
+            .collect();
+        if refused.is_empty() {
+            return;
+        }
+        let now = crate::control::current_doc_hashes(&self.current_project());
+        let read = o.session.snapshot.docs.iter();
+        let docs: Vec<&str> = read
+            .filter(|(doc, rec)| now.get(*doc) != Some(&rec.content_hash))
+            .map(|(doc, _)| doc.as_str())
+            .filter(|doc| refused.iter().any(|why| why.contains(doc)))
+            .collect();
+        if !docs.is_empty() {
+            let docs = docs.join(", ");
+            let why = SERVING.fill("quote-of-newer-text", &[("docs", &docs)]);
+            reply["changedSince"] = json!(why);
+        }
+    }
+
+    // What the reply of `done` says about sections of the batch that have newer text by now.
+    // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+    fn newer_text(
+        &self,
+        o: &OpenBatch,
+        board: &crate::board::Board,
+        now: &BTreeMap<String, String>,
+    ) -> Option<String> {
+        if self.bridge.only.is_some() {
+            return None;
+        }
+        let read = &o.session.snapshot.docs;
+        let changed = |goal: &&Goal| {
+            crate::goals::is_extraction(&goal.kind)
+                && board.goal(&goal.id).is_some()
+                && crate::board::target_doc(&goal.target)
+                    .is_some_and(|doc| now.get(&doc) != read.get(&doc).map(|rec| &rec.content_hash))
+        };
+        let sections = o.goals.iter().filter(changed);
+        let sections: Vec<&str> = sections.map(|goal| goal.target.as_str()).collect();
+        let named = [("sections", sections.join(", "))];
+        let named = named.each_ref().map(|(key, value)| (*key, value.as_str()));
+        (!sections.is_empty()).then(|| SERVING.fill("newer-text-waits", &named))
     }
 
     pub(super) fn begin_goals(&self, params: &Value) -> Value {
@@ -859,7 +917,9 @@ impl McpServer {
                 "note": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-lifecycle/changeset-open-stage-findings-with-the-write-a81e7.md")),
             })
         } else {
-            let rows = goals.iter().map(|goal| match small {
+            // Where `instructions` hold the evidence, a row only names its goal.
+            let told = |goal: &Goal| small || (conversation && goal.kind == "place-anchors");
+            let rows = goals.iter().map(|goal| match told(goal) {
                 true => goal_row(goal),
                 false => opening_goal_row(goal, &store),
             });
@@ -1000,7 +1060,9 @@ impl McpServer {
             }
         }
         staging.claim_all(&mut o.session);
-        staging.reply()
+        let mut reply = staging.reply();
+        self.note_newer_text(o, &mut reply);
+        reply
     }
 
     // The `done` tool: run the batch gates, commit atomically, re-derive the board,
@@ -1287,6 +1349,35 @@ impl McpServer {
         )
     }
 
+    // The refusal of a commit that no release covers. One for the text the batch read does,
+    // also when the document changed since.
+    // Mirrors docs/compiler/graph.md#a-document-that-changes-while-a-batch-is-open.
+    fn unreleased(&self, o: &OpenBatch) -> Option<Value> {
+        use crate::board::Board;
+        if self.bridge.build_token.is_some() {
+            return None;
+        }
+        let project = self.current_project();
+        let control = crate::control::Control::load(&project, &self.out);
+        let read = &o.session.snapshot;
+        let mut left = (o.goals.iter()).filter(|g| Board::awaits_release(read, &control, g));
+        left.clone().next()?;
+        let _phase = crate::sys::CheckpointTrace::phase("release_check");
+        let board = Board::compute(&project, &self.out);
+        left.clone().find(|g| board.gated.contains(&g.id))?;
+        let stage = left.find_map(|g| Board::release_stage(&g.kind))?;
+        let gated = o.goals.iter().filter(|g| board.gated.contains(&g.id));
+        let gated: Vec<&String> = gated.map(|g| &g.id).collect();
+        let why = format!(
+            include_str!(concat!(
+                env!("OUT_DIR"),
+                "/payloads/goals/prompts/inline/open-work/approval-required.md"
+            )),
+            stage
+        );
+        Some(json!({"error": {"rule": "awaiting-release", "message": why, "goals": gated}}))
+    }
+
     // Land a batch whose gates passed: release the lease, apply the staged work with
     // the resolutions on the journal entry, clear the resolved goals' records,
     // persist the failed goals, un-park, and record the goals the commit opened.
@@ -1346,22 +1437,8 @@ impl McpServer {
                 }
             }
         }
-        if self.bridge.build_token.is_none()
-            && o.goals
-                .iter()
-                .any(|goal| crate::board::Board::release_stage(&goal.kind).is_some())
-        {
-            let _phase = crate::sys::CheckpointTrace::phase("release_check");
-            let board = crate::board::Board::compute(&self.current_project(), &self.out);
-            let gated: Vec<_> = o
-                .goals
-                .iter()
-                .filter(|g| board.gated.contains(&g.id))
-                .map(|g| g.id.clone())
-                .collect();
-            if !gated.is_empty() {
-                return json!({"error":{"rule":"awaiting-release","message":include_str!(concat!(env!("OUT_DIR"),"/payloads/goals/prompts/inline/open-work/approval-required.md")),"goals":gated}});
-            }
+        if let Some(refused) = self.unreleased(o) {
+            return refused;
         }
         let staged = o.session.staged.clone();
         let mut commit = o.session.commit(o.rounds, None);
@@ -1393,8 +1470,11 @@ impl McpServer {
                 .collect(),
             finished: o.goals.iter().map(|g| g.id.clone()).collect(),
         });
+        // The documents stay as they are: the store holds what the batch read, and newer text is
+        // the next change.
+        // Mirrors docs/compiler/graph.md#a-document-that-changes-while-a-batch-is-open.
+        commit.all_or_nothing = true;
         let since = o.session.snapshot.status.generation;
-        let (parsed, _) = crate::reconcile::parse_all(&self.current_project());
         let mut reply = json!({"committed": true, "batch": o.id, "applied": 0});
         let mut generation = None;
         // Commits are the only synchronization: a changeset staged against an older
@@ -1415,7 +1495,7 @@ impl McpServer {
                 break;
             }
             let apply = crate::sys::CheckpointTrace::phase("apply");
-            let report = s.apply_with_docs(staged.clone(), &commit, &parsed);
+            let report = s.apply(staged.clone(), &commit);
             drop(apply);
             if report.skipped.len() == 1
                 && report.skipped[0].starts_with("store-moved")
@@ -1532,6 +1612,9 @@ impl McpServer {
             reply["openedByKind"] = json!(kinds);
         } else if !told.is_empty() {
             reply["opened"] = json!(told.iter().map(|g| &g.id).collect::<Vec<_>>());
+        }
+        if let Some(newer) = self.newer_text(o, &board, &doc_hashes) {
+            reply["changedSince"] = json!(newer);
         }
         if let Some(g) = generation.filter(|_| !new.is_empty()) {
             let opened = new.iter().map(|goal| OpenedGoal {

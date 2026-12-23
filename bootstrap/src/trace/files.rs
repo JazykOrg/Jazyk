@@ -1,5 +1,6 @@
 // What a path says about the file: whether it is source, whether it is a test, and the
 // words of its name. Mirrors docs/compiler/trace.md#the-change.
+use std::collections::BTreeSet;
 use std::path::Path;
 
 // The extensions of programming, markup, style, query, and interface languages, for a set
@@ -145,6 +146,16 @@ const CODE: &[&str] = &[
     "zig",
     "zsh",
 ];
+
+// The files of a project that can be source, without git to list them: the ones the sets'
+// `source` patterns select, and every file once a set has no patterns.
+pub(super) fn listed(root: &Path, sources: &[&[String]]) -> BTreeSet<String> {
+    let files = match sources.iter().any(|patterns| patterns.is_empty()) {
+        true => crate::document_sets::files_under(root),
+        false => crate::document_sets::files_matching(root, sources),
+    };
+    files.into_iter().collect()
+}
 
 pub fn is_code(path: &str) -> bool {
     Path::new(path)

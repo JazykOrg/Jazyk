@@ -1,5 +1,6 @@
 // Document sync: hashing parsed documents against the stored records, alignment,
 // and stale anchors. Mirrors docs/compiler/alignment.md.
+use super::followers::Stood;
 use super::*;
 
 #[derive(Clone, Default, Deserialize, Serialize)]
@@ -138,7 +139,7 @@ impl Store {
             .flat_map(|block| &block.proposals)
             .map(|p| (p.anchor.clone(), p.from.clone(), p.quote.clone()))
             .collect();
-        let (refreshed, history) = crate::align::refresh_pending(
+        let refreshed = crate::align::refresh_pending(
             &self.status.alignment,
             &self.docs,
             parsed,
@@ -147,7 +148,8 @@ impl Store {
         );
         plan.proposals
             .retain(|p| !held.contains(&(p.anchor.clone(), p.from.clone(), p.quote.clone())));
-        plan.proposals.extend(refreshed);
+        plan.proposals.extend(refreshed.proposals);
+        let history = refreshed.history;
         let changed_proposals: Vec<_> = plan
             .proposals
             .iter()
@@ -180,6 +182,16 @@ impl Store {
         asked.extend(proposals.map(|p| (p.anchor.clone(), p.from.clone(), p.quote.clone())));
         plan.placed
             .retain(|a| !asked.contains(&(a.id.clone(), a.from.render(), a.quote.clone())));
+        // The earlier questions that this edit leaves with one answer.
+        let mut answered = Stood::new();
+        for a in refreshed.placed {
+            asked.remove(&(a.id.clone(), a.from.render(), a.quote.clone()));
+            if let Some(r) = self.graph.requirements.get(&a.id) {
+                let said = (r.statement.clone(), r.sources.clone());
+                answered.entry(a.id.clone()).or_insert(said);
+            }
+            plan.placed.push(a);
+        }
         self.follow_sections(&plan, &asked);
         let dirtied = || plan.renames.iter().chain(&plan.carried);
         // The requirements whose sentence moved, by the section that has it now and by the
@@ -189,8 +201,11 @@ impl Store {
         let mut moved_away: BTreeMap<String, Vec<serde_json::Value>> = BTreeMap::new();
         for a in &plan.placed {
             if self.graph.requirements.contains_key(&a.id) {
-                let came = serde_json::json!({"anchor": a.id, "from": a.from.render()});
-                moved_here.entry(a.to.render()).or_default().push(came);
+                // One in other words is stale where it stands now, and is named as that.
+                if !a.reworded {
+                    let came = serde_json::json!({"anchor": a.id, "from": a.from.render()});
+                    moved_here.entry(a.to.render()).or_default().push(came);
+                }
                 let home = dirtied().find(|(from, _)| *from == a.from);
                 let home = home.map_or(&a.from, |(_, to)| to);
                 let went = serde_json::json!({"anchor": a.id, "to": a.to.render()});
@@ -381,6 +396,8 @@ impl Store {
                 });
             }
         }
+
+        self.follow_requirements(&answered, &[], None);
 
         // Repartition the fresh and replanned proposals by current best destination.
         let mut blocks: BTreeMap<String, Vec<AnchorProposal>> = BTreeMap::new();

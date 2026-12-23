@@ -377,9 +377,7 @@ impl World {
         }
         let listing: BTreeSet<String> = match &git {
             Some(diff) => diff.listing.clone().unwrap_or_default(),
-            None => crate::document_sets::files_under(at.root)
-                .into_iter()
-                .collect(),
+            None => files::listed(at.root, &selects),
         };
         // The files of a project inside this one are that project's.
         let nested: Vec<String> = listing

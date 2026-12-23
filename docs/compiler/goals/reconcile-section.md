@@ -37,9 +37,11 @@ The board derives reconciliation goals from section change records and coverage
   counts as a sentence of its own. A line that only wraps unchanged sentences anew is no
   difference. `wasMarked` is the coverage state the section had before the edit, and is left
   out when it had none. `movedHere` lists the requirements whose sentence the edit
-  [moved here](../alignment.md#what-applies-and-what-is-proposed), each with the section it
-  left (`from`). `movedAway` lists those whose sentence it moved to another section, each with
-  that section (`to`). A section that only lost sentences this way
+  [moved here](../alignment.md#what-applies-and-what-is-proposed) word for word, each with
+  the section it left (`from`). A requirement whose sentence was reworded on its way is a
+  stale anchor here instead. `movedAway` lists those whose sentence it moved to another
+  section, word for word or reworded, each with that section (`to`). A section that only lost
+  sentences word for word
   [stays read](../alignment.md#what-applies-and-what-is-proposed) and derives no goal. The
   source tree can hold the current text before section coverage is
   recorded. Use the outstanding change record for the diff and the coverage state to track
@@ -314,6 +316,13 @@ Computed by the harness and rendered under the goal block:
   renews its mention. Its mention goes away by itself otherwise.
 - Each attribute the section stated whose quote is gone, with the nearest text. No gate asks
   about it, and it opens no goal of its own.
+- Each name that the edit took out of the section and that no section of the set says any
+  more, while an entity or an attribute still goes by it. E.g. an edit wrote "notice" for
+  "lead time" everywhere, and `ent:event` still has an attribute `lead time`. Its quote is
+  renewed with the sentence, so nothing else shows that the name is out of date. Plural
+  forms and upper case do not count as another name. One section shows the line when several
+  lost the name. No gate asks about it, because the thing can keep its name. An alias is not
+  named, because it can hold an old name for a [search](../tools.md#read-tools).
 - The subject: `primarySubject: ent:<slug>` when the loaded set resolves exactly one
   entity another document introduced for this document, `candidateSubjects` when
   several, so the session never guesses what "the system" means

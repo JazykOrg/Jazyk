@@ -465,11 +465,14 @@ fn section_text(v: &Value) -> String {
     out
 }
 
+// The records belong to the change like its code does.
+const RECORDED: &str = "recorded in .jazyk/, commit it with your change";
+
 // Where a link stands. Changed code alone asks nobody to record anything.
 // Mirrors docs/compiler/trace.md#status.
 fn status(link: &Value) -> String {
     match s(&link["status"]) {
-        "code-changed" => "code-changed (no need to confirm)".into(),
+        "code-changed" => "current (code edited since, nothing to record)".into(),
         other => other.into(),
     }
 }
@@ -654,11 +657,10 @@ fn sync_text(v: &Value) -> String {
                 }),
         )
         .collect();
-        // The records belong to the change like its code does.
         let what = match (dry, parts.is_empty()) {
             (true, _) => "would record",
             (false, true) => "recorded",
-            (false, false) => "recorded in .jazyk/, commit it with your change",
+            (false, false) => RECORDED,
         };
         let parts = if parts.is_empty() {
             "nothing".into()
@@ -934,7 +936,7 @@ pub fn run_dismiss(args: &[String], opts: &Options) -> i32 {
                 match v["note"].as_str() {
                     Some(note) => format!("{note}\n"),
                     None => format!(
-                        "dismissed: {}\nleft in the change: {left}\n",
+                        "dismissed: {}\n{RECORDED}\nleft in the change: {left}\n",
                         s(&v["dismissed"])
                     ),
                 }
@@ -1033,7 +1035,7 @@ mod tests {
         };
         for text in shown("code-changed") {
             assert!(
-                text.contains("code-changed (no need to confirm)  "),
+                text.contains("current (code edited since, nothing to record)  "),
                 "{text}"
             );
         }
@@ -1256,7 +1258,7 @@ mod tests {
             "notes": ["a.md still names only these tests"],
             "newFiles": [{"component": "ent:clock", "files": ["bell.py", "ring.py"]}],
             "followUps": {"counts": counts, "top": []},
-            "background": {"judgment": 2},
+            "background": {"human": 1},
         }));
         assert_eq!(
             text,
@@ -1265,7 +1267,7 @@ mod tests {
              new in ent:clock: bell.py, ring.py\n\
              change against main: 1 section, 1 source file\n\
              follow-ups: none\n\
-             left for the compiler, nothing for you to do: 2 judgments, e.g. on contradictions\n"
+             waiting for a person: 1 question (jazyk answer lists them)\n"
         );
         let text = list_text(&json!({
             "change": {"base": "main", "sections": 1, "files": 1},

@@ -43,7 +43,7 @@ fn fingerprints(root: &Path) -> BTreeMap<String, String> {
     if let Some(fp) = print(crate::document_sets::CONFIG) {
         values.insert(crate::document_sets::CONFIG.to_string(), fp);
     }
-    for f in w.files() {
+    for f in w.selected_files() {
         if !w.memberships(&f).is_empty() {
             if let Some(fp) = print(&f) {
                 values.insert(f, fp);

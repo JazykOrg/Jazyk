@@ -63,7 +63,8 @@ pub struct AlignPlan {
     // Sections at a new place under their old title, with at least half of their text:
     // the same as a rename for the anchors, edited for the reader.
     pub carried: Vec<(Full, Full)>,
-    // Anchors whose sentence moved word for word, by requirement or entity.
+    // Anchors whose sentence moved to the one section that can have it, by requirement or
+    // entity.
     pub placed: Vec<Went>,
     // The quotes of criteria and attributes, and the section their text went to. No
     // placement asks about them. Mirrors docs/compiler/alignment.md#what-goes-along.
@@ -85,6 +86,8 @@ pub struct Went {
     pub quote: String,
     pub from: Full,
     pub to: Full,
+    // The new section says it in other words, so the quote is stale there.
+    pub reworded: bool,
 }
 
 // One section's derived features, computed on demand.
@@ -432,6 +435,36 @@ fn took_over(quote: &str, was: &Print, own: Option<&Print>, old_pool: &[Print]) 
     tells(quote) && !shared && !own.is_some_and(instead)
 }
 
+// Whether a text says a version of a quote.
+fn says(quote: &str, raw: &str) -> bool {
+    crate::trace::version_of(quote, &said(raw)).is_some()
+}
+
+// The one section that an edit wrote a version of a quote into, when nobody has to decide:
+// the anchor's own section says no version any more, and that one said none before.
+// Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
+fn reworded<'a>(
+    quote: &str,
+    own: Option<&Print>,
+    candidates: &[AnchorCandidate],
+    old_pool: &[Print],
+    wrote: impl Iterator<Item = (&'a Print, &'a Vec<Run>)>,
+) -> Option<Full> {
+    let exact = candidates.iter().any(|c| c.quote_locates);
+    if exact || !tells(quote) || own.is_some_and(|own| says(quote, &own.raw)) {
+        return None;
+    }
+    let mut found = wrote.filter(|(print, runs)| {
+        let fresh = runs.iter().flat_map(|run| &run.said);
+        !print.block && crate::trace::version_of(quote, fresh).is_some()
+    });
+    let (to, _) = found.next()?;
+    let was = old_pool.iter().find(|old| old.full == to.full);
+    let listed = candidates.iter().any(|c| c.section == to.full.render());
+    let alone = found.next().is_none() && listed;
+    (alone && !was.is_some_and(|was| says(quote, &was.raw))).then(|| to.full.clone())
+}
+
 struct Candidate {
     full: Full,
     similarity: f64,
@@ -448,8 +481,8 @@ enum CandidateLocation {
 }
 
 // A place of the search. `loose` is the text where other words can count, the whole
-// section without one. They count for a version of the quote alone where the anchor's own
-// section stands `apart` from this one.
+// section without one. In a section `apart` from the anchor they count for a version of the
+// quote alone.
 struct Place<'a> {
     location: CandidateLocation,
     print: &'a Print,
@@ -467,8 +500,13 @@ impl<'a> Place<'a> {
         }
     }
 
+    // Every section but the anchor's own, and once that one is gone, but the ones it was
+    // matched with. Mirrors docs/compiler/alignment.md#anchor-relocation.
     fn apart_from(self, own: Option<&Print>) -> Self {
-        let apart = own.is_some_and(|own| own.full != self.print.full);
+        let apart = match own {
+            Some(own) => own.full != self.print.full,
+            None => self.location != CandidateLocation::MatchedSection,
+        };
         Place { apart, ..self }
     }
 }
@@ -973,23 +1011,28 @@ pub fn align(
                         quote,
                         from: o.full.clone(),
                         to: to.full.clone(),
+                        reworded: false,
                     });
                     continue;
                 }
             }
-            let mut pool = Vec::new();
-            if let Some((_, js, _)) = matched {
-                pool.extend(
-                    js.iter()
-                        .map(|j| Place::whole(CandidateLocation::MatchedSection, &new_pool[*j])),
-                );
-            }
+            let matched: Vec<&Print> = (matched.iter())
+                .flat_map(|(_, js, _)| js.iter().map(|j| &new_pool[*j]))
+                .collect();
             // The other sections of the document count where the edit wrote them.
             let doc = o.full.doc.as_str();
-            let fresh =
-                (fresh.entry(doc)).or_insert_with(|| written(old.get(doc), in_doc(&new_pool, doc)));
+            let mut docs: BTreeSet<&str> = [doc].into();
+            docs.extend(matched.iter().map(|n| n.full.doc.as_str()));
+            for doc in &docs {
+                (fresh.entry(*doc))
+                    .or_insert_with(|| written(old.get(*doc), in_doc(&new_pool, doc)));
+            }
+            let places = matched.into_iter();
+            let mut pool: Vec<Place> = places
+                .map(|n| Place::whole(CandidateLocation::MatchedSection, n))
+                .collect();
             pool.extend(in_doc(&new_pool, doc).map(|n| Place {
-                loose: (n.full != o.full).then(|| fresh[&n.full].as_slice()),
+                loose: (n.full != o.full).then(|| fresh[doc][&n.full].as_slice()),
                 ..Place::whole(CandidateLocation::OriginalDocument, n)
             }));
             // Elsewhere, only a quote hit counts (whitespace-insensitive, like every
@@ -1007,6 +1050,18 @@ pub fn align(
                 continue;
             }
             if stays(&home.render(), &candidates) {
+                continue;
+            }
+            let wrote = (docs.iter())
+                .flat_map(|doc| in_doc(&new_pool, doc).map(|n| (n, &fresh[*doc][&n.full])));
+            if let Some(to) = reworded(&quote, own, &candidates, &old_pool, wrote) {
+                plan.placed.push(Went {
+                    id: anchor,
+                    quote,
+                    from: o.full.clone(),
+                    to,
+                    reworded: true,
+                });
                 continue;
             }
             plan.proposals.push(AnchorProposal {
@@ -1035,16 +1090,22 @@ pub fn align(
                 .chain(matched.iter().copied())
                 .chain(here)
                 .chain(elsewhere.filter(wrote));
+            let owner = |w: &&Went| w.from == o.full && speaks_for(graph, &w.id, &id);
             let to = places
                 .find(|n| n.holds(&quote))
                 .map(|n| n.full.clone())
+                .or_else(|| {
+                    // It quotes the sentence that its owner took along.
+                    let mut owners = plan.placed.iter().filter(owner);
+                    let same = owners.find(|w| same_quote(&w.quote, &quote))?;
+                    Some(same.to.clone())
+                })
                 .or_else(|| {
                     // Its section stands where it was, or a placement decides about its owner.
                     let stands = own.is_some_and(|n| n.full == o.full);
                     if stands || deciding().next().is_some() {
                         return None;
                     }
-                    let owner = |w: &&Went| w.from == o.full && speaks_for(graph, &w.id, &id);
                     if let Some(owner) = plan.placed.iter().find(owner) {
                         return Some(owner.to.clone());
                     }
@@ -1061,6 +1122,7 @@ pub fn align(
                     quote,
                     from: o.full.clone(),
                     to,
+                    reworded: false,
                 });
             }
         }
@@ -1112,6 +1174,53 @@ pub(crate) fn deciding<'a>(
     pending.filter(move |p| p.from == from && speaks_for(graph, &p.anchor, id))
 }
 
+// The pending placements after an edit.
+#[derive(Default)]
+pub(crate) struct Refreshed {
+    pub proposals: Vec<AnchorProposal>,
+    // The section changes that explain them.
+    pub history: Vec<SectionOp>,
+    // The ones with one possible answer by now.
+    pub placed: Vec<Went>,
+}
+
+// The section an earlier question can only mean by now, and whether it says the sentence in
+// other words. What the documents said before the edit that asked is not known any more, so
+// a section with an anchor of its own on the sentence leaves the question open.
+// Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
+fn one_answer<'a>(
+    graph: &Graph,
+    p: &AnchorProposal,
+    own: Option<&Print>,
+    candidates: &[AnchorCandidate],
+    current: impl Iterator<Item = &'a Print> + Clone,
+) -> Option<(Full, bool)> {
+    let quote = &p.quote;
+    if !tells(quote) || own.is_some_and(|own| says(quote, &own.raw)) {
+        return None;
+    }
+    let open = current.filter(|s| !s.block);
+    let mut holders = open.clone().filter(|s| s.holds(quote));
+    let holder = holders.next();
+    let to = match (holder, holders.next()) {
+        (Some(to), None) => to,
+        (Some(_), Some(_)) => return None,
+        (None, _) => {
+            let doc = |at: &str| split_section_ref(at).map(|(doc, _)| doc);
+            let at = candidates.iter().map(|c| &c.section).chain([&p.from]);
+            let docs: BTreeSet<String> = at.filter_map(|at| doc(at)).collect();
+            let near = open.filter(|s| docs.contains(&s.full.doc));
+            let mut versions = near.filter(|s| says(quote, &s.raw));
+            let to = versions.next()?;
+            let listed = candidates.iter().any(|c| c.section == to.full.render());
+            (listed && versions.next().is_none()).then_some(to)?
+        }
+    };
+    let mut there = anchors_in(graph, &to.full).into_iter();
+    let taken = there.any(|(_, said)| crate::trace::version_of(quote, [&said]).is_some());
+    (!taken).then(|| (to.full.clone(), holder.is_none()))
+}
+
 // Replan from the original anchor and follow historical section matches and earlier
 // candidates through this edit. Candidate scores and excerpts always use the current parse.
 pub(crate) fn refresh_pending(
@@ -1120,9 +1229,10 @@ pub(crate) fn refresh_pending(
     parsed: &crate::reconcile::ParsedDocs,
     graph: &Graph,
     edits: &[SectionOp],
-) -> (Vec<AnchorProposal>, Vec<SectionOp>) {
+) -> Refreshed {
+    let mut out = Refreshed::default();
     if pending.is_empty() {
-        return (Vec::new(), Vec::new());
+        return out;
     }
     let current: BTreeMap<_, _> = parsed
         .iter()
@@ -1143,8 +1253,6 @@ pub(crate) fn refresh_pending(
     };
     let mut anchors = BTreeMap::new();
     let mut fresh: BTreeMap<String, BTreeMap<Full, Vec<Run>>> = BTreeMap::new();
-    let mut proposals = Vec::new();
-    let mut history = Vec::new();
     for block in pending {
         for p in &block.proposals {
             let Some((doc, section)) = split_section_ref(&p.from) else {
@@ -1240,20 +1348,32 @@ pub(crate) fn refresh_pending(
                 }));
             let own = current.get(&p.from);
             let candidates = rank_candidates(pool.map(|place| place.apart_from(own)), &p.quote);
-            if !candidates.is_empty() && !stays(&p.from, &candidates) {
-                proposals.push(AnchorProposal {
-                    candidates,
-                    ..p.clone()
+            if candidates.is_empty() || stays(&p.from, &candidates) {
+                continue;
+            }
+            let answer = one_answer(graph, p, own, &candidates, current.values());
+            if let Some((to, reworded)) = answer {
+                out.placed.push(Went {
+                    id: p.anchor.clone(),
+                    quote: p.quote.clone(),
+                    from,
+                    to,
+                    reworded,
                 });
-                for op in matches {
-                    if !op.to.is_empty() && !history.contains(&op) {
-                        history.push(op);
-                    }
+                continue;
+            }
+            out.proposals.push(AnchorProposal {
+                candidates,
+                ..p.clone()
+            });
+            for op in matches {
+                if !op.to.is_empty() && !out.history.contains(&op) {
+                    out.history.push(op);
                 }
             }
         }
     }
-    (proposals, history)
+    out
 }
 
 // The document a proposal belongs to: where its best candidate lives.
@@ -1351,6 +1471,11 @@ mod tests {
         plan.proposals.iter().map(|p| p.anchor.as_str()).collect()
     }
 
+    fn reworded_in(plan: &AlignPlan) -> Vec<&str> {
+        let went = plan.placed.iter().filter(|w| w.reworded);
+        went.map(|w| w.id.as_str()).collect()
+    }
+
     #[test]
     fn no_change_is_empty() {
         let before = docs(&[("a.md", &format!("# T\n\n## Cart\n{}\n", BODY_A))]);
@@ -1390,16 +1515,18 @@ mod tests {
     }
 
     #[test]
-    fn moved_and_edited_is_a_fuzzy_move_with_a_proposal() {
+    fn moved_and_edited_is_a_fuzzy_move_that_takes_its_anchors_along() {
         let before = docs(&[(
             "a.md",
             &format!("# T\n\n## Cart\n{}\n\n## Orders\n{}\n", BODY_A, BODY_B),
         )]);
         let edited = BODY_A.replace("fifty", "sixty");
-        let after = docs(&[(
-            "a.md",
-            &format!("# T\n\n## Orders\n{}\n\n## Basket\n{}\n", BODY_B, edited),
-        )]);
+        let after = |more: &str| {
+            docs(&[(
+                "a.md",
+                &format!("# T\n\n## Orders\n{BODY_B}\n\n## Basket\n{edited}\n{more}"),
+            )])
+        };
         let g = graph_with(&[
             ("req:1", "a.md", "/t/cart", "Items stay until checkout."),
             (
@@ -1409,18 +1536,31 @@ mod tests {
                 "A cart may hold up to fifty items at once.",
             ),
         ]);
-        let plan = align(&stored(&before), &after, &g, &Thresholds::default());
+        let find = |after| align(&stored(&before), &after, &g, &Thresholds::default());
+        let basket = "a.md#/t/basket".to_string();
+        let plan = find(after(""));
         let moved = op(&plan, "moved");
         assert_eq!(moved.len(), 1);
-        assert_eq!(moved[0].to, vec!["a.md#/t/basket"]);
+        assert_eq!(moved[0].to, vec![basket.clone()]);
         assert!(plan.exact_moves.is_empty());
-        // The sentence that stands there as it was is no question, the edited one is.
+        // No other section says either sentence, so nobody has to decide.
         assert_eq!(
             places(&plan.placed),
-            [("req:1", "a.md#/t/basket".to_string())]
+            [("req:1", basket.clone()), ("req:2", basket.clone())]
         );
+        assert_eq!(reworded_in(&plan), ["req:2"]);
+        assert!(plan.proposals.is_empty(), "{:?}", plan.proposals);
+        // A second version of the edited one makes it a question.
+        let plan = find(after(
+            "\n## Limits\nA cart may hold up to seventy items at once.\n",
+        ));
+        assert_eq!(places(&plan.placed), [("req:1", basket.clone())]);
         assert_eq!(asked(&plan), ["req:2"]);
         let p2 = &plan.proposals[0];
+        assert_eq!(
+            candidates_of(&plan.proposals, "req:2"),
+            [basket.as_str(), "a.md#/t/limits"]
+        );
         assert!(!p2.candidates[0].quote_locates);
         assert!(p2.candidates[0]
             .nearest
@@ -1685,13 +1825,14 @@ mod tests {
         let both = "a.md#/t/both".to_string();
         assert_eq!(
             places(&plan.placed),
-            [("req:1", both.clone()), ("req:2", both.clone())]
+            [
+                ("req:1", both.clone()),
+                ("req:3", both.clone()),
+                ("req:2", both)
+            ]
         );
-        // The reworded one is still a question, with the whole as its candidate.
-        assert_eq!(asked(&plan), ["req:3"]);
-        let candidate = &plan.proposals[0].candidates[0];
-        assert_eq!(candidate.section, both);
-        assert!(!candidate.quote_locates);
+        assert_eq!(reworded_in(&plan), ["req:3"]);
+        assert!(plan.proposals.is_empty(), "{:?}", plan.proposals);
     }
 
     #[test]
@@ -1848,10 +1989,25 @@ mod tests {
         assert!(plan.proposals.is_empty(), "{:?}", plan.proposals);
         assert!(plan.placed.is_empty(), "{:?}", plan.placed);
 
-        // Said there in other words, it is a question.
+        // Said there in other words, and nowhere else, it goes along.
         let version = "In the agenda the end time comes after the start time.";
+        let agenda = "a.md#/p/agenda".to_string();
         let plan = find(page("An event has a title.", version));
-        assert_eq!(candidates_of(&plan.proposals, "req:1"), ["a.md#/p/agenda"]);
+        assert_eq!(places(&plan.placed), [("req:1", agenda.clone())]);
+        assert_eq!(reworded_in(&plan), ["req:1"]);
+        assert!(plan.proposals.is_empty(), "{:?}", plan.proposals);
+        // Two places that say it are a question.
+        let twice = format!("{version}\n\n## Rules\nThe end time lies after the start time.");
+        let plan = find(page("An event has a title.", &twice));
+        assert!(plan.placed.is_empty(), "{:?}", plan.placed);
+        assert_eq!(
+            candidates_of(&plan.proposals, "req:1"),
+            [agenda.as_str(), "a.md#/p/rules"]
+        );
+        // While its own section says a version of it, the anchor stays there.
+        let own = "The end time of an event is never before the start time.";
+        let plan = find(page(own, version));
+        assert!(plan.placed.is_empty(), "{:?}", plan.placed);
     }
 
     // The cross-document quote search locates whitespace-insensitively, like every
@@ -1917,7 +2073,7 @@ mod tests {
         let after = docs(&[
             (
                 "a.md",
-                "# Queue\n\n## Rule\n\nThe handbook explains it.\n\n## Colors\n\nAmber bronze copper denim gold.\n",
+                "# Queue\n\n## Rule\n\nThe handbook explains it.\n\n## Colors\n\nAmber bronze copper denim gold.\n\n## Metals\n\nAmber bronze copper silver.\n",
             ),
             ("b.md", "# Other\n\nAmber bronze copper denim flax.\n"),
         ]);
@@ -1930,8 +2086,10 @@ mod tests {
         let plan = align(&stored(&before), &after, &graph, &Thresholds::default());
         assert_eq!(plan.proposals.len(), 1);
         let candidates = &plan.proposals[0].candidates;
-        assert_eq!(candidates.len(), 1);
-        assert_eq!(candidates[0].section, "a.md#/queue/colors");
+        assert_eq!(
+            candidates_of(&plan.proposals, "req:1"),
+            ["a.md#/queue/colors", "a.md#/queue/metals"]
+        );
         assert_eq!(candidates[0].similarity, 0.8);
         assert_eq!(
             candidates[0].nearest.as_deref(),
@@ -2070,6 +2228,7 @@ mod tests {
     const QUIET: &str =
         "\n## Quiet hours\nNo reminder fires during quiet hours. Quiet hours are off by default.\n";
     const SAID_ELSEWHERE: &str = " Reminders never fire during quiet hours.";
+    const NIGHT: &str = "\n## Night\nNo reminder ever fires in quiet hours.\n";
 
     fn planner(reminders: &str, rest: &str) -> crate::reconcile::ParsedDocs {
         docs(&[(
@@ -2114,35 +2273,98 @@ mod tests {
             assert_eq!(plan.homeless.len(), 2, "{:?}", plan.homeless);
         }
         // The edit says it there in other words.
+        let reminders = "a.md#/p/reminders";
         let plan = find(planner(SAID_ELSEWHERE, ""));
+        assert_eq!(places(&plan.placed), [("req:1", reminders.to_string())]);
+        assert_eq!(reworded_in(&plan), ["req:1"]);
+        // The other one only shares two words with it, which is no home.
+        assert!(plan.proposals.is_empty(), "{:?}", plan.proposals);
+        assert_eq!(
+            plan.homeless,
+            [("req:2".to_string(), Full::new("a.md", "/p/quiet-hours"))]
+        );
+        // It says it in two sections.
+        let plan = find(planner(SAID_ELSEWHERE, NIGHT));
+        assert!(plan.placed.is_empty(), "{:?}", plan.placed);
         assert_eq!(
             candidates_of(&plan.proposals, "req:1"),
-            ["a.md#/p/reminders"]
+            ["a.md#/p/night", reminders]
         );
-        let nearest = plan.proposals[0].candidates[0].nearest.as_deref();
+        let nearest = plan.proposals[0].candidates[1].nearest.as_deref();
         assert_eq!(nearest, Some("during quiet hours."));
+    }
+
+    // A section that said a version before the edit kept its own facts, so whether the
+    // sentence went there is a question.
+    #[test]
+    fn a_section_that_said_it_before_does_not_take_an_anchor_along() {
+        let said = " Reminders rest during quiet hours.";
+        let (before, g) = (planner(said, QUIET), quiet_facts());
+        let plan = align(
+            &stored(&before),
+            &planner(SAID_ELSEWHERE, ""),
+            &g,
+            &Thresholds::default(),
+        );
+        assert!(plan.placed.is_empty(), "{:?}", plan.placed);
+        assert_eq!(asked(&plan), ["req:1"]);
+    }
+
+    // The words of a deleted section stand in many others. Its sentences went only where one
+    // of them says the same.
+    #[test]
+    fn a_deleted_section_asks_only_about_what_another_one_says() {
+        let list = "The newest update appears first in the list.";
+        let dismiss = "The dismiss button removes the update from the list of this device.";
+        let survive = "Dismissals survive restarts and upgrades of the app.";
+        let before = docs(&[(
+            "a.md",
+            &format!("# T\n\n## News\n{list} {dismiss} {survive}\n\n## Changelog\nIt is planned.\n\n## Alerts\nThe alert of an event shows its name.\n"),
+        )]);
+        let after = docs(&[(
+            "a.md",
+            "# T\n\n## Changelog\nThe newest release appears first in the list. The entry of the device shows its date when the release has one.\n\n## Alerts\nThe alert of the device shows its name when the screen is on. An alert is off by default.\n",
+        )]);
+        let quoted = [
+            ("req:1", "a.md", "/t/news", list),
+            ("req:2", "a.md", "/t/news", dismiss),
+            ("req:3", "a.md", "/t/news", survive),
+        ];
+        let g = graph_with(&quoted);
+        let plan = align(&stored(&before), &after, &g, &Thresholds::default());
+        assert!(plan.proposals.is_empty(), "{:?}", plan.proposals);
+        assert_eq!(
+            places(&plan.placed),
+            [("req:1", "a.md#/t/changelog".into())]
+        );
+        let homeless: Vec<&str> = plan.homeless.iter().map(|(id, _)| id.as_str()).collect();
+        assert_eq!(homeless, ["req:2", "req:3"]);
     }
 
     #[test]
     fn a_later_edit_keeps_the_candidate_an_earlier_one_wrote() {
         let g = quiet_facts();
         let th = Thresholds::default();
-        let first = planner(SAID_ELSEWHERE, "");
+        let first = planner(SAID_ELSEWHERE, NIGHT);
         let plan = align(&stored(&planner("", QUIET)), &first, &g, &th);
         let pending = [DocAlignment {
             doc: "a.md".into(),
             changes: plan.ops,
             proposals: plan.proposals,
         }];
-        let again = |reminders: &str, rest: &str| {
+        let refreshed = |reminders: &str, rest: &str| {
             let now = planner(reminders, rest);
             let edits = align(&stored(&first), &now, &g, &th).ops;
-            refresh_pending(&pending, &stored(&first), &now, &g, &edits).0
+            refresh_pending(&pending, &stored(&first), &now, &g, &edits)
         };
+        let again = |reminders: &str, rest: &str| refreshed(reminders, rest).proposals;
         // An edit elsewhere leaves the proposal as it is.
         let agenda = "\n## Agenda\nThe agenda lists the events by day.\n";
-        let kept = again(SAID_ELSEWHERE, agenda);
-        assert_eq!(candidates_of(&kept, "req:1"), ["a.md#/p/reminders"]);
+        let kept = again(SAID_ELSEWHERE, &format!("{NIGHT}{agenda}"));
+        assert_eq!(
+            candidates_of(&kept, "req:1"),
+            ["a.md#/p/night", "a.md#/p/reminders"]
+        );
         let windows = |proposals: &[AnchorProposal]| -> Vec<(f64, Option<String>)> {
             let all = proposals.iter().flat_map(|p| &p.candidates);
             all.map(|c| (c.similarity, c.nearest.clone())).collect()
@@ -2155,11 +2377,12 @@ mod tests {
             candidates_of(&kept, "req:1"),
             ["a.md#/p/agenda", "a.md#/p/reminders"]
         );
-        assert_eq!(
-            candidates_of(&again("", quiet), "req:1"),
-            ["a.md#/p/agenda"]
-        );
-        assert!(again("", "").is_empty());
+        // With one section left that says it, there is nothing to ask.
+        let left = refreshed("", quiet);
+        assert!(left.proposals.is_empty(), "{:?}", left.proposals);
+        assert_eq!(places(&left.placed), [("req:1", "a.md#/p/agenda".into())]);
+        let left = refreshed("", "");
+        assert!(left.proposals.is_empty() && left.placed.is_empty());
     }
 
     #[test]

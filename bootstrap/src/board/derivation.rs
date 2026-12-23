@@ -344,6 +344,24 @@ impl Board {
         }
     }
 
+    // Whether the release on file covers the goal as this store holds its document and its
+    // graph. Mirrors docs/compiler/control-plane.md#modes-and-releases.
+    pub(crate) fn awaits_release(store: &Store, control: &Control, goal: &Goal) -> bool {
+        match Self::release_stage(&goal.kind) {
+            Some("compile") => {
+                let Some(doc) = target_doc(&goal.target).filter(|_| control.compile == "manual")
+                else {
+                    return false;
+                };
+                let text = store.docs.get(&doc).map(|r| r.content_hash.as_str());
+                let released = control.released.compile.get(&doc).map(String::as_str);
+                released != Some(text.unwrap_or_default())
+            }
+            Some(_) => !control.allows_generation(store.status.generation),
+            None => false,
+        }
+    }
+
     // Derive the board from a store synced against the documents. Every process
     // computes the same board from the same disk state.
     pub fn derive(store: &Store, proj: &Project, control: &Control) -> Board {
@@ -384,32 +402,10 @@ impl Board {
 
         // Manual-mode gating first: a gated goal is blocked on a release, not open,
         // so it neither schedules nor holds a cone.
-        let mut gated: BTreeSet<String> = BTreeSet::new();
-        if control.compile == "manual" {
-            for g in goals.iter().filter(|g| is_open(g)) {
-                if Self::release_stage(&g.kind) != Some("compile") {
-                    continue;
-                }
-                let Some(doc) = target_doc(&g.target) else {
-                    continue;
-                };
-                let current = store
-                    .docs
-                    .get(&doc)
-                    .map(|r| r.content_hash.as_str())
-                    .unwrap_or_default();
-                if control.released.compile.get(&doc).map(String::as_str) != Some(current) {
-                    gated.insert(g.id.clone());
-                }
-            }
-        }
-        if !control.allows_generation(store.status.generation) {
-            for g in goals.iter().filter(|g| is_open(g)) {
-                if Self::release_stage(&g.kind) == Some("generate") {
-                    gated.insert(g.id.clone());
-                }
-            }
-        }
+        let gated: BTreeSet<String> = (goals.iter())
+            .filter(|g| is_open(g) && Self::awaits_release(store, control, g))
+            .map(|g| g.id.clone())
+            .collect();
         for g in goals.iter_mut().filter(|g| gated.contains(&g.id)) {
             let stage = Self::release_stage(&g.kind).expect("gated goal has a release stage");
             g.state = GoalState::Blocked {

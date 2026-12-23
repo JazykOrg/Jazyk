@@ -182,8 +182,8 @@ re-deriving after each → checks → verdict
 - Parse every document into its section tree ([parsing](./parsing.md)), align the trees
   across all documents ([alignment](./alignment.md)), and compute the
   [dirty set](./reconciler.md#dirty-set). A human save that dirtied sections journals an
-  `edit` entry. Text that moved word for word moves its anchors mechanically and journals an
-  `align` entry. Other moves with candidates become
+  `edit` entry. Text that moved to the only section that can have it moves its anchors
+  mechanically and journals an `align` entry. Other moves with candidates become
   proposals for [`place-anchors`](./goals/place-anchors.md). An anchor with no candidate
   follows the stale-source rules.
 - Derive the board. `jazyk compile` prints the summary first:

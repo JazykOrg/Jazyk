@@ -377,8 +377,9 @@ Their semantics:
   [`place-anchors`](./goals/place-anchors.md) session stages both, and so does a
   [conversational edit](./tools.md#conversational-graph-edits). They commit like any
   changeset. The next derivation omits the decided proposals.
-  Text that moved word for word never reaches a session: [alignment](./alignment.md)
-  rewrites its anchors in the store and journals one `align` entry per build.
+  Text that moved to the only section that can have it never reaches a session:
+  [alignment](./alignment.md#what-applies-and-what-is-proposed) rewrites its anchors in the
+  store and journals one `align` entry per build.
 - `edit_doc_prose` rewrites one text run in one document section. It is never staged
   alone: the [dual-write tools](../frontends/acp.md#dual-write-tools) pair it with the
   graph mutation it carries, so the prose and the graph move in one changeset. At apply
@@ -485,6 +486,24 @@ diagnostic makes the overwrite visible to humans. Other open work touching a
 changed node receives a notice on its next reply and at `done`. Notices never
 drop staged work. Goal claims are revalidated on the current candidate graph;
 a previous resolution alone does not refuse a commit.
+
+### A document that changes while a batch is open
+
+A batch commits what it read. Its gates judge the text it opened with, also when the
+document on disk says something else by then.
+
+- The commit leaves the documents alone. It lands the facts and marks each section of the
+  batch as read with the text the batch saw. What somebody wrote since is the next change
+  of that section, so its goal opens again and names only the new lines.
+- Another writer can have taken the newer text into the store before the commit. The
+  section then keeps that text and gets no mark, because nobody read it. The facts of the
+  batch still land. A quote that no longer locates is a stale anchor like any other.
+- A [release](./control-plane.md#modes-and-releases) that covers the text the batch read
+  covers its commit.
+
+A commit once took over the text on disk. A sentence written while a session read its
+section then counted as read, and the graph never learned of it. A build that runs for an
+hour beside somebody who edits the documents loses sentences that way.
 
 ## Validation gates
 

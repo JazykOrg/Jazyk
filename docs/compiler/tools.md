@@ -793,6 +793,8 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
     commit it leaves the status block out, because the loaded set went with the batch. When one is
     refused nothing is committed and no claim under `goals` is taken. The accepted ones stay
     staged, so the next `done` sends only the refused ones again.
+  - `changedSince` says that a document
+    [changed while the batch was open](./graph.md#a-document-that-changes-while-a-batch-is-open).
 - `abandon_goals({reason})`: discard the selected own changeset. Its goals remain
   derivable. Only an identity-only lifecycle receipt remains.
 
@@ -1122,7 +1124,10 @@ The named errors a caller meets beyond the gates:
   reverted.
 - `awaiting-release`: `begin_goals` or a ledger `begin_*` under a `manual` mode with no
   release ([modes and releases](./control-plane.md#modes-and-releases)), or a `begin_goals`
-  that names nothing while changed sections wait for one.
+  that names nothing while changed sections wait for one. A `done` whose release was
+  replaced by one for other text.
+- `work-running`: `release_work` for a generation beside an open graph batch of another
+  stage.
 - `batch-open`: `begin_goals` without `batch` or `goals` on a serving whose open batches
   already hold every ready goal; the error lists the open ids. `await_changes` on a serving
   with an open batch.

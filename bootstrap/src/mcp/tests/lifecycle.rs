@@ -450,6 +450,8 @@ fn done_rechecks_compile_release_for_open_reconcile_batch() {
     }}));
     assert_eq!(refused["error"]["rule"], "awaiting-release", "{refused}");
     assert_eq!(refused["error"]["goals"], json!([goal]));
+    let why = refused["error"]["message"].as_str().unwrap();
+    assert!(why.contains("jazyk release compile"), "{why}");
     assert_eq!(crate::store::read_generation(&out), generation);
     assert!(server.open.lock().unwrap().is_some());
     server.abandon_goals(&json!({"arguments": {"reason":"test"}}));
@@ -1625,6 +1627,123 @@ fn the_writes_that_name_a_refused_entity_wait_for_it() {
     assert_eq!(graph.requirements.len(), 3, "{v}");
     let module = &graph.entities["ent:shopping-cart-module"];
     assert!(module.distinct_from.contains_key("ent:shopping-cart"));
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// The document of the tests below, with one sentence or with two.
+const HOLDS: &str = "A Cart holds items.";
+const EMPTIED: &str = "An abandoned Cart is emptied after a day.";
+const SHOP: &str = "docs/shop.md#/shop";
+
+fn write_shop(dir: &std::path::Path, sentences: &[&str]) {
+    let text = format!("# Shop\n\n{}\n", sentences.join(" "));
+    crate::vfs::write(dir.join("docs/shop.md"), text).unwrap();
+}
+
+// What a batch sends for one sentence of the section.
+fn states(sentence: &str) -> Value {
+    json!({"summary": "read it", "edits": [
+        {"section": SHOP, "coverage": "covered", "justification": "The sentence is recorded.",
+         "entities": [{"name": "Cart", "quote": HOLDS}],
+         "requirements": [{"statement": sentence, "quote": sentence, "entities": ["Cart"]}]}
+    ]})
+}
+
+// A sentence written while its section is open in a batch is the next change. The batch
+// commits what it read under the release it opened with, and its section opens again for the
+// new sentence alone.
+// Mirrors docs/compiler/graph.md#a-document-that-changes-while-a-batch-is-open.
+#[test]
+fn a_batch_commits_what_it_read() {
+    let first = format!("# Shop\n\n{HOLDS}\n");
+    let (dir, project, server) = served("newer-text", &[("docs/shop.md", &first)], &TALK);
+    let out = project.out.clone();
+    let mut control = crate::control::Control::load(&project, &out);
+    control.compile = "manual".into();
+    control.save(&out);
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    call("release_work", json!({"stage": "compile"}));
+    call("begin_goals", json!({}));
+    write_shop(&dir, &[HOLDS, EMPTIED]);
+
+    // The batch keeps its text, so a quote of the new sentence does not stand in it.
+    let v = super::follow_ups::refused(&server, "done", states(EMPTIED));
+    let why = v["staged"]["changedSince"].as_str().unwrap();
+    assert!(
+        why.starts_with("docs/shop.md changed after this batch opened"),
+        "{why}"
+    );
+    let single =
+        json!({"statement": EMPTIED, "section": SHOP, "quote": EMPTIED, "entities": ["Cart"]});
+    let v = super::follow_ups::refused(&server, "upsert_requirement", single);
+    assert_eq!(v["error"]["rule"], "quote-not-found", "{v}");
+    assert_eq!(v["changedSince"], why, "{v}");
+
+    let v = call("done", states(HOLDS));
+    assert_eq!(v["committed"], true, "{v}");
+    let newer = v["changedSince"].as_str().unwrap();
+    assert!(newer.starts_with(SHOP), "{newer}");
+    let next = v["next"].as_str().unwrap();
+    assert!(next.contains("release_work"), "{next}");
+    assert!(!next.contains("reflects the documents"), "{next}");
+    // The mark stands for what the batch saw.
+    let store = Store::load(&out);
+    let read = &store.docs["docs/shop.md"];
+    assert!(!read.sections["/shop"].raw.contains(EMPTIED), "{v}");
+    assert_eq!(read.coverage["/shop"].state, "covered");
+
+    // A release covers the text on disk, also beside an open batch.
+    call("release_work", json!({"stage": "compile"}));
+    let opened = call("begin_goals", json!({}));
+    let asked = opened["instructions"].as_str().unwrap();
+    let new = asked
+        .lines()
+        .find(|line| line.starts_with("- New:"))
+        .unwrap();
+    assert!(new.contains(EMPTIED) && !new.contains(HOLDS), "{asked}");
+    let packed = "An order packs its Cart.";
+    write_shop(&dir, &[HOLDS, EMPTIED, packed]);
+    let v = call("release_work", json!({"stage": "compile"}));
+    assert_eq!(v["released"], "compile", "{v}");
+    let v = super::follow_ups::refused(&server, "release_work", json!({"stage": "generate"}));
+    let why = v["error"]["message"].as_str().unwrap();
+    assert!(why.contains(opened["batch"].as_str().unwrap()), "{why}");
+    let v = call("done", states(EMPTIED));
+    assert!(v["changedSince"].is_string(), "{v}");
+    assert_eq!(v["next"]["goals"][0]["target"], SHOP, "{v}");
+    call("begin_goals", json!({}));
+    let v = call("done", states(packed));
+    assert!(v.get("changedSince").is_none(), "{v}");
+    assert_eq!(v["verdict"], "converged", "{v}");
+    assert_eq!(Store::load(&out).graph.requirements.len(), 3);
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// Another writer can take the newer text into the store first. The facts of the batch land,
+// one whose sentence changed is stale, and the text that nobody read gets no mark.
+// Mirrors docs/compiler/graph.md#a-document-that-changes-while-a-batch-is-open.
+#[test]
+fn a_mark_never_covers_text_that_nobody_read() {
+    let first = format!("# Shop\n\n{HOLDS}\n");
+    let (dir, project, server) = served("newer-store", &[("docs/shop.md", &first)], &TALK);
+    let out = project.out.clone();
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    call("begin_goals", json!({}));
+    write_shop(&dir, &["A Cart holds goods.", EMPTIED]);
+    Store::load(&out).sync_docs(&crate::reconcile::parse_all(&project).0);
+    let v = call("done", states(HOLDS));
+    assert_eq!(v["committed"], true, "{v}");
+    assert!(v["changedSince"].as_str().unwrap().starts_with(SHOP));
+    let store = Store::load(&out);
+    assert_eq!(store.graph.requirements.len(), 1);
+    let read = &store.docs["docs/shop.md"];
+    assert!(read.sections["/shop"].raw.contains(EMPTIED), "{v}");
+    assert!(!read.coverage.contains_key("/shop"), "{v}");
+    let board = crate::board::Board::compute(&project, &out);
+    let goal = board.goal(&format!("g:reconcile-section:{SHOP}")).unwrap();
+    let stale = goal.change["staleAnchors"].to_string();
+    let recorded = store.graph.requirements.keys().next().unwrap();
+    assert!(stale.contains(recorded.as_str()), "{}", goal.change);
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 

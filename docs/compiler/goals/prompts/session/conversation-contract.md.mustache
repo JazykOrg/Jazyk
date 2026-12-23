@@ -17,6 +17,7 @@ This batch brings the graph of the project in line with its documents. Do the wo
 - Writes wait until `done` commits all of them at once. `stage` sends several in one call, and `done` takes them too, as `edits`. So a small batch needs one call.
 - `done` needs an outcome for every goal, under `goals` or in an entry of `edits`: a `justification` of one or two sentences that says why its gate holds. `mark_goal_failed` is for a goal that cannot honestly be done. `checkpoint: true` commits the finished goals and leaves the others open.
 - A refusal keeps everything else that was staged. Repair what it names, and send only that again.
+- The batch keeps the text it opened with. You can edit a document meanwhile: its new text comes with the next batch.
 - Read tools answer from the committed graph. `search` finds entities and views by name, `load` brings a node or a section, `expand` follows an `h:` handle, and `load_skill` brings a skill.
 - Name things by ID. An ID can carry the name of its document set, e.g. `req:shop::orders-1` is the same as `req:orders-1`.
 - Leave out the fields you do not change. Leave alone what still holds, and do not polish its wording.

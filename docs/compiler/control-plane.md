@@ -42,7 +42,10 @@ until a release approves them:
 
 - A `place-anchors` or `reconcile-section` goal is blocked until `released.compile`
   maps its document to the document's current content hash. Editing after a release
-  re-gates exactly that document. A dual write carries the release with it: when
+  re-gates exactly that document. A batch that opened before the edit still commits,
+  because the release covers the text
+  [it read](./graph.md#a-document-that-changes-while-a-batch-is-open). A dual write
+  carries the release with it: when
   `released.compile` maps the document to its hash before the write, the write maps
   it to the hash after, since the commit absorbed the new text and nothing in it
   waits to be read.
@@ -61,7 +64,8 @@ until a release approves them:
   ([binding](../consumers/bind.md#when-binding-runs)).
 - A `derive-criteria` goal gates with generation too. Criteria are the evidence tests
   encode, so they are written when a project generates or binds, not after every edit.
-  Criteria the documents state still enter through extraction, without a release.
+  Criteria the documents state still enter through extraction, without a release. A batch
+  of these goals commits under the release of the generation it opened with.
 - A commit that finishes only criteria and ledger goals (`derive-criteria`, `bind`,
   `generate`, `verify`) carries the release with it: when `released.generate` equals the
   generation before the commit, the commit sets it to the generation after. The approval

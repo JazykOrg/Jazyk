@@ -114,9 +114,11 @@ fn read(store: &Store, gs: &GenSettings) -> Settled {
         .flat_map(|l| l.paths())
         .any(|path| !root.join(path).vis_file());
     let files: BTreeSet<String> = if gone {
-        crate::document_sets::files_under(&root)
-            .into_iter()
-            .collect()
+        let sources: Vec<&[String]> = views
+            .iter()
+            .map(|v| v.project.gen_code.as_slice())
+            .collect();
+        super::files::listed(&root, &sources)
     } else {
         BTreeSet::new()
     };

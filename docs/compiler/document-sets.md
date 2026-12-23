@@ -98,6 +98,12 @@ folder names.
 
 - Exact file paths and globs can be mixed. `!` excludes. Later matches override
   earlier matches, as in current docs matching. Matches are deduplicated.
+- Finding files opens only the folders a pattern can reach. A folder no inclusion
+  reaches stays closed, and so does one a later exclusion takes out whole
+  (`!out/build/**`). Build output beside the documents therefore costs nothing, however
+  many files it holds. The files found are those a look into every folder would find.
+- A folder reached by two paths, through a symlink inside the project, is read once,
+  under a path that a pattern reaches. A symlink loop ends there.
 - The folder picker expands both document and source folders to `path/**`.
   Document folders include opaque files as whole-file inputs. An advanced editor
   exposes the actual patterns and exclusions. A literal path picker escapes glob metacharacters.

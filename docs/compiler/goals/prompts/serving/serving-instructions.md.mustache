@@ -96,6 +96,18 @@ an entry for a section holds {{{known}}}; it does not know {{{unknown}}}. One wr
 <!-- stage-section-goal -->
 no goal of this batch reads {{{section}}}, so there is nothing to mark done. Its goals: {{{goals}}}
 
+<!-- quote-of-newer-text -->
+{{{docs}}} changed after this batch opened, and the batch keeps the text it opened with. When the
+quote is new text, leave this write out and finish with done. The section comes with its new text in
+the next batch.
+
+<!-- newer-text-waits -->
+{{{sections}}} changed after this batch read it. What is new there is work of the next batch
+
+<!-- release-beside-batch -->
+Batch {{{batch}}} is open, and its commit moves the graph that this release would cover. Finish it
+with done, or drop it with abandon_goals, then release.
+
 <!-- compile-incomplete -->
 compilation incomplete: {{{failed}}} failed goal(s) stand; a change on a goal's subject or a human retry from the board reopens it, and jazyk explain <goal> shows the reason
 

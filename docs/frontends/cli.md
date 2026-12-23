@@ -936,7 +936,7 @@ new in ent:calendar: src/calendar/snooze.go
 change against origin/main: 2 sections, 5 source files
 follow-ups: 1 warning, 2 info
   ...
-left for the compiler, nothing for you to do: 2 sections to extract, 1 outdated fact
+waiting for a person: 1 question (jazyk answer lists them)
 ```
 
 An input file with a quote, a named test and its result, a component, and a suggested text:
@@ -969,7 +969,9 @@ is `2`.
 ([reading follow-ups](../compiler/follow-ups.md#reading-follow-ups)). `--all` lists the
 whole project's. A path lists the ones about that document, file, or folder. Answers of a
 person that wait for an agent follow the list, wherever they stand. Questions and proposals
-that wait for a person get a line of their own. Exit `0` whatever it finds.
+that wait for a person get a line of their own. So does what the compiler has left, e.g.
+`left for the compiler, nothing for you to do: 2 sections to extract, 1 outdated fact`
+([background](../compiler/follow-ups.md#background)). Exit `0` whatever it finds.
 With `--strict` it is the gate of a change ([strict check](#strict-check)). A list that a
 severity narrows says how many milder ones it left out, e.g. `follow-ups: only 3 milder
 ones` when nothing else is open.
@@ -980,6 +982,13 @@ ones` when nothing else is open.
 is about changes, or closes an answer somebody acted on
 ([dismissing](../compiler/follow-ups.md#dismissing)). `--undo`
 withdraws the decision and needs no reason. Exit `2` when no open follow-up has the id.
+
+```
+$ jazyk dismiss f:unmapped-code:tools --reason "Scripts for developers, no part of the product."
+dismissed: f:unmapped-code:tools
+recorded in .jazyk/, commit it with your change
+left in the change: nothing
+```
 
 ### jazyk revert
 

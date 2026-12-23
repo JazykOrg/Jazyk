@@ -20,9 +20,12 @@ pub(crate) const CONTRACT: crate::payload::Fragments =
 const LINES: [(&str, &[&str]); 4] = [
     ("moved-here", &["moved here from "]),
     ("moved-away", &["moved away to "]),
-    ("stale", &["stale req:", "stale crit:"]),
+    ("stale", STALE),
     ("lost", &["stale ent:", "attribute "]),
 ];
+
+// How the line of a requirement or a criterion begins that needs a new quote.
+const STALE: &[&str] = &["stale req:", "stale crit:"];
 
 // Whether some goals only read sections and hold little of everything.
 pub fn is_small(store: &Store, goals: &[Goal]) -> bool {
@@ -121,6 +124,9 @@ fn block(store: &Store, goal: &Goal, said: &mut BTreeSet<String>) -> Option<Stri
     let part = store.docs.get(&doc)?.sections.get(&section)?;
     let mut s = format!("\n{}\n\n", BLOCKS.fill("small-goal", &[("id", &goal.id)]));
     let mut line = |text: &str| s.push_str(&format!("- {text}\n"));
+    // A quoted line break would end the item.
+    let folded = |text: &String| text.split_whitespace().collect::<Vec<_>>().join(" ");
+    let left: Vec<String> = goals::left_behind(goal).into_iter().map(folded).collect();
     let news = goals::news(store, &goal.target)?;
     if news.sentences.is_empty() {
         line(BLOCKS.get("small-new-nothing"));
@@ -128,12 +134,15 @@ fn block(store: &Store, goal: &Goal, said: &mut BTreeSet<String>) -> Option<Stri
         line(BLOCKS.get("small-new-whole"));
     } else {
         for sentence in &news.sentences {
-            line(&BLOCKS.fill("small-new", &[("sentence", sentence)]));
+            // A line below shows it beside the quote it stands in for.
+            let shown = format!("nearest now \"{}\"", folded(sentence));
+            let mut stale = (left.iter()).filter(|l| STALE.iter().any(|b| l.starts_with(b)));
+            if !stale.any(|line| line.contains(&shown)) {
+                line(&BLOCKS.fill("small-new", &[("sentence", sentence)]));
+            }
         }
     }
-    for hint in goals::left_behind(goal) {
-        // A quoted line break would end the item.
-        let hint = hint.split_whitespace().collect::<Vec<_>>().join(" ");
+    for hint in left {
         if said.insert(hint.clone()) {
             line(&hint);
         }

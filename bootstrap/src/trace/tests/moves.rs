@@ -476,22 +476,30 @@ fn a_requirement_whose_section_moved_reads_at_the_new_place() {
         assert!(note.starts_with(&there), "{item}");
         let action = item["do"].as_str().unwrap();
         assert!(action.contains("ten minutes before its event"), "{item}");
-        // Under its old title the section only moved, and the next compile takes the
-        // requirement along. Under another one the reply says where the text is now.
+        // The next compile takes the requirement along, under its old title and under another
+        // one. Nothing is left where it was.
         let v = s.trace(json!({}));
-        let stated = |held: &Value| ids(&held["requirements"]);
-        if title == "Reminders" {
-            assert!(v.get("removed").is_none(), "{v}");
-        } else {
-            let removed = &v["removed"][0];
-            assert_eq!(removed["section"], REMINDERS, "{v}");
-            assert_eq!(removed["now"], json!(there), "{v}");
-            assert_eq!(stated(removed), std::slice::from_ref(&req), "{v}");
-        }
+        assert!(v.get("removed").is_none(), "{v}");
         let v = confirm(&s, &item);
         assert_eq!(v["recorded"], json!({"confirmed": 1}), "{v}");
         assert_eq!(status_at(&s), "current");
     }
+}
+
+// Two sections say the sentence in other words, so the next compile asks where its
+// requirement belongs. The reply says where most of the text is.
+#[test]
+fn a_removed_section_names_the_one_that_holds_its_text_now() {
+    let (s, req) = bound("requirement-asked");
+    drop_section(&s);
+    let page = PAGE.replace("# Reminders", "# Alerts");
+    let twice = "\n## Summary\n\nA reminder fires ten minutes before an event.\n";
+    s.write("docs/reminders.md", &format!("{page}{twice}"));
+    let v = s.trace(json!({}));
+    let removed = &v["removed"][0];
+    assert_eq!(removed["section"], REMINDERS, "{v}");
+    assert_eq!(removed["now"], "docs/reminders.md#/alerts", "{v}");
+    assert_eq!(ids(&removed["requirements"]), [req], "{v}");
 }
 
 #[test]

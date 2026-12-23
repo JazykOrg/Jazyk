@@ -563,6 +563,63 @@ fn lists_above<'a>(
     lists
 }
 
+// The names that changed sections lost and that no section of the set says any more, with
+// what still goes by them: an entity, or an attribute of one. The first section that lost a
+// name has it. Mirrors docs/compiler/goals/reconcile-section.md#hints.
+fn unsaid_names<'a>(
+    store: &'a Store,
+    lost: &[(&'a str, Vec<String>)],
+) -> BTreeMap<&'a str, Vec<(&'a str, String)>> {
+    let mut out: BTreeMap<&str, Vec<(&str, String)>> = BTreeMap::new();
+    if lost.iter().all(|(_, lines)| lines.is_empty()) {
+        return out;
+    }
+    let mut owners: BTreeMap<&str, Vec<String>> = BTreeMap::new();
+    for (id, e) in &store.graph.entities {
+        owners.entry(&e.name).or_default().push(id.clone());
+        for a in &e.attributes {
+            let owner = format!("an attribute of {id}");
+            owners.entry(&a.name).or_default().push(owner);
+        }
+    }
+    let mut by_first: BTreeMap<String, Vec<(&str, Vec<String>)>> = BTreeMap::new();
+    for name in owners.keys() {
+        let words = stems(name);
+        if let Some(first) = words.first().cloned() {
+            by_first.entry(first).or_default().push((name, words));
+        }
+    }
+    let said = |text: &str| -> Vec<&str> {
+        let text = stems(text);
+        let starts = (0..text.len()).flat_map(|at| {
+            let names = by_first.get(&text[at]).into_iter().flatten();
+            let rest = &text[at..];
+            names.filter(move |(_, words)| rest.starts_with(words))
+        });
+        starts.map(|(name, _)| *name).collect()
+    };
+    let mut gone: BTreeMap<&str, &str> = BTreeMap::new();
+    for (section, lines) in lost {
+        for name in lines.iter().flat_map(|line| said(line)) {
+            gone.entry(name).or_insert(section);
+        }
+    }
+    let sections = store.docs.values().flat_map(|rec| rec.sections.values());
+    for text in sections.flat_map(|s| [&s.title, &s.raw]) {
+        if gone.is_empty() {
+            break;
+        }
+        for name in said(text) {
+            gone.remove(name);
+        }
+    }
+    for (name, section) in gone {
+        let owners = owners[name].join(" and ");
+        out.entry(section).or_default().push((name, owners));
+    }
+    out
+}
+
 // The words a moved requirement or one of its criteria took from the heading its sentence
 // left, each with the ID whose statement says them: the heading, or the name of an entity
 // that holds it and more. The sentence does not say them, nor one that moved along with it,
@@ -1007,6 +1064,12 @@ impl GoalKind for ReconcileSection {
         let linked = linked_subjects_all(store);
         let names = EntityNames::build(store);
         let mut doc_lines: BTreeMap<String, DocHintLines> = BTreeMap::new();
+        let lost: Vec<(&str, Vec<String>)> = (work.iter())
+            .filter_map(|(full, w)| Some((full, w.dirty.as_ref()?)))
+            .map(|(full, d)| (full.as_str(), str_list(&d["removedLines"])))
+            .collect();
+        let unsaid = unsaid_names(store, &lost);
+        let input_links = std::cell::OnceCell::new();
         let stated_at = std::cell::OnceCell::new();
         let index = || {
             let mut stated_at: BTreeMap<String, Vec<&str>> = BTreeMap::new();
@@ -1021,8 +1084,8 @@ impl GoalKind for ReconcileSection {
             }
             stated_at
         };
-        for (full, w) in work {
-            let Some((doc, sec_ref)) = split_section_ref(&full) else {
+        for (full, w) in &work {
+            let Some((doc, sec_ref)) = split_section_ref(full) else {
                 continue;
             };
             let sec = &store.docs[&doc].sections[&sec_ref];
@@ -1054,8 +1117,7 @@ impl GoalKind for ReconcileSection {
                                 .filter_map(|along| along["anchor"].as_str())
                                 .collect();
                             let from = of(other);
-                            for (words, id) in borrowed_words(store, &anchor, &along, &from, &full)
-                            {
+                            for (words, id) in borrowed_words(store, &anchor, &along, &from, full) {
                                 borrowed.entry(words).or_default().push(id);
                             }
                             let criteria = store.criteria_of(&anchor);
@@ -1085,7 +1147,7 @@ impl GoalKind for ReconcileSection {
                 .iter()
                 .min_by_key(|c| (c.generation, c.mutation))
                 .cloned();
-            let sourced = per_section.get(&full).copied().unwrap_or(0);
+            let sourced = per_section.get(full).copied().unwrap_or(0);
             let mut hints = Vec::new();
             match (&w.dirty, w.unprocessed) {
                 (Some(d), _) => {
@@ -1197,6 +1259,16 @@ impl GoalKind for ReconcileSection {
                 let was = was(Some(s));
                 hints.push(format!("attribute {name} of {id} was quoted {was}"));
             }
+            for (name, owners) in unsaid.get(full.as_str()).into_iter().flatten() {
+                let hint = format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/goals-reconcile_section/unsaid-name.md"
+                    )),
+                    name, owners
+                );
+                hints.push(hint.trim_end().into());
+            }
             // The document-level lines, once per document.
             // Mirrors docs/compiler/goals/reconcile-section.md#what-the-model-sees.
             let lines = doc_lines.entry(doc.clone()).or_insert_with(|| {
@@ -1214,10 +1286,15 @@ impl GoalKind for ReconcileSection {
             hints.push(format!("load {}", full));
             if sec.kind == "blob" {
                 hints.push("Whole-file input: envelope metadata is not prose. Never quote it. Reconcile its role against incoming document context; a covered note names linked requirement IDs.".into());
+                let linking = input_links
+                    .get_or_init(|| crate::input::requirement_links(store))
+                    .get(&doc);
                 hints.push(format!(
                     "linked requirements: {}",
-                    crate::input::requirement_links(store, &doc)
+                    linking
                         .into_iter()
+                        .flatten()
+                        .cloned()
                         .collect::<Vec<_>>()
                         .join(", ")
                 ));
@@ -1238,7 +1315,7 @@ impl GoalKind for ReconcileSection {
                 )),
             };
             hints.push(last.trim_end().into());
-            out.push(build_goal(self, &full, true, change, cause, hints));
+            out.push(build_goal(self, full, true, change, cause, hints));
         }
         out
     }
@@ -1341,6 +1418,8 @@ impl GoalKind for ReconcileSection {
             "it describes content or appearance, not behavior",
             "it is not a requirement on the system",
         ];
+        // The requirements that link each whole-file input, once the batch is written.
+        let input_links = std::cell::OnceCell::new();
         for op in staged {
             match op {
                 Op::SetCoverage {
@@ -1350,7 +1429,11 @@ impl GoalKind for ReconcileSection {
                     note,
                 } => {
                     if crate::input::is_blob(store, doc, section) {
-                        let linked = crate::input::staged_requirement_links(store, doc, staged);
+                        let linked = input_links
+                            .get_or_init(|| crate::input::staged_requirement_links(store, staged))
+                            .get(doc)
+                            .cloned()
+                            .unwrap_or_default();
                         let note = note.as_deref().unwrap_or("");
                         if note.trim().is_empty() {
                             out.push(Violation::new(

@@ -842,7 +842,15 @@ pub(crate) fn unclaimed_in(
     // Docs are source, never unclaimed implementation.
     let docs: BTreeSet<std::path::PathBuf> = proj.doc_files().into_iter().collect();
     let mut all: Vec<std::path::PathBuf> = Vec::new();
-    collect_code_files(&gs.deliverable, out_dir, &mut all);
+    // What the source patterns do not reach is not looked at.
+    let reached = |dir: &Path| {
+        gs.code.is_empty()
+            || dir.strip_prefix(&gs.deliverable).is_ok_and(|rel| {
+                let rel = rel.to_string_lossy().replace('\\', "/");
+                crate::document_sets::reaches_into(&gs.code, &rel)
+            })
+    };
+    collect_code_files(&gs.deliverable, out_dir, &reached, &mut all);
     let mut out: Vec<String> = Vec::new();
     for f in all {
         if docs.contains(&f) {
@@ -877,7 +885,12 @@ pub(crate) fn unclaimed_in(
     out
 }
 
-fn collect_code_files(dir: &Path, out_dir: &Path, out: &mut Vec<std::path::PathBuf>) {
+fn collect_code_files(
+    dir: &Path,
+    out_dir: &Path,
+    reached: &dyn Fn(&Path) -> bool,
+    out: &mut Vec<std::path::PathBuf>,
+) {
     let Ok(entries) = crate::vfs::read_dir(dir) else {
         return;
     };
@@ -893,10 +906,10 @@ fn collect_code_files(dir: &Path, out_dir: &Path, out: &mut Vec<std::path::PathB
             continue;
         }
         if p.vis_dir() {
-            if name == "target" || name == "node_modules" || crate::vfs::is_symlink(&p) {
+            if name == "target" || name == "node_modules" || e.is_link() || !reached(&p) {
                 continue;
             }
-            collect_code_files(&p, out_dir, out);
+            collect_code_files(&p, out_dir, reached, out);
         } else {
             out.push(p);
         }
@@ -1082,7 +1095,7 @@ mod tests {
         std::fs::write(root.join("src/lib.rs"), "fn a() {}").unwrap();
         std::os::unix::fs::symlink(&root, root.join("src/loop")).unwrap();
         let mut out = Vec::new();
-        collect_code_files(&root, &root.join(".jazyk"), &mut out);
+        collect_code_files(&root, &root.join(".jazyk"), &|_| true, &mut out);
         assert_eq!(out, vec![root.join("src/lib.rs")]);
         let _ = std::fs::remove_dir_all(&root);
     }

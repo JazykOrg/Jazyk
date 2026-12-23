@@ -390,8 +390,20 @@ impl Workspace {
         p
     }
 
+    // Every file of the project, in no set or in one: what a change of the patterns can
+    // reach. The files of the sets as they stand are `selected_files`.
     pub fn files(&self) -> Vec<String> {
         files_under(&self.root)
+    }
+
+    // The files some set selects, as a document or as source.
+    pub fn selected_files(&self) -> Vec<String> {
+        let lists: Vec<&[String]> = self
+            .sets
+            .iter()
+            .flat_map(|s| [s.docs.as_slice(), s.source.as_slice()])
+            .collect();
+        files_matching(&self.root, &lists)
     }
 
     pub fn memberships(&self, path: &str) -> Vec<Value> {
@@ -406,7 +418,7 @@ impl Workspace {
     }
 
     pub fn summary(&self) -> Value {
-        let files = self.files();
+        let files = self.selected_files();
         let sets: Vec<Value> = self
             .sets
             .iter()
@@ -462,6 +474,7 @@ impl Workspace {
             .filter(|pattern| {
                 !pattern.starts_with('!')
                     && !files.iter().any(|f| crate::project::glob_match(pattern, f))
+                    && !matches_a_file(&self.root, pattern)
             })
             .map(|pattern| format!("No files match {}", pattern))
             .collect();
@@ -1029,58 +1042,158 @@ fn resolve_role_edits(
     Ok(adjustments)
 }
 
-// Every eligible file under the project, project-relative, sorted. A full walk with
-// a canonicalize per entry: call it when the files are needed, never per request.
+// Every eligible file under the project, project-relative, sorted. It opens every folder,
+// build output included: `files_matching` lists what patterns select.
 pub fn files_under(root: &Path) -> Vec<String> {
-    let mut files = Vec::new();
-    let canonical_root = root.vcanonicalize().unwrap_or_else(|_| root.to_path_buf());
-    walk(
-        root,
-        &canonical_root,
-        root,
-        &mut BTreeSet::new(),
-        &mut files,
-    );
-    files.sort();
-    files.dedup();
-    files
+    listed(root, usize::MAX, &|_| true, &|_| true)
 }
 
-fn walk(
-    root: &Path,
-    canonical_root: &Path,
-    dir: &Path,
-    seen: &mut BTreeSet<PathBuf>,
-    files: &mut Vec<String>,
-) {
-    let Ok(canonical) = dir.vcanonicalize() else {
-        return;
-    };
-    if !canonical.starts_with(canonical_root) || !seen.insert(canonical) {
-        return;
-    }
-    if dir != root && dir.join(CONFIG).vexists() {
-        return;
-    }
-    let Ok(entries) = crate::vfs::read_dir(dir) else {
-        return;
-    };
-    for entry in entries.flatten() {
-        let path = entry.path();
-        let Ok(relative) = path.strip_prefix(root) else {
-            continue;
-        };
-        let relative = relative.to_string_lossy().replace('\\', "/");
-        if !eligible(&relative) {
-            continue;
+// The files at least one of the pattern lists selects, project-relative, sorted. A folder
+// none of the lists reaches stays closed.
+// Mirrors docs/compiler/document-sets.md#matching-and-file-roles.
+pub fn files_matching(root: &Path, lists: &[&[String]]) -> Vec<String> {
+    listed(
+        root,
+        usize::MAX,
+        &|folder| lists.iter().any(|patterns| reaches_into(patterns, folder)),
+        &|file| lists.iter().any(|patterns| included(patterns, file)),
+    )
+}
+
+fn matches_a_file(root: &Path, pattern: &str) -> bool {
+    !listed(root, 1, &|folder| may_match_in(pattern, folder), &|file| {
+        crate::project::glob_match(pattern, file)
+    })
+    .is_empty()
+}
+
+// Whether a pattern list can select a file somewhere in a folder. It may say so of a folder
+// that holds none, and never misses one that does.
+pub(crate) fn reaches_into(patterns: &[String], folder: &str) -> bool {
+    let mut excluded = false;
+    for pattern in patterns.iter().rev() {
+        match pattern.strip_prefix('!') {
+            Some(p) => excluded |= takes_whole(p, folder),
+            // An exclusion with a wildcard leaves out the agent instructions a pattern names.
+            None if (!excluded || agent_instructions(pattern)) && may_match_in(pattern, folder) => {
+                return true
+            }
+            None => {}
         }
-        if path.vis_dir() {
-            walk(root, canonical_root, &path, seen, files);
-        } else if path
-            .vcanonicalize()
-            .is_ok_and(|p| p.starts_with(canonical_root))
-        {
-            files.push(relative);
+    }
+    false
+}
+
+// Whether a pattern of the form `head/**` matches everything in a folder: its head matches
+// the folder or one around it.
+fn takes_whole(pattern: &str, folder: &str) -> bool {
+    pattern == "**"
+        || pattern.strip_suffix("/**").is_some_and(|head| {
+            folder
+                .match_indices('/')
+                .map(|(end, _)| &folder[..end])
+                .chain([folder])
+                .any(|around| crate::project::glob_match(head, around))
+        })
+}
+
+// Whether a pattern can match a path in a folder. The two are compared part by part, as far
+// as both go. A part that can span folders (`**`, `{a/b,c}`) can match anything.
+fn may_match_in(pattern: &str, folder: &str) -> bool {
+    let mut parts = pattern.split('/');
+    for name in folder.split('/') {
+        match parts.next() {
+            None => return false,
+            Some(part) if part.contains("**") || part.contains(['{', '}', '[', ']', '\\']) => {
+                return true
+            }
+            Some(part) if !crate::project::glob_match(part, name) => return false,
+            Some(_) => {}
+        }
+    }
+    parts.next().is_some()
+}
+
+fn listed(
+    root: &Path,
+    most: usize,
+    enter: &dyn Fn(&str) -> bool,
+    take: &dyn Fn(&str) -> bool,
+) -> Vec<String> {
+    let Ok(canonical_root) = root.vcanonicalize() else {
+        return Vec::new();
+    };
+    let mut walk = Walk {
+        root,
+        canonical_root: canonical_root.clone(),
+        most,
+        enter,
+        take,
+        seen: BTreeSet::new(),
+        files: Vec::new(),
+    };
+    walk.folder(root, canonical_root);
+    walk.files.sort();
+    walk.files.dedup();
+    walk.files
+}
+
+struct Walk<'a> {
+    root: &'a Path,
+    canonical_root: PathBuf,
+    // The walk ends with this many files.
+    most: usize,
+    enter: &'a dyn Fn(&str) -> bool,
+    take: &'a dyn Fn(&str) -> bool,
+    seen: BTreeSet<PathBuf>,
+    files: Vec<String>,
+}
+
+impl Walk<'_> {
+    // `real` is where the folder is once its links resolve.
+    fn folder(&mut self, folder: &Path, real: PathBuf) {
+        if !real.starts_with(&self.canonical_root) || !self.seen.insert(real.clone()) {
+            return;
+        }
+        if folder != self.root && folder.join(CONFIG).vexists() {
+            return;
+        }
+        let Ok(entries) = crate::vfs::read_dir(folder) else {
+            return;
+        };
+        for entry in entries.flatten() {
+            if self.files.len() >= self.most {
+                return;
+            }
+            let path = entry.path();
+            let Ok(relative) = path.strip_prefix(self.root) else {
+                continue;
+            };
+            let relative = relative.to_string_lossy().replace('\\', "/");
+            if !eligible(&relative) {
+                continue;
+            }
+            let is_dir = match entry.is_link() {
+                true => path.vis_dir(),
+                false => entry.is_dir(),
+            };
+            let wanted = match is_dir {
+                true => (self.enter)(&relative),
+                false => (self.take)(&relative),
+            };
+            if !wanted {
+                continue;
+            }
+            // Only a link leads somewhere else than where it stands.
+            let real = match entry.is_link() {
+                true => path.vcanonicalize(),
+                false => Ok(real.join(entry.file_name())),
+            };
+            match real {
+                Ok(real) if is_dir => self.folder(&path, real),
+                Ok(real) if real.starts_with(&self.canonical_root) => self.files.push(relative),
+                _ => {}
+            }
         }
     }
 }
@@ -1586,6 +1699,8 @@ pub(crate) fn contained_relative_with_policy(
 
 #[cfg(test)]
 mod symlink_tests;
+#[cfg(all(test, not(target_arch = "wasm32")))]
+mod walk_tests;
 
 #[cfg(test)]
 mod tests {

@@ -98,8 +98,9 @@ is never stored.
 - `code-changed` asks nobody to record anything. Code changes without a change of intent
   all the time. While the edit belongs to [the change](#the-change), one `info` per edited
   file names the other sections it implements and their tests. An older edit opens nothing,
-  so a clean tree can show the status without a follow-up. The command line adds `(nothing
-  to do)` to it.
+  so a clean tree can show the status without a follow-up. The command line prints
+  `current (code edited since, nothing to record)` for it. Agents read the bare name as a
+  request to confirm the link.
 - Editing a linked test file alone leaves the link `current`. In a link that names tests
   only, the tests are the implementing files.
 - A named test that its file no longer contains is gone. `trace` shows `gone` as its
@@ -428,10 +429,7 @@ followUps:
       note: "changed, and no link or component says what for: AttendeePicker.kt"
       do: link the section each file implements, or map the folder to a component
   more: 3
-background:
-  note: left for the compiler, which runs when somebody starts it and also looks for contradictions; nothing for you to do
-  unextracted: 2
-  outdated: 1
+background: {human: 1}
 ```
 
 - `top` lists at most eight follow-ups of the change, the most severe first. `more` counts
@@ -448,6 +446,9 @@ background:
   the design text still describes them. A new file that no component owns is not in it.
 - `answered` counts the answers of a person outside the change that wait for an agent
   ([questions in sync](#questions-in-sync)).
+- `background` counts the questions and ratifications that wait for a person. What the
+  compiler has left ([background](./follow-ups.md#background)) stays out. It asks nothing of
+  the agent, and it stood under every reply while nothing about it changed.
 
 Some follow-ups group what one edit left open, so a large change stays readable:
 

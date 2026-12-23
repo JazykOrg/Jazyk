@@ -33,9 +33,10 @@ Staleness is computed, never judged:
   - section that only lost sentences to others → not dirty
     ([what applies](./alignment.md#what-applies-and-what-is-proposed)),
   - edited, split, merged, or removed section → dirty where it still exists. The anchors
-    whose sentence moved word for word move with it, the others are relocated to their best
-    candidate as proposals for the [`place-anchors` goal](./goals/place-anchors.md), and
-    anchors with no candidate become stale anchors.
+    whose sentence moved to the only section that can have it move with it, the others are
+    relocated to their best candidate as proposals for the
+    [`place-anchors` goal](./goals/place-anchors.md), and anchors with no candidate become
+    stale anchors.
 - Anchors whose quote fails to locate in their section on disk join the stale anchors of
   their document.
 - Map dirty sections to affected graph nodes through mentions and requirement sources.
@@ -91,8 +92,9 @@ for real, or by the serving's `done` before its commit. A read-only
 command never moves the graph. The graph
 never stores goals, so it cannot grow with them. A derivation builds its
 [derived indices](./graph.md#derived-data) (document order, parent to children, entity
-to requirements, the referrer index of the cone walk) once from the store and reads them
-for every goal; it stores none of them.
+to requirements, the referrer index of the cone walk, the requirements that link each
+whole-file input) once from the store and reads them for every goal; it stores none of
+them.
 
 E.g.:
 

@@ -23,9 +23,10 @@ The board derives placement goals from pending alignment evidence
 ([what needs building](../graph.md#what-needs-building)). Alignment compares the
 stored sections with the current document and records a proposal when an anchor may
 belong to another section. A sentence that was edited within its section opens no
-placement goal, because the section's own goal re-records it. A sentence that moved word
-for word opens none either, because alignment moves its anchor. Store evidence in
-[`graph/alignment.yaml`](../jazyk-folder.md#graphalignmentyaml). Later edits
+placement goal, because the section's own goal re-records it. A sentence that moved opens
+none either while only one section can have it, because
+[alignment moves its anchor](../alignment.md#what-applies-and-what-is-proposed). Store
+evidence in [`graph/alignment.yaml`](../jazyk-folder.md#graphalignmentyaml). Later edits
 refresh candidates from the current sections. The `alignment-pending` finding
 counts the proposals, and the goal's `change` carries the proposals for its
 document. An anchor with no candidate follows the ordinary stale-source rules.

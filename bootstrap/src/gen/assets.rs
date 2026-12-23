@@ -139,6 +139,17 @@ fn quotes<'a>(store: &'a Store, id: &'a str, rids: &[String]) -> Vec<(&'a str, &
             }
         }
     }
+    // The criteria of the requirements asked for, read in one pass over the graph.
+    let wanted: BTreeSet<&str> = rids.iter().map(String::as_str).collect();
+    let mut criteria: BTreeMap<&str, Vec<_>> = BTreeMap::new();
+    if !wanted.is_empty() {
+        for entry in &store.graph.criteria {
+            let requirement = store.resolve_id(&entry.1.requirement);
+            if wanted.contains(requirement) {
+                criteria.entry(requirement).or_default().push(entry);
+            }
+        }
+    }
     for rid in rids {
         let Some((rid, requirement)) = store.graph.requirements.get_key_value(rid) else {
             continue;
@@ -146,10 +157,7 @@ fn quotes<'a>(store: &'a Store, id: &'a str, rids: &[String]) -> Vec<(&'a str, &
         if let Some(ProvenanceRef::Quote(source)) = requirement.provenance() {
             out.push((rid.as_str(), source));
         }
-        for (cid, criterion) in &store.graph.criteria {
-            if store.resolve_id(&criterion.requirement) != rid {
-                continue;
-            }
+        for (cid, criterion) in criteria.get(rid.as_str()).into_iter().flatten().copied() {
             if !criterion.entities.is_empty()
                 && !criterion
                     .entities

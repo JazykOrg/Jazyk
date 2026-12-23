@@ -645,9 +645,22 @@ Checked on the branch on 2026-12-22:
 - Scale: on the same clone (3,600 requirements) `trace` answers in 1.2 s, `follow-ups` in
   1.5 s, and `sync --dry-run` in 1.7 s. `jazyk status` takes 4.1 s, where release 0.2.3 takes
   10.8 s.
+- A project whose compiling had stopped, measured on a copy with 8,344 files, 295 prompts,
+  and 1,229 sections, of which 4% are extracted. Its graph held 72 placement questions over
+  twelve documents, in front of every other goal. Release 0.2.3 takes 61 s for `jazyk status`
+  and 84 s to open the first of twelve batches that only ask for placements. Now `status`
+  takes 3.3 to 4.4 s, also beside 100,000 more files of build output, and after 7 s a batch is
+  open that reads changed sections. No question is left: six facts moved to the one section
+  that says their sentence, sixty stay with their section, whose own goal reads it again, and
+  six belong to sections that are gone.
 - A compile by an agent over MCP: 12 sections from nothing took 153 s and about 100 calls in
   round 4, and 92 to 113 s and at most 20 tool uses since. Bringing five changed sections up
   to date took 139 s and 25 tool uses in round 7, and 67 s and 15 in round 8.
+- A new module with its design section, code, tests, links, and graph took 77 s, 196 s, 92 s,
+  and 85 s in rounds 16 to 19. Six requests in a row in one project took 167 s, 19 s, 42 s,
+  33 s, 29 s, and 66 s in round 19. The first five changed documents and code and left the
+  graph alone, and the last one brought it up to date over their five commits. A compile that
+  waits is cheap to catch up with, which is what the plan set out to show.
 - Removing a feature from the documents, code, tests, and graph of a compiled project took
   110 s in round 9, 404 s in round 10, and 97 s in round 11. The graph part of round 11 was
   three batches. A replay with the rules of today needs one and ends with the same graph.
@@ -655,8 +668,9 @@ Checked on the branch on 2026-12-22:
   changed documents, alignment asked for thirteen placements before and asks for none now. A
   page split took 115 s in round 12 and 83 s in round 13.
 - The reply that opens a batch after a small edit, with the extraction method it asked for,
-  was about 56,000 characters in round 14. The same edit opens with 12,000 now, and one that
-  adds a sentence with 23,000. The prompts of a build differ from round 16 by one clause.
+  was about 56,000 characters in round 14. The rule that moved to another plan in that round
+  opens with 8,300 now, a new module with 11,400, and a feature over two documents with
+  14,800. The prompts of a build differ from round 16 by one clause.
 - Each release binary of these rounds was compared with the one before it on 34 to 42 sample
   projects. Every difference in what `status`, `trace`, and `follow-ups` print was intended.
 - No build with a model of its own was measured. The new order of background work is covered
@@ -685,11 +699,21 @@ round 2 on, `AGENTS.md` was the only text that told them about the loop.
 | 14 | Two: gather the defaults of a page in one section, and move a rule from one plan to the other | 61 s and 17 tool uses, 69 s and 18. Both converged and kept every id. A section that had only lost sentences was read again. A batch without new text brought the whole extraction method. A statement kept the words of its old heading | A section that only lost sentences stays read, a batch with nothing new has a short contract, and a hint names the words that came from the old heading |
 | 15 | Two: the same two requests, from the same commits | 46 s and 9 tool uses, 48 s and 12. The one refusal was right. Links on whole sections read as changed although nothing new stood there, and the moved text had no link in its new place | Links on text that only gave sentences away are confirmed with the change, moved text offers the files of the link it left, and `confirm: change` names what it left out |
 | 16 | Three at once: the same two requests, and a module and a design section for one feature | 44 s and 8 tool uses, 40 s and 10, 77 s and 18. All converged without a refused call. A concept answered for the module of the same name. A confirmation named the older edits it covered only afterwards. One new sentence still asked for 25,000 characters of method | A component keeps the name it was given, older edits are named before the confirmation, hints name the criteria that came along and the list a new section is missing from, and a batch in a conversation opens lightly |
+| 17 | Three at once: the plan swap and the module of round 16 again, and a feature over two documents of a compiled project | 40 s and 10 tool uses, 196 s and 16, 205 s and 20. All right and converged. The graph took 26 s and 24 s of the last two, and the rest was the agent's own work and a shell that hung for 120 s. All three wanted only the parts of the contract that fit their batch. Entities, requirements, and the diff came twice, and counts of the same thing differed | A small batch that says each thing once, one batch for an edit over several documents, counts that mean the same everywhere, and a mention that goes along with its requirement |
+| 18 | The same three requests at once, from the same commits | 49 s and 10 tool uses, 92 s and 16, 61 s and 11. Each graph took one batch and one or two calls of `done`, the one over two documents 13 s. One entity name was refused, and the three writes that named it read as three more mistakes. A mapping sent with `--input` had the wrong field, and no example showed the right one | A contract in parts, writes that wait for a refused entity, a `done` reply that says the state alone, and an example for `--input` |
+| 19 | Two at once: the module of round 16 again, and six requests in a row in one project. Only the last one named Jazyk | 85 s and 20 tool uses. The six took 167 s and 10 tool uses, 19 s and 3, 42 s and 4, 33 s and 4, 29 s and 3, and 66 s and 7 for the graph over five commits. Documents, code, tests, and links were in step after each one, and the graph was right at the end. A sentence that was reworded on its way needed a batch of its own. One agent gave a batch up because it did not know whether a document may change while one is open | A batch commits the text it read, a reworded sentence with one home goes along, a changed sentence stands once in a batch, and `sync` no longer repeats what the compiler has left |
 
 Round 4 also explained a compilation that stops without a word. When changed sections
 waited for a release, `goals` and `jazyk status` reported `converged` and `clean`, so an
 agent had nothing left to do. Release 0.2.3 does the same. A project left in that state
 repairs itself: the new binary reports the unread sections, and the next build reads them.
+
+Round 19 led to a second way to a false `converged`. Since 12 November a commit read the
+documents from disk again. A sentence written into a section while a batch was reading it got
+the mark of that batch: no goal, no follow-up, and nothing of it in the graph. Release 0.2.3
+does this too. It concerns every project whose documents change while a build runs. Where it
+happened before, the graph cannot tell, because the mark looks like any other. A build reads
+the whole section again after its next edit.
 
 ## Decision log
 
@@ -879,3 +903,33 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
     `begin_goals` (a client can ask a person about it), a `done` call filled in beforehand (it
     would push one requirement per sentence), and a shorter reply when a skill is read (clients
     that do not refresh their list of tools need it).
+99. A batch commits the text it read. Its gates and marks are about that text, and what
+    somebody wrote meanwhile is the next change of its section. Following the documents
+    instead would change the text under an agent that has already read it. `changedSince`
+    names the documents.
+100. A sentence that was reworded on its way takes its facts along when one section only can
+    have it. The question had one possible answer, and the goal of that section asks for the
+    new quote anyway.
+101. A section goal names a name that the documents gave up. It is a hint and no gate, because
+    a thing can keep its name.
+102. A changed sentence stands once in a small batch, beside the quote it stands in for.
+103. `sync` leaves out what the compiler has left. The line stood under every reply and asked
+    for nothing. `follow_ups` and `jazyk status` still count it.
+104. Considered and not done, from the wishes of round 19: a hint that the users of a new
+    module are not stated (a statement of the module above or a link says it), a note when a
+    test changed and its recorded result went with it (the test shows without a result), one
+    answer for several links whose text changed (each answer stands for a look at the code),
+    and a refusal of a quote that is only part of its sentence (a long sentence can hold two
+    facts).
+105. Finding the files of a set opens only the folders its patterns can reach. The project
+    whose compiling had stopped holds 1.8 million files, most of them build output that its
+    settings exclude, and every command looked at each of them.
+106. The requirements that link each whole-file input are read once per derivation. That
+    project has 295 prompts, and each of them went through all requirements.
+107. A section is offered for a placement only when it says a version of the sentence, also
+    when the sentence lost its section. One deleted section asked for eighteen placements over
+    words such as `its` and `when`.
+108. A stored placement question with one possible answer is answered by the next edit. The
+    rules that ask less help a new edit only, and that project had its 72 questions already.
+109. A placement goal shows its evidence once in a conversation, in the instructions. It stood
+    there and in the row of the goal, and an opening with 29 questions had 230,000 characters.

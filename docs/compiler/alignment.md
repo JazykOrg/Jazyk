@@ -95,12 +95,14 @@ it is placed. For every anchor in an old section that is not `unchanged`:
   have moved into text the edit wrote. So windows are taken over the matched sections,
   over the anchor's own section, and in the other sections of the old section's document
   over the sentences the edit added or changed,
-- while the anchor's own section stands, another section without a hit is a candidate only
-  when one of these sentences is a version of the quote: the two share at least half of
-  their telling words, the [measure of the trace](./trace.md#status). Common words such as
-  `the` and words of one or two letters tell nothing. An agent once had to place "The end
-  time is after the start time." because a changed sentence elsewhere shared `the`, `is`,
-  and `time` with it,
+- a section without a hit is a candidate only when one of these sentences is a version of
+  the quote: the two share at least half of their telling words, the
+  [measure of the trace](./trace.md#status). Common words such as `the` and words of one or
+  two letters tell nothing. An agent once had to place "The end time is after the start
+  time." because a changed sentence elsewhere shared `the`, `is`, and `time` with it. The
+  anchor's own section needs no version. Once that section is gone, the sections it was
+  matched with need none either. One deleted section once asked for eighteen placements,
+  over words such as `its` and `when` in sections that the same edit had changed,
 - everywhere else only a quote hit counts. A fuzzy window in text that stood there
   before, or in an unrelated document, is noise, and scoring every section of every
   document against every anchor is a cost with no signal behind it. The removal of one
@@ -149,6 +151,20 @@ or `homeless`.
     sections can have traded values, e.g. "The limit is 5." and "The limit is 10."
   - The quote has fewer than three telling words (`alignment-telling-words`), e.g.
     "Default: 10 minutes." It can stand anywhere by chance.
+- A sentence that was reworded on its way takes its anchor along when only one section can
+  have it. No section holds the quote word for word, the anchor's own section says no version
+  of it any more, and the edit wrote a [version](./trace.md#status) of it into exactly one
+  section. The anchor moves to that section in the same `align` entry, and nobody is asked.
+  The quote is stale there. The section's own goal re-records it, with the `nearest` text
+  beside it ([hints](./goals/reconcile-section.md#hints)). A placement would ask a question
+  with one possible answer, and that goal asks for the new quote anyway. An agent that
+  reworded one sentence while it moved it once needed a batch of its own before it could read
+  the page. Alignment looks in the anchor's document and in the documents its section was
+  matched in. Three cases stay a proposal:
+  - Several sections say a version of it now.
+  - The section said a version of it before the edit. Its own facts can stand for the
+    sentence there.
+  - The quote has fewer than three telling words.
 - A section that only lost sentences to other sections stays read. Each sentence it lost
   stands word for word in a section that the edit wrote it into, no other section had it
   before, and the rest of the text is as it was. The section keeps its coverage and is not
@@ -172,9 +188,10 @@ or `homeless`.
   another section holds word for word is the exception: the sentence can have moved there.
   Two quotes that had each gained a clause once cost an agent a
   placement batch of its own before it could read the first changed section.
-- Every other relocation is a proposal: an anchor that another section fits better than its
-  own, and the reworded sentences of a `split` or `merged` section, of a fuzzy `moved`
-  section with another title, and of a `deleted` section, each with at least one candidate.
+- Every other relocation with at least one candidate is a proposal. It is one of the cases
+  above, an anchor whose own section still says a version of the quote while another section
+  fits it better, or a quote whose section is gone and whose matched sections only share
+  some words with it.
   The section itself is dirty by its hash, as always; the proposal concerns where the anchor
   belongs and whether its statement must be re-judged.
 - A homeless anchor with no candidate stays stale while its old section exists.
@@ -198,8 +215,23 @@ anywhere join them. The old location, quote and historical excerpt stay fixed.
 An anchor that locates again at its old reference clears its proposal, and so does
 one that fits its own section best again. A fresh search with no candidate clears
 protection and ordinary stale-source rules apply.
-Placement or orphaning clears the exact decided source. Pending sources require
-an explicit placement even when a candidate section moves mechanically again.
+Placement or orphaning clears the exact decided source.
+
+A question that has one possible answer by then is answered in the same step. Its anchor
+moves like [any sentence that moved](#what-applies-and-what-is-proposed), and what quotes
+the sentence [goes along](#what-goes-along). All of this holds:
+
+- The quote has at least three telling words, and the anchor's own section says no version
+  of it any more.
+- Exactly one section holds the quote word for word. Or none does, and exactly one section
+  says a version of it, in the anchor's document and in those of its candidates. That one is
+  a candidate.
+- No other anchor in that section quotes a version of it. What stood there before the edit
+  that asked is not known any more, so a fact of its own can stand for the sentence.
+
+A version before these rules once left 72 questions in a project, in front of all its other
+work. Any other pending source requires an explicit placement, even when a candidate
+section moves mechanically again.
 
 A placement is about one source of one node, and it goes when that source goes:
 
@@ -219,7 +251,7 @@ A criterion's `source`, a quoted attribute, and a diagnostic about a section are
 of their own. A placement never asks about them.
 
 - An exact move, a rename, and a carried move take them to the new reference. A sentence
-  that moved word for word takes them to its section.
+  that moved takes them to its section, word for word or reworded.
 - A criterion or an attribute that quotes the same sentence as its requirement follows the
   requirement: to its placement and to its new quote. Nearly every criterion of a real
   project does. When the same edit changes the requirement's `statement`, a criterion it

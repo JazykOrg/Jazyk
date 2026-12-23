@@ -622,7 +622,6 @@ Requirements here: none
 
 ### g:reconcile-section:plan.md#/planner/reminders
 
-- New: "A reminder fires five minutes before its event starts."
 - stale req:lead "A reminder fires ten minutes before its event starts." was quoted "A reminder fires ten minutes before its event starts.", nearest now "A reminder fires five minutes before its event starts."; the same sentence: crit:lead
 
 Text under "Reminders":
@@ -721,6 +720,29 @@ fn a_small_batch_explains_what_its_goals_hold() {
         ..Default::default()
     };
     assert_eq!(contract(&text, &mut read), READ);
+}
+
+// A changed sentence stands beside the quote it replaces. Without a requirement or a
+// criterion to renew, somebody still has to record it, so it is listed as new.
+// Mirrors docs/frontends/mcp.md#a-small-batch.
+#[test]
+fn a_changed_sentence_that_no_requirement_quotes_is_listed_as_new() {
+    let later = SPAN.replace(" to ", " until ");
+    let opened = |keep: bool| {
+        let mut s = read_planner();
+        if !keep {
+            s.graph.requirements.remove("req:span");
+        }
+        s.sync_docs(&parsed(&[("plan.md", &PLAN.replace(SPAN, &later))]));
+        small_batch(&s, &mut Default::default())
+    };
+    let new = format!("- New: \"{later}\"");
+    for (keep, listed) in [(true, 0), (false, 1)] {
+        let prompt = opened(keep);
+        assert_eq!(prompt.matches(&new).count(), listed, "{prompt}");
+        assert!(prompt.contains(&format!("nearest now \"{later}\"")));
+        assert!(prompt.contains("\n### New sentences"), "{prompt}");
+    }
 }
 
 // A long quote that is gone is shown where it differs from the sentence that stands now. Its
@@ -945,12 +967,7 @@ fn a_reworded_criterion_goes_to_the_section_that_took_its_requirement() {
     assert_eq!(s.stale_extras("alerts.md").0, vec!["crit:case"]);
 }
 
-// The text went to a section with another title. Nothing of it is swept while the placement
-// is open, and all of it goes where the requirement goes.
-#[test]
-fn what_quotes_the_same_sentence_waits_for_the_placement_and_follows_it() {
-    let mut s = planner();
-    let moved = "# Planner
+const RETITLED: &str = "# Planner
 
 The planner keeps the events of one person.
 
@@ -967,7 +984,49 @@ Quiet hours last from 22:00 until 07:00.
 No reminder fires while quiet hours last.
 A reminder that was held back fires when they end.
 ";
-    s.sync_docs(&parsed(&[("plan.md", moved)]));
+
+// The text went to a section with another title, which says two sentences in other words.
+// No other section says them, so the facts go there, and their quotes read as stale.
+// Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
+#[test]
+fn a_reworded_sentence_with_one_home_takes_what_quotes_it_along() {
+    let mut s = planner();
+    s.sync_docs(&parsed(&[("plan.md", RETITLED)]));
+    assert_eq!(s.pending_placements().count(), 0);
+    let source = |id: &str| s.graph.requirements[id].sources[0].clone();
+    assert_eq!(
+        source("req:lead"),
+        mention("plan.md", "/planner/alerts", LEAD)
+    );
+    assert_eq!(
+        source("req:span"),
+        mention("plan.md", "/planner/silence", SPAN)
+    );
+    for id in ["crit:lead", "crit:case"] {
+        assert_eq!(at(&s, id), "plan.md#/planner/alerts");
+    }
+    assert_eq!(start(&s), &mention("plan.md", "/planner/silence", SPAN));
+    // The goal of the new section names them as stale, not as sentences that came over.
+    let goal = "g:reconcile-section:plan.md#/planner/alerts";
+    let goal = board(&s).goal(goal).unwrap().clone();
+    assert!(goal.change["dirty"].get("movedHere").is_none());
+    let stale = |h: &&String| h.starts_with("stale req:lead") && h.contains("nearest now");
+    assert_eq!(goal.hints.iter().filter(stale).count(), 1);
+    assert!(s.sweep().is_empty());
+}
+
+// Two sections say it in other words. Nothing of it is swept while the placement is open,
+// and all of it goes where the requirement goes.
+#[test]
+fn what_quotes_the_same_sentence_waits_for_the_placement_and_follows_it() {
+    let mut s = planner();
+    let twice = "
+## Summary
+
+A reminder fires ten minutes before its event.
+Quiet hours last until 07:00.
+";
+    s.sync_docs(&parsed(&[("plan.md", &format!("{RETITLED}{twice}"))]));
     let asked: Vec<&str> = s.pending_placements().map(|p| p.anchor.as_str()).collect();
     assert_eq!(asked, vec!["req:span", "req:lead"]);
     // The quote of its own stands word for word in the new section.

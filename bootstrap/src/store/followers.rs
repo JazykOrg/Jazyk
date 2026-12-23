@@ -114,9 +114,15 @@ impl Store {
     }
 
     // Take the criteria and quoted attributes whose text is gone to the place their
-    // requirement went to in this commit. A new statement leaves the old evidence behind,
-    // unless `applied` revised it too.
-    pub(super) fn follow_requirements(&mut self, stood: &Stood, applied: &[Op], build: &str) {
+    // requirement went to since it `stood`. A new statement leaves the old evidence behind,
+    // unless `applied` revised it too. `build` is the commit that moved them. Without one an
+    // edit of the documents did, which marks no node.
+    pub(super) fn follow_requirements(
+        &mut self,
+        stood: &Stood,
+        applied: &[Op],
+        build: Option<&str>,
+    ) {
         let went: BTreeMap<&str, (&str, &[SourceRef], &Requirement)> = stood
             .iter()
             .filter_map(|(id, (said, was))| {
@@ -196,11 +202,16 @@ impl Store {
             }
         }
         for (id, from, to) in moves {
+            let mark = |updated: &mut Option<String>| {
+                if let Some(build) = build {
+                    *updated = Some(build.to_string());
+                }
+            };
             if let Some(c) = self.graph.criteria.get_mut(&id) {
                 c.source = Some(to);
-                c.updated = Some(build.to_string());
+                mark(&mut c.updated);
             } else if let Some(e) = self.graph.entities.get_mut(&id) {
-                e.updated = Some(build.to_string());
+                mark(&mut e.updated);
                 let quotes = e.attribute_quotes_mut();
                 quotes.filter(|s| **s == from).for_each(|s| *s = to.clone());
             }

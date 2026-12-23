@@ -5,7 +5,7 @@ A small batch of a conversation (docs/frontends/mcp.md#a-small-batch) carries th
 This is a fragment bundle in the order of the page. `start` and `mark` come with the first batch, `new-sentences` with a sentence that the graph lacks, and `moved-here`, `moved-away`, `stale`, and `lost` with the line of a goal that each explains. `left` is the heading of these four. An agent reads each part once.
 -->
 <!-- start -->
-Each goal is one section that an edit changed. `New` names the sentences the graph lacks, and the lines below it name what the edit left behind. Settle what a goal names, then mark its section. The other sentences are recorded already.
+Each goal is one section that an edit changed. `New` names the sentences the graph lacks, and the other lines name what the edit left behind. A sentence they show as `nearest now` is new too. Settle what a goal names, then mark its section. The other sentences are recorded already.
 
 <!-- new-sentences -->
 ### New sentences

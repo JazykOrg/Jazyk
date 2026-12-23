@@ -417,12 +417,22 @@ impl McpServer {
                                 true,
                             ));
                         }
-                        if self.open.lock().unwrap().is_some() {
+                        // The commit of another stage moves the graph a generation covers.
+                        // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+                        let other = |goal: &crate::model::Goal| {
+                            let of = crate::board::Board::release_stage(&goal.kind);
+                            stage == "generate" && of != Some("generate")
+                        };
+                        let open = self.open.lock().unwrap();
+                        let beside = open.as_ref().filter(|o| o.goals.iter().any(other));
+                        if let Some(o) = beside {
+                            let why = SERVING.fill("release-beside-batch", &[("batch", &o.id)]);
                             return Ok(text_result(
-                                json!({"error":{"rule":"work-running","message":"Finish the open batch or wait for the running build before releasing work."}}),
+                                json!({"error": {"rule": "work-running", "message": why}}),
                                 true,
                             ));
                         }
+                        drop(open);
                         let _lock = crate::document_sets::ProjectLock::acquire(
                             &self.project.root,
                             "project.lock",
@@ -781,7 +791,11 @@ impl McpServer {
                     crate::control::refresh_lease(&self.out, &o.id, &self.worker_id());
                     return match o.session.dispatch(&name, &args) {
                         Ok(v) => Ok(text_result(v, false)),
-                        Err(e) => Ok(text_result(e.to_value(), true)),
+                        Err(e) => {
+                            let mut refused = e.to_value();
+                            self.note_newer_text(o, &mut refused);
+                            Ok(text_result(refused, true))
+                        }
                     };
                 }
                 if self.conversational_graph_writer()

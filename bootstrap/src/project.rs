@@ -582,8 +582,8 @@ impl Project {
         Some(parts.join("/"))
     }
 
-    // Resolve the documentation files: walk the tree under root, keep files whose
-    // last-matching glob pattern is an inclusion. The deliverable directory is an
+    // Resolve the documentation files: walk the folders the patterns reach, keep files
+    // whose last-matching glob pattern is an inclusion. The deliverable directory is an
     // implicit exclusion evaluated before the configured patterns, so a later
     // inclusion whitelists paths back in (with the defaults, deliverable `.` excludes
     // everything and `docs/**/*.md` re-includes the docs tree).
@@ -592,13 +592,10 @@ impl Project {
             return files.clone();
         }
         if let Some(sets) = &self.set_docs {
-            return crate::document_sets::files_under(&self.root)
+            let lists: Vec<&[String]> = sets.iter().map(Vec::as_slice).collect();
+            return crate::document_sets::files_matching(&self.root, &lists)
                 .into_iter()
                 .filter(|f| !f.split('/').any(|c| c.starts_with('.')))
-                .filter(|f| {
-                    sets.iter()
-                        .any(|docs| crate::document_sets::included(docs, f))
-                })
                 .map(|f| self.root.join(f))
                 .collect();
         }
@@ -611,36 +608,20 @@ impl Project {
             });
         }
         patterns.extend(self.docs_glob.iter().cloned());
+        // A configuration that cannot be read selects nothing.
+        if crate::document_sets::Workspace::load(&self.root).is_err() {
+            return Vec::new();
+        }
         let recorded = self.recorded_test_artifacts();
-        let mut all = Vec::new();
-        collect_files(&self.root, &self.out, &mut all);
-        let mut out: Vec<PathBuf> = Vec::new();
-        for f in all {
-            let rel = match f.strip_prefix(&self.root) {
-                Ok(r) => r.to_string_lossy().replace('\\', "/"),
-                Err(_) => continue,
-            };
+        let mut out: Vec<PathBuf> = crate::document_sets::files_matching(&self.root, &[&patterns])
+            .into_iter()
             // Project scaffolding is visible to Source inventories, but hidden
             // components remain outside document discovery.
-            if rel.split('/').any(|c| c.starts_with('.')) {
-                continue;
-            }
-            let mut included = false;
-            for pat in &patterns {
-                let (neg, p) = match pat.strip_prefix('!') {
-                    Some(rest) => (true, rest),
-                    None => (false, pat.as_str()),
-                };
-                if crate::document_sets::pattern_reaches(p, &rel) && glob_match(p, &rel) {
-                    included = !neg;
-                }
-            }
-            if included && !recorded.contains(&rel) {
-                out.push(f);
-            }
-        }
+            .filter(|rel| !rel.split('/').any(|c| c.starts_with('.')) && !recorded.contains(rel))
+            .map(|rel| self.root.join(rel))
+            .filter(|f| !f.starts_with(&self.out))
+            .collect();
         out.sort();
-        out.dedup();
         out
     }
 
@@ -686,19 +667,6 @@ impl Project {
         }
         matched
     }
-}
-
-fn collect_files(dir: &Path, out_dir: &Path, out: &mut Vec<PathBuf>) {
-    let Ok(workspace) = crate::document_sets::Workspace::load(dir) else {
-        return;
-    };
-    out.extend(
-        workspace
-            .files()
-            .into_iter()
-            .map(|p| dir.join(p))
-            .filter(|p| !p.starts_with(out_dir)),
-    );
 }
 
 // Glob matcher supporting `**` (any number of path segments), `*` (within a segment),

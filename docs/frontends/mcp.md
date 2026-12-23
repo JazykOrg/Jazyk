@@ -481,8 +481,10 @@ The browser engine reports no edits and answers `watching: false`. An
 
 Writable native and hosted `chat` servings expose
 `release_work({stage: "compile" | "generate", setId?})`. The tool records approval
-for the selected set's current work and leaves workflow modes unchanged. The agent uses it only for an explicit user request covering that stage. The
-serving refuses while it has an open graph batch. It records approval under
+for the selected set's current work and leaves workflow modes unchanged. The agent uses it only for an explicit user request covering that stage. It
+refuses to release a generation while a graph batch of another stage is open, because the
+commit of that batch moves the graph the approval would cover. A compile release covers the
+documents on disk, so an open batch does not hold it up. The tool records approval under
 the project settings lock. The reply is `{released, next}`: the stage, and the tool that goes
 on, `begin_goals` for a compile and `generation_tasks` for a generation. Other builds may keep running. Other servings retain
 the CLI and GUI release paths. A read-only chat cannot release work.
@@ -507,6 +509,9 @@ The serving is a worker among workers, and says so:
 - In `manual` mode a gated batch is refused with `awaiting-release`: the reply names
   the release that opens it (`jazyk release compile`, or the GUI). The board carries
   `gated` and `openBy` per goal, so an agent sees the whole board before opening work.
+  `done` gives the same refusal only when the release on file covers neither what the batch
+  read nor what stands now, e.g. for adopted work after a newer release. A new release
+  repairs it, and the batch stays open for it.
 - While changed sections wait for a release, the
   [backlog](../compiler/compilation.md#convergence) is not next. It judges a graph that the
   waiting text has yet to reach, so most of it would be done again. `begin_goals` without
@@ -667,8 +672,8 @@ several are open. The compile lifecycle uses the following tools.
   [`reconcile-section`](../compiler/goals/reconcile-section.md) goal stays blocked
   while its document has pending alignment. Ordinary structured opening rows for
   these two kinds also carry `change` from the goal on the opening snapshot. A
-  `place-anchors` row includes `alignmentProposals` for its target document. Each
-  proposal has `anchor`, `from`, `quote`, `excerpt`, and `candidates`. At the
+  `place-anchors` row includes `alignmentProposals` for its target document, but not in
+  [a conversation](#a-batch-in-a-conversation). Each proposal has `anchor`, `from`, `quote`, `excerpt`, and `candidates`. At the
   proposal level, `quote` is the saved anchor quote and `excerpt` is context from
   the saved section text. A candidate has `section`, `similarity`, `quoteLocates`,
   `excerpt`, and optional `nearest`. If the exact `from` reference still resolves
@@ -757,6 +762,16 @@ several are open. The compile lifecycle uses the following tools.
   work or an outcome.
 - `abandon_goals({reason})` explicitly discards own staged work. A lifecycle receipt
   remains. A server that dies mid-batch retains staging for resume or adoption.
+- A document can change while its batch is open, e.g. when the agent misses a sentence and
+  writes it. The batch
+  [commits what it read](../compiler/graph.md#a-document-that-changes-while-a-batch-is-open).
+  So `done` needs no new release for it, and the new text is not lost. `changedSince` says
+  so in the two replies that depend on it. Beside a refused quote that is new text it names
+  the documents that changed, and how to go on. In the reply of `done` it names the sections
+  of the batch that are open again. A serving scoped to one batch leaves that one out,
+  because the build opens them for the next session. An agent once edited its document in
+  the middle of a batch and found no way on: `done` asked for a release, and `release_work`
+  asked for `done`.
 - GC goals become ready as their cones settle
   ([compile and garbage collection](../compiler/compilation.md#compile-and-garbage-collection)).
   The board offers them in the same order the internal scheduler would, so an
@@ -787,6 +802,10 @@ edited a few sentences. Its `begin_goals` reply is shorter than the one of a bui
 - The agent reads a [contract of its own](../compiler/sessions.md#the-prompt). It says how a
   batch works, how it ends, and what a fact needs. It leaves out how a worker conducts a
   session. The protocol line is left out with it.
+- A row of a [`place-anchors`](../compiler/goals/place-anchors.md) goal holds only `id`,
+  `kind`, `target`, and `mandatory`, because `## Loaded` holds the section changes and every
+  proposal. A reply with 29 placements once took 230,000 characters and held each of them
+  twice.
 - `package` is left out, because `instructions` holds the same block under `## Loaded`.
   `readTools`, `goalTools`, `finishTool`, and `next` are left out too: the contract names the
   tools and the next step.
@@ -827,7 +846,8 @@ The reply holds what such a batch needs, and says it once:
   characters about extraction first.
 - Each goal is one block: the sentences the graph lacks, what the edit left behind, the text
   of the section, and the requirements it has with their entities. When the whole text is
-  new, the block says so and does not list it again.
+  new, the block says so and does not list it again. A new sentence that the line of a stale
+  requirement or criterion names as `nearest now` stands in that line alone.
 - A requirement whose statement can change is shown with its edges, its transition, and its
   criteria. So is one of another section that a line of the goal begins with, e.g. a
   [list](../compiler/goals/reconcile-section.md#hints) that a new section joins.
@@ -841,12 +861,12 @@ The reply holds what such a batch needs, and says it once:
 ```
 ### g:reconcile-section:docs/orders.md#/orders/holds
 
-- New: "Held orders expire after 14 days."
+- New: "Nobody is billed for a held order."
 - stale req:orders-6 "A held order expires after 21 days." was quoted "Held orders expire after 21 days.", nearest now "Held orders expire after 14 days."
 
 Text under "Holds":
 
-An order can be held. Held orders expire after 14 days.
+An order can be held. Held orders expire after 14 days. Nobody is billed for a held order.
 
 Requirements here:
 

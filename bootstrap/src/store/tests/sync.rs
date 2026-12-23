@@ -254,8 +254,12 @@ fn sync_docs_numbers_one_generation_without_duplicate_record_ids() {
             "A cart may hold up to fifty items at once.",
         ),
     );
-    // Cart is renamed and edited: its anchor becomes a pending proposal.
-    let t2 = format!("# T\n\n## Basket\n{}\n", CART.replace("fifty", "sixty"));
+    // Cart is renamed and edited, and two sections say its sentence now: its anchor becomes a
+    // pending proposal.
+    let t2 = format!(
+        "# T\n\n## Basket\n{}\n\n## Limits\nA cart may hold up to seventy items at once.\n",
+        CART.replace("fifty", "sixty")
+    );
     s.sync_docs(&parse(&[("t.md", &t2), ("u.md", u1)]));
     assert!(s.status.has_change(CHANGE_ALIGNMENT_PENDING, "t.md"));
     // Another document's edit opens no proposal: its section records and the
@@ -275,8 +279,9 @@ fn sync_docs_numbers_one_generation_without_duplicate_record_ids() {
     assert_eq!(ids.len(), s.status.changes.len(), "{:?}", s.status.changes);
 }
 
-// A moved-and-edited section yields proposals, not stale anchors; the block persists
-// with the graph and the anchor survives the sweep until the session decides.
+// A moved-and-edited section whose sentences two places say now yields proposals, not stale
+// anchors; the block persists with the graph and the anchor survives the sweep until the
+// session decides.
 #[test]
 fn sync_docs_proposes_for_a_moved_and_edited_section_and_gc_waits() {
     let mut s = Store {
@@ -312,10 +317,11 @@ fn sync_docs_proposes_for_a_moved_and_edited_section_and_gc_waits() {
     );
 
     let v2 = format!(
-        "# T\nintro\n\n## Orders\n{}\n\n## Basket\n{}\n",
+        "# T\nintro\n\n## Orders\n{}\n\n## Basket\n{}\n\n## Summary\n{}\n",
         ORDERS,
         CART.replace("fifty", "sixty")
-            .replace("Items stay until", "Items remain until")
+            .replace("Items stay until", "Items remain until"),
+        "Items wait until checkout. A cart may hold up to sixty items."
     );
     let mut parsed2 = BTreeMap::new();
     parsed2.insert(
@@ -324,7 +330,7 @@ fn sync_docs_proposes_for_a_moved_and_edited_section_and_gc_waits() {
     );
     let d2 = s.sync_docs(&parsed2);
     assert_eq!(d2.len(), 1);
-    assert_eq!(d2[0].dirty_sections, vec!["/t/basket".to_string()]);
+    assert_eq!(d2[0].dirty_sections, ["/t/basket", "/t/summary"]);
     assert!(d2[0].stale_anchors.is_empty(), "{:?}", d2[0].stale_anchors);
     let block = s
         .status
@@ -375,15 +381,15 @@ fn a_mention_with_other_line_breaks_follows_its_requirement() {
         out: tmp(),
         ..Default::default()
     };
-    let text = |title: &str, stay: &str| {
+    let text = |title: &str, stay: &str, more: &str| {
         let cart = CART.replace("Items stay until", stay);
-        format!("# T\nintro\n\n## Orders\n{ORDERS}\n\n## {title}\n{cart}\n")
+        format!("# T\nintro\n\n## Orders\n{ORDERS}\n\n## {title}\n{cart}\n{more}")
     };
     let parsed = |text: String| {
         let sections = crate::md::parse_sections(&text);
         BTreeMap::from([("t.md".to_string(), (hash_hex(&text), sections))])
     };
-    s.sync_docs(&parsed(text("Cart", "Items stay until")));
+    s.sync_docs(&parsed(text("Cart", "Items stay until", "")));
     let holder = Entity {
         mentions: vec![mention("t.md", "/t/cart", "Items stay\nuntil checkout.")],
         ..entity("A")
@@ -391,7 +397,8 @@ fn a_mention_with_other_line_breaks_follows_its_requirement() {
     s.graph.entities.insert("ent:a".into(), holder);
     let stays = req_at("t.md", "/t/cart", "Items stay until checkout.");
     s.graph.requirements.insert("req:t-1".into(), stays);
-    s.sync_docs(&parsed(text("Basket", "Items remain until")));
+    let twice = "\n## Summary\nItems wait until checkout.\n";
+    s.sync_docs(&parsed(text("Basket", "Items remain until", twice)));
     let block = &s.status.alignment[0];
     let anchors: Vec<&str> = block.proposals.iter().map(|p| p.anchor.as_str()).collect();
     assert_eq!(anchors, ["req:t-1"]);
@@ -406,8 +413,10 @@ fn place_and_orphan_anchor_apply_and_clear_the_block() {
         out: tmp(),
         ..Default::default()
     };
-    // The notes say one sentence too, so where it went is a question.
+    // The notes say one sentence too, and the summary says the others in other words, so where
+    // each went is a question.
     let notes = "\n## Notes\nItems stay until checkout.\n";
+    let summary = "\n## Summary\nA cart may hold up to seventy items. The cart holds what a customer intends to buy.\n";
     let v1 = format!("# T\nintro\n\n## Cart\n{CART}\n{notes}");
     let mut parsed = BTreeMap::new();
     parsed.insert(
@@ -444,7 +453,7 @@ fn place_and_orphan_anchor_apply_and_clear_the_block() {
         ),
     );
     let v2 = format!(
-        "# T\nintro\n\n## Basket\n{}\n{notes}",
+        "# T\nintro\n\n## Basket\n{}\n{notes}{summary}",
         CART.replace("fifty", "sixty")
             .replace("holds items", "holds the items")
     );
@@ -714,6 +723,7 @@ fn pending_alignment_survives_a_canonical_transfer_and_a_second_edit() {
     let after = before
         .replace("## Rule", "## Handling")
         .replace("stale tickets", "expired tickets");
+    let after = format!("{after}\n\n## Summary\n\nThe queue rejects old tickets.");
     let parse = |text: &str| {
         BTreeMap::from([(
             "docs/main.md".into(),
@@ -829,6 +839,7 @@ fn pending_alignment_tracks_a_matched_destination_across_files() {
         req_at("source.md", "/reference/rule", quote),
     );
     let edited = body.replace("stale tickets", "expired tickets");
+    let edited = format!("{edited}\n\n## Summary\n\nThe queue rejects old tickets.");
     store.sync_docs(&docs(
         "# Reference",
         &format!("# Guide\n\n## Handling\n\n{edited}"),

@@ -19,6 +19,12 @@ struct Waiting {
     answer: usize,
 }
 
+impl Waiting {
+    fn human(&self) -> usize {
+        self.ratify + self.answer
+    }
+}
+
 // Mirrors docs/frontends/cli.md#meters.
 pub fn meters(at: &At) -> Result<Value, Refusal> {
     Ok(World::load(at)?.meters())
@@ -74,12 +80,17 @@ impl World {
             ("unextracted", total - covered),
             ("outdated", self.outdated().values().map(Vec::len).sum()),
             ("judgment", waiting.judgment),
-            ("human", waiting.ratify + waiting.answer),
+            ("human", waiting.human()),
         ];
         for (name, count) in left.iter().filter(|(_, count)| *count > 0) {
             v[*name] = json!(count);
         }
         left.iter().any(|(_, count)| *count > 0).then_some(v)
+    }
+
+    // The questions and ratifications that wait for a person.
+    pub fn waits_for_person(&self) -> usize {
+        self.waiting().human()
     }
 
     fn meters(&self) -> Value {

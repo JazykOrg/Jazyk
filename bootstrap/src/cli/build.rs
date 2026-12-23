@@ -255,7 +255,7 @@ pub fn run_watch(paths: &[String], opts: &Options) -> i32 {
         };
         let mut s = w.hash.clone();
         for f in w
-            .files()
+            .selected_files()
             .iter()
             .filter(|f| !w.memberships(f).is_empty())
             .map(|f| w.root.join(f))

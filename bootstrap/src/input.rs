@@ -288,14 +288,19 @@ pub fn referring_documents(section: &Section) -> BTreeSet<String> {
         .collect()
 }
 
-// Use the existing asset resolver, including quote scoping and path safety.
-pub fn requirement_links(store: &crate::store::Store, path: &str) -> BTreeSet<String> {
+// The requirements whose quotes link an input, by the input's path. Reading the documents
+// and the linked files is the cost, so one pass answers for every input. It uses the
+// existing asset resolver, including quote scoping and path safety.
+pub fn requirement_links(store: &crate::store::Store) -> BTreeMap<String, BTreeSet<String>> {
     let rids = store.graph.requirements.keys().cloned().collect::<Vec<_>>();
     crate::gen::assets::referenced_assets(store, "", &rids)
         .into_iter()
-        .filter(|a| a.path == path && a.status == "ready")
-        .flat_map(|a| a.references.into_iter().map(|r| r.fact))
-        .filter(|id| store.graph.requirements.contains_key(id))
+        .filter(|a| a.status == "ready")
+        .map(|a| {
+            let facts = a.references.into_iter().map(|r| r.fact);
+            let linking = facts.filter(|id| store.graph.requirements.contains_key(id));
+            (a.path, linking.collect())
+        })
         .collect()
 }
 
@@ -303,11 +308,10 @@ pub fn requirement_links(store: &crate::store::Store, path: &str) -> BTreeSet<St
 // Project only quote-bearing mutations here; the normal graph gates validate them.
 pub fn staged_requirement_links(
     store: &crate::store::Store,
-    path: &str,
     staged: &[crate::store::Op],
-) -> BTreeSet<String> {
+) -> BTreeMap<String, BTreeSet<String>> {
     if staged.is_empty() {
-        return requirement_links(store, path);
+        return requirement_links(store);
     }
     let mut projected = store.clone();
     for op in staged {
@@ -344,7 +348,7 @@ pub fn staged_requirement_links(
             _ => {}
         }
     }
-    requirement_links(&projected, path)
+    requirement_links(&projected)
 }
 
 #[cfg(test)]
@@ -493,7 +497,7 @@ mod tests {
         assert_eq!(store.docs["docs/web.md"].sections.len(), 1);
         assert!(!store.quote_locates("docs/web.md", "/", "Web IDE"));
         assert_eq!(
-            requirement_links(&store, "docs/gui.jpg"),
+            requirement_links(&store)["docs/gui.jpg"],
             BTreeSet::from(["req:article".into()])
         );
         let assets = crate::gen::assets::referenced_assets(&store, "", &["req:article".into()]);
@@ -607,7 +611,7 @@ mod tests {
             .is_empty());
         link(&mut store);
         assert_eq!(
-            requirement_links(&store, "logo.svg"),
+            requirement_links(&store)["logo.svg"],
             BTreeSet::from(["req:logo".into()])
         );
         assert!(crate::goals::ReconcileSection
@@ -633,7 +637,34 @@ mod tests {
             project.root.join("src/logo.svg"),
             project.root.join("logo.svg")
         );
-        assert_eq!(requirement_links(&store, "logo.svg").len(), 1);
+        assert_eq!(requirement_links(&store)["logo.svg"].len(), 1);
+    }
+    // Every input reads its requirements from one pass over the graph.
+    #[test]
+    fn each_input_names_the_requirements_that_link_it() {
+        let mut files = fixture();
+        let shown = "The page shows the [photo](photo.png).";
+        files.insert("main.md".into(), format!("{DOC}\n{shown}\n").into_bytes());
+        let _scope = crate::vfs::Scope::enter(&files);
+        let project = project();
+        let mut store = store(&project);
+        link(&mut store);
+        let mut photo = store.graph.requirements["req:logo"].clone();
+        photo.sources[0].quote = shown.into();
+        store
+            .graph
+            .requirements
+            .insert("req:photo".into(), photo.clone());
+        store.graph.requirements.insert("req:again".into(), photo);
+        let goals = crate::goals::ReconcileSection
+            .derive_goals(&store, &crate::gen::GenSettings::resolve(&project));
+        for (input, linking) in [
+            ("logo.svg#/", "linked requirements: req:logo"),
+            ("photo.png#/", "linked requirements: req:again, req:photo"),
+        ] {
+            let goal = goals.iter().find(|g| g.target == input).expect(input);
+            assert!(goal.hints.iter().any(|h| h == linking), "{:?}", goal.hints);
+        }
     }
     #[test]
     fn blob_session_repairs_reference_and_rejects_invalid_coverage_before_staging() {

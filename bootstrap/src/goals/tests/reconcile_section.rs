@@ -311,3 +311,79 @@ fn an_attribute_whose_quote_is_gone_is_only_a_hint() {
         .derive_goals(&s, &gen_settings())
         .is_empty());
 }
+
+// The quote of an attribute is renewed with its sentence, so only a hint shows that the
+// attribute goes by a word the documents gave up.
+// Mirrors docs/compiler/goals/reconcile-section.md#hints.
+#[test]
+fn a_name_the_documents_gave_up_is_a_hint() {
+    let attribute = |name: &str| crate::model::Attribute {
+        name: name.into(),
+        r#type: None,
+        value: None,
+        provenance: Provenance::Derived {
+            from: vec!["req:x".into()],
+            reasoning: "seen in a statement".into(),
+        },
+    };
+    let named = |name: &str, alias: &str, attributes: Vec<crate::model::Attribute>| Entity {
+        name: name.into(),
+        aliases: vec![alias.into()],
+        attributes,
+        ..Default::default()
+    };
+    let hints = |more: &str| {
+        let text = format!(
+            "# Event\n\n## Notice\n\nThe notice is ten minutes.\n\n## List\n\nIt shows the notice.\n{more}"
+        );
+        let mut s = Store::default();
+        s.docs.insert(
+            "event.md".into(),
+            crate::model::DocRecord {
+                content_hash: crate::model::hash_hex(&text),
+                sections: crate::md::parse_sections(&text),
+                coverage: Default::default(),
+            },
+        );
+        let event = named("Event", "Lead time event", vec![attribute("lead time")]);
+        s.graph.entities.insert("ent:event".into(), event);
+        let lead = named("Lead Times", "Head start", Vec::new());
+        s.graph.entities.insert("ent:lead".into(), lead);
+        let other = named("Snooze", "Later", vec![attribute("length")]);
+        s.graph.entities.insert("ent:snooze".into(), other);
+        let mut batch = store::RecordBatch::new(1);
+        for (section, line) in [
+            ("list", "It shows the lead time."),
+            ("notice", "The lead time is ten minutes."),
+        ] {
+            batch.push(
+                0,
+                store::CHANGE_SECTION_DIRTY,
+                &format!("event.md#/event/{section}"),
+                "edit",
+                json!({"added": 1, "removed": 1, "removedLines": [line]}),
+            );
+        }
+        for r in batch.records() {
+            s.status.record_change(r.clone());
+        }
+        s.status.generation = 1;
+        let goals = ReconcileSection.derive_goals(&s, &gen_settings());
+        let lines = goals.iter().flat_map(|g| {
+            let hints = g.hints.iter().filter(|h| h.starts_with("no document says"));
+            hints.map(|h| (g.target.clone(), h.clone()))
+        });
+        lines.collect::<Vec<_>>()
+    };
+    let lines = hints("");
+    assert_eq!(lines.len(), 2, "{lines:?}");
+    for ((target, hint), goes_by) in lines.iter().zip([
+        "\"Lead Times\" any more, and ent:lead still goes by it",
+        "\"lead time\" any more, and an attribute of ent:event still goes by it",
+    ]) {
+        assert_eq!(target, "event.md#/event/list");
+        assert!(hint.contains(goes_by), "{hint}");
+    }
+    // Any other section that says it keeps the name alive, also in the plural.
+    assert_eq!(hints("\n## Past\n\nLead times were longer once.\n"), []);
+}

@@ -261,9 +261,12 @@ fn an_edited_section_shows_what_changed_and_what_the_graph_still_says() {
     // Asked by its name, the text that is gone answers too.
     let v = s.trace(json!({"paths": ["docs/product.md#/calendar-app/attendees"]}));
     assert_eq!(v["removed"].as_array().map(Vec::len), Some(1), "{v}");
-    let v = s.sync(json!({}));
+    let v = s.follow_ups(json!({}));
     assert_eq!(v["background"]["outdated"], 2, "{v}");
     assert!(v["background"]["note"].is_string(), "{v}");
+    // That asks nothing of whoever records a step.
+    let v = s.sync(json!({}));
+    assert!(v.get("background").is_none(), "{v}");
 }
 
 #[test]
@@ -273,9 +276,7 @@ fn a_project_nobody_compiled_has_no_background() {
     assert!(v.get("background").is_none(), "{v}");
     // A question waits for a person there too.
     let v = s.sync(json!({"questions": {"intent": REMINDERS, "question": "At night too?"}}));
-    let mut left = v["background"].clone();
-    left.as_object_mut().unwrap().remove("note");
-    assert_eq!(left, json!({"human": 1}), "{v}");
+    assert_eq!(v["background"], json!({"human": 1}), "{v}");
 }
 
 // ---- older findings ----

@@ -100,6 +100,21 @@ impl Dirt {
     }
 }
 
+// Whether a section says something else than the text a batch read.
+// Mirrors docs/compiler/graph.md#a-document-that-changes-while-a-batch-is-open.
+fn says_otherwise(
+    read: Option<&BTreeMap<String, DocRecord>>,
+    now: Option<&DocRecord>,
+    doc: &str,
+    section: &str,
+) -> bool {
+    let text = |rec: Option<&DocRecord>| Some(rec?.sections.get(section)?.hash.clone());
+    read.is_some_and(|read| {
+        let read = text(read.get(doc));
+        read.is_some() && read != text(now)
+    })
+}
+
 // Why each node an applied op deleted went, by id.
 fn reasons_of(applied: &[Op]) -> BTreeMap<String, String> {
     applied
@@ -154,6 +169,9 @@ impl Store {
         if commit.base.is_some() && read_generation(&self.out) != self.status.generation {
             *self = Store::load(&self.out);
         }
+        // The documents as the batch read them.
+        // Mirrors docs/compiler/graph.md#a-document-that-changes-while-a-batch-is-open.
+        let read = commit.base.as_deref().map(|base| &base.docs);
         let mut current_commit = commit.clone();
         if let Some(base) = &current_commit.base {
             if base.status.generation != self.status.generation {
@@ -173,6 +191,9 @@ impl Store {
                 let mut session: crate::tools::ToolSession =
                     serde_json::from_value(value.clone()).map_err(|e| e.to_string())?;
                 session.snapshot = self.clone();
+                if let Some(read) = read {
+                    session.snapshot.docs = read.clone();
+                }
                 session.done = None;
                 session
                     .dispatch(
@@ -2794,6 +2815,8 @@ impl Store {
                     state,
                     note,
                 } => match self.docs.get_mut(&doc) {
+                    // Nobody read what the section says by now, so it keeps waiting.
+                    rec if says_otherwise(read, rec.as_deref(), &doc, &section) => {}
                     Some(rec) if rec.sections.contains_key(&section) => {
                         rec.coverage.insert(
                             section.clone(),
@@ -2836,7 +2859,7 @@ impl Store {
         if let Some(borrowed) = &borrowed {
             self.release_mentions(borrowed);
         }
-        self.follow_requirements(&stood, &applied, &build);
+        self.follow_requirements(&stood, &applied, Some(&build));
 
         // Deletion propagation: the ops above may have removed diagnostic subjects, view
         // members, and derivation sources.

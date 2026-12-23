@@ -218,8 +218,9 @@ an entity off a requirement hold in a batch as well.
 `dismiss({id, reason})` records that a follow-up is accepted as it is, or that somebody
 acted on an answer. It leaves the lists and the counts.
 
-- The decision is committed under `graph/decisions/dismissed/`, with the reason and a
-  hash of what the follow-up was about. When that changes, the follow-up returns.
+- The decision is a file under `graph/decisions/dismissed/`, with the reason and a hash of
+  what the follow-up was about. When that changes, the follow-up returns. The file is
+  committed with the change, as the tool and the command say.
 - The decision holds for as long as the follow-up is about the same thing. A dismissed
   `unmapped-code` covers files the folder gets later. A dismissed `unlinked-change`
   returns when another file of the folder changes.
@@ -314,7 +315,7 @@ is:
 
 A count of zero is left out. So is the whole block when nothing is left. A set nobody
 compiled yet only counts what waits for a person, because its graph has nothing to fall
-behind.
+behind. A reply of [`sync`](./trace.md#sync) only has `human`, without the note.
 
 An agent never has to empty them, and `note` says so. The [compiler](./compilation.md)
 does, when someone runs it. The next compile rewrites an outdated requirement or deletes

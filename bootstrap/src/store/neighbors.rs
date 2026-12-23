@@ -833,22 +833,24 @@ impl Store {
     // Open diagnostic counts by severity, suppressed excluded: the health line that
     // rides beside every verdict. Mirrors docs/compiler/compilation.md#convergence.
     pub fn open_diag_counts(&self) -> BTreeMap<String, u64> {
-        self.open_diag_counts_of(|_| true)
+        // Proposals are questions, counted on their own line
+        // (docs/compiler/model/diagnostic.md#ratification-proposals).
+        let counted = |d: &&Diagnostic| d.rule != "ratification-pending";
+        tally(self.standing_diags().filter(counted).map(|d| &d.severity))
     }
 
-    pub fn open_diag_counts_of(&self, mine: impl Fn(&Diagnostic) -> bool) -> BTreeMap<String, u64> {
-        let mut m: BTreeMap<String, u64> = BTreeMap::new();
-        for d in self.graph.diagnostics.values().filter(|d| mine(d)) {
-            // Proposals are questions, counted on their own line
-            // (docs/compiler/model/diagnostic.md#ratification-proposals).
-            if d.lifecycle == "open"
-                && d.triage.as_deref() != Some("suppressed")
-                && d.rule != "ratification-pending"
-            {
-                *m.entry(d.severity.clone()).or_insert(0) += 1;
-            }
-        }
-        m
+    // The errors and warnings that an agent can do something about, by rule.
+    // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+    pub fn open_rules(&self, about: impl Fn(&Diagnostic) -> bool) -> BTreeMap<String, u64> {
+        let mine = |d: &&Diagnostic| {
+            d.severity != "info" && !crate::followups::bookkeeping(&d.rule) && about(d)
+        };
+        tally(self.standing_diags().filter(mine).map(|d| &d.rule))
+    }
+
+    fn standing_diags(&self) -> impl Iterator<Item = &Diagnostic> {
+        let all = self.graph.diagnostics.values();
+        all.filter(|d| d.lifecycle == "open" && d.triage.as_deref() != Some("suppressed"))
     }
 
     // Open ratification proposals: one per derived or decreed fact that stands.
@@ -876,6 +878,15 @@ impl Store {
         self.graph.requirements.contains_key(rid)
             && (!self.pair_review_neighbors(rid).is_empty() || self.has_open_judged_diag(rid))
     }
+}
+
+// Each name with how often it came.
+fn tally<'a>(names: impl Iterator<Item = &'a String>) -> BTreeMap<String, u64> {
+    let mut counts = BTreeMap::new();
+    for name in names {
+        *counts.entry(name.clone()).or_default() += 1;
+    }
+    counts
 }
 
 // How many pair scorings this thread computed: a test's measure of passes.

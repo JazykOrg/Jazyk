@@ -923,6 +923,8 @@ fn inline_done_validates_final_claims_and_preserves_earlier_work_for_repair() {
     assert_eq!(t.staged.len(), earlier);
 
     t.dispatch("set_coverage", &json!({"section":"/shop/cart", "state":"non-normative", "note":"The fixture records this section's classification."})).unwrap();
+    // The lists of goals call it `id`.
+    let cart = json!({"id": cart["goal"], "justification": cart["justification"]});
     t.dispatch(
         "done",
         &json!({"summary":"Recorded both sections.", "goals":[root, cart]}),

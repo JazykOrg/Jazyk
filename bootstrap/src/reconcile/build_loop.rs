@@ -1148,7 +1148,7 @@ pub fn sweep_tasks(
 }
 
 // The checks of a commit that took in a part: what they find about the nodes, sections, and
-// documents it wrote. Answers with the open findings about them, by severity.
+// documents it wrote. Answers with the open findings about them, by rule.
 // Mirrors docs/compiler/compilation.md#checks.
 pub(crate) fn check_written(
     s: &mut Store,
@@ -1161,7 +1161,7 @@ pub(crate) fn check_written(
     };
     let mine = |subjects: &[String]| subjects.iter().any(written);
     s.reconcile_findings(checks(s, proj), &mine);
-    s.open_diag_counts_of(|d| mine(&d.subjects))
+    s.open_rules(|d| mine(&d.subjects))
 }
 
 pub fn finalize(

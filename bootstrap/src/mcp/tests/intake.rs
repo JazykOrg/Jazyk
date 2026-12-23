@@ -561,6 +561,16 @@ fn a_commit_says_what_it_wrote_beside_the_edits() {
     let criterion = v["id"].as_str().unwrap().to_string();
     let refunded = "A refunded Bill stays visible.";
     let id = site.stated(refunded);
+    // Findings of an earlier version. One requirement has its criterion by now, and nothing
+    // asks for the other, because this set binds nothing.
+    let mut store = site.store();
+    for (finding, about) in [("diag:one", &held), ("diag:two", &id)] {
+        let missing = json!({"rule": "criterion-missing", "severity": "warning",
+            "subjects": [about], "message": "no criterion", "lifecycle": "open"});
+        let missing = serde_json::from_value(missing).unwrap();
+        store.graph.diagnostics.insert(finding.into(), missing);
+    }
+    store.save_for_test();
     site.write("docs/shop.md", &SHOP.replace("shows", "lists"));
     // The sentence moves beside the one that says something else now.
     site.write(
@@ -579,7 +589,12 @@ fn a_commit_says_what_it_wrote_beside_the_edits() {
             format!("facts that followed their text to a new place or wording: {id}"),
             format!(
                 "criteria written for the earlier statement: {criterion}. update_criterion brings \
-                 each in line"
+                 each in line, or confirms it with the words it has"
+            ),
+            format!("findings that no longer hold: criterion-missing on {held}"),
+            format!(
+                "requirements that wait for no criterion any more, because a link names their \
+                 code or the set binds none: {id}"
             ),
         ]),
         "{v}"
@@ -601,6 +616,9 @@ fn a_commit_names_the_questions_the_text_answers() {
     let each = json!({"id": named, "statement": "Each Order names its Cart."});
     site.call("update_requirement", each);
     assert_eq!(site.store().status.alignment.len(), 1);
+    // The question itself is no section that waits to be read.
+    let v = site.call("goals", json!({"select": ["shop.md"]}));
+    assert_eq!(v["elsewhere"], 2, "{v}");
 
     site.write("docs/shop.md", &SHOP.replace("shows", "lists"));
     let monday = "Parcels leave on Mondays.";
@@ -613,7 +631,7 @@ fn a_commit_names_the_questions_the_text_answers() {
         v["alsoWrote"],
         json!([
             format!("facts that followed their text to a new place or wording: {held}"),
-            "placement questions that the text answers: docs/bills.md (1)",
+            "placement questions that need no answer any more: docs/bills.md (1)",
         ]),
         "{v}"
     );
@@ -649,17 +667,17 @@ fn a_part_files_only_its_own_findings() {
     let mut read = revised(&site.stated(HELD), HOLDS, PAID);
     read["edits"].as_array_mut().unwrap().push(payment);
     let v = site.call("done", read);
-    assert_eq!(v["openDiagnostics"], json!({"warning": 1}), "{v}");
-    let filed = json!(["new findings: unused-entity (1)"]);
-    assert_eq!(v["alsoWrote"], filed, "{v}");
+    assert_eq!(v["openDiagnostics"], json!({"unused-entity": 1}), "{v}");
+    let filed = |id: &str| json!([format!("new findings: unused-entity on {id}")]);
+    assert_eq!(v["alsoWrote"], filed("ent:payment"), "{v}");
     let unused = "unused-entity ent:payment";
     assert_eq!(found(&site), [unused]);
     // The commit that leaves nothing to read speaks of the whole graph.
     site.call("begin_goals", json!({"select": []}));
     let id = site.stated("The Cart shows its items.");
     let v = site.call("done", revised(&id, PAGE, "The Cart lists its items."));
-    assert_eq!(v["openDiagnostics"], json!({"warning": 2}), "{v}");
-    assert_eq!(v["alsoWrote"], filed, "{v}");
+    assert_eq!(v["openDiagnostics"], json!({"unused-entity": 2}), "{v}");
+    assert_eq!(v["alsoWrote"], filed("ent:refund"), "{v}");
     assert_eq!(found(&site), [unused, "unused-entity ent:refund"]);
     // One that is settled is told too.
     site.write(
@@ -669,7 +687,7 @@ fn a_part_files_only_its_own_findings() {
     site.call("begin_goals", json!({}));
     let last = states(HOLDS, "A Payment is final.", "Payment");
     let v = site.call("done", json!({"summary": "read it", "edits": [last]}));
-    let settled = json!(["findings that no longer hold: unused-entity (1)"]);
+    let settled = json!(["findings that no longer hold: unused-entity on ent:payment"]);
     assert_eq!(v["alsoWrote"], settled, "{v}");
 }
 

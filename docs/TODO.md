@@ -508,6 +508,9 @@ The field reports above asked for these, and they exist now:
   decision, and a later placement of the batch replaces the earlier one.
 - Replies with a bound: `goals` says what it leaves out, a small batch opens lightly, and
   `done` says the state alone.
+- A commit that can be reviewed: `done` names what it wrote
+  [beside the edits](./frontends/mcp.md#what-a-commit-writes) of its batch, and a question or
+  a triage writes one file.
 - How the commits of documents and of the graph stay apart, in the `compile` skill.
 - Many ratifications at once: [`jazyk ratify`](./frontends/cli.md#jazyk-ratify).
 

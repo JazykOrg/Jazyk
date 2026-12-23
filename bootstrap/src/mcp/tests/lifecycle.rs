@@ -1459,7 +1459,10 @@ fn a_new_sentence_names_what_quotes_a_part_of_it() {
     );
     assert!(!asked.contains(&part(&shows)), "{asked}");
     // Its statement can change, so what hangs on it stands below it.
-    let row = format!("  - {}: A Cart of two items", criterion.as_str().unwrap());
+    let row = format!(
+        "  - {} (derived): A Cart of two items",
+        criterion.as_str().unwrap()
+    );
     assert!(asked.contains(&row), "{asked}");
     crate::vfs::remove_dir_all(dir).unwrap();
 }

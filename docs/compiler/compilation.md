@@ -277,7 +277,10 @@ section or a document it took in. The others wait for the run at the end of the 
   covers it, and no [link settles it](./trace.md#what-a-link-settles). Before the release
   the waiting `derive-criteria` goal says the same, and a set without `source` binds
   nothing. A finding for every requirement once added 51 files to a compile of twelve
-  sections. `criterion-restates` for a
+  sections. One that is on file stays while the requirement has no criterion, also when
+  the release is over. Two agents once read that it no longer holds, although nobody had
+  written a criterion, and the next release would have filed it again.
+  `criterion-restates` for a
   criterion whose normalized text equals its requirement's statement;
   `criteria-conflict` (`warning`) for two criteria about one entity whose `given` and
   `when` are the same and whose `then` differ: the same situation observed two ways is

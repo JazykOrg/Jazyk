@@ -508,7 +508,8 @@ graph mutation ([resolving, failing, parking](./sessions.md#resolving-failing-pa
   reference without repeating their text. The registry constant `skills-per-session`
   sets the cap; a refusal names the cap and the skills already rendered.
 - `done({summary, goals?, checkpoint?, beginNext?})`: end the session and request commit. `goals`
-  supplies final claims as `{goal, justification, evidence?}` entries. Each runs
+  supplies final claims as `{goal, justification, evidence?}` entries, where `id` can stand
+  for `goal`. Each runs
   the same gate as `mark_goal_done`. Use it to resolve the final goals and commit
   in one call. A repeated goal or an invalid claim refuses the call. If any claim
   or batch gate fails, none of this call's claims or staged effects remain. Earlier

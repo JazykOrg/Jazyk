@@ -704,6 +704,8 @@ round 2 on, `AGENTS.md` was the only text that told them about the loop.
 | 18 | The same three requests at once, from the same commits | 49 s and 10 tool uses, 92 s and 16, 61 s and 11. Each graph took one batch and one or two calls of `done`, the one over two documents 13 s. One entity name was refused, and the three writes that named it read as three more mistakes. A mapping sent with `--input` had the wrong field, and no example showed the right one | A contract in parts, writes that wait for a refused entity, a `done` reply that says the state alone, and an example for `--input` |
 | 19 | Two at once: the module of round 16 again, and six requests in a row in one project. Only the last one named Jazyk | 85 s and 20 tool uses. The six took 167 s and 10 tool uses, 19 s and 3, 42 s and 4, 33 s and 4, 29 s and 3, and 66 s and 7 for the graph over five commits. Documents, code, tests, and links were in step after each one, and the graph was right at the end. A sentence that was reworded on its way needed a batch of its own. One agent gave a batch up because it did not know whether a document may change while one is open | A batch commits the text it read, a reworded sentence with one home goes along, a changed sentence stands once in a batch, and `sync` no longer repeats what the compiler has left |
 | 20 | Two, on copies of the project whose compiling had stopped: a feature and then the graph for that change alone, and one page out of a backlog of 1,197 sections | The feature took 86 s and 8 tool uses, over a document, Go, Kotlin, tests, and the link. Its graph step took 189 s and 18, and ended without reading the section: the release approved all 1,197 sections, the batch held two foreign ones, and `done` refused twice because of them. The page took 236 s and 22, and its commit had 1,139 files for one section | A selection for the release, the board, and the batches, commits that take in only their documents, and a `done` that answers for its own goals |
+| 21 | Two, on fresh copies of the same project: the feature and its graph step again, and the one page again | The feature took 75 s and 8 tool uses. Its graph step took 124 s and 11, with one batch, one `done`, and 9 files. Most of that time went into finding out why files had changed that the agent had not edited. The page took 213 s and 20, because the agent did its batch three times. A second source had pulled another page into the commit, and a question left with `sync` had deleted facts of two other pages | A write that only adds to a fact leaves the page of that fact out, a write about no page takes none in, and `done` names what it wrote beside the edits |
+| 22 | The same two requests again, from the same commits | The feature took 81 s and 7 tool uses, its graph step 76 s and 7 with 8 files, and the page 146 s and 17 with 16. Each graph step was one batch. The page used a requirement of another page as it should, and the closing messages explained the files from the reply. One `done` was refused, because the agent had copied `id` from the list of goals. Both agents read that a finding about a missing criterion no longer holds, and there was still no criterion | `done` takes a goal by its `id`, such a finding stays while it is true, a long changed sentence stands once and in full, and the opening marks the criteria that a new statement concerns |
 
 Round 4 also explained a compilation that stops without a word. When changed sections
 waited for a release, `goals` and `jazyk status` reported `converged` and `clean`, so an
@@ -965,3 +967,41 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
     staged, and the second one was lost with `source not found`.
 121. A requirement that comes to quote more of its section takes the shorter quote along. Five
     entity files had kept the short one as a mention of their own.
+122. Every write outside a build takes in a part of the documents, and one about no document
+    takes in none and sweeps nothing. A question that an agent left with `sync` had deleted
+    two requirements and three criteria of other pages. Release 0.2.3 sweeps the whole graph
+    with every write too.
+123. A page stays out when the write only adds to one of its facts, e.g. a second source or a
+    criterion, and when a finding names it. The agent of round 21 wrote a near duplicate
+    instead, because the second source had pulled the other page into its commit. A broader
+    rule, that a changed fact never brings its page in, broke a delete with its criteria and
+    was taken back.
+124. `done` names under `alsoWrote` what its commit wrote beside the edits of the batch. Both
+    agents of round 21 had read the diff of `.jazyk/` to find out. A graph edit needs no such
+    list, because `effects` names its nodes already.
+125. An entity file that lists a mention its requirements give anyway stays as it is until the
+    entity's own mentions change. Files of an earlier version had changed with commits about
+    something else.
+126. `release_work` refuses an empty `select` and says how many sections it approved. An agent
+    had meant to end its selection and approved the whole project.
+127. `sync` says nothing about what waits elsewhere for a person, and `follow_ups` does. The
+    same 339 questions stood under each reply. A conversation sees one generation number on
+    the board, because two that differ explained nothing to it.
+128. A small batch does not name a similar requirement of another page. `search` finds it, the
+    contract asks for the search, and the review of pairs judges what was missed.
+129. A `criterion-missing` on file stays while its requirement has no criterion, also when the
+    generation release is over. It narrows decision 28. The project whose compiling had
+    stopped holds 811 of them. A compile would have settled them all, and its next generation
+    release would have filed them again.
+130. `done` takes a goal by its `id` too. `begin_goals` names it so, and an agent had copied
+    the entry.
+131. A small batch shows a long changed sentence in full beside its old quote. The line had
+    been cut, so the sentence stood under `New` again and read like a second fact.
+132. A derived criterion that the same commit updates stays current, whichever of the two edits
+    comes first. A small batch marks such criteria, because an agent had them in front of it
+    and still needed two more calls.
+133. `openDiagnostics` of a conversation counts by rule, and a finding alone is named with what
+    it is about. A severity did not say which one it was.
+134. Considered and not done, from the wishes of round 22: a ready call of `done` at the end of
+    an opening (the statement is the agent's to write, and the quote now stands in one place),
+    and a `done` that waits for stale criteria (an edit applies and says what it left).

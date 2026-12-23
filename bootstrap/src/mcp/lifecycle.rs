@@ -464,7 +464,7 @@ impl McpServer {
         };
         if let Some(items) = &selection {
             v["selection"] = super::part::labels(items);
-            v["elsewhere"] = json!(board.elsewhere());
+            v["elsewhere"] = json!(board.elsewhere().1);
             if let Some(read) = board.selection_read() {
                 let whole = SERVING.fill(
                     "board-compact",
@@ -1328,10 +1328,10 @@ impl McpServer {
                 reply["coveragePct"] = json!(report.coverage_pct);
             }
             // The verdict never travels alone (docs/compiler/compilation.md#convergence).
-            let mut counts = s2.open_diag_counts();
-            if conversation {
-                counts.remove("info");
-            }
+            let counts = match conversation {
+                true => s2.open_rules(|_| true),
+                false => s2.open_diag_counts(),
+            };
             if !counts.is_empty() {
                 reply["openDiagnostics"] = json!(counts);
             }

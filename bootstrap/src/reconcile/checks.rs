@@ -275,17 +275,24 @@ fn link_checks(proj: &Project) -> Vec<Finding> {
 // restates its requirement. Neither holds the verdict
 // (docs/compiler/compilation.md#checks).
 fn criteria_checks(store: &Store, proj: &Project) -> Vec<Finding> {
+    const MISSING: &str = "criterion-missing";
     let mut f = Vec::new();
-    let binding = proj.gen_deliverable.is_some()
+    let binds = proj.gen_deliverable.is_some();
+    let released = binds
         && crate::control::Control::load(proj, &proj.out)
             .allows_generation(store.status.generation);
-    let settled =
-        binding.then(|| crate::trace::settled(store, &crate::gen::GenSettings::resolve(proj)));
+    // The end of a release writes no criterion, so what is on file is still true.
+    let on_file = store.graph.diagnostics.values();
+    let on_file = on_file.filter(|d| binds && d.rule == MISSING && d.lifecycle == "open");
+    let on_file: BTreeSet<&String> = on_file.flat_map(|d| &d.subjects).collect();
+    let settled = (released || !on_file.is_empty())
+        .then(|| crate::trace::settled(store, &crate::gen::GenSettings::resolve(proj)));
     for (rid, r) in &store.graph.requirements {
-        let waits = settled.as_ref().is_some_and(|s| !s.contains_key(rid));
+        let waits = (released || on_file.contains(rid))
+            && settled.as_ref().is_some_and(|s| !s.contains_key(rid));
         if waits && store.criteria_of(rid).is_empty() {
             f.push(finding(
-                "criterion-missing",
+                MISSING,
                 rid,
                 "warning",
                 format!(

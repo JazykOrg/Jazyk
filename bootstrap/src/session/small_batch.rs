@@ -53,6 +53,12 @@ fn is_short(store: &Store, goals: &[Goal]) -> bool {
 fn parts(store: &Store, goals: &[Goal]) -> BTreeSet<&'static str> {
     let mut parts = BTreeSet::from(["start", "mark"]);
     for goal in goals {
+        let derived = |id: &String| store.graph.criteria[id].source.is_none();
+        let shown = reworded(store, goal).into_iter();
+        let mut shown = shown.chain(elsewhere(goal).into_iter().map(String::from));
+        if shown.any(|id| store.criteria_of(&id).iter().any(derived)) {
+            parts.insert("derived");
+        }
         if goals::news(store, &goal.target).is_some_and(|news| !news.sentences.is_empty()) {
             parts.insert("new-sentences");
         }
@@ -88,7 +94,7 @@ fn contract(parts: &BTreeSet<&str>, delivered: &Delivered) -> String {
     texts.extend(
         sections
             .filter(|(part, _)| match *part {
-                "left" => LINES.iter().any(|(part, _)| new(part)),
+                "left" => new("derived") || LINES.iter().any(|(part, _)| new(part)),
                 part => new(part),
             })
             .map(|(_, text)| text.trim()),
@@ -126,17 +132,14 @@ fn block(store: &Store, goal: &Goal, said: &mut BTreeSet<String>) -> Option<Stri
     let mut line = |text: &str| s.push_str(&format!("- {text}\n"));
     // A quoted line break would end the item.
     let folded = |text: &String| text.split_whitespace().collect::<Vec<_>>().join(" ");
-    let left: Vec<String> = goals::left_behind(goal).into_iter().map(folded).collect();
     let news = goals::news(store, &goal.target)?;
+    let left = goals::left_behind(goal).into_iter().map(folded);
+    let left: Vec<String> = left
+        .map(|line| goals::in_full(store, line, &news.sentences))
+        .collect();
     let again = goals::read_again(store, goal);
-    // The facts that say only a part of some sentences.
-    let partly = |sentences: &[String]| -> BTreeSet<String> {
-        let ids = sentences.iter();
-        let ids = ids.flat_map(|s| goals::quoted_in_part(store, &goal.target, s));
-        ids.filter(|id| !again.contains(id)).collect()
-    };
     let new = |mut text: String, sentences: &[String]| {
-        let ids = Vec::from_iter(partly(sentences)).join(", ");
+        let ids = Vec::from_iter(partly(store, goal, sentences)).join(", ");
         if !ids.is_empty() {
             text.push_str(&BLOCKS.fill("small-new-partly", &[("ids", &ids)]));
         }
@@ -174,33 +177,23 @@ fn block(store: &Store, goal: &Goal, said: &mut BTreeSet<String>) -> Option<Stri
         BLOCKS.fill("small-text", &[("title", title)])
     ));
     s.push_str(&format!("{}\n\n", body(part)));
-    let partly = partly(&news.sentences);
-    let criteria = &store.graph.criteria;
-    let mut named = named(goal);
-    named.extend(partly.iter().map(|id| match criteria.get(id) {
-        Some(criterion) => criterion.requirement.as_str(),
-        None => id.as_str(),
-    }));
+    let reworded = reworded(store, goal);
     let requirements = &store.graph.requirements;
     let here = requirements.iter().filter(|(_, r)| {
         let mut sources = r.sources.iter().filter(|s| s.doc == doc);
         sources.any(|s| goals::owning_section(store, &doc, &s.section) == section)
     });
     let rows: Vec<String> = here
-        .map(|(id, r)| row(store, id, r, named.contains(id.as_str())))
+        .map(|(id, r)| row(store, id, r, reworded.contains(id)))
         .collect();
     let list = |head: &str, rows: &[String]| format!("{}\n\n{}", BLOCKS.get(head), rows.concat());
     s.push_str(&match rows.is_empty() {
         true => format!("{}\n", BLOCKS.get("small-requirements-none")),
         false => list("small-requirements", &rows),
     });
-    // A line that begins with a requirement is about one that stands in another section.
-    let lines = goals::left_behind(goal).into_iter();
-    let elsewhere: Vec<String> = lines
-        .filter_map(|line| {
-            let id = line.split(' ').next().filter(|id| id.starts_with("req:"))?;
-            Some(row(store, id, requirements.get(id)?, true))
-        })
+    let elsewhere: Vec<String> = elsewhere(goal)
+        .into_iter()
+        .filter_map(|id| Some(row(store, id, requirements.get(id)?, true)))
         .filter(|row| said.insert(row.clone()))
         .collect();
     if !elsewhere.is_empty() {
@@ -221,15 +214,39 @@ fn body(part: &Section) -> &str {
     }
 }
 
-// The requirements whose statement the goal asks to read again.
-fn named(goal: &Goal) -> BTreeSet<&str> {
+// The facts that say only a part of some sentences.
+fn partly(store: &Store, goal: &Goal, sentences: &[String]) -> BTreeSet<String> {
+    let again = goals::read_again(store, goal);
+    let ids = sentences.iter();
+    let ids = ids.flat_map(|s| goals::quoted_in_part(store, &goal.target, s));
+    ids.filter(|id| !again.contains(id)).collect()
+}
+
+// The requirements whose statement can change with the goal: the ones it asks to read again,
+// and the ones that say a part of a new sentence.
+fn reworded(store: &Store, goal: &Goal) -> BTreeSet<String> {
     let stale = goal.change["staleAnchors"].as_array().into_iter().flatten();
     let moved = &goal.change["dirty"]["movedHere"];
     let moved = moved.as_array().into_iter().flatten();
-    stale
-        .chain(moved.map(|m| &m["anchor"]))
-        .filter_map(|id| id.as_str())
+    let asked = stale.chain(moved.map(|m| &m["anchor"]));
+    let asked = asked.filter_map(|id| id.as_str().map(String::from));
+    let news = goals::news(store, &goal.target);
+    let partly = news.map(|news| partly(store, goal, &news.sentences));
+    let criteria = &store.graph.criteria;
+    let owner = |id: String| match criteria.get(&id) {
+        Some(criterion) => criterion.requirement.clone(),
+        None => id,
+    };
+    asked
+        .chain(partly.into_iter().flatten().map(owner))
         .collect()
+}
+
+// The requirements of another section that a line begins with.
+fn elsewhere(goal: &Goal) -> Vec<&str> {
+    let lines = goals::left_behind(goal).into_iter();
+    let first = lines.filter_map(|line| line.split(' ').next());
+    first.filter(|id| id.starts_with("req:")).collect()
 }
 
 // One requirement. What hangs on its statement follows when the statement can change.
@@ -247,7 +264,14 @@ fn row(store: &Store, id: &str, r: &Requirement, whole: bool) -> String {
         line(format!("transition: {}", transition_text(transition)));
     }
     for id in store.criteria_of(id) {
-        line(format!("{id}: {}", store.graph.criteria[&id].statement));
+        let criterion = &store.graph.criteria[&id];
+        // It was written for the statement. The others stand on a sentence of their own.
+        let mark = if criterion.source.is_none() {
+            " (derived)"
+        } else {
+            ""
+        };
+        line(format!("{id}{mark}: {}", criterion.statement));
     }
     s
 }

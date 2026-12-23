@@ -645,7 +645,7 @@ impl Board {
             open_kinds,
             waiting,
             outside,
-            read_elsewhere: 0,
+            read_elsewhere: (0, 0),
             selected: crate::selection::current().is_some(),
         };
 

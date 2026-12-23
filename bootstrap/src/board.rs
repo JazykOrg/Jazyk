@@ -147,8 +147,9 @@ pub struct Board {
     // that has a part of the board: never ready, held by nothing.
     // Mirrors docs/compiler/reconciler.md#selection.
     pub outside: BTreeSet<String>,
-    // How many of them read a section, once `keep_selected` took them off the board.
-    read_elsewhere: usize,
+    // The ones that read a section or place a fact, once `keep_selected` took them off the
+    // board: how many there are, and how many of them read a section.
+    read_elsewhere: (usize, usize),
     // Whether the board was derived for a selection.
     pub selected: bool,
 }

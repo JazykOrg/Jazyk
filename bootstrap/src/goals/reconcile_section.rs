@@ -691,6 +691,28 @@ fn from_difference(text: &str, other: &str, width: usize) -> String {
     }
 }
 
+// How the line of a stale anchor shows the sentence that stands now.
+fn nearest_now(sentence: &str, quote: &str) -> String {
+    format!("nearest now \"{}\"", from_difference(sentence, quote, 240))
+}
+
+// The line of a stale anchor with that sentence in full, when it is one of some sentences.
+// Mirrors docs/frontends/mcp.md#a-small-batch.
+pub fn in_full(store: &Store, line: String, sentences: &[String]) -> String {
+    let folded = |text: String| text.split_whitespace().collect::<Vec<_>>().join(" ");
+    let id = line.split(' ').nth(1).unwrap_or_default();
+    for source in store.graph.quotes_of(id) {
+        for sentence in sentences {
+            let shown = folded(nearest_now(sentence, &source.quote));
+            if line.contains(&shown) {
+                let whole = folded(format!("nearest now \"{sentence}\""));
+                return line.replacen(&shown, &whole, 1);
+            }
+        }
+    }
+    line
+}
+
 // The sentences an edit added to a section or changed in it that nothing accounts for:
 // no quote staged for the section overlaps the sentence, no quote recorded for it holds
 // the sentence whole, and the coverage note does not repeat it.
@@ -1243,9 +1265,9 @@ impl GoalKind for ReconcileSection {
                 match near {
                     None => format!("\"{}\"", truncate(quote, 60)),
                     Some(near) => format!(
-                        "\"{}\", nearest now \"{}\"",
+                        "\"{}\", {}",
                         from_difference(quote, near, 60),
-                        from_difference(near, quote, 240)
+                        nearest_now(near, quote)
                     ),
                 }
             };

@@ -26,6 +26,21 @@ fn counted<'a>(names: impl Iterator<Item = &'a str>) -> Vec<String> {
         .collect()
 }
 
+// Some findings by their rule. One alone comes with what it is about.
+fn by_rule<'a>(findings: impl Iterator<Item = &'a Diagnostic>) -> Vec<String> {
+    let mut rules: BTreeMap<&str, Vec<&Diagnostic>> = BTreeMap::new();
+    for d in findings {
+        rules.entry(&d.rule).or_default().push(d);
+    }
+    let rules = rules.into_iter();
+    rules
+        .map(|(rule, findings)| match findings.as_slice() {
+            [d] if !d.subjects.is_empty() => format!("{rule} on {}", d.subjects.join(" and ")),
+            _ => format!("{rule} ({})", findings.len()),
+        })
+        .collect()
+}
+
 fn strings(v: &Value, out: &mut BTreeSet<String>) {
     match v {
         Value::String(text) => {
@@ -45,13 +60,16 @@ fn judgments(store: &Store) -> BTreeSet<[&str; 3]> {
     }
     let d = &store.decisions;
     let entities = store.graph.entities.iter();
-    let words = entities.flat_map(|(id, e)| e.not_about.iter().map(move |r| ["word", id, r]));
+    let words = entities.flat_map(|(id, e)| {
+        let ruled_out = e.not_about.iter();
+        ruled_out.map(move |r| ["word match", id, r])
+    });
     (d.pairs.keys().map(of("pair")))
         .chain(d.reviews.keys().map(of("review")))
         .chain(d.conformance.keys().map(of("conformance")))
         .chain(d.structure.keys().map(of("structure")))
         .chain(d.curation.keys().map(of("curation")))
-        .chain(d.diagram_coverage.keys().map(of("coverage")))
+        .chain(d.diagram_coverage.keys().map(of("diagram coverage")))
         .chain(words)
         .collect()
 }
@@ -140,21 +158,28 @@ impl Beside {
         let (stood, stands) = (open_findings(&self.before), open_findings(now));
         let settled = stood.iter().filter(|(id, _)| other(id));
         let settled = settled.filter(|(id, _)| !stands.contains_key(*id));
-        let settled = counted(settled.map(|(_, d)| d.rule.as_str()));
+        // Such a finding also goes when nothing asks for the criterion any more.
+        let still_none =
+            |r: &String| is.requirements.contains_key(r) && now.criteria_of(r).is_empty();
+        let unasked =
+            |d: &&Diagnostic| d.rule == "criterion-missing" && d.subjects.iter().all(still_none);
+        let (unasked, settled): (Vec<&Diagnostic>, Vec<&Diagnostic>) =
+            settled.map(|(_, d)| *d).partition(unasked);
+        let unasked = unasked.iter().flat_map(|d| d.subjects.clone()).collect();
         let (mut filed, mut reworded) = (Vec::new(), Vec::new());
         for (id, d) in stands.iter().filter(|(id, _)| other(id)) {
             match stood.get(*id) {
                 // `ratificationNote` speaks for these.
                 None if d.rule == crate::answer::RATIFICATION => {}
-                None => filed.push(d.rule.as_str()),
-                Some(old) if old.message != d.message => reworded.push(d.rule.as_str()),
+                None => filed.push(*d),
+                Some(old) if old.message != d.message => reworded.push(*d),
                 Some(_) => {}
             }
         }
         let kept = judgments(now);
         let dropped = judgments(&self.before);
-        let dropped = dropped.iter().filter(|key| !kept.contains(*key)).count();
-        let dropped = (dropped > 0).then(|| dropped.to_string());
+        let dropped = dropped.iter().filter(|key| !kept.contains(*key));
+        let dropped = counted(dropped.map(|[kind, ..]| *kind));
 
         let lines = [
             ("also-followed", followed),
@@ -162,10 +187,11 @@ impl Beside {
             ("also-stale", stale),
             ("also-diagrams", diagrams),
             ("also-placed", answered),
-            ("also-settled", settled),
-            ("also-filed", counted(filed.into_iter())),
-            ("also-reworded", counted(reworded.into_iter())),
-            ("also-judged", dropped.into_iter().collect()),
+            ("also-settled", by_rule(settled.into_iter())),
+            ("also-unasked", unasked),
+            ("also-filed", by_rule(filed.into_iter())),
+            ("also-reworded", by_rule(reworded.into_iter())),
+            ("also-judged", dropped),
         ];
         let lines = lines.into_iter().filter(|(_, names)| !names.is_empty());
         lines

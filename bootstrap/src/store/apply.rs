@@ -354,6 +354,8 @@ impl Store {
             Vec::new()
         };
 
+        // The criteria this changeset writes, new or anew.
+        let mut judged: BTreeSet<String> = BTreeSet::new();
         for op in ops {
             // The 1-based index this op takes in the journal if it lands.
             let m = applied.len() + 1;
@@ -1313,8 +1315,9 @@ impl Store {
                             .map(|(cid, _)| cid.clone())
                             .collect();
                         for cid in derived {
+                            // One that this changeset wrote was written for the new text.
                             if let Some(c) = self.graph.criteria.get_mut(&cid) {
-                                c.stale = true;
+                                c.stale = !judged.contains(&cid);
                             }
                             dirt.revised(&cid, m, "requirement");
                         }
@@ -1746,6 +1749,7 @@ impl Store {
                         .map(|(cid, _)| cid.clone());
                     if let Some(cid) = existing {
                         remap.insert(id, cid.clone());
+                        judged.insert(cid.clone());
                         let c = self.graph.criteria.get_mut(&cid).unwrap();
                         let mut changed = false;
                         if c.statement != criterion.statement {
@@ -1815,6 +1819,7 @@ impl Store {
                         id: final_id.clone(),
                         criterion: criterion.clone(),
                     });
+                    judged.insert(final_id.clone());
                     self.graph.criteria.insert(final_id, criterion);
                 }
                 Op::UpdateCriterion {
@@ -1862,6 +1867,7 @@ impl Store {
                     let resolved_entities: Option<Vec<String>> = entities
                         .as_ref()
                         .map(|es| es.iter().map(|e| resolve(&remap, self, e)).collect());
+                    judged.insert(cid.clone());
                     let c = self.graph.criteria.get_mut(&cid).unwrap();
                     let mut changed = false;
                     if let Some(st) = &statement {

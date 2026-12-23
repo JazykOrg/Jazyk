@@ -222,9 +222,15 @@ impl Board {
     // What it is told once every section of its selection is read.
     // Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
     pub fn selection_read(&self) -> Option<String> {
-        let count = self.elsewhere().to_string();
-        let read = self.selected && self.to_read() == 0 && count != "0";
-        read.then(|| crate::mcp::SERVING.fill("selection-read", &[("count", &count)]))
+        let (waiting, sections) = self.elsewhere();
+        if !self.selected || self.to_read() > 0 || waiting == 0 {
+            return None;
+        }
+        let texts = &crate::mcp::SERVING;
+        Some(match sections {
+            0 => texts.get("selection-read-facts").to_string(),
+            _ => texts.fill("selection-read", &[("count", &sections.to_string())]),
+        })
     }
 
     // The `goals` reply: every goal with readiness, the batches the scheduler would

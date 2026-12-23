@@ -273,6 +273,42 @@ fn a_criterion_takes_the_new_quote_of_its_requirement_while_the_statement_stays(
     assert!(s.stale_extras("plan.md").0.is_empty());
 }
 
+// A criterion that was derived from the statement of a requirement.
+fn derived(statement: &str) -> Criterion {
+    Criterion {
+        requirement: "req:lead".into(),
+        statement: statement.into(),
+        kind: "negative".into(),
+        provenance: Some(Provenance::Derived {
+            from: vec!["req:lead".into()],
+            reasoning: "The other side of the rule.".into(),
+        }),
+        ..Default::default()
+    }
+}
+
+// Mirrors docs/compiler/model/criterion.md#lifecycle.
+#[test]
+fn a_derived_criterion_that_comes_with_the_new_statement_stays_current() {
+    const EARLY: &str = "No reminder fires an hour early.";
+    let place = mention("plan.md", "/planner/reminders", LEAD);
+    let other = Some("A reminder fires ahead of the event.");
+    let confirm: Op = serde_json::from_value(serde_json::json!({
+        "op": "update_criterion", "id": "crit:early", "statement": EARLY,
+    }))
+    .unwrap();
+    let stale = |ops: Vec<Op>| {
+        let mut s = planner();
+        s.graph.criteria.insert("crit:early".into(), derived(EARLY));
+        commit(&mut s, ops);
+        s.graph.criteria["crit:early"].stale
+    };
+    let reword = || restate("req:lead", other, place.clone());
+    assert!(stale(vec![reword()]));
+    assert!(!stale(vec![reword(), confirm.clone()]));
+    assert!(!stale(vec![confirm, reword()]));
+}
+
 // The board of a store on its documents.
 fn board(s: &Store) -> crate::board::Board {
     let project = crate::board::tests::project_for(s);
@@ -720,6 +756,69 @@ fn a_small_batch_explains_what_its_goals_hold() {
         ..Default::default()
     };
     assert_eq!(contract(&text, &mut read), READ);
+}
+
+// Evidence that was written for a statement needs a look when the statement changes, and the
+// contract says so where such evidence is shown.
+// Mirrors docs/frontends/mcp.md#a-small-batch.
+#[test]
+fn a_small_batch_marks_the_criteria_derived_from_a_statement() {
+    let text = PLAN.replace("ten minutes before its", "five minutes before its");
+    let asks = "\n- A criterion marked `derived` was written for the `statement` above it.";
+    let opened = |has: bool, read: &mut crate::session::Delivered| {
+        let mut s = read_planner();
+        if has {
+            let early = derived("No reminder fires an hour early.");
+            s.graph.criteria.insert("crit:early".into(), early);
+        }
+        s.sync_docs(&parsed(&[("plan.md", &text)]));
+        small_batch(&s, read)
+    };
+    let mut read = Default::default();
+    let prompt = opened(false, &mut read);
+    assert!(!prompt.contains(asks), "{prompt}");
+    assert!(prompt.contains("\n  - crit:lead: Observed: "), "{prompt}");
+    let row = "\n  - crit:early (derived): No reminder fires an hour early.";
+    for told in [1, 0] {
+        let prompt = opened(true, &mut read);
+        assert_eq!(prompt.matches(asks).count(), told, "{prompt}");
+        assert!(prompt.contains(row), "{prompt}");
+    }
+}
+
+// A line of a build cuts a long sentence. A small batch says it nowhere else, and the agent
+// has to quote it.
+// Mirrors docs/frontends/mcp.md#a-small-batch.
+#[test]
+fn a_long_changed_sentence_stands_in_full_beside_its_old_quote() {
+    let says = |town: &str| {
+        let places = (1..25).map(|n| format!("hall {n} of the {town} town"));
+        let places = places.collect::<Vec<_>>().join(", ");
+        format!("A reminder names the event and its place, e.g. {places}.")
+    };
+    let was = says("old");
+    let now = was.replace("hall 20 of the old", "hall 20 of the new");
+    let mut s = read_planner();
+    let old = PLAN.replace(LEAD, &was);
+    s.docs.get_mut("plan.md").unwrap().sections = crate::md::parse_sections(&old);
+    let place = mention("plan.md", "/planner/reminders", &was);
+    s.graph.requirements.get_mut("req:lead").unwrap().sources = vec![place.clone()];
+    s.graph.criteria.get_mut("crit:lead").unwrap().source = Some(place);
+    s.sync_docs(&parsed(&[("plan.md", &old.replace(&was, &now))]));
+
+    let goals = board(&s).goals.into_iter();
+    let mut hints = goals.flat_map(|goal| goal.hints);
+    let cut = hints
+        .find(|hint| hint.starts_with("stale req:lead"))
+        .unwrap();
+    assert!(cut.contains("nearest now \"…"), "{cut}");
+    let prompt = small_batch(&s, &mut Default::default());
+    let (_, goal) = prompt.split_once("## Goals\n").unwrap();
+    let whole = format!("nearest now \"{now}\"; the same sentence: crit:lead");
+    assert!(goal.contains(&whole), "{goal}");
+    assert!(!goal.contains("- New:"), "{goal}");
+    // Once in that line, and once in the text of the section.
+    assert_eq!(goal.matches(now.as_str()).count(), 2, "{goal}");
 }
 
 // A changed sentence stands beside the quote it replaces. Without a requirement or a

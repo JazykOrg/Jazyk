@@ -135,7 +135,7 @@ impl Board {
     // graph they work on has yet to take that text in.
     // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
     pub(super) fn left_for_later(&self) -> impl Fn(&str) -> bool {
-        let waits = self.unread() > 0 || self.elsewhere() > 0;
+        let waits = self.unread() > 0 || self.elsewhere().0 > 0;
         move |kind| waits && !goals::is_extraction(kind) && !on_request(kind)
     }
 
@@ -232,11 +232,14 @@ impl Board {
         goals.map(|g| g.id.clone()).collect()
     }
 
-    // The ones outside it.
-    pub fn elsewhere(&self) -> usize {
+    // The ones outside it, and how many of them are sections.
+    pub fn elsewhere(&self) -> (usize, usize) {
         let outside = self.outside.iter().filter_map(|id| self.goal(id));
-        let reads = outside.filter(|g| goals::is_extraction(&g.kind)).count();
-        reads + self.read_elsewhere
+        let reads = outside.filter(|g| goals::is_extraction(&g.kind));
+        reads.fold(self.read_elsewhere, |(all, sections), goal| {
+            let section = goal.kind == "reconcile-section";
+            (all + 1, sections + usize::from(section))
+        })
     }
 
     // Take the goals outside the selection off the board.

@@ -665,7 +665,7 @@ pub fn revert(project: &crate::project::Project, generation: u64) -> Result<Valu
 
 // The bookkeeping of the build stays out of the list: `answer`, `ratify`, and the
 // build's own settling handle it. Mirrors docs/compiler/follow-ups.md#findings-and-goals.
-fn bookkeeping(rule: &str) -> bool {
+pub fn bookkeeping(rule: &str) -> bool {
     // A suggestion is a follow-up of its own kind.
     matches!(rule, "goal-failed" | crate::trace::SUGGESTION)
         || crate::tools::harness_owned_rule(rule)

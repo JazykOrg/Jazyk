@@ -722,7 +722,8 @@ several are open. The compile lifecycle uses the following tools.
 - `done({summary, edits?, goals?, beginNext?, checkpoint?})` stages its `edits` first, as
   [`stage`](../compiler/tools.md#compilation-tools) would, and commits nothing when one of
   them is refused. It accepts final goal claims with the same
-  `{goal, justification, evidence?}` shape and gates as `mark_goal_done`. It checks
+  `{goal, justification, evidence?}` shape and gates as `mark_goal_done`. An entry can name
+  its goal as `id` too, because the lists of goals do. It checks
   every inline claim before accepting the combined finish. A rejected claim or
   batch gate leaves none of this call's claims or staged effects behind. Earlier
   work remains available for repair. It runs the batch gates (every goal resolved or failed,
@@ -830,7 +831,9 @@ Its `done` reply is shorter too:
   of it was theirs.
 - `opened` and `openedByKind` name only the goals that
   [`stage`](../compiler/tools.md#compilation-tools) names there. The journal keeps them all.
-- `openDiagnostics` counts the errors and the warnings, and comes without its note.
+- `openDiagnostics` counts the errors and the warnings by rule, and comes without its note. The
+  build's own [bookkeeping](../compiler/follow-ups.md#findings-and-goals) stays out. An agent
+  that read `{warning: 1}` could not tell which one it was.
 - `ready` is there when a generation row became ready.
 
 In both replies, `warnings`, `conflictNotices`, and `overwrites` are left out while they are
@@ -858,14 +861,18 @@ The reply holds what such a batch needs, and says it once:
 - Each goal is one block: the sentences the graph lacks, what the edit left behind, the text
   of the section, and the requirements it has with their entities. When the whole text is
   new, the block says so and does not list it again. A new sentence that the line of a stale
-  requirement or criterion names as `nearest now` stands in that line alone.
+  requirement or criterion names as `nearest now` stands in that line alone, and in full. A
+  long one once stood there cut, and under `New` as well, and an agent had to find out that
+  both were the same sentence.
 - A sentence is new too when a recorded quote holds only a part of it. Its line then names
   the facts with such a quote. An agent once read that a whole text was new and found two
   requirements below it.
 - A requirement whose statement can change is shown with its edges, its transition, and its
   criteria, e.g. one that quotes a part of a new sentence. So is one of another section that
   a line of the goal begins with, e.g. a
-  [list](../compiler/goals/reconcile-section.md#hints) that a new section joins.
+  [list](../compiler/goals/reconcile-section.md#hints) that a new section joins. A criterion
+  that was derived from the statement is marked `derived`, and the contract says what a new
+  statement means for it.
 - `## Project`, `## Loaded`, and the change and the gate of each goal are left out. A row
   under `goals` holds only `id`, `kind`, `target`, and `mandatory`. A reply once held the same
   edit four times.
@@ -963,10 +970,14 @@ these that happened, with at most ten names:
 - facts that followed their text to a new place or wording, and entities whose mentions did,
 - criteria that an earlier statement gave ([stale](../compiler/model/criterion.md#lifecycle)),
 - diagrams whose members changed, e.g. by their query,
-- [placement questions](../compiler/goals/place-anchors.md) that the text answers by now,
+- [placement questions](../compiler/goals/place-anchors.md) that need no answer any more,
   counted by document,
-- findings that were settled, filed, or worded anew, counted by rule,
-- judgments about facts that changed or went.
+- findings that were settled, filed, or worded anew, by rule. One alone comes with what it is
+  about, several are counted,
+- requirements that wait for no criterion any more, because a
+  [link settles them](../compiler/trace.md#what-a-link-settles) or the set binds nothing. An
+  agent once read that `criterion-missing` no longer holds, and there was still no criterion,
+- judgments about facts that changed or went, counted by kind, e.g. `pair`.
 
 What went is under `swept`. The commit that leaves nothing to read names what it wrote the same
 way. Two agents once read the diff of `.jazyk/` line by line to find out why a commit had
@@ -974,9 +985,10 @@ changed files that they had not edited.
 
 ```json
 {"committed": true, "alsoWrote": [
-  "placement questions that the text answers: docs/calendar.md (10)",
-  "findings that no longer hold: criterion-missing (2)",
-  "judgments about facts that changed or went: 1"]}
+  "placement questions that need no answer any more: docs/calendar.md (10)",
+  "findings that no longer hold: unused-entity (2)",
+  "findings that say something else now: section-too-large on docs/calendar.md#/calendar",
+  "judgments about facts that changed or went: pair (6)"]}
 ```
 
 The commit that leaves nothing to read takes in what is left of the documents, runs the whole

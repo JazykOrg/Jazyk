@@ -1397,12 +1397,18 @@ impl ToolSession {
     }
 
     fn done_with_goals(&mut self, args: &Value) -> Result<Value, ToolError> {
-        let entries = args["goals"].as_array().ok_or_else(|| {
+        let mut entries = args["goals"].as_array().cloned().ok_or_else(|| {
             ToolError::new(
                 "bad-args",
                 "done.goals takes a list of final {goal, justification, evidence?} claims".into(),
             )
         })?;
+        // The lists of goals name each one as `id`, and an agent copies the entry.
+        for entry in entries.iter_mut().filter(|e| e["goal"].is_null()) {
+            if let Some(id) = entry.as_object_mut().and_then(|e| e.remove("id")) {
+                entry["goal"] = id;
+            }
+        }
         if entries.len() > self.scope.goals.len() {
             return Err(ToolError::new(
                 "bad-args",
@@ -1410,7 +1416,7 @@ impl ToolSession {
             ));
         }
         let mut named = BTreeSet::new();
-        for entry in entries {
+        for entry in &entries {
             let goal = Self::str_arg(entry, "goal")?;
             if !named.insert(goal.clone()) {
                 return Err(ToolError::new(
@@ -1427,7 +1433,7 @@ impl ToolSession {
         let note_before = self.review_staged_note.clone();
         let done_before = self.done.clone();
         let result = (|| {
-            for entry in entries {
+            for entry in &entries {
                 self.mark_goal_done(entry)?;
             }
             let mut finish = args.clone();

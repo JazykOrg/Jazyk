@@ -2,7 +2,7 @@
 Purpose: Ask an agent for the facts in a few new sentences and for what the edit left behind, with the rules that its batch needs and no others.
 Used by: bootstrap/src/session/small_batch.rs.
 A small batch of a conversation (docs/frontends/mcp.md#a-small-batch) carries this contract in place of the full one, and the extraction skill stays out. One block per goal follows, with its lines, its text, and its requirements.
-This is a fragment bundle in the order of the page. `start` and `mark` come with the first batch, `new-sentences` with a sentence that the graph lacks, and `moved-here`, `moved-away`, `stale`, and `lost` with the line of a goal that each explains. `left` is the heading of these four. An agent reads each part once.
+This is a fragment bundle in the order of the page. `start` and `mark` come with the first batch, `new-sentences` with a sentence that the graph lacks, and `moved-here`, `moved-away`, `stale`, and `lost` with the line of a goal that each explains. `derived` comes with a criterion that is marked so. `left` is the heading of these five. An agent reads each part once.
 -->
 <!-- start -->
 Each goal is one section that an edit changed. `New` names the sentences the graph lacks, and the other lines name what the edit left behind. A sentence they show as `nearest now` is new too. Settle what a goal names, then mark its section. The other sentences are recorded already.
@@ -34,6 +34,10 @@ When a sentence is hard to record, `load_skill` with `extraction` brings the who
 <!-- The three outcomes of the stale anchor contract (docs/compiler/goals/reconcile-section.md#tools). -->
 - `stale`: the quoted sentence is gone. When the section says it in other words, send `update_requirement` or `update_criterion` with the ID, the `section`, and the sentence as it reads now as `quote`, and with a new `statement` when the meaning changed. When it says it no more, send `remove_requirement_source` or `delete_criterion`. Criteria under `the same sentence` follow their requirement, unless its `statement` changes.
 
+<!-- derived -->
+<!-- An agent reworded a requirement, and two criteria under it went stale with the commit (docs/compiler/model/criterion.md#lifecycle). It had them in front of it and needed two more calls. -->
+- A criterion marked `derived` was written for the `statement` above it. When you send a new one, send `update_criterion` for the criterion in the same call, with its old words when they still hold.
+
 <!-- lost -->
 - An entity or an attribute that lost its sentence can be renewed with `upsert_entity`. No gate waits for that.
 
@@ -42,7 +46,7 @@ When a sentence is hard to record, `load_skill` with `extraction` brings the who
 
 Each section gets one mark: `coverage` in its entry, or `set_coverage`. It is `covered` when a requirement or a criterion quotes the section. Only a text that states nothing is `non-normative`, e.g. one that leads to the sections below it, with a `note` that says what it is for. "It states a fact, not a requirement" is no such note.
 
-The gate holds when the section has its mark, no requirement and no criterion is stale, every quote stands in its section, and every new sentence is accounted for: by a quote you send, or by the `note` of the mark, which repeats the sentence and says why it states nothing.
+The gate holds when the section has its mark, every `stale` line is settled, every quote stands in its section, and every new sentence is accounted for: by a quote you send, or by the `note` of the mark, which repeats the sentence and says why it states nothing.
 
 E.g. a whole batch in one call of `done`:
 

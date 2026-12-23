@@ -153,7 +153,7 @@ impl McpServer {
     // Mirrors docs/frontends/mcp.md#what-a-commit-writes.
     pub(super) fn take_in(&self, board: &crate::board::Board) -> Option<Value> {
         let items = self.held_selection();
-        if board.to_read() > 0 || (items.is_none() && board.elsewhere() > 0) {
+        if board.to_read() > 0 || (items.is_none() && board.elsewhere().0 > 0) {
             return None;
         }
         let (parsed, _) = crate::reconcile::parse_all(&self.current_project());
@@ -200,8 +200,7 @@ impl McpServer {
     ) -> bool {
         let _phase = crate::sys::CheckpointTrace::phase("check_written");
         let before = s.status.generation;
-        let mut counts = crate::reconcile::check_written(s, &self.current_project(), wrote);
-        counts.remove("info");
+        let counts = crate::reconcile::check_written(s, &self.current_project(), wrote);
         if !counts.is_empty() {
             reply["openDiagnostics"] = json!(counts);
         }

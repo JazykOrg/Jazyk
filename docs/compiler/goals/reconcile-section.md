@@ -132,7 +132,9 @@ come with the goals that need them:
 - how a new sentence becomes a requirement, a criterion, or an attribute,
 - what a requirement that moved here needs, and what one that moved away does,
 - what a stale anchor needs,
-- how an entity or an attribute that lost its sentence is renewed.
+- how an entity or an attribute that lost its sentence is renewed,
+- what a [derived criterion](../model/criterion.md#lifecycle) needs when its requirement gets
+  a new statement.
 
 The agent reads each part once. A later batch of the same serving brings only the parts that
 are new to it. Agents that had added one sentence twice reported the rules about moved

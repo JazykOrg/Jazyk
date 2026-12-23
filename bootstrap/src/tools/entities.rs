@@ -390,6 +390,11 @@ impl ToolSession {
         self.snapshot.graph.entities.contains_key(rid) || self.staged_entities.contains_key(id)
     }
 
+    // Whether a write can name an entity so by now.
+    pub fn knows_entity(&self, name: &str) -> bool {
+        self.canon_entity_id(name).is_some()
+    }
+
     // Lenient reference resolution. Models, small ones especially, drop the `ent:`
     // prefix or pass the display name; when exactly one node matches, the intent is
     // unambiguous, so resolve it instead of bouncing the call. Mirrors
@@ -613,6 +618,7 @@ impl ToolSession {
                     ),
                 ));
             }
+            let sec = self.mention_section(&doc, sec, quote);
             let found = self.quoted(doc, sec, quote).map_err(|e| {
                 // An entity named only by a heading enters from nothing: say so,
                 // so the model stops looking for another way to mint it.

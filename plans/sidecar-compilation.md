@@ -635,7 +635,7 @@ Paths are under `bootstrap/src/`.
 
 ## Results
 
-Checked on the branch on 2026-12-22:
+Checked on the branch on 2026-12-23:
 
 - Repository validation passes: library and command tests, formatting, Clippy with
   warnings denied, the WASM check, and the release build.
@@ -654,6 +654,14 @@ Checked on the branch on 2026-12-22:
   open that reads changed sections. No question is left: six facts moved to the one section
   that says their sentence, sixty stay with their section, whose own goal reads it again, and
   six belong to sections that are gone.
+- The same project worked on in parts. A question left with `sync` writes one file. The graph
+  step for one changed section opens with about 9,200 characters, commits in 5 s, and writes 8
+  files, and one page with one changed section writes 15 or 16, where the first attempt wrote
+  1,139. Agents needed 189 s, 124 s, and 76 s for the first in rounds 20 to 22, and 236 s,
+  213 s, and 146 s for the second. A page of nine sections that nobody had read took 208 s in
+  round 23. Three refused entities in its first batch made the agent send 22,500 characters
+  again, twice. In a replay with the rules of today one is refused, and its repair of 527
+  characters commits all 77 writes.
 - A compile by an agent over MCP: 12 sections from nothing took 153 s and about 100 calls in
   round 4, and 92 to 113 s and at most 20 tool uses since. Bringing five changed sections up
   to date took 139 s and 25 tool uses in round 7, and 67 s and 15 in round 8.
@@ -706,6 +714,7 @@ round 2 on, `AGENTS.md` was the only text that told them about the loop.
 | 20 | Two, on copies of the project whose compiling had stopped: a feature and then the graph for that change alone, and one page out of a backlog of 1,197 sections | The feature took 86 s and 8 tool uses, over a document, Go, Kotlin, tests, and the link. Its graph step took 189 s and 18, and ended without reading the section: the release approved all 1,197 sections, the batch held two foreign ones, and `done` refused twice because of them. The page took 236 s and 22, and its commit had 1,139 files for one section | A selection for the release, the board, and the batches, commits that take in only their documents, and a `done` that answers for its own goals |
 | 21 | Two, on fresh copies of the same project: the feature and its graph step again, and the one page again | The feature took 75 s and 8 tool uses. Its graph step took 124 s and 11, with one batch, one `done`, and 9 files. Most of that time went into finding out why files had changed that the agent had not edited. The page took 213 s and 20, because the agent did its batch three times. A second source had pulled another page into the commit, and a question left with `sync` had deleted facts of two other pages | A write that only adds to a fact leaves the page of that fact out, a write about no page takes none in, and `done` names what it wrote beside the edits |
 | 22 | The same two requests again, from the same commits | The feature took 81 s and 7 tool uses, its graph step 76 s and 7 with 8 files, and the page 146 s and 17 with 16. Each graph step was one batch. The page used a requirement of another page as it should, and the closing messages explained the files from the reply. One `done` was refused, because the agent had copied `id` from the list of goals. Both agents read that a finding about a missing criterion no longer holds, and there was still no criterion | `done` takes a goal by its `id`, such a finding stays while it is true, a long changed sentence stands once and in full, and the opening marks the criteria that a new statement concerns |
+| 23 | One, on a copy of the same project: a page of nine sections that nobody had compiled | 208 s and 23 tool uses for 110 requirements, 14 criteria, and 4 entities, in three batches and one commit of 131 files, all about the page. Every quote stands in the page, and a real contradiction was left as a question. Two of the five `done` calls were refused, for one name the gate stops and for two entities filed under the wrong section. The refused entities held back 58 other writes, and the agent sent everything again, twice. Each name that `search` did not find brought the same 25 of 65 names | The batch keeps what waits for a refused entity, a mention goes to the section that holds its sentence, and `search` lists the names of the graph once |
 
 Round 4 also explained a compilation that stops without a word. When changed sections
 waited for a release, `goals` and `jazyk status` reported `converged` and `clean`, so an
@@ -987,8 +996,9 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
 127. `sync` says nothing about what waits elsewhere for a person, and `follow_ups` does. The
     same 339 questions stood under each reply. A conversation sees one generation number on
     the board, because two that differ explained nothing to it.
-128. A small batch does not name a similar requirement of another page. `search` finds it, the
-    contract asks for the search, and the review of pairs judges what was missed.
+128. A small batch does not name a similar requirement of another page. `trace` with `query`
+    finds it, the `compile` skill asks for the look, and the review of pairs judges what was
+    missed.
 129. A `criterion-missing` on file stays while its requirement has no criterion, also when the
     generation release is over. It narrows decision 28. The project whose compiling had
     stopped holds 811 of them. A compile would have settled them all, and its next generation
@@ -1005,3 +1015,19 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
 134. Considered and not done, from the wishes of round 22: a ready call of `done` at the end of
     an opening (the statement is the agent's to write, and the quote now stands in one place),
     and a `done` that waits for stale criteria (an edit applies and says what it left).
+135. The batch keeps a write that names a refused entity, and stages it by itself once the
+    entity is there. This replaces the list of places from round 18. An agent had 58 writes
+    held back by two refused entities and sent all of its 77 again. `done` never leaves a kept
+    write out in silence: it answers `edits-waiting`, or counts what `leaveOut` left. Only the
+    same statement or name replaces a kept write, because one sentence can carry several
+    facts.
+136. The mention of an entity is recorded in the section that holds its sentence, and the reply
+    says so. A requirement only hears which section that is, because its section decides which
+    goal it counts for, and a short quote can stand in another section by chance. Both hold in
+    a build too: the refusal said the quote was not verbatim, and it was.
+137. `search` with several names lists the names of the graph once, in a conversation only. A
+    build keeps one answer for each name, because its tools are what the benchmark measures.
+138. Considered and not done, from the wishes of round 23: requirements in the reply of
+    `search` (`trace` has them, and the reply points there), an explanation of why the backlog
+    of judgments grew (nobody in a conversation waits for it), and larger batches (the agent
+    found three sections right, because a refusal stayed local).

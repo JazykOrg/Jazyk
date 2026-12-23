@@ -6,7 +6,7 @@ use crate::layout;
 use crate::limits::{FOLLOW_UPS_IN_REPLY, FOLLOW_UPS_PER_PAGE};
 use crate::llm::truncate;
 use crate::model::*;
-use crate::store::{text_contains, DeadReference, Store, Tombstone};
+use crate::store::{DeadReference, Store, Tombstone};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
@@ -439,11 +439,8 @@ fn unexplained(store: &Store, out: &mut Vec<FollowUp>) {
 // sentence of the document that shares the most words with it.
 fn place_quote(store: &Store, source: &SourceRef) -> Option<(bool, String)> {
     let rec = store.docs.get(&source.doc)?;
-    let elsewhere = rec
-        .sections
-        .iter()
-        .find(|(section, s)| *section != &source.section && text_contains(&s.raw, &source.quote));
-    if let Some((section, _)) = elsewhere {
+    let elsewhere = store.section_holding(&source.doc, &source.section, &source.quote);
+    if let Some(section) = elsewhere {
         return Some((true, format!("{}#{}", source.doc, section)));
     }
     let words = |text: &str| -> BTreeSet<String> {

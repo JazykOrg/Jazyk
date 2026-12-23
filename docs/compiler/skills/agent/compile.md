@@ -83,10 +83,12 @@ that merely reading this skill enables a build.
    checks. Follow them. It says a contract or a skill once, and later batches refer to it.
    `goals` shows the whole board, for a question about it or to pick another batch. This loop
    does not need it.
-3. Search before you create graph facts. Then write what the sections say, one entry per
-   section: its entities, its requirements with their stated criteria, its coverage, and the
-   justification that claims its goal. Each write stands alone, so send only a refused one
-   again. `load`, `expand`, `unload`, and `graph_status` manage the context.
+3. Look before you create graph facts: `search` finds entities, and `trace` with `query` finds
+   requirements. Then write what the sections say, one entry per section: its entities, its
+   requirements with their stated criteria, its coverage, and the justification that claims
+   its goal. Each write stands alone, so send only a refused one again. What names a refused
+   entity is kept and goes in with it. `load`, `expand`, `unload`, and `graph_status` manage
+   the context.
 4. `done` validates and commits the batch. It takes the entries as `edits`. A larger batch can
    send some earlier with `stage`. A goal that no entry claims gets its evidence or a
    one-line justification under `goals`, or earlier with `mark_goal_done`. Use

@@ -141,6 +141,7 @@ impl McpServer {
                             "inputSchema": {"type": "object", "properties": {"edits": edits.clone()}, "required": ["edits"], "additionalProperties": false}
                         }));
                         done["properties"]["edits"] = edits;
+                        done["properties"]["leaveOut"] = json!({"type": "boolean", "description": SERVING.get("done-leave-out")});
                     }
                     tools.push(json!({
                         "name": "done",

@@ -1077,16 +1077,17 @@ fn done_takes_the_last_writes_of_a_batch() {
     // Without its entity no requirement stands either.
     let staged = &v["staged"];
     assert_eq!(staged["rejected"].as_array().unwrap().len(), 1, "{v}");
-    let waiting = staged["rejected"][0]["waiting"].as_array().unwrap();
-    assert_eq!(waiting.len(), 2, "{v}");
+    assert_eq!(staged["waiting"], json!({"Cart": 2}), "{v}");
     assert_eq!(staged["accepted"], 2, "{v}");
     assert!(staged["note"].is_string(), "{v}");
     assert!(staged["status"].is_string(), "{v}");
     assert!(Store::load(&project.out).graph.entities.is_empty());
-    // An empty list counts as absent, so the gates of the batch answer.
+    // An empty list counts as absent. The two writes still wait, so nothing is committed.
     let (failed, v) = finish(json!([]));
-    assert!(failed && v.get("staged").is_none(), "{v}");
+    assert!(failed, "{v}");
+    assert_eq!(v["error"]["rule"], "edits-waiting", "{v}");
 
+    // A write that is sent again is no second one.
     let again = cart_edits().as_array().unwrap()[..3].to_vec();
     let (failed, v) = finish(json!(again));
     assert!(!failed, "{v}");
@@ -1619,7 +1620,7 @@ fn the_replies_of_a_conversation_leave_the_backlog_out() {
 }
 
 // A refused entity is one refusal. The writes that name it, by its name or its ID, wait for
-// it, and so do the claims of their sections. Then all of them land together.
+// it and land with it, without being sent again.
 // Mirrors docs/compiler/tools.md#compilation-tools.
 #[test]
 fn the_writes_that_name_a_refused_entity_wait_for_it() {
@@ -1632,55 +1633,269 @@ fn the_writes_that_name_a_refused_entity_wait_for_it() {
         "A Shopping cart holds items.",
         "The Shopping cart module holds the rules of the cart.",
     );
-    let batch = |note: Option<&str>| {
-        json!({"summary": "read both", "edits": [
-            {"section": shop, "coverage": "covered", "justification": "Its sentence is recorded.",
-             "entities": [{"name": "Shopping cart", "quote": holds}],
-             "requirements": [{"statement": holds, "quote": holds, "entities": ["Shopping cart"]}]},
-            {"section": code, "coverage": "covered", "justification": "Its sentence is recorded.",
-             "entities": [{"name": "Shopping cart module", "note": note, "quote": rules}],
-             "requirements": [{"statement": rules,
-                "quote": rules, "entities": ["shopping cart module", "ent:shopping-cart"]}]},
-            {"tool": "upsert_requirement", "arguments": {
-                "statement": "The rules of the cart stand in a module of their own.",
-                "section": code, "quote": rules, "entities": ["ent:shopping-cart-module"]}},
-            {"tool": "upsert_requirement", "arguments": {
-                "statement": "The rules of the cart stand in a file.",
-                "section": code, "quote": rules, "entities": ["ent:shelf"]}}
-        ]})
-    };
-    let v = super::follow_ups::refused(&server, "done", batch(None));
+    let batch = json!({"summary": "read both", "edits": [
+        {"section": shop, "coverage": "covered", "justification": "Its sentence is recorded.",
+         "entities": [{"name": "Shopping cart", "quote": holds}],
+         "requirements": [{"statement": holds, "quote": holds, "entities": ["Shopping cart"]}]},
+        {"section": code, "coverage": "covered", "justification": "Its sentence is recorded.",
+         "entities": [{"name": "Shopping cart module", "quote": rules}],
+         "requirements": [{"statement": rules,
+            "quote": rules, "entities": ["shopping cart module", "ent:shopping-cart"]}]},
+        {"tool": "upsert_requirement", "arguments": {
+            "statement": "The rules of the cart stand in a module of their own.",
+            "section": code, "quote": rules, "entities": ["ent:shopping-cart-module"]}},
+        {"tool": "upsert_requirement", "arguments": {
+            "statement": "The rules of the cart stand in a file.",
+            "section": code, "quote": rules, "entities": ["ent:shelf"]}}
+    ]});
+    let v = super::follow_ups::refused(&server, "done", batch);
     let why = v["error"]["message"].as_str().unwrap();
-    assert!(why.contains("Refused writes: 4, staged: 4."), "{why}");
+    assert!(why.contains("Refused writes: 2, staged: 4."), "{why}");
     let rejected = v["staged"]["rejected"].as_array().unwrap();
     assert_eq!(rejected.len(), 2, "{v}");
     assert_eq!(rejected[0]["error"]["rule"], "near-duplicate", "{v}");
     assert_eq!(rejected[0]["at"], "entities[0]", "{v}");
-    let waiting = json!([
-        {"edit": 1, "at": "requirements[0]", "tool": "upsert_requirement"},
-        {"edit": 2, "tool": "upsert_requirement"}
-    ]);
-    assert_eq!(rejected[0]["waiting"], waiting, "{v}");
+    assert_eq!(
+        v["staged"]["waiting"],
+        json!({"Shopping cart module": 2}),
+        "{v}"
+    );
     // Nobody tried to create this one.
     assert_eq!(rejected[1]["error"]["rule"], "unknown-id", "{v}");
     assert_eq!(rejected[1]["edit"], 3, "{v}");
     let note = v["staged"]["note"].as_str().unwrap();
-    assert!(note.contains("Repair the entity"), "{note}");
+    assert!(note.contains("They are kept"), "{note}");
     let results = v["staged"]["results"].as_array().unwrap();
     assert!(results[0]["goal"].is_string(), "{v}");
     assert!(results[1].get("goal").is_none(), "{v}");
     assert!(Store::load(&project.out).graph.entities.is_empty());
 
-    let mut again = batch(Some("the code of the concept"));
-    let edits = again["edits"].as_array_mut().unwrap();
-    edits.remove(0);
-    edits.pop();
-    let v = call("done", again);
+    let entity =
+        json!({"name": "Shopping cart module", "note": "the code of the concept", "quote": rules});
+    let again = json!({"section": code, "entities": [entity], "justification": "Its sentence is recorded."});
+    let v = call("done", json!({"summary": "read both", "edits": [again]}));
     assert_eq!(v["committed"], true, "{v}");
+    assert_eq!(v["staged"]["accepted"], 3, "{v}");
+    let results = v["staged"]["results"].as_array().unwrap();
+    let waited: Vec<&Value> = results.iter().filter(|r| r["waited"] == true).collect();
+    assert_eq!(waited.len(), 2, "{v}");
+    assert_eq!(waited[0]["section"], code, "{v}");
+    assert_eq!(
+        waited[0]["requirements"].as_array().unwrap().len(),
+        1,
+        "{v}"
+    );
+    for field in ["waiting", "note"] {
+        assert!(v["staged"].get(field).is_none(), "{v}");
+    }
+    assert!(v.get("leftOut").is_none(), "{v}");
     let graph = Store::load(&project.out).graph;
     assert_eq!(graph.requirements.len(), 3, "{v}");
     let module = &graph.entities["ent:shopping-cart-module"];
     assert!(module.distinct_from.contains_key("ent:shopping-cart"));
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// The page of the tests about writes that wait: two entities with names a gate stops, and a
+// section that only lacks them.
+const LINKS: &str = "# Links\n\nA Link opens a page. A Table lists every Link.\n\n## Sheet\n\nThe sheet shows the Link. The sheet holds a Table.\n";
+const HEAD: &str = "docs/links.md#/links";
+const SHEET: &str = "docs/links.md#/links/sheet";
+
+fn links_edits() -> Value {
+    let stated = |text: &str, entities: &[&str]| json!({"statement": text, "quote": text, "entities": entities});
+    json!([
+        {"section": HEAD, "coverage": "covered", "justification": "Both sentences are recorded.",
+         "entities": [{"name": "Link", "quote": "A Link opens a page."},
+                      {"name": "Table", "quote": "A Table lists every Link."}],
+         "requirements": [stated("A Link opens a page.", &["Link"])]},
+        {"section": SHEET, "coverage": "covered", "justification": "Both sentences are recorded.",
+         "requirements": [stated("The sheet shows the Link.", &["Link"]),
+                          stated("The sheet holds a Table.", &["Table"])]}
+    ])
+}
+
+fn noted(name: &str, quote: &str) -> Value {
+    json!({"section": HEAD, "entities": [
+        {"name": name, "quote": quote, "note": "a thing of the product"}]})
+}
+
+// The claim of a section that lacks nothing but entities waits with its parts, and is taken
+// with the last of them. Mirrors docs/compiler/tools.md#an-entry-for-a-section.
+#[test]
+fn the_claim_of_a_section_waits_with_its_parts() {
+    let (dir, project, server) = served("waiting-claim", &[("docs/links.md", LINKS)], &TALK);
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    call("begin_goals", json!({}));
+    let v = call("stage", json!({"edits": links_edits()}));
+    let rules: Vec<&Value> = v["rejected"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| &r["error"]["rule"])
+        .collect();
+    assert_eq!(rules, ["junk-name", "junk-name"], "{v}");
+    assert_eq!(v["waiting"], json!({"Link": 2, "Table": 1}), "{v}");
+
+    let v = call(
+        "stage",
+        json!({"edits": [noted("Link", "A Link opens a page.")]}),
+    );
+    assert_eq!(v["waiting"], json!({"Table": 1}), "{v}");
+    assert_eq!(v["accepted"], 3, "{v}");
+    let sheet = |v: &Value| {
+        let results = v["results"].as_array().unwrap();
+        results
+            .iter()
+            .find(|r| r["section"] == SHEET)
+            .unwrap()
+            .clone()
+    };
+    assert!(
+        sheet(&v)["waited"] == true && sheet(&v).get("goal").is_none(),
+        "{v}"
+    );
+
+    let mut last = noted("Table", "A Table lists every Link.");
+    last["justification"] = json!("Both sentences are recorded.");
+    let v = call("stage", json!({"edits": [last]}));
+    assert!(v.get("waiting").is_none(), "{v}");
+    assert!(sheet(&v)["goal"].is_string(), "{v}");
+    let v = call("done", json!({"summary": "read both"}));
+    assert_eq!(v["committed"], true, "{v}");
+    assert_eq!(Store::load(&project.out).graph.requirements.len(), 3, "{v}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// The repair of a refused part carries the claim, and waits beside the parts of the first
+// call, which claimed nothing. Mirrors docs/compiler/tools.md#an-entry-for-a-section.
+#[test]
+fn a_section_that_waits_from_two_calls_is_claimed_once() {
+    let (dir, _, server) = served("two-calls", &[("docs/links.md", LINKS)], &TALK);
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    call("begin_goals", json!({}));
+    let mut edits = links_edits();
+    let mut repair = edits[1].clone();
+    edits[1]["requirements"][1]["quote"] = json!("The sheet holds no Table.");
+    let v = call("stage", json!({"edits": edits}));
+    assert_eq!(v["rejected"][2]["at"], "requirements[1]", "{v}");
+    assert_eq!(v["waiting"], json!({"Link": 2}), "{v}");
+
+    repair["requirements"].as_array_mut().unwrap().remove(0);
+    repair["requirements"][0]["entities"] = json!(["Link"]);
+    let v = call("stage", json!({"edits": [repair]}));
+    assert_eq!(v["waiting"], json!({"Link": 3}), "{v}");
+    let v = call(
+        "stage",
+        json!({"edits": [noted("Link", "A Link opens a page.")]}),
+    );
+    let of_sheet = |r: &&Value| r["section"] == SHEET;
+    let sheets: Vec<&Value> = v["results"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(of_sheet)
+        .collect();
+    assert_eq!(sheets.len(), 1, "{v}");
+    assert_eq!(sheets[0]["requirements"].as_array().unwrap().len(), 2);
+    assert!(sheets[0]["goal"].is_string(), "{v}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// `done` commits nothing past a write that waits, unless it is told to leave it out.
+// Mirrors docs/compiler/tools.md#compilation-tools.
+#[test]
+fn a_write_that_waits_is_left_out_only_when_the_agent_says_so() {
+    let (dir, project, server) = served("left-out", &[("docs/links.md", LINKS)], &TALK);
+    let opened = super::graph_edits::call(&server, "begin_goals", json!({}));
+    let goals = claims(&opened["goals"], "What the section states is recorded.");
+    let mut edits = links_edits();
+    edits
+        .as_array_mut()
+        .unwrap()
+        .push(noted("Link", "A Link opens a page."));
+    let finish = |more: Value| {
+        let mut v = json!({"summary": "read both", "goals": goals});
+        v.as_object_mut()
+            .unwrap()
+            .extend(more.as_object().unwrap().clone());
+        v
+    };
+    // The entity came later in the same call, so only the other one is missing.
+    let v = super::follow_ups::refused(&server, "done", finish(json!({"edits": edits})));
+    assert_eq!(v["error"]["rule"], "edits-refused", "{v}");
+    assert_eq!(v["staged"]["waiting"], json!({"Table": 1}), "{v}");
+    let v = super::follow_ups::refused(&server, "done", finish(json!({})));
+    assert_eq!(v["error"]["rule"], "edits-waiting", "{v}");
+    let why = v["error"]["message"].as_str().unwrap();
+    assert!(
+        why.contains("Table (1)") && why.contains("leaveOut"),
+        "{why}"
+    );
+    assert!(v["staged"].get("note").is_none(), "{v}");
+    let v = super::graph_edits::call(&server, "done", finish(json!({"leaveOut": true})));
+    assert_eq!(v["committed"], true, "{v}");
+    assert_eq!(v["leftOut"], json!({"Table": 1}), "{v}");
+    assert!(v["staged"].get("waiting").is_none(), "{v}");
+    let graph = Store::load(&project.out).graph;
+    let mut stated: Vec<&str> = graph
+        .requirements
+        .values()
+        .map(|r| r.statement.as_str())
+        .collect();
+    stated.sort();
+    assert_eq!(
+        stated,
+        ["A Link opens a page.", "The sheet shows the Link."]
+    );
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// An alias is a name too, and the entity can come by a call of its own. A write that then
+// fails for a reason of its own is told by its statement, and waits no longer.
+// Mirrors docs/compiler/tools.md#compilation-tools.
+#[test]
+fn a_waiting_write_goes_in_with_an_alias_or_comes_back_by_its_statement() {
+    let (dir, project, server) = served("waiting-alias", &[("docs/links.md", LINKS)], &TALK);
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    let opened = call("begin_goals", json!({}));
+    let mut edits = links_edits();
+    edits[1]["requirements"][0]["edges"] = json!([{"a": "Link", "b": "Link"}]);
+    call("stage", json!({"edits": edits}));
+    call(
+        "upsert_entity",
+        json!({"name": "Web link", "aliases": ["Link"],
+        "mention": {"section": HEAD, "quote": "A Link opens a page."}}),
+    );
+    let goals = claims(&opened["goals"], "What the section states is recorded.");
+    let done = json!({"summary": "read both", "goals": goals});
+    let v = super::follow_ups::refused(&server, "done", done.clone());
+    assert_eq!(v["error"]["rule"], "edits-refused", "{v}");
+    let rejected = v["staged"]["rejected"].as_array().unwrap();
+    assert_eq!(rejected.len(), 1, "{v}");
+    assert_eq!(rejected[0]["error"]["rule"], "bad-edge", "{v}");
+    assert_eq!(rejected[0]["statement"], "The sheet shows the Link.", "{v}");
+    assert_eq!(
+        (&rejected[0]["waited"], &rejected[0]["section"]),
+        (&json!(true), &json!(SHEET))
+    );
+    assert!(
+        rejected[0].get("edit").is_none() && rejected[0].get("at").is_none(),
+        "{v}"
+    );
+    assert_eq!(v["staged"]["waiting"], json!({"Table": 1}), "{v}");
+
+    let mut done = done;
+    done["edits"] = json!([noted("Table", "A Table lists every Link.")]);
+    let v = call("done", done);
+    assert_eq!(v["committed"], true, "{v}");
+    let graph = Store::load(&project.out).graph;
+    assert_eq!(graph.requirements.len(), 2, "{v}");
+    let opens = graph
+        .requirements
+        .values()
+        .find(|r| r.statement == "A Link opens a page.");
+    assert_eq!(opens.unwrap().entities, ["ent:web-link"]);
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 

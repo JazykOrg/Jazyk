@@ -213,6 +213,10 @@ struct OpenBatch {
     #[serde(default)]
     unread: BTreeSet<String>,
     session: ToolSession,
+    // The writes that wait for an entity the batch refused.
+    // Mirrors docs/compiler/tools.md#compilation-tools.
+    #[serde(default)]
+    waiting: Vec<staging::Kept>,
     rounds: u32,
 }
 
@@ -233,6 +237,7 @@ mod part;
 mod review_scope;
 mod router;
 mod server;
+mod staging;
 mod transport;
 mod watch;
 

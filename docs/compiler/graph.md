@@ -578,6 +578,12 @@ The gates of a batch:
   sentence names is not minted from its heading: a local model spent six of its
   twenty-four rounds trying to mint a Warehouse system from the page heading by other
   routes, each refused, and ran out one requirement short.
+- A quote that stands in another section of the document was copied right and placed wrong.
+  The refusal names that section. The mention of an entity needs no second call: it is
+  recorded where the sentence stands, and `advice` in the reply says so. A quote of a single
+  word is no sentence, so it is refused. An agent once put
+  two entities under the head of a page, with sentences from the section below it. The
+  refusal asked it to copy the sentence verbatim, which it had done.
 - An entity created with a `mention` enters with a sentence that names it: the quote
   carries a word of its name or of an alias (case, a plural ending, words under three
   letters, and `system` aside). A quote that never names it is refused as

@@ -719,9 +719,10 @@ several are open. The compile lifecycle uses the following tools.
 - Write tools and goal tools outside an open batch are rejected toward
   `begin_goals`. Identity, provenance, and scope rules hold because they are the
   same code path.
-- `done({summary, edits?, goals?, beginNext?, checkpoint?})` stages its `edits` first, as
-  [`stage`](../compiler/tools.md#compilation-tools) would, and commits nothing when one of
-  them is refused. It accepts final goal claims with the same
+- `done({summary, edits?, leaveOut?, goals?, beginNext?, checkpoint?})` stages its `edits`
+  first, as [`stage`](../compiler/tools.md#compilation-tools) would, and commits nothing when
+  one of them is refused or waits for an entity. `leaveOut: true` commits without the ones
+  that wait. It accepts final goal claims with the same
   `{goal, justification, evidence?}` shape and gates as `mark_goal_done`. An entry can name
   its goal as `id` too, because the lists of goals do. It checks
   every inline claim before accepting the combined finish. A rejected claim or

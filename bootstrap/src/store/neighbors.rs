@@ -302,12 +302,35 @@ impl Store {
             .collect()
     }
 
-    // Whether a quote locates inside the named section (whitespace-insensitive).
     pub fn has_section(&self, doc: &str, section: &str) -> bool {
         let record = self.docs.get(doc);
         record.is_some_and(|d| d.sections.contains_key(section))
     }
 
+    // Whether a quote is the heading of a section, which is its title and no body text.
+    pub fn is_title(&self, doc: &str, section: &str, quote: &str) -> bool {
+        let words = |text: &str| {
+            let text = text.trim_start_matches('#').split_whitespace();
+            text.collect::<Vec<_>>().join(" ").to_lowercase()
+        };
+        let record = self.docs.get(doc);
+        let title = record
+            .and_then(|d| d.sections.get(section))
+            .map(|s| &s.title);
+        title.is_some_and(|title| !title.trim().is_empty() && words(title) == words(quote))
+    }
+
+    // Another section of the document that holds a quote in its text, for one that was filed
+    // under the wrong section.
+    pub fn section_holding(&self, doc: &str, not: &str, quote: &str) -> Option<&str> {
+        let sections = self.docs.get(doc)?.sections.keys().map(String::as_str);
+        let mut others = sections.filter(|section| *section != not);
+        others.find(|section| {
+            self.quote_locates(doc, section, quote) && !self.is_title(doc, section, quote)
+        })
+    }
+
+    // Whether a quote locates inside the named section (whitespace-insensitive).
     pub fn quote_locates(&self, doc: &str, section: &str, quote: &str) -> bool {
         self.docs
             .get(doc)

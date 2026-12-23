@@ -78,12 +78,20 @@ note, justification}.
 A later write can name an entity an earlier one creates, by its name or by its id, which is ent: and
 the name in kebab case, e.g. ent:quiet-hours. Each write stands alone: a refused one comes back under
 rejected with its place, e.g. requirements[2], and the others stay staged. Send only that one again,
-under its section and with the justification. done takes the same edits, so the last writes of a batch
-need no call of their own.
+under its section and with the justification. What names a refused entity is kept and goes in with it.
+done takes the same edits, so the last writes of a batch need no call of their own.
 
-<!-- stage-refused-waiting -->
-The writes under waiting name the entity that was refused. Repair the entity, then send them again
-with it as they are.
+<!-- stage-waiting -->
+The writes under waiting name an entity that is not there yet. They are kept: send the entity alone,
+under that name or with it as an alias, and they go in as you sent them.
+
+<!-- done-edits-waiting -->
+Writes you sent earlier still wait for an entity: {{{waiting}}}. Nothing was committed and no claim
+under goals was taken. Call done again with that entity, under this name or with it as an alias, and
+they go in as you sent them. With leaveOut: true the batch commits without them.
+
+<!-- done-leave-out -->
+Commit without the writes that still wait for an entity.
 
 <!-- done-edits-refused -->
 Refused writes: {{{count}}}, staged: {{{staged}}}. Nothing was committed and no claim under goals was

@@ -66,7 +66,11 @@ loaded set as a stub.
   kind, including staged nodes, with up to 25 ids and names. Entity misses return
   `entityCount`, `entities`, and a `next` line guiding reuse or creation of an entity. In
   a conversation an entity miss leaves the inventory out and points at
-  [`trace`](./trace.md#trace-tool), which searches the documents too.
+  [`trace`](./trace.md#trace-tool), which searches the documents too. In a
+  [batch of a conversation](../frontends/mcp.md#a-batch-in-a-conversation) the inventory names
+  up to 200 entities. In both, a call with `queries` says all this once, beside `results`,
+  for the names that missed. An agent once got the same 25 of 69 names for every name it had
+  asked about, and listed the files of the graph to see the others.
   View misses return `viewCount`, `views`, and a `next` line guiding `get_view` with
   a listed id, or reading entities and requirements directly with `get_entity` or
   `load`. A view miss never suggests creating an entity. When the view inventory is
@@ -771,10 +775,16 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
     holds the replies of the accepted ones in order. A refused one stages nothing and comes
     back under `rejected`, as `{edit, at?, tool, error}` with the zero-based index of its
     entry. The others stay staged.
-  - A refused entity holds under `waiting` the later writes that name it, as
-    `{edit, at?, tool}`. They are refused with it and sent again with it, and the `note` of
-    the reply says so. An agent once read four refusals for one entity without a `note` of
-    its own, and three of them told it to use another entity.
+  - A write that names a refused entity waits for it. The batch keeps it, and stages it as it
+    was sent once an entity with that name or alias is there. So the agent sends the entity
+    alone. `waiting` counts the kept writes by entity, e.g. `{"Link": 14}`, and `note` says
+    that they are kept. An agent once had 58 writes held back by two refused entities. It
+    read a list of their places and sent all of its 77 writes again.
+  - A kept write that goes in answers in `results` with `waited: true`. One that is refused for
+    a reason of its own then comes back under `rejected`, with `waited: true` and its section
+    and statement in place of `edit` and `at`. It is kept no longer.
+  - A write that the agent sends again itself replaces the kept one. The same statement or
+    name makes it the same write.
   - A later write can name an entity an earlier one creates, by its name or by the id it will
     get, `ent:` and the name in kebab case.
   - `opens` lists the goals all of them will open, and the status block comes once. In a
@@ -784,8 +794,8 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
     [backlog](./compilation.md#convergence) or start on request.
   - A session's own serving does not list it, because its batch comes with the toolset the
     [benchmark](../benchmark/benchmark.md) measures.
-- `done({summary, edits?, beginNext?})`: the same tool as in [goal tools](#goal-tools): run
-  the batch gates, commit atomically, write the journal entry with `resolved_goals` and
+- `done({summary, edits?, leaveOut?, beginNext?})`: the same tool as in [goal tools](#goal-tools):
+  run the batch gates, commit atomically, write the journal entry with `resolved_goals` and
   `opened_goals`, re-derive the board, and return `{committed, next}` naming the next
   ready batch. `beginNext: true` claims it in the same call and carries its
   `instructions` and `package` in the reply. The commit that
@@ -798,6 +808,8 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
     commit it leaves the status block out, because the loaded set went with the batch. When one is
     refused nothing is committed and no claim under `goals` is taken. The accepted ones stay
     staged, so the next `done` sends only the refused ones again.
+  - While a kept write waits, `done` commits nothing and answers `edits-waiting`. With
+    `leaveOut: true` it commits without them, and `leftOut` counts them as `waiting` does.
   - `changedSince` says that a document
     [changed while the batch was open](./graph.md#a-document-that-changes-while-a-batch-is-open).
 - `abandon_goals({reason})`: discard the selected own changeset. Its goals remain
@@ -842,6 +854,8 @@ section and every claim repeated the goal. E.g.:
 - A refused part names its place, e.g. `"at": "requirements[2]"`. It is sent again alone, under
   the same `section` and with the `justification`. A refused requirement takes its criteria
   with it. A refused criterion is sent again within its requirement, which stays as it is.
+- When all that an entry lacks is an entity, its claim waits with its parts and is taken with
+  the last of them.
 - `accepted` counts every part that was staged.
 
 ## Generation tools

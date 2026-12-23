@@ -30,6 +30,45 @@ fn quote_must_locate() {
     assert_eq!(err.rule, "quote-not-found");
 }
 
+// A sentence copied right and placed wrong: the refusal names its section, and the mention
+// of an entity goes there without a second call.
+// Mirrors docs/compiler/graph.md#validation-gates.
+#[test]
+fn a_quote_from_another_section_hears_where_it_stands() {
+    let holds = "The Shopping Cart holds items a Customer intends to buy.";
+    let mut t = session();
+    let requirement = json!({"statement": holds, "entities": ["ent:customer"],
+        "section": "/shop", "quote": holds});
+    let err = t.dispatch("upsert_requirement", &requirement).unwrap_err();
+    assert_eq!(err.rule, "quote-not-found");
+    let place = "the sentence stands in shop.md#/shop/cart, not in shop.md#/shop;";
+    assert!(err.message.starts_with(place), "{}", err.message);
+
+    let entity = |name: &str, quote: &str| json!({"name": name, "mention": {"section": "/shop", "quote": quote}});
+    let v = t.dispatch("upsert_entity", &entity("Shopping Cart", holds));
+    let v = v.unwrap_or_else(|e| panic!("{}: {}", e.rule, e.message));
+    assert_eq!(v["advice"][0]["rule"], "mention-placed", "{v}");
+    let mention = &t.staged_entities["ent:shopping-cart"].mentions[0];
+    assert_eq!(
+        (mention.section.as_str(), &*mention.quote),
+        ("/shop/cart", holds)
+    );
+
+    // A single word is no sentence, and a heading is no text.
+    let err = t
+        .dispatch("upsert_entity", &entity("Sprocket", "Sprocket"))
+        .unwrap_err();
+    assert!(
+        err.message.contains("stands in shop.md#/shop/cart"),
+        "{}",
+        err.message
+    );
+    let err = t
+        .dispatch("upsert_entity", &entity("Cart", "## Cart"))
+        .unwrap_err();
+    assert!(!err.message.contains("stands in"), "{}", err.message);
+}
+
 #[test]
 fn requirement_needs_a_statement_and_known_entities() {
     let mut t = session();

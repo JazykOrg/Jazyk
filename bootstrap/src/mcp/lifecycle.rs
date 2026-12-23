@@ -1,3 +1,4 @@
+use super::staging::{comes_before_backlog, waiting, Staging};
 use super::*;
 use crate::tools::ToolError;
 use std::path::Path;
@@ -28,7 +29,7 @@ impl CheckpointBoard {
 
 // The write tools of a batch: its goal kinds' toolset without the reads and the goal
 // tools.
-fn write_tools(kinds: &[String]) -> Vec<&'static str> {
+pub(super) fn write_tools(kinds: &[String]) -> Vec<&'static str> {
     let refs: Vec<&str> = kinds.iter().map(String::as_str).collect();
     let mut tools = toolset_for_kinds(&refs);
     tools.retain(|t| {
@@ -52,241 +53,6 @@ pub(super) fn not_of_batch(tool: &str, kinds: &[String]) -> ToolError {
     )
 }
 
-// The writes of one `stage` call: what was accepted, what was refused, and what the batch
-// says once for all of them. Mirrors docs/compiler/tools.md#compilation-tools.
-#[derive(Default)]
-struct Staging {
-    // An agent in a conversation reads neither the status block nor the backlog.
-    conversation: bool,
-    accepted: usize,
-    results: Vec<Value>,
-    // How many writes were refused, and one entry for each that has a reason of its own.
-    refused: usize,
-    rejected: Vec<Value>,
-    // What a write can call a refused entity, with the place of its entry.
-    missing: Vec<([String; 2], usize)>,
-    opens: Vec<Value>,
-    status: Value,
-    claims: Vec<Claim>,
-}
-
-// The claim an entry for a section makes, and the result that names its goal.
-struct Claim {
-    edit: usize,
-    result: usize,
-    section: String,
-    why: String,
-}
-
-impl Staging {
-    // One write, under the gates of a call of its own.
-    fn write(
-        &mut self,
-        session: &mut ToolSession,
-        tool: &str,
-        arguments: &Value,
-    ) -> Result<Value, ToolError> {
-        let kinds = session.scope.kinds();
-        if !write_tools(&kinds).contains(&tool) {
-            return Err(not_of_batch(tool, &kinds));
-        }
-        if !arguments.is_object() {
-            let why = "arguments must be an object".into();
-            return Err(ToolError::new("bad-args", why));
-        }
-        let reply = self.run(session, tool, arguments)?;
-        self.accepted += 1;
-        Ok(reply)
-    }
-
-    fn run(
-        &mut self,
-        session: &mut ToolSession,
-        tool: &str,
-        arguments: &Value,
-    ) -> Result<Value, ToolError> {
-        let mut reply = session.dispatch(tool, arguments)?;
-        if let Some(fields) = reply.as_object_mut() {
-            let opens = fields.remove("opens");
-            for goal in opens.iter().flat_map(Value::as_array).flatten() {
-                let kind = goal.as_str().and_then(|line| line.split(' ').next());
-                let told = !self.conversation || kind.is_some_and(comes_before_backlog);
-                if told && !self.opens.contains(goal) {
-                    self.opens.push(goal.clone());
-                }
-            }
-            let status = fields.remove("status").filter(|_| !self.conversation);
-            if let Some(status) = status {
-                self.status = status;
-            }
-            fields.remove("opensRepeated");
-        }
-        Ok(reply)
-    }
-
-    fn refuse(&mut self, edit: usize, at: &str, tool: &str, arguments: &Value, why: ToolError) {
-        self.refused += 1;
-        let mut place = json!({"edit": edit});
-        for (key, value) in [("at", at), ("tool", tool)] {
-            if !value.is_empty() {
-                place[key] = json!(value);
-            }
-        }
-        // It names an entity this call refused, so it waits for that one.
-        let mut missing = self.missing.iter();
-        let missing = missing.find(|(names, _)| why.rule == "unknown-id" && uses(arguments, names));
-        if let Some((_, reason)) = missing {
-            return push(&mut self.rejected[*reason]["waiting"], place);
-        }
-        if let Some(name) = arguments["name"]
-            .as_str()
-            .filter(|_| tool == "upsert_entity")
-        {
-            let id = format!("ent:{}", crate::ids::slug(name));
-            let names = [name.trim().to_lowercase(), id];
-            self.missing.push((names, self.rejected.len()));
-        }
-        let mut entry = why.to_value();
-        if let (Some(entry), Value::Object(place)) = (entry.as_object_mut(), place) {
-            entry.extend(place);
-        }
-        self.rejected.push(entry);
-    }
-
-    // Everything one section states. The claim of its goal waits for the other entries.
-    // Mirrors docs/compiler/tools.md#an-entry-for-a-section.
-    fn section(&mut self, session: &mut ToolSession, edit: usize, entry: &Value) {
-        let writes = match crate::tools::section_writes(entry) {
-            Ok(writes) => writes,
-            Err(unknown) => {
-                let known = crate::tools::SECTION_FIELDS.join(", ");
-                let fields = [("known", known.as_str()), ("unknown", &unknown)];
-                let why = SERVING.fill("stage-section-fields", &fields);
-                return self.refuse(edit, "", "", entry, ToolError::new("bad-args", why));
-            }
-        };
-        let (accepted, refused) = (self.accepted, self.refused);
-        let mut result = json!({"section": entry["section"]});
-        let mut ids: Vec<Value> = Vec::new();
-        for write in writes {
-            let mut arguments = write.arguments;
-            if let (Some(of), Some(fields)) = (write.of, arguments.as_object_mut()) {
-                if ids[of].is_null() {
-                    // It goes again with its requirement, which was refused.
-                    ids.push(Value::Null);
-                    continue;
-                }
-                fields.insert("requirement".into(), ids[of].clone());
-            }
-            let mut reply = match self.write(session, write.tool, &arguments) {
-                Ok(reply) => reply,
-                Err(why) => {
-                    self.refuse(edit, &write.at, write.tool, &arguments, why);
-                    ids.push(Value::Null);
-                    continue;
-                }
-            };
-            ids.push(reply["id"].clone());
-            if write.list == "coverage" {
-                result["coverage"] = arguments["state"].clone();
-            } else {
-                push(&mut result[write.list], reply["id"].clone());
-            }
-            if let Some(more) = reply.as_object_mut() {
-                more.retain(|key, _| !["id", "created", "updated", "set"].contains(&key.as_str()));
-                if !more.is_empty() {
-                    more.insert("at".into(), json!(write.at));
-                    push(&mut result["notes"], reply);
-                }
-            }
-        }
-        let why = entry["justification"].as_str().map_or("", str::trim);
-        let claims = !why.is_empty() && self.refused == refused;
-        if claims {
-            self.claims.push(Claim {
-                edit,
-                result: self.results.len(),
-                section: entry["section"].as_str().unwrap_or_default().to_string(),
-                why: why.to_string(),
-            });
-        }
-        if claims || self.accepted > accepted {
-            self.results.push(result);
-        }
-    }
-
-    // The claims come after every write of the call, so an entry can rest on a later one.
-    fn claim_all(&mut self, session: &mut ToolSession) {
-        for claim in std::mem::take(&mut self.claims) {
-            match self.claim(session, &claim) {
-                Ok(goal) => self.results[claim.result]["goal"] = json!(goal),
-                Err(why) => {
-                    let (at, tool) = ("justification", "mark_goal_done");
-                    self.refuse(claim.edit, at, tool, &Value::Null, why)
-                }
-            }
-        }
-        // An entry that held a claim alone and lost it did nothing.
-        let empty = |result: &Value| {
-            let fields = result.as_object();
-            fields.is_some_and(|fields| fields.len() == 1 && fields.contains_key("section"))
-        };
-        self.results.retain(|result| !empty(result));
-    }
-
-    fn claim(&mut self, session: &mut ToolSession, claim: &Claim) -> Result<String, ToolError> {
-        let Some(goal) = session.section_goal(&claim.section)? else {
-            let goals = session.scope.goal_ids().join(", ");
-            let fields = [("section", claim.section.as_str()), ("goals", &goals)];
-            let why = SERVING.fill("stage-section-goal", &fields);
-            return Err(ToolError::new("unknown-goal", why));
-        };
-        let arguments = json!({"goal": goal, "justification": claim.why});
-        self.run(session, "mark_goal_done", &arguments)?;
-        Ok(goal)
-    }
-
-    fn reply(self) -> Value {
-        let mut reply = json!({"accepted": self.accepted, "results": self.results});
-        if self.refused > self.rejected.len() {
-            reply["note"] = json!(SERVING.get("stage-refused-waiting"));
-        }
-        for (key, list) in [("rejected", self.rejected), ("opens", self.opens)] {
-            if !list.is_empty() {
-                reply[key] = json!(list);
-            }
-        }
-        if !self.status.is_null() {
-            reply["status"] = self.status;
-        }
-        reply
-    }
-}
-
-// The goals an agent goes on with, or tells a person about. The others are backlog, or start
-// on request.
-fn comes_before_backlog(kind: &str) -> bool {
-    crate::goals::is_extraction(kind) || crate::goals::blocked_on_human(kind) || kind == "retrace"
-}
-
-// Whether some value of a call is one of these names.
-fn uses(arguments: &Value, names: &[String]) -> bool {
-    match arguments {
-        Value::String(text) => names.contains(&text.trim().to_lowercase()),
-        Value::Array(items) => items.iter().any(|item| uses(item, names)),
-        Value::Object(fields) => fields.values().any(|value| uses(value, names)),
-        _ => false,
-    }
-}
-
-// The refused writes of a `stage` reply, with the ones that wait for another.
-fn refused_in(staged: &Value) -> usize {
-    let entries = staged["rejected"].as_array().into_iter().flatten();
-    entries
-        .map(|entry| 1 + entry["waiting"].as_array().map_or(0, Vec::len))
-        .sum()
-}
-
 // A conversation reads no list that says nothing.
 // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
 fn drop_empty(reply: &mut Value, lists: &[&str]) {
@@ -294,13 +60,6 @@ fn drop_empty(reply: &mut Value, lists: &[&str]) {
         reply.retain(|key, value| {
             !lists.contains(&key.as_str()) || value.as_array().is_none_or(|list| !list.is_empty())
         });
-    }
-}
-
-fn push(list: &mut Value, item: Value) {
-    match list {
-        Value::Array(items) => items.push(item),
-        list => *list = json!([item]),
     }
 }
 
@@ -1046,6 +805,7 @@ impl McpServer {
         session.gen = self.current_gen_settings();
         session.lint = self.project.linting.clone();
         session.caller = self.caller(&kinds.join("+"), &batch.id);
+        session.conversation = conversation;
         let mut opening = OpenBatch {
             work: None,
             heartbeat: None,
@@ -1057,6 +817,7 @@ impl McpServer {
             unread: board.waiting_to_read(),
             opened,
             session,
+            waiting: Vec::new(),
             rounds: 0,
         };
         if let Some(review) = review {
@@ -1142,26 +903,18 @@ impl McpServer {
         let Some(edits) = edits.as_array().filter(|edits| !edits.is_empty()) else {
             return json!({"error": {"rule": "bad-args", "message": "edits must be a non-empty list of {tool, arguments} or of entries for a section"}});
         };
+        self.stage_all(o, edits)
+    }
+
+    // The writes of a call, and the ones of earlier calls whose entity is there by now.
+    fn stage_all(&self, o: &mut OpenBatch, edits: &[Value]) -> Value {
         o.rounds += 1;
         crate::control::refresh_lease(&self.out, &o.id, &self.worker_id());
-        let mut staging = Staging {
-            conversation: self.conversational_graph_writer(),
-            ..Default::default()
-        };
-        for (index, edit) in edits.iter().enumerate() {
-            if crate::tools::is_section(edit) {
-                staging.section(&mut o.session, index, edit);
-                continue;
-            }
-            let tool = edit["tool"].as_str().unwrap_or_default();
-            let arguments = &edit["arguments"];
-            match staging.write(&mut o.session, tool, arguments) {
-                Ok(reply) => staging.results.push(reply),
-                Err(why) => staging.refuse(index, "", tool, arguments, why),
-            }
-        }
-        staging.claim_all(&mut o.session);
-        let mut reply = staging.reply();
+        let kept = std::mem::take(&mut o.waiting);
+        let mut staging = Staging::new(self.conversational_graph_writer(), kept);
+        staging.run(&mut o.session, edits);
+        let (mut reply, kept) = staging.reply();
+        o.waiting = kept;
         self.note_newer_text(o, &mut reply);
         reply
     }
@@ -1185,9 +938,17 @@ impl McpServer {
             .as_object_mut()
             .and_then(|arguments| arguments.remove("edits"))
             .filter(|edits| !edits.is_null() && edits.as_array().is_none_or(|e| !e.is_empty()));
+        let leave_out = arguments
+            .as_object_mut()
+            .and_then(|arguments| arguments.remove("leaveOut"))
+            .is_some_and(|leave_out| leave_out == true);
         let mut staged = edits.map(|edits| self.stage_into(&mut o, &edits));
+        // The entity that others wait for can have come by a call of its own.
+        if staged.is_none() && !o.waiting.is_empty() {
+            staged = Some(self.stage_all(&mut o, &[]));
+        }
         if let Some(staged) = staged.as_mut() {
-            let refused = refused_in(staged);
+            let refused = staged["rejected"].as_array().map_or(0, Vec::len);
             if !staged["error"].is_null() {
                 *open = Some(o);
                 return staged.take();
@@ -1204,6 +965,23 @@ impl McpServer {
                 let why = SERVING.fill("done-edits-refused", &fields);
                 return json!({
                     "error": {"rule": "edits-refused", "message": why},
+                    "staged": staged.take(),
+                });
+            }
+            if !o.waiting.is_empty() && !leave_out {
+                let waits = waiting(&o.waiting).into_iter();
+                let waits: Vec<String> = waits.map(|(name, n)| format!("{name} ({n})")).collect();
+                let fields = [("waiting", waits.join(", "))];
+                let fields = fields
+                    .each_ref()
+                    .map(|(name, value)| (*name, value.as_str()));
+                let why = SERVING.fill("done-edits-waiting", &fields);
+                if let Some(staged) = staged.as_object_mut() {
+                    staged.remove("note");
+                }
+                *open = Some(o);
+                return json!({
+                    "error": {"rule": "edits-waiting", "message": why},
                     "staged": staged.take(),
                 });
             }
@@ -1234,11 +1012,16 @@ impl McpServer {
         };
         let landed = reply["error"].is_null();
         if let Some(mut staged) = staged {
-            // The loaded set went with the batch.
+            // The loaded set went with the batch, and what waited is left out.
             if let Some(staged) = staged.as_object_mut().filter(|_| landed) {
                 staged.remove("status");
+                staged.remove("waiting");
+                staged.remove("note");
             }
             reply["staged"] = staged;
+        }
+        if landed && !o.waiting.is_empty() {
+            reply["leftOut"] = json!(waiting(&o.waiting));
         }
         if !landed {
             *open = Some(o);

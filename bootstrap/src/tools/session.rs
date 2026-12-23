@@ -101,6 +101,10 @@ pub struct ToolSession {
     // applies it. Mirrors docs/compiler/graph.md#validation-gates.
     #[serde(default)]
     pub policy: crate::store::EditPolicy,
+    // An agent in a conversation holds the batch.
+    // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+    #[serde(default)]
+    pub conversation: bool,
     // The gate messages of the current call that did not refuse it.
     // Mirrors docs/compiler/follow-ups.md#edit-replies.
     #[serde(default)]
@@ -174,6 +178,7 @@ impl ToolSession {
             opening_contracts: false,
             file_hashes: Default::default(),
             policy: Default::default(),
+            conversation: false,
             advice: Vec::new(),
         }
     }
@@ -199,7 +204,7 @@ impl ToolSession {
     }
 
     pub(super) fn advise(&mut self, rule: &str, message: &str) {
-        let entry = json!({"rule": rule, "message": message.trim_end()});
+        let entry = json!({"rule": rule, "message": message.trim()});
         if !self.advice.contains(&entry) {
             self.advice.push(entry);
         }

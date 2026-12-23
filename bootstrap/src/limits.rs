@@ -170,6 +170,10 @@ pub const SKILLS_PER_SESSION: usize = 9;
 pub const SMALL_BATCH_SENTENCES: usize = 10;
 pub const SMALL_BATCH_SECTIONS: usize = 12;
 pub const SMALL_BATCH_CHARS: usize = 24_000;
+
+// The entities a search lists in a batch of a conversation when nothing matches a name.
+// Mirrors docs/compiler/tools.md#read-tools.
+pub const NAMES_OF_A_MISS: usize = 200;
 // The most derive-criteria goals one batch packs: each lists several requirements
 // with their source sections and grows the changeset's mutation budget.
 // Mirrors docs/compiler/reconciler.md#batching.

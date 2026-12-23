@@ -43,7 +43,7 @@ pub use self::catalog::{
 pub(crate) use self::catalog::{done_parameters, prompt_schema, read_only, staged_edits};
 pub(crate) use self::files::{edit_match_error, literal_edit};
 pub use self::scope::{harness_owned_rule, GoalOutcome, GoalScope, WorkScope};
-pub(crate) use self::sections::{is_section, section_writes, SECTION_FIELDS};
+pub(crate) use self::sections::{is_section, section_writes, SectionWrite, SECTION_FIELDS};
 pub use self::session::{opened_package, CallMemory, ToolSession};
 
 // A rejection: names the violated rule and how to repair the call, because the caller is a

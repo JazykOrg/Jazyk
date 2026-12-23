@@ -1,5 +1,18 @@
 use super::*;
 
+// A quote without the backslashes a text codec puts before punctuation.
+fn unescaped(quote: &str) -> String {
+    let mut unescaped = String::with_capacity(quote.len());
+    let mut chars = quote.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c == '\\' && chars.peek().is_some_and(char::is_ascii_punctuation) {
+            continue;
+        }
+        unescaped.push(c);
+    }
+    unescaped
+}
+
 impl ToolSession {
     // Validates the quote and returns the form that locates in the source, so the
     // stored provenance stays verbatim to the document. A text-codec model often
@@ -21,21 +34,8 @@ impl ToolSession {
         }
         // The heading is the section's title, not its body: a model that quotes it
         // hears why (docs/compiler/graph.md#validation-gates).
-        let norm = |s: &str| {
-            s.trim_start_matches('#')
-                .split_whitespace()
-                .collect::<Vec<_>>()
-                .join(" ")
-                .to_lowercase()
-        };
-        let title = self
-            .snapshot
-            .docs
-            .get(doc)
-            .and_then(|r| r.sections.get(sec))
-            .map(|s| s.title.clone())
-            .unwrap_or_default();
-        if !title.trim().is_empty() && norm(q) == norm(&title) {
+        if self.snapshot.is_title(doc, sec, q) {
+            let title = &self.snapshot.docs[doc].sections[sec].title;
             return Err(ToolError::new(
                 "quote-not-found",
                 format!(
@@ -47,20 +47,24 @@ impl ToolSession {
         if self.snapshot.quote_locates(doc, sec, q) {
             return Ok(q.to_string());
         }
-        let mut unescaped = String::with_capacity(q.len());
-        let mut chars = q.chars().peekable();
-        while let Some(c) = chars.next() {
-            if c == '\\' {
-                if let Some(&n) = chars.peek() {
-                    if n.is_ascii_punctuation() {
-                        continue;
-                    }
-                }
-            }
-            unescaped.push(c);
-        }
+        let unescaped = unescaped(q);
         if unescaped != q && self.snapshot.quote_locates(doc, sec, &unescaped) {
             return Ok(unescaped);
+        }
+        // It was copied right and placed wrong.
+        if let Some(other) = self.snapshot.section_holding(doc, sec, &unescaped) {
+            return Err(ToolError::new(
+                "quote-not-found",
+                format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/tools-anchors_coverage/quote-stands-in-another-section.md"
+                    )),
+                    doc, other, doc, sec
+                )
+                .trim()
+                .into(),
+            ));
         }
         Err(ToolError::new(
             "quote-not-found",
@@ -72,6 +76,33 @@ impl ToolSession {
                 doc, sec
             ),
         ))
+    }
+
+    // The section a mention belongs to: the one the call names, or the one of the document
+    // that holds its sentence. A single word is no sentence.
+    // Mirrors docs/compiler/graph.md#validation-gates.
+    pub(super) fn mention_section(&mut self, doc: &str, named: String, quote: &str) -> String {
+        let quote = unescaped(quote.trim());
+        let there = self.snapshot.quote_locates(doc, &named, &quote);
+        let word = quote.split_whitespace().count() < 2;
+        if there || word || self.snapshot.is_title(doc, &named, &quote) {
+            return named;
+        }
+        let Some(other) = self.snapshot.section_holding(doc, &named, &quote) else {
+            return named;
+        };
+        let other = other.to_string();
+        self.advise(
+            "mention-placed",
+            &format!(
+                include_str!(concat!(
+                    env!("OUT_DIR"),
+                    "/payloads/goals/prompts/inline/tools-anchors_coverage/mention-placed.md"
+                )),
+                doc, other, doc, named
+            ),
+        );
+        other
     }
 
     pub(super) fn anchor_tool(&mut self, name: &str, args: &Value) -> Result<Value, ToolError> {

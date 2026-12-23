@@ -149,7 +149,9 @@ different nodes touch different files and git merges them without a conflict.
     [link level](./reconciler.md#link-levels) from the stamped `roots` (roots first),
     then by document path, then by position in the document. So the first of them is
     the most upstream place a requirement names the entity, and every checkout orders
-    them the same way.
+    them the same way. A file that lists one of them anyway, e.g. from an earlier version,
+    keeps it until the entity's own mentions change. A commit about something else does not
+    touch the file.
 - A save writes the files whose bytes changed and deletes the files of nodes that left
   the graph. A file whose name does not decode, or whose content does not parse, makes
   the store read-only ([writes and unreadable files](#writes-and-unreadable-files)).
@@ -509,29 +511,32 @@ hour beside somebody who edits the documents loses sentences that way.
 
 Before a graph write lands, the store takes in the documents that changed: their sections, the
 facts that [moved](./alignment.md#what-applies-and-what-is-proposed) with them, and the facts
-that went. A build takes in all of them when it starts. In a conversation the write itself does
-it, in one commit, and opening a batch writes nothing.
-
-While changed sections elsewhere wait to be read, a write in a conversation takes in a part:
+that went. A build takes in all of them when it starts. Every other write does it itself, in
+one commit, and takes in a part:
 
 - the documents it is about, i.e. the ones its goals read, its quotes come from, or it edits,
-- and every document that exchanged a section or a fact with one of them since the last commit.
+- the ones that state a fact it changes or deletes, because what goes along with the fact
+  depends on their text,
+- and every document that exchanged a section or a fact with one of these since the last commit.
+
+A document stays out when the write only adds to one of its facts, e.g. a second source from
+another page or a criterion, and when a finding names it. A write that is about no document
+takes in none, e.g. a question, an answer in words, a triage, or a raised limit.
 
 The others keep the text and the facts the store has of them, and their placements stay as they
 are. Their text on disk is still what everybody sees: the board, `trace`, and the graph reads of
 a conversation [align the documents in memory](./reconciler.md#goal-derivation). So the files
-that change under `.jazyk/` belong to the work, and a commit of it can be read. The batch whose
-commit leaves nothing to read takes in all the rest.
+that change under `.jazyk/` belong to the work, and a commit of it can be read.
 
-Two writes outside a batch take in a part too, whoever sends them:
-
-- [the answer of a person](./model/diagnostic.md#answers), the one that accepts a proposal
-  included,
-- and a [dual write](#mutations), which edits one document with its facts.
+The rule holds for a batch of a conversation, a graph edit, a [dual write](#mutations), an edit
+in an editor, [the answer of a person](./model/diagnostic.md#answers), and what
+[`sync`](./trace.md#sync) records. Opening a batch in a conversation writes nothing. The batch
+whose commit leaves nothing to read takes in all the rest.
 
 An agent was once asked for the graph of one page in a project with a backlog of 1,197
 sections. Its commit had 1,139 files, among them the facts of other pages and the settled
-findings of the whole project.
+findings of the whole project. Another one left a question with `sync`, and the question
+deleted the facts of two other pages.
 
 ## Validation gates
 
@@ -978,7 +983,8 @@ settles below), each a generation; a sweep with nothing to do writes nothing. Th
 commit's reply lists the sweep's actions, so a serving or a frontend can say what a
 commit swept. Nothing waits for the next build: the graph is honest between builds. The sweep
 of a commit that [takes in a part](#the-documents-a-commit-takes-in) covers the facts of the
-documents it is about, and leaves the others to the commit that takes them in.
+documents it is about, and leaves the others to the commit that takes them in. A write about no
+document, e.g. a question, sweeps none of them.
 
 - The sweep removes disappeared source locations unless alignment still proposes them.
   It deletes a quoted requirement and its criteria when no source location remains.

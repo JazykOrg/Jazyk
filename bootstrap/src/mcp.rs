@@ -221,6 +221,7 @@ struct OpenBatch {
 const LIFECYCLE: [&str; 5] = ["goals", "begin_goals", "stage", "done", "abandon_goals"];
 
 mod benchmark;
+mod beside;
 mod catalog;
 mod chat;
 mod dispatch;

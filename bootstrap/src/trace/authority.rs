@@ -604,7 +604,7 @@ pub(super) fn record(out: &Path, id: String, diagnostic: Diagnostic) -> Result<S
         vec![Op::ReportDiagnostic { id, diagnostic }],
         &Commit {
             all_or_nothing: true,
-            ..Commit::store("chat-graph-edit")
+            ..Commit::store("chat-graph-edit").without_docs()
         }
         .open(),
     );

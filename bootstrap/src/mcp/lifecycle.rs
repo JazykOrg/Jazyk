@@ -6,6 +6,8 @@ struct CheckpointBoard {
     // What the commit before it wrote, nodes, sections, and documents, while the checks
     // about it did not run yet.
     unchecked: BTreeSet<String>,
+    // What a conversation reads about the rest of what the commit wrote.
+    beside: Option<super::beside::Beside>,
     board: crate::board::Board,
     config_hash: String,
     doc_hashes: BTreeMap<String, String>,
@@ -475,8 +477,10 @@ impl McpServer {
                 v.as_object_mut().and_then(|v| v.remove("verdict"));
             }
         }
-        v["committedGeneration"] = json!(board.committed_generation);
-        v["previewGeneration"] = json!(board.generation);
+        if !self.conversational_graph_writer() {
+            v["committedGeneration"] = json!(board.committed_generation);
+            v["previewGeneration"] = json!(board.generation);
+        }
         if self.bridge.only.is_some() {
             if let Some(fin) = self.finished.lock().unwrap().as_ref() {
                 v["note"] = json!(format!(
@@ -1267,10 +1271,15 @@ impl McpServer {
             let _phase = crate::sys::CheckpointTrace::phase("next_board");
             self.own_board(&project)
         };
-        let unchecked = post_commit_board
+        let (unchecked, beside) = post_commit_board
             .as_mut()
-            .map(|b| std::mem::take(&mut b.unchecked))
+            .map(|b| (std::mem::take(&mut b.unchecked), b.beside.take()))
             .unwrap_or_default();
+        let tell = |now: &Store, reply: &mut Value| {
+            if let Some(beside) = &beside {
+                beside.tell(now, reply);
+            }
+        };
         let mut board = post_commit_board
             .filter(|snapshot| {
                 params["arguments"]["beginNext"].as_bool() != Some(true)
@@ -1285,6 +1294,7 @@ impl McpServer {
             if self.check_written(&mut s, &mut reply, &unchecked) {
                 board = next_board();
             }
+            tell(&s, &mut reply);
         }
         if !waits && mandatory_ready(&board) == 0 {
             let mut s2 = Store::load(&self.out);
@@ -1304,6 +1314,7 @@ impl McpServer {
                 None,
                 &quiet,
             );
+            tell(&s2, &mut reply);
             // The counts are the project's, and an agent took them for its own.
             // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
             reply["verdict"] = match conversation {
@@ -1569,6 +1580,9 @@ impl McpServer {
             return refused;
         }
         let staged = o.session.staged.clone();
+        let beside = self
+            .conversational_graph_writer()
+            .then(|| super::beside::Beside::new(current, &o.goals, &staged));
         let mut commit = o.session.commit(o.rounds, None);
         commit.work_id = o.work.as_ref().map(|r| r.id.clone());
         commit.actor = o
@@ -1645,9 +1659,10 @@ impl McpServer {
                 .iter()
                 .filter_map(|g| crate::board::target_doc(&g.target));
             let own: BTreeSet<String> = own.collect();
-            let beside: Vec<&String> = report.took_in.difference(&own).collect();
-            if !beside.is_empty() {
-                reply["tookIn"] = super::part::took_in(beside.into_iter());
+            let brought: Vec<&String> = report.took_in.difference(&own).collect();
+            if !brought.is_empty() {
+                let docs = super::beside::first_names(brought.into_iter().cloned());
+                reply["tookIn"] = json!(docs);
             }
             wrote.extend(report.took_in);
             wrote.extend(report.wrote);
@@ -1705,6 +1720,9 @@ impl McpServer {
         let part = commit.intake.as_ref().is_some_and(|i| i.about.is_some());
         if part && generation.is_some() {
             self.check_written(&mut s, &mut reply, &std::mem::take(&mut wrote));
+        }
+        if let Some(beside) = &beside {
+            beside.tell(&s, &mut reply);
         }
         let post_commit = crate::sys::CheckpointTrace::phase("post_commit_board");
         let project = self.current_project();
@@ -1771,6 +1789,7 @@ impl McpServer {
         }
         *post_commit_board = Some(CheckpointBoard {
             unchecked: wrote,
+            beside,
             board,
             config_hash: project.config_hash,
             doc_hashes,

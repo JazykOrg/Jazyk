@@ -455,6 +455,170 @@ fn an_answer_takes_in_its_page() {
     assert!(site.changed(&before).is_empty());
 }
 
+fn finding_of(id: &str) -> String {
+    format!("graph/diagnostics/{}.yaml", id.replace(':', "~"))
+}
+
+// What is about no page leaves the pages as the store has them, also the text that is gone.
+// A question once deleted the facts of two other pages.
+#[test]
+fn a_write_about_no_page_takes_none_in() {
+    let site = Site::compiled("intake-none");
+    let refunded = site.stated("A refunded Bill stays visible.");
+    site.write("docs/shop.md", &SHOP.replace("shows", "lists"));
+    let kept = BILLS.split("## Refunds").next().unwrap();
+    site.write("docs/bills.md", kept);
+    let (project, out) = (&site.project, &site.project.out);
+    let before = site.files();
+    let asks = json!({"questions": {"intent": PAGE, "question": "In which order?"}});
+    let v = site.call("sync", asks);
+    let question = v["ids"][0].as_str().unwrap().to_string();
+    assert_eq!(site.changed(&before), [finding_of(&question)]);
+
+    let before = site.files();
+    let triage = json!({"triage": "acknowledged"});
+    crate::webapi::inbox::triage_value(out, &question, &triage).unwrap();
+    assert_eq!(site.changed(&before), [finding_of(&question)]);
+    let reply = crate::answer::Reply::Text("The newest one first.".into());
+    crate::answer::answer(project, out, &question, reply, None).unwrap();
+    assert_eq!(site.changed(&before), [finding_of(&question)]);
+
+    let before = site.files();
+    let limit = "requirements-per-entity";
+    let bump = json!({"id": "ent:bill", "limit": limit, "value": 90});
+    site.call("bump_limit", bump);
+    let raised = json!({"field": format!("limits.{limit}"), "value": 80});
+    crate::webapi::facts::edit_fact_core(project, out, "ent:order", &raised).unwrap();
+    let raised = ["bill", "order"].map(|name| format!("graph/entities/ent~{name}.yaml"));
+    assert_eq!(site.changed(&before), raised);
+    let said = json!({"field": "definition", "value": "What a Cart becomes."});
+    crate::webapi::facts::edit_fact_core(project, out, "ent:order", &said).unwrap();
+    let changed = site.changed(&before);
+    let pages = changed.iter().filter(|file| file.starts_with("sources/"));
+    assert_eq!(pages.count(), 0, "{changed:?}");
+    assert!(site.store().graph.requirements.contains_key(&refunded));
+    assert!(site.text(PAGE).unwrap().contains("shows"));
+}
+
+// Somebody who looks writes nothing.
+#[test]
+fn a_preview_in_an_editor_writes_nothing() {
+    let site = Site::compiled("intake-look");
+    let held = site.stated(HELD);
+    site.write("docs/shop.md", &SHOP.replace("shows", "lists"));
+    let (project, out) = (&site.project, &site.project.out);
+    let (before, generation) = (site.files(), site.store().status.generation);
+    let v = crate::webapi::board::preview_value(project, out, PAGE);
+    assert!(v.to_string().contains("The Cart lists its items."), "{v}");
+    crate::webapi::board::explain_value(project, out, &held).unwrap();
+    crate::acp::commands::preview_text(project, out, PAGE);
+    crate::acp::commands::explain_text(project, out, &held);
+    assert!(site.changed(&before).is_empty());
+    assert_eq!(site.store().status.generation, generation);
+}
+
+// A fact that gets a second source does not change, so its own page stays out. An agent once
+// recorded the same fact twice rather than touch another page.
+#[test]
+fn a_second_source_leaves_the_page_of_its_fact_out() {
+    let site = Site::compiled("intake-source");
+    let shown = "The Cart shows its items.";
+    let (id, held) = (site.stated(shown), site.stated(HELD));
+    site.write("docs/shop.md", &SHOP.replace("holds", "keeps"));
+    site.write("docs/orders.md", &ORDERS.replace(HELD, shown));
+    let before = site.files();
+    site.call("begin_goals", json!({"select": ["orders.md"]}));
+    let source = json!({"id": id, "section": HOLDS, "quote": shown});
+    let gone = json!({"id": held, "reason": "The page does not say it any more."});
+    let v = site.call(
+        "done",
+        json!({"summary": "read it", "edits": [
+            {"tool": "add_requirement_source", "arguments": source},
+            {"tool": "delete_requirement", "arguments": gone},
+            {"section": HOLDS, "coverage": "covered", "justification": "The Cart says it."}
+        ]}),
+    );
+    assert_eq!(v["committed"], true, "{v}");
+    assert!(v.get("tookIn").is_none(), "{v}");
+    let mut wrote = [file_of(&held), file_of(&id), record_of("docs/orders.md")];
+    wrote.sort();
+    assert_eq!(site.changed(&before), wrote);
+    assert_eq!(site.store().graph.requirements[&id].sources.len(), 2);
+}
+
+// Whoever reads the diff of a commit finds a reason for each file.
+// Mirrors docs/frontends/mcp.md#what-a-commit-writes.
+#[test]
+fn a_commit_says_what_it_wrote_beside_the_edits() {
+    let site = Site::compiled("intake-beside");
+    let held = site.stated(HELD);
+    let follows = json!({"derived": {"from": [held], "reasoning": "Nobody pays for it yet."}});
+    let v = site.call(
+        "upsert_criterion",
+        json!({"requirement": held, "statement": "An unpaid held Order does not ship.",
+            "kind": "negative", "provenance": follows}),
+    );
+    let criterion = v["id"].as_str().unwrap().to_string();
+    let refunded = "A refunded Bill stays visible.";
+    let id = site.stated(refunded);
+    site.write("docs/shop.md", &SHOP.replace("shows", "lists"));
+    // The sentence moves beside the one that says something else now.
+    site.write(
+        "docs/orders.md",
+        &ORDERS.replace(HELD, &format!("{PAID} {refunded}")),
+    );
+    site.write(
+        "docs/bills.md",
+        &BILLS.replace(refunded, "Nobody refunds a Bill."),
+    );
+    site.call("begin_goals", json!({"select": ["orders.md"]}));
+    let v = site.call("done", revised(&held, HOLDS, PAID));
+    assert_eq!(
+        v["alsoWrote"],
+        json!([
+            format!("facts that followed their text to a new place or wording: {id}"),
+            format!(
+                "criteria written for the earlier statement: {criterion}. update_criterion brings \
+                 each in line"
+            ),
+        ]),
+        "{v}"
+    );
+    assert_eq!(v["tookIn"], json!(["docs/bills.md"]), "{v}");
+}
+
+// A question that is on file goes when the text leaves one place for the fact, and the
+// commit that takes the text in says so.
+#[test]
+fn a_commit_names_the_questions_the_text_answers() {
+    let site = Site::compiled("intake-answered");
+    let held = site.stated(HELD);
+    let reads = |text: &str| site.write("docs/orders.md", &ORDERS.replace(HELD, text));
+    reads("Nobody ships a held Order.");
+    let moved = BILLS.replace("one Order.", &format!("one Order.\n\n{HELD}"));
+    site.write("docs/bills.md", &moved);
+    let named = site.stated("An Order names its Cart.");
+    let each = json!({"id": named, "statement": "Each Order names its Cart."});
+    site.call("update_requirement", each);
+    assert_eq!(site.store().status.alignment.len(), 1);
+
+    site.write("docs/shop.md", &SHOP.replace("shows", "lists"));
+    let monday = "Parcels leave on Mondays.";
+    reads(monday);
+    site.call("begin_goals", json!({"select": ["orders.md"]}));
+    let read = states(HOLDS, monday, "Parcel");
+    let v = site.call("done", json!({"summary": "read it", "edits": [read]}));
+    assert!(site.store().status.alignment.is_empty());
+    assert_eq!(
+        v["alsoWrote"],
+        json!([
+            format!("facts that followed their text to a new place or wording: {held}"),
+            "placement questions that the text answers: docs/bills.md (1)",
+        ]),
+        "{v}"
+    );
+}
+
 // The checks after a commit look at the whole graph, and speak of what the commit wrote.
 #[test]
 fn a_part_files_only_its_own_findings() {
@@ -486,6 +650,8 @@ fn a_part_files_only_its_own_findings() {
     read["edits"].as_array_mut().unwrap().push(payment);
     let v = site.call("done", read);
     assert_eq!(v["openDiagnostics"], json!({"warning": 1}), "{v}");
+    let filed = json!(["new findings: unused-entity (1)"]);
+    assert_eq!(v["alsoWrote"], filed, "{v}");
     let unused = "unused-entity ent:payment";
     assert_eq!(found(&site), [unused]);
     // The commit that leaves nothing to read speaks of the whole graph.
@@ -493,15 +659,27 @@ fn a_part_files_only_its_own_findings() {
     let id = site.stated("The Cart shows its items.");
     let v = site.call("done", revised(&id, PAGE, "The Cart lists its items."));
     assert_eq!(v["openDiagnostics"], json!({"warning": 2}), "{v}");
+    assert_eq!(v["alsoWrote"], filed, "{v}");
     assert_eq!(found(&site), [unused, "unused-entity ent:refund"]);
+    // One that is settled is told too.
+    site.write(
+        "docs/orders.md",
+        &ORDERS.replace(HELD, &format!("{PAID} A Payment is final.")),
+    );
+    site.call("begin_goals", json!({}));
+    let last = states(HOLDS, "A Payment is final.", "Payment");
+    let v = site.call("done", json!({"summary": "read it", "edits": [last]}));
+    let settled = json!(["findings that no longer hold: unused-entity (1)"]);
+    assert_eq!(v["alsoWrote"], settled, "{v}");
 }
 
 #[test]
 fn a_reply_names_a_few_pages() {
     let pages: Vec<String> = (0..12).map(|n| format!("docs/p{n:02}.md")).collect();
-    let named = super::part::took_in(pages.iter());
+    let named = json!(super::beside::first_names(pages.iter().cloned()));
     let named = named.as_array().unwrap();
     assert_eq!(named.len(), crate::limits::TOOK_IN_NAMES + 1);
     assert_eq!(named.last().unwrap(), "2 more");
-    assert_eq!(super::part::took_in(pages[..2].iter()), json!(&pages[..2]));
+    let two = super::beside::first_names(pages[..2].iter().cloned());
+    assert_eq!(two, &pages[..2]);
 }

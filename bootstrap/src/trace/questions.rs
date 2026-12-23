@@ -38,7 +38,7 @@ impl World {
             }
             let commit = Commit {
                 all_or_nothing: true,
-                ..Commit::store("chat-graph-edit")
+                ..Commit::store("chat-graph-edit").without_docs()
             };
             let report = Store::load(view.out()).apply(moved, &commit.open());
             if !report.skipped.is_empty() {

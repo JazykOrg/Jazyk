@@ -94,7 +94,7 @@ A compile release can cover a part of the set, with a
 `select` of `release_work`, and every `jazyk compile --select`. It approves the text of that
 part as it stands, and the placements its documents wait for. It adds to what is approved
 already, and everything else keeps waiting. A request to read one changed section once
-approved all 1,197 of a project.
+approved all 1,197 of a project. The reply of `release_work` counts the sections it covers.
 
 A release records the approval: `jazyk release [compile|generate]` from the CLI, the
 compile and generate actions in the [GUI](../frontends/gui.md#workflow-modes), or an

@@ -175,7 +175,7 @@ pub fn triage_value(out: &Path, id: &str, body: &Value) -> Result<Value, super::
             id: rid.clone(),
             triage,
         }],
-        &item.commit(0, None),
+        &item.commit(0, None).without_docs(),
     );
     if !report.skipped.is_empty() {
         return Err((409, report.skipped.join("; ")));

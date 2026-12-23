@@ -47,6 +47,7 @@ fn a_release_of_a_part_approves_only_it() {
         json!({"stage": "compile", "select": ["orders.md#holds"]}),
     );
     assert_eq!(v["selected"], json!([HOLDS]), "{v}");
+    assert_eq!(v["sections"], 1, "{v}");
     let released = control(&project).released;
     assert!(released.compile.is_empty());
     let approved: Vec<&String> = released.sections.keys().collect();
@@ -57,6 +58,11 @@ fn a_release_of_a_part_approves_only_it() {
     assert_eq!(v["selection"], json!([HOLDS]), "{v}");
     assert_eq!(v["elsewhere"], 3, "{v}");
     assert_eq!(v["counts"]["ready"], 1, "{v}");
+    // A conversation schedules nothing by the other two counters.
+    assert!(v["generation"].is_u64(), "{v}");
+    for counter in ["committedGeneration", "previewGeneration"] {
+        assert!(v.get(counter).is_none(), "{v}");
+    }
     let v = call(&server, "goals", json!({"full": true}));
     assert_eq!(targets(&v), [HOLDS], "{v}");
     let v = call(&server, "begin_goals", json!({}));
@@ -75,9 +81,15 @@ fn a_release_of_a_part_approves_only_it() {
     assert!(v["note"].as_str().unwrap().starts_with(next), "{v}");
     assert_eq!(v["elsewhere"], 3, "{v}");
 
+    // An empty list reads like nothing, so it approves nothing.
+    let nothing = json!({"stage": "compile", "select": []});
+    let v = refused(&server, "release_work", nothing);
+    assert_eq!(v["error"]["rule"], "bad-argument", "{v}");
+    assert!(control(&project).released.compile.is_empty());
     // A release of everything ends it.
     let v = call(&server, "release_work", json!({"stage": "compile"}));
     assert!(v.get("selected").is_none(), "{v}");
+    assert_eq!(v["sections"], 3, "{v}");
     let released = control(&project).released;
     assert!(released.sections.is_empty() && released.compile.len() == 2);
     let v = call(&server, "goals", json!({}));

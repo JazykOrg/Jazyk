@@ -750,6 +750,35 @@ pub(super) fn reference_sources(graph: &Graph) -> BTreeMap<String, Vec<SourceRef
     out
 }
 
+// The mentions of the entities that list one a requirement gives too.
+fn listed_twice(graph: &Graph) -> BTreeMap<String, Vec<SourceRef>> {
+    let given = reference_sources(graph);
+    let twice = |(id, e): &(&String, &Entity)| {
+        let given = given.get(*id);
+        given.is_some_and(|given| e.mentions.iter().any(|m| given.contains(m)))
+    };
+    let entities = graph.entities.iter().filter(twice);
+    entities
+        .map(|(id, e)| (id.clone(), e.mentions.clone()))
+        .collect()
+}
+
+impl Store {
+    // The mentions each entity states itself, which are the ones its file lists.
+    // Mirrors docs/compiler/graph.md#node-files.
+    pub(crate) fn own_mentions(&self) -> BTreeMap<&String, Vec<&SourceRef>> {
+        let given = reference_sources(&self.graph);
+        let entities = self.graph.entities.iter();
+        entities
+            .map(|(id, e)| {
+                let given = given.get(id).map(Vec::as_slice).unwrap_or(&[]);
+                let own = e.mentions.iter().filter(|m| !given.contains(m));
+                (id, own.collect())
+            })
+            .collect()
+    }
+}
+
 // Whether a text names an entity: its name or an alias, word for word.
 fn names_entity(text: &str, entity: &Entity) -> bool {
     let words = |s: &str| -> String {
@@ -1348,6 +1377,7 @@ impl Store {
             tombstones: load_nodes(&g.join("tombstones"), &mut errors),
             align: Default::default(),
             load_errors: Vec::new(),
+            listed: BTreeMap::new(),
         };
         if !legacy {
             let (decisions, lookalikes) = super::v5::load_decisions(out, &mut errors);
@@ -1431,6 +1461,7 @@ impl Store {
             apply_markers(&mut store.graph, &markers);
         }
         let roots = store.status.roots.clone();
+        store.listed = listed_twice(&store.graph);
         normalize_mentions(&mut store.graph, &store.docs, &roots, true);
         // The derived kinds are local: a checkout carries none, so a load that finds
         // any of their directories missing recomputes them in memory and the next
@@ -1633,6 +1664,12 @@ impl Store {
                 Some(d) if e.mentions.iter().any(|m| d.contains(m)) => {
                     let mut own = e.clone();
                     own.mentions.retain(|m| !d.contains(m));
+                    let states = |m: &&SourceRef| !d.contains(*m);
+                    let listed = self.listed.get(id);
+                    let listed = listed.filter(|l| l.iter().filter(states).eq(&own.mentions));
+                    if let Some(listed) = listed {
+                        own.mentions.clone_from(listed);
+                    }
                     (id, Cow::Owned(own))
                 }
                 _ => (id, Cow::Borrowed(e)),

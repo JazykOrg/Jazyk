@@ -59,7 +59,7 @@ pub fn selected_board_value(proj: &Project, out: &Path, body: &Value) -> Result<
 pub fn preview_value(proj: &Project, out: &Path, target: &str) -> Value {
     let mut store = crate::store::Store::load(out);
     let (parsed, _) = crate::reconcile::parse_all(proj);
-    store.sync_docs(&parsed);
+    store.sync_docs_in_memory(&parsed);
     let control = crate::control::Control::load(proj, out);
     let board = crate::board::Board::derive(&store, proj, &control);
     let target = target.trim();
@@ -181,7 +181,7 @@ fn resolve_executor_name(proj: &Project, goals: &[crate::model::Goal]) -> Result
 pub fn explain_value(proj: &Project, out: &Path, target: &str) -> Option<Value> {
     let mut store = crate::store::Store::load(out);
     let (parsed, _) = crate::reconcile::parse_all(proj);
-    store.sync_docs(&parsed);
+    store.sync_docs_in_memory(&parsed);
     let control = crate::control::Control::load(proj, out);
     let board = crate::board::Board::derive(&store, proj, &control);
     let goal = board.goal(target).map(|g| {

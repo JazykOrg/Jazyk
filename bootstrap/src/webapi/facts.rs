@@ -26,7 +26,7 @@ fn conflict(msg: impl Into<String>) -> ApiError {
 fn session_for(proj: &Project, out: &Path, target: &str) -> ToolSession {
     let mut snapshot = Store::load(out);
     let (parsed, _) = crate::reconcile::parse_all(proj);
-    snapshot.sync_docs(&parsed);
+    snapshot.sync_docs_in_memory(&parsed);
     let mut scope = WorkScope::serving("mcp-write");
     scope.target = target.to_string();
     let mut session = ToolSession::new(
@@ -40,6 +40,26 @@ fn session_for(proj: &Project, out: &Path, target: &str) -> ToolSession {
     session.caller.source = "gui".into();
     session.caller.target = target.to_string();
     session
+}
+
+// The store with the documents of an edit taken in, and the commit that lands it.
+// Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+fn part_of(
+    proj: &Project,
+    out: &Path,
+    ops: &[Op],
+    doc: Option<&String>,
+    kind: &str,
+) -> (Store, Commit) {
+    let mut store = Store::load(out);
+    let mut about = crate::store::documents_of(ops, &store);
+    about.extend(doc.cloned());
+    store.sync_part(&crate::reconcile::parse_all(proj).0, Some(&about), true);
+    let commit = Commit {
+        intake: Some(crate::store::Intake::part(about)),
+        ..Commit::store(kind)
+    };
+    (store, commit)
 }
 
 // The mechanical sentence a field edit implies, when one exists. The same templates
@@ -122,13 +142,7 @@ fn ratification_diag(store: &Store, subject: &str) -> Option<String> {
 
 // A per-node limit bump: the board's dismiss action. Stages bump_limit with decree
 // provenance, never edit_fact. Mirrors docs/compiler/graph.md#per-node-bumps.
-fn bump_limit(
-    proj: &Project,
-    out: &Path,
-    id: &str,
-    field: &str,
-    value: &Value,
-) -> Result<Value, ApiError> {
+fn bump_limit(out: &Path, id: &str, field: &str, value: &Value) -> Result<Value, ApiError> {
     let limit = field.trim_start_matches("limits.").to_string();
     let value = value
         .as_u64()
@@ -138,8 +152,6 @@ fn bump_limit(
         return Err(bad(format!("`{}` is not a limit in the registry", limit)));
     };
     let mut store = Store::load(out);
-    let (parsed, _) = crate::reconcile::parse_all(proj);
-    store.sync_docs(&parsed);
     let rid = store.resolve_id(id).to_string();
     let is_entity = store.graph.entities.contains_key(&rid);
     let is_view = store.graph.views.contains_key(&rid);
@@ -163,7 +175,7 @@ fn bump_limit(
             value,
             provenance,
         }],
-        &Commit::store("decree"),
+        &Commit::store("decree").without_docs(),
     );
     if !report.skipped.is_empty() {
         return Err(bad(report.skipped.join("; ")));
@@ -189,7 +201,7 @@ pub(crate) fn edit_fact_core(
         .ok_or_else(|| bad("field is required"))?;
     let value = &body["value"];
     if field.starts_with("limits.") {
-        return bump_limit(proj, out, id, field, value);
+        return bump_limit(out, id, field, value);
     }
     if value.is_null() {
         return Err(bad("value is required: the field's new content"));
@@ -324,11 +336,9 @@ pub(crate) fn edit_fact_core(
             p["new_text"].as_str().unwrap_or_default(),
         )
         .map_err(conflict)?;
-        let mut store = Store::load(out);
-        let (parsed, _) = crate::reconcile::parse_all(proj);
-        store.sync_docs(&parsed);
+        let (mut store, commit) = part_of(proj, out, &ops, Some(&doc), "dual-write");
         let report = store
-            .dual_write(&proj.root, &edit, ops, &Commit::store("dual-write"), None)
+            .dual_write(&proj.root, &edit, ops, &commit, None)
             .map_err(conflict)?;
         return Ok(json!({
             "id": reply["id"], "field": field, "path": "dual-write",
@@ -342,10 +352,8 @@ pub(crate) fn edit_fact_core(
     if ops.is_empty() {
         return Err(bad("the edit staged no mutation"));
     }
-    let mut store = Store::load(out);
-    let (parsed, _) = crate::reconcile::parse_all(proj);
-    store.sync_docs(&parsed);
-    let report = store.apply(ops, &Commit::store("decree"));
+    let (mut store, commit) = part_of(proj, out, &ops, None, "decree");
+    let report = store.apply(ops, &commit);
     if !report.skipped.is_empty() {
         return Err(bad(report.skipped.join("; ")));
     }

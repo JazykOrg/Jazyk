@@ -486,10 +486,11 @@ compile release covers [a part of the documents](#a-part-of-the-documents). The 
 refuses to release a generation while a graph batch of another stage is open, because the
 commit of that batch moves the graph the approval would cover. A compile release covers the
 documents on disk, so an open batch does not hold it up. The tool records approval under
-the project settings lock. The reply is `{released, next}`: the stage, and the tool that goes
-on, `begin_goals` for a compile and `generation_tasks` for a generation. A release of a part
-names it under `selected`. A generation is approved from the graph as it stands, and no
-document comes in with it. Other builds may keep running. Other servings retain
+the project settings lock. The reply is `{released, sections, next}`: the stage, how many
+changed sections a compile release covers, and the tool that goes on, `begin_goals` for a
+compile and `generation_tasks` for a generation. A release of a part names it under
+`selected`. A generation is approved from the graph as it stands, and no document comes in
+with it. Other builds may keep running. Other servings retain
 the CLI and GUI release paths. A read-only chat cannot release work.
 
 The serving is a worker among workers, and says so:
@@ -599,8 +600,9 @@ several are open. The compile lifecycle uses the following tools.
   store and `previewGeneration` from that same snapshot after synchronizing pending
   documents in memory. `generation` remains equal to `previewGeneration`. Preview
   synchronization can advance the board generation without advancing the committed
-  store. The default reply is compact and names the goals the verdict waits for. `batches`
-  holds up to six batches with such a goal, each with its id, its resolved
+  store. A [conversation](#a-batch-in-a-conversation) gets `generation` alone, because it
+  schedules nothing by them. The default reply is compact and names the goals the verdict
+  waits for. `batches` holds up to six batches with such a goal, each with its id, its resolved
   [executor](./acp.md#executors), and its goals as id, kind, target, `mandatory`. `goals`
   lists the ready ones outside a batch and is left out when there is none. The goals that
   are not ready are summarized by kind and by blocking reason, never with their hints. A
@@ -922,7 +924,10 @@ section of a document, or `change`. E.g.:
 - `release_work` approves the selected text and nothing else.
 - The selection holds in this serving. `begin_goals`, `goals`, `next`, and `beginNext` stay
   inside it, so the later calls need not repeat it. Another `select` replaces it. An empty list
-  ends it, and so does a compile release without one.
+  in `goals` or `begin_goals` ends it, and so does a compile release without `select`.
+- `release_work` refuses an empty list with `bad-argument`, because it reads like nothing and
+  would approve everything. An agent that wanted to end its selection once approved 1,197
+  sections with it. The reply counts them under `sections`, so nobody approves them unseen.
 - The board counts what is inside. `selection` names the items, and `elsewhere` counts the
   changed sections outside that nobody has read.
 - What is inside goes by the [rule of a selected build](../compiler/compilation.md#selected-builds).
@@ -952,13 +957,35 @@ the rest of the project keeps the state it has:
 - `tookIn` names the documents that came in beside those of the batch, at most ten
   (`TOOK_IN_NAMES`). E.g. a page that a sentence of the batch moved to.
 
+`alsoWrote` says what a commit wrote beside the edits of its batch. It has one line for each of
+these that happened, with at most ten names:
+
+- facts that followed their text to a new place or wording, and entities whose mentions did,
+- criteria that an earlier statement gave ([stale](../compiler/model/criterion.md#lifecycle)),
+- diagrams whose members changed, e.g. by their query,
+- [placement questions](../compiler/goals/place-anchors.md) that the text answers by now,
+  counted by document,
+- findings that were settled, filed, or worded anew, counted by rule,
+- judgments about facts that changed or went.
+
+What went is under `swept`. The commit that leaves nothing to read names what it wrote the same
+way. Two agents once read the diff of `.jazyk/` line by line to find out why a commit had
+changed files that they had not edited.
+
+```json
+{"committed": true, "alsoWrote": [
+  "placement questions that the text answers: docs/calendar.md (10)",
+  "findings that no longer hold: criterion-missing (2)",
+  "judgments about facts that changed or went: 1"]}
+```
+
 The commit that leaves nothing to read takes in what is left of the documents, runs the whole
 deterministic tail, and carries the verdict.
 
 A change can leave nothing to read at all, e.g. when it only deleted a section. `begin_goals`
-without a name takes it in right away and answers `committed`, `tookIn`, `swept`, and `next`. It
-opens no batch in that call, because the edit is done with it. With a selection it does so for
-the documents of the selection.
+without a name takes it in right away and answers `committed`, `tookIn`, `alsoWrote`, `swept`,
+and `next`. It opens no batch in that call, because the edit is done with it. With a selection
+it does so for the documents of the selection.
 
 ## Generation and verification over MCP
 

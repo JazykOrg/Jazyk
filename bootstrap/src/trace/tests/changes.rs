@@ -276,7 +276,9 @@ fn a_project_nobody_compiled_has_no_background() {
     assert!(v.get("background").is_none(), "{v}");
     // A question waits for a person there too.
     let v = s.sync(json!({"questions": {"intent": REMINDERS, "question": "At night too?"}}));
-    assert_eq!(v["background"], json!({"human": 1}), "{v}");
+    assert!(v.get("background").is_none(), "{v}");
+    let v = s.follow_ups(json!({}));
+    assert_eq!(v["background"]["human"], 1, "{v}");
 }
 
 // ---- older findings ----

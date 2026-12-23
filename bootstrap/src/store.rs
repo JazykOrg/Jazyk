@@ -592,7 +592,7 @@ pub struct Commit {
     // The generation the changeset was staged against, when commits landed since and it
     // rebased onto them (docs/compiler/graph.md#commit-conflicts).
     pub rebased_from: Option<u64>,
-    // The part of the documents that a write in a conversation takes in.
+    // The part of the documents that a write outside a build takes in.
     pub intake: Option<Intake>,
 }
 
@@ -605,6 +605,13 @@ impl Commit {
             kind: kind.to_string(),
             ..Default::default()
         }
+    }
+
+    // A write that is about no document: it takes in none, and the sweep behind it leaves
+    // their facts alone. Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    pub fn without_docs(mut self) -> Commit {
+        self.intake = Some(Intake::part(BTreeSet::new()));
+        self
     }
 
     // The same commit as a conversational edit: it lands what the graph can represent.
@@ -861,6 +868,10 @@ pub struct Store {
     // Files that existed but did not parse at load, each with its error. Non-empty
     // makes the store read-only. Mirrors docs/compiler/graph.md#writes-and-unreadable-files.
     pub load_errors: Vec<String>,
+    // The mentions of the entities whose file lists one that a requirement gives too, as it
+    // lists them. Mirrors docs/compiler/graph.md#node-files.
+    #[serde(skip)]
+    pub(crate) listed: BTreeMap<String, Vec<SourceRef>>,
 }
 
 #[cfg(test)]

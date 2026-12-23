@@ -88,11 +88,6 @@ impl World {
         left.iter().any(|(_, count)| *count > 0).then_some(v)
     }
 
-    // The questions and ratifications that wait for a person.
-    pub fn waits_for_person(&self) -> usize {
-        self.waiting().human()
-    }
-
     fn meters(&self) -> Value {
         let (covered, total) = extracted(self.readable());
         let waiting = self.waiting();

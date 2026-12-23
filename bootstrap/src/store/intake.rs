@@ -41,8 +41,9 @@ fn print(rec: &DocRecord) -> String {
     hash_hex(&lines.join("\n"))
 }
 
-// The documents that some ops quote, cite, mark, or edit, and the ones that state the
-// requirements and criteria they change.
+// The documents that some ops quote, cite, mark, or edit, and the ones that state the facts
+// they change. A finding only names its sections, and a fact that gets a second source or a
+// criterion is not changed by it.
 pub(crate) fn documents_of(ops: &[Op], store: &Store) -> BTreeSet<String> {
     fn named(v: &serde_json::Value, store: &Store, docs: &mut BTreeSet<String>) {
         if let Some(doc) = v.get("doc").and_then(|doc| doc.as_str()) {
@@ -58,13 +59,25 @@ pub(crate) fn documents_of(ops: &[Op], store: &Store) -> BTreeSet<String> {
         let entries = v.as_array().into_iter().flatten();
         fields.chain(entries).for_each(|v| named(v, store, docs));
     }
+    let finding = |op: &&Op| {
+        matches!(
+            op,
+            Op::ReportDiagnostic { .. }
+                | Op::ResolveDiagnostic { .. }
+                | Op::TriageDiagnostic { .. }
+                | Op::UpdateDiagnosticPrompt { .. }
+                | Op::AnswerDiagnostic { .. }
+        )
+    };
     let mut docs = BTreeSet::new();
-    for op in ops {
+    for op in ops.iter().filter(|op| !finding(op)) {
+        let adds = matches!(op, Op::AddRequirementSource { .. });
         let op = serde_json::to_value(op).unwrap_or_default();
         named(&op, store, &mut docs);
-        let changed = ["id", "keep", "absorb", "requirement"];
-        let changed = changed.map(|key| op[key].as_str().or(op["criterion"][key].as_str()));
-        docs.extend(documents_behind(changed.into_iter().flatten(), store));
+        if !adds {
+            let changed = ["id", "keep", "absorb"].map(|key| op[key].as_str());
+            docs.extend(documents_behind(changed.into_iter().flatten(), store));
+        }
     }
     docs
 }

@@ -312,11 +312,6 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
     }
     v["followUps"] = world.digest(&mine);
     super::lists::note_answers(&all, &mut v);
-    // What the compiler has left asks nothing of an agent.
-    let human = world.waits_for_person();
-    if human > 0 {
-        v["background"] = json!({ "human": human });
-    }
     let asked = world.unattributed();
     if !asked.is_empty() && !dry {
         v["authoredBy"] = world.author_question(&asked);

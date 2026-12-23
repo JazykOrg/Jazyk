@@ -429,7 +429,6 @@ followUps:
       note: "changed, and no link or component says what for: AttendeePicker.kt"
       do: link the section each file implements, or map the folder to a component
   more: 3
-background: {human: 1}
 ```
 
 - `top` lists at most eight follow-ups of the change, the most severe first. `more` counts
@@ -446,9 +445,9 @@ background: {human: 1}
   the design text still describes them. A new file that no component owns is not in it.
 - `answered` counts the answers of a person outside the change that wait for an agent
   ([questions in sync](#questions-in-sync)).
-- `background` counts the questions and ratifications that wait for a person. What the
-  compiler has left ([background](./follow-ups.md#background)) stays out. It asks nothing of
-  the agent, and it stood under every reply while nothing about it changed.
+- What the compiler has left and what waits for a person elsewhere stays out
+  ([background](./follow-ups.md#background)). It asks nothing of the agent, and it stood under
+  every reply while nothing about it changed. A question about the change is a follow-up.
 
 Some follow-ups group what one edit left open, so a large change stays readable:
 

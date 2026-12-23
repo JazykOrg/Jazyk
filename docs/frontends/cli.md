@@ -943,7 +943,6 @@ new in ent:calendar: src/calendar/snooze.go
 change against origin/main: 2 sections, 5 source files
 follow-ups: 1 warning, 2 info
   ...
-waiting for a person: 1 question (jazyk answer lists them)
 ```
 
 An input file with a quote, a named test and its result, a component, and a suggested text:

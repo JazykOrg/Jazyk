@@ -318,7 +318,7 @@ is:
 
 A count of zero is left out. So is the whole block when nothing is left. A set nobody
 compiled yet only counts what waits for a person, because its graph has nothing to fall
-behind. A reply of [`sync`](./trace.md#sync) only has `human`, without the note.
+behind. A reply of [`sync`](./trace.md#sync) has no such block.
 
 An agent never has to empty them, and `note` says so. The [compiler](./compilation.md)
 does, when someone runs it. The next compile rewrites an outdated requirement or deletes

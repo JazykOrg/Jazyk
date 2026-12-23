@@ -157,7 +157,7 @@ pub fn answer(
             ];
             let commit = Commit {
                 resolved,
-                ..Commit::store("answer")
+                ..Commit::store("answer").without_docs()
             };
             Store::load(out)
                 .write_beside(&project.root, &prose, ops, &commit, write)
@@ -307,7 +307,7 @@ pub fn answer(
         // answerable. Mirrors docs/compiler/goals/ratify.md#retract.
         let commit = Commit {
             all_or_nothing: true,
-            ..Commit::store("ratify")
+            ..Commit::store("ratify").without_docs()
         };
         let report = s.apply(ops, &commit);
         if !report.skipped.is_empty() {
@@ -341,7 +341,7 @@ pub fn answer(
         let commit = Commit {
             all_or_nothing: true,
             resolved,
-            ..Commit::store("answer")
+            ..Commit::store("answer").without_docs()
         };
         let report = s.apply(ops, &commit);
         if !report.skipped.is_empty() {
@@ -367,7 +367,7 @@ pub fn answer(
         }],
         &Commit {
             resolved,
-            ..Commit::store("answer")
+            ..Commit::store("answer").without_docs()
         },
     );
     if !report.skipped.is_empty() {
@@ -394,7 +394,7 @@ pub fn acted_on(out: &Path, id: &str, reason: &str) -> Result<(), String> {
         id: s.resolve_id(id).to_string(),
         reason: reason.to_string(),
     };
-    let report = s.apply(vec![op], &Commit::store("answer"));
+    let report = s.apply(vec![op], &Commit::store("answer").without_docs());
     match report.skipped.is_empty() {
         true => Ok(()),
         false => Err(report.skipped.join("; ")),
@@ -933,7 +933,7 @@ pub fn record_outcome(out: &Path, id: &str, outcome: &Result<(), String>) {
                 id: rid.clone(),
                 answer: a,
             }],
-            &Commit::store("answer"),
+            &Commit::store("answer").without_docs(),
         );
     }
 }

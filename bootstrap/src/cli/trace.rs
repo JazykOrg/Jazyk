@@ -1258,7 +1258,6 @@ mod tests {
             "notes": ["a.md still names only these tests"],
             "newFiles": [{"component": "ent:clock", "files": ["bell.py", "ring.py"]}],
             "followUps": {"counts": counts, "top": []},
-            "background": {"human": 1},
         }));
         assert_eq!(
             text,
@@ -1266,8 +1265,7 @@ mod tests {
              note: a.md still names only these tests\n\
              new in ent:clock: bell.py, ring.py\n\
              change against main: 1 section, 1 source file\n\
-             follow-ups: none\n\
-             waiting for a person: 1 question (jazyk answer lists them)\n"
+             follow-ups: none\n"
         );
         let text = list_text(&json!({
             "change": {"base": "main", "sections": 1, "files": 1},

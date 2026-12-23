@@ -501,6 +501,14 @@ The field reports above asked for these, and they exist now:
 - `jazyk status` in a fresh worktree: `holds a graph, no build here yet`.
 - Judgment and pairs hold neither generation nor `converged`. A parked goal holds the goals
   of its own documents only.
+- One page, one section, or one change of a backlog, compiled alone:
+  [`select`](./frontends/mcp.md#a-part-of-the-documents). Its commit writes the files of those
+  documents, and `goals` says how many sections wait elsewhere.
+- A goal marked failed lets its batch commit. A placement whose text is gone needs no
+  decision, and a later placement of the batch replaces the earlier one.
+- Replies with a bound: `goals` says what it leaves out, a small batch opens lightly, and
+  `done` says the state alone.
+- How the commits of documents and of the graph stay apart, in the `compile` skill.
 - Many ratifications at once: [`jazyk ratify`](./frontends/cli.md#jazyk-ratify).
 
 Left open, from the [live rounds](../plans/sidecar-compilation.md#live-rounds):
@@ -530,6 +538,9 @@ Left open, from the [live rounds](../plans/sidecar-compilation.md#live-rounds):
 - [ ] A document that code embeds, e.g. a prompt, shows no source file that embeds it.
 - [ ] A section and one under it that both changed open two follow-ups when both are linked.
 - [ ] An editor that shows the new fields (links, follow-ups, answers, backlog).
+- [ ] From the report about a stuck goal: a model preflight before a build, active work as
+  the default of `open_work`, refusals that name `discard_open_work`, an integrity check
+  after a history rewrite of `.jazyk/`, and a lint for personal data.
 
 ## Evidence audit (2026-09-25)
 

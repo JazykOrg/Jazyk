@@ -331,7 +331,7 @@ fn retract(out: &Path, waiting: &[Proposal]) -> Result<(), String> {
     }
     let commit = Commit {
         all_or_nothing: true,
-        ..Commit::store("ratify")
+        ..Commit::store("ratify").without_docs()
     };
     let report = s.apply(ops, &commit);
     if report.skipped.is_empty() {

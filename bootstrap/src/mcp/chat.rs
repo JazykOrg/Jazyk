@@ -354,13 +354,11 @@ impl McpServer {
             }
         }
         let staged = std::mem::take(&mut session.staged);
-        // An agent's edit takes in the documents it is about, and its consequences are the
-        // ones of the edit. Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
-        let about = policy
-            .open()
-            .then(|| crate::store::documents_of(&staged, &session.snapshot));
+        // The consequences are the ones of the edit, not of the documents it takes in.
+        // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+        let about = crate::store::documents_of(&staged, &session.snapshot);
         let mut found = store.clone();
-        found.sync_part(&parsed, about.as_ref(), false);
+        found.sync_part(&parsed, Some(&about), false);
         let before = found.graph.clone();
         let standing = policy.open().then(|| crate::followups::standing(&found));
         let kind = if results.iter().any(|reply| reply["path"] == "decree") {
@@ -373,10 +371,7 @@ impl McpServer {
             &crate::store::Commit {
                 all_or_nothing: true,
                 policy,
-                intake: Some(crate::store::Intake {
-                    about,
-                    opened: None,
-                }),
+                intake: Some(crate::store::Intake::part(about)),
                 ..crate::store::Commit::store(kind)
             },
             &parsed,
@@ -542,7 +537,7 @@ impl McpServer {
                 id: rid.clone(),
                 reason: reason.to_string(),
             }],
-            &crate::store::Commit::store("decree").open(),
+            &crate::store::Commit::store("decree").without_docs().open(),
         );
         if !report.skipped.is_empty() {
             let msg = report.skipped.join("; ");
@@ -618,7 +613,7 @@ impl McpServer {
                 value,
                 provenance,
             }],
-            &crate::store::Commit::store("decree").open(),
+            &crate::store::Commit::store("decree").without_docs().open(),
         );
         if !report.skipped.is_empty() {
             return json!({"error": {"rule": "bad-limit", "message": report.skipped.join("; ")}});

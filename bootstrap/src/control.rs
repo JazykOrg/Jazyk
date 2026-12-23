@@ -127,11 +127,8 @@ pub fn release(proj: &Project, out: &Path, stage: Option<&str>) {
     let mut c = Control::load(proj, out);
     if stage.is_none() || stage == Some("compile") {
         match crate::selection::current() {
-            Some(items) => approve_part(&mut c.released, proj, out, &items),
-            None => {
-                c.released.compile = current_doc_hashes(proj);
-                c.released.sections.clear();
-            }
+            Some(items) => approve_part(&mut c.released, &as_written(proj, out), &items),
+            None => approve_all(&mut c.released, proj),
         }
     }
     if stage.is_none() || stage == Some("generate") {
@@ -145,6 +142,40 @@ pub fn release(proj: &Project, out: &Path, stage: Option<&str>) {
         approve_graph(&mut c.released, s.status.generation);
     }
     c.save(out);
+}
+
+// The same release of the compile stage. It says how many changed sections it covers.
+// Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+pub fn release_compile(proj: &Project, out: &Path) -> usize {
+    let mut c = Control::load(proj, out);
+    let store = as_written(proj, out);
+    let items = crate::selection::current();
+    match &items {
+        Some(items) => approve_part(&mut c.released, &store, items),
+        None => approve_all(&mut c.released, proj),
+    }
+    c.save(out);
+    let part = items.map(|items| crate::selection::Resolved::new(&store, &items));
+    let covered = |target: &String| {
+        let part = part.as_ref();
+        part.is_none_or(|part| part.sections.contains(target))
+    };
+    let _scope = crate::store::ReadScope::enter(&store);
+    let reads = crate::goals::kind("reconcile-section").expect("a registered goal kind");
+    let reads = reads.derive_goals(&store, &crate::gen::GenSettings::resolve(proj));
+    reads.iter().filter(|goal| covered(&goal.target)).count()
+}
+
+// The store with the documents as they are on disk.
+fn as_written(proj: &Project, out: &Path) -> crate::store::Store {
+    let mut store = crate::store::Store::load(out);
+    store.sync_docs_in_memory(&crate::reconcile::parse_all(proj).0);
+    store
+}
+
+fn approve_all(released: &mut Released, proj: &Project) {
+    released.compile = current_doc_hashes(proj);
+    released.sections.clear();
 }
 
 // Approve generation from the graph as it stands. In a conversation the pending documents
@@ -165,13 +196,10 @@ fn approve_graph(released: &mut Released, generation: u64) {
 // beside what is approved already.
 fn approve_part(
     released: &mut Released,
-    proj: &Project,
-    out: &Path,
+    store: &crate::store::Store,
     items: &[crate::selection::Item],
 ) {
-    let mut store = crate::store::Store::load(out);
-    store.sync_docs_in_memory(&crate::reconcile::parse_all(proj).0);
-    let hash = |target: &str| text_hash(&store, target).map(str::to_string);
+    let hash = |target: &str| text_hash(store, target).map(str::to_string);
     released
         .sections
         .retain(|target, approved| hash(target).as_ref() == Some(approved));
@@ -183,13 +211,13 @@ fn approve_part(
         let text = rec.content_hash.clone();
         released.compile.insert(doc.clone(), text);
     }
-    let part = crate::selection::Resolved::new(&store, items);
+    let part = crate::selection::Resolved::new(store, items);
     let documents = part.docs.iter().chain(&part.placing);
     for target in documents.chain(&part.sections) {
         let (doc, section) = target.split_once('#').unwrap_or((target, ""));
         // A block is read with the section that holds it.
         let read =
-            section.is_empty() || crate::goals::owning_section(&store, doc, section) == section;
+            section.is_empty() || crate::goals::owning_section(store, doc, section) == section;
         if let Some(text) = hash(target).filter(|_| read && !whole(doc)) {
             released.sections.insert(target.clone(), text);
         }

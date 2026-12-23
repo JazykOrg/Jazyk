@@ -22,8 +22,15 @@ impl McpServer {
         stage: &str,
         args: &Value,
     ) -> Result<Result<Value, Value>, (i64, String)> {
-        if stage == "generate" && !args["select"].is_null() {
-            let why = SERVING.get("select-with-generate");
+        let refused = match &args["select"] {
+            Value::Null => None,
+            _ if stage == "generate" => Some("select-with-generate"),
+            // It reads like nothing, and a release without a selection is one of everything.
+            Value::Array(names) if names.is_empty() => Some("select-nothing"),
+            _ => None,
+        };
+        if let Some(why) = refused {
+            let why = SERVING.get(why);
             return Ok(Err(
                 json!({"error": {"rule": "bad-argument", "message": why}}),
             ));
@@ -40,17 +47,18 @@ impl McpServer {
         }
         let _lock = crate::document_sets::ProjectLock::acquire(&self.project.root, "project.lock")
             .map_err(|e| (-32602, e.1))?;
+        let mut reply = json!({"released": stage});
         if stage == "compile" {
             let _selected = self.enter_selection();
-            crate::control::release(&self.project, &self.out, Some(stage));
+            let sections = crate::control::release_compile(&self.project, &self.out);
+            reply["sections"] = json!(sections);
         } else {
             crate::control::release_graph(&self.project, &self.out);
         }
-        let next = SERVING.get(match stage {
+        reply["next"] = json!(SERVING.get(match stage {
             "generate" => "released-generate",
             _ => "released-compile",
-        });
-        let mut reply = json!({"released": stage, "next": next});
+        }));
         if let Some(items) = self.held_selection().filter(|_| stage == "compile") {
             reply["selected"] = labels(&items);
         }
@@ -150,6 +158,7 @@ impl McpServer {
         }
         let (parsed, _) = crate::reconcile::parse_all(&self.current_project());
         let mut s = Store::load(&self.out);
+        let beside = super::beside::Beside::new(s.clone(), &[], &[]);
         let behind = s.opened(&parsed).behind.into_keys();
         let named = |doc: &String| items.as_ref().is_none_or(|items| names(items, doc));
         let docs: BTreeSet<String> = behind.filter(named).collect();
@@ -162,7 +171,8 @@ impl McpServer {
             ..Default::default()
         };
         let mut reply = json!({"committed": true, "generation": s.status.generation});
-        reply["tookIn"] = took_in(docs.iter());
+        reply["tookIn"] = json!(super::beside::first_names(docs.into_iter()));
+        beside.tell(&s, &mut reply);
         crate::followups::name_swept(&mut reply, &report);
         let left = match board.selection_read() {
             Some(read) => Some(read),
@@ -197,14 +207,4 @@ impl McpServer {
         }
         s.status.generation != before
     }
-}
-
-// The documents a commit brought in, up to what a reply names.
-pub(super) fn took_in<'a>(docs: impl ExactSizeIterator<Item = &'a String>) -> Value {
-    let more = docs.len().saturating_sub(crate::limits::TOOK_IN_NAMES);
-    let mut names: Vec<String> = docs.take(crate::limits::TOOK_IN_NAMES).cloned().collect();
-    if more > 0 {
-        names.push(format!("{more} more"));
-    }
-    json!(names)
 }

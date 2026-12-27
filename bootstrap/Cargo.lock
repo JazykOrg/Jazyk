@@ -1784,6 +1784,7 @@ dependencies = [
  "jsonc-parser",
  "libc",
  "maybe-async",
+ "memchr",
  "mustache",
  "notify",
  "open",

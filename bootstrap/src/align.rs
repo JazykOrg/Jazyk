@@ -4,6 +4,8 @@
 // for the place-anchors turn. Deterministic; no model. Mirrors docs/compiler/alignment.md.
 use crate::model::*;
 use crate::store::collapsed;
+use memchr::memmem::Finder;
+use std::cell::OnceCell;
 use std::collections::{BTreeMap, BTreeSet};
 
 // The alignment thresholds, registry constants (docs/compiler/graph.md#budgets-and-thresholds).
@@ -148,7 +150,8 @@ pub struct Went {
     pub reworded: bool,
 }
 
-// One section's derived features, computed on demand.
+// One section's derived features. Most sections of a changed document stand as they were,
+// so what only a comparison needs is computed when one asks for it.
 struct Print {
     full: Full,
     // Identity for exact matching: the title plus the whitespace-collapsed body. Unlike
@@ -162,12 +165,15 @@ struct Print {
     slug: String,
     // Whether the section around it holds its text too.
     block: bool,
-    words: Vec<String>,
-    tokens: Vec<String>,
-    shingles: BTreeSet<String>,
     normalized: String,
     raw: String,
+    words: OnceCell<Words>,
+    shingles: OnceCell<BTreeSet<u64>>,
+    said: OnceCell<Vec<String>>,
 }
+
+// The words of a text as written, and the normalized token of each.
+type Words = (Vec<String>, Vec<String>);
 
 fn normalize_word(w: &str) -> String {
     w.chars()
@@ -176,9 +182,8 @@ fn normalize_word(w: &str) -> String {
         .to_lowercase()
 }
 
-// The words of a text, as written, and the normalized token of each (empty tokens are
-// dropped along with their word).
-fn tokenize(text: &str) -> (Vec<String>, Vec<String>) {
+// The words of a text and their tokens. An empty token is dropped along with its word.
+fn tokenize(text: &str) -> Words {
     let mut words = Vec::new();
     let mut tokens = Vec::new();
     for w in text.split_whitespace() {
@@ -191,34 +196,27 @@ fn tokenize(text: &str) -> (Vec<String>, Vec<String>) {
     (words, tokens)
 }
 
-fn shingles(tokens: &[String]) -> BTreeSet<String> {
-    if tokens.len() < 3 {
-        let mut s = BTreeSet::new();
-        if !tokens.is_empty() {
-            s.insert(tokens.join(" "));
-        }
-        return s;
-    }
-    tokens.windows(3).map(|w| w.join(" ")).collect()
-}
-
 // The runs of three words a text holds, as numbers to compare it with many others.
 pub(crate) fn runs(text: &str) -> BTreeSet<u64> {
-    use std::hash::{DefaultHasher, Hash, Hasher};
-    let (_, tokens) = tokenize(text);
-    let number = |run: &[String]| {
-        let mut hasher = DefaultHasher::new();
-        run.hash(&mut hasher);
-        hasher.finish()
-    };
+    shingles(&tokenize(text).1)
+}
+
+fn shingles(tokens: &[String]) -> BTreeSet<u64> {
     match tokens.len() {
         0 => BTreeSet::new(),
-        1 | 2 => BTreeSet::from([number(&tokens)]),
+        1 | 2 => BTreeSet::from([number(tokens)]),
         _ => tokens.windows(3).map(number).collect(),
     }
 }
 
-fn dice(a: &BTreeSet<String>, b: &BTreeSet<String>) -> f64 {
+fn number(run: &[String]) -> u64 {
+    use std::hash::{DefaultHasher, Hash, Hasher};
+    let mut hasher = DefaultHasher::new();
+    run.hash(&mut hasher);
+    hasher.finish()
+}
+
+fn dice(a: &BTreeSet<u64>, b: &BTreeSet<u64>) -> f64 {
     if a.is_empty() && b.is_empty() {
         return 1.0;
     }
@@ -229,7 +227,7 @@ fn dice(a: &BTreeSet<String>, b: &BTreeSet<String>) -> f64 {
 }
 
 // The share of `part` held by `whole`.
-fn containment(part: &BTreeSet<String>, whole: &BTreeSet<String>) -> f64 {
+fn containment(part: &BTreeSet<u64>, whole: &BTreeSet<u64>) -> f64 {
     if part.is_empty() {
         return 0.0;
     }
@@ -241,28 +239,24 @@ fn print(full: Full, sec: &Section) -> Print {
         let identity = format!("blob:{}:{}", full.doc, sec.hash);
         return Print {
             full,
-            identity: identity.clone(),
             body: identity.clone(),
             parent: None,
             order: sec.order,
             slug: String::new(),
             block: false,
-            words: vec![],
-            tokens: vec![],
-            shingles: BTreeSet::from([identity]),
             normalized: String::new(),
             raw: String::new(),
+            words: OnceCell::from(Words::default()),
+            shingles: OnceCell::from(BTreeSet::from([number(std::slice::from_ref(&identity))])),
+            said: OnceCell::new(),
+            identity,
         };
     }
     let body: String = match sec.kind.as_str() {
         "heading" | "root" => sec.raw.lines().skip(1).collect::<Vec<_>>().join("\n"),
         _ => sec.raw.clone(),
     };
-    let (words, tokens) = tokenize(&body);
-    let shingles = shingles(&tokens);
-    let normalized = sec.raw.split_whitespace().collect::<Vec<_>>().join(" ");
-    let collapsed = body.split_whitespace().collect::<Vec<_>>().join(" ");
-    let identity = format!("{}\n{}", sec.title.trim(), collapsed);
+    let body = collapsed(&body);
     Print {
         slug: full
             .section
@@ -271,16 +265,16 @@ fn print(full: Full, sec: &Section) -> Print {
             .unwrap_or_default()
             .to_string(),
         full,
-        identity,
-        body: collapsed,
+        identity: format!("{}\n{}", sec.title.trim(), body),
+        body,
         parent: sec.parent.clone(),
         order: sec.order,
         block: sec.kind == "code-block",
-        words,
-        tokens,
-        shingles,
-        normalized,
+        normalized: collapsed(&sec.raw),
         raw: sec.raw.clone(),
+        words: OnceCell::new(),
+        shingles: OnceCell::new(),
+        said: OnceCell::new(),
     }
 }
 
@@ -378,10 +372,70 @@ fn in_doc<'a>(pool: &'a [Print], doc: &'a str) -> impl Iterator<Item = &'a Print
 }
 
 impl Print {
-    // `text_contains` on a text whose spaces are folded already.
-    fn holds(&self, quote: &str) -> bool {
+    fn holds(&self, quote: &Sought) -> bool {
+        quote.stands_in(&self.normalized)
+    }
+
+    fn words(&self) -> &Words {
+        self.words.get_or_init(|| tokenize(&self.body))
+    }
+
+    fn shingles(&self) -> &BTreeSet<u64> {
+        self.shingles.get_or_init(|| shingles(&self.words().1))
+    }
+
+    fn said(&self) -> &[String] {
+        self.said.get_or_init(|| said(&self.raw))
+    }
+}
+
+// A quote to look for in many texts whose spaces are folded already, as `text_contains`
+// does it for one.
+struct Sought(Option<Finder<'static>>);
+
+impl Sought {
+    fn new(quote: &str) -> Sought {
         let quote = collapsed(quote);
-        !quote.is_empty() && self.normalized.contains(&quote)
+        Sought((!quote.is_empty()).then(|| Finder::new(&quote).into_owned()))
+    }
+
+    fn stands_in(&self, text: &str) -> bool {
+        let finder = self.0.as_ref();
+        finder.is_some_and(|finder| finder.find(text.as_bytes()).is_some())
+    }
+}
+
+// The sections of every document, where a quote can stand now. Only the few that hold one
+// are compared, so the others get no print.
+struct Shelf<'a>(Vec<Shelved<'a>>);
+
+struct Shelved<'a> {
+    full: Full,
+    section: &'a Section,
+    text: String,
+    print: OnceCell<Print>,
+}
+
+impl<'a> Shelf<'a> {
+    fn new(parsed: &'a crate::reconcile::ParsedDocs) -> Shelf<'a> {
+        let sections = (parsed.iter())
+            .flat_map(|(doc, (_, sections))| sections.iter().map(move |(at, s)| (doc, at, s)));
+        // A blob holds no text (`print`).
+        let texts = sections.filter(|(_, _, section)| section.kind != "blob");
+        let shelved = texts.map(|(doc, at, section)| Shelved {
+            full: Full::new(doc, at),
+            section,
+            text: collapsed(&section.raw),
+            print: OnceCell::new(),
+        });
+        Shelf(shelved.collect())
+    }
+
+    fn holding<'s>(&'s self, quote: &Sought) -> Vec<&'s Print> {
+        let holds = self.0.iter().filter(|s| quote.stands_in(&s.text));
+        holds
+            .map(|s| s.print.get_or_init(|| print(s.full.clone(), s.section)))
+            .collect()
     }
 }
 
@@ -420,8 +474,7 @@ fn written<'a>(
     let sections = old.into_iter().flat_map(|rec| rec.sections.values());
     let before: BTreeSet<String> = sections.flat_map(|s| said(&s.raw)).collect();
     let runs = |p: &Print| {
-        let said = said(&p.raw);
-        let fresh = said.split(|sentence| before.contains(sentence));
+        let fresh = p.said().split(|sentence| before.contains(sentence));
         fresh
             .filter(|run| !run.is_empty())
             .map(|run| Run::new(run.to_vec()))
@@ -438,11 +491,11 @@ fn thinned(old_pool: &[Print], new_pool: &[Print]) -> BTreeMap<Full, BTreeSet<St
     if old_pool.is_empty() {
         return out;
     }
-    type Said<'a> = BTreeMap<String, BTreeSet<&'a Full>>;
+    type Said<'a> = BTreeMap<&'a str, BTreeSet<&'a Full>>;
     fn places(pool: &[Print]) -> Said<'_> {
         let mut said_by = Said::new();
         for p in pool.iter().filter(|p| !p.block) {
-            for sentence in said(&p.raw) {
+            for sentence in p.said() {
                 said_by.entry(sentence).or_default().insert(&p.full);
             }
         }
@@ -453,21 +506,26 @@ fn thinned(old_pool: &[Print], new_pool: &[Print]) -> BTreeMap<Full, BTreeSet<St
     for was in old_pool.iter().filter(|p| !p.block) {
         let now = new_pool.iter().find(|n| n.full == was.full);
         let now = now.filter(|n| n.identity != was.identity && title(n) == title(was));
-        let left = now.map(|n| said(&n.raw)).unwrap_or_default();
-        let old = said(&was.raw);
+        let left = now.map(Print::said).unwrap_or_default();
+        if left.is_empty() {
+            continue;
+        }
+        let old = was.said();
         let stays = |sentence: &String| left.contains(sentence);
         let mut lost = old.split(stays).filter(|run| !run.is_empty()).peekable();
         let only = |at: &BTreeSet<&Full>| at.iter().all(|full| **full == was.full);
         let taken = |sentence: &String| {
+            let sentence = sentence.as_str();
             before.get(sentence).is_none_or(only) && after.get(sentence).is_some_and(|at| !only(at))
         };
-        if !left.is_empty()
-            && lost.peek().is_some()
-            && old.iter().filter(|sentence| stays(sentence)).eq(&left)
+        if lost.peek().is_some()
+            && old.iter().filter(|sentence| stays(sentence)).eq(left)
             && lost.all(|run| tells(&run.join(" ")) && run.iter().all(taken))
         {
             let gone = old.iter().filter(|sentence| !stays(sentence));
-            let there = gone.filter_map(|sentence| after.get(sentence)).flatten();
+            let there = gone
+                .filter_map(|sentence| after.get(sentence.as_str()))
+                .flatten();
             let docs = there.map(|full| full.doc.clone()).collect();
             out.insert(was.full.clone(), docs);
         }
@@ -486,19 +544,20 @@ fn tells(text: &str) -> bool {
 // docs/compiler/alignment.md#what-applies-and-what-is-proposed.
 fn took_over(quote: &str, was: &Print, own: Option<&Print>, old_pool: &[Print]) -> bool {
     let another = |p: &&Print| !p.block && p.full != was.full;
-    let shared = (old_pool.iter().filter(another)).any(|p| p.holds(quote));
+    let sought = Sought::new(quote);
+    let shared = || (old_pool.iter().filter(another)).any(|p| p.holds(&sought));
     let instead = |own: &Print| {
-        let before: BTreeSet<String> = said(&was.raw).into_iter().collect();
-        let mut fresh = said(&own.raw);
-        fresh.retain(|sentence| !before.contains(sentence));
-        crate::trace::version_of(quote, &fresh).is_some()
+        let before: BTreeSet<&String> = was.said().iter().collect();
+        let fresh = own.said().iter();
+        let fresh = fresh.filter(|sentence| !before.contains(sentence));
+        crate::trace::version_of(quote, fresh).is_some()
     };
-    tells(quote) && !shared && !own.is_some_and(instead)
+    tells(quote) && !shared() && !own.is_some_and(instead)
 }
 
-// Whether a text says a version of a quote.
-fn says(quote: &str, raw: &str) -> bool {
-    crate::trace::version_of(quote, &said(raw)).is_some()
+// Whether a section says a version of a quote.
+fn says(quote: &str, print: &Print) -> bool {
+    crate::trace::version_of(quote, print.said()).is_some()
 }
 
 // The one section that an edit wrote a version of a quote into, when nobody has to decide:
@@ -512,7 +571,7 @@ fn reworded<'a>(
     wrote: impl Iterator<Item = (&'a Print, &'a Vec<Run>)>,
 ) -> Option<Full> {
     let exact = candidates.iter().any(|c| c.quote_locates);
-    if exact || !tells(quote) || own.is_some_and(|own| says(quote, &own.raw)) {
+    if exact || !tells(quote) || own.is_some_and(|own| says(quote, own)) {
         return None;
     }
     let mut found = wrote.filter(|(print, runs)| {
@@ -523,7 +582,7 @@ fn reworded<'a>(
     let was = old_pool.iter().find(|old| old.full == to.full);
     let listed = candidates.iter().any(|c| c.section == to.full.render());
     let alone = found.next().is_none() && listed;
-    (alone && !was.is_some_and(|was| says(quote, &was.raw))).then(|| to.full.clone())
+    (alone && !was.is_some_and(|was| says(quote, was))).then(|| to.full.clone())
 }
 
 struct Candidate {
@@ -572,9 +631,9 @@ impl<'a> Place<'a> {
     }
 }
 
-fn score_candidate(place: &Place, quote: &str) -> Option<Candidate> {
+fn score_candidate(place: &Place, quote: &str, sought: &Sought, q: &[String]) -> Option<Candidate> {
     let p = place.print;
-    if p.holds(quote) {
+    if p.holds(sought) {
         return Some(Candidate {
             full: p.full.clone(),
             similarity: 1.0,
@@ -583,16 +642,15 @@ fn score_candidate(place: &Place, quote: &str) -> Option<Candidate> {
             excerpt: excerpt_around(&p.raw, quote),
         });
     }
-    let (_, q) = tokenize(quote);
     if q.is_empty() {
         return None;
     }
     let window = |words: &[String], tokens: &[String]| {
-        let (len, span) = lcs(&q, tokens);
+        let (len, span) = lcs(q, tokens);
         (len, span.map(|(a, b)| words[a..=b].join(" ")))
     };
     let (len, nearest) = match place.loose {
-        None => window(&p.words, &p.tokens),
+        None => window(&p.words().0, &p.words().1),
         // The first of the longest.
         Some(runs) => (runs.iter().rev())
             .map(|run| window(&run.words, &run.tokens))
@@ -604,8 +662,10 @@ fn score_candidate(place: &Place, quote: &str) -> Option<Candidate> {
     }
     if place.apart {
         let runs = place.loose.unwrap_or_default().iter();
-        let whole = place.loose.is_none().then(|| said(&p.raw));
-        let among = runs.flat_map(|run| &run.said).chain(whole.iter().flatten());
+        let whole = place.loose.is_none().then(|| p.said());
+        let among = runs
+            .flat_map(|run| &run.said)
+            .chain(whole.into_iter().flatten());
         crate::trace::version_of(quote, among)?;
     }
     let excerpt = nearest
@@ -626,10 +686,15 @@ fn rank_candidates<'a>(
     quote: &str,
 ) -> Vec<AnchorCandidate> {
     let mut seen = BTreeSet::new();
+    let (sought, (_, tokens)) = (Sought::new(quote), tokenize(quote));
+    let score = |place: Place| {
+        let candidate = score_candidate(&place, quote, &sought, &tokens)?;
+        Some((place.location, candidate))
+    };
     let mut candidates: Vec<_> = pool
         .into_iter()
         .filter(|place| seen.insert(place.print.full.clone()))
-        .filter_map(|place| score_candidate(&place, quote).map(|c| (place.location, c)))
+        .filter_map(score)
         .collect();
     candidates.sort_by(|(a_location, a), (b_location, b)| {
         b.similarity
@@ -749,10 +814,7 @@ pub fn align(
             }
         }
     }
-    let all_new: Vec<Print> = parsed
-        .iter()
-        .flat_map(|(d, (_, secs))| secs.iter().map(move |(r, s)| print(Full::new(d, r), s)))
-        .collect();
+    let everywhere: OnceCell<Shelf> = OnceCell::new();
 
     let mut old_free: Vec<bool> = vec![true; old_pool.len()];
     let mut new_free: Vec<bool> = vec![true; new_pool.len()];
@@ -821,7 +883,7 @@ pub fn align(
         if let Some(j) = new_pool.iter().position(|n| n.full == o.full) {
             old_free[i] = false;
             new_free[j] = false;
-            let sim = dice(&o.shingles, &new_pool[j].shingles);
+            let sim = dice(o.shingles(), new_pool[j].shingles());
             matched_old.insert(i, ("edited".into(), vec![j], sim));
             continue;
         }
@@ -851,7 +913,7 @@ pub fn align(
     // a half would otherwise pair with its whole as a move. Then moves, taken greedily
     // by descending Dice (git's rename rule), one to one.
     let score = |o: &Print, n: &Print| -> f64 {
-        let mut s = dice(&o.shingles, &n.shingles);
+        let mut s = dice(o.shingles(), n.shingles());
         if o.slug == n.slug {
             s += 0.15;
         }
@@ -865,11 +927,11 @@ pub fn align(
     };
     // Parts of a whole: candidates sorted by containment, kept while each adds enough
     // of the whole that the earlier parts did not cover.
-    let assemble = |whole: &BTreeSet<String>,
-                    mut parts: Vec<(f64, usize, &BTreeSet<String>)>|
+    let assemble = |whole: &BTreeSet<u64>,
+                    mut parts: Vec<(f64, usize, &BTreeSet<u64>)>|
      -> (Vec<usize>, f64) {
         parts.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap().then(a.1.cmp(&b.1)));
-        let mut covered: BTreeSet<String> = BTreeSet::new();
+        let mut covered: BTreeSet<u64> = BTreeSet::new();
         let mut kept: Vec<usize> = Vec::new();
         for (_, idx, sh) in parts {
             let gain = whole
@@ -878,7 +940,7 @@ pub fn align(
                 .count() as f64
                 / whole.len().max(1) as f64;
             if kept.is_empty() || gain >= PART_MARGIN {
-                covered.extend(whole.iter().filter(|x| sh.contains(*x)).cloned());
+                covered.extend(whole.intersection(sh));
                 kept.push(idx);
             }
         }
@@ -928,14 +990,14 @@ pub fn align(
             _ => continue,
         };
         let o = &old_pool[i];
-        let parts: Vec<(f64, usize, &BTreeSet<String>)> = new_pool
+        let parts: Vec<(f64, usize, &BTreeSet<u64>)> = new_pool
             .iter()
             .enumerate()
             .filter(|(j, _)| new_free[*j] || Some(*j) == own)
-            .map(|(j, n)| (containment(&n.shingles, &o.shingles), j, &n.shingles))
+            .map(|(j, n)| (containment(n.shingles(), o.shingles()), j, n.shingles()))
             .filter(|(c, _, _)| *c >= PART_FLOOR)
             .collect();
-        let (js, coverage) = assemble(&o.shingles, parts);
+        let (js, coverage) = assemble(o.shingles(), parts);
         if js.len() >= 2
             && coverage >= th.split_coverage
             && own.map(|j| js.contains(&j)).unwrap_or(true)
@@ -954,14 +1016,14 @@ pub fn align(
             continue;
         }
         let n = &new_pool[j];
-        let parts: Vec<(f64, usize, &BTreeSet<String>)> = old_pool
+        let parts: Vec<(f64, usize, &BTreeSet<u64>)> = old_pool
             .iter()
             .enumerate()
             .filter(|(i, _)| old_free[*i])
-            .map(|(i, o)| (containment(&o.shingles, &n.shingles), i, &o.shingles))
+            .map(|(i, o)| (containment(o.shingles(), n.shingles()), i, o.shingles()))
             .filter(|(c, _, _)| *c >= PART_FLOOR)
             .collect();
-        let (is, coverage) = assemble(&n.shingles, parts);
+        let (is, coverage) = assemble(n.shingles(), parts);
         if is.len() >= 2 && coverage >= th.split_coverage {
             new_free[j] = false;
             for i in &is {
@@ -980,7 +1042,7 @@ pub fn align(
         .map(|(i, (_, js, _))| (*i, js[0]))
         .filter(|(i, j)| {
             let (o, n) = (&old_pool[*i], &new_pool[*j]);
-            o.slug == n.slug && dice(&o.shingles, &n.shingles) >= th.move_similarity
+            o.slug == n.slug && dice(o.shingles(), n.shingles()) >= th.move_similarity
         })
         .collect();
     plan.carried = carried
@@ -1060,10 +1122,12 @@ pub fn align(
         for (anchor, quote) in anchors_in(graph, &o.full) {
             // A quote that still locates under its own reference has not moved,
             // whatever happened around it (an edit, or a split that kept the heading).
-            if own.is_some_and(|n| n.holds(&quote)) {
+            let sought = Sought::new(&quote);
+            if own.is_some_and(|n| n.holds(&sought)) {
                 continue;
             }
-            let holders: Vec<&Print> = all_new.iter().filter(|n| n.holds(&quote)).collect();
+            let shelf = everywhere.get_or_init(|| Shelf::new(parsed));
+            let holders = shelf.holding(&sought);
             let mut alone = holders.iter().filter(|n| !n.block);
             if let (Some(to), None) = (alone.next(), alone.next()) {
                 if changed.contains(&to.full.doc) && took_over(&quote, o, own, &old_pool) {
@@ -1152,8 +1216,9 @@ pub fn align(
                 .chain(here)
                 .chain(elsewhere.filter(wrote));
             let owner = |w: &&Went| w.from == o.full && speaks_for(graph, &w.id, &id);
+            let sought = Sought::new(&quote);
             let to = places
-                .find(|n| n.holds(&quote))
+                .find(|n| n.holds(&sought))
                 .map(|n| n.full.clone())
                 .or_else(|| {
                     // It quotes the sentence that its owner took along.
@@ -1267,11 +1332,12 @@ fn one_answer<'a>(
     current: impl Iterator<Item = &'a Print> + Clone,
 ) -> Option<(Full, bool)> {
     let quote = &p.quote;
-    if !tells(quote) || own.is_some_and(|own| says(quote, &own.raw)) {
+    if !tells(quote) || own.is_some_and(|own| says(quote, own)) {
         return None;
     }
     let open = current.filter(|s| !s.block);
-    let mut holders = open.clone().filter(|s| s.holds(quote));
+    let sought = Sought::new(quote);
+    let mut holders = open.clone().filter(|s| s.holds(&sought));
     let holder = holders.next();
     let to = match (holder, holders.next()) {
         (Some(to), None) => to,
@@ -1281,7 +1347,7 @@ fn one_answer<'a>(
             let at = candidates.iter().map(|c| &c.section).chain([&p.from]);
             let docs: BTreeSet<String> = at.filter_map(|at| doc(at)).collect();
             let near = open.filter(|s| docs.contains(&s.full.doc));
-            let mut versions = near.filter(|s| says(quote, &s.raw));
+            let mut versions = near.filter(|s| says(quote, s));
             let to = versions.next()?;
             let listed = candidates.iter().any(|c| c.section == to.full.render());
             (listed && versions.next().is_none()).then_some(to)?
@@ -1334,12 +1400,13 @@ pub(crate) fn refresh_pending(
                 written(old.get(&doc), now)
             });
             let from = Full::new(&doc, &section);
+            let sought = Sought::new(&p.quote);
             if !anchors
                 .entry(from.clone())
                 .or_insert_with(|| anchors_in(graph, &from))
                 .iter()
                 .any(|(id, quote)| id == &p.anchor && quote == &p.quote)
-                || current.get(&p.from).is_some_and(|s| s.holds(&p.quote))
+                || current.get(&p.from).is_some_and(|s| s.holds(&sought))
             {
                 continue;
             }
@@ -1388,7 +1455,8 @@ pub(crate) fn refresh_pending(
             for c in &p.candidates {
                 let window = Run::new(c.nearest.iter().cloned().collect());
                 let stands = |now: &&Print| {
-                    let mut spans = now.tokens.windows(window.tokens.len().max(1));
+                    let (_, tokens) = now.words();
+                    let mut spans = tokens.windows(window.tokens.len().max(1));
                     spans.any(|span| span == window.tokens)
                 };
                 for at in follow(&c.section) {
@@ -1413,7 +1481,7 @@ pub(crate) fn refresh_pending(
                             ..Place::whole(CandidateLocation::OriginalDocument, s)
                         })
                     } else {
-                        s.holds(&p.quote)
+                        s.holds(&sought)
                             .then(|| Place::whole(CandidateLocation::OtherDocument, s))
                     }
                 }));

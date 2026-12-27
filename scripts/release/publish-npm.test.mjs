@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import {publishGroup} from './publish-npm.mjs';
+import {publishGroup,verifyInstall} from './publish-npm.mjs';
 
 async function fixture(fn) {
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'jazyk publish '));
@@ -35,3 +35,16 @@ test('processing timeout fails without claiming package availability',()=>fixtur
  await assert.rejects(publishGroup(names,{version:'0.2.0',dir,fetchImpl:async()=>missing,runNpm:()=>{},log:()=>{},now:()=>time,sleep:async ms=>{time+=ms;},timeoutMs:20000}),/wait for public visibility before retrying/);
  assert.equal(time,20000);
 }));
+test('the install check waits for the version list with a fresh cache each time',async()=>{
+ let time=0;const caches=[];
+ await verifyInstall({version:'0.2.0',cache:'cache',log:()=>{},now:()=>time,sleep:async ms=>{time+=ms;},runNpm:args=>{
+  caches.push(args[args.indexOf('--cache')+1]);
+  if(caches.length<3) throw new Error('No matching version found');
+ }});
+ assert.equal(new Set(caches).size,3);assert.equal(time,30000);
+});
+test('the install check fails when the version never appears',async()=>{
+ let time=0;
+ await assert.rejects(verifyInstall({version:'0.2.0',cache:'cache',log:()=>{},now:()=>time,sleep:async ms=>{time+=ms;},timeoutMs:30000,runNpm:()=>{throw new Error('No matching version found');}}),/No matching version/);
+ assert.equal(time,30000);
+});

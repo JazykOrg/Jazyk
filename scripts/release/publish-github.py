@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 from artifacts import digest
 
 version, commit, directory = sys.argv[1:]
@@ -33,6 +34,15 @@ def find_release():
         raise ValueError('Multiple releases use the same tag')
     return matches[0] if matches else None
 
+def find_created_release():
+    # The release list can lag behind the creation of a draft.
+    for _ in range(12):
+        release = find_release()
+        if release:
+            return release
+        time.sleep(5)
+    raise RuntimeError('Created draft release could not be found')
+
 ref = optional(f'repos/{repo}/git/ref/tags/{tag}')
 if ref:
     obj = ref['object']
@@ -46,9 +56,7 @@ if not release:
         notes = Path(tmp) / 'notes.md'
         notes.write_text(f'Jazyk {version}\n\nSource commit: `{commit}`\n\nRun `npx -y jazyk@{version}` or extract the archive for your platform.\nKeep `lib/` beside the executable. Verify downloads against `SHA256SUMS`.\nLinux requires glibc 2.35+. Node.js 22+ is required only for npm.\n')
         gh('release', 'create', tag, '--target', commit, '--draft', '--title', f'Jazyk {version}', '--notes-file', str(notes))
-    release = find_release()
-    if not release:
-        raise RuntimeError('Created draft release could not be found')
+    release = find_created_release()
 if release['draft'] and release['target_commitish'] != commit:
     raise ValueError('Existing draft targets a different source commit')
 expected = {p.name for p in assets.iterdir()}

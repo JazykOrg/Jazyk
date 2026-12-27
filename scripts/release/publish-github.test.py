@@ -13,8 +13,8 @@ from unittest.mock import patch
 
 
 class DraftPublication(unittest.TestCase):
-    def publish(self, existing=False, target='source-commit'):
-        state = {'release': None, 'created': 0, 'uploads': [], 'published': False}
+    def publish(self, existing=False, target='source-commit', unlisted=0):
+        state = {'release': None, 'created': 0, 'uploads': [], 'published': False, 'waits': 0}
         draft = {'tag_name': 'v0.2.0', 'draft': True,
                  'target_commitish': target, 'assets': []}
         if existing:
@@ -27,7 +27,8 @@ class DraftPublication(unittest.TestCase):
 
         def gh(args, **kwargs):
             if args[1:4] == ['api', '--paginate', '--slurp']:
-                return json.dumps([[state['release']] if state['release'] else []])
+                listed = state['release'] and state['waits'] >= unlisted
+                return json.dumps([[state['release']] if listed else []])
             self.assertEqual(args[1], 'release')
             if args[2] == 'create':
                 state['created'] += 1
@@ -44,12 +45,16 @@ class DraftPublication(unittest.TestCase):
                 self.fail(f'Unexpected gh command: {args}')
             return ''
 
+        def wait(seconds):
+            state['waits'] += 1
+
         with tempfile.TemporaryDirectory() as tmp:
             Path(tmp, 'SHA256SUMS').write_text('fixture')
             with patch.dict(os.environ, GITHUB_REPOSITORY='JazykOrg/Jazyk'), \
                  patch.object(sys, 'argv', ['publish-github.py', '0.2.0', 'source-commit', tmp]), \
                  patch('subprocess.run', side_effect=api), \
                  patch('subprocess.check_output', side_effect=gh), \
+                 patch('time.sleep', side_effect=wait), \
                  contextlib.redirect_stdout(io.StringIO()):
                 runpy.run_path(str(Path(__file__).with_name('publish-github.py')), run_name='__main__')
         return state
@@ -59,6 +64,15 @@ class DraftPublication(unittest.TestCase):
         self.assertEqual(state['created'], 1)
         self.assertEqual(state['uploads'], ['SHA256SUMS'])
         self.assertTrue(state['published'])
+
+    def test_a_draft_the_list_shows_late_is_found_without_a_second_one(self):
+        state = self.publish(unlisted=3)
+        self.assertEqual((state['created'], state['waits']), (1, 3))
+        self.assertTrue(state['published'])
+
+    def test_a_draft_that_never_appears_fails(self):
+        with self.assertRaisesRegex(RuntimeError, 'could not be found'):
+            self.publish(unlisted=99)
 
     def test_existing_draft_is_resumed_without_duplicate_creation(self):
         state = self.publish(existing=True)

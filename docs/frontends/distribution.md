@@ -129,12 +129,15 @@ With `publish` enabled it calls two reusable workflows:
   publicly available and its integrity matches. Stable versions use `latest`.
   Prereleases use `next` and a GitHub prerelease.
 
-Drafts are located through the release list before their tag is published.
+Drafts are located through the release list before their tag is published. The list
+can lag behind the creation of a draft, so the lookup repeats for up to a minute.
 Existing versions must match the prepared bytes. Published content is never
 replaced. Rerun failed jobs to reuse retained artifacts after partial publication.
 Registry checks allow up to 30 minutes per publication phase for npm scanning.
 A timeout leaves the accepted package pending at npm. Wait for it to become
-public before retrying. The npm workflow also accepts a manual `source_run_id`
+public before retrying. Once the launcher is public, the job installs it with an empty
+npm cache. npm's version list can lag behind the version, so this check repeats for up
+to 5 minutes. The npm workflow also accepts a manual `source_run_id`
 for a completed `release.yml` run on `master`. It downloads that run's artifacts,
 checks their source commit and exact manifest against the published GitHub
 Release, and resumes npm publication without rebuilding.

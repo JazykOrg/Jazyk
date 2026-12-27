@@ -1809,6 +1809,44 @@ fn the_replies_of_a_conversation_leave_the_backlog_out() {
     }
 }
 
+// An agent files what it found while it holds a review, and the review commits as it was
+// judged. Mirrors docs/compiler/goals/review-entity.md#gate.
+#[test]
+fn a_finding_filed_beside_an_open_review_asks_the_review_for_nothing() {
+    let text = "# Shop\n\nA Cart holds items.\n\n## Page\n\nThe Cart shows its items.\n";
+    let (dir, project, server) = served("review-beside", &[("docs/shop.md", text)], &TALK);
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    let opened = call("begin_goals", json!({}));
+    let read = claims(&opened["goals"], "Each sentence is recorded.");
+    let done = call(
+        "done",
+        json!({"summary": "Read both.", "edits": cart_edits(), "goals": read}),
+    );
+    assert_eq!(done["committed"], true, "{done}");
+    let review = "g:review-entity:ent:cart";
+    let opened = call("begin_goals", json!({"goals": [review]}));
+    assert_eq!(opened["goals"][0]["id"], review, "{opened}");
+    let filed = call(
+        "edit_graph",
+        json!({"edits": [{"tool": "report_diagnostic", "arguments": {
+            "rule": "ambiguity", "severity": "info", "subjects": ["ent:cart"],
+            "message": "No sentence says how many items a Cart holds."}}]}),
+    );
+    let finding = (Store::load(&project.out).graph.diagnostics.iter())
+        .find(|(_, d)| d.rule == "ambiguity")
+        .map(|(id, _)| id.clone());
+    assert!(finding.is_some(), "{filed}");
+    let done = call(
+        "done",
+        json!({"summary": "Reviewed the Cart.", "goals": [{
+            "goal": review, "justification": "The definition fits both sentences.",
+            "evidence": {"definition": "current"}}]}),
+    );
+    assert_eq!(done["committed"], true, "{done}");
+    assert_eq!(done["resolved"], json!([review]), "{done}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 // A refused entity is one refusal. The writes that name it, by its name or its ID, wait for
 // it and land with it, without being sent again.
 // Mirrors docs/compiler/tools.md#compilation-tools.

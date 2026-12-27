@@ -433,14 +433,22 @@ impl ToolSession {
                     .cloned()
             })
         };
+        // What another commit brought in since the batch opened is due no entry.
+        let listed = (self.opened.as_deref())
+            .map(|opened| crate::goals::review_entries(opened, opened.resolve_id(&target)));
+        let due = |key: &'static str, id: &str| {
+            (listed.as_ref()).is_none_or(|listed| listed.contains(&(key, id.to_string())))
+        };
         // Lookalikes: one verdict per listed candidate.
         let (similar, related) = crate::goals::lookalikes(&self.snapshot, &target);
         for (lid, name) in similar.iter().chain(related.iter()) {
             let Some(e) = find("lookalikes", "id", lid) else {
-                problems.push(ToolError::new(
-                    "lookalike-unjudged",
-                    format!("{} has no lookalikes entry for {} ({}); judge it and add {{id: {}, verdict: merged | separate, reason}}", goal, lid, name, lid),
-                ));
+                if due("lookalikes", lid) {
+                    problems.push(ToolError::new(
+                        "lookalike-unjudged",
+                        format!("{} has no lookalikes entry for {} ({}); judge it and add {{id: {}, verdict: merged | separate, reason}}", goal, lid, name, lid),
+                    ));
+                }
                 continue;
             };
             match e["verdict"].as_str() {
@@ -497,10 +505,12 @@ impl ToolSession {
         };
         for did in crate::goals::review_diagnostics(&self.snapshot, &target) {
             let Some(e) = find("diagnostics", "id", &did) else {
-                problems.push(ToolError::new(
-                    "diagnostic-unjudged",
-                    format!("{} has no diagnostics entry for {}, open on {} or its statements; judge it and add {{id: {}, verdict: stands | resolved | refiled}}", goal, did, target, did),
-                ));
+                if due("diagnostics", &did) {
+                    problems.push(ToolError::new(
+                        "diagnostic-unjudged",
+                        format!("{} has no diagnostics entry for {}, open on {} or its statements; judge it and add {{id: {}, verdict: stands | resolved | refiled}}", goal, did, target, did),
+                    ));
+                }
                 continue;
             };
             let d = &self.snapshot.graph.diagnostics[&did];
@@ -553,10 +563,12 @@ impl ToolSession {
         // Stated compositions whose part sits outside its whole.
         for (whole, part, line) in crate::goals::unparented_parts(&self.snapshot, &target) {
             let Some(e) = find("parts", "id", &part) else {
-                problems.push(ToolError::new(
-                    "part-unjudged",
-                    format!("{} has no parts entry for {}: the composition {} leaves it outside its stated whole; set parent on it with update_entity and add {{id: {}, verdict: parented}}, fix a reversed edge (verdict edge-fixed), or keep a generic rule-carrier parentless (verdict kept, with the reason)", goal, part, line, part),
-                ));
+                if due("parts", &part) {
+                    problems.push(ToolError::new(
+                        "part-unjudged",
+                        format!("{} has no parts entry for {}: the composition {} leaves it outside its stated whole; set parent on it with update_entity and add {{id: {}, verdict: parented}}, fix a reversed edge (verdict edge-fixed), or keep a generic rule-carrier parentless (verdict kept, with the reason)", goal, part, line, part),
+                    ));
+                }
                 continue;
             };
             match e["verdict"].as_str() {
@@ -620,7 +632,7 @@ impl ToolSession {
         // backed by the staged update that adds the entity.
         let listed = crate::goals::unreferenced_statements(&self.snapshot, &target);
         for (rid, _) in &listed {
-            if find("unreferenced", "id", rid).is_none() {
+            if find("unreferenced", "id", rid).is_none() && due("unreferenced", rid) {
                 problems.push(ToolError::new(
                     "unreferenced-unjudged",
                     format!("{} has no unreferenced entry for {}, which names {} without referencing it; add {{id: {}, verdict: referenced | word-match, reason}}", goal, rid, target, rid),
@@ -773,9 +785,11 @@ impl ToolSession {
                     // A finding on a deleted side is named above.
                     Some("consistent") if !problems.is_empty() => {}
                     Some("consistent") => {
+                        // One that names a third statement does not say which of them conflict.
                         if let Some((id, d)) = open.iter().find(|(_, d)| {
                             (d.rule == "contradiction" || d.rule == "duplicate-requirement")
                                 && names_both(d)
+                                && !crate::goals::names_third(&self.snapshot, d, &a, &b)
                         }) {
                             problems.push(ToolError::new(
                                 "pair-diagnostic-open",

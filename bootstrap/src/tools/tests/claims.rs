@@ -312,6 +312,86 @@ fn review_judges_every_listed_unreferenced_statement() {
     assert!(t.staged.is_empty());
 }
 
+// Mirrors docs/compiler/goals/review-entity.md#gate: what another commit brought in since
+// the batch opened is due no entry, and a verdict that names it is checked all the same.
+#[test]
+fn review_owes_nothing_for_what_came_since_the_batch_opened() {
+    let mut opened = Store::default();
+    let cart = plain("Cart");
+    opened.graph.entities.insert("ent:cart".into(), cart);
+    opened
+        .graph
+        .entities
+        .insert("ent:item".into(), plain("Item"));
+    opened.graph.requirements.insert(
+        "req:a".into(),
+        Requirement {
+            statement: "The Cart keeps its Items for thirty days.".into(),
+            entities: vec!["ent:cart".into(), "ent:item".into()],
+            ..Default::default()
+        },
+    );
+    opened.graph.diagnostics.insert(
+        "diag:ambiguity-1".into(),
+        open_diag("ambiguity", &["req:a"]),
+    );
+    let mut now = opened.clone();
+    now.graph
+        .entities
+        .insert("ent:cart-page".into(), plain("Cart Page"));
+    now.graph.requirements.insert(
+        "req:b".into(),
+        Requirement {
+            statement: "The Cart contains Items.".into(),
+            entities: vec!["ent:cart".into(), "ent:item".into()],
+            edges: vec![ReqEdge {
+                a: "ent:cart".into(),
+                b: "ent:item".into(),
+                rel_type: Some("composition".into()),
+                cardinality: None,
+            }],
+            ..Default::default()
+        },
+    );
+    now.graph.requirements.insert(
+        "req:c".into(),
+        Requirement {
+            statement: "The Item page links to the Cart.".into(),
+            entities: vec!["ent:item".into()],
+            ..Default::default()
+        },
+    );
+    now.graph.diagnostics.insert(
+        "diag:question-2".into(),
+        open_diag("question", &["ent:cart"]),
+    );
+    let goals = one_goal("review-entity", "ent:cart", Value::Null);
+    let mut t = ToolSession::new(now, WorkScope::for_batch("b0-1", &goals), 64, 24_000);
+    let mark = |t: &mut ToolSession, evidence: Value| {
+        t.dispatch(
+            "mark_goal_done",
+            &json!({"goal": "g:review-entity:ent:cart", "justification": "Reviewed.", "evidence": evidence}),
+        )
+    };
+    let stands = json!([{"id": "diag:ambiguity-1", "verdict": "stands"}]);
+    let evidence = json!({"definition": "current", "diagnostics": stands});
+    // A batch that opens on this store is asked about all of it.
+    let missing = mark(&mut t, evidence.clone()).unwrap_err().message;
+    for id in ["ent:cart-page", "diag:question-2", "ent:item", "req:c"] {
+        assert!(missing.contains(id), "{id}: {missing}");
+    }
+    t.opened = Some(Box::new(opened));
+    let err = mark(&mut t, json!({"definition": "current"})).unwrap_err();
+    assert_eq!(err.rule, "diagnostic-unjudged", "{}", err.message);
+    assert!(err.message.contains("diag:ambiguity-1"), "{}", err.message);
+    assert!(!err.message.contains("diag:question-2"), "{}", err.message);
+    let mut unbacked = evidence.clone();
+    unbacked["lookalikes"] = json!([{"id": "ent:cart-page", "verdict": "merged"}]);
+    assert_eq!(mark(&mut t, unbacked).unwrap_err().rule, "merge-unbacked");
+    let v = mark(&mut t, evidence).unwrap();
+    assert_eq!(v["marked"], "g:review-entity:ent:cart", "{}", v);
+}
+
 // Mirrors docs/compiler/goals/rejudge-pair.md#gate: the verdict is named, and
 // the staged work or a standing finding carries it.
 #[test]
@@ -375,6 +455,37 @@ fn rejudge_pair_verdict_is_backed_by_the_staged_work() {
     )
     .unwrap();
     assert!(mark(&mut t, bc, json!("consistent")).is_ok());
+}
+
+// Mirrors docs/compiler/goals/rejudge-pair.md#gate: a finding that names a third statement
+// does not say which of them conflict, so it carries a contradiction and stands beside a
+// consistent verdict.
+#[test]
+fn rejudge_pair_is_consistent_beside_a_finding_on_a_third_statement() {
+    let mut t = pair_session();
+    let mark = |t: &mut ToolSession, evidence: Value| {
+        t.dispatch(
+            "mark_goal_done",
+            &json!({"goal": "g:rejudge-pair:req:a~req:b", "justification": "Judged.", "evidence": evidence}),
+        )
+    };
+    t.snapshot.graph.diagnostics.insert(
+        "diag:contradiction-1".into(),
+        open_diag("contradiction", &["req:a", "req:b", "req:c"]),
+    );
+    assert!(mark(&mut t, json!({"verdict": "contradiction"})).is_ok());
+    assert!(mark(&mut t, json!({"verdict": "consistent"})).is_ok());
+    t.snapshot.graph.diagnostics.insert(
+        "diag:contradiction-2".into(),
+        open_diag("contradiction", &["req:a", "req:b", "ent:cart"]),
+    );
+    let err = mark(&mut t, json!({"verdict": "consistent"})).unwrap_err();
+    assert_eq!(err.rule, "pair-diagnostic-open", "{}", err.message);
+    assert!(
+        err.message.contains("diag:contradiction-2"),
+        "{}",
+        err.message
+    );
 }
 
 // Mirrors docs/compiler/goals/declare-edges.md#gate and dedupe-candidates.md#gate:

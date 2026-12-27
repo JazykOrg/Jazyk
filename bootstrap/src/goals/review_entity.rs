@@ -161,6 +161,26 @@ pub fn review_diagnostics(store: &Store, id: &str) -> Vec<String> {
         .collect()
 }
 
+// What the hints of a review list, each with the evidence key its verdict comes under.
+// Mirrors docs/compiler/goals/review-entity.md#gate.
+pub fn review_entries(store: &Store, id: &str) -> BTreeSet<(&'static str, String)> {
+    let (similar, related) = lookalikes(store, id);
+    let mut out = BTreeSet::new();
+    for (lookalike, _) in similar.into_iter().chain(related) {
+        out.insert(("lookalikes", lookalike));
+    }
+    for diagnostic in review_diagnostics(store, id) {
+        out.insert(("diagnostics", diagnostic));
+    }
+    for (_, part, _) in unparented_parts(store, id) {
+        out.insert(("parts", part));
+    }
+    for (statement, _) in unreferenced_statements(store, id) {
+        out.insert(("unreferenced", statement));
+    }
+    out
+}
+
 impl GoalKind for ReviewEntity {
     fn kind(&self) -> &'static str {
         "review-entity"

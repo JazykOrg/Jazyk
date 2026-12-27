@@ -694,13 +694,13 @@ Checked on the branch on 2026-12-23:
 
 Checked again on 2026-12-27, with the release step of compiling gone:
 
-- Repository validation passes: 1,913 library tests, the command tests, formatting, Clippy with
+- Repository validation passes: 1,918 library tests, the command tests, formatting, Clippy with
   warnings denied, the WASM check, and the release build.
 - An agent compiles its own change within the request that made it. A feature with its document,
-  code, tests, links, and graph took 102 s in round 26 and 34 s in round 27 in the small project.
+  code, tests, links, and graph took 102 s, 34 s, and 59 s in rounds 26 to 28 in the small project.
   In the large one it took 421 s, 301 s, and 200 s in rounds 25 to 27.
-- A whole set that nobody had compiled, 25 sections in eleven documents, took 167 s, 329 s, and
-  146 s in rounds 25 to 27.
+- A whole set that nobody had compiled, 25 sections in eleven documents, took 167 s, 329 s, 146 s,
+  and 261 s in rounds 25 to 28. From round 26 on the task was to name its contradictions too.
 - Over ACP the person is asked for shell commands and for a decision that is recorded in their
   name, and for nothing else.
 - `trace` on the large project answers in 2.4 s, where it took 5.2 s in round 25.
@@ -743,6 +743,7 @@ round 2 on, `AGENTS.md` was the only text that told them about the loop.
 | 25 | Five, each with a feature and the compile of its own change: a whole set of eleven documents that nobody had compiled, a chapter of a novel with a plot change, the small project, the large one, and one over ACP on text a person had left uncommitted, in the mode that always asks | The set took 167 s and 132k tokens for 25 sections, with 44 requirements, 14 entities, the planted contradiction filed once, and no planted trap taken. It had no edge and no transition, because the short contract only named the fields. The novel took 111 s, the small project 58 s, ACP 56 s without one question to the person. The large project took 421 s, with calls of 4 to 17 s, for 4 requirements instead of 30 | Edges and transitions explained and shown in the short contract, short sections read whole, alignment in half the time, a `trace` that says when nothing is linked, and less advice nobody can use |
 | 26 | Three: the small project, the set of round 25 with the task to name its contradictions, and the large project. Beside them three builds of `jazyk compile` whose sessions ran on an ACP agent, and a review of the whole branch by an agent that had not seen it before | The small project took 102 s and 71k tokens. The set took 329 s and 162k tokens for 49 requirements, 31 edges, 6 transitions, and exactly the planted contradiction, with no planted trap taken. The large project took 301 s and 110k tokens, where round 25 needed 421 s and 120k. A build of the small example converged after 482 s and nine sessions on a machine under heavy load. The next one found nothing to do, and one changed sentence took 260 s and five sessions. Agents lost most of their calls to refusals that named one problem at a time, to an entity whose second refusal nobody told them, and to a claim that had been dropped with it. The review found eight defects. The gravest: over ACP an agent could record a person's decision without asking, and a build started by hand compiled text that was saved after its start | A refusal names every problem and keeps the claims that hold. The text somebody asked for comes first, and a build ends with it. A chat asks the person before a decision is recorded. The change brings its diagrams, and fenced lines are no sentences |
 | 27 | Four: the small project, the set of round 25 with the same task, the large project, and one over ACP that also had to record a decision the person wanted in no document. A second reader reviewed the changes since round 26 | 34 s and 70k tokens, 146 s and 139k, 200 s and 110k, where round 26 needed 102 s, 329 s, and 301 s. The small project had no refused call. The set had 48 requirements, 19 with edges, 4 transitions, the planted contradiction, and a part of the glossary trap. Over ACP the person was asked only for shell commands and for their decision, which took the agent three attempts. The reader found nine defects in sequences that no test had, e.g. a workflow that failed when a document was saved while it compiled | A decision goes into a new fact with one call, an entity finds its own quote, replies repeat less, and the nine defects are fixed, each with a test |
+| 28 | Three: the small project with a feature and a decision in one request, the same over ACP, and the set of round 25 with the same task | 59 s and 81k tokens, 65 s, and 261 s and 166k tokens. The decision took one call both times, and over ACP the person was asked for it once. The set had 51 requirements, the planted contradiction, and eight questions. Its 25 sections were read after about 100 s. The rest went into the pairs and entities that the agent judged to find contradictions, in two open batches. One of them asked three times for 38 verdicts on findings that the agent had filed itself in the other one, and a right `consistent` was refused | A review owes no verdict for what came after it opened, and a finding on three statements leaves a pair of them a `consistent` verdict |
 
 Round 4 also explained a compilation that stops without a word. When changed sections
 waited for a release, `goals` and `jazyk status` reported `converged` and `clean`, so an
@@ -1217,3 +1218,16 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
 199. Where git ignores the links, `sync` remembers the ones of the change, and `unread.call` is
     `change` alone. This replaces decision 175. The section it named was read whole with everything
     under it, and a second call of the same change no longer knew the text.
+200. A request for a section is compared without the blank lines at its end. A new section right
+    below a requested one changed them, and the request was forgotten.
+201. A review owes an entry for what its hints listed when the batch opened. The store of that
+    moment decides, so a statement that another commit changed asks for none either. A verdict on
+    something newer is checked like any other.
+202. `consistent` stands beside a finding that names a third statement. The finding does not say
+    which of them conflict. The agent would have had to resolve a true finding to give a right
+    verdict.
+203. A record without its fenced blocks is no change while the sections that hold them match. An
+    older version stored no entry for a block, and the comparison of the section trees took each
+    one for new text. Three of the six demo projects of the editor would have had to read five
+    sections again after an upgrade. Release 0.2.3 has the same fault as soon as another part of
+    such a document changes.

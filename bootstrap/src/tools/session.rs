@@ -113,6 +113,11 @@ pub struct ToolSession {
     // Mirrors docs/compiler/tools.md#read-tools.
     #[serde(default)]
     pub(super) names_told: std::cell::Cell<bool>,
+    // The store the batch opened on, when other commits came since. Set while a commit
+    // checks the claims of its batch.
+    // Mirrors docs/compiler/goals/review-entity.md#gate.
+    #[serde(skip)]
+    pub opened: Option<Box<Store>>,
     // The gate messages of the current call that did not refuse it.
     // Mirrors docs/compiler/follow-ups.md#edit-replies.
     #[serde(default)]
@@ -189,6 +194,7 @@ impl ToolSession {
             policy: Default::default(),
             conversation: false,
             names_told: Default::default(),
+            opened: None,
             advice: Vec::new(),
         }
     }

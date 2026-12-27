@@ -1155,6 +1155,45 @@ fn a_source_record_taken_back_is_unread_again() {
     crate::vfs::remove_dir_all(s.out).unwrap();
 }
 
+// A project that an older version compiled has no record of its fenced blocks. Their text
+// stands in the sections that hold them, so a new version asks nobody to read them again,
+// also not when another part of the document changes.
+// Mirrors docs/compiler/graph.md#storage-layout and alignment.md#phases.
+#[test]
+fn a_record_without_its_code_blocks_is_no_change() {
+    let parse = |text: &str| {
+        let sections = crate::md::parse_sections(text);
+        BTreeMap::from([("t.md".to_string(), (hash_hex(text), sections))])
+    };
+    let text = "# T\n\nThe files are:\n\n```\na.md\nb.md\n```\n\n## Page\n\nIt lists the items.\n";
+    let mut s = Store {
+        out: own_dir("no-block-record"),
+        ..Default::default()
+    };
+    s.sync_docs(&parse(text));
+    s.status.changes.clear();
+    let mark = Coverage {
+        state: "covered".into(),
+        note: None,
+        claimed_by: Some("g1".into()),
+    };
+    let record = s.docs.get_mut("t.md").unwrap();
+    assert!(record.sections.remove("/t/code-block-1").is_some());
+    for section in ["/t", "/t/page"] {
+        record.coverage.insert(section.into(), mark.clone());
+    }
+    let dirty = |s: &Store, text: &str| -> Vec<String> {
+        let mut now = s.clone();
+        let found = now.sync_docs_in_memory(&parse(text));
+        found.into_iter().flat_map(|d| d.dirty_sections).collect()
+    };
+    assert!(s.changed_docs(&parse(text)).is_empty());
+    let page = text.replace("lists the items", "lists ten items");
+    assert_eq!(dirty(&s, &page), ["/t/page"]);
+    let files = text.replace("b.md", "c.md");
+    assert_eq!(dirty(&s, &files), ["/t", "/t/code-block-1"]);
+}
+
 // A paragraph wrapped anew says what it said. So the record holds the sentence an edit
 // changed, wherever its lines break, and the gate asks for that sentence alone.
 // Mirrors docs/compiler/goals/reconcile-section.md#created-when.

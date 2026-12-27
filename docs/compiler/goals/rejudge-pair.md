@@ -135,7 +135,8 @@ refuses a false one naming the rule:
 - `consistent`: an open `contradiction` or `duplicate-requirement` diagnostic on the
   pair, if one exists, is resolved in this session (`pair-diagnostic-open`). A
   consistent verdict on a sticky pair is a claim that the old finding lapsed, and the
-  diagnostic must say so.
+  diagnostic must say so. A diagnostic that names a third statement does not say which of them
+  conflict, so `consistent` is accepted beside it.
 - A pair with a subject marked `(deleted)`: the diagnostic naming it is resolved in this
   session, refiled or not (`dead-subject`).
 - The justification is present. Brevity is the contract's demand and the journal
@@ -180,6 +181,9 @@ Computed by the harness and rendered under the goal block:
   waiting, req:payment-9: none waiting`.
 - Whether the two quote the same document: merge duplicates regardless of source document.
 - The open diagnostics naming either side, with `(deleted)` on dead subjects.
+- What a finding on the pair means for the verdict: it carries `contradiction` or
+  `duplicate`, and `consistent` is wrong while it stands. When every such finding names a
+  third statement too, `consistent` is right if the conflict is with that one.
 - The open questions about a section that either side is quoted from, and that
   `carried_by` may name one.
 - `load req:<id>` when a side is not in the loaded set in full.

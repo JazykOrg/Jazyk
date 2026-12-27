@@ -764,13 +764,20 @@ fn anchors_in(graph: &Graph, at: &Full) -> Vec<(String, String)> {
 }
 
 // Whether a document says what its record holds. The hash alone does not settle it: git can
-// take `sources/` back while the document stays.
+// take `sources/` back while the document stays. A record from before fenced blocks had
+// sections of their own lacks them, and their text stands in the section that holds them.
 // Mirrors docs/compiler/graph.md#storage-layout.
 pub(crate) fn stands(rec: &DocRecord, hash: &str, sections: &BTreeMap<String, Section>) -> bool {
-    let same = |(at, s): (&String, &Section)| {
-        (rec.sections.get(at)).is_some_and(|known| known.hash == s.hash)
+    let same = |at: &str| {
+        let (known, now) = (rec.sections.get(at), sections.get(at));
+        known.zip(now).is_some_and(|(k, n)| k.hash == n.hash)
     };
-    hash == rec.content_hash && rec.sections.len() == sections.len() && sections.iter().all(same)
+    let held = |s: &Section| {
+        matches!(s.kind.as_str(), "code-block" | "diagram") && s.parent.as_deref().is_some_and(same)
+    };
+    hash == rec.content_hash
+        && rec.sections.keys().all(|at| same(at))
+        && (sections.iter()).all(|(at, s)| rec.sections.contains_key(at) || held(s))
 }
 
 // Match the stored trees against the fresh parse. `old` is every stored record; `parsed`
@@ -831,6 +838,15 @@ pub fn align(
             old_free[i] = false;
             new_free[j] = false;
             plan.unchanged.insert(o.full.clone());
+        }
+    }
+    // A code block that the record lacks was read with the section that holds it, when that
+    // one is unchanged.
+    for (j, n) in new_pool.iter().enumerate() {
+        let holds = |p: &String| plan.unchanged.contains(&Full::new(&n.full.doc, p));
+        if new_free[j] && n.block && n.parent.as_ref().is_some_and(holds) {
+            new_free[j] = false;
+            plan.unchanged.insert(n.full.clone());
         }
     }
     let mut exact_pairs: Vec<(i64, usize, usize)> = Vec::new();

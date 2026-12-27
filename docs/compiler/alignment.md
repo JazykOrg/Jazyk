@@ -42,7 +42,9 @@ Each phase consumes its matches. A section is matched at most once.
 1. Exact. An old and a new section with the same identity. Same reference →
    `unchanged`. New reference → `moved`. When several candidates share an identity,
    the pairing prefers the same document, then the same parent, then the nearest
-   sibling `order`, so two identical sections that both moved pair one to one.
+   sibling `order`, so two identical sections that both moved pair one to one. A code
+   block without a record is `unchanged` with the section that holds it, whose text
+   includes it. Records of an older version lack such blocks.
 2. Same place. An old and a new section with the same document and reference but a
    different identity → `edited`, with the similarity recorded. A heading renamed in
    place is `edited` too: an old and a new section in the same document with the same

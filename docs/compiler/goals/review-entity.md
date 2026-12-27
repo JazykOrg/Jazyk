@@ -111,7 +111,9 @@ evidence:
 ```
 
 The harness validates the claim over the store plus what the session has staged, and
-refuses a false one naming the rule:
+refuses a false one naming the rule. An entry is due for what the hints listed when the batch
+opened. What another commit brought in since then needs none. An agent with two open batches
+once filed its findings in one of them, and the other one then asked for 38 verdicts on them.
 
 - `definition` is `current` or `refreshed` (`bad-evidence` when absent). `refreshed`
   requires an `update_entity` with `definition` on the target staged in this session;

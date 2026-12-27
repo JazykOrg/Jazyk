@@ -219,6 +219,9 @@ impl Store {
                 let mut session: crate::tools::ToolSession =
                     serde_json::from_value(value.clone()).map_err(|e| e.to_string())?;
                 session.snapshot = self.clone();
+                session.opened = base
+                    .filter(|base| base.status.generation != self.status.generation)
+                    .map(|base| Box::new(base.clone()));
                 if let Some(read) = read {
                     session.snapshot.docs = read.clone();
                 }

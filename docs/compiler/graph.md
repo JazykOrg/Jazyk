@@ -99,7 +99,9 @@ got there: the [graph](./model.md) under `graph/`, its decisions under
   match their records exactly, so nothing dirties. So does a document whose sections are
   not the recorded ones although the hash matches. Git took `sources/` back then, e.g.
   somebody discarded the changes under `.jazyk/`, and the sections that say something else
-  than their record are unread again.
+  than their record are unread again. A record of an older version can lack the
+  [fenced blocks](./model/section.md#fields). It matches when the sections that hold them do,
+  so a new version asks nobody to read them again.
 
 A load reads the committed files and `local/build.yaml`. Two branches that built without
 changing the graph commit the same bytes.

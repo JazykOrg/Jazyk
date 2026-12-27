@@ -100,6 +100,49 @@ fn a_pair_names_the_open_question_about_its_text() {
     assert!(asked("req:p01").is_empty());
 }
 
+// A finding on the pair carries the verdict. One that names a third statement too leaves the
+// pair a consistent verdict. Mirrors docs/compiler/goals/rejudge-pair.md#hints.
+#[test]
+fn a_pair_says_what_a_finding_on_it_means_for_the_verdict() {
+    let mut s = fanned_store();
+    let found = |subjects: &[&str]| -> Diagnostic {
+        serde_json::from_value(json!({
+            "rule": "contradiction", "severity": "error", "lifecycle": "open",
+            "subjects": subjects, "message": "They cannot all hold."}))
+        .unwrap()
+    };
+    let said = |s: &Store| -> String {
+        let plan = pair_plan(s);
+        let goal = (plan.open.iter())
+            .find(|g| g.id == pair_id("req:p12"))
+            .unwrap();
+        let mut said = goal
+            .hints
+            .iter()
+            .filter(|h| h.starts_with("skill judgment"));
+        said.next().unwrap().clone()
+    };
+    let findings = &mut s.graph.diagnostics;
+    findings.insert(
+        "diag:contradiction-1".into(),
+        found(&["req:hub", "req:p12", "req:p01"]),
+    );
+    let hint = said(&s);
+    let named = "diag:contradiction-1 stands on the pair and names another statement";
+    assert!(hint.contains(named), "{hint}");
+    assert!(hint.contains("consistent is right"), "{hint}");
+    let findings = &mut s.graph.diagnostics;
+    findings.insert(
+        "diag:contradiction-2".into(),
+        found(&["req:hub", "req:p12", "ent:gateway"]),
+    );
+    let hint = said(&s);
+    assert!(
+        hint.contains("consistent is wrong while it stands"),
+        "{hint}"
+    );
+}
+
 // (a) Twelve partners open eight and wait four: the best score first, then by
 // target; the hub's open degree is the cap; the hints carry the score and the
 // waiting count per side. Mirrors docs/compiler/reconciler.md#pairs.

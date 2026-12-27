@@ -40,6 +40,22 @@ export async function publishGroup(names,{version,dir,fetchImpl=fetch,runNpm=arg
   }
 }
 
+// npm's version list can lag behind the version. A failed look leaves its answer in the
+// cache, so every try starts with an empty one.
+export async function verifyInstall({version,cache,runNpm=args=>execFileSync('npm',args,{stdio:'inherit'}),sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),now=Date.now,timeoutMs=5*60*1000,log=console.log}) {
+  const deadline=now()+timeoutMs;
+  for(let attempt=1;;attempt++) {
+    try {
+      runNpm(['exec','--yes','--cache',path.join(cache,String(attempt)),`--package=jazyk@${version}`,'--','jazyk','--help']);
+      return;
+    } catch(error) {
+      if(now()>=deadline) throw error;
+      log(`Waiting for npm to offer jazyk@${version}`);
+      await sleep(15000);
+    }
+  }
+}
+
 if(process.argv[1] && import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href) {
   const [version,dir]=process.argv.slice(2);
   if(!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$/.test(version)) throw new Error('Invalid version');
@@ -47,5 +63,5 @@ if(process.argv[1] && import.meta.url===pathToFileURL(path.resolve(process.argv[
   await publishGroup(Object.keys(platforms).map(k=>`jazyk-${k}`),{version,dir});
   await publishGroup(['jazyk'],{version,dir});
   // Verify public installation with a fresh cache after the launcher is available.
-  execFileSync('npm',['exec','--yes','--cache',path.resolve('.local/published-npm-cache'),`--package=jazyk@${version}`,'--','jazyk','--help'],{stdio:'inherit'});
+  await verifyInstall({version,cache:path.resolve('.local/published-npm-cache')});
 }

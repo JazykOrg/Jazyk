@@ -155,8 +155,7 @@ pub(super) fn run(
                 let Some((batch, slot)) = pick(runner, store, board, &candidates, &flight) else {
                     break;
                 };
-                let active = lp.open(board, &batch);
-                t.sessions += 1;
+                let active = lp.open(t, board, &batch);
                 // The session's scoped serving opens exactly this batch under this id,
                 // however a later board numbers it (docs/frontends/mcp.md#mcp-into-acp-sessions).
                 crate::control::claim_goals(lp.out, &batch.id, worker, &batch.goals).ok();

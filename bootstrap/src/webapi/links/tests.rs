@@ -24,6 +24,17 @@ fn ids(list: &Value) -> Vec<&str> {
     items.filter_map(|i| i["id"].as_str()).collect()
 }
 
+fn copy(from: &Path, to: &Path) {
+    if from.is_dir() {
+        std::fs::create_dir_all(to).unwrap();
+        for entry in std::fs::read_dir(from).unwrap().flatten() {
+            copy(&entry.path(), &to.join(entry.file_name()));
+        }
+    } else {
+        std::fs::copy(from, to).unwrap();
+    }
+}
+
 // One entity, its requirement, and a criterion no document states yet.
 fn state(s: &Sample) {
     let at = || SourceRef {
@@ -206,16 +217,9 @@ fn a_proposal_of_several_sets_names_its_set() {
     let config = std::fs::read_to_string(s.root.join(".jazyk/jazyk.toml")).unwrap();
     let second = "\n[[sets]]\nid = \"copy\"\nname = \"Copy\"\ndocs = [\"docs/product.md\"]\n";
     s.write(".jazyk/jazyk.toml", &(config + second));
-    for part in ["graph", "store.yaml"] {
-        let from = s.root.join(".jazyk/app").join(part);
-        let to = s.root.join(".jazyk/copy").join(part);
-        std::fs::create_dir_all(to.parent().unwrap()).unwrap();
-        let done = std::process::Command::new("cp")
-            .arg("-R")
-            .args([from, to])
-            .status();
-        assert!(done.unwrap().success());
-    }
+    let (from, to) = (s.root.join(".jazyk/app"), s.root.join(".jazyk/copy"));
+    copy(&from.join("graph"), &to.join("graph"));
+    copy(&from.join("store.yaml"), &to.join("store.yaml"));
     let (_, v) = ask(&s.root, "GET", "/api/proposals", Value::Null);
     let sets: Vec<&str> = v["documents"]
         .as_array()

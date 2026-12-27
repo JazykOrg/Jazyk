@@ -792,7 +792,10 @@ A batch has an id, `b<generation>-<n>`: the generation the board derives from an
 batch's index within it. A re-derivation of the board renames its batches, so an id
 never outlives the board it came from. Numbering skips the ids of batches a worker has open
 ([workers and open work](./control-plane.md#workers-and-open-work)), so a batch formed
-while another is being worked never takes the working batch's id. It names the session, its
+while another is being worked never takes the working batch's id. A build gives an id to one
+batch only. A retry keeps it as long as nothing was committed, and another batch gets a number
+the build has not used, so a reader of the [trace](./sessions.md#trace-events) can keep
+showing why the first one failed. The id names the session, its
 registry entry, its trace file, and the
 `{target}` of the worker protocol line. The toolset of the session is the union of the
 batch's kinds' toolsets ([toolsets](./tools.md#toolsets)); the skills are the union of

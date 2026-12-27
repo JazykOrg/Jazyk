@@ -1231,3 +1231,7 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
     one for new text. Three of the six demo projects of the editor would have had to read five
     sections again after an upgrade. Release 0.2.3 has the same fault as soon as another part of
     such a document changes.
+204. An id names one batch of a build and its retries. Every board of a build counted its batches
+    from one again as long as nothing was committed, so the batch after a failed one took over its
+    name. A build that goes on after a section stays unread, which this plan introduced, showed
+    it: the editor dropped the mark `Needs attention` of the document within milliseconds.

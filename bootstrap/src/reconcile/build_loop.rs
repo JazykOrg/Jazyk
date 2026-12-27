@@ -344,6 +344,8 @@ pub(super) struct Tally {
     pub cycles: BTreeMap<String, (serde_json::Value, u32)>,
     pub dead_endpoint: usize,
     pub endpoint_error: String,
+    // The goals of each batch the build opened, by batch id.
+    pub opened: BTreeMap<String, Vec<String>>,
 }
 
 impl Tally {
@@ -361,6 +363,7 @@ impl Tally {
             cycles: std::mem::take(&mut saved.cycles),
             dead_endpoint: saved.dead_endpoint,
             endpoint_error: std::mem::take(&mut saved.endpoint_error),
+            opened: std::mem::take(&mut saved.opened),
         }
     }
 
@@ -377,6 +380,31 @@ impl Tally {
         saved.cycles = self.cycles.clone();
         saved.dead_endpoint = self.dead_endpoint;
         saved.endpoint_error = self.endpoint_error.clone();
+        saved.opened = self.opened.clone();
+    }
+
+    // An id names one batch of a build. A board derived again at the same generation counts
+    // from one, so a retry gets its id back here, and another batch gets a free one.
+    // Mirrors docs/compiler/reconciler.md#batching.
+    fn name(&self, board: &Board, batches: &mut [crate::board::Batch]) {
+        let goals = |ids: &[String]| ids.iter().cloned().collect::<BTreeSet<_>>();
+        let now = format!("b{}-", board.generation);
+        let earlier = self.opened.iter().filter(|(id, _)| id.starts_with(&now));
+        let earlier: Vec<_> = earlier.map(|(id, ids)| (id, goals(ids))).collect();
+        let mut taken = board.held_batches.clone();
+        taken.extend(earlier.iter().map(|(id, _)| (*id).clone()));
+        for batch in batches {
+            let mine = goals(&batch.goals);
+            if let Some((id, _)) = earlier.iter().find(|(_, theirs)| *theirs == mine) {
+                batch.id = (*id).clone();
+                continue;
+            }
+            let mut n = 0;
+            while !taken.insert(batch.id.clone()) {
+                n += 1;
+                batch.id = format!("{now}{n}");
+            }
+        }
     }
 
     // The run file's view of the build: its sessions, spend, and parks.
@@ -498,11 +526,13 @@ impl Loop<'_> {
             .filter(|b| b.class == goals::Class::Gc && runnable(b))
             .cloned();
         let remaining = self.cap(t).saturating_sub(t.sessions as usize);
-        if remaining <= compile.len() {
+        let mut next = if remaining <= compile.len() {
             compile
         } else {
             gc.chain(compile).collect()
-        }
+        };
+        t.name(board, &mut next);
+        next
     }
 
     fn exhausted(&self, t: &Tally) -> bool {
@@ -540,7 +570,9 @@ impl Loop<'_> {
 
     // Open one batch: the graph as it sees it, its trace events, and the run its
     // session gets, at the generation it starts from.
-    fn open(&self, board: &Board, batch: &crate::board::Batch) -> ActiveBatch {
+    fn open(&self, t: &mut Tally, board: &Board, batch: &crate::board::Batch) -> ActiveBatch {
+        t.sessions += 1;
+        t.opened.insert(batch.id.clone(), batch.goals.clone());
         // The graph as this batch sees it, for replays (docs/compiler/sessions.md#snapshots).
         crate::store::snapshot_graph(self.out, &batch.id);
         self.trace.event(TraceEvent::BatchStart {
@@ -1097,9 +1129,7 @@ pub(super) async fn run_loop(
                     lp.exhaust(&mut t, &board);
                     break;
                 }
-                let opened = lp.open(&board, &batch);
-                t.sessions += 1;
-                active = Some(opened);
+                active = Some(lp.open(&mut t, &board, &batch));
                 if let Err(reason) = persist!() {
                     suspend_reason = Some(reason);
                     break;

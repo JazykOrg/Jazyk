@@ -774,6 +774,10 @@ write asks the user first leaves the graph alone.
 - Forwarded as before: tools that write documents or project files, start builds, run tests or
   tasks, answer in place of a person, release work, take over or discard somebody's
   [open work](../compiler/tools.md#open-work-tools), or change settings.
+- Forwarded too, whatever the tool: a call that records the decision of a person. Its arguments
+  carry `decision`, e.g. in an entry of `edit_graph`. Such a fact is a
+  [decree](../compiler/model.md#provenance), which no compile changes, so the person confirms it.
+  A graph write whose request shows no arguments is forwarded as well, because it could hold one.
 - Forwarded as well: a call that names no known Jazyk tool, and a tool of any other server, also
   when its name looks alike. The server's name decides, and the proxy
   [injects](#the-ide-proxy) that server itself.

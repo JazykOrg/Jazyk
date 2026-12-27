@@ -6,6 +6,7 @@ use agent_client_protocol::schema::v1::{
     PermissionOption, PermissionOptionKind, RequestPermissionOutcome, RequestPermissionRequest,
     SelectedPermissionOutcome,
 };
+use serde_json::Value;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum PermissionPolicy {
@@ -34,7 +35,10 @@ pub fn answer(req: &RequestPermissionRequest) -> RequestPermissionOutcome {
 
 // The answer of a chat session, or None when the user has to give it.
 pub fn answer_in_chat(req: &RequestPermissionRequest) -> Option<RequestPermissionOutcome> {
-    jazyk_tool(req).filter(|tool| is_bookkeeping(tool))?;
+    let tool = jazyk_tool(req).filter(|tool| is_bookkeeping(tool))?;
+    if decides(tool, req.tool_call.fields.raw_input.as_ref()) {
+        return None;
+    }
     let once = |o: &&PermissionOption| o.kind == PermissionOptionKind::AllowOnce;
     req.options.iter().find(once).map(selected)
 }
@@ -51,6 +55,23 @@ fn jazyk_tool(req: &RequestPermissionRequest) -> Option<&str> {
     let name = claude["toolName"].as_str()?;
     name.strip_prefix("mcp__jazyk__")
         .filter(|_| server.is_none_or(|server| server == "jazyk"))
+}
+
+// Whether a call records what a person decided. A graph write that shows no arguments could.
+fn decides(tool: &str, arguments: Option<&Value>) -> bool {
+    let writes = tool == "edit_graph" || GRAPH_WRITE_TOOLS.contains(&tool);
+    arguments.map_or(writes, holds_decision)
+}
+
+fn holds_decision(value: &Value) -> bool {
+    match value {
+        Value::Object(fields) => {
+            fields.get("decision").is_some_and(|said| !said.is_null())
+                || fields.values().any(holds_decision)
+        }
+        Value::Array(items) => items.iter().any(holds_decision),
+        _ => false,
+    }
 }
 
 // Whether a tool only reads the project or writes Jazyk's own records under `.jazyk/`.
@@ -84,6 +105,10 @@ mod tests {
     use serde_json::json;
 
     fn request(tool: &str, server: &str, options: &[&str]) -> RequestPermissionRequest {
+        with(tool, server, options, json!({}))
+    }
+
+    fn with(tool: &str, server: &str, options: &[&str], args: Value) -> RequestPermissionRequest {
         let options = options
             .iter()
             .map(|kind| json!({"optionId": format!("id-{kind}"), "name": kind, "kind": kind}));
@@ -92,6 +117,7 @@ mod tests {
             "toolCall": {
                 "toolCallId": "t",
                 "title": "mcp__jazyk__sync",
+                "rawInput": args,
                 "_meta": {"claudeCode": {"toolName": tool, "mcpServer": {"name": server, "source": "acp"}}},
             },
             "options": options.collect::<Vec<_>>(),
@@ -143,6 +169,42 @@ mod tests {
         ] {
             assert_eq!(picked(&format!("mcp__jazyk__{tool}")), None, "{tool}");
         }
+    }
+
+    // Mirrors docs/frontends/acp.md#permissions.
+    #[test]
+    fn a_chat_asks_the_person_about_a_decision_of_theirs() {
+        let allowed = |tool: &str, args: Value| {
+            let name = format!("mcp__jazyk__{tool}");
+            answer_in_chat(&with(&name, "jazyk", &ALL, args)).is_some()
+        };
+        let edit = |more: Value| {
+            let mut arguments = json!({"id": "req:a-1", "field": "statement", "value": "A."});
+            let fields = arguments.as_object_mut().unwrap();
+            fields.extend(more.as_object().unwrap().clone());
+            json!({"edits": [{"tool": "edit_fact", "arguments": arguments}]})
+        };
+        let derived = json!({"provenance": {"derived": {"from": ["req:a-2"], "reasoning": "r"}}});
+        assert!(allowed("edit_graph", edit(derived)));
+        assert!(!allowed(
+            "edit_graph",
+            edit(json!({"decision": "They said so."}))
+        ));
+        for tool in ["upsert_view", "update_view", "suppress_diagram_coverage"] {
+            assert!(allowed(tool, json!({"id": "view:x"})), "{tool}");
+            assert!(
+                !allowed(tool, json!({"id": "view:x", "decision": "Keep it."})),
+                "{tool}"
+            );
+        }
+        // A request that shows no arguments can hide one, and only a graph write can take it.
+        let bare = |tool: &str| {
+            let mut request = request(&format!("mcp__jazyk__{tool}"), "jazyk", &ALL);
+            request.tool_call.fields.raw_input = None;
+            answer_in_chat(&request).is_some()
+        };
+        assert!(!bare("edit_graph") && !bare("upsert_view"));
+        assert!(bare("sync") && bare("trace"));
     }
 
     #[test]

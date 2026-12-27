@@ -131,6 +131,7 @@ fn update_requirement_replaces_section_sources_in_the_first_matching_slot() {
                 entities: None,
                 edges: None,
                 transition: None,
+                clear_transition: false,
                 source: Some(source),
                 provenance: None,
             }],

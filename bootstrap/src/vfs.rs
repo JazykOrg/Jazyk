@@ -132,6 +132,7 @@ impl VPathExt for PathBuf {
 pub struct DirEntry {
     path: PathBuf,
     is_dir: bool,
+    is_link: bool,
 }
 
 impl DirEntry {
@@ -146,6 +147,11 @@ impl DirEntry {
     }
     pub fn is_dir(&self) -> bool {
         self.is_dir
+    }
+    // Whether the entry can lead somewhere else than where it stands: a symlink, or
+    // something the listing could not name the kind of.
+    pub fn is_link(&self) -> bool {
+        self.is_link
     }
     // Size and mtime, the two facts the crate asks an entry for. The in-memory
     // tree keeps no timestamps, so there `modified` is always the epoch.
@@ -295,9 +301,18 @@ mod imp {
         }
         let mut out: Vec<io::Result<DirEntry>> = Vec::new();
         for e in std::fs::read_dir(p)? {
-            out.push(e.map(|e| DirEntry {
-                is_dir: e.path().is_dir(),
-                path: e.path(),
+            out.push(e.map(|e| {
+                let path = e.path();
+                // The listing names the kind of everything but what a link points at.
+                let (is_dir, is_link) = match e.file_type() {
+                    Ok(kind) if !kind.is_symlink() => (kind.is_dir(), false),
+                    _ => (path.is_dir(), true),
+                };
+                DirEntry {
+                    path,
+                    is_dir,
+                    is_link,
+                }
             }));
         }
         Ok(out.into_iter())
@@ -712,7 +727,14 @@ mod memory {
         });
         let out: Vec<io::Result<DirEntry>> = seen
             .into_iter()
-            .map(|(path, is_dir)| Ok(DirEntry { path, is_dir }))
+            .map(|(path, is_dir)| {
+                let is_link = is_symlink(&path);
+                Ok(DirEntry {
+                    path,
+                    is_dir,
+                    is_link,
+                })
+            })
             .collect();
         Ok(out.into_iter())
     }

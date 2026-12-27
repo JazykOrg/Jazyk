@@ -57,6 +57,9 @@ pub struct Card {
     #[serde(rename = "requirementCount")]
     pub requirement_count: usize,
     pub proposal: Option<String>,
+    // The source paths a component mapping gives the entity.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub code: Vec<String>,
 }
 
 #[derive(Clone, Debug, Serialize, PartialEq)]
@@ -107,6 +110,8 @@ pub struct Walk {
     pub flow_levels: BTreeMap<String, String>,
     // Every structural level view with the level target it belongs to.
     pub level_views: BTreeMap<String, String>,
+    // The mapped source paths of every component that owns code.
+    pub code: BTreeMap<String, Vec<String>>,
 }
 
 impl Walk {
@@ -130,6 +135,7 @@ impl Walk {
         Walk {
             flow_levels: crate::derive::flow_view_levels(store),
             level_views,
+            code: crate::trace::mapped_code(store),
         }
     }
 }
@@ -402,6 +408,7 @@ pub fn entity_card(store: &Store, walk: &Walk, id: &str) -> Option<Card> {
         children,
         requirement_count,
         proposal,
+        code: walk.code.get(&id).cloned().unwrap_or_default(),
     })
 }
 
@@ -614,6 +621,35 @@ mod tests {
         );
         assert_eq!(leaf.breadcrumb.last().unwrap().id, "ent:order-item");
         assert!(entity_card(&s, &walk, "ent:nobody").is_none());
+    }
+
+    // Mirrors docs/consumers/docsgen.md#entity-cards: the paths a mapping gives an
+    // entity, whether it names the entity or the design section that describes it.
+    #[test]
+    fn a_card_lists_the_code_a_mapping_gives_its_component() {
+        let mut s = shop();
+        s.out = std::env::temp_dir().join(format!("jazyk-card-code-{}", crate::sys::process_id()));
+        let dir = crate::layout::gen_dir(&s.out).join("components");
+        for (id, name, path) in [
+            ("ent:order-service", "Order Service", "src/orders/**"),
+            (
+                "docs/design.md#/inventory-service",
+                "Inventory Service",
+                "src/stock/**",
+            ),
+            ("ent:gone", "Gone", "src/gone/**"),
+        ] {
+            let mapping = serde_json::json!({"name": name, "paths": [path]});
+            crate::store::write_side(&dir, id, &mapping).unwrap();
+        }
+        let walk = Walk::new(&s);
+        let code = |id: &str| entity_card(&s, &walk, id).unwrap().code;
+        assert_eq!(code("ent:order-service"), ["src/orders/**"]);
+        assert_eq!(code("ent:inventory-service"), ["src/stock/**"]);
+        assert!(code("ent:shop").is_empty());
+        let plain = serde_json::to_value(entity_card(&s, &walk, "ent:shop").unwrap()).unwrap();
+        assert!(plain.get("code").is_none());
+        crate::vfs::remove_dir_all(&s.out).ok();
     }
 
     // Mirrors docs/consumers/docsgen.md#diagram-pages: the level, the legend, the

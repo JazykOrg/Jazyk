@@ -2,6 +2,9 @@
 // diagnostics. Mirrors docs/compiler/graph.md#the-sweep.
 use super::*;
 
+// Why a node the sweep deleted went, as its tombstone says it.
+const SWEPT_REASON: &str = "no document states it any more";
+
 impl Store {
     // Deleting nodes settles the open judged diagnostics naming them: all subjects gone
     // resolves the diagnostic in place (the returned ops go to the journal); a surviving
@@ -68,7 +71,8 @@ impl Store {
     }
 
     // Records for the live nodes that still reference dead ones: a curated view's
-    // member (view-member-gone), a derived node's `from` (node-deleted).
+    // member (view-member-gone), a derived node's `from` and a requirement naming a
+    // deleted entity (node-deleted).
     // Mirrors docs/compiler/compilation.md#edit-paths.
     pub(super) fn deletion_ripple(
         &self,
@@ -110,6 +114,41 @@ impl Store {
                 via,
                 serde_json::json!({ "gone": gone }),
             );
+        }
+        // The requirements naming a deleted entity, in their own lists or through a
+        // criterion. Only a conversational edit or a merge of two branches leaves one.
+        // Mirrors docs/compiler/goals/retrace.md#created-when.
+        let mut orphaned: BTreeMap<&String, Vec<String>> = BTreeMap::new();
+        for (id, r) in &self.graph.requirements {
+            let mut named: Vec<String> = r.entities.clone();
+            named.extend(r.edges.iter().flat_map(|e| [e.a.clone(), e.b.clone()]));
+            named.extend(r.transition.iter().map(|t| t.subject.clone()));
+            let gone = dead(&named);
+            if !gone.is_empty() {
+                orphaned.insert(id, gone);
+            }
+        }
+        for c in self.graph.criteria.values() {
+            let gone = dead(&c.entities);
+            if !gone.is_empty() {
+                if let Some((id, _)) = self.graph.requirements.get_key_value(&c.requirement) {
+                    orphaned.entry(id).or_default().extend(gone);
+                }
+            }
+        }
+        for (id, mut gone) in orphaned {
+            gone.retain(|g| !self.node_alive(g));
+            gone.sort();
+            gone.dedup();
+            if !gone.is_empty() {
+                batch.push(
+                    mutation_of(&gone),
+                    CHANGE_NODE_DELETED,
+                    id,
+                    "entities",
+                    serde_json::json!({ "deleted": gone }),
+                );
+            }
         }
         let from_of = |p: &Option<Provenance>| -> Vec<String> {
             match p {
@@ -602,15 +641,26 @@ impl Store {
     // `edit` entry is no changeset. Returns one line per action.
     // Mirrors docs/compiler/graph.md#the-sweep.
     pub fn sweep(&mut self) -> Vec<String> {
+        self.sweep_part(None)
+    }
+
+    // The sweep behind a write that took in some documents: the facts of the others stay.
+    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    pub(crate) fn sweep_part(&mut self, part: Option<&BTreeSet<String>>) -> Vec<String> {
         let _flock = FileLock::acquire(&self.out);
         if self.refuse("sweep").is_some() {
             return Vec::new();
         }
-        self.sweep_locked()
+        self.sweep_locked(&BTreeSet::new(), part)
     }
 
-    pub(super) fn sweep_locked(&mut self) -> Vec<String> {
-        let mut actions = self.gc();
+    // `kept` names the entities the dissolve rule leaves alone.
+    pub(super) fn sweep_locked(
+        &mut self,
+        kept: &BTreeSet<String>,
+        part: Option<&BTreeSet<String>>,
+    ) -> Vec<String> {
+        let mut actions = self.gc_keeping(kept, part);
         actions.extend(self.settle_dangling_diags_locked());
         actions.extend(self.settle_cleared_markers_locked());
         actions
@@ -624,6 +674,36 @@ impl Store {
     // member is noted as view-member-gone. Journaled as one entry.
     // Mirrors docs/compiler/graph.md#the-sweep.
     pub fn gc(&mut self) -> Vec<String> {
+        self.gc_keeping(&BTreeSet::new(), None)
+    }
+
+    // The entities that hold at least as many children as they did: what a conversation
+    // recorded, and has not used yet, is no grouping that emptied.
+    // Mirrors docs/compiler/graph.md#the-sweep.
+    pub(super) fn not_emptied_since(&self, before: &Graph) -> BTreeSet<String> {
+        fn children(graph: &Graph) -> BTreeMap<&str, usize> {
+            let mut counts = BTreeMap::new();
+            for parent in graph.entities.values().filter_map(|e| e.parent.as_deref()) {
+                *counts.entry(parent).or_insert(0) += 1;
+            }
+            counts
+        }
+        let (was, now) = (children(before), children(&self.graph));
+        self.graph
+            .entities
+            .keys()
+            .filter(|id| now.get(id.as_str()) >= was.get(id.as_str()))
+            .cloned()
+            .collect()
+    }
+
+    fn gc_keeping(
+        &mut self,
+        kept: &BTreeSet<String>,
+        part: Option<&BTreeSet<String>>,
+    ) -> Vec<String> {
+        let before = self.graph.clone();
+        let left_alone = |doc: &String| part.is_some_and(|part| !part.contains(doc));
         let mut actions = Vec::new();
         let generation = self.status.generation + 1;
         let mut batch = RecordBatch::new(generation);
@@ -641,13 +721,15 @@ impl Store {
             let before = r.sources.len();
             let was_quoted = before > 0;
             r.sources.retain(|s| {
-                proposed_sources.contains(&(
-                    id.clone(),
-                    format!("{}#{}", s.doc, s.section),
-                    s.quote.clone(),
-                )) || docs
-                    .get(&s.doc)
-                    .is_some_and(|d| d.sections.contains_key(&s.section))
+                left_alone(&s.doc)
+                    || proposed_sources.contains(&(
+                        id.clone(),
+                        format!("{}#{}", s.doc, s.section),
+                        s.quote.clone(),
+                    ))
+                    || docs
+                        .get(&s.doc)
+                        .is_some_and(|d| d.sections.contains_key(&s.section))
             });
             if r.sources.len() != before {
                 actions.push(format!(
@@ -680,11 +762,9 @@ impl Store {
                     return Some((cid.clone(), "requirement gone"));
                 }
                 let section_gone = c.source.as_ref().is_some_and(|s| {
-                    !self
-                        .docs
-                        .get(&s.doc)
-                        .map(|d| d.sections.contains_key(&s.section))
-                        .unwrap_or(false)
+                    !left_alone(&s.doc)
+                        && !self.has_section(&s.doc, &s.section)
+                        && !self.waits_for_placement(cid, s)
                 });
                 section_gone.then(|| (cid.clone(), "source section gone"))
             })
@@ -707,6 +787,31 @@ impl Store {
                 }
             }
         }
+        // A section that waits for its session refreshes its mentions itself.
+        let waits = |m: &SourceRef| {
+            let owner = crate::goals::owning_section(self, &m.doc, &m.section);
+            self.docs.get(&m.doc).is_some_and(|d| {
+                !d.coverage.contains_key(&owner)
+                    && (d.sections.get(&owner)).is_some_and(crate::goals::section_has_body)
+            })
+        };
+        let mentions = self.graph.entities.values().flat_map(|e| &e.mentions);
+        protected.extend(mentions.filter(|m| waits(m)).cloned().collect::<Vec<_>>());
+        // An attribute goes with its section, unless a placement decides where it belongs.
+        let mut unquoted: Vec<(String, String)> = Vec::new();
+        for (id, e) in &self.graph.entities {
+            for a in &e.attributes {
+                let Provenance::Quote(s) = &a.provenance else {
+                    continue;
+                };
+                if !left_alone(&s.doc)
+                    && !self.has_section(&s.doc, &s.section)
+                    && !self.waits_for_placement(id, s)
+                {
+                    unquoted.push((id.clone(), a.name.clone()));
+                }
+            }
+        }
         for (id, e) in self.graph.entities.iter_mut() {
             if proposed.contains(id) {
                 continue;
@@ -717,7 +822,8 @@ impl Store {
             // is stale prose: left in place it leaks statements the documents no longer
             // make into later loaded sets.
             e.mentions.retain(|m| {
-                protected.contains(m)
+                left_alone(&m.doc)
+                    || protected.contains(m)
                     || docs
                         .get(&m.doc)
                         .and_then(|d| d.sections.get(&m.section))
@@ -731,18 +837,20 @@ impl Store {
                     id
                 ));
             }
-            let attrs_before = e.attributes.len();
-            e.attributes.retain(|a| match &a.provenance {
-                Provenance::Quote(s) => docs
-                    .get(&s.doc)
-                    .map(|d| d.sections.contains_key(&s.section))
-                    .unwrap_or(false),
-                _ => true,
-            });
-            if e.attributes.len() < attrs_before {
+            let gone = |a: &Attribute| {
+                unquoted
+                    .iter()
+                    .any(|(of, name)| of == id && *name == a.name)
+            };
+            let names: Vec<String> = (e.attributes.iter())
+                .filter(|a| gone(a))
+                .map(|a| a.name.clone())
+                .collect();
+            if !names.is_empty() {
+                e.attributes.retain(|a| !gone(a));
                 actions.push(format!(
-                    "pruned {} attribute(s) on {}",
-                    attrs_before - e.attributes.len(),
+                    "deleted {} of {} (source section gone)",
+                    names.join(", "),
                     id
                 ));
             }
@@ -786,17 +894,24 @@ impl Store {
                 *child_counts.entry(p.clone()).or_insert(0) += 1;
             }
         }
-        let under: Vec<String> = {
+        let mut under: Vec<String> = {
             let _scope = ReadScope::enter(self);
             self.graph
                 .entities
                 .keys()
                 .filter(|id| {
-                    child_counts.get(*id).copied().unwrap_or(0) < 2 && self.is_grouping(id)
+                    !kept.contains(*id)
+                        && child_counts.get(*id).copied().unwrap_or(0) < 2
+                        && self.is_grouping(id)
                 })
                 .cloned()
                 .collect()
         };
+        // A component that owns code is no empty grouping.
+        if !under.is_empty() {
+            let named = crate::trace::named_nodes(&self.out);
+            under.retain(|id| !named.contains(id));
+        }
         let mut moves: Vec<(String, Option<String>, Option<String>, usize)> = Vec::new();
         let mut dissolved: Vec<serde_json::Value> = Vec::new();
         for id in under {
@@ -898,6 +1013,11 @@ impl Store {
             self.settle_lookalikes(&[], generation, &mut batch);
             self.prune_records();
             self.commit_records(batch);
+            let reasons = deleted
+                .keys()
+                .map(|id| (id.clone(), SWEPT_REASON.to_string()))
+                .collect();
+            self.bury(&before, &reasons, EditPolicy::Gated);
             let entry = self.journal_entry(
                 &build,
                 &Commit::store("gc"),
@@ -924,6 +1044,16 @@ impl Store {
     // vanished ones resolved. Keyed by rule plus subjects, like the sticky rule in apply().
     // A run that changed anything is a `checks` generation of its own.
     pub fn reconcile_check_diags(&mut self, findings: Vec<crate::reconcile::Finding>) {
+        self.reconcile_findings(findings, &|_| true);
+    }
+
+    // The same for the findings whose subjects `mine` accepts. The others stay as they are.
+    pub(crate) fn reconcile_findings(
+        &mut self,
+        mut findings: Vec<crate::reconcile::Finding>,
+        mine: &dyn Fn(&[String]) -> bool,
+    ) {
+        findings.retain(|(_, subjects, ..)| mine(subjects));
         let _flock = FileLock::acquire(&self.out);
         if self.refuse("checks").is_some() {
             return;
@@ -1002,14 +1132,11 @@ impl Store {
                 }
             }
         }
-        // Deterministic rules whose condition cleared: resolve. A check finding may
-        // carry a pair (nondeterministic-transition), but a multi-subject diagnostic
-        // under a rule sessions also file (a session's duplicate-requirement pair) is
-        // judged work, not the checks' to resolve.
+        // Deterministic rules whose condition cleared: resolve.
         for (id, d) in self.graph.diagnostics.iter_mut() {
             if d.lifecycle == "open"
-                && (d.subjects.len() == 1 || !JUDGED_RULES.contains(&d.rule.as_str()))
-                && CHECK_RULES.contains(&d.rule.as_str())
+                && is_of_checks(d)
+                && mine(&d.subjects)
                 && !seen.contains(&(d.rule.clone(), d.subjects.clone()))
             {
                 d.lifecycle = "resolved".to_string();
@@ -1025,6 +1152,9 @@ impl Store {
             let entry = self.journal_entry(&build, &Commit::store("checks"), mutations);
             self.write_journal(&entry);
             self.persist();
+            // Findings change no fact, so an approval of the generation outlives them.
+            // Mirrors docs/compiler/control-plane.md#modes-and-releases.
+            crate::control::carry_generate(&self.out, generation - 1, generation);
         }
     }
 }

@@ -138,9 +138,9 @@ pub(super) fn dispatch(method: &str, path: &str, body: &str) -> Result<Reply, St
             let gs = crate::gen::GenSettings::resolve(&p);
             let result = if kind == "gen" {
                 use crate::runner::SessionRunner;
-                let _build = crate::control::begin_internal_build(&p, &p.out, "generate")?;
+                let build = crate::control::begin_internal_build(&p, &p.out, "generate")?;
                 let runner = crate::inprocess::InProcessRunner::start(&p, &llm(), &p.out)?;
-                runner.set_build_token(Some(_build.token().to_owned()));
+                runner.set_build_token(Some(build.token().to_owned()));
                 let entities = request["entities"]
                     .as_array()
                     .map(|a| {
@@ -149,14 +149,14 @@ pub(super) fn dispatch(method: &str, path: &str, body: &str) -> Result<Reply, St
                             .collect::<Vec<_>>()
                     })
                     .unwrap_or_default();
-                crate::gen::run_all(
-                    &store,
-                    &runner,
-                    &gs,
-                    &entities,
-                    request["force"].as_bool().unwrap_or(false),
-                    &trace(),
+                let (force, trace) = (request["force"].as_bool().unwrap_or(false), trace());
+                crate::reconcile::before_generation(
+                    &p, &p.out, &runner, &build, &entities, force, &trace,
                 )
+                .and_then(|_| {
+                    let store = crate::store::Store::load(&p.out);
+                    crate::gen::run_all(&store, &runner, &gs, &entities, force, &trace)
+                })
             } else if kind == "audit" {
                 Ok(crate::verify::audit(&store, &gs))
             } else {

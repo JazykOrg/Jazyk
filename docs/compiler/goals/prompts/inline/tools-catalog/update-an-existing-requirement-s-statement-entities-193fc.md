@@ -7,4 +7,4 @@ workflow: >-
 used_by:
   - "bootstrap/src/tools/catalog.rs"
 ---
-Update an existing requirement's statement, entities, edges, or transition; a field given replaces the stored one whole. section plus quote (together) re-anchor the provenance; the quote must locate verbatim in the section. Omit both when only the other fields change.
+Update an existing requirement's statement, entities, edges, or transition; a field given replaces the stored one whole. An entity left out of entities takes its edges along; edges: [] alone takes all of them off, and remove_transition: true takes the transition off. section plus quote (together) re-anchor the provenance; the quote must locate verbatim in the section. Omit both when only the other fields change.

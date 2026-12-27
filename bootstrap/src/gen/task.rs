@@ -171,10 +171,38 @@ fn change_diff(ledger: &Ledger, slug: &str, current: &[String]) -> (String, Vec<
     }
 }
 
+// Whether all that moved since an entity was generated is requirements links settle:
+// they were added or reworded, and none left.
+// Mirrors docs/compiler/trace.md#what-a-link-settles.
+fn moved_settled(
+    store: &Store,
+    ledger: &Ledger,
+    entry: &EntityGen,
+    rids: &[String],
+    settled: &crate::trace::Settled,
+) -> bool {
+    let reworded = |rid: &String| {
+        let live = store.graph.requirements.get(rid);
+        ledger
+            .requirements
+            .get(rid)
+            .zip(live)
+            .is_some_and(|(row, r)| row.hashes.requirement != hash_hex(&r.statement))
+    };
+    let mut moved = rids
+        .iter()
+        .filter(|rid| !entry.requirements.contains(rid) || reworded(rid))
+        .peekable();
+    moved.peek().is_some()
+        && moved.all(|rid| settled.contains_key(rid))
+        && entry.requirements.iter().all(|rid| rids.contains(rid))
+}
+
 // Entities that are generation work, the first reason that holds naming it: the
 // entry's facts moved (`changed`), a recorded file is gone from the deliverable
 // (`files-gone`), a binding is incomplete, or a bound requirement is unimplemented.
-// An entity with no entry and only current adopted rows is never generated over.
+// An entity with no entry and only current adopted rows is never generated over, nor is
+// one whose requirements links settle.
 // Mirrors docs/compiler/goals/generate.md#created-when.
 pub fn pending(store: &Store, gs: &GenSettings) -> Vec<Value> {
     let ledger = Ledger::load(&store.out);
@@ -182,12 +210,13 @@ pub fn pending(store: &Store, gs: &GenSettings) -> Vec<Value> {
         .iter()
         .filter_map(|row| row["requirement"].as_str().map(String::from))
         .collect();
+    let settled = crate::trace::settled(store, gs);
     let by_entity = ReqsByEntity::build(store);
     let scan = assets::AssetScan::default();
     let mut out = Vec::new();
     for id in store.graph.entities.keys() {
         let rids = by_entity.of(id);
-        if rids.is_empty() {
+        if rids.iter().all(|rid| settled.contains_key(rid)) {
             continue;
         }
         let slug = crate::ids::entity_slug(id).to_string();
@@ -199,6 +228,7 @@ pub fn pending(store: &Store, gs: &GenSettings) -> Vec<Value> {
             .collect();
         let unimplemented: Vec<&String> = rids
             .iter()
+            .filter(|rid| !settled.contains_key(*rid))
             .filter(|rid| {
                 ledger
                     .requirements
@@ -215,7 +245,7 @@ pub fn pending(store: &Store, gs: &GenSettings) -> Vec<Value> {
             })
             .collect();
         let (reason, changed) = match ledger.entities.get(&slug) {
-            Some(e) if e.fact_hash != hash => {
+            Some(e) if e.fact_hash != hash && !moved_settled(store, &ledger, e, rids, &settled) => {
                 let (r, c) = change_diff(&ledger, &slug, rids);
                 (r, json!(c))
             }

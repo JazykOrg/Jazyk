@@ -5,7 +5,10 @@ description: >-
   Input and output shapes for the tool registry. Each tool has one request payload
   definition and, where the reply carries structure, one response definition. Shared
   node shapes are referenced from graph.json. Every call is validated by the graph
-  store's gates when staged; a rejection is a toolError
+  store's gates when staged; a rejection is a toolError. A serving that can hold several
+  batches adds batch and workId to the tools of a batch, for the one a call means. The
+  serving of a whole project can add to any reply: setId and localId beside an id, warnings
+  and conflictNotices about the open work of others, and lockedTools with its note
 definitions:
   listJazykSkillsRequest:
     description: List built-in workflow skills without selecting a document set
@@ -14,7 +17,7 @@ definitions:
     additionalProperties: false
   jazykWorkflowSkill:
     type: object
-    required: [name, description, requiredCapabilities, source]
+    required: [name, description, requiredCapabilities, cost, source]
     properties:
       name:
         type: string
@@ -23,6 +26,13 @@ definitions:
       requiredCapabilities:
         type: string
         description: Capabilities needed to perform the workflow, not granted by reading it
+      cost:
+        type: string
+        description: Whose work the workflow is, and whether it can start model sessions
+      tools:
+        type: array
+        items: {type: string}
+        description: The tools its procedure uses
       source:
         type: string
         description: Reviewable embedded Markdown source path
@@ -256,12 +266,17 @@ definitions:
     additionalProperties: false
   searchResponse:
     description: >-
-      Response of search. A miss carries the graph's entities by id and name and a next
-      line saying to create the entity instead of searching again
+      Response of search: hits for query, results for queries. A miss lists the entities of
+      the graph and says what to do instead of searching again. In a conversation the names
+      that missed share one such list, beside results
     type: object
-    required:
-      - hits
+    anyOf:
+      - required: [hits]
+      - required: [results]
     properties:
+      query:
+        type: string
+        description: The name that an entry of results answers
       hits:
         type: array
         maxItems: 8
@@ -275,27 +290,33 @@ definitions:
               type: string
             name:
               type: string
+              description: The name of an entity, or the title of a view
             definition:
               type: string
           additionalProperties: false
+      results:
+        description: One answer for each name of queries, in order
+        type: array
+        items:
+          $ref: '#/definitions/searchResponse'
       entityCount:
         type: integer
         minimum: 0
       entities:
-        description: Up to 25 entities by id and name, on a miss
+        description: Entities as `id (name)`, on a miss. Up to 25, and up to 200 in a batch of a conversation
+        type: array
+        maxItems: 200
+        items:
+          type: string
+      viewCount:
+        type: integer
+        minimum: 0
+      views:
+        description: Up to 25 views as `id (title)`, when a search for a view misses
         type: array
         maxItems: 25
         items:
-          type: object
-          required:
-            - id
-            - name
-          properties:
-            id:
-              type: string
-            name:
-              type: string
-          additionalProperties: false
+          type: string
       next:
         type: string
     additionalProperties: false
@@ -573,7 +594,9 @@ definitions:
           name variant of an existing entity distinct
     additionalProperties: false
   updateEntity:
-    description: Request payload of update_entity. A rename keeps the id; attributes upsert by name
+    description: >-
+      Request payload of update_entity. A rename keeps the id; attributes upsert by name, and
+      remove_attributes takes attributes away by name
     type: object
     required:
       - id
@@ -604,14 +627,27 @@ definitions:
         type: array
         items:
           $ref: '#/definitions/attributeInput'
+      remove_attributes:
+        type: array
+        items:
+          type: string
+        description: Names of attributes the documents do not state, or state under another name
     additionalProperties: false
   retractEntityMention:
-    description: Retract one independent exact graph mention without changing prose
+    description: >-
+      Retract one independent graph mention without changing prose. section plus quote name
+      it, or source does
     type: object
-    required: [id, source, reason]
+    required: [id, reason]
     properties:
       id:
         type: string
+      section:
+        type: string
+        description: Section reference of the mention
+      quote:
+        type: string
+        description: The mention's quote, whitespace aside
       source:
         $ref: 'graph.json#/definitions/sourceRef'
       reason:
@@ -792,6 +828,9 @@ definitions:
         oneOf:
           - $ref: 'graph.json#/definitions/transition'
           - type: 'null'
+      remove_transition:
+        type: boolean
+        description: Takes the stored transition off, and wins over a transition given beside it
       section:
         type: string
         description: Section reference the revised statement comes from
@@ -827,13 +866,13 @@ definitions:
     required:
       - requirement
       - statement
-      - kind
     properties:
       requirement:
         type: string
       statement:
         type: string
       kind:
+        description: Absent means positive for a new criterion. One that exists keeps its kind
         $ref: '#/definitions/criterionKind'
       measure:
         type: string
@@ -1367,6 +1406,13 @@ definitions:
               type: string
             evidence: {}
           additionalProperties: false
+      edits:
+        description: Over MCP, the last writes of the batch, staged before the gates run
+        $ref: '#/definitions/stagedEdits'
+      leaveOut:
+        type: boolean
+        default: false
+        description: Over MCP, commit without the writes that still wait for an entity
       beginNext:
         type: boolean
         default: false
@@ -1378,6 +1424,22 @@ definitions:
     required:
       - committed
     properties:
+      committed:
+        type: boolean
+      batch:
+        $ref: '#/definitions/batchId'
+      applied:
+        type: integer
+        minimum: 0
+        description: The writes the commit applied
+      generation:
+        type: integer
+        minimum: 0
+        description: The generation the commit produced
+      rebasedFrom:
+        type: integer
+        minimum: 0
+        description: The generation the batch was staged against, when others committed since
       workId: {type: string}
       overwrites:
         type: array
@@ -1385,63 +1447,111 @@ definitions:
       conflictNotices:
         type: array
         items: {type: object}
-      committed:
-        type: boolean
-      generation:
-        type: integer
-        minimum: 0
-        description: The generation the commit produced
-      next:
-        type: string
-        description: The next ready batch, named
-      instructions:
-        type: string
-        description: The next batch's assembled prompt, when beginNext claimed it
-      package:
-        type: string
-        description: The next batch's initially loaded set, when beginNext claimed it
-      verdict:
-        description: The build verdict, when the commit left no open goal and the tail ran
-        $ref: 'graph.json#/definitions/verdict'
-      generationReady:
-        description: Entities whose generate goals became ready
+      recoveryWarning: {type: string}
+      staged:
+        description: What became of the edits, when done carried some
+        $ref: '#/definitions/stageResponse'
+      leftOut:
+        type: object
+        description: How many writes leaveOut left, by the entity they waited for
+        additionalProperties:
+          type: integer
+      resolved:
         type: array
+        description: The goals the batch resolved
         items:
           type: string
-    additionalProperties: false
-  goalState:
-    description: The state of a goal on the board
-    type: object
-    required:
-      - state
-    properties:
-      state:
+      failed:
+        type: array
+        description: The goals it marked failed
+        items:
+          type: string
+      swept:
+        type: array
+        description: What went without a write of the batch, e.g. the facts of a deleted section
+        items:
+          type: string
+      moreSwept:
+        type: integer
+        minimum: 1
+      tookIn:
+        type: array
+        description: The documents that came in beside those of the batch
+        items:
+          type: string
+      alsoWrote:
+        type: array
+        description: In a conversation, what the commit wrote beside the edits, one line for each kind
+        items:
+          type: string
+      changedSince:
         type: string
-        enum:
-          - open
-          - blocked
-          - parked
-          - failed
-      on:
+        description: Which text changed after the batch read it, and what follows from that
+      opened:
+        type: array
+        description: The goals the commit opened, up to 5
+        items:
+          type: string
+      openedByKind:
+        type: object
+        description: How many goals of each kind it opened, when there are more
+        additionalProperties:
+          type: integer
+      ratificationNote:
         type: string
-        description: What a blocked goal waits on
-      reason:
+        description: How many derived facts of the commit wait on a person
+      verdict:
+        description: The build verdict, once no changed section is left. A conversation gets its state alone
+        anyOf:
+          - $ref: 'graph.json#/definitions/verdict'
+          - type: string
+      verdictNote: {type: string}
+      coveragePct:
+        type: number
+      openDiagnostics:
+        type: object
+        description: The open findings by severity, and by rule in a conversation
+        additionalProperties:
+          type: integer
+      diagnosticsNote: {type: string}
+      unsaved:
         type: string
-        description: Why a failed goal failed
+        description: Why the closing checks could not be saved
+      ready:
+        type: object
+        description: The entities whose generate goals became ready
+        properties:
+          generate:
+            type: array
+            items:
+              type: string
+        additionalProperties: false
+      next:
+        description: The next ready batch, or in words what comes next
+        anyOf:
+          - $ref: '#/definitions/boardBatch'
+          - type: string
+      began:
+        description: The opening of the next batch, when beginNext claimed it
+        $ref: '#/definitions/beginGoalsResponse'
+      beganNote: {type: string}
+      ownerToken:
+        type: string
+        description: Of the batch that beginNext claimed, as epoch and warnings are
+      epoch: {type: integer, minimum: 1}
+      warnings:
+        type: array
+        items: {$ref: '#/definitions/openWorkWarning'}
     additionalProperties: false
   goal:
-    description: One goal as the board renders it. Derived, never stored
+    description: >-
+      One goal as the board and an opened batch render it. Derived, never stored. A row of
+      the compact board has id, kind, target, and mandatory or backlog alone
     type: object
     required:
       - id
       - kind
-      - class
-      - mandatory
       - target
-      - unit
-      - change
-      - state
-      - readiness
     properties:
       id:
         $ref: 'graph.json#/definitions/goalId'
@@ -1454,6 +1564,9 @@ definitions:
           - gc
       mandatory:
         type: boolean
+      backlog:
+        type: boolean
+        description: In place of mandatory, it judges or restructures and holds up nothing
       target:
         type: string
         description: A node id, a section reference, a document path, or a pair a~b
@@ -1464,12 +1577,18 @@ definitions:
         type: object
         description: The change record the goal derives from; its identity across re-derivations
       cause:
-        $ref: 'graph.json#/definitions/goalCause'
+        anyOf:
+          - $ref: 'graph.json#/definitions/goalCause'
+          - type: 'null'
       state:
-        $ref: '#/definitions/goalState'
-      readiness:
+        $ref: 'graph.json#/definitions/goalState'
+      ready:
+        type: boolean
+      blockedBy:
         type: string
-        description: ready, or the blocking reason as a sentence
+        description: Why it is not ready, as a sentence
+      parkedReason:
+        type: string
       hints:
         type: array
         items:
@@ -1477,43 +1596,206 @@ definitions:
       gated:
         type: boolean
         description: Held behind a release under a manual mode
-      claimedBy:
+      batch:
+        $ref: '#/definitions/batchId'
+      openBy:
+        type: array
+        description: The workers that have it open, `you` for the serving that asks
+        items:
+          type: string
+      openWork:
+        type: array
+        items:
+          type: object
+      pendingReevaluation:
+        type: array
+        description: In an opened batch, the facts of the section to read again
+        items: {}
+      alignmentProposals:
+        type: array
+        description: In an opened batch, the placements to decide
+        items:
+          type: object
+    additionalProperties: false
+  boardBatch:
+    description: A batch the scheduler would form
+    type: object
+    required:
+      - id
+      - class
+      - tier
+      - executor
+      - locality
+      - goals
+    properties:
+      id:
+        $ref: '#/definitions/batchId'
+      class:
         type: string
-        description: The worker holding the goal's batch lease, when one does
+        enum:
+          - compile
+          - gc
+      tier:
+        type: integer
+        minimum: 0
+      executor:
+        type: [string, 'null']
+        description: The batch's resolved executor
+      locality:
+        type: string
+      goals:
+        type: array
+        minItems: 1
+        items:
+          $ref: '#/definitions/goal'
+      note:
+        type: string
+        description: As the next of a done reply, how to take it
+    additionalProperties: false
+  selection:
+    description: >-
+      In a conversation, the part of the documents to work on. An item is a document, a
+      folder, lines, a section, or change. It holds until another call selects
+    type: array
+    items:
+      type: string
+  goalsRequest:
+    description: Request payload of goals
+    type: object
+    properties:
+      full:
+        type: boolean
+        default: false
+        description: Every goal whole, hints included
+      reviewPairs:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        description: Preview exactly these rejudge-pair goals, with the evidence of both sides
+        items:
+          $ref: 'graph.json#/definitions/goalId'
+      select:
+        description: An empty list ends the selection
+        $ref: '#/definitions/selection'
+      setId:
+        type: string
+        description: Document set id, required when the project has multiple sets
     additionalProperties: false
   goalsResponse:
     description: >-
-      Response of goals. The board, with the ready goals grouped into the batches the
-      scheduler would form; the verdict instead when no goal is open
+      Response of goals. The compact board names the goals the verdict waits for and counts
+      the others. With full it lists every goal, up to what one reply can hold. With
+      reviewPairs it holds reviewScope and reviewEndpoints alone
     type: object
     properties:
+      generation:
+        type: integer
+        minimum: 0
+      committedGeneration:
+        type: integer
+        minimum: 0
+        description: Not in a conversation
+      previewGeneration:
+        type: integer
+        minimum: 0
+        description: Not in a conversation. It counts the document edits that no commit took in
       goals:
+        description: Every goal with full, else the ready ones that no batch holds
         type: array
         items:
           $ref: '#/definitions/goal'
+      leftOut:
+        type: object
+        description: With full, the goals the reply does not list, by kind
+        additionalProperties:
+          type: integer
       batches:
-        description: The ready goals grouped into the batches the scheduler would form, each under its id
+        description: The ready goals grouped into the batches the scheduler would form
+        type: array
+        items:
+          $ref: '#/definitions/boardBatch'
+      moreBatches:
+        description: Further batches, with their goals counted by kind
         type: array
         items:
           type: object
           required:
-            - batch
+            - id
+            - locality
             - goals
           properties:
-            batch:
+            id:
               $ref: '#/definitions/batchId'
-            goals:
-              type: array
-              minItems: 1
-              items:
-                $ref: 'graph.json#/definitions/goalId'
-            executor:
+            locality:
               type: string
-              description: The batch's resolved executor
+            goals:
+              type: object
+              additionalProperties:
+                type: integer
           additionalProperties: false
+      batchesNote: {type: string}
+      counts:
+        type: object
+        description: The goals by state, and under by_class and by_kind
+      countsNote: {type: string}
+      notReady:
+        type: object
+        description: The goals that wait, counted by kind and named by the reason
+        properties:
+          byKind:
+            type: object
+            additionalProperties:
+              type: integer
+          byReason:
+            type: object
+            additionalProperties:
+              type: array
+              items:
+                type: string
+        additionalProperties: false
+      selection:
+        type: array
+        description: What the board keeps to, by name
+        items:
+          type: string
+      elsewhere:
+        type: integer
+        minimum: 0
+        description: The changed sections outside the selection that nobody has read
+      openBatch:
+        type: string
+        description: Which batches this serving holds
+      openDiagnostics:
+        type: object
+        description: The open findings by severity
+        additionalProperties:
+          type: integer
       verdict:
-        $ref: 'graph.json#/definitions/verdict'
+        type: string
+        description: The build verdict, when no goal that it waits for is open
+      note: {type: string}
+      next: {type: string}
+      reviewScope:
+        $ref: '#/definitions/reviewScope'
+      reviewEndpoints:
+        type: object
     additionalProperties: false
+  reviewScope:
+    description: Pairs to judge, each with the fingerprint of the evidence that was previewed
+    type: array
+    minItems: 1
+    items:
+      type: object
+      required:
+        - goal
+        - fingerprint
+      properties:
+        goal:
+          $ref: 'graph.json#/definitions/goalId'
+        fingerprint:
+          type: string
+          pattern: '^[0-9a-f]{64}$'
+      additionalProperties: false
   beginGoals:
     description: >-
       Request payload of begin_goals. Claims the named batch, or the named goals as one
@@ -1536,19 +1818,25 @@ definitions:
         minItems: 1
         items:
           $ref: 'graph.json#/definitions/goalId'
+      reviewScope:
+        description: Open exactly these pairs. No other selector goes with it
+        $ref: '#/definitions/reviewScope'
+      select:
+        description: An empty list ends the selection
+        $ref: '#/definitions/selection'
       full:
         type: boolean
         default: false
         description: Repeat the agent contract and every active skill even if already delivered
     additionalProperties: false
   beginGoalsResponse:
-    description: Response of begin_goals
+    description: >-
+      Response of begin_goals. A conversation gets the batch, its goals, instructions, and
+      writeTools
     type: object
     required:
       - batch
       - goals
-      - instructions
-      - package
     properties:
       workId: {type: string}
       ownerToken: {type: string}
@@ -1557,20 +1845,156 @@ definitions:
         description: The batch id, the target of the worker protocol line
         $ref: '#/definitions/batchId'
       goals:
+        description: The goals, or their ids alone when the session prompt already holds them
         type: array
         items:
-          $ref: 'graph.json#/definitions/goalId'
+          anyOf:
+            - $ref: '#/definitions/goal'
+            - $ref: 'graph.json#/definitions/goalId'
       instructions:
         type: string
         description: The assembled session prompt
       package:
         type: string
         description: The initially loaded set, rendered as the status block and its items
-      tools:
-        description: The batch's toolset, the union of its goal kinds' slices
+      writeTools:
+        description: The write tools of the batch, the union of its goal kinds' slices
         type: array
         items:
           type: string
+      readTools:
+        type: array
+        items:
+          type: string
+      goalTools:
+        type: array
+        items:
+          type: string
+      finishTool: {type: string}
+      next: {type: string}
+      note: {type: string}
+      reviewScope:
+        $ref: '#/definitions/reviewScope'
+      reviewEndpoints:
+        type: object
+      warnings:
+        type: array
+        description: Open work of others on the same targets
+        items: {$ref: '#/definitions/openWorkWarning'}
+      conflictNotices:
+        type: array
+        items: {type: object}
+    additionalProperties: false
+  stage:
+    description: Request payload of stage. Stages several writes of the open batch in one call
+    type: object
+    required:
+      - edits
+    properties:
+      edits:
+        $ref: '#/definitions/stagedEdits'
+    additionalProperties: false
+  stagedEdits:
+    description: Writes of the open batch in order. An entry is a tool with its arguments, or a section with everything it states. Each write stands alone; a refused one comes back under rejected
+    type: array
+    minItems: 1
+    items:
+      type: object
+      properties:
+        tool:
+          type: string
+          description: One of the batch's write tools
+        arguments:
+          type: object
+        section:
+          type: string
+          description: In place of tool and arguments, the section whose content the entry holds
+        entities:
+          type: array
+          description: Arguments of upsert_entity, with quote in place of mention
+          items:
+            type: object
+        requirements:
+          type: array
+          description: Arguments of upsert_requirement without section. Each can carry criteria, with the arguments of upsert_criterion
+          items:
+            type: object
+        coverage:
+          type: string
+          enum:
+            - covered
+            - non-normative
+        note:
+          type: string
+          description: The note of the coverage mark
+        justification:
+          type: string
+          description: Marks the section's goal done, once none of the entry's writes was refused
+      additionalProperties: false
+  stageResponse:
+    description: Response of stage
+    type: object
+    required:
+      - accepted
+      - results
+    properties:
+      accepted:
+        type: integer
+        minimum: 0
+        description: The writes that were staged, every part of a section entry counted
+      results:
+        type: array
+        description: The replies of the accepted edits, in order. A section entry answers with the IDs of what it wrote
+        items:
+          type: object
+      rejected:
+        type: array
+        items:
+          type: object
+          required:
+            - error
+          properties:
+            edit:
+              type: integer
+              minimum: 0
+              description: The entry of edits
+            waited:
+              type: boolean
+              description: In place of edit, the write was kept since an earlier call
+            section:
+              type: string
+              description: Of a kept write, as name and statement are
+            name:
+              type: string
+            statement:
+              type: string
+            at:
+              type: string
+              description: The refused part of a section entry, e.g. requirements[2]
+            tool:
+              type: string
+            error:
+              type: object
+          additionalProperties: false
+      waiting:
+        type: object
+        description: How many writes wait for each entity that was refused. The batch keeps them
+        additionalProperties:
+          type: integer
+          minimum: 1
+      note:
+        type: string
+        description: What to do about the writes that wait
+      changedSince:
+        type: string
+        description: Which document changed after the batch read it, when a quote was refused
+      opens:
+        type: array
+        description: The goals the edits will open
+        items:
+          type: string
+      status:
+        type: string
     additionalProperties: false
   abandonGoals:
     description: Request payload of abandon_goals. Drops the staged changeset; the goals return to open
@@ -1715,6 +2139,30 @@ definitions:
         type: string
       statement:
         type: string
+      entities:
+        type: array
+        minItems: 1
+        description: Replaces the list of entities the requirement is about
+        items:
+          type: string
+      edges:
+        type: array
+        description: Replaces the directional edges, each with both ends among the entities
+        items:
+          $ref: 'graph.json#/definitions/requirementEdge'
+      transition:
+        oneOf:
+          - $ref: 'graph.json#/definitions/transition'
+          - type: 'null'
+      section:
+        type: string
+        description: doc#section of the selected source, required for several locations
+      quote:
+        type: string
+        description: The exact old source quote, required when the section alone is ambiguous
+      reason:
+        type: string
+        description: Why, for the person who answers when a person owns the document
     additionalProperties: false
   addRequirement:
     description: >-
@@ -1744,9 +2192,14 @@ definitions:
         minItems: 1
         items:
           type: string
+      reason:
+        type: string
+        description: Why, for the person who answers when a person owns the document
     additionalProperties: false
   retractRequirement:
-    description: Request payload of retract_requirement (chat). Removes the sentence and deletes the requirement
+    description: >-
+      Request payload of retract_requirement (chat). Removes the selected sentence, and the
+      requirement with its last source
     type: object
     required:
       - id
@@ -1756,6 +2209,12 @@ definitions:
         type: string
       reason:
         type: string
+      section:
+        type: string
+        description: doc#section of the selected source, required for several locations
+      quote:
+        type: string
+        description: The exact old source quote, required when the section alone is ambiguous
     additionalProperties: false
   editFact:
     description: >-
@@ -1841,8 +2300,9 @@ definitions:
     additionalProperties: false
   releaseWork:
     description: >-
-      Request payload of release_work (writable native or hosted chat).
-      Approves explicitly requested work without changing manual workflow modes
+      Request payload of release_work (writable native or hosted chat). The stage
+      generate approves explicitly requested work without changing manual workflow
+      modes. The stage compile asks an attached agent to compile, which needs no approval
     type: object
     required:
       - stage
@@ -1850,9 +2310,33 @@ definitions:
       stage:
         type: string
         enum: [compile, generate]
+      select:
+        description: Of a compile release, never empty. Without it the whole set is asked for
+        $ref: '#/definitions/selection'
       setId:
         type: string
         description: Document set id, required when the project has multiple sets
+    additionalProperties: false
+  releaseWorkResponse:
+    description: Response of release_work
+    type: object
+    required:
+      - released
+      - next
+    properties:
+      released:
+        type: string
+        enum: [compile, generate]
+      sections:
+        type: integer
+        minimum: 0
+        description: How many changed sections a compile release asks for
+      selected:
+        type: array
+        description: What was selected, by name
+        items:
+          type: string
+      next: {type: string}
     additionalProperties: false
   bumpLimit:
     description: >-
@@ -1876,10 +2360,10 @@ definitions:
         type: string
     additionalProperties: false
   answerDiagnostic:
-    description: Request payload of answer_diagnostic (chat). Records a human answer the agent relays
+    description: >-
+      Request payload of answer_diagnostic (chat). Records a human answer the agent relays:
+      one diagnostic by id, or every ratification proposal of one document
     type: object
-    required:
-      - id
     properties:
       id:
         type: string
@@ -1890,6 +2374,18 @@ definitions:
       text:
         description: Freeform reply
         type: string
+      document:
+        description: Answer every open ratification proposal of this document
+        type: string
+      decision:
+        description: What the person decided for the document
+        type: string
+        enum:
+          - accept
+          - retract
+    anyOf:
+      - required: [id]
+      - required: [document, decision]
     additionalProperties: false
   initProject:
     description: Request payload of init_project (chat)
@@ -1988,6 +2484,9 @@ definitions:
         description: False when the session's feedback cap is already spent
       note:
         type: string
+      file:
+        type: string
+        description: The log on this machine that holds the entry now
     additionalProperties: false
   feedbackEntry:
     description: >-
@@ -2738,3 +3237,154 @@ definitions:
       absorb: {type: string}
       reason: {type: string}
     additionalProperties: false
+
+  traceRequest:
+    description: What links documents and code. Without arguments, the current change
+    type: object
+    properties:
+      paths:
+        type: array
+        description: Documents, sections, source files, folders, or ids
+        items: {type: string}
+      query: {type: string, description: A topic}
+      suggest: {type: boolean, description: Add candidates to what no link covers}
+      base: {type: string, description: The branch or commit the change is compared with}
+      cursor: {type: string}
+      setId: {type: string}
+    additionalProperties: false
+  linkItem:
+    type: object
+    required: [intent]
+    properties:
+      intent: {type: string, description: 'doc.md#section, a document, or a requirement id'}
+      quote: {type: string}
+      files: {type: array, items: {type: string}}
+      tests:
+        type: array
+        items:
+          type: object
+          required: [path]
+          properties:
+            path: {type: string}
+            name: {type: string}
+            result: {type: string, enum: [pass, fail]}
+          additionalProperties: false
+      note: {type: string}
+    additionalProperties: false
+  syncRequest:
+    description: >-
+      Record what an agent did and report what is left. Each item stands alone: a wrong
+      one comes back under rejected and the others are recorded
+    type: object
+    properties:
+      links: {type: array, items: {$ref: '#/definitions/linkItem'}}
+      confirm:
+        type: array
+        description: change, link ids, follow-up ids, anchors, or source files
+        items: {type: string}
+      components:
+        type: array
+        items:
+          type: object
+          required: [component, paths]
+          properties:
+            component: {type: string}
+            paths: {type: array, items: {type: string}}
+          additionalProperties: false
+      unlink:
+        type: array
+        items:
+          type: object
+          required: [intent]
+          properties:
+            intent: {type: string}
+            quote: {type: string}
+            files: {type: array, items: {type: string}}
+            tests: {type: array, items: {type: string}, description: 'A name, or path::name'}
+          additionalProperties: false
+      refines:
+        type: array
+        items:
+          type: object
+          required: [from, to]
+          properties:
+            from: {type: string}
+            to: {type: string}
+          additionalProperties: false
+      requirements:
+        type: array
+        description: Each takes the fields of upsertRequirementRequest beside its anchor
+        items:
+          type: object
+          required: [intent, quote, statement, entities]
+          properties:
+            intent: {type: string}
+            quote: {type: string}
+            statement: {type: string}
+            entities: {type: array, items: {type: string}}
+      questions:
+        type: array
+        description: Each becomes a question diagnostic that a person answers
+        items:
+          type: object
+          required: [intent, question]
+          properties:
+            intent: {type: string}
+            question: {type: string}
+            reason: {type: string, description: What the documents leave open}
+          additionalProperties: false
+      suggestions:
+        type: array
+        items:
+          type: object
+          required: [section, text, reason]
+          properties:
+            section: {type: string}
+            text: {type: string}
+            old_text: {type: string}
+            reason: {type: string}
+          additionalProperties: false
+      authored: {type: array, items: {type: string}}
+      dryRun: {type: boolean}
+      base: {type: string}
+      setId: {type: string}
+  followUpsRequest:
+    type: object
+    properties:
+      scope: {type: string, description: 'change, project, or a path or id'}
+      kinds: {type: array, items: {type: string}}
+      severity: {type: string, enum: [error, warning, info]}
+      base: {type: string}
+      cursor: {type: string}
+      limit: {type: integer, minimum: 1, maximum: 20}
+      setId: {type: string}
+    additionalProperties: false
+  dismissRequest:
+    type: object
+    required: [id]
+    properties:
+      id: {type: string}
+      reason: {type: string, description: Required without undo}
+      undo: {type: boolean}
+      base: {type: string}
+      setId: {type: string}
+    additionalProperties: false
+  revertRequest:
+    type: object
+    required: [generation]
+    properties:
+      generation: {type: integer, minimum: 1, description: The number the reply of the edit gave}
+      setId: {type: string, description: Required when the project has several sets}
+    additionalProperties: false
+  followUp:
+    type: object
+    required: [id, severity, note]
+    properties:
+      id: {type: string}
+      severity: {type: string, enum: [error, warning, info]}
+      kind: {type: string, description: There when the id does not say it}
+      target: {type: string, description: There when the id does not say it}
+      note: {type: string}
+      do: {type: string, description: Left out when the note says it}
+      excerpt: {type: string}
+      setId: {type: string}

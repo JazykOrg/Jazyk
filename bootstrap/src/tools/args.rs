@@ -11,13 +11,31 @@ pub(super) fn hollow(v: &Value) -> Option<Value> {
             (!kept.is_empty()).then(|| Value::Array(kept))
         }
         Value::Object(o) => {
-            let kept: serde_json::Map<String, Value> = o
+            let mut kept: serde_json::Map<String, Value> = o
                 .iter()
                 .filter_map(|(k, x)| hollow(x).map(|x| (k.clone(), x)))
                 .collect();
+            meant(o, &mut kept);
             (!kept.is_empty()).then(|| Value::Object(kept))
         }
         _ => Some(v.clone()),
+    }
+}
+
+fn empty_list(v: &Value) -> bool {
+    v.as_array().is_some_and(Vec::is_empty)
+}
+
+// The empty values that an object means. An edit whose new text is empty takes the old
+// one out, and a change of `edges` to an empty list takes them off.
+// Mirrors docs/compiler/tools.md#validation-and-errors.
+fn meant(given: &serde_json::Map<String, Value>, kept: &mut serde_json::Map<String, Value>) {
+    if kept.contains_key("old_text") && given.get("new_text").is_some_and(Value::is_string) {
+        kept.entry("new_text").or_insert_with(|| json!(""));
+    }
+    if kept.get("field").is_some_and(|f| f == "edges") && given.get("value").is_some_and(empty_list)
+    {
+        kept.insert("value".into(), json!([]));
     }
 }
 
@@ -42,12 +60,86 @@ pub(crate) fn normalize_args(args: &Value) -> Value {
             out.remove("transition");
         }
     }
+    meant(o, &mut out);
     Value::Object(out)
 }
 
-// A fact that arrives with its quote and a derivation both keeps the quote: the one
-// provenance of a stated fact is the sentence that states it. The derivation is
-// dropped and the reply says so. Mirrors docs/compiler/tools.md#validation-and-errors.
+// The arguments of a call as its tool reads them: filler gone, the tool's own field
+// names, and the values kept that are literal data or meant as empty.
+// Mirrors docs/compiler/tools.md#validation-and-errors.
+pub(crate) fn call_args(name: &str, supplied: &Value) -> Value {
+    let mut args = normalize_args(supplied);
+    own_names(name, &mut args);
+    // Literal file data and supplied guards must not disappear as filler.
+    // In particular, blank old_text must never become a full overwrite.
+    if name == "write_text_file" {
+        for key in ["content", "old_text", "expectedHash"] {
+            if let Some(value) = supplied.get(key) {
+                args[key] = value.clone();
+            }
+        }
+    }
+    // An explicitly empty diagram collection is a replacement, not an unfilled
+    // model argument. Keep it so human and model edits can clear the definition.
+    if matches!(name, "upsert_view" | "update_view") {
+        for key in [
+            "members",
+            "collapse",
+            "exclude",
+            "excluded",
+            "labels",
+            "notes",
+            "groups",
+            "fragments",
+            "links",
+        ] {
+            if key == "members"
+                && ["add_members", "remove_members"]
+                    .iter()
+                    .any(|key| args.get(*key).is_some())
+            {
+                continue;
+            }
+            if supplied.get(key).is_some_and(empty_list) {
+                args[key] = json!([]);
+            }
+        }
+    }
+    // An empty `edges` list is the new list, unless the call leaves another field empty
+    // too. A model that fills in every field leaves several.
+    if matches!(name, "update_requirement" | "revise_requirement")
+        && supplied.get("edges").is_some_and(empty_list)
+    {
+        let filled = |key: &String| key == "edges" || args.get(key).is_some_and(|v| !v.is_null());
+        if supplied.as_object().is_some_and(|o| o.keys().all(filled)) {
+            args["edges"] = json!([]);
+        }
+    }
+    args
+}
+
+// The fields that go by another name in the reply or the entry an agent copies from, as
+// (tool, the other name, the tool's own). Mirrors docs/compiler/tools.md#validation-and-errors.
+const OTHER_NAMES: [(&str, &str, &str); 3] = [
+    ("place_anchor", "anchor", "id"),
+    ("orphan_anchor", "anchor", "id"),
+    ("set_coverage", "coverage", "state"),
+];
+
+pub(super) fn own_names(tool: &str, args: &mut Value) {
+    let Some(fields) = args.as_object_mut() else {
+        return;
+    };
+    for (_, other, own) in OTHER_NAMES.iter().filter(|(of, _, _)| *of == tool) {
+        if let Some(value) = fields.remove(*other) {
+            fields.entry(*own).or_insert(value);
+        }
+    }
+}
+
+// A fact that arrives with its quote and a derivation or a decision keeps the quote: the
+// one provenance of a stated fact is the sentence that states it. The other is dropped and
+// the reply says so. Mirrors docs/compiler/tools.md#validation-and-errors.
 pub(super) fn prefer_quote(name: &str, args: &mut Value) -> Option<String> {
     let quoted = match name {
         "upsert_entity" => args.get("mention").is_some(),
@@ -56,10 +148,13 @@ pub(super) fn prefer_quote(name: &str, args: &mut Value) -> Option<String> {
         }
         _ => false,
     };
-    if !quoted || args.get("provenance").is_none() {
+    if !quoted {
         return None;
     }
-    args.as_object_mut()?.remove("provenance");
+    let args = args.as_object_mut()?;
+    let beside = [("provenance", "a derivation"), ("decision", "a decision")];
+    let given = beside.map(|(field, origin)| args.remove(field).map(|_| (field, origin)));
+    let (field, origin) = given.into_iter().flatten().next()?;
     let what = if name == "upsert_entity" {
         "the mention"
     } else {
@@ -70,7 +165,7 @@ pub(super) fn prefer_quote(name: &str, args: &mut Value) -> Option<String> {
             env!("OUT_DIR"),
             "/payloads/goals/prompts/inline/tools-args/provenance-dropped-the-call-carried-and-a-0cc94.md"
         )),
-        what
+        what, origin, field
     ))
 }
 
@@ -101,13 +196,24 @@ pub(super) fn parse_edges(
         }
         let raw_a = e["a"].as_str().unwrap_or_default();
         let raw_b = e["b"].as_str().unwrap_or_default();
-        let a = session
-            .canon_entity_id(raw_a)
-            .unwrap_or_else(|| raw_a.to_string());
-        let b = session
-            .canon_entity_id(raw_b)
-            .unwrap_or_else(|| raw_b.to_string());
-        if let Some(listed) = entities {
+        // In a conversational edit an end the requirement does not list joins the list,
+        // so the end itself has to be an entity's id or name.
+        let end = |raw: &str| -> Result<String, ToolError> {
+            if session.open() {
+                return session.entity_ref(raw);
+            }
+            Ok(session
+                .canon_entity_id(raw)
+                .unwrap_or_else(|| raw.to_string()))
+        };
+        if session.open() && (raw_a.trim().is_empty() || raw_b.trim().is_empty()) {
+            return Err(ToolError::new(
+                "bad-edge",
+                "an edge names two entities, a and b".into(),
+            ));
+        }
+        let (a, b) = (end(raw_a)?, end(raw_b)?);
+        if let Some(listed) = entities.filter(|_| !session.open()) {
             if !listed.contains(&a) || !listed.contains(&b) {
                 return Err(ToolError::new(
                     "bad-edge",
@@ -269,14 +375,10 @@ impl ToolSession {
                 .into(),
             ));
         }
-        let Some(subject) = self.canon_entity_id(raw) else {
-            let e = self.unknown_entity_error(raw);
-            return Err(ToolError::new(
-                "unknown-id",
-                format!("transition subject: {}", e.message),
-            ));
-        };
-        if !entities.contains(&subject) {
+        let subject = self.entity_ref(raw).map_err(|e| {
+            ToolError::new("unknown-id", format!("transition subject: {}", e.message))
+        })?;
+        if !entities.contains(&subject) && !self.open() {
             return Err(ToolError::new(
                 "bad-transition",
                 format!(
@@ -324,7 +426,7 @@ impl ToolSession {
     pub(super) fn parse_attributes(
         &self,
         v: &Value,
-        default: Option<&SourceRef>,
+        default: Option<&Provenance>,
     ) -> Result<Vec<Attribute>, ToolError> {
         let Some(arr) = v.as_array() else {
             return Err(ToolError::new(
@@ -367,15 +469,13 @@ impl ToolSession {
                 let section = a["provenance"]["section"].as_str().unwrap_or_default();
                 let quote = a["provenance"]["quote"].as_str().unwrap_or_default();
                 let (doc, sec) = self.resolve_section(section)?;
-                let quote = self.check_quote(&doc, &sec, quote)?;
-                Provenance::Quote(SourceRef {
-                    doc,
-                    section: sec,
-                    quote,
-                })
+                match self.quoted(doc, sec, quote)? {
+                    Quoted::Found(source) => Provenance::Quote(source),
+                    Quoted::Missing(source) => Provenance::unquoted(Vec::new(), &source),
+                }
             } else {
                 match default {
-                    Some(src) => Provenance::Quote(src.clone()),
+                    Some(own) => own.clone(),
                     None => {
                         return Err(ToolError::new(
                             "bad-attribute",
@@ -413,9 +513,47 @@ impl ToolSession {
         }
     }
 
+    // An update names a field to change. One that names none would commit nothing, answer
+    // `updated`, and raise the generation. A list that is still empty after the arguments
+    // were normalized is meant, so it counts.
+    // Mirrors docs/compiler/tools.md#write-tools.
+    pub(super) fn names_a_field(
+        args: &Value,
+        fields: &[&str],
+        repair: &str,
+    ) -> Result<(), ToolError> {
+        let given = |field: &&str| {
+            let value = &args[*field];
+            value.is_array() || (Self::present(value) && *value != json!(false))
+        };
+        if fields.iter().any(given) {
+            return Ok(());
+        }
+        Err(ToolError::new("bad-args", repair.into()))
+    }
+
+    // In a conversation the decision of a person has an argument of its own.
+    // Mirrors docs/compiler/tools.md#a-decision-no-document-states.
+    pub(super) fn takes_derivations(&self, provenance: &Value) -> Result<(), ToolError> {
+        let derived = provenance["derived"].is_object() && !provenance["decree"].is_object();
+        if derived || self.scope.serving != "chat" {
+            return Ok(());
+        }
+        Err(ToolError::new(
+            "bad-provenance",
+            include_str!(concat!(
+                env!("OUT_DIR"),
+                "/payloads/goals/prompts/inline/tools-args/a-decision-goes-beside-the-statement.md"
+            ))
+            .trim()
+            .into(),
+        ))
+    }
+
     // Parse a provenance argument a session may stage: a derivation naming live nodes
     // with its reasoning. A decree is refused: only a human path stages one.
     pub(super) fn parse_derived(&self, v: &Value) -> Result<Provenance, ToolError> {
+        self.takes_derivations(v)?;
         if v["decree"].is_object() {
             return Err(ToolError::new(
                 "bad-provenance",
@@ -435,7 +573,7 @@ impl ToolSession {
         }
         let mut from: Vec<String> = Vec::new();
         for raw in Self::str_list(d, "from") {
-            let Some(id) = self.node_known(&raw) else {
+            let Some(id) = self.node_ref(&raw) else {
                 // A section reference is no node: the fact it states is quoted.
                 // Mirrors docs/compiler/model.md#provenance.
                 if raw.contains('#') {
@@ -450,7 +588,7 @@ impl ToolSession {
                 return Err(ToolError::new(
                     "unknown-id",
                     format!(
-                        "provenance.derived.from names `{}`, which does not exist",
+                        "provenance.derived.from names `{}`, which is no node of the graph; from lists the nodes the fact follows from (ent:, req:, view: ids)",
                         raw
                     ),
                 ));

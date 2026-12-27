@@ -62,8 +62,8 @@ prompt, so it can be shown before it is spent. The parts, in order:
 2. The active skills, each as `[skill: <name> (active)]` followed by its payload.
 3. `## Project`: the generation number, the workflow mode, the open
    diagnostic counts (the judgment findings on the graph; the deterministic checks'
-   findings arrive with the build's tail, and the line says so), the board counts (goals in this session, goals elsewhere, goals
-   blocked on a human), and the project's lint rules with their severities when it
+   findings arrive with the build's tail, and the line says so), the board counts (goals in this session, goals elsewhere and how many of
+   them have text to extract, goals blocked on a human), and the project's lint rules with their severities when it
    declares any, numbered ([linting](./project-settings.md#linting)), so a `lint`
    diagnostic names a rule the model has read and a review's evidence names each rule
    by its number ([the gate](./goals/review-entity.md#gate)).
@@ -73,7 +73,8 @@ prompt, so it can be shown before it is spent. The parts, in order:
    [`gates.md`](./goals/prompts/session/gates.md)), and the hints. The contract paragraph renders once
    per kind, under the first goal of that kind in the batch; a later goal of the same
    kind carries `Contract: as the first <kind> goal above` in its place, so a batch of
-   eight pairs reads the pair contract once. The change line renders the change record
+   eight pairs reads the pair contract once. Section goals carry a shorter one when
+   [nothing is new](./goals/reconcile-section.md#nothing-new) in any of them. The change line renders the change record
    as `field: value` pairs (`section unprocessed`, `req:orders-6 revised: statement,
    transition`), never as raw JSON. Each `review-entity` goal renders all its hints
    because its gate checks evidence for that goal. For other goal kinds, a hint
@@ -111,7 +112,7 @@ shortened here; the real ones are the payload files):
 ## Project
 - generation 413, manual mode
 - diagnostics: 1 error (contradiction diag:contradiction-3), 4 warnings
-- board: 2 goals in this session; 19 elsewhere; 3 blocked on human answers (2 ratification proposals among them)
+- board: 2 goal(s) in this session; 19 elsewhere, 4 of them text to extract; 3 blocked on human answers (2 ratification proposals among them)
 - lint: [1] warning: An em dash appears in prose. Use commas, periods, parentheses, or colons instead.
 
 ## Goals
@@ -152,6 +153,17 @@ contract does not repeat their field catalogs or examples. A worker acts on suff
 evidence without restating the instructions or rehearsing its next tool call. Independent
 calls share a reply. A dependent call waits for the earlier result.
 
+An agent that opens a batch in a [conversation](../frontends/mcp.md#a-batch-in-a-conversation)
+reads a [contract of its own](./goals/prompts/session/conversation-contract.md.mustache). It
+says how a batch works, how it ends, and what a fact needs. The agent has its own way of
+working, so the contract leaves out how a worker conducts a session: its reasoning, its
+grouping of calls, repeated calls, the care of a large loaded set, and checkpoints under a
+budget. The rules about reporting a diagnostic come only with a goal that can report one. A
+batch with ledger work or a whole-file input gets the contract of a worker.
+
+The prompt of a [small batch](../frontends/mcp.md#a-small-batch) has three parts: that
+contract, the contract of its goals, and one block per goal with everything the goal needs.
+
 Contract paragraphs are short and imperative: what the goal means, what evidence the
 gate wants, what not to do, and that justifications and failure reasons are one or two
 sentences, never essays. Each goal kind's page under [`goals/`](./goals/reconcile-section.md)
@@ -162,7 +174,7 @@ The `## Loaded` block is the model's working set and the harness keeps it curren
 re-renders condensed on a mutating tool reply when it changed, one line when it did not, and in full on `graph_status`
 ([context](./context.md#the-loaded-set)). Over ACP the whole prompt travels as the
 session prompt; over plain MCP `begin_goals` carries the same assembly as
-`instructions` and the loaded set as `package`, eliding the contract and the skills a
+`instructions` and, outside a conversation, the loaded set as `package`, eliding the contract and the skills a
 client already received in the same serving
 ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)). The prompt has one
 source whoever consumes it.
@@ -247,7 +259,10 @@ The lifecycle inside a session:
 
 - From the first round: the skills of the batch's goal kinds (the union, from the
   [goal catalog](./reconciler.md#the-catalog)) render in the prompt as active. A goal
-  kind's skill stays active while a goal of that kind is open in the batch.
+  kind's skill stays active while a goal of that kind is open in the batch. A changed
+  section with [nothing new](./goals/reconcile-section.md#nothing-new) activates none. A
+  [small batch](../frontends/mcp.md#a-small-batch) of a conversation offers `extraction` by
+  name.
 - Auto-load: in a session with no fixed goals (a serving), the first node of a
   kind loaded brings the kind's skill, once. Standalone MCP calls carry their
   loaded set and skill activation state between calls in the same ledger unit.
@@ -330,7 +345,8 @@ session spend its budget on it:
 - The second identical call answers as usual, with a `repeat` field on the result saying
   the answer is unchanged and to act on it.
 - The third is refused with a `repeated-call` error naming the tool and the way forward:
-  act on the answer already given, or finish with `done`. Before refusing, a read
+  act on the answer already given, or finish with `done`. When that answer was a refusal,
+  the error says its reason again. Before refusing, a read
   without side effects answers again and any other call checks whether a mutation was
   staged or committed since its last answer: a moved state is no repeat.
 - A repeat whose answer differs from the previous one is no repeat: the state moved
@@ -531,7 +547,7 @@ Every goal in the batch ends in one of three states, and the session says which.
   goal that cannot honestly be accomplished must be failable. Failure files a
   `goal-failed` [diagnostic](./model/diagnostic.md) on the goal's target with the
   reason. The failed goal stays closed while the diagnostic applies. A failed mandatory
-  goal blocks convergence. A failed optional goal is recorded and remains visible.
+  goal holds convergence. A failed optional goal is recorded and remains visible.
   A [qualifying change](./reconciler.md#parked-and-failed) or an explicit human retry
   clears the diagnostic.
 - Parking is neither. A goal that a session leaves unresolved and unfailed stays open
@@ -556,17 +572,32 @@ Calling `done({summary, goals?, checkpoint?})` runs the batch gates. `goals` is 
 `{goal, justification, evidence?}` claims, validated by the same code as
 `mark_goal_done`. A session can claim its final resolutions and request commit in
 one call. Earlier claims can still use `mark_goal_done` when later work depends on
-their result. A refused inline claim or batch gate rolls back this call's claims
-and staged effects, leaving earlier work intact for repair.
+their result.
+
+A refusal names every problem it found, each with its repair: every claim that does not hold,
+every goal without an outcome, and whatever else the batch lacks. An agent that learned of one
+problem at a time called `done` again for each of them. What the gates find over the whole
+changeset comes once nothing is missing, because they would repeat it. `PROBLEMS_IN_REFUSAL`
+([registry constant](./graph.md#budgets-and-thresholds)) caps the list, and the refusal counts
+the rest.
+
+A refused `done` records no outcome and leaves nothing staged. Earlier work stays for repair. The
+claims that hold are kept with the batch, so the next `done` needs only the ones that change:
+
+- A kept claim is checked again over the changeset as it is then, and named when it no longer holds.
+- The later word on a goal holds. A kept claim replaces an outcome recorded before it. A new claim
+  for the same goal, or an outcome that another call records afterwards, replaces the kept claim.
+- Withdrawing a staged write drops the kept claims with the outcomes, because they stood on it.
+- The implicit end of a session takes no kept claim.
 
 The batch gates check:
 
 - every goal in the batch is resolved or failed, unless `checkpoint: true`,
 - every resolution's gate still holds over the final changeset,
-- the kinds' batch gates: the coverage contract for `reconcile-section` (every section
-  in the batch carries a mark, staged in this session or already recorded, and every
-  `covered` claim is honest), stale anchors addressed, no alignment proposal left
-  undecided for `place-anchors`,
+- the kinds' batch gates for every goal the commit answers for: the coverage contract for
+  `reconcile-section` (every section of the goal carries a mark, staged in this session or
+  already recorded, and every `covered` claim is honest), stale anchors addressed, no
+  alignment proposal left undecided for `place-anchors`,
 - the store's gates over the changeset as a whole.
 
 A failure names the repair, and the model gets up to two repair rounds. A clean batch
@@ -582,16 +613,22 @@ from a section and never marks it is sent back to set the mark, not committed ar
 and a `done` without `checkpoint: true` that leaves a goal open is rejected naming the goal. A batch that cannot be
 repaired within its rounds remains persisted for resume or adoption.
 
-One thing the harness never commits around: an untouched stale anchor. Stale anchors are
-a contract only the model can honor. A `reconcile-section` goal whose section carries a
-stale anchor the session neither re-anchored, revised, nor deleted refuses
-completion. Staged mutations remain available for repair.
+One thing the harness never commits around: an untouched stale anchor in a section that
+counts as read afterwards. Stale anchors are a contract only the model can honor. A
+`reconcile-section` goal whose section carries a stale anchor the session neither
+re-anchored, revised, nor deleted refuses completion. Staged mutations remain available for
+repair.
+
+A commit answers for the goals it resolves, and for every goal whose section it marks with a
+coverage state. A failed goal without such a mark keeps its stale anchors and undecided
+proposals: they stay where they are, and the work of the other goals lands.
 
 An explicit `checkpoint: true` saves valid staged work and accepted outcomes while
-leaving unclaimed goals open. It does not require coverage marks for those open goals.
-All accepted resolutions, honest coverage claims, stale-anchor and proposal contracts,
-and store integrity gates still apply. A checkpoint cannot declare incomplete work done.
-An empty checkpoint with no mutations or recorded outcomes is refused.
+leaving unclaimed goals open. It does not answer for those open goals: their coverage marks,
+stale anchors, and undecided proposals wait for the session that takes them. All accepted
+resolutions, honest coverage claims, and store integrity gates still apply. A checkpoint
+cannot declare incomplete work done. An empty checkpoint with no mutations or recorded
+outcomes is refused.
 
 Session Changeset: A session changeset holds staged mutations and goal outcomes until validated publication or explicit abandonment.
 
@@ -807,9 +844,9 @@ Every session prompt is assembled deterministically, so it can be shown before i
 spent. [`jazyk preview`](../frontends/cli.md#jazyk-preview) renders the next session's
 prompt exactly as the model would receive it; `jazyk preview <goal|target>` renders the
 batch that goal would join, or the batch of the first ready goal on that target. The
-[GUI](../frontends/gui.md#editor-specification) shows the same pane before a release in `manual`
-mode, and from a board card. The rendering is the same code that runs the session, it
-makes no LLM call, and it writes nothing.
+[GUI](../frontends/gui.md#editor-specification) shows the same pane before a
+[generate release](./control-plane.md#the-generate-release) and from a board card. The rendering
+is the same code that runs the session, it makes no LLM call, and it writes nothing.
 
 The transcript records the same rendering per round, so post-hoc review sees what the
 model saw, verbatim. `ratify` and `answer` goals have no session; for those, preview

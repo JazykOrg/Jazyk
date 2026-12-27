@@ -629,6 +629,11 @@ fn chat_release_unblocks_binding_and_empty_generation_names_prerequisites() {
     };
     let released = decode(compile_call("release_work", json!({"stage":"compile"})));
     assert_eq!(released["released"], "compile", "{released}");
+    assert!(released["next"]
+        .as_str()
+        .unwrap()
+        .starts_with("begin_goals"));
+    assert!(released.get("generation").is_none(), "{released}");
     let opened = decode(compile_call("begin_goals", json!({})));
     let batch = opened["batch"]
         .as_str()
@@ -661,6 +666,95 @@ fn chat_release_unblocks_binding_and_empty_generation_names_prerequisites() {
         &json!({"name":"release_work","arguments":{"stage":"generate"}}),
     );
     assert!(denied.is_err() || denied.unwrap()["isError"] == true);
+    crate::vfs::remove_dir_all(dir).ok();
+}
+
+// One answer for a whole document: the tool takes `document` and `decision` instead of an
+// id, and refuses a decision it does not know. Mirrors docs/compiler/tools.md#chat-tools.
+#[test]
+fn chat_serving_answers_a_documents_proposals_at_once() {
+    use super::graph_edits::{call, fixture};
+    let (dir, project, server) = fixture("chat-ratify-document");
+    call(
+        &server,
+        "upsert_entity",
+        json!({"name": "Cart", "mention": {"section": "docs/domain.md#/domain", "quote": "A Cart holds items."}}),
+    );
+    let derived = |statement: &str| {
+        call(
+            &server,
+            "upsert_requirement",
+            json!({"statement": statement, "entities": ["ent:cart"], "provenance": {
+                "derived": {"from": ["ent:cart"], "reasoning": "The document implies it."}}}),
+        )
+    };
+    let (full, empty) = (
+        derived("A full Cart takes no further item."),
+        derived("An empty Cart shows a hint."),
+    );
+    let open = |doc: &str| {
+        let draft = crate::ratify::draft_value(&Store::load(&project.out), doc);
+        draft["proposals"].as_array().unwrap().len()
+    };
+    assert_eq!(open("docs/domain.md"), 2, "{full} {empty}");
+
+    let refused = server.handle(
+        "tools/call",
+        &json!({"name": "answer_diagnostic", "arguments": {"document": "docs/domain.md"}}),
+    );
+    let refused = refused.unwrap_or_else(|e| json!(format!("{e:?}")));
+    assert!(
+        refused.to_string().contains("accept or retract"),
+        "{refused}"
+    );
+    assert_eq!(open("docs/domain.md"), 2, "a refusal answers nothing");
+
+    let v = call(
+        &server,
+        "answer_diagnostic",
+        json!({"document": "docs/domain.md", "decision": "accept"}),
+    );
+    assert_eq!(v["answered"].as_array().unwrap().len(), 2, "{v}");
+    assert!(v["open"].is_null(), "{v}");
+    assert_eq!(open("docs/domain.md"), 0);
+    let text = crate::vfs::read_to_string(dir.join("docs/domain.md")).unwrap();
+    for sentence in [
+        "A full Cart takes no further item.",
+        "An empty Cart shows a hint.",
+    ] {
+        assert!(text.contains(sentence), "{text}");
+    }
+    crate::vfs::remove_dir_all(dir).ok();
+}
+
+// An answer given in the conversation comes back with what to do about it, also for a
+// question an agent left. Mirrors docs/compiler/trace.md#questions-in-sync.
+#[test]
+fn an_answer_in_the_conversation_is_the_agents_to_act_on() {
+    use super::graph_edits::{call, fixture};
+    let (dir, project, server) = fixture("chat-question");
+    let question = "Can a Cart be empty?";
+    let asked = json!({"questions": {"intent": "docs/domain.md#/domain", "question": question}});
+    let v = call(&server, "sync", asked);
+    let id = v["ids"][0].as_str().unwrap_or_else(|| panic!("{v}"));
+    let v = call(
+        &server,
+        "answer_diagnostic",
+        json!({"id": id, "text": "No."}),
+    );
+    assert_eq!(v["status"], "handled", "{v}");
+    let next = v["next"].as_str().unwrap();
+    for part in [question, "No.", "dismiss", id] {
+        assert!(next.contains(part), "{part} in {next}");
+    }
+    let v = call(
+        &server,
+        "dismiss",
+        json!({"id": id, "reason": "the document says so now"}),
+    );
+    assert_eq!(v["dismissed"], json!(id), "{v}");
+    let store = Store::load(&project.out);
+    assert_eq!(store.graph.diagnostics[id].lifecycle, "resolved");
     crate::vfs::remove_dir_all(dir).ok();
 }
 

@@ -148,7 +148,7 @@ pub async fn answer_question(
     let in_conversation = session_id.is_some();
     let result = tokio::task::spawn_blocking(move || {
         let v = crate::webapi::inbox::answer_value(&project, &out, &diagnostic, &body)?;
-        let handling = if v["status"] == "handling" && in_conversation {
+        let handling = if crate::answer::asks_an_agent(&v) && in_conversation {
             crate::answer::handling_prompt(&out, &diagnostic).ok()
         } else {
             None
@@ -172,7 +172,7 @@ pub async fn answer_question(
             .await;
             if response.status().is_success() {
                 v["note"] = json!("recorded; the active conversation handles the answer");
-            } else {
+            } else if v["status"] == "handling" {
                 crate::answer::spawn_handler(st.proj(), st.out.clone(), id);
             }
             Json(v).into_response()

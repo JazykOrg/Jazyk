@@ -312,6 +312,86 @@ fn review_judges_every_listed_unreferenced_statement() {
     assert!(t.staged.is_empty());
 }
 
+// Mirrors docs/compiler/goals/review-entity.md#gate: what another commit brought in since
+// the batch opened is due no entry, and a verdict that names it is checked all the same.
+#[test]
+fn review_owes_nothing_for_what_came_since_the_batch_opened() {
+    let mut opened = Store::default();
+    let cart = plain("Cart");
+    opened.graph.entities.insert("ent:cart".into(), cart);
+    opened
+        .graph
+        .entities
+        .insert("ent:item".into(), plain("Item"));
+    opened.graph.requirements.insert(
+        "req:a".into(),
+        Requirement {
+            statement: "The Cart keeps its Items for thirty days.".into(),
+            entities: vec!["ent:cart".into(), "ent:item".into()],
+            ..Default::default()
+        },
+    );
+    opened.graph.diagnostics.insert(
+        "diag:ambiguity-1".into(),
+        open_diag("ambiguity", &["req:a"]),
+    );
+    let mut now = opened.clone();
+    now.graph
+        .entities
+        .insert("ent:cart-page".into(), plain("Cart Page"));
+    now.graph.requirements.insert(
+        "req:b".into(),
+        Requirement {
+            statement: "The Cart contains Items.".into(),
+            entities: vec!["ent:cart".into(), "ent:item".into()],
+            edges: vec![ReqEdge {
+                a: "ent:cart".into(),
+                b: "ent:item".into(),
+                rel_type: Some("composition".into()),
+                cardinality: None,
+            }],
+            ..Default::default()
+        },
+    );
+    now.graph.requirements.insert(
+        "req:c".into(),
+        Requirement {
+            statement: "The Item page links to the Cart.".into(),
+            entities: vec!["ent:item".into()],
+            ..Default::default()
+        },
+    );
+    now.graph.diagnostics.insert(
+        "diag:question-2".into(),
+        open_diag("question", &["ent:cart"]),
+    );
+    let goals = one_goal("review-entity", "ent:cart", Value::Null);
+    let mut t = ToolSession::new(now, WorkScope::for_batch("b0-1", &goals), 64, 24_000);
+    let mark = |t: &mut ToolSession, evidence: Value| {
+        t.dispatch(
+            "mark_goal_done",
+            &json!({"goal": "g:review-entity:ent:cart", "justification": "Reviewed.", "evidence": evidence}),
+        )
+    };
+    let stands = json!([{"id": "diag:ambiguity-1", "verdict": "stands"}]);
+    let evidence = json!({"definition": "current", "diagnostics": stands});
+    // A batch that opens on this store is asked about all of it.
+    let missing = mark(&mut t, evidence.clone()).unwrap_err().message;
+    for id in ["ent:cart-page", "diag:question-2", "ent:item", "req:c"] {
+        assert!(missing.contains(id), "{id}: {missing}");
+    }
+    t.opened = Some(Box::new(opened));
+    let err = mark(&mut t, json!({"definition": "current"})).unwrap_err();
+    assert_eq!(err.rule, "diagnostic-unjudged", "{}", err.message);
+    assert!(err.message.contains("diag:ambiguity-1"), "{}", err.message);
+    assert!(!err.message.contains("diag:question-2"), "{}", err.message);
+    let mut unbacked = evidence.clone();
+    unbacked["lookalikes"] = json!([{"id": "ent:cart-page", "verdict": "merged"}]);
+    assert_eq!(mark(&mut t, unbacked).unwrap_err().rule, "merge-unbacked");
+    let v = mark(&mut t, evidence).unwrap();
+    assert_eq!(v["marked"], "g:review-entity:ent:cart", "{}", v);
+}
+
 // Mirrors docs/compiler/goals/rejudge-pair.md#gate: the verdict is named, and
 // the staged work or a standing finding carries it.
 #[test]
@@ -375,6 +455,37 @@ fn rejudge_pair_verdict_is_backed_by_the_staged_work() {
     )
     .unwrap();
     assert!(mark(&mut t, bc, json!("consistent")).is_ok());
+}
+
+// Mirrors docs/compiler/goals/rejudge-pair.md#gate: a finding that names a third statement
+// does not say which of them conflict, so it carries a contradiction and stands beside a
+// consistent verdict.
+#[test]
+fn rejudge_pair_is_consistent_beside_a_finding_on_a_third_statement() {
+    let mut t = pair_session();
+    let mark = |t: &mut ToolSession, evidence: Value| {
+        t.dispatch(
+            "mark_goal_done",
+            &json!({"goal": "g:rejudge-pair:req:a~req:b", "justification": "Judged.", "evidence": evidence}),
+        )
+    };
+    t.snapshot.graph.diagnostics.insert(
+        "diag:contradiction-1".into(),
+        open_diag("contradiction", &["req:a", "req:b", "req:c"]),
+    );
+    assert!(mark(&mut t, json!({"verdict": "contradiction"})).is_ok());
+    assert!(mark(&mut t, json!({"verdict": "consistent"})).is_ok());
+    t.snapshot.graph.diagnostics.insert(
+        "diag:contradiction-2".into(),
+        open_diag("contradiction", &["req:a", "req:b", "ent:cart"]),
+    );
+    let err = mark(&mut t, json!({"verdict": "consistent"})).unwrap_err();
+    assert_eq!(err.rule, "pair-diagnostic-open", "{}", err.message);
+    assert!(
+        err.message.contains("diag:contradiction-2"),
+        "{}",
+        err.message
+    );
 }
 
 // Mirrors docs/compiler/goals/declare-edges.md#gate and dedupe-candidates.md#gate:
@@ -758,7 +869,8 @@ fn derive_criteria_requires_refreshing_every_stale_criterion() {
             let loaded = Store::load(&store.out);
             assert!(!loaded.graph.criteria.is_empty());
             assert!(loaded.graph.criteria.values().all(|c| !c.stale));
-            assert!(!crate::goals::criteria_owed(&loaded).contains_key("ent:sort"));
+            let gs = crate::gen::GenSettings::from_out(&store.out);
+            assert!(!crate::goals::criteria_owed(&loaded, &gs).contains_key("ent:sort"));
         }
     }
 }
@@ -922,6 +1034,8 @@ fn inline_done_validates_final_claims_and_preserves_earlier_work_for_repair() {
     assert_eq!(t.staged.len(), earlier);
 
     t.dispatch("set_coverage", &json!({"section":"/shop/cart", "state":"non-normative", "note":"The fixture records this section's classification."})).unwrap();
+    // The lists of goals call it `id`.
+    let cart = json!({"id": cart["goal"], "justification": cart["justification"]});
     t.dispatch(
         "done",
         &json!({"summary":"Recorded both sections.", "goals":[root, cart]}),
@@ -931,6 +1045,153 @@ fn inline_done_validates_final_claims_and_preserves_earlier_work_for_repair() {
     let commit = t.commit(1, None);
     assert_eq!(commit.resolved.len(), 2);
     assert!(commit.resolved.iter().all(|r| !r.justification.is_empty()));
+}
+
+// One refusal names every problem, and a claim that holds need not be sent again.
+// Mirrors docs/compiler/sessions.md#commit.
+#[test]
+fn a_refused_done_names_every_problem_and_keeps_the_claims_that_hold() {
+    let mark = |section: &str| {
+        json!({"section": section, "state": "non-normative",
+            "note": "It introduces the document."})
+    };
+    let claim = |section: &str, why: &str| json!({"goal": format!("g:reconcile-section:shop.md#{section}"), "justification": why});
+    let why = "The section only introduces the document.";
+    let root = claim("/shop", why);
+    let mut t = session();
+    t.dispatch("set_coverage", &mark("/shop")).unwrap();
+
+    // Two things are wrong with the claim of the cart, and nothing with the other one.
+    let long = claim("/shop/cart", "It is read. It is marked. It is done.");
+    let done = json!({"summary": "Read both.", "goals": [root, long]});
+    let error = t.dispatch("done", &done).unwrap_err();
+    assert_eq!(error.rule, "bad-justification");
+    let told = &error.message;
+    assert!(told.starts_with("2 problems. (1) "), "{told}");
+    assert!(
+        told.contains("(2) ") && told.contains("/shop/cart"),
+        "{told}"
+    );
+    assert!(told.ends_with("send only what changes."), "{told}");
+    assert!(t.outcomes.is_empty());
+
+    // The root is named no more, and its claim counts.
+    t.dispatch("set_coverage", &mark("/shop/cart")).unwrap();
+    let done = json!({"summary": "Read both.", "goals": [claim("/shop/cart", why)]});
+    t.dispatch("done", &done).unwrap();
+    assert_eq!(t.commit(1, None).resolved.len(), 2);
+    assert!(t.claims.is_empty());
+}
+
+// A refused claim is named beside the goals that nobody claimed. A kept claim answers for its
+// goal in a finish that brings none. Mirrors docs/compiler/sessions.md#commit.
+#[test]
+fn a_kept_claim_answers_for_its_goal() {
+    let goal = |section: &str| format!("g:reconcile-section:shop.md#{section}");
+    let why = "The section only introduces the document.";
+    let cart = json!({"goal": goal("/shop/cart"), "justification": why});
+    let mut t = session();
+    let alone = json!({"summary": "Read one.", "goals": [cart]});
+    let error = t.dispatch("done", &alone).unwrap_err();
+    assert_eq!(error.rule, "unmarked-section");
+    assert!(error.message.contains(&goal("/shop")), "{}", error.message);
+    assert!(t.claims.is_empty());
+
+    for section in ["/shop", "/shop/cart"] {
+        let mark = json!({"section": section, "state": "non-normative",
+            "note": "It introduces the document."});
+        t.dispatch("set_coverage", &mark).unwrap();
+    }
+    assert_eq!(t.dispatch("done", &alone).unwrap_err().rule, "open-goal");
+    let root = json!({"goal": goal("/shop"), "justification": why});
+    t.dispatch("mark_goal_done", &root).unwrap();
+    let kept = t.outcomes.len();
+    t.dispatch("done", &json!({"summary": "Read both."}))
+        .unwrap();
+    assert_eq!((kept, t.outcomes.len()), (1, 2));
+}
+
+// The later word on a goal holds, whichever call brought it. A withdrawn write takes the claims
+// along that stood on it. Mirrors docs/compiler/sessions.md#commit.
+#[test]
+fn the_later_word_on_a_goal_holds() {
+    let goal = |section: &str| format!("g:reconcile-section:shop.md#{section}");
+    let why = "The section only introduces the document.";
+    let claim = |section: &str| json!({"goal": goal(section), "justification": why});
+    let mark = |section: &str| {
+        json!({"section": section, "state": "non-normative",
+            "note": "It introduces the document."})
+    };
+    let fail = json!({"goal": goal("/shop"), "reason": "The text of the root contradicts itself."});
+    let both = json!({"summary": "Read both.", "goals": [claim("/shop"), claim("/shop/cart")]});
+    let cart = json!({"summary": "Read both.", "goals": [claim("/shop/cart")]});
+    // The claim of the root holds and is kept. The one of the cart lacks a mark.
+    let refused = |t: &mut ToolSession| {
+        let error = t.dispatch("done", &both).unwrap_err();
+        assert_eq!(error.rule, "unmarked-section");
+        assert_eq!(Vec::from_iter(t.claims.keys()), [&goal("/shop")]);
+        t.dispatch("set_coverage", &mark("/shop/cart")).unwrap();
+    };
+
+    let mut t = session();
+    t.dispatch("set_coverage", &mark("/shop")).unwrap();
+    t.dispatch("mark_goal_failed", &fail).unwrap();
+    refused(&mut t);
+    t.dispatch("done", &cart).unwrap();
+    assert!(t.failed_goals().is_empty());
+    assert_eq!(t.commit(1, None).resolved.len(), 2);
+
+    let mut t = session();
+    t.dispatch("set_coverage", &mark("/shop")).unwrap();
+    refused(&mut t);
+    t.dispatch("mark_goal_failed", &fail).unwrap();
+    t.dispatch("done", &cart).unwrap();
+    assert_eq!(t.failed_goals().len(), 1);
+
+    let mut t = session();
+    t.dispatch("set_coverage", &mark("/shop")).unwrap();
+    refused(&mut t);
+    t.unstage(&BTreeSet::from([0])).unwrap();
+    assert!(t.claims.is_empty());
+    let error = t.dispatch("done", &cart).unwrap_err();
+    assert!(error.message.contains(&goal("/shop")), "{}", error.message);
+}
+
+// A refused claim says what its own goal lacks, and another goal that lacks the same is named
+// too. Mirrors docs/compiler/sessions.md#commit.
+#[test]
+fn a_refusal_names_the_same_problem_of_every_goal() {
+    let mut t = session();
+    let cart = json!({"goal": "g:reconcile-section:shop.md#/shop/cart"});
+    let done = json!({"summary": "Read both.", "goals": [cart]});
+    let error = t.dispatch("done", &done).unwrap_err();
+    let told = &error.message;
+    assert!(told.starts_with("4 problems. (1) "), "{told}");
+    // The claim lacks its justification and its section a mark. The root lacks both a claim
+    // and a mark.
+    assert!(told.contains("justification"), "{told}");
+    assert_eq!(told.matches("coverage mark").count(), 2, "{told}");
+    assert!(
+        told.contains("g:reconcile-section:shop.md#/shop,")
+            || told.contains("g:reconcile-section:shop.md#/shop."),
+        "{told}"
+    );
+}
+
+#[test]
+fn a_refusal_tells_a_problem_once_and_counts_the_ones_past_its_limit() {
+    let most = crate::limits::PROBLEMS_IN_REFUSAL;
+    let problem = |n: usize| ToolError::new(&format!("rule-{n}"), format!("problem {n}"));
+    let one = ToolError::joined(vec![problem(1), problem(1)]);
+    assert_eq!(
+        (one.rule.as_str(), one.message.as_str()),
+        ("rule-1", "problem 1")
+    );
+    let all = ToolError::joined((0..most + 2).map(problem).collect());
+    assert_eq!(all.rule, "rule-0");
+    let told = all.message;
+    assert!(told.starts_with(&format!("{} problems. (1) problem 0", most + 2)));
+    assert!(told.ends_with(&format!("({most}) problem {} And 2 more.", most - 1)));
 }
 
 #[test]
@@ -1361,7 +1622,7 @@ fn checkpoint_keeps_stale_anchor_integrity_and_refuses_empty_progress() {
     t.scope = reconcile_scope("shop.md", &["/shop", "/shop/cart"], &["req:stale"]);
     t.dispatch(
         "set_coverage",
-        &json!({"section":"/shop", "state":"non-normative", "note":"Introduction only."}),
+        &json!({"section":"/shop/cart", "state":"covered"}),
     )
     .unwrap();
     assert_eq!(
@@ -1370,4 +1631,55 @@ fn checkpoint_keeps_stale_anchor_integrity_and_refuses_empty_progress() {
             .rule,
         "stale-anchor"
     );
+}
+
+// The stale anchor stands in /shop/cart, and only /shop is read.
+fn one_section_read() -> ToolSession {
+    let mut t = session();
+    t.snapshot.graph.requirements.insert(
+        "req:stale".into(),
+        quoted_req(
+            "The Cart holds items.",
+            &["ent:customer"],
+            "The old missing quote.",
+        ),
+    );
+    t.scope = reconcile_scope("shop.md", &["/shop", "/shop/cart"], &[]);
+    t.scope.goals[1].stale_anchors = vec!["req:stale".into()];
+    t.dispatch(
+        "set_coverage",
+        &json!({"section":"/shop", "state":"non-normative", "note":"Introduction only."}),
+    )
+    .unwrap();
+    t.dispatch(
+        "mark_goal_done",
+        &json!({"goal":"g:reconcile-section:shop.md#/shop", "justification":"It only introduces the page."}),
+    )
+    .unwrap();
+    t
+}
+
+#[test]
+fn a_checkpoint_answers_for_the_goals_it_finished() {
+    let mut t = one_section_read();
+    // Without it every goal of the batch needs an outcome.
+    let why = t
+        .dispatch("done", &json!({"summary": "Save the introduction"}))
+        .unwrap_err();
+    assert_eq!(why.rule, "open-goal");
+    t.dispatch(
+        "done",
+        &json!({"summary": "Save the introduction", "checkpoint": true}),
+    )
+    .unwrap();
+}
+
+#[test]
+fn a_failed_goal_keeps_its_stale_anchors() {
+    let mut t = one_section_read();
+    let failed = json!({"goal": "g:reconcile-section:shop.md#/shop/cart",
+        "reason": "The text contradicts itself sentence by sentence."});
+    t.dispatch("mark_goal_failed", &failed).unwrap();
+    t.dispatch("done", &json!({"summary": "Read the introduction"}))
+        .unwrap();
 }

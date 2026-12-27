@@ -56,7 +56,8 @@ application, api, process, engine, subsystem); a name that adds a concrete noun 
 another concept and passes ("Employee Handbook" beside "Employee", "Store Manager"
 beside "Manager", "Billing Handler" beside "Billing"), since an org corpus once spent
 five repair rounds on exactly those. A `note` saying how the concepts differ
-overrides when the resemblance is coincidental.
+overrides, e.g. for the module that implements a concept ("Quiet hours module" beside
+"Quiet hours"), or when the resemblance is coincidental.
 
 ## Fields
 

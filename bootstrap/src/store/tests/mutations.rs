@@ -101,6 +101,7 @@ fn criteria_key_on_their_requirement_and_follow_it() {
             entities: None,
             edges: None,
             transition: None,
+            clear_transition: false,
 
             source: None,
             provenance: None,
@@ -355,6 +356,7 @@ fn requirement_remaps_provisional_ids_and_derives_edges() {
             entities: None,
             edges: Some(vec![]),
             transition: None,
+            clear_transition: false,
 
             source: None,
             provenance: None,
@@ -363,6 +365,122 @@ fn requirement_remaps_provisional_ids_and_derives_edges() {
     );
     assert!(s.status.has_change(CHANGE_EDGES_MISSING, "req:t-1"));
     assert!(s.graph.relationships.is_empty());
+}
+
+// A transition that comes off is a change of the fact, and the journal says so. An entry
+// that says nothing about it reads as before.
+// Mirrors docs/compiler/tools.md#write-tools.
+#[test]
+fn a_transition_comes_off_and_the_journal_says_so() {
+    let mut s = Store {
+        out: own_dir("transition-off"),
+        ..Default::default()
+    };
+    seed_doc(&mut s, "t.md", "# T\nThe order ships.\n");
+    s.apply(
+        vec![
+            create("ent:order", "Order"),
+            Op::CreateRequirement {
+                id: "req:t-1".into(),
+                requirement: Requirement {
+                    entities: vec!["ent:order".into()],
+                    transition: Some(Transition {
+                        subject: "ent:order".into(),
+                        from: "packed".into(),
+                        to: "shipped".into(),
+                        trigger: None,
+                        guard: None,
+                    }),
+                    ..seeded_req("t.md", "The order ships.")
+                },
+            },
+        ],
+        &session(),
+    );
+    assert_eq!(s.graph.state_machines.len(), 1);
+    let off = |clear_transition| Op::UpdateRequirement {
+        id: "req:t-1".into(),
+        statement: None,
+        entities: None,
+        edges: None,
+        transition: None,
+        clear_transition,
+        source: None,
+        provenance: None,
+    };
+    let r = s.apply(vec![off(true)], &session());
+    assert_eq!(r.applied, 1, "{:?}", r.skipped);
+    assert!(s.graph.requirements["req:t-1"].transition.is_none());
+    assert!(s.graph.state_machines.is_empty());
+    let entry = journal_entry(&s, r.generation);
+    assert_eq!(entry.mutations[0]["clear_transition"], true);
+    let kept = serde_json::to_value(off(false)).unwrap();
+    assert!(kept["clear_transition"].is_null(), "{kept}");
+    let read: Op = serde_json::from_value(kept).unwrap();
+    assert!(matches!(
+        read,
+        Op::UpdateRequirement {
+            clear_transition: false,
+            ..
+        }
+    ));
+}
+
+// A quote given again with other line breaks is the quote the requirement has: its spelling
+// stays, no entity is reviewed for it, and its mentions stay derived.
+// Mirrors docs/compiler/model.md#provenance.
+#[test]
+fn a_quote_given_again_with_other_line_breaks_changes_nothing() {
+    let mut s = Store {
+        out: own_dir("quote-again"),
+        ..Default::default()
+    };
+    seed_doc(&mut s, "t.md", "# T\nThe order ships\non Monday.\n");
+    let ships = "The order ships\non Monday.";
+    let requirement = Requirement {
+        entities: vec!["ent:order".into()],
+        sources: vec![mention("t.md", "/t", ships)],
+        ..seeded_req("t.md", "The order ships on Monday.")
+    };
+    s.apply(
+        vec![
+            create("ent:order", "Order"),
+            Op::CreateRequirement {
+                id: "req:t-1".into(),
+                requirement,
+            },
+        ],
+        &session(),
+    );
+    let own = s.graph.requirements["req:t-1"].sources[0].clone();
+    let at = |quote: &str| SourceRef {
+        quote: quote.into(),
+        ..own.clone()
+    };
+    let (again, other) = (at("The order ships on Monday."), at("The order ships"));
+    let file = s.out.join("graph/entities/ent~order.yaml");
+    assert!(!std::fs::read_to_string(&file).unwrap().contains("Monday"));
+    let requote = |source: &SourceRef| Op::UpdateRequirement {
+        id: "req:t-1".into(),
+        statement: None,
+        entities: None,
+        edges: None,
+        transition: None,
+        clear_transition: false,
+        source: Some(source.clone()),
+        provenance: None,
+    };
+    s.status.changes.clear();
+    let r = s.apply(vec![requote(&again)], &session());
+    assert!(r.skipped.is_empty(), "{:?}", r.skipped);
+    assert_eq!(s.graph.requirements["req:t-1"].sources[0].quote, ships);
+    assert!(!s.status.has_change(CHANGE_ENTITY, "ent:order"));
+    assert_eq!(s.graph.entities["ent:order"].mentions.len(), 1);
+    assert!(!std::fs::read_to_string(&file).unwrap().contains("Monday"));
+    // Another quote is a change.
+    s.apply(vec![requote(&other)], &session());
+    assert_eq!(s.graph.requirements["req:t-1"].sources, [other]);
+    assert!(s.status.has_change(CHANGE_ENTITY, "ent:order"));
 }
 
 // A deleted requirement's records name its own journal mutation; each cascaded
@@ -535,6 +653,7 @@ fn via_names_the_view_list_and_a_types_change_reaches_instances_as_attributes() 
             parent: None,
             set_attributes: None,
             add_attributes: Vec::new(),
+            remove_attributes: Vec::new(),
             provenance: None,
         }],
         &session(),
@@ -699,6 +818,7 @@ fn commits_refresh_derived_graph_and_rendered_views() {
                 entities: None,
                 edges: Some(vec![edge(payment, order, "instantiation")]),
                 transition: None,
+                clear_transition: false,
                 source: None,
                 provenance: None,
             },

@@ -175,6 +175,29 @@ is the reply, so the proposal stays answerable once the reason is gone.
 
 Ratification: Ratification applies to derived and decreed graph facts. It can accept exact quoted support or retract the proposal in a deterministic changeset.
 
+### By document
+
+Proposals queue by the document their sentence goes to. A person can answer a whole
+document at once: read its sentences as one draft, then accept or retract all of them.
+
+- [`jazyk ratify`](../../frontends/cli.md#jazyk-ratify) lists the queue, prints one
+  document's draft, and answers it. In chat, `answer_diagnostic` takes `document` and
+  `decision` ([chat tools](../tools.md#chat-tools)).
+- The draft follows the document: section by section, and inside a section in the order
+  the proposals were made. The sentences land in the same order.
+- One document is one changeset, journaled as `ratify`. Every proposal ends as if it was
+  answered alone. When the store refuses the changeset, each proposal is answered on its
+  own.
+- A proposal that cannot land keeps its place in the queue, and the reply names the
+  reason: its old text no longer locates, or the store refuses the retract. The others
+  land.
+- A proposal with a reply in `handling` is left to its answer session.
+- An agent answers a document only on the person's explicit decision, like any other
+  question.
+
+Nothing waits for the queue. Commits, sessions, links, and generation go on with facts
+nobody ratified yet.
+
 ### Write the sentence by hand
 
 The owner may ignore the proposal and write the fact into the documents in their own
@@ -193,7 +216,7 @@ The proposal is a convenience, never the only door.
   ([convergence](../compilation.md#convergence)). Blocked goals never block
   convergence; they ride as counts.
 - `jazyk compile` prints `N blocked` in its board summary line; `jazyk status` shows
-  the board counts; `jazyk watch` prints one line when the goal opens and one when it
+  the board counts and how many proposals wait in how many documents; `jazyk watch` prints one line when the goal opens and one when it
   resolves; `jazyk explain g:ratify:<id>` says which commit produced the fact, what
   the proposal is, and where it lands ([CLI](../../frontends/cli.md)).
 - The GUI board shows a card in the compile column, blocked with the reason

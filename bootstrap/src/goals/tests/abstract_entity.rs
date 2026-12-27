@@ -39,6 +39,7 @@ fn repoint(id: &str, to: &str) -> Op {
         entities: Some(vec![to.into()]),
         edges: None,
         transition: None,
+        clear_transition: false,
 
         source: None,
         provenance: None,
@@ -275,6 +276,7 @@ fn reparent(id: &str, parent: &str) -> Op {
         parent: Some(parent.into()),
         set_attributes: None,
         add_attributes: Vec::new(),
+        remove_attributes: Vec::new(),
         provenance: None,
     }
 }
@@ -464,6 +466,7 @@ fn fan_out_gate_accepts_a_valid_grouping() {
             entities: Some(vec!["ent:cart-pricing".into(), "ent:pricing".into()]),
             edges: None,
             transition: None,
+            clear_transition: false,
 
             source: None,
             provenance: None,

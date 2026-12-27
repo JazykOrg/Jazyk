@@ -61,6 +61,7 @@ fn dual_write_rolls_back_prose_and_graph_when_a_later_operation_is_refused() {
                     entities: None,
                     edges: None,
                     transition: None,
+                    clear_transition: false,
                     source: None,
                     provenance: None,
                 },
@@ -181,6 +182,7 @@ fn an_answer_carrying_an_edit_writes_no_entity_changed() {
                 entities: None,
                 edges: None,
                 transition: None,
+                clear_transition: false,
 
                 source: Some(mention(
                     "docs/pay.md",
@@ -300,6 +302,7 @@ fn dual_write_absorbs_its_own_hashes_and_rolls_back_a_stale_edit() {
                 entities: None,
                 edges: None,
                 transition: None,
+                clear_transition: false,
 
                 source: Some(mention(
                     "docs/pay.md",
@@ -859,6 +862,7 @@ fn a_prose_edit_reanchors_each_overlapping_source_and_keeps_siblings() {
                 entities: None,
                 edges: None,
                 transition: None,
+                clear_transition: false,
                 source: None,
                 provenance: None,
             }],

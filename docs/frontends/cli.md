@@ -198,7 +198,7 @@ scheduler [batches](../compiler/reconciler.md#batching) ready goals; and
 [agent](../compiler/project-settings.md#acp), up to the profile's `max_sessions` at once
 ([concurrent work](../compiler/control-plane.md#concurrent-work)); the agent process
 lives for the run. `--sessions N` runs
-at most N sessions and stops with an honest `incomplete`, so a project advances one
+at most N sessions and stops with an honest verdict, so a project advances one
 batch at a time and any moment can be copied for a
 [snippet](../benchmark/benchmark.md#snippets-from-a-real-project). `--sessions 0`
 derives the board, parks every ready goal with the limit as the reason, and makes no
@@ -208,10 +208,13 @@ send some sessions to a different agent.
 
 `--select <path>` runs a [selected build](../compiler/compilation.md#selected-builds):
 only the goals in the selection run. The flag repeats. A path is a document or a
-folder; `<path>:<first>-<last>` selects lines of a document (one-based, inclusive).
+folder; `<path>:<first>-<last>` selects lines of a document (one-based, inclusive), and
+`<path>#<section>` a section with the sections under it. `--select change` selects the
+sections that [the change](../compiler/trace.md#the-change) touched, in every set.
 E.g.: `jazyk compile --select docs/orders.md --select docs/billing.md:12-40`.
 Selected paths choose the set like positional paths. A selected path that is not a
-document of the set, or a malformed range, is a usage error. The board summary
+document of the set, an unknown section, a malformed range, or a change that touched no
+section is a usage error. The board summary
 line names the selection (`compile (selection): 4 goals ...`), and goals outside it
 stay open.
 
@@ -233,14 +236,15 @@ compile: 27 goals (12 reconcile-section, 9 rejudge-pair, 6 retrace), 3 blocked
 gc burst: abstract-entity ent:order (54 > 50)
 ```
 
-- The verdict last, with its counts. `converged` when no mandatory goal of either
-  class is open or failed and the [checks](../compiler/compilation.md#checks) are
-  clean; the blocked and optional counts ride beside it. `incomplete` otherwise, with
-  the counts of open, failed, blocked, and optional goals. E.g.:
+- The verdict last, with its counts. `converged` when the graph reflects the documents
+  and no mandatory goal failed; the backlog, blocked, and optional counts ride beside it.
+  `incomplete` otherwise, with the counts of open, failed, blocked, and optional goals.
+  Judgment and restructuring a bounded run left open are the
+  [backlog](../compiler/compilation.md#convergence). E.g.:
 
 ```
-converged, 2 blocked, 1 optional advised
-incomplete: 3 open, 1 failed, 2 blocked, 5 optional advised
+converged, 12 backlog, 2 blocked, 1 optional advised
+incomplete: 15 open (12 backlog), 1 failed, 2 blocked, 5 optional advised
 ```
 
 Live trace:
@@ -274,11 +278,11 @@ persists the transcript; only the terminal rendering is quiet. After the build,
 An immediately repeated `jazyk compile` prints `compile: 0 goals` and the verdict, and
 makes no LLM call ([incremental builds](../compiler/compilation.md#incremental-builds)).
 
-Exit codes: `0` on `converged` (the blocked and optional counts do not change it),
-`1` on `incomplete` (an open or failed mandatory goal, parked work, or a failing
-check), `2` on a usage error (see [help](#help)).
+Exit codes: `0` on `converged` (the backlog, blocked, and optional counts do not change
+it), `1` on `incomplete` (a section the graph does not reflect yet, or a failed mandatory
+goal), `2` on a usage error (see [help](#help)).
 
-CLI compilation and release: CLI compilation and release commands build, check, or watch selected document sets and approve work when a release is required.
+CLI compilation and release: CLI compilation and release commands build, check, or watch selected document sets, ask an attached agent to compile, and approve generation.
 
 ### jazyk check
 
@@ -286,6 +290,22 @@ Compile, then exit non-zero if open [diagnostics](../compiler/model.md#node-kind
 severity `error` exist, the findings of the [checks](../compiler/compilation.md#checks)
 included. The CI gate. Exit `1` when the build ends `incomplete` or an open `error`
 diagnostic remains after it, `0` otherwise.
+
+#### Strict check
+
+`jazyk follow-ups --strict [--base REF] [--json]` checks the
+[change](../compiler/trace.md#the-change) instead. It runs no session, calls no model,
+and writes nothing, so it is free. `jazyk check --strict` is another name for it. Plain
+`jazyk check` compiles.
+
+- It prints the errors and warnings among the [follow-ups](../compiler/follow-ups.md) of
+  the change and exits `1` when there is one. It exits `0` otherwise.
+- A follow-up that was open [before the
+  change](../compiler/follow-ups.md#reading-follow-ups) does not count.
+- `--base` names the branch or commit to compare with, e.g. the target branch of a
+  review. A CI checkout needs the history back to it.
+- It does not ask for a current graph. A project that compiles rarely can use it.
+- A follow-up someone [dismissed](../compiler/follow-ups.md#dismissing) does not count.
 
 ### jazyk watch
 
@@ -327,7 +347,9 @@ Blocked goals print with their reason (an unanswered prompt, a ratification prop
 gated release), so the notice says what a human owes. The text notice lists at most
 five ready goals and three blocked ones, the goals blocked on a human before the gated
 ones, and counts the rest (`... and N more ready`, `... and N more blocked`); the JSON
-notice carries every goal. E.g.:
+notice carries every goal. In `manual` [mode](../compiler/control-plane.md#modes-and-releases)
+changed text that nobody asked to have compiled is one line with its count
+([below](#changed-text-nobody-asked-for)). E.g.:
 
 ```
 jazyk: 3 goals ready, 1 blocked
@@ -351,48 +373,89 @@ This is the external agent's trigger, in two shapes:
 `watch` is the same trigger wired to the internal loop instead; the notice an agent
 reads is the goal batch the internal loop would run.
 
-In `manual` [mode](../compiler/control-plane.md#modes-and-releases), gated goals print
+In `manual` mode the gated goals of the
+[generate stage](../compiler/control-plane.md#the-generate-release) print
 as "awaiting release" instead of prompting the agent to begin, and the notice fires
-again when the release lands. `--once` waits for a goal that is actually claimable,
-so a released click is what makes it exit.
+again when the release lands. `--once` waits for a goal that prompts,
+so a click on the release is what makes it exit.
+
+#### Changed text nobody asked for
+
+An agent may [compile whenever it wants](../compiler/control-plane.md#compiling-needs-no-approval).
+A monitor only decides what wakes it. In `manual` mode changed text wakes nobody until somebody
+asks, with [`jazyk release compile`](#jazyk-release) or in the GUI:
+
+- The notice counts the changed sections in one line and says that `begin_goals` takes them at
+  any time.
+- They do not end `--once`. While they wait, the
+  [backlog](../compiler/compilation.md#convergence) prompts nobody and does not end it either,
+  because it judges a graph that the text has yet to reach.
+
+E.g.:
+
+```
+jazyk: 0 goals ready, 0 blocked
+  3 changed sections to compile when you want (begin_goals takes them at any time)
+```
+
+`--json` carries the same count as `unasked`.
 
 ### jazyk release
 
-`jazyk release [compile|generate]` records a
-[release](../compiler/control-plane.md#modes-and-releases): approve the pending changes
-for the named stage (both when unnamed) without running anything. The watchers wake,
+`jazyk release [compile|generate] [--select <path>]` records a
+[release](../compiler/control-plane.md#modes-and-releases) for the named stage (both when
+unnamed) without running anything. The watchers wake,
 whichever worker is attached does the work. This is the scriptable form of the GUI's
-release button. An explicit `jazyk compile` or `jazyk gen` is itself a release for
-its stage: a typed command is an approval. The generate stage covers
-[binding](../consumers/bind.md#when-binding-runs) too, and it journals any pending
-document edit before approving the generation, so an edit saved since the last build
-does not re-gate the release one command later; decompilation releases through
-[`jazyk decompile`](#jazyk-decompile), never through `release`.
+release button.
 
-The output says what the release did: how many gated goals it approved, how many
-goals are ready now per stage (compile, bind, generate), and a `next:` line naming the
-command that runs them. In `auto` mode nothing is gated and the line says so. E.g.:
+- `compile` asks an attached agent to read the changed text. It
+  [approves nothing](../compiler/control-plane.md#compiling-needs-no-approval): `jazyk compile`
+  and an agent's `begin_goals` need no release. Without an attached agent it only leaves the
+  request on file.
+- `generate` approves the pending work of the
+  [generate stage](../compiler/control-plane.md#the-generate-release). An explicit `jazyk gen`
+  is itself that release: a typed command is an approval. The stage covers
+  [binding](../consumers/bind.md#when-binding-runs) too, and it journals any pending
+  document edit before approving the generation, so an edit saved since the last build
+  does not re-gate the release one command later. Decompilation releases through
+  [`jazyk decompile`](#jazyk-decompile), never through `release`.
+
+The output says what the release did: how many changed sections it asks for, how many gated
+goals it approved, how many goals are ready now per stage (compile, bind, generate), and a
+`next:` line naming the command that runs them. When nothing waited for a release, as always
+in `auto` mode, a line says so. E.g.:
 
 ```
 jazyk: released generate: 73 gated goal(s) approved; ready now: 63 compile, 0 bind, 0 generate
 next: `jazyk compile` runs the compile goals (or an attached worker claims them)
 ```
 
-Exit `0`; `2` when the stage is not `compile` or `generate`.
+`--select` asks for a part of the documents, written as for
+[`jazyk compile`](#jazyk-compile). It goes with the `compile` stage alone.
+
+Exit `0`; `2` when the stage is not `compile` or `generate`, or the selection names nothing.
 
 ### jazyk answer
 
-`jazyk answer <diagnostic|goal> [--option N | --text "..."]` answers one prompted
+`jazyk answer [diagnostic|goal] [--option N | --text "..."]` answers one prompted
 diagnostic from the terminal: the scriptable form of the LSP code action, the GUI
 questions panel, and chat's `answer_diagnostic`
 ([answers](../compiler/model/diagnostic.md#answers)). The argument is a diagnostic id
 (`diag:ratification-pending-6`), a `ratify` goal (`g:ratify:ent:funds`, resolved to
 its proposal), or an `answer` goal (`g:answer:diag:decision-2`).
 
-- Without `--option` or `--text`: print the question, its options numbered from 0
-  (`edit` options with their document and replacement text, `answer` options with
-  their label), and whether freeform is accepted, then exit 1. Nothing is written.
-  Both together, or an `--option` that is not a whole number, is a usage error.
+- Without an argument: list what a person can answer one at a time, i.e. the questions, the
+  [suggestions](../compiler/authority.md), and the invented choices. Each comes with its id,
+  what it is about, and why it is asked. The last line counts the ratification proposals,
+  which [`jazyk ratify`](#jazyk-ratify) lists. Exit `0`.
+- Without `--set` the argument is looked up in every document set. A name that more than
+  one set holds needs `--set`, exit `2`.
+- Without `--option` or `--text`: print the question, why it is asked, its options
+  numbered from 0, and whether freeform is accepted, then exit 1. Nothing is written.
+  An option that edits a document shows the sentences that go with `-` and the ones that
+  come with `+`. An option that starts a model session says so.
+- `--option` and `--text` together, or an `--option` that is not a whole number, is a
+  usage error.
 - `--option N`: choose one option. An `edit` option applies as a dual write, with the
   fact changes its rewrite implies
   ([answers](../compiler/model/diagnostic.md#answers)), and resolves the diagnostic in
@@ -400,11 +463,15 @@ its proposal), or an `answer` goal (`g:answer:diag:decision-2`).
   on a ratification proposal it is the
   accept ([the human path](../compiler/goals/ratify.md#the-human-path)) and the fact's
   provenance flips to `quote`. The retract option of a ratification proposal is
-  deterministic too. Any other option records `handling` and runs an
-  [answer session](./acp.md#answer-sessions) in the foreground, printing its outcome.
+  deterministic too, and so are both options of a
+  [suggestion](../compiler/authority.md#suggestions). Any other option records `handling`
+  and runs an [answer session](./acp.md#answer-sessions) in the foreground, printing its
+  outcome.
 - `--text "..."`: instructions for the agent, including on a ratification proposal.
   It records `handling` and runs the answer session. It never inserts the reply
-  directly into a document.
+  directly into a document. A reply to a
+  [`question`](../compiler/trace.md#questions-in-sync) is only recorded: no session starts,
+  and the next agent finds it in its [follow-ups](#jazyk-follow-ups).
 
 E.g.:
 
@@ -412,16 +479,65 @@ E.g.:
 $ jazyk answer g:ratify:ent:funds
 diag:ratification-pending-6  ratification-pending on ent:funds
   Should docs/checkout.md state it? "Funds: Funds gathers ..."
-  0  Insert into docs/checkout.md /checkout (edit)
-  1  Retract (answer)
-  freeform accepted: --text "..."
+  why: The gift card balance and the card payment are used together.
+  0  Insert into docs/checkout.md /checkout
+     + Funds gathers the gift card balance and the card payment of one order.
+  1  Retract
+  --text "..." tells an agent what to do instead (starts a model session)
 $ jazyk answer g:ratify:ent:funds --option 0
 jazyk: applied: the sentence landed in docs/checkout.md and the fact is quoted from it
+$ jazyk answer diag:doc-suggestion-tbhj
+diag:doc-suggestion-tbhj  doc-suggestion on docs/product.md#/shop/payments
+  Change docs/product.md#/shop/payments this way?
+  why: The section says 14 days, and the new section on refunds says 30.
+  0  Change the text
+     - A payment can be returned for 14 days.
+     + [Refunds](#refunds) says how long a payment can be returned.
+  1  Leave the document as it is
 ```
 
 Exit codes: `0` when the answer landed (or the answer session handled it), `1` when
 nothing was written (no reply given, an unknown or already answered diagnostic, a
 refused retract with its reason, a failed answer session), `2` on a usage error.
+
+### jazyk ratify
+
+`jazyk ratify [document...] [--accept | --retract] [--set ID] [--json]` works the
+[ratification proposals](../compiler/goals/ratify.md#by-document) by document.
+
+- Without a document it prints one line per document with its open proposals, the longest
+  list first.
+- With documents it prints their proposals: the id, what each is about, the section, and
+  the sentence. Nothing is written.
+- `--accept` lands every sentence in its document and quotes the facts from them.
+  `--retract` withdraws the facts instead. Either needs a document, since nobody reads a
+  whole project as one draft. Both together are a usage error.
+- A proposal that cannot land is printed with its reason and stays open. The others land.
+- A proposal with no section to go to is listed last, with the
+  [`jazyk answer`](#jazyk-answer) that answers it.
+- `--json` prints one object. Without a document it is `{documents, unplaced?}`: each entry
+  has `document`, `proposals`, and the number of `criteria`, `requirements`, and `entities`
+  they cover, and `unplaced` lists the ids without a section. With documents each entry
+  has `document` and `proposals`: `id`, `subjects`, `section`, `sentence`, the text it
+  `replaces`, and `handling` when an answer session has it. With a decision each entry is
+  the reply of [`answer_diagnostic`](../compiler/tools.md#chat-tools).
+
+E.g.:
+
+```
+$ jazyk ratify
+docs/orders.md     31 proposals (24 criteria, 5 requirements, 2 entities)
+docs/checkout.md   4 proposals (4 criteria)
+$ jazyk ratify docs/checkout.md
+diag:ratification-pending-6  crit:funds-1  docs/checkout.md#/checkout
+  A checkout with too little credit shows the missing amount.
+...
+$ jazyk ratify docs/checkout.md --accept
+docs/checkout.md: 4 accepted
+```
+
+Exit codes: `0` when nothing was asked or every proposal of the named documents was
+answered, `1` when one stayed open or a document has none, `2` on a usage error.
 
 ### jazyk status
 
@@ -429,18 +545,36 @@ refused retract with its reason, a failed answer session), `2` on a usage error.
 last line names the project's [log directory](../compiler/jazyk-folder.md#logs).
 
 Without `--set` it is the aggregate read over every
-[document set](../compiler/document-sets.md#cli-and-lsp): one line per set with its
-name, its state (`clean`, `dirty`, or `empty`), the generation, the last verdict
-(`none` before the first build), and the board counts (open, ready, blocked, parked,
-failed), then one indented `warning:` line per selection that matches no file. A
-project without sets says so and names `jazyk sets add`. `--json` prints the
+[document set](../compiler/document-sets.md#cli-and-lsp): one line per set, then one
+indented `warning:` line per selection that matches no file. The
+[meters](#meters) of the project follow. A set's line has its name, then:
+
+- its [state](../compiler/document-sets.md#dirty-state-and-execution) (`clean`, `backlog`,
+  `dirty`, or `empty`), the generation, and the last verdict. `backlog` means that every
+  section is read and only judgment or restructuring is left. Before the first build it
+  says `not compiled` instead, and that a compile is optional. The
+  [loop](./agent-workflows.md#the-loop) needs none. A fresh clone or worktree of a
+  compiled project says `holds a graph, no build here yet`: the graph travels with git,
+  and the record of a build is local.
+- the board counts that are not zero: goals `to compile`, i.e. changed sections nobody
+  read yet, other goals `ready`,
+  goals `waiting` for other goals, goals `on request` that
+  [`jazyk release generate`](#jazyk-release) or their own command starts, goals
+  `for a person`, and the ones `parked` and `failed`.
+
+A project without sets says so and names `jazyk sets add`. `--json` prints the
 [sets summary](../compiler/document-sets.md#cli-and-lsp) instead, the same object
-`jazyk sets list` prints. E.g.:
+`jazyk sets list` prints, with the meters under `meters`. E.g.:
 
 ```
-Documents: clean, generation 32, verdict converged; 0 open, 0 ready, 33 blocked, 0 parked, 0 failed
-Orders: dirty, generation 4, verdict none; 12 open, 12 ready, 0 blocked, 0 parked, 0 failed
+Documents: backlog, generation 32, verdict converged; 11 ready, 31 on request (`jazyk release generate`), 2 for a person
+Orders: not compiled (optional: `jazyk compile` starts model sessions); 12 to compile
   warning: No files match docs/orders/**/*.md
+extraction: 96% (185 of 193 sections)
+links: 41 current, 3 to review, 1 broken
+backlog: 11 to judge, and 6 optional
+waits on a person: 12 proposals in 3 documents, 2 questions
+follow-ups: 1 error, 4 warnings, 9 info (`jazyk follow-ups --all`)
 ```
 
 A set whose store is newer than this Jazyk is one line with its `store-newer` refusal
@@ -463,12 +597,10 @@ store at the working directory. The lines, in order:
   ([pairs](../compiler/reconciler.md#pairs)). The board is derived from disk the same
   way `compile` derives it, so on a tree with pending edits `status` shows the goals
   the next build will run,
-- [coverage](../compiler/compilation.md#coverage) percentage,
+- the [meters](#meters) of the set,
 - the [interaction coverage](../consumers/gen.md#coverage-as-a-graph-query) count of
   entities with no interaction evidence,
 - open diagnostics by severity, ratification proposals excluded,
-- the ratification proposals awaiting an answer, as one count, when any stand
-  ([ratification proposals](../compiler/model/diagnostic.md#ratification-proposals)),
 - the medium warning, when the ledger's medium and the recorded run commands disagree
   ([the medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)),
 - the shape line: the entity count per depth of the containment tree (the
@@ -486,10 +618,10 @@ store at the working directory. The lines, in order:
 - the [unclaimed report](../consumers/bind.md#the-unclaimed-report): deliverable
   files no binding names,
 - `next:` lines, one per owed action, naming the command that moves the board: the
-  first build when none has run, the goals blocked on a human with the `answer`
+  first build when none has run and there is no graph, the goals blocked on a human with the `answer`
   command for the first of them, the ready goals with the command that runs them
-  (`compile` for graph goals, `gen` and `test` for ledger goals), the gated goals
-  with the `release` that approves them, the failed goals with the `explain` that
+  (`compile` for graph goals, `gen` and `test` for ledger goals), the gated goals of the
+  generate stage with the `release` that approves them, the failed goals with the `explain` that
   shows the reason. With nothing owed the line says the graph reflects the docs, or
   points at `explain` when open goals all wait on something.
 
@@ -499,10 +631,12 @@ E.g.:
 store: version 2, generation 413
 verdict: converged, 2 blocked, 1 optional advised
 board: 0 open (0 compile, 0 gc), 2 blocked, 0 parked, 0 failed, 1 optional
-coverage: 96% (185 of 193 sections)
+extraction: 96% (185 of 193 sections)
+links: 41 current, 3 to review, 1 broken
+waits on a person: 12 proposals in 3 documents, 2 questions
+follow-ups: 1 error, 4 warnings, 9 info (`jazyk follow-ups --all`)
 entities with no interaction evidence: 3
 diagnostics: 1 error, 4 warnings
-proposals: 12 await ratification (`jazyk answer` lists them)
 shape: 3 / 11 / 42 nodes per depth; fan-out 2-9: 12, 10-15: 2, over 15: 0
 cost: 41 sessions, 310k tokens (78% reconcile-section)
 unattached: 3 file(s), 120 line(s) (worst cart at 0.32)
@@ -514,10 +648,47 @@ next: 2 goal(s) wait on a human: `jazyk answer g:ratify:ent:funds` lists the opt
 ```
 
 `--json` prints one JSON object with the same fields (`root`, `out`, `version`,
-`generation`, `verdict`, `board` with its counts including `ready` and `gated`,
-`coverage`, `entitiesWithoutInteractionEvidence`, `diagnostics`, `medium`, `shape`,
+`generation`, `verdict`, `board` with its counts including `ready`, `gated`, and `unread`,
+`coverage`, `meters`, `entitiesWithoutInteractionEvidence`, `diagnostics`, `medium`, `shape`,
 `cost`, `unattached`, `unclaimed`,
 `next`) for scripts. Exit `0`.
+
+#### Meters
+
+The meters say how far each part of the project is, without starting work:
+
+- `extraction`: the share of sections the graph reflects
+  ([coverage](../compiler/compilation.md#coverage)).
+- `links`: the [trace](../compiler/trace.md) links that are current, those to review,
+  those broken because they name something gone, and those on a suggestion nobody
+  answered. A link is to review when its text changed. One whose code alone changed asks
+  nobody for anything and counts as current ([status](../compiler/trace.md#status)). A
+  ledger row counts as a link, unless a link repeats it or its sentence is gone with
+  nothing left to do ([existing bindings](../compiler/trace.md#existing-bindings)). Left
+  out while the project has none.
+- `backlog`: the open goals of the compiler beside the text, by what is left to do: to judge
+  ([background](../compiler/follow-ups.md#background)) and to restructure. The optional ones
+  come last and are not in these counts, e.g. advice at a soft limit. The set's line counts
+  the ones that can start under `ready`. Left out when empty.
+- `waits on a person`: the ratification proposals with the number of documents they
+  target ([`jazyk ratify`](#jazyk-ratify)), the open questions, and the text
+  [suggestions](../compiler/authority.md) for a person's documents
+  ([`jazyk answer`](#jazyk-answer)). Left out when empty.
+- `follow-ups`: the open [follow-ups](../compiler/follow-ups.md) of the whole project by
+  severity, whichever change opened them. Left out when there are none.
+
+The counts are the ones `jazyk follow-ups`, `jazyk trace`, and an agent's replies carry.
+In JSON a count of zero stays:
+
+```json
+{
+  "extraction": {"percent": 96, "covered": 185, "total": 193},
+  "links": {"current": 41, "review": 3, "broken": 1, "suggested": 0},
+  "backlog": {"judgment": 11, "restructuring": 0, "optional": 6},
+  "person": {"proposals": 12, "documents": 3, "questions": 2, "suggestions": 0},
+  "followUps": {"error": 1, "warning": 4, "info": 9}
+}
+```
 
 `jazyk status --costs` prints the cost report instead of the status lines: what the
 whole journal spent, so a change to a contract or a skill can be judged on cost as well
@@ -694,7 +865,7 @@ change records, and the graph. It makes no LLM call and writes nothing.
 g:retrace:view:usecase/holds  retrace, compile, mandatory, open
   change: view-member-gone req:orders-6 (deleted in g409, reason: duplicate)
   cause:  g409 mutation 2 via members
-  ready:  tier 2; waits for g:reconcile-section:docs/orders.md#/orders/holds (tier 1, same cone)
+  ready:  tier 2; waits for g:reconcile-section:docs/orders.md#/orders/holds, which it reads
   hints:  load view:usecase/holds; skill flow-views
 ```
 
@@ -721,6 +892,156 @@ ent:order: a change here opens
   failed.
 
 Exit codes: `0`; `1` when the goal or target is unknown.
+
+### jazyk trace
+
+`jazyk trace [path...] [--query TEXT] [--suggest] [--base REF] [--json]` prints what
+links documents and code ([trace tool](../compiler/trace.md#trace-tool)). A document or
+section shows the files and tests that implement it. A source file or folder shows the
+sections it is for. Without a path it shows the current
+[change](../compiler/trace.md#the-change). It calls no model and writes nothing.
+
+```
+$ jazyk trace src/calendar/reminder.go
+change against origin/main: 1 section, 0 source files
+
+src/calendar/reminder.go
+  part of ent:calendar
+  docs/calendar.md#/calendar/reminders  intent-changed  lnk:calendar-reminders-1f0c2a9b
+
+ent:calendar (Calendar)  src/calendar/**
+  stated in docs/architecture.md#/calendar
+
+follow-ups: 1 warning
+  warning  f:intent-changed:lnk:calendar-reminders-1f0c2a9b
+           docs/calendar.md#/calendar/reminders changed and its code did not: src/calendar/reminder.go
+           “Reminders fire ten minutes before the event starts.”
+           → change the code to match and link it again, or confirm this id when it already does what the text says
+```
+
+A test stands with its last result: `pass` with the day when Jazyk ran it, `reported pass`
+when an agent said so ([links](../compiler/trace.md#links)). A ledger row stands as `bound`
+before its requirement ([existing bindings](../compiler/trace.md#existing-bindings)).
+
+A component with open follow-ups shows how many it has and the command that lists them. They
+can be older than the change. Then the list of the change says `none from this change`.
+
+A follow-up with a `call` prints it as a command after `$`
+([what a follow-up is](../compiler/follow-ups.md#what-a-follow-up-is)). Below the list
+stand the command that links code, when an item without a command asks for a link, and the
+one that dismisses an item. The commands [`sync`](#jazyk-sync) and
+[`follow-ups`](#jazyk-follow-ups) print the same way.
+
+Paths are read from the folder the command runs in. Exit `0`, or `2` when a path names
+nothing.
+
+### jazyk sync
+
+`jazyk sync` records links and reports what the change left open
+([sync](../compiler/trace.md#sync)). Without options it only reports.
+
+- `--link INTENT=FILE[,FILE...]`: link a section, a document, a requirement, or a waiting
+  [suggestion](../compiler/authority.md#working-against-a-suggestion) to files. They join
+  what the link already names. Repeatable. A test file is recorded as a test, and `FILE::NAME` as one test in it. A
+  name that holds a comma goes into `--input`.
+- `--component COMPONENT=GLOB[,GLOB...]`: map a component to source paths. The component is
+  an entity, or the design section that describes it. Repeatable.
+- `--confirm change|ID|SECTION|FILE`: confirm the links whose text and code the change both
+  edited or whose text only moved, or one link, section, or follow-up, or every link of a
+  file ([confirming](../compiler/trace.md#confirming)). Repeatable.
+- `--unlink ID[=FILE,...]`: remove a link or a mapping, or only the named files, tests, or
+  paths of it. Repeatable.
+- `--ask INTENT=QUESTION`: leave a question about a section for a person
+  ([questions in sync](../compiler/trace.md#questions-in-sync)). Repeatable.
+- `--propose SECTION=TEXT`: suggest a text for a section of a document a person owns
+  ([suggestions](../compiler/authority.md#suggestions)). It would be added at the end of the
+  section. A text that replaces another goes into `--input`. Repeatable.
+- `--authored SECTION`: name a section you wrote in a document a person owns
+  ([edits by hand](../compiler/authority.md#edits-by-hand)). Repeatable.
+- `--input FILE`: the tool's arguments as YAML or JSON, for quotes, test results,
+  suggestions, and requirements. `-` reads standard input. It combines with the options
+  above. It takes all that the options take, so a script needs one call.
+- `--dry-run`: report what would be recorded and write nothing.
+- `--base REF`, `--json`.
+
+```
+$ jazyk sync --link 'docs/calendar.md#reminders=src/calendar/reminder.go' --confirm change
+recorded in .jazyk/, commit it with your change: 1 link, 1 confirmed
+confirmed: docs/calendar.md#/calendar/attendees
+new in ent:calendar: src/calendar/snooze.go
+change against origin/main: 2 sections, 5 source files
+follow-ups: 1 warning, 2 info
+  ...
+```
+
+An input file with a quote, a named test and its result, a component, and a suggested text:
+
+```yaml
+links:
+  - intent: docs/calendar.md#/calendar/attendees
+    quote: The editor expands each group into its members.
+    files: [src/calendar/attendees.go]
+    tests:
+      - {path: src/calendar/attendees_test.go, name: TestExpandGroups, result: pass}
+components:
+  - component: docs/architecture.md#/architecture/calendar
+    paths: [src/calendar/]
+suggestions:
+  - section: docs/calendar.md#/calendar/reminders
+    old_text: Reminders fire ten minutes before the event starts.
+    text: Reminders fire fifteen minutes before the event starts.
+    reason: The new default.
+confirm: change
+```
+
+The last lines name the sections of the change that the graph has not read
+([compiling the change](../compiler/trace.md#compiling-the-change)). A command cannot read them
+in the session of the agent that calls it, so it names both ways. E.g.:
+
+```
+not in the graph yet: docs/calendar.md#/calendar/reminders, docs/calendar.md#/calendar/attendees
+  an agent reads them itself with begin_goals {"select": ["change"]} on the jazyk MCP server
+  jazyk compile --select change starts a model session that does
+```
+
+Exit `0`. Exit `1` when an item was rejected; the valid ones are recorded. A usage error
+is `2`.
+
+### jazyk follow-ups
+
+`jazyk follow-ups [path] [--all] [--kind KIND[,KIND...]] [--severity LEVEL] [--strict]
+[--base REF] [--json]` lists what the change left open
+([reading follow-ups](../compiler/follow-ups.md#reading-follow-ups)). `--all` lists the
+whole project's. A path lists the ones about that document, file, or folder. Answers of a
+person that wait for an agent follow the list, wherever they stand. Questions and proposals
+that wait for a person get a line of their own. So does what the compiler has left, e.g.
+`left for the compiler, no part of this change: 2 sections to extract, 1 outdated fact`
+([background](../compiler/follow-ups.md#background)), and what the change itself left unread, as
+in [`jazyk sync`](#jazyk-sync). Exit `0` whatever it finds.
+With `--strict` it is the gate of a change ([strict check](#strict-check)). A list that a
+severity narrows says how many milder ones it left out, e.g. `follow-ups: only 3 milder
+ones` when nothing else is open.
+
+### jazyk dismiss
+
+`jazyk dismiss <follow-up> --reason TEXT` accepts one follow-up as it is, until what it
+is about changes, or closes an answer somebody acted on
+([dismissing](../compiler/follow-ups.md#dismissing)). `--undo`
+withdraws the decision and needs no reason. Exit `2` when no open follow-up has the id.
+
+```
+$ jazyk dismiss f:unmapped-code:tools --reason "Scripts for developers, no part of the product."
+dismissed: f:unmapped-code:tools
+recorded in .jazyk/, commit it with your change
+left in the change: nothing
+```
+
+### jazyk revert
+
+`jazyk revert <generation>` restores the nodes one conversational graph edit changed and
+prints the follow-ups that leaves ([undo](../compiler/follow-ups.md#undo)). `g42` and
+`42` name the same generation. A project with several sets needs `--set`. Exit `1` when
+the generation kept no copy.
 
 ### jazyk ripple
 
@@ -817,11 +1138,12 @@ matched, `1` when nothing did (the text form says so on stderr).
 
 `jazyk gen [entity...]` runs the built-in [generation](../consumers/gen.md) worker over
 the ledger goals: [`bind`](../compiler/goals/bind.md), [`generate`](../compiler/goals/generate.md),
-and [`verify`](../compiler/goals/verify.md) sit on the same board at tier 4. `bind` and
-`generate` are gated by the generate
-[release](../compiler/control-plane.md#modes-and-releases), and `jazyk gen` is that
+and [`verify`](../compiler/goals/verify.md) sit on the same board at tier 4. `bind`,
+`generate`, and [`derive-criteria`](../compiler/goals/derive-criteria.md) are gated by the generate
+[release](../compiler/control-plane.md#the-generate-release), and `jazyk gen` is that
 release. `verify` is not release-gated (verification writes nothing into the
-deliverable). It runs `generate` goals without an exhaustive binding phase first:
+deliverable). It writes the criteria its entities still lack, then runs `generate` goals
+without an exhaustive binding phase first:
 each entity's source and tests develop together in one bounded session. The coding
 agent chooses their order and reuses existing bindings. Implementation is written into the
 [deliverable](../compiler/project-settings.md#generation), within the set's `source`, and recorded as a
@@ -855,7 +1177,9 @@ filters; `--force` also reruns `verified` rows;
 status, and for a row that is not `verified` the reason and the repair the ledger
 names, e.g. `stale-test  the test file changed  rerun: jazyk test req:orders-6`)
 without running; `--audit` rebuilds the ledger from the artifact markers. Exit
-0 when every targeted row is `verified`, 1 otherwise.
+0 when every targeted row is `verified`, 1 otherwise. A requirement that a
+[link settles](../compiler/trace.md#what-a-link-settles) has no recorded test to run.
+`--list --force` shows it as `linked`.
 
 ### jazyk decompile
 
@@ -998,10 +1322,11 @@ nothing ([snippets](../benchmark/benchmark.md#snippets-from-a-real-project));
   a person types most at the top and what programs spawn at the bottom:
   - Start here: `init`, `setup`, `gui`, `sets`, `status`, `compile`, `benchmark`, and
     one line naming the [launcher's](#jazyk) choices, each a command.
-  - Actions on the project: `check`, `watch`, `gen`, `test`, `decompile`, `docsgen`,
-    `release`, `answer`, `spend`, `replay`, and the task commands `tasks`, `runs`,
-    `run`, `run-status`, `run-log`, `run-cancel`.
-  - Inspect: `preview`, `explain`, `ripple`, `context`, `query`, `viewer`.
+  - Actions on the project: `sync`, `check`, `watch`, `gen`, `test`, `decompile`,
+    `docsgen`, `release`, `answer`, `dismiss`, `revert`, `spend`, `replay`, and the task
+    commands `tasks`, `runs`, `run`, `run-status`, `run-log`, `run-cancel`.
+  - Inspect: `trace`, `follow-ups`, `preview`, `explain`, `ripple`, `context`, `query`,
+    `viewer`.
   - Run by IDEs and agents, not by hand: `mcp`, `acp`, `lsp`, `agent`, `monitor`.
 - `jazyk <command> --help` prints that command's usage: its arguments, the options it
   honors (only those), and its exit codes where they carry meaning. `jazyk help <command>`

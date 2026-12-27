@@ -75,9 +75,9 @@ removes the pair.
 
 ## Readiness
 
-- Tier 2: ready when no tier 0 or 1 goal is open or parked
-  ([readiness](../reconciler.md#readiness)). The entity's statements are final for this
-  build before they are read as a whole.
+- Tier 2: ready when the sections that mention the entity, and those its requirements
+  come from, are extracted ([sources of a goal](../reconciler.md#sources-of-a-goal)). Its
+  statements reflect their sections before they are read as a whole.
 - Locality is the node neighborhood ([batching](../reconciler.md#batching)): the
   entity's review batches with the `rejudge-pair` goals on its requirements and with
   the reviews of entities sharing requirements or relationships; pairs come first in
@@ -111,7 +111,9 @@ evidence:
 ```
 
 The harness validates the claim over the store plus what the session has staged, and
-refuses a false one naming the rule:
+refuses a false one naming the rule. An entry is due for what the hints listed when the batch
+opened. What another commit brought in since then needs none. An agent with two open batches
+once filed its findings in one of them, and the other one then asked for 38 verdicts on them.
 
 - `definition` is `current` or `refreshed` (`bad-evidence` when absent). `refreshed`
   requires an `update_entity` with `definition` on the target staged in this session;

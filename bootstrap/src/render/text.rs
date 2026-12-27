@@ -235,10 +235,43 @@ pub(super) fn link_suffix(id: &str) -> String {
     format!(" {}", card_link(id))
 }
 
+// The paths a component owns, one line each under its name. A whole folder reads as the
+// folder. A doubled mark, e.g. `**` or `__`, would style the label, so its two halves
+// stand apart. Mirrors docs/compiler/diagrams.md#the-emitters.
+pub(super) fn path_lines(paths: &[String]) -> String {
+    let shown = crate::limits::DIAGRAM_COMPONENT_PATHS;
+    let mut out = String::new();
+    for path in paths.iter().take(shown) {
+        out.push_str("\\n");
+        let mut last = None;
+        for c in path.strip_suffix("**").unwrap_or(path).chars() {
+            if last == Some(c) && matches!(c, '*' | '_' | '/' | '-' | '~' | '.' | '"') {
+                out.push(INERT);
+            }
+            out.push(c);
+            last = Some(c);
+        }
+    }
+    if paths.len() > shown {
+        out.push_str(&format!("\\n+{} more", paths.len() - shown));
+    }
+    out
+}
+
 // `keyword "Name" as alias [<<stereotype>>] [[card link]]`
 pub(super) fn declare(scene: &Scene, keyword: &str, id: &str, stereotype: bool) -> String {
+    declare_as(scene, keyword, id, stereotype, &scene.entity(id).name)
+}
+
+pub(super) fn declare_as(
+    scene: &Scene,
+    keyword: &str,
+    id: &str,
+    stereotype: bool,
+    label: &str,
+) -> String {
     let e = scene.entity(id);
-    let mut line = format!("{} {} as {}", keyword, quoted(&e.name), alias_of(id));
+    let mut line = format!("{} {} as {}", keyword, quoted(label), alias_of(id));
     // The stereotype rides on the element unless it is the keyword it became (a
     // «component» drawn as `component` says nothing twice). Mirrors
     // docs/compiler/diagrams.md#the-emitters.

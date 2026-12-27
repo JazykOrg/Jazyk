@@ -118,6 +118,9 @@ pub const LOOKALIKE_DISTINCTIVE_HOLDERS: usize = 3;
 
 // Session budgets. Mirrors docs/compiler/sessions.md#budgets.
 pub const SESSION_ROUNDS: u32 = 24;
+// A benchmark conversation reads and edits files as well, often one call a round.
+// Mirrors docs/benchmark/cases.md#conversation-cases.
+pub const CONVERSATION_CASE_ROUNDS: u32 = 2 * SESSION_ROUNDS;
 // The embedded agent's flat runaway stop, in model round-trips (one may carry
 // several tool calls). `JAZYK_AGENT_MAX_ROUNDS` overrides.
 pub const AGENT_MAX_ROUNDS: u32 = 512;
@@ -162,6 +165,23 @@ pub const GRAPH_FINISH_REMINDERS: u32 = 3;
 pub const GOAL_ATTEMPTS: u32 = 4;
 pub const ROUNDS_PER_SECTION: u32 = 8;
 pub const SKILLS_PER_SESSION: usize = 9;
+// What a small batch of a conversation holds at most: sentences the graph lacks, sections,
+// and characters of its goals. Mirrors docs/frontends/mcp.md#a-small-batch.
+pub const SMALL_BATCH_SENTENCES: usize = 40;
+pub const SMALL_BATCH_SECTIONS: usize = 12;
+pub const SMALL_BATCH_CHARS: usize = 24_000;
+
+// The other unread sentences up to which a change reads a section whole, not only its own
+// sentences there. Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
+pub const READ_ALONG_SENTENCES: usize = 5;
+
+// The problems a refused `done` names, each with its repair. The others are counted.
+// Mirrors docs/compiler/sessions.md#commit.
+pub const PROBLEMS_IN_REFUSAL: usize = 12;
+
+// The entities a search lists in a batch of a conversation when nothing matches a name.
+// Mirrors docs/compiler/tools.md#read-tools.
+pub const NAMES_OF_A_MISS: usize = 200;
 // The most derive-criteria goals one batch packs: each lists several requirements
 // with their source sections and grows the changeset's mutation budget.
 // Mirrors docs/compiler/reconciler.md#batching.
@@ -196,6 +216,9 @@ pub const ALIGN_SPLIT_COVERAGE: f64 = 0.6;
 // The candidates kept per relocated anchor, by descending similarity: what the
 // place-anchors session sees (`alignment-candidates`).
 pub const ALIGN_CANDIDATES: usize = 3;
+// The telling words of a quote whose sentence moves its anchor without a question
+// (`alignment-telling-words`). A shorter one can stand anywhere by chance.
+pub const ALIGN_TELLING_WORDS: usize = 3;
 // Current original-section evidence in a structured MCP opening.
 pub const ALIGN_ORIGINAL_SECTION_EXCERPT_LINES: usize = 7;
 pub const ALIGN_ORIGINAL_SECTION_EXCERPT_BYTES: usize = 1024;
@@ -236,10 +259,42 @@ pub const DIAGRAM_OBJECT_HARD: usize = 7;
 pub const DIAGRAM_DRIFT_SOFT_DENOMINATOR: usize = 5;
 
 pub const DIAGRAM_COMMUNICATION_PARTICIPANTS: usize = 3;
+// The source paths a component draws under its name.
+// Mirrors docs/compiler/diagrams.md#the-emitters.
+pub const DIAGRAM_COMPONENT_PATHS: usize = 3;
 
 // Persisted changesets unlock on inactivity, but retain their staged data.
 pub const OPEN_WORK_TTL_SECS: u64 = 120;
 pub const OPEN_WORK_HEARTBEAT_SECS: u64 = 30;
+
+// Conversational edits whose previous nodes stay under `local/undo/`, and how many
+// follow-ups a reply and one page of the list carry.
+// Mirrors docs/compiler/graph.md#budgets-and-thresholds.
+pub const UNDO_COMMITS: usize = 50;
+pub const FOLLOW_UPS_IN_REPLY: usize = 8;
+pub const FOLLOW_UPS_PER_PAGE: usize = 20;
+// The sections of the change a reply names that the graph has not read.
+// Mirrors docs/compiler/trace.md#compiling-the-change.
+pub const UNREAD_IN_REPLY: usize = 10;
+// The characters of the goals a whole board lists.
+pub const BOARD_CHARS: usize = 100_000;
+// The documents that a commit in a conversation names beside the ones of its batch.
+// Mirrors docs/frontends/mcp.md#what-a-commit-writes.
+pub const TOOK_IN_NAMES: usize = 10;
+// The opened goals a `done` reply names one by one; more are counted by kind.
+pub const OPENED_IN_REPLY: usize = 5;
+
+// What one `trace` reply lists, the requirements it names per section of a longer
+// listing, and the commits of a document or a file it reads for candidates.
+// Mirrors docs/compiler/graph.md#budgets-and-thresholds.
+pub const TRACE_SECTIONS: usize = 20;
+pub const TRACE_MATCHES: usize = 8;
+pub const TRACE_FILES: usize = 20;
+pub const TRACE_REQUIREMENTS: usize = 5;
+pub const HISTORY_COMMITS: usize = 40;
+// How far back the text counts that no code followed yet. Mirrors
+// docs/compiler/trace.md#waiting-text.
+pub const WAITING_COMMITS: usize = 20;
 
 #[cfg(test)]
 mod tests {

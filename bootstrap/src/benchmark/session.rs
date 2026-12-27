@@ -121,6 +121,17 @@ pub fn case_session_batch(
     }
 }
 
+// The full exchange, kept beside the scores: a failed check is diagnosed from what the
+// model saw and said. Mirrors docs/benchmark/benchmark.md#running-a-subset.
+pub(super) fn write_transcript(path: Option<&std::path::Path>, history: &[serde_json::Value]) {
+    let Some(path) = path else { return };
+    if let Some(dir) = path.parent() {
+        crate::vfs::create_dir_all(dir).ok();
+    }
+    let text = serde_json::to_string_pretty(history).unwrap_or_default();
+    crate::vfs::write(path, text).ok();
+}
+
 pub(super) fn run_case_turn(
     llm: &Llm,
     snapshot: Store,
@@ -219,18 +230,7 @@ pub(super) fn run_case_turn(
             }
         }
     };
-    // The full exchange, kept beside the scores: a failed check is diagnosed from
-    // what the model saw and said. Mirrors docs/benchmark/benchmark.md#running-a-subset.
-    if let Some(path) = transcript {
-        if let Some(dir) = path.parent() {
-            crate::vfs::create_dir_all(dir).ok();
-        }
-        crate::vfs::write(
-            path,
-            serde_json::to_string_pretty(&history).unwrap_or_default(),
-        )
-        .ok();
-    }
+    write_transcript(transcript, &history);
     let commit = s.commit(rounds.get(), Some(0));
     (std::mem::take(&mut s.staged), rounds.get(), failed, commit)
 }

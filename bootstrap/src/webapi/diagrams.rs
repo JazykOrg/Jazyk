@@ -46,7 +46,10 @@ pub fn edit(proj: &Project, out: &Path, body: &Value) -> Result<Value, super::Re
         return Err((400, "A human decision note is required".into()));
     }
     let server = McpServer::new(proj.clone(), out.into(), vec!["chat".into()], true);
-    let reply = server.commit_graph_edits(&[(tool.into(), args.clone())]);
+    let reply = server.commit_graph_edits(
+        &[(tool.into(), args.clone())],
+        crate::store::EditPolicy::Gated,
+    );
     if !reply["error"].is_null() {
         let status = if reply["error"]["rule"] == "area-moved" {
             409

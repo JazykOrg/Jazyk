@@ -9,6 +9,7 @@ mod cases;
 mod checks;
 #[cfg(test)]
 mod checks_tests;
+mod conversation;
 mod results;
 mod run;
 mod sandbox;
@@ -18,6 +19,7 @@ mod tests;
 
 pub use cases::*;
 pub use checks::*;
+pub use conversation::*;
 pub use results::*;
 pub use run::*;
 pub use sandbox::*;

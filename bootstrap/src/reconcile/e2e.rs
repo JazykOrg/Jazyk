@@ -632,6 +632,36 @@ impl ScriptedRunner {
         );
     }
 
+    // One criterion per requirement the goal lists, naming the case that shows it.
+    fn derive_criteria(&self, server: &McpServer, batch: &str, snapshot: &Store, goal: &Goal) {
+        let listed: Vec<String> = ["none", "revised"]
+            .iter()
+            .flat_map(|key| str_list(&goal.change[*key]))
+            .collect();
+        let mut judged = Vec::new();
+        for rid in &listed {
+            let statement = &snapshot.graph.requirements[rid].statement;
+            let reply = self.call(
+                server,
+                batch,
+                "upsert_criterion",
+                json!({
+                    "requirement": rid,
+                    "kind": "positive",
+                    "statement": format!("A run that exercises it shows that {}", statement),
+                    "provenance": {"derived": {"from": [rid], "reasoning": "the plain case of the statement"}},
+                }),
+            );
+            judged.push(json!({"id": rid, "criteria": [reply["id"]], "verdict": "complete"}));
+        }
+        self.call(
+            server,
+            batch,
+            "mark_goal_done",
+            json!({"goal": goal.id, "justification": "Each requirement carries the case that shows it.", "evidence": {"requirements": judged}}),
+        );
+    }
+
     // The fan-out variant: group the level's children by the heading of the section
     // that first mentions each, one grouping per heading, named after it
     // (docs/compiler/goals/abstract-entity.md#the-fan-out-variant).
@@ -889,6 +919,7 @@ impl SessionRunner for ScriptedRunner {
                     "The two names share a word and nothing else; their statements are about different things.",
                 ),
                 "place-anchors" => self.place_anchors(&server, &batch.id, goal),
+                "derive-criteria" => self.derive_criteria(&server, &batch.id, &snapshot, goal),
                 "abstract-entity" => self.abstract_entity(&server, &batch.id, &snapshot, goal),
                 "split-view" => self.split_view(&server, &batch.id, &snapshot, goal),
                 other => panic!("the script has no step for a {} goal: {:?}", other, goal),
@@ -995,11 +1026,11 @@ fn example_copy(example: &str, label: &str) -> (PathBuf, Project) {
     (dir, project)
 }
 
-fn f1_copy(label: &str) -> (PathBuf, Project) {
+pub(super) fn f1_copy(label: &str) -> (PathBuf, Project) {
     example_copy("f1", label)
 }
 
-fn capture() -> (Trace, Arc<Mutex<Vec<TraceEvent>>>) {
+pub(super) fn capture() -> (Trace, Arc<Mutex<Vec<TraceEvent>>>) {
     let events: Arc<Mutex<Vec<TraceEvent>>> = Default::default();
     let sink = events.clone();
     let trace = Trace::to_sink(
@@ -1011,7 +1042,10 @@ fn capture() -> (Trace, Arc<Mutex<Vec<TraceEvent>>>) {
 }
 
 // One build as `jazyk compile` runs it, under the build lease, with the given runner.
-fn build(project: &Project, runner: &dyn SessionRunner) -> (super::BuildReport, Vec<TraceEvent>) {
+pub(super) fn build(
+    project: &Project,
+    runner: &dyn SessionRunner,
+) -> (super::BuildReport, Vec<TraceEvent>) {
     let (trace, events) = capture();
     let guard = begin_internal_build(project, &project.out, "compile").expect("the build lease");
     let report = super::compile_under(project, &project.out, &trace, None, runner, guard);
@@ -1381,9 +1415,9 @@ fn editing_one_sentence_of_f1_reconciles_only_its_section_and_keeps_the_other_id
     assert_clean_build(&report, &events);
     assert!(report.sessions >= 1, "{:?}", report);
 
-    // The dirty set: the board opens with work on the edited section alone, the
-    // document's anchor placement (tier 0) and the section's reconcile goal, and
-    // every batch the build ran holds one of the two kinds or the judgment they open.
+    // The dirty set: the board opens with the reconcile goal of the edited section alone.
+    // An edit in place leaves no anchor to place. Every other batch the build ran holds
+    // the judgment that goal opens.
     let opening = events
         .iter()
         .find_map(|e| match e {
@@ -1391,16 +1425,7 @@ fn editing_one_sentence_of_f1_reconciles_only_its_section_and_keeps_the_other_id
             _ => None,
         })
         .expect("a board event");
-    assert_eq!(opening.0, 2, "{:?}", opening);
-    assert_eq!(
-        opening.1,
-        vec![
-            ("place-anchors".to_string(), 1),
-            ("reconcile-section".to_string(), 1)
-        ],
-        "{:?}",
-        opening
-    );
+    assert_eq!(opening, (1, vec![("reconcile-section".to_string(), 1)]));
     let batches: Vec<Vec<Value>> = events
         .iter()
         .filter_map(|e| match e {
@@ -1409,16 +1434,14 @@ fn editing_one_sentence_of_f1_reconciles_only_its_section_and_keeps_the_other_id
         })
         .collect();
     assert_eq!(batches.len() as u32, report.sessions);
-    for g in batches.iter().take(2).flatten() {
-        let kind = g["kind"].as_str().unwrap();
-        let target = g["target"].as_str().unwrap();
-        assert!(
-            (kind == "reconcile-section" && target == "docs/system.md#/shop/customer")
-                || (kind == "place-anchors" && target == "docs/system.md"),
-            "{:?}",
-            batches
-        );
-    }
+    let first: Vec<_> = (batches[0].iter())
+        .map(|g| (g["kind"].as_str().unwrap(), g["target"].as_str().unwrap()))
+        .collect();
+    assert_eq!(
+        first,
+        [("reconcile-section", "docs/system.md#/shop/customer")],
+        "{batches:?}"
+    );
     let marks: Vec<String> = runner.calls()[calls_before..]
         .iter()
         .filter(|c| {
@@ -2255,7 +2278,10 @@ fn a_batch_exhausting_its_attempts_parks_its_goals_and_the_next_build_resumes_th
     for reason in parked.values() {
         assert_eq!(reason, &expected_reason);
     }
-    assert!(!report.converged(), "{}", report.verdict);
+    // Extraction is done; the judgment that ran out of attempts is backlog.
+    assert!(report.converged(), "{}", report.verdict);
+    let backlog = format!("{} backlog", parked.len());
+    assert!(report.verdict.contains(&backlog), "{}", report.verdict);
     assert_eq!(
         (report.parked, report.failed),
         (parked.len(), 0),
@@ -2356,10 +2382,7 @@ fn a_selected_build_runs_only_its_selection_and_takes_a_widening() {
     use crate::selection::{Handle, Item};
     let (_dir, project) = f1_copy("selected");
     let runner = ScriptedRunner::new(&project);
-    let doc = |p: &str| Item {
-        path: p.into(),
-        lines: None,
-    };
+    let doc = |p: &str| Item::whole(p);
     let handle = Handle::new(Some(vec![doc("docs/catalog.md")]));
     let (report, events) = {
         let _g = crate::selection::enter(handle.clone());
@@ -2397,15 +2420,21 @@ fn a_selected_build_runs_only_its_selection_and_takes_a_widening() {
     )));
     assert!(!report.converged(), "verdict: {}", report.verdict);
     assert!(handle.sealed());
+    // The other document keeps waiting, for its release too.
     let board = crate::board::Board::compute(&project, &project.out);
-    assert!(board
-        .open_goals()
-        .iter()
-        .any(|g| g.kind == "reconcile-section" && g.target.starts_with("docs/system.md")));
-    assert!(!board
-        .open_goals()
-        .iter()
-        .any(|g| g.kind == "reconcile-section" && g.target.starts_with("docs/catalog.md")));
+    let unread = |doc: &str| {
+        let mut goals = board.goals.iter();
+        goals.any(|g| g.kind == "reconcile-section" && g.target.starts_with(doc))
+    };
+    assert!(unread("docs/system.md"));
+    assert!(!unread("docs/catalog.md"));
+    let released = crate::control::Control::load(&project, &project.out).released;
+    let approved = released.compile.keys().chain(released.sections.keys());
+    let approved: Vec<&String> = approved.collect();
+    assert!(
+        approved.iter().all(|at| at.starts_with("docs/catalog.md")),
+        "{approved:?}"
+    );
 
     // A second selected build, widened to the whole set before it derives.
     let handle = Handle::new(Some(vec![doc("docs/catalog.md")]));
@@ -2421,6 +2450,86 @@ fn a_selected_build_runs_only_its_selection_and_takes_a_widening() {
         .iter()
         .any(|e| matches!(e, TraceEvent::Selection { .. })));
     assert!(report.converged(), "verdict: {}", report.verdict);
+}
+
+// A document can be half written while a build runs. A build started by hand leaves what is
+// saved after it to the next one and reads the rest of the document. One in `auto` mode takes
+// it in. Mirrors docs/compiler/compilation.md#a-build.
+#[test]
+fn a_build_started_by_hand_leaves_what_is_saved_after_it() {
+    // Saves the document while the first session runs.
+    struct Saving<'a> {
+        inner: ScriptedRunner,
+        save: Mutex<Option<Box<dyn FnOnce() + Send + 'a>>>,
+    }
+    impl SessionRunner for Saving<'_> {
+        fn agent_name(&self) -> String {
+            self.inner.agent_name()
+        }
+        fn set_build_token(&self, token: Option<String>) {
+            self.inner.set_build_token(token);
+        }
+        fn run_item(&self, batch: &BatchRun, trace: &Trace) -> SessionReport {
+            let report = self.inner.run_item(batch, trace);
+            if let Some(save) = self.save.lock().unwrap().take() {
+                save();
+            }
+            report
+        }
+        fn ask(&self, s: &str, u: &str, l: &str, st: &str) -> Result<String, String> {
+            self.inner.ask(s, u, l, st)
+        }
+        fn ask_traced(
+            &self,
+            s: &str,
+            u: &str,
+            l: &str,
+            st: &str,
+            t: Option<&Trace>,
+        ) -> Result<String, String> {
+            self.inner.ask_traced(s, u, l, st, t)
+        }
+    }
+    for mode in ["manual", "auto"] {
+        let (dir, project) = two_roots(&format!("saved-meanwhile-{mode}"));
+        let catalog = dir.join("docs/catalog.md");
+        let text = "# Catalog\n\nThe Catalog lists every Product.\n\n## Prices\n\nA Product has a Price.\n";
+        std::fs::write(&catalog, text).unwrap();
+        let mut control = crate::control::Control::load(&project, &project.out);
+        control.compile = mode.into();
+        control.save(&project.out);
+        let runner = Saving {
+            inner: ScriptedRunner::new(&project),
+            save: Mutex::new(Some(Box::new(|| {
+                let text = std::fs::read_to_string(&catalog).unwrap();
+                std::fs::write(
+                    &catalog,
+                    format!("{text}\n## Stock\n\nA Product has a St\n"),
+                )
+                .unwrap();
+            }))),
+        };
+        let (report, events) = build(&project, &runner);
+        let store = Store::load(&project.out);
+        let read = |section: &str| store.docs["docs/catalog.md"].coverage.contains_key(section);
+        assert!(read("/catalog") && read("/catalog/prices"), "{mode}");
+        assert_eq!(read("/catalog/stock"), mode == "auto", "{mode}");
+        let left = "changed while this build ran, so the next one reads it: docs/catalog.md";
+        let said = |ev: &TraceEvent| format!("{ev:?}").contains(left);
+        assert_eq!(events.iter().any(said), mode == "manual", "{events:?}");
+        assert_eq!(report.converged(), mode == "auto", "{}", report.verdict);
+        let later = match mode {
+            "manual" => vec!["g:reconcile-section:docs/catalog.md#/catalog/stock"],
+            _ => vec![],
+        };
+        assert_eq!(report.later, later);
+        // The next one reads it.
+        if mode == "manual" {
+            let (report, _) = build(&project, &runner.inner);
+            assert!(report.converged(), "{}", report.verdict);
+        }
+        std::fs::remove_dir_all(dir).unwrap();
+    }
 }
 
 // The selected board lists only the goals in the selection, counts the rest, and
@@ -2500,10 +2609,10 @@ struct Flight {
 }
 
 // The scripted executor behind `slots` concurrent sessions. Every session checks the
-// scheduling rules against the sessions in flight when it starts: overlapping compile
-// sessions share their tier, and a GC session never starts while a compile goal in its
-// cone is in flight. The first two reconcile sessions wait for each other before they
-// work, so a build that runs them at once is seen to.
+// scheduling rules against the sessions in flight when it starts: no goal target of
+// either lies in the cone of the other's, whatever their tiers. The first two reconcile
+// sessions wait for each other before they work, so a build that runs them at once is
+// seen to.
 struct Concurrent {
     inner: ScriptedRunner,
     slots: usize,
@@ -2539,30 +2648,18 @@ impl SessionRunner for Concurrent {
         Some(self)
     }
     fn run_item(&self, batch: &BatchRun, trace: &Trace) -> SessionReport {
-        let tier = |goals: &[Goal]| {
-            goals
-                .iter()
-                .find(|g| g.class == "compile")
-                .and_then(|g| crate::goals::tier(&g.kind))
-        };
         {
             let mut f = self.flight.lock().unwrap();
             let store = Store::load(&self.inner.out);
             let refs = crate::board::Refs::build(&store);
             let mut beside = 0;
             for (other, goals) in &f.active {
-                if let (Some(a), Some(b)) = (tier(&batch.goals), tier(goals)) {
-                    assert_eq!(
-                        a, b,
-                        "{} (tier {}) opened beside {} (tier {})",
-                        batch.id, a, other, b
-                    );
-                }
-                for g in batch.goals.iter().filter(|g| g.class == "gc") {
+                for g in &batch.goals {
                     let cone = crate::board::cone_with(&store, &refs, &g.target);
-                    for c in goals.iter().filter(|c| c.class == "compile") {
+                    for c in goals {
+                        let theirs = crate::board::cone_with(&store, &refs, &c.target);
                         assert!(
-                            !cone.holds_target(&c.target),
+                            !cone.holds_target(&c.target) && !theirs.holds_target(&g.target),
                             "{} opened while {} in its cone is in flight in {}",
                             g.id,
                             c.id,
@@ -2649,9 +2746,9 @@ fn session_batches(out: &Path) -> Vec<Vec<String>> {
 
 // With two slots the two root documents reconcile at once, both sessions commit (the
 // later one opening its batch after the earlier one committed, under the id the build
-// gave it), the build converges as a sequential
-// one does, the tier barrier and GC gating hold for every session it opens, and the
-// build's run file lists its sessions in flight while it runs and is gone after.
+// gave it), the build converges as a sequential one does, no two sessions in flight
+// overlap, and the build's run file lists its sessions in flight while it runs and is
+// gone after.
 // Mirrors docs/compiler/reconciler.md#scheduling.
 #[test]
 fn two_slots_run_disjoint_batches_at_once_and_converge() {

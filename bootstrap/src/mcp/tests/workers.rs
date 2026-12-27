@@ -257,7 +257,7 @@ fn first_source_repair_refreshes_the_board_and_recovery_configuration() {
     };
     let before = crate::document_sets::Workspace::load(&dir).unwrap();
     assert!(!server
-        .goals_answer(true)
+        .goals_answer(&json!({"full": true}))
         .to_string()
         .contains("g:derive-criteria:ent:greeter"));
     let reply = call(
@@ -267,7 +267,7 @@ fn first_source_repair_refreshes_the_board_and_recovery_configuration() {
     );
     assert_ne!(reply["isError"], true, "{reply}");
     assert!(server
-        .goals_answer(true)
+        .goals_answer(&json!({"full": true}))
         .to_string()
         .contains("g:derive-criteria:ent:greeter"));
     let reply = call(

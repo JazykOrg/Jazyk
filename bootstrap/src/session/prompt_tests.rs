@@ -1,4 +1,4 @@
-use super::prompt::{agent_contract, resolves, AGENT_CONTRACT, FEEDBACK_NOTE};
+use super::prompt::{agent_contract, resolves, Contract, AGENT_CONTRACT, FEEDBACK_NOTE};
 use super::*;
 use crate::model::*;
 use std::collections::BTreeMap;
@@ -194,6 +194,13 @@ fn project_block_counts_from_a_board_without_deriving_again() {
         counted.elsewhere + counted.here + counted.blocked,
         derived.len()
     );
+    // The board line says how many of them have text to extract.
+    let text = |all: &[Goal]| all.iter().filter(|g| goals::is_extraction(&g.kind)).count();
+    assert_eq!(counted.reading, text(&derived) - text(batch));
+    assert!(counted.render().contains(&format!(
+        "{} elsewhere, {} of them text to extract;",
+        counted.elsewhere, counted.reading
+    )));
 }
 
 #[test]
@@ -379,13 +386,43 @@ fn every_contract_paragraph_names_its_goal_first() {
             k.kind()
         );
     }
-    let s = agent_contract();
+    let s = agent_contract(Contract::Whole);
     assert!(s.contains("report_feedback"));
     let rest = AGENT_CONTRACT
         .split_once("{{{feedback}}}")
         .map(|(_, r)| r)
         .unwrap();
     assert!(s.ends_with(rest), "nothing of the contract is lost");
+}
+
+// An agent in a conversation has its own way of working. Its contract says what a batch is
+// and what a fact needs, and nothing about conducting a session.
+// Mirrors docs/compiler/sessions.md#the-prompt.
+#[test]
+fn a_conversation_has_a_contract_of_its_own() {
+    let whole = agent_contract(Contract::Whole);
+    let judging = agent_contract(Contract::Judging);
+    let reading = agent_contract(Contract::Reading);
+    assert!(reading.len() < judging.len() && judging.len() < whole.len() / 2);
+    for short in [&judging, &reading] {
+        assert!(
+            !short.contains("{{") && !short.contains("\n\n\n"),
+            "{short}"
+        );
+        for says in [
+            "then call `done`",
+            "copied word for word",
+            "A refusal keeps",
+        ] {
+            assert!(short.contains(says), "{says}");
+        }
+        for worker in ["report_feedback", "Ledger workers", "Independent calls"] {
+            assert!(!short.contains(worker), "{worker}");
+        }
+    }
+    let reports = "Reporting a diagnostic";
+    assert!(judging.contains(reports) && !reading.contains(reports));
+    assert!(reading.contains("merge something, keep it.\n"), "{reading}");
 }
 
 #[test]

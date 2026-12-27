@@ -23,6 +23,8 @@ pub(super) struct Continuation {
     pub cycles: BTreeMap<String, (Value, u32)>,
     pub dead_endpoint: usize,
     pub endpoint_error: String,
+    #[serde(default)]
+    pub opened: BTreeMap<String, Vec<String>>,
     pub active: Option<ActiveBatch>,
     pub completed: Vec<Receipt>,
     pub result: Option<BuildReport>,
@@ -51,7 +53,11 @@ pub(super) fn enabled() -> bool {
 }
 
 pub(super) fn key(out: &Path) -> String {
-    crate::session_recovery::command_key(&format!("compile:{}", out.display()))
+    key_of("compile", out)
+}
+
+pub(super) fn key_of(command: &str, out: &Path) -> String {
+    crate::session_recovery::command_key(&format!("{command}:{}", out.display()))
 }
 
 impl Continuation {

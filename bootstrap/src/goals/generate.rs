@@ -60,10 +60,7 @@ impl GoalKind for Generate {
             .collect()
     }
     fn ready(&self, goal: &Goal, board: &Board) -> Ready {
-        if let Some(id) = board.diagram_blocker(&goal.target) {
-            return Ready::Blocked(format!("Diagram review runs first: {}", id));
-        }
-        if let Ready::Blocked(r) = tier3_ready(board) {
+        if let Ready::Blocked(r) = sources_ready(goal, board) {
             return Ready::Blocked(r);
         }
         if board.open_kind_on("derive-criteria", &goal.target) {

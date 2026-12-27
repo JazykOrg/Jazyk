@@ -19,7 +19,9 @@ downstream (generated code, tests, tickets, triage, pictures) stays bound. See
 
 Compilation is a goal board. The harness derives goals from the documents and the graph,
 and one agent resolves them in sessions, one goal batch at a time. A build is converged
-when no mandatory goal is open or failed. The build reports diagnostics alongside the
+when the graph reflects the documents and no mandatory goal failed. Judgment and
+restructuring left open are its [backlog](./compilation.md#convergence). The build
+reports diagnostics alongside the
 verdict. A rebuild with no changes derives zero goals and makes zero LLM calls.
 
 ## Division of labor
@@ -59,8 +61,9 @@ The model owns everything that requires judgment:
 
 ## Components
 
-Seven components carry a build. Five are the compiler proper. The control plane and the
-ACP bridge are shared with every frontend.
+Eight components make the compiler. Five are the compiler proper. The trace works beside
+a build and needs none. The control plane and the ACP bridge are shared with every
+frontend.
 
 ### The store
 
@@ -96,8 +99,8 @@ rest). GC goals restructure it ([`split-view`](./goals/split-view.md),
 
 ### The scheduler
 
-The scheduler picks the next batch: the highest ready [tier](./reconciler.md#readiness),
-open goals grouped by [locality](./reconciler.md#batching) (one document, one entity
+The scheduler picks the next batch: the earliest ready [tier](./reconciler.md#readiness),
+the newest evidence first, open goals grouped by [locality](./reconciler.md#batching) (one document, one entity
 neighborhood, one view), filled until the context budget says stop. A GC goal is ready
 when the open or parked compile work that blocks its cone under
 [GC gating](./reconciler.md#gc-gating) has settled. Compile and GC interleave in bursts. Sessions run concurrently,
@@ -134,11 +137,19 @@ Diagrams project graph facts. The default renderer uses `plantuml-little` and
 `resvg` in process. On native targets, `JAZYK_PLANTUML` selects the official native
 PlantUML binary. See [the renderer](./diagrams.md#the-renderer).
 
+### The trace
+
+The [trace](./trace.md) links intent to code: a section or a sentence to the files and
+tests that implement it, and a component to the source paths it owns. An agent records it
+through `sync` while it works. Its state is computed from the documents, the links, and
+the files on disk, with no session and no model. What does not line up is a
+[follow-up](./follow-ups.md), next to what an edit broke in the graph.
+
 ### The control plane
 
-The [control plane](./control-plane.md) decides whether anyone may act and who is
-acting: everything in `auto` mode, only released work in `manual`
-([modes and releases](./control-plane.md#modes-and-releases)). Modes, releases, and the
+The [control plane](./control-plane.md) decides what starts by itself, what waits for an
+approval, and who is acting. Anybody may compile at any time. Generation waits for a release in
+`manual` mode ([modes and releases](./control-plane.md#modes-and-releases)). Modes, releases, and the
 worker registry are files in the out directory, so every frontend reads the same
 policy. Builds, sessions, and agents can open the same work concurrently.
 Commits serialize publication. Later commits replay against the current graph,
@@ -170,10 +181,11 @@ re-deriving after each → checks → verdict
   graph. The first build reconciles against an empty graph.
 - Parse every document into its section tree ([parsing](./parsing.md)), align the trees
   across all documents ([alignment](./alignment.md)), and compute the
-  [dirty set](./reconciler.md#dirty-set). A human save that dirtied sections journals an `edit` entry. Exact moves apply
-mechanically and journal an `align` entry. Other moves with candidates become
-proposals for [`place-anchors`](./goals/place-anchors.md). An anchor with no candidate
-follows the stale-source rules.
+  [dirty set](./reconciler.md#dirty-set). A human save that dirtied sections journals an
+  `edit` entry. Text that moved to the only section that can have it moves its anchors
+  mechanically and journals an `align` entry. Other moves with candidates become
+  proposals for [`place-anchors`](./goals/place-anchors.md). An anchor with no candidate
+  follows the stale-source rules.
 - Derive the board. `jazyk compile` prints the summary first:
   `compile: N goals (k kind, ...), b blocked`. An empty board skips straight to the
   checks.
@@ -191,8 +203,8 @@ follows the stale-source rules.
 - When no goal is ready, the deterministic [checks](./compilation.md#checks) run,
   [docsgen](../consumers/docsgen.md) renders, and the
   [verdict](./compilation.md#convergence) closes the build: `converged` with its
-  `blocked` and `optional` counts, or `incomplete` with open, failed, blocked, and
-  optional counts. Budget exhaustion parks the leftovers in the build's progress; the
+  `backlog`, `blocked` and `optional` counts, or `incomplete` with open, failed, blocked,
+  and optional counts. Budget exhaustion parks the leftovers in the build's progress; the
   next build derives the same work and resumes it.
 
 [Compilation](./compilation.md#a-build) states the sequence in full, with the
@@ -214,7 +226,8 @@ file is listed in [the .jazyk folder](./jazyk-folder.md).
     them.
   - `store.yaml`: the store `version`.
   - `gen/`: generation and verification metadata: the
-    [ledger](../consumers/gen.md#the-ledger) and the criteria files for llm tests. The
+    [ledger](../consumers/gen.md#the-ledger), the criteria files for llm tests, and the
+    [trace](./trace.md#links): links and component mappings. The
     deliverable itself lives outside the out directory
     ([generation settings](./project-settings.md#generation)).
 - `local/`: this checkout's machine state. `build.yaml` (the generation, the verdict

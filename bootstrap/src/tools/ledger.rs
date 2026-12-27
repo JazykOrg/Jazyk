@@ -404,7 +404,7 @@ impl ToolSession {
         }
         self.feedback_count += 1;
         let c = self.caller.clone();
-        crate::feedback::append(
+        let file = crate::feedback::append(
             &self.snapshot.out,
             &crate::feedback::Entry {
                 at: crate::verify::now_iso(),
@@ -440,9 +440,13 @@ impl ToolSession {
                 client: c.client,
             },
         );
-        Ok(json!({
+        let mut reply = json!({
             "recorded": true,
             "note": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-ledger/logged-for-jazyk-s-developers-continue-the-ee918.md"))
-        }))
+        });
+        if let Some(file) = file {
+            reply["file"] = json!(file);
+        }
+        Ok(reply)
     }
 }

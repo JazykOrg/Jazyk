@@ -13,6 +13,14 @@ fn shared_entity(store: &Store, a: &Requirement, b: &Requirement) -> Option<Stri
         .map(String::from)
 }
 
+// Whether a finding names a statement beside these two. It may be the one in conflict.
+// Mirrors docs/compiler/goals/rejudge-pair.md#gate.
+pub fn names_third(store: &Store, finding: &Diagnostic, a: &str, b: &str) -> bool {
+    let (a, b) = (store.resolve_id(a), store.resolve_id(b));
+    let mut subjects = finding.subjects.iter().map(|s| store.resolve_id(s));
+    subjects.any(|s| s.starts_with("req:") && s != a && s != b)
+}
+
 // A pair the cap holds back: it derives no goal until a slot frees on the full side.
 #[derive(Clone, Debug, PartialEq)]
 pub struct WaitingPair {
@@ -58,6 +66,7 @@ pub fn pair_plan(store: &Store) -> PairPlan {
     let mut pairs: BTreeMap<String, PairWork> = BTreeMap::new();
     // The scorer's inputs once for the pass (docs/compiler/reconciler.md#pairs).
     let scoring = store.pair_scoring();
+    let questions = open_questions(store);
     for rec in records_of(
         store,
         &[store::CHANGE_REQ_CREATED, store::CHANGE_REQ_REVISED],
@@ -159,6 +168,19 @@ pub fn pair_plan(store: &Store) -> PairPlan {
                     ));
                 }
             }
+            for (id, d) in &questions {
+                if about(store, d, &[rid, &nbr]) {
+                    hints.push(format!(
+                        include_str!(concat!(
+                            env!("OUT_DIR"),
+                            "/payloads/goals/prompts/inline/goals-rejudge_pair/open-question.md"
+                        )),
+                        id,
+                        d.subjects.join(", "),
+                        truncate(&d.message, 160)
+                    ));
+                }
+            }
             hints.push(format!("load {}; load {}", rid, nbr));
             if sticky.is_empty() {
                 hints.push(
@@ -171,10 +193,26 @@ pub fn pair_plan(store: &Store) -> PairPlan {
             } else {
                 // The standing finding is the verdict's carrier: no second filing.
                 // Mirrors docs/compiler/goals/rejudge-pair.md#tools.
-                hints.push(format!(
-                    "skill judgment; {} already stands on the pair: settle_pairs verdict contradiction (or duplicate) carries it and files nothing, resolved closes it when the conflict is gone, consistent is wrong while it stands",
-                    sticky.join(", ")
-                ));
+                let on_the_pair_alone = sticky.iter().any(|id| {
+                    (store.graph.diagnostics.get(id))
+                        .is_some_and(|d| !names_third(store, d, rid, &nbr))
+                });
+                let findings = sticky.join(", ");
+                hints.push(if on_the_pair_alone {
+                    format!(
+                        "skill judgment; {} already stands on the pair: settle_pairs verdict contradiction (or duplicate) carries it and files nothing, resolved closes it when the conflict is gone, consistent is wrong while it stands",
+                        findings
+                    )
+                } else {
+                    let hint = format!(
+                        include_str!(concat!(
+                            env!("OUT_DIR"),
+                            "/payloads/goals/prompts/inline/goals-rejudge_pair/on-another-statement-too.md"
+                        )),
+                        findings
+                    );
+                    hint.trim().to_string()
+                });
             }
             let pinned = !sticky.is_empty();
             match pairs.get_mut(&target) {
@@ -359,8 +397,8 @@ impl GoalKind for RejudgePair {
     fn derive_goals(&self, store: &Store, _gen: &GenSettings) -> Vec<Goal> {
         pair_plan(store).open
     }
-    fn ready(&self, _goal: &Goal, board: &Board) -> Ready {
-        tier2_ready(board)
+    fn ready(&self, goal: &Goal, board: &Board) -> Ready {
+        sources_ready(goal, board)
     }
     fn pack(&self, _store: &Store, batch: &[Goal]) -> String {
         let mut lines = Vec::new();
@@ -427,30 +465,4 @@ impl GoalKind for RejudgePair {
             "/payloads/goals/prompts/goals/rejudge-pair.md"
         ))
     }
-}
-
-pub(super) fn tier2_ready(board: &Board) -> Ready {
-    if board.tier_open(0) > 0 {
-        return Ready::Blocked("place-anchors goals run first (tier 0)".into());
-    }
-    if board.tier_open(1) > 0 {
-        return Ready::Blocked(format!(
-            "{} reconcile-section goal(s) run first (tier 1)",
-            board.tier_open(1)
-        ));
-    }
-    Ready::Ready
-}
-
-pub(super) fn tier3_ready(board: &Board) -> Ready {
-    if let Ready::Blocked(r) = tier2_ready(board) {
-        return Ready::Blocked(r);
-    }
-    if board.tier_open(2) > 0 {
-        return Ready::Blocked(format!(
-            "{} judgment goal(s) run first (tier 2)",
-            board.tier_open(2)
-        ));
-    }
-    Ready::Ready
 }

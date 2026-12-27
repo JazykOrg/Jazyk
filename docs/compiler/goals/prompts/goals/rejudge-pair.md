@@ -12,7 +12,8 @@ Ground the verdict in the quotes as much as in the statements: the quote is the 
 Decide exactly one verdict, as the judgment skill defines them.
 
 Duplicate: the same obligation reworded. Merge the requirements with
-merge_requirements, preserving every source location and redirecting the loser.
+merge_requirements({keep, absorb, reason}), preserving every source location and
+redirecting the loser.
 Reconcile criteria, edges and transitions. Repetition across documents is
 another source location on the same obligation.
 
@@ -37,7 +38,7 @@ Give a one- or two-sentence justification per pair, whether calling `mark_goal_d
 `mark_goal_done` carries evidence with a `verdict`:
 
 - `duplicate`: stage `merge_requirements` on the two requirements, preserving both sets of sources. A deletion or a diagnostic does not back this verdict.
-- `contradiction`: stage a contradiction diagnostic on the pair or reuse an open one on both requirements. Use `carried_by` to name an open contradiction that already covers the conflict and names one side.
+- `contradiction`: stage a contradiction diagnostic on the pair or reuse an open one on both requirements. Use `carried_by` to name an open contradiction that already covers the conflict and names one side, or an open question that already asks about it.
 - `consistent`: leave the requirements unchanged. Resolve any open pair contradiction or duplicate diagnostic whose condition has lapsed.
 
-Settle several pairs in one `settle_pairs` call. Use one entry per goal, with verdict `consistent`, `duplicate`, `contradiction` (with severity and message, and a prompt when the repair is enumerable), or `resolved` (the pair's open diagnostic lapsed). A `duplicate` entry stages the merge and returns the survivor. The reply identifies refused entries while accepting the rest. For a single pair, you can also stage the supporting work and call `mark_goal_done`.
+Settle several pairs in one `settle_pairs` call. Its `verdicts` hold one entry per goal, with verdict `consistent`, `duplicate`, `contradiction` (with severity and message, and a prompt when the repair is enumerable), or `resolved` (the pair's open diagnostic lapsed). A `duplicate` entry stages the merge and returns the survivor. The reply identifies refused entries while accepting the rest. For a single pair, you can also stage the supporting work and call `mark_goal_done`.

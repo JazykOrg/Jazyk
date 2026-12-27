@@ -9,6 +9,13 @@ pub(super) const AGENT_CONTRACT: &str = include_str!(concat!(
     "/payloads/goals/prompts/session/agent-contract.md.mustache"
 ));
 
+// The contract of an agent that has its own way of working.
+// Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+pub(super) const CONVERSATION_CONTRACT: &str = include_str!(concat!(
+    env!("OUT_DIR"),
+    "/payloads/goals/prompts/session/conversation-contract.md.mustache"
+));
+
 // The feedback contract, filled into the contract's `{feedback}` slot.
 pub(super) const FEEDBACK_NOTE: &str = include_str!(concat!(
     env!("OUT_DIR"),
@@ -25,6 +32,13 @@ pub(crate) const BLOCKS: crate::payload::Fragments =
         env!("OUT_DIR"),
         "/payloads/goals/prompts/session/session-blocks.md.mustache"
     )));
+
+// What a section goal asks for when an edit only moved or deleted sentences.
+// Mirrors docs/compiler/goals/reconcile-section.md#nothing-new.
+const NOTHING_NEW: &str = include_str!(concat!(
+    env!("OUT_DIR"),
+    "/payloads/goals/prompts/goals/reconcile-section-nothing-new.md"
+));
 
 // The protocol line; {target} is the batch id.
 const WORKER_PROTOCOL: &str = include_str!(concat!(
@@ -50,14 +64,74 @@ const SERVING_PROTOCOL: &str = include_str!(concat!(
 pub enum Protocol {
     Worker,
     Serving,
+    // The same serving in a conversation, whose agent has its own way of working.
+    // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+    Conversation,
+    // A small batch of one. Mirrors docs/frontends/mcp.md#a-small-batch.
+    SmallBatch,
     OpenBatch,
 }
 
-// The agent contract with the feedback note in its `{feedback}` slot: the first
-// paragraph says what the session is, the second how to report that the rest of the
-// prompt failed it. Mirrors docs/compiler/sessions.md#the-prompt.
-pub(crate) fn agent_contract() -> String {
-    crate::payload::fill(AGENT_CONTRACT, &[("feedback", FEEDBACK_NOTE.trim_end())])
+impl Protocol {
+    fn is_conversation(self) -> bool {
+        matches!(self, Protocol::Conversation | Protocol::SmallBatch)
+    }
+}
+
+// The agent contract a batch needs. Each one stands for the ones before it.
+// Mirrors docs/compiler/sessions.md#the-prompt.
+#[derive(
+    Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize,
+)]
+#[serde(rename_all = "kebab-case")]
+pub enum Contract {
+    // A conversation reads sections.
+    Reading,
+    // Its goals can report a diagnostic.
+    Judging,
+    // A worker, ledger work, or a whole file.
+    Whole,
+}
+
+impl Contract {
+    pub fn of(store: &Store, batch: &[Goal], protocol: Protocol) -> Contract {
+        let ledger = |goal: &Goal| matches!(goal.kind.as_str(), "bind" | "generate" | "verify");
+        if !protocol.is_conversation()
+            || batch.iter().any(ledger)
+            || Form::of(store, batch) == Form::Blob
+        {
+            return Contract::Whole;
+        }
+        let kinds: Vec<&str> = batch.iter().map(|goal| goal.kind.as_str()).collect();
+        match crate::tools::toolset_for_kinds(&kinds).contains(&"report_diagnostic") {
+            true => Contract::Judging,
+            false => Contract::Reading,
+        }
+    }
+}
+
+// The agent contract. A worker's says in its second paragraph how to report that the rest
+// of the prompt failed it. Mirrors docs/compiler/sessions.md#the-prompt.
+pub(crate) fn agent_contract(contract: Contract) -> String {
+    if contract == Contract::Whole {
+        let feedback = [("feedback", FEEDBACK_NOTE.trim_end())];
+        return crate::payload::fill(AGENT_CONTRACT, &feedback);
+    }
+    let values = serde_json::json!({"diagnostics": contract == Contract::Judging});
+    crate::payload::render_mustache(CONVERSATION_CONTRACT, &values)
+        .expect("valid embedded contract")
+}
+
+// The contract at the head of a prompt, or the line that stands for one the agent read.
+pub(super) fn opening_contract(contract: Contract, delivered: &Delivered) -> String {
+    let mut s = match delivered.holds(contract) {
+        true => BLOCKS.get("contract-elided").to_string(),
+        false => agent_contract(contract),
+    };
+    if !s.ends_with('\n') {
+        s.push('\n');
+    }
+    s
 }
 
 // ---- the assembled prompt ----
@@ -70,6 +144,9 @@ pub struct ProjectBlock {
     pub diagnostics: std::collections::BTreeMap<String, u64>,
     pub here: usize,
     pub elsewhere: usize,
+    // How many of the ones elsewhere have text to extract. The others are judgment and
+    // restructuring, which grow while the text is read.
+    pub reading: usize,
     pub blocked: usize,
     // Open ratification proposals: derived facts awaiting a human, not defects.
     pub ratification: usize,
@@ -100,6 +177,7 @@ impl ProjectBlock {
             .count();
         let total = derived.len() - blocked;
         let here = batch.len();
+        let reading = |all: &[Goal]| all.iter().filter(|g| goals::is_extraction(&g.kind)).count();
         ProjectBlock {
             generation: store.status.generation,
             mode: mode.to_string(),
@@ -112,6 +190,7 @@ impl ProjectBlock {
                 .count(),
             here,
             elsewhere: total.saturating_sub(here),
+            reading: reading(derived).saturating_sub(reading(batch)),
             blocked,
             batch: format!("b{}-0", store.status.generation),
             lint: Default::default(),
@@ -174,6 +253,7 @@ impl ProjectBlock {
             &[
                 ("here", &self.here.to_string()),
                 ("elsewhere", &self.elsewhere.to_string()),
+                ("reading", &self.reading.to_string()),
                 ("blocked", &self.blocked.to_string()),
                 ("ratification", &note),
             ],
@@ -311,36 +391,113 @@ pub fn session_prompt(
         loaded,
         skills,
         project_block,
-        true,
-        &BTreeSet::new(),
+        &Delivered::default(),
         Protocol::Worker,
     )
 }
 
+// What a serving's agent read in an earlier batch.
+#[derive(Clone, Debug, Default, serde::Serialize, serde::Deserialize)]
+pub struct Delivered {
+    // The whole agent contract, and the most a conversation read of it.
+    pub contract: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub short_contract: Option<Contract>,
+    #[serde(default)]
+    pub generation_contract: bool,
+    pub skills: BTreeSet<String>,
+    // The goal kinds whose contract it read, each by its `Form::key`, and the parts of the
+    // one of a small batch.
+    #[serde(default)]
+    pub kinds: BTreeSet<String>,
+}
+
+impl Delivered {
+    fn holds(&self, contract: Contract) -> bool {
+        self.contract || self.short_contract.is_some_and(|read| read >= contract)
+    }
+
+    pub fn read(&mut self, contract: Contract) {
+        match contract {
+            Contract::Whole => self.contract = true,
+            short => self.short_contract = self.short_contract.max(Some(short)),
+        }
+    }
+}
+
+pub(super) const SECTION: &str = "reconcile-section";
+
+// How much of the contract of a section goal a batch needs. Each form says what the ones
+// before it say. Every other kind has one contract.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub(super) enum Form {
+    // An edit only moved or deleted sentences in the sections of the batch.
+    NothingNew,
+    Prose,
+    // The batch reads a whole file, or a section that is gone.
+    Blob,
+}
+
+impl Form {
+    pub(super) fn of(store: &Store, batch: &[Goal]) -> Form {
+        let mut form = Form::NothingNew;
+        for goal in batch.iter().filter(|goal| goal.kind == SECTION) {
+            let section = crate::model::split_section_ref(&goal.target)
+                .and_then(|(doc, section)| store.docs.get(&doc)?.sections.get(&section));
+            if section.is_none_or(|section| section.kind == "blob") {
+                return Form::Blob;
+            }
+            if form == Form::NothingNew && goals::has_news(store, &goal.target) {
+                form = Form::Prose;
+            }
+        }
+        form
+    }
+
+    fn key(self, kind: &str) -> String {
+        match self {
+            Form::NothingNew if kind == SECTION => format!("{kind}+nothing-new"),
+            Form::Blob if kind == SECTION => format!("{kind}+blob"),
+            _ => kind.to_string(),
+        }
+    }
+
+    // Whether an agent read what this form says.
+    pub(super) fn is_told(self, kind: &str, delivered: &Delivered) -> bool {
+        const FORMS: [Form; 3] = [Form::NothingNew, Form::Prose, Form::Blob];
+        let mut read = FORMS.into_iter().filter(|form| *form >= self);
+        read.any(|form| delivered.kinds.contains(&form.key(kind)))
+    }
+}
+
+// The goal contracts a batch's prompt delivers.
+pub fn contract_keys(store: &Store, batch: &[Goal], protocol: Protocol) -> BTreeSet<String> {
+    if protocol == Protocol::SmallBatch {
+        return super::small_batch::contract_keys(store, batch);
+    }
+    let form = Form::of(store, batch);
+    batch.iter().map(|g| form.key(&g.kind)).collect()
+}
+
 // The elided form the MCP serving uses after a serving's first batch: the agent
-// contract and the skills already delivered ship as one-line references instead of
-// their payloads; the project, goals, and loaded blocks always ship whole.
-// Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+// contract, the goal contracts, and the skills already delivered ship as one-line
+// references instead of their payloads; the project, goals, and loaded blocks always
+// ship whole. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
 pub fn session_prompt_elided(
     store: &Store,
     batch: &[Goal],
     loaded: &LoadedSet,
     skills: &SkillState,
     project_block: &ProjectBlock,
-    include_contract: bool,
-    delivered_skills: &BTreeSet<String>,
+    delivered: &Delivered,
     protocol: Protocol,
 ) -> String {
-    let mut s = if include_contract {
-        agent_contract()
-    } else {
-        BLOCKS.get("contract-elided").to_string() + "\n"
-    };
-    if !s.ends_with('\n') {
-        s.push('\n');
+    if protocol == Protocol::SmallBatch {
+        return super::small_batch::prompt(store, batch, delivered);
     }
+    let mut s = opening_contract(Contract::of(store, batch, protocol), delivered);
     for (name, payload) in skills.active_payloads() {
-        if delivered_skills.contains(&name) {
+        if delivered.skills.contains(&name) {
             s.push('\n');
             s.push_str(&BLOCKS.fill("skill-delivered", &[("name", &name)]));
             s.push('\n');
@@ -372,14 +529,7 @@ pub fn session_prompt_elided(
     // The contract paragraph renders once per kind, under the first goal of that kind;
     // later goals of the kind point at it. Mirrors docs/compiler/sessions.md#the-prompt.
     let mut contracted: BTreeSet<String> = BTreeSet::new();
-    let include_blob = batch
-        .iter()
-        .filter(|goal| goal.kind == "reconcile-section")
-        .any(|goal| {
-            crate::model::split_section_ref(&goal.target)
-                .and_then(|(doc, section)| store.docs.get(&doc)?.sections.get(&section))
-                .is_none_or(|section| section.kind == "blob")
-        });
+    let form = Form::of(store, batch);
     // Review evidence is per goal, so its hints always render.
     let mut hinted: BTreeSet<String> = BTreeSet::new();
     for g in batch {
@@ -397,17 +547,23 @@ pub fn session_prompt_elided(
         if let Some(k) = goals::kind(&g.kind) {
             let paragraph = k.prompt().trim();
             if !paragraph.is_empty() {
-                if contracted.insert(g.kind.clone()) {
+                if form.is_told(&g.kind, delivered) {
+                    if contracted.insert(g.kind.clone()) {
+                        s.push_str(&item("goal-contract-delivered", &[("kind", &g.kind)]));
+                    }
+                } else if contracted.insert(g.kind.clone()) {
                     let rendered;
-                    let paragraph = if g.kind == "reconcile-section" {
+                    let paragraph = if g.kind != SECTION {
+                        paragraph
+                    } else if form == Form::NothingNew {
+                        NOTHING_NEW.trim()
+                    } else {
                         rendered = crate::payload::render_mustache(
                             paragraph,
-                            &serde_json::json!({ "include_blob": include_blob }),
+                            &serde_json::json!({ "include_blob": form == Form::Blob }),
                         )
                         .expect("valid embedded reconcile-section prompt");
                         rendered.as_str()
-                    } else {
-                        paragraph
                     };
                     for line in paragraph.lines() {
                         s.push_str("  ");
@@ -453,12 +609,14 @@ pub fn session_prompt_elided(
             }
         }
     }
-    s.push('\n');
     let line = match protocol {
         Protocol::Worker => WORKER_PROTOCOL,
         Protocol::Serving => SERVING_PROTOCOL,
         Protocol::OpenBatch => OPEN_BATCH_PROTOCOL,
+        // Its contract says how a batch ends.
+        Protocol::Conversation | Protocol::SmallBatch => return s,
     };
+    s.push('\n');
     s.push_str(&crate::payload::fill(
         line,
         &[("target", &project_block.batch)],
@@ -603,8 +761,7 @@ pub fn open_batch_prompt(store: &Store, batch: &[Goal], lint: &crate::project::L
         &loaded,
         &skills,
         &pb,
-        true,
-        &BTreeSet::new(),
+        &Delivered::default(),
         Protocol::OpenBatch,
     );
     with_opening_contract(prompt, batch)

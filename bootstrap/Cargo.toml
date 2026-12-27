@@ -1,6 +1,6 @@
 [package]
 name = "jazyk"
-version = "0.2.3"
+version = "0.3.0"
 edition = "2021"
 rust-version = "1.99.1"
 description = "A natural language compiler with a persistent semantic graph"
@@ -50,6 +50,8 @@ quick-xml = "0.38"
 base64 = "0.22"
 serde_norway = "0.9"
 regex = "1.12.4"
+# One quote looked for in every section of a project (docs/compiler/alignment.md#anchor-relocation).
+memchr = "2"
 # Shared CommonMark link parsing and URL path decoding, including WASM.
 pulldown-cmark = { version = "0.13", default-features = false }
 percent-encoding = "2"

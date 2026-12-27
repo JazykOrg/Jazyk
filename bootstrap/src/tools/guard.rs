@@ -5,49 +5,11 @@ impl ToolSession {
     // that fills every schema field with an empty value makes the same call as one
     // that omits them, and a fact the documents state keeps its quote as its one
     // provenance. Mirrors docs/compiler/tools.md#validation-and-errors.
-    pub fn dispatch(&mut self, name: &str, args: &Value) -> Result<Value, ToolError> {
-        let supplied = args;
-        let mut args = normalize_args(args);
-        // Literal file data and supplied guards must not disappear as filler.
-        // In particular, blank old_text must never become a full overwrite.
-        if name == "write_text_file" {
-            for key in ["content", "old_text", "expectedHash"] {
-                if let Some(value) = supplied.get(key) {
-                    args[key] = value.clone();
-                }
-            }
-        }
-        // An explicitly empty diagram collection is a replacement, not an unfilled
-        // model argument. Keep it so human and model edits can clear the definition.
-        if matches!(name, "upsert_view" | "update_view") {
-            for key in [
-                "members",
-                "collapse",
-                "exclude",
-                "excluded",
-                "labels",
-                "notes",
-                "groups",
-                "fragments",
-                "links",
-            ] {
-                if key == "members"
-                    && ["add_members", "remove_members"]
-                        .iter()
-                        .any(|key| args.get(*key).is_some())
-                {
-                    continue;
-                }
-                if supplied
-                    .get(key)
-                    .is_some_and(|v| v.as_array().is_some_and(Vec::is_empty))
-                {
-                    args[key] = json!([]);
-                }
-            }
-        }
+    pub fn dispatch(&mut self, name: &str, supplied: &Value) -> Result<Value, ToolError> {
+        let mut args = call_args(name, supplied);
         let note = prefer_quote(name, &mut args);
         let result = self.dispatch_normalized(name, &args);
+        let note = note.or_else(|| self.edges_kept(name, supplied, &args));
         match (result, note) {
             (Ok(mut v), Some(note)) => {
                 if v.is_object() {
@@ -57,6 +19,25 @@ impl ToolSession {
             }
             (r, _) => r,
         }
+    }
+
+    // The note of an update whose empty `edges` list was read as a filled-in blank, while
+    // the requirement has edges: the answer would say `updated` and leave them unmentioned.
+    // Mirrors docs/compiler/tools.md#validation-and-errors.
+    fn edges_kept(&self, name: &str, supplied: &Value, args: &Value) -> Option<String> {
+        let blank = supplied["edges"].is_array() && args.get("edges").is_none();
+        if name != "update_requirement" || !blank {
+            return None;
+        }
+        let id = self.canon_req_id(args["id"].as_str()?).ok()?;
+        let edges = self.requirement_after(&id)?.edges;
+        (!edges.is_empty()).then(|| {
+            include_str!(concat!(
+                env!("OUT_DIR"),
+                "/payloads/goals/prompts/inline/tools-args/empty-edges-kept.md"
+            ))
+            .into()
+        })
     }
 
     fn dispatch_normalized(&mut self, name: &str, args: &Value) -> Result<Value, ToolError> {
@@ -139,16 +120,20 @@ impl ToolSession {
                     return result;
                 }
                 self.refusals += 1;
-                return Err(ToolError::new(
-                    "repeated-call",
-                    format!(
-                        include_str!(concat!(
-                            env!("OUT_DIR"),
-                            "/payloads/goals/prompts/inline/tools-guard/this-is-call-to-with-identical-arguments-69f13.md"
-                        )),
-                        seen, name
-                    ),
-                ));
+                let mut why = format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/tools-guard/this-is-call-to-with-identical-arguments-69f13.md"
+                    )),
+                    seen, name
+                );
+                // An accepted call was answered with JSON.
+                let last = self.last_answers.get(&key).map(|(answer, _)| answer);
+                let refusal = last.filter(|answer| serde_json::from_str::<Value>(answer).is_err());
+                if let Some(refusal) = refusal {
+                    why = format!("{} That answer was a refusal: {refusal}", why.trim_end());
+                }
+                return Err(ToolError::new("repeated-call", why));
             }
             // A repeat is marked only when its answer matches the previous one; a
             // changed answer means the state moved, and the count starts again.
@@ -217,7 +202,9 @@ impl ToolSession {
                 self.taken_ids.clone(),
             )
         });
+        self.advice.clear();
         let result = self.dispatch_inner(name, args);
+        let advice = std::mem::take(&mut self.advice);
         if let (Err(_), Some(saved)) = (&result, saved) {
             self.staged.truncate(before);
             (
@@ -230,10 +217,14 @@ impl ToolSession {
             ) = saved;
         }
         let mut v = result?;
+        if !advice.is_empty() && v.is_object() {
+            v["advice"] = json!(advice);
+        }
         // A mutating reply previews the goals the mutation will open at commit and
-        // re-renders the condensed status block.
+        // re-renders the condensed status block. A conversational edit commits at once,
+        // and its reply says what it opened.
         // Mirrors docs/compiler/reconciler.md#bubbling.
-        if self.staged.len() > before && v.is_object() {
+        if self.staged.len() > before && v.is_object() && !self.open() {
             let mut opens = crate::board::staged_opens(&self.snapshot, &self.staged[before..]);
             // A grouping or a dissolve moves children between levels, so the levels it
             // touches face the fan-out limit in the same preview.

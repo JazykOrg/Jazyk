@@ -65,8 +65,8 @@ and the thresholds in force. E.g.:
   converges around it.
 - Hard: the same goal is mandatory. `mandatory` is recomputed at every derivation from
   the current count, so a count that drops back under the hard value de-escalates the
-  goal. The build cannot report `converged` while a mandatory `abstract-entity` goal is
-  open or failed ([convergence](../compilation.md#convergence)).
+  goal. An open mandatory `abstract-entity` goal counts in the backlog, and a failed one
+  holds `converged` ([convergence](../compilation.md#convergence)).
 - Dismissal is a graph write, never goal state. A human raises the entity's own limit
   with `bump_limit`, recorded with decree provenance in the journal (`kind: decree`,
   [journal](../graph.md#journal)). The goal derives only when the count crosses `n`, and
@@ -117,7 +117,8 @@ At `mark_goal_done` the harness checks over the staged state:
   it from the changeset ([grouping tools](../tools.md#grouping-tools)).
 - A re-point is a swap, checked as staged: `entities` replaces the target with the
   sub-entity and keeps every other entity the statement names (`entities-dropped`
-  otherwise, the refusal carrying the list to send). A statement about the Session
+  otherwise, the refusal carrying the list to send). The stored edges that name the
+  target name the sub-entity after it. A statement about the Session
   and the Database that moves to the data model still names the Session and the
   Database.
 - For the state limit: each staged sub-entity is the `transition.subject` of at least
@@ -151,7 +152,7 @@ the answer only when the requirements cohere into sub-concepts the documents nam
 failure surfaces on the entity with the recommendation (a section to split, or a bump
 when the count is honest) ([parked and failed](../reconciler.md#parked-and-failed)), and
 stands while the count grows by less than a fifth, so new statements about the same
-whole do not re-fire it. A failed mandatory goal blocks convergence.
+whole do not re-fire it. A failed mandatory goal holds convergence.
 
 Stability: a split re-derived on a later build lands on the same natural keys (the same
 names under the same parent), so the upserts are no-ops
@@ -225,7 +226,7 @@ any alternative the requirements support), `freeform: true`. The commit writes
   ([compile and garbage collection](../compilation.md#compile-and-garbage-collection)).
 - Relationships and state machines recompute at commit. Containment navigation
   exposes the new levels without a diagram. Diagram review considers the area
-  after structural and requirement reviews settle.
+  after its structure settles.
 - Lifting keeps the coarse views true: a relationship touching a sub-entity lifts to the
   target wherever a view shows the target collapsed
   ([lifting and collapse](../diagrams.md#lifting-and-collapse)). The session collapses
@@ -454,7 +455,7 @@ cross-class flip ([flip detection](../reconciler.md#flip-detection)).
 A level can be genuinely flat: nine peers with no cohesion among them, each a concept of
 its own. Then the goal fails (`mark_goal_failed`) with a reason naming why the level is
 flat, never a grouping invented to satisfy the count. The failure surfaces on the target
-([parked and failed](../reconciler.md#parked-and-failed)); a failed mandatory goal blocks
+([parked and failed](../reconciler.md#parked-and-failed)); a failed mandatory goal holds
 convergence ([convergence](../compilation.md#convergence)), and a human answers it by
 decree (the node's own bump) or with prose that states the structure. Declining is honest
 work, graded like a grouping.
@@ -543,7 +544,7 @@ relationships, and `expand` reaches a member's statements when a boundary needs 
   edges and flows ([lifting and collapse](../diagrams.md#lifting-and-collapse)).
 - After the commit, containment navigation exposes each grouping's children.
   Authored diagrams keep their identities. Diagram review considers the changed
-  area after semantic reviews settle. The ancestor's goal is recomputed from the
+  area once its structure settles. The ancestor's goal is recomputed from the
   counts the commit leaves ([batching](#batching)).
 
 ### Fan-out tools

@@ -136,7 +136,8 @@ What the adapter does that a session must account for:
   [MCP over HTTP](./mcp.md#mcp-over-http). With the variable cleared the adapter
   creates sessions over either transport; `JAZYK_ACP_MCP=stdio` pins the other.
 - It asks the client for permission before every tool call, jazyk's tools included,
-  unless its permission mode bypasses that. Worker sessions answer by rule
+  unless its permission mode bypasses that. Worker sessions answer by rule, and chat sessions do
+  so for jazyk's own bookkeeping
   ([permissions](#permissions)), so no Claude Code flag or setting is needed for
   jazyk tools to run. The adapter reads the user's Claude Code settings (`user`,
   `project`, `local` sources), so a rule there applies too.
@@ -490,10 +491,11 @@ A fact with quote provenance lives in the prose; the graph carries its compiled 
 and the verbatim quote. A chat edit must move both or neither. The four tools are the
 chat form of the [edit paths](../compiler/compilation.md#edit-paths):
 
-- `revise_requirement({id, new_text, statement?, section?, quote?})` replaces
-  the selected sentence and source quote in one atomic changeset. It updates the
-  statement when supplied. A requirement with multiple sources needs a
-  `section` (`doc#section`). Give the exact `quote` when that section has several sources.
+- `revise_requirement({id, new_text, statement?, entities?, edges?, transition?, section?,
+  quote?, reason?})` replaces the selected sentence and source quote in one atomic
+  changeset. The other fields given replace the stored ones
+  ([chat tools](../compiler/tools.md#chat-tools)). A requirement with multiple sources needs
+  a `section` (`doc#section`). Give the exact `quote` when that section has several sources.
   Other locations stay attached. The commit updates the stored document hash. Downstream goals
   (`rejudge-pair`, `bind`) derive from the graph change.
 - `add_requirement({doc, section, after_quote?, text, statement, entities})`:
@@ -543,12 +545,16 @@ changed, in one structured record. The dual-write tools, `edit_fact`, and
   line the hunk starts at in the new text. `oldText` and `newText` hold only the
   changed lines, so the model's context stays small.
 - `graph`: one entry per node that differs after the commit, `{op, kind, id,
-  title}`. `op` is `added`, `updated`, or `removed`. An added or removed node
-  carries `node`, its fields. An updated node carries `changes`, one
-  `{field, before, after}` per changed field. Derived relationships and state
+  title}`. `op` is `added`, `updated`, or `removed`. An added node carries `node`, its
+  fields. An updated node carries `changes`, one `{field, before, after}` per changed
+  field. A removed node is its title: only a requirement also carries
+  `node: {sources}`, the sentences it was quoted from. Derived relationships and state
   machines are included, so an edge change also names the link it moved. Authored
   views appear when they change.
 - More than 40 graph entries are cut; `truncated` counts the rest.
+
+A reply that commits graph changes also carries `followUps`, what the edit broke or left
+open ([edit replies](../compiler/follow-ups.md#edit-replies)).
 
 E.g.:
 
@@ -595,12 +601,14 @@ Setup and configuration are chat tools too, routed through the same edit delegat
   `workflow.worker`, and `gen.worker`, with the values
   [project settings](../compiler/project-settings.md) allows. The agent, executor,
   and model settings are not editable here, so a chat cannot repoint the agent
-  command or the model endpoint. `auto` for `workflow.compile` or
-  `workflow.generate` lets work run with no release, so it needs a human: the tool
+  command or the model endpoint. `auto` for `workflow.compile` starts compile sessions
+  without anybody asking, and `auto` for `workflow.generate` lets generation run with no
+  release, so it needs a human: the tool
   refuses it (`needs-human`) and the message names the human paths (the GUI's
   workflow toggle, `/config workflow.compile auto` typed in chat, or `[workflow]` in
   `jazyk.toml`). No tool call asks a human mid-call, so a model cannot carry that
-  approval. `manual` stays editable: it only adds a gate. Document-set selections use the document-set tools.
+  approval. `manual` stays editable: it only starts less. Document-set selections use the
+  document-set tools.
   `baseHash` is the configuration hash `list_document_sets` returns. A stale hash is
   refused, and so is any edit while a build runs or another project operation holds
   the project lock. The reply carries the new hash. An uninitialized directory has
@@ -647,7 +655,8 @@ re-prompts the diagnostic. Recording the reply sets `answer.status` to `handling
 The standalone session records `handled` or `failed` when it lands. Every frontend
 reads its progress from the store. Recording a human reply resolves the `answer` goal.
 A browser tab runs the handling session in its next build
-([the Inbox in a tab](./wasm.md#the-inbox)).
+([the Inbox in a tab](./wasm.md#the-inbox)). A reply to a
+[`question`](../compiler/trace.md#questions-in-sync) starts no session.
 
 ### Slash commands
 
@@ -702,7 +711,7 @@ what setup remains. The catalog:
 | `/compile` | Reconcile the graph with the documents: run the board to convergence. |
 | `/generate` | Develop source and tests together, then record and check the deliverable. |
 | `/verify` | Run verification over the ledger. |
-| `/release` | Approve pending work in manual mode. |
+| `/release` | Ask an attached agent to compile, and approve generation, in manual mode. |
 
 The catalog is one list, served identically by the IDE proxy and the
 [GUI pane](./gui.md): a command means the same thing in both, and neither invents its
@@ -751,6 +760,29 @@ Two policies, chosen per session kind:
 - Chat sessions forward permission requests to the user: the GUI shows them in the
   pane, the proxy passes them through to the IDE. An unanswered request cancels with
   the prompt.
+
+A chat session answers one kind of request itself: a call of a Jazyk tool that only reads the
+project or writes Jazyk's own records under `.jazyk/`. Linking, compiling a change, and correcting
+the graph are the agent's bookkeeping. Every write passes the
+[gates](../compiler/graph.md#validation-gates) and is a file in git. An agent whose every graph
+write asks the user first leaves the graph alone.
+
+- Allowed without asking: the [read tools](../compiler/tools.md#read-tools), the
+  [loop tools](../compiler/tools.md#loop-tools), the goal tools (`goals`, `begin_goals`, `stage`,
+  `done`, and the rest of a batch), the graph write tools, the tools that begin and record ledger
+  work (generation, binding, and verification), the workflow skills, and `report_feedback`.
+- Forwarded as before: tools that write documents or project files, start builds, run tests or
+  tasks, answer in place of a person, release work, take over or discard somebody's
+  [open work](../compiler/tools.md#open-work-tools), or change settings.
+- Forwarded too, whatever the tool: a call that records the decision of a person. Its arguments
+  carry `decision`, e.g. in an entry of `edit_graph`. Such a fact is a
+  [decree](../compiler/model.md#provenance), which no compile changes, so the person confirms it.
+  A graph write whose request shows no arguments is forwarded as well, because it could hold one.
+- Forwarded as well: a call that names no known Jazyk tool, and a tool of any other server, also
+  when its name looks alike. The server's name decides, and the proxy
+  [injects](#the-ide-proxy) that server itself.
+- The answer picks the option that allows the call once. A request without such an option is
+  forwarded.
 
 ## The IDE proxy
 

@@ -485,6 +485,68 @@ implemented the code. Reported:
   in `change-code`, worktree-aware status, and one model-free view mapping a docs diff
   to affected requirements and evidence.
 
+## Sidecar compilation (2026-12-22)
+
+Compilation moved off the path of feature work ([plan](../plans/sidecar-compilation.md)).
+The field reports above asked for these, and they exist now:
+
+- What a diff affects, without a model: [`jazyk trace`](./compiler/trace.md#trace-tool) and
+  [`jazyk sync`](./compiler/trace.md#sync). They read the checkout they run in, and
+  `change.root` names the one an MCP server serves.
+- A link from code to a section without a compile: `jazyk sync --link`.
+- The section that owns a feature: [`jazyk trace --query`](./compiler/trace.md#topics).
+- A short recipe with ready tool calls in the project block. An agent that edited documents
+  [compiles its own change](./compiler/trace.md#compiling-the-change) as the last step, with no
+  approval and no other model.
+- What a workflow costs, per skill in `list_jazyk_skills`.
+- `jazyk status` in a fresh worktree: `holds a graph, no build here yet`.
+- Judgment and pairs hold neither generation nor `converged`. A parked goal holds the goals
+  of its own documents only.
+- One page, one section, or one change of a backlog, compiled alone:
+  [`select`](./frontends/mcp.md#a-part-of-the-documents). Its commit writes the files of those
+  documents, and `goals` says how many sections wait elsewhere.
+- A goal marked failed lets its batch commit. A placement whose text is gone needs no
+  decision, and a later placement of the batch replaces the earlier one.
+- Replies with a bound: `goals` says what it leaves out, a small batch opens lightly, and
+  `done` says the state alone.
+- A commit that can be reviewed: `done` names what it wrote
+  [beside the edits](./frontends/mcp.md#what-a-commit-writes) of its batch, and a question or
+  a triage writes one file.
+- How the commits of documents and of the graph stay apart, in the `compile` skill.
+- Many ratifications at once: [`jazyk ratify`](./frontends/cli.md#jazyk-ratify).
+
+Left open, from the [live rounds](../plans/sidecar-compilation.md#live-rounds):
+
+- [ ] A build with models on `f2` under the new order of work, measured against the last one.
+  One on `f1`, with its sessions on an ACP agent,
+  [converged](../plans/sidecar-compilation.md#results).
+- [ ] A short extraction method for the sessions of a build. Only a
+  [small batch](./frontends/mcp.md#a-small-batch) of a conversation has one. The skill is 25k
+  characters, and the contract holds parts that no batch of sections needs (the ledger,
+  tasks, assets). Shorten either only against the [benchmark](./benchmark/benchmark.md).
+- [ ] The JSON of a batch that is not small repeats what its instructions say. The diff of a
+  section is there as added lines, as added sentences, and marked in its text.
+- [ ] A batch that is not small holds three sections at most, for the rounds of a build's
+  session. An agent over MCP that compiles a whole project has no such limit.
+- [ ] `stage` for the sessions of a build. Their toolset is what the benchmark measures.
+- [ ] A cheap look for contradictions between documents within a small compile.
+- [ ] The backlog is mostly pairs. Fewer candidates per requirement would help more than a
+  faster judgment.
+- [ ] Served file tools cannot delete or move a file.
+- [ ] Replies of MCP name the set in their IDs also when the project has one, and the loop tools
+  leave it out there. Both are accepted. Drop it once the editor and the hosted service no longer
+  count on it.
+- [ ] Text left out by a commit that also touched code shows only where a link stands on it.
+- [ ] The project block and the MCP instructions say the same, so a client that reads both
+  pays twice.
+- [ ] A topic is looked up in documents, requirements, and component names. Code is not
+  searched.
+- [ ] A document that code embeds, e.g. a prompt, shows no source file that embeds it.
+- [ ] An editor that shows the new fields (links, follow-ups, answers, backlog).
+- [ ] From the report about a stuck goal: a model preflight before a build, active work as
+  the default of `open_work`, refusals that name `discard_open_work`, an integrity check
+  after a history rewrite of `.jazyk/`, and a lint for personal data.
+
 ## Evidence audit (2026-09-25)
 
 Every model-executed kind's contract was read against its gate: each duty the hints make

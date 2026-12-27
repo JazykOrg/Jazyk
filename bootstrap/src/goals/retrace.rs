@@ -16,6 +16,7 @@ fn references_after(store: &Store, staged: &[Op]) -> Store {
                 clear_parent,
                 set_attributes,
                 add_attributes,
+                remove_attributes,
                 provenance,
                 ..
             } => {
@@ -34,6 +35,7 @@ fn references_after(store: &Store, staged: &[Op]) -> Store {
                             .retain(|x| !x.name.eq_ignore_ascii_case(&a.name));
                         e.attributes.push(a.clone());
                     }
+                    (e.attributes).retain(|a| !remove_attributes.contains(&a.name));
                     if let Some(p) = provenance {
                         e.provenance = Some(p.clone());
                     }
@@ -59,6 +61,7 @@ fn references_after(store: &Store, staged: &[Op]) -> Store {
                 entities,
                 edges,
                 transition,
+                clear_transition,
                 provenance,
                 ..
             } => {
@@ -69,8 +72,8 @@ fn references_after(store: &Store, staged: &[Op]) -> Store {
                     if let Some(x) = edges {
                         r.edges = x.clone();
                     }
-                    if let Some(x) = transition {
-                        r.transition = Some(x.clone());
+                    if *clear_transition || transition.is_some() {
+                        r.transition = transition.clone().filter(|_| !clear_transition);
                     }
                     if let Some(x) = provenance {
                         r.provenance = Some(x.clone());
@@ -229,6 +232,13 @@ pub fn dangling_references(store: &Store, id: &str) -> Vec<String> {
                 out.push(format!("transition.subject {}", t.subject));
             }
         }
+        for (cid, c) in &store.graph.criteria {
+            if c.requirement == id {
+                for e in c.entities.iter().filter(|e| !alive(e)) {
+                    out.push(format!("{} entities {}", cid, e));
+                }
+            }
+        }
         if let Some(Provenance::Derived { from, .. }) = &r.provenance {
             for (i, f) in from.iter().enumerate() {
                 if !alive(f) {
@@ -263,7 +273,10 @@ impl GoalKind for Retrace {
                 continue;
             }
             if rec.kind == store::CHANGE_NODE_DELETED
-                && !matches!(rec.via.as_str(), "from" | "edges" | "attributes")
+                && !matches!(
+                    rec.via.as_str(),
+                    "from" | "edges" | "attributes" | "entities"
+                )
             {
                 continue;
             }
@@ -329,8 +342,8 @@ impl GoalKind for Retrace {
         }
         out
     }
-    fn ready(&self, _goal: &Goal, board: &Board) -> Ready {
-        tier2_ready(board)
+    fn ready(&self, goal: &Goal, board: &Board) -> Ready {
+        sources_ready(goal, board)
     }
     fn pack(&self, _store: &Store, batch: &[Goal]) -> String {
         let mut lines = Vec::new();

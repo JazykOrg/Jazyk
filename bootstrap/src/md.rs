@@ -41,16 +41,23 @@ pub fn locate_in_section(
     section: &str,
     quote: &str,
 ) -> Option<(usize, usize, usize, usize)> {
-    let sections = parse_sections(text);
-    let section = sections.get(section)?;
+    locate_in_lines(text, parse_sections(text).get(section)?.lines, quote)
+}
+
+// The same between two lines of a text whose sections are known.
+pub fn locate_in_lines(
+    text: &str,
+    [from, to]: [usize; 2],
+    quote: &str,
+) -> Option<(usize, usize, usize, usize)> {
     let body = text
         .lines()
-        .skip(section.lines[0])
-        .take(section.lines[1] - section.lines[0])
+        .skip(from)
+        .take(to.saturating_sub(from))
         .collect::<Vec<_>>()
         .join("\n");
     let (sl, sc, el, ec) = locate(&body, quote)?;
-    Some((sl + section.lines[0], sc, el + section.lines[0], ec))
+    Some((sl + from, sc, el + from, ec))
 }
 
 // Match the needle's whitespace-separated tokens in order, any whitespace between.
@@ -160,6 +167,32 @@ pub fn slug(s: &str) -> String {
     out.trim_matches('-').to_string()
 }
 
+// The text a Markdown heading shows: without its marks, link targets, and HTML.
+pub fn heading_text(title: &str) -> String {
+    use pulldown_cmark::Event::{Code, Text};
+    pulldown_cmark::Parser::new(&format!("# {title}"))
+        .filter_map(|event| match event {
+            Text(text) | Code(text) => Some(text.into_string()),
+            _ => None,
+        })
+        .collect()
+}
+
+// The anchor GitHub gives a heading: its text lowercased, punctuation dropped, spaces to
+// hyphens, so a heading `main.ts` anchors as `maints`. A section's reference has a dash
+// where the punctuation was. Mirrors docs/consumers/docsgen.md#glossary.
+pub fn github_anchor(title: &str) -> String {
+    let mut out = String::new();
+    for c in heading_text(title).trim().to_lowercase().chars() {
+        if c.is_alphanumeric() || c == '_' || c == '-' {
+            out.push(c);
+        } else if c.is_whitespace() {
+            out.push('-');
+        }
+    }
+    out
+}
+
 pub(crate) struct Head {
     pub(crate) level: usize,
     pub(crate) title: String,
@@ -230,6 +263,187 @@ fn blocks(lines: &[&str], start: usize, end: usize) -> Vec<Block> {
         i = close;
     }
     out
+}
+
+// The sentences of one run of text. A boundary is [.!?] followed by the end of the text,
+// or by whitespace and a sentence opener (an uppercase letter, a digit, a quote, a
+// bracket), so a dot inside `customer.md` or a versioned id never makes a phantom
+// sentence and an abbreviation (`vs. its member`, `e.g. `30``) never ends one (a naive
+// split trained models to strip document names and plain English from justifications,
+// three bounced claims for one `vs.`).
+pub fn split_sentences(text: &str) -> Vec<&str> {
+    let chars: Vec<(usize, char)> = text.char_indices().collect();
+    let stop = |c: char| matches!(c, '.' | '!' | '?');
+    let mut out = Vec::new();
+    let mut start: Option<usize> = None;
+    let mut i = 0;
+    while i < chars.len() {
+        let (at, c) = chars[i];
+        if stop(c) {
+            let mut j = i + 1;
+            while j < chars.len() && stop(chars[j].1) {
+                j += 1;
+            }
+            let opener = chars[j..]
+                .iter()
+                .map(|(_, c)| *c)
+                .find(|c| !c.is_whitespace());
+            let boundary = j >= chars.len()
+                || (chars[j].1.is_whitespace()
+                    && !leads_on(&text[..at])
+                    && opener.is_none_or(|c| {
+                        c.is_uppercase()
+                            || c.is_ascii_digit()
+                            || matches!(c, '"' | '\'' | '(' | '[' | '`' | '«')
+                            || opens_with_name(&text[..at], &text[chars[j].0..])
+                    }));
+            if boundary {
+                let end = chars.get(j).map_or(text.len(), |(b, _)| *b);
+                if let Some(s) = start.take() {
+                    out.push(&text[s..end]);
+                }
+                i = j;
+                continue;
+            }
+        }
+        if !c.is_whitespace() && start.is_none() {
+            start = Some(at);
+        }
+        i += 1;
+    }
+    if let Some(s) = start {
+        out.push(text[s..].trim_end());
+    }
+    out
+}
+
+fn last_word(text: &str) -> String {
+    let last = text.split_whitespace().next_back().unwrap_or_default();
+    let last = last.trim_start_matches(|c: char| !c.is_alphanumeric());
+    last.to_lowercase()
+}
+
+// Whether a text before a dot ends in an abbreviation that something always follows.
+fn leads_on(before: &str) -> bool {
+    matches!(
+        last_word(before).as_str(),
+        "e.g" | "i.e" | "cf" | "vs" | "approx"
+    )
+}
+
+// Whether a sentence opens with a name that keeps its small first letter, e.g. iCalendar.
+// After `etc.` such a name stands inside a sentence.
+fn opens_with_name(before: &str, after: &str) -> bool {
+    let word = after.split_whitespace().next().unwrap_or_default();
+    let named = word.starts_with(|c: char| c.is_lowercase())
+        && word.chars().skip(1).any(char::is_uppercase);
+    named && last_word(before) != "etc"
+}
+
+// The sentences a section's own text states. Fenced code states none.
+pub fn sentences(raw: &str) -> Vec<String> {
+    let prose = stated(raw).into_iter().filter(|s| !s.code);
+    prose.map(|s| s.text).collect()
+}
+
+// One sentence of a text, its line breaks folded, and the lines it stands on.
+#[derive(Debug, PartialEq)]
+pub struct Stated {
+    pub text: String,
+    pub lines: std::ops::RangeInclusive<usize>,
+    pub code: bool,
+}
+
+// What a text states, in order: each paragraph, list item, and table row split at its
+// sentence boundaries, and each line of a fenced block.
+pub fn stated(raw: &str) -> Vec<Stated> {
+    // The paragraph or list item being read, and where in it each of its lines starts.
+    #[derive(Default)]
+    struct Run {
+        text: String,
+        lines: Vec<(usize, usize)>,
+    }
+    impl Run {
+        fn flush(&mut self, out: &mut Vec<Stated>) {
+            let run = std::mem::take(self);
+            let line_of = |at: usize| {
+                let before = run.lines.iter().rev().find(|(start, _)| *start <= at);
+                before.map_or(0, |(_, line)| *line)
+            };
+            for sentence in split_sentences(&run.text) {
+                let start = sentence.as_ptr() as usize - run.text.as_ptr() as usize;
+                let end = start + sentence.len().saturating_sub(1);
+                out.push(Stated {
+                    text: sentence.to_string(),
+                    lines: line_of(start)..=line_of(end),
+                    code: false,
+                });
+            }
+        }
+    }
+    let alone = |text: &str, line: usize, code: bool| Stated {
+        text: text.to_string(),
+        lines: line..=line,
+        code,
+    };
+    let mut out = Vec::new();
+    let mut run = Run::default();
+    let mut open: Option<(char, usize)> = None;
+    for (n, line) in raw.lines().enumerate() {
+        let text = line.trim();
+        if let Some((c, count)) = open {
+            if closes(line, c, count) {
+                open = None;
+            } else if !text.is_empty() {
+                out.push(alone(text, n, true));
+            }
+            continue;
+        }
+        if let Some((c, count, _)) = fence(line) {
+            run.flush(&mut out);
+            open = Some((c, count));
+            continue;
+        }
+        if text.is_empty() || text.starts_with('#') {
+            run.flush(&mut out);
+            continue;
+        }
+        if let Some(row) = text.strip_prefix('|') {
+            run.flush(&mut out);
+            if row.chars().any(|c| c.is_alphanumeric()) {
+                out.push(alone(text, n, false));
+            }
+            continue;
+        }
+        let item = list_item(text);
+        if item.is_some() {
+            run.flush(&mut out);
+        }
+        if !run.text.is_empty() {
+            run.text.push(' ');
+        }
+        run.lines.push((run.text.len(), n));
+        run.text.push_str(item.unwrap_or(text));
+    }
+    run.flush(&mut out);
+    out
+}
+
+// The text of a list item or a block quote line without its marker.
+fn list_item(text: &str) -> Option<&str> {
+    for marker in ["- ", "* ", "+ ", "> "] {
+        if let Some(rest) = text.strip_prefix(marker) {
+            return Some(rest.trim_start());
+        }
+    }
+    let digits = text.len() - text.trim_start_matches(|c: char| c.is_ascii_digit()).len();
+    if digits == 0 || digits > 3 {
+        return None;
+    }
+    text[digits..]
+        .strip_prefix(". ")
+        .or_else(|| text[digits..].strip_prefix(") "))
+        .map(str::trim_start)
 }
 
 pub fn parse_document_checked(
@@ -554,6 +768,42 @@ pub fn document_links(text: &str, from_doc: &str) -> Vec<DocumentLink> {
         .collect()
 }
 
+pub fn is_markdown(path: &str) -> bool {
+    let path = path.to_ascii_lowercase();
+    path.ends_with(".md") || path.ends_with(".markdown")
+}
+
+// The document and the fragment each link of a text names. A Markdown link that is only a
+// fragment names a heading of its own document.
+pub fn heading_links(text: &str, from_doc: &str) -> Vec<(String, String)> {
+    let fragment = |href: &str| {
+        let (_, fragment) = href.split_once('#').unwrap_or_default();
+        percent_encoding::percent_decode_str(fragment)
+            .decode_utf8_lossy()
+            .into_owned()
+    };
+    if !is_markdown(from_doc) {
+        return document_links(text, from_doc)
+            .into_iter()
+            .map(|link| (link.target, fragment(&link.href)))
+            .collect();
+    }
+    pulldown_cmark::Parser::new(text)
+        .filter_map(|event| {
+            let pulldown_cmark::Event::Start(pulldown_cmark::Tag::Link { dest_url, .. }) = event
+            else {
+                return None;
+            };
+            let target = if dest_url.starts_with('#') {
+                from_doc.to_string()
+            } else {
+                resolve_document_link(from_doc, &dest_url)?
+            };
+            Some((target, fragment(&dest_url)))
+        })
+        .collect()
+}
+
 // The same document link graph feeds scheduling and missing-target diagnostics.
 pub fn doc_links(text: &str, from_doc: &str) -> Vec<String> {
     let mut out: Vec<_> = document_links(text, from_doc)
@@ -615,6 +865,63 @@ mod crlf_tests;
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_sentence_can_open_with_a_name_in_small_letters() {
+        let split = super::split_sentences;
+        assert_eq!(
+            split("The export writes a file. iCalendar is its format. It has no time zone."),
+            [
+                "The export writes a file.",
+                "iCalendar is its format.",
+                "It has no time zone."
+            ]
+        );
+        for whole in [
+            "It runs on a desktop, e.g. macOS or Windows.",
+            "It has the field `lead`, in minutes, e.g. `30`.",
+            "A shop (e.g. Corner Books) opens at nine, i.e. 9:00.",
+            "It reads 2.5 files. and goes on",
+        ] {
+            assert_eq!(split(whole), [whole]);
+        }
+        assert_eq!(split("Tea, coffee, etc. It is cold.").len(), 2);
+    }
+
+    // A paragraph, list items, and table rows are cut apart, and code states nothing.
+    #[test]
+    fn the_sentences_of_a_section_leave_its_marks_and_its_code_out() {
+        let raw = "## Alerts\n\nAn alert rings once.\nIt stops\nafter a minute.\n\n- One tone.\n2. A quiet mode.\n\n```\nring()\n```\n\n| Tone | Use |\n|---|---|\n| low | night |\n";
+        assert_eq!(
+            super::sentences(raw),
+            [
+                "An alert rings once.",
+                "It stops after a minute.",
+                "One tone.",
+                "A quiet mode.",
+                "| Tone | Use |",
+                "| low | night |",
+            ]
+        );
+    }
+
+    #[test]
+    fn a_sentence_knows_the_lines_it_stands_on() {
+        let raw =
+            "An alert rings once. It\nstops after\na minute.\n\n```\nring()\n```\n- One tone.\n";
+        let stated: Vec<_> = (super::stated(raw).into_iter())
+            .map(|s| (s.text, s.lines, s.code))
+            .collect();
+        assert_eq!(
+            stated,
+            [
+                ("An alert rings once.".to_string(), 0..=0, false),
+                ("It stops after a minute.".to_string(), 0..=2, false),
+                ("ring()".to_string(), 5..=5, true),
+                ("One tone.".to_string(), 7..=7, false),
+            ]
+        );
+    }
+
     #[test]
     fn source_locations_stay_within_their_section() {
         let text = "# Rules\n\n## First\n\nUse blue. Use #1E40AF.\n\n## Second\n\nUse blue.\nUse #1E40AF.\n";

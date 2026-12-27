@@ -20,7 +20,8 @@ when the selected document set has a nonempty `source` selection
   changed since the criterion was written ([criterion fields](../model/criterion.md#fields)).
 
 Work is computed, never stored ([what needs building](../graph.md#what-needs-building)):
-both conditions are read from the graph at every derivation.
+both conditions are read from the graph at every derivation. A requirement that a
+[link settles](../trace.md#what-a-link-settles) is not listed: nothing will bind it.
 
 A requirement with no criterion that waits on an open question is not listed: an open
 `invented-choice`, or an open `contradiction`, `decision`, or `ambiguity` with a prompt,
@@ -39,15 +40,21 @@ the changeset's mutation budget grows by three per listed requirement
 against one budget once failed three of them unstaged; one goal per batch then cost a
 session per entity, seventeen sessions for seven entities on one build, most of them
 spent on the same fixed opening. A set without source mapping derives none:
-stated criteria still enter through extraction, and the `criterion-missing` check
-reports the gaps as information ([checks](../compilation.md#checks)).
+stated criteria still enter through extraction. Nothing there binds to a criterion, so
+a requirement without one is no finding ([checks](../compilation.md#checks)).
 
 ## Readiness
 
-Tier 4 shares the ledger tier. Open or parked work in tiers 0, 1, or 2 must settle
-first. Mandatory diagram review for the entity's area also blocks the goal.
-`bind` on a requirement waits for at least one criterion on it and for its entity's
-`derive-criteria` work to finish. See [tiers](../reconciler.md#tiers).
+- In `manual` mode the goal is `blocked {on: release}` until the generate
+  [release](../control-plane.md#the-generate-release) lands. Compiling documents writes
+  the criteria the documents state and derives none.
+- `jazyk gen` and a workflow's `bind` or `generate` action are that release. Each works
+  the `derive-criteria` goals of its own targets first
+  ([command](../../consumers/gen.md#command)).
+- Tier 4: a released goal is ready when the
+  [sources](../reconciler.md#sources-of-a-goal) of its entity are extracted.
+- `bind` on a requirement waits for at least one criterion on it and for its entity's
+  `derive-criteria` work to finish. See [tiers](../reconciler.md#tiers).
 
 ## Gate
 

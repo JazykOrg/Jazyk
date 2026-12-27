@@ -324,6 +324,33 @@ fn align_session() -> ToolSession {
     )
 }
 
+// The reply and the entry an agent copies from name these fields otherwise.
+// Mirrors docs/compiler/tools.md#validation-and-errors.
+#[test]
+fn a_field_goes_by_the_name_an_agent_copies_too() {
+    let mut s = align_session();
+    let placed = json!({"anchor": "req:shop-1", "section": "/shop/basket", "reevaluate": false});
+    s.dispatch("place_anchor", &placed).unwrap();
+    s.dispatch("orphan_anchor", &json!({"anchor": "req:shop-2"}))
+        .unwrap();
+    assert_eq!(s.staged.len(), 2);
+
+    let mut t = session();
+    let mark = json!({"section": "/shop", "coverage": "non-normative", "note": "navigation only"});
+    t.dispatch("set_coverage", &mark).unwrap();
+    // The field's own name wins, and another tool knows no such name.
+    let both = json!({"section": "/shop", "coverage": "covered", "state": "non-normative", "note": "navigation only"});
+    t.dispatch("set_coverage", &both).unwrap();
+    let states = t.staged.iter().filter_map(|op| match op {
+        Op::SetCoverage { state, .. } => Some(state.as_str()),
+        _ => None,
+    });
+    assert_eq!(states.collect::<Vec<_>>(), ["non-normative"]);
+    assert!(t
+        .dispatch("load", &json!({"anchor": "ent:customer"}))
+        .is_err());
+}
+
 #[test]
 fn align_done_rejects_an_undecided_proposal() {
     let mut s = align_session();
@@ -351,6 +378,80 @@ fn align_done_rejects_an_undecided_proposal() {
     .unwrap();
     assert!(s.dispatch("done", &json!({"summary": "x"})).is_ok());
     assert_eq!(s.staged.len(), 2);
+}
+
+// The last decision about an anchor counts. Two of them in one changeset once made `done`
+// refuse the whole batch. Mirrors docs/compiler/tools.md#write-tools.
+#[test]
+fn a_placement_can_be_decided_again() {
+    let mut s = align_session();
+    let place =
+        |again: bool| json!({"id": "req:shop-1", "section": "/shop/basket", "reevaluate": again});
+    let other = json!({"id": "req:shop-2"});
+    s.dispatch("orphan_anchor", &other).unwrap();
+    s.dispatch("place_anchor", &place(true)).unwrap();
+    s.dispatch("place_anchor", &place(false)).unwrap();
+    assert_eq!(s.staged.len(), 2);
+    assert!(
+        matches!(&s.staged[1], Op::PlaceAnchor { id, reevaluate: false, .. } if id == "req:shop-1")
+    );
+    s.dispatch("orphan_anchor", &json!({"id": "req:shop-1"}))
+        .unwrap();
+    assert!(matches!(
+        &s.staged[..],
+        [Op::OrphanAnchor { .. }, Op::OrphanAnchor { .. }]
+    ));
+}
+
+// The placement it could decide lands, and the other one waits with the failed goal.
+#[test]
+fn a_failed_placement_goal_does_not_hold_up_its_batch() {
+    let mut s = align_session();
+    s.dispatch(
+        "place_anchor",
+        &json!({"id": "req:shop-1", "section": "/shop/basket", "reevaluate": false}),
+    )
+    .unwrap();
+    s.dispatch(
+        "mark_goal_failed",
+        &json!({"goal": "g:place-anchors:shop.md",
+                "reason": "Two sections could state the second one."}),
+    )
+    .unwrap();
+    s.dispatch("done", &json!({"summary": "x"})).unwrap();
+    assert_eq!(s.staged.len(), 1);
+}
+
+// Another edit can take the requirement of a proposal away while a batch lists it.
+// Mirrors docs/compiler/goals/place-anchors.md#gate.
+#[test]
+fn a_proposal_that_is_not_pending_any_more_needs_no_decision() {
+    let mut s = align_session();
+    s.snapshot.graph.requirements.remove("req:shop-2");
+    for block in &mut s.snapshot.status.alignment {
+        block.proposals.retain(|p| p.anchor != "req:shop-2");
+    }
+    let err = s
+        .dispatch("orphan_anchor", &json!({"id": "req:shop-2"}))
+        .unwrap_err();
+    assert_eq!(err.rule, "unknown-anchor");
+    assert!(
+        err.message.contains("nothing is left to decide"),
+        "{}",
+        err.message
+    );
+    let claim =
+        json!({"goal": "g:place-anchors:shop.md", "justification": "Both proposals decided."});
+    let err = s.dispatch("mark_goal_done", &claim).unwrap_err();
+    assert!(
+        err.message.contains("req:shop-1") && !err.message.contains("req:shop-2"),
+        "{}",
+        err.message
+    );
+    s.dispatch("orphan_anchor", &json!({"id": "req:shop-1"}))
+        .unwrap();
+    s.dispatch("mark_goal_done", &claim).unwrap();
+    assert!(s.dispatch("done", &json!({"summary": "x"})).is_ok());
 }
 
 #[test]
@@ -438,4 +539,62 @@ fn reconcile_done_holds_a_flagged_anchor_whose_quote_locates() {
     )
     .unwrap();
     assert!(s.dispatch("done", &json!({"summary": "x"})).is_ok());
+}
+
+// `section` and `quote` replace the quote a criterion has, the one an earlier call of the
+// same batch gave it too. Mirrors docs/compiler/tools.md#write-tools.
+#[test]
+fn update_criterion_replaces_the_quote_of_a_quoted_criterion() {
+    let mut t = session();
+    let quote = |quote: &str| SourceRef {
+        doc: "shop.md".into(),
+        section: "/shop/cart".into(),
+        quote: quote.into(),
+    };
+    let gone = quote("The cart keeps two items.");
+    let items = "The Shopping Cart holds items a Customer intends to buy.";
+    t.snapshot.graph.requirements.insert(
+        "req:shop-1".into(),
+        Requirement {
+            statement: "The cart holds items.".into(),
+            sources: vec![quote(items)],
+            ..Default::default()
+        },
+    );
+    t.snapshot.graph.criteria.insert(
+        "crit:shop-1".into(),
+        Criterion {
+            requirement: "req:shop-1".into(),
+            statement: "Two items added stay in the cart.".into(),
+            kind: "positive".into(),
+            source: Some(gone.clone()),
+            ..Default::default()
+        },
+    );
+    let gadget = "A Gadget and a Line sit beside a Sprocket";
+    let mut call = |text: &str| {
+        let args = json!({"id": "crit:shop-1", "section": "/shop/cart", "quote": text});
+        t.dispatch("update_criterion", &args)
+    };
+    assert_eq!(
+        call("The cart is red.").unwrap_err().rule,
+        "quote-not-found"
+    );
+    call(items).unwrap();
+    call(gadget).unwrap();
+    let placed: Vec<(&SourceRef, &SourceRef)> = (t.staged.iter())
+        .filter_map(|op| match op {
+            Op::PlaceAnchor { from, to, .. } => Some((from, to)),
+            _ => None,
+        })
+        .collect();
+    let (items, gadget) = (quote(items), quote(gadget));
+    assert_eq!(placed, vec![(&gone, &items), (&items, &gadget)]);
+    let mut store = t.snapshot.clone();
+    store.out =
+        std::env::temp_dir().join(format!("jazyk-tool-requote-{}", crate::sys::process_id()));
+    let report = store.apply(t.staged.clone(), &crate::store::Commit::store("test"));
+    assert!(report.skipped.is_empty(), "{:?}", report.skipped);
+    assert_eq!(store.graph.criteria["crit:shop-1"].source, Some(gadget));
+    crate::vfs::remove_dir_all(&store.out).ok();
 }

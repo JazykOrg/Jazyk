@@ -117,6 +117,9 @@ pub async fn request_at(root: &std::path::Path, method: &str, path: &str, body: 
         Ok(v) => v,
         Err(e) => return err(400, e.to_string()),
     };
+    if let Some(result) = super::links::answer(root, method, path, &body) {
+        return answer(result);
+    }
     let routed = match super::sets::route(path, body) {
         Ok(r) => r,
         Err((s, e)) => return err(s, e),

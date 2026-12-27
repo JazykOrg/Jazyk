@@ -107,6 +107,15 @@ pub fn ledger_lock_file(out: &Path) -> PathBuf {
     local_dir(out).join(".ledger.lock")
 }
 
+/// The copies `revert` restores, one file per conversational edit.
+pub fn undo_dir(out: &Path) -> PathBuf {
+    local_dir(out).join("undo")
+}
+
+pub fn undo_file(out: &Path, generation: u64) -> PathBuf {
+    undo_dir(out).join(format!("g{}.yaml", generation))
+}
+
 /// The marker present while a commit writes.
 pub fn committing_file(out: &Path) -> PathBuf {
     local_dir(out).join(".committing")

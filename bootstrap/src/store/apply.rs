@@ -30,15 +30,21 @@ pub(super) fn provenance_is_pending(p: &Provenance) -> bool {
     !matches!(p, Provenance::Quote(_))
 }
 
-// The sticky identity of an invented-choice finding includes the choice sentence:
-// its message opens with the sentence and closes with the unattached measure, which
-// varies per record. Mirrors docs/consumers/gen.md#invented-choices.
-fn invented_choice_key(message: &str) -> &str {
-    message
-        .split(" Unattached remainder on the entity:")
-        .next()
-        .unwrap_or(message)
-        .trim_end()
+// What tells two findings of one rule about the same subjects apart, for the rules that
+// can file several. An invented choice opens with its sentence and closes with the
+// unattached measure, which varies per record. A question is its text.
+// Mirrors docs/consumers/gen.md#invented-choices and docs/compiler/trace.md#questions-in-sync.
+fn said_key(d: &Diagnostic) -> &str {
+    match d.rule.as_str() {
+        "invented-choice" => d
+            .message
+            .split(" Unattached remainder on the entity:")
+            .next()
+            .unwrap_or(&d.message)
+            .trim_end(),
+        crate::trace::QUESTION => &d.message,
+        _ => "",
+    }
 }
 
 // What one commit dirtied, accumulated while its ops apply: the first mutation that
@@ -94,6 +100,51 @@ impl Dirt {
     }
 }
 
+// Whether two facts that no document states have the same origin: derived from the same
+// nodes, or both decided by a person. With an equal statement they are one requirement.
+// Mirrors docs/compiler/model/requirement.md#identity.
+pub(crate) fn same_origin(a: &Option<Provenance>, b: &Option<Provenance>) -> bool {
+    match (a, b) {
+        (Some(Provenance::Derived { from: a, .. }), Some(Provenance::Derived { from: b, .. })) => {
+            a.iter().collect::<BTreeSet<_>>() == b.iter().collect::<BTreeSet<_>>()
+        }
+        (Some(Provenance::Decree { .. }), Some(Provenance::Decree { .. })) => true,
+        _ => false,
+    }
+}
+
+// Whether a section says something else than the text a batch read.
+// Mirrors docs/compiler/graph.md#a-document-that-changes-while-a-batch-is-open.
+fn says_otherwise(
+    read: Option<&BTreeMap<String, DocRecord>>,
+    now: Option<&DocRecord>,
+    doc: &str,
+    section: &str,
+) -> bool {
+    let text = |rec: Option<&DocRecord>| Some(rec?.sections.get(section)?.hash.clone());
+    read.is_some_and(|read| {
+        let read = text(read.get(doc));
+        read.is_some() && read != text(now)
+    })
+}
+
+// Why each node an applied op deleted went, by id.
+fn reasons_of(applied: &[Op]) -> BTreeMap<String, String> {
+    applied
+        .iter()
+        .filter_map(|op| match op {
+            Op::DeleteEntity { id, reason }
+            | Op::DissolveEntity { id, reason, .. }
+            | Op::DeleteRequirement { id, reason }
+            | Op::RemoveRequirementSource { id, reason, .. }
+            | Op::DeleteCriterion { id, reason }
+            | Op::DeleteView { id, reason }
+            | Op::RetractDecree { id, reason } => Some((id.clone(), reason.clone())),
+            _ => None,
+        })
+        .collect()
+}
+
 impl Store {
     // Apply a staged changeset atomically: reconcile creates by natural key against nodes
     // committed concurrently, apply ops in order under the commit-time gates, propagate
@@ -131,29 +182,49 @@ impl Store {
         if commit.base.is_some() && read_generation(&self.out) != self.status.generation {
             *self = Store::load(&self.out);
         }
+        // The documents as the batch read them.
+        // Mirrors docs/compiler/graph.md#a-document-that-changes-while-a-batch-is-open.
+        let base = commit.base.as_deref();
+        let read = base.map(|base| &base.docs);
+        let intake = commit.intake.as_ref();
+        let opened = intake.and_then(|intake| intake.opened.as_ref());
         let mut current_commit = commit.clone();
         if let Some(base) = &current_commit.base {
-            if base.status.generation != self.status.generation {
-                current_commit.rebased_from = Some(base.status.generation);
+            let since = opened.map_or(base.status.generation, |opened| opened.generation);
+            if since != self.status.generation {
+                current_commit.rebased_from = Some(since);
             }
         }
         let commit = &current_commit;
         if let Some(why) = self.refuse("commit") {
             return CommitReport {
-                applied: 0,
                 skipped: vec![why],
                 generation: self.status.generation,
-                changes: Vec::new(),
-                touched_entities: BTreeSet::new(),
-                changed_requirements: BTreeSet::new(),
-                swept: Vec::new(),
+                ..Default::default()
             };
         }
+        let recovery_before = self.clone();
+        self.scope_legacy_reevaluation();
+        // What the ops start from: the documents of the write, taken in.
+        // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+        let as_read = opened
+            .zip(read)
+            .map(|(opened, read)| self.as_read(read, opened));
+        let about = intake.and_then(|intake| intake.about.as_ref());
+        let doc_sync = (as_read.as_ref().or(parsed))
+            .map(|parsed| self.sync_docs_for_commit(parsed, about))
+            .unwrap_or_default();
         if let Some(value) = &commit.validation {
             let validation = (|| -> Result<(), String> {
                 let mut session: crate::tools::ToolSession =
                     serde_json::from_value(value.clone()).map_err(|e| e.to_string())?;
                 session.snapshot = self.clone();
+                session.opened = base
+                    .filter(|base| base.status.generation != self.status.generation)
+                    .map(|base| Box::new(base.clone()));
+                if let Some(read) = read {
+                    session.snapshot.docs = read.clone();
+                }
                 session.done = None;
                 session
                     .dispatch(
@@ -164,24 +235,23 @@ impl Store {
                 Ok(())
             })();
             if let Err(error) = validation {
+                *self = recovery_before;
                 return CommitReport {
-                    applied: 0,
                     skipped: vec![error],
                     generation: self.status.generation,
-                    changes: Vec::new(),
-                    touched_entities: BTreeSet::new(),
-                    changed_requirements: BTreeSet::new(),
-                    swept: Vec::new(),
+                    ..Default::default()
                 };
             }
         }
-        let recovery_before = self.clone();
-        let before_fields = super::rebase::facts(self);
-        let snapshot = commit.all_or_nothing.then(|| self.clone());
-        self.scope_legacy_reevaluation();
-        let doc_sync = parsed
-            .map(|parsed| self.sync_docs_for_commit(parsed))
-            .unwrap_or_default();
+        let synced = (!doc_sync.entries.is_empty()).then(|| self.clone());
+        let before = synced.as_ref().unwrap_or(&recovery_before);
+        let before_fields = super::rebase::facts(before);
+        if let Some((base, opened)) = base.zip(opened) {
+            if let Some(progress) = &mut current_commit.progress {
+                self.renumber(progress, base, opened);
+            }
+        }
+        let stood = self.stood();
         // A dual write can rebase after another answer or triage. Journal only
         // goals still live in the store where the answer actually lands.
         if current_commit.kind == "answer" {
@@ -193,6 +263,14 @@ impl Store {
             });
         }
         let commit = &current_commit;
+        // A conversational edit lands what the graph can represent and reports what it
+        // broke. Mirrors docs/compiler/graph.md#validation-gates.
+        let open = commit.policy.open();
+        let pending_before = if open {
+            self.status.alignment.clone()
+        } else {
+            Vec::new()
+        };
         let generation = self.status.generation + 1;
         let build = format!("g{}", generation);
         let mut remap: BTreeMap<String, String> = BTreeMap::new();
@@ -206,6 +284,9 @@ impl Store {
         // the reparent flip. Mirrors docs/compiler/reconciler.md#flip-detection.
         let mut moves: Vec<(String, Option<String>, Option<String>, usize)> = Vec::new();
         let mut dirt = Dirt::default();
+        // A node came back, or took an id requirements already named: their sources are
+        // its mentions again.
+        let mut rejoined = false;
         let mut batch = RecordBatch::new(generation);
         // A human edit is the review: a dual write and an accepted ratification
         // proposal land a sentence the person just read, and the mention it adds to
@@ -239,8 +320,22 @@ impl Store {
         let (mut ops, classifications): (Vec<_>, Vec<_>) = ops
             .into_iter()
             .partition(|op| !matches!(op, Op::ClassifyInput { .. }));
-        let cached_mentions = (!classifications.is_empty()).then(|| reference_sources(&self.graph));
         ops.extend(classifications);
+        // The mentions entities have through a requirement, when an op can end one.
+        let borrowed = ops
+            .iter()
+            .any(|op| {
+                matches!(
+                    op,
+                    Op::ClassifyInput { .. }
+                        | Op::UpdateRequirement { .. }
+                        | Op::RemoveRequirementSource { .. }
+                        | Op::MergeRequirements { .. }
+                        | Op::DeleteRequirement { .. }
+                        | Op::RestoreNode { .. }
+                )
+            })
+            .then(|| reference_sources(&self.graph));
         // The old text must still stand in the stored section, or the document moved
         // underneath the edit and the whole pair skips: a document edited underneath
         // loses the edit, never its consistency.
@@ -275,6 +370,8 @@ impl Store {
             Vec::new()
         };
 
+        // The criteria this changeset writes, new or anew.
+        let mut judged: BTreeSet<String> = BTreeSet::new();
         for op in ops {
             // The 1-based index this op takes in the journal if it lands.
             let m = applied.len() + 1;
@@ -358,12 +455,23 @@ impl Store {
                             parent: None,
                             set_attributes: None,
                             add_attributes: entity.attributes,
+                            remove_attributes: Vec::new(),
                             provenance: None,
                         });
                     } else {
-                        // The store mints ids: a non-canonical or colliding staged id is re-minted.
+                        // The store mints ids: a non-canonical or colliding staged id is
+                        // re-minted. A create under a tombstone's natural key takes the
+                        // dead id back, so what still names it names a live node again.
+                        // Mirrors docs/compiler/graph.md#tombstones.
                         let mut final_id = id.clone();
-                        if !final_id.starts_with("ent:")
+                        if let Some(old) = self.revivable_entity(
+                            &entity.name,
+                            &entity.scope,
+                            entity.parent.as_deref(),
+                        ) {
+                            self.graph.redirects.remove(&old);
+                            final_id = old;
+                        } else if !final_id.starts_with("ent:")
                             || self.graph.entities.contains_key(&final_id)
                             || self.graph.redirects.contains_key(&final_id)
                         {
@@ -372,6 +480,7 @@ impl Store {
                         if final_id != id {
                             remap.insert(id, final_id.clone());
                         }
+                        rejoined |= !self.requirements_referencing(&final_id).is_empty();
                         dirt.entity(&final_id, m, "fields");
                         if let Some(p) = entity.provenance.as_ref() {
                             dirt.pending(&final_id, m, p);
@@ -396,6 +505,7 @@ impl Store {
                     not_about_add,
                     set_attributes,
                     add_attributes,
+                    remove_attributes,
                     provenance,
                 } => {
                     let rid = resolve(&remap, self, &id);
@@ -504,6 +614,7 @@ impl Store {
                             None => e.attributes.push(attr.clone()),
                         }
                     }
+                    (e.attributes).retain(|a| !remove_attributes.contains(&a.name));
                     if let Some(p) = &provenance {
                         e.provenance = Some(p.clone());
                         dirt.pending(&rid, m, p);
@@ -527,6 +638,7 @@ impl Store {
                         && stereotype.is_none()
                         && set_attributes.is_none()
                         && add_attributes.is_empty()
+                        && remove_attributes.is_empty()
                         && provenance.is_none();
                     if !move_only {
                         dirt.entity(&rid, m, "fields");
@@ -544,6 +656,7 @@ impl Store {
                         parent,
                         set_attributes,
                         add_attributes,
+                        remove_attributes,
                         provenance,
                     });
                 }
@@ -553,11 +666,19 @@ impl Store {
                         skipped.push("retract_entity_mention: reason is empty".into());
                         continue;
                     }
-                    if reference_sources(&self.graph)
-                        .get(&rid)
-                        .is_some_and(|refs| refs.contains(&source))
-                    {
-                        skipped.push(format!("retract_entity_mention {rid}: mention is supplied by a live requirement"));
+                    let giving: Vec<String> = (self.graph.requirements.iter())
+                        .filter(|(_, r)| r.entities.contains(&rid) && r.sources.contains(&source))
+                        .map(|(id, _)| id.clone())
+                        .collect();
+                    if !giving.is_empty() {
+                        skipped.push(format!(
+                            include_str!(concat!(
+                                env!("OUT_DIR"),
+                                "/payloads/goals/prompts/inline/store-apply/a-mention-comes-with-a-requirement.md"
+                            )),
+                            rid,
+                            giving.join(", ")
+                        ));
                         continue;
                     }
                     let Some(entity) = self.graph.entities.get_mut(&rid) else {
@@ -586,7 +707,7 @@ impl Store {
                         continue;
                     }
                     let refs = self.requirements_referencing(&rid);
-                    if !refs.is_empty() {
+                    if !refs.is_empty() && !open {
                         skipped.push(format!(
                             "delete_entity {}: still referenced by {}",
                             rid,
@@ -595,7 +716,7 @@ impl Store {
                         continue;
                     }
                     let children = self.children_of(&rid);
-                    if !children.is_empty() {
+                    if !children.is_empty() && !open {
                         skipped.push(format!(
                             "delete_entity {}: still a parent of {}",
                             rid,
@@ -603,10 +724,51 @@ impl Store {
                         ));
                         continue;
                     }
+                    // The children of a deleted entity move to its parent, so the
+                    // containment tree never names a dead node. Each move journals as
+                    // the update it is, behind the delete.
+                    // Mirrors docs/compiler/follow-ups.md#what-an-edit-refuses.
+                    let parent = self.graph.entities[&rid]
+                        .parent
+                        .clone()
+                        .map(|p| self.resolve_id(&p).to_string())
+                        .filter(|p| *p != rid && self.graph.entities.contains_key(p));
                     self.graph.entities.remove(&rid);
                     self.graph.redirects.insert(rid.clone(), String::new());
                     dirt.deleted(&rid, m);
-                    applied.push(Op::DeleteEntity { id: rid, reason });
+                    applied.push(Op::DeleteEntity {
+                        id: rid.clone(),
+                        reason,
+                    });
+                    for child in &children {
+                        let e = self.graph.entities.get_mut(child).unwrap();
+                        e.parent = parent.clone();
+                        e.updated = Some(build.clone());
+                        moves.push((child.clone(), Some(rid.clone()), parent.clone(), m));
+                        annotations.push((
+                            applied.len(),
+                            serde_json::json!({ "prior": { "parent": rid } }),
+                        ));
+                        applied.push(Op::UpdateEntity {
+                            id: child.clone(),
+                            name: None,
+                            definition: None,
+                            add_aliases: Vec::new(),
+                            remove_aliases: Vec::new(),
+                            clear_parent: parent.is_none(),
+                            not_about_add: Vec::new(),
+                            add_mention: None,
+                            stereotype: None,
+                            parent: parent.clone(),
+                            set_attributes: None,
+                            add_attributes: Vec::new(),
+                            remove_attributes: Vec::new(),
+                            provenance: None,
+                        });
+                    }
+                    if let (Some(p), false) = (&parent, children.is_empty()) {
+                        dirt.entity(p, m, "parent");
+                    }
                 }
                 Op::DissolveEntity { id, reason, .. } => {
                     let rid = resolve(&remap, self, &id);
@@ -615,7 +777,7 @@ impl Store {
                         continue;
                     }
                     let refs = self.requirements_referencing(&rid);
-                    if !refs.is_empty() {
+                    if !refs.is_empty() && !open {
                         skipped.push(format!(
                             "dissolve_entity {}: still referenced by {}",
                             rid,
@@ -623,7 +785,7 @@ impl Store {
                         ));
                         continue;
                     }
-                    if !self.is_grouping(&rid) {
+                    if !self.is_grouping(&rid) && !open {
                         skipped.push(format!(
                             "dissolve_entity {}: stated-entity; a document states it, revise the documents instead",
                             rid
@@ -631,6 +793,16 @@ impl Store {
                         continue;
                     }
                     let (parent, children) = self.dissolve(&rid, &build);
+                    // Its requirements name its parent; without one they dangle.
+                    if let Some(p) = &parent {
+                        for r in &refs {
+                            self.repoint_requirement(r, &rid, p, &build);
+                            dirt.revised(r, m, "entities");
+                        }
+                        if !refs.is_empty() {
+                            dirt.entity(p, m, "requirements");
+                        }
+                    }
                     for c in &children {
                         moves.push((c.clone(), Some(rid.clone()), parent.clone(), m));
                     }
@@ -803,6 +975,37 @@ impl Store {
                         reason,
                     });
                 }
+                Op::RestoreNode {
+                    id,
+                    node,
+                    redirect,
+                    placements,
+                } => match self.restore_node(&id, node.as_ref(), redirect.as_deref(), &build) {
+                    Ok(change) => {
+                        rejoined = true;
+                        self.restore_placements(&placements);
+                        match (change, id_kind(&id)) {
+                            (Restored::Gone, _) => dirt.deleted(&id, m),
+                            (_, "entity") => dirt.entity(&id, m, "fields"),
+                            (Restored::Created, "requirement" | "criterion") => {
+                                dirt.created(&id, m)
+                            }
+                            (_, "requirement" | "criterion") => dirt.revised(&id, m, "fields"),
+                            _ => {}
+                        }
+                        if let Some(r) = self.graph.requirements.get(&id) {
+                            dirt.entities(r.entities.iter(), m);
+                            dirt.named(&id, m);
+                        }
+                        applied.push(Op::RestoreNode {
+                            id,
+                            node,
+                            redirect,
+                            placements,
+                        });
+                    }
+                    Err(why) => skipped.push(format!("restore_node {}: {}", id, why)),
+                },
                 Op::CreateRequirement {
                     id,
                     mut requirement,
@@ -834,7 +1037,9 @@ impl Store {
                         ));
                         continue;
                     }
-                    if let Some(missing) = requirement
+                    if open {
+                        requirement.list_ends();
+                    } else if let Some(missing) = requirement
                         .entities
                         .iter()
                         .find(|e| !self.graph.entities.contains_key(*e))
@@ -879,20 +1084,8 @@ impl Store {
                                     })
                                 });
                         }
-                        match (&r.provenance, &incoming.provenance) {
-                            (
-                                Some(Provenance::Derived { from: a, .. }),
-                                Some(Provenance::Derived { from: b, .. }),
-                            ) => {
-                                normalize_statement(&r.statement) == incoming_statement
-                                    && a.iter().collect::<BTreeSet<_>>()
-                                        == b.iter().collect::<BTreeSet<_>>()
-                            }
-                            (Some(Provenance::Decree { .. }), Some(Provenance::Decree { .. })) => {
-                                normalize_statement(&r.statement) == incoming_statement
-                            }
-                            _ => false,
-                        }
+                        same_origin(&r.provenance, &incoming.provenance)
+                            && normalize_statement(&r.statement) == incoming_statement
                     };
                     let same_anchor = |r: &Requirement, incoming: &Requirement| -> bool {
                         r.sources.iter().any(|a| {
@@ -980,6 +1173,7 @@ impl Store {
                                 entities: None,
                                 edges: None,
                                 transition: None,
+                                clear_transition: false,
 
                                 source: refreshed_source,
                                 provenance: None,
@@ -990,7 +1184,9 @@ impl Store {
                     requirement.created = Some(build.clone());
                     requirement.updated = Some(build.clone());
                     let mut final_id = id.clone();
-                    if !final_id.starts_with("req:")
+                    if let Some(old) = self.revivable_requirement(&requirement.statement) {
+                        final_id = old;
+                    } else if !final_id.starts_with("req:")
                         || self.graph.requirements.contains_key(&final_id)
                     {
                         final_id = self.mint_req_id(&requirement, &BTreeSet::new());
@@ -1027,7 +1223,7 @@ impl Store {
                     entities,
                     edges,
                     transition,
-
+                    clear_transition,
                     source,
                     provenance,
                 } => {
@@ -1042,7 +1238,7 @@ impl Store {
                         dedup_keep_order(&mut v);
                         v
                     });
-                    if let Some(es) = &resolved_entities {
+                    if let Some(es) = resolved_entities.as_ref().filter(|_| !open) {
                         if let Some(missing) =
                             es.iter().find(|e| !self.graph.entities.contains_key(*e))
                         {
@@ -1062,7 +1258,8 @@ impl Store {
                             })
                             .collect::<Vec<_>>()
                     });
-                    let transition = transition.map(|mut t| {
+                    // Taking it off wins over one given beside it, like a parent.
+                    let transition = transition.filter(|_| !clear_transition).map(|mut t| {
                         t.subject = resolve(&remap, self, &t.subject);
                         t
                     });
@@ -1070,7 +1267,27 @@ impl Store {
                     if let Some(Provenance::Derived { from, .. }) = provenance.as_mut() {
                         *from = from.iter().map(|f| resolve(&remap, self, f)).collect();
                     }
-                    if let Some(t) = transition.as_ref() {
+                    // The ends of an edge and the subject of a transition join the list
+                    // the requirement names. Mirrors docs/compiler/follow-ups.md#what-an-edit-refuses.
+                    let mut resolved_entities = resolved_entities;
+                    if open {
+                        let current = &self.graph.requirements[&rid];
+                        let mut after = Requirement {
+                            entities: resolved_entities
+                                .clone()
+                                .unwrap_or_else(|| current.entities.clone()),
+                            edges: edges.clone().unwrap_or_default(),
+                            transition: transition.clone(),
+                            ..Default::default()
+                        };
+                        after.list_ends();
+                        if after.entities
+                            != *resolved_entities.as_ref().unwrap_or(&current.entities)
+                        {
+                            resolved_entities = Some(after.entities);
+                        }
+                    }
+                    if let Some(t) = transition.as_ref().filter(|_| !open) {
                         let listed = resolved_entities
                             .as_ref()
                             .unwrap_or(&self.graph.requirements[&rid].entities)
@@ -1102,8 +1319,9 @@ impl Store {
                             .map(|(cid, _)| cid.clone())
                             .collect();
                         for cid in derived {
+                            // One that this changeset wrote was written for the new text.
                             if let Some(c) = self.graph.criteria.get_mut(&cid) {
-                                c.stale = true;
+                                c.stale = !judged.contains(&cid);
                             }
                             dirt.revised(&cid, m, "requirement");
                         }
@@ -1112,6 +1330,7 @@ impl Store {
                     let before: Vec<String> = r.entities.clone();
                     let edges_before = r.edges.clone();
                     let statement_before = r.statement.clone();
+                    let quoted_before = (r.sources.clone(), r.provenance.is_none());
                     if let Some(e) = &statement {
                         if normalize_statement(&r.statement) != normalize_statement(e) {
                             dirt.revised(&rid, m, "fields");
@@ -1127,12 +1346,14 @@ impl Store {
                     if let Some(t) = &transition {
                         r.transition = Some(t.clone());
                     }
+                    let cleared = clear_transition && r.transition.take().is_some();
 
                     if let Some(s) = &source {
                         // Replace the section's anchors at its first slot so other
                         // sections keep their order. The quote supersedes derived
-                        // or decree provenance.
-                        let mut replacement = Some(s.clone());
+                        // or decree provenance. One given again keeps its spelling.
+                        let kept = r.sources.iter().find(|old| *old == s);
+                        let mut replacement = Some(kept.unwrap_or(s).clone());
                         r.sources.retain_mut(|old| {
                             if old.doc != s.doc || old.section != s.section {
                                 return true;
@@ -1174,9 +1395,13 @@ impl Store {
                     // an edge change alone reaches the two ends of a new composition,
                     // whose part may need its parent set, and nothing else.
                     // Mirrors docs/compiler/goals/review-entity.md#created-when.
+                    let quoted = source.is_some()
+                        && (&r.sources, r.provenance.is_none())
+                            != (&quoted_before.0, quoted_before.1);
                     let fact_changed = r.statement != statement_before
                         || transition.is_some()
-                        || source.is_some()
+                        || cleared
+                        || quoted
                         || provenance.is_some();
                     if fact_changed {
                         dirt.entities(before.iter().chain(after.iter()), m);
@@ -1204,7 +1429,7 @@ impl Store {
                         entities: resolved_entities,
                         edges,
                         transition,
-
+                        clear_transition,
                         source,
                         provenance,
                     });
@@ -1498,8 +1723,9 @@ impl Store {
                         ));
                         continue;
                     }
-                    if normalize_statement(&criterion.statement)
-                        == normalize_statement(&req.statement)
+                    if !open
+                        && normalize_statement(&criterion.statement)
+                            == normalize_statement(&req.statement)
                     {
                         skipped.push(format!(
                             "create_criterion {}: criterion-restates {} ({})",
@@ -1527,6 +1753,7 @@ impl Store {
                         .map(|(cid, _)| cid.clone());
                     if let Some(cid) = existing {
                         remap.insert(id, cid.clone());
+                        judged.insert(cid.clone());
                         let c = self.graph.criteria.get_mut(&cid).unwrap();
                         let mut changed = false;
                         if c.statement != criterion.statement {
@@ -1596,6 +1823,7 @@ impl Store {
                         id: final_id.clone(),
                         criterion: criterion.clone(),
                     });
+                    judged.insert(final_id.clone());
                     self.graph.criteria.insert(final_id, criterion);
                 }
                 Op::UpdateCriterion {
@@ -1624,7 +1852,7 @@ impl Store {
                             continue;
                         }
                     }
-                    if let Some(st) = &statement {
+                    if let Some(st) = statement.as_ref().filter(|_| !open) {
                         let restates =
                             self.graph
                                 .requirements
@@ -1643,6 +1871,7 @@ impl Store {
                     let resolved_entities: Option<Vec<String>> = entities
                         .as_ref()
                         .map(|es| es.iter().map(|e| resolve(&remap, self, e)).collect());
+                    judged.insert(cid.clone());
                     let c = self.graph.criteria.get_mut(&cid).unwrap();
                     let mut changed = false;
                     if let Some(st) = &statement {
@@ -1768,7 +1997,7 @@ impl Store {
                     });
                     if let Some(missing) = crate::diagrams::authored_references(&view)
                         .iter()
-                        .find(|id| !crate::diagrams::reference_exists(self, id))
+                        .find(|id| !open && !crate::diagrams::reference_exists(self, id))
                     {
                         skipped.push(format!(
                             "create_view {}: unknown authored reference {}",
@@ -1802,7 +2031,7 @@ impl Store {
                         .chain(view.collapse.iter())
                         .chain(view.excluded.iter().map(|x| &x.id))
                         .chain(view.query.iter().filter_map(|q| q.parent.as_ref()))
-                        .find(|x| !self.node_exists(x))
+                        .find(|x| !open && !self.node_exists(x))
                     {
                         skipped.push(format!("create_view {}: unknown member {}", id, missing));
                         continue;
@@ -1907,7 +2136,7 @@ impl Store {
                         .chain(collapse.iter().flatten())
                         .chain(exclude.iter().map(|x| &x.id))
                         .chain(query.iter().filter_map(|q| q.parent.as_ref()))
-                        .find(|x| !self.node_exists(x))
+                        .find(|x| !open && !self.node_exists(x))
                     {
                         skipped.push(format!("update_view {}: unknown member {}", rid, missing));
                         continue;
@@ -1925,7 +2154,7 @@ impl Store {
                     }
                     if let Some(missing) = crate::diagrams::authored_references(&candidate)
                         .iter()
-                        .find(|id| !crate::diagrams::reference_exists(self, id))
+                        .find(|id| !open && !crate::diagrams::reference_exists(self, id))
                     {
                         skipped.push(format!(
                             "update_view {}: unknown authored reference {}",
@@ -2171,30 +2400,21 @@ impl Store {
                                 .filter(|p| self.graph.entities.contains_key(p));
                             let refs = self.requirements_referencing(&rid);
                             if !refs.is_empty() {
-                                let Some(p) = &parent else {
+                                if parent.is_none() && !open {
                                     skipped.push(format!(
                                         "retract_decree {}: no parent to take its requirements; still referenced by {}",
                                         rid,
                                         refs.join(", ")
                                     ));
                                     continue;
-                                };
-                                for r in &refs {
-                                    let mut ents: Vec<String> = self.graph.requirements[r]
-                                        .entities
-                                        .iter()
-                                        .filter(|e| self.resolve_id(e) != rid)
-                                        .cloned()
-                                        .collect();
-                                    if !ents.iter().any(|e| self.resolve_id(e) == p.as_str()) {
-                                        ents.push(p.clone());
-                                    }
-                                    let req = self.graph.requirements.get_mut(r).unwrap();
-                                    req.entities = ents;
-                                    req.updated = Some(build.clone());
-                                    dirt.revised(r, m, "entities");
                                 }
-                                dirt.entity(p, m, "requirements");
+                                if let Some(p) = &parent {
+                                    for r in &refs {
+                                        self.repoint_requirement(r, &rid, p, &build);
+                                        dirt.revised(r, m, "entities");
+                                    }
+                                    dirt.entity(p, m, "requirements");
+                                }
                             }
                             let children = self.children_of(&rid);
                             if children.is_empty() {
@@ -2423,9 +2643,9 @@ impl Store {
                         .collect();
                     // Sticky: an open diagnostic with the same rule and subjects is updated,
                     // not duplicated. Subject order does not matter: a pair reported from
-                    // either endpoint is the same finding. An invented-choice finding also
-                    // keys on its choice sentence, so two choices over the same subjects
-                    // stay distinct. Human triage is never touched.
+                    // either endpoint is the same finding. An invented choice and a question
+                    // also key on what they say, so two of them over the same subjects stay
+                    // distinct. Human triage is never touched.
                     let subject_set =
                         |v: &[String]| -> BTreeSet<String> { v.iter().cloned().collect() };
                     let incoming_subjects = subject_set(&diagnostic.subjects);
@@ -2437,9 +2657,7 @@ impl Store {
                             d.rule == diagnostic.rule
                                 && d.lifecycle == "open"
                                 && subject_set(&d.subjects) == incoming_subjects
-                                && (d.rule != "invented-choice"
-                                    || invented_choice_key(&d.message)
-                                        == invented_choice_key(&diagnostic.message))
+                                && said_key(d) == said_key(&diagnostic)
                         })
                         .map(|(id, _)| id.clone());
                     match existing {
@@ -2567,7 +2785,7 @@ impl Store {
                     // Entity files omit requirement-derived mentions. The loaded
                     // cache must follow quote retractions and relocations in this
                     // changeset before the provenance gate examines it.
-                    if let Some(cached) = &cached_mentions {
+                    if let Some(cached) = &borrowed {
                         let current = reference_sources(&self.graph);
                         for (id, prior) in cached {
                             if let Some(entity) = self.graph.entities.get_mut(id) {
@@ -2624,6 +2842,8 @@ impl Store {
                     state,
                     note,
                 } => match self.docs.get_mut(&doc) {
+                    // Nobody read what the section says by now, so it keeps waiting.
+                    rec if says_otherwise(read, rec.as_deref(), &doc, &section) => {}
                     Some(rec) if rec.sections.contains_key(&section) => {
                         rec.coverage.insert(
                             section.clone(),
@@ -2645,22 +2865,26 @@ impl Store {
             }
         }
 
-        // An all-or-nothing changeset with a skipped op lands nothing: the graph
-        // returns to the snapshot and the refusals are the whole report.
-        if let Some(snapshot) = snapshot {
-            if !skipped.is_empty() {
-                *self = snapshot;
-                return CommitReport {
-                    applied: 0,
-                    skipped,
-                    generation: self.status.generation,
-                    changes: Vec::new(),
-                    touched_entities: BTreeSet::new(),
-                    changed_requirements: BTreeSet::new(),
-                    swept: Vec::new(),
-                };
-            }
+        // An all-or-nothing changeset with a skipped op lands nothing: the store
+        // returns to what it was and the refusals are the whole report.
+        if commit.all_or_nothing && !skipped.is_empty() {
+            *self = recovery_before;
+            return CommitReport {
+                skipped,
+                generation: self.status.generation,
+                ..Default::default()
+            };
         }
+
+        if rejoined {
+            self.settle_parents();
+            let roots = self.status.roots.clone();
+            normalize_mentions(&mut self.graph, &self.docs, &roots, true);
+        }
+        if let Some(borrowed) = &borrowed {
+            self.release_mentions(borrowed);
+        }
+        self.follow_requirements(&stood, &applied, Some(&build));
 
         // Deletion propagation: the ops above may have removed diagnostic subjects, view
         // members, and derivation sources.
@@ -2857,8 +3081,9 @@ impl Store {
             self.push_stale_anchor(&mut batch, *m, section, anchor);
         }
 
-        // A decided proposal leaves its document's alignment block; an emptied block
-        // goes. A resolved place-anchors goal clears its document's block outright.
+        // A decided proposal leaves its document's alignment block, and so does one whose
+        // source this commit took away; an emptied block goes. A resolved place-anchors
+        // goal clears its document's block outright.
         let decided: Vec<(String, String, String)> = applied
             .iter()
             .filter_map(|o| match o {
@@ -2877,7 +3102,7 @@ impl Store {
                 })
             });
         }
-        self.status.alignment.retain(|b| !b.proposals.is_empty());
+        self.settle_placements();
         let resolved_targets: Vec<(&str, &str)> = commit
             .resolved
             .iter()
@@ -2946,13 +3171,13 @@ impl Store {
         let review_base = commit
             .base
             .as_deref()
-            .filter(|base| base.status.generation != recovery_before.status.generation);
+            .filter(|_| commit.rebased_from.is_some());
         self.mark_pairs_judged(&commit.resolved, |id| {
             revised(id)
                 || dirt.created.contains_key(id)
                 || review_base.is_some_and(|base| {
                     let reviewed = base.graph.requirements.get(id);
-                    let current = recovery_before.graph.requirements.get(id);
+                    let current = before.graph.requirements.get(id);
                     !reviewed.zip(current).is_some_and(|(reviewed, current)| {
                         normalize_statement(&reviewed.statement)
                             == normalize_statement(&current.statement)
@@ -2976,6 +3201,16 @@ impl Store {
                 .retain(|p| !progress.finished.contains(&p.goal.id));
         }
         self.mark_answered_pairs_judged(&applied);
+        // What the commit deleted stays known while something names it, and a node
+        // that came back drops its tombstone at the save below.
+        // Mirrors docs/compiler/graph.md#tombstones.
+        self.bury(&before.graph, &reasons_of(&applied), commit.policy);
+        let revived: Vec<String> = self
+            .tombstones
+            .keys()
+            .filter(|id| self.holds_node(id))
+            .cloned()
+            .collect();
         let mut mutations: Vec<serde_json::Value> = applied
             .iter()
             .map(|o| serde_json::to_value(o).unwrap_or_default())
@@ -2996,6 +3231,11 @@ impl Store {
         let mut entry = self.journal_entry(&build, commit, mutations);
         entry.work_id = commit.work_id.clone();
         entry.actor = commit.actor.clone();
+        let moved = doc_sync.entries.iter().flat_map(|synced| &synced.mutations);
+        let wrote = (field_changes.iter().map(|change| &change["node"]))
+            .chain(moved.map(|mutation| &mutation["anchor"]))
+            .filter_map(|id| id.as_str().map(str::to_string))
+            .collect();
         entry.field_changes = field_changes;
         entry.overwrites = overwrites;
         let publication = crate::sys::CheckpointTrace::phase("publication");
@@ -3004,13 +3244,9 @@ impl Store {
             if let Err(error) = self.prepare_redo(&entry, &doc_sync) {
                 *self = recovery_before;
                 return CommitReport {
-                    applied: 0,
                     skipped: vec![format!("commit recovery could not be persisted: {error}")],
                     generation: self.status.generation,
-                    changes: Vec::new(),
-                    touched_entities: BTreeSet::new(),
-                    changed_requirements: BTreeSet::new(),
-                    swept: Vec::new(),
+                    ..Default::default()
                 };
             }
         }
@@ -3020,26 +3256,18 @@ impl Store {
         self.write_journal(&entry);
         if let Err(error) = self.persist_retiring_sources(&doc_sync.retired_sources) {
             return CommitReport {
-                applied: 0,
                 skipped: vec![error],
                 generation: read_generation(&self.out),
-                changes: Vec::new(),
-                touched_entities: BTreeSet::new(),
-                changed_requirements: BTreeSet::new(),
-                swept: Vec::new(),
+                ..Default::default()
             };
         }
         if commit.work_id.is_some() {
             let _verify = crate::sys::CheckpointTrace::phase("publication_verify");
             if let Err(error) = self.verify_publication() {
                 return CommitReport {
-                    applied: 0,
                     skipped: vec![format!("commit-recovery-pending: {error}")],
                     generation,
-                    changes: Vec::new(),
-                    touched_entities: BTreeSet::new(),
-                    changed_requirements: BTreeSet::new(),
-                    swept: Vec::new(),
+                    ..Default::default()
                 };
             }
         }
@@ -3056,10 +3284,30 @@ impl Store {
         // done, a decree, a dual write, a ratification, an answer, a triage. It
         // lands behind this commit's entry under the same lock, as entries of its
         // own when it did anything. Mirrors docs/compiler/graph.md#changesets.
-        let swept = self.sweep_locked();
+        let kept = if open {
+            self.not_emptied_since(&before.graph)
+        } else {
+            BTreeSet::new()
+        };
+        let part: Option<BTreeSet<String>> =
+            about.map(|about| about.union(&doc_sync.docs).cloned().collect());
+        let swept = self.sweep_locked(&kept, part.as_ref());
+        // The copies a revert restores, taken after the sweep so they cover it.
+        // Mirrors docs/compiler/follow-ups.md#undo.
+        if open {
+            self.keep_undo(before, &pending_before, generation, commit, &applied);
+        }
+        if doc_sync.entries.is_empty() && finishes_requested_work(commit) {
+            crate::control::carry_generate(
+                &self.out,
+                recovery_before.status.generation,
+                self.status.generation,
+            );
+        }
         CommitReport {
             applied: applied.len(),
             skipped,
+            revived,
             generation,
             changes,
             touched_entities: dirt.entities.keys().cloned().collect(),
@@ -3070,6 +3318,24 @@ impl Store {
                 .cloned()
                 .collect(),
             swept,
+            took_in: doc_sync.docs,
+            wrote,
         }
     }
+}
+
+// Whether a commit finishes criteria and ledger goals and nothing else.
+// Mirrors docs/compiler/control-plane.md#modes-and-releases.
+fn finishes_requested_work(commit: &Commit) -> bool {
+    let failed = commit.progress.iter().flat_map(|p| &p.failed);
+    let mut goals = commit
+        .resolved
+        .iter()
+        .map(|r| r.goal.as_str())
+        .chain(failed.map(|f| f.goal.id.as_str()))
+        .peekable();
+    goals.peek().is_some()
+        && goals.all(|id| {
+            crate::goals::parse_goal_id(id).is_some_and(|(kind, _)| crate::board::on_request(kind))
+        })
 }

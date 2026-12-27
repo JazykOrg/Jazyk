@@ -36,13 +36,14 @@ The compile skill compiles named document sets, or every dirty set.
 Write tools are enabled for manual graph surgery; each call commits as its own changeset.
 
 <!-- workflow -->
-Read list_jazyk_skills and read_jazyk_skill for the requested workflow.
+The loop between documents and code needs no skill. Read list_jazyk_skills and
+read_jazyk_skill for specialized work.
 
-Writable chat can mutate the authored graph without a build goal or release.
+Writable chat can mutate the authored graph without a build goal.
 Single graph calls commit outside a batch and stage within one. The
 edit-documentation skill covers atomic groups of graph edits and edits independent
-of an open batch. Compiler workers remain scoped to their goals. Graph edits leave follow-up goals pending
-and never start a build by themselves.
+of an open batch. Compiler workers remain scoped to their goals. An edit outside a batch
+applies, and its reply names the follow-ups it opened. No edit starts a build by itself.
 
 Active begin_* packages and tool gates supply specific scope, instructions, and evidence.
 
@@ -50,11 +51,12 @@ Use report_feedback for wrong or confusing Jazyk instructions or tools.
 
 <!-- skill-gated -->
 <!-- Selected for a skill-gated catalog (docs/frontends/agent-workflows.md#skill-gated-tools). -->
-Your tool list starts with the core tools: reading the graph, project files and
+Your tool list starts with the core tools: the loop between documents and code,
+compiling your change, reading the graph, project files and
 documents, editing files and documents, and the workflow skills. Each workflow skill
 lists the tools its procedure uses, and reading it with read_jazyk_skill adds them to
-your tool list. To compile, generate, bind, verify, run a task, or edit the graph,
-read the matching skill first. A result that names a tool you do not have yet says
+your tool list. To work off a backlog, generate, bind, verify, run a task, or edit the
+graph, read the matching skill first. A result that names a tool you do not have yet says
 which skill adds it.
 
 <!-- reader -->
@@ -66,11 +68,185 @@ You cannot start a build: the Build button at the top of the page builds the doc
 <!-- begin-goals-next -->
 load what the goals name, stage findings, then done with a one-line summary and final goals claims ({goal, justification, evidence?}) in the same call
 
+<!-- begin-goals-description -->
+Open changed text to compile it into the graph. With select ["change"], the sections you edited: the
+last step of a change to the documents. The reply holds their text and says what to write down, and done
+saves it. You read it yourself, so no other model runs and nobody has to approve it. Also opens a batch
+by its id from goals (batch), ready goals that one batch holds (goals), or the next ready batch. With
+several batches open, a call names its batch.
+
+<!-- batch-again -->
+This batch is open here already, with {{{staged}}} staged write(s). This is its opening again.
+
+<!-- done-description -->
+Save the open batch in one commit. edits holds what you read, one entry per section: coverage,
+entities, requirements, and a justification. A mistake comes back with its repair, and the other writes
+stay staged. goals finishes the goals that are no section, as {goal, justification, evidence?}. The reply
+says what the commit opened and names the next batch, which beginNext: true opens too.
+
+<!-- stage-description -->
+Stage several writes of the open batch in one call. An entry of edits is {tool, arguments} with one of
+the batch's write tools, or everything one section states: {section, entities, requirements, coverage,
+note, justification}.
+- entities take the arguments of upsert_entity, with quote in place of mention.
+- requirements take those of upsert_requirement without section. Each can carry criteria, with those of
+  upsert_criterion without requirement and section.
+- coverage and note are the mark of set_coverage. justification marks the section's goal done.
+A later write can name an entity an earlier one creates, by its name or by its id, which is ent: and
+the name in kebab case, e.g. ent:quiet-hours. Each write stands alone: a refused one comes back under
+rejected with its place, e.g. requirements[2], and the others stay staged. Send only that one again,
+under its section and with the justification. What names a refused entity is kept and goes in with it.
+done takes the same edits, so the last writes of a batch need no call of their own.
+
+<!-- stage-waiting -->
+The writes under waiting name an entity that is not there yet. They are kept: send the entity alone,
+under that name or with it as an alias, and they go in as you sent them.
+
+<!-- done-edits-waiting -->
+Writes you sent earlier still wait for an entity: {{{waiting}}}. Nothing was committed, and the
+claims under goals are kept. Call done again with that entity, under this name or with it as an
+alias, and they go in as you sent them. With leaveOut: true the batch commits without them.
+
+<!-- done-leave-out -->
+Commit without the writes that still wait for an entity.
+
+<!-- done-edits-refused -->
+Refused writes: {{{count}}}, staged: {{{staged}}}{{{waiting}}}. Nothing was committed yet. Call done
+again with only the refused ones, repaired.
+
+<!-- done-edits-kept -->
+, kept until the entity they name is there: {{{count}}}
+
+<!-- done-claims-kept -->
+The claims that are not named here are kept: send only what changes.
+
+<!-- part-unrecorded -->
+no fact quotes these sentences of your change. When one of them states something, record it with
+upsert_requirement. Otherwise nothing is missing
+
+<!-- part-mark -->
+the mark is left out: {{{count}}} other sentence(s) or fenced line(s) of this section are unread, and
+they are no work of yours
+
+<!-- stage-section-fields -->
+an entry for a section holds {{{known}}}; it does not know {{{unknown}}}. One write of its own is
+{tool, arguments}
+
+<!-- stage-section-goal -->
+no goal of this batch reads {{{section}}}, so there is nothing to mark done. Its goals: {{{goals}}}
+
+<!-- quote-of-newer-text -->
+{{{docs}}} changed after this batch opened, and the batch keeps the text it opened with. When the
+quote is new text, leave this write out and finish with done. The section comes with its new text in
+the next batch.
+
+<!-- newer-text-waits -->
+{{{sections}}} changed after this batch read it. What is new there is work of the next batch
+
+<!-- release-beside-batch -->
+Batch {{{batch}}} is open, and its commit moves the graph that this release would cover. Finish it
+with done, or drop it with abandon_goals, then release.
+
 <!-- compile-incomplete -->
 compilation incomplete: {{{failed}}} failed goal(s) stand; a change on a goal's subject or a human retry from the board reopens it, and jazyk explain <goal> shows the reason
 
 <!-- compile-converged -->
 compilation converged
+
+<!-- conversation-converged -->
+the graph reflects the documents, and your edit needs nothing more here
+
+<!-- conversation-backlog -->
+a search for contradictions and other reviews wait. begin_goals opens them when the user asked for that
+
+<!-- derived-wait -->
+{{{count}}} derived fact(s) of this commit, e.g. a criterion or an entity that no document states, wait
+for a person to ratify them (`jazyk answer`). They count as blocked, and nothing is wrong with them
+
+<!-- compile-waiting -->
+compilation incomplete: {{{count}}} goal(s) that read changed sections are parked or wait; goals says why
+
+<!-- backlog-left -->
+the graph reflects the docs; the {{{count}}} open goal(s) judge it, e.g. for contradictions, or
+restructure it. A later build can take them, so stopping here is right unless the user asked for that
+too. begin_goals goes on with them
+
+<!-- batches-note -->
+batches name the goals the verdict waits for, moreBatches count the others by kind
+
+<!-- batches-left -->
+; further batches left out: {{{count}}}
+
+<!-- board-compact -->
+goals {full: true} lists all {{{count}}} goals with their hints, a long answer that a batch does not need
+
+<!-- counts-note -->
+open, ready, parked, and failed count mandatory goals, optional counts the rest, by_class and by_kind
+include both. open includes unread, the changed sections nobody has read into the graph yet, and
+backlog, the goals the verdict does not wait for. blocked are the goals that wait for a generate
+release or a person, gated the ones a generate release opens
+
+<!-- selection-has-all -->
+the graph reflects the selected text, so there is nothing to compile
+
+
+<!-- selection-read -->
+the graph holds the text you selected. {{{count}}} section(s) elsewhere are not read yet, which is work
+of another request
+
+<!-- selection-read-facts -->
+the graph holds the text you selected. Facts elsewhere wait for a place, which is work of another
+request
+
+<!-- took-in -->
+the change left nothing to read, and the graph has it now
+
+<!-- also-followed -->
+facts that followed their text to a new place or wording: {{{names}}}
+
+<!-- also-mentions -->
+entities whose mentions followed the text: {{{names}}}
+
+<!-- also-stale -->
+criteria written for the earlier statement: {{{names}}}. update_criterion brings each in line, or confirms it with the words it has
+
+<!-- also-diagrams -->
+diagrams whose members changed with it: {{{names}}}
+
+<!-- also-placed -->
+placement questions that need no answer any more: {{{names}}}
+
+<!-- also-settled -->
+findings that no longer hold: {{{names}}}
+
+<!-- also-unasked -->
+requirements that wait for no criterion any more, because a link names their code or the set binds none: {{{names}}}
+
+<!-- also-filed -->
+new findings: {{{names}}}
+
+<!-- also-reworded -->
+findings that say something else now: {{{names}}}
+
+<!-- also-judged -->
+judgments about facts that changed or went: {{{names}}}
+
+<!-- select-description -->
+The part of the documents to work on, for a request about one change or some documents: a document, a
+folder, lines as docs/orders.md:12-40, a section as docs/orders.md#/orders/holds, or change for the
+sections your change touched. It holds for the calls after it until another select, and [] in goals
+ends it.
+
+<!-- select-with-generate -->
+select goes with the stage compile
+
+<!-- select-nothing -->
+an empty select names nothing. Leave select out to ask for every changed section. To end a
+selection, call goals with an empty select
+
+<!-- board-cut -->
+{{{shown}}} of {{{count}}} goals, and leftOut counts the others. A select narrows the board to some
+documents or to your change
 
 <!-- optional-ready -->
 {{{count}}} optional goal(s) stay claimable; beginNext stops at convergence, so begin_goals takes the
@@ -85,6 +261,29 @@ nothing pending
 
 <!-- next-batch -->
 begin_goals claims the next batch ({{{batch}}})
+
+<!-- open-batch -->
+batch {{{batch}}} is open in this session: finish it with done, or drop it with abandon_goals
+
+<!-- open-batches -->
+batches {{{batches}}} are open in this session: name the one a call works on as `batch`
+
+<!-- unread-beside-batch -->
+<!-- An agent whose done was refused saw the next sync without `unread` and searched for what the graph held (plans/sidecar-compilation.md, round 27). -->
+the graph does not hold what this change wrote there. {{{open}}}
+
+<!-- batches-held -->
+Every goal that is ready is already open in this session, in {{{batches}}}. Finish that work with done, or drop it with abandon_goals.
+
+<!-- asked-text-read -->
+the text that somebody asked for is read{{{except}}}. {{{count}}} other changed section(s) are not in the graph,
+and nobody asked for them. begin_goals opens them if your task is to read everything
+
+<!-- asked-text-failed -->
+, except {{{sections}}}, whose goal failed
+
+<!-- asked-text-open -->
+more text that somebody asked for is open in this session, in {{{batches}}}. Finish that next
 
 <!-- no-batch-ready -->
 no goal is ready; goals lists the board with blockedBy per goal
@@ -136,7 +335,12 @@ generation_tasks lists the work
 verification_tasks lists the work
 
 <!-- status-next-gated -->
-work is gated; a release (`jazyk release` or the GUI) opens it, and this poll returns when it lands
+work of the generate stage is gated; a release (`jazyk release generate` or the GUI) opens it, and
+this poll returns when it lands
+
+<!-- status-next-unasked -->
+{{{count}}} changed section(s) are not in the graph, and nobody asked for them. begin_goals opens
+them whenever you want, and this poll returns when somebody asks
 
 <!-- status-next-none -->
 nothing to do
@@ -145,7 +349,7 @@ nothing to do
 generation_tasks, then verification_tasks; binding_tasks is available for explicit inspection
 
 <!-- released-compile -->
-goals
+begin_goals opens the first batch, with or without this release; goals shows the board
 
 <!-- decompile-none -->
 no unclaimed files; every deliverable file is named by a binding
@@ -173,3 +377,9 @@ Judge whether the implementing files satisfy the statement. Read them with your 
 
 <!-- benchmark-generate -->
 write real files into deliverableDir with your own tools; record_generation and run_tests act on this sandbox while the case is open
+
+<!-- benchmark-conversation -->
+Carry out the request in projectDir with your own file tools, as the instructions say. `trace`, `sync`, `follow_ups`, `dismiss`, and `revert` act on that project while the case is open. Then finish_case.
+
+<!-- benchmark-no-conversation -->
+This tool acts on the project of an open conversation case. benchmark_cases lists them under the tier `loop`, and begin_case opens one.

@@ -93,6 +93,17 @@ impl GoalScope {
     }
 }
 
+// The ids that the lists of several goals hold.
+pub(super) fn each_once<'a>(lists: impl Iterator<Item = &'a Vec<String>>) -> Vec<String> {
+    let mut ids: Vec<String> = Vec::new();
+    for id in lists.flatten() {
+        if !ids.contains(id) {
+            ids.push(id.clone());
+        }
+    }
+    ids
+}
+
 // The scope a session works in: one goal batch, or a serving surface outside one.
 #[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct WorkScope {
@@ -159,17 +170,30 @@ impl WorkScope {
         self.goals.iter().find(|g| g.goal == id)
     }
 
-    // The batch's document (locality is one document per batch).
+    // The document the whole batch is about. The joined batch of a conversation has several
+    // (docs/frontends/mcp.md#one-batch-for-an-edit).
     pub fn doc(&self) -> Option<String> {
-        self.goals.iter().find_map(|g| g.doc.clone())
+        let mut docs = self.goals.iter().filter_map(|g| g.doc.as_ref());
+        let doc = docs.next()?;
+        docs.all(|other| other == doc).then(|| doc.clone())
     }
 
-    // The document whose sections the reconcile-section goals own.
-    pub fn reconcile_doc(&self) -> Option<String> {
-        self.goals
-            .iter()
-            .find(|g| g.kind == "reconcile-section")
-            .and_then(|g| g.doc.clone())
+    // The documents the goals of one kind are about.
+    pub fn docs_of(&self, kind: &str) -> Vec<String> {
+        let mut docs: Vec<String> = Vec::new();
+        for doc in (self.goals.iter().filter(|g| g.kind == kind)).filter_map(|g| g.doc.as_ref()) {
+            if !docs.contains(doc) {
+                docs.push(doc.clone());
+            }
+        }
+        docs
+    }
+
+    // The documents the batch reads, when it reads some and `doc` is none of them.
+    pub fn reads_without(&self, doc: &str) -> Option<String> {
+        let docs = self.docs_of("reconcile-section");
+        let apart = !docs.is_empty() && !docs.iter().any(|read| read == doc);
+        apart.then(|| docs.join(", "))
     }
 
     pub fn reconcile_scopes(&self) -> Vec<&GoalScope> {
@@ -179,36 +203,21 @@ impl WorkScope {
             .collect()
     }
 
-    // The document a place-anchors goal decides.
-    pub fn place_doc(&self) -> Option<String> {
-        self.goals
-            .iter()
-            .find(|g| g.kind == "place-anchors")
-            .and_then(|g| g.doc.clone())
+    // The goal that reads a section.
+    pub fn section_goal(&self, doc: &str, section: &str) -> Option<String> {
+        let reads = |g: &&GoalScope| {
+            g.doc.as_deref() == Some(doc) && g.sections.iter().any(|held| held == section)
+        };
+        let goal = self.reconcile_scopes().into_iter().find(reads)?;
+        Some(goal.goal.clone())
     }
 
     pub fn stale_anchors(&self) -> Vec<String> {
-        let mut v: Vec<String> = Vec::new();
-        for g in &self.goals {
-            for a in &g.stale_anchors {
-                if !v.contains(a) {
-                    v.push(a.clone());
-                }
-            }
-        }
-        v
+        each_once(self.goals.iter().map(|g| &g.stale_anchors))
     }
 
     pub fn proposals(&self) -> Vec<String> {
-        let mut v: Vec<String> = Vec::new();
-        for g in &self.goals {
-            for p in &g.proposals {
-                if !v.contains(p) {
-                    v.push(p.clone());
-                }
-            }
-        }
-        v
+        each_once(self.goals.iter().map(|g| &g.proposals))
     }
 
     // The entity a generation session owns; file ownership checks name it.

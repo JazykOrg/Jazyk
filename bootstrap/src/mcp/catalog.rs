@@ -33,6 +33,7 @@ impl McpServer {
             if self.conversational_graph_writer() {
                 names.insert("edit_graph");
                 names.insert("edit_fact");
+                names.extend(super::loop_tools::LOOP_TOOLS);
                 names.extend(crate::tools::GRAPH_WRITE_TOOLS);
             }
             if kinds
@@ -139,22 +140,9 @@ impl McpServer {
                     || names.contains(tool["name"].as_str().unwrap_or_default())
             });
         }
+        // The catalog is scoped once locally and once by the router.
         if self.conversational_graph_writer() {
-            for tool in tools.iter_mut() {
-                if crate::tools::GRAPH_WRITE_TOOLS
-                    .contains(&tool["name"].as_str().unwrap_or_default())
-                {
-                    // The catalog is scoped once locally and once by the router:
-                    // append the chat note once.
-                    let description = tool["description"].as_str().unwrap_or_default();
-                    if !description.contains(crate::tools::CHAT_GRAPH_DESCRIPTION) {
-                        tool["description"] = json!(format!(
-                            "{description} {}",
-                            crate::tools::CHAT_GRAPH_DESCRIPTION
-                        ));
-                    }
-                }
-            }
+            tools.iter_mut().for_each(crate::tools::for_conversation);
         }
         if tools.iter().any(|tool| {
             matches!(

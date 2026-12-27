@@ -1,5 +1,18 @@
 use super::*;
 
+// A quote without the backslashes a text codec puts before punctuation.
+fn unescaped(quote: &str) -> String {
+    let mut unescaped = String::with_capacity(quote.len());
+    let mut chars = quote.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c == '\\' && chars.peek().is_some_and(char::is_ascii_punctuation) {
+            continue;
+        }
+        unescaped.push(c);
+    }
+    unescaped
+}
+
 impl ToolSession {
     // Validates the quote and returns the form that locates in the source, so the
     // stored provenance stays verbatim to the document. A text-codec model often
@@ -21,21 +34,8 @@ impl ToolSession {
         }
         // The heading is the section's title, not its body: a model that quotes it
         // hears why (docs/compiler/graph.md#validation-gates).
-        let norm = |s: &str| {
-            s.trim_start_matches('#')
-                .split_whitespace()
-                .collect::<Vec<_>>()
-                .join(" ")
-                .to_lowercase()
-        };
-        let title = self
-            .snapshot
-            .docs
-            .get(doc)
-            .and_then(|r| r.sections.get(sec))
-            .map(|s| s.title.clone())
-            .unwrap_or_default();
-        if !title.trim().is_empty() && norm(q) == norm(&title) {
+        if self.snapshot.is_title(doc, sec, q) {
+            let title = &self.snapshot.docs[doc].sections[sec].title;
             return Err(ToolError::new(
                 "quote-not-found",
                 format!(
@@ -47,20 +47,24 @@ impl ToolSession {
         if self.snapshot.quote_locates(doc, sec, q) {
             return Ok(q.to_string());
         }
-        let mut unescaped = String::with_capacity(q.len());
-        let mut chars = q.chars().peekable();
-        while let Some(c) = chars.next() {
-            if c == '\\' {
-                if let Some(&n) = chars.peek() {
-                    if n.is_ascii_punctuation() {
-                        continue;
-                    }
-                }
-            }
-            unescaped.push(c);
-        }
+        let unescaped = unescaped(q);
         if unescaped != q && self.snapshot.quote_locates(doc, sec, &unescaped) {
             return Ok(unescaped);
+        }
+        // It was copied right and placed wrong.
+        if let Some(other) = self.snapshot.section_holding(doc, sec, &unescaped) {
+            return Err(ToolError::new(
+                "quote-not-found",
+                format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/tools-anchors_coverage/quote-stands-in-another-section.md"
+                    )),
+                    doc, other, doc, sec
+                )
+                .trim()
+                .into(),
+            ));
         }
         Err(ToolError::new(
             "quote-not-found",
@@ -74,32 +78,90 @@ impl ToolSession {
         ))
     }
 
+    // The section a mention belongs to: the one the call names, or the one of the document
+    // that holds its sentence. A single word is no sentence.
+    // Mirrors docs/compiler/graph.md#validation-gates.
+    pub(super) fn mention_section(&mut self, doc: &str, named: String, quote: &str) -> String {
+        let quote = unescaped(quote.trim());
+        let there = self.snapshot.quote_locates(doc, &named, &quote);
+        let word = quote.split_whitespace().count() < 2;
+        if there || word || self.snapshot.is_title(doc, &named, &quote) {
+            return named;
+        }
+        let Some(other) = self.snapshot.section_holding(doc, &named, &quote) else {
+            return named;
+        };
+        let other = other.to_string();
+        self.advise(
+            "mention-placed",
+            &format!(
+                include_str!(concat!(
+                    env!("OUT_DIR"),
+                    "/payloads/goals/prompts/inline/tools-anchors_coverage/mention-placed.md"
+                )),
+                doc, other, doc, named
+            ),
+        );
+        other
+    }
+
     pub(super) fn anchor_tool(&mut self, name: &str, args: &Value) -> Result<Value, ToolError> {
         let raw = Self::str_arg(args, "id")?;
-        let scope_proposals = self.scope.proposals();
-        let id = self
-            .canon_entity_id(&raw)
-            .filter(|i| scope_proposals.contains(i))
-            .or_else(|| {
-                self.canon_req_id(&raw)
-                    .ok()
-                    .filter(|i| scope_proposals.contains(i))
-            })
-            .ok_or_else(|| {
-                ToolError::new(
-                    "unknown-anchor",
-                    format!(
-                        "`{}` is not one of this batch's proposals ({}); decide only the anchors the goal lists",
-                        raw,
-                        scope_proposals.join(", ")
-                    ),
+        // A batch decides the placements its goals list, a conversation any pending one.
+        // Mirrors docs/compiler/graph.md#validation-gates.
+        let batch = !self.scope.goals.is_empty();
+        let listed: Vec<String> = if batch {
+            self.scope.proposals()
+        } else {
+            let pending = self.snapshot.pending_placements();
+            pending.map(|p| p.anchor.clone()).collect()
+        };
+        let nothing_pending = |id: &str| {
+            let text = if batch {
+                format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/tools-anchors_coverage/no-pending-placement.md"
+                    )),
+                    id
                 )
-            })?;
+            } else {
+                format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/tools-anchors_coverage/no-pending-placement-chat.md"
+                    )),
+                    id
+                )
+            };
+            ToolError::new("unknown-anchor", text)
+        };
+        let live = self.canon_entity_id(&raw).into_iter();
+        let Some(id) = live
+            .chain(self.canon_req_id(&raw).ok())
+            .find(|id| listed.contains(id))
+        else {
+            // An edit since the batch opened can have deleted what the goal still lists.
+            if !batch || listed.contains(&raw) {
+                return Err(nothing_pending(&raw));
+            }
+            return Err(ToolError::new(
+                "unknown-anchor",
+                format!(
+                    "`{}` is not one of this batch's proposals ({}); decide only the anchors the goal lists",
+                    raw,
+                    listed.join(", ")
+                ),
+            ));
+        };
         // The proposals name the anchor's old location and quote; the op carries
         // them so the store can tell one entity mention from another. An entity
         // with several proposed mentions is decided in one call: every one of
         // them goes to the same section.
-        let pdoc = self.scope.place_doc().or_else(|| self.scope.doc());
+        let mut placed = self.scope.docs_of("place-anchors");
+        if placed.is_empty() {
+            placed.extend(self.scope.doc());
+        }
         let selector: Option<SourceRef> = args
             .get("from")
             .filter(|s| !s.is_null())
@@ -113,12 +175,12 @@ impl ToolSession {
             .status
             .alignment
             .iter()
-            .filter(|b| Some(&b.doc) == pdoc.as_ref())
+            .filter(|b| !batch || placed.contains(&b.doc))
             .flat_map(|b| b.proposals.iter())
             .filter(|p| p.anchor == id)
             .filter(|p| {
                 selector.as_ref().is_none_or(|s| {
-                    p.from == format!("{}#{}", s.doc, s.section) && p.quote == s.quote
+                    p.from == format!("{}#{}", s.doc, s.section) && same_quote(&p.quote, &s.quote)
                 })
             })
             .cloned()
@@ -130,10 +192,7 @@ impl ToolSession {
             ));
         }
         if proposals.is_empty() {
-            return Err(ToolError::new(
-                "unknown-anchor",
-                format!("no pending proposal for `{}`", id),
-            ));
+            return Err(nothing_pending(&id));
         }
         let mut froms: Vec<SourceRef> = Vec::new();
         for p in &proposals {
@@ -147,6 +206,7 @@ impl ToolSession {
             });
         }
         if name == "orphan_anchor" {
+            self.undecide(&id, &froms);
             for from in froms {
                 self.stage(Op::OrphanAnchor {
                     id: id.clone(),
@@ -175,6 +235,7 @@ impl ToolSession {
         };
         let reevaluate = args["reevaluate"].as_bool().unwrap_or(false);
         let mut all_locate = true;
+        self.undecide(&id, &froms);
         for from in froms {
             let quote = given.clone().unwrap_or_else(|| from.quote.clone());
             all_locate &= self.snapshot.quote_locates(&doc, &sec, &quote);
@@ -197,6 +258,16 @@ impl ToolSession {
         }))
     }
 
+    // Take back what the batch decided about an anchor. The next decision replaces it.
+    fn undecide(&mut self, id: &str, froms: &[SourceRef]) {
+        self.staged.retain(|op| match op {
+            Op::PlaceAnchor { id: x, from, .. } | Op::OrphanAnchor { id: x, from } => {
+                x != id || !froms.contains(from)
+            }
+            _ => true,
+        });
+    }
+
     pub(super) fn set_coverage_tool(&mut self, args: &Value) -> Result<Value, ToolError> {
         let section = Self::str_arg(args, "section")?;
         let state = Self::str_arg(args, "state")?;
@@ -217,7 +288,7 @@ impl ToolSession {
                 "<nil>" | "nil" | "null" | "none" | "n/a" | "na" | "-"
             )
         });
-        if state == "non-normative" && note.is_none() {
+        if state == "non-normative" && note.is_none() && !self.open() {
             return Err(ToolError::new(
                 "note-required",
                 "non-normative requires a note saying why the section states no requirements"
@@ -251,6 +322,20 @@ impl ToolSession {
                 ),
             ));
         }
+        // A mark says that somebody read the section, and this batch reads a part of it.
+        // Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
+        let asked = (owned.iter())
+            .find(|g| g.doc.as_deref() == Some(doc.as_str()) && g.sections.contains(&sec));
+        if asked.is_some_and(|g| crate::goals::part_of(&g.change).is_some()) {
+            let said = note.as_deref().unwrap_or_default();
+            let (store, staged) = (&self.snapshot, &self.staged);
+            let rest = crate::goals::unread_text(store, staged, &doc, &sec, said);
+            if !rest.is_empty() {
+                let count = rest.len().to_string();
+                let why = crate::mcp::SERVING.fill("part-mark", &[("count", &count)]);
+                return Ok(json!({"leftOut": "coverage", "note": why}));
+            }
+        }
         // A section that yielded a statement is not non-normative. The two claims
         // contradict, and the harness settles it deterministically rather than
         // journaling a mark the graph itself refutes.
@@ -273,7 +358,7 @@ impl ToolSession {
             if !yielded.is_empty() {
                 yielded.sort();
                 yielded.dedup();
-                return Err(ToolError::new(
+                self.gate(ToolError::new(
                     "contradicts-extraction",
                     format!(
                         "{}#{} already yielded {}; a section that states a requirement is covered, not non-normative. Mark it covered, or delete the statement first if it was a mistake",
@@ -281,7 +366,7 @@ impl ToolSession {
                         sec,
                         yielded.join(", ")
                     ),
-                ));
+                ))?;
             }
         }
         if crate::input::is_blob(&self.snapshot, &doc, &sec) {
@@ -299,7 +384,7 @@ impl ToolSession {
                 .gates(&self.snapshot, &projected)
                 .first()
             {
-                return Err(ToolError::new(&violation.rule, violation.message.clone()));
+                self.gate(ToolError::new(&violation.rule, violation.message.clone()))?;
             }
         }
         // One coverage mark per section per changeset: restaging replaces the

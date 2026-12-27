@@ -26,7 +26,8 @@ The [GUI](./gui.md) API is one implementation with two ways in.
   `deliverable_value`, `deliverable_file`, `deliverable_baseline`, `matrix_value`,
   `matrix_export`, `gen_pending_value`, `gen_package_value`, `verify_pending_value`,
   `docsgen_value`, `out_list`, and `out_file`, and [the Inbox](#the-inbox)'s
-  `inbox_value`, `questions_value`, `triage_value`, and `answer_value`, and the
+  `inbox_value`, `questions_value`, `triage_value`, and `answer_value`, the
+  [links and follow-ups](#links-and-follow-ups), and the
   [workflow modes](#workflow-modes-in-a-tab)' `watch_value` and `watch_write`. Each takes a
   [store](../compiler/graph.md) (or a project and an out directory) and answers a
   JSON value, or a refusal with its status and reason. Nothing in it knows about a
@@ -192,9 +193,25 @@ What an answer does in a tab:
   a session makes are dual writes: an open editor takes them in place and marks
   them "changed by your answer" ([editor](./gui.md#editor)).
 - A build needs a model, so without one the answer waits with `handling`.
+- A reply to a [`question`](../compiler/trace.md#questions-in-sync) is only recorded. No
+  build acts on it.
 - A [chat](#chat) answers the same way a native chat session does: the agent
   records a reply relayed in conversation with `answer_diagnostic` and acts on it
   in the same turn ([questions in chat](./acp.md#questions-in-chat)).
+
+## Links and follow-ups
+
+The [links](../compiler/trace.md) between documents and code and their
+[follow-ups](../compiler/follow-ups.md) work in a tab. The page calls the
+[same routes](./gui.md#links-and-follow-ups) as on a machine, from
+`crate::webapi::links`. The [chat](#chat) lists the
+[loop tools](../compiler/tools.md#loop-tools). A `reader`-tier conversation lists
+`trace` and `follow_ups` alone.
+
+- A tab has no git. The change is what differs from the last `sync`
+  ([without git](../compiler/trace.md#without-git)), and `base` is refused.
+- Candidates are ranked without history, by names and headings.
+- The result of a linked test is what the agent reported. A tab runs no test.
 
 ## Workflow modes in a tab
 

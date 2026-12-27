@@ -24,9 +24,17 @@ pub fn awaits_answer(store: &Store, rid: &str) -> bool {
     })
 }
 
-pub fn criteria_owed(store: &Store) -> BTreeMap<String, Vec<(String, &'static str)>> {
+pub fn criteria_owed(
+    store: &Store,
+    gs: &GenSettings,
+) -> BTreeMap<String, Vec<(String, &'static str)>> {
+    let settled = crate::trace::settled(store, gs);
     let mut out: BTreeMap<String, Vec<(String, &'static str)>> = BTreeMap::new();
     for (rid, r) in &store.graph.requirements {
+        // Nothing will bind it (docs/compiler/trace.md#what-a-link-settles).
+        if settled.contains_key(rid) {
+            continue;
+        }
         let Some(first) = r.entities.first() else {
             continue;
         };
@@ -67,12 +75,12 @@ impl GoalKind for DeriveCriteria {
     }
     fn derive_goals(&self, store: &Store, gen: &GenSettings) -> Vec<Goal> {
         // No deliverable, no generation scope: stated criteria still enter through
-        // extraction and the criterion-missing check reports the gaps.
+        // extraction, and nothing binds to the ones that are missing.
         if !gen.configured {
             return Vec::new();
         }
         let mut out = Vec::new();
-        for (entity, reqs) in criteria_owed(store) {
+        for (entity, reqs) in criteria_owed(store, gen) {
             let none = reqs.iter().filter(|(_, why)| *why == "none").count();
             let revised = reqs.len() - none;
             let none_ids: Vec<&str> = reqs
@@ -156,10 +164,7 @@ impl GoalKind for DeriveCriteria {
         out
     }
     fn ready(&self, goal: &Goal, board: &Board) -> Ready {
-        if let Some(id) = board.diagram_blocker(&goal.target) {
-            return Ready::Blocked(format!("Diagram review runs first: {}", id));
-        }
-        tier3_ready(board)
+        sources_ready(goal, board)
     }
     fn pack(&self, store: &Store, batch: &[Goal]) -> String {
         let mut lines = Vec::new();

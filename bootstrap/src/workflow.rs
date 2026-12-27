@@ -74,23 +74,24 @@ pub fn parse(value: &Value) -> Result<Vec<Step>, String> {
     Ok(steps)
 }
 fn mandatory_graph_goal(goal: &crate::model::Goal) -> bool {
-    goal.mandatory && !crate::board::LEDGER_KINDS.contains(&goal.kind.as_str())
+    goal.mandatory && !crate::board::on_request(&goal.kind)
 }
 
-// Outside a selection nothing holds the workflow (docs/compiler/workflows.md#execution).
-fn graph_complete(board: &crate::board::Board) -> Result<(), String> {
+// Extraction still open, or graph work that failed, holds the workflow; the backlog does
+// not, and neither does what a compile left to the next one as `later`. Outside a selection
+// nothing holds it (docs/compiler/workflows.md#execution).
+fn graph_complete(board: &crate::board::Board, later: &[String]) -> Result<(), String> {
     let blockers: Vec<_> = board
         .goals
         .iter()
-        .filter(|goal| {
-            mandatory_graph_goal(goal)
-                && !board.outside.contains(&goal.id)
-                && matches!(
-                    goal.state,
-                    crate::model::GoalState::Open
-                        | crate::model::GoalState::Parked
-                        | crate::model::GoalState::Failed { .. }
-                )
+        .filter(|goal| mandatory_graph_goal(goal) && !board.outside.contains(&goal.id))
+        .filter(|goal| !later.contains(&goal.id))
+        .filter(|goal| match goal.state {
+            crate::model::GoalState::Open | crate::model::GoalState::Parked => {
+                crate::goals::is_extraction(&goal.kind)
+            }
+            crate::model::GoalState::Failed { .. } => true,
+            crate::model::GoalState::Blocked { .. } => false,
         })
         .collect();
     if !blockers.is_empty() {
@@ -140,15 +141,13 @@ fn graph_ready(proj: &Project, store: &Store) -> Result<(), String> {
     }
     let control = crate::control::Control::load(proj, &proj.out);
     let board = crate::board::Board::derive(store, proj, &control);
-    graph_complete(&board)?;
-    if board.goals.iter().any(|goal| {
-        mandatory_graph_goal(goal)
-            && !board.outside.contains(&goal.id)
-            && matches!(&goal.state, crate::model::GoalState::Blocked { on } if !on.starts_with("human"))
-    }) {
-        return Err("Mandatory graph work is waiting on a release. Compile documents before continuing.".into());
+    if board.unasked.iter().any(|id| !board.outside.contains(id)) {
+        return Err(
+            "The graph has not read all of the changed text. Compile documents before continuing."
+                .into(),
+        );
     }
-    Ok(())
+    graph_complete(&board, &[])
 }
 fn artifact_exists(store: &Store, gs: &gen::GenSettings) -> Result<(), String> {
     if let Some(build) = gen::Ledger::load(&store.out).build {
@@ -393,7 +392,7 @@ async fn run_step(
                 let store = Store::load(&proj.out);
                 let control = crate::control::Control::load(proj, &proj.out);
                 let board = crate::board::Board::derive(&store, proj, &control);
-                if let Err(mut error) = graph_complete(&board) {
+                if let Err(mut error) = graph_complete(&board, &report.later) {
                     match crate::open_work::list(&proj.out) {
                         Ok(records) => {
                             let saved: Vec<_> = records
@@ -486,7 +485,7 @@ async fn run_step(
     } else {
         "generate"
     };
-    let _lease = crate::control::begin_internal_build(proj, &proj.out, stage)?;
+    let lease = crate::control::begin_internal_build(proj, &proj.out, stage)?;
     let runner: Box<dyn SessionRunner> = if crate::vfs::is_scoped() {
         Box::new(crate::inprocess::InProcessRunner::start(
             proj, llm, &proj.out,
@@ -503,13 +502,30 @@ async fn run_step(
             )?)
         }
     };
-    runner.set_build_token(Some(_lease.token().to_owned()));
+    runner.set_build_token(Some(lease.token().to_owned()));
     match step {
+        // The criteria the targets lack come first
+        // (docs/compiler/goals/derive-criteria.md#readiness).
         Step::Bind => {
-            crate::bind::run_all(&store, runner.as_ref(), &gs, &requirements, trace).await
+            let (out, runner) = (&proj.out, runner.as_ref());
+            crate::reconcile::before_binding(proj, out, runner, &lease, &requirements, trace)
+                .await?;
+            crate::bind::run_all(&Store::load(out), runner, &gs, &requirements, trace).await
         }
         Step::Generate => {
-            gen::run_selected(&store, runner.as_ref(), &gs, &entities, false, trace, false).await
+            let (out, runner) = (&proj.out, runner.as_ref());
+            crate::reconcile::before_generation(proj, out, runner, &lease, &entities, false, trace)
+                .await?;
+            gen::run_selected(
+                &Store::load(out),
+                runner,
+                &gs,
+                &entities,
+                false,
+                trace,
+                false,
+            )
+            .await
         }
         Step::Review => {
             crate::verify::run_without_build(
@@ -834,7 +850,7 @@ mod tests {
         store.sync_docs(&crate::reconcile::parse_all(&project).0);
         assert!(graph_ready(&project, &store)
             .unwrap_err()
-            .contains("waiting on a release"));
+            .contains("Compile documents before continuing"));
         let mut board = crate::board::Board::derive(
             &store,
             &project,
@@ -848,18 +864,21 @@ mod tests {
             },
         ] {
             board.goals = vec![Goal {
-                id: "g:review-entity:ent:site".into(),
-                kind: "review-entity".into(),
+                id: "g:reconcile-section:docs/main.md#/site".into(),
+                kind: "reconcile-section".into(),
                 mandatory: true,
                 state,
                 ..Default::default()
             }];
             board.parked_reasons.insert(
-                "g:review-entity:ent:site".into(),
+                "g:reconcile-section:docs/main.md#/site".into(),
                 "reopened-after-resolve: same change twice".into(),
             );
-            let error = graph_complete(&board).unwrap_err();
-            assert!(error.contains("g:review-entity:ent:site"), "{error}");
+            let error = graph_complete(&board, &[]).unwrap_err();
+            assert!(
+                error.contains("g:reconcile-section:docs/main.md#/site"),
+                "{error}"
+            );
             match &board.goals[0].state {
                 GoalState::Open => assert!(error.contains("(open)"), "{error}"),
                 GoalState::Parked => assert!(
@@ -875,13 +894,35 @@ mod tests {
             );
         }
         let blocker = board.goals[0].clone();
+        // Judgment left open is backlog and holds nothing; a judgment that failed does.
+        let judging = |state| Goal {
+            id: "g:review-entity:ent:site".into(),
+            kind: "review-entity".into(),
+            mandatory: true,
+            state,
+            ..Default::default()
+        };
+        board.goals = vec![judging(GoalState::Open), judging(GoalState::Parked)];
+        graph_complete(&board, &[]).unwrap();
+        // What was saved while the compile ran is for the next one.
+        board.goals = vec![Goal {
+            state: GoalState::Open,
+            ..blocker.clone()
+        }];
+        graph_complete(&board, std::slice::from_ref(&blocker.id)).unwrap();
+        graph_complete(&board, &[]).unwrap_err();
+        board.goals = vec![judging(GoalState::Failed {
+            reason: "Needs repair.".into(),
+        })];
+        let error = graph_complete(&board, &[]).unwrap_err();
+        assert!(error.contains("g:review-entity:ent:site"), "{error}");
         board.goals = (0..7)
             .map(|i| Goal {
-                id: format!("g:review-entity:ent:site-{i}"),
+                id: format!("g:reconcile-section:docs/main.md#/site-{i}"),
                 ..blocker.clone()
             })
             .collect();
-        let error = graph_complete(&board).unwrap_err();
+        let error = graph_complete(&board, &[]).unwrap_err();
         assert!(error.contains("2 more"), "{error}");
         assert!(!error.contains("site-5"), "{error}");
         // Scope, optional work, ledger work, and human waits cannot inflate this error.
@@ -899,7 +940,7 @@ mod tests {
                 }
             }
         }
-        graph_complete(&board).unwrap();
+        graph_complete(&board, &[]).unwrap();
     }
 
     #[cfg(not(target_arch = "wasm32"))]

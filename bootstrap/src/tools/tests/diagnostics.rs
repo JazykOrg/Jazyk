@@ -233,6 +233,43 @@ fn edit_fact_dual_writes_a_quoted_fact_and_decrees_otherwise() {
     assert_eq!(err.rule, "not-resolvable");
 }
 
+// An option can propose to take text out: its new text is empty and its old one is not.
+// Mirrors docs/compiler/model/diagnostic.md#prompts.
+#[test]
+fn a_prompt_can_propose_to_take_text_out() {
+    let mut t = session();
+    let mut report = |old: &str, new: Value| {
+        t.dispatch(
+            "report_diagnostic",
+            &json!({"rule": "ambiguity", "severity": "warning",
+                "subjects": ["shop.md#/shop/cart"], "message": "Nobody says what it holds.",
+                "prompt": {"question": "Does the cart hold items?", "options": [
+                    {"label": "No", "edit": {"doc": "shop.md", "section": "/shop/cart",
+                        "old_text": old, "new_text": new}},
+                    {"label": "Yes", "answer": "it does"}]}}),
+        )
+    };
+    // What nobody wrote is still missing.
+    for (old, new) in [("", json!("")), ("holds items", Value::Null)] {
+        let refused = report(old, new).unwrap_err();
+        assert!(
+            refused.message.contains("edit.new_text"),
+            "{}",
+            refused.message
+        );
+    }
+    report("holds items", json!("")).unwrap();
+    let Some(Op::ReportDiagnostic { diagnostic, .. }) = t.staged.last() else {
+        panic!("{:?}", t.staged);
+    };
+    let options = &diagnostic.prompt.as_ref().unwrap().options;
+    let edit = options[0].edit.as_ref().unwrap();
+    assert_eq!(
+        (edit.old_text.as_str(), edit.new_text.as_str()),
+        ("holds items", "")
+    );
+}
+
 // An edit option's facts are gated at report time: a requirement quoted from the
 // edit's section, an editable field, a value the update_requirement gates accept.
 // Mirrors docs/compiler/model/diagnostic.md#prompts.
@@ -284,6 +321,37 @@ fn a_prompt_edits_facts_pass_the_requirement_gates() {
         "{}",
         err.message
     );
+    // An entity a fact takes off takes its edge along, and an empty list takes them all.
+    let edge = |b: &str| ReqEdge {
+        a: "ent:customer".into(),
+        b: b.into(),
+        rel_type: None,
+        cardinality: None,
+    };
+    let r = t.snapshot.graph.requirements.get_mut("req:shop-1").unwrap();
+    r.entities = ["ent:customer", "ent:cart", "ent:line"]
+        .map(String::from)
+        .into();
+    r.edges = vec![edge("ent:cart"), edge("ent:line")];
+    let mut edges_of = |facts: Value| {
+        let entity = plain("Line");
+        t.snapshot.graph.entities.insert("ent:line".into(), entity);
+        let p = prompt("/shop/cart", facts);
+        let p = t.parse_prompt(&p["prompt"]).unwrap().unwrap();
+        let facts = &p.options[0].edit.as_ref().unwrap().facts;
+        let ops = t.fact_ops("shop.md", "/shop/cart", facts).unwrap();
+        match ops.into_iter().next() {
+            Some(Op::UpdateRequirement { edges, .. }) => edges,
+            other => panic!("{other:?}"),
+        }
+    };
+    let fewer = json!({"id": "req:shop-1", "field": "entities",
+                       "value": ["ent:customer", "ent:line"]});
+    let given = json!({"id": "req:shop-1", "field": "edges", "value": [{"a": "ent:customer", "b": "ent:line"}]});
+    assert_eq!(edges_of(json!([fewer])), Some(vec![edge("ent:line")]));
+    assert_eq!(edges_of(json!([fewer, given])), None);
+    let none = json!({"id": "req:shop-1", "field": "edges", "value": []});
+    assert_eq!(edges_of(json!([none])), Some(vec![]));
     let wrong_field = prompt(
         "/shop/cart",
         json!([{"id": "req:shop-1", "field": "definition", "value": "x"}]),

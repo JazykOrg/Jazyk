@@ -8,7 +8,7 @@ use crate::board::Board;
 use crate::gen::GenSettings;
 use crate::limits::{
     self, LOOKALIKE_DISTINCTIVE_HOLDERS, LOOKALIKE_DOCUMENT_WEIGHT, LOOKALIKE_THRESHOLD,
-    LOOKALIKE_TOKEN_WEIGHT,
+    LOOKALIKE_TOKEN_WEIGHT, READ_ALONG_SENTENCES,
 };
 use crate::model::*;
 use crate::store::{self, Op, Store};
@@ -211,6 +211,12 @@ pub fn tier(kind: &str) -> Option<u8> {
     }
 }
 
+// The kinds that read the documents into the graph, tiers 0 and 1: what convergence
+// waits for. Mirrors docs/compiler/reconciler.md#tiers.
+pub fn is_extraction(kind: &str) -> bool {
+    tier(kind).is_some_and(|t| t <= 1)
+}
+
 // The kinds a human resolves: never batched, always `blocked {on: human}`.
 pub fn blocked_on_human(kind: &str) -> bool {
     matches!(kind, "ratify" | "answer")
@@ -241,6 +247,37 @@ pub fn record_kinds(kind: &str) -> &'static [&'static str] {
     }
 }
 
+// How many goals of each kind a commit's change records open for the compiler: one per
+// subject, without the ones a human resolves.
+// Mirrors docs/compiler/follow-ups.md#edit-replies.
+pub fn opened_by(changes: &[ChangeRecord]) -> BTreeMap<&'static str, usize> {
+    let mut goals: BTreeSet<(&'static str, &str)> = BTreeSet::new();
+    for c in changes {
+        let subject = c.subject.as_str();
+        // A deletion reaches the nodes that rest on the dead one, and the judgments
+        // that were about it.
+        if c.kind == store::CHANGE_NODE_DELETED {
+            let kind = match (c.via.as_str(), subject.starts_with("ent:")) {
+                ("subjects", true) => "review-entity",
+                ("subjects", false) => "rejudge-pair",
+                _ => "retrace",
+            };
+            goals.insert((kind, subject));
+            continue;
+        }
+        for k in REGISTRY.iter().map(|k| k.kind()) {
+            if !blocked_on_human(k) && record_kinds(k).contains(&c.kind.as_str()) {
+                goals.insert((k, subject));
+            }
+        }
+    }
+    let mut kinds = BTreeMap::new();
+    for (kind, _) in goals {
+        *kinds.entry(kind).or_default() += 1;
+    }
+    kinds
+}
+
 pub const CHANGE_LEDGER_STALE: &str = "ledger-stale";
 pub const CHANGE_LOOKALIKE: &str = "lookalike";
 
@@ -248,6 +285,7 @@ pub const CHANGE_LOOKALIKE: &str = "lookalike";
 // retrace kinds follow the target's kind.
 pub fn skills_for(kind: &str, store: &Store, target: &str) -> Vec<&'static str> {
     match kind {
+        "reconcile-section" if !reconcile_section::has_news(store, target) => Vec::new(),
         "reconcile-section" => vec!["extraction"],
         "diagram-coverage" => vec!["diagrams"],
         "declare-edges" => vec!["edges"],

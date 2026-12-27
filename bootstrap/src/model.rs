@@ -20,11 +20,25 @@ fn is_zero(n: &u64) -> bool {
 }
 
 // A located quote: the verbatim text is found by string search inside the section's raw body.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct SourceRef {
     pub doc: String,
     pub section: String,
     pub quote: String,
+}
+
+// Whether two quotes are the same: any run of whitespace matches any other, as it does
+// where a quote is located. Mirrors docs/compiler/model.md#provenance.
+pub fn same_quote(a: &str, b: &str) -> bool {
+    a == b || a.split_whitespace().eq(b.split_whitespace())
+}
+
+impl PartialEq for SourceRef {
+    fn eq(&self, other: &SourceRef) -> bool {
+        self.section == other.section
+            && self.doc == other.doc
+            && same_quote(&self.quote, &other.quote)
+    }
 }
 
 // Where a fact comes from. Exactly one per fact. On disk the kind is the key of a
@@ -159,7 +173,37 @@ impl Provenance {
             Provenance::Decree { .. } => "decree",
         }
     }
+
+    // The provenance of a fact whose quote its section does not contain: derived, with
+    // the quote kept in the reasoning so a reader can put it right.
+    // Mirrors docs/compiler/follow-ups.md#what-an-edit-refuses.
+    pub fn unquoted(from: Vec<String>, source: &SourceRef) -> Provenance {
+        Provenance::Derived {
+            from,
+            reasoning: format!(
+                "{}{}#{}: \"{}\"",
+                UNQUOTED_PREFIX, source.doc, source.section, source.quote
+            ),
+        }
+    }
+
+    // The quote that did not locate, when that is why this fact is derived.
+    pub fn unquoted_source(&self) -> Option<SourceRef> {
+        let Provenance::Derived { reasoning, .. } = self else {
+            return None;
+        };
+        let rest = reasoning.strip_prefix(UNQUOTED_PREFIX)?;
+        let (place, quote) = rest.split_once(": \"")?;
+        let (doc, section) = place.split_once('#')?;
+        Some(SourceRef {
+            doc: doc.to_string(),
+            section: section.to_string(),
+            quote: quote.strip_suffix('"').unwrap_or(quote).to_string(),
+        })
+    }
 }
+
+const UNQUOTED_PREFIX: &str = "quote not found in ";
 
 // One named attribute of an entity: a type where prose states structure, a value where
 // the entity is an instance. Mirrors docs/compiler/model/entity.md#fields.
@@ -220,6 +264,16 @@ pub struct Entity {
     pub created: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub updated: Option<String>,
+}
+
+impl Entity {
+    // The quotes its attributes stand on.
+    pub fn attribute_quotes_mut(&mut self) -> impl Iterator<Item = &mut SourceRef> {
+        (self.attributes.iter_mut()).filter_map(|a| match &mut a.provenance {
+            Provenance::Quote(s) => Some(s),
+            _ => None,
+        })
+    }
 }
 
 impl Default for Entity {
@@ -363,6 +417,33 @@ impl Requirement {
     }
     pub fn is_quoted(&self) -> bool {
         !self.sources.is_empty()
+    }
+    // The ends of its edges and the subject of its transition join the entities it
+    // names, so no fact of the requirement hangs off an unlisted one.
+    pub fn list_ends(&mut self) {
+        let ends: Vec<String> = self
+            .edges
+            .iter()
+            .flat_map(|e| [e.a.clone(), e.b.clone()])
+            .chain(self.transition.iter().map(|t| t.subject.clone()))
+            .collect();
+        for id in ends {
+            if !id.is_empty() && !self.entities.contains(&id) {
+                self.entities.push(id);
+            }
+        }
+    }
+    // The edges a new entity list leaves, when it takes one along: an edge goes with an
+    // end that is not listed any more. `live` follows an id through the redirects.
+    // Mirrors docs/compiler/model/requirement.md#edges.
+    pub fn edges_among(
+        &self,
+        listed: &[String],
+        live: impl Fn(&str) -> String,
+    ) -> Option<Vec<ReqEdge>> {
+        let holds = |e: &&ReqEdge| listed.contains(&live(&e.a)) && listed.contains(&live(&e.b));
+        let kept: Vec<ReqEdge> = self.edges.iter().filter(holds).cloned().collect();
+        (kept.len() < self.edges.len()).then_some(kept)
     }
     pub fn anchored_at(&self, doc: &str, section: &str) -> bool {
         self.sources
@@ -557,6 +638,33 @@ pub struct Diagnostic {
     pub created: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub updated: Option<String>,
+}
+
+impl Diagnostic {
+    // Take an open finding along with the sections it is about, in its subjects and in the
+    // edits it suggests. The report of a failed goal keeps the goal as it was.
+    // Mirrors docs/compiler/alignment.md#what-goes-along.
+    pub fn follow(&mut self, to: impl Fn(&str, &str) -> Option<crate::align::Full>) -> bool {
+        if self.lifecycle != "open" || self.goal.is_some() {
+            return false;
+        }
+        let mut moved = false;
+        for subject in &mut self.subjects {
+            let at = split_section_ref(subject);
+            if let Some(to) = at.and_then(|(doc, section)| to(&doc, &section)) {
+                *subject = to.render();
+                moved = true;
+            }
+        }
+        let options = self.prompt.iter_mut().flat_map(|p| &mut p.options);
+        for edit in options.filter_map(|o| o.edit.as_mut()) {
+            if let Some(to) = to(&edit.doc, &edit.section) {
+                (edit.doc, edit.section) = (to.doc, to.section);
+                moved = true;
+            }
+        }
+        moved
+    }
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
@@ -1306,6 +1414,10 @@ pub struct Verdict {
     pub state: String,
     #[serde(default, skip_serializing_if = "is_zero")]
     pub open: u64,
+    // The part of `open` that is not extraction: judgment, diagram reviews,
+    // restructuring, released ledger work.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub backlog: u64,
     #[serde(default, skip_serializing_if = "is_zero")]
     pub failed: u64,
     #[serde(default, skip_serializing_if = "is_zero")]
@@ -1327,10 +1439,13 @@ impl Verdict {
 impl std::fmt::Display for Verdict {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         if self.state.is_empty() {
-            return write!(f, "(no build yet)");
+            return write!(f, "(no build here yet)");
         }
         if self.converged() {
             write!(f, "converged")?;
+            if self.backlog > 0 {
+                write!(f, ", {} backlog", self.backlog)?;
+            }
             if self.blocked > 0 {
                 write!(f, ", {} blocked", self.blocked)?;
             }
@@ -1339,10 +1454,14 @@ impl std::fmt::Display for Verdict {
             }
             return Ok(());
         }
+        write!(f, "{}: {} open", self.state, self.open)?;
+        if self.backlog > 0 {
+            write!(f, " ({} backlog)", self.backlog)?;
+        }
         write!(
             f,
-            "{}: {} open, {} failed, {} blocked, {} optional advised",
-            self.state, self.open, self.failed, self.blocked, self.optional
+            ", {} failed, {} blocked, {} optional advised",
+            self.failed, self.blocked, self.optional
         )
     }
 }
@@ -1561,6 +1680,26 @@ pub struct Graph {
     pub redirects: BTreeMap<String, String>,
 }
 
+impl Graph {
+    // Whether somebody compiled the documents or wrote facts. The graph travels with git
+    // and the record of a build does not.
+    pub fn holds_facts(&self) -> bool {
+        !self.entities.is_empty() || !self.requirements.is_empty()
+    }
+
+    // The sources of a requirement, the mentions of an entity, or the source of a
+    // criterion.
+    pub fn quotes_of(&self, id: &str) -> &[SourceRef] {
+        if let Some(r) = self.requirements.get(id) {
+            return &r.sources;
+        }
+        if let Some(c) = self.criteria.get(id) {
+            return c.source.as_slice();
+        }
+        self.entities.get(id).map_or(&[], |e| &e.mentions)
+    }
+}
+
 // Relationship types. The first six rank, strongest first: a collapsed or lifted arrow
 // shows the strongest ranked type beneath it. Instantiation stands outside the ranking
 // and never promotes. Mirrors docs/compiler/model/relationship.md#types.
@@ -1711,17 +1850,36 @@ mod tests {
         };
         assert_eq!(v.to_string(), "converged, 2 blocked, 1 optional advised");
         let v = Verdict {
+            open: 12,
+            backlog: 12,
+            ..v
+        };
+        assert_eq!(
+            v.to_string(),
+            "converged, 12 backlog, 2 blocked, 1 optional advised"
+        );
+        let v = Verdict {
             state: "incomplete".into(),
             open: 3,
             failed: 1,
             blocked: 2,
             optional: 5,
+            ..Default::default()
         };
         assert_eq!(
             v.to_string(),
             "incomplete: 3 open, 1 failed, 2 blocked, 5 optional advised"
         );
-        assert_eq!(Verdict::default().to_string(), "(no build yet)");
+        let v = Verdict {
+            open: 15,
+            backlog: 12,
+            ..v
+        };
+        assert_eq!(
+            v.to_string(),
+            "incomplete: 15 open (12 backlog), 1 failed, 2 blocked, 5 optional advised"
+        );
+        assert_eq!(Verdict::default().to_string(), "(no build here yet)");
     }
 
     #[test]

@@ -102,7 +102,7 @@ through the same tool gates. See [task runtimes](./task-runtime.md).
 
 Hosted conversations use the existing in-process chat loop and MCP chat tools,
 including guarded project file tools and the scoped `release_work` action for
-explicitly requested compilation or generation.
+explicitly requested generation.
 Their history and numbered updates are [host records](#host-records), never part of the
 snapshot. Each new request reopens the loaded graph context and instructs the model to
 reload handles. Conversation ids belong to the workspace.

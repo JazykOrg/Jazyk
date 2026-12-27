@@ -568,13 +568,25 @@ pub(super) fn write_documents(
                     }
                     s.push('\n');
                 }
-                // No row, no line (docs/consumers/docsgen.md#the-requirements-document).
+                // No row and no link, no line
+                // (docs/consumers/docsgen.md#the-requirements-document).
                 if let Some(v) = vmap
                     .get(rid.as_str())
                     .filter(|v| v["status"].as_str() != Some("missing"))
                 {
                     let status = v["status"].as_str().unwrap_or("missing");
                     let mut line = format!("Verification: `{}`", status);
+                    if status == "linked" {
+                        let named: Vec<String> = v["files"]
+                            .as_array()
+                            .into_iter()
+                            .flatten()
+                            .filter_map(|f| Some(format!("`{}`", f.as_str()?)))
+                            .collect();
+                        if !named.is_empty() {
+                            line.push_str(&format!(" to {}", named.join(", ")));
+                        }
+                    }
                     if let Some(name) = v["name"].as_str() {
                         line.push_str(&format!(
                             " by `{}` ({})",

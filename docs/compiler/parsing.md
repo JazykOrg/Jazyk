@@ -78,7 +78,7 @@ reason appears in the whole-file envelope and in the tool response.
 A reconciliation session can classify its own document or a selected input linked
 from its document. Conversational graph writes can classify selected inputs too.
 Outside an open batch, chat commits the classification immediately without
-`begin_goals` or a compile release. Inside a batch, classification stays staged
+`begin_goals`. Inside a batch, classification stays staged
 until that batch commits. The tool checks the current byte hash in both paths.
 A parsing failure does not prevent
 classification through referring prose or conversational tools.
@@ -228,7 +228,9 @@ by [alignment](./alignment.md). Three outcomes:
   moved: stored references on entity mentions and requirement sources are rewritten
   mechanically, and nothing is marked dirty,
 - a section that was edited, moved and edited, split, merged, or removed has its anchors
-  relocated to their best candidate as a proposal, decided by the
+  relocated. A sentence that moved to the only section that can have it takes its anchor
+  along ([what applies](./alignment.md#what-applies-and-what-is-proposed)). Another anchor gets
+  its best candidate as a proposal, decided by the
   [`place-anchors` goal](./goals/place-anchors.md); an anchor with no candidate becomes a
   stale anchor.
 

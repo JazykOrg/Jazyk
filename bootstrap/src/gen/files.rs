@@ -220,7 +220,13 @@ pub fn implementing_files(ledger: &Ledger, files: &[String]) -> Vec<String> {
 
 // The files hash a row's stale-code check compares: implementing files alone.
 pub fn hash_implementing(out: &Path, gs: &GenSettings, files: &[String]) -> String {
-    hash_files(gs, &implementing_files(&Ledger::load(out), files))
+    hash_implementing_in(&Ledger::load(out), gs, files)
+}
+
+// The same with the ledger in hand: a loop over the rows that loaded it for each read
+// every row's file once per row.
+pub(crate) fn hash_implementing_in(ledger: &Ledger, gs: &GenSettings, files: &[String]) -> String {
+    hash_files(gs, &implementing_files(ledger, files))
 }
 
 // Scope is independent of byte freshness. Test artifacts and build outputs never

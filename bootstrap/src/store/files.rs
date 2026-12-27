@@ -23,6 +23,36 @@ pub(super) fn yaml_read<T: serde::de::DeserializeOwned>(path: &Path) -> Result<O
         .map_err(|e| format!("{}: {}", path.display(), e))
 }
 
+// Fewer items than this are worked through one after another.
+#[cfg(not(target_arch = "wasm32"))]
+const SIDE_BY_SIDE_MIN: usize = 200;
+
+// `work` over every item, the results in the items' order. A store keeps one small file
+// per fact, and opening them one after another is most of a large store's load, so a
+// native process shares long lists among threads. An in-memory tree belongs to its
+// thread: the browser and a hosted workspace work in place.
+pub(super) fn side_by_side<I: Sync, T: Send>(items: &[I], work: impl Fn(&I) -> T + Sync) -> Vec<T> {
+    #[cfg(not(target_arch = "wasm32"))]
+    if items.len() >= SIDE_BY_SIDE_MIN && !crate::vfs::is_scoped() {
+        let threads = std::thread::available_parallelism().map_or(1, |n| n.get().min(8));
+        let work = &work;
+        return std::thread::scope(|scope| {
+            let parts: Vec<_> = items
+                .chunks(items.len().div_ceil(threads))
+                .map(|part| scope.spawn(move || part.iter().map(work).collect::<Vec<T>>()))
+                .collect();
+            parts
+                .into_iter()
+                .flat_map(|part| {
+                    part.join()
+                        .unwrap_or_else(|panic| std::panic::resume_unwind(panic))
+                })
+                .collect()
+        });
+    }
+    items.iter().map(work).collect()
+}
+
 // A shard read at load: missing reads as empty, unparseable is recorded and reads as
 // empty for this load only (the store refuses to write while `errors` is non-empty).
 pub(super) fn shard<T: serde::de::DeserializeOwned + Default>(
@@ -206,13 +236,14 @@ fn node_files(dir: &Path, errors: &mut Vec<String>) -> Vec<(String, PathBuf)> {
 // is recorded in `errors` (the store then refuses to write). A file starts with the id
 // it is named by; one whose `id` names another node is an error too.
 // Mirrors docs/compiler/graph.md#node-files.
-fn load_nodes<T: serde::de::DeserializeOwned>(
+fn load_nodes<T: serde::de::DeserializeOwned + Send>(
     dir: &Path,
     errors: &mut Vec<String>,
 ) -> BTreeMap<String, T> {
     let mut nodes = BTreeMap::new();
-    for (id, path) in node_files(dir, errors) {
-        let read = yaml_read::<serde_norway::Value>(&path).and_then(|v| {
+    let files = node_files(dir, errors);
+    let read = side_by_side(&files, |(id, path)| {
+        yaml_read::<serde_norway::Value>(path).and_then(|v| {
             let Some(mut v) = v else {
                 return Ok(None);
             };
@@ -231,7 +262,9 @@ fn load_nodes<T: serde::de::DeserializeOwned>(
             serde_norway::from_value::<T>(v)
                 .map(Some)
                 .map_err(|e| format!("{}: {}", path.display(), e))
-        });
+        })
+    });
+    for ((id, _), read) in files.into_iter().zip(read) {
         match read {
             Ok(Some(v)) => {
                 nodes.insert(id, v);
@@ -250,6 +283,77 @@ pub fn read_node_values(dir: &Path) -> serde_json::Map<String, serde_json::Value
     load_nodes::<serde_json::Value>(dir, &mut errors)
         .into_iter()
         .collect()
+}
+
+// ---- files beside the graph ----
+// The trace links, the component mappings, and the dismissed follow-ups: one file per
+// item in folders the store's version does not name, written one at a time and never as
+// part of a commit. Mirrors docs/compiler/graph.md#storage-layout.
+
+// Every item of one folder, and the files that do not read.
+pub(crate) fn read_side<T: serde::de::DeserializeOwned + Send>(
+    dir: &Path,
+) -> (BTreeMap<String, T>, Vec<String>) {
+    let mut errors = Vec::new();
+    let items = load_nodes(dir, &mut errors);
+    (items, errors)
+}
+
+pub(crate) fn side_file(dir: &Path, id: &str) -> PathBuf {
+    dir.join(format!("{}.yaml", node_stem(id).0))
+}
+
+pub(crate) fn write_side<T: Serialize>(dir: &Path, id: &str, item: &T) -> Result<(), String> {
+    let path = side_file(dir, id);
+    write_yaml(&path, &node_value(id, item))
+        .map_err(|e| format!("cannot write {}: {}", path.display(), e))
+}
+
+// Whether the item was there.
+pub(crate) fn remove_side(dir: &Path, id: &str) -> Result<bool, String> {
+    let path = side_file(dir, id);
+    match crate::vfs::remove_file(&path) {
+        Ok(()) => Ok(true),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(false),
+        Err(e) => Err(format!("cannot delete {}: {}", path.display(), e)),
+    }
+}
+
+// Change files beside the graph under the commit lock, against the store as it stands.
+// A store this release must not write refuses, like every other write.
+pub fn with_store_lock<T>(
+    out: &Path,
+    change: impl FnOnce(&Store) -> Result<T, String>,
+) -> Result<T, String> {
+    let _lock = FileLock::acquire(out);
+    let store = Store::load(out);
+    if let Some(why) = store.refusal() {
+        return Err(why);
+    }
+    stamp(out)?;
+    change(&store)
+}
+
+// A set nobody compiled names no version, and a build archives a folder that holds a
+// graph and names none. Mirrors docs/compiler/graph.md#store-version.
+fn stamp(out: &Path) -> Result<(), String> {
+    if disk_version(out)?.is_some() {
+        return Ok(());
+    }
+    if crate::layout::graph_dir(out).vis_dir() {
+        return Err(format!(
+            "store-version: {} holds a graph and names no store version; a build archives it",
+            out.display()
+        ));
+    }
+    let path = crate::layout::store_file(out);
+    write_yaml(
+        &path,
+        &super::status::StoreFile {
+            version: STORE_VERSION,
+        },
+    )
+    .map_err(|e| format!("cannot write {}: {}", path.display(), e))
 }
 
 // A node as its file holds it: `id` first, then its own fields.
@@ -290,6 +394,7 @@ marked!(Entity, Requirement, Criterion, View, Diagnostic);
 impl Marked for Relationship {}
 impl Marked for StateMachine {}
 impl Marked for RedirectFile {}
+impl Marked for Tombstone {}
 
 // Write every node of one kind whose bytes changed; return the files of nodes that
 // left the graph, for the caller to delete after every write landed. The markers are
@@ -645,17 +750,132 @@ pub(super) fn reference_sources(graph: &Graph) -> BTreeMap<String, Vec<SourceRef
     out
 }
 
-fn stale_reference(docs: &BTreeMap<String, DocRecord>, source: &SourceRef) -> bool {
-    docs.get(&source.doc)
-        .and_then(|doc| doc.sections.get(&source.section))
-        .is_some_and(|section| !text_contains(&section.raw, &source.quote))
+// The mentions of the entities that list one a requirement gives too.
+fn listed_twice(graph: &Graph) -> BTreeMap<String, Vec<SourceRef>> {
+    let given = reference_sources(graph);
+    let twice = |(id, e): &(&String, &Entity)| {
+        let given = given.get(*id);
+        given.is_some_and(|given| e.mentions.iter().any(|m| given.contains(m)))
+    };
+    let entities = graph.entities.iter().filter(twice);
+    entities
+        .map(|(id, e)| (id.clone(), e.mentions.clone()))
+        .collect()
 }
 
 impl Store {
+    // The mentions each entity states itself, which are the ones its file lists.
+    // Mirrors docs/compiler/graph.md#node-files.
+    pub(crate) fn own_mentions(&self) -> BTreeMap<&String, Vec<&SourceRef>> {
+        let given = reference_sources(&self.graph);
+        let entities = self.graph.entities.iter();
+        entities
+            .map(|(id, e)| {
+                let given = given.get(id).map(Vec::as_slice).unwrap_or(&[]);
+                let own = e.mentions.iter().filter(|m| !given.contains(m));
+                (id, own.collect())
+            })
+            .collect()
+    }
+}
+
+// Whether a text names an entity: its name or an alias, word for word.
+pub(crate) fn names_entity(text: &str, entity: &Entity) -> bool {
+    let words = |s: &str| -> String {
+        let words = s
+            .split(|c: char| !c.is_alphanumeric())
+            .filter(|w| !w.is_empty());
+        words.map(|w| format!("{} ", w.to_lowercase())).collect()
+    };
+    let text = format!(" {}", words(text));
+    let holds = |name: &str| {
+        let name = words(name);
+        let name = name.trim_end();
+        !name.is_empty()
+            && [" ", "s ", "es "]
+                .iter()
+                .any(|end| text.contains(&format!(" {name}{end}")))
+    };
+    std::iter::once(&entity.name)
+        .chain(&entity.aliases)
+        .any(|name| holds(name))
+}
+
+impl Store {
+    // The entities a requirement lists that its old sentence names and the new one does
+    // not, each with its name. Mirrors docs/compiler/follow-ups.md#edit-replies.
+    pub fn unnamed(
+        &self,
+        requirement: &Requirement,
+        was: &str,
+        now: &str,
+    ) -> Vec<(String, String)> {
+        let listed = requirement.entities.iter().filter_map(|id| {
+            let entity = self.graph.entities.get(self.resolve_id(id))?;
+            let gone = names_entity(was, entity) && !names_entity(now, entity);
+            gone.then(|| (id.clone(), entity.name.clone()))
+        });
+        listed.collect()
+    }
+
+    // The mentions entities had only through a requirement, `borrowed` before a commit,
+    // that no requirement gives them after it. One whose sentence is gone goes, unless it
+    // is all that holds the entity. One whose sentence stands goes when a requirement
+    // dropped the entity, and the sentence does not name it, or when a requirement gives
+    // the entity a quote that holds it.
+    // Mirrors docs/compiler/graph.md#derived-data.
+    pub(super) fn release_mentions(&mut self, borrowed: &BTreeMap<String, Vec<SourceRef>>) {
+        let live = reference_sources(&self.graph);
+        let mut released: Vec<(String, Vec<SourceRef>)> = Vec::new();
+        for (id, had) in borrowed {
+            // An absorbed entity's mentions went to the one that stands for it now.
+            let id = self.resolve_id(id);
+            let has = live.get(id).map(Vec::as_slice).unwrap_or(&[]);
+            let Some(entity) = self.graph.entities.get(id).filter(|_| had != has) else {
+                continue;
+            };
+            let stands = |m: &&SourceRef| self.quote_locates(&m.doc, &m.section, &m.quote);
+            let lent = had
+                .iter()
+                .filter(|m| !has.contains(m) && entity.mentions.contains(m));
+            let (standing, mut gone): (Vec<&SourceRef>, Vec<&SourceRef>) = lent.partition(stands);
+            let held = || {
+                entity.provenance.is_some()
+                    || !entity.attributes.is_empty()
+                    || (entity.mentions.iter()).any(|m| !gone.contains(&m) && stands(&m))
+                    || !self.requirements_referencing(id).is_empty()
+                    || (self.graph.entities.values()).any(|e| e.parent.as_deref() == Some(id))
+            };
+            if !gone.is_empty() && !held() {
+                gone.clear();
+            }
+            let grown = |m: &SourceRef| {
+                has.iter().any(|s| {
+                    (&s.doc, &s.section) == (&m.doc, &m.section)
+                        && text_contains(&s.quote, &m.quote)
+                })
+            };
+            gone.extend(standing.into_iter().filter(|m| {
+                grown(m)
+                    || !names_entity(&m.quote, entity)
+                        && (self.graph.requirements.values()).any(|r| r.sources.contains(m))
+            }));
+            if !gone.is_empty() {
+                released.push((id.to_string(), gone.into_iter().cloned().collect()));
+            }
+        }
+        for (id, lost) in released {
+            if let Some(entity) = self.graph.entities.get_mut(&id) {
+                entity.mentions.retain(|m| !lost.contains(m));
+            }
+        }
+    }
+
     // The mention documents reconstructed from the saved entity and requirement files.
     // Lookalike scoring uses these even while a changeset changes the references.
     pub(crate) fn persisted_mention_docs(&self) -> BTreeMap<String, BTreeSet<String>> {
         let by_reference = reference_sources(&self.graph);
+        let quotes = QuoteChecks::new(&self.docs);
         self.graph
             .entities
             .iter()
@@ -668,7 +888,7 @@ impl Store {
                     .map(|source| source.doc.clone())
                     .collect();
                 for source in refs {
-                    if !docs.contains(&source.doc) && !stale_reference(&self.docs, source) {
+                    if !docs.contains(&source.doc) && !quotes.stale(source) {
                         docs.insert(source.doc.clone());
                     }
                 }
@@ -701,16 +921,11 @@ pub(super) fn normalize_mentions(
             .copied()
             .unwrap_or(usize::MAX)
     };
+    let quotes = QuoteChecks::new(docs);
     let place = |m: &SourceRef, several_docs: bool| -> (usize, String, usize, usize, String) {
         let sec = docs.get(&m.doc).and_then(|d| d.sections.get(&m.section));
         let line = sec.map(|s| s.lines[0]).unwrap_or(usize::MAX);
-        let at = sec
-            .and_then(|s| {
-                let hay = s.raw.split_whitespace().collect::<Vec<_>>().join(" ");
-                let needle = m.quote.split_whitespace().collect::<Vec<_>>().join(" ");
-                hay.find(&needle)
-            })
-            .unwrap_or(usize::MAX);
+        let at = quotes.position(m).flatten().unwrap_or(usize::MAX);
         let lv = if several_docs { level(&m.doc) } else { 0 };
         (lv, m.doc.clone(), line, at, m.quote.clone())
     };
@@ -722,7 +937,7 @@ pub(super) fn normalize_mentions(
             .partition(|m| !derived.contains(m));
         if add {
             for src in derived {
-                if !by_ref.contains(src) && !stale_reference(docs, src) {
+                if !by_ref.contains(src) && !quotes.stale(src) {
                     by_ref.push(src.clone());
                 }
             }
@@ -1159,8 +1374,10 @@ impl Store {
             docs: BTreeMap::new(),
             status,
             decisions: Decisions::default(),
+            tombstones: load_nodes(&g.join("tombstones"), &mut errors),
             align: Default::default(),
             load_errors: Vec::new(),
+            listed: BTreeMap::new(),
         };
         if !legacy {
             let (decisions, lookalikes) = super::v5::load_decisions(out, &mut errors);
@@ -1177,6 +1394,7 @@ impl Store {
                         run.alignment
                     }
                 };
+            store.settle_placements();
             store.status.reevaluate = run.reevaluate;
             store.status.reevaluate_sources = run.reevaluate_sources;
             store.status.roots = run.roots;
@@ -1243,6 +1461,7 @@ impl Store {
             apply_markers(&mut store.graph, &markers);
         }
         let roots = store.status.roots.clone();
+        store.listed = listed_twice(&store.graph);
         normalize_mentions(&mut store.graph, &store.docs, &roots, true);
         // The derived kinds are local: a checkout carries none, so a load that finds
         // any of their directories missing recomputes them in memory and the next
@@ -1445,6 +1664,12 @@ impl Store {
                 Some(d) if e.mentions.iter().any(|m| d.contains(m)) => {
                     let mut own = e.clone();
                     own.mentions.retain(|m| !d.contains(m));
+                    let states = |m: &&SourceRef| !d.contains(*m);
+                    let listed = self.listed.get(id);
+                    let listed = listed.filter(|l| l.iter().filter(states).eq(&own.mentions));
+                    if let Some(listed) = listed {
+                        own.mentions.clone_from(listed);
+                    }
                     (id, Cow::Owned(own))
                 }
                 _ => (id, Cow::Borrowed(e)),
@@ -1478,6 +1703,10 @@ impl Store {
         gone.extend(save_kind(
             &g.join("redirects"),
             redirects.iter().map(borrowed),
+        ));
+        gone.extend(save_kind(
+            &g.join("tombstones"),
+            self.tombstones.iter().map(borrowed),
         ));
         gone.extend(save_kind(
             &crate::layout::derived_node_dir(&self.out, "relationships"),
@@ -1587,6 +1816,7 @@ impl Store {
         normalize_mentions(&mut self.graph, &self.docs, &roots, false);
         if self.unreadable().is_none() {
             self.project_decisions();
+            self.prune_tombstones();
         }
         self.save_retiring_sources(retired_sources)
     }
@@ -1596,7 +1826,7 @@ pub(super) fn collect_yaml(dir: &Path, out: &mut Vec<PathBuf>) {
     if let Ok(rd) = crate::vfs::read_dir(dir) {
         for e in rd.flatten() {
             let p = e.path();
-            if p.vis_dir() {
+            if e.is_dir() {
                 collect_yaml(&p, out);
             } else if p.extension().map(|e| e == "yaml").unwrap_or(false) {
                 out.push(p);

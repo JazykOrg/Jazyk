@@ -84,9 +84,9 @@ prompt:
 - `options`: up to 4 choices. Each has a `label` and exactly one of:
   - `edit`: a suggested edit, `{doc, section, old_text, new_text, facts?}`, the
     same shape the [dual-write tools](../../frontends/acp.md#dual-write-tools) use.
-    `old_text` non-empty: `new_text` overwrites it; `old_text` empty: `new_text` is
-    appended to the end of the section's body. Choosing an `edit` is
-    deterministic: no model runs.
+    `old_text` non-empty: `new_text` overwrites it, and an empty `new_text` takes it out;
+    `old_text` empty: `new_text` is appended to the end of the section's body. Choosing an
+    `edit` is deterministic: no model runs.
     - `facts`: optional, the fact changes the rewrite implies for the requirements it
       touches, each `{id, field, value}`. `id` is a requirement quoted from the
       edit's section; `field` is one of `statement`, `entities`, `edges`,
@@ -125,9 +125,9 @@ lands a `derived` or `decree` fact attaches the
 [ratification proposal](#ratification-proposals). A prompt is optional; most
 diagnostics carry none. A diagnostic with an unanswered prompt is the `prompt-unanswered`
 change and opens the blocked [`answer` goal](../goals/answer.md), which rides in the
-verdict's `blocked` count; an info-severity diagnostic whose rule is not `decision`
-derives no goal from its prompt (an observation's prompt is advice, not a standing
-question).
+verdict's `blocked` count; an info-severity diagnostic whose rule is neither `decision`
+nor `question` derives no goal from its prompt (an observation's prompt is advice, not a
+standing question).
 
 Gates: an `edit` option's `old_text` must locate in its section
 (whitespace-insensitively) when it is non-empty, `label` is required, and `edit` and
@@ -214,8 +214,13 @@ answer:
   handler nor [accepted input to a named active conversation](#answers-during-a-conversation).
   The handler resolves the diagnostic or updates its prompt and leaves it open.
   The standalone session records `handled` or `failed` with the failure in `error`.
+- A reply to a [`question`](../trace.md#questions-in-sync) starts no session, because a
+  coding agent asked it. It is recorded as `handled`, and the question stays open as a
+  [follow-up](../follow-ups.md#findings-and-goals) until an agent acted on the answer. A
+  named active conversation gets it like any other reply.
   The retract option of a ratification proposal runs deterministically without a model.
-  A refused retract records no answer ([retract](../goals/ratify.md#retract)).
+  A refused retract records no answer ([retract](../goals/ratify.md#retract)). Declining
+  a [suggestion](#suggestions) runs no model either.
 - An `answer` is a human record, like `triage`: the compiler never overwrites it, and
   a re-detected condition on a node that carries one is not re-asked. A rejected
   suggestion stays rejected across rebuilds.
@@ -263,12 +268,13 @@ answer:
 | `review-entity`, [`dedupe-candidates`](../goals/dedupe-candidates.md) sessions | `duplicate-entity` | warning | two entities that look like one concept |
 | `rejudge-pair`, `review-entity` sessions, checks | `duplicate-requirement` | warning or info | warning: the same obligation recorded twice; info: the same fact intentionally restated in different documents (both kept) |
 | checks | `failing-binding` | warning | a bound requirement whose implementing files exist and whose tests fail: the deliverable contradicts the statement |
-| checks | `criterion-missing` | warning or info | a requirement with no criterion: warning when the set has a nonempty `source`, info otherwise |
+| checks | `criterion-missing` | warning | a requirement with no criterion while its binding waits for one: the set has a nonempty `source`, generation is released, and no link settles it. One on file stays until the requirement has one |
 | checks, `upsert_criterion` gate | `criterion-restates` | warning | a criterion whose normalized text equals its requirement's statement |
 | checks | `criteria-conflict` | warning | two criteria about one entity with the same `given` and `when` and different `then`: one situation observed two ways |
 | `review-entity` sessions | `missing-link` | warning | a concept the documents rely on but never define; a dead file link is `broken-link`'s finding, never this rule's |
 | sessions | `ambiguity` | info, warning, or error | a statement open to more than one reading |
 | sessions, chat | `decision` | info, warning, or error | a choice the documents leave open, the `prompt` carrying the question and its options; unanswered, it opens the blocked `answer` goal |
+| [`sync`](../trace.md#questions-in-sync) | `question` | info | what an agent could not decide while it worked; unanswered, it opens the blocked `answer` goal. Several can stand on one section. |
 | [`conform-instance`](../goals/conform-instance.md) sessions, checks | `nonconformant-instance` | warning | an instance that does not conform to its type: an attribute name the type does not declare (mechanical), a value or a link the type's statements rule out (judged) |
 | `review-entity` sessions, [docsgen](../../consumers/docsgen.md#plain-english-lint) | `lint` | configurable | a project lint rule violated |
 | [checks](../compilation.md#checks) | `unused-entity` | warning | an entity with no referencing requirements and no children |
@@ -279,7 +285,7 @@ answer:
 | checks | `section-too-large` | warning | a section body over 6000 chars; split it |
 | checks | `doc-too-large` | warning | a document over 40 sections; split it |
 | checks | `empty-file` | warning | a matched file with no content |
-| checks | `broken-link` | warning | a relative link to a missing document in a supported format. Subjects are the source document and normalized target, with current source locations in the message. The check ignores links that escape the project root |
+| checks | `broken-link` | warning | a relative link to a missing document in a supported format. Subjects are the source document and normalized target, with current source locations in the message. The check ignores links that escape the project root. A missing heading is a [follow-up](../trace.md#links-between-documents) and is never stored |
 | checks | `pinned-fact-drift` | warning | a literal the docs pin (a path, id, or value in a code span) that the requirement's bound files never mention |
 | checks | `unjustified-fact` | error | a fact or rendered element whose provenance walk ends in neither a verbatim quote in a live section nor a `derived` or `decree` fact with live upstream nodes and an open ratification proposal |
 | checks | `containment-mismatch` | warning | a `composition` edge whose part sits in a different branch of the containment tree than its whole |
@@ -293,6 +299,7 @@ answer:
 | the store | `ratification-pending` | info | a `derived` or `decree` fact with no sentence in the documents; the `prompt` proposes one |
 | [generation](../../consumers/gen.md), [`derive-criteria`](../goals/derive-criteria.md) sessions | `invented-choice` | error, warning, or info | a choice generation made that the documents leave open, graded by the scope of the invention: error when the invention is the product, warning for an unspecified behavior, suppressible info for an unspecified detail |
 | [decompilation](../../consumers/decompile.md#ratification) | `unratified` | info | a drafted document no human has edited since the draft landed |
+| `sync`, `write_document` | `doc-suggestion` | info | text an agent suggests for a document a person owns; the `prompt` lands it or declines it ([suggestions](#suggestions)) |
 | [project settings](../project-settings.md) | lint rules | configurable | project-specific lint over the graph |
 
 ## Ratification proposals
@@ -357,14 +364,17 @@ The sentence and its target:
 - A decree on a fact that had a quote targets the fact's former source section, and
   `old_text` is the former quote: the edit overwrites the sentence.
 - A new derived fact targets the section named by the most primary source locations of
-  its `from` facts. With no such location, use the subject's primary location, then the
-  first available location among its entities. A new decree uses the same fallback.
+  its `from` facts. A `from` fact no document states counts with the location of the
+  facts it was derived from. With no such location, use the subject's primary location,
+  then the first available location among its entities. A new decree uses the same
+  fallback.
   An insertion leaves `old_text` empty and appends the sentence to the section's body.
 - The target is always an existing section. An oversized section or document keeps its
   `section-too-large` or `doc-too-large` advice to split; the proposal never creates a
   document, and it follows the section wherever a split moves it.
 
-The two ways out:
+The two ways out, for one proposal or for every proposal of a document at once
+([by document](../goals/ratify.md#by-document)):
 
 - Accept. Choosing the `edit` is a dual write journaled as `ratify`: the sentence lands in
   the document (as the human edited it), the section hashes are absorbed in the same
@@ -396,6 +406,30 @@ target document together ([docsgen](../../consumers/docsgen.md)); the LSP shows 
 diagnostic at the target section with `Apply:` and `Answer:` code actions; the GUI board
 shows the goal blocked with the reason `awaiting ratification`. A `derived` or `decree`
 fact with no open proposal is `unjustified-fact`.
+
+## Suggestions
+
+A `doc-suggestion` holds text an agent proposes for a document a person owns
+([authority](../authority.md#suggestions)).
+
+- `subjects`: the section the text is for, as `doc.md#section`. The section may not
+  exist yet.
+- `message`: the text and the reason.
+- `prompt`: one `edit` option that lands the text and one `answer` option that declines
+  it, with `freeform: false`.
+- Landing it writes the document, as a person's own edit does. The changed section is
+  then owed extraction like any other. No model runs for the answer.
+- When code is linked to the landed text, the links of the section around it stay as they
+  were ([working against a suggestion](../authority.md#working-against-a-suggestion)).
+- A suggestion that carries `facts` is a revised requirement. Landing it is a dual
+  write, like every `edit` option, and owes nothing.
+- Declining it records the answer with `status: applied`, resolves the diagnostic, and
+  leaves the document as it is. No model runs. Code linked to the text then has no
+  reason to exist: see [`rejected-intent`](../follow-ups.md#authority).
+- An unanswered suggestion is not in the diagnostic counts. It is the follow-up
+  `pending-suggestion`.
+- Another suggestion for the same section replaces an unanswered one and keeps its id.
+  An answered one stays as it is, and the new text gets its own diagnostic.
 
 ## Answers during a conversation
 

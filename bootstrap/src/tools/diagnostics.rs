@@ -116,6 +116,20 @@ impl ToolSession {
                             "entities names at least one entity".into(),
                         ));
                     }
+                    // What goes with the list, unless another fact of the option says it.
+                    // Mirrors docs/compiler/tools.md#write-tools.
+                    let live = |raw: &str| self.snapshot.resolve_id(raw).to_string();
+                    let given = |field: &str| {
+                        let same = |x: &crate::model::FactChange| {
+                            self.canon_req_id(&x.id).is_ok_and(|id| id == rid)
+                        };
+                        facts.iter().any(|x| x.field == field && same(x))
+                    };
+                    let subject = r.transition.as_ref().map(|t| live(&t.subject));
+                    canon.extend(subject.filter(|s| !canon.contains(s) && !given("transition")));
+                    if !given("edges") {
+                        edges = r.edges_among(&canon, live);
+                    }
                     listed.insert(rid.clone(), canon.clone());
                     entities = Some(canon);
                 }
@@ -155,6 +169,7 @@ impl ToolSession {
                 entities,
                 edges,
                 transition,
+                clear_transition: false,
 
                 source: None,
                 provenance: None,
@@ -254,9 +269,15 @@ impl ToolSession {
                             ));
                         }
                     }
-                    // An empty old_text appends new_text to the section's body.
+                    // An empty old_text appends new_text to the section's body, and an empty
+                    // new_text takes old_text out.
                     let old_text = e["old_text"].as_str().unwrap_or_default().to_string();
-                    let new_text = get("new_text")?;
+                    let new_text = match e["new_text"].as_str() {
+                        Some(new) if new.trim().is_empty() && !old_text.trim().is_empty() => {
+                            String::new()
+                        }
+                        _ => get("new_text")?,
+                    };
                     let Some(rec) = self.snapshot.docs.get(&doc) else {
                         return Err(ToolError::new(
                             "bad-prompt",
@@ -520,7 +541,9 @@ impl ToolSession {
         let value = &args["value"];
         // A hollow value ({}, [], "") is as absent as null: the requiredness
         // bounce names the repair instead of a deeper parser's misleading error.
-        if !Self::present(value) {
+        // An empty list of edges takes them off.
+        let no_edges = field == "edges" && value.is_array();
+        if !Self::present(value) && !no_edges {
             return Err(ToolError::new(
                 "bad-args",
                 "value is required: the field's new content".into(),
@@ -615,6 +638,7 @@ impl ToolSession {
                         entities: None,
                         edges,
                         transition,
+                        clear_transition: false,
 
                         source: None,
                         provenance: None,
@@ -655,6 +679,7 @@ impl ToolSession {
                         entities: None,
                         edges,
                         transition,
+                        clear_transition: false,
 
                         source: None,
                         provenance: Some(provenance),
@@ -724,19 +749,8 @@ impl ToolSession {
                         ));
                     }
                     let Some(mut a) = e.attributes.iter().find(|a| a.name == aname).cloned() else {
-                        return Err(ToolError::new(
-                            "unknown-attribute",
-                            format!(
-                                "{} has no attribute `{}`; its attributes: {}",
-                                eid,
-                                aname,
-                                e.attributes
-                                    .iter()
-                                    .map(|a| a.name.as_str())
-                                    .collect::<Vec<_>>()
-                                    .join(", ")
-                            ),
-                        ));
+                        let known = e.attributes.iter().map(|a| &a.name);
+                        return Err(super::entities::unknown_attribute(&eid, aname, known));
                     };
                     let v = text_value()?;
                     let s = if sub == "type" {
@@ -796,6 +810,7 @@ impl ToolSession {
                         parent,
                         set_attributes: None,
                         add_attributes,
+                        remove_attributes: Vec::new(),
                         provenance: None,
                     })?;
                     Ok(json!({
@@ -839,6 +854,7 @@ impl ToolSession {
                         parent,
                         set_attributes: None,
                         add_attributes,
+                        remove_attributes: Vec::new(),
                         provenance,
                     })?;
                     let question = proposal.prompt.as_ref().map(|p| p.question.clone());

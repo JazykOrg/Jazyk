@@ -218,7 +218,9 @@ Project and store reads:
   of its level), `relationships` (`{other, type, direction, count}`), `flows` (the
   flow view ids at the parent's level it takes part in), `siblings` and `children`
   (`{id, name, childCount}`), `requirementCount`, and `proposal` (the pending
-  ratification diagnostic id, or null).
+  ratification diagnostic id, or null). `code` lists the source paths a
+  [component mapping](../compiler/trace.md#components) gives the entity, and is
+  omitted without one.
 - `GET /api/views/{id}/page`: the view's [diagram page](../consumers/docsgen.md#diagram-pages)
   as JSON: `id`, `kind`, `title`, `level` (the level target and its breadcrumb),
   `drawn` (`{id, name, stereotype, levelView}` in drawing order), `steps` (flow kinds:
@@ -281,9 +283,13 @@ Project and store reads:
   its root, its shape (documents only, documents and product, product only), and its
   status summary ([home](#home)).
 - `GET /api/inbox`: the [Inbox](#inbox) rollup: the counts of open questions,
-  pending proposals, open problems by severity, documents awaiting a release, and
+  pending proposals, open problems by severity, documents with changed text
+  [nobody asked to have compiled](../compiler/control-plane.md#compiling-needs-no-approval), and
   drafts, plus the sum the top bar shows, and the ids each section lists
-  (`sections`).
+  (`sections`). A question or a proposal an answer session works on stays in its section
+  and counts under `handling` instead. A
+  [`question`](../compiler/trace.md#questions-in-sync) of an agent whose answer nobody
+  acted on yet counts under `answered`.
 
 The board and causality:
 
@@ -307,10 +313,10 @@ The board and causality:
   nothing and makes no model call.
 - `GET /api/preview?goal=`: the next session's prompt exactly as the model receives it
   ([preview](../compiler/sessions.md#preview)), plus the batch's toolset and the
-  executor it resolves to. With `goal=`, the batch that goal would join. In
-  `compile: manual` before a release, the gated goals form no batch yet, so the
-  reply carries the batch the release would form, with `gated: true` and a note
-  saying so. A preview makes no LLM call and spends nothing.
+  executor it resolves to. With `goal=`, the batch that goal would join. A goal of the
+  [generate stage](../compiler/control-plane.md#the-generate-release) that waits for a release
+  forms no batch yet, so the reply carries the batch the release would form, with `gated: true`
+  and a note saying so. A preview makes no LLM call and spends nothing.
 - `GET /api/explain?target=`: for a goal id, the change record that produced it, what
   its readiness says, and what blocks it; for a node id or a section reference, the
   cone of goals a change to it would open. The same rendering as `jazyk explain`.
@@ -530,7 +536,34 @@ Diagnostics:
   (a freeform reply): answer a prompted diagnostic, the same engine every frontend
   uses ([answers](../compiler/model/diagnostic.md#answers)). An `edit` option
   applies and resolves in the reply; any other answer records handling and an
-  [answer session](./acp.md#answer-sessions) acts on it.
+  [answer session](./acp.md#answer-sessions) acts on it. A reply to a
+  [`question`](../compiler/trace.md#questions-in-sync) is only recorded.
+
+<a id="links-and-follow-ups"></a>Links and follow-ups, what an agent does with the
+[loop tools](../compiler/tools.md#loop-tools). They are about the whole project, and
+`setId` picks one document set. The replies are the tools' replies. A refusal is `400`
+with its message:
+
+- `GET /api/follow-ups?scope=&kind=&severity=&base=&cursor=&limit=`:
+  [`follow_ups`](../compiler/follow-ups.md#reading-follow-ups). `kind` can repeat.
+- `POST /api/follow-ups/dismiss` with `{id, reason}` or `{id, undo: true}`:
+  [`dismiss`](../compiler/follow-ups.md#dismissing).
+- `GET /api/links?path=&query=&suggest=&base=&cursor=`:
+  [`trace`](../compiler/trace.md#trace-tool). `path` can repeat. (`/api/trace` holds the
+  [transcripts](#api).)
+- `POST /api/links` with the arguments of [`sync`](../compiler/trace.md#sync).
+- `POST /api/graph/revert` with `{generation}`:
+  [`revert`](../compiler/follow-ups.md#undo). A project of several sets needs `setId`.
+- `GET /api/proposals`: the [ratification queue](../compiler/goals/ratify.md#by-document)
+  as `documents`: `document`, the number of `proposals`, and how many `criteria`,
+  `requirements`, and `entities` they are about. `unplaced` lists the proposals without a
+  section to go to. With `document=` the reply holds that document's `proposals` as one
+  draft: `id`, `subjects`, `section`, `sentence`, and the text it `replaces`.
+- `POST /api/proposals` with `{document, decision: accept | retract}`: answer every open
+  proposal of a document at once. The reply lists the ids as `answered`, and as `open`
+  with a `reason` for each that stayed. In a project of several sets every entry of the
+  queue carries its `setId`. The answer needs it when two sets hold proposals for the
+  document.
 
 Transcripts:
 
@@ -558,7 +591,7 @@ for one document set in one job: compile, then generate when entities wait to be
 generated, then review when the ledger holds generated code. A failed step ends
 the job; a cancelled one stops at the next step. Its result lists each step it
 ran. A worker preference that dispatches to an attached agent treats `build` as
-a compile release. `GET /api/jobs` lists jobs,
+a compile release, which asks that agent. `GET /api/jobs` lists jobs,
 `GET /api/jobs/{id}` returns one job with its state, result, and its whole trace: the
 server keeps every event a job emitted, numbered per job, so a reloaded page shows the
 same history the live stream showed. `POST /api/jobs/{id}/cancel` requests
@@ -671,6 +704,9 @@ every snapshot. When the drop turns out to be a rejected token (the polling answ
   [unclaimed report](../consumers/bind.md#the-unclaimed-report) changed size. Bind and
   generate work sits on the board, so its counts travel as `board.changed`.
 - `watch.state`: the workflow modes changed (compile or generation). Carries both.
+- `follow-ups.changed`: a link, a component, a dismissal, or an answer for a document
+  was recorded through [these routes](#links-and-follow-ups). The client refetches the
+  lists it shows.
 - `control.changed`: the [control plane](../compiler/control-plane.md)
   moved: a release landed, a worker registered or dropped, a worker opened or
   ended a batch. Carries the workers snapshot the workers strip renders. The event is
@@ -708,6 +744,7 @@ renders against it:
     `compile`, `gen`, `verify`, `audit`, `decompile`, and `benchmark`.
   - `selection`: whether compile and workflow jobs take a
     [selection](#selected-builds).
+  - `links`: whether the routes for [links and follow-ups](#links-and-follow-ups) exist.
   - `agent`: `embedded`, `external`, or `none`. Without an agent the chat column
     shows build threads only and says why. In a tab, `embedded` is the
     [chat loop in the worker](./wasm.md#chat) on the page's model. It holds whether
@@ -917,10 +954,11 @@ including questions, proposals, and drafts. Findings without locations remain vi
 
 The capability descriptor advertises `selection: true` when compile and workflow jobs
 take a selection. `POST /api/jobs` with `kind: compile` or `kind: workflow` accepts
-`selection`, a nonempty list of items (`{path}` or `{path, lines: [first, last]}`,
+`selection`, a nonempty list of items (`{path}`, `{path, lines: [first, last]}`, or
+`{path, section}`,
 see [selected builds](../compiler/compilation.md#selected-builds)), with an explicit
 `setId`. Every path must be a document of that set or a folder holding one; lines are
-one-based and `first <= last`. A malformed list, an unknown path, or a selection
+one-based and `first <= last`. A malformed list, an unknown path or section, or a selection
 without `setId` is refused with `400` and the reason. The job carries the selection
 in force as `kind.selection`. Older engines do not advertise the capability, so an
 editor must not send the field to them.

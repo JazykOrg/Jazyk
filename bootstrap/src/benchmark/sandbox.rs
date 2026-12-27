@@ -126,9 +126,17 @@ fn fixture_ops(case: &Case) -> Result<Vec<crate::store::Op>, String> {
 // derives no such goal, is a fixture error. Mirrors docs/benchmark/cases.md#derived-goals.
 pub fn prepare_runtime_fixture(case: &Case, tmp: &std::path::Path) -> Result<(), String> {
     crate::vfs::create_dir_all(tmp.join(".jazyk")).map_err(|e| e.to_string())?;
-    let docs: Vec<_> = case.docs.keys().collect();
+    // A conversation can add a document, and its project selects no sources, as a new
+    // project does (docs/benchmark/cases.md#conversation-cases).
+    let (docs, rest) = if case.is_conversation() {
+        let owner = case.authority.as_deref().unwrap_or("agent");
+        (vec!["docs/**/*.md"], format!("authority={owner:?}\n"))
+    } else {
+        let docs = case.docs.keys().map(String::as_str).collect();
+        (docs, "source=[\"**\"]\n".to_string())
+    };
     let config = format!(
-        "version=1\n[[sets]]\nid=\"ds_main\"\nname=\"Benchmark\"\ndocs={}\nsource=[\"**\"]\n",
+        "version=1\n[[sets]]\nid=\"ds_main\"\nname=\"Benchmark\"\ndocs={}\n{rest}",
         serde_json::to_string(&docs).map_err(|e| e.to_string())?
     );
     crate::vfs::write(tmp.join(".jazyk/jazyk.toml"), config).map_err(|e| e.to_string())?;
@@ -199,7 +207,7 @@ pub fn seed_derived(case: &Case, tmp: &std::path::Path) -> Result<(Store, Goal),
 }
 
 // The fixture's deliverable files, written under the sandbox's deliverable directory.
-fn write_deliverable(case: &Case, dir: &std::path::Path) -> Result<(), String> {
+pub(super) fn write_deliverable(case: &Case, dir: &std::path::Path) -> Result<(), String> {
     for (f, text) in &case.deliverable {
         let p = dir.join(f);
         if let Some(parent) = p.parent() {

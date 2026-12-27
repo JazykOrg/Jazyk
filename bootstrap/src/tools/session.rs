@@ -46,6 +46,10 @@ pub struct ToolSession {
     pub caller: crate::feedback::Caller,
     // Goal outcomes the session recorded: resolved with a justification, or failed.
     pub(super) outcomes: std::collections::BTreeMap<String, GoalOutcome>,
+    // The claims of a refused `done` that were not at fault, by goal. The next one takes
+    // them again. Mirrors docs/compiler/sessions.md#commit.
+    #[serde(default)]
+    pub(super) claims: std::collections::BTreeMap<String, Value>,
     // The repeated-call guard, keyed per open batch: the same call with the same
     // arguments has the same answer (docs/compiler/sessions.md#repeated-calls).
     pub(super) repeats: std::collections::BTreeMap<String, u32>,
@@ -97,6 +101,27 @@ pub struct ToolSession {
     // Mirrors docs/compiler/goals/generate.md#file-and-command-tools.
     #[serde(default)]
     pub(super) file_hashes: std::collections::BTreeMap<String, String>,
+    // What a violated gate does: a batch refuses the mutation, a conversational edit
+    // applies it. Mirrors docs/compiler/graph.md#validation-gates.
+    #[serde(default)]
+    pub policy: crate::store::EditPolicy,
+    // An agent in a conversation holds the batch.
+    // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+    #[serde(default)]
+    pub conversation: bool,
+    // The names of the graph came with a search that found nothing.
+    // Mirrors docs/compiler/tools.md#read-tools.
+    #[serde(default)]
+    pub(super) names_told: std::cell::Cell<bool>,
+    // The store the batch opened on, when other commits came since. Set while a commit
+    // checks the claims of its batch.
+    // Mirrors docs/compiler/goals/review-entity.md#gate.
+    #[serde(skip)]
+    pub opened: Option<Box<Store>>,
+    // The gate messages of the current call that did not refuse it.
+    // Mirrors docs/compiler/follow-ups.md#edit-replies.
+    #[serde(default)]
+    pub(super) advice: Vec<Value>,
 }
 
 // A begin_binding or begin_generation reply to a session whose opening prompt
@@ -146,6 +171,7 @@ impl ToolSession {
             gen,
             caller: Default::default(),
             outcomes: Default::default(),
+            claims: Default::default(),
             repeats: Default::default(),
             last_answers: Default::default(),
             refusals: 0,
@@ -165,6 +191,38 @@ impl ToolSession {
             lint: Default::default(),
             opening_contracts: false,
             file_hashes: Default::default(),
+            policy: Default::default(),
+            conversation: false,
+            names_told: Default::default(),
+            opened: None,
+            advice: Vec::new(),
+        }
+    }
+
+    // A session whose writes are conversational edits.
+    pub fn conversational(mut self) -> ToolSession {
+        self.policy = crate::store::EditPolicy::Open;
+        self
+    }
+
+    pub(super) fn open(&self) -> bool {
+        self.policy.open()
+    }
+
+    // A gate that protects the graph from a weak extraction. A batch is refused. A
+    // conversational edit goes on, and the reply carries the message as advice.
+    pub(super) fn gate(&mut self, error: ToolError) -> Result<(), ToolError> {
+        if !self.open() {
+            return Err(error);
+        }
+        self.advise(&error.rule, &error.message);
+        Ok(())
+    }
+
+    pub(super) fn advise(&mut self, rule: &str, message: &str) {
+        let entry = json!({"rule": rule, "message": message.trim()});
+        if !self.advice.contains(&entry) {
+            self.advice.push(entry);
         }
     }
 
@@ -198,6 +256,11 @@ impl ToolSession {
 
     // The commit this session lands as: kind `session`, the batch's goal ids, and the
     // resolutions with their justifications. Mirrors docs/compiler/graph.md#journal.
+    // Whether a goal of the batch has its outcome.
+    pub(crate) fn settled(&self, goal: &str) -> bool {
+        self.outcomes.contains_key(goal)
+    }
+
     pub fn commit(&self, rounds: u32, tokens: Option<u64>) -> crate::store::Commit {
         let resolved = self
             .outcomes
@@ -235,7 +298,9 @@ impl ToolSession {
             tokens_source,
             all_or_nothing: false,
             rebased_from: None,
+            policy: self.policy,
             base: Some(Box::new(self.snapshot.clone())),
+            intake: None,
             actor: serde_json::to_value(&self.caller).ok(),
             work_id: None,
             validation: None,
@@ -261,6 +326,7 @@ impl ToolSession {
             keep
         });
         self.outcomes.retain(|goal, _| !drop_goals.contains(goal));
+        self.claims.retain(|goal, _| !drop_goals.contains(goal));
         self.done = None;
     }
 
@@ -308,7 +374,10 @@ impl ToolSession {
             i += 1;
             keep
         });
+        // A claim kept from a refused finish stood on the staged work too.
+        // Mirrors docs/compiler/sessions.md#commit.
         self.outcomes.clear();
+        self.claims.clear();
         self.done = None;
         self.staged_entities.clear();
         self.staged_diags.clear();

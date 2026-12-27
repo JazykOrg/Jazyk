@@ -42,20 +42,29 @@ pub const ATTRIBUTES: &str = "/*/store.yaml merge=jazyk
 // Mirrors docs/compiler/jazyk-folder.md#readmemd.
 pub const README: &str = "# .jazyk
 
-Jazyk keeps this project's compiled state here. Jazyk writes every file; edit the
-documents, not these files. See https://jazyk.org for the full reference.
+Jazyk keeps this project's state here: the links between its documents and its code, and
+the graph compiled from the documents. Jazyk writes every file; edit the documents, not
+these files. Commit what git shows here together with the change it belongs to. See
+https://jazyk.org for the full reference.
 
 - `jazyk.toml`: the project configuration. Committed.
-- `<set>/` (one folder per document set, e.g. `my-set-ks8mf/`): the current graph.
-  Committed: `store.yaml`, `graph/` (the nodes and the decisions), `sources/` (each
-  document as the graph reflects it), and `gen/` (the ledger).
+- `<set>/` (one folder per document set, e.g. `my-set-ks8mf/`): the current state.
+  Committed:
+  - `store.yaml` and `sources/`: the version, and each document as the graph reflects it.
+  - `graph/`: the nodes and the decisions. `redirects/` holds the ids that were merged or
+    deleted. `tombstones/` holds what a deleted node was, while something still names it
+    or a document still states it.
+  - `gen/`: `links/` (the files and tests that carry a section), `components/` (the paths
+    a component owns), and the ledger of generated files and tests.
 - `<set>/local/` and `local/`: what this machine's runs leave behind: build state, the
   journal, locks. Never committed.
 - `<set>/derived/`: rebuilt from the committed files: diagrams, generated docs. Never
   committed, safe to delete.
 
 Logs (transcripts, chats, feedback) live outside the project; `jazyk status` prints
-where. `.gitignore` and `.gitattributes` here are generated: keep them committed.
+where. `.gitignore` and `.gitattributes` here are generated: keep them committed. The
+second has git merge these files with `jazyk merge-file`, which Jazyk registers in the
+repository's git configuration. A clone without it merges them as text.
 ";
 
 // Ignore files an earlier Jazyk generated: replaced by `IGNORE` on the next write.
@@ -343,6 +352,22 @@ impl Workspace {
         Ok(p)
     }
 
+    // Who writes a set's documents, the project's setting under the set's own.
+    pub fn authority(&self, set: &DocumentSet) -> crate::project::Authority {
+        let mut settings = toml::Value::Table(self.settings.clone());
+        merge(&mut settings, toml::Value::Table(set.settings.clone()));
+        crate::project::Authority::from_settings(&settings)
+    }
+
+    // Whether a person owns a document. The first set that selects it says so.
+    // Mirrors docs/compiler/authority.md#settings.
+    pub fn is_human(&self, doc: &str) -> bool {
+        self.sets
+            .iter()
+            .find(|s| included(&s.docs, doc))
+            .is_some_and(|s| self.authority(s).is_human(doc))
+    }
+
     /// File operations use a union, but graph operations require resolve().
     pub fn files_project(&self) -> Project {
         let mut p = Project::from_settings(&self.root, &toml::Value::Table(self.settings.clone()));
@@ -365,8 +390,20 @@ impl Workspace {
         p
     }
 
+    // Every file of the project, in no set or in one: what a change of the patterns can
+    // reach. The files of the sets as they stand are `selected_files`.
     pub fn files(&self) -> Vec<String> {
         files_under(&self.root)
+    }
+
+    // The files some set selects, as a document or as source.
+    pub fn selected_files(&self) -> Vec<String> {
+        let lists: Vec<&[String]> = self
+            .sets
+            .iter()
+            .flat_map(|s| [s.docs.as_slice(), s.source.as_slice()])
+            .collect();
+        files_matching(&self.root, &lists)
     }
 
     pub fn memberships(&self, path: &str) -> Vec<Value> {
@@ -381,37 +418,22 @@ impl Workspace {
     }
 
     pub fn summary(&self) -> Value {
-        let files = self.files();
-        let sets: Vec<Value> = self.sets.iter().map(|set| {
-            let p = self.resolve(Some(&set.id)).expect("validated set");
-            let docs: Vec<_> = p.doc_files().iter().map(|f| crate::webapi::status::rel_doc(&self.root, f)).collect();
-            let source: Vec<_> = files.iter().filter(|f| included(&set.source, f)).cloned().collect();
-            let warnings: Vec<_> = set.docs.iter().chain(&set.source).chain(&set.roots)
-                .filter(|pattern| !pattern.starts_with('!') && !files.iter().any(|f| crate::project::glob_match(pattern, f)))
-                .map(|pattern| format!("No files match {}", pattern)).collect();
-            // A store of a newer version is reported as such and never read: its board
-            // would derive from an empty graph (docs/compiler/graph.md#store-version).
-            // It stays dirty, so a compile that picks dirty sets reports its refusal.
-            if let Some(why) = crate::store::newer_store(&p.out) {
-                return json!({"id": set.id, "name": set.name, "docs": set.docs, "roots": set.roots, "source": set.source,
-                    "documents": docs, "sourceFiles": source, "dirty": true, "state": "store-newer", "error": why,
-                    "generation": 0, "verdict": crate::model::Verdict::default(), "counts": crate::board::Counts::default(), "warnings": warnings});
-            }
-            let store = crate::store::Store::load(&p.out);
-            let hashes = crate::control::current_doc_hashes(&p);
-            let docs_dirty = hashes.len() != store.docs.len() || hashes.iter().any(|(name, hash)| store.docs.get(name).map(|r| &r.content_hash) != Some(hash));
-            let board = crate::board::Board::compute(&p, &p.out);
-            let counts = board.counts();
-            let pending_answers = store.graph.diagnostics.values().any(|d| d.lifecycle == "open" && d.answer.as_ref().is_some_and(|a| a.status == "handling"));
-            // A store of the version before this one needs the build that rewrites it
-            // (docs/compiler/graph.md#store-version).
-            let upgrade = store.status.version == crate::store::UPGRADABLE_VERSION;
-            let dirty = docs_dirty || pending_answers || upgrade || counts.open > 0 || counts.failed > 0;
-            json!({"id": set.id, "name": set.name, "docs": set.docs, "roots": set.roots, "source": set.source,
-                "documents": docs, "sourceFiles": source, "dirty": dirty,
-                "state": if docs.is_empty() { "empty" } else if dirty { "dirty" } else { "clean" },
-                "generation": store.status.generation, "verdict": store.status.verdict, "counts": counts, "warnings": warnings})
-        }).collect();
+        let files = self.selected_files();
+        let sets: Vec<Value> = self
+            .sets
+            .iter()
+            .map(|set| {
+                let mut v = self.set_summary(set, &files);
+                // Who writes the documents. Mirrors docs/compiler/authority.md#settings.
+                let authority = self.authority(set);
+                let (human, others) = authority.split();
+                v["authority"] = json!(owner(human));
+                if !others.is_empty() {
+                    v["authorityPaths"] = json!({"authority": owner(!human), "paths": others});
+                }
+                v
+            })
+            .collect();
         let removed: Vec<Value> = crate::vfs::read_dir(self.root.join(".jazyk/local/removed-sets"))
             .ok()
             .into_iter()
@@ -429,6 +451,93 @@ impl Workspace {
             }
         }
         summary
+    }
+
+    // One set as `list_document_sets` shows it, without who owns its documents.
+    fn set_summary(&self, set: &DocumentSet, files: &[String]) -> Value {
+        let p = self.resolve(Some(&set.id)).expect("validated set");
+        let docs: Vec<_> = p
+            .doc_files()
+            .iter()
+            .map(|f| crate::webapi::status::rel_doc(&self.root, f))
+            .collect();
+        let source: Vec<_> = files
+            .iter()
+            .filter(|f| included(&set.source, f))
+            .cloned()
+            .collect();
+        let warnings: Vec<_> = set
+            .docs
+            .iter()
+            .chain(&set.source)
+            .chain(&set.roots)
+            .filter(|pattern| {
+                !pattern.starts_with('!')
+                    && !files.iter().any(|f| crate::project::glob_match(pattern, f))
+                    && !matches_a_file(&self.root, pattern)
+            })
+            .map(|pattern| format!("No files match {}", pattern))
+            .collect();
+        // A store of a newer version is reported as such and never read: its board
+        // would derive from an empty graph (docs/compiler/graph.md#store-version).
+        // It stays dirty, so a compile that picks dirty sets reports its refusal.
+        if let Some(why) = crate::store::newer_store(&p.out) {
+            return json!({"id": set.id, "name": set.name, "docs": set.docs, "roots": set.roots, "source": set.source,
+                "documents": docs, "sourceFiles": source, "dirty": true, "state": "store-newer", "error": why,
+                "generation": 0, "verdict": crate::model::Verdict::default(), "hasGraph": true, "counts": crate::board::Counts::default(), "warnings": warnings});
+        }
+        let hashes = crate::control::current_doc_hashes(&p);
+        let committed = |store: &crate::store::Store| {
+            let docs_dirty = hashes.len() != store.docs.len()
+                || hashes.iter().any(|(name, hash)| {
+                    store.docs.get(name).map(|r| &r.content_hash) != Some(hash)
+                });
+            let pending_answers = store.graph.diagnostics.values().any(|d| {
+                d.lifecycle == "open" && d.answer.as_ref().is_some_and(|a| a.status == "handling")
+            });
+            // A store of the version before this one needs the build that rewrites it
+            // (docs/compiler/graph.md#store-version).
+            let upgrade = store.status.version == crate::store::UPGRADABLE_VERSION;
+            let behind = docs_dirty || pending_answers || upgrade;
+            (
+                behind,
+                store.status.generation,
+                store.status.verdict.clone(),
+                store.graph.holds_facts(),
+            )
+        };
+        // The browser engine keeps the last board and the last store of an unchanged tree.
+        #[cfg(target_arch = "wasm32")]
+        let (board, (behind, generation, verdict, has_graph)) = (
+            crate::board::Board::compute(&p, &p.out),
+            committed(&crate::store::Store::load(&p.out)),
+        );
+        #[cfg(not(target_arch = "wasm32"))]
+        let (board, (behind, generation, verdict, has_graph)) =
+            crate::board::Board::compute_with_committed(&p, &p.out, |store, _, _| committed(store));
+        let counts = board.counts();
+        // The store can hold the text of a section nobody has read: a graph edit or a
+        // release brings it in. Mirrors docs/compiler/document-sets.md#dirty-state-and-execution.
+        let dirty = behind || counts.open > 0 || counts.failed > 0;
+        let read = !behind && counts.failed == 0 && counts.open == counts.backlog;
+        let state = match (docs.is_empty(), dirty, read) {
+            (true, _, _) => "empty",
+            (_, false, _) => "clean",
+            (_, _, true) => "backlog",
+            _ => "dirty",
+        };
+        json!({"id": set.id, "name": set.name, "docs": set.docs, "roots": set.roots, "source": set.source,
+            "documents": docs, "sourceFiles": source, "dirty": dirty,
+            "state": state,
+            "generation": generation, "verdict": verdict, "hasGraph": has_graph, "counts": counts, "warnings": warnings})
+    }
+}
+
+fn owner(human: bool) -> &'static str {
+    if human {
+        "human"
+    } else {
+        "agent"
     }
 }
 
@@ -933,58 +1042,158 @@ fn resolve_role_edits(
     Ok(adjustments)
 }
 
-// Every eligible file under the project, project-relative, sorted. A full walk with
-// a canonicalize per entry: call it when the files are needed, never per request.
+// Every eligible file under the project, project-relative, sorted. It opens every folder,
+// build output included: `files_matching` lists what patterns select.
 pub fn files_under(root: &Path) -> Vec<String> {
-    let mut files = Vec::new();
-    let canonical_root = root.vcanonicalize().unwrap_or_else(|_| root.to_path_buf());
-    walk(
-        root,
-        &canonical_root,
-        root,
-        &mut BTreeSet::new(),
-        &mut files,
-    );
-    files.sort();
-    files.dedup();
-    files
+    listed(root, usize::MAX, &|_| true, &|_| true)
 }
 
-fn walk(
-    root: &Path,
-    canonical_root: &Path,
-    dir: &Path,
-    seen: &mut BTreeSet<PathBuf>,
-    files: &mut Vec<String>,
-) {
-    let Ok(canonical) = dir.vcanonicalize() else {
-        return;
-    };
-    if !canonical.starts_with(canonical_root) || !seen.insert(canonical) {
-        return;
-    }
-    if dir != root && dir.join(CONFIG).vexists() {
-        return;
-    }
-    let Ok(entries) = crate::vfs::read_dir(dir) else {
-        return;
-    };
-    for entry in entries.flatten() {
-        let path = entry.path();
-        let Ok(relative) = path.strip_prefix(root) else {
-            continue;
-        };
-        let relative = relative.to_string_lossy().replace('\\', "/");
-        if !eligible(&relative) {
-            continue;
+// The files at least one of the pattern lists selects, project-relative, sorted. A folder
+// none of the lists reaches stays closed.
+// Mirrors docs/compiler/document-sets.md#matching-and-file-roles.
+pub fn files_matching(root: &Path, lists: &[&[String]]) -> Vec<String> {
+    listed(
+        root,
+        usize::MAX,
+        &|folder| lists.iter().any(|patterns| reaches_into(patterns, folder)),
+        &|file| lists.iter().any(|patterns| included(patterns, file)),
+    )
+}
+
+fn matches_a_file(root: &Path, pattern: &str) -> bool {
+    !listed(root, 1, &|folder| may_match_in(pattern, folder), &|file| {
+        crate::project::glob_match(pattern, file)
+    })
+    .is_empty()
+}
+
+// Whether a pattern list can select a file somewhere in a folder. It may say so of a folder
+// that holds none, and never misses one that does.
+pub(crate) fn reaches_into(patterns: &[String], folder: &str) -> bool {
+    let mut excluded = false;
+    for pattern in patterns.iter().rev() {
+        match pattern.strip_prefix('!') {
+            Some(p) => excluded |= takes_whole(p, folder),
+            // An exclusion with a wildcard leaves out the agent instructions a pattern names.
+            None if (!excluded || agent_instructions(pattern)) && may_match_in(pattern, folder) => {
+                return true
+            }
+            None => {}
         }
-        if path.vis_dir() {
-            walk(root, canonical_root, &path, seen, files);
-        } else if path
-            .vcanonicalize()
-            .is_ok_and(|p| p.starts_with(canonical_root))
-        {
-            files.push(relative);
+    }
+    false
+}
+
+// Whether a pattern of the form `head/**` matches everything in a folder: its head matches
+// the folder or one around it.
+fn takes_whole(pattern: &str, folder: &str) -> bool {
+    pattern == "**"
+        || pattern.strip_suffix("/**").is_some_and(|head| {
+            folder
+                .match_indices('/')
+                .map(|(end, _)| &folder[..end])
+                .chain([folder])
+                .any(|around| crate::project::glob_match(head, around))
+        })
+}
+
+// Whether a pattern can match a path in a folder. The two are compared part by part, as far
+// as both go. A part that can span folders (`**`, `{a/b,c}`) can match anything.
+fn may_match_in(pattern: &str, folder: &str) -> bool {
+    let mut parts = pattern.split('/');
+    for name in folder.split('/') {
+        match parts.next() {
+            None => return false,
+            Some(part) if part.contains("**") || part.contains(['{', '}', '[', ']', '\\']) => {
+                return true
+            }
+            Some(part) if !crate::project::glob_match(part, name) => return false,
+            Some(_) => {}
+        }
+    }
+    parts.next().is_some()
+}
+
+fn listed(
+    root: &Path,
+    most: usize,
+    enter: &dyn Fn(&str) -> bool,
+    take: &dyn Fn(&str) -> bool,
+) -> Vec<String> {
+    let Ok(canonical_root) = root.vcanonicalize() else {
+        return Vec::new();
+    };
+    let mut walk = Walk {
+        root,
+        canonical_root: canonical_root.clone(),
+        most,
+        enter,
+        take,
+        seen: BTreeSet::new(),
+        files: Vec::new(),
+    };
+    walk.folder(root, canonical_root);
+    walk.files.sort();
+    walk.files.dedup();
+    walk.files
+}
+
+struct Walk<'a> {
+    root: &'a Path,
+    canonical_root: PathBuf,
+    // The walk ends with this many files.
+    most: usize,
+    enter: &'a dyn Fn(&str) -> bool,
+    take: &'a dyn Fn(&str) -> bool,
+    seen: BTreeSet<PathBuf>,
+    files: Vec<String>,
+}
+
+impl Walk<'_> {
+    // `real` is where the folder is once its links resolve.
+    fn folder(&mut self, folder: &Path, real: PathBuf) {
+        if !real.starts_with(&self.canonical_root) || !self.seen.insert(real.clone()) {
+            return;
+        }
+        if folder != self.root && folder.join(CONFIG).vexists() {
+            return;
+        }
+        let Ok(entries) = crate::vfs::read_dir(folder) else {
+            return;
+        };
+        for entry in entries.flatten() {
+            if self.files.len() >= self.most {
+                return;
+            }
+            let path = entry.path();
+            let Ok(relative) = path.strip_prefix(self.root) else {
+                continue;
+            };
+            let relative = relative.to_string_lossy().replace('\\', "/");
+            if !eligible(&relative) {
+                continue;
+            }
+            let is_dir = match entry.is_link() {
+                true => path.vis_dir(),
+                false => entry.is_dir(),
+            };
+            let wanted = match is_dir {
+                true => (self.enter)(&relative),
+                false => (self.take)(&relative),
+            };
+            if !wanted {
+                continue;
+            }
+            // Only a link leads somewhere else than where it stands.
+            let real = match entry.is_link() {
+                true => path.vcanonicalize(),
+                false => Ok(real.join(entry.file_name())),
+            };
+            match real {
+                Ok(real) if is_dir => self.folder(&path, real),
+                Ok(real) if real.starts_with(&self.canonical_root) => self.files.push(relative),
+                _ => {}
+            }
         }
     }
 }
@@ -1490,6 +1699,8 @@ pub(crate) fn contained_relative_with_policy(
 
 #[cfg(test)]
 mod symlink_tests;
+#[cfg(all(test, not(target_arch = "wasm32")))]
+mod walk_tests;
 
 #[cfg(test)]
 mod tests {
@@ -1805,6 +2016,30 @@ mod tests {
         assert_eq!(saved["sets"][0]["state"], "empty");
         let hash = Workspace::load(&f.0).unwrap().hash;
         assert!(edit(&f.0, &json!({"baseHash":hash,"set":{"id":"ds_b","name":"Only exclusions","docs":["!docs/a.md"]}}), false).is_err());
+    }
+
+    // A generate release brings the documents into the store. Nobody has read them, so the
+    // set still needs its compile. Mirrors docs/compiler/document-sets.md#dirty-state-and-execution.
+    #[test]
+    fn a_set_with_unread_sections_needs_compile() {
+        let f = Fixture::new();
+        f.add("ds_a", "A", &["docs/a.md"]);
+        let project = Workspace::load(&f.0)
+            .unwrap()
+            .resolve(Some("ds_a"))
+            .unwrap();
+        crate::control::release(&project, &project.out, Some("generate"));
+        let store = crate::store::Store::load(&project.out);
+        assert_eq!(
+            store.docs["docs/a.md"].content_hash,
+            crate::control::current_doc_hashes(&project)["docs/a.md"]
+        );
+        let summary = Workspace::load(&f.0).unwrap().summary();
+        let set = &summary["sets"][0];
+        assert!(set["counts"]["unread"].as_u64().unwrap() > 0, "{set}");
+        assert_eq!(set["counts"]["open"], set["counts"]["unread"], "{set}");
+        assert_eq!(set["dirty"], true, "{set}");
+        assert_eq!(set["state"], "dirty", "{set}");
     }
 
     #[test]

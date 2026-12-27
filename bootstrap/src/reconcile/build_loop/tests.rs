@@ -39,6 +39,76 @@ fn a_rate_limit_trips_the_breaker_and_spends_no_attempt() {
     assert!(!rate_limited("the batch failed its gate"));
 }
 
+// A document can be saved half moved while a build runs. Once some anchors need a place, the next
+// build reads it as a whole, and the running one goes on with the other documents.
+// Mirrors docs/compiler/compilation.md#a-build.
+#[test]
+fn a_document_with_anchors_to_place_is_the_next_builds() {
+    use crate::board::tests::{control_auto, project_for, record};
+    let small = "Alpha is small.";
+    let text = format!("# A\n\nAlpha holds Beta.\n\n## More\n\n{small}\n");
+    let mut s = Store {
+        out: std::env::temp_dir().join(format!("jazyk-placing-{}", crate::sys::process_id())),
+        ..Default::default()
+    };
+    s.status.generation = 1;
+    seed_doc(&mut s, "a.md", &text);
+    seed_doc(&mut s, "b.md", "# B\n\nBeta moves.\n");
+    let mut proj = project_for(&s);
+    proj.roots = vec!["*.md".into()];
+    let mut control = control_auto();
+    control.compile = "manual".into();
+    let hashes = s
+        .docs
+        .iter()
+        .map(|(d, rec)| (d.clone(), rec.content_hash.clone()));
+    control.released.compile = hashes.collect();
+    crate::control::ask_for_sections(&mut control.released, &s);
+    let quiet = Trace::stderr(crate::session::TraceLevel::Quiet);
+    let unasked = |s: &Store| {
+        let asked = asked_so_far(&control, s, &proj, &s.out);
+        let board = Board::derive(s, &proj, &asked);
+        assert!(board.is_ready("g:reconcile-section:b.md#/b"));
+        let left = left_to_the_next(s, &proj, &asked, &quiet);
+        assert_eq!(left, Vec::from_iter(board.unasked.iter().cloned()));
+        left
+    };
+    assert_eq!(unasked(&s), Vec::<String>::new());
+
+    let section = |at: &str| format!("g:reconcile-section:a.md#{at}");
+    seed_doc(&mut s, "a.md", &format!("{text}\n## New\n\n{small}\n"));
+    assert_eq!(unasked(&s), [section("/a/new")]);
+
+    let moved = crate::model::AnchorProposal {
+        anchor: "req:small".into(),
+        from: "a.md#/a/gone".into(),
+        quote: small.into(),
+        excerpt: small.into(),
+        candidates: vec![],
+    };
+    let holds = Requirement {
+        statement: small.into(),
+        sources: vec![SourceRef {
+            doc: "a.md".into(),
+            section: "/a/gone".into(),
+            quote: small.into(),
+        }],
+        ..Default::default()
+    };
+    s.graph.requirements.insert("req:small".into(), holds);
+    s.status.alignment.push(crate::model::DocAlignment {
+        doc: "a.md".into(),
+        changes: vec![],
+        proposals: vec![moved],
+    });
+    let pending = crate::store::CHANGE_ALIGNMENT_PENDING;
+    let detail = serde_json::json!({"proposals": 1});
+    record(&mut s, 1, pending, "a.md", "alignment", detail);
+    let mut all = vec![section("/a"), section("/a/more"), section("/a/new")];
+    all.insert(0, "g:place-anchors:a.md".into());
+    assert_eq!(unasked(&s), all);
+}
+
 #[test]
 fn the_verdict_displays_its_counts() {
     let mut s = crate::derive::tests::showcase_store();
@@ -906,6 +976,114 @@ fn an_unfinished_goal_gets_four_fresh_sessions_before_parking() {
         .unwrap()
         .contains("after 4 attempts"));
     crate::vfs::remove_dir_all(&out).ok();
+}
+
+// Nothing is committed here, so every board of the build counts its batches from one.
+// Mirrors docs/compiler/reconciler.md#batching.
+#[test]
+fn an_id_names_one_batch_of_a_build_and_its_retries() {
+    use crate::board::tests::{control_auto, project_for};
+    use crate::runner::{BatchRun, SessionReport, SessionRunner};
+    use std::sync::{Arc, Mutex};
+
+    // The id and the goals of each session, none of which finishes.
+    struct Unfinished {
+        slots: usize,
+        ran: Mutex<Vec<(String, Vec<String>)>>,
+    }
+    impl SessionRunner for Unfinished {
+        fn agent_name(&self) -> String {
+            "unfinished-stub".into()
+        }
+        fn set_build_token(&self, _: Option<String>) {}
+        fn session_slots(&self, _: &BatchRun) -> (String, usize) {
+            ("stub".into(), self.slots)
+        }
+        fn max_sessions_any(&self) -> usize {
+            self.slots
+        }
+        fn concurrent(&self) -> Option<&(dyn SessionRunner + Sync)> {
+            Some(self)
+        }
+        fn run_item(&self, run: &BatchRun, _: &Trace) -> SessionReport {
+            let mut ran = self.ran.lock().unwrap();
+            ran.push((run.id.clone(), run.goal_ids()));
+            SessionReport {
+                applied: 0,
+                rounds: 1,
+                tokens: 10,
+                cached: 0,
+                failed: None,
+                resolved: Vec::new(),
+                stopped: None,
+            }
+        }
+        fn ask(&self, _: &str, _: &str, _: &str, _: &str) -> Result<String, String> {
+            Err("stub".into())
+        }
+        fn ask_traced(
+            &self,
+            _: &str,
+            _: &str,
+            _: &str,
+            _: &str,
+            _: Option<&Trace>,
+        ) -> Result<String, String> {
+            Err("stub".into())
+        }
+    }
+    let docs = [
+        ("docs/cart.md", "# Cart\n\nA cart holds products.\n"),
+        ("docs/mail.md", "# Mail\n\nA mail names its sender.\n"),
+    ];
+    for slots in [1, 2] {
+        let out = std::env::temp_dir().join(format!(
+            "jazyk-batch-names-{slots}-{}",
+            crate::sys::process_id()
+        ));
+        crate::vfs::remove_dir_all(&out).ok();
+        crate::vfs::create_dir_all(&out).unwrap();
+        let parsed: ParsedDocs = docs
+            .iter()
+            .map(|(path, text)| {
+                let read = (hash_hex(text), crate::md::parse_sections(text));
+                (path.to_string(), read)
+            })
+            .collect();
+        let mut store = Store {
+            out: out.clone(),
+            ..Default::default()
+        };
+        store.sync_docs(&parsed);
+        let mut project = project_for(&store);
+        project.root = out.join("project");
+        crate::vfs::create_dir_all(project.root.join("docs")).unwrap();
+        for (path, text) in docs {
+            crate::vfs::write(project.root.join(path), text).unwrap();
+        }
+        let files = docs.iter().map(|(path, _)| project.root.join(path));
+        project.explicit_files = Some(files.collect());
+        project.roots = docs.map(|(path, _)| path.into()).to_vec();
+        let trace = Trace::to_sink(
+            crate::session::TraceLevel::Normal,
+            Arc::new(|_: &TraceEvent| {}),
+            Default::default(),
+        );
+        let runner = Unfinished {
+            slots,
+            ran: Default::default(),
+        };
+        let control = control_auto();
+        let run = run_sessions(
+            &project, &out, &trace, None, &runner, &mut store, &parsed, &control,
+        );
+        assert_eq!((run.sessions, run.parked.len()), (8, 2));
+        let ran = runner.ran.into_inner().unwrap();
+        let named: BTreeSet<_> = ran.iter().cloned().collect();
+        let ids: BTreeSet<_> = named.iter().map(|(id, _)| id).collect();
+        assert_eq!((named.len(), ids.len()), (2, 2), "{slots} at once: {ran:?}");
+        crate::vfs::remove_dir_all(&out).ok();
+    }
 }
 
 // A stopped build keeps the goals it parked before the stop.

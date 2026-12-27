@@ -1,12 +1,18 @@
 use super::server::{instructions_for, instructions_in};
 use super::*;
 
+mod authority;
 mod catalog;
 mod chat;
+mod follow_ups;
 mod graph_edits;
+mod intake;
 mod lifecycle;
 mod project;
 mod review_scope;
+mod revise;
+mod schema;
+mod selection;
 mod transport;
 mod workers;
 

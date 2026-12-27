@@ -132,10 +132,29 @@ fn reachability_walks_containment_both_ways() {
         roots: vec!["root.md".into()],
         ..Default::default()
     };
+    // The text that ties the island to the shop can be unread still.
+    let f = checks(&s, &proj);
+    assert!(rules_for(&f, "unreachable-entity").is_empty(), "{f:?}");
+    let read = crate::model::Coverage {
+        state: "covered".into(),
+        note: None,
+        claimed_by: None,
+    };
+    let doc = s.docs.get_mut("root.md").unwrap();
+    doc.coverage.insert("/shop".into(), read);
     let f = checks(&s, &proj);
     let hits = rules_for(&f, "unreachable-entity");
     assert_eq!(hits.len(), 1, "{:?}", hits);
     assert_eq!(hits[0].1, ["ent:island"]);
+    // One that stands stays while an edit waits to be read.
+    let stands = serde_json::json!({"rule": "unreachable-entity", "severity": "warning",
+        "subjects": ["ent:island"], "message": "not reachable"});
+    let stands = serde_json::from_value(stands).unwrap();
+    let id = "diag:unreachable-entity-1".to_string();
+    s.graph.diagnostics.insert(id, stands);
+    s.docs.get_mut("root.md").unwrap().coverage.clear();
+    let f = checks(&s, &proj);
+    assert_eq!(rules_for(&f, "unreachable-entity").len(), 1, "{f:?}");
 }
 
 // Eight checks had no test and had never fired in fifteen measured iterations: a
@@ -688,11 +707,12 @@ fn duplicate_requirement_splits_warning_and_info() {
     assert!(hits[0].1.iter().any(|s| s == "req:a-1"));
 }
 
-// Mirrors docs/compiler/compilation.md#checks: a requirement without a criterion is
-// information without a deliverable and a warning with one; a restating criterion
-// is a finding of its own.
+// Mirrors docs/compiler/compilation.md#checks: a requirement without a criterion is a
+// finding while its binding waits for one, and none in a set that binds nothing or before
+// the generate release. One on file stays while it is true. A restating criterion is a
+// finding of its own.
 #[test]
-fn criterion_checks_follow_the_deliverable() {
+fn a_missing_criterion_is_a_finding_while_binding_waits_for_it() {
     let mut s = Store::default();
     s.graph.entities.insert(
         "ent:one".into(),
@@ -727,18 +747,47 @@ fn criterion_checks_follow_the_deliverable() {
         },
     );
     let f = checks(&s, &Project::default());
-    let missing = rules_for(&f, "criterion-missing");
-    assert_eq!(missing.len(), 1, "{:?}", missing);
-    assert_eq!(missing[0].2, "info");
-    assert!(missing[0].1.iter().any(|x| x == "req:a-1"));
+    assert!(rules_for(&f, "criterion-missing").is_empty());
     let restates = rules_for(&f, "criterion-restates");
     assert_eq!(restates.len(), 1, "{:?}", restates);
-    let p = Project {
+    let mut p = Project {
         gen_deliverable: Some("product".into()),
         ..Default::default()
     };
+    assert_eq!(p.workflow.generate, "manual");
+    assert!(rules_for(&checks(&s, &p), "criterion-missing").is_empty());
+    p.workflow.generate = "auto".into();
     let f = checks(&s, &p);
-    assert_eq!(rules_for(&f, "criterion-missing")[0].2, "warning");
+    let missing = rules_for(&f, "criterion-missing");
+    assert_eq!(missing.len(), 1, "{:?}", missing);
+    assert_eq!(missing[0].2, "warning");
+    assert!(missing[0].1.iter().any(|x| x == "req:a-1"));
+
+    // The release is over, and nobody has written the criterion.
+    let filed = |lifecycle: &str| -> crate::model::Diagnostic {
+        let (rule, subjects, severity, message, _) = &missing[0];
+        serde_json::from_value(serde_json::json!({"rule": rule, "subjects": subjects,
+            "severity": severity, "message": message, "lifecycle": lifecycle}))
+        .unwrap()
+    };
+    let (open, resolved) = (filed("open"), filed("resolved"));
+    let mut found = |d: &Diagnostic, p: &Project| {
+        s.graph.diagnostics.insert("diag:one".into(), d.clone());
+        rules_for(&checks(&s, p), "criterion-missing").len()
+    };
+    p.workflow.generate = "manual".into();
+    assert_eq!((found(&open, &p), found(&resolved, &p)), (1, 0));
+    p.gen_deliverable = None;
+    assert_eq!(found(&open, &p), 0);
+    p.gen_deliverable = Some("product".into());
+    let written = crate::model::Criterion {
+        requirement: "req:a-1".into(),
+        statement: "An order completed a day ago is in the archive.".into(),
+        kind: "positive".into(),
+        ..Default::default()
+    };
+    s.graph.criteria.insert("crit:a-2".into(), written);
+    assert!(rules_for(&checks(&s, &p), "criterion-missing").is_empty());
 }
 
 // The same situation observed two ways is flagged; a different situation is not.

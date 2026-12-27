@@ -1,6 +1,5 @@
 use super::document::path_to_uri;
 use super::Lsp;
-use crate::jsonrpc::write_message;
 use serde_json::{json, Value};
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -156,6 +155,13 @@ impl Lsp {
         if cmd == "jazyk.showLastBuild" {
             return self.on_show_last_build(&params["arguments"][0], out);
         }
+        // Links and follow-ups are the whole project's, so no set is chosen here.
+        match cmd {
+            "jazyk.openLink" => return self.on_open_link(&params["arguments"][0], out),
+            "jazyk.confirmLink" => return self.on_confirm_link(&params["arguments"][0], out),
+            "jazyk.dismissFollowUp" => return self.on_dismiss(&params["arguments"][0], out),
+            _ => {}
+        }
         if !self
             .out
             .file_name()
@@ -217,18 +223,8 @@ impl Lsp {
         let Some(target) = target else {
             return Value::Null;
         };
-        let msg = json!({
-            "jsonrpc": "2.0",
-            "id": format!("jazyk-srv-{}", self.next_srv_id),
-            "method": "window/showDocument",
-            "params": {
-                "uri": target["uri"],
-                "takeFocus": true,
-                "selection": target["range"]
-            }
-        });
-        self.next_srv_id += 1;
-        write_message(out, &msg);
+        let uri = target["uri"].as_str().unwrap_or_default();
+        self.show_document(uri, Some(target["range"].clone()), out);
         Value::Null
     }
 
@@ -286,14 +282,7 @@ impl Lsp {
             return json!({"error": format!("cannot write {}: {}", path.display(), e)});
         }
         let uri = path_to_uri(&path);
-        let msg = json!({
-            "jsonrpc": "2.0",
-            "id": format!("jazyk-srv-{}", self.next_srv_id),
-            "method": "window/showDocument",
-            "params": { "uri": uri, "takeFocus": true }
-        });
-        self.next_srv_id += 1;
-        write_message(out, &msg);
+        self.show_document(&uri, None, out);
         json!({ "uri": uri })
     }
 }

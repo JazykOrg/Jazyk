@@ -180,6 +180,14 @@ fn card_text(store: &Store, c: &Card) -> String {
         s.push('\n');
     }
 
+    if !c.code.is_empty() {
+        s.push_str("## Code\n\n");
+        for path in &c.code {
+            s.push_str(&format!("- `{}`\n", path));
+        }
+        s.push('\n');
+    }
+
     s.push_str("## More\n\n");
     let n = if c.requirement_count == 1 {
         "1 requirement".to_string()

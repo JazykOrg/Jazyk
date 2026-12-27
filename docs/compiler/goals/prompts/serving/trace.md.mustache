@@ -1,0 +1,677 @@
+<!--
+Purpose: tell an agent that implements a feature what its change left open between the
+documents and the code, and answer the `trace`, `sync`, `follow_ups`, and `dismiss` calls.
+Nothing here stops the agent, so each text names one fact or one action.
+Used by: bootstrap/src/trace/, which picks the sections by the follow-up's kind or by what
+an item of a call got wrong.
+This is a fragment bundle. A `-note` section says what is wrong, and a `-do` section names
+the repair. Notes and errors are parts of a sentence: none starts with a capital letter or
+ends with a period. Lists of names are cut to three, so no text counts on a singular.
+In a `-do` text the verbs link, map, confirm, and unlink stand for the arguments `links`,
+`components`, `confirm`, and `unlink` of `sync`. A follow-up with one sensible call also
+carries that call, so its text does not repeat the arguments.
+-->
+<!-- and-more -->
+{{{named}}} and {{{count}}} more
+
+<!-- did-you-mean -->
+did you mean {{{name}}}?
+
+<!-- name-one -->
+name one of: {{{choices}}}
+
+<!-- unknown-base -->
+git knows no commit `{{{base}}}`: pass a branch, a tag, or a commit
+
+<!-- git-failed -->
+git did not answer, so the change is unknown: try again
+
+<!-- base-without-git -->
+this project is not in a git repository, so there is no base to name: leave `base` out
+
+<!-- base-last-sync -->
+last sync
+
+<!-- first-look -->
+the first look at a project without git: from now on the change is what differs from this moment
+
+<!-- nothing-uncommitted -->
+nothing is uncommitted, and this branch has no upstream. An older commit as `base` (`--base` in a shell) shows what was done since
+
+<!-- change-empty -->
+your change touched no section of a document, so there is nothing to compile
+
+<!-- change-waits -->
+your change touched no section of a document. No link covers the text that was committed before it. When you implemented that text, select it by name: {{{sections}}}
+
+<!-- change-committed -->
+no uncommitted edit touched a section of a document, and this branch has no upstream. Select a section that you edited and committed by its name
+
+<!-- change-unknown -->
+this is the first look at a project without git, so nothing says what you edited. Select the sections by their names
+
+<!-- waiting-text -->
+also {{{what}}} from earlier commits that no code followed yet: {{{commits}}}
+
+<!-- waiting-one -->
+1 section
+
+<!-- waiting-several -->
+{{{count}}} sections
+
+<!-- waiting-removed -->
+removed text
+
+<!-- no-document-set -->
+this project selects no documents yet: set one up with init_project or save_document_set
+
+<!-- intent-changed-note -->
+{{{place}}} changed and its code did not: {{{files}}}
+
+<!-- moved-place -->
+{{{place}}} (was {{{was}}})
+
+<!-- intent-changed-do -->
+change the code to match and link it again, or confirm this id when it already does what the text says
+
+<!-- intent-changed-both-note -->
+{{{place}}} and its code both changed, and nobody confirmed that they agree: {{{files}}}
+
+<!-- intent-changed-both-do -->
+confirm it once the code implements the new text
+
+<!-- gave-away-note -->
+{{{place}}} says nothing new, and some of its text stands in {{{to}}} now; its code is {{{files}}}
+
+<!-- gave-away-do -->
+confirm it when that text means the same there; when it says something else now, change the code first
+
+<!-- code-changed-note -->
+edited, and it also implements {{{places}}}
+
+<!-- code-changed-do -->
+read the text your edit could touch; there is nothing to record when it still holds
+
+<!-- code-changed-tests-do -->
+read the text your edit could touch and run {{{tests}}}; there is nothing to record when it still holds
+
+<!-- code-changed-many-note -->
+edited files that also implement other text: {{{files}}}
+
+<!-- code-changed-one-of-many -->
+{{{path}}} ({{{places}}})
+
+<!-- quote-changed-note -->
+{{{place}}} no longer says the linked sentence
+
+<!-- quote-changed-do -->
+link the sentence that says it now or remove the code, then unlink this one
+
+<!-- quote-changed-near-do -->
+if {{{files}}} implements "{{{sentence}}}", confirm this id to link it to that sentence; otherwise unlink it
+
+<!-- gone-requirement -->
+{{{id}}} ("{{{name}}}")
+
+<!-- intent-gone-note -->
+{{{place}}} is gone, and a link still names its code: {{{files}}}
+
+<!-- intent-gone-do -->
+remove the code and unlink it, or link the text the code implements now and unlink this one
+
+<!-- intent-gone-changed-note -->
+{{{place}}} is gone, and the code linked to it changed: {{{files}}}
+
+<!-- intent-gone-changed-do -->
+unlink it when that code is out too; otherwise link the text the code implements now and unlink this one
+
+<!-- question-gone-note -->
+{{{question}}} ({{{place}}}, which it is about, is gone)
+
+<!-- question-gone-do -->
+dismiss this id when the question went with that text. Otherwise name it in your last message: a person answers you, or runs jazyk answer {{{id}}} --text "..."
+
+<!-- both-gone-note -->
+{{{place}}} is gone, and so is the code that implemented it: {{{files}}}
+
+<!-- both-gone-do -->
+unlink it
+
+<!-- code-gone-note -->
+{{{place}}} is linked to files that are gone: {{{files}}}
+
+<!-- code-gone-changed-note -->
+{{{place}}} changed, and it is linked to files that are gone: {{{files}}}
+
+<!-- code-gone-do -->
+link the file that implements it now, or unlink this one
+
+<!-- code-gone-near-do -->
+link what implements it now, maybe {{{files}}}, or unlink this one
+
+<!-- code-gone-partly-do -->
+take them off this link, or link what does their work now
+
+<!-- test-gone-note -->
+{{{place}}} lists tests that are no longer in their files: {{{tests}}}
+
+<!-- test-gone-do -->
+link the tests that check it now, and unlink these
+
+<!-- failing-test-note -->
+a test of {{{place}}} failed when it last ran: {{{tests}}}
+
+<!-- failing-test-do -->
+fix the code or the test, run it, and sync the new result
+
+<!-- broken-link-note -->
+{{{target}}} does not exist and is linked from {{{places}}}
+
+<!-- broken-link-do -->
+link what replaced it, or take the link out
+
+<!-- broken-link-near-do -->
+link what replaced it, maybe {{{name}}}, or take the link out
+
+<!-- broken-link-moved-do -->
+link {{{name}}} instead: the text stands there now
+
+<!-- untested-note -->
+no test is linked for {{{place}}}: {{{files}}}
+
+<!-- untested-do -->
+sync the test that checks it with its result; nothing to do when none is worth writing
+
+<!-- bound-changed-note -->
+changed since code was bound to {{{count}}} of its requirements: {{{files}}}
+
+<!-- bound-changed-both-note -->
+{{{count}}} of its bound requirements changed, and so did their code: {{{files}}}
+
+<!-- bound-changed-do -->
+change the code to match and link it, or confirm this id when it already does what the text says
+
+<!-- bound-gone-note -->
+no longer states what this code was bound to: {{{files}}}
+
+<!-- bound-gone-do -->
+remove the code, or dismiss this id when the code serves other text
+
+<!-- bound-code-gone-note -->
+gone, and requirements of these sections are bound to it: {{{places}}}
+
+<!-- bound-code-gone-do -->
+link these sections to the files that implement them now, or bind them again
+
+<!-- bound-code-gone-near-do -->
+link these sections to what implements them now, maybe {{{files}}}, or bind them again
+
+<!-- bound-failing-do -->
+fix the code or the test, then run the test again with run_tests or jazyk test
+
+<!-- unlinked-change-note -->
+changed, and no link or component says what for: {{{files}}}
+
+<!-- unlinked-change-do -->
+link the section each file implements, or map the folder to a component
+
+<!-- stated-owner-do -->
+{{{section}}} gives {{{path}}} to {{{component}}}: map it
+
+<!-- stated-owner-itself-do -->
+{{{section}}} names {{{path}}} as its own: map it
+
+<!-- stated-owners-do -->
+{{{sections}}} say who owns them: map each
+
+<!-- unmapped-code-note -->
+new source folder that no component maps: {{{files}}}
+
+<!-- unmapped-code-do -->
+map it to the entity or design section that owns it; when no design document describes it yet, describe it there first
+
+<!-- unimplemented-note -->
+text of this change without linked code: {{{sections}}}
+
+<!-- section-and-below -->
+{{{section}}} with {{{count}}} below it
+
+<!-- unimplemented-do -->
+link the parts you implemented; dismiss this id with a reason when the text needs no code
+
+<!-- unimplemented-near-do -->
+link the parts you implemented. The files of this command are a guess from what changed in the working tree: correct them first. Dismiss this id with a reason when the text needs no code
+
+<!-- took-over-note -->
+{{{place}}} took text over from {{{from}}}, and no link covers it there
+
+<!-- took-over-do -->
+link the code that implements it here too. The command names every file that is linked where the text stood: keep the ones this text is about
+
+<!-- took-over-many-do -->
+link the code that implements it here too. It is among the files linked where the text stood
+
+<!-- mapping-empty-note -->
+its mapping matches no file: {{{paths}}}
+
+<!-- mapping-empty-do -->
+map the paths it owns now, and the old ones give way
+
+<!-- mapping-empty-near-do -->
+map the paths it owns now, maybe {{{paths}}}, and the old ones give way
+
+<!-- lost-component-note -->
+{{{component}}} is gone, and its mapping still holds {{{paths}}}
+
+<!-- lost-component-do -->
+map the paths to the component that owns them now, and unlink this mapping
+
+<!-- lost-component-empty-do -->
+unlink this mapping: no source file is left there
+
+<!-- unmapped-component-note -->
+{{{sections}}} says which code belongs to it, and no mapping records that: {{{paths}}}
+
+<!-- unmapped-component-do -->
+map it when that is right: {{{component}}} owns {{{paths}}}
+
+<!-- stated-path-missing-note -->
+names paths that are not in the project: {{{paths}}}
+
+<!-- stated-path-missing-do -->
+correct the document, or create the path
+
+<!-- stated-path-missing-near-do -->
+correct the document, maybe to {{{path}}}, or create the path
+
+<!-- unallocated-note -->
+changed, and no mapped component carries what it states about {{{entities}}}
+
+<!-- unallocated-do -->
+link it to its code, or map the component that owns the code
+
+<!-- dependency-rule-note -->
+line {{{line}}} uses {{{to}}}, and {{{stated}}} says "{{{rule}}}"
+
+<!-- dependency-rule-do -->
+remove the dependency, or change the rule where it is stated
+
+<!-- rejected-note -->
+a person declined the text {{{files}}} implements for {{{place}}}
+
+<!-- rejected-do -->
+remove the code and unlink this id, or link the code to text that stands
+
+<!-- pending-suggestion-note -->
+a suggestion for {{{place}}} waits for a person
+
+<!-- pending-suggestion-do -->
+nothing for the agent: a person answers it, e.g. with jazyk answer {{{id}}}
+
+<!-- pending-suggestion-link-do -->
+a person answers it, e.g. with jazyk answer {{{id}}}. If the code does it already, link the code to the suggestion
+
+<!-- review-intent-note -->
+an agent wrote this text into a document a person owns
+
+<!-- review-intent-do -->
+nothing for the agent: a person reads it, then edits the section or dismisses this id
+
+<!-- authored-by -->
+a person owns these documents, and their text changed: {{{sections}}}. If you wrote any of it, name those sections as `authored` in sync (jazyk sync --authored {{{first}}}), and the person is asked to review them. If a person wrote it, there is nothing to do
+
+<!-- suggestion-add-message -->
+{{{place}}} could also say: {{{text}}}
+
+<!-- suggestion-after-message -->
+{{{place}}} could also say, after "{{{beside}}}": {{{text}}}
+
+<!-- suggestion-open-message -->
+a new section {{{place}}} could say: {{{text}}}
+
+<!-- suggestion-change-message -->
+{{{place}}} could say, in place of "{{{beside}}}": {{{text}}}
+
+<!-- suggestion-remove-message -->
+{{{place}}} could lose: {{{text}}}
+
+<!-- suggestion-add-goes -->
+the text suggested for {{{place}}} goes to its end
+
+<!-- suggestion-after-goes -->
+the text suggested for {{{place}}} goes after "{{{beside}}}"
+
+<!-- suggestion-open-goes -->
+the text suggested for {{{place}}} becomes a new section
+
+<!-- suggestion-change-goes -->
+the text suggested for {{{place}}} replaces "{{{beside}}}"
+
+<!-- suggestion-remove-goes -->
+the suggestion takes this out of {{{place}}}: "{{{beside}}}"
+
+<!-- suggestion-goes-link -->
+{{{goes}}}. To link code that does it already, name {{{id}}} as the intent
+
+<!-- suggestion-beside -->
+the link of {{{place}}} says nothing about the text that {{{id}}} suggests. To link code that does it already, name that id as the intent
+
+<!-- suggestion-reason -->
+Reason: {{{reason}}}
+
+<!-- suggestion-add-question -->
+Add this text to {{{place}}}?
+
+<!-- suggestion-open-question -->
+Add the section {{{place}}}?
+
+<!-- suggestion-change-question -->
+Change {{{place}}} this way?
+
+<!-- suggestion-remove-question -->
+Remove this text from {{{place}}}?
+
+<!-- suggestion-add-accept -->
+Add the text
+
+<!-- suggestion-open-accept -->
+Add the section
+
+<!-- suggestion-change-accept -->
+Change the text
+
+<!-- suggestion-remove-accept -->
+Remove the text
+
+<!-- suggestion-reject -->
+Leave the document as it is
+
+<!-- suggested-instead -->
+A person owns this document, so the change waits for their answer and the file stays as it is. You can implement it now: link the code with the id of the suggestion as the intent.
+
+<!-- written-for-review -->
+A person owns this document, so they are asked to review what you wrote.
+
+<!-- suggested-nothing -->
+The text says what the document says already, so there is nothing to suggest.
+
+<!-- suggestion-needs-text -->
+the suggestion has no `text`
+
+<!-- suggestion-shape -->
+{section: document.md#section, text: the text to add, old_text: only when the text replaces one, reason: why}
+
+<!-- suggestion-old-missing -->
+{{{place}}} does not hold the text `old_text` names
+
+<!-- suggestion-old-near -->
+copy it as it reads there: "{{{sentence}}}"
+
+<!-- no-such-suggestion -->
+no suggestion {{{name}}}
+
+<!-- no-such-suggestion-repair -->
+name the section, and the suggested sentence as `quote`
+
+<!-- suggestion-answered -->
+a person answered {{{id}}} already
+
+<!-- suggestion-answered-repair -->
+link the code to the text as it reads now, e.g. {{{place}}}
+
+<!-- suggestion-unfit -->
+{{{id}}} no longer fits its document, which changed since
+
+<!-- suggestion-unfit-repair -->
+suggest the text again
+
+<!-- suggestion-adds-nothing -->
+{{{id}}} only takes text out, so no code can do what it says
+
+<!-- because-names-it -->
+the section names it
+
+<!-- because-linked-before -->
+linked where its text stood
+
+<!-- because-change -->
+this change edited both
+
+<!-- because-contains -->
+it contains `{{{name}}}`
+
+<!-- because-commit -->
+changed together in one small commit
+
+<!-- because-commits -->
+changed together in {{{count}}} commits
+
+<!-- because-name -->
+its name says "{{{word}}}"
+
+<!-- because-heading -->
+the heading says "{{{word}}}"
+
+<!-- because-named -->
+the section names `{{{name}}}`, which it contains
+
+<!-- because-titled -->
+the heading reads as `{{{name}}}`, which it contains
+
+<!-- An agent looked for a word and passed it as a path. -->
+<!-- traces-nothing -->
+{{{name}}} names no document, section, source file, or folder of this project. Words to look for go into `query`
+
+<!-- traces-nothing-near -->
+{{{name}}} names no document, section, source file, or folder of this project; near it: {{{near}}}
+
+<!-- matches-nothing -->
+nothing matches "{{{query}}}": no section, requirement, or component contains these words
+
+<!-- says-nothing-of -->
+no document and no requirement contains: {{{words}}}
+
+<!-- no-text-linked -->
+no document is linked to {{{files}}}. `suggest` names text that could belong there
+
+<!-- no-candidates -->
+`suggest` found no candidate for what has no link here
+
+<!-- background-note -->
+left for the compiler, which also looks for contradictions. Your change does not wait for it. When the user asked for it, begin_goals goes on with it
+
+<!-- unread-note -->
+the graph does not hold what this change wrote there. Compile it when the text is final
+
+<!-- no-such-argument -->
+sync takes no `{{{name}}}`
+
+<!-- no-such-key -->
+the item takes no `{{{name}}}`
+
+<!-- not-an-object -->
+the item is an object with {{{keys}}}
+
+<!-- missing-key -->
+the item has no `{{{key}}}`
+
+<!-- no-such-document -->
+no document {{{name}}}
+
+<!-- unselected-document -->
+the file exists and no document set selects it: add it with save_document_set
+
+<!-- several-documents -->
+{{{name}}} fits several documents
+
+<!-- no-such-section -->
+{{{document}}} has no section {{{name}}}
+
+<!-- several-sections -->
+{{{name}}} fits several sections
+
+
+<!-- quote-missing -->
+{{{place}}} does not contain the quote
+
+<!-- quote-missing-near -->
+quote the sentence as it reads there: "{{{sentence}}}"
+
+<!-- quote-missing-repair -->
+copy the sentence from the document as it reads now
+
+<!-- several-quotes -->
+several sections of {{{document}}} contain the quote
+
+<!-- entity-as-intent -->
+{{{name}}} is an entity, and a link starts at text
+
+<!-- entity-as-intent-repair -->
+name the section the code implements, or give the entity its paths under components
+
+<!-- no-such-requirement -->
+no requirement {{{name}}}
+
+<!-- no-such-requirement-repair -->
+name the section that states it; trace shows what each section holds
+
+<!-- no-such-link -->
+no link {{{name}}}
+
+<!-- nothing-linked -->
+nothing is linked at {{{place}}}
+
+<!-- several-links -->
+several links stand at {{{place}}}
+
+<!-- link-lacks-file -->
+{{{id}}} does not name {{{file}}}
+
+<!-- link-lacks-test -->
+{{{id}}} names no test {{{test}}}
+
+<!-- no-such-test -->
+{{{path}}} contains no test named "{{{name}}}"
+
+<!-- no-such-test-repair -->
+the file is linked without a name; name a test as the file writes it to record its result
+
+<!-- row-not-link -->
+{{{name}}} was bound through the ledger and has no link
+
+<!-- row-not-link-repair -->
+the ledger keeps it: link its section to the right files instead, or bind it again
+
+<!-- no-such-file -->
+no file {{{name}}}
+
+<!-- outside-project -->
+{{{name}}} is outside this project
+
+<!-- own-file -->
+{{{name}}} is one of jazyk's own files
+
+<!-- document-as-file -->
+{{{name}}} is a document, not code
+
+<!-- document-as-file-repair -->
+record how two documents relate under refines
+
+<!-- folder-as-file -->
+{{{name}}} is a folder
+
+<!-- folder-as-file-repair -->
+name its files, or give {{{name}}}/** to a component under components
+
+<!-- link-needs-files -->
+the link names no `files` and no `tests`
+
+<!-- bad-result -->
+a test result is pass or fail, not {{{name}}}
+
+<!-- vouches-for -->
+{{{place}}} changed, and its link also vouches for {{{files}}}, which this call did not name: read them, or unlink what does not belong there
+
+<!-- adds-to -->
+{{{place}}} keeps what its link already named: {{{kept}}}
+
+<!-- keeps-named-tests -->
+{{{place}}} still names only these tests of {{{path}}}: {{{tests}}}. Link another one as {{{path}}}::NAME
+
+<!-- paths-gave-way -->
+{{{component}}} no longer holds {{{paths}}}: no file matches
+
+<!-- no-such-component -->
+no entity or design section {{{name}}}
+
+<!-- no-such-component-repair -->
+name the design section that describes the component, e.g. docs/architecture.md#calendar
+
+<!-- no-such-component-near -->
+name one of: {{{choices}}}, or the design section that describes it, e.g. docs/architecture.md#calendar
+
+<!-- several-components -->
+{{{name}}} fits several components
+
+<!-- component-needs-paths -->
+the component has no `paths`
+
+<!-- bad-pattern -->
+{{{name}}} is not a path pattern: {{{why}}}
+
+<!-- older-edits-do -->
+{{{do}}}. That also covers an edit of {{{files}}} from before this change that nobody confirmed{{{said}}}, so read it first: `git log -p {{{commits}}} -- {{{paths}}}`
+
+<!-- confirmed-older-edits -->
+{{{places}}}: {{{files}}} had already changed before this change{{{said}}}, after somebody last confirmed the link; the confirmation covers that older edit too. `git log -p {{{commits}}} -- {{{paths}}}` shows it
+
+<!-- confirm-change-left -->
+`change` confirms new text only when the change edited its code too, so it left {{{places}}}: confirm these by id once you know that the code does what the text says
+
+<!-- confirm-code-gone -->
+the link names files that are gone: {{{files}}}
+
+<!-- confirm-intent-gone -->
+{{{place}}} is gone, so there is nothing to confirm
+
+<!-- confirm-quote-gone -->
+{{{place}}} no longer says the linked sentence, nor one like it
+
+<!-- confirm-rejected -->
+a person declined the text this link stands on
+
+<!-- authored-needs-section -->
+{{{name}}} is not a document section
+
+<!-- authored-own -->
+the agent owns {{{document}}}, so nobody has to review it
+
+<!-- bad-severity -->
+severity is error, warning, or info, not {{{name}}}
+
+<!-- unknown-kind -->
+no follow-up kind {{{name}}}; the kinds are {{{kinds}}}, and the rules of findings, e.g. contradiction or question
+
+<!-- dismiss-needs-id -->
+pass the `id` of the follow-up to accept
+
+<!-- dismiss-needs-reason -->
+pass a `reason`: why the follow-up is fine as it is
+
+<!-- already-dismissed -->
+somebody accepted it before
+
+<!-- nothing-dismissed -->
+nothing is dismissed under {{{id}}}
+
+<!-- goal-as-follow-up -->
+goals belong to the next compile, and nobody has to dismiss them
+
+<!-- several-follow-ups -->
+the id fits several follow-ups: {{{ids}}}
+
+<!-- no-such-follow-up -->
+no open follow-up {{{id}}}; list them first
+
+<!-- no-such-follow-up-near -->
+no open follow-up {{{id}}}; open ones like it: {{{near}}}

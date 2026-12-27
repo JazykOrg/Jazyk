@@ -44,6 +44,8 @@ writers of prompts:
 - Chat. An agent in a [chat session](../../frontends/acp.md#questions-in-chat) files
   or sharpens a question with `report_diagnostic` and `update_diagnostic`; the question
   it sharpens in chat is the same one the LSP shows inline in the file.
+- [`sync`](../trace.md#questions-in-sync). It files one `question` for each item of its
+  `questions`, so an agent on the command line can ask too.
 
 E.g.:
 
@@ -65,9 +67,9 @@ What derives no goal of this kind:
   stays rejected across rebuilds.
 - A prompt on a diagnostic whose `triage` is `suppressed` or `wontfix`: the owner
   declined the question (below).
-- A prompt on an info-severity diagnostic whose rule is not `decision`. An
-  observation's prompt is advice riding on the node, not a standing question; only
-  `decision` prompts and warning or error severities open the goal.
+- A prompt on an info-severity diagnostic whose rule is neither `decision` nor
+  `question`. An observation's prompt is advice riding on the node, not a standing
+  question; only these two rules and warning or error severities open the goal.
 - A diagnostic without a prompt. A finding with no enumerable resolution is triage
   work in the [diagnostics queue](../model/diagnostic.md#lifecycle-and-triage), not a
   goal; the board carries questions, not every warning.
@@ -184,6 +186,8 @@ Choosing an `answer` option or replying freeform records the text on the node wi
   The handler acts on the reply and resolves or re-prompts. It runs without a goal
   batch or goal tools. Its writes follow the ordinary [commit rules](../graph.md#concurrency).
   The recorded answer is its cause.
+- A reply to a [`question`](../trace.md#questions-in-sync) starts no session. The next
+  agent finds the answer among its [follow-ups](../follow-ups.md#findings-and-goals).
 - In a browser tab nothing runs in the background: the reply waits with `handling`,
   and the next build runs the answer session before its first batch
   ([the Inbox in a tab](../../frontends/wasm.md#the-inbox)).

@@ -12,7 +12,16 @@ pub const TOOLS: [&str; 2] = ["list_jazyk_skills", "read_jazyk_skill"];
 // What a skill-gated chat catalog always lists; each workflow skill's front
 // matter lists the rest under `tools`.
 // Mirrors docs/frontends/agent-workflows.md#skill-gated-tools.
-pub const CORE_TOOLS: [&str; 27] = [
+pub const CORE_TOOLS: [&str; 34] = [
+    "trace",
+    "sync",
+    "follow_ups",
+    "dismiss",
+    "revert",
+    // An agent compiles its own change without reading a skill first.
+    // Mirrors docs/compiler/trace.md#compiling-the-change.
+    "begin_goals",
+    "done",
     "list_views",
     "list_diagram_suppressions",
     "project_context",
@@ -160,7 +169,8 @@ pub const SKILLS: &[Skill] = &[
     },
 ];
 
-// One line per set, from the project's configuration.
+// One line per set, from the project's configuration, with who owns its documents.
+// Mirrors docs/compiler/authority.md#settings.
 fn sets_text(workspace: &crate::document_sets::Workspace) -> String {
     if workspace.sets.is_empty() {
         return String::new();
@@ -196,14 +206,28 @@ fn sets_text(workspace: &crate::document_sets::Workspace) -> String {
         if !set.roots.is_empty() {
             line.push_str(&format!(", roots {}", list(&set.roots)));
         }
+        // A set that selects nothing takes every source file.
+        // Mirrors docs/compiler/trace.md#the-change.
         line.push_str(&format!(
             ", source {}",
             if set.source.is_empty() {
-                "none".to_string()
+                "every code file".to_string()
             } else {
                 list(&set.source)
             }
         ));
+        let authority = workspace.authority(set);
+        let (human, others) = authority.split();
+        let others: Vec<String> = others.into_iter().map(String::from).collect();
+        match (human, others.is_empty()) {
+            (false, true) => {}
+            (false, false) => line.push_str(&format!("; a person owns {}", list(&others))),
+            (true, true) => line.push_str("; a person owns the documents"),
+            (true, false) => line.push_str(&format!(
+                "; a person owns the documents except {}",
+                list(&others)
+            )),
+        }
         lines.push(line);
     }
     lines.join("\n")
@@ -212,7 +236,12 @@ fn sets_text(workspace: &crate::document_sets::Workspace) -> String {
 // Both AGENTS.md and MCP initialize call this renderer with the same root.
 pub fn render(root: &Path) -> Result<String, String> {
     let workspace = crate::document_sets::Workspace::load(root).map_err(|e| e.1)?;
-    crate::payload::render_mustache(TEMPLATE, &json!({"sets":sets_text(&workspace)}))
+    let person = workspace
+        .sets
+        .iter()
+        .any(|set| workspace.authority(set).any_human());
+    let context = json!({"sets": sets_text(&workspace), "person": person});
+    crate::payload::render_mustache(TEMPLATE, &context)
 }
 
 fn tool_payload() -> Value {
@@ -242,7 +271,7 @@ impl Skill {
         let (mut metadata, _) = crate::agent_context::front_matter(self.body)
             .ok_or_else(|| format!("invalid built-in skill front matter: {}", self.source))?;
         if metadata["name"] != self.name
-            || !["description", "requiredCapabilities"]
+            || !["description", "requiredCapabilities", "cost"]
                 .iter()
                 .all(|key| metadata[*key].as_str().is_some_and(|s| !s.is_empty()))
         {
@@ -296,6 +325,56 @@ pub fn tools() -> Vec<Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    // Mirrors docs/compiler/authority.md#settings.
+    #[test]
+    fn the_policy_says_who_owns_the_documents() {
+        let dir = std::env::temp_dir().join(format!("jazyk-policy-{}", crate::sys::process_id()));
+        crate::vfs::create_dir_all(dir.join(".jazyk")).unwrap();
+        let policy = |settings: &str| {
+            let config = format!(
+                "version = 1\n\n[[sets]]\nid = \"app\"\nname = \"App\"\ndocs = [\"docs/**/*.md\"]\nsource = [\"src/**\"]\n{settings}"
+            );
+            crate::vfs::write(dir.join(".jazyk/jazyk.toml"), config).unwrap();
+            let text = render(&dir).unwrap();
+            assert!(!text.contains("\n\n\n"), "{text}");
+            text
+        };
+        let line = "- `app` (App): docs `docs/**/*.md`, source `src/**`";
+        let agents = policy("");
+        assert!(agents.contains(&format!("{line}\n")), "{agents}");
+        assert!(!agents.contains("A person owns"), "{agents}");
+        let people = policy("authority = \"human\"\n");
+        assert!(
+            people.contains(&format!("{line}; a person owns the documents\n")),
+            "{people}"
+        );
+        assert!(people.contains("A person owns some documents"), "{people}");
+        let paths = |owner: &str| {
+            format!("\n[[sets.authority_paths]]\npaths = [\"docs/product/**\"]\nauthority = \"{owner}\"\n")
+        };
+        let whole =
+            "version = 1\n\n[[sets]]\nid = \"app\"\nname = \"App\"\ndocs = [\"docs/**/*.md\"]\n";
+        crate::vfs::write(dir.join(".jazyk/jazyk.toml"), whole).unwrap();
+        let text = render(&dir).unwrap();
+        assert!(
+            text.contains("- `app` (App): docs `docs/**/*.md`, source every code file\n"),
+            "{text}"
+        );
+        let mixed = policy(&paths("human"));
+        assert!(
+            mixed.contains(&format!("{line}; a person owns `docs/product/**`\n")),
+            "{mixed}"
+        );
+        let mixed = policy(&format!("authority = \"human\"\n{}", paths("agent")));
+        assert!(
+            mixed.contains(&format!(
+                "{line}; a person owns the documents except `docs/product/**`\n"
+            )),
+            "{mixed}"
+        );
+        crate::vfs::remove_dir_all(dir).ok();
+    }
 
     #[test]
     fn catalog_and_exact_bodies_are_self_contained_and_resolve_every_route() {

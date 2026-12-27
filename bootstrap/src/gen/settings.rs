@@ -82,6 +82,29 @@ impl GenSettings {
                 .iter()
                 .any(|s| crate::document_sets::included(&s.docs, relative))
     }
+
+    // Whether the sets a store holds select no source at all, so that a conversation has
+    // no boundary to keep to and only documents stay out of its reach. A set that is gone
+    // from the configuration opens nothing.
+    // Mirrors docs/compiler/document-sets.md#project-configuration.
+    pub fn unbounded(&self, out: &Path, relative: &str) -> bool {
+        let Ok(w) = crate::document_sets::Workspace::load(&self.deliverable) else {
+            return false;
+        };
+        let state = w.root.join(".jazyk");
+        let mut served = w
+            .sets
+            .iter()
+            .filter(|s| out == state || out == state.join(&s.id))
+            .peekable();
+        served.peek().is_some()
+            && served.all(|s| s.source.is_empty())
+            && crate::document_sets::safe_relative(&self.deliverable, relative)
+            && !w
+                .sets
+                .iter()
+                .any(|s| crate::document_sets::included(&s.docs, relative))
+    }
     pub fn from_out(out: &Path) -> GenSettings {
         GenSettings {
             configured: false,

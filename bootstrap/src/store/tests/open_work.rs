@@ -145,7 +145,7 @@ fn transactional_source_sync_replays_source_retirement_and_edits() {
         assert!(crate::vfs::exists(&retired_file));
         assert_eq!(read_generation(&store.out) + 1, intake_generation);
         if interrupted {
-            let sync = store.sync_docs_for_commit(&next);
+            let sync = store.sync_docs_for_commit(&next, None);
             assert_eq!(sync.retired_sources, [retired]);
             assert!(crate::vfs::exists(&retired_file));
             assert!(!String::from_utf8(crate::vfs::read(&kept_file).unwrap())

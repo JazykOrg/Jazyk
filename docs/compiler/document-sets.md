@@ -49,6 +49,8 @@ The example uses the minimum keys. A resolved set retains generation, lint, exec
 and workflow settings. The schema reserves the planned custom handler configuration.
 The deliverable root is the project folder. `source` selects its allowed paths. An empty source selection disables bind/generate/verify work. Choosing
 source does not release generation. Existing manual workflow gates still apply.
+A set without a source selection sets no boundary for a conversation: its file tools write
+any project file that is neither a document nor a protected path. A set with one keeps it.
 The old `[gen] deliverable` and `code` path settings are replaced by `source`.
 `[gen] worker` remains. Required manifests or support files outside selected paths
 need an explicit source selection before generation may write them.
@@ -96,6 +98,12 @@ folder names.
 
 - Exact file paths and globs can be mixed. `!` excludes. Later matches override
   earlier matches, as in current docs matching. Matches are deduplicated.
+- Finding files opens only the folders a pattern can reach. A folder no inclusion
+  reaches stays closed, and so does one a later exclusion takes out whole
+  (`!out/build/**`). Build output beside the documents therefore costs nothing, however
+  many files it holds. The files found are those a look into every folder would find.
+- A folder reached by two paths, through a symlink inside the project, is read once,
+  under a path that a pattern reaches. A symlink loop ends there.
 - The folder picker expands both document and source folders to `path/**`.
   Document folders include opaque files as whole-file inputs. An advanced editor
   exposes the actual patterns and exclusions. A literal path picker escapes glob metacharacters.
@@ -271,6 +279,15 @@ prompt. Graph access stays explicit and subject to existing context budgets.
   ([reply](./goals/answer.md#reply)) needs compile. It remains dirty even when its
   documents match the graph and no compile goal is ready. The all-dirty compile
   action includes it so the build can process the answer.
+- A set with [unread sections](./compilation.md#convergence) needs compile, also when its
+  store already holds their text. A graph edit, a generate release, or the commit of an
+  agent brings the documents into the store without anybody reading them. The all-dirty
+  compile action includes such a set.
+- `state` says it in one word, for a status line. It is `empty` without documents, `clean`
+  when nothing is left, and `backlog` when every section is read and only the
+  [backlog](./compilation.md#convergence) is left. `dirty` is the rest: text to read, an
+  answer to process, or failed work. The flag `dirty` is also `true` for `backlog`, because
+  a compile still has work.
 - The engine refreshes disk and goal state before selecting dirty sets. Browser
   backends refresh their authorized filesystem mirror using the same UI action.
   Clients drain pending saves first. A failed save prevents submission against old
@@ -332,7 +349,9 @@ engine. Check protocol/capabilities before replacing the active project or draft
 ACP chat and MCP serving start with all set summaries and project tools. Provide
 `list_document_sets`, `preview_document_set`, `create_document_set`,
 `update_document_set`, `remove_document_set`, and `compile_document_sets` through
-the same service. The agent can search across sets and perform successive actions
+the same service. `list_document_sets` says who writes each set's documents: `authority`,
+and `authorityPaths` with the patterns the other one owns
+([authority](./authority.md#settings)). The agent can search across sets and perform successive actions
 in different sets within one conversation. Every graph tool includes its set ID.
 There is no hidden `/switch-set` prerequisite. Ambiguous write targets return the
 candidate sets rather than guessing from the focused editor tab. Compiler worker

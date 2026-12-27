@@ -17,6 +17,32 @@ fn goal_claim_parameters() -> Value {
     )
 }
 
+fn decision_schema() -> Value {
+    json!({"type": "string", "description": "The explicit human decision being recorded. Never use for model inference."})
+}
+
+/// The write tools that record a new fact from the decision of a person, and take it in a
+/// conversation only. A session of a build has no person to hear.
+/// Mirrors docs/compiler/tools.md#a-decision-no-document-states.
+const DECIDED_TOOLS: [&str; 3] = ["upsert_entity", "upsert_requirement", "upsert_criterion"];
+
+/// The listing of a graph write tool in a conversation: its description says when the call
+/// commits, and a tool that records a new fact takes `decision`. Listing it again changes
+/// nothing.
+pub(crate) fn for_conversation(tool: &mut Value) {
+    let name = tool["name"].as_str().unwrap_or_default();
+    if !GRAPH_WRITE_TOOLS.contains(&name) {
+        return;
+    }
+    if DECIDED_TOOLS.contains(&name) {
+        tool["inputSchema"]["properties"]["decision"] = decision_schema();
+    }
+    let description = tool["description"].as_str().unwrap_or_default();
+    if !description.contains(CHAT_GRAPH_DESCRIPTION) {
+        tool["description"] = json!(format!("{description} {CHAT_GRAPH_DESCRIPTION}"));
+    }
+}
+
 pub(crate) fn done_parameters(begin_next: bool) -> Value {
     let mut properties = json!({
         "summary": {"type": "string"},
@@ -27,6 +53,26 @@ pub(crate) fn done_parameters(begin_next: bool) -> Value {
         properties["beginNext"] = json!({"type": "boolean"});
     }
     obj(properties, &["summary"])
+}
+
+/// The writes `stage` takes, and `done` over MCP beside its claims: a tool with its
+/// arguments, or what a section states. One object holds both, because some clients refuse
+/// alternatives in a schema.
+/// Mirrors docs/compiler/tools.md#an-entry-for-a-section.
+pub(crate) fn staged_edits() -> Value {
+    json!({"type": "array", "minItems": 1, "items": obj(
+        json!({
+            "tool": {"type": "string", "description": "one of the batch's write tools"},
+            "arguments": {"type": "object"},
+            "section": {"type": "string", "description": "in place of tool and arguments: the section whose content the entry holds"},
+            "entities": {"type": "array", "items": {"type": "object"}, "description": "what the write of an entity takes, with quote in place of mention"},
+            "requirements": {"type": "array", "items": {"type": "object"}, "description": "what the write of a requirement takes, without section; the criteria it states go inside as criteria"},
+            "coverage": {"type": "string", "enum": SETTABLE_COVERAGE},
+            "note": {"type": "string", "description": "the note of the coverage mark"},
+            "justification": {"type": "string", "description": "marks the section's goal done"}
+        }),
+        &[],
+    )})
 }
 
 pub fn catalog() -> Vec<ToolDef> {
@@ -117,19 +163,20 @@ pub fn catalog() -> Vec<ToolDef> {
                     "remove_parent": {"type": "boolean"},
                     "stereotype": {"type": "string"},
                     "parent": {"type": "string"},
-                    "attributes": {"type": "array", "items": attribute_schema()}
+                    "attributes": {"type": "array", "items": attribute_schema()},
+                    "remove_attributes": {"type": "array", "items": {"type": "string"}}
                 }),
                 &["id"],
             ),
         },
         ToolDef {
             name: "retract_entity_mention",
-            description: "Remove one exact independent entity mention from the graph without editing prose. Preserve other mentions and facts. A live requirement's derived mention must be repaired through that requirement instead. Can share edit_graph with asset classification. Normal orphan cleanup still applies.",
-            parameters: obj(json!({"id":{"type":"string"},"source":{"type":"object","properties":{"doc":{"type":"string"},"section":{"type":"string"},"quote":{"type":"string"}},"required":["doc","section","quote"],"additionalProperties":false},"reason":{"type":"string","minLength":1}}), &["id","source","reason"]),
+            description: include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-catalog/retract-one-mention-of-an-entity.md")),
+            parameters: obj(json!({"id":{"type":"string"},"section":{"type":"string"},"quote":{"type":"string"},"source":{"type":"object","properties":{"doc":{"type":"string"},"section":{"type":"string"},"quote":{"type":"string"}},"required":["doc","section","quote"],"additionalProperties":false},"reason":{"type":"string","minLength":1}}), &["id","reason"]),
         },
         ToolDef {
             name: "delete_entity",
-            description: "Delete an entity that no requirement references.",
+            description: include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-catalog/delete-an-entity.md")),
             parameters: obj(json!({"id": {"type": "string"}, "reason": {"type": "string"}}), &["id", "reason"]),
         },
         ToolDef {
@@ -153,7 +200,7 @@ pub fn catalog() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "dissolve_entity",
-            description: "Unbuild one level: a grouping with derived provenance and no mentions dissolves; its children reparent to its parent (parentless when it was at the scope root) and it tombstones with a redirect to its parent. Refused on an entity a document states (stated-entity): revise the documents instead. Not a delete: a redirect stays.",
+            description: include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-catalog/unbuild-one-level.md")),
             parameters: obj(json!({"id": {"type": "string"}, "reason": {"type": "string"}}), &["id", "reason"]),
         },
         ToolDef {
@@ -196,7 +243,7 @@ pub fn catalog() -> Vec<ToolDef> {
                     "entities": {"type": "array", "items": {"type": "string"}},
                     "edges": {"type": "array", "items": edge_schema()},
                     "transition": transition_schema(),
-
+                    "remove_transition": {"type": "boolean"},
                     "section": {"type": "string"},
                     "quote": {"type": "string"}
                 }),
@@ -205,7 +252,7 @@ pub fn catalog() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "delete_requirement",
-            description: "Delete a requirement.",
+            description: "Delete a requirement and its criteria, with a reason. A criterion, a view, or a derived fact that still names it comes back as a follow-up in a conversation.",
             parameters: obj(json!({"id": {"type": "string"}, "reason": {"type": "string"}}), &["id", "reason"]),
         },
         ToolDef {
@@ -225,12 +272,12 @@ pub fn catalog() -> Vec<ToolDef> {
                     "quote": {"type": "string"},
                     "provenance": derived_schema()
                 }),
-                &["requirement", "statement", "kind"],
+                &["requirement", "statement"],
             ),
         },
         ToolDef {
             name: "update_criterion",
-            description: "Update an existing criterion's statement, kind, measure, given, when, then, or entities; pass section and quote together to link a pending derived criterion to existing supporting prose without editing the document, clearing its ratification proposal; a field given replaces the stored one. The id and the owning requirement stay. In chat without an open compiler batch, commits immediately without opening a compile batch. Within a batch, remains staged until done.",
+            description: "Update an existing criterion's statement, kind, measure, given, when, then, or entities; pass section and quote together to replace its quote, or to link a pending derived criterion to existing supporting prose without editing the document, clearing its ratification proposal; a field given replaces the stored one. The id and the owning requirement stay. In chat without an open compiler batch, commits immediately without opening a compile batch. Within a batch, remains staged until done.",
             parameters: obj(
                 json!({
                     "id": {"type": "string"},
@@ -249,7 +296,7 @@ pub fn catalog() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "delete_criterion",
-            description: "Delete a criterion the documents no longer support.",
+            description: "Delete a criterion the documents no longer support, with a reason.",
             parameters: obj(json!({"id": {"type": "string"}, "reason": {"type": "string"}}), &["id", "reason"]),
         },
         ToolDef {
@@ -373,7 +420,7 @@ pub fn catalog() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "delete_view",
-            description: "Delete an authored diagram without deleting its semantic facts.",
+            description: "Delete an authored diagram, with a reason, without deleting its semantic facts.",
             parameters: obj(json!({"id": {"type": "string"}, "reason": {"type": "string"}}), &["id", "reason"]),
         },
         ToolDef {
@@ -392,7 +439,7 @@ pub fn catalog() -> Vec<ToolDef> {
                     "note": {"type": "string"},
                     "source": {"type":"object", "required":["doc","section","quote"],"properties":{"doc":{"type":"string"},"section":{"type":"string"},"quote":{"type":"string"}}},
                     "provenance": derived_schema(),
-                    "decision": {"type": "string", "description": "The explicit human decision being recorded. Never use for model inference."}
+                    "decision": decision_schema()
                 }),
                 &["id", "field", "value"],
             ),
@@ -866,7 +913,7 @@ pub const VIEW_TOOLS: [&str; 3] = ["upsert_view", "update_view", "delete_view"];
 // See docs/compiler/tools.md#chat-tools.
 pub const CHAT_TOOLS: [&str; 1] = ["edit_fact"];
 
-pub const CHAT_GRAPH_DESCRIPTION: &str = "In writable chat, commits directly without a build goal or release when no batch is open. Within a batch, stages under its goal scope. Use edit_graph for related atomic edits or a separate request independent of that batch.";
+const CHAT_GRAPH_DESCRIPTION: &str = "In writable chat, commits directly without a build goal or release when no batch is open. Within a batch, stages under its goal scope. Use edit_graph for related atomic edits or a separate request independent of that batch.";
 
 // The judged rules a session may file. Mirrors docs/compiler/model/diagnostic.md#rules-catalog.
 pub const REVIEW_RULES: [&str; 9] = [
@@ -1029,7 +1076,7 @@ fn derived_schema() -> Value {
         "type": "object",
         "properties": {
             "derived": {"type": "object", "properties": {
-                "from": {"type": "array", "items": {"type": "string"}},
+                "from": {"type": "array", "items": {"type": "string"}, "description": "The graph nodes the fact follows from, as ent:, req: or view: ids."},
                 "reasoning": {"type": "string"}
             }, "required": ["from", "reasoning"]}
         },

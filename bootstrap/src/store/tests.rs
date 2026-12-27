@@ -4,6 +4,7 @@ mod anchor_candidate_priority;
 mod anchor_relocation;
 mod entities;
 mod files;
+mod followers;
 mod gc;
 mod journal;
 mod lock;
@@ -244,6 +245,7 @@ fn move_to(id: &str, parent: &str) -> Op {
         parent: Some(parent.into()),
         set_attributes: None,
         add_attributes: Vec::new(),
+        remove_attributes: Vec::new(),
         provenance: None,
     }
 }

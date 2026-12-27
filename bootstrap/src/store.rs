@@ -12,26 +12,37 @@ use std::sync::{Arc, Mutex};
 
 mod apply;
 mod files;
+mod followers;
 mod gc;
+mod intake;
 mod journal;
 mod lock;
 mod minting;
 mod neighbors;
+mod placements;
 mod prose;
 mod read_scope;
 mod rebase;
 mod recovery;
+mod runs;
 mod status;
 mod sync;
+mod tombstones;
+mod undo;
 mod v5;
 
+pub(crate) use self::apply::same_origin;
 use self::apply::*;
 pub use self::files::*;
+pub use self::intake::*;
 pub use self::journal::*;
 pub use self::lock::*;
 pub use self::neighbors::*;
 pub use self::read_scope::*;
+pub(crate) use self::runs::{paragraph, swap};
 pub use self::status::*;
+pub use self::tombstones::*;
+pub use self::undo::*;
 
 // One staged mutation. Serialized into the journal as written.
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -69,6 +80,9 @@ pub enum Op {
         set_attributes: Option<Vec<Attribute>>,
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         add_attributes: Vec<Attribute>,
+        // Names the documents do not state (docs/compiler/tools.md#write-tools).
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        remove_attributes: Vec<String>,
         // A decree or derivation landing on the entity (docs/compiler/model/entity.md#fields).
         #[serde(default, skip_serializing_if = "Option::is_none")]
         provenance: Option<Provenance>,
@@ -102,6 +116,20 @@ pub enum Op {
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         children: Vec<String>,
     },
+    // Put one node back as it was before a conversational edit, or take away one that
+    // edit created (`node` absent). Staged by `revert` alone.
+    // Mirrors docs/compiler/follow-ups.md#undo.
+    RestoreNode {
+        id: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        node: Option<serde_json::Value>,
+        // What the id redirected to then; absent when it redirected nowhere.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        redirect: Option<String>,
+        // The placements that were pending for it then.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        placements: Vec<DocAlignment>,
+    },
     CreateRequirement {
         id: String,
         requirement: Requirement,
@@ -116,6 +144,9 @@ pub enum Op {
         edges: Option<Vec<ReqEdge>>,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         transition: Option<Transition>,
+        // The text states no change of state any more (docs/compiler/tools.md#write-tools).
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        clear_transition: bool,
         // A revision may re-anchor its quote (docs/compiler/tools.md#write-tools).
         #[serde(default, skip_serializing_if = "Option::is_none")]
         source: Option<SourceRef>,
@@ -350,6 +381,14 @@ pub const JUDGED_RULES: [&str; 6] = [
     "lint",
 ];
 
+// Whether a finding is the checks' to resolve. A check finding may carry a pair
+// (nondeterministic-transition), but one with several subjects under a rule sessions also
+// file (a session's duplicate-requirement pair) is judged work.
+pub fn is_of_checks(d: &Diagnostic) -> bool {
+    let rule = d.rule.as_str();
+    CHECK_RULES.contains(&rule) && (d.subjects.len() == 1 || !JUDGED_RULES.contains(&rule))
+}
+
 // The store version written to store.yaml. Mirrors docs/compiler/graph.md#store-version.
 pub const STORE_VERSION: u32 = 7;
 
@@ -364,49 +403,67 @@ pub fn readable_version(v: u32) -> bool {
 // Change record kinds. Mirrors docs/compiler/graph.md#change-records.
 pub const CHANGE_SECTION_DIRTY: &str = "section-dirty";
 
-// The most lines of each side a `section-dirty` record keeps.
+// The most lines of each side, and the most sentences, a `section-dirty` record keeps.
 pub const SECTION_DIFF_LINES: usize = 20;
 
-// A line that counts in a section diff: not blank. Lines compare trimmed.
-fn diff_lines(raw: &str) -> Vec<&str> {
-    raw.lines()
-        .map(str::trim)
-        .filter(|l| !l.is_empty())
-        .collect()
+// The lines that count in a section diff, with their numbers: not blank. They compare
+// trimmed.
+fn diff_lines(raw: &str) -> impl Iterator<Item = (usize, &str)> {
+    let lines = raw.lines().map(str::trim).enumerate();
+    lines.filter(|(_, l)| !l.is_empty())
 }
 
-// The diff a `section-dirty` record carries: the previous hash, the counts, and the
-// added and removed lines (a multiset difference of trimmed, non-blank lines), each list
-// capped. Mirrors docs/compiler/goals/reconcile-section.md#created-when.
-pub fn section_diff_detail(prev: &crate::model::Section, cur: &str) -> serde_json::Value {
-    let one_side = |from: &str, minus: &str| -> Vec<String> {
-        let mut pool: BTreeMap<&str, usize> = BTreeMap::new();
-        for l in diff_lines(minus) {
-            *pool.entry(l).or_default() += 1;
-        }
-        let mut out = Vec::new();
-        for l in diff_lines(from) {
-            match pool.get_mut(l) {
-                Some(n) if *n > 0 => *n -= 1,
-                _ => out.push(l.to_string()),
+// What one version of a section says that the other does not: its lines (a multiset
+// difference), and its sentences. A line that only wraps sentences of the other version
+// anew is no difference.
+fn only_in(own: &str, other: &str) -> (Vec<String>, Vec<String>) {
+    let mut pool: BTreeMap<&str, usize> = BTreeMap::new();
+    for (_, l) in diff_lines(other) {
+        *pool.entry(l).or_default() += 1;
+    }
+    let texts = |raw: &str| {
+        let stated = md::stated(raw).into_iter();
+        stated.map(|s| (collapsed(&s.text), s.lines))
+    };
+    let held: BTreeSet<String> = texts(other).map(|(text, _)| text).collect();
+    let (mut spoken, mut fresh) = (BTreeSet::new(), BTreeSet::new());
+    let mut sentences = Vec::new();
+    for (text, lines) in texts(own) {
+        spoken.extend(lines.clone());
+        if !held.contains(&text) {
+            fresh.extend(lines);
+            if !sentences.contains(&text) {
+                sentences.push(text);
             }
         }
-        out
-    };
-    let added = one_side(cur, &prev.raw);
-    let removed = one_side(&prev.raw, cur);
-    let cap = |v: &[String]| {
-        v.iter()
-            .take(SECTION_DIFF_LINES)
-            .cloned()
-            .collect::<Vec<_>>()
-    };
+    }
+    let mut out = Vec::new();
+    for (n, l) in diff_lines(own) {
+        match pool.get_mut(l) {
+            Some(left) if *left > 0 => *left -= 1,
+            _ if spoken.contains(&n) && !fresh.contains(&n) => {}
+            _ => out.push(l.to_string()),
+        }
+    }
+    (out, sentences)
+}
+
+// The diff a `section-dirty` record carries: the previous hash, the counts, the added
+// and removed lines, and the sentences the edit added or changed, each list capped.
+// Mirrors docs/compiler/goals/reconcile-section.md#created-when.
+pub fn section_diff_detail(prev: &crate::model::Section, cur: &str) -> serde_json::Value {
+    let (added, mut sentences) = only_in(cur, &prev.raw);
+    let (removed, _) = only_in(&prev.raw, cur);
+    let cap = |v: &[String]| v.iter().take(SECTION_DIFF_LINES).cloned().collect();
+    let (added_lines, removed_lines): (Vec<String>, Vec<String>) = (cap(&added), cap(&removed));
+    sentences.truncate(SECTION_DIFF_LINES);
     serde_json::json!({
         "previous": prev.hash,
         "added": added.len(),
         "removed": removed.len(),
-        "addedLines": cap(&added),
-        "removedLines": cap(&removed),
+        "addedLines": added_lines,
+        "removedLines": removed_lines,
+        "addedSentences": sentences,
     })
 }
 pub const CHANGE_SECTION_REMOVED: &str = "section-removed";
@@ -452,7 +509,8 @@ pub struct PairScoring {
 
 struct PairScoringData {
     hub: Option<String>,
-    counts: BTreeMap<String, (usize, BTreeMap<String, usize>)>,
+    // Each entity's boilerplate tokens.
+    boilerplate: BTreeMap<String, BTreeSet<String>>,
     by_entity: BTreeMap<String, Vec<String>>,
     // Each requirement's content tokens, stemmed once.
     tokens: BTreeMap<String, BTreeSet<String>>,
@@ -491,9 +549,29 @@ pub struct CommitProgress {
     pub finished: BTreeSet<String>,
 }
 
+// What a violated gate does to a changeset. A goal batch is gated: the mutation is
+// rejected. A conversational edit is open: a mutation the graph can represent applies,
+// and what it breaks comes back as follow-ups. The session that stages and the commit
+// that lands it carry the same policy, so they agree.
+// Mirrors docs/compiler/graph.md#validation-gates.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum EditPolicy {
+    #[default]
+    Gated,
+    Open,
+}
+
+impl EditPolicy {
+    pub fn open(self) -> bool {
+        self == EditPolicy::Open
+    }
+}
+
 #[derive(Clone, Default)]
 pub struct Commit {
     pub base: Option<Box<Store>>,
+    pub policy: EditPolicy,
     pub actor: Option<serde_json::Value>,
     pub work_id: Option<String>,
     pub validation: Option<serde_json::Value>,
@@ -515,6 +593,8 @@ pub struct Commit {
     // The generation the changeset was staged against, when commits landed since and it
     // rebased onto them (docs/compiler/graph.md#commit-conflicts).
     pub rebased_from: Option<u64>,
+    // The part of the documents that a write outside a build takes in.
+    pub intake: Option<Intake>,
 }
 
 impl Commit {
@@ -526,6 +606,19 @@ impl Commit {
             kind: kind.to_string(),
             ..Default::default()
         }
+    }
+
+    // A write that is about no document: it takes in none, and the sweep behind it leaves
+    // their facts alone. Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    pub fn without_docs(mut self) -> Commit {
+        self.intake = Some(Intake::part(BTreeSet::new()));
+        self
+    }
+
+    // The same commit as a conversational edit: it lands what the graph can represent.
+    pub fn open(mut self) -> Commit {
+        self.policy = EditPolicy::Open;
+        self
     }
 
     pub fn session(batch: Vec<String>, rounds: u32, tokens: Option<u64>) -> Commit {
@@ -618,10 +711,13 @@ impl RecordBatch {
     }
 }
 
-#[derive(Debug)]
+#[derive(Debug, Default)]
 pub struct CommitReport {
     pub applied: usize,
     pub skipped: Vec<String>,
+    // The nodes this commit brought back under a tombstoned id.
+    // Mirrors docs/compiler/graph.md#tombstones.
+    pub revived: Vec<String>,
     // The generation this commit landed as.
     pub generation: u64,
     // The change records this commit wrote.
@@ -634,6 +730,10 @@ pub struct CommitReport {
     // dissolutions, and settled diagnostics, one line each), empty when nothing was
     // due. Mirrors docs/compiler/graph.md#the-sweep.
     pub swept: Vec<String>,
+    // The documents the commit took in, and the nodes and sections it wrote.
+    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    pub took_in: BTreeSet<String>,
+    pub wrote: BTreeSet<String>,
 }
 
 // A document that changed, with what a reconcile session needs to know.
@@ -665,8 +765,13 @@ impl ProseEdit {
     // A text with the replaced run swapped for the new one, when the run locates in it
     // (whitespace-insensitively).
     pub fn splice(&self, text: &str) -> Option<String> {
-        md::locate_bytes(text, &self.old_text)
-            .map(|(b, e)| format!("{}{}{}", &text[..b], self.new_text, &text[e..]))
+        md::locate_bytes(text, &self.old_text).map(|(b, e)| {
+            if self.new_text.trim().is_empty() {
+                runs::cut(text, b..e)
+            } else {
+                format!("{}{}{}", &text[..b], self.new_text, &text[e..])
+            }
+        })
     }
 
     // Locate the replacement in the document on disk. A non-empty `old_text` must
@@ -704,7 +809,6 @@ impl ProseEdit {
                     .map(|b| (b, b + uniform.len()))
                     .or_else(|| md::locate_bytes(old_full, raw))
             });
-        let doc_new = eol(new_text);
         let full = if old_text.trim().is_empty() {
             let Some((_, end)) = window else {
                 return Err(format!(
@@ -716,7 +820,7 @@ impl ProseEdit {
                 "{}{}{}{}",
                 old_full[..end].trim_end_matches(['\r', '\n']),
                 eol("\n\n"),
-                doc_new.trim(),
+                paragraph(old_full, new_text),
                 &old_full[end..]
             )
         } else {
@@ -732,7 +836,7 @@ impl ProseEdit {
                     .ok_or_else(stale)?,
                 None => md::locate_bytes(old_full, old_text).ok_or_else(stale)?,
             };
-            format!("{}{}{}", &old_full[..b], doc_new, &old_full[e..])
+            swap(old_full, b..e, new_text)
         };
         Ok(ProseEdit {
             doc: doc.to_string(),
@@ -755,12 +859,20 @@ pub struct Store {
     // Mirrors docs/compiler/jazyk-folder.md#graphdecisionskindidyaml.
     #[serde(default)]
     pub decisions: Decisions,
+    // What a deleted node was, while something still names it or a document still
+    // states it (graph/tombstones/). Mirrors docs/compiler/graph.md#tombstones.
+    #[serde(default)]
+    pub tombstones: BTreeMap<String, Tombstone>,
     // Alignment thresholds, registry constants (docs/compiler/graph.md#budgets-and-thresholds).
     #[serde(skip)]
     pub align: crate::align::Thresholds,
     // Files that existed but did not parse at load, each with its error. Non-empty
     // makes the store read-only. Mirrors docs/compiler/graph.md#writes-and-unreadable-files.
     pub load_errors: Vec<String>,
+    // The mentions of the entities whose file lists one that a requirement gives too, as it
+    // lists them. Mirrors docs/compiler/graph.md#node-files.
+    #[serde(skip)]
+    pub(crate) listed: BTreeMap<String, Vec<SourceRef>>,
 }
 
 #[cfg(test)]

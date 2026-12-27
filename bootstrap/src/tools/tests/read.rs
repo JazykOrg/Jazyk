@@ -41,6 +41,79 @@ fn get_entity_sees_the_sessions_staged_entities() {
     assert_eq!(v["definition"], "a person who buys things");
 }
 
+// An agent in a conversation asks for every name of a section at once. What missed is
+// answered once, with all the names there are. Mirrors docs/compiler/tools.md#read-tools.
+#[test]
+fn a_search_for_several_names_lists_the_graph_once() {
+    let ask = json!({"queries": ["slides", "customer", "decks"]});
+    let mut t = session();
+    for n in 0..60 {
+        let name = format!("Part {n:02}");
+        t.snapshot
+            .graph
+            .entities
+            .insert(format!("ent:part-{n:02}"), plain(&name));
+    }
+    // A session of a build reads one answer for each name.
+    let v = t.dispatch("search", &ask).unwrap();
+    assert_eq!(v["results"][2]["entities"].as_array().unwrap().len(), 25);
+    assert!(v.get("entities").is_none(), "{v}");
+
+    t.conversation = true;
+    let v = t.dispatch("search", &ask).unwrap();
+    assert_eq!(v["results"][0], json!({"query": "slides", "hits": []}));
+    assert_eq!(v["results"][1]["hits"][0]["id"], "ent:customer", "{v}");
+    assert_eq!(v["results"][2], json!({"query": "decks", "hits": []}));
+    assert_eq!(v["entityCount"], 61, "{v}");
+    assert_eq!(v["entities"].as_array().unwrap().len(), 61, "{v}");
+    // The matches come first, then the names once.
+    let fields: Vec<&String> = v.as_object().unwrap().keys().collect();
+    assert_eq!(fields, ["results", "entityCount", "entities", "next"]);
+    let next = v["next"].as_str().unwrap();
+    assert!(
+        next.starts_with("no entity is named `slides`, `decks`,"),
+        "{next}"
+    );
+    assert!(next.contains("lists 61 of"), "{next}");
+    assert!(
+        next.contains("`trace`") && !next.contains("customer"),
+        "{next}"
+    );
+    // The agent has the names now, so another miss of the batch leaves them out.
+    let v = t.dispatch("search", &json!({"query": "pages"})).unwrap();
+    assert_eq!(v["entityCount"], 61, "{v}");
+    assert!(v.get("entities").is_none(), "{v}");
+    let next = v["next"].as_str().unwrap();
+    assert!(
+        next.contains("An earlier search of this batch listed the names"),
+        "{next}"
+    );
+    // Without a miss there is nothing to say.
+    let v = t
+        .dispatch("search", &json!({"queries": ["customer"]}))
+        .unwrap();
+    assert!(
+        v.get("next").is_none() && v.get("entities").is_none(),
+        "{v}"
+    );
+    let v = t.dispatch("search", &json!({"queries": ["a", "b"], "kind": "view"}));
+    let v = v.unwrap();
+    assert_eq!(
+        (&v["viewCount"], &v["results"][1]["hits"]),
+        (&json!(0), &json!([]))
+    );
+
+    // Outside a batch nobody creates entities, so the names stay out.
+    let mut chat = session().conversational();
+    let v = chat.dispatch("search", &ask).unwrap();
+    assert_eq!(v["results"][2], json!({"query": "decks", "hits": []}));
+    assert!(v.get("entities").is_none(), "{v}");
+    assert!(
+        v["next"].as_str().unwrap().contains("`slides`, `decks`"),
+        "{v}"
+    );
+}
+
 // A bare empty list reads as "ask again" and models loop on it; a miss must say what
 // the graph holds and what to do instead. Mirrors docs/compiler/tools.md#read-tools.
 #[test]
@@ -59,6 +132,14 @@ fn search_miss_names_the_graph_and_the_next_step() {
         "{}",
         r
     );
+    // A conversation gets no inventory and no push to create the entity.
+    let mut chat = session().conversational();
+    let r = chat
+        .dispatch("search", &json!({"query": "slides"}))
+        .unwrap();
+    assert_eq!(r["hits"], json!([]));
+    assert!(r.get("entities").is_none(), "{r}");
+    assert!(r["next"].as_str().unwrap().contains("`trace`"), "{r}");
     // A hit answers under the same key, so the caller reads one shape.
     // Several names in one call: one result per query, in order, misses included.
     // Mirrors docs/compiler/tools.md#read-tools.

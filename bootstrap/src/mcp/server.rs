@@ -235,7 +235,7 @@ impl McpServer {
         server
     }
 
-    pub(super) fn without_transcript(
+    pub(crate) fn without_transcript(
         project: crate::project::Project,
         out: PathBuf,
         modes: Vec<String>,
@@ -284,6 +284,7 @@ impl McpServer {
                 ..Default::default()
             }),
             finished: std::sync::Mutex::new(None),
+            selection: Default::default(),
             ledger_target: std::sync::Mutex::new(None),
             parked: std::sync::Mutex::new(BTreeMap::new()),
             ledger_seen: std::sync::Mutex::new(BTreeMap::new()),
@@ -324,6 +325,7 @@ impl McpServer {
             "parked": &*self.parked.lock().map_err(|_| "MCP parked state poisoned")?,
             "delivered": &*self.delivered.lock().map_err(|_| "MCP delivery state poisoned")?,
             "finished": &*self.finished.lock().map_err(|_| "MCP completion state poisoned")?,
+            "selection": &*self.selection.lock().map_err(|_| "MCP selection state poisoned")?,
             "ledgerTarget": &*self.ledger_target.lock().map_err(|_| "MCP ledger state poisoned")?,
             "client": &*self.client.lock().map_err(|_| "MCP client state poisoned")?,
             "identity": &*self.identity.lock().map_err(|_| "MCP identity poisoned")?,
@@ -390,6 +392,11 @@ impl McpServer {
                 })?;
         }
         *self.open.lock().map_err(|_| "MCP batch state poisoned")? = open;
+        *self
+            .selection
+            .lock()
+            .map_err(|_| "MCP selection state poisoned")? =
+            serde_json::from_value(value["selection"].clone()).unwrap_or_default();
         // A checkpoint written before skill gating has no skills: the core catalog.
         *self.skills.lock().map_err(|_| "MCP skill state poisoned")? =
             serde_json::from_value(value["skills"].clone()).unwrap_or_default();

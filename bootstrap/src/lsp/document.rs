@@ -184,6 +184,7 @@ impl Lsp {
                 }));
             }
         }
+        items.extend(self.follow_up_diagnostics(doc));
         items
     }
 

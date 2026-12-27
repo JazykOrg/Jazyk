@@ -36,6 +36,9 @@ disagree about a requirement, with the reason in `detail.reason`:
 - `source-selection-changed`: a recorded implementing file or deliverable test
   artifact is outside current Source, including any set's Documents.
 
+A requirement that a [link settles](../trace.md#what-a-link-settles) opens no goal, with
+or without a row.
+
 E.g.:
 
 ```yaml
@@ -56,13 +59,12 @@ never bound.
 
 ## Readiness
 
-- Tier 4 waits for open or parked work in tiers 0, 1, and 2 across the board
-  ([readiness](../reconciler.md#readiness)). Mandatory diagram review for the entity's
-  area also blocks binding. The set needs a source mapping, the requirement needs
+- Tier 4: ready when the [sources](../reconciler.md#sources-of-a-goal) of the
+  requirement are extracted. The set needs a source mapping, the requirement needs
   at least one criterion, and the entity's `derive-criteria` work must finish.
 - The session writes test files into the deliverable, so in `manual` mode the goal is
   `blocked {on: release}` until the generate
-  [release](../control-plane.md#modes-and-releases) lands. A blocked goal counts in
+  [release](../control-plane.md#the-generate-release) lands. A blocked goal counts in
   the verdict and renders on every status surface.
 - Batches group by locality ([batching](../reconciler.md#batching)): the requirements
   of one entity, and under [containment](../model/entity.md#containment) the entities

@@ -73,7 +73,8 @@ reworded sentence refreshes it in place ([mutations](../graph.md#mutations)).
   or a file: the deliverable's shape is generation's business.
 - One per requirement is the norm, the shape of the statement adding the rest (a
   bound's edge, a conditional's negative, a quality's measure); one is the floor
-  [bind](../../consumers/bind.md) waits for; none is a `criterion-missing` finding.
+  [bind](../../consumers/bind.md) waits for; none is a `criterion-missing` finding while
+  it waits.
 
 The [criteria skill](../skills/criteria.md) carries the method.
 
@@ -86,8 +87,13 @@ The [criteria skill](../skills/criteria.md) carries the method.
 - [`derive-criteria`](../goals/derive-criteria.md) writes the rest for the requirements
   generation will bind, as derived facts with proposals.
 - A requirement statement change marks its derived criteria stale and leaves quoted
-  criteria anchored to their own quotes. Deleting a requirement deletes its
-  criteria in [the sweep](../graph.md#the-sweep).
+  criteria anchored to their own quotes. One that the same commit updates stays current,
+  whichever of the two edits comes first. An update with the statement it has already
+  confirms it. Deleting a requirement deletes its criteria in
+  [the sweep](../graph.md#the-sweep).
+- A quoted criterion [goes along](../alignment.md#what-goes-along) with its text and keeps
+  its id. When its sentence is no longer there, the section's
+  [`reconcile-section`](../goals/reconcile-section.md) goal lists it as stale.
 - A criterion whose content differs from the hash its ledger test was written against
   invalidates that test ([the ledger](../../consumers/gen.md#the-ledger)).
 

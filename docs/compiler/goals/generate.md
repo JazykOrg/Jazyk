@@ -47,6 +47,10 @@ entity with no ledger entry becomes generation work through missing bindings or
 `unimplemented` rows. An adopted entity whose bindings are current and whose rows
 all read `verified` or `failing` derives nothing unless it needs that referenced-input
 baseline. An entity with no requirement derives nothing.
+
+[Links](../trace.md#what-a-link-settles) take work off this list. An entity whose
+requirements links settle derives nothing. In any other entity a settled requirement
+counts neither as changed facts nor as an incomplete or unimplemented binding.
 `jazyk gen --force` regenerates the named entities against the recorded decision
 regardless of the ledger
 ([incremental regeneration](../../consumers/gen.md#incremental-regeneration)).
@@ -62,9 +66,9 @@ E.g.:
 
 ## Readiness
 
-- Tier 4 waits for open or parked work in tiers 0, 1, and 2, the entity's
-  `derive-criteria` work, and mandatory diagram review for its area
-  ([readiness](../reconciler.md#readiness)). Missing bindings do not delay implementation. The requirements and criteria define the outcome;
+- Tier 4: ready when the [sources](../reconciler.md#sources-of-a-goal) of the entity are
+  extracted and its `derive-criteria` work is finished. Open judgment and diagram reviews
+  do not hold it. Missing bindings do not delay implementation. The requirements and criteria define the outcome;
   the coding agent chooses source, tests, and their development order. Over MCP,
   `begin_generation` refuses an entity whose goal is not ready with the reason
   (`not-ready`). Existing bindings remain available for reuse.
@@ -72,7 +76,7 @@ E.g.:
   ([order from relationships](../../consumers/gen.md#order-from-relationships)):
   leaf entities first, then the entities that compose or depend on them.
 - In `manual` mode the goal is `blocked {on: generate release}` until the generate
-  [release](../control-plane.md#modes-and-releases) lands.
+  [release](../control-plane.md#the-generate-release) lands.
 - Batches group by locality ([batching](../reconciler.md#batching)): one entity per
   session by default; where [containment](../model/entity.md#containment) exists, a
   component subtree (a parent and the children whose goals are ready) batches into
@@ -324,8 +328,9 @@ serves these:
   New files and complete rewrites still use `content`; append is available when
   a file genuinely needs several complete calls.
   A path recorded for an entity outside the session's component group is rejected
-  with the owner named. The same Source, protected-path and ownership gates apply
-  to every write mode. During a `bind` goal, a path the ledger records as any
+  with the owner named. A conversation is no generation session: its write is
+  accepted, and the reply names the `owner`. The same Source, protected-path and
+  ownership gates apply to every write mode. During a `bind` goal, a path the ledger records as any
   entity's implementing file is rejected the same way. A path that restates the
   deliverable directory's name is normalized under the root, here and in
   `read_text_file`, `list_files` and `search_files`, and the reply's `note` says so
@@ -362,7 +367,7 @@ serves these:
   way. An invalid pattern is refused with the parser's message.
 - The file tools need no graph: a serving answers them before the project's first
   compile, so an agent explores and edits project files as a coding agent does. A
-  write still passes the Source, ownership and protected-path gates.
+  write still passes the Source and protected-path gates.
 - The [task tools](../tools.md#task-runtime-tools) execute saved commands in finite
   isolated runs. The session inspects status, logs, retained changes, and test reports,
   then repairs its source and submits another run when needed.

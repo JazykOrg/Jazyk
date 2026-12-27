@@ -1,0 +1,118 @@
+<!--
+Purpose: tell the agent that made an edit what the edit broke or left open, and one
+action that repairs it. A follow-up never stops the agent, so each text stays short.
+Used by: bootstrap/src/followups.rs, which picks the sections by the follow-up's kind.
+This is a fragment bundle. A `-note` section says what is wrong. A `-do` section names the
+repair. The `dead-` sections describe one id that names no live node. They read as parts of
+one sentence, so none starts with a capital letter or ends with a period.
+-->
+<!-- dead-deleted -->
+{{{id}}} ("{{{name}}}"), which was deleted ("{{{reason}}}")
+
+<!-- dead-deleted-quietly -->
+{{{id}}} ("{{{name}}}"), which was deleted
+
+<!-- dead-gone -->
+{{{id}}}, which was deleted
+
+<!-- dead-unknown -->
+{{{id}}}, which does not exist
+
+<!-- dead-more -->
+{{{named}}}, and {{{count}}} more
+
+<!-- dangling-note -->
+names {{{named}}}
+
+<!-- dangling-from-note -->
+rests on {{{named}}}
+
+<!-- dangling-requirement-do -->
+update_requirement to name another entity, or delete_requirement
+
+<!-- dangling-requirement-new-do -->
+create it with upsert_entity, or update_requirement to name another entity
+
+<!-- dangling-edges-do -->
+update_requirement with the `edges` that remain; `edges: []` when none do
+
+<!-- dangling-criterion-do -->
+update_criterion to name another entity, or delete_criterion
+
+<!-- dangling-view-do -->
+update_view to drop it or to name another node
+
+<!-- dangling-from-do -->
+if the fact still holds, give it a quote or other sources; otherwise delete it
+
+<!-- unquoted-note -->
+is recorded as derived, because {{{place}}} does not contain its quote
+
+<!-- unquoted-attribute-note -->
+has an attribute, {{{attribute}}}, recorded as derived, because {{{place}}} does not contain its quote
+
+<!-- unquoted-do -->
+{{{tool}}} with the sentence as the document writes it, or write the sentence into the document
+
+<!-- unquoted-elsewhere-do -->
+{{{tool}}} with section {{{section}}}, which contains the quote
+
+<!-- unquoted-nearest-do -->
+{{{tool}}} with the sentence as the document writes it; the nearest one is "{{{sentence}}}"
+
+<!-- unattached-note -->
+names no entity
+
+<!-- unattached-do -->
+update_requirement with the entities it is about
+
+<!-- drift-note -->
+was deleted ("{{{reason}}}"), and {{{place}}} still states it
+
+<!-- drift-quiet-note -->
+was deleted, and {{{place}}} still states it
+
+<!-- drift-do -->
+remove the sentence from the document, or record it again with {{{tool}}}
+
+<!-- unexplained-note -->
+is marked non-normative without a note
+
+<!-- unexplained-do -->
+set_coverage again with a note that says why
+
+<!-- question-do -->
+name it in your last message: a person answers you, or runs jazyk answer {{{id}}} --text "...". Then act on the answer and dismiss this id
+
+<!-- choice-do -->
+ask the user: {{{question}}}
+
+<!-- contradiction-do -->
+ask the user which of them holds, then correct the other
+
+<!-- answered-do -->
+bring the text and the code in line with the answer, then dismiss this id. Where a person owns the document, a suggestion is enough for the text
+
+<!-- unnamed-note -->
+the requirement still lists these, and its new sentence no longer names them. Where one does not belong there any more, update_requirement with the entities that do
+
+<!-- dual-write-note -->
+the document and the graph changed together, so nothing has to extract this sentence again
+
+<!-- background-one -->
+the next compile has one more goal ({{{kinds}}}). You have nothing to do for it
+
+<!-- background-more -->
+the next compile has {{{count}}} more goals ({{{kinds}}}). You have nothing to do for them
+
+<!-- nothing-to-revert -->
+generation {{{generation}}} kept no copy to restore: only conversational graph edits do, and none is kept here
+
+<!-- nothing-to-revert-known -->
+generation {{{generation}}} kept no copy to restore: only the latest conversational graph edits do. These can be reverted: {{{known}}}
+
+<!-- revert-kept -->
+these changed again since that edit, so they stay as they are
+
+<!-- revert-documents -->
+that edit also wrote these documents: git restores them, revert does not

@@ -66,9 +66,9 @@ the session runs; a repair of the name resolves them.
 
 ## Readiness
 
-- Tier 2: ready when no tier 0 or 1 goal is open or parked
-  ([readiness](../reconciler.md#readiness)). The example's section and the type's
-  sections are settled before they are compared.
+- Tier 2: ready when the example's sections and the type's sections are extracted
+  ([sources of a goal](../reconciler.md#sources-of-a-goal)), so both are settled before
+  they are compared.
 - Locality is the node neighborhood ([batching](../reconciler.md#batching)): the
   instances of one type batch together, and with the type's `review-entity` goal when
   it is open. A pattern across siblings is then one finding on the type, not one per
@@ -213,8 +213,10 @@ The `conform-instance` toolset ([toolsets](../tools.md#toolsets)):
   `search`, `read_section`, `get_entity`, `get_view`, `diagnostics`.
 - The [goal tools](../tools.md#goal-tools): `mark_goal_done`, `mark_goal_failed`,
   `load_skill`, `done`.
-- `update_entity({id, attributes?})`: the instance only; a value misread or an
-  attribute name drifted from the type, each attribute quoting the example sentence.
+- `update_entity({id, attributes?, remove_attributes?})`: the instance only; a value
+  misread or an attribute name drifted from the type, each attribute quoting the example
+  sentence. A drifted name takes both: the type's name in `attributes`, the old one in
+  `remove_attributes`.
 - `update_requirement({id, edges?, statement?, quote?})`: the example's requirement
   only; a link the sentence states but the requirement omitted, passing only `id` and
   `edges`; a value restated in the statement with the quote that carries it.

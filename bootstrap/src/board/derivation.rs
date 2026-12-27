@@ -200,44 +200,30 @@ fn memo_key(proj: &Project, out: &Path) -> String {
     )
 }
 
-impl Board {
-    pub(crate) fn release_stage(kind: &str) -> Option<&'static str> {
-        match kind {
-            "reconcile-section" | "place-anchors" => Some("compile"),
-            "bind" | "generate" => Some("generate"),
-            _ => None,
-        }
-    }
+// Every goal a store shows with the state it carries, before anything asks which of them
+// can start.
+struct GoalList {
+    goals: Vec<Goal>,
+    waiting: BTreeMap<String, goals::WaitingPair>,
+    dropped_parked: Vec<String>,
+    parked_reasons: BTreeMap<String, String>,
+    reopened: Vec<String>,
+    dropped_failed: Vec<String>,
+}
 
-    // Derive the board from a store synced against the documents. Every process
-    // computes the same board from the same disk state.
-    pub fn derive(store: &Store, proj: &Project, control: &Control) -> Board {
-        Self::derive_inner(store, proj, control, true)
-    }
-
-    // Exact selection uses readiness and packs only its own pairs. Lease and open
-    // work discovery serve display and batch numbering, and can sweep stale leases.
-    pub(crate) fn derive_for_selection(store: &Store, proj: &Project, control: &Control) -> Board {
-        Self::derive_inner(store, proj, control, false)
-    }
-
-    fn derive_inner(
-        store: &Store,
-        proj: &Project,
-        control: &Control,
-        discover_open: bool,
-    ) -> Board {
-        // The per-goal scans answer from indices built once for this derivation.
-        // Mirrors docs/compiler/graph.md#derived-data.
-        let _scope = crate::store::ReadScope::enter(store);
-        let gen = GenSettings::resolve(proj);
+impl GoalList {
+    // The goals of the kinds somebody asks for.
+    fn derive(store: &Store, gen: &GenSettings, wanted: fn(&str) -> bool) -> GoalList {
         // The pair plan is computed once: its open goals stand in for the kind's
         // derivation, its waiting pairs ride on the board.
-        let pairs = goals::pair_plan(store);
+        let pairs = match wanted("rejudge-pair") {
+            true => goals::pair_plan(store),
+            false => goals::PairPlan::default(),
+        };
         let mut goals: Vec<Goal> = REGISTRY
             .iter()
-            .filter(|k| k.kind() != "rejudge-pair")
-            .flat_map(|k| k.derive_goals(store, &gen))
+            .filter(|k| k.kind() != "rejudge-pair" && wanted(k.kind()))
+            .flat_map(|k| k.derive_goals(store, gen))
             .chain(pairs.open)
             .collect();
         goals.sort_by(|a, b| a.id.cmp(&b.id));
@@ -254,7 +240,8 @@ impl Board {
             .enumerate()
             .map(|(i, g)| (g.id.clone(), i))
             .collect();
-        for entry in &store.status.parked {
+        let parked = store.status.parked.iter();
+        for entry in parked.filter(|entry| wanted(&entry.goal.kind)) {
             let p = &entry.goal;
             let mut kept = true;
             // A pair parked by flip detection stays parked while its ruling is owed,
@@ -314,7 +301,8 @@ impl Board {
                 parked_reasons.insert(p.id.clone(), r.clone());
             }
         }
-        for f in &store.status.failed {
+        let failed = store.status.failed.iter();
+        for f in failed.filter(|f| wanted(&f.goal.kind)) {
             match at.get(&f.goal.id).map(|&i| &mut goals[i]) {
                 Some(g) => {
                     if failure_stands(&f.goal, g) {
@@ -341,41 +329,158 @@ impl Board {
             }
         }
         goals.sort_by(|a, b| a.id.cmp(&b.id));
+        GoalList {
+            goals,
+            waiting: pairs.waiting,
+            dropped_parked,
+            parked_reasons,
+            reopened,
+            dropped_failed,
+        }
+    }
+}
+
+impl Board {
+    // The kinds of the generate stage, whose goals wait for a release in manual mode.
+    // Mirrors docs/compiler/control-plane.md#the-generate-release.
+    pub(crate) fn needs_release(kind: &str) -> bool {
+        matches!(kind, "derive-criteria" | "bind" | "generate")
+    }
+
+    // Whether the goal waits for a release that covers the graph as this store holds it.
+    pub(crate) fn awaits_release(store: &Store, control: &Control, goal: &Goal) -> bool {
+        Self::needs_release(&goal.kind) && !control.allows_generation(store.status.generation)
+    }
+
+    // Whether the goal reads changed text that somebody asked to have compiled.
+    // Mirrors docs/compiler/control-plane.md#compiling-needs-no-approval.
+    pub(crate) fn is_asked(store: &Store, control: &Control, goal: &Goal) -> bool {
+        let covered =
+            |doc: String| crate::control::covers(&control.released, store, &doc, &goal.target);
+        goals::is_extraction(&goal.kind) && target_doc(&goal.target).is_some_and(covered)
+    }
+
+    // Whether it reads text that waits for somebody to ask, in manual mode. Anybody can take
+    // it, and it wakes nobody.
+    fn nobody_asked(store: &Store, control: &Control, goal: &Goal) -> bool {
+        control.compile == "manual"
+            && goals::is_extraction(&goal.kind)
+            && target_doc(&goal.target).is_some()
+            && !Self::is_asked(store, control, goal)
+    }
+
+    // The open goals of some that read text nobody asked for. A section waits for the anchors of
+    // its document, so whoever asked for it asked to have them placed.
+    // Mirrors docs/compiler/control-plane.md#compiling-needs-no-approval.
+    fn unasked_of(store: &Store, control: &Control, goals: &[Goal]) -> BTreeSet<String> {
+        if control.compile != "manual" {
+            return BTreeSet::new();
+        }
+        let open = || goals.iter().filter(|g| is_open(g));
+        let asked = open().filter(|g| Self::is_asked(store, control, g));
+        let read: BTreeSet<String> = asked.filter_map(|g| target_doc(&g.target)).collect();
+        let placed = |g: &Goal| g.kind == "place-anchors" && read.contains(&g.target);
+        let unasked = open().filter(|g| Self::nobody_asked(store, control, g) && !placed(g));
+        unasked.map(|g| g.id.clone()).collect()
+    }
+
+    // The goals of the current selection that read text nobody asked for: under the releases of
+    // a build that ends, what was saved after it started.
+    // Mirrors docs/compiler/compilation.md#a-build.
+    pub(crate) fn left_to_ask_for(store: &Store, proj: &Project, control: &Control) -> Vec<Goal> {
+        let mut goals = Self::unread_goals(store, proj);
+        let unasked = Self::unasked_of(store, control, &goals);
+        let items = crate::selection::current();
+        let part = items.map(|items| crate::selection::Resolved::new(store, &items));
+        let selected = |g: &Goal| part.as_ref().is_none_or(|part| part.holds(g));
+        goals.retain(|g| unasked.contains(&g.id) && selected(g));
+        goals
+    }
+
+    // The documents with changed text that nobody asked to have compiled, as they are on
+    // disk. Mirrors docs/frontends/gui.md#api (`GET /api/inbox`).
+    pub(crate) fn unasked_documents(
+        proj: &Project,
+        store: &Store,
+        control: &Control,
+    ) -> Vec<String> {
+        let hashes = crate::control::current_doc_hashes(proj);
+        if control.compile != "manual" || hashes == control.released.compile {
+            return Vec::new();
+        }
+        let mut store = store.clone();
+        store.sync_docs_in_memory(&crate::reconcile::parse_all(proj).0);
+        let mut goals = Self::unread_goals(&store, proj);
+        goals.retain(|g| Self::nobody_asked(&store, control, g));
+        let documents = goals.iter().filter_map(|g| target_doc(&g.target));
+        documents.collect::<BTreeSet<_>>().into_iter().collect()
+    }
+
+    // The goals that still have to read text, without the rest of the board.
+    pub(crate) fn unread_goals(store: &Store, proj: &Project) -> Vec<Goal> {
+        let _scope = crate::store::ReadScope::enter(store);
+        let list = GoalList::derive(store, &GenSettings::resolve(proj), goals::is_extraction);
+        list.goals.into_iter().filter(is_open).collect()
+    }
+
+    // Derive the board from a store synced against the documents. Every process
+    // computes the same board from the same disk state.
+    pub fn derive(store: &Store, proj: &Project, control: &Control) -> Board {
+        Self::derive_inner(store, proj, control, true)
+    }
+
+    // Exact selection uses readiness and packs only its own pairs. Lease and open
+    // work discovery serve display and batch numbering, and can sweep stale leases.
+    pub(crate) fn derive_for_selection(store: &Store, proj: &Project, control: &Control) -> Board {
+        Self::derive_inner(store, proj, control, false)
+    }
+
+    // The goals that read the graph alone, for counting the compiler's work. Neither the
+    // ledger's goals, which hash every deliverable, nor what each goal waits for counts.
+    pub(crate) fn graph_goals(store: &Store, proj: &Project) -> Vec<Goal> {
+        let _scope = crate::store::ReadScope::enter(store);
+        let graph = |kind: &str| !LEDGER_KINDS.contains(&kind);
+        GoalList::derive(store, &GenSettings::resolve(proj), graph).goals
+    }
+
+    fn derive_inner(
+        store: &Store,
+        proj: &Project,
+        control: &Control,
+        discover_open: bool,
+    ) -> Board {
+        // The per-goal scans answer from indices built once for this derivation.
+        // Mirrors docs/compiler/graph.md#derived-data.
+        let _scope = crate::store::ReadScope::enter(store);
+        let gen = GenSettings::resolve(proj);
+        let GoalList {
+            mut goals,
+            waiting,
+            dropped_parked,
+            parked_reasons,
+            reopened,
+            dropped_failed,
+        } = GoalList::derive(store, &gen, |_| true);
 
         // Manual-mode gating first: a gated goal is blocked on a release, not open,
         // so it neither schedules nor holds a cone.
-        let mut gated: BTreeSet<String> = BTreeSet::new();
-        if control.compile == "manual" {
-            for g in goals.iter().filter(|g| is_open(g)) {
-                if Self::release_stage(&g.kind) != Some("compile") {
-                    continue;
-                }
-                let Some(doc) = target_doc(&g.target) else {
-                    continue;
-                };
-                let current = store
-                    .docs
-                    .get(&doc)
-                    .map(|r| r.content_hash.as_str())
-                    .unwrap_or_default();
-                if control.released.compile.get(&doc).map(String::as_str) != Some(current) {
-                    gated.insert(g.id.clone());
-                }
-            }
-        }
-        if !control.allows_generation(store.status.generation) {
-            for g in goals.iter().filter(|g| is_open(g)) {
-                if Self::release_stage(&g.kind) == Some("generate") {
-                    gated.insert(g.id.clone());
-                }
-            }
-        }
+        let gated: BTreeSet<String> = (goals.iter())
+            .filter(|g| is_open(g) && Self::awaits_release(store, control, g))
+            .map(|g| g.id.clone())
+            .collect();
         for g in goals.iter_mut().filter(|g| gated.contains(&g.id)) {
-            let stage = Self::release_stage(&g.kind).expect("gated goal has a release stage");
             g.state = GoalState::Blocked {
-                on: format!("release: {}", stage),
+                on: "release: generate".into(),
             };
         }
+        let unasked = Self::unasked_of(store, control, &goals);
+        let failed = goals
+            .iter()
+            .filter(|g| matches!(g.state, GoalState::Failed { .. }));
+        let requests_failed: Vec<String> = failed
+            .filter(|g| control.compile == "manual" && Self::is_asked(store, control, g))
+            .map(|g| g.target.clone())
+            .collect();
 
         // Records the goals stand on, and the ones whose evidence lapsed. The records
         // are indexed by goal target; a goal's list keeps the records' own order.
@@ -393,23 +498,27 @@ impl Board {
             by_target.entry(target).or_default().push((i, c));
         }
         let mut records: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        let mut ages: BTreeMap<String, u64> = BTreeMap::new();
         for g in &goals {
             let kinds = goals::record_kinds(&g.kind);
             let subjects: Vec<&str> = match goals::pair_members(&g.target) {
                 Some((a, b)) => vec![a, b],
                 None => vec![g.target.as_str()],
             };
-            let mut hits: Vec<(usize, &str)> = subjects
+            let mut hits: Vec<(usize, &ChangeRecord)> = subjects
                 .iter()
                 .flat_map(|&s| by_target.get(s).into_iter().flatten())
                 .filter(|(_, c)| kinds.contains(&c.kind.as_str()))
-                .map(|(i, c)| (*i, c.id.as_str()))
+                .copied()
                 .collect();
-            hits.sort_unstable();
-            hits.dedup();
+            hits.sort_unstable_by_key(|(i, _)| *i);
+            hits.dedup_by_key(|(i, _)| *i);
+            let newest = hits.iter().map(|(_, c)| c.generation).max().unwrap_or(0);
+            let cause = g.cause.as_ref().map_or(0, |c| c.generation);
+            ages.insert(g.id.clone(), newest.max(cause));
             records.insert(
                 g.id.clone(),
-                hits.into_iter().map(|(_, id)| id.to_string()).collect(),
+                hits.into_iter().map(|(_, c)| c.id.clone()).collect(),
             );
         }
         let standing: BTreeSet<&String> = records.values().flatten().collect();
@@ -430,6 +539,7 @@ impl Board {
         let outside: BTreeSet<String> = match crate::selection::current() {
             Some(items) => {
                 let sel = crate::selection::Resolved::new(store, &items);
+                goals.iter_mut().for_each(|goal| sel.narrow(goal));
                 goals
                     .iter()
                     .filter(|g| !sel.holds(g))
@@ -440,12 +550,11 @@ impl Board {
         };
 
         // Readiness inputs.
-        let mut tier_open = [0usize; 5];
-        let mut tier1_open_docs = BTreeSet::new();
+        let mut extraction = sources::Extraction::default();
         let mut bind_open_by_entity: BTreeMap<String, usize> = BTreeMap::new();
         // A document whose place-anchors goal failed stays undecided: its sections
         // wait behind the failure, and an undecided document blocks its own sections
-        // and nothing else, so they hold no later tier or link level.
+        // and nothing else, so they hold no other goal or link level.
         // Mirrors docs/compiler/goals/place-anchors.md#readiness.
         let undecided_docs: BTreeSet<&str> = goals
             .iter()
@@ -461,17 +570,27 @@ impl Board {
             {
                 continue;
             }
-            if let Some(t) = goals::tier(&g.kind) {
-                tier_open[t as usize] += 1;
-                if t == 1 {
-                    if let Some(d) = target_doc(&g.target) {
-                        tier1_open_docs.insert(d);
-                    }
-                }
-            }
+            extraction.add(g);
             if g.kind == "bind" {
                 if let Some(e) = g.change["entity"].as_str() {
                     *bind_open_by_entity.entry(e.to_string()).or_insert(0) += 1;
+                }
+            }
+        }
+        // What each later goal still waits to read: never text nobody asked for. Nothing to
+        // look up once extraction is finished.
+        // Mirrors docs/compiler/reconciler.md#sources-of-a-goal.
+        let mut held_by: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        if !extraction.is_empty() {
+            for g in goals
+                .iter()
+                .filter(|g| is_open(g) && !outside.contains(&g.id))
+                .filter(|g| goals::tier(&g.kind).is_some_and(|t| t > 1))
+            {
+                let mut holding = extraction.holding(store, g);
+                holding.retain(|id| !unasked.contains(id));
+                if !holding.is_empty() {
+                    held_by.insert(g.id.clone(), holding);
                 }
             }
         }
@@ -488,22 +607,17 @@ impl Board {
         // The open compile goals by what a cone would hold them through: a node,
         // section, or document target directly, a pair target through either member.
         // Each cone then looks its blockers up instead of testing every goal, and
-        // the list keeps the goals' order.
+        // the list keeps the goals' order. Diagram reviews and ledger work read the
+        // structure and hold no cone. Mirrors docs/compiler/reconciler.md#gc-gating.
         let mut compile_by_key: BTreeMap<&str, Vec<usize>> = BTreeMap::new();
-        let mut mandatory_diagrams_by_area: BTreeMap<&str, Vec<&Goal>> = BTreeMap::new();
         for (i, o) in goals.iter().enumerate() {
-            if o.class != "compile" || !is_open(o) {
+            if o.class != "compile" || !is_open(o) || outside.contains(&o.id) {
                 continue;
             }
-            if o.kind == "diagram-coverage" && o.mandatory {
-                if let Some(target) = o.change["target"].as_str() {
-                    mandatory_diagrams_by_area
-                        .entry(target)
-                        .or_default()
-                        .push(o);
-                }
+            if unasked.contains(&o.id) {
+                continue;
             }
-            if outside.contains(&o.id) {
+            if goals::tier(&o.kind).is_none_or(|t| t > 2) {
                 continue;
             }
             match goals::pair_members(&o.target) {
@@ -538,37 +652,12 @@ impl Board {
             }
             hits.sort_unstable();
             hits.dedup();
-            if g.kind == "abstract-entity" && g.mandatory && is_open(g) {
-                // A diagram on this area waits for the abstraction. Its dependent
-                // compile goals cannot also hold the abstraction's cone.
-                // Mirrors docs/compiler/reconciler.md#gc-gating.
-                let diagrams = mandatory_diagrams_by_area
-                    .get(g.target.as_str())
-                    .map(Vec::as_slice)
-                    .unwrap_or_default();
-                hits.retain(|&i| {
-                    let blocker = &goals[i];
-                    let subject = match blocker.kind.as_str() {
-                        "diagram-coverage" => {
-                            return blocker.change["target"].as_str() != Some(g.target.as_str());
-                        }
-                        "derive-criteria" | "generate" => blocker.target.as_str(),
-                        "bind" | "verify" => {
-                            blocker.change["entity"].as_str().unwrap_or(&blocker.target)
-                        }
-                        _ => return true,
-                    };
-                    !diagrams.iter().any(|diagram| {
-                        super::readiness::mandatory_diagram_touches(diagram, subject)
-                    })
-                });
-            }
             let blockers: Vec<String> = hits.into_iter().map(|i| goals[i].id.clone()).collect();
             cone_blockers.insert(g.id.clone(), blockers);
         }
         let mut view_levels: BTreeMap<String, String> = BTreeMap::new();
         if goals.iter().any(|g| g.kind == "split-view") {
-            let ix = crate::derive::Indices::build(store);
+            let ix = crate::derive::Indices::of(store);
             let levels = crate::derive::view_levels(store, &ix);
             for g in goals.iter().filter(|g| g.kind == "split-view") {
                 if let Some(l) = levels.get(&g.target) {
@@ -593,6 +682,11 @@ impl Board {
             goals,
             readiness: BTreeMap::new(),
             gated: BTreeSet::new(),
+            placing: extraction.placing(&unasked),
+            reading: extraction.reading(&unasked),
+            never_read: extraction.never_read(store, &unasked),
+            unasked,
+            requests_failed,
             open_by: BTreeMap::new(),
             open_work: BTreeMap::new(),
             held_batches: BTreeSet::new(),
@@ -607,7 +701,8 @@ impl Board {
             open_diags: store.open_diag_counts(),
             dangling_diags: store.has_dangling_diags(),
             alignment_pending,
-            tier_open,
+            held_by,
+            ages,
             doc_levels: doc_levels(store, proj),
             blob_inputs: store
                 .docs
@@ -619,15 +714,17 @@ impl Board {
                         .map(|s| (doc.clone(), crate::input::referring_documents(s)))
                 })
                 .collect(),
-            tier1_open_docs,
+            known_docs: sources::known_docs(store),
             bind_open_by_entity,
             cone_blockers,
             view_levels,
             records,
             by_id,
             open_kinds,
-            waiting: pairs.waiting,
+            waiting,
             outside,
+            read_elsewhere: (0, 0),
+            selected: crate::selection::current().is_some(),
         };
 
         // Readiness per kind, then the control plane: a release gate and a lease both
@@ -645,18 +742,10 @@ impl Board {
         }
         board.readiness = readiness;
         for id in &gated {
-            let stage = if id.starts_with("g:bind:") || id.starts_with("g:generate:") {
-                "generate"
-            } else {
-                "compile"
-            };
-            board.readiness.insert(
-                id.clone(),
-                Ready::Blocked(format!(
-                    "awaiting release: `jazyk release {}` (or the GUI) approves it",
-                    stage
-                )),
-            );
+            let waits = "awaiting release: `jazyk release generate` (or the GUI) approves it";
+            board
+                .readiness
+                .insert(id.clone(), Ready::Blocked(waits.into()));
         }
         board.gated = gated;
         for id in &board.outside {
@@ -777,6 +866,17 @@ impl Board {
         out: &Path,
         read: impl FnOnce(&Store, &crate::reconcile::ParsedDocs, &Control) -> T,
     ) -> (Board, T) {
+        Self::compute_for(proj, out, None, read)
+    }
+
+    // The board of an agent in a conversation, with the goals it has open, or of anybody
+    // else. Mirrors docs/frontends/mcp.md#one-batch-for-an-edit.
+    pub(crate) fn compute_for<T>(
+        proj: &Project,
+        out: &Path,
+        conversation: Option<&BTreeSet<String>>,
+        read: impl FnOnce(&Store, &crate::reconcile::ParsedDocs, &Control) -> T,
+    ) -> (Board, T) {
         let mut store = Store::load(out);
         let committed_generation = store.status.generation;
         let (parsed, _) = crate::reconcile::parse_all(proj);
@@ -785,6 +885,9 @@ impl Board {
         store.sync_docs_in_memory(&parsed);
         let mut board = Self::derive(&store, proj, &control);
         board.committed_generation = committed_generation;
+        if let Some(held) = conversation {
+            board.join_small(&store, held);
+        }
         (board, committed)
     }
 }

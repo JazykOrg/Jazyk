@@ -162,7 +162,16 @@ pub(crate) fn run_selected_after_build(
     let mut held: Vec<(String, ProgRun)> = Vec::new();
     for rid in &selected {
         let Some(row) = ledger.requirements.get(rid) else {
-            skipped.push(json!({"requirement": rid, "reason": "no ledger row: the requirement is not bound yet; binding_tasks lists it, begin_binding then record_binding"}));
+            let reason = if crate::trace::settled(store, gs).contains_key(rid) {
+                include_str!(concat!(
+                    env!("OUT_DIR"),
+                    "/payloads/goals/prompts/inline/verify-select/a-link-settles-it-and-the-ledger-fe387.md"
+                ))
+                .trim()
+            } else {
+                "no ledger row: the requirement is not bound yet; binding_tasks lists it, begin_binding then record_binding"
+            };
+            skipped.push(json!({"requirement": rid, "reason": reason}));
             continue;
         };
         if let Err(reason) = ensure_current_source(store, gs, row) {
@@ -537,6 +546,10 @@ pub(crate) async fn run_without_build(
         'row: {
             let rid = r["requirement"].as_str().unwrap_or_default().to_string();
             let status = r["status"].as_str().unwrap_or_default();
+            // A link stands in for its row: there is no recorded test to run.
+            if status == "linked" {
+                break 'row;
+            }
             if status == "stale-requirement" || status == "missing" {
                 trace.event(TraceEvent::VerifyRowStale {
                     requirement: rid.clone(),

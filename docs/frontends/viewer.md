@@ -62,6 +62,8 @@ never compiles.
   - `siblings`: the other children of the same parent, each a link, with a child
     count where one has a level. This is the link sideways along the level.
   - `children`: the direct children, each a link, with child counts. Absent on a leaf.
+  - `code`: the source paths a [component mapping](../compiler/trace.md#components)
+    gives the entity. Absent without one.
   - `levels`: a link to the level section of the parent's level, and to the entity's
     own level section when it has one.
 - Requirements: id, the `statement`, the entities it references, the provenance (the
@@ -108,17 +110,21 @@ never compiles.
 
 ## Verification overlay
 
-When the [ledger](../consumers/gen.md#the-ledger) exists, the viewer overlays
+When the [ledger](../consumers/gen.md#the-ledger) or a
+[link](../compiler/trace.md#links) exists, the viewer overlays
 verification state, derived at render time exactly as
 [`verification_tasks`](../compiler/tools.md#verification-tools) derives it:
 
-- The header gains a verification summary: verified, failing, stale, and unverified
-  counts, plus not-generated requirements.
-- Each requirement card carries a status chip (`verified`, `failing`,
+- The header gains a verification summary: verified, linked, failing, stale, and
+  unverified counts, plus not-generated requirements.
+- Each requirement card carries a status chip (`verified`, `linked`, `failing`,
   `stale-requirement`, `stale-test`, `stale-code`, `unverified`, `missing`) with the
-  test kind, the recorded run command, and the last evidence line.
-- Each entity card aggregates its requirements: all verified reads green, any failing
-  reads red, any stale reads amber, none generated reads gray.
+  test kind, the recorded run command, and the last evidence line. A
+  [linked](../compiler/trace.md#what-a-link-settles) requirement shows the files its
+  link names.
+- Each entity card aggregates its requirements: any failing reads red, any stale reads
+  amber, all verified reads green, all verified or linked reads blue, anything else
+  reads gray.
 
 The overlay is read-only and deterministic. Rerunning `jazyk test` and re-rendering the
 viewer is the whole refresh loop.

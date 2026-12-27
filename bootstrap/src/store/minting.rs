@@ -268,10 +268,13 @@ impl Store {
     // no mentions, and no requirements of its own: higher levels carry none, so a
     // derived entity holding requirements is a caps-variant sub-entity, never a
     // grouping. An entity a document states holds children in role, not in
-    // provenance. Mirrors docs/compiler/concepts/levels.md#groupings.
+    // provenance, and so does one whose quote did not locate.
+    // Mirrors docs/compiler/concepts/levels.md#groupings.
     pub fn is_grouping(&self, id: &str) -> bool {
         self.graph.entities.get(id).is_some_and(|e| {
-            matches!(e.provenance, Some(Provenance::Derived { .. }))
+            e.provenance
+                .as_ref()
+                .is_some_and(|p| p.kind() == "derived" && p.unquoted_source().is_none())
                 && e.mentions.is_empty()
                 && self.requirements_referencing(id).is_empty()
         })

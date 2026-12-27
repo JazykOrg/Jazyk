@@ -184,5 +184,5 @@ pub fn record_ledger_stale(store: &mut Store, gs: &crate::gen::GenSettings) {
 
 /// Existing topology and source grouping without creating diagrams.
 pub fn diagram_flow_areas(store: &Store) -> Vec<(String, String, Vec<String>)> {
-    levels::diagram_areas(store, &Indices::build(store))
+    levels::diagram_areas(store, &Indices::of(store))
 }

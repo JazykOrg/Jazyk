@@ -78,7 +78,9 @@ the CLI and ACP chat.
   files, even before compilation. The shared `broken-link` check highlights each
   link with UTF-16 ranges and names the missing target. Saved targets and file
   watcher notifications refresh open documents without requiring a graph change.
-  A stored suppression for that source-target pair remains respected.
+  A stored suppression for that source-target pair remains respected. A link to a
+  heading that does not exist shows as the
+  [follow-up](../compiler/trace.md#links-between-documents) of the same name.
 - Diagnostic ranges use the shared [location resolver](../compiler/model/diagnostic.md#locations).
   Every located quote in the document is published once per finding and range.
 - A finding about a whole section (e.g. `suspicious-non-normative`) is published on
@@ -111,6 +113,29 @@ the CLI and ACP chat.
   Project-wide servers read every document set's ledger and qualify requirement IDs.
   The VS Code adapter attaches to source files as well as Markdown. Other language
   servers keep providing their language features.
+- [Follow-ups](../compiler/follow-ups.md) about the open file are published beside the
+  diagnostics: errors and warnings of the whole project, and infos of the
+  [change](../compiler/trace.md#the-change). In a document one sits on the sentence it
+  quotes, otherwise on its section's heading. In a source file it sits on the line it
+  quotes, otherwise on the first line. The message is its `note` and its `do`, the code
+  is its `kind`. A follow-up that is a stored diagnostic, e.g. a suggestion, is published
+  once, as the diagnostic.
+- [Links](../compiler/trace.md#links) show on both sides:
+  - In a document, a code lens on the linked heading or sentence names the files, e.g.
+    `⇄ reminders.py, test_reminders.py`, and the link's status when it is not
+    `current`. A click opens the first file. Hovering a linked heading or sentence lists
+    the files, the tests with their last results, and the
+    [component](../compiler/trace.md#components). On an entity's name these follow the
+    entity's card.
+  - In a source file, a code lens on the first line names each section the file
+    implements, e.g. `implements docs/calendar.md › Reminders`, and the component that
+    owns the file, e.g. `part of Calendar`. A click opens the document at that place.
+    A requirement only the [ledger](../compiler/trace.md#existing-bindings) binds counts
+    like a link here. Three of them get a lens, and hovering the first line lists all.
+  - Go to implementation answers the files and tests of the links that stand at the
+    position: the sentence there, on a heading everything of its section, otherwise the
+    section or the nearest linked one above it. On a requirement's quote the files and
+    tests of its ledger row come first.
 - Go to definition: entity → its defining mention.
 - References: entity → all mentions across documents.
 - Hover on an entity: the [card](../consumers/docsgen.md#entity-cards) in short,
@@ -123,7 +148,8 @@ the CLI and ACP chat.
   under it, when the entity has children, a link with the child count. It opens the
   authored inside view's [diagram page](../consumers/docsgen.md#diagram-pages) when
   present and the entity's containment level page otherwise. The hover embeds at
-  most one image. Then one line links the card, the requirements document with its
+  most one image. A [component](../compiler/trace.md#components) that owns code names its
+  source paths on one line. Then one line links the card, the requirements document with its
   requirement count, and the parent's level page when the entity has a parent. A derived or decreed entity's last line
   says so and names the pending proposal. Blocks are separated by blank lines, so every
   markdown renderer keeps them apart. Editors render markdown images in hovers. E.g.:
@@ -177,9 +203,15 @@ the CLI and ACP chat.
     criteria (metadata under the out directory, not part of the product). A client that
     reads the parameter (the [GUI](./gui.md#editor)) opens the requirement itself; a
     client that ignores it still lands on the file.
-  - Without a ledger row the card is the requirement part alone, and the code and test
-    parts read as not generated. Nothing is invented: the card shows what the ledger
-    records, never a guess at which file implements what.
+  - Without a ledger row the code and test parts show the files and tests of the
+    [link that settles](../compiler/trace.md#what-a-link-settles) the requirement, each
+    test with its last result. Without a link either, they read as not generated.
+    Nothing is invented: the card shows what the ledger and the links record, never a
+    guess at which file implements what.
+- Code actions on a follow-up: `intent-changed` and `code-changed` offer "The code still
+  matches", which [confirms](../compiler/trace.md#confirming) the link, every link of the
+  edited file, or the bound requirements the follow-up speaks for. `review-intent` offers
+  "Reviewed", which dismisses it. Both are a person's click.
 - Code actions: a published diagnostic that carries a
   [prompt](../compiler/model/diagnostic.md#prompts) offers its options as code
   actions on the anchored range, so the question sits inline in the file where the
@@ -221,7 +253,7 @@ the CLI and ACP chat.
   `· verified`. Its tooltip names the requirement id, the derived status, and its
   reason. A hint is emitted only where the quote locates, the code lens rule, and only
   inside the requested range. A project that never generated shows no `not built`
-  hint: every sentence would carry it. Questions still show.
+  hint: every sentence would carry it. Questions and `linked` requirements still show.
 - Semantic tokens (`full`): every whole-word, case-insensitive occurrence of an entity
   name or alias, the same occurrences completion offers, is one token, so themes color
   entity mentions. The legend has one token type, `type`, and one modifier,
@@ -267,6 +299,15 @@ request.
   A client with a diff view compares the two files.
 - `jazyk.answerDiagnostic`: answer a [diagnostic prompt](../compiler/model/diagnostic.md#prompts)
   with an option index or `text` (see the code actions under [capabilities](#capabilities)).
+- `jazyk.openLink`: open one side of a [link](../compiler/trace.md#links),
+  `{link, side: code | intent}` (see the code lenses under [capabilities](#capabilities)).
+  With a [component's](../compiler/trace.md#components) id it opens the section that
+  describes the component, or its entity's defining mention.
+- `jazyk.confirmLink`: [confirm](../compiler/trace.md#confirming) one link, every link of
+  a source file, or what one follow-up speaks for, `{link}`. The reply is the reply of
+  [`sync`](../compiler/trace.md#sync).
+- `jazyk.dismissFollowUp`: [dismiss](../compiler/follow-ups.md#dismissing) one follow-up,
+  `{id, reason}`. Without a `reason` only `review-intent` is accepted, as `reviewed`.
 - `jazyk.documentSets`: the project's [document sets](../compiler/document-sets.md) and
   their summaries, the reply of `jazyk sets list`.
 - `jazyk.previewDocumentSet`: preview one set's configuration edit (resolved paths,
@@ -300,6 +341,14 @@ graph only when they change and republishes diagnostics for open documents (see
 these markers every two seconds as a fallback. Hover images are read from disk
 at hover time. A view's file path is stable across builds, so a rebuilt diagram
 appears at the next hover without a reload.
+
+Links and follow-ups come from the documents, the source files, and git. The server reads
+them on a thread of its own, so typing never waits for them. It reads them again after a
+save, a watched file change, a commit, and a command, and while the editor is in use. It
+rests at least ten times as long as the last read took. They describe the saved files,
+not an open buffer, and appear when the first read ends. After such a read, and after a
+reload of the graph, a client that supports it is asked to fetch its code lenses and
+inlay hints again.
 
 ## Build activity in the log
 

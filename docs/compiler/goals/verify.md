@@ -22,6 +22,9 @@ whose `detail.goal` is `verify`, present whenever a row's derived status says ac
 - `code-changed`: the manifest files hash differs from `hashes.files` (`stale-code`).
 - `runner-failed`: the last run could not execute, so the row is `unverified` with
   its output as evidence.
+- `linked`: the row waited for an implementation, and a
+  [link](../trace.md#what-a-link-settles) names one now (`unverified`). The run records
+  the link's files in the row.
 
 Rows the other ledger goals own derive no `verify` goal: `missing` and
 `stale-requirement` rows, and artifacts that lost their declared test name, are
@@ -45,8 +48,8 @@ writes when it notices the deliverable or a test changed
 
 ## Readiness
 
-- Tier 4 waits for open or parked work in tiers 0, 1, and 2 and mandatory diagram
-  review for the entity's area ([tiers](../reconciler.md#tiers)). Verification also waits
+- Tier 4: ready when the [sources](../reconciler.md#sources-of-a-goal) of the
+  requirement are extracted. Verification also waits
   for binding on the requirement or its entity and generation on the entity
   ([readiness](../reconciler.md#readiness)).
 - Never gated by a release: verification writes nothing into the deliverable.

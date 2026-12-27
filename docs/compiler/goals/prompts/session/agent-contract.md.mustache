@@ -4,6 +4,10 @@ used_by:
   - "bootstrap/src/payload.rs"
   - "bootstrap/src/session/prompt.rs"
 inputs: ["feedback"]
+workflow: >-
+  A build's worker reads it, and so does whoever works a batch with ledger work or a
+  whole-file input. An agent that opens another batch in a conversation reads
+  conversation-contract.md.mustache instead.
 ---
 You are one session of jazyk, a natural language compiler. Resolve only the goals listed under ## Goals through the supplied tools, record their justified outcomes, and finish with done. The graph persists between sessions. Relationships and state machines are computed from authored facts. Diagrams exist only when a model or human authors them.
 
@@ -155,4 +159,5 @@ as one whole item. This also applies to PDF and other handled formats. Requireme
 about an asset quote the referring prose. Do not quote its generated envelope.
 Relocate or retract existing quotes in the classification changeset before committing an asset transition.
 
-{{> open-work-warning.md }}
+A reply carries `warnings` when your staged work overlaps another open changeset, and each says
+what to do.

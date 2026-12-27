@@ -22,7 +22,16 @@ pub enum Reply {
 }
 
 // The rule of a ratification proposal. Mirrors docs/compiler/model/diagnostic.md#ratification-proposals.
-const RATIFICATION: &str = "ratification-pending";
+pub(crate) const RATIFICATION: &str = "ratification-pending";
+
+// Whether an option leaves the work to an answer session. An edit lands by itself, and so
+// does the answer to a proposal or a suggestion.
+// Mirrors docs/compiler/model/diagnostic.md#answers.
+pub fn starts_session(rule: &str, option: &crate::model::PromptOption) -> bool {
+    let settled = rule == crate::trace::SUGGESTION
+        || rule == RATIFICATION && option.answer.as_deref() == Some("retract");
+    option.edit.is_none() && !settled
+}
 
 pub fn answer(
     project: &Project,
@@ -39,13 +48,17 @@ pub fn answer(
     if d.lifecycle != "open" {
         return Err(format!("`{}` is already resolved; nothing to answer", rid));
     }
+    // A coding agent asked it, and the next one acts on the answer: no session does, so
+    // a person can still correct it. Mirrors docs/compiler/trace.md#questions-in-sync.
+    let asked = d.rule == crate::trace::QUESTION;
     if let Some(a) = &d.answer {
         // A failed handling attempt may be retried; anything else is final.
-        if a.status != "failed" {
+        if a.status != "failed" && !asked {
             return Err(format!("`{}` already has an answer ({})", rid, a.status));
         }
     }
     let ratify = d.rule == RATIFICATION;
+    let suggestion = d.rule == crate::trace::SUGGESTION;
     let subjects = d.subjects.clone();
     let prompt = d.prompt.clone();
     let (choice, text, edit, retract) = match reply {
@@ -124,8 +137,45 @@ pub fn answer(
                 e.doc, e.section
             )
         })?;
+        // Text an agent suggested lands the way a person's own edit does, so the next
+        // extraction reads it. Mirrors docs/compiler/model/diagnostic.md#suggestions.
+        if suggestion && e.facts.is_empty() {
+            let ops = vec![
+                Op::AnswerDiagnostic {
+                    id: rid.clone(),
+                    answer: DiagnosticAnswer {
+                        choice,
+                        text,
+                        status: "applied".to_string(),
+                        error: None,
+                    },
+                },
+                Op::ResolveDiagnostic {
+                    id: rid.clone(),
+                    reason: format!("suggested edit applied: {label}"),
+                },
+            ];
+            let commit = Commit {
+                resolved,
+                ..Commit::store("answer").without_docs()
+            };
+            Store::load(out)
+                .write_beside(&project.root, &prose, ops, &commit, write)
+                .map_err(|e| format!("commit skipped: {e}"))?;
+            // The text stands either way: a link nobody renewed asks for a look.
+            crate::trace::landed(out, &rid, &e.doc, &old_full, &prose.full).ok();
+            return Ok(json!({
+                "status": "applied", "resolved": true, "doc": e.doc,
+                "edit": {"doc": e.doc, "section": e.section, "newText": prose.new_text},
+                "note": "the text landed in the document; the next compile extracts it",
+            }));
+        }
         let mut s = Store::load(out);
-        s.sync_docs(&parsed);
+        // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+        let facts = subjects.iter().chain(e.facts.iter().map(|fact| &fact.id));
+        let mut about = crate::store::documents_behind(facts.map(String::as_str), &s);
+        about.insert(e.doc.clone());
+        s.sync_part(&parsed, Some(&about), true);
         let mut ops = Vec::new();
         // The fact changes the rewrite implies: the option's listed facts through the
         // update_requirement gates, then the mechanical transition follow for every
@@ -185,6 +235,7 @@ pub fn answer(
                             entities: None,
                             edges: None,
                             transition: Some(next),
+                            clear_transition: false,
 
                             source: None,
                             provenance: None,
@@ -194,49 +245,19 @@ pub fn answer(
                 }
             }
         }
+        let given = DiagnosticAnswer {
+            choice,
+            text: text.clone(),
+            status: "applied".to_string(),
+            error: None,
+        };
         if ratify {
-            if subjects.len() > 1 {
-                ops.push(Op::ResolveDiagnostic {
-                    id: rid.clone(),
-                    reason: "combined proposal accepted".into(),
-                });
-            }
-            // Accepting the proposal flips the fact's provenance to the landed
-            // sentence in the same changeset; the store resolves the proposal.
-            // Mirrors docs/compiler/goals/ratify.md#accept.
-            let source = SourceRef {
-                doc: e.doc.clone(),
-                section: e.section.clone(),
-                quote: prose.new_text.trim().to_string(),
-            };
-            for sub in &subjects {
-                let mut fact_source = source.clone();
-                if subjects.len() > 1 {
-                    let c = s
-                        .graph
-                        .criteria
-                        .get(sub)
-                        .ok_or("combined proposal must contain only criteria")?;
-                    if !prose.new_text.contains(&c.statement) {
-                        return Err(
-                            "combined proposal is stale; a criterion's statement changed".into(),
-                        );
-                    }
-                    fact_source.quote = c.statement.clone();
-                }
-                ops.extend(ratify_ops(&s, &rid, sub, &fact_source));
-            }
-        }
-        ops.push(Op::AnswerDiagnostic {
-            id: rid.clone(),
-            answer: DiagnosticAnswer {
-                choice,
-                text: text.clone(),
-                status: "applied".to_string(),
-                error: None,
-            },
-        });
-        if !ratify {
+            ops.extend(accept_ops(&s, &rid, &subjects, &prose, given)?);
+        } else {
+            ops.push(Op::AnswerDiagnostic {
+                id: rid.clone(),
+                answer: given,
+            });
             ops.push(Op::ResolveDiagnostic {
                 id: rid.clone(),
                 reason: format!("suggested edit applied: {}", label),
@@ -248,10 +269,14 @@ pub fn answer(
         let commit = Commit {
             all_or_nothing: !ratify || subjects.len() > 1,
             resolved,
+            intake: Some(crate::store::Intake::part(about)),
             ..Commit::store(kind)
         };
         s.dual_write(&project.root, &prose, ops, &commit, write)
             .map_err(|e| format!("commit skipped: {}", e))?;
+        if suggestion {
+            crate::trace::landed(out, &rid, &e.doc, &old_full, &prose.full).ok();
+        }
         // The edit as it landed, so a frontend can mark the changed text in an open
         // editor (docs/frontends/gui.md#api, `POST /api/questions/{id}/answer`;
         // the marking is jazyk-cloud docs/editor/editor.md#questions).
@@ -271,30 +296,18 @@ pub fn answer(
         // Retracting is deterministic: the decree (or derivation) is undone and the
         // proposal resolves with it. Mirrors docs/compiler/goals/ratify.md#retract.
         let mut s = Store::load(out);
-        let mut ops = Vec::new();
-        if subjects.len() > 1 {
-            ops.push(Op::ResolveDiagnostic {
-                id: rid.clone(),
-                reason: "combined proposal retracted".into(),
-            });
-        }
-        for sub in &subjects {
-            ops.extend(retract_ops(&s, &rid, sub));
-        }
-        ops.push(Op::AnswerDiagnostic {
-            id: rid.clone(),
-            answer: DiagnosticAnswer {
-                choice,
-                text: text.clone(),
-                status: "applied".to_string(),
-                error: None,
-            },
-        });
+        let given = DiagnosticAnswer {
+            choice,
+            text: text.clone(),
+            status: "applied".to_string(),
+            error: None,
+        };
+        let ops = withdraw_ops(&s, &rid, &subjects, given);
         // All or nothing: a refused retract records no answer, so the proposal stays
         // answerable. Mirrors docs/compiler/goals/ratify.md#retract.
         let commit = Commit {
             all_or_nothing: true,
-            ..Commit::store("ratify")
+            ..Commit::store("ratify").without_docs()
         };
         let report = s.apply(ops, &commit);
         if !report.skipped.is_empty() {
@@ -306,6 +319,41 @@ pub fn answer(
         }));
     }
 
+    // Declining a suggested text changes nothing else, so no model has to act on it.
+    // Mirrors docs/compiler/model/diagnostic.md#suggestions.
+    if suggestion && choice.is_some() {
+        let mut s = Store::load(out);
+        let ops = vec![
+            Op::AnswerDiagnostic {
+                id: rid.clone(),
+                answer: DiagnosticAnswer {
+                    choice,
+                    text,
+                    status: "applied".to_string(),
+                    error: None,
+                },
+            },
+            Op::ResolveDiagnostic {
+                id: rid.clone(),
+                reason: format!("suggestion declined: {label}"),
+            },
+        ];
+        let commit = Commit {
+            all_or_nothing: true,
+            resolved,
+            ..Commit::store("answer").without_docs()
+        };
+        let report = s.apply(ops, &commit);
+        if !report.skipped.is_empty() {
+            return Err(report.skipped.join("; "));
+        }
+        return Ok(json!({
+            "status": "applied", "resolved": true,
+            "note": "the document stays as it is"
+        }));
+    }
+
+    let status = if asked { "handled" } else { "handling" };
     let mut s = Store::load(out);
     let report = s.apply(
         vec![Op::AnswerDiagnostic {
@@ -313,19 +361,44 @@ pub fn answer(
             answer: DiagnosticAnswer {
                 choice,
                 text: text.clone(),
-                status: "handling".to_string(),
+                status: status.to_string(),
                 error: None,
             },
         }],
         &Commit {
             resolved,
-            ..Commit::store("answer")
+            ..Commit::store("answer").without_docs()
         },
     );
     if !report.skipped.is_empty() {
         return Err(report.skipped.join("; "));
     }
-    Ok(json!({"status": "handling", "id": rid, "reply": text}))
+    let mut v = json!({"status": status, "id": rid, "reply": text});
+    if asked {
+        v["note"] = json!("recorded; the next agent finds it in its follow-ups");
+    }
+    Ok(v)
+}
+
+// Whether a reply still needs somebody to act on it: an answer session, or the agent of
+// the conversation it was given in.
+pub fn asks_an_agent(reply: &Value) -> bool {
+    matches!(reply["status"].as_str(), Some("handling" | "handled"))
+}
+
+// Somebody acted on an answer, so what it was about is settled.
+// Mirrors docs/compiler/follow-ups.md#dismissing.
+pub fn acted_on(out: &Path, id: &str, reason: &str) -> Result<(), String> {
+    let mut s = Store::load(out);
+    let op = Op::ResolveDiagnostic {
+        id: s.resolve_id(id).to_string(),
+        reason: reason.to_string(),
+    };
+    let report = s.apply(vec![op], &Commit::store("answer").without_docs());
+    match report.skipped.is_empty() {
+        true => Ok(()),
+        false => Err(report.skipped.join("; ")),
+    }
 }
 
 // What a rewrite does to a requirement's transition. Mirrors
@@ -527,6 +600,75 @@ fn named_attribute(s: &Store, did: &str) -> Option<String> {
     Some(message[start..end].to_string())
 }
 
+// Accept one proposal onto the sentence as it landed: every fact it covers flips its
+// provenance to that sentence in the same changeset, and the store resolves the proposal.
+// Mirrors docs/compiler/goals/ratify.md#accept.
+pub(crate) fn accept_ops(
+    s: &Store,
+    did: &str,
+    subjects: &[String],
+    prose: &ProseEdit,
+    given: DiagnosticAnswer,
+) -> Result<Vec<Op>, String> {
+    let combined = subjects.len() > 1;
+    let mut ops = Vec::new();
+    if combined {
+        ops.push(Op::ResolveDiagnostic {
+            id: did.to_string(),
+            reason: "combined proposal accepted".into(),
+        });
+    }
+    for sub in subjects {
+        let mut source = SourceRef {
+            doc: prose.doc.clone(),
+            section: prose.section.clone(),
+            quote: prose.new_text.trim().to_string(),
+        };
+        if combined {
+            let c = s
+                .graph
+                .criteria
+                .get(sub)
+                .ok_or("combined proposal must contain only criteria")?;
+            if !prose.new_text.contains(&c.statement) {
+                return Err("combined proposal is stale; a criterion's statement changed".into());
+            }
+            source.quote = c.statement.clone();
+        }
+        ops.extend(ratify_ops(s, did, sub, &source));
+    }
+    ops.push(Op::AnswerDiagnostic {
+        id: did.to_string(),
+        answer: given,
+    });
+    Ok(ops)
+}
+
+// Withdraw what one proposal covers and record the answer on it.
+// Mirrors docs/compiler/goals/ratify.md#retract.
+pub(crate) fn withdraw_ops(
+    s: &Store,
+    did: &str,
+    subjects: &[String],
+    given: DiagnosticAnswer,
+) -> Vec<Op> {
+    let mut ops = Vec::new();
+    if subjects.len() > 1 {
+        ops.push(Op::ResolveDiagnostic {
+            id: did.to_string(),
+            reason: "combined proposal retracted".into(),
+        });
+    }
+    for sub in subjects {
+        ops.extend(retract_ops(s, did, sub));
+    }
+    ops.push(Op::AnswerDiagnostic {
+        id: did.to_string(),
+        answer: given,
+    });
+    ops
+}
+
 // The mutations that ratify one subject onto the landed sentence: the fact's
 // provenance flips to the quote. An attribute proposal (its entity quoted through mentions) flips the
 // attribute's own provenance and resolves the proposal itself, since the store's
@@ -554,6 +696,7 @@ fn ratify_ops(s: &Store, did: &str, subject: &str, source: &SourceRef) -> Vec<Op
                     parent: None,
                     set_attributes: None,
                     add_attributes: vec![a],
+                    remove_attributes: Vec::new(),
                     provenance: None,
                 });
                 ops.push(Op::ResolveDiagnostic {
@@ -598,6 +741,7 @@ fn retract_ops(s: &Store, did: &str, subject: &str) -> Vec<Op> {
                         parent: None,
                         set_attributes: Some(kept),
                         add_attributes: Vec::new(),
+                        remove_attributes: Vec::new(),
                         provenance: None,
                     },
                     Op::ResolveDiagnostic {
@@ -688,7 +832,11 @@ pub fn handling_prompt(out: &Path, id: &str) -> Result<String, String> {
         }
     }
     s.push('\n');
-    s.push_str(&HANDLING.fill("act", &[("id", &rid)]));
+    let act = match d.rule == crate::trace::QUESTION {
+        true => "act-question",
+        false => "act",
+    };
+    s.push_str(&HANDLING.fill(act, &[("id", &rid)]));
     Ok(s)
 }
 
@@ -785,7 +933,7 @@ pub fn record_outcome(out: &Path, id: &str, outcome: &Result<(), String>) {
                 id: rid.clone(),
                 answer: a,
             }],
-            &Commit::store("answer"),
+            &Commit::store("answer").without_docs(),
         );
     }
 }
@@ -916,6 +1064,7 @@ mod tests {
                     entities: None,
                     edges: None,
                     transition: None,
+                    clear_transition: false,
 
                     source: None,
                     provenance: Some(decree),

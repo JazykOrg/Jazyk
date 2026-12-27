@@ -89,7 +89,7 @@ fn a_clean_store_derives_zero_goals() {
 }
 
 #[test]
-fn source_diagram_waits_for_release_gated_extraction() {
+fn a_source_diagram_waits_for_its_text_also_when_nobody_asked_for_it() {
     let mut store = settled_store();
     let text = "```plantuml\n@startuml\nCart --> Item\n@enduml\n```\n";
     let sections = crate::md::parse_sections(text);
@@ -127,12 +127,14 @@ fn source_diagram_waits_for_release_gated_extraction() {
     };
 
     let board = Board::derive(&store, &project, &control);
-    assert!(board.gated.contains(&extraction));
+    assert!(board.unasked.contains(&extraction));
+    assert!(board.is_ready(&extraction));
     assert!(board.goal(&diagram).expect("source review").mandatory);
     assert!(!board.is_ready(&diagram));
 
     control.released.compile.insert(doc.into(), hash);
     let board = Board::derive(&store, &project, &control);
+    assert!(board.unasked.is_empty());
     assert!(board.is_ready(&extraction));
     assert!(!board.is_ready(&diagram));
 
@@ -640,4 +642,30 @@ fn a_large_store_derives_and_checks_in_bounded_time() {
         derived,
         checked
     );
+}
+
+// The goals counted without the ledger are the board's own, the ledger's left out.
+#[test]
+fn the_goals_of_the_graph_are_the_ones_the_board_shows() {
+    let mut s = settled_store();
+    let requirements = json!({"requirements": ["req:shop-5"]});
+    record(
+        &mut s,
+        7,
+        store::CHANGE_ENTITY,
+        "ent:order",
+        "entities",
+        requirements,
+    );
+    let board = Board::derive(&s, &project_for(&s), &control_released());
+    let shown = |goals: &[Goal]| -> Vec<(String, GoalState)> {
+        let graph = goals
+            .iter()
+            .filter(|g| !LEDGER_KINDS.contains(&g.kind.as_str()));
+        graph.map(|g| (g.id.clone(), g.state.clone())).collect()
+    };
+    let counted = Board::graph_goals(&s, &project_for(&s));
+    assert!(counted.iter().any(|g| g.id == "g:review-entity:ent:order"));
+    assert_eq!(shown(&counted), shown(&board.goals));
+    assert_eq!(shown(&counted).len(), counted.len());
 }

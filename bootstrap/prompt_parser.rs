@@ -69,10 +69,14 @@ pub fn load(root: &Path, path: &Path) -> Result<String, String> {
                     | "session-blocks.md"
                     | "agent-context.md"
                     | "serving-instructions.md"
+                    | "follow-ups.md"
+                    | "loop-tools.md"
+                    | "trace.md"
                     | "21-generation-steps.md"
                     | "judge-input.md"
                     | "decompile-worker.md"
                     | "answer-handling.md"
+                    | "reconcile-section-small-batch.md"
             )
         );
         let prepared = if fragment {

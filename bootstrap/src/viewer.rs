@@ -43,6 +43,7 @@ fn chip(severity: &str) -> String {
 fn vchip(status: &str) -> String {
     let class = match status {
         "verified" => "v-ok",
+        "linked" => "v-link",
         "failing" => "v-bad",
         s if s.starts_with("stale") => "v-stale",
         _ => "v-none",
@@ -826,7 +827,9 @@ input#q:focus { outline: 2px solid var(--accent); }
 .sev-info { color: var(--info); } .sev-none { color: var(--none); }
 .v-ok { color: var(--accent); } .v-bad { color: var(--err); }
 .v-stale { color: var(--warn); } .v-none { color: var(--none); }
+.v-link { color: var(--info); }
 .card.agg-ok { border-left: 4px solid var(--accent); }
+.card.agg-link { border-left: 4px solid var(--info); }
 .card.agg-bad { border-left: 4px solid var(--err); }
 .card.agg-stale { border-left: 4px solid var(--warn); }
 .card.agg-none { border-left: 4px solid var(--line); }
@@ -918,24 +921,25 @@ pub fn render(store: &Store, gs: &GenSettings) -> String {
         total_secs,
         store.status.generation
     );
-    // Verification summary, when any ledger row exists.
+    // Verification summary, when any ledger row or link exists.
     {
-        let (mut ok, mut bad, mut stale, mut unv, mut not_gen) =
-            (0usize, 0usize, 0usize, 0usize, 0usize);
+        let (mut ok, mut linked, mut bad, mut stale, mut unv, mut not_gen) =
+            (0usize, 0usize, 0usize, 0usize, 0usize, 0usize);
         for v in vmap.values() {
             match v["status"].as_str().unwrap_or("") {
                 "verified" => ok += 1,
+                "linked" => linked += 1,
                 "failing" => bad += 1,
                 s if s.starts_with("stale") => stale += 1,
                 "unverified" => unv += 1,
                 _ => not_gen += 1,
             }
         }
-        if ok + bad + stale + unv > 0 {
+        if ok + linked + bad + stale + unv > 0 {
             let _ = writeln!(
                 h,
-                "<p class=\"stats\">verification: <span class=\"v-ok\">{} verified</span> · <span class=\"v-bad\">{} failing</span> · <span class=\"v-stale\">{} stale</span> · {} unverified · {} not generated</p>",
-                ok, bad, stale, unv, not_gen
+                "<p class=\"stats\">verification: <span class=\"v-ok\">{} verified</span> · <span class=\"v-link\">{} linked</span> · <span class=\"v-bad\">{} failing</span> · <span class=\"v-stale\">{} stale</span> · {} unverified · {} not generated</p>",
+                ok, linked, bad, stale, unv, not_gen
             );
         }
     }
@@ -1188,6 +1192,18 @@ pub fn render(store: &Store, gs: &GenSettings) -> String {
                     list(&children)
                 );
             }
+            if !c.code.is_empty() {
+                let paths: Vec<String> = c
+                    .code
+                    .iter()
+                    .map(|p| format!("<code>{}</code>", esc(p)))
+                    .collect();
+                let _ = write!(
+                    body,
+                    "<p><span class=\"k\">code</span> {}</p>",
+                    list(&paths)
+                );
+            }
             let mut levels: Vec<String> = Vec::new();
             if let Some(parent) = c.breadcrumb.iter().rev().nth(1) {
                 if let Some(l) = level_link(store, &parent.id) {
@@ -1208,7 +1224,8 @@ pub fn render(store: &Store, gs: &GenSettings) -> String {
             }
         }
         // Aggregate verification over the entity's requirements: any failing reads
-        // red, any stale amber, all verified green, none generated gray.
+        // red, any stale amber, all verified green, all verified or linked blue,
+        // anything else gray.
         let agg = {
             let statuses: Vec<&str> = refs
                 .iter()
@@ -1220,6 +1237,10 @@ pub fn render(store: &Store, gs: &GenSettings) -> String {
                 "agg-stale"
             } else if !statuses.is_empty() && statuses.iter().all(|s| *s == "verified") {
                 "agg-ok"
+            } else if !statuses.is_empty()
+                && statuses.iter().all(|s| matches!(*s, "verified" | "linked"))
+            {
+                "agg-link"
             } else {
                 "agg-none"
             }
@@ -1246,6 +1267,12 @@ pub fn render(store: &Store, gs: &GenSettings) -> String {
         if let Some(v) = vmap.get(id) {
             let status = v["status"].as_str().unwrap_or("missing");
             let mut line = vchip(status);
+            if status == "linked" {
+                for file in v["files"].as_array().into_iter().flatten() {
+                    let file = file.as_str().unwrap_or_default();
+                    let _ = write!(line, " <span class=\"q\">{}</span>", esc(file));
+                }
+            }
             if let Some(k) = v["kind"].as_str() {
                 let _ = write!(line, " <span class=\"k\">{}</span>", esc(k));
             }

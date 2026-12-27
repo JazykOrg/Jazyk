@@ -208,15 +208,11 @@ fn sync_docs_dirty_moved_removed() {
         d2[0].dirty_sections,
         vec!["/t/beta".to_string(), "/t/bunch".to_string()]
     );
-    // Beta's quote no longer locates -> a proposal for the align session (the section
-    // was edited in place, so it has a candidate); Alpha's references were rewritten.
-    assert!(!d2[0].stale_anchors.contains(&"req:t-2".to_string()));
-    assert!(s
-        .status
-        .alignment
-        .iter()
-        .any(|b| b.doc == "t.md" && b.proposals.iter().any(|p| p.anchor == "req:t-2")));
-    assert!(s.status.has_change(CHANGE_ALIGNMENT_PENDING, "t.md"));
+    // Beta's quote no longer locates, but the section was edited in place: the anchor
+    // stays and is stale there. Alpha's references were rewritten.
+    assert!(d2[0].stale_anchors.contains(&"req:t-2".to_string()));
+    assert!(s.status.alignment.iter().all(|b| b.proposals.is_empty()));
+    assert!(!s.status.has_change(CHANGE_ALIGNMENT_PENDING, "t.md"));
     assert!(!d2[0].stale_anchors.contains(&"req:t-1".to_string()));
     assert_eq!(
         s.graph.requirements["req:t-1"]
@@ -247,25 +243,29 @@ fn sync_docs_numbers_one_generation_without_duplicate_record_ids() {
             .map(|(d, t)| (d.to_string(), (hash_hex(t), crate::md::parse_sections(t))))
             .collect()
     };
-    let t1 = "# T\n\n## Beta\nbeta body\n";
+    let t1 = format!("# T\n\n## Cart\n{CART}\n");
     let u1 = "# U\nunder body\n";
-    s.sync_docs(&parse(&[("t.md", t1), ("u.md", u1)]));
+    s.sync_docs(&parse(&[("t.md", &t1), ("u.md", u1)]));
     s.graph.requirements.insert(
         "req:t-1".into(),
-        Requirement {
-            statement: "The B betas.".into(),
-            sources: vec![mention("t.md", "/t/beta", "beta body")],
-            ..Default::default()
-        },
+        req_at(
+            "t.md",
+            "/t/cart",
+            "A cart may hold up to fifty items at once.",
+        ),
     );
-    // Beta is edited in place: its anchor becomes a pending proposal.
-    let t2 = "# T\n\n## Beta\nbeta CHANGED body\n";
-    s.sync_docs(&parse(&[("t.md", t2), ("u.md", u1)]));
+    // Cart is renamed and edited, and two sections say its sentence now: its anchor becomes a
+    // pending proposal.
+    let t2 = format!(
+        "# T\n\n## Basket\n{}\n\n## Limits\nA cart may hold up to seventy items at once.\n",
+        CART.replace("fifty", "sixty")
+    );
+    s.sync_docs(&parse(&[("t.md", &t2), ("u.md", u1)]));
     assert!(s.status.has_change(CHANGE_ALIGNMENT_PENDING, "t.md"));
     // Another document's edit opens no proposal: its section records and the
     // standing alignment record share one generation.
     let u2 = "# U\nunder body, revised\n";
-    s.sync_docs(&parse(&[("t.md", t2), ("u.md", u2)]));
+    s.sync_docs(&parse(&[("t.md", &t2), ("u.md", u2)]));
     let generation = s.status.generation;
     let here: Vec<&ChangeRecord> = s
         .status
@@ -279,8 +279,9 @@ fn sync_docs_numbers_one_generation_without_duplicate_record_ids() {
     assert_eq!(ids.len(), s.status.changes.len(), "{:?}", s.status.changes);
 }
 
-// A moved-and-edited section yields proposals, not stale anchors; the block persists
-// with the graph and the anchor survives the sweep until the session decides.
+// A moved-and-edited section whose sentences two places say now yields proposals, not stale
+// anchors; the block persists with the graph and the anchor survives the sweep until the
+// session decides.
 #[test]
 fn sync_docs_proposes_for_a_moved_and_edited_section_and_gc_waits() {
     let mut s = Store {
@@ -316,9 +317,11 @@ fn sync_docs_proposes_for_a_moved_and_edited_section_and_gc_waits() {
     );
 
     let v2 = format!(
-        "# T\nintro\n\n## Orders\n{}\n\n## Basket\n{}\n",
+        "# T\nintro\n\n## Orders\n{}\n\n## Basket\n{}\n\n## Summary\n{}\n",
         ORDERS,
         CART.replace("fifty", "sixty")
+            .replace("Items stay until", "Items remain until"),
+        "Items wait until checkout. A cart may hold up to sixty items."
     );
     let mut parsed2 = BTreeMap::new();
     parsed2.insert(
@@ -327,7 +330,7 @@ fn sync_docs_proposes_for_a_moved_and_edited_section_and_gc_waits() {
     );
     let d2 = s.sync_docs(&parsed2);
     assert_eq!(d2.len(), 1);
-    assert_eq!(d2[0].dirty_sections, vec!["/t/basket".to_string()]);
+    assert_eq!(d2[0].dirty_sections, ["/t/basket", "/t/summary"]);
     assert!(d2[0].stale_anchors.is_empty(), "{:?}", d2[0].stale_anchors);
     let block = s
         .status
@@ -369,6 +372,38 @@ fn sync_docs_proposes_for_a_moved_and_edited_section_and_gc_waits() {
     assert_eq!(s.graph.entities["ent:a"].mentions.len(), 1);
 }
 
+// A mention that repeats a requirement's sentence with other line breaks is the same one, so
+// it follows the requirement and asks for no placement of its own.
+// Mirrors docs/compiler/model.md#provenance.
+#[test]
+fn a_mention_with_other_line_breaks_follows_its_requirement() {
+    let mut s = Store {
+        out: tmp(),
+        ..Default::default()
+    };
+    let text = |title: &str, stay: &str, more: &str| {
+        let cart = CART.replace("Items stay until", stay);
+        format!("# T\nintro\n\n## Orders\n{ORDERS}\n\n## {title}\n{cart}\n{more}")
+    };
+    let parsed = |text: String| {
+        let sections = crate::md::parse_sections(&text);
+        BTreeMap::from([("t.md".to_string(), (hash_hex(&text), sections))])
+    };
+    s.sync_docs(&parsed(text("Cart", "Items stay until", "")));
+    let holder = Entity {
+        mentions: vec![mention("t.md", "/t/cart", "Items stay\nuntil checkout.")],
+        ..entity("A")
+    };
+    s.graph.entities.insert("ent:a".into(), holder);
+    let stays = req_at("t.md", "/t/cart", "Items stay until checkout.");
+    s.graph.requirements.insert("req:t-1".into(), stays);
+    let twice = "\n## Summary\nItems wait until checkout.\n";
+    s.sync_docs(&parsed(text("Basket", "Items remain until", twice)));
+    let block = &s.status.alignment[0];
+    let anchors: Vec<&str> = block.proposals.iter().map(|p| p.anchor.as_str()).collect();
+    assert_eq!(anchors, ["req:t-1"]);
+}
+
 // place_anchor moves the source; reevaluate lists it as a stale anchor on the
 // target document; a commit naming it pays the debt. orphan_anchor leaves the
 // anchor where it was, and the decided proposals clear the block.
@@ -378,7 +413,11 @@ fn place_and_orphan_anchor_apply_and_clear_the_block() {
         out: tmp(),
         ..Default::default()
     };
-    let v1 = format!("# T\nintro\n\n## Cart\n{}\n", CART);
+    // The notes say one sentence too, and the summary says the others in other words, so where
+    // each went is a question.
+    let notes = "\n## Notes\nItems stay until checkout.\n";
+    let summary = "\n## Summary\nA cart may hold up to seventy items. The cart holds what a customer intends to buy.\n";
+    let v1 = format!("# T\nintro\n\n## Cart\n{CART}\n{notes}");
     let mut parsed = BTreeMap::new();
     parsed.insert(
         "t.md".to_string(),
@@ -414,8 +453,9 @@ fn place_and_orphan_anchor_apply_and_clear_the_block() {
         ),
     );
     let v2 = format!(
-        "# T\nintro\n\n## Basket\n{}\n",
+        "# T\nintro\n\n## Basket\n{}\n{notes}{summary}",
         CART.replace("fifty", "sixty")
+            .replace("holds items", "holds the items")
     );
     let mut parsed2 = BTreeMap::new();
     parsed2.insert(
@@ -424,6 +464,7 @@ fn place_and_orphan_anchor_apply_and_clear_the_block() {
     );
     s.sync_docs(&parsed2);
     assert_eq!(s.status.alignment.len(), 1);
+    assert_eq!(s.pending_placements().count(), 3);
     assert!(s.status.has_change(CHANGE_ALIGNMENT_PENDING, "t.md"));
 
     let align_item = WorkItem {
@@ -682,6 +723,7 @@ fn pending_alignment_survives_a_canonical_transfer_and_a_second_edit() {
     let after = before
         .replace("## Rule", "## Handling")
         .replace("stale tickets", "expired tickets");
+    let after = format!("{after}\n\n## Summary\n\nThe queue rejects old tickets.");
     let parse = |text: &str| {
         BTreeMap::from([(
             "docs/main.md".into(),
@@ -797,6 +839,7 @@ fn pending_alignment_tracks_a_matched_destination_across_files() {
         req_at("source.md", "/reference/rule", quote),
     );
     let edited = body.replace("stale tickets", "expired tickets");
+    let edited = format!("{edited}\n\n## Summary\n\nThe queue rejects old tickets.");
     store.sync_docs(&docs(
         "# Reference",
         &format!("# Guide\n\n## Handling\n\n{edited}"),
@@ -1062,6 +1105,198 @@ fn an_added_line_rides_the_record_and_gates_the_covered_claim() {
     .is_empty());
 }
 
+// Somebody discards what a run wrote under `.jazyk/` and keeps the document: git takes the
+// source record back, and the local hash of the document stays. The edit is unread again, and
+// nothing else is.
+// Mirrors docs/compiler/graph.md#storage-layout.
+#[test]
+fn a_source_record_taken_back_is_unread_again() {
+    let parse = |text: &str| {
+        let sections = crate::md::parse_sections(text);
+        BTreeMap::from([("t.md".to_string(), (hash_hex(text), sections))])
+    };
+    let (before, after) = (
+        "# T\n\nA Cart holds items.\n\n## Page\n\nIt lists the items.\n",
+        "# T\n\nA Cart holds ten items.\n\n## Page\n\nIt lists the items.\n",
+    );
+    let mut s = Store {
+        out: own_dir("taken-back"),
+        ..Default::default()
+    };
+    s.sync_docs(&parse(before));
+    let covered = |section: &str| Op::SetCoverage {
+        doc: "t.md".into(),
+        section: section.into(),
+        state: "non-normative".into(),
+        note: Some("a fixture".into()),
+    };
+    let marks = vec![covered("/t"), covered("/t/page")];
+    assert_eq!(s.apply(marks, &session()).applied, 2);
+    let record = crate::layout::source_file(&s.out, "t.md");
+    let committed = crate::vfs::read(&record).unwrap();
+
+    let dirty = |s: &mut Store| -> Vec<String> {
+        let docs = s.sync_docs(&parse(after)).into_iter();
+        docs.flat_map(|d| d.dirty_sections).collect()
+    };
+    assert_eq!(dirty(&mut s), ["/t"]);
+    assert!(
+        dirty(&mut Store::load(&s.out)).is_empty(),
+        "it is on record"
+    );
+
+    crate::vfs::write(&record, committed).unwrap();
+    let mut again = Store::load(&s.out);
+    assert_eq!(again.docs["t.md"].coverage.len(), 2, "it reads as covered");
+    assert_eq!(dirty(&mut again), ["/t"]);
+    let saved = Store::load(&s.out);
+    let read: Vec<&String> = saved.docs["t.md"].coverage.keys().collect();
+    assert_eq!(read, ["/t/page"]);
+    crate::vfs::remove_dir_all(s.out).unwrap();
+}
+
+// A project that an older version compiled has no record of its fenced blocks. Their text
+// stands in the sections that hold them, so a new version asks nobody to read them again,
+// also not when another part of the document changes.
+// Mirrors docs/compiler/graph.md#storage-layout and alignment.md#phases.
+#[test]
+fn a_record_without_its_code_blocks_is_no_change() {
+    let parse = |text: &str| {
+        let sections = crate::md::parse_sections(text);
+        BTreeMap::from([("t.md".to_string(), (hash_hex(text), sections))])
+    };
+    let text = "# T\n\nThe files are:\n\n```\na.md\nb.md\n```\n\n## Page\n\nIt lists the items.\n";
+    let mut s = Store {
+        out: own_dir("no-block-record"),
+        ..Default::default()
+    };
+    s.sync_docs(&parse(text));
+    s.status.changes.clear();
+    let mark = Coverage {
+        state: "covered".into(),
+        note: None,
+        claimed_by: Some("g1".into()),
+    };
+    let record = s.docs.get_mut("t.md").unwrap();
+    assert!(record.sections.remove("/t/code-block-1").is_some());
+    for section in ["/t", "/t/page"] {
+        record.coverage.insert(section.into(), mark.clone());
+    }
+    let dirty = |s: &Store, text: &str| -> Vec<String> {
+        let mut now = s.clone();
+        let found = now.sync_docs_in_memory(&parse(text));
+        found.into_iter().flat_map(|d| d.dirty_sections).collect()
+    };
+    assert!(s.changed_docs(&parse(text)).is_empty());
+    let page = text.replace("lists the items", "lists ten items");
+    assert_eq!(dirty(&s, &page), ["/t/page"]);
+    let files = text.replace("b.md", "c.md");
+    assert_eq!(dirty(&s, &files), ["/t", "/t/code-block-1"]);
+}
+
+// A paragraph wrapped anew says what it said. So the record holds the sentence an edit
+// changed, wherever its lines break, and the gate asks for that sentence alone.
+// Mirrors docs/compiler/goals/reconcile-section.md#created-when.
+#[test]
+fn a_wrapped_paragraph_is_compared_by_its_sentences() {
+    use crate::goals::GoalKind;
+    use serde_json::json;
+
+    let parse = |text: &str| {
+        let sections = crate::md::parse_sections(text);
+        BTreeMap::from([("t.md".to_string(), (hash_hex(text), sections))])
+    };
+    let before = "# T\n\nThe agenda lists every event of the day.\nIt opens with the first one. A day without\nevents says so.\n";
+    let wrapped = "# T\n\nThe agenda lists every event of the day. It opens\nwith the first one. A day without events says so.\n";
+    let after = "# T\n\nThe agenda lists every event of the day. It\nopens with the next one. A day without events\nsays so.\n";
+    let edited = |to: &str| {
+        let mut s = Store {
+            out: own_dir("wrapped"),
+            ..Default::default()
+        };
+        s.sync_docs(&parse(before));
+        s.sync_docs(&parse(to));
+        s
+    };
+    let record = |s: &Store| {
+        let mut changes = s.status.changes.iter().map(|c| &c.detail);
+        changes.find(|d| !d["previous"].is_null()).cloned()
+    };
+    assert_eq!(record(&edited(wrapped)), None);
+
+    let mut s = edited(after);
+    let changed = "It opens with the next one.";
+    let kept = "The agenda lists every event of the day.";
+    let record = record(&s).unwrap();
+    assert_eq!(record["addedSentences"], json!([changed]), "{record}");
+    assert_eq!(
+        record["addedLines"],
+        json!([
+            "The agenda lists every event of the day. It",
+            "opens with the next one. A day without events"
+        ])
+    );
+    assert_eq!(
+        record["removedLines"],
+        json!(["It opens with the first one. A day without"])
+    );
+
+    let requirement = |quote: &str| Requirement {
+        statement: quote.into(),
+        sources: vec![mention("t.md", "/t", quote)],
+        ..Default::default()
+    };
+    let quoting = |quote: &str| Op::CreateRequirement {
+        id: "req:t-9".into(),
+        requirement: requirement(quote),
+    };
+    let covered = |note: Option<&str>| Op::SetCoverage {
+        doc: "t.md".into(),
+        section: "/t".into(),
+        state: "covered".into(),
+        note: note.map(String::from),
+    };
+    let refusals = |s: &Store, staged: &[Op]| -> Vec<String> {
+        let found = crate::goals::ReconcileSection.gates(s, staged).into_iter();
+        found
+            .filter(|v| v.rule == "added-line-unaccounted")
+            .map(|v| v.message)
+            .collect()
+    };
+    s.graph
+        .requirements
+        .insert("req:t-1".into(), requirement(kept));
+    let refused = refusals(&s, &[covered(None)]);
+    assert_eq!(refused.len(), 1, "{refused:?}");
+    assert!(refused[0].contains(changed), "{refused:?}");
+    assert!(!refused[0].contains("The agenda lists"), "{refused:?}");
+    // A clause of the sentence is about it, and so is a note that repeats it.
+    let clause = [quoting("opens with the next one"), covered(None)];
+    assert!(refusals(&s, &clause).is_empty());
+    let note = Some("\"It opens with the next one\" restates the order.");
+    assert!(refusals(&s, &[covered(note)]).is_empty());
+    let beside = [quoting("A day without events says so."), covered(None)];
+    assert_eq!(refusals(&s, &beside), refused);
+    // A quote on record that holds the sentence whole has said it already.
+    let whole = format!("{kept} {changed}");
+    s.graph
+        .requirements
+        .insert("req:t-2".into(), requirement(&whole));
+    assert!(refusals(&s, &[covered(None)]).is_empty());
+    s.graph.requirements.remove("req:t-2");
+
+    // A record of an older version has lines alone, and each stands for a sentence.
+    for c in &mut s.status.changes {
+        if let Some(detail) = c.detail.as_object_mut() {
+            detail.remove("addedSentences");
+        }
+    }
+    let refused = refusals(&s, &[covered(None)]);
+    let line = "opens with the next one. A day without events";
+    assert!(refused[0].contains(line), "{refused:?}");
+    crate::vfs::remove_dir_all(s.out).unwrap();
+}
+
 #[test]
 fn fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate() {
     use crate::goals::{GoalKind, ReconcileSection};
@@ -1321,9 +1556,9 @@ fn diagram_dirt_keeps_its_own_coverage_gate() {
     let mut s = Store::default();
     s.sync_docs_in_memory(&parse(before));
     s.sync_docs_in_memory(&parse(after));
-    assert!(crate::goals::section_added_lines(&s, doc, parent).is_empty());
+    assert!(crate::goals::section_added_sentences(&s, doc, parent).is_empty());
     assert_eq!(
-        crate::goals::section_added_lines(&s, doc, diagram),
+        crate::goals::section_added_sentences(&s, doc, diagram),
         vec![arrow]
     );
     let board = crate::board::Board::derive_for_selection(

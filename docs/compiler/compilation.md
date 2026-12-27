@@ -18,12 +18,12 @@ The compiler runs builds that reconcile a document set and bring its graph, diag
 ```
 parse all documents → align section trees against sources/ → compute the work (change records, in memory)
   → derive the board: "compile: N goals (k reconcile-section, ...), b blocked"
-  → sessions, one batch at a time, highest ready tier first:
+  → sessions, one batch each, earliest ready tier first, newest evidence first:
       tier 0  place-anchors        (a document's alignment proposals)
       tier 1  reconcile-section    (link levels, roots first)
       tier 2  rejudge-pair, review-entity, retrace, conform-instance
       tier 3  diagram-coverage (review and author diagrams)
-      tier 4  derive-criteria, bind, generate, verify   (ratify and answer wait on a human)
+      tier 4  derive-criteria, bind, generate, verify   (once generation is released)
     every commit recomputes derived data and decisions, re-derives the board
     GC bursts fire as cones quiet: declare-edges, dedupe-candidates, curate-view,
       split-view, abstract-entity
@@ -37,14 +37,14 @@ empty graph, so every section is dirty. A rebuild with no changes derives zero g
 makes zero LLM calls.
 
 - Parse and align. [Parsing](./parsing.md) produces section trees;
-  [alignment](./alignment.md) applies exact moves mechanically and proposes the rest.
+  [alignment](./alignment.md) applies what is certain mechanically and proposes the rest.
   The [dirty set](./reconciler.md#dirty-set) is computed as change records in memory
   ([what needs building](./graph.md#what-needs-building)); nothing about it is
   written.
 - Derive the board. The terminal prints the summary first
   ([`jazyk compile`](../frontends/cli.md#jazyk-compile)). E.g.:
   `compile: 27 goals (12 reconcile-section, 9 rejudge-pair, 6 retrace), 3 blocked`.
-- Sessions. The [scheduler](./reconciler.md#scheduling) takes the highest ready tier,
+- Sessions. The [scheduler](./reconciler.md#scheduling) takes the earliest ready tier,
   groups goals by locality, fills one batch under the context budget, and runs one
   [session](./sessions.md) for it. The session sees exactly the batch's goals, the
   loaded graph for their locality, and one summary line for the rest. Write tools stage
@@ -61,6 +61,13 @@ makes zero LLM calls.
   under is a cycle (the commit left the finding behind it true); the second cycle in one
   build parks the goal ([parked and failed](./reconciler.md#parked-and-failed)), so one
   goal never spends the build cap.
+- Text saved while the build runs. In `manual` mode the build leaves it to the next one,
+  because [nobody asked for it](./control-plane.md#compiling-needs-no-approval) yet, and names the
+  documents. A document can be half written at that moment. The sections of the
+  document that did not change are still read. When the new text leaves
+  [anchors to place](./goals/place-anchors.md), the whole document waits for the next build,
+  because its sections are read once the anchors have a place. In `auto` mode the running build
+  takes it in.
 - The tail. When no goal is ready or a budget is spent, the [checks](#checks) run, the
   [requirements documents](../consumers/docsgen.md) regenerate, and the
   [verdict](#convergence) lands in `local/build.yaml`. The tail needs no model.
@@ -80,7 +87,7 @@ each other and beside agents; commits are the only synchronization
 ## Selected builds
 
 A build can carry a selection: the part of one document set it runs. A selection is a
-list of items, each a project-relative path with optional lines:
+list of items, each a project-relative path that can name a part of its document:
 
 - A document path selects every section of the document.
 - A folder path selects every document of the set under it, at path boundaries.
@@ -89,18 +96,36 @@ list of items, each a project-relative path with optional lines:
   to the next heading. A range inside a fenced block selects the section that holds
   the block. Selecting part of a section selects the whole section: the section is the
   unit a session reconciles.
+- A document path with `section`, a section reference, selects that section and every
+  section under it. With `alone: true` it leaves out the ones under it. With `only`, a list of
+  sentences, it asks for [a part of the section](./goals/reconcile-section.md#a-part-of-a-section)
+  when that is long and nobody has read it.
 
 E.g.:
 
 ```json
-[{"path": "docs/orders.md"}, {"path": "docs/billing.md", "lines": [12, 40]}, {"path": "docs/api"}]
+[{"path": "docs/orders.md"}, {"path": "docs/billing.md", "lines": [12, 40]},
+ {"path": "docs/billing.md", "section": "/billing/refunds"}, {"path": "docs/api"}]
 ```
+
+The command line and an agent write an item as text: `docs/orders.md`,
+`docs/billing.md:12-40`, `docs/billing.md#/billing/refunds`. The word `change` stands for the
+sections of the set that [the change](./trace.md#what-changed) touched. Of the
+[text committed before it](./trace.md#waiting-text) it takes only what a link that the change
+recorded or confirmed stands on. The sections under them stay outside unless the change
+touched them too, so a new sentence under the title of a document does not select the whole
+document. A PlantUML block that the change added or edited is a section of its own and comes
+with the one that holds it. In a conversation it asks for the sentences of the change alone
+where a long section is unread. A build reads the section. A document or a folder with that name
+comes first. A change that touched no section of the set selects nothing.
 
 The whole set still parses and aligns, and the dirty set lands for every document
 ([dirty set](./reconciler.md#dirty-set)). Only goal execution narrows. A goal is in the
 selection when its target lies in the selected sections or on a node anchored there:
 
-- `place-anchors` on a document with a selected section.
+- `place-anchors` on a document with a selected section, or with a proposal for a fact that
+  stands in one. The sentence of such a fact went to another document, and the section cannot
+  be read before somebody says where the fact belongs.
 - `reconcile-section` on a selected section.
 - A goal on a node anchored in a selected section: a requirement whose `source` points
   into one, an entity with a mention in one, a criterion of such a requirement, and a
@@ -119,6 +144,7 @@ work stays open. Its report carries `selection` with the items and the counts of
 selected goals resolved and remaining.
 
 A selection takes effect in [`jazyk compile --select`](../frontends/cli.md#jazyk-compile),
+in the [goal loop of a conversation](../frontends/mcp.md#a-part-of-the-documents),
 in compile and workflow jobs ([selected builds](../frontends/gui.md#selected-builds)), and
 in the selected board the editor reads before it runs one.
 
@@ -181,7 +207,9 @@ journals its own generation, so the root of every ripple is itself a generation
   sentence, and the mention it adds to each entity it names is the quote they
   confirmed, so a `dual-write` commit writes each touched entity's review decision with
   its new fact hash and opens no `review-entity`; an answer whose chosen option carries a suggested edit lands the
-  same way (journal entry `answer` with the prose edit). A revised statement still
+  same way (journal entry `answer` with the prose edit). An accepted
+  [suggestion](./model/diagnostic.md#suggestions) without `facts` is an edit of the
+  prose alone. A revised statement still
   owes its judgment against other
   requirements: its pair decisions no longer match its statement, so `rejudge-pair`
   derives per neighbor ([pairs](./reconciler.md#pairs)). A deletion leaves dangling
@@ -244,6 +272,10 @@ re-ask a question a person already answered. Sessions never see them: an empty f
 no section to schedule, and a link only feeds levels, so both are invisible to the model.
 Every check run journals a `checks` entry under its own generation.
 
+A commit that [takes in a part](./graph.md#the-documents-a-commit-takes-in) runs them too. It
+files and settles only the findings about what it wrote: about a node it changed, or about a
+section or a document it took in. The others wait for the run at the end of the work.
+
 - Coverage: `suspicious-non-normative` for a `non-normative` section whose text
   still looks normative ([coverage](#coverage)). Unprocessed sections are pending
   compiler work, not document diagnostics.
@@ -251,22 +283,32 @@ Every check run journals a `checks` entry under its own generation.
 - `failing-binding`: a ledger row whose implementing files exist and whose tests fail,
   the deliverable contradicting the statement, or whose criterion tests stay red after
   a generation over the current facts ([what the verdict means](../consumers/bind.md#what-the-verdict-means)).
-- Criteria: `criterion-missing` for a requirement with no
-  [criterion](./model/criterion.md), `warning` when the set has a nonempty `source`
-  (binding waits on it) and `info` otherwise; `criterion-restates` for a
+- Criteria: `criterion-missing` for a requirement that has no
+  [criterion](./model/criterion.md) while its binding waits for one: the set has a
+  nonempty `source`, the generate [release](./control-plane.md#the-generate-release)
+  covers it, and no [link settles it](./trace.md#what-a-link-settles). Before the release
+  the waiting `derive-criteria` goal says the same, and a set without `source` binds
+  nothing. A finding for every requirement once added 51 files to a compile of twelve
+  sections. One that is on file stays while the requirement has no criterion, also when
+  the release is over. Two agents once read that it no longer holds, although nobody had
+  written a criterion, and the next release would have filed it again.
+  `criterion-restates` for a
   criterion whose normalized text equals its requirement's statement;
   `criteria-conflict` (`warning`) for two criteria about one entity whose `given` and
   `when` are the same and whose `then` differ: the same situation observed two ways is
   a contradiction written into the evidence, most often a stated example that disagrees
   with its rule ([criteria skill](./skills/criteria.md)). The check reads the split
   fields only, never the free-text statement. None of these holds the verdict: criteria
-  gate the ledger tier, not compile ([tiers](./reconciler.md#tiers)).
+  serve the ledger work and are written with it
+  ([`derive-criteria`](./goals/derive-criteria.md#created-when)).
 - `unused-entity`: an entity with no requirements and no children: a grouping that
   holds children is used as their container, so an area a front door names and never
   states a rule about draws no warning. `unreachable-entity`: an entity not
   reachable from the declared [roots](./project-settings.md#roots) over relationships,
   shared requirements, and containment (a child through its `parent` and back), so a
-  level under a grouping is as reachable as the grouping.
+  level under a grouping is as reachable as the grouping. It opens only once every section of
+  the set is read, because an unread one can hold the tie. One that stands stays until the
+  entity is reachable.
 - `unstable-extraction`: a natural key deleted and recreated across recent builds
   ([flip detection](./reconciler.md#flip-detection)).
 - `duplicate-requirement`, the mechanical part: near-identical statements on one
@@ -347,15 +389,31 @@ The build runs deterministic checks before deriving its verdict. The checks reco
 findings as diagnostics, and unprocessed sections remain reconciliation work.
 Idempotent upserts leave unchanged conclusions in place without opening another cascade.
 
-The verdict in `local/build.yaml` is `verdict: {state, open, failed, blocked, optional}`:
+The verdict in `local/build.yaml` is
+`verdict: {state, open, backlog, failed, blocked, optional}`:
 
-- `converged` when no open or failed mandatory goal of either class remains. The counts ride with it: `blocked` (goals waiting on a human:
-  unanswered prompts, ratification proposals, gated releases) and `optional` (standing
-  advice). Printed as `converged, 2 blocked, 1 optional advised`.
+- `converged` when the graph reflects the documents and nothing failed: no extraction
+  goal ([tiers](./reconciler.md#tiers) 0 and 1) is open or parked, and no mandatory goal of
+  either class failed. The counts ride with it: `backlog`, `blocked` (goals waiting on a
+  human: unanswered prompts, ratification proposals, gated ledger work), and
+  `optional` (standing advice). Printed as
+  `converged, 12 backlog, 2 blocked, 1 optional advised`.
 - `incomplete` otherwise, with `open` (open mandatory goals, those this build parked
-  included), `failed` (open `goal-failed` diagnostics on mandatory work), `blocked`,
-  and `optional`. Printed as
-  `incomplete: 3 open, 1 failed, 2 blocked, 5 optional advised`.
+  included, and the unread sections below), `backlog`, `failed` (open `goal-failed`
+  diagnostics on mandatory work), `blocked`, and `optional`. Printed as
+  `incomplete: 15 open (12 backlog), 1 failed, 2 blocked, 5 optional advised`.
+
+A changed section is unread until a batch has read it. The verdict and the
+counts of the board carry it under `open`, never under `blocked`, because the graph does not
+reflect it. It counts whether somebody
+[asked for it](./control-plane.md#compiling-needs-no-approval) or not. An agent asked
+to compile a project once read `converged, 12 blocked` and "the graph reflects
+the docs". It stopped, and none of the twelve sections had been read.
+
+The backlog is the part of `open` that is not extraction: judgment, diagram reviews,
+restructuring over a hard limit, and released ledger work. A build works through it like
+any other goal, after extraction. What a bounded build leaves stays open for the next
+one. A backlog of zero is not printed.
 
 A build whose verdict write is refused ([concurrency](./graph.md#concurrency)) reports
 `unsaved` with the reason and is not converged, whatever its verdict: the verdict never
@@ -364,8 +422,9 @@ reached `local/build.yaml`. Printed as
 
 A mandatory [fan-out](./reconciler.md#fan-out) goal
 ([`abstract-entity`](./goals/abstract-entity.md) on a node, or on `scope:<scope>` for
-the top level) open or failed blocks `converged`: it is a mandatory GC goal, and the rule
-above already counts it. An optional fan-out goal rides under `optional`. A level a
+the top level) counts in the backlog while it is open and holds `converged` once it
+failed: it is a mandatory GC goal, and the rules above already count it. An optional
+fan-out goal rides under `optional`. A level a
 session declared genuinely flat carries a `goal-failed` diagnostic until a human bumps
 the node's limit ([per-node bumps](./graph.md#per-node-bumps)), resolves the diagnostic,
 or the level changes again ([parked and failed](./reconciler.md#parked-and-failed)), so
@@ -382,7 +441,7 @@ Work still open when the cap runs out stays open: the verdict counts it, the bui
 file keeps what it parked, and the next build derives the same work and resumes it
 ([a build's progress](./graph.md#a-builds-progress)). A session that exhausts its
 round budget without meeting its gate leaves its goals open, so the verdict counts them;
-a build that stopped halfway is never reported as converged.
+a build that stopped before extraction finished is never reported as converged.
 
 The verdict speaks to work completion, never to document health: a graph can converge
 with open `error` diagnostics standing. So the verdict never travels alone. Open

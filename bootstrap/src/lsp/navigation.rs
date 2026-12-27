@@ -128,6 +128,10 @@ impl Lsp {
                 card.children.len()
             ));
         }
+        if !card.code.is_empty() {
+            let paths: Vec<String> = card.code.iter().map(|p| format!("`{}`", p)).collect();
+            s.push_str(&format!("\n\nCode: {}", paths.join(", ")));
+        }
         // The long reads: the card, the requirements document, the level page of the
         // parent's level (only when the parent has one, as its context view says).
         let mut links = vec![
@@ -280,14 +284,16 @@ impl Lsp {
             return json!({"contents": {"kind": "markdown", "value": cards.join("\n\n---\n\n")},
                 "range": self.range((line, 0, line, len))});
         }
+        // A linked heading can name an entity too: the links follow its card.
+        let linked = self.link_card(&doc, line, ch);
         if let Some((id, _)) = self.entity_at(&doc, line, ch) {
             let Some(mut value) = self.entity_card_short(&id) else {
                 return Value::Null;
             };
             let vmap = crate::verify::status_map(&self.store, &self.gen);
             let refs = self.store.requirements_referencing(&id);
-            // Only requirements the ledger holds a row for count: a project that
-            // never generated shows no verification line at all.
+            // Only requirements with a ledger row or a link count: a project that has
+            // neither shows no verification line at all.
             let statuses: Vec<&str> = refs
                 .iter()
                 .filter_map(|r| vmap.get(r).and_then(|v| v["status"].as_str()))
@@ -295,6 +301,7 @@ impl Lsp {
                 .collect();
             if !statuses.is_empty() {
                 let ok = statuses.iter().filter(|s| **s == "verified").count();
+                let settled = statuses.iter().filter(|s| **s == "linked").count();
                 let bad = statuses.iter().filter(|s| **s == "failing").count();
                 let stale = statuses.iter().filter(|s| s.starts_with("stale")).count();
                 value.push_str(&format!(
@@ -304,6 +311,12 @@ impl Lsp {
                     bad,
                     stale
                 ));
+                if settled > 0 {
+                    value.push_str(&format!(", {} linked", settled));
+                }
+            }
+            if let Some((links, _)) = linked {
+                value.push_str(&format!("\n\n---\n\n{}", links));
             }
             return json!({ "contents": { "kind": "markdown", "value": value } });
         }
@@ -326,7 +339,11 @@ impl Lsp {
             }
             return hover;
         }
-        Value::Null
+        match linked {
+            Some((links, range)) => json!({"contents": {"kind": "markdown", "value": links},
+                "range": self.range(range)}),
+            None => Value::Null,
+        }
     }
 
     // The requirement card: the requirement, the code, and the test, each linked, with
@@ -352,11 +369,11 @@ impl Lsp {
             }
         }
         let ledger = crate::gen::Ledger::load(&self.out);
+        let settled = crate::trace::settled(&self.store, &self.gen);
+        let link = settled.get(rid);
         let row = ledger.requirements.get(rid);
-        let (status, reason) = match row {
-            Some(row) => crate::verify::status_of(&self.store, rid, row, &self.gen),
-            None => ("missing".to_string(), "not-generated".to_string()),
-        };
+        let (status, reason) =
+            crate::verify::status_beside(&self.store, rid, row, &self.gen, &ledger, link);
         let mut s = String::new();
         // The smallest flow view listing this requirement sits above the card.
         if let Some(img) = self.flow_view_image(rid) {
@@ -456,6 +473,13 @@ impl Lsp {
                 code.push(format!("- [`{}`]({})", f, path_to_uri(&abs)));
             }
         }
+        // Without a row, or with one that names no file, the link says what carries it.
+        if let Some(link) = link.filter(|_| code.is_empty()) {
+            for f in &link.files {
+                let abs = self.gen.deliverable.join(f);
+                code.push(format!("- [`{}`]({})", f, path_to_uri(&abs)));
+            }
+        }
         if code.is_empty() {
             s.push_str("**code** · not generated\n\n");
         } else {
@@ -467,7 +491,10 @@ impl Lsp {
         // The test: the artifact at the line its name sits on, then the status.
         s.push_str("---\n\n");
         let Some(row) = row else {
-            s.push_str("**test** · not generated\n");
+            match link {
+                Some(link) => s.push_str(&self.linked_tests(link, &status, &reason)),
+                None => s.push_str("**test** · not generated\n"),
+            }
             return s;
         };
         let t = &row.test;
@@ -528,6 +555,37 @@ impl Lsp {
                 ev.split_whitespace().collect::<Vec<_>>().join(" ")
             ));
         }
+        s
+    }
+
+    // The test part of a card whose requirement a link settles: each test the link
+    // names with its last result. Mirrors docs/compiler/trace.md#what-a-link-settles.
+    fn linked_tests(&self, link: &crate::trace::Linked, status: &str, reason: &str) -> String {
+        let mut s = String::from("**test**\n\n");
+        for t in &link.tests {
+            let abs = self.gen.deliverable.join(&t.path);
+            let name = t.name.as_deref().unwrap_or_default();
+            let line = crate::vfs::read_to_string(&abs)
+                .ok()
+                .filter(|_| !name.is_empty())
+                .and_then(|text| text.lines().position(|l| l.contains(name)))
+                .map(|i| format!("#L{}", i + 1))
+                .unwrap_or_default();
+            s.push_str(&format!("- [`{}`]({}{})", t.path, path_to_uri(&abs), line));
+            if !name.is_empty() {
+                s.push_str(&format!(" · `{}`", name));
+            }
+            if let Some(result) = &t.result {
+                s.push_str(&format!(" · {}", result));
+            }
+            s.push('\n');
+        }
+        s.push_str(&format!(
+            "- {} {} · {}\n",
+            status_glyph(status),
+            status,
+            reason
+        ));
         s
     }
 
@@ -617,6 +675,7 @@ impl Lsp {
 fn word_glyph(word: &str) -> &'static str {
     match word {
         "verified" => "✓",
+        "linked" => "⇄",
         "failing" => "✗",
         "stale" => "↻",
         "question" => "?",
@@ -629,6 +688,7 @@ fn word_glyph(word: &str) -> &'static str {
 fn status_glyph(status: &str) -> &'static str {
     match status {
         "verified" => "✓",
+        "linked" => "⇄",
         "failing" => "✗",
         "unverified" => "○",
         s if s.starts_with("stale") => "↻",

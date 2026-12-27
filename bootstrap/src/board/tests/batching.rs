@@ -203,8 +203,9 @@ fn pair_batches_fill_across_node_localities() {
     // Two neighborhoods (x,y and p,q), one batch.
     let localities = b.localities(&s, &pairs);
     assert_eq!(localities.len(), 2, "{:?}", localities);
-    assert_eq!(b.batches.len(), 1, "{:?}", b.batches);
-    assert_eq!(b.batches[0].goals.len(), 2);
+    let judging: Vec<&Batch> = b.batches.iter().filter(|x| x.tier == Some(2)).collect();
+    assert_eq!(judging.len(), 1, "{:?}", b.batches);
+    assert_eq!(judging[0].goals.len(), 2);
 }
 
 // Criteria goals share batches, at most CRITERIA_GOALS_PER_BATCH to one, instead
@@ -235,7 +236,7 @@ fn criteria_goals_pack_up_to_the_cap() {
         gen_deliverable: Some("product".into()),
         ..Default::default()
     };
-    let b = Board::derive(&s, &proj, &control_auto());
+    let b = Board::derive(&s, &proj, &control_released());
     let criteria: Vec<&Goal> = b
         .goals
         .iter()
@@ -379,7 +380,7 @@ fn six_criteria_goals_pack_as_four_and_two() {
         gen_deliverable: Some("product".into()),
         ..Default::default()
     };
-    let b = Board::derive(&s, &proj, &control_auto());
+    let b = Board::derive(&s, &proj, &control_released());
     let per_batch: Vec<usize> = b
         .batches
         .iter()
@@ -719,10 +720,10 @@ fn two_documents_never_share_a_batch() {
         .filter(|g| g.kind == "reconcile-section")
         .collect();
     assert!(sections.len() >= 5, "{}", sections.len());
-    // No roots: documents are levels in path order, other.md before shop.md.
+    // The graph holds facts of shop.md, so it waits for no level.
     assert!(b.is_ready("g:reconcile-section:other.md#/other"));
-    assert!(!b.is_ready("g:reconcile-section:shop.md#/shop"));
-    for batch in &b.batches {
+    assert!(b.is_ready("g:reconcile-section:shop.md#/shop"));
+    for batch in b.batches.iter().filter(|x| x.tier == Some(1)) {
         let docs: BTreeSet<String> = batch
             .goals
             .iter()
@@ -732,6 +733,99 @@ fn two_documents_never_share_a_batch() {
         assert_eq!(docs.len(), 1, "{:?}", batch);
         assert!(batch.goals.len() <= 3, "{:?}", batch);
     }
+}
+
+// An agent in a conversation takes the documents of one edit in one batch while they are
+// small together. Mirrors docs/frontends/mcp.md#one-batch-for-an-edit.
+#[test]
+fn small_batches_of_a_conversation_join() {
+    // Read once and edited since, so no document waits for another one.
+    let store = |docs: &[(&str, String)]| {
+        let mut s = Store::default();
+        s.status.generation = 3;
+        for (doc, text) in docs {
+            let sections = crate::md::parse_sections(text);
+            let mut coverage = BTreeMap::new();
+            for (section, _) in sections.iter().filter(|(_, s)| s.kind != "code-block") {
+                let mark = Coverage {
+                    state: "covered".into(),
+                    note: None,
+                    claimed_by: Some("g1".into()),
+                };
+                coverage.insert(section.clone(), mark);
+                let place = format!("{doc}#{section}");
+                let kind = store::CHANGE_SECTION_DIRTY;
+                record(&mut s, 2, kind, &place, "section", json!({"changed": 1}));
+            }
+            let record = DocRecord {
+                content_hash: hash_hex(text),
+                sections,
+                coverage,
+            };
+            s.docs.insert(doc.to_string(), record);
+        }
+        s
+    };
+    let page = |n: usize| {
+        (0..n)
+            .map(|i| format!("Shelf {i} holds books.\n"))
+            .collect::<String>()
+    };
+    let joined = |s: &Store, held: &[&str]| {
+        let mut b = derive(s);
+        let apart: Vec<String> = b.batches.iter().map(|b| b.id.clone()).collect();
+        b.join_small(s, &held.iter().map(|id| id.to_string()).collect());
+        let batches = b.batches.iter().map(|b| (b.id.clone(), b.goals.len()));
+        (apart, batches.collect::<Vec<_>>(), b)
+    };
+    let docs = |sizes: &[usize]| -> Vec<(&'static str, String)> {
+        let names = ["a.md", "b.md", "c.md"].into_iter().zip(sizes);
+        names
+            .map(|(doc, n)| (doc, format!("# T\n\n{}", page(*n))))
+            .collect()
+    };
+    // The first batch keeps its id and says what it holds.
+    let (apart, batches, b) = joined(&store(&docs(&[12, 13, 15])), &[]);
+    assert_eq!(apart.len(), 3);
+    assert_eq!(batches, [(apart[0].clone(), 3)]);
+    assert_eq!(b.batches[0].locality, "doc a.md, doc b.md, doc c.md");
+    // One sentence too many, and the last document stays apart.
+    let (apart, batches, _) = joined(&store(&docs(&[12, 13, 16])), &[]);
+    assert_eq!(batches, [(apart[0].clone(), 2), (apart[2].clone(), 1)]);
+    // A batch that is not small joins nothing.
+    let (_, batches, _) = joined(&store(&docs(&[41, 1, 1])), &[]);
+    assert_eq!(batches.len(), 3);
+    // Text somebody asked for joins no other text, and comes first.
+    let s = store(&docs(&[12, 13, 15]));
+    let mut control = Control {
+        compile: "manual".into(),
+        ..control_auto()
+    };
+    let asked = ("b.md".to_string(), s.docs["b.md"].content_hash.clone());
+    control.released.compile.extend([asked]);
+    let mut b = Board::derive(&s, &project_for(&s), &control);
+    b.join_small(&s, &BTreeSet::new());
+    let joined_docs = |b: &Board| -> Vec<String> {
+        let batches = b.batches.iter();
+        batches.map(|batch| batch.locality.clone()).collect()
+    };
+    assert_eq!(joined_docs(&b), ["doc b.md", "doc a.md", "doc c.md"]);
+    // Neither does one with a goal the caller has open. The ones after it join.
+    let held = "g:reconcile-section:a.md#/t";
+    let (apart, batches, _) = joined(&store(&docs(&[12, 13, 15])), &[held]);
+    assert_eq!(batches, [(apart[0].clone(), 1), (apart[1].clone(), 2)]);
+    // Many sections and much text have limits of their own.
+    let short = |n: usize| {
+        (0..n)
+            .map(|i| format!("## P{i}\n\n---\n\n"))
+            .collect::<String>()
+    };
+    let sections = |n: usize| [("a.md", format!("# T\n\n{}", short(n)))];
+    assert_eq!(joined(&store(&sections(12)), &[]).1.len(), 1);
+    assert_eq!(joined(&store(&sections(13)), &[]).1.len(), 2);
+    let long = format!("# T\n\n{} ends.\n", "a word ".repeat(1_700));
+    let (_, batches, _) = joined(&store(&[("a.md", long.clone()), ("b.md", long)]), &[]);
+    assert_eq!(batches.len(), 2);
 }
 
 #[test]

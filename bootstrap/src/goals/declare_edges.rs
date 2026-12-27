@@ -110,7 +110,7 @@ impl GoalKind for DeclareEdges {
                 statement,
                 entities,
                 transition,
-
+                clear_transition,
                 source,
                 ..
             } = op
@@ -118,7 +118,7 @@ impl GoalKind for DeclareEdges {
                 for (field, present) in [
                     ("statement", statement.is_some()),
                     ("entities", entities.is_some()),
-                    ("transition", transition.is_some()),
+                    ("transition", transition.is_some() || *clear_transition),
                     ("section and quote", source.is_some()),
                 ] {
                     if present {

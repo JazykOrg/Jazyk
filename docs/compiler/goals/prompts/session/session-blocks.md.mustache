@@ -31,7 +31,7 @@ This is a fragment bundle: marker names are selected by code, not a sequence of 
 ; {{{count}}} of them ratification proposals for derived facts (criteria, groupings), nothing wrong: a human accepts or retracts them
 
 <!-- project-board -->
-- board: {{{here}}} goal(s) in this session; {{{elsewhere}}} elsewhere; {{{blocked}}} blocked on human answers{{{ratification}}}
+- board: {{{here}}} goal(s) in this session; {{{elsewhere}}} elsewhere, {{{reading}}} of them text to extract; {{{blocked}}} blocked on human answers{{{ratification}}}
 
 <!-- project-board-ratification -->
  ({{{count}}} ratification proposals among them)
@@ -53,6 +53,48 @@ This is a fragment bundle: marker names are selected by code, not a sequence of 
 
 <!-- goal-contract-pointer -->
 Contract: as the first {{{kind}}} goal above.
+
+<!-- goal-contract-delivered -->
+Contract: as the {{{kind}}} goals of an earlier batch in this session; unchanged.
+
+<!-- small-contract -->
+## What these goals ask for
+
+<!-- small-contract-read -->
+The contract that came with an earlier batch still holds.
+
+<!-- small-goal -->
+### {{{id}}}
+
+<!-- small-new -->
+New: "{{{sentence}}}"
+
+<!-- small-new-whole -->
+New: the whole text
+
+<!-- small-new-partly -->
+, quoted in part by {{{ids}}}: compare each statement with the whole sentence
+
+<!-- small-new-nothing -->
+New: nothing, the graph quotes every sentence that stands here
+
+<!-- small-read-again -->
+read again {{{ids}}}: a placement put the quote here, where it still stands. Send it again with `update_requirement`, and with a new `statement` when the sentence says something else here
+
+<!-- small-part -->
+A part: {{{count}}} other sentence(s) of this section wait for a compile of their own. Leave them and `coverage` out
+
+<!-- small-text -->
+Text under "{{{title}}}":
+
+<!-- small-requirements -->
+Requirements here:
+
+<!-- small-requirements-none -->
+Requirements here: none
+
+<!-- small-requirements-elsewhere -->
+Requirements of another section that a line above begins with:
 
 <!-- goal-change -->
 Change: {{{change}}}

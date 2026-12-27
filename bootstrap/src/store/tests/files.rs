@@ -710,6 +710,79 @@ fn by_reference_mentions_follow_link_levels_from_the_roots() {
     assert_eq!(docs(&no_roots), ["catalog.md", "system.md"]);
 }
 
+// A file of an earlier version can list a mention that a requirement gives too. It says the
+// same, so a commit about something else leaves it alone.
+// Mirrors docs/compiler/graph.md#node-files.
+#[test]
+fn a_file_that_lists_a_given_mention_stays_until_its_own_change() {
+    let out = own_dir("mention-twice").join(".jazyk/ds_main");
+    let mut s = Store {
+        out: out.clone(),
+        ..Default::default()
+    };
+    let text = "# Shop\nA cart holds items. The cart is empty at first. A clerk helps.\n";
+    seed_doc(&mut s, "shop.md", text);
+    let says = |quote: &str| mention("shop.md", "/shop", quote);
+    let named = |id: &str, name: &str, quote: &str| Op::CreateEntity {
+        id: id.into(),
+        entity: Entity {
+            mentions: vec![says(quote)],
+            ..entity(name)
+        },
+    };
+    let holds = "A cart holds items.";
+    let requirement = Requirement {
+        statement: holds.into(),
+        entities: vec!["ent:cart".into()],
+        sources: vec![says(holds)],
+        ..Default::default()
+    };
+    let first = vec![
+        named("ent:cart", "Cart", "The cart is empty at first."),
+        named("ent:clerk", "Clerk", "A clerk helps."),
+        Op::CreateRequirement {
+            id: "req:holds".into(),
+            requirement,
+        },
+    ];
+    let commit = |s: &mut Store, ops: Vec<Op>| {
+        let report = s.apply(ops, &session());
+        assert!(report.skipped.is_empty(), "{:?}", report.skipped);
+    };
+    commit(&mut s, first);
+    let path = out.join("graph/entities/ent~cart.yaml");
+    let read = || crate::vfs::read_to_string(&path).unwrap();
+    let own = "- doc: shop.md\n  section: /shop\n  quote: The cart is empty at first.\n";
+    let clean = read();
+    assert!(clean.contains(own) && !clean.contains(holds), "{clean}");
+    let twice = clean.replace(
+        own,
+        &format!("- doc: shop.md\n  section: /shop\n  quote: {holds}\n{own}"),
+    );
+    crate::vfs::write(&path, &twice).unwrap();
+
+    let define = serde_json::json!(
+        {"op": "update_entity", "id": "ent:clerk", "definition": "Who helps."}
+    );
+    let mut s = Store::load(&out);
+    commit(&mut s, vec![serde_json::from_value(define).unwrap()]);
+    assert_eq!(read(), twice);
+    assert_eq!(
+        Store::load(&out).graph.entities["ent:cart"].mentions.len(),
+        2
+    );
+    // Its own mentions change, and the file lists them alone.
+    let mut s = Store::load(&out);
+    let gone = Op::RetractEntityMention {
+        id: "ent:cart".into(),
+        source: says("The cart is empty at first."),
+        reason: "It says nothing about the cart.".into(),
+    };
+    commit(&mut s, vec![gone]);
+    let now = read();
+    assert!(!now.contains(holds) && !now.contains("empty"), "{now}");
+}
+
 // Two branches from one base each extract a requirement about the same entity from
 // different sections and commit. Git merges the whole store with no conflict: the
 // ids carry no counter, the entity file holds no by-reference mention, and every
@@ -1356,4 +1429,15 @@ fn obsolete_requirement_classification_loads_and_rewrites_without_a_version_chan
         .contains("facets"));
     assert_eq!(Store::load(&out).status.version, STORE_VERSION);
     crate::vfs::remove_dir_all(out).unwrap();
+}
+
+// A long list is shared among threads and a short one is not: both give their results in
+// the items' order.
+#[test]
+fn work_done_side_by_side_keeps_the_order_of_its_items() {
+    for length in [0, 3, 1_001] {
+        let items: Vec<usize> = (0..length).collect();
+        let doubled = super::super::files::side_by_side(&items, |n| n * 2);
+        assert_eq!(doubled, items.iter().map(|n| n * 2).collect::<Vec<_>>());
+    }
 }

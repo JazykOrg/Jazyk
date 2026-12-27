@@ -13,4 +13,4 @@ used_by:
   - "bootstrap/src/tools/files.rs"
 ---
 <!-- {rel}: the requested path, relative to the deliverable. -->
-`{rel}` was not read in this session; no bytes changed. Call read_text_file for `{rel}` first, then repeat the edit. The edit applies to the version that read returns
+`{rel}` was not read in this session; no bytes changed. Call read_text_file for `{rel}` first, then repeat the edit. The edit applies to the version that read returns. In a new session, pass the `hash` of that read as `expectedHash`

@@ -90,6 +90,22 @@ impl ToolSession {
     // A miss is an answer, not a dead end. A bare empty list reads as "ask again";
     // models loop on it. Say what the graph holds and what to do next.
     fn search_miss(&self, query: &str) -> Value {
+        // A conversation without a batch has the documents and the code at hand, and is not
+        // here to extract entities. The inventory would only repeat itself.
+        if self.open() {
+            let total = self.staged_entities.len()
+                + (self.snapshot.graph.entities.keys())
+                    .filter(|id| !self.staged_entities.contains_key(*id))
+                    .count();
+            return json!({
+                "hits": [],
+                "entityCount": total,
+                "next": format!(
+                    include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-read/no-entity-named-in-a-conversation-4b7d2.md")),
+                    query
+                ).trim(),
+            });
+        }
         let mut known: Vec<String> = self
             .staged_entities
             .iter()
@@ -101,7 +117,21 @@ impl ToolSession {
             }
         }
         let total = known.len();
-        known.truncate(25);
+        // The agent has the names from the first miss of the batch.
+        if self.conversation && total > 0 && self.names_told.replace(true) {
+            let next = format!(
+                include_str!(concat!(
+                    env!("OUT_DIR"),
+                    "/payloads/goals/prompts/inline/tools-read/no-match-again-in-a-batch-of-a-conversation.md"
+                )),
+                query
+            );
+            return json!({"hits": [], "entityCount": total, "next": next.trim()});
+        }
+        known.truncate(match self.conversation {
+            true => crate::limits::NAMES_OF_A_MISS,
+            false => 25,
+        });
         let shown = known.len();
         json!({
             "hits": [],
@@ -112,6 +142,11 @@ impl ToolSession {
                     include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-read/no-match-for-the-graph-holds-no-6bd09.md")),
                     query
                 )
+            } else if self.conversation {
+                format!(
+                    include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-read/no-match-in-a-batch-of-a-conversation.md")),
+                    query, shown, total
+                ).trim().to_string()
             } else {
                 format!(
                     include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-read/no-match-for-of-the-graph-s-f53e8.md")),
@@ -119,6 +154,12 @@ impl ToolSession {
                 )
             }
         })
+    }
+
+    /// The goal of this batch that reads a section.
+    pub fn section_goal(&self, section: &str) -> Result<Option<String>, ToolError> {
+        let (doc, section) = self.resolve_section(section)?;
+        Ok(self.scope.section_goal(&doc, &section))
     }
 
     // Resolve a section argument: either "doc.md#/ref" or a bare "/ref" against the
@@ -353,6 +394,8 @@ impl ToolSession {
         // Mirrors docs/compiler/tools.md#read-tools.
         if let Some(qs) = args.get("queries").and_then(Value::as_array) {
             let mut results = Vec::new();
+            let mut missed: Vec<&str> = Vec::new();
+            let told = self.names_told.get();
             for q in qs {
                 let Some(q) = q.as_str().map(str::trim).filter(|q| !q.is_empty()) else {
                     return Err(ToolError::new(
@@ -367,10 +410,29 @@ impl ToolSession {
                 // Straight to the handler: one queries call is one call
                 // under the repeated-call guard, never one per name.
                 let mut r = self.dispatch_inner("search", &one)?;
+                let hit = r["hits"].as_array().is_some_and(|hits| !hits.is_empty());
+                if !hit && (self.conversation || self.open()) {
+                    missed.push(q);
+                    r = json!({"hits": []});
+                }
                 r["query"] = json!(q);
                 results.push(r);
             }
-            return Ok(json!({"results": results}));
+            // In a conversation the names of the graph come once for all that missed, so what
+            // the single queries said about them does not count.
+            self.names_told.set(told);
+            let once = match missed.join("`, `") {
+                names if names.is_empty() => Value::Null,
+                names if args["kind"] == "view" => self.search_view_miss(&names),
+                names => self.search_miss(&names),
+            };
+            let mut reply = json!({"results": results});
+            for (field, value) in once.as_object().into_iter().flatten() {
+                if field != "hits" {
+                    reply[field] = value.clone();
+                }
+            }
+            return Ok(reply);
         }
         let query = Self::str_arg(args, "query")?;
         let kind = Self::opt_str(args, "kind").unwrap_or_else(|| "entity".to_string());
@@ -493,6 +555,7 @@ impl ToolSession {
                 clear_parent,
                 set_attributes,
                 add_attributes,
+                remove_attributes,
                 ..
             } = op
             else {
@@ -534,6 +597,7 @@ impl ToolSession {
                     None => e.attributes.push(a.clone()),
                 }
             }
+            (e.attributes).retain(|a| !remove_attributes.contains(&a.name));
         }
         let e = &e;
         let reqs: Vec<Value> = self

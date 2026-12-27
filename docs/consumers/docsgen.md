@@ -82,7 +82,9 @@ with each statement pointing back at the exact source sentence.
 
 When the [ledger](./gen.md#the-ledger) holds a row for a requirement, its block carries a
 verification line: the derived status, the test name and kind, the last run time, and the
-evidence. A requirement with no row shows no verification line (a project without a
+evidence. A requirement that a [link settles](../compiler/trace.md#what-a-link-settles)
+reads `linked` there, with the files the link names. A requirement with neither shows no
+verification line (a project without a
 ledger once read `missing` a hundred times on one page). The status derives at render
 time ([status is derived](./gen.md#status-is-derived-never-stored)), so the document never
 shows a stored stale flag.
@@ -109,6 +111,10 @@ and no diagram says that no authored diagram is available and retains child and
 level links. Only a node with no children is a leaf. Relationship summaries remain
 available without a picture. The card lists related authored diagram references
 with their purpose, not a synthesized primary view.
+
+The card of a [component](../compiler/trace.md#components) that owns code adds Code:
+its mapped source paths, one line each. The card of any other entity has no such
+section.
 
 ## Diagram pages
 

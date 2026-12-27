@@ -64,7 +64,14 @@ loaded set as a stub.
   not one per name. No embeddings, no LLM. A miss is an answer, not a
   dead end: `hits` is empty and the result carries an inventory of the requested
   kind, including staged nodes, with up to 25 ids and names. Entity misses return
-  `entityCount`, `entities`, and a `next` line guiding reuse or creation of an entity.
+  `entityCount`, `entities`, and a `next` line guiding reuse or creation of an entity. In
+  a conversation an entity miss leaves the inventory out and points at
+  [`trace`](./trace.md#trace-tool), which searches the documents too. In a
+  [batch of a conversation](../frontends/mcp.md#a-batch-in-a-conversation) the inventory names
+  up to 200 entities. In both, a call with `queries` says all this once, beside `results`,
+  for the names that missed. An agent once got the same 25 of 69 names for every name it had
+  asked about, and listed the files of the graph to see the others. A later miss in the same
+  batch leaves the names out and says so, because the agent has them.
   View misses return `viewCount`, `views`, and a `next` line guiding `get_view` with
   a listed id, or reading entities and requirements directly with `get_entity` or
   `load`. A view miss never suggests creating an entity. When the view inventory is
@@ -113,7 +120,9 @@ MCP read tools: MCP read tools retrieve scoped graph and input evidence without 
 Write tools stage [mutations](./graph.md#mutations) into the open changeset. Every
 staged mutation passes the [validation gates](./graph.md#validation-gates) when staged;
 a mutating reply previews the goals the mutation will open
-([bubbling](./reconciler.md#bubbling)) and re-renders the condensed status block.
+([bubbling](./reconciler.md#bubbling)) and re-renders the condensed status block. The
+refusals below are a batch's. A [conversational edit](#conversational-graph-edits)
+applies what the graph can represent and reports the rest as follow-ups.
 A write call is all or nothing: a refused call stages nothing and leaves no trace in
 what later calls see as staged (a `group_entities` that hits the mutation budget
 midway stages neither the grouping nor any reparent).
@@ -124,10 +133,15 @@ midway stages neither the grouping nor any reparent).
   with that name and scope may exist, whatever its parent; several matches is an error
   naming the candidates and asking for `parent`
   ([the natural key under containment](./concepts/identity.md#the-natural-key-under-containment)).
-  Exactly one of `mention: {section, quote}` (the quote provenance) or
+  Exactly one of `mention: {section, quote?}` (the quote provenance) or
   `provenance: {derived: {from, reasoning}}` (an entity the documents do not state,
-  as [`abstract-entity`](./goals/abstract-entity.md) creates) is required; a session
-  never stages a decree. `stereotype` is free-form judgment. `parent` must resolve
+  as [`abstract-entity`](./goals/abstract-entity.md) creates; `from` lists the graph nodes
+  it follows from, never a section) is required; a session
+  never stages a decree. In a conversation the
+  [decision of a person](#a-decision-no-document-states) can stand in place of both.
+  A mention without a `quote` takes the first sentence of the section that names the entity or
+  one of its aliases. When none does, the call is refused. `stereotype` is free-form
+  judgment. `parent` must resolve
   and keep the tree acyclic ([containment](./model/entity.md#containment)).
   `attributes` are `[{name, type?, value?, provenance?}]`, keyed by `name` within the
   entity; an attribute without its own provenance takes the call's quote. A name
@@ -139,31 +153,42 @@ midway stages neither the grouping nor any reparent).
   article passes when a document writes it capitalized mid-sentence ("upstairs at The
   Lantern Room"), since the article is then part of a proper name. Omit `scope` unless the
   documents explicitly name a bounded context.
-- `update_entity({id, name?, definition?, add_aliases?, remove_aliases?, stereotype?, parent?, remove_parent?, attributes?})`:
+- `update_entity({id, name?, definition?, add_aliases?, remove_aliases?, stereotype?, parent?, remove_parent?, attributes?, remove_attributes?})`:
   a rename keeps the id. `add_aliases` records a wording; `remove_aliases` takes one
   back, so a session repairs an alias it judged unsupported instead of leaving an
   invented wording in the graph. `remove_parent: true` takes the entity out of the
   containment tree: the judgment skill keeps a generic rule-carrier (Department beside
   Operations, Sales, Finance) parentless, and a session that had set one could not
   undo it, since the contract forbids an empty string as a value. `attributes` upserts by name; attributes not named
-  stand.
+  stand. `remove_attributes` takes attributes away by name: one the documents state no
+  longer, or the old name of one that `attributes` records under another name in the same
+  call. A name the entity does not have is refused, and the refusal lists the ones it has.
+  A call that gives no field to change is refused.
   `parent` obeys the same gates as on create. No gate compares `parent` with committed
   `composition` edges: composition consistency is the `containment-mismatch`
   [check](./compilation.md#checks).
-- `retract_entity_mention({id, source: {doc, section, quote}, reason})` removes one
-  exact entity mention from the graph without changing prose or other mentions.
+- `retract_entity_mention({id, section, quote, reason})` removes one
+  entity mention from the graph without changing prose or other mentions.
+  `source: {doc, section, quote}`, as [`get_entity`](#read-tools) shows a mention, stands
+  for `section` and `quote`.
   It preserves independent requirements, attributes, and provenance. A mention
-  supplied by a live requirement cannot be retracted independently: delete or
-  relocate that requirement instead. The normal orphan sweep still applies.
-  The source must match a current mention and the reason must be nonempty.
+  supplied by a live requirement cannot be retracted independently: the refusal names
+  the requirement. Take the entity off it, delete it, or relocate it instead. The normal
+  orphan sweep still applies.
+  The call must name one current mention and the reason must be nonempty. A call that
+  names none, or several, is refused with the mentions the entity has.
   Use `edit_graph` to combine independent mention retractions with asset
   classification. A failed edit rolls the transaction back.
-- `delete_entity({id, reason})`: rejected while any requirement references the entity
-  or any entity names it as `parent`; the error lists them. Deleting an entity a view,
-  a transition, or a `from` list references is allowed: the references left dangling are
-  `view-member-gone` and `node-deleted` findings at the next derivation
+- `delete_entity({id, reason})`: in a batch, rejected while any requirement references
+  the entity or any entity names it as `parent`; the error lists them. The batch's own
+  staged work counts: a requirement it deleted, or pointed at another entity, references
+  this one no longer. In a
+  [conversational edit](#conversational-graph-edits) it applies: the children move to
+  the entity's parent, and each requirement that names it dangles. A dangling reference
+  from a requirement, a criterion, a view, a transition, or a `from` list is a
+  `view-member-gone` or `node-deleted` finding at the next derivation
   ([change records](./graph.md#change-records)), and [`retrace`](./goals/retrace.md)
-  derives. The reply says so before commit.
+  derives. The reply says so.
 - `merge_entities({keep, absorb, reason})`: the store rewires every reference
   (requirement `entities`, `edges`, `transition.subject`, entity `parent`, view
   `members`, `excluded`, `collapse`, diagnostic `subjects`, provenance `from`),
@@ -199,8 +224,9 @@ midway stages neither the grouping nor any reparent).
   `transition` is `{subject, from, to, trigger?, guard?}` with `subject` among
   `entities` ([transition](./model/requirement.md#transition)). Real revisions go through
   `update_requirement`.
-- `update_requirement({id, statement?, entities?, edges?, transition?, section?, quote?})`:
-  a revision keeps the id. A field given replaces the stored one whole. `section` plus
+- `update_requirement({id, statement?, entities?, edges?, transition?, remove_transition?, section?, quote?})`:
+  a revision keeps the id. A field given replaces the stored one whole. A call that gives
+  no field to change is refused. `section` plus
   `quote` re-anchor the provenance; the quote must locate verbatim in the section.
   This is the path for a stale anchor whose statement changed meaning: new
   `statement`, new `quote`, same id. Omitting both leaves the anchor untouched, which
@@ -212,13 +238,22 @@ midway stages neither the grouping nor any reparent).
   a swap: `entities` may replace the goal's target with a sub-entity and never drops
   another entity the statement names (`entities-dropped`); the refusal carries the
   list to send, the stored entities with the target swapped for the sub-entity.
+  - An entity taken off `entities` takes the stored edges that name it along, unless the
+    call gives `edges`. After such a swap those edges name the sub-entity instead.
+  - The subject of the stored `transition` stays on the list, unless the call gives
+    `transition` or takes it off. `advice` says so.
+  - `remove_transition: true` takes the stored `transition` off, for a sentence that states
+    no change of state any more. It wins over a `transition` in the same call.
+  - An empty `edges` list takes every edge off, unless another field of the call is empty
+    too ([validation and errors](#validation-and-errors)).
 - `delete_requirement({id, reason})`: allowed while views or `from` lists reference the
-  requirement; the references left dangling derive `retrace`. The sweep
-  prunes the mentions the requirement carried
-  ([garbage collection](./graph.md#garbage-collection)).
+  requirement; the references left dangling derive `retrace`. The mentions its entities had
+  through it go with it ([derived data](./graph.md#derived-data)), and so does a
+  [placement](./alignment.md#what-applies-and-what-is-proposed) that was pending for it.
 - `place_anchor({id, section, quote?, reevaluate})`: move one anchor (a requirement's
   source, or every proposed mention of an entity) to `section`, in a
-  [`place-anchors`](./goals/place-anchors.md) session only. A `quote` must locate
+  [`place-anchors`](./goals/place-anchors.md) session, or in a conversation for any
+  pending placement. A `quote` must locate
   verbatim in the section and replaces the stored one; omitted, the stored quote stays.
   An entity with several proposed mentions takes the section alone, each mention
   keeping its own quote. A placed requirement carries the mentions derived from its
@@ -228,14 +263,16 @@ midway stages neither the grouping nor any reparent).
   whose text differs from `sources/` reconciles anyway, moved statements included.
   `reevaluate: true` records pending reevaluation. The target
   `reconcile-section` goal re-reads the anchor even when the quote locates.
-  The `id` must be one of the batch's proposals (`unknown-anchor` otherwise).
+  The `id` must be one of the batch's proposals, and in a conversation one with a pending
+  placement (`unknown-anchor` otherwise).
 - `orphan_anchor({id})`: leave one proposed anchor homeless; it stays a stale anchor
   on its old document while that section still exists, for the
   [`reconcile-section`](./goals/reconcile-section.md) goal there to re-record or
   delete. The [sweep](./graph.md#the-sweep) behind the commit removes a vanished source
   location once no pending placement protects it. It records `requirement-deleted`
   only when no other source or independent provenance remains. The sweep also
-  prunes vanished mention anchors. Same `id` rule.
+  prunes vanished mention anchors. Same `id` rule. A later decision of a batch about an
+  anchor replaces the earlier one.
 - `report_diagnostic({rule, severity, subjects, message, reasoning?, prompt?})`. `rule`
   is one of the judged rules: `contradiction`, `duplicate-entity`,
   `duplicate-requirement`, `missing-link`, `ambiguity`, `lint` for violations of the
@@ -284,7 +321,7 @@ There is no write tool for relationships or state machines. They are
 [derived data](./graph.md#derived-data), recomputed on every commit from requirement
 `edges` and `transition`. Diagram analysis also reads criteria and containment.
 
-- `upsert_criterion({requirement, statement, kind, measure?, given?, when?, then?, entities?, section?, quote?, provenance?})`
+- `upsert_criterion({requirement, statement, kind?, measure?, given?, when?, then?, entities?, section?, quote?, provenance?})`
   → `{id, created}`: the observable evidence one requirement is met
   ([criterion](./model/criterion.md)). Keys on `requirement` plus the
   punctuation-insensitive `statement`. Exactly one of `section` plus `quote` (a stated
@@ -292,7 +329,8 @@ There is no write tool for relationships or state machines. They are
   supporting the whole observation, quoted verbatim from its own section) or
   `provenance: {derived: {from: [the requirement id], reasoning}}` (a
   criterion the documents do not state, ratified toward prose). `kind` is `positive`,
-  `negative`, `boundary`, or `quality` with `measure`. Refused: a `requirement` that
+  `negative`, `boundary`, or `quality` with `measure`. A new criterion without a `kind` is
+  `positive`, and one that exists keeps its own. Refused: a `requirement` that
   does not resolve (`unknown-requirement`), a statement equal after normalization to
   the requirement's or to any other requirement's (`criterion-restates`, naming the
   requirement it restates), a quote that does not locate.
@@ -301,7 +339,7 @@ There is no write tool for relationships or state machines. They are
   together to link a pending derived criterion to existing supporting prose without
   editing that prose. The quote must locate verbatim. This clears derived provenance
   and resolves its ratification proposal (or removes that member from a shared
-  proposal). Already quoted criteria must be re-sourced through `upsert_criterion`.
+  proposal). On a criterion that already has a quote, `section` and `quote` replace it.
 - `delete_criterion({id, reason})`: a criterion the documents no longer support.
 
 MCP write tools: MCP write tools stage, validate and commit changes to authored graph facts and their provenance.
@@ -337,7 +375,9 @@ variant of [`abstract-entity`](./goals/abstract-entity.md)
   and no mentions. Its children reparent to its parent (they become parentless when
   the grouping was at the scope root), and the entity tombstones with a redirect to
   its parent. Refused on an entity a document states (`stated-entity`): revise the
-  documents instead. The deterministic sweep applies the same operation to a derived
+  documents instead. Refused in a batch on an entity that requirements reference
+  (`not-a-grouping`), counted as for `delete_entity`.
+  The deterministic sweep applies the same operation to a derived
   grouping left with fewer than two children ([the sweep](./graph.md#the-sweep)). On
   an entity this session staged and has not committed, the call withdraws it from the
   changeset instead: the create, every move under it, and every requirement re-pointed
@@ -466,10 +506,10 @@ graph mutation ([resolving, failing, parking](./sessions.md#resolving-failing-pa
   sense) must be failable, or the board fills with dishonestly resolved goals. The
   reason is a sentence saying what blocked the goal; a placeholder (`placeholder`,
   `TODO`, under twelve characters) is refused as `bad-reason`, since a failed
-  mandatory goal blocks convergence and one once landed by a slip. The commit files a
+  mandatory goal holds convergence and one once landed by a slip. The commit files a
   `goal-failed` [diagnostic](./model/diagnostic.md) on the goal's target with the
   reason, so the failure surfaces on the thing itself everywhere it renders. The
-  failed goal stays closed while the diagnostic applies. A failed mandatory goal blocks
+  failed goal stays closed while the diagnostic applies. A failed mandatory goal holds
   convergence; a failed optional goal is recorded and stands
   ([parked and failed](./reconciler.md#parked-and-failed)).
 - `load_skill({name})` or `load_skill({names: [...]})`: load one or several
@@ -479,17 +519,20 @@ graph mutation ([resolving, failing, parking](./sessions.md#resolving-failing-pa
   reference without repeating their text. The registry constant `skills-per-session`
   sets the cap; a refusal names the cap and the skills already rendered.
 - `done({summary, goals?, checkpoint?, beginNext?})`: end the session and request commit. `goals`
-  supplies final claims as `{goal, justification, evidence?}` entries. Each runs
+  supplies final claims as `{goal, justification, evidence?}` entries, where `id` can stand
+  for `goal`. Each runs
   the same gate as `mark_goal_done`. Use it to resolve the final goals and commit
-  in one call. A repeated goal or an invalid claim refuses the call. If any claim
-  or batch gate fails, none of this call's claims or staged effects remain. Earlier
-  staged work and claims stay available for repair. `checkpoint: true` saves valid
-  staged work and accepted outcomes while unclaimed goals remain open, retaining
-  evidence, stale-anchor, proposal and store integrity checks. Runs the batch
+  in one call. A repeated goal or an invalid claim refuses the call. The refusal names every
+  problem, and [the claims that hold are kept](./sessions.md#commit), so the next `done` needs
+  only the ones that change. Earlier staged work and claims stay available for repair.
+  `checkpoint: true` saves valid
+  staged work and accepted outcomes while unclaimed goals remain open. Runs the batch
   gates per goal kind: every goal of the batch marked done or failed, every stale
-  anchor from the batch addressed (its quote locates again, or a staged mutation
-  re-records, revises, or deletes it), every dirty section of the batch carrying a
-  coverage mark, staged or already recorded, and every `covered` claim honest. A gate
+  anchor addressed (its quote locates again, or a staged mutation
+  re-records, revises, or deletes it), every proposal decided, every dirty section carrying a
+  coverage mark, staged or already recorded, and every `covered` claim honest. Failed goals
+  and the ones a checkpoint leaves open
+  [keep theirs](./sessions.md#commit) for later. A gate
   failure leaves the changeset open and names the repair. Goals neither marked done
   nor failed when `done` commits park. A session ending without `done` retains staging
   without committing ([budgets](./sessions.md#budgets)). Over MCP, `beginNext: true` claims the next
@@ -502,22 +545,30 @@ The [chat serving](../frontends/mcp.md#toolsets) carries tools built for a conve
 about the project. They are not in any session's toolset: they stage the human paths
 (dual write, decree, ratification, answer) that sessions never take.
 
-Native and hosted chat expose `release_work({stage, setId?})` for an explicit user
-request to compile or generate. It records approval for the current stage without
+Native and hosted chat expose `release_work({stage, select?, setId?})` for an explicit user
+request to generate. It records approval for the current stage without
 changing manual modes. It does not approve ratification, diagnostic answers,
-credentials, or publication. See [release handling](../frontends/mcp.md#the-control-plane-over-mcp).
+credentials, or publication. A compile needs no approval. For the stage `compile` the tool
+asks an attached agent to do it. See
+[release handling](../frontends/mcp.md#the-control-plane-over-mcp).
 
 Dual-write tools (see [ACP](../frontends/acp.md#dual-write-tools) and
 [edit paths](./compilation.md#edit-paths)): a quote-provenanced fact lives in the prose,
 so a chat edit moves the prose and the graph together, or not at all:
 
-- `revise_requirement({id, new_text, statement?, section?, quote?})` replaces the
-  selected verbatim source and its prose in one changeset. A requirement with
-  multiple sources needs a `section` (`doc#section`). Give the exact `quote` when that section
-  has several sources. Other locations stay attached. The update stores `new_text` as the
-  selected source quote and updates the statement when supplied. The document's
-  stored hashes absorb the edit ([mutations](./graph.md#mutations)). A stale
-  quote is refused with the current section text as repair guidance.
+- `revise_requirement({id, new_text, statement?, entities?, edges?, transition?, section?,
+  quote?, reason?})` replaces the selected verbatim source and its prose in one changeset.
+  A requirement with multiple sources needs a `section` (`doc#section`). Give the exact
+  `quote` when that section has several sources. Other locations stay attached. The update
+  stores `new_text` as the selected source quote.
+  - `statement`, `entities`, `edges`, and `transition` each replace the stored field, as in
+    `update_requirement`. Without `statement`, a statement that repeats the old sentence
+    follows the new one, and any other statement stays.
+  - Without `entities`, the reply's `unnamed` lists the entities the old sentence named, the
+    new one does not, and the requirement still lists ([edit
+    replies](./follow-ups.md#edit-replies)).
+  - The document's stored hashes absorb the edit ([mutations](./graph.md#mutations)). A stale
+    quote is refused with the current section text as repair guidance.
 - `add_requirement({doc, section, after_quote?, text, statement, entities})`: insert
   `text` into the section (after the located `after_quote`, or at the section's end)
   and stage the requirement sourced from it. The entities must exist; search before
@@ -558,6 +609,10 @@ so a chat edit moves the prose and the graph together, or not at all:
   records the reply and the tool's response carries the handling contract back to the
   calling agent. See [questions in chat](../frontends/acp.md#questions-in-chat) and
   the [`answer`](./goals/answer.md) goal.
+- `answer_diagnostic({document, decision: accept | retract})`: the same tool for every
+  open ratification proposal of one document, on the person's explicit decision
+  ([by document](./goals/ratify.md#by-document)). The reply is
+  `{document, decision, answered: [ids], open?: [{id, reason}]}`.
 
 Project tools (see [ACP](../frontends/acp.md#project-tools)):
 
@@ -571,6 +626,35 @@ Project tools (see [ACP](../frontends/acp.md#project-tools)):
   `auto` ([control plane](./control-plane.md#modes-and-releases)).
 
 Conversational MCP tools: Conversational MCP tools apply authorized document and graph edits with preserved provenance and scoped repair.
+
+## Loop tools
+
+The tools an agent uses while it implements a feature. Every writable chat serving lists
+them without a [workflow skill](../frontends/agent-workflows.md). They need no batch, no
+release, and no compile, and none starts a session. Each has a
+[command line twin](../frontends/cli.md#jazyk-trace) with `--json`, for agents without MCP.
+
+- `trace({paths?, query?, suggest?, base?, cursor?})`, a read: what implements a
+  document, what a file is for, or what the current change touches
+  ([trace tool](./trace.md#trace-tool)).
+- `sync({links?, confirm?, components?, unlink?, refines?, requirements?, questions?,
+  suggestions?, authored?, base?, dryRun?})`, a write: record links and mappings, confirm
+  them, and report the follow-ups of the change ([sync](./trace.md#sync)).
+- `follow_ups({scope?, kinds?, severity?, base?, cursor?, limit?})`, a read: what the
+  change or the project left open
+  ([reading follow-ups](./follow-ups.md#reading-follow-ups)).
+- `dismiss({id, reason, undo?, base?})`, a write: accept one follow-up as it is, or close an
+  answer you acted on ([dismissing](./follow-ups.md#dismissing)).
+- `revert({generation})`, a write: undo one conversational graph edit
+  ([undo](./follow-ups.md#undo)).
+
+- Each takes an optional `setId` ([several sets](./trace.md#several-document-sets)).
+- A read-only serving lists `trace` and `follow_ups`. A worker that holds one goal batch
+  lists none of them.
+- An argument a tool does not know is refused as `unknown-argument`. `sync` names it
+  under `rejected` and records the rest.
+- An open batch takes in what a loop tool records beside it. The agent has nothing to do for
+  that, so the reply does not mention it.
 
 ## Agent tools
 
@@ -588,8 +672,9 @@ checked before any of its tool calls dispatch.
 developers. It reports that a prompt, a skill, a tool, a schema, or an error message is
 ambiguous, wrong, confusing, or missing something, not that the project's documents are.
 The channel is the project's feedback log: locally each call appends one line to
-`<set-id>/feedback.jsonl` in the project's [log directory](./jazyk-folder.md#logs), and
-nothing is transmitted anywhere; a hosted project's log is kept by its host
+`<set-id>/feedback.jsonl` in the project's [log directory](./jazyk-folder.md#logs),
+outside the repository, and the reply names that `file`. Nothing is transmitted anywhere;
+a hosted project's log is kept by its host
 ([host records](./hosted-runtime.md#host-records)). The tool description and
 the serving instructions say so, since an agent whose own guard screens outbound data
 once refused the call as an export to an external destination.
@@ -654,7 +739,7 @@ Compilation over MCP is goal-based: the agent claims goal batches from
 changeset exactly as an in-process session does. Several batches may be open per
 serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
 
-- `goals({full?})` returns the board. The default compact reply summarizes counts,
+- `goals({full?, select?})` returns the board. The default compact reply summarizes counts,
   ready batches, and blocked goals. `full: true` lists every goal with its kind,
   class (`compile` or `gc`), `mandatory`, target, unit, `change`, `cause`, state, hints, and
   [readiness](./reconciler.md#readiness) (`ready`, or the blocking reason as a
@@ -666,35 +751,127 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   id from an earlier generation names nothing. When no goal is open the reply carries
   the build [verdict](./compilation.md#convergence) with its counts instead; nothing
   to do is an answer.
-- `begin_goals({batch?, goals?, full?})` claims the named batch (`batch`, an ID from
+- `begin_goals({batch?, goals?, select?, full?})` claims the named batch (`batch`, an ID from
   the `goals` reply) or the scheduled batch containing all named `goals`. The reply
   includes every goal in that batch. With neither selector it takes the next ready
   batch (the highest ready tier, one locality, filled to the context budget:
-  [batching](./reconciler.md#batching)). A `batch` the current board does not hold is
+  [batching](./reconciler.md#batching)), and none of the backlog while changed sections wait
+  to be read ([the control plane](../frontends/mcp.md#the-control-plane-over-mcp)). In a
+  conversation `select` keeps it, and `goals`, inside
+  [a part of the documents](../frontends/mcp.md#a-part-of-the-documents). A
+  `batch` the current board does not hold is
   refused, and the reply carries the current batches so the agent picks again without
   a second `goals` call. The claim reloads the store, syncs section trees in memory,
   opens a changeset, and returns the batch id, its goals, the assembled
   [session prompt](./sessions.md#the-prompt) as `instructions`, and the initially
-  [loaded set](./context.md#the-loaded-set) as `package`. The serving's toolset for the
+  [loaded set](./context.md#the-loaded-set) as `package`. In a
+  [conversation](../frontends/mcp.md#a-batch-in-a-conversation) the reply is shorter. The serving's toolset for the
   batch is the union of its goal kinds' [toolsets](#toolsets). The first batch of a
-  serving ships the agent contract and the active skills in full; later batches elide
-  what the agent already saw. `full: true` repeats everything for a client that lost
-  its context. Claiming under a `manual` mode without a release is rejected
-  `awaiting-release`. In a session's serving, which already holds its batch, the
+  serving ships the agent contract, the goal contracts, and the active skills in full; later
+  batches elide what the agent already saw. `full: true` repeats everything for a client that lost
+  its context. Claiming a goal of the generate stage under a `manual` mode without a release is
+  rejected `awaiting-release`. In a session's serving, which already holds its batch, the
   protocol line's `begin_goals({batch})` names that batch and answers with a short
   acknowledgement ([execution](./sessions.md#execution)).
   [Exact pair review scope](../frontends/mcp.md#exact-pair-review-scope) opens a
   caller-selected set of pair goals with verified evidence fingerprints.
-- `done({summary, beginNext?})`: the same tool as in [goal tools](#goal-tools): run the
-  batch gates, commit atomically, write the journal entry with `resolved_goals` and
+- `stage({edits})`: stage several writes of the open batch in one call, e.g. everything one
+  section states: its entities, its requirements, and its coverage mark. An agent that sent
+  one call per fact once made ninety calls for twelve short sections, and wrote scripts to
+  send them.
+  - `edits` is an ordered list of `{tool, arguments}` with the batch's write tools.
+  - An entry can instead hold [what one section states](#an-entry-for-a-section).
+  - Each write stands alone and faces the gates it faces as a call of its own. `results`
+    holds the replies of the accepted ones in order. A refused one stages nothing and comes
+    back under `rejected`, as `{edit, at?, tool, error}` with the zero-based index of its
+    entry. The others stay staged.
+  - A write that names a refused entity waits for it. The batch keeps it, and stages it as it
+    was sent once an entity with that name or alias is there. So the agent sends the entity
+    alone. An entity never waits for itself: one that is refused again says why. `waiting` counts the kept writes by entity, e.g. `{"Link": 14}`, and `note` says
+    that they are kept. An agent once had 58 writes held back by two refused entities. It
+    read a list of their places and sent all of its 77 writes again.
+  - A kept write that goes in answers in `results` with `waited: true`. One that is refused for
+    a reason of its own then comes back under `rejected`, with `waited: true` and its section
+    and statement in place of `edit` and `at`. It is kept no longer.
+  - A write that the agent sends again itself replaces the kept one. The same statement or
+    name makes it the same write.
+  - A later write can name an entity an earlier one creates, by its name or by the id it will
+    get, `ent:` and the name in kebab case.
+  - `opens` lists the goals all of them will open, and the status block comes once. In a
+    [conversation](../frontends/mcp.md#a-batch-in-a-conversation) the status block is left
+    out. There `opens` lists only the goals that read a section, wait for a person, or
+    [retrace](./goals/retrace.md) what a write took the ground from. The others are
+    [backlog](./compilation.md#convergence) or start on request.
+  - A session's own serving does not list it, because its batch comes with the toolset the
+    [benchmark](../benchmark/benchmark.md) measures.
+- `done({summary, edits?, leaveOut?, beginNext?})`: the same tool as in [goal tools](#goal-tools):
+  run the batch gates, commit atomically, write the journal entry with `resolved_goals` and
   `opened_goals`, re-derive the board, and return `{committed, next}` naming the next
   ready batch. `beginNext: true` claims it in the same call and carries its
-  `instructions` and `package` in the reply. The commit that leaves no open goal on the
-  board (blocked and optional goals aside) also runs the deterministic tail
+  `instructions` and `package` in the reply. The commit that
+  [converges](./compilation.md#convergence) the graph, or leaves no open goal on the
+  board (blocked and optional goals aside), claims nothing. It runs the deterministic tail
   ([checks](./compilation.md#checks), rendering, docsgen, verdict) and reports the
   verdict and the generation rows that became ready.
+  - `edits` takes the last writes in the shape `stage` takes, so a small batch needs one
+    call. They are staged first, and `staged` answers for them as `stage` does. After a
+    commit it leaves the status block out, because the loaded set went with the batch. When one is
+    refused nothing is committed. The accepted ones stay staged and the claims under `goals` are
+    kept, so the next `done` sends only the refused ones again.
+  - While a kept write waits, `done` commits nothing, keeps the claims too, and answers
+    `edits-waiting`. With `leaveOut: true` it commits without the writes that wait, and `leftOut`
+    counts them as `waiting` does.
+  - `changedSince` says that a document
+    [changed while the batch was open](./graph.md#a-document-that-changes-while-a-batch-is-open).
 - `abandon_goals({reason})`: discard the selected own changeset. Its goals remain
   derivable. Only an identity-only lifecycle receipt remains.
+
+### An entry for a section
+
+An entry of `edits` can hold everything one section states:
+`{section, entities?, requirements?, coverage?, note?, justification?}` in place of
+`{tool, arguments}`. It stands for the ordinary calls, in this order, so every gate applies.
+An agent that read twelve sections once wrote a script, because every call repeated the
+section and every claim repeated the goal. E.g.:
+
+```json
+{
+  "section": "docs/orders.md#/orders/totals",
+  "entities": [{"name": "Order", "quote": "An order carries a total."}],
+  "requirements": [{
+    "statement": "An order carries a total.",
+    "quote": "An order carries a total.",
+    "entities": ["Order"]
+  }],
+  "coverage": "covered",
+  "justification": "The one sentence of the section is a requirement."
+}
+```
+
+- `entities` take the arguments of `upsert_entity`, with a `quote` from the section in place
+  of `mention`. Without one, the first sentence of the section that names the entity is its
+  quote. An agent that added an entity to four requirements had left the quote out, and all five
+  writes waited for it. An attribute can carry a `quote` in place of its `provenance`.
+- `requirements` take the arguments of `upsert_requirement` without `section`. Each can carry
+  `criteria`, which take the arguments of `upsert_criterion` without `requirement` and
+  `section`. So a criterion the section states needs no second call for the ID of its
+  requirement.
+- `coverage` and `note` are the `state` and the `note` of `set_coverage`. A `non-normative`
+  section without a `note` takes the `justification` for it.
+- `justification` marks the section's goal done, as `mark_goal_done` does. The claims come
+  after every write of the call, so the order of the entries does not matter. An entry of
+  which a write other than an entity was refused claims nothing. A repair of a stale anchor is
+  an ordinary entry.
+- Its result is `{section, entities, requirements, criteria, coverage, goal}` with the IDs,
+  and leaves out what the entry did not hold. `notes` carries what else the replies said, each
+  with its `at`.
+- A refused part names its place, e.g. `"at": "requirements[2]"`. It is sent again alone, under
+  the same `section` and with the `justification`. A refused requirement takes its criteria
+  with it. A refused criterion is sent again within its requirement, which stays as it is.
+- When all that an entry lacks is an entity, its claim waits with the parts that name it, and is
+  taken with the last of them. An agent once sent the refused entity alone, as told, and then
+  learned that the justification of the section had been dropped.
+- `accepted` counts every part that was staged.
 
 ## Generation tools
 
@@ -791,7 +968,8 @@ tools; jazyk holds the ledger. These tools never mutate the graph.
   works per entity and a session once bound an entity's rows by hand to make its task
   useful): requirements owing a binding, the targets of the open
   [`bind`](./goals/bind.md) goals, with a deterministic `reason` from
-  [when binding runs](../consumers/bind.md#when-binding-runs).
+  [when binding runs](../consumers/bind.md#when-binding-runs). Requirements that a
+  [link settles](./trace.md#what-a-link-settles) are not listed.
 - `begin_binding({requirement, deferInstructions?})`: the package for one requirement: the instructions
   (the [bind contract](../consumers/bind.md#the-bind-goal): search before write, both
   directions get a test, the two test kinds, falsifiability, the naming scheme), the
@@ -855,7 +1033,9 @@ only the ledger, never the graph.
   `test-changed`, `code-changed`, `runner-failed`). A `failing` row is a finding for
   the author, never a reason: it is listed again only when its test or files change
   ([created when](./goals/verify.md#created-when)). Requirements the graph holds but the
-  ledger does not appear as `missing`, so ungenerated work is never silent. Rows whose
+  ledger does not appear as `missing`, so ungenerated work is never silent. A
+  requirement that a [link settles](./trace.md#what-a-link-settles) reads `linked` and
+  is listed only under `filter: all`. Rows whose
   requirement left the graph are not listed: they are not work, and the next
   `record_generation` [prunes them](../consumers/gen.md#deletion-prunes-the-ledger).
   Deterministic; no model involved.
@@ -940,10 +1120,21 @@ supplies empty values for fields it means to omit.
   additive `exclude` entries are applied.
 - A `transition` that names no state (`from` and `to` both empty) is a filled-in blank
   and counts as absent.
+- An empty `edges` list in `update_requirement` or `revise_requirement` takes every edge
+  off when no other field of the call is empty. Beside another empty field it is a
+  filled-in blank: the stored edges stay, and the reply's `note` says so. An empty `value`
+  for the field `edges`, in `edit_fact` or in the `facts` of an option, takes them off too.
+- A field also answers to the name another reply or entry gives it: `anchor` for the `id` of
+  `place_anchor` and `orphan_anchor`, as in `alignmentProposals`, and `coverage` for the
+  `state` of `set_coverage`, as in [an entry for a section](#an-entry-for-a-section). When
+  both are given, the tool's own name counts.
+- An empty `new_text` beside a nonempty `old_text` takes that text out, e.g. in an option of
+  a finding's `prompt`. It does not count as absent.
 - A fact that arrives with its quote and a derivation both (an entity's `mention`, a
   requirement's or a criterion's `section` and `quote`, beside `provenance.derived`)
-  keeps the quote, its one provenance, and the derivation is dropped. The reply says
-  so in `note`. A quote that does not locate is still refused (`bad-quote`).
+  keeps the quote, its one provenance, and the derivation is dropped. So is a `decision`
+  beside a quote. The reply says so in `note`. A quote that does not locate is still
+  refused (`bad-quote`).
 - A refusal names the case it met. An exclusive pair that arrives with both says to
   drop one and which; with neither, it says which to give. E.g., a prompt option with
   both `edit` and `answer` is told to keep `edit` when the option changes the document.
@@ -958,13 +1149,24 @@ The named errors a caller meets beyond the gates:
 - `unknown-handle`: `expand` on a closed or unknown handle; the error names the open
   handles ([expansion handles](./context.md#expansion-handles)).
 - `unknown-anchor`: `place_anchor` or `orphan_anchor` on an id outside the batch's
-  proposals.
+  proposals, or on one with no pending placement.
 - `wrong-document`: a quote from a document the reconciled section merely links to.
-- `undecided-proposal`: `done` in a `place-anchors` session with a proposal undecided.
-- `stated-entity`: `dissolve_entity` on an entity a document states; revise the
-  documents instead ([grouping tools](#grouping-tools)).
-- `awaiting-release`: `begin_goals` or a ledger `begin_*` under a `manual` mode with no
-  release ([modes and releases](./control-plane.md#modes-and-releases)).
+- `undecided-proposal`: `done` in a `place-anchors` session with a proposal undecided, unless
+  its goal is marked failed.
+- `stated-entity`: `dissolve_entity` in a batch on an entity a document states; revise
+  the documents instead ([grouping tools](#grouping-tools)).
+- `nothing-to-revert`: `revert` on a generation that kept no copy, e.g. one a batch
+  committed or one past the undo depth. The error lists the generations that can be
+  reverted.
+- `awaiting-release`: a ledger `begin_*`, or a `begin_goals` for a goal of the generate stage,
+  under a `manual` mode with no release
+  ([the generate release](./control-plane.md#the-generate-release)). A `done` of such goals whose
+  release was replaced by a newer one.
+- `work-running`: `release_work` for a generation beside an open graph batch of another
+  stage.
+- `batch-open`: `begin_goals` without `batch` or `goals` on a serving whose open batches
+  already hold every ready goal; the error lists the open ids. `await_changes` on a serving
+  with an open batch.
 - `batch-required`: a write tool, goal tool, `done`, or `abandon_goals` without
   `batch` on a serving with several open batches; the error lists the open ids
   ([the control plane over MCP](../frontends/mcp.md#the-control-plane-over-mcp)).
@@ -1047,7 +1249,7 @@ carry the read tools, `report_feedback`, `report_spend`, `await_changes`
 ([watching edits](../frontends/mcp.md#watching-edits)):
 
 - `jazyk mcp compile`: the [compilation tools](#compilation-tools) (`goals`,
-  `begin_goals`, `done`, `abandon_goals`), the [goal tools](#goal-tools), and the
+  `begin_goals`, `stage`, `done`, `abandon_goals`), the [goal tools](#goal-tools), and the
   write tools and view tools, gated behind an open batch and narrowed to the batch's
   goal kinds.
 - `jazyk mcp generate`: the [binding tools](#binding-tools), the
@@ -1060,15 +1262,17 @@ carry the read tools, `report_feedback`, `report_spend`, `await_changes`
 - `jazyk mcp decompile`: the [decompilation tools](#decompilation-tools).
 - `jazyk mcp benchmark`: the [benchmark cases](../benchmark/benchmark.md#agent-run-benchmarks)
   against sandbox stores.
-- `jazyk mcp graph`: the read tools only; `--write` adds the raw write tools, the view
-  tools, and the [task runtime tools](#task-runtime-tools), each graph write
-  committing as its own changeset, so the next build derives the goals the write
-  opened.
+- `jazyk mcp graph`: the read tools, `trace`, and `follow_ups`; `--write` adds the raw
+  write tools, the view tools, the other [loop tools](#loop-tools), and the
+  [task runtime tools](#task-runtime-tools), each graph write committing as its own
+  changeset, so the next build derives the goals the write opened. The writes are
+  conversational edits.
 - `jazyk mcp runtime` by itself serves the [task runtime tools](#task-runtime-tools).
 - `jazyk mcp all`: `compile`, `generate`, `verify`, `decompile`, and `chat` in one
   serving ([MCP](../frontends/mcp.md#toolsets)).
-- `jazyk mcp chat`: the compilation, binding, generation, and verification lifecycles,
-  the [chat tools](#chat-tools), `update_diagnostic`, and `answer_diagnostic`. Native
+- `jazyk mcp chat`: the [loop tools](#loop-tools), the compilation, binding,
+  generation, and verification lifecycles, the [chat tools](#chat-tools),
+  `update_diagnostic`, and `answer_diagnostic`. Native
   and hosted chat also expose scoped `release_work` and guarded project file tools.
   Authored graph write tools commit directly outside a batch. `edit_graph` groups
   related mutations into one independent atomic changeset. Prose edits use the dual
@@ -1086,8 +1290,9 @@ tools to generation, binding, verification, writable MCP, and ACP sessions.
 
 ## Conversational document writes
 
-`write_document({path, text, baseHash?, old_text?, replaceAll?})` replaces one
-prose document. A read returns the current `hash`, which the write sends as
+`write_document({path, text, baseHash?, old_text?, replaceAll?, reason?})` replaces one
+prose document. A document a person owns is not written: the call files
+[suggestions](./authority.md#suggestions), and `reason` says why. A read returns the current `hash`, which the write sends as
 `baseHash`. Omitting the hash creates a new document exclusively. A stale hash
 refuses the write. With `old_text`, the write is a literal edit, the same as
 `write_text_file`'s ([file tools](./goals/generate.md#file-and-command-tools)):
@@ -1097,7 +1302,7 @@ match. An edit without `baseHash` takes the hash the serving's own last
 `read_document` or `write_document` of that path returned, and is refused toward
 `read_document` when there is none. An edit sends only the changed region, so a
 long document is never resent whole for a small change. The
-tool works before compilation and never releases compile work. It validates
+tool works before compilation and starts none. It validates
 document-set membership and safe paths, refuses binary documents, and uses the
 same document writer as the editor. ACP document edits use the editor sink when
 one is attached. Normal document saves dirty the affected sections for the next
@@ -1123,6 +1328,14 @@ read-only requests. Within authorized work, the agent may make relevant graph
 repairs without asking for a separate build. Search before creating nodes and
 explain the edit's reason and downstream work.
 
+A conversational edit is open ([validation gates](./graph.md#validation-gates)). It
+applies whenever the graph can represent it, and its reply carries `followUps`: what it
+broke or left open, what it resolved, and how many goals it opened for the next
+compile ([edit replies](./follow-ups.md#edit-replies)). E.g., deleting an entity that
+three requirements name succeeds and returns three `dangling-reference` follow-ups. A
+message of a gate that a batch would have enforced comes back as `advice`.
+[What an edit refuses](./follow-ups.md#what-an-edit-refuses) lists the exceptions.
+
 `edit_graph` takes `edits`, a non-empty ordered list of `{tool, arguments}`.
 Each entry calls an authored graph mutation tool. It validates and stages all
 entries in one session and commits them as one atomic changeset. The mutation
@@ -1147,8 +1360,9 @@ its journal entries persist only with a successful graph transaction, so quotes
 can refer to current input sections before the first build. A failed edit does
 not save an unrelated document sync.
 
-Both paths retain provenance, live references, quote location, containment,
-byte-hash, mutation budget, store version, locking, and stale-generation checks.
+Both paths keep one provenance per fact, containment, byte-hash, mutation budget, store
+version, locking, and stale-generation checks. A reference that names nothing and a
+quote that does not locate apply and open follow-ups.
 They edit authored nodes. Relationships and state machines remain derived from
 requirements. Search and reconciliation hints guide judgment. A missing build
 goal is not an integrity failure. Pending goals are derived normally after the
@@ -1163,10 +1377,38 @@ from the fact that a model called the tool. Both retain ratification proposals.
 With neither argument, a quoted fact and an accepted sentence in `note` still use
 the prose dual-write path. View curation does not decree an entity or requirement.
 
+### A decision no document states
+
+A person can decide something and want it in no document. In a conversation
+`upsert_requirement`, `upsert_entity`, and `upsert_criterion` take `decision` for that, the
+person's own decision in words, in place of a quote or `provenance`. The new fact is a `decree`
+with the decision as its note, and it retains a ratification proposal as any decree does.
+
+- `decision` is for what the person said, never for what the model infers.
+- The call works outside a goal batch and as an entry of `edit_graph`. A goal batch reads
+  documents, so it refuses `decision` and names `edit_graph`, which leaves the batch alone.
+- A fact that is there already keeps its ID. A derived or decreed requirement with the same
+  statement takes the decision as its origin. One that a document states keeps its quote, and a
+  criterion that is there already keeps its origin. `advice` in the reply then says that the
+  decision was left out (`decision-kept-out`).
+- For an entity that is there already, the decision is the origin of the fields that the call gives.
+- `edit_fact` decrees one field of a fact.
+- Over ACP [the person confirms the call](../frontends/acp.md#permissions).
+
+An agent that was told to record such a decision once wrote a derived requirement first and then
+set its statement again with `edit_fact`, because no tool took the decision with a new fact.
+
 ## Conversational repairs
 
-A source read reports its recorded owner and the `begin_generation` call needed
-before repair when the current session does not already own that component group. The agent claims that entity before writing and records generation
+In a conversation the file tools write any selected source file, and any project file
+that is no document where the set
+[selects no sources](./document-sets.md#project-configuration). A read and a write
+name the entity the ledger records the file for in `owner`. No claim comes first.
+[`sync`](./trace.md#sync) records the new state of the file and its links.
+
+In a generation or binding session, a source read reports the recorded owner and the
+`begin_generation` call needed before repair when the session does not already own that
+component group. The session claims that entity before writing and records generation
 after the requested files and their directly affected tests are repaired. Recording
 ends the claim. A narrow repair does not authorize unrelated goals or deployment.
 
@@ -1184,7 +1426,7 @@ input without invoking a parser.
 `classify_input` takes `path` (project-relative), `mode` (`asset` or `document`),
 `sha256` (the original byte digest), and `reason`. In chat without an open goal
 batch, it commits the decision and input-tree replacement atomically. No
-`begin_goals` or compile release is required. With an open batch, it stages the
+`begin_goals` is required. With an open batch, it stages the
 change under that batch's scope and gates. Both paths validate the current byte
 hash and reject stranded quoted provenance at commit. Its response includes the
 decision and replacement sections that need reconciliation. The standalone reply
@@ -1195,7 +1437,8 @@ also confirms the commit and its generation. See [asset classification](parsing.
 `link_asset` creates a relative file symlink at a Source `path` to an asset `target`.
 Both arguments are project-relative. `sha256` guards the target bytes. The target
 must be a selected, classified or opaque asset in this set. Source selection,
-entity ownership, protected-path, and project-boundary gates apply. A destination
+entity ownership, protected-path, and project-boundary gates apply. Ownership gates
+generation and binding sessions only. A destination
 must not exist. The tool never overwrites an existing file or link.
 
 `inspect_asset_link` returns the stored relative target, resolved project path,
@@ -1242,7 +1485,8 @@ records derived provenance with the area's sources and reasoning.
 remaining changeset. Whole atomic calls are withdrawn together. Dependent
 creates cannot be withdrawn without their consumers. Withdrawal invalidates goal
 claims, which must be marked again against the retained work. `begin_goals({workId, ownerToken})` resumes owned persisted work.
-The opening reply supplies `ownerToken`; discovery never reveals it. Adoption
+The opening reply supplies `ownerToken`, and later replies of the batch leave it out;
+discovery never reveals it. Adoption
 rotates the token and advances the owner epoch.
 
 Accepted writes return overlap warnings with foreign identity and staged changes.

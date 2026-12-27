@@ -1,6 +1,6 @@
 use super::*;
 
-fn fixture(tag: &str) -> (std::path::PathBuf, crate::project::Project, McpServer) {
+pub(super) fn fixture(tag: &str) -> (std::path::PathBuf, crate::project::Project, McpServer) {
     let dir = bare_dir(tag);
     crate::vfs::write(
         dir.join("docs/domain.md"),
@@ -29,7 +29,7 @@ fn fixture(tag: &str) -> (std::path::PathBuf, crate::project::Project, McpServer
     (dir, project, server)
 }
 
-fn call(server: &McpServer, name: &str, arguments: Value) -> Value {
+pub(super) fn call(server: &McpServer, name: &str, arguments: Value) -> Value {
     let reply = server
         .handle("tools/call", &json!({"name":name,"arguments":arguments}))
         .unwrap();
@@ -38,7 +38,7 @@ fn call(server: &McpServer, name: &str, arguments: Value) -> Value {
     value
 }
 
-fn cart(server: &McpServer) {
+pub(super) fn cart(server: &McpServer) {
     call(
         server,
         "upsert_entity",
@@ -46,7 +46,7 @@ fn cart(server: &McpServer) {
     );
 }
 
-fn requirement(server: &McpServer) -> String {
+pub(super) fn requirement(server: &McpServer) -> String {
     call(server, "upsert_requirement", json!({"statement":"The Cart shows its items.","entities":["ent:cart"],"section":"docs/reader.md#/reader","quote":"The Cart shows its items."}))["id"].as_str().unwrap().to_string()
 }
 
@@ -120,6 +120,7 @@ fn graph_transaction_rolls_back_validation_commit_and_document_sync_failures() {
     let before = Store::load(&project.out);
     crate::vfs::write(dir.join("docs/new.md"), "# New\n\nAnother input.\n").unwrap();
     let edit = json!({"tool":"update_entity","arguments":{"id":"ent:cart","definition":"A changed definition."}});
+    let quote = json!({"tool":"upsert_entity","arguments":{"name":"Input","mention":{"section":"docs/new.md#/new","quote":"Another input."}}});
     for last in [
         json!({"tool":"update_entity","arguments":{"id":"ent:missing","definition":"Must fail."}}),
         json!({"tool":"classify_input","arguments":{"path":"docs/reader.md","mode":"asset","sha256":crate::task_runtime::digest(b"# Reader\n\nThe Cart shows its items.\n"),"reason":"Reader-facing asset."}}),
@@ -129,7 +130,7 @@ fn graph_transaction_rolls_back_validation_commit_and_document_sync_failures() {
     ] {
         refusal(server.handle(
             "tools/call",
-            &json!({"name":"edit_graph","arguments":{"edits":[edit,last]}}),
+            &json!({"name":"edit_graph","arguments":{"edits":[quote,edit,last]}}),
         ));
         let after = Store::load(&project.out);
         assert_eq!(after.status.generation, before.status.generation);
@@ -146,12 +147,13 @@ fn graph_transaction_rolls_back_validation_commit_and_document_sync_failures() {
         &server,
         "edit_graph",
         json!({"edits":[
+            quote,
             {"tool":"delete_requirement","arguments":{"id":rid,"reason":"This reader-facing content is an asset."}},
             {"tool":"classify_input","arguments":{"path":"docs/reader.md","mode":"asset","sha256":crate::task_runtime::digest(b"# Reader\n\nThe Cart shows its items.\n"),"reason":"Reader-facing asset."}}
         ]}),
     );
     assert_eq!(result["committed"], true);
-    assert_eq!(result["results"].as_array().unwrap().len(), 2);
+    assert_eq!(result["results"].as_array().unwrap().len(), 3);
     let after = Store::load(&project.out);
     assert!(!after.graph.requirements.contains_key(&rid));
     assert_eq!(after.decisions.inputs["docs/reader.md"].mode, "asset");
@@ -193,6 +195,135 @@ fn graph_edits_record_model_judgment_and_explicit_human_decisions_separately() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// A person's decision that no document states is a new fact in one call, alone or in a
+// transaction, and what says it already keeps its ID.
+// Mirrors docs/compiler/tools.md#a-decision-no-document-states.
+#[test]
+fn a_decision_becomes_a_new_fact_in_one_call() {
+    use crate::model::Provenance;
+    let (dir, project, server) = fixture("chat-graph-decided");
+    let graph = || Store::load(&project.out).graph;
+    let id = |reply: &Value| reply["id"].as_str().unwrap().to_string();
+    let decided = |provenance: &Option<Provenance>| match provenance {
+        Some(Provenance::Decree { note, .. }) => note.clone().unwrap_or_default(),
+        other => panic!("no decision: {other:?}"),
+    };
+    let cart = json!({"name": "Cart", "definition": "What a customer fills.",
+        "attributes": [{"name": "lifetime", "value": "30 days"}],
+        "decision": "The cart lives for 30 days."});
+    call(&server, "upsert_entity", cart);
+    let entity = graph().entities["ent:cart"].clone();
+    assert_eq!(decided(&entity.provenance), "The cart lives for 30 days.");
+    assert_eq!(entity.attributes[0].provenance, entity.provenance.unwrap());
+
+    let kept = json!({"statement": "A Cart stays on record forever.",
+        "entities": ["ent:cart"], "decision": "Keep every cart."});
+    let reply = call(&server, "upsert_requirement", kept.clone());
+    assert_eq!(reply["created"], true, "{reply}");
+    assert!(
+        reply["note"].as_str().unwrap().contains("user's decision"),
+        "{reply}"
+    );
+    let rid = id(&reply);
+    assert_eq!(
+        decided(&graph().requirements[&rid].provenance),
+        "Keep every cart."
+    );
+    assert!(Store::load(&project.out).pending_proposals() > 0);
+    let twice = json!({"edits": [{"tool": "upsert_requirement", "arguments": kept}]});
+    call(&server, "edit_graph", twice);
+    assert_eq!(graph().requirements.len(), 1);
+
+    let case = json!({"requirement": rid, "statement": "A Cart from ten years ago can be read.",
+        "decision": "Ten years is a good example."});
+    let case = id(&call(&server, "upsert_criterion", case));
+    assert_eq!(
+        decided(&graph().criteria[&case].provenance),
+        "Ten years is a good example."
+    );
+
+    // A derivation gives way to the person. The sentence of a document does not.
+    let guess = json!({"statement": "A Cart belongs to one customer.", "entities": ["ent:cart"]});
+    let mut derived = guess.clone();
+    derived["provenance"] = json!({"derived": {"from": ["ent:cart"], "reasoning": "A guess."}});
+    let guessed = id(&call(&server, "upsert_requirement", derived));
+    let mut confirmed = guess;
+    confirmed["decision"] = json!("One cart, one customer.");
+    let reply = call(&server, "upsert_requirement", confirmed);
+    assert_eq!(id(&reply), guessed);
+    assert_eq!(
+        decided(&graph().requirements[&guessed].provenance),
+        "One cart, one customer."
+    );
+    let stated = requirement(&server);
+    let same = json!({"statement": "The Cart shows its items.", "entities": ["ent:cart"],
+        "decision": "It shows them."});
+    let reply = call(&server, "upsert_requirement", same);
+    assert_eq!(id(&reply), stated);
+    let advice = reply["advice"].to_string();
+    assert!(advice.contains("docs/reader.md#/reader"), "{reply}");
+    assert!(graph().requirements[&stated].provenance.is_none());
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// The argument is there where a person can speak, and a refusal says where it goes.
+// Mirrors docs/compiler/tools.md#a-decision-no-document-states.
+#[test]
+fn only_a_conversation_takes_a_decision() {
+    let (dir, project, server) = fixture("chat-graph-decided-where");
+    let refused = |name: &str, args: Value| {
+        refusal(server.handle("tools/call", &json!({"name": name, "arguments": args})))
+    };
+    let takes = |server: &McpServer| -> Vec<bool> {
+        let listed = server.handle("tools/list", &json!({})).unwrap();
+        let listed = listed["tools"].as_array().unwrap().clone();
+        let tools = ["upsert_entity", "upsert_requirement", "upsert_criterion"];
+        let schema = |name: &str| listed.iter().find(|tool| tool["name"] == name).unwrap();
+        let decision =
+            |name: &str| !schema(name)["inputSchema"]["properties"]["decision"].is_null();
+        tools.map(decision).to_vec()
+    };
+    call(
+        &server,
+        "read_jazyk_skill",
+        json!({"name": "edit-documentation"}),
+    );
+    assert_eq!(takes(&server), [true; 3]);
+    let worker = McpServer::with_bridge(
+        project.clone(),
+        project.out.clone(),
+        vec!["compile".into()],
+        true,
+        BridgeFlags::default(),
+    );
+    assert_eq!(takes(&worker), [false; 3]);
+
+    let said = json!({"statement": "A Cart is kept.", "entities": []});
+    let none = refused("upsert_requirement", said.clone());
+    assert!(
+        none.contains("`decision` in the user's own words"),
+        "{none}"
+    );
+    let mut misplaced = said.clone();
+    misplaced["provenance"] = json!({"decision": {"by": "the owner", "text": "Keep it."}});
+    let misplaced = refused("upsert_requirement", misplaced);
+    assert!(misplaced.contains("goes into `decision`"), "{misplaced}");
+
+    call(&server, "begin_goals", json!({}));
+    let mut decided = said;
+    decided["decision"] = json!("Keep it.");
+    let batch = refused("upsert_requirement", decided.clone());
+    assert!(
+        batch.contains("human-only") && batch.contains("edit_graph"),
+        "{batch}"
+    );
+    let beside = json!({"edits": [{"tool": "upsert_requirement", "arguments": decided}]});
+    let reply = call(&server, "edit_graph", beside);
+    assert_eq!(reply["committed"], true, "{reply}");
+    assert!(server.open.lock().unwrap().is_some());
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 #[test]
 fn independent_transaction_leaves_the_batch_open_to_rebase() {
     let (dir, project, server) = fixture("chat-graph-independent");
@@ -202,16 +333,11 @@ fn independent_transaction_leaves_the_batch_open_to_rebase() {
     control.save(&project.out);
     call(&server, "begin_goals", json!({}));
     // Even an unrelated compiler goal does not hide the independent edit surface.
-    server
-        .open
-        .lock()
-        .unwrap()
-        .as_mut()
-        .unwrap()
-        .session
-        .scope
-        .goals[0]
-        .kind = "declare-edges".into();
+    let mut open = server.open.lock().unwrap();
+    for goal in &mut open.as_mut().unwrap().session.scope.goals {
+        goal.kind = "declare-edges".into();
+    }
+    drop(open);
     assert!(tool_names(&server).contains(&"edit_graph".into()));
     assert!(tool_names(&server).contains(&"update_entity".into()));
     refusal(server.handle("tools/call", &json!({"name":"update_entity","arguments":{"id":"ent:cart","definition":"Cannot borrow compiler scope."}})));
@@ -367,6 +493,55 @@ fn independent_mentions_retract_atomically_without_editing_prose_or_live_require
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// A mention is named the way every other tool names a sentence. A call that names none, or
+// several, hears which ones there are.
+// Mirrors docs/compiler/tools.md#write-tools.
+#[test]
+fn a_mention_is_retracted_by_its_section_and_quote() {
+    let (dir, project, server) = fixture("chat-mention-by-quote");
+    let text = "# Domain\n\nA Cart holds items.\nThe Cart is\nemptied at night.\n";
+    crate::vfs::write(dir.join("docs/domain.md"), text).unwrap();
+    cart(&server);
+    let at = "docs/domain.md#/domain";
+    let night = "The Cart is\nemptied at night.";
+    call(
+        &server,
+        "upsert_entity",
+        json!({"name": "Cart", "mention": {"section": at, "quote": night}}),
+    );
+    let rid = requirement(&server);
+    let retract = |more: Value| {
+        let mut arguments = json!({"id": "ent:cart", "reason": "It is about the night shift."});
+        for (key, value) in more.as_object().unwrap() {
+            arguments[key] = value.clone();
+        }
+        json!({"name": "retract_entity_mention", "arguments": arguments})
+    };
+    for named in [
+        json!({}),
+        json!({"section": at}),
+        json!({"section": at, "quote": "The Cart is full."}),
+    ] {
+        let error = refusal(server.handle("tools/call", &retract(named)));
+        for held in ["A Cart holds items.", "emptied at night."] {
+            assert!(error.contains(at) && error.contains(held), "{error}");
+        }
+    }
+    let shown = json!({"section": "docs/reader.md#/reader", "quote": "The Cart shows its items."});
+    let error = refusal(server.handle("tools/call", &retract(shown)));
+    assert!(
+        error.contains(&rid) && error.contains("entities"),
+        "{error}"
+    );
+    let wrapped = json!({"section": at, "quote": "The Cart is emptied at night."});
+    let done = retract(wrapped)["arguments"].clone();
+    call(&server, "retract_entity_mention", done);
+    let held = Store::load(&project.out).graph.entities["ent:cart"].clone();
+    let quotes: Vec<&str> = held.mentions.iter().map(|m| m.quote.as_str()).collect();
+    assert_eq!(quotes, ["A Cart holds items.", "The Cart shows its items."]);
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 #[test]
 fn entity_scoped_tasks_exclude_unrelated_work_and_report_prerequisites_honestly() {
     let (dir, _project, _original_server) = fixture("chat-scoped-tasks");
@@ -418,14 +593,11 @@ fn entity_scoped_tasks_exclude_unrelated_work_and_report_prerequisites_honestly(
         .as_str()
         .unwrap()
         .contains("No matching row is ready"));
-    // The fixture leaves entity judgment open; generation must wait for it.
-    assert!(
-        scoped["tasks"][0]["blockedBy"]
-            .as_str()
-            .unwrap()
-            .contains("judgment"),
-        "{scoped}"
-    );
+    // The fixture leaves the entity's judgment and criteria open; generation waits for
+    // the criteria alone.
+    let blocked = scoped["tasks"][0]["blockedBy"].as_str().unwrap();
+    assert!(blocked.contains("derive-criteria on ent:cart"), "{scoped}");
+    assert!(!blocked.contains("judgment"), "{scoped}");
     let mut store = Store::load(&project.out);
     store
         .graph

@@ -196,7 +196,7 @@ Jazyk keeps one marked section in the project's `AGENTS.md`:
 Immediately after the opening marker, a Markdown comment identifies Jazyk as
 the writer and names the config opt-out. The remaining text is the shared
 [main policy template](../compiler/goals/prompts/conversation/agent-main.md.mustache), rendered
-with the project's document sets. MCP, ACP, and Cloud use the same policy.
+with the project's document sets and [who owns their documents](../compiler/authority.md). MCP, ACP, and Cloud use the same policy.
 [Workflow skills](./agent-workflows.md) carry procedures loaded on demand.
 Active `begin_*` packages and tool gates supply the current scope and evidence.
 

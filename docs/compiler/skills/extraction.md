@@ -19,14 +19,14 @@ Code blocks. Pseudo code, step lists, and algorithm sketches are claims about th
 
 Test cases and examples are criteria, not requirements. A case with concrete input and expected output, or an example sentence with values, is the evidence for a rule stated elsewhere: record it with `upsert_criterion` on the requirement it exercises (search the statements first; the rule is usually in the document's opening or the section the case names), quoting the case's lead-in line or the example sentence, with the values in the criterion's statement ("Given the input lines `321`, `654`, `453`, the sort utility outputs `321`, `453`, `654`."). When no requirement states the rule the case exercises, the case implies one: record the rule as a requirement quoting the same line, then the case as its criterion. The case's input and expected blocks are the criterion's data, and the section's `covered` mark covers them: a test-case section is covered when its case is a criterion, and it is never non-normative.
 
-Refreshing a quoted criterion. In a dirty section, call `upsert_criterion` with
-the existing requirement ID, criterion kind, and current criterion statement.
-Give the new exact `section` and verbatim `quote`. Confirm the returned
-criterion ID matches the existing one. Use `update_criterion` on that ID in the
-same batch if the criterion's wording or structured fields need revision. Pass
-source fields only to the upsert. Finish the section's ordinary coverage checks.
-See the [edit-documentation skill](./agent/edit-documentation.md#edit-documentation)
-for the equivalent chat transaction.
+Refreshing a quoted criterion. In a dirty section, call `update_criterion` with
+its ID, the exact `section`, and the new verbatim `quote`. Pass the wording or
+the structured fields in the same call when they need revision. A criterion that
+quotes its requirement's sentence takes the requirement's new quote by itself
+while the requirement's statement stays. Finish the section's ordinary coverage
+checks. See the
+[edit-documentation skill](./agent/edit-documentation.md#edit-documentation) for the
+equivalent chat transaction.
 
 Quotes. Copy the quote character for character from the section body loaded for you: for a list item, that one bullet line; for a step, that one line. Never paraphrase, merge, or reflow a quote. A quote that is not in the section is rejected. The sentences in this skill are illustrations, never content: extract only from the loaded bodies.
 

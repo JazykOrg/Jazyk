@@ -1,7 +1,7 @@
 // The context engine: the loaded set, an explicit working set of graph nodes,
 // bounded by a budget, with a rendered status the model reads on every round.
 // Owned by a session. Mirrors docs/compiler/context.md.
-use crate::model::split_section_ref;
+use crate::model::{split_section_ref, ReqEdge, Transition};
 use crate::session::BLOCKS;
 use crate::store::Store;
 use serde::Serialize;
@@ -225,6 +225,22 @@ fn alignment_text(store: &Store, target: &str) -> Option<String> {
         }
     }
     serde_json::to_string_pretty(&value).ok()
+}
+
+// An optional part of a line, in its brackets.
+fn part(text: &Option<String>, open: &str, close: &str) -> String {
+    let text = text.as_ref();
+    text.map_or(String::new(), |t| format!(" {open}{t}{close}"))
+}
+
+pub(crate) fn edge_text(e: &ReqEdge) -> String {
+    let (kind, count) = (part(&e.rel_type, "(", ")"), part(&e.cardinality, "", ""));
+    format!("{} → {}{kind}{count}", e.a, e.b)
+}
+
+pub(crate) fn transition_text(t: &Transition) -> String {
+    let (trigger, guard) = (part(&t.trigger, "(", ")"), part(&t.guard, "[", "]"));
+    format!("{} {} → {}{trigger}{guard}", t.subject, t.from, t.to)
 }
 
 fn first_line(s: &str) -> String {
@@ -1122,20 +1138,7 @@ impl LoadedSet {
             ));
         }
         if let Some(t) = &r.transition {
-            b.push(&format!(
-                "transition: {} {} → {}{}{}",
-                t.subject,
-                t.from,
-                t.to,
-                t.trigger
-                    .as_ref()
-                    .map(|x| format!(" ({})", x))
-                    .unwrap_or_default(),
-                t.guard
-                    .as_ref()
-                    .map(|g| format!(" [{}]", g))
-                    .unwrap_or_default()
-            ));
+            b.push(&format!("transition: {}", transition_text(t)));
         }
         // The requirement's criteria, one line each (docs/compiler/model/criterion.md).
         let crits = store.criteria_of(id);
@@ -1158,28 +1161,8 @@ impl LoadedSet {
         }
 
         if !r.edges.is_empty() {
-            b.push(&format!(
-                "edges: {}",
-                r.edges
-                    .iter()
-                    .map(|e| {
-                        format!(
-                            "{} → {}{}{}",
-                            e.a,
-                            e.b,
-                            e.rel_type
-                                .as_ref()
-                                .map(|t| format!(" ({})", t))
-                                .unwrap_or_default(),
-                            e.cardinality
-                                .as_ref()
-                                .map(|c| format!(" {}", c))
-                                .unwrap_or_default()
-                        )
-                    })
-                    .collect::<Vec<_>>()
-                    .join("; ")
-            ));
+            let edges: Vec<String> = r.edges.iter().map(edge_text).collect();
+            b.push(&format!("edges: {}", edges.join("; ")));
         }
         let lines: Vec<String> = r
             .entities

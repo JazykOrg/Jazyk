@@ -30,6 +30,76 @@ fn quote_must_locate() {
     assert_eq!(err.rule, "quote-not-found");
 }
 
+// Most criteria show the requirement at work, so nobody has to say so. A later call that
+// leaves the kind out does not change it. Mirrors docs/compiler/tools.md#write-tools.
+#[test]
+fn a_criterion_is_positive_unless_a_call_says_otherwise() {
+    let mut t = session();
+    let holds = "The Shopping Cart holds items a Customer intends to buy.";
+    let requirement = json!({"statement": holds, "entities": ["ent:customer"],
+        "section": "/shop/cart", "quote": holds});
+    let requirement = t.dispatch("upsert_requirement", &requirement).unwrap()["id"].clone();
+    let mut criterion = |statement: &str, kind: Value| {
+        let mut args = json!({"requirement": requirement, "statement": statement,
+            "section": "/shop/cart", "quote": holds, "kind": kind});
+        if args["kind"].is_null() {
+            args.as_object_mut().unwrap().remove("kind");
+        }
+        t.dispatch("upsert_criterion", &args).unwrap();
+        let staged = t.staged.iter().rev().find_map(|op| match op {
+            Op::CreateCriterion { criterion, .. } if criterion.statement == statement => {
+                Some(criterion.kind.clone())
+            }
+            _ => None,
+        });
+        staged.unwrap()
+    };
+    let two = "A Customer who adds two items sees both.";
+    assert_eq!(criterion(two, Value::Null), "positive");
+    let none = "A new Cart shows no item.";
+    assert_eq!(criterion(none, json!("boundary")), "boundary");
+    assert_eq!(criterion(none, Value::Null), "boundary");
+}
+
+// A sentence copied right and placed wrong: the refusal names its section, and the mention
+// of an entity goes there without a second call.
+// Mirrors docs/compiler/graph.md#validation-gates.
+#[test]
+fn a_quote_from_another_section_hears_where_it_stands() {
+    let holds = "The Shopping Cart holds items a Customer intends to buy.";
+    let mut t = session();
+    let requirement = json!({"statement": holds, "entities": ["ent:customer"],
+        "section": "/shop", "quote": holds});
+    let err = t.dispatch("upsert_requirement", &requirement).unwrap_err();
+    assert_eq!(err.rule, "quote-not-found");
+    let place = "the sentence stands in shop.md#/shop/cart, not in shop.md#/shop;";
+    assert!(err.message.starts_with(place), "{}", err.message);
+
+    let entity = |name: &str, quote: &str| json!({"name": name, "mention": {"section": "/shop", "quote": quote}});
+    let v = t.dispatch("upsert_entity", &entity("Shopping Cart", holds));
+    let v = v.unwrap_or_else(|e| panic!("{}: {}", e.rule, e.message));
+    assert_eq!(v["advice"][0]["rule"], "mention-placed", "{v}");
+    let mention = &t.staged_entities["ent:shopping-cart"].mentions[0];
+    assert_eq!(
+        (mention.section.as_str(), &*mention.quote),
+        ("/shop/cart", holds)
+    );
+
+    // A single word is no sentence, and a heading is no text.
+    let err = t
+        .dispatch("upsert_entity", &entity("Sprocket", "Sprocket"))
+        .unwrap_err();
+    assert!(
+        err.message.contains("stands in shop.md#/shop/cart"),
+        "{}",
+        err.message
+    );
+    let err = t
+        .dispatch("upsert_entity", &entity("Cart", "## Cart"))
+        .unwrap_err();
+    assert!(!err.message.contains("stands in"), "{}", err.message);
+}
+
 #[test]
 fn requirement_needs_a_statement_and_known_entities() {
     let mut t = session();
@@ -215,6 +285,115 @@ fn update_requirement_takes_an_empty_statement_as_unchanged_and_rejects_a_bad_ca
         .unwrap_err();
     assert_eq!(err.rule, "bad-cardinality");
     assert!(err.message.contains("1..*"), "{}", err.message);
+}
+
+// A requirement with an edge, in a session that revises it.
+fn session_with_an_edge() -> ToolSession {
+    let mut t = session();
+    let g = &mut t.snapshot.graph;
+    g.entities.insert("ent:cart".into(), plain("Cart"));
+    let edge = ReqEdge {
+        a: "ent:cart".into(),
+        b: "ent:customer".into(),
+        rel_type: Some("association".into()),
+        cardinality: None,
+    };
+    g.requirements.insert(
+        "req:shop-1".into(),
+        Requirement {
+            edges: vec![edge],
+            ..quoted_req(
+                "A Customer fills the Cart.",
+                &["ent:cart", "ent:customer"],
+                "a Customer intends",
+            )
+        },
+    );
+    t
+}
+
+// An empty edge list takes the edges off. A call that leaves other fields empty too was
+// filled in by a model, so there the edges stay and the reply says so.
+// Mirrors docs/compiler/tools.md#validation-and-errors.
+#[test]
+fn an_empty_edge_list_takes_the_edges_off_unless_the_call_is_filled_in() {
+    let revised = |args: Value| {
+        let mut t = session_with_an_edge();
+        let v = t.dispatch("update_requirement", &args).unwrap();
+        (v, t.requirement_after("req:shop-1").unwrap())
+    };
+    for args in [
+        json!({"id": "req:shop-1", "edges": []}),
+        json!({"id": "req:shop-1", "edges": [], "statement": "The Cart waits for a Customer."}),
+    ] {
+        let (v, r) = revised(args);
+        assert!(r.edges.is_empty(), "{:?}", r.edges);
+        assert!(v["note"].is_null(), "{v}");
+    }
+    let statement = "The Cart waits for a Customer.";
+    for args in [
+        json!({"id": "req:shop-1", "statement": statement, "entities": [], "edges": [],
+               "transition": {"subject": "", "from": "", "to": ""}, "section": "", "quote": ""}),
+        json!({"id": "req:shop-1", "statement": statement, "edges": [], "transition": null}),
+    ] {
+        let (v, r) = revised(args);
+        assert_eq!(r.edges.len(), 1);
+        let note = v["note"].as_str().unwrap_or_default();
+        assert!(note.contains("the recorded edges stay"), "{v}");
+    }
+    // The note is about edges the requirement has.
+    let (v, _) =
+        revised(json!({"id": "req:shop-1", "entities": ["ent:cart"], "edges": [], "quote": ""}));
+    assert!(v["note"].is_null(), "{v}");
+    // Nothing is left to change.
+    for args in [
+        json!({"id": "req:shop-1"}),
+        json!({"id": "req:shop-1", "statement": "", "entities": [], "edges": []}),
+    ] {
+        let mut t = session_with_an_edge();
+        let err = t.dispatch("update_requirement", &args).unwrap_err();
+        assert_eq!(err.rule, "bad-args");
+        assert!(
+            err.message.contains("`edges` list takes"),
+            "{}",
+            err.message
+        );
+        assert!(t.staged.is_empty());
+    }
+}
+
+// Two revisions of one requirement in a batch build on each other, and so does one of a
+// requirement the batch recorded. Mirrors docs/compiler/tools.md#write-tools.
+#[test]
+fn a_second_revision_sees_the_first() {
+    let mut t = session_with_an_edge();
+    t.snapshot
+        .graph
+        .entities
+        .insert("ent:line".into(), plain("Line"));
+    let tie = |b: &str| json!({"a": "ent:cart", "b": b, "type": "association"});
+    for args in [
+        json!({"id": "req:shop-1", "entities": ["ent:cart", "ent:customer", "ent:line"]}),
+        json!({"id": "req:shop-1", "edges": [tie("ent:customer"), tie("ent:line")]}),
+        json!({"id": "req:shop-1", "entities": ["ent:cart", "ent:line"]}),
+    ] {
+        t.dispatch("update_requirement", &args).unwrap();
+    }
+    let r = t.requirement_after("req:shop-1").unwrap();
+    let ends: Vec<&str> = r.edges.iter().map(|e| e.b.as_str()).collect();
+    assert_eq!(ends, ["ent:line"]);
+    let v = t
+        .dispatch(
+            "upsert_requirement",
+            &json!({"statement": "The Cart holds each Line.", "entities": ["ent:cart", "ent:line"],
+                    "section": "/shop/cart", "quote": "A Gadget and a Line sit beside"}),
+        )
+        .unwrap();
+    t.dispatch(
+        "update_requirement",
+        &json!({"id": v["id"], "edges": [tie("ent:line")]}),
+    )
+    .unwrap();
 }
 
 #[test]

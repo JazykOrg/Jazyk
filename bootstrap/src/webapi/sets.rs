@@ -312,16 +312,17 @@ pub fn aggregate(root: &Path, workspace: &Workspace, path: &str) -> Value {
                 s["generation"].clone()
             ))
             .collect::<std::collections::BTreeMap<_, _>>());
-        combined["verdict"]["state"] = json!(if summary["sets"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .all(|s| s["dirty"] == false && s["verdict"]["state"] == "converged")
-        {
-            "converged"
-        } else {
-            "incomplete"
-        });
+        combined["verdict"]["state"] =
+            json!(if summary["sets"].as_array().unwrap().iter().all(|s| {
+                // A backlog holds no verdict (docs/compiler/compilation.md#convergence).
+                s["counts"]["open"] == s["counts"]["backlog"]
+                    && s["counts"]["failed"] == 0
+                    && s["verdict"]["state"] == "converged"
+            }) {
+                "converged"
+            } else {
+                "incomplete"
+            });
     }
     combined
 }

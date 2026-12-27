@@ -2,6 +2,7 @@
 name: inspect-project
 description: "Inspect project questions, code, docs, reviews, and status without changing them."
 requiredCapabilities: "read"
+cost: "Reading only."
 tools:
   - await_changes
   - inspect_asset_link
@@ -12,6 +13,9 @@ Use for project questions, explanations, reviews, status, and change impact.
 
 - Answer general knowledge questions directly. Do not discover a project just
   because tools exist.
+- `trace` shows which code implements a document or a topic, and which documents explain
+  a file or a folder. Start there for "where is this implemented" and "why does this
+  exist". `follow_ups` with scope `project` lists what is broken or unlinked.
 - Read the named document or code before explaining it. Use `project_context`
   for current integration state. Do not infer a selected branch from prose.
 - Use search, `get_entity`, `read_section`, `load`, and `expand` for relevant

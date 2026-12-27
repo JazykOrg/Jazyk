@@ -177,7 +177,8 @@ pub(crate) async fn compile_under(
     // A typed command is an approval (docs/compiler/control-plane.md#modes-and-releases):
     // record the compile release so manual mode gates nothing this run asked for.
     crate::control::release(proj, out, Some("compile"));
-    let control = Control::load(proj, out);
+    let mut control = Control::load(proj, out);
+    crate::control::ask_for_sections(&mut control.released, &store);
     // The build's own progress file, beside any other build's on this set; it goes
     // when the build ends (docs/compiler/graph.md#a-builds-progress).
     let mut record = crate::control::RunRecord::start(out, _build.token(), _build.stage());
@@ -217,6 +218,10 @@ pub(crate) async fn compile_under(
     report.goals = run.derived;
     report.sessions = run.sessions;
     report.applied = run.applied;
+    if !trace.is_cancelled() {
+        let asked = asked_so_far(&control, &store, proj, out);
+        report.later = left_to_the_next(&store, proj, &asked, trace);
+    }
     if let Some(mut state) = match Continuation::load(&command_key, max_sessions) {
         Ok(state) => state,
         Err(reason) => {
@@ -261,6 +266,53 @@ fn suspended_build(
     }
 }
 
+// The releases a running build works under: its own, the generate release as its commits carried
+// it, and what a widened selection asked for. A document that got anchors to place since the
+// build started is the next one's as a whole.
+// Mirrors docs/compiler/compilation.md#a-build.
+fn asked_so_far(control: &Control, store: &Store, proj: &Project, out: &Path) -> Control {
+    let mut control = control.clone();
+    let now = Control::load(proj, out).released;
+    let released = &mut control.released;
+    released.generate = released.generate.max(now.generate);
+    if crate::selection::current().is_some() {
+        released.compile = now.compile;
+        released.sections.extend(now.sections);
+    }
+    let placing = (store.status.changes.iter())
+        .filter(|c| c.kind == crate::store::CHANGE_ALIGNMENT_PENDING)
+        .map(|c| c.subject.as_str());
+    let later: BTreeSet<&str> = placing
+        .filter(|doc| !crate::control::covers(released, store, doc, doc))
+        .collect();
+    released.sections.retain(|at, _| {
+        let doc = at.split_once('#').map_or(at.as_str(), |(doc, _)| doc);
+        !later.contains(doc)
+    });
+    control
+}
+
+// Say what a build left to the next one, because it was saved while the build ran. Answers with
+// the goals that read it. Mirrors docs/compiler/compilation.md#a-build.
+fn left_to_the_next(store: &Store, proj: &Project, asked: &Control, trace: &Trace) -> Vec<String> {
+    const NAMED: usize = 3;
+    let goals = Board::left_to_ask_for(store, proj, asked);
+    let docs = goals
+        .iter()
+        .filter_map(|g| crate::board::target_doc(&g.target));
+    let docs: Vec<String> = docs.collect::<BTreeSet<_>>().into_iter().collect();
+    if !docs.is_empty() {
+        let more = match docs.len().saturating_sub(NAMED) {
+            0 => String::new(),
+            n => format!(" and {n} more"),
+        };
+        let named = docs[..docs.len().min(NAMED)].join(", ");
+        let why = format!("changed while this build ran, so the next one reads it: {named}{more}");
+        trace.line("build", &why);
+    }
+    goals.into_iter().map(|g| g.id).collect()
+}
+
 // What the session loop leaves for the tail: the goals the board derived when the
 // build opened, the sessions run, the mutations applied, the spend, and the goals
 // parked along the way.
@@ -292,6 +344,8 @@ pub(super) struct Tally {
     pub cycles: BTreeMap<String, (serde_json::Value, u32)>,
     pub dead_endpoint: usize,
     pub endpoint_error: String,
+    // The goals of each batch the build opened, by batch id.
+    pub opened: BTreeMap<String, Vec<String>>,
 }
 
 impl Tally {
@@ -309,6 +363,7 @@ impl Tally {
             cycles: std::mem::take(&mut saved.cycles),
             dead_endpoint: saved.dead_endpoint,
             endpoint_error: std::mem::take(&mut saved.endpoint_error),
+            opened: std::mem::take(&mut saved.opened),
         }
     }
 
@@ -325,6 +380,31 @@ impl Tally {
         saved.cycles = self.cycles.clone();
         saved.dead_endpoint = self.dead_endpoint;
         saved.endpoint_error = self.endpoint_error.clone();
+        saved.opened = self.opened.clone();
+    }
+
+    // An id names one batch of a build. A board derived again at the same generation counts
+    // from one, so a retry gets its id back here, and another batch gets a free one.
+    // Mirrors docs/compiler/reconciler.md#batching.
+    fn name(&self, board: &Board, batches: &mut [crate::board::Batch]) {
+        let goals = |ids: &[String]| ids.iter().cloned().collect::<BTreeSet<_>>();
+        let now = format!("b{}-", board.generation);
+        let earlier = self.opened.iter().filter(|(id, _)| id.starts_with(&now));
+        let earlier: Vec<_> = earlier.map(|(id, ids)| (id, goals(ids))).collect();
+        let mut taken = board.held_batches.clone();
+        taken.extend(earlier.iter().map(|(id, _)| (*id).clone()));
+        for batch in batches {
+            let mine = goals(&batch.goals);
+            if let Some((id, _)) = earlier.iter().find(|(_, theirs)| *theirs == mine) {
+                batch.id = (*id).clone();
+                continue;
+            }
+            let mut n = 0;
+            while !taken.insert(batch.id.clone()) {
+                n += 1;
+                batch.id = format!("{now}{n}");
+            }
+        }
     }
 
     // The run file's view of the build: its sessions, spend, and parks.
@@ -350,17 +430,46 @@ fn in_flight_line(active: &ActiveBatch) -> InFlightBatch {
     )
 }
 
+// The part of the board a session loop works: the whole board for a build, the named
+// goals for a command that needs them first.
+pub(super) struct Work {
+    // The name a resumable run saves its progress under.
+    pub key: String,
+    // The worker id its sessions' servings use too: the running command's token.
+    pub worker: String,
+    pub only: Option<BTreeSet<String>>,
+}
+
 // What every step of the session loop reads: the project, the set, the trace, the
-// control plane, and the `--sessions` count.
+// control plane, the `--sessions` count, and the part of the board it works.
 pub(super) struct Loop<'a> {
     pub proj: &'a Project,
     pub out: &'a Path,
     pub trace: &'a Trace,
     pub control: &'a Control,
     pub max_sessions: Option<usize>,
+    pub work: &'a Work,
 }
 
 impl Loop<'_> {
+    // The board the loop takes batches from, limited to the goals the loop works.
+    pub(super) fn derive(&self, store: &Store) -> Board {
+        let control = asked_so_far(self.control, store, self.proj, self.out);
+        let mut board = Board::derive(store, self.proj, &control);
+        // Text saved since the start is the next build's.
+        // Mirrors docs/compiler/compilation.md#a-build.
+        let only = self.work.only.as_ref();
+        if only.is_some() || !board.unasked.is_empty() {
+            let works = |id: &&String| {
+                !board.unasked.contains(*id) && only.is_none_or(|only| only.contains(*id))
+            };
+            let ids = board.goals.iter().map(|g| &g.id);
+            let works: BTreeSet<String> = ids.filter(works).cloned().collect();
+            board.focus(&works, store, self.proj);
+        }
+        board
+    }
+
     // The session cap: the `--sessions` count, or the build cap over the goals derived
     // so far. Mirrors docs/compiler/sessions.md#budgets.
     fn cap(&self, t: &Tally) -> usize {
@@ -386,23 +495,23 @@ impl Loop<'_> {
                         selection: json!(handle.items()),
                     });
                 }
-                *board = Board::derive(store, self.proj, self.control);
+                crate::control::release(self.proj, self.out, Some("compile"));
+                *board = self.derive(store);
             }
         }
     }
 
     // The batches the loop may open next, in the order it prefers them: a GC burst
-    // first, unless the cap is tight, when compile outranks GC and GC waits.
+    // first, unless the cap is tight, when compile outranks GC and GC waits. A graph-only
+    // build leaves the work a generation asks for: the criteria and the ledger.
     // Mirrors docs/compiler/reconciler.md#scheduling.
     fn candidates(&self, board: &Board, t: &Tally) -> Vec<crate::board::Batch> {
         let runnable = |b: &crate::board::Batch| {
             !crate::workflow::graph_only()
                 || b.goals.iter().all(|id| {
                     board
-                        .goals
-                        .iter()
-                        .find(|g| &g.id == id)
-                        .is_some_and(|g| !crate::board::LEDGER_KINDS.contains(&g.kind.as_str()))
+                        .goal(id)
+                        .is_some_and(|g| !crate::board::on_request(&g.kind))
                 })
         };
         let compile: Vec<crate::board::Batch> = board
@@ -417,11 +526,13 @@ impl Loop<'_> {
             .filter(|b| b.class == goals::Class::Gc && runnable(b))
             .cloned();
         let remaining = self.cap(t).saturating_sub(t.sessions as usize);
-        if remaining <= compile.len() {
+        let mut next = if remaining <= compile.len() {
             compile
         } else {
             gc.chain(compile).collect()
-        }
+        };
+        t.name(board, &mut next);
+        next
     }
 
     fn exhausted(&self, t: &Tally) -> bool {
@@ -459,7 +570,9 @@ impl Loop<'_> {
 
     // Open one batch: the graph as it sees it, its trace events, and the run its
     // session gets, at the generation it starts from.
-    fn open(&self, board: &Board, batch: &crate::board::Batch) -> ActiveBatch {
+    fn open(&self, t: &mut Tally, board: &Board, batch: &crate::board::Batch) -> ActiveBatch {
+        t.sessions += 1;
+        t.opened.insert(batch.id.clone(), batch.goals.clone());
         // The graph as this batch sees it, for replays (docs/compiler/sessions.md#snapshots).
         crate::store::snapshot_graph(self.out, &batch.id);
         self.trace.event(TraceEvent::BatchStart {
@@ -519,7 +632,7 @@ impl Loop<'_> {
         report: &SessionReport,
         own_entries: bool,
     ) -> u64 {
-        let (proj, out, trace, control) = (self.proj, self.out, self.trace, self.control);
+        let (proj, out, trace) = (self.proj, self.out, self.trace);
         let batch_id = active.run.id.clone();
         let batch_goals = active.run.goal_ids();
         let gen_before = active.generation;
@@ -563,7 +676,7 @@ impl Loop<'_> {
         reload(store, out, proj);
         sweep(store, trace);
         crate::derive::record_ledger_stale(store, &crate::gen::GenSettings::resolve(proj));
-        *board = Board::derive(store, proj, control);
+        *board = self.derive(store);
         absorb_derivation(store, board);
         let gen_after = crate::store::read_generation(out);
         // Only the entries this session wrote (docs/compiler/graph.md#journal).
@@ -659,7 +772,7 @@ impl Loop<'_> {
         }
         if !resolved_in_journal.is_empty() || !board.lapsed.is_empty() {
             reload(store, out, proj);
-            *board = Board::derive(store, proj, control);
+            *board = self.derive(store);
         }
         // A resolved goal back on the board with the change it was resolved under is a
         // cycle: the commit recomputed the record behind it and a session would mark
@@ -836,7 +949,7 @@ pub(crate) async fn run_sessions(
     .await
 }
 
-// The session loop, with the build's run file kept current when it has one
+// The session loop of a whole build, with its run file kept current when it has one
 // (docs/compiler/graph.md#a-builds-progress).
 #[allow(clippy::too_many_arguments)]
 #[cfg_attr(not(target_arch = "wasm32"), maybe_async::must_be_sync)]
@@ -849,9 +962,37 @@ pub(crate) async fn run_sessions_recorded(
     store: &mut Store,
     _parsed: &ParsedDocs,
     control: &Control,
+    record: Option<&mut crate::control::RunRecord>,
+) -> SessionsRun {
+    let work = Work {
+        key: continuation::key(out),
+        worker: record.as_ref().map_or_else(
+            || format!("internal-{}-loop", crate::sys::process_id()),
+            |r| r.run().to_string(),
+        ),
+        only: None,
+    };
+    let lp = Loop {
+        proj,
+        out,
+        trace,
+        control,
+        max_sessions,
+        work: &work,
+    };
+    run_loop(&lp, runner, store, record).await
+}
+
+// The session loop over the part of the board it is given.
+#[cfg_attr(not(target_arch = "wasm32"), maybe_async::must_be_sync)]
+pub(super) async fn run_loop(
+    lp: &Loop<'_>,
+    runner: &dyn crate::runner::SessionRunner,
+    store: &mut Store,
     mut record: Option<&mut crate::control::RunRecord>,
 ) -> SessionsRun {
-    let command_key = continuation::key(out);
+    let (proj, out, trace, max_sessions) = (lp.proj, lp.out, lp.trace, lp.max_sessions);
+    let command_key = lp.work.key.clone();
     let mut saved = match Continuation::load(&command_key, max_sessions) {
         Ok(saved) => saved.unwrap_or_else(|| Continuation::fresh(max_sessions)),
         Err(reason) => {
@@ -897,13 +1038,13 @@ pub(crate) async fn run_sessions_recorded(
         }
     }
     crate::derive::record_ledger_stale(store, &crate::gen::GenSettings::resolve(proj));
-    let mut board = Board::derive(store, proj, control);
+    let mut board = lp.derive(store);
     absorb_derivation(store, &board);
     let selection = crate::selection::current();
     trace.event(TraceEvent::Board {
         label: "build".into(),
         goals: board.selected_open_goals().len(),
-        kinds: if selection.is_some() {
+        kinds: if selection.is_some() || lp.work.only.is_some() {
             selected_kinds_line(&board)
         } else {
             kinds_line(&board)
@@ -925,13 +1066,6 @@ pub(crate) async fn run_sessions_recorded(
             .map(|goal| goal.id.clone())
             .collect();
     }
-    let lp = Loop {
-        proj,
-        out,
-        trace,
-        control,
-        max_sessions,
-    };
     let mut active = saved.active.take();
     let mut suspend_reason = None;
     macro_rules! persist {
@@ -959,13 +1093,7 @@ pub(crate) async fn run_sessions_recorded(
         };
     #[cfg(not(target_arch = "wasm32"))]
     if let Some(runner) = concurrent {
-        // The build's worker id registers each batch it opens as open work.
-        let worker = record.as_ref().map_or_else(
-            || format!("internal-{}-loop", crate::sys::process_id()),
-            |r| r.run().to_string(),
-        );
-        suspend_reason =
-            concurrent::run(&lp, runner, store, &mut board, &mut t, &mut record, &worker);
+        suspend_reason = concurrent::run(lp, runner, store, &mut board, &mut t, &mut record);
     }
     #[cfg(not(target_arch = "wasm32"))]
     let sequential = concurrent.is_none();
@@ -1001,9 +1129,7 @@ pub(crate) async fn run_sessions_recorded(
                     lp.exhaust(&mut t, &board);
                     break;
                 }
-                let opened = lp.open(&board, &batch);
-                t.sessions += 1;
-                active = Some(opened);
+                active = Some(lp.open(&mut t, &board, &batch));
                 if let Err(reason) = persist!() {
                     suspend_reason = Some(reason);
                     break;
@@ -1013,12 +1139,19 @@ pub(crate) async fn run_sessions_recorded(
             t.record(&mut record, vec![in_flight_line(current)]);
             let report = match current.report.clone() {
                 Some(report) => report,
-                None => runner.run_item(&current.run, trace).await,
+                None => {
+                    // The session's serving opens exactly this batch under this id, however
+                    // its own board numbers it (docs/frontends/mcp.md#mcp-into-acp-sessions).
+                    let (id, goals) = (&current.run.id, current.run.goal_ids());
+                    crate::control::claim_goals(out, id, &lp.work.worker, &goals).ok();
+                    runner.run_item(&current.run, trace).await
+                }
             };
             if let Some(reason) = interruption(&report) {
                 suspend_reason = Some(reason);
                 break;
             }
+            crate::control::release_lease(out, &current.run.id, &lp.work.worker);
             active.as_mut().unwrap().report = Some(report.clone());
             if let Err(reason) = persist!() {
                 suspend_reason = Some(reason);
@@ -1094,6 +1227,23 @@ pub fn sweep_tasks(
         trace.line("build", &format!("tasks retired: {}", removed.join(", ")));
     }
     removed
+}
+
+// The checks of a commit that took in a part: what they find about the nodes, sections, and
+// documents it wrote. Answers with the open findings about them, by rule.
+// Mirrors docs/compiler/compilation.md#checks.
+pub(crate) fn check_written(
+    s: &mut Store,
+    proj: &Project,
+    wrote: &BTreeSet<String>,
+) -> BTreeMap<String, u64> {
+    let written = |id: &String| {
+        let doc = crate::model::split_section_ref(id).map(|(doc, _)| doc);
+        wrote.contains(id) || doc.is_some_and(|doc| wrote.contains(&doc))
+    };
+    let mine = |subjects: &[String]| subjects.iter().any(written);
+    s.reconcile_findings(checks(s, proj), &mine);
+    s.open_rules(|d| mine(&d.subjects))
 }
 
 pub fn finalize(
@@ -1203,24 +1353,10 @@ pub fn finalize(
             }
         }
     }
-    let (mut total_secs, mut covered_secs) = (0usize, 0usize);
-    for rec in s.docs.values() {
-        for (r, sec) in &rec.sections {
-            if !goals::section_has_body(sec) {
-                continue;
-            }
-            total_secs += 1;
-            if rec.coverage.contains_key(r) {
-                covered_secs += 1;
-            }
-        }
-    }
+    let (covered_secs, total_secs) = goals::extracted(s);
     let v = &s.status.verdict;
     BuildReport {
         verdict: v.to_string(),
-        goals: 0,
-        sessions: 0,
-        applied: 0,
         parked: s.status.parked.len(),
         failed: v.failed as usize,
         blocked: v.blocked as usize,
@@ -1232,9 +1368,8 @@ pub fn finalize(
             .map(|pct| pct as u32)
             .unwrap_or(100),
         tokens: own_tokens.unwrap_or(s.status.costs.tokens),
-        suspend_reason: None,
-        retired_tasks: Vec::new(),
         unsaved,
+        ..Default::default()
     }
 }
 

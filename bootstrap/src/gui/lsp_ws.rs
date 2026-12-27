@@ -167,16 +167,18 @@ async fn session(st: SharedState, socket: WebSocket) {
             buf: Vec::new(),
             tx: out_tx,
         };
-        for ev in in_rx {
-            match ev {
-                SessionEvent::Client(v) => {
+        while let Ok(event) = lsp.wait(&in_rx) {
+            match event {
+                Some(SessionEvent::Client(v)) => {
                     if !lsp.handle(v, &mut sink) {
                         break;
                     }
                 }
-                SessionEvent::StoreChanged => lsp.refresh(&mut sink),
-                SessionEvent::Closed => break,
+                Some(SessionEvent::StoreChanged) => lsp.refresh(&mut sink),
+                Some(SessionEvent::Closed) => break,
+                None => {}
             }
+            lsp.follow(&mut sink);
         }
     });
 

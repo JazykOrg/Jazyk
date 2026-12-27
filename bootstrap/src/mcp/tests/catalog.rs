@@ -62,7 +62,7 @@ fn active_catalog_follows_batch_scope_and_keeps_hidden_write_gates() {
         expected.extend(crate::agent_workflows::TOOLS);
         assert_eq!(
             names.len(),
-            count + 6 + crate::agent_workflows::TOOLS.len(),
+            count + 7 + crate::agent_workflows::TOOLS.len(),
             "{kind}"
         );
         assert_eq!(
@@ -206,7 +206,85 @@ fn the_agents_md_section_names_only_served_tools() {
         .as_str()
         .unwrap()
         .contains("Active tool packages and enforced"));
+
+    // An example is a call the tool takes as it stands.
+    let tools = server.handle("tools/list", &json!({})).unwrap();
+    let schema_of = |name: &str| {
+        let mut tools = tools["tools"].as_array().unwrap().iter();
+        tools.find(|t| t["name"] == name).unwrap()["inputSchema"].clone()
+    };
+    let mut examples = 0;
+    for (name, args) in example_calls(payload) {
+        let wrong = mismatch(&args, &schema_of(&name));
+        assert!(wrong.is_none(), "{name} {args}: {}", wrong.unwrap());
+        examples += 1;
+    }
+    assert!(examples >= 9, "{examples} examples");
     crate::vfs::remove_dir_all(dir).ok();
+}
+
+// The calls a text shows, written as the name of a core tool and its arguments.
+fn example_calls(text: &str) -> Vec<(String, Value)> {
+    let mut found = Vec::new();
+    for tool in crate::agent_workflows::CORE_TOOLS {
+        for (at, _) in text.match_indices(&format!("{tool} {{")) {
+            let starts = text[..at].ends_with(['`', '\n']);
+            let args = &text[at + tool.len() + 1..];
+            let args = serde_json::Deserializer::from_str(args)
+                .into_iter::<Value>()
+                .next();
+            if starts {
+                found.push((tool.to_string(), args.unwrap().unwrap()));
+            }
+        }
+    }
+    found
+}
+
+// Where a value does not fit the parts of a schema this project writes, or None.
+fn mismatch(value: &Value, schema: &Value) -> Option<String> {
+    let fits = |kind: &str| match kind {
+        "object" => value.is_object(),
+        "array" => value.is_array(),
+        "string" => value.is_string(),
+        "boolean" => value.is_boolean(),
+        "integer" => value.is_i64(),
+        "null" => value.is_null(),
+        _ => value.is_number(),
+    };
+    let kinds: Vec<&str> = match &schema["type"] {
+        Value::Array(kinds) => kinds.iter().filter_map(Value::as_str).collect(),
+        kind => kind.as_str().into_iter().collect(),
+    };
+    if !kinds.is_empty() && !kinds.iter().any(|kind| fits(kind)) {
+        return Some(format!("{value} is no {kinds:?}"));
+    }
+    if let Some(of) = schema["enum"].as_array().filter(|of| !of.contains(value)) {
+        return Some(format!("{value} is none of {of:?}"));
+    }
+    if let Some(of) = schema["anyOf"].as_array() {
+        let wrong: Option<Vec<String>> = of.iter().map(|s| mismatch(value, s)).collect();
+        return wrong.map(|wrong| wrong.join(" or "));
+    }
+    let known = &schema["properties"];
+    for (key, part) in value.as_object().into_iter().flatten() {
+        if known.is_object() && known[key].is_null() {
+            return Some(format!("no property `{key}`"));
+        }
+        if let Some(wrong) = mismatch(part, &known[key]) {
+            return Some(format!("{key}: {wrong}"));
+        }
+    }
+    let required = schema["required"].as_array().into_iter().flatten();
+    for key in required.filter_map(Value::as_str) {
+        if value.get(key).is_none() {
+            return Some(format!("`{key}` is missing"));
+        }
+    }
+    let items = value.as_array().into_iter().flatten();
+    items
+        .filter_map(|item| mismatch(item, &schema["items"]))
+        .next()
 }
 
 #[test]
@@ -284,6 +362,7 @@ fn reader_serving_lists_only_the_read_tools() {
             .copied()
             .chain(std::iter::once("project_context"))
             .chain(crate::agent_workflows::TOOLS)
+            .chain(["trace", "follow_ups"])
             .chain(["open_work", "read_open_work"])
             .map(str::to_string)
             .collect::<Vec<_>>()
@@ -327,6 +406,8 @@ fn project_reader_keeps_read_only_instructions_and_set_discovery() {
             || name == "project_context"
             || name == "open_work"
             || name == "read_open_work"
+            || name == "trace"
+            || name == "follow_ups"
             || crate::tools::READ_TOOLS.contains(&name.as_str())
     ));
     #[cfg(all(feature = "native-documents", not(target_arch = "wasm32")))]
@@ -810,10 +891,11 @@ fn skill_gated_chat_catalog_grows_by_read_skills() {
         )
         .unwrap();
     let body: Value = serde_json::from_str(read["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert!(body["tools"]
+    assert!(body["unlocked"]
         .as_array()
         .unwrap()
         .contains(&json!("run_task")));
+    assert!(body.get("tools").is_none(), "the same names twice: {body}");
     let grown = tool_names(&gated);
     assert!(grown.iter().any(|n| n == "run_task"));
     assert!(!grown.iter().any(|n| n == "upsert_entity"));

@@ -2,6 +2,7 @@
 name: publish
 description: "Push, publish, or deploy only with explicit authority and verified integration state."
 requiredCapabilities: "publication integration and authority"
+cost: "No model session. Changes what other people see."
 tools:
   - task_context
   - update_tasks

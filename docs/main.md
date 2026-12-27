@@ -79,6 +79,18 @@ staying in the small-prompt regime where LLMs are reliable.
 Entities nest in one containment tree, levels may have authored diagrams,
 and digging into an entity shows the level below it ([levels](./compiler/concepts/levels.md)).
 
+### Beside feature work
+
+An agent that implements a feature does not wait for the compiler. It edits documents
+and code in the order the work needs, and links the two in one call.
+
+- The [trace](./compiler/trace.md) links sections and sentences to the files and tests
+  that implement them. It needs no compile and no model.
+- [Follow-ups](./compiler/follow-ups.md) say what an edit broke or left open. An edit
+  applies first and reports its consequences. Follow-ups guide, they never block.
+- Compilation runs separately, when someone asks for it. It reads what the documents say
+  by then.
+
 ## Architecture
 
 ```mermaid
@@ -137,6 +149,9 @@ open-endedness, and contradictions as diagnostics along the way, and draws every
 as a diagram.
 
 [See more](./compiler/compiler.md)
+
+- [Trace](./compiler/trace.md)
+- [Follow-ups](./compiler/follow-ups.md)
 
 ## Benchmark
 

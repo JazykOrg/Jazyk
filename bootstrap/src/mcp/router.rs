@@ -61,20 +61,10 @@ impl McpServer {
                 true,
             ));
         }
-        if method == "tools/call" && !super::review_scope::exact_call(params) {
-            if let Some(refused) = self.select_batch(params) {
-                return Ok(refused);
-            }
-        }
-        let parked_for_begin = method == "tools/call"
-            && params["name"] == "begin_goals"
-            && !super::review_scope::exact_call(params)
-            && self.park_active();
-        let mut reply = self.route(method, params);
-        // A begin that opened nothing leaves the batch it parked active again.
-        if parked_for_begin && self.open.lock().unwrap().is_none() {
-            self.unpark_latest();
-        }
+        let mut reply = match self.scoped() {
+            true => self.on_batches(method, params, || self.route(method, params)),
+            false => self.route(method, params),
+        };
         // A serving scoped to one batch never holds several.
         let several =
             self.bridge.only.is_none() && self.modes.iter().any(|m| m == "compile" || m == "chat");
@@ -101,32 +91,76 @@ impl McpServer {
             }
             other => other,
         };
-        if params["name"] == "load_skill"
-            && reply.as_ref().is_ok_and(|value| value["isError"] != true)
-        {
-            if let Some(name) = params["arguments"]["name"].as_str() {
-                self.delivered.lock().unwrap().skills.insert(name.into());
-            } else if let Some(value) = reply
-                .as_ref()
-                .ok()
-                .and_then(|v| v["content"][0]["text"].as_str())
-                .and_then(|text| serde_json::from_str::<Value>(text).ok())
-            {
-                if let Some(results) = value["results"].as_array() {
-                    let mut delivered = self.delivered.lock().unwrap();
-                    for result in results.iter().filter(|r| r["error"].is_null()) {
-                        if let Some(name) = result["skill"].as_str() {
-                            delivered.skills.insert(name.into());
-                        }
-                    }
-                }
-            }
-        }
         // The skill tools name every skill's tools by design: no hint there.
         if crate::agent_workflows::TOOLS.contains(&params["name"].as_str().unwrap_or_default()) {
             return reply;
         }
         reply.map(|value| self.hint_locked_tools(value))
+    }
+
+    // Whether this serving holds batches of its own. A serving of the whole project holds
+    // none: a call reaches the serving of the set it selects.
+    fn scoped(&self) -> bool {
+        self.project.set_id.is_some()
+            || self.bridge.only.is_some()
+            || self.bridge.build_token.is_some()
+    }
+
+    // One call on the batches this serving holds: the batch it names becomes the active one,
+    // a begin puts the open one aside, and a skill it loads counts as delivered.
+    // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+    fn on_batches(
+        &self,
+        method: &str,
+        params: &Value,
+        call: impl FnOnce() -> Result<Value, (i64, String)>,
+    ) -> Result<Value, (i64, String)> {
+        let plain = method == "tools/call" && !super::review_scope::exact_call(params);
+        if plain {
+            if let Some(refused) = self.select_batch(params) {
+                return Ok(refused);
+            }
+        }
+        let parked = plain && params["name"] == "begin_goals" && self.park_active();
+        let reply = call();
+        // A begin that opened nothing leaves the batch it parked active again.
+        if parked && self.open.lock().unwrap().is_none() {
+            self.unpark_latest();
+        }
+        if let Ok(value) = &reply {
+            self.note_loaded_skills(params, value);
+        }
+        reply
+    }
+
+    // A skill the model loaded stands in its context, so the next batch only names it.
+    // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+    fn note_loaded_skills(&self, params: &Value, reply: &Value) {
+        if params["name"] != "load_skill" || reply["isError"] == true {
+            return;
+        }
+        let mut delivered = self.delivered.lock().unwrap();
+        if let Some(name) = params["arguments"]["name"].as_str() {
+            delivered.skills.insert(name.into());
+            return;
+        }
+        let results = reply["content"][0]["text"]
+            .as_str()
+            .and_then(|text| serde_json::from_str::<Value>(text).ok());
+        for result in results
+            .iter()
+            .filter_map(|v| v["results"].as_array())
+            .flatten()
+        {
+            if let (Some(name), true) = (result["skill"].as_str(), result["error"].is_null()) {
+                delivered.skills.insert(name.into());
+            }
+        }
+    }
+
+    // Whether any batch is open here, the active one or one put aside.
+    pub(super) fn holds_batch(&self) -> bool {
+        self.open.lock().unwrap().is_some() || !self.parked.lock().unwrap().is_empty()
     }
 
     // Several open batches: a call naming `batch` swaps that batch in as the active
@@ -205,7 +239,7 @@ impl McpServer {
         crate::tools::GRAPH_WRITE_TOOLS.contains(&name)
             || crate::tools::GOAL_TOOLS.contains(&name)
             || name == crate::tools::PAIR_SETTLE_TOOL
-            || matches!(name, "abandon_goals" | "done" | "unstage")
+            || matches!(name, "abandon_goals" | "done" | "stage" | "unstage")
     }
 
     // Move the active batch aside before another opens. True when one was moved.
@@ -328,6 +362,10 @@ impl McpServer {
                         .filter(|t| !before.contains(t) && served.contains(t))
                         .collect();
                     if !unlocked.is_empty() {
+                        // The skill's own list would say the same names again.
+                        if let Some(fields) = value.as_object_mut() {
+                            fields.remove("tools");
+                        }
                         value["unlocked"] = json!(unlocked);
                         value["unlockedNote"] = json!(include_str!(concat!(
                             env!("OUT_DIR"),
@@ -375,10 +413,12 @@ impl McpServer {
                 false,
             ));
         }
-        if self.project.set_id.is_some()
-            || self.bridge.only.is_some()
-            || self.bridge.build_token.is_some()
-        {
+        if method == "tools/call" {
+            if let Some(reply) = self.loop_call(params) {
+                return reply;
+            }
+        }
+        if self.scoped() {
             if params["arguments"]["setId"]
                 .as_str()
                 .is_some_and(|id| Some(id) != self.project.set_id.as_deref())
@@ -461,9 +501,12 @@ impl McpServer {
             let mut result = self.handle_local(method, params)?;
             let tools = result["tools"].as_array_mut().unwrap();
             for t in tools.iter_mut() {
-                // Project-wide tools take no set: project_context says so in its description.
-                if crate::agent_workflows::TOOLS.contains(&t["name"].as_str().unwrap_or_default())
-                    || t["name"] == "project_context"
+                // Project-wide tools take no set: project_context says so in its description,
+                // and the loop tools say what a set narrows.
+                let name = t["name"].as_str().unwrap_or_default();
+                if crate::agent_workflows::TOOLS.contains(&name)
+                    || super::loop_tools::LOOP_TOOLS.contains(&name)
+                    || name == "project_context"
                 {
                     continue;
                 }
@@ -472,7 +515,7 @@ impl McpServer {
             tools.push(json!({"name":"list_document_sets","description":"List every document set, its file selections, state and configuration hash.","inputSchema":{"type":"object","properties":{}}}));
             tools.push(json!({"name":"read_document","description":include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-router/read-a-project-document-as-compiler-text-716d3.md")),"inputSchema":{"type":"object","properties":{"path":{"type":"string"},"line":{"type":"integer","minimum":1},"limit":{"type":"integer","minimum":1}},"required":["path"],"additionalProperties":false}}));
             if writable && self.modes.iter().any(|m| m == "chat") {
-                tools.push(json!({"name":"write_document","description":include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-router/create-or-replace-one-prose-document-without-92210.md")),"inputSchema":{"type":"object","properties":{"path":{"type":"string"},"text":{"type":"string"},"baseHash":{"type":"string"},"old_text":{"type":"string"},"replaceAll":{"type":"boolean"}},"required":["path","text"],"additionalProperties":false}}));
+                tools.push(json!({"name":"write_document","description":include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-router/create-or-replace-one-prose-document-without-92210.md")),"inputSchema":{"type":"object","properties":{"path":{"type":"string"},"text":{"type":"string"},"baseHash":{"type":"string"},"old_text":{"type":"string"},"replaceAll":{"type":"boolean"},"reason":{"type":"string","description":super::loop_tools::TEXT.get("suggestion-reason")}},"required":["path","text"],"additionalProperties":false}}));
             }
             if writable {
                 for (name,description) in [("preview_document_set","Preview a document-set edit without writing."),("save_document_set","Create or edit one set, preserving its identity and graph."),("create_document_set","Create a named document set."),("update_document_set","Update a document set while preserving its identity."),("remove_document_set","Remove a set from the project. Documents and its retained graph remain on disk.")] {
@@ -560,6 +603,24 @@ impl McpServer {
                 }
             };
             let base = base.as_deref();
+            // A document a person owns gets suggestions; one without text yet is written.
+            // Mirrors docs/compiler/authority.md#suggestions.
+            let owned = w.is_human(path);
+            if owned {
+                let abs = crate::webapi::docs::safe_doc_path_why(&project, path)
+                    .map_err(|m| (-32602, m))?;
+                let current = crate::vfs::read_to_string(&abs).unwrap_or_default();
+                if !current.trim().is_empty() {
+                    let disk = crate::model::hash_hex(&current);
+                    let reply = if base == Some(disk.as_str()) {
+                        self.suggest_text(path, text, &args["reason"])
+                    } else {
+                        json!({"error":{"rule":"stale-document","message":"document changed; read_document before retrying","diskHash":disk}})
+                    };
+                    let refused = !reply["error"].is_null();
+                    return Ok(text_result(reply, refused));
+                }
+            }
             // Validate and version-check before asking an attached editor to write.
             if let Some(sink) = &self.bridge.edit_sink {
                 let abs = crate::webapi::docs::safe_doc_path_why(&project, path)
@@ -607,6 +668,9 @@ impl McpServer {
                             .unwrap()
                             .insert(path.to_owned(), crate::model::hash_hex(text));
                         let mut v = json!({"path":path,"hash":crate::model::hash_hex(text),"delegated":true});
+                        if owned {
+                            self.ask_for_review(path, &mut v);
+                        }
                         if let Some(f) =
                             crate::effects::file_effect(&project.root, path, old.as_deref(), text)
                         {
@@ -631,6 +695,9 @@ impl McpServer {
                 .and_then(|abs| crate::vfs::read_to_string(&abs).ok());
             return match crate::webapi::docs::doc_write(&project, path, text, base) {
                 crate::webapi::docs::DocWrite::Written(mut v) => {
+                    if owned {
+                        self.ask_for_review(path, &mut v);
+                    }
                     self.doc_hashes
                         .lock()
                         .unwrap()
@@ -775,9 +842,7 @@ impl McpServer {
                     .get(&id)
                     .is_some_and(|s| *s.config_revision.lock().unwrap() != w.hash);
             if config_moved {
-                if children[&id].open.lock().unwrap().is_some()
-                    || (exact && !children[&id].parked.lock().unwrap().is_empty())
-                {
+                if children[&id].holds_batch() {
                     return Err((
                         -32602,
                         "configuration changed during the open batch; abandon it before continuing"
@@ -828,7 +893,8 @@ impl McpServer {
                     *child.identity.lock().unwrap() = self.identity.lock().unwrap().clone();
                     children.insert(id.clone(), child);
                 }
-                children[&id].handle_local(method, &local)?
+                let child = &children[&id];
+                child.on_batches(method, &local, || child.handle_local(method, &local))?
             };
             let text = reply["content"][0]["text"].as_str().unwrap_or_default();
             let mut result: Value = serde_json::from_str(text).unwrap_or_else(|_| json!(text));
@@ -857,6 +923,9 @@ impl McpServer {
                         .collect(),
                 );
             }
+            if matches!(name, "goals" | "begin_goals" | "stage" | "done") {
+                without_id_parts(&mut result);
+            }
             if let Some(Value::Object(endpoints)) = endpoints {
                 // Qualify endpoint IDs without interpreting the verbatim evidence as IDs.
                 result["reviewEndpoints"] = Value::Object(
@@ -881,6 +950,22 @@ impl McpServer {
         } else {
             Ok(result_value(json!({"sets":replies})))
         }
+    }
+}
+
+// The set and the local spelling of an ID, which the ID itself says. They made a third of a
+// long listing. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+fn without_id_parts(value: &mut Value) {
+    match value {
+        Value::Array(values) => values.iter_mut().for_each(without_id_parts),
+        Value::Object(fields) => {
+            if fields.contains_key("id") {
+                fields.remove("setId");
+                fields.remove("localId");
+            }
+            fields.values_mut().for_each(without_id_parts);
+        }
+        _ => {}
     }
 }
 

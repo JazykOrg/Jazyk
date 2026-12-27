@@ -2,10 +2,16 @@ use super::*;
 
 // ---- the per-goal gate helpers, over the store plus the staged work ----
 
-// Proposals a place-anchors goal leaves undecided: neither placed nor orphaned.
-pub fn undecided_proposals(staged: &[Op], proposals: &[String]) -> Vec<String> {
+// Proposals a place-anchors goal leaves undecided: still pending, and neither placed nor
+// orphaned. Mirrors docs/compiler/goals/place-anchors.md#gate.
+pub fn undecided_proposals(store: &Store, staged: &[Op], proposals: &[String]) -> Vec<String> {
+    let pending: BTreeSet<&str> = store
+        .pending_placements()
+        .map(|p| p.anchor.as_str())
+        .collect();
     proposals
         .iter()
+        .filter(|a| pending.contains(a.as_str()))
         .filter(|a| {
             !staged.iter().any(|o| {
                 matches!(o, Op::PlaceAnchor { id, .. } | Op::OrphanAnchor { id, .. } if id == *a)
@@ -48,6 +54,7 @@ pub fn untouched_stale(
         );
         anchors.extend(store.status.reevaluate.iter().map(String::as_str));
     }
+    untouched.extend(untouched_criteria(store, staged, &anchors, in_scope));
     for a in anchors {
         let Some(r) = store.graph.requirements.get(a) else {
             continue;
@@ -92,6 +99,61 @@ pub fn untouched_stale(
     untouched.sort();
     untouched.dedup();
     untouched
+}
+
+// The criteria a changeset leaves on a sentence that is gone: the stale ones it was given,
+// and the ones on the sentence of a requirement whose statement it changes.
+// Mirrors docs/compiler/goals/reconcile-section.md#gate.
+fn untouched_criteria(
+    store: &Store,
+    staged: &[Op],
+    stale: &BTreeSet<&str>,
+    in_scope: impl Fn(&SourceRef) -> bool,
+) -> Vec<String> {
+    let restated = |requirement: &str| {
+        let said = store.graph.requirements.get(requirement);
+        staged.iter().any(|op| {
+            let now = match op {
+                Op::UpdateRequirement {
+                    id,
+                    statement: Some(statement),
+                    ..
+                } if id == requirement => statement,
+                Op::CreateRequirement {
+                    id,
+                    requirement: now,
+                } if id == requirement => &now.statement,
+                _ => return false,
+            };
+            let changed = |r: &Requirement| {
+                store::normalize_statement(&r.statement) != store::normalize_statement(now)
+            };
+            said.is_some_and(changed)
+        })
+    };
+    let quoted = store.graph.criteria.iter().filter(|(_, c)| {
+        let gone = |s: &SourceRef| !store.quote_locates(&s.doc, &s.section, &s.quote);
+        c.source.as_ref().is_some_and(|s| in_scope(s) && gone(s))
+    });
+    let untouched = quoted.filter(|(id, c)| {
+        // One that shares the sentence takes the requirement's new quote, revised or not.
+        let shared = store.shares_sentence(c);
+        let owed = match shared {
+            true => restated(&c.requirement),
+            false => stale.contains(id.as_str()),
+        };
+        let settled = |op: &Op| match op {
+            Op::PlaceAnchor { id: x, .. } | Op::DeleteCriterion { id: x, .. } => x == *id,
+            Op::CreateCriterion { id: x, criterion } => {
+                x == *id && (shared || criterion.source.is_some())
+            }
+            Op::UpdateCriterion { id: x, .. } => shared && x == *id,
+            Op::DeleteRequirement { id: x, .. } => *x == c.requirement,
+            _ => false,
+        };
+        owed && !staged.iter().any(settled)
+    });
+    untouched.map(|(id, _)| id.clone()).collect()
 }
 
 // ---- place-anchors ----
@@ -201,7 +263,8 @@ impl GoalKind for PlaceAnchors {
         &["place_anchor", "orphan_anchor"]
     }
     fn gates(&self, store: &Store, staged: &[Op]) -> Vec<Violation> {
-        // Every proposal of a document the changeset touches is decided.
+        // Every proposal is decided in a document where the changeset decides one. The anchor
+        // can come from another document.
         let decided: BTreeSet<(String, String, String)> = staged
             .iter()
             .filter_map(|o| match o {
@@ -213,29 +276,18 @@ impl GoalKind for PlaceAnchors {
                 _ => None,
             })
             .collect();
-        let docs: BTreeSet<&str> = staged
-            .iter()
-            .filter_map(|o| match o {
-                Op::PlaceAnchor { from, .. } | Op::OrphanAnchor { from, .. } => {
-                    Some(from.doc.as_str())
-                }
-                _ => None,
-            })
-            .collect();
+        let is_decided = |p: &&crate::model::AnchorProposal| {
+            decided.contains(&(p.anchor.clone(), p.from.clone(), p.quote.clone()))
+        };
         let mut out = Vec::new();
-        for b in store
-            .status
-            .alignment
-            .iter()
-            .filter(|b| docs.contains(b.doc.as_str()))
-        {
+        for b in &store.status.alignment {
             let undecided: Vec<String> = b
                 .proposals
                 .iter()
-                .filter(|p| !decided.contains(&(p.anchor.clone(), p.from.clone(), p.quote.clone())))
+                .filter(|p| !is_decided(p))
                 .map(|p| p.anchor.clone())
                 .collect();
-            if !undecided.is_empty() {
+            if !undecided.is_empty() && undecided.len() < b.proposals.len() {
                 out.push(Violation::new(
                     "undecided-proposal",
                     format!(
@@ -251,7 +303,7 @@ impl GoalKind for PlaceAnchors {
     // Every proposal of the goal is placed or orphaned.
     // Mirrors docs/compiler/goals/place-anchors.md#gate.
     fn goal_gate(&self, cx: &GateContext) -> Option<Violation> {
-        let undecided = undecided_proposals(cx.staged, &cx.goal.proposals);
+        let undecided = undecided_proposals(cx.store, cx.staged, &cx.goal.proposals);
         (!undecided.is_empty()).then(|| {
             Violation::new(
                 "undecided-proposal",

@@ -89,6 +89,16 @@ pub(crate) struct Lock {
     #[cfg(not(target_arch = "wasm32"))]
     _file: Option<std::fs::File>,
 }
+impl Drop for Lock {
+    fn drop(&mut self) {
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(file) = &self._file {
+            // Closing only this descriptor can leave the lock held by a concurrent
+            // fork until the child execs.
+            let _ = fs2::FileExt::unlock(file);
+        }
+    }
+}
 impl Lock {
     pub fn acquire(out: &Path) -> Result<Self, String> {
         Self::acquire_inner(out, true)?

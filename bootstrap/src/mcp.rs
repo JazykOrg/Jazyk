@@ -4,6 +4,7 @@ use crate::vfs::VPathExt;
 // graph); compilation claims goal batches and holds an open changeset between calls,
 // exactly one at a time. Mirrors docs/frontends/mcp.md.
 use crate::model::{Goal, OpenedGoal, WorkItem};
+use crate::session::Delivered;
 use crate::store::{ProseEdit, Store};
 use crate::tools::{catalog, toolset, toolset_for_kinds, ToolSession, WorkScope};
 use serde_json::{json, Value};
@@ -46,13 +47,16 @@ pub struct McpServer {
     // Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
     bridge: BridgeFlags,
     // What this serving already delivered: the agent contract after the first batch,
-    // and each skill payload once. Later batches elide them; full: true repeats.
+    // and each goal contract and skill payload once. Later batches elide them; full: true repeats.
     // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
     delivered: std::sync::Mutex<Delivered>,
     // The batch this serving already committed through done: a scoped serving asking
     // for more work afterwards is told the session is complete instead of bouncing
     // between wrong-target and stale-batch refusals.
     finished: std::sync::Mutex<Option<String>>,
+    // The part of the documents a conversation works on, until it names another one.
+    // Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
+    selection: std::sync::Mutex<Option<Vec<crate::selection::Item>>>,
     // Ownership for optional file tools between a ledger begin and successful record.
     ledger_target: std::sync::Mutex<Option<String>>,
     // Each ledger row as this serving last saw it (at begin or its own record), so a
@@ -118,14 +122,6 @@ impl Interrupts {
     }
 }
 
-#[derive(Default, serde::Serialize, serde::Deserialize)]
-struct Delivered {
-    contract: bool,
-    #[serde(default)]
-    generation_contract: bool,
-    skills: BTreeSet<String>,
-}
-
 // Flags of a serving injected into an ACP session by the bridge. Not for standalone
 // servings. Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
 #[derive(Default, Clone)]
@@ -169,15 +165,28 @@ struct BenchRun {
 #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
 struct OpenCase {
     idx: usize,
-    item: WorkItem,
-    // The goal the fixture derived, when the kind derives one.
-    derived: Option<crate::model::Goal>,
+    work: CaseWork,
     // The sandbox master: staged work applies here at finish, checks read it.
     store: Store,
-    session: ToolSession,
     calls: u32,
     tmp: std::path::PathBuf,
     gs: crate::gen::GenSettings,
+}
+
+#[cfg_attr(target_arch = "wasm32", allow(dead_code))]
+enum CaseWork {
+    Goal(Box<CaseGoal>),
+    // The sandbox project's own chat serving, which answers the loop tools.
+    // Mirrors docs/benchmark/cases.md#conversation-cases.
+    Conversation(Box<McpServer>),
+}
+
+#[cfg_attr(target_arch = "wasm32", allow(dead_code))]
+struct CaseGoal {
+    item: WorkItem,
+    // The goal the fixture derived, when the kind derives one.
+    derived: Option<crate::model::Goal>,
+    session: ToolSession,
 }
 
 #[derive(serde::Serialize, serde::Deserialize)]
@@ -196,28 +205,52 @@ struct OpenBatch {
     records: BTreeMap<String, Vec<String>>,
     // Open goal ids on the board when claimed; the diff after commit is `opened`.
     known_open: BTreeSet<String>,
+    // A batch of a conversation opens in memory: the store it found, and every goal on the
+    // board that waited to read a section. Its commit takes in what it worked on.
+    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    #[serde(default)]
+    opened: Option<crate::store::Opened>,
+    #[serde(default)]
+    unread: BTreeSet<String>,
     session: ToolSession,
+    // The writes that wait for an entity the batch refused.
+    // Mirrors docs/compiler/tools.md#compilation-tools.
+    #[serde(default)]
+    waiting: Vec<staging::Kept>,
     rounds: u32,
+    // The reply that opened it, for an agent that lost it.
+    // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+    #[serde(default)]
+    opening: Value,
 }
 
 // The compilation lifecycle: served beside the catalog, implemented on the server
 // because they own the board and the open changeset.
-const LIFECYCLE: [&str; 4] = ["goals", "begin_goals", "done", "abandon_goals"];
+const LIFECYCLE: [&str; 5] = ["goals", "begin_goals", "stage", "done", "abandon_goals"];
 
 mod benchmark;
+mod beside;
 mod catalog;
 mod chat;
 mod dispatch;
 mod ledger;
 mod lifecycle;
+mod loop_tools;
 mod open_work;
+mod part;
 mod review_scope;
 mod router;
 mod server;
+mod staging;
 mod transport;
 mod watch;
 
 pub use chat::{toml_set, try_toml_set};
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) use loop_tools::LOOP_TOOLS;
+#[cfg(test)]
+pub(crate) use loop_tools::TEXT as LOOP_TEXT;
+pub use loop_tools::{generation, record_requirements};
 pub use server::reader_instructions;
 pub(crate) use server::SERVING;
 

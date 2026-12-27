@@ -24,6 +24,10 @@ pub struct BuildReport {
     // Mirrors docs/consumers/gen.md#session-tasks-are-swept-when-unused.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub retired_tasks: Vec<String>,
+    // The goals that read what was saved while the build ran, which it left to the next one.
+    // Mirrors docs/compiler/compilation.md#a-build.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub later: Vec<String>,
     // Why the verdict write was refused: the verdict and the parked goals never reached
     // disk. Mirrors docs/compiler/graph.md#concurrency.
     #[serde(default, skip_serializing_if = "Option::is_none")]

@@ -2,8 +2,8 @@
 
 `place-anchors` decides where the anchors that [alignment](../alignment.md#anchor-relocation)
 could not place with certainty belong in one document. An anchor is a requirement's
-`source` quote or an entity mention. The deterministic pass applies exact moves by
-itself and leaves the rest as proposals
+`source` quote or an entity mention. The deterministic pass moves what is certain by
+itself, and leaves the rest as proposals
 ([what applies and what is proposed](../alignment.md#what-applies-and-what-is-proposed));
 this goal spends judgment on exactly those. For each proposal the session compares the
 anchor's previous location and wording with the candidate sections and either places
@@ -21,9 +21,12 @@ diagnostics: it moves provenance and sets a flag, and the
 
 The board derives placement goals from pending alignment evidence
 ([what needs building](../graph.md#what-needs-building)). Alignment compares the
-stored sections with the current document and records a proposal when an anchor
-still has candidates but needs a decision. Store evidence in
-[`graph/alignment.yaml`](../jazyk-folder.md#graphalignmentyaml). Later edits
+stored sections with the current document and records a proposal when an anchor may
+belong to another section. A sentence that was edited within its section opens no
+placement goal, because the section's own goal re-records it. A sentence that moved opens
+none either while only one section can have it, because
+[alignment moves its anchor](../alignment.md#what-applies-and-what-is-proposed). Store
+evidence in [`graph/alignment.yaml`](../jazyk-folder.md#graphalignmentyaml). Later edits
 refresh candidates from the current sections. The `alignment-pending` finding
 counts the proposals, and the goal's `change` carries the proposals for its
 document. An anchor with no candidate follows the ordinary stale-source rules.
@@ -52,11 +55,11 @@ sections. A later edit can open the goal again.
   document with pending alignment must settle its anchors before ingestion so
   extraction can reuse the existing requirements.
 - Locality is the document ([batching](../reconciler.md#batching)). A batch is one
-  document's goal. Several documents' goals share a session only when their proposals
-  are few and their loaded sets fit the context budget together.
+  document's goal. In a conversation the goals of several documents with few proposals
+  [share one](../../frontends/mcp.md#one-batch-for-an-edit).
 - Parked placement resumes first on the next build. Open or parked placement
-  goals keep tier one gated. A failed placement blocks only its document's
-  sections.
+  goals hold every tier 1 goal of the set, and the later goals whose sources lie in the
+  same document. A failed placement blocks only its document's sections.
 
 ## Gate
 
@@ -66,6 +69,10 @@ Every proposal computed for the document is decided, by a `place_anchor` or
 - `mark_goal_done({goal, justification})` is validated against the block plus what the
   session has staged. While one proposal is undecided the claim is rejected with
   `undecided-proposal`, naming each one.
+- A goal marked failed keeps its undecided proposals, and `done` commits the rest of the batch.
+- A proposal counts only while it is pending. One whose requirement another edit deleted
+  since the batch opened needs no decision
+  ([what is proposed](../alignment.md#what-applies-and-what-is-proposed)).
 - `done` runs the same gate over every goal in the batch
   ([validation gates](../graph.md#validation-gates)), on top of the per-mutation gates:
   a replacement `quote` supplied to `place_anchor` must locate whitespace-insensitively
@@ -104,9 +111,9 @@ Computed by the harness and rendered under the goal block:
   `merged`, `edited`, `deleted`, each with its similarity
   ([phases](../alignment.md#phases)).
 - Per proposal: the anchor's kind (requirement or mention), the candidate count, and
-  whether the stored quote locates in the best candidate. `quote locates: yes` means
-  placing as-is is the likely outcome; `no` means the wording changed and
-  `reevaluate: true` or a fresh quote is likely.
+  whether the stored quote locates in the best candidate. `quote locates: yes` means the
+  sentence stands there as it was, and also somewhere else or beside a version of it.
+  `no` means the wording changed and `reevaluate: true` or a fresh quote is likely.
 - `load docs/<doc>#/<ref>` for a candidate section whose body is not in the loaded
   set.
 - The tools that resolve the kind: `place_anchor` with `reevaluate`, `orphan_anchor`.

@@ -1,5 +1,6 @@
 // Document sync: hashing parsed documents against the stored records, alignment,
 // and stale anchors. Mirrors docs/compiler/alignment.md.
+use super::followers::Stood;
 use super::*;
 
 #[derive(Clone, Default, Deserialize, Serialize)]
@@ -7,6 +8,45 @@ pub(super) struct DocSync {
     pub entries: Vec<JournalEntry>,
     // Exact paths removed from the committed document roster during intake.
     pub retired_sources: Vec<String>,
+    // The documents whose records changed, for the report of the commit.
+    #[serde(skip)]
+    pub docs: BTreeSet<String>,
+}
+
+// Take the placements of the facts that stood outside a scope out of the blocks.
+fn set_aside(blocks: &mut Vec<DocAlignment>, scope: &BTreeSet<String>) -> Vec<DocAlignment> {
+    let inside = |p: &AnchorProposal| {
+        split_section_ref(&p.from).is_some_and(|(doc, _)| scope.contains(&doc))
+    };
+    let mut aside = Vec::new();
+    for block in blocks.iter_mut() {
+        let (mine, others): (Vec<_>, Vec<_>) = std::mem::take(&mut block.proposals)
+            .into_iter()
+            .partition(inside);
+        block.proposals = mine;
+        if !others.is_empty() {
+            aside.push(DocAlignment {
+                proposals: others,
+                ..block.clone()
+            });
+        }
+    }
+    blocks.retain(|block| !block.proposals.is_empty());
+    aside
+}
+
+// Put such a block back beside what the scope left of it.
+fn put_back(blocks: &mut Vec<DocAlignment>, block: DocAlignment) {
+    let Some(mine) = blocks.iter_mut().find(|b| b.doc == block.doc) else {
+        blocks.push(block);
+        return;
+    };
+    mine.proposals.extend(block.proposals);
+    for op in block.changes {
+        if !mine.changes.contains(&op) {
+            mine.changes.push(op);
+        }
+    }
 }
 
 impl Store {
@@ -65,12 +105,25 @@ impl Store {
     // Alignment matches the trees (docs/compiler/alignment.md): exact moves rewrite
     // anchored references mechanically and are not dirty; every other relocation is a
     // proposal persisted for the place-anchors session; an anchor with no candidate is
-    // stale. Coverage carries over only for unchanged and exactly moved sections. A save
+    // stale. Coverage carries over only for sections that are unchanged, exactly moved, or
+    // that only lost sentences to others. A save
     // that dirtied sections journals an `edit` entry of its own; the moves and proposals
     // journal an `align` entry. Both write their change records.
     // Mirrors docs/compiler/reconciler.md#dirty-set.
     pub fn sync_docs(&mut self, parsed: &crate::reconcile::ParsedDocs) -> Vec<DirtyDoc> {
-        self.sync_docs_inner(parsed, true, None)
+        self.sync_docs_inner(parsed, None, true, None)
+    }
+
+    // Either of the two for the documents a write is about, and the ones they exchanged
+    // something with. The others stay as the store has them.
+    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    pub(crate) fn sync_part(
+        &mut self,
+        parsed: &crate::reconcile::ParsedDocs,
+        about: Option<&BTreeSet<String>>,
+        persist: bool,
+    ) -> Vec<DirtyDoc> {
+        self.sync_docs_inner(parsed, about, persist, None)
     }
 
     // The same alignment without a write: the section trees, the dirty set, the
@@ -81,22 +134,24 @@ impl Store {
     // them, since it approves a generation number: control.rs).
     // Mirrors docs/compiler/reconciler.md#goal-derivation.
     pub fn sync_docs_in_memory(&mut self, parsed: &crate::reconcile::ParsedDocs) -> Vec<DirtyDoc> {
-        self.sync_docs_inner(parsed, false, None)
+        self.sync_docs_inner(parsed, None, false, None)
     }
 
     // Defer alignment persistence until the enclosing graph transaction succeeds.
     pub(super) fn sync_docs_for_commit(
         &mut self,
         parsed: &crate::reconcile::ParsedDocs,
+        about: Option<&BTreeSet<String>>,
     ) -> DocSync {
         let mut sync = DocSync::default();
-        self.sync_docs_inner(parsed, false, Some(&mut sync));
+        self.sync_docs_inner(parsed, about, false, Some(&mut sync));
         sync
     }
 
     fn sync_docs_inner(
         &mut self,
         parsed: &crate::reconcile::ParsedDocs,
+        about: Option<&BTreeSet<String>>,
         persist: bool,
         pending: Option<&mut DocSync>,
     ) -> Vec<DirtyDoc> {
@@ -105,28 +160,13 @@ impl Store {
         // generation it loaded. Mirrors docs/compiler/graph.md#concurrency.
         let _flock = persist.then(|| FileLock::acquire(&self.out));
         let persist = persist && self.refuse("align").is_none();
-        self.decisions
-            .inputs
-            .retain(|doc, _| parsed.contains_key(doc));
+        if about.is_none() {
+            let inputs = &mut self.decisions.inputs;
+            inputs.retain(|doc, _| parsed.contains_key(doc));
+        }
         let mut entries: Vec<JournalEntry> = Vec::new();
         let mut removed_docs: Vec<String> = Vec::new();
-        let changed: BTreeSet<String> = self
-            .docs
-            .iter()
-            .filter(|(d, rec)| {
-                parsed
-                    .get(*d)
-                    .map(|(h, _)| h != &rec.content_hash)
-                    .unwrap_or(true)
-            })
-            .map(|(d, _)| d.clone())
-            .chain(
-                parsed
-                    .keys()
-                    .filter(|d| !self.docs.contains_key(*d))
-                    .cloned(),
-            )
-            .collect();
+        let mut changed = self.changed_docs(parsed);
         let mut out = Vec::new();
         if changed.is_empty() {
             return self.reevaluate_items(out);
@@ -139,11 +179,30 @@ impl Store {
             .flat_map(|block| &block.proposals)
             .map(|p| (p.anchor.clone(), p.from.clone(), p.quote.clone()))
             .collect();
-        let (refreshed, history) =
-            crate::align::refresh_pending(&self.status.alignment, parsed, &self.graph, &plan.ops);
+        let mut refreshed = crate::align::refresh_pending(
+            &self.status.alignment,
+            &self.docs,
+            parsed,
+            &self.graph,
+            &plan.ops,
+        );
+        // A write takes in a part, with the placements of its documents. The rest of the
+        // plan waits. Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+        let mut aside: Vec<DocAlignment> = Vec::new();
+        if let Some(about) = about {
+            let scope = plan.reach(&refreshed, about);
+            changed.retain(|doc| scope.contains(doc));
+            if changed.is_empty() {
+                return self.reevaluate_items(out);
+            }
+            plan.keep(&scope);
+            refreshed.keep(&scope);
+            aside = set_aside(&mut self.status.alignment, &scope);
+        }
         plan.proposals
             .retain(|p| !held.contains(&(p.anchor.clone(), p.from.clone(), p.quote.clone())));
-        plan.proposals.extend(refreshed);
+        plan.proposals.extend(refreshed.proposals);
+        let history = refreshed.history;
         let changed_proposals: Vec<_> = plan
             .proposals
             .iter()
@@ -157,27 +216,65 @@ impl Store {
             .collect();
 
         // Exact moves apply now: references follow, coverage follows.
-        let mut carried: BTreeMap<Full, Coverage> = BTreeMap::new();
+        let mut marks: BTreeMap<Full, Coverage> = BTreeMap::new();
         for (from, to) in &plan.exact_moves {
             if let Some(c) = self
                 .docs
                 .get(&from.doc)
                 .and_then(|r| r.coverage.get(&from.section))
             {
-                carried.insert(to.clone(), c.clone());
+                marks.insert(to.clone(), c.clone());
             }
-            self.rewrite_section_refs(from, to, &held);
         }
         // A rename carries its anchors the same way and its coverage not at all: the
         // section is dirty as an edit and the session that reads the new heading marks
-        // it again. Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
-        for (from, to) in &plan.renames {
-            self.rewrite_section_refs(from, to, &held);
+        // it again. So does a section carried to a new place, except for the anchors a
+        // placement decides. Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
+        let mut asked = held;
+        let proposals = plan.proposals.iter();
+        asked.extend(proposals.map(|p| (p.anchor.clone(), p.from.clone(), p.quote.clone())));
+        plan.placed
+            .retain(|a| !asked.contains(&(a.id.clone(), a.from.render(), a.quote.clone())));
+        // The earlier questions that this edit leaves with one answer.
+        let mut answered = Stood::new();
+        for a in refreshed.placed {
+            asked.remove(&(a.id.clone(), a.from.render(), a.quote.clone()));
+            if let Some(r) = self.graph.requirements.get(&a.id) {
+                let said = (r.statement.clone(), r.sources.clone());
+                answered.entry(a.id.clone()).or_insert(said);
+            }
+            plan.placed.push(a);
         }
-        let moved_from: BTreeSet<&Full> = plan
-            .exact_moves
-            .iter()
-            .chain(plan.renames.iter())
+        self.follow_sections(&plan, &asked);
+        let dirtied = || plan.renames.iter().chain(&plan.carried);
+        // The requirements whose sentence moved, by the section that has it now and by the
+        // one that had it, where that one stands now.
+        // Mirrors docs/compiler/goals/reconcile-section.md#created-when.
+        let mut moved_here: BTreeMap<String, Vec<serde_json::Value>> = BTreeMap::new();
+        let mut moved_away: BTreeMap<String, Vec<serde_json::Value>> = BTreeMap::new();
+        for a in &plan.placed {
+            if self.graph.requirements.contains_key(&a.id) {
+                // One in other words is stale where it stands now, and is named as that.
+                if !a.reworded {
+                    let came = serde_json::json!({"anchor": a.id, "from": a.from.render()});
+                    moved_here.entry(a.to.render()).or_default().push(came);
+                }
+                let home = dirtied().find(|(from, _)| *from == a.from);
+                let home = home.map_or(&a.from, |(_, to)| to);
+                let went = serde_json::json!({"anchor": a.id, "to": a.to.render()});
+                moved_away.entry(home.render()).or_default().push(went);
+            }
+        }
+        // What each of them said before and how it was marked, for the diff its reader sees.
+        let was: BTreeMap<&Full, (Section, Option<Coverage>)> = dirtied()
+            .filter_map(|(from, to)| {
+                let rec = self.docs.get(&from.doc)?;
+                let said = rec.sections.get(&from.section)?.clone();
+                Some((to, (said, rec.coverage.get(&from.section).cloned())))
+            })
+            .collect();
+        let moved_from: BTreeSet<&Full> = (plan.exact_moves.iter())
+            .chain(dirtied())
             .map(|(f, _)| f)
             .collect();
         let moved_to: BTreeSet<&Full> = plan.exact_moves.iter().map(|(_, t)| t).collect();
@@ -196,18 +293,17 @@ impl Store {
             let Some(e) = self.graph.entities.get(id) else {
                 return false;
             };
-            let sources: BTreeSet<&str> = self
+            let sources: Vec<&SourceRef> = self
                 .graph
                 .requirements
                 .values()
                 .flat_map(|r| r.sources.iter())
                 .filter(|s| s.doc == at.doc && s.section == at.section)
-                .map(|s| s.quote.as_str())
                 .collect();
             e.mentions
                 .iter()
                 .filter(|m| m.doc == at.doc && m.section == at.section)
-                .all(|m| sources.contains(m.quote.as_str()))
+                .all(|m| sources.contains(&m))
         };
         let covered = |id: &str, at: &Full| {
             is_proposed(id, at) || (id.starts_with("ent:") && derived_only(id, at))
@@ -225,7 +321,7 @@ impl Store {
         let gone: Vec<String> = self
             .docs
             .keys()
-            .filter(|d| !parsed.contains_key(*d))
+            .filter(|d| !parsed.contains_key(*d) && changed.contains(*d))
             .cloned()
             .collect();
         for doc in gone {
@@ -264,15 +360,16 @@ impl Store {
                 continue;
             }
             let old = self.docs.get(doc).cloned().unwrap_or_default();
-            // Dirty: new or changed sections (an unchanged or exactly moved one is neither).
-            let mut dirty: Vec<String> = sections
+            // Dirty: new or changed sections (an unchanged or exactly moved one is neither),
+            // but for those that only lost sentences to others.
+            let (read, mut dirty): (Vec<String>, Vec<String>) = sections
                 .keys()
                 .filter(|r| {
                     let at = Full::new(doc, r);
                     !plan.unchanged.contains(&at) && !moved_to.contains(&at)
                 })
                 .cloned()
-                .collect();
+                .partition(|r| self.stays_read(&plan, &old, &Full::new(doc, r), &sections[r]));
             // Removed: old sections gone from the new parse (excluding exact moves).
             let removed: Vec<String> = old
                 .sections
@@ -299,33 +396,22 @@ impl Store {
                 let at = Full::new(doc, r);
                 dirty_refs.push(at.render());
                 let Some(sec) = sections.get(r) else { continue };
-                if let Some(prev) = old.sections.get(r) {
-                    dirty_detail.insert(at.render(), section_diff_detail(prev, &sec.raw));
+                let prev = old.sections.get(r).map(|s| (s, old.coverage.get(r)));
+                let prev = prev.or_else(|| was.get(&at).map(|(s, mark)| (s, mark.as_ref())));
+                if let Some((prev, mark)) = prev {
+                    let mut detail = section_diff_detail(prev, &sec.raw);
+                    if let Some(mark) = mark {
+                        detail["wasMarked"] = serde_json::json!(mark.state);
+                    }
+                    dirty_detail.insert(at.render(), detail);
                 }
                 for a in self.anchors_in_doc(doc, Some(r)) {
                     if covered(&a, &at) {
                         continue;
                     }
-                    let ok = match self.graph.requirements.get(&a) {
-                        Some(q) => q
-                            .sources
-                            .first()
-                            .as_ref()
-                            .map(|s| text_contains(&sec.raw, &s.quote))
-                            .unwrap_or(true),
-                        None => self
-                            .graph
-                            .entities
-                            .get(&a)
-                            .map(|e| {
-                                e.mentions
-                                    .iter()
-                                    .filter(|m| &m.doc == doc && m.section == *r)
-                                    .all(|m| text_contains(&sec.raw, &m.quote))
-                            })
-                            .unwrap_or(true),
-                    };
-                    if !ok {
+                    let quoted = self.graph.quotes_of(&a).iter();
+                    let mut here = quoted.filter(|s| &s.doc == doc && s.section == *r);
+                    if !here.all(|s| text_contains(&sec.raw, &s.quote)) {
                         stale_at.push((at.render(), a.clone()));
                         stale.push(a);
                     }
@@ -334,14 +420,14 @@ impl Store {
             stale.sort();
             stale.dedup();
 
-            // Carry coverage for unchanged sections and exact-move targets.
+            // Carry coverage for the sections that stay read and exact-move targets.
             let mut coverage = BTreeMap::new();
             for (r, c) in &old.coverage {
-                if plan.unchanged.contains(&Full::new(doc, r)) {
+                if plan.unchanged.contains(&Full::new(doc, r)) || read.contains(r) {
                     coverage.insert(r.clone(), c.clone());
                 }
             }
-            for (to, c) in &carried {
+            for (to, c) in &marks {
                 if &to.doc == doc {
                     coverage.insert(to.section.clone(), c.clone());
                 }
@@ -363,6 +449,8 @@ impl Store {
                 });
             }
         }
+
+        self.follow_requirements(&answered, &[], None);
 
         // Repartition the fresh and replanned proposals by current best destination.
         let mut blocks: BTreeMap<String, Vec<AnchorProposal>> = BTreeMap::new();
@@ -404,6 +492,15 @@ impl Store {
                 proposals,
             });
         }
+        let asks: BTreeSet<String> = self
+            .status
+            .alignment
+            .iter()
+            .map(|b| b.doc.clone())
+            .collect();
+        for block in aside {
+            put_back(&mut self.status.alignment, block);
+        }
         self.status.alignment.sort_by(|a, b| a.doc.cmp(&b.doc));
 
         // The human save is a generation of its own: one mutation per dirtied or removed
@@ -433,6 +530,11 @@ impl Store {
                         detail[k] = v.clone();
                     }
                 }
+                for (list, moved) in [("movedHere", &moved_here), ("movedAway", &moved_away)] {
+                    if let Some(moved) = moved.get(full).filter(|_| !removed) {
+                        detail[list] = serde_json::json!(moved);
+                    }
+                }
                 batch.push(i + 1, kind, full, "section", detail);
             }
             let mut entry = self.journal_entry(&build, &Commit::store("edit"), mutations);
@@ -445,20 +547,23 @@ impl Store {
             self.commit_records(batch);
         }
 
-        // Mechanical moves and renames, and the proposals left pending: one align entry
-        // per build.
-        if !plan.exact_moves.is_empty() || !plan.renames.is_empty() || !changed_proposals.is_empty()
-        {
+        // Mechanical moves and renames, the sentences that moved, and the proposals left
+        // pending: one align entry per build.
+        let moves = (plan.exact_moves.iter().map(|m| ("move", m)))
+            .chain(plan.renames.iter().map(|m| ("rename", m)))
+            .chain(plan.carried.iter().map(|m| ("move", m)));
+        let mut mutations: Vec<serde_json::Value> = moves
+            .map(|(op, (from, to))| {
+                serde_json::json!({"op": op, "from": from.render(), "to": to.render()})
+            })
+            .chain(plan.placed.iter().map(|a| {
+                serde_json::json!({"op": "move", "anchor": a.id, "from": a.from.render(),
+                    "to": a.to.render()})
+            }))
+            .collect();
+        if !mutations.is_empty() || !changed_proposals.is_empty() {
             self.status.generation += 1;
             let build = format!("g{}", self.status.generation);
-            let mut mutations: Vec<serde_json::Value> = plan
-                .exact_moves
-                .iter()
-                .map(|(f, t)| serde_json::json!({"op": "move", "from": f.render(), "to": t.render()}))
-                .collect();
-            mutations.extend(plan.renames.iter().map(
-                |(f, t)| serde_json::json!({"op": "rename", "from": f.render(), "to": t.render()}),
-            ));
             mutations.extend(changed_proposals.iter().map(|p| {
                 serde_json::json!({"op": "propose", "anchor": p.anchor, "from": p.from,
                     "candidates": p.candidates.iter().map(|c| c.section.clone()).collect::<Vec<_>>()})
@@ -474,7 +579,12 @@ impl Store {
         for (section, anchor) in &stale_at {
             self.push_stale_anchor(&mut batch, 0, section, anchor);
         }
-        for b in &self.status.alignment {
+        for b in self
+            .status
+            .alignment
+            .iter()
+            .filter(|b| asks.contains(&b.doc))
+        {
             let anchors: BTreeSet<String> = b.proposals.iter().map(|p| p.anchor.clone()).collect();
             batch.push(
                 0,
@@ -499,8 +609,31 @@ impl Store {
         if let Some(pending) = pending {
             pending.entries = entries;
             pending.retired_sources = removed_docs;
+            pending.docs = changed;
         }
         self.reevaluate_items(out)
+    }
+
+    // Whether an edited section has nothing new to read: it only lost sentences to other
+    // sections, every quote in it still locates, and its mark is true of what is left.
+    // Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
+    fn stays_read(
+        &self,
+        plan: &crate::align::AlignPlan,
+        old: &DocRecord,
+        at: &crate::align::Full,
+        now: &Section,
+    ) -> bool {
+        let mark = old.coverage.get(&at.section);
+        let Some(mark) = mark.filter(|_| plan.thinned.contains_key(at)) else {
+            return false;
+        };
+        let place = at.render();
+        let quotes = crate::align::quotes_at(&self.graph, at);
+        let evidence = |id: &str| id.starts_with("req:") || id.starts_with("crit:");
+        !plan.proposals.iter().any(|p| p.from == place)
+            && quotes.iter().all(|(_, q)| text_contains(&now.raw, q))
+            && (mark.state != "covered" || quotes.iter().any(|(id, _)| evidence(id)))
     }
 
     // Anchors a place-anchors session flagged for re-evaluation ride on their document's
@@ -565,13 +698,19 @@ impl Store {
         }
     }
 
-    // Requirements of one document that owe the reconcile session a decision: the quote
-    // no longer locates, or a place-anchors session flagged the anchor for re-evaluation.
+    // Requirements and criteria of one document that owe the reconcile session a decision:
+    // the quote no longer locates, or a place-anchors session flagged the anchor for
+    // re-evaluation.
     // Returns the ids and the existing sections they sit in (to be dirtied).
     pub fn stale_extras(&self, doc: &str) -> (Vec<String>, Vec<String>) {
         let mut stale: Vec<String> = Vec::new();
         let mut sections: Vec<String> = Vec::new();
-        let rec = self.docs.get(doc);
+        let mut owes = |id: &str, src: &SourceRef| {
+            stale.push(id.to_string());
+            if self.has_section(doc, &src.section) && !sections.contains(&src.section) {
+                sections.push(src.section.clone());
+            }
+        };
         // An anchor with a pending proposal is the align session's to place, not stale.
         let proposed: BTreeSet<(String, String, String)> = self
             .status
@@ -593,16 +732,12 @@ impl Store {
                 }
                 let unlocated = !self.quote_locates(&src.doc, &src.section, &src.quote);
                 if unlocated || self.source_needs_reevaluation(rid, src) {
-                    stale.push(rid.clone());
-                    if rec
-                        .map(|x| x.sections.contains_key(&src.section))
-                        .unwrap_or(false)
-                        && !sections.contains(&src.section)
-                    {
-                        sections.push(src.section.clone());
-                    }
+                    owes(rid, src);
                 }
             }
+        }
+        for (id, src) in self.stale_criteria(doc) {
+            owes(id, src);
         }
         (stale, sections)
     }
@@ -636,55 +771,6 @@ impl Store {
             }
         }
         out
-    }
-
-    // Mechanically rewrite anchored references when a section moved, within a document
-    // or across documents.
-    fn rewrite_section_refs(
-        &mut self,
-        from: &crate::align::Full,
-        to: &crate::align::Full,
-        held: &BTreeSet<(String, String, String)>,
-    ) {
-        let at = from.render();
-        let here = |s: &SourceRef| s.doc == from.doc && s.section == from.section;
-        let moved = |s: &mut SourceRef| {
-            s.doc = to.doc.clone();
-            s.section = to.section.clone();
-        };
-        let pending = |id: &str, quote: &str| {
-            !held.is_empty() && held.contains(&(id.to_owned(), at.clone(), quote.to_owned()))
-        };
-        let mut held_mentions = BTreeSet::new();
-        for (id, requirement) in &mut self.graph.requirements {
-            for src in requirement.sources.iter_mut().filter(|s| here(s)) {
-                if pending(id, &src.quote) {
-                    held_mentions
-                        .extend(requirement.entities.iter().map(|e| (e, src.quote.clone())));
-                } else {
-                    for entry in &mut self.status.reevaluate_sources {
-                        if entry.requirement == *id && entry.source == *src {
-                            moved(&mut entry.source);
-                        }
-                    }
-                    moved(src);
-                }
-            }
-        }
-        for (id, e) in &mut self.graph.entities {
-            for m in e.mentions.iter_mut().filter(|s| here(s)) {
-                if !pending(id, &m.quote) && !held_mentions.contains(&(id, m.quote.clone())) {
-                    moved(m);
-                }
-            }
-            for a in e.attributes.iter_mut() {
-                if let Provenance::Quote(s) = &mut a.provenance {
-                    if here(s) {
-                        moved(s);
-                    }
-                }
-            }
-        }
     }
 
     // ---- garbage collection ----

@@ -83,26 +83,8 @@ fn requirement_card_links_the_requirement_code_and_test() {
         .graph
         .requirements
         .insert("req:shop-1".into(), r.clone());
-    let fingerprint = store_fingerprint(&root, &out);
-    let lsp = Lsp {
-        root,
-        out,
-        store,
-        generation: 0,
-        fingerprint,
-        gen: GenSettings {
-            configured: true,
-            deliverable: deliv,
-            worker: "agentic".into(),
-            code: Vec::new(),
-        },
-        overlay: HashMap::new(),
-        next_srv_id: 1,
-        compiler: Compiler::Stdio {
-            opts: Default::default(),
-            running: None,
-        },
-    };
+    let mut lsp = lsp_at(root, out, store);
+    lsp.gen.deliverable = deliv;
     let card = lsp.requirement_card("req:shop-1", &r);
 
     assert!(card.contains("**`req:shop-1`**"), "{}", card);
@@ -153,26 +135,8 @@ fn requirement_card_without_a_ledger_row() {
         .graph
         .requirements
         .insert("req:shop-1".into(), r.clone());
-    let fingerprint = store_fingerprint(&tmp, &out);
-    let lsp = Lsp {
-        root: tmp.clone(),
-        out,
-        store,
-        generation: 0,
-        fingerprint,
-        gen: GenSettings {
-            configured: true,
-            deliverable: tmp.join("product"),
-            worker: "agentic".into(),
-            code: Vec::new(),
-        },
-        overlay: HashMap::new(),
-        next_srv_id: 1,
-        compiler: Compiler::Stdio {
-            opts: Default::default(),
-            running: None,
-        },
-    };
+    let mut lsp = lsp_at(tmp.clone(), out, store);
+    lsp.gen.deliverable = tmp.join("product");
     let card = lsp.requirement_card("req:shop-1", &r);
     assert!(card.contains("– not built"), "{}", card);
     assert!(card.contains("**code** · not generated"), "{}", card);

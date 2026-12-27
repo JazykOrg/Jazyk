@@ -124,7 +124,11 @@ The kinds, with what each reads from the graph:
   became still renders on the element (`component "Ledger" as ledger <<backend>>`),
   so the top diagram keeps saying what each box is. A `realization` toward an interface draws
   the lollipop; a `dependency` from a component toward an interface draws the socket; a
-  dependency from an actor draws a dashed arrow. The authored area controls the abstraction boundary. E.g.:
+  dependency from an actor draws a dashed arrow. The authored area controls the abstraction boundary.
+  A `component` element whose entity a [mapping](./trace.md#components) gives code
+  draws its source paths under its name, at most three and then a count
+  (`component "Calendar\nsrc/calendar/" as calendar`). A whole folder shows as the
+  folder. An entity without a mapping draws its name alone. E.g.:
 
   ```
   @startuml

@@ -7,6 +7,9 @@ use super::*;
 pub fn estimate(store: &Store, g: &Goal) -> usize {
     match g.kind.as_str() {
         "reconcile-section" => {
+            if let Some(only) = goals::part_of(&g.change) {
+                return only.iter().map(String::len).sum::<usize>() + 1_200;
+            }
             let body = split_section_ref(&g.target)
                 .and_then(|(d, s)| {
                     store
@@ -150,10 +153,18 @@ impl Board {
                 .then(|| topo.get(&g.target).copied())
                 .flatten()
         };
+        // Current work goes before old debt: the newest evidence first, for the graph's
+        // own work and the criteria. The ledger kinds and GC keep their own orders.
+        // Mirrors docs/compiler/reconciler.md#batch-order.
+        let recent = |g: &Goal| {
+            let by_age = g.class == "compile" && !LEDGER_KINDS.contains(&g.kind.as_str());
+            std::cmp::Reverse(if by_age { self.age(&g.id) } else { 0 })
+        };
         let executor = |g: &Goal| proj.executors.resolve(&g.kind, &g.class).map(String::from);
-        // Group key: class, tier, executor, kind. GC goals sit after the compile tiers,
-        // mandatory before optional.
-        let mut groups: BTreeMap<(u8, u8, Option<String>, String), Vec<&Goal>> = BTreeMap::new();
+        // Group key: class, tier, executor, kind, and whether nobody asked for the text. GC
+        // goals sit after the compile tiers, mandatory before optional.
+        type Key = (u8, u8, Option<String>, String, bool);
+        let mut groups: BTreeMap<Key, Vec<&Goal>> = BTreeMap::new();
         for g in ready {
             let key = match Class::parse(&g.class) {
                 Class::Compile => (0, goals::tier(&g.kind).unwrap_or(9), executor(g)),
@@ -169,6 +180,7 @@ impl Board {
                     } else {
                         g.kind.clone()
                     },
+                    self.unasked.contains(&g.id),
                 ))
                 .or_default()
                 .push(g);
@@ -207,8 +219,13 @@ impl Board {
                 .saturating_sub(skills_size(names))
                 .max(6_000)
         };
-        for ((class, tier, exec, _kind), members) in groups {
-            let localities = self.localities(store, &members);
+        for ((class, tier, exec, _kind, _unasked), members) in groups {
+            let mut localities = self.localities(store, &members);
+            localities.sort_by_cached_key(|(label, ids)| {
+                let goals = || ids.iter().filter_map(|id| self.goal(id));
+                let resumed = goals().any(|g| matches!(g.state, GoalState::Parked));
+                (goals().map(recent).min(), !resumed, label.clone())
+            });
             let mut current: Vec<String> = Vec::new();
             let mut skills: Vec<&str> = Vec::new();
             let mut label = String::new();
@@ -247,11 +264,12 @@ impl Board {
                     criteria = 0;
                     charged.clear();
                 }
-                // Parked goals first, pairs before entity reviews, sections in
-                // document order, deepest abstraction first. Development starts
-                // before standalone binding within a locality.
+                // The newest evidence first, then parked goals, pairs before entity
+                // reviews, sections in document order, deepest abstraction first.
+                // Development starts before standalone binding within a locality.
                 ids.sort_by_cached_key(|id| {
                     let g = self.goal(id).unwrap();
+                    let age = (g.kind != "reconcile-section").then(|| recent(g));
                     let parked = !matches!(g.state, GoalState::Parked);
                     let (kind, order) = match g.kind.as_str() {
                         "rejudge-pair" => (0, 0),
@@ -261,7 +279,7 @@ impl Board {
                         "reconcile-section" => (1, section_order(store, &g.target)),
                         _ => (1, 0),
                     };
-                    (parked, kind, order, id.clone())
+                    (age, parked, kind, order, id.clone())
                 });
                 for id in ids {
                     let g = self.goal(&id).unwrap();
@@ -334,10 +352,17 @@ impl Board {
             }
             flush(&mut current, &mut skills, &mut label, &mut batches);
         }
-        // Compile tiers first, then GC with mandatory batches before optional ones;
-        // within a tier, batches holding parked goals first, then document level and
-        // path. Mirrors docs/compiler/reconciler.md#gc-gating.
+        // Compile tiers first, then GC with mandatory batches before optional ones; text
+        // somebody asked for before the rest of the text; within a tier the newest evidence
+        // first, then batches holding parked goals, then document level and path.
+        // Mirrors docs/compiler/reconciler.md#batch-order.
         let rank = |b: &Batch| {
+            let newest = b
+                .goals
+                .iter()
+                .filter_map(|id| self.goal(id))
+                .map(recent)
+                .min();
             let parked = b
                 .goals
                 .iter()
@@ -360,10 +385,13 @@ impl Board {
                 .filter_map(|id| self.goal(id))
                 .filter_map(&generate_rank)
                 .min();
+            let extracts = b.tier.is_some_and(|tier| tier < 2);
             (
                 matches!(b.class, Class::Gc),
+                (!extracts, self.is_unasked(b)),
                 b.tier.unwrap_or(0),
                 optional,
+                newest,
                 !parked,
                 level,
                 generation,
@@ -403,6 +431,59 @@ impl Board {
             }
         }
         batches
+    }
+
+    // Whether a goal still has to read text that somebody asked for.
+    pub(crate) fn is_requested(&self, goal: &str) -> bool {
+        let reads = |g: &Goal| goals::is_extraction(&g.kind);
+        self.open(goal) && self.goal(goal).is_some_and(reads) && !self.unasked.contains(goal)
+    }
+
+    // Whether a batch reads text that nobody asked for.
+    pub(crate) fn is_unasked(&self, batch: &Batch) -> bool {
+        batch.goals.iter().any(|id| self.unasked.contains(id))
+    }
+
+    // Makes one batch of the next ones as long as they are small together. `held` are the
+    // goals a caller has open already. Mirrors docs/frontends/mcp.md#one-batch-for-an-edit.
+    pub(crate) fn join_small(&mut self, store: &Store, held: &BTreeSet<String>) {
+        let next = self.next_batch(held).map(|batch| batch.id.clone());
+        let Some(at) = self
+            .batches
+            .iter()
+            .position(|b| Some(&b.id) == next.as_ref())
+        else {
+            return;
+        };
+        let of = |batch: &Batch| -> Vec<Goal> {
+            let goals = batch.goals.iter().filter(|id| !held.contains(*id));
+            goals.filter_map(|id| self.goal(id)).cloned().collect()
+        };
+        let first = &self.batches[at];
+        let mut goals = of(first);
+        if goals.len() < first.goals.len() || !crate::session::joins(store, &goals) {
+            return;
+        }
+        let mut end = at + 1;
+        while let Some(next) = self.batches.get(end) {
+            let more = of(next);
+            let apart = more.len() < next.goals.len()
+                || next.executor != first.executor
+                || self.is_unasked(next) != self.is_unasked(first);
+            goals.extend(more);
+            if apart || !crate::session::joins(store, &goals) {
+                break;
+            }
+            end += 1;
+        }
+        let joined: Vec<Batch> = self.batches.drain(at + 1..end).collect();
+        let first = &mut self.batches[at];
+        for batch in joined {
+            first.goals.extend(batch.goals);
+            if batch.locality != first.locality {
+                first.locality.push_str(&format!(", {}", batch.locality));
+            }
+        }
     }
 
     // Locality groups within one class and tier: document, node neighborhood, view,

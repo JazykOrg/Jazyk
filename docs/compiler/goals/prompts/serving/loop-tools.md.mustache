@@ -1,0 +1,115 @@
+<!--
+Purpose: describe the tools an agent uses while it implements a feature, and their
+arguments. The agent reads them in its tool list before every request, so they are short
+and say when a tool helps rather than when it is due.
+Used by: bootstrap/src/mcp/loop_tools.rs, one section per tool and one per argument. A
+section of an argument starts with its tool's name.
+This is a fragment bundle.
+-->
+<!-- trace -->
+Show what connects documents and code, in both directions. For a document or a section: the files and tests that implement it and the component that owns them. For a source file or folder: the sections it is for. Without arguments: everything this branch and working tree changed. Call it before changing a file to learn what the file is for. It does not find contradictions: read the text around the section you change. Reads only, needs no compile.
+
+<!-- trace-paths -->
+Documents, sections as `doc.md#section`, source files, folders, or ids. A short section name works when it is the only match.
+
+<!-- trace-query -->
+A topic, in the words the documents use: finds sections by their text, and requirements and components in the graph. It matches words, not meaning.
+
+<!-- trace-suggest -->
+Add candidate files to sections without code, and candidate sections to files without intent, from git history and names.
+
+<!-- sync -->
+Record what your change did, and see what it left open. Link the sections you implemented to their files and tests, and map a module to the design section or entity that describes it. One call when a piece of work is done is enough. Without arguments it only reports. Nothing here blocks: a wrong item comes back with its repair and the others are recorded. It writes small files under .jazyk/: commit them with your change. It compiles nothing, and its reply names the sections of your change that are left to compile.
+
+<!-- sync-links -->
+What implements what. Link the section that states the behavior; it covers the sections below it too. Files and tests join the link the section has already, and the link counts as confirmed then.
+
+<!-- sync-intent -->
+`doc.md#section`, a document, a requirement id, or the id of a suggestion that waits.
+
+<!-- sync-quote -->
+One sentence of the section, verbatim, when the code implements only that.
+
+<!-- sync-files -->
+Source files. A test can go here too, as `path::name`.
+
+<!-- sync-tests -->
+Tests that check it, with the result of your own run. A name is optional; when given, it is the name the file writes.
+
+<!-- sync-note -->
+Why the link holds, or what it leaves out, for the next reader. Optional.
+
+<!-- sync-confirm -->
+Links whose code does what the text says now, by link id, section, file, or follow-up id. Read the text first: nobody checks it after you. `change` names every link whose text and code were both edited, also by somebody else who works in this folder, and every link whose text only moved. When only the code changed there is nothing to confirm.
+
+<!-- sync-components -->
+Which source paths a component owns. The component is an entity id, or the design section that describes it, e.g. `docs/architecture.md#calendar`. Paths are folders or globs.
+
+<!-- sync-unlink -->
+Link ids, sections, or components to unlink. With `files` or `tests`, only those; a test as `path::name`.
+
+<!-- sync-refines -->
+A design section and the section it elaborates, when the text does not link them.
+
+<!-- sync-requirements -->
+Facts you already know, so the compiler does not have to find them. Each names its section as `intent`, a `quote` of it, the `statement`, and the `entities` it is about.
+
+<!-- sync-questions -->
+What the documents leave open and you could not ask anybody. It waits for a person, and outlives your last message. `intent` is the section it is about.
+
+<!-- sync-suggestions -->
+Text for a document a person owns. It waits for their answer. With `old_text` it replaces that text, without it the text is added to the section. Code that does it already is linked to the id of the suggestion.
+
+<!-- sync-authored -->
+Sections you wrote yourself in a document a person owns.
+
+<!-- sync-dry-run -->
+Say what would be recorded and what would stay open, and write nothing.
+
+<!-- follow-ups -->
+List what is broken or open between documents, graph, and code, the worst first, each with one action that repairs it, and the call when there is only one. Linking, mapping, confirming, and unlinking are `sync` arguments. By default only what this change left open. Follow-ups are advice: none of them stops your work, and an `info` can stay open.
+
+<!-- follow-ups-scope -->
+`change` (default), `project`, or a document, section, source file, folder, or id.
+
+<!-- follow-ups-kinds -->
+Keep only these kinds, e.g. `intent-changed`.
+
+<!-- follow-ups-severity -->
+The least severe one to list.
+
+<!-- dismiss -->
+Close one follow-up with a reason: it is fine as it is, or you did what a person answered. It leaves the lists until what it is about changes. The decision is a file under `.jazyk/`: commit it with your change.
+
+<!-- dismiss-id -->
+The follow-up's id.
+
+<!-- dismiss-undo -->
+Take the decision back.
+
+<!-- revert -->
+Undo one of your graph edits: put back the nodes it changed. Nodes that changed again since then stay. When the edit also wrote a sentence into a document, git restores the document: this brings back only the graph.
+
+<!-- revert-generation -->
+The `generation` the edit's reply gave.
+
+<!-- suggestion-reason -->
+Why, for the person who answers when a person owns the document.
+
+<!-- base -->
+The branch or commit the change is compared with. The default branch when left out.
+
+<!-- cursor -->
+The cursor of the previous reply.
+
+<!-- set -->
+Narrow to one document set, by its id from list_document_sets.
+
+<!-- revert-set -->
+The document set the edit was made in. Required when the project has several.
+
+<!-- no-such-argument -->
+{{{tool}}} takes no argument `{{{name}}}`. It takes: {{{known}}}
+
+<!-- bad-generation -->
+revert needs `generation`, the number the edit's reply gave

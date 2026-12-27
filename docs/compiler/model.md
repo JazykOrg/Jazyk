@@ -86,7 +86,8 @@ provenance: {decree: {author, at, note}}
   any other), never by character offsets. Offsets break on every edit. Quotes survive
   unrelated edits and fail loudly when their text changes. A quote that stops locating is a
   stale anchor: the [dirty set](./reconciler.md#dirty-set) picks it up, and a quote left
-  dead draws `stale-provenance`.
+  dead draws `stale-provenance`. Two quotes of one section that differ only in whitespace
+  are the same quote, so one given again with other line breaks changes nothing.
 - `derived`: synthesized from upstream nodes by a session or by the harness. `from` lists
   the upstream ids, `reasoning` says why. A section is not a node: a fact a section
   states enters as a `quote` of its sentence, and `from` naming a section reference is
@@ -134,6 +135,8 @@ Graph Provenance: Graph provenance links facts to verbatim sources, upstream sup
 | contribution groups | relationship (derived) | entities |
 | transitions | state machine (derived) | requirements |
 | `verifies` | ledger row | requirement |
+| [link](./trace.md#links) | `gen/links/` | section, sentence, requirement, or suggestion → files and tests |
+| [component mapping](./trace.md#components) | `gen/components/` | entity or section → source paths |
 | `subjects` | diagnostic | any node |
 | `from` | derived provenance | upstream nodes |
 
@@ -141,7 +144,12 @@ The [loaded set](./context.md#axes) walks `parents`, `mentions`, `requirements`,
 (relationships, `instantiation` included), and `members` under a budget. The
 [dirty set](./reconciler.md#dirty-set) walks the same edges plus view membership, so a
 change reaches exactly the nodes with a justification path through it. The
-[ledger](../consumers/gen.md#the-ledger) is not part of the graph. Its rows point into it.
+[ledger](../consumers/gen.md#the-ledger), the links, and the component mappings are not part
+of the graph. They point into it.
+
+A node somebody deleted in a conversation can stay named by others. Such an edge ends at a
+[tombstone](./graph.md#tombstones), and a [follow-up](./follow-ups.md) names it until the
+edge or the node is repaired. Readers skip the missing end.
 
 ## Identifiers
 

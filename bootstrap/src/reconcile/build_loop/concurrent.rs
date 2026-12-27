@@ -63,8 +63,9 @@ fn overlaps(store: &Store, refs: &Refs, board: &Board, batch: &Batch, flight: &[
     })
 }
 
-// The next batch to open, or none while every candidate waits: the tier barrier, the
-// executor's free slots, and no overlap with this build's sessions in flight. A batch
+// The next batch to open, or none while every candidate waits: the executor's free slots,
+// and no overlap with this build's sessions in flight. Readiness already keeps a goal
+// behind the extraction it reads, so a later tier runs beside an earlier one. A batch
 // another worker has open runs only when nothing else may.
 fn pick(
     runner: &dyn SessionRunner,
@@ -73,21 +74,9 @@ fn pick(
     candidates: &[Batch],
     flight: &[InFlight],
 ) -> Option<(Batch, String)> {
-    let lowest_tier = flight
-        .iter()
-        .filter(|f| f.batch.class == goals::Class::Compile)
-        .filter_map(|f| f.batch.tier)
-        .min();
     let refs = (!flight.is_empty()).then(|| Refs::build(store));
     let mut fallback = None;
     for b in candidates {
-        if b.class == goals::Class::Compile {
-            if let (Some(low), Some(tier)) = (lowest_tier, b.tier) {
-                if tier > low {
-                    continue;
-                }
-            }
-        }
         let (slot, n) = runner.session_slots(&batch_run(board, b));
         if flight.iter().filter(|f| f.slot == slot).count() >= n.max(1) {
             continue;
@@ -117,8 +106,8 @@ pub(super) fn run(
     board: &mut Board,
     t: &mut Tally,
     record: &mut Option<&mut crate::control::RunRecord>,
-    worker: &str,
 ) -> Option<String> {
+    let worker = lp.work.worker.as_str();
     let (tx, rx) = std::sync::mpsc::channel::<(String, std::thread::Result<SessionReport>)>();
     std::thread::scope(|scope| {
         let mut flight: Vec<InFlight> = Vec::new();
@@ -166,8 +155,7 @@ pub(super) fn run(
                 let Some((batch, slot)) = pick(runner, store, board, &candidates, &flight) else {
                     break;
                 };
-                let active = lp.open(board, &batch);
-                t.sessions += 1;
+                let active = lp.open(t, board, &batch);
                 // The session's scoped serving opens exactly this batch under this id,
                 // however a later board numbers it (docs/frontends/mcp.md#mcp-into-acp-sessions).
                 crate::control::claim_goals(lp.out, &batch.id, worker, &batch.goals).ok();

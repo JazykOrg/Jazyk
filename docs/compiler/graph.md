@@ -23,8 +23,9 @@ A set directory has three zones:
 
 - Its top level holds committed state only: `store.yaml`, the graph
   (`graph/entities/`, `requirements/`, `criteria/`, `views/`, `diagnostics/`,
-  `redirects/`), its decisions (`graph/decisions/`), the sources (`sources/`), and the
-  ledger (`gen/`).
+  `redirects/`), its decisions (`graph/decisions/`), its
+  [tombstones](#tombstones) (`graph/tombstones/`), the sources (`sources/`), and the
+  ledger with the [trace links](./trace.md#links) (`gen/`).
 - `local/` holds what this checkout's runs leave behind and the next run on the same
   checkout reads: `build.yaml`, `control.yaml`, `journal/`, workers, leases, drafts, and
   the locks.
@@ -67,13 +68,17 @@ got there: the [graph](./model.md) under `graph/`, its decisions under
   checked against its type (`conformance/`), a requirement judged not structural
   (`structure/`), a curated view's query matches reviewed (`curation/`). Each records a hash of what it judged and lapses when that changes
   ([the .jazyk folder](./jazyk-folder.md#graphdecisionskindidyaml)).
+- `graph/decisions/dismissed/<file id>.yaml`: one [follow-up](./follow-ups.md#dismissing)
+  someone accepted as it is, with the reason and a hash of what it was about.
+- `graph/tombstones/<file id>.yaml`: what a deleted node was, while something still
+  names it ([tombstones](#tombstones)).
 - `sources/<doc path>.yaml`: one document's section tree as the graph last reflected
   it, described below.
 
 `local/build.yaml` holds what one checkout's runs leave behind:
 
 - `generation`: bumped on every commit. See [the generation](#the-generation).
-- `verdict`: `{state, open, failed, blocked, optional}`, the last build's
+- `verdict`: `{state, open, backlog, failed, blocked, optional}`, the last build's
   [convergence](./compilation.md#convergence) with its counts.
 - `run_costs`: map of run id → one build's own `{sessions, tokens, by_kind, by_class}`,
   one `{sessions, tokens}` line per goal kind and per class (`compile`, `gc`), for the
@@ -91,7 +96,12 @@ got there: the [graph](./model.md) under `graph/`, its decisions under
 - `docs`: map of document path → the content hash of the source file at last
   reconcile. A document without an entry (a fresh checkout, a document another branch
   changed) takes part in [alignment](./alignment.md) as changed. Its unchanged sections
-  match their records exactly, so nothing dirties.
+  match their records exactly, so nothing dirties. So does a document whose sections are
+  not the recorded ones although the hash matches. Git took `sources/` back then, e.g.
+  somebody discarded the changes under `.jazyk/`, and the sections that say something else
+  than their record are unread again. A record of an older version can lack the
+  [fenced blocks](./model/section.md#fields). It matches when the sections that hold them do,
+  so a new version asks nobody to read them again.
 
 A load reads the committed files and `local/build.yaml`. Two branches that built without
 changing the graph commit the same bytes.
@@ -135,12 +145,15 @@ different nodes touch different files and git merges them without a conflict.
     commit's mutations, and `jazyk explain` and `jazyk ripple --back` read a node's
     history from it ([generation markers](./model.md#shared-fields)).
   - An entity's `mentions` omit every mention that equals the `source` of a requirement
-    referencing the entity ([derived data](#derived-data)). A load adds those sources
+    referencing the entity ([derived data](#derived-data)), whitespace aside. A load adds
+    those sources
     back, after the written mentions, in document order: by
     [link level](./reconciler.md#link-levels) from the stamped `roots` (roots first),
     then by document path, then by position in the document. So the first of them is
     the most upstream place a requirement names the entity, and every checkout orders
-    them the same way.
+    them the same way. A file that lists one of them anyway, e.g. from an earlier version,
+    keeps it until the entity's own mentions change. A commit about something else does not
+    touch the file.
 - A save writes the files whose bytes changed and deletes the files of nodes that left
   the graph. A file whose name does not decode, or whose content does not parse, makes
   the store read-only ([writes and unreadable files](#writes-and-unreadable-files)).
@@ -252,6 +265,10 @@ and the sweep would collect the requirements of a document whose record did not 
 `store.yaml` carries `version: 7`. The current layout keeps graph, decisions,
 sources, and ledger committed; machine state remains local.
 
+- Files of a folder the version does not name are ignored, never deleted. The
+  tombstones, the dismissed follow-ups, the trace links, and the component mappings
+  live in such folders, so a release that does not know them reads, compiles, and
+  commits the same store. They never change the version.
 - Version 6 loads its authored graph without untouched default views.
   The next writable build opening rewrites the store under the lock, preserving
   curated view IDs, provenance and content.
@@ -337,10 +354,15 @@ Their semantics:
   quote (the `mention` of an entity, the `source` of a requirement, the `provenance` of
   an attribute), a derivation (`from` naming live nodes, with `reasoning`), or a decree
   (author, time, note). A session can stage quotes and derivations; only a human path
-  stages a decree. Nothing enters the graph without provenance.
+  stages a decree, e.g. [the decision an agent records in a
+  conversation](./tools.md#a-decision-no-document-states). Nothing enters the graph without
+  provenance.
 - An attribute staged without its own provenance takes the quote of the call that
   carries it.
-- Deletes require a `reason`, which is recorded in the journal.
+- Deletes require a `reason`, which is recorded in the journal. A deleted node that
+  something still names leaves a [tombstone](#tombstones).
+- An upsert whose natural key matches a tombstone revives the node under its old id.
+  What named the id names a live node again, and the reply says `revived`.
 - `merge_entities` keeps one entity, absorbs the other, rewires every reference
   (requirement `entities`, `edges`, `transition.subject`, view `members`, `excluded`,
   `collapse`, the `parent` of the absorbed entity's children), unions aliases, mentions,
@@ -357,10 +379,12 @@ Their semantics:
   `local/run.yaml` until its owning section resolves, even when the replacement
   quote locates. Older flags that recorded only a requirement ID still load. A
   commit carries those flags forward once per existing source and clears them
-  as each owning section resolves. `orphan_anchor` leaves the anchor stale. Both are
-  staged only by [`place-anchors`](./goals/place-anchors.md) sessions, which commit them
-  like any changeset. The next derivation omits the decided proposals.
-  Exact moves never reach a session: [alignment](./alignment.md) rewrites them in the
+  as each owning section resolves. `orphan_anchor` leaves the anchor stale. A
+  [`place-anchors`](./goals/place-anchors.md) session stages both, and so does a
+  [conversational edit](./tools.md#conversational-graph-edits). They commit like any
+  changeset. The next derivation omits the decided proposals.
+  Text that moved to the only section that can have it never reaches a session:
+  [alignment](./alignment.md#what-applies-and-what-is-proposed) rewrites its anchors in the
   store and journals one `align` entry per build.
 - `edit_doc_prose` rewrites one text run in one document section. It is never staged
   alone: the [dual-write tools](../frontends/acp.md#dual-write-tools) pair it with the
@@ -372,8 +396,14 @@ Their semantics:
   in the section whose quote stops locating goes stale the normal way; the safety
   net is ordinary dirty-section work. An `old_text` of empty inserts `new_text` after
   the section's last sentence, which is how a ratification proposal lands. The edit
-  keeps the document's line endings: in a CRLF document the section locates the same
-  way and the inserted text takes CRLF.
+  keeps the shape of the document:
+  - Line endings stay. In a CRLF document the section locates the same way and the inserted
+    text takes CRLF.
+  - A removed sentence takes the space beside it along, and a paragraph or list item that held
+    nothing else goes with its blank line.
+  - In a document whose paragraphs wrap at a width, new text wraps at that width. Text that
+    already holds a line break stays as given. The other lines of the paragraph stay as
+    they are. A heading, a table, a quote, and a code block never wrap.
 - `edit_fact` sets one field on one node (`statement`, `edges`, `transition`,
   `definition`, `stereotype`, `parent`, an attribute's `type` or `value`, a view's
   `members`). Paired with `edit_doc_prose` it
@@ -463,17 +493,79 @@ changed node receives a notice on its next reply and at `done`. Notices never
 drop staged work. Goal claims are revalidated on the current candidate graph;
 a previous resolution alone does not refuse a commit.
 
+### A document that changes while a batch is open
+
+A batch commits what it read. Its gates judge the text it opened with, also when the
+document on disk says something else by then.
+
+- The commit does not read the documents again. It lands the facts and marks each section of
+  the batch as read with the text the batch saw. What somebody wrote since is the next change
+  of that section, so its goal opens again and names only the new lines.
+- Another writer can have taken the newer text into the store before the commit. The
+  section then keeps that text and gets no mark, because nobody read it. The facts of the
+  batch still land. A quote that no longer locates is a stale anchor like any other.
+- A [generate release](./control-plane.md#the-generate-release) that covered the batch when it
+  opened covers its commit.
+
+A commit once took over the text on disk. A sentence written while a session read its
+section then counted as read, and the graph never learned of it. A build that runs for an
+hour beside somebody who edits the documents loses sentences that way.
+
+### The documents a commit takes in
+
+Before a graph write lands, the store takes in the documents that changed: their sections, the
+facts that [moved](./alignment.md#what-applies-and-what-is-proposed) with them, and the facts
+that went. A build takes in all of them when it starts. Every other write does it itself, in
+one commit, and takes in a part:
+
+- the documents it is about, i.e. the ones its goals read, its quotes come from, or it edits,
+- the ones that state a fact it changes or deletes, because what goes along with the fact
+  depends on their text,
+- and every document that exchanged a section or a fact with one of these since the last commit.
+
+A document stays out when the write only adds to one of its facts, e.g. a second source from
+another page or a criterion, and when a finding names it. A write that is about no document
+takes in none, e.g. a question, an answer in words, a triage, or a raised limit.
+
+The others keep the text and the facts the store has of them, and their placements stay as they
+are. Their text on disk is still what everybody sees: the board, `trace`, and the graph reads of
+a conversation [align the documents in memory](./reconciler.md#goal-derivation). So the files
+that change under `.jazyk/` belong to the work, and a commit of it can be read.
+
+The rule holds for a batch of a conversation, a graph edit, a [dual write](#mutations), an edit
+in an editor, [the answer of a person](./model/diagnostic.md#answers), and what
+[`sync`](./trace.md#sync) records. Opening a batch in a conversation writes nothing. The batch
+whose commit leaves nothing to read takes in all the rest.
+
+An agent was once asked for the graph of one page in a project with a backlog of 1,197
+sections. Its commit had 1,139 files, among them the facts of other pages and the settled
+findings of the whole project. Another one left a question with `sync`, and the question
+deleted the facts of two other pages.
+
 ## Validation gates
 
-The store validates every mutation when it is staged and rejects invalid ones. A rejection
-names the violated rule and how to repair the call, because the caller is a model that will
-retry. E.g.:
+The store validates every mutation when it is staged. What a violation does depends on
+who edits:
+
+- A goal batch is gated. The mutation is rejected. Batches extract from documents
+  without anyone watching, so the gates protect the graph from a weak extraction.
+- A [conversational edit](./tools.md#conversational-graph-edits) is open. A mutation the
+  graph can represent applies, and its consequences come back as
+  [follow-ups](./follow-ups.md#edit-replies). It is rejected only when it is malformed,
+  names no existing target, is stale, is ambiguous, or breaks an invariant the engine
+  computes with ([what an edit refuses](./follow-ups.md#what-an-edit-refuses)).
+
+The changeset carries its policy, so staging and committing agree. The same policy
+holds for a write staged into an open batch: it is part of the batch, and gated.
+
+A rejection names the violated rule and how to repair the call, because the caller is a
+model that will retry. E.g.:
 
 ```
 unknown id `ent:cart`; nearest existing: `ent:shopping-cart`; use it, or create the entity first
 ```
 
-The gates:
+The gates of a batch:
 
 - Every referenced id must exist in the graph or earlier in the same changeset.
   Resolution is lenient toward intent: an id missing its `ent:` prefix, a case or
@@ -490,6 +582,12 @@ The gates:
   sentence names is not minted from its heading: a local model spent six of its
   twenty-four rounds trying to mint a Warehouse system from the page heading by other
   routes, each refused, and ran out one requirement short.
+- A quote that stands in another section of the document was copied right and placed wrong.
+  The refusal names that section. The mention of an entity needs no second call: it is
+  recorded where the sentence stands, and `advice` in the reply says so. A quote of a single
+  word is no sentence, so it is refused. An agent once put
+  two entities under the head of a page, with sentences from the section below it. The
+  refusal asked it to copy the sentence verbatim, which it had done.
 - An entity created with a `mention` enters with a sentence that names it: the quote
   carries a word of its name or of an alias (case, a plural ending, words under three
   letters, and `system` aside). A quote that never names it is refused as
@@ -533,7 +631,8 @@ The gates:
   (or takes the call's quote).
 - A requirement must reference at least one entity.
 - `edges` are directional (`a` acts on `b`), `a` and `b` are distinct, and both are among
-  the requirement's own `entities`. `type`, when given, is a
+  the requirement's own `entities`. An entity taken off the list takes its edges along
+  ([write tools](./tools.md#write-tools)). `type`, when given, is a
   [relationship type](./model/relationship.md#types). The optional `cardinality` is
   `*`, a nonnegative count, or a range such as `0..1`, `2..3`, or `1..*`.
 - `transition.subject` must exist and be among the requirement's `entities`; `from` and
@@ -545,10 +644,11 @@ The gates:
   requirements for `timing`. `query.parent` resolves to an entity. See
   [membership](./model/view.md#membership).
 - `delete_entity` is rejected while any requirement references the entity or any entity
-  names it as `parent`. The error lists them.
+  names it as `parent`, as the changeset leaves them so far. The error lists them.
 - Diagnostic `subjects` must exist. A `decision` diagnostic carries a `prompt`.
-- `place_anchor` and `orphan_anchor` accept only the ids in the session's proposals, and
-  a `quote` passed to `place_anchor` must locate in the target section.
+- `place_anchor` and `orphan_anchor` accept only the ids in the session's proposals, or
+  in a conversation the ids with a pending placement. A `quote` passed to `place_anchor`
+  must locate in the target section.
 - `set_coverage` with state `non-normative` requires a `note`. A placeholder note
   (`<nil>`, `none`, `n/a`) counts as absent. Restaging coverage for a section supersedes
   the earlier staged mark: one coverage mark per section per changeset.
@@ -558,7 +658,8 @@ The gates:
   node's kind, with a positive value.
 
 Batch-level gates run once more when the session calls `done`, per goal kind. In a
-`place-anchors` session, every proposal is decided (`undecided-proposal`). In a
+`place-anchors` session, every proposal that is still pending is decided
+(`undecided-proposal`). In a
 `reconcile-section` session, all quotes still locate, coverage claims only touch the
 batch's target sections, every stale anchor in the batch is addressed (its quote locates
 again, or a staged mutation re-records it under its natural key, revises it, or deletes
@@ -601,6 +702,14 @@ from the facts because it is a function of them.
   without an explicit `upsert_entity` call. These mentions are derived: an entity file
   omits them and a load adds them back ([node files](#node-files)), so a new
   requirement never rewrites the files of the entities it names.
+- A derived mention leaves with what gave it:
+  - An entity taken off a requirement loses the mention with it, unless the sentence names
+    the entity by its name or an alias.
+  - A requirement that is deleted, or that gives a source up, takes along the mentions of a
+    sentence its document no longer holds. One that is all that holds its entity stays, so
+    the [sweep](#the-sweep) decides about both together.
+  - A requirement that quotes more of its section than before (e.g. the whole sentence
+    instead of a part of it) takes the shorter quote along. The longer one holds it.
 - Limit counts: requirements per entity, children per entity (the scope root's
   parentless entities counted under the same limit, the record written on
   `scope:<scope>`), members and rendered edges per view, participants per sequence
@@ -682,7 +791,7 @@ The kinds, what each is computed from, and the goal it feeds:
 | `entity-changed` | an entity with no saved `reviews/` decision or a current fact hash that differs from the saved decision. The [review fingerprint](./goals/review-entity.md#created-when) includes the entity fields, direct children, authored mentions, attached requirements and their exact sources, and touching edges | `review-entity` |
 | `instance-changed` | an instance whose own and type's fact hash differ from its `conformance/` decision | `conform-instance` |
 | `edges-missing` | a requirement naming several entities with no `edges` and no `structure/` decision on its statement | `declare-edges` |
-| `node-deleted`, `view-member-gone` | a view member, an exclusion, a collapse entry, an instance's type, a derived fact's `from`, or a diagnostic subject that names no live node | `retrace`, `rejudge-pair` for a surviving diagnostic subject |
+| `node-deleted`, `view-member-gone` | a view member, an exclusion, a collapse entry, an instance's type, a derived fact's `from`, an entity a requirement or a criterion names, or a diagnostic subject that names no live node | `retrace`, `rejudge-pair` for a surviving diagnostic subject |
 | `prompt-unanswered` | a diagnostic with a prompt and no answer | `answer` |
 | `provenance-pending` | a derived or decreed fact | `ratify` |
 | `threshold-crossed` | a count over its node's limit ([limits](#limits)) | `split-view`, `abstract-entity` |
@@ -815,6 +924,8 @@ The entry kinds:
   parse finds changes, one mutation per dirtied or removed section, so the root of every
   ripple is itself a generation. Carries `dirtied`.
 - `align`: alignment's mechanical moves and the proposals it left pending, once per build.
+  The move of a whole section names the two sections, and the move of one sentence names its
+  `anchor` too.
 - `gc`: the [sweep](#the-sweep)'s deletions and dissolutions, when it did either.
 - `settle-diagnostics`: diagnostics the store resolved because their subjects are gone.
 - `checks`: the deterministic checks' findings and the diagnostics they settled, once
@@ -880,11 +991,15 @@ alignment, since the `edit` and `align` entries are no changeset. What it did la
 entries of its own (`gc` for deletions and dissolutions, `settle-diagnostics` for the
 settles below), each a generation; a sweep with nothing to do writes nothing. The
 commit's reply lists the sweep's actions, so a serving or a frontend can say what a
-commit swept. Nothing waits for the next build: the graph is honest between builds.
+commit swept. Nothing waits for the next build: the graph is honest between builds. The sweep
+of a commit that [takes in a part](#the-documents-a-commit-takes-in) covers the facts of the
+documents it is about, and leaves the others to the commit that takes them in. A write about no
+document, e.g. a question, sweeps none of them.
 
 - The sweep removes disappeared source locations unless alignment still proposes them.
   It deletes a quoted requirement and its criteria when no source location remains.
-  A quoted criterion whose own section disappears is also deleted.
+  A quoted criterion whose own section disappears is also deleted when its text
+  [went nowhere](./alignment.md#what-goes-along).
 - A requirement whose `statement` changed marks its derived criteria revised
   (`criterion-revised`, via `requirement`): the evidence was written against the old
   text. An anchor named by a pending
@@ -892,7 +1007,10 @@ commit swept. Nothing waits for the next build: the graph is honest between buil
   the `place-anchors` session decides it.
 - An entity mention is pruned when its section is gone or its quote no longer locates
   in it (a stale mention leaks statements the documents no longer make into later
-  loaded sets). Quoted attributes pointing at removed sections are pruned.
+  loaded sets). While the section waits for its own session the mention stays, because
+  that session refreshes it. The commit that reads the section prunes what is left.
+  Quoted attributes pointing at removed sections are pruned under the same condition as
+  criteria.
 - An entity with zero mentions, zero requirements, zero attributes, zero children, and no
   derived or decree provenance is deleted, with a tombstone redirect.
 - A derived grouping (derived provenance, no mentions,
@@ -902,7 +1020,11 @@ commit swept. Nothing waits for the next build: the graph is honest between buil
   would ([write tools](./tools.md#write-tools)). The dissolution is journaled as a
   sweep mutation in the `gc` entry. Below two children there is nothing to judge. An
   entity a document states holds children in role, not in provenance, and the rule
-  never touches it.
+  never touches it. Nor does it touch an entity a [component
+  mapping](./trace.md#components) or a link names.
+- Behind a [conversational edit](./tools.md#conversational-graph-edits) that rule covers
+  only a grouping that lost a child in the same commit. An agent can record an entity
+  first and use it in its next call.
 - A deleted requirement takes its edges and its transition with it: relationships and
   state machines recompute; authored queries re-match. An authored view keeps its
   member list, and a `view-member-gone` record opens [`retrace`](./goals/retrace.md) on
@@ -923,6 +1045,41 @@ commit swept. Nothing waits for the next build: the graph is honest between buil
 Deletion runs the edit paths in reverse: dead prose kills quotes, which kills quoted
 facts, which opens `retrace` on the views and instances that referenced them; derived
 data simply recomputes. See [edit paths](./compilation.md#edit-paths).
+
+### Tombstones
+
+A tombstone remembers a deleted entity, requirement, criterion, or view while something
+still depends on it. It lets a reply say what a dangling reference used to be, and lets
+the node come back under its id.
+
+```yaml
+# .jazyk/<set>/graph/tombstones/ent~contacts-resolver.yaml
+id: ent:contacts-resolver
+kind: entity
+name: Contacts resolver
+reason: merged into the store
+sources:
+  - doc: docs/contacts.md
+    section: /contacts/merging
+    quote: The Contacts resolver merges two entries that share an address.
+```
+
+- It holds the node's `kind`, its `name` (a requirement's or criterion's statement, a
+  view's title), the `reason` of the deletion, and the `sources` it was quoted from.
+- The rest of its [natural key](#mutations) is in `scope` and `parent` for an entity, in
+  `requirement` for a criterion, and in `viewKind` for a view.
+- `sources` are recorded for a [conversational edit](./tools.md#conversational-graph-edits)
+  only. A deletion the compiler made is a judgment about the text, not a drift from it.
+- The commit that deletes a node writes its tombstone when a requirement, a criterion, a
+  view, a derived fact, a [link](./trace.md#links), or a component mapping still names the
+  id, or a document still states one of its `sources`.
+- The same commit, and every later one, drops a tombstone nothing names and no document
+  states. So does a [`sync`](./trace.md#sync) that removes the last link or mapping that
+  names the node. A dead source that a live fact quotes again counts as gone.
+- A revived node drops its tombstone.
+- An entity also keeps the redirect without a target that every release writes.
+
+Tombstones open [`dangling-reference` and `doc-graph-drift`](./follow-ups.md#graph-integrity).
 
 Sweep: The Graph store runs a deterministic sweep to prune obsolete graph facts and settle affected diagnostics.
 
@@ -946,7 +1103,8 @@ reparented back and forth between the same two parents (the reparent flip, which
 Limits make readability computed, not taste. They are built into the binary, in the
 registry below, and are not project settings ([project settings](./project-settings.md)
 carries none). Crossing a soft threshold opens an optional goal; crossing the hard one
-makes the goal mandatory, and the build cannot report `converged` until the split, merge,
+makes the goal mandatory, and it counts in the build's
+[backlog](./compilation.md#convergence) until the split, merge,
 or abstraction happens ([escalation](./reconciler.md#escalation)). A limit goal is GC
 work: it runs once its target's cone is quiet and sees final counts.
 
@@ -1007,8 +1165,10 @@ Session budgets (24 rounds, 8 per section, as batch sizing; the embedded agent's
 stop of 512 model round-trips; 1024 mutations; 96000 characters of loaded context), the
 build cap (8 × the distinct goals derived so far in the build + 64 sessions), the
 document quality thresholds (6000 characters per section, 40 sections per document), and
-the alignment thresholds (move 0.5, split 0.6) and the alignment candidate cap
-(`alignment-candidates`, three per anchor) are registry constants too, not settings.
+the alignment thresholds (move 0.5, split 0.6), the alignment candidate cap
+(`alignment-candidates`, three per anchor), and the telling words of a quote that
+[moves without a question](./alignment.md#what-applies-and-what-is-proposed)
+(`alignment-telling-words`, at least three) are registry constants too, not settings.
 See [budgets](./sessions.md#budgets). So is the command timeout: one shell command (a
 recorded build or test) runs 1800 seconds at most before the
 harness kills it and records exit `124`; `JAZYK_COMMAND_TIMEOUT` overrides it per run
@@ -1025,6 +1185,28 @@ full weight ([the lookalike score](./goals/dedupe-candidates.md#the-lookalike-sc
 The reopen cycle count is one too: `REOPEN_CYCLES` is 2, the times a goal may be
 resolved and re-opened with the same `change` in one build before it parks
 ([parked and failed](./reconciler.md#parked-and-failed)).
+
+The undo depth is one too: `UNDO_COMMITS` is 50, the latest conversational edits whose
+previous nodes stay under `local/undo/` for [`revert`](./follow-ups.md#undo). So are the
+[follow-up](./follow-ups.md) list sizes: `FOLLOW_UPS_IN_REPLY` is 8 and
+`FOLLOW_UPS_PER_PAGE` is 20. `UNREAD_IN_REPLY` is 10, the sections left to
+[compile](./trace.md#compiling-the-change) that a reply names. `BOARD_CHARS` is 100000, the
+characters of the goals a whole board lists. `OPENED_IN_REPLY` is 5, the opened goals a `done`
+reply names one by one ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
+A [small batch](../frontends/mcp.md#a-small-batch) of a conversation holds at most
+`SMALL_BATCH_SENTENCES` (40) new sentences, `SMALL_BATCH_SECTIONS` (12) sections, and
+`SMALL_BATCH_CHARS` (24000) characters. `READ_ALONG_SENTENCES` is 5, the other unread sentences up
+to which a change reads a section whole instead of
+[a part of it](./goals/reconcile-section.md#a-part-of-a-section). `PROBLEMS_IN_REFUSAL` is 12, the
+problems that a refused [`done`](./sessions.md#commit) names one by one.
+
+So are the sizes of a [trace](./trace.md#trace-tool) reply: `TRACE_SECTIONS` and
+`TRACE_FILES` are 20, `TRACE_MATCHES` is 8, the sections of one
+[topic](./trace.md#topics), and `TRACE_REQUIREMENTS` is 5, the requirements one section
+lists.
+`HISTORY_COMMITS` is 40, how many commits of one file's history the
+[candidates](./trace.md#candidates) read. `DIAGRAM_COMPONENT_PATHS` is 3, the source
+paths a component view draws under one component.
 
 The commit lock bounds are registry constants too: `STORE_LOCK_WAIT` is 30 seconds, the
 longest a writer waits for `.lock` before failing `store-busy`, and `STORE_LOCK_HOLD` is

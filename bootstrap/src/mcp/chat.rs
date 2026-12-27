@@ -1,5 +1,7 @@
 use super::*;
-use crate::model::SourceRef;
+use crate::followups::consequences;
+use crate::model::{same_quote, SourceRef};
+use crate::store::EditPolicy;
 use std::path::Path;
 
 fn select_requirement_source<'a>(
@@ -13,7 +15,7 @@ fn select_requirement_source<'a>(
     }
     let mut matches = sources.iter().filter(|source| {
         section.is_some_and(|section| section == format!("{}#{}", source.doc, source.section))
-            && quote.is_none_or(|quote| quote == source.quote)
+            && quote.is_none_or(|quote| same_quote(quote, &source.quote))
     });
     if let Some(source) = matches.next() {
         if matches.next().is_none() {
@@ -70,25 +72,7 @@ fn source_prose_edit(root: &Path, source: &SourceRef, new_text: &str) -> Result<
             )}}),
         );
     }
-    let (mut begin, mut end) = (start + begin, start + end);
-    if new_text.is_empty() {
-        let line_start = old_full[..begin].rfind('\n').map_or(0, |offset| offset + 1);
-        let line_end = old_full[end..]
-            .find('\n')
-            .map_or(old_full.len(), |offset| end + offset);
-        if matches!(old_full[line_start..begin].trim(), "" | "-")
-            && old_full[end..line_end].trim().is_empty()
-        {
-            begin = line_start;
-            end = (line_end + 1).min(old_full.len());
-        }
-    }
-    let replacement = if old_full.contains("\r\n") {
-        new_text.replace("\r\n", "\n").replace('\n', "\r\n")
-    } else {
-        new_text.to_string()
-    };
-    let full = format!("{}{}{}", &old_full[..begin], replacement, &old_full[end..]);
+    let full = crate::store::swap(&old_full, start + begin..start + end, new_text);
     if !new_text.is_empty() {
         let updated = crate::md::parse_document_checked(&file, &full).map_err(|_| stale())?;
         if !updated
@@ -226,7 +210,8 @@ impl McpServer {
         let mut scope = WorkScope::serving("mcp-write");
         scope.target = target.to_string();
         let mut session =
-            ToolSession::new(snapshot, scope, self.mutation_limit, self.context_budget);
+            ToolSession::new(snapshot, scope, self.mutation_limit, self.context_budget)
+                .conversational();
         session.gen = self.current_gen_settings();
         session.lint = self.project.linting.clone();
         session.caller = self.caller("chat", target);
@@ -243,20 +228,23 @@ impl McpServer {
         }
         let (parsed, _) = crate::reconcile::parse_all(&self.project);
         let mut s = Store::load(&self.out);
-        s.sync_docs(&parsed);
+        let mut about = crate::store::documents_of(&ops, &s);
+        about.insert(edit.doc.clone());
+        s.sync_part(&parsed, Some(&about), true);
         let write =
             |doc: &str, old: &str, new: &str, full: &str| self.write_edit(doc, old, new, full);
         let before = s.graph.clone();
-        match s.dual_write(
-            &self.project.root,
-            edit,
-            ops,
-            &crate::store::Commit::store(kind),
-            Some(&write),
-        ) {
+        let standing = crate::followups::standing(&s);
+        let commit = crate::store::Commit {
+            intake: Some(crate::store::Intake::part(about)),
+            ..crate::store::Commit::store(kind).open()
+        };
+        match s.dual_write(&self.project.root, edit, ops, &commit, Some(&write)) {
             Ok(report) => {
                 let mut v = json!({"committed": true, "applied": report.applied, "doc": edit.doc,
-                   "note": "the prose and the graph moved together; no recompile is owed for this edit"});
+                   "generation": report.generation,
+                   "note": crate::followups::TEXT.get("dual-write-note")});
+                consequences(&mut v, &s, &standing, &report);
                 self.attach_effects(
                     &mut v,
                     &before,
@@ -273,19 +261,38 @@ impl McpServer {
         }
     }
 
-    // Validate one graph call through the session gates, then commit the pair.
+    // Validate the graph calls through the session gates, then commit them with the edit.
     // A removal validates against the original document because it can remove the
     // selected section itself.
-    fn dual_commit(&self, edit: ProseEdit, graph_call: (&str, Value), target: &str) -> Value {
+    fn dual_commit(
+        &self,
+        edit: ProseEdit,
+        graph_calls: &[(&str, Value)],
+        target: &str,
+        reason: &Value,
+    ) -> Value {
         let (parsed, _) = crate::reconcile::parse_all(&self.project);
-        let (name, args) = graph_call;
-        let post_edit = (name != "remove_requirement_source").then_some(&edit);
-        let mut session = self.chat_session(&parsed, post_edit, target);
-        if let Err(e) = session.dispatch(name, &args) {
-            return e.to_value();
+        let removes = graph_calls
+            .iter()
+            .any(|(name, _)| *name == "remove_requirement_source");
+        let mut session = self.chat_session(&parsed, (!removes).then_some(&edit), target);
+        let mut advice = Vec::new();
+        for (name, args) in graph_calls {
+            match session.dispatch(name, args) {
+                Ok(reply) => advice.extend(reply["advice"].as_array().cloned().unwrap_or_default()),
+                Err(e) => return e.to_value(),
+            }
         }
         let ops = std::mem::take(&mut session.staged);
-        self.commit_dual_write(&edit, ops, "dual-write")
+        let mut v = if self.person_owns(&edit.doc) {
+            self.suggest_dual_write(&edit, &ops, reason)
+        } else {
+            self.commit_dual_write(&edit, ops, "dual-write")
+        };
+        if v["error"].is_null() && !advice.is_empty() {
+            v["advice"] = json!(advice);
+        }
+        v
     }
 
     // The section's stored body, for locating a prose edit inside it.
@@ -298,8 +305,14 @@ impl McpServer {
     }
 
     // Independent chat edits use compiler validators without claiming build goals.
-    // All entries share one snapshot and changeset, including staging budgets.
-    pub(crate) fn commit_graph_edits(&self, edits: &[(String, Value)]) -> Value {
+    // All entries share one snapshot and changeset, including staging budgets. An agent's
+    // edit is open: it applies and reports what it broke. A person editing in a frontend
+    // keeps the gates. Mirrors docs/compiler/graph.md#validation-gates.
+    pub(crate) fn commit_graph_edits(
+        &self,
+        edits: &[(String, Value)],
+        policy: EditPolicy,
+    ) -> Value {
         let mut store = Store::load(&self.out);
         let (parsed, _) = crate::reconcile::parse_all(&self.project);
         let mut snapshot = store.clone();
@@ -310,6 +323,7 @@ impl McpServer {
             self.mutation_limit,
             self.context_budget,
         );
+        session.policy = policy;
         session.gen = self.current_gen_settings();
         session.lint = self.project.linting.clone();
         session.caller = self.caller("chat", "graph-edit");
@@ -339,16 +353,25 @@ impl McpServer {
                 }
             }
         }
-        let before = store.graph.clone();
+        let staged = std::mem::take(&mut session.staged);
+        // The consequences are the ones of the edit, not of the documents it takes in.
+        // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+        let about = crate::store::documents_of(&staged, &session.snapshot);
+        let mut found = store.clone();
+        found.sync_part(&parsed, Some(&about), false);
+        let before = found.graph.clone();
+        let standing = policy.open().then(|| crate::followups::standing(&found));
         let kind = if results.iter().any(|reply| reply["path"] == "decree") {
             "decree"
         } else {
             "chat-graph-edit"
         };
         let report = store.apply_with_docs(
-            std::mem::take(&mut session.staged),
+            staged,
             &crate::store::Commit {
                 all_or_nothing: true,
+                policy,
+                intake: Some(crate::store::Intake::part(about)),
                 ..crate::store::Commit::store(kind)
             },
             &parsed,
@@ -365,6 +388,9 @@ impl McpServer {
         reply["committed"] = json!(true);
         reply["applied"] = json!(report.applied);
         reply["generation"] = json!(report.generation);
+        if let Some(standing) = &standing {
+            consequences(&mut reply, &store, standing, &report);
+        }
         self.attach_effects(&mut reply, &before, &store.graph, &[]);
         reply
     }
@@ -385,14 +411,15 @@ impl McpServer {
                 )
             })
             .collect::<Vec<_>>();
-        self.commit_graph_edits(&entries)
+        self.commit_graph_edits(&entries, EditPolicy::Open)
     }
 
     // One authored field on one node: a dual write when the fact is quoted and a
     // sentence rewrite was accepted, otherwise explicit provenance with a proposal. Mirrors docs/compiler/tools.md#chat-tools.
     pub(super) fn edit_fact(&self, args: &Value) -> Value {
         if !args["provenance"].is_null() || !args["decision"].is_null() {
-            return self.commit_graph_edits(&[("edit_fact".into(), args.clone())]);
+            return self
+                .commit_graph_edits(&[("edit_fact".into(), args.clone())], EditPolicy::Open);
         }
         let target = args["id"].as_str().unwrap_or_default().to_string();
         let (parsed, _) = crate::reconcile::parse_all(&self.project);
@@ -426,13 +453,16 @@ impl McpServer {
                 Ok(e) => e,
                 Err(e) => return json!({"error": {"rule": "stale-anchor", "message": e}}),
             };
+            if self.person_owns(&doc) {
+                return self.suggest_dual_write(&edit, &ops, &Value::Null);
+            }
             let mut v = self.commit_dual_write(&edit, ops, "dual-write");
             if v["error"].is_null() {
                 v["path"] = json!("dual-write");
             }
             return v;
         }
-        self.commit_graph_edits(&[("edit_fact".into(), args.clone())])
+        self.commit_graph_edits(&[("edit_fact".into(), args.clone())], EditPolicy::Open)
     }
 
     // The reply's `effects`: the file hunks written and the graph as it differs from
@@ -477,9 +507,7 @@ impl McpServer {
         if id.is_empty() || reason.is_empty() {
             return json!({"error": {"rule": "missing-argument", "message": "pass id (the decreed node) and reason (one line, journaled)"}});
         }
-        let (parsed, _) = crate::reconcile::parse_all(&self.project);
         let mut s = Store::load(&self.out);
-        s.sync_docs(&parsed);
         let rid = s.resolve_id(id).to_string();
         // The store's predicate, asked first so a refusal writes no generation: a
         // decree or derivation is any provenance but a quote, on a node with no
@@ -503,12 +531,13 @@ impl McpServer {
             return json!({"error": {"rule": "not-a-decree", "message": format!(
                 "{} is quoted from the documents, not decreed; retract_requirement or edit_fact changes it", rid)}});
         }
+        let standing = crate::followups::standing(&s);
         let report = s.apply(
             vec![crate::store::Op::RetractDecree {
                 id: rid.clone(),
                 reason: reason.to_string(),
             }],
-            &crate::store::Commit::store("decree"),
+            &crate::store::Commit::store("decree").without_docs().open(),
         );
         if !report.skipped.is_empty() {
             let msg = report.skipped.join("; ");
@@ -519,10 +548,13 @@ impl McpServer {
             };
             return json!({"error": {"rule": rule, "message": msg}});
         }
-        json!({
+        let mut v = json!({
             "id": rid, "retracted": true, "path": "decree",
-            "generation": report.generation, "swept": report.swept,
-        })
+            "generation": report.generation,
+        });
+        consequences(&mut v, &s, &standing, &report);
+        v["swept"] = json!(report.swept);
+        v
     }
 
     // Raise one node's own threshold, recorded with decree provenance, as its own
@@ -540,9 +572,7 @@ impl McpServer {
                 "pass id (an entity or view) and limit, one of: {}",
                 crate::limits::LIMITS.iter().map(|l| l.name).collect::<Vec<_>>().join(", "))}});
         }
-        let (parsed, _) = crate::reconcile::parse_all(&self.project);
         let mut s = Store::load(&self.out);
-        s.sync_docs(&parsed);
         let rid = s.resolve_id(id).to_string();
         let is_entity = s.graph.entities.contains_key(&rid);
         let is_view = s.graph.views.contains_key(&rid);
@@ -575,6 +605,7 @@ impl McpServer {
             at: crate::verify::now_iso(),
             note: Some(note),
         };
+        let standing = crate::followups::standing(&s);
         let report = s.apply(
             vec![crate::store::Op::BumpLimit {
                 id: rid.clone(),
@@ -582,15 +613,17 @@ impl McpServer {
                 value,
                 provenance,
             }],
-            &crate::store::Commit::store("decree"),
+            &crate::store::Commit::store("decree").without_docs().open(),
         );
         if !report.skipped.is_empty() {
             return json!({"error": {"rule": "bad-limit", "message": report.skipped.join("; ")}});
         }
-        json!({
+        let mut v = json!({
             "id": rid, "limit": limit, "value": value, "path": "bump",
             "generation": report.generation,
-        })
+        });
+        consequences(&mut v, &s, &standing, &report);
+        v
     }
 
     // Record a human answer relayed from conversation. An edit option is applied by
@@ -598,6 +631,9 @@ impl McpServer {
     // any other answer is recorded and the handling contract returns to the calling
     // agent. Mirrors docs/frontends/acp.md#questions-in-chat.
     pub(super) fn answer_diagnostic(&self, args: &Value) -> Value {
+        if let Some(document) = args["document"].as_str() {
+            return self.answer_document(document, args);
+        }
         let id = args["id"].as_str().unwrap_or_default().to_string();
         let reply = if let Some(i) = args["option"].as_u64() {
             crate::answer::Reply::Choice(i as usize)
@@ -610,7 +646,7 @@ impl McpServer {
             |doc: &str, old: &str, new: &str, full: &str| self.write_edit(doc, old, new, full);
         match crate::answer::answer(&self.project, &self.out, &id, reply, Some(&write)) {
             Ok(mut v) => {
-                if v["status"] == "handling" {
+                if crate::answer::asks_an_agent(&v) {
                     if let Ok(p) = crate::answer::handling_prompt(&self.out, &id) {
                         v["next"] = json!(p);
                     }
@@ -621,7 +657,26 @@ impl McpServer {
         }
     }
 
+    // One answer for every ratification proposal of a document.
+    // Mirrors docs/compiler/goals/ratify.md#by-document.
+    fn answer_document(&self, document: &str, args: &Value) -> Value {
+        let decision = args["decision"].as_str().unwrap_or_default();
+        let Some(decision) = crate::ratify::Decision::parse(decision) else {
+            return json!({"error": {"rule": "missing-argument", "message": "decision is what the person decided for the document: accept or retract"}});
+        };
+        let write =
+            |doc: &str, old: &str, new: &str, full: &str| self.write_edit(doc, old, new, full);
+        let (project, out) = (&self.project, &self.out);
+        match crate::ratify::answer_document(project, out, document, decision, Some(&write)) {
+            Ok(v) => v,
+            Err(e) => json!({"error": {"rule": "answer-failed", "message": e}}),
+        }
+    }
+
     pub(super) fn revise_requirement(&self, args: &Value) -> Value {
+        // A field a model leaves empty is absent here too.
+        // Mirrors docs/compiler/tools.md#validation-and-errors.
+        let args = &crate::tools::call_args("revise_requirement", args);
         let rid = args["id"].as_str().unwrap_or_default();
         let new_text = args["new_text"].as_str().unwrap_or_default().trim();
         if new_text.is_empty() {
@@ -644,13 +699,41 @@ impl McpServer {
             Ok(edit) => edit,
             Err(error) => return error,
         };
+        // A statement that repeats the sentence follows it.
+        let plain = crate::store::normalize_statement;
+        let follows = plain(&r.statement) == plain(&src.quote);
         let statement = args["statement"]
             .as_str()
             .filter(|text| !text.trim().is_empty())
-            .unwrap_or(&r.statement);
-        let graph_args = json!({"id": rid, "field": "statement", "value": statement, "source": src, "note": new_text});
+            .unwrap_or(if follows { new_text } else { &r.statement });
+        let mut calls = vec![(
+            "edit_fact",
+            json!({"id": rid, "field": "statement", "value": statement, "source": src, "note": new_text}),
+        )];
+        let mut fields = json!({"id": rid});
+        for field in ["entities", "edges", "transition"] {
+            if !args[field].is_null() {
+                fields[field] = args[field].clone();
+                calls.truncate(1);
+                calls.push(("update_requirement", fields.clone()));
+            }
+        }
+        let unnamed: Vec<Value> = if args["entities"].is_null() {
+            let was = format!("{}\n{}", src.quote, r.statement);
+            let now = format!("{new_text}\n{statement}");
+            let listed = store.unnamed(r, &was, &now);
+            let entry = |(id, name)| json!({"id": id, "name": name});
+            listed.into_iter().map(entry).collect()
+        } else {
+            Vec::new()
+        };
         drop(store);
-        self.dual_commit(edit, ("edit_fact", graph_args), &rid)
+        let mut v = self.dual_commit(edit, &calls, &rid, &args["reason"]);
+        if v["error"].is_null() && !unnamed.is_empty() {
+            v["unnamed"] = json!(unnamed);
+            v["unnamedNote"] = json!(crate::followups::TEXT.get("unnamed-note"));
+        }
+        v
     }
 
     pub(super) fn add_requirement(&self, args: &Value) -> Value {
@@ -696,7 +779,7 @@ impl McpServer {
                     full: format!(
                         "{}\n\n{}{}",
                         old_full[..at].trim_end_matches('\n'),
-                        text,
+                        crate::store::paragraph(&old_full, &text),
                         &old_full[at..]
                     ),
                     old_full,
@@ -721,9 +804,9 @@ impl McpServer {
             .unwrap_or_default();
         self.dual_commit(
             edit,
-            // The author's own sentence is a stated fact: `constraint` is its honest
-            ("upsert_requirement", json!({"statement": statement, "entities": entities, "section": format!("{}#{}", doc, section), "quote": text})),
+            &[("upsert_requirement", json!({"statement": statement, "entities": entities, "section": format!("{}#{}", doc, section), "quote": text}))],
             &doc,
+            &args["reason"],
         )
     }
 
@@ -752,7 +835,12 @@ impl McpServer {
             "section": format!("{}#{}", src.doc, src.section), "quote": src.quote
         });
         drop(store);
-        self.dual_commit(edit, ("remove_requirement_source", graph_args), &rid)
+        self.dual_commit(
+            edit,
+            &[("remove_requirement_source", graph_args)],
+            &rid,
+            &args["reason"],
+        )
     }
 
     #[cfg(not(target_arch = "wasm32"))]

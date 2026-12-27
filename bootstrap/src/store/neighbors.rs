@@ -208,11 +208,53 @@ pub(crate) fn statement_rewords(a: &str, b: &str) -> bool {
             .any(|t| NEGATIONS.contains(&t.as_str()))
 }
 
+pub(crate) fn collapsed(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
 // Whitespace-insensitive containment: a quote wrapped across source lines still locates.
 pub fn text_contains(hay: &str, needle: &str) -> bool {
-    let h = hay.split_whitespace().collect::<Vec<_>>().join(" ");
-    let n = needle.split_whitespace().collect::<Vec<_>>().join(" ");
+    let (h, n) = (collapsed(hay), collapsed(needle));
     !n.is_empty() && h.contains(&n)
+}
+
+// The quote checks of one pass over many sources. A section is asked about every quote
+// taken from it, so its collapsed text is computed at the first one and kept.
+pub(super) struct QuoteChecks<'a> {
+    docs: &'a BTreeMap<String, DocRecord>,
+    texts: RefCell<BTreeMap<(&'a str, &'a str), String>>,
+}
+
+impl<'a> QuoteChecks<'a> {
+    pub(super) fn new(docs: &'a BTreeMap<String, DocRecord>) -> Self {
+        QuoteChecks {
+            docs,
+            texts: RefCell::default(),
+        }
+    }
+
+    // Where a source's quote starts in its section's collapsed text; nothing for a section
+    // the records do not hold.
+    pub(super) fn position(&self, source: &SourceRef) -> Option<Option<usize>> {
+        let (doc, record) = self.docs.get_key_value(&source.doc)?;
+        let (section, text) = record.sections.get_key_value(&source.section)?;
+        let mut texts = self.texts.borrow_mut();
+        let text = texts
+            .entry((doc.as_str(), section.as_str()))
+            .or_insert_with(|| collapsed(&text.raw));
+        Some(text.find(&collapsed(&source.quote)))
+    }
+
+    // Whether a source's section holds its quote, as `text_contains` answers it.
+    pub(super) fn holds(&self, source: &SourceRef) -> bool {
+        self.position(source).flatten().is_some() && !source.quote.trim().is_empty()
+    }
+
+    // Whether a source's section is known and no longer holds its quote.
+    pub(super) fn stale(&self, source: &SourceRef) -> bool {
+        self.position(source)
+            .is_some_and(|at| at.is_none() || source.quote.trim().is_empty())
+    }
 }
 
 impl Store {
@@ -258,6 +300,34 @@ impl Store {
             .take(8)
             .map(|(_, id, n, d)| (id, n, d))
             .collect()
+    }
+
+    pub fn has_section(&self, doc: &str, section: &str) -> bool {
+        let record = self.docs.get(doc);
+        record.is_some_and(|d| d.sections.contains_key(section))
+    }
+
+    // Whether a quote is the heading of a section, which is its title and no body text.
+    pub fn is_title(&self, doc: &str, section: &str, quote: &str) -> bool {
+        let words = |text: &str| {
+            let text = text.trim_start_matches('#').split_whitespace();
+            text.collect::<Vec<_>>().join(" ").to_lowercase()
+        };
+        let record = self.docs.get(doc);
+        let title = record
+            .and_then(|d| d.sections.get(section))
+            .map(|s| &s.title);
+        title.is_some_and(|title| !title.trim().is_empty() && words(title) == words(quote))
+    }
+
+    // Another section of the document that holds a quote in its text, for one that was filed
+    // under the wrong section.
+    pub fn section_holding(&self, doc: &str, not: &str, quote: &str) -> Option<&str> {
+        let sections = self.docs.get(doc)?.sections.keys().map(String::as_str);
+        let mut others = sections.filter(|section| *section != not);
+        others.find(|section| {
+            self.quote_locates(doc, section, quote) && !self.is_title(doc, section, quote)
+        })
     }
 
     // Whether a quote locates inside the named section (whitespace-insensitive).
@@ -413,36 +483,29 @@ impl Store {
             }
             tokens.insert(rid.clone(), toks);
         }
+        // An entity's boilerplate: the content tokens carried by at least four of the
+        // statements naming it and by at least half of them, the wording every statement
+        // of that entity shares. Mirrors docs/compiler/reconciler.md#pairs.
+        let boilerplate = counts
+            .into_iter()
+            .map(|(id, (named, tokens))| {
+                let shared = tokens
+                    .into_iter()
+                    .filter(|(_, n)| *n >= BOILERPLATE_MIN && *n * 2 >= named)
+                    .map(|(token, _)| token);
+                (id, shared.collect())
+            })
+            .collect();
         PairScoring {
             shared: Arc::new(PairScoringData {
                 hub: self.hub_entity(),
-                counts,
+                boilerplate,
                 by_entity,
                 tokens,
                 opening_sections,
                 ranked: Mutex::default(),
             }),
         }
-    }
-
-    // An entity's boilerplate: the content tokens carried by at least four of the
-    // statements naming it and by at least half of them, the wording every statement
-    // of that entity shares. Mirrors docs/compiler/reconciler.md#pairs.
-    fn boilerplate_of(
-        counts: &BTreeMap<String, (usize, BTreeMap<String, usize>)>,
-        entities: impl IntoIterator<Item = impl AsRef<str>>,
-    ) -> BTreeSet<String> {
-        let mut out = BTreeSet::new();
-        for e in entities {
-            if let Some((n, toks)) = counts.get(e.as_ref()) {
-                for (t, c) in toks {
-                    if *c >= BOILERPLATE_MIN && *c * 2 >= *n {
-                        out.insert(t.clone());
-                    }
-                }
-            }
-        }
-        out
     }
 
     // The boilerplate of the entities two requirements share, as content stems
@@ -459,16 +522,14 @@ impl Store {
         scoring: &PairScoring,
     ) -> BTreeSet<String> {
         let bs: BTreeSet<&str> = b.entities.iter().map(|e| self.resolve_id(e)).collect();
-        let shared: Vec<&str> = a
-            .entities
+        a.entities
             .iter()
             .map(|e| self.resolve_id(e))
             .filter(|e| bs.contains(e))
-            .collect();
-        if shared.is_empty() {
-            return BTreeSet::new();
-        }
-        Self::boilerplate_of(&scoring.shared.counts, shared)
+            .filter_map(|e| scoring.shared.boilerplate.get(e))
+            .flatten()
+            .cloned()
+            .collect()
     }
 
     // The graph's hub: the entity co-referenced with the most other entities across
@@ -552,7 +613,7 @@ impl Store {
             req.entities.iter().map(|e| self.resolve_id(e)).collect();
         let PairScoringData {
             hub,
-            counts,
+            boilerplate,
             by_entity,
             tokens,
             opening_sections,
@@ -600,8 +661,10 @@ impl Store {
             // The shared entities' boilerplate leaves the pool: "supports" and
             // "operation" on every operation bullet of one page say nothing about
             // any two of them.
-            let boilerplate =
-                Self::boilerplate_of(counts, other_entities.intersection(&subject_entities));
+            let boilerplate: Vec<&BTreeSet<String>> = other_entities
+                .intersection(&subject_entities)
+                .filter_map(|e| boilerplate.get(*e))
+                .collect();
             let computed;
             let other_toks: &BTreeSet<String> = match tokens.get(oid) {
                 Some(t) => t,
@@ -612,7 +675,7 @@ impl Store {
             };
             let shared = other_toks
                 .intersection(&toks)
-                .filter(|t| !boilerplate.contains(*t))
+                .filter(|t| !boilerplate.iter().any(|shared| shared.contains(*t)))
                 .count();
             // The hub never counts as a shared entity: sharing it says little (a
             // hub-sharing flood once derived forty-nine pair goals with one real pair
@@ -793,18 +856,24 @@ impl Store {
     // Open diagnostic counts by severity, suppressed excluded: the health line that
     // rides beside every verdict. Mirrors docs/compiler/compilation.md#convergence.
     pub fn open_diag_counts(&self) -> BTreeMap<String, u64> {
-        let mut m: BTreeMap<String, u64> = BTreeMap::new();
-        for d in self.graph.diagnostics.values() {
-            // Proposals are questions, counted on their own line
-            // (docs/compiler/model/diagnostic.md#ratification-proposals).
-            if d.lifecycle == "open"
-                && d.triage.as_deref() != Some("suppressed")
-                && d.rule != "ratification-pending"
-            {
-                *m.entry(d.severity.clone()).or_insert(0) += 1;
-            }
-        }
-        m
+        // Proposals are questions, counted on their own line
+        // (docs/compiler/model/diagnostic.md#ratification-proposals).
+        let counted = |d: &&Diagnostic| d.rule != "ratification-pending";
+        tally(self.standing_diags().filter(counted).map(|d| &d.severity))
+    }
+
+    // The errors and warnings that an agent can do something about, by rule.
+    // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+    pub fn open_rules(&self, about: impl Fn(&Diagnostic) -> bool) -> BTreeMap<String, u64> {
+        let mine = |d: &&Diagnostic| {
+            d.severity != "info" && !crate::followups::bookkeeping(&d.rule) && about(d)
+        };
+        tally(self.standing_diags().filter(mine).map(|d| &d.rule))
+    }
+
+    fn standing_diags(&self) -> impl Iterator<Item = &Diagnostic> {
+        let all = self.graph.diagnostics.values();
+        all.filter(|d| d.lifecycle == "open" && d.triage.as_deref() != Some("suppressed"))
     }
 
     // Open ratification proposals: one per derived or decreed fact that stands.
@@ -832,6 +901,15 @@ impl Store {
         self.graph.requirements.contains_key(rid)
             && (!self.pair_review_neighbors(rid).is_empty() || self.has_open_judged_diag(rid))
     }
+}
+
+// Each name with how often it came.
+fn tally<'a>(names: impl Iterator<Item = &'a String>) -> BTreeMap<String, u64> {
+    let mut counts = BTreeMap::new();
+    for name in names {
+        *counts.entry(name.clone()).or_default() += 1;
+    }
+    counts
 }
 
 // How many pair scorings this thread computed: a test's measure of passes.

@@ -1126,7 +1126,7 @@ async fn run_command(st: &SharedState, text: &str) -> Option<String> {
         "release" => {
             crate::control::release(&st.proj(), &st.out, None);
             st.events.emit("control.changed", json!({}));
-            Some("released: pending compile and generate work is approved".to_string())
+            Some(crate::acp::commands::RELEASED.to_string())
         }
         _ => None,
     }

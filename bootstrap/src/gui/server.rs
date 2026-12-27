@@ -270,6 +270,33 @@ fn api_routes() -> Router<SharedState> {
     Router::new().nest("/api", api)
 }
 
+// A route about the whole project, answered by the dispatch both transports share. A
+// write that succeeds is announced under `event`.
+async fn dispatched(
+    st: &SharedState,
+    method: &Method,
+    uri: String,
+    body: serde_json::Value,
+    event: &str,
+) -> Response {
+    let (root, verb) = (st.root.clone(), method.to_string());
+    let answered = tokio::task::spawn_blocking(move || {
+        crate::webapi::dispatch::request_at(&root, &verb, &uri, &body.to_string())
+    })
+    .await;
+    let text = match answered {
+        Ok(text) => text,
+        Err(e) => return api::err(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
+    };
+    let v: serde_json::Value = serde_json::from_str(&text).unwrap();
+    let status = v["status"].as_u64().unwrap_or(500) as u16;
+    if method != Method::GET && status < 300 {
+        st.events.emit(event, serde_json::json!({}));
+    }
+    let status = StatusCode::from_u16(status).unwrap();
+    (status, axum::Json(v["body"].clone())).into_response()
+}
+
 // Resolve the context once per request. The existing native handlers retain their
 // streaming and binary transports; shared value functions serve aggregate reads.
 async fn gateway(State(st): State<SharedState>, req: Request) -> Response {
@@ -321,6 +348,9 @@ async fn gateway(State(st): State<SharedState>, req: Request) -> Response {
         }
     };
     let uri = parts.uri.to_string();
+    if crate::webapi::links::serves(parts.method.as_str(), &uri) {
+        return dispatched(&st, &parts.method, uri, body, "follow-ups.changed").await;
+    }
     let routed = match crate::webapi::sets::route(&uri, body) {
         Ok(r) => r,
         Err((code, e)) => return api::err(StatusCode::from_u16(code).unwrap(), e),
@@ -362,28 +392,7 @@ async fn gateway(State(st): State<SharedState>, req: Request) -> Response {
             && routed.selector.is_none()
             && crate::webapi::sets::aggregate_route(route))
     {
-        let root = st.root.clone();
-        let method = parts.method.to_string();
-        let path = uri.clone();
-        let body = routed.body.to_string();
-        let result = tokio::task::spawn_blocking(move || {
-            crate::webapi::dispatch::request_at(&root, &method, &path, &body)
-        })
-        .await;
-        return match result {
-            Ok(text) => {
-                let v: Value = serde_json::from_str(&text).unwrap();
-                if parts.method != Method::GET && v["status"].as_u64().unwrap_or(500) < 300 {
-                    st.events.emit("sets.changed", json!({}));
-                }
-                (
-                    StatusCode::from_u16(v["status"].as_u64().unwrap_or(500) as u16).unwrap(),
-                    axum::Json(v["body"].clone()),
-                )
-                    .into_response()
-            }
-            Err(e) => api::err(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
-        };
+        return dispatched(&st, &parts.method, uri, routed.body, "sets.changed").await;
     }
     // The workspace and the scoped state both read disk (the configuration, the
     // global LLM config): resolve them off the runtime, once per request.

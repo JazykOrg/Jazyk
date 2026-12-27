@@ -3,7 +3,7 @@ use crate::project::Linting;
 use serde_json::Value;
 use std::collections::BTreeMap;
 
-const CASE_FILES: [&str; 32] = [
+const CASE_FILES: [&str; 33] = [
     include_str!("../../../docs/benchmark/cases/criteria-observation.md"),
     include_str!("../../../docs/benchmark/cases/enumeration.md"),
     include_str!("../../../docs/benchmark/cases/paragraph-layout.md"),
@@ -36,6 +36,7 @@ const CASE_FILES: [&str; 32] = [
     include_str!("../../../docs/benchmark/cases/bind-descriptor.md"),
     include_str!("../../../docs/benchmark/cases/tech-constraint.md"),
     include_str!("../../../docs/benchmark/cases/verify-judge.md"),
+    include_str!("../../../docs/benchmark/cases/feature-loop.md"),
 ];
 
 // The kinds whose case builds the goal from kind and target alone, by their internal
@@ -53,8 +54,13 @@ pub struct Case {
     pub tier: String,
     // The rounds a competent model needs; efficiency compares against it.
     pub par_rounds: u32,
-    // Verification fixtures: implementing files written under the temp deliverable.
+    // The files written under the temp deliverable before the session runs.
     pub deliverable: BTreeMap<String, String>,
+    // Conversation cases: what a person asks for, the links recorded before, and who
+    // owns the documents. Mirrors docs/benchmark/cases.md#conversation-cases.
+    pub request: String,
+    pub links: Vec<Value>,
+    pub authority: Option<String>,
     // The goal kind as the case names it.
     pub kind: String,
     pub task_type: String,
@@ -103,7 +109,13 @@ impl Case {
     // Whether the case's goal is derived from the seeded fixture rather than
     // assembled from kind and target. Mirrors docs/benchmark/cases.md#derived-goals.
     pub fn derives_goal(&self) -> bool {
-        !ASSEMBLED_TASKS.contains(&self.task_type.as_str())
+        !self.is_conversation() && !ASSEMBLED_TASKS.contains(&self.task_type.as_str())
+    }
+
+    // Whether the case is a request to a conversation instead of a goal.
+    // Mirrors docs/benchmark/cases.md#conversation-cases.
+    pub fn is_conversation(&self) -> bool {
+        !self.request.is_empty()
     }
 }
 
@@ -167,9 +179,11 @@ pub fn case_from_value(v: &Value) -> Case {
             "structure" => 5,
             "generation" => 10,
             "verification" => 1,
+            "loop" => 10,
             _ => 6,
         };
         let kind = v["goal"]["kind"].as_str().unwrap_or_default().to_string();
+        let request = v["request"].as_str().unwrap_or_default().to_string();
         Case {
             name: v["name"].as_str().unwrap_or("unnamed").to_string(),
             par_rounds: v["par"]["rounds"].as_u64().unwrap_or(default_par) as u32,
@@ -181,12 +195,16 @@ pub fn case_from_value(v: &Value) -> Case {
             // Cases key on goal kinds (docs/benchmark/cases.md#case-format); the
             // harness's internal task names still drive the legacy loop.
             task_type: match kind.as_str() {
+                _ if !request.is_empty() => "conversation".to_string(),
                 "reconcile-section" => "reconcile-doc".to_string(),
                 "generate" => "generate-entity".to_string(),
                 "verify" => "verify-requirement".to_string(),
                 other => other.to_string(),
             },
             kind,
+            request,
+            links: v["given"]["links"].as_array().cloned().unwrap_or_default(),
+            authority: v["given"]["authority"].as_str().map(String::from),
             target: v["goal"]["target"].as_str().unwrap_or_default().to_string(),
             docs: obj(&v["given"]["docs"])
                 .into_iter()

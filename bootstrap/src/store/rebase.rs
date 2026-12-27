@@ -79,7 +79,15 @@ impl Store {
     ) -> (Vec<Value>, Vec<Value>) {
         let after = facts(self);
         let keys: BTreeSet<_> = before.keys().chain(after.keys()).cloned().collect();
-        let base = commit.base.as_ref().map(|s| facts(s));
+        // A batch that opened in memory read documents its commit leaves out, so its base
+        // differs from the store without a commit in between.
+        // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+        let opened = commit.intake.as_ref().and_then(|i| i.opened.as_ref());
+        let base = commit
+            .base
+            .as_ref()
+            .filter(|_| opened.is_none() || commit.rebased_from.is_some())
+            .map(|s| facts(s));
         let missing = json!({"missing":true});
         let mut fields = Vec::new();
         let mut overwrites = Vec::new();
@@ -125,7 +133,8 @@ impl Store {
             }
             let mut generation = None;
             let mut author = None;
-            let since = commit.base.as_ref().unwrap().status.generation;
+            let base = commit.base.as_ref().unwrap().status.generation;
+            let since = opened.map_or(base, |opened| opened.generation);
             for g in (since + 1..self.status.generation).rev() {
                 if let Some(e) =
                     crate::goals::read_journal_entry(&crate::layout::journal_file(&self.out, g), g)
@@ -139,6 +148,9 @@ impl Store {
                         break;
                     }
                 }
+            }
+            if opened.is_some() && generation.is_none() {
+                continue;
             }
             overwrites.push(json!({"node":id,"field":field,"baseValue":base_value,"priorValue":prior,"value":next,"priorGeneration":generation,"priorAuthor":author.unwrap_or(json!("unknown"))}));
         }

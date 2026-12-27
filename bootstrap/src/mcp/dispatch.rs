@@ -83,12 +83,14 @@ impl McpServer {
                     return Ok(json!({"tools": tools}));
                 }
                 tools.extend(crate::agent_workflows::tools());
+                tools.extend(self.loop_catalog());
+                let select = json!({"type": "array", "items": {"type": "string"}, "description": SERVING.get("select-description")});
                 #[cfg(not(target_arch = "wasm32"))]
                 if !self.bridge.reader && self.modes.iter().any(|m| m == "chat") {
                     tools.push(json!({
                         "name": "release_work",
-                        "description": "Approve the selected set's current compile or generate stage only when the user explicitly requested that work. Leaves manual workflow settings unchanged. Does not approve human decisions, credentials, or publication.",
-                        "inputSchema": {"type":"object","properties":{"stage":{"type":"string","enum":["compile","generate"]}},"required":["stage"],"additionalProperties":false}
+                        "description": "Approve the generate stage of the selected set, only when the user explicitly requested that work. Compiling needs no approval: the compile stage asks another attached agent to read the changed text, with select that part alone. Leaves manual workflow settings unchanged. Does not approve human decisions, credentials, or publication.",
+                        "inputSchema": {"type":"object","properties":{"stage":{"type":"string","enum":["compile","generate"]},"select":select.clone()},"required":["stage"],"additionalProperties":false}
                     }));
                 }
                 // The compilation lifecycle: the compile serving's own, and the chat
@@ -98,25 +100,56 @@ impl McpServer {
                 // its API when a name repeats.
                 if !self.bridge.reader && self.modes.iter().any(|m| m == "compile" || m == "chat") {
                     tools.retain(|t| !LIFECYCLE.contains(&t["name"].as_str().unwrap_or_default()));
-                    tools.push(json!({
-                        "name": "goals",
-                        "description": "The goal board, compact by default: counts, scheduled batches, ready goals outside a batch, and summaries of blocked goals. full: true lists every goal with its hints, change, cause, readiness, gated and openBy. Zero open goals carries the build verdict with its counts. Next: begin_goals.",
-                        "inputSchema": {"type": "object", "properties": {
-                            "full": {"type": "boolean", "description": "every goal whole, hints included"},
-                            "reviewPairs": {"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"},"description":"Preview exactly these rejudge-pair goal IDs on an unscoped serving. Returns reviewScope and full endpoint evidence."}
-                        }, "additionalProperties": false}
-                    }));
-                    tools.push(json!({
-                        "name": "begin_goals",
-                        "description": "Claim the named batch (batch, an id from goals), the named goals as one batch (goals, when one scheduled batch holds them all), or the next ready batch. Opens the changeset and returns the assembled session prompt as instructions and the initially loaded set as package. One batch open at a time.",
-                        "inputSchema": {"type": "object", "properties": {"batch": {"type": "string", "description": "a batch id from goals, e.g. b412-1"}, "goals": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "goal ids sharing one locality and one executor"}, "workId":{"type":"string"},"ownerToken":{"type":"string"},"full": {"type": "boolean", "description": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/repeat-the-agent-contract-and-the-skills-8b332.md"))},
-                            "reviewScope": {"type":"array","minItems":1,"description":"Open exactly the fingerprinted pairs returned by goals with reviewPairs. Exclusive selector on an unscoped serving.","items":{"type":"object","properties":{"goal":{"type":"string"},"fingerprint":{"type":"string","pattern":"^[0-9a-f]{64}$"}},"required":["goal","fingerprint"],"additionalProperties":false}}
-                        }, "additionalProperties": false}
-                    }));
+                    // A conversation can keep to a part of the documents.
+                    // Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
+                    let push = |tools: &mut Vec<Value>, mut tool: Value| {
+                        if self.conversational_graph_writer() {
+                            tool["inputSchema"]["properties"]["select"] = select.clone();
+                        }
+                        tools.push(tool);
+                    };
+                    push(
+                        &mut tools,
+                        json!({
+                            "name": "goals",
+                            "description": "The goal board, compact by default: counts, scheduled batches, ready goals outside a batch, and summaries of blocked goals. full: true lists every goal with its hints, change, cause, readiness, gated and openBy. Zero open goals carries the build verdict with its counts. Next: begin_goals.",
+                            "inputSchema": {"type": "object", "properties": {
+                                "full": {"type": "boolean", "description": "every goal whole, hints included"},
+                                "reviewPairs": {"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"},"description":"Preview exactly these rejudge-pair goal IDs on an unscoped serving. Returns reviewScope and full endpoint evidence."}
+                            }, "additionalProperties": false}
+                        }),
+                    );
+                    push(
+                        &mut tools,
+                        json!({
+                            "name": "begin_goals",
+                            "description": match self.conversational_graph_writer() {
+                                true => SERVING.get("begin-goals-description"),
+                                false => "Claim the named batch (batch, an id from goals), the named goals as one batch (goals, when one scheduled batch holds them all), or the next ready batch. Opens the changeset and returns the assembled session prompt as instructions and the initially loaded set as package. One batch open at a time.",
+                            },
+                            "inputSchema": {"type": "object", "properties": {"batch": {"type": "string", "description": "a batch id from goals, e.g. b412-1"}, "goals": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "goal ids sharing one locality and one executor"}, "workId":{"type":"string"},"ownerToken":{"type":"string"},"full": {"type": "boolean", "description": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/repeat-the-agent-contract-and-the-skills-8b332.md"))},
+                                "reviewScope": {"type":"array","minItems":1,"description":"Open exactly the fingerprinted pairs returned by goals with reviewPairs. Exclusive selector on an unscoped serving.","items":{"type":"object","properties":{"goal":{"type":"string"},"fingerprint":{"type":"string","pattern":"^[0-9a-f]{64}$"}},"required":["goal","fingerprint"],"additionalProperties":false}}
+                            }, "additionalProperties": false}
+                        }),
+                    );
+                    let mut done = crate::tools::done_parameters(true);
+                    if !self.bridge.packaged {
+                        let edits = crate::tools::staged_edits();
+                        tools.push(json!({
+                            "name": "stage",
+                            "description": SERVING.get("stage-description"),
+                            "inputSchema": {"type": "object", "properties": {"edits": edits.clone()}, "required": ["edits"], "additionalProperties": false}
+                        }));
+                        done["properties"]["edits"] = edits;
+                        done["properties"]["leaveOut"] = json!({"type": "boolean", "description": SERVING.get("done-leave-out")});
+                    }
                     tools.push(json!({
                         "name": "done",
-                        "description": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/resolve-final-goals-and-finish-the-open-70cf2.md")),
-                        "inputSchema": crate::tools::done_parameters(true)
+                        "description": match self.conversational_graph_writer() {
+                            true => SERVING.get("done-description"),
+                            false => include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/resolve-final-goals-and-finish-the-open-70cf2.md")),
+                        },
+                        "inputSchema": done
                     }));
                     tools.push(json!({
                         "name": "abandon_goals",
@@ -182,25 +215,30 @@ impl McpServer {
                     }));
                 }
                 if !self.bridge.reader && self.modes.iter().any(|m| m == "chat") {
-                    tools.push(json!({
+                    let mut revise = json!({
                         "name": "revise_requirement",
-                        "description": "Replace the selected prose and requirement source in one atomic commit. Other sources remain attached. Optional statement carries the new statement.",
-                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "new_text": {"type": "string", "description": "the new prose sentence, written into the document"}, "statement": {"type": "string"}, "section": {"type": "string", "description": "doc#section of the selected source, required for multiple locations"}, "quote": {"type": "string", "description": "exact old source quote, required when the section alone is ambiguous"}}, "required": ["id", "new_text"], "additionalProperties": false}
-                    }));
+                        "description": "Replace the selected prose and requirement source in one atomic commit. Other sources remain attached. Optional statement, entities, edges, and transition replace the stored ones.",
+                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "new_text": {"type": "string", "description": "the new prose sentence, written into the document"}, "section": {"type": "string", "description": "doc#section of the selected source, required for multiple locations"}, "quote": {"type": "string", "description": "exact old source quote, required when the section alone is ambiguous"}, "reason": {"type": "string", "description": super::loop_tools::TEXT.get("suggestion-reason")}}, "required": ["id", "new_text"], "additionalProperties": false}
+                    });
+                    let catalog = crate::tools::catalog();
+                    if let Some(update) = catalog.iter().find(|t| t.name == "update_requirement") {
+                        for field in crate::model::FACT_FIELDS {
+                            revise["inputSchema"]["properties"][field] =
+                                update.parameters["properties"][field].clone();
+                        }
+                    }
+                    tools.push(revise);
                     tools.push(json!({
                         "name": "add_requirement",
                         "description": "Add one requirement: the prose sentence is inserted into the named section (after after_quote when given, else at the section's end) and the requirement lands in the same atomic commit.",
-                        "inputSchema": {"type": "object", "properties": {"doc": {"type": "string"}, "section": {"type": "string"}, "text": {"type": "string", "description": "the prose sentence inserted into the document"}, "statement": {"type": "string"}, "entities": {"type": "array", "items": {"type": "string"}}, "after_quote": {"type": "string"}}, "required": ["doc", "section", "text", "statement", "entities"], "additionalProperties": false}
+                        "inputSchema": {"type": "object", "properties": {"doc": {"type": "string"}, "section": {"type": "string"}, "text": {"type": "string", "description": "the prose sentence inserted into the document"}, "statement": {"type": "string"}, "entities": {"type": "array", "items": {"type": "string"}}, "after_quote": {"type": "string"}, "reason": {"type": "string", "description": super::loop_tools::TEXT.get("suggestion-reason")}}, "required": ["doc", "section", "text", "statement", "entities"], "additionalProperties": false}
                     }));
                     tools.push(json!({
                         "name": "retract_requirement",
                         "description": "Remove the selected prose and requirement source in one atomic commit. The requirement is deleted only when its last source is removed.",
                         "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "reason": {"type": "string"}, "section": {"type": "string", "description": "doc#section of the selected source, required for multiple locations"}, "quote": {"type": "string", "description": "exact old source quote, required when the section alone is ambiguous"}}, "required": ["id", "reason"], "additionalProperties": false}
                     }));
-                    if let Some(t) = crate::tools::catalog()
-                        .into_iter()
-                        .find(|t| t.name == "edit_fact")
-                    {
+                    if let Some(t) = catalog.into_iter().find(|t| t.name == "edit_fact") {
                         tools.push(json!({"name": t.name, "description": t.description, "inputSchema": t.parameters}));
                     }
                     // The two decree tools beside edit_fact: undo one, raise one
@@ -218,7 +256,7 @@ impl McpServer {
                     tools.push(json!({
                         "name": "answer_diagnostic",
                         "description": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/record-a-human-answer-to-a-diagnostic-770a7.md")),
-                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "option": {"type": "integer", "minimum": 0}, "text": {"type": "string"}}, "required": ["id"], "additionalProperties": false}
+                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "option": {"type": "integer", "minimum": 0}, "text": {"type": "string"}, "document": {"type": "string"}, "decision": {"type": "string", "enum": ["accept", "retract"]}}, "additionalProperties": false}
                     }));
                     tools.push(json!({
                         "name": "update_diagnostic",
@@ -398,22 +436,25 @@ impl McpServer {
                                 true,
                             ));
                         }
-                        if self.open.lock().unwrap().is_some() {
+                        // The commit of another stage moves the graph a generation covers.
+                        // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+                        let other = |goal: &crate::model::Goal| {
+                            stage == "generate" && !crate::board::Board::needs_release(&goal.kind)
+                        };
+                        let open = self.open.lock().unwrap();
+                        let beside = open.as_ref().filter(|o| o.goals.iter().any(other));
+                        if let Some(o) = beside {
+                            let why = SERVING.fill("release-beside-batch", &[("batch", &o.id)]);
                             return Ok(text_result(
-                                json!({"error":{"rule":"work-running","message":"Finish the open batch or wait for the running build before releasing work."}}),
+                                json!({"error": {"rule": "work-running", "message": why}}),
                                 true,
                             ));
                         }
-                        let _lock = crate::document_sets::ProjectLock::acquire(
-                            &self.project.root,
-                            "project.lock",
-                        )
-                        .map_err(|e| (-32602, e.1))?;
-                        crate::control::release(&self.project, &self.out, Some(stage));
-                        return Ok(text_result(
-                            json!({"released":stage,"generation":Store::load(&self.out).status.generation,"next":SERVING.get(if stage == "generate" {"released-generate"} else {"released-compile"})}),
-                            false,
-                        ));
+                        drop(open);
+                        return Ok(match self.release_work(stage, &params["arguments"])? {
+                            Ok(reply) => text_result(reply, false),
+                            Err(refused) => text_result(refused, true),
+                        });
                     }
                     "await_changes" => {
                         // Waiting makes no sense mid-task, and on an ephemeral
@@ -454,8 +495,7 @@ impl McpServer {
                                 true,
                             ));
                         }
-                        let full = params["arguments"]["full"].as_bool() == Some(true);
-                        let v = self.goals_answer(full);
+                        let v = self.goals_answer(&params["arguments"]);
                         let is_err = !v["error"].is_null();
                         return Ok(text_result(v, is_err));
                     }
@@ -467,6 +507,11 @@ impl McpServer {
                             ));
                         }
                         let v = self.begin_goals(params);
+                        let is_err = !v["error"].is_null();
+                        return Ok(text_result(v, is_err));
+                    }
+                    "stage" if self.modes.iter().any(|m| m == "compile" || m == "chat") => {
+                        let v = self.stage(&params["arguments"]);
                         let is_err = !v["error"].is_null();
                         return Ok(text_result(v, is_err));
                     }
@@ -669,8 +714,16 @@ impl McpServer {
                 {
                     let mut b = self.bench.lock().unwrap();
                     if let Some(o) = b.open.as_mut() {
+                        let CaseWork::Goal(goal) = &mut o.work else {
+                            // The loop tools reached the sandbox before this point.
+                            return Ok(text_result(
+                                json!({"error": {"rule": "wrong-toolset",
+                                    "message": SERVING.get("benchmark-conversation")}}),
+                                true,
+                            ));
+                        };
                         let allowed = {
-                            let mut t = toolset(&o.item.task);
+                            let mut t = toolset(&goal.item.task);
                             t.extend(crate::tools::GEN_TOOLS);
                             t.push("run_tests");
                             t
@@ -679,12 +732,12 @@ impl McpServer {
                         {
                             return Ok(text_result(
                                 json!({"error": {"rule": "wrong-toolset", "message": format!(
-                                    "`{}` is not part of a {} case", name, o.item.task)}}),
+                                    "`{}` is not part of a {} case", name, goal.item.task)}}),
                                 true,
                             ));
                         }
                         o.calls += 1;
-                        return match o.session.dispatch(&name, &args) {
+                        return match goal.session.dispatch(&name, &args) {
                             Ok(v) => Ok(text_result(v, false)),
                             Err(e) => Ok(text_result(e.to_value(), true)),
                         };
@@ -739,29 +792,30 @@ impl McpServer {
                         ));
                     }
                     let kind_refs: Vec<&str> = kinds.iter().map(String::as_str).collect();
-                    let allowed = toolset_for_kinds(&kind_refs);
-                    if is_graph_write && !allowed.contains(&name.as_str()) {
-                        return Ok(text_result(
-                            json!({"error": {"rule": "wrong-toolset", "message": format!(
-                                "`{}` is not part of a {} batch; this batch's write tools: {}",
-                                name, kinds.join("+"),
-                                allowed.iter().filter(|t| !crate::tools::READ_TOOLS.contains(t) && !crate::tools::GOAL_TOOLS.contains(t) && **t != crate::tools::FEEDBACK_TOOL && **t != crate::tools::SPEND_TOOL).cloned().collect::<Vec<_>>().join(", "))}}),
-                            true,
-                        ));
+                    if is_graph_write && !toolset_for_kinds(&kind_refs).contains(&name.as_str()) {
+                        let refusal = super::lifecycle::not_of_batch(&name, &kinds);
+                        return Ok(text_result(refusal.to_value(), true));
                     }
                     o.rounds += 1;
                     // Activity on the open batch keeps its lease alive.
                     crate::control::refresh_lease(&self.out, &o.id, &self.worker_id());
                     return match o.session.dispatch(&name, &args) {
                         Ok(v) => Ok(text_result(v, false)),
-                        Err(e) => Ok(text_result(e.to_value(), true)),
+                        Err(e) => {
+                            let mut refused = e.to_value();
+                            self.note_newer_text(o, &mut refused);
+                            Ok(text_result(refused, true))
+                        }
                     };
                 }
                 if self.conversational_graph_writer()
                     && crate::tools::GRAPH_WRITE_TOOLS.contains(&name.as_str())
                 {
                     drop(open);
-                    let reply = self.commit_graph_edits(&[(name.clone(), args)]);
+                    let reply = self.commit_graph_edits(
+                        &[(name.clone(), args)],
+                        crate::store::EditPolicy::Open,
+                    );
                     let is_err = !reply["error"].is_null();
                     return Ok(text_result(reply, is_err));
                 }
@@ -1102,7 +1156,7 @@ impl McpServer {
                         )),
                     };
                 }
-                let store = Store::load(&self.out);
+                let mut store = Store::load(&self.out);
                 if store.docs.is_empty()
                     && store.graph.entities.is_empty()
                     && !self.modes.iter().any(|m| m == "compile")
@@ -1122,6 +1176,14 @@ impl McpServer {
                         json!({"error": {"rule": "no-build", "message": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/no-graph-found-run-jazyk-compile-first-62ec5.md"))}}),
                         true,
                     ));
+                }
+                // A conversation reads the documents as they are on disk, the ones too that
+                // no commit took in yet.
+                // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+                let talks = self.bridge.only.is_none() && self.modes.iter().any(|m| m == "chat");
+                if talks && crate::tools::READ_TOOLS.contains(&name.as_str()) {
+                    let (parsed, _) = crate::reconcile::parse_all(&self.current_project());
+                    store.sync_docs_in_memory(&parsed);
                 }
                 let mut scope = WorkScope::serving(if is_write { "mcp-write" } else { "mcp-read" });
                 // A ledger session's serving holds its batch by id: the batch target is
@@ -1147,6 +1209,15 @@ impl McpServer {
                 let unit = (!scope.target.is_empty()).then(|| scope.target.clone());
                 let mut session =
                     ToolSession::new(store, scope, self.mutation_limit, self.context_budget);
+                // `graph --write` edits the graph outside any batch, and a chat writes
+                // files the way an agent with its own editor does.
+                // Mirrors docs/compiler/tools.md#conversational-repairs.
+                if is_graph_write
+                    || (crate::tools::FILE_TOOLS.contains(&name.as_str())
+                        && self.conversational_graph_writer())
+                {
+                    session = session.conversational();
+                }
                 session.gen = self.current_gen_settings();
                 session.lint = self.project.linting.clone();
                 session.caller =
@@ -1202,15 +1273,18 @@ impl McpServer {
                             // The commit writes its change records, so the next
                             // build derives the goals the write opened.
                             let mut s = Store::load(&self.out);
+                            let standing = crate::followups::standing(&s);
                             let report = s.apply(
                                 session.staged,
-                                &crate::store::Commit::session(Vec::new(), 1, None),
+                                &crate::store::Commit::session(Vec::new(), 1, None).open(),
                             );
                             let mut v = v;
                             v["committed"] = json!(report.applied);
+                            v["generation"] = json!(report.generation);
                             if !report.skipped.is_empty() {
                                 v["skipped"] = json!(report.skipped);
                             }
+                            crate::followups::consequences(&mut v, &s, &standing, &report);
                             return Ok(text_result(v, false));
                         }
                         Ok(text_result(v, false))

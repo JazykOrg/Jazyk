@@ -21,7 +21,7 @@ It does not need a separate binding pass or a failing execution before writing s
 [Binding](./bind.md) remains available to inspect and test an existing deliverable.
 
 Generation is goal work on the board: a `generate` goal per entity whose facts differ
-from the ledger, ready at the ledger tier after the entity's compile goals settle, resolved
+from the ledger, ready once the sections it rests on are extracted, resolved
 when `record_generation` lands ([the generate goal](../compiler/goals/generate.md)).
 Anything the deliverable needs that the documents do not state is an ambiguity; generation
 chooses, records the choice, and raises it ([invented choices](#invented-choices)).
@@ -309,12 +309,18 @@ manifest.
   document-like medium puts a component on one page (a handbook page for a department
   and its roles). An entity outside every group (a system, the entities of a flat
   graph) shares with nobody.
-- A session never overwrites an exclusive file an entity outside its group records: the harness
+- A generation or binding session never overwrites an exclusive file an entity outside
+  its group records: the harness
   rejects the path at `write_text_file` and at `record_generation`, naming the owner,
   and asks the worker for another path (one corrective retry, then the goal fails).
   Using another group's files goes through references (imports, includes, links),
   never through rewriting them. Test artifacts and criteria files are the rows', not
   an entity's: listing one is never an ownership conflict.
+- A conversation writes any file of the source selection, as an agent with its own
+  editor does. In a set [without a selection](../compiler/document-sets.md#project-configuration)
+  it writes any project file that is neither a document nor protected. The reply names the entity the ledger records the file for in `owner`.
+  The changed file makes the recorded rows stale, and
+  [`sync`](../compiler/trace.md#sync) records its new state.
 - A record names the files that realize the entity's requirements. `record_generation`
   rejects a manifest whose `files` name no implementing file (test artifacts, criteria
   files, and build outputs are not implementation) while a requirement of the entity
@@ -821,7 +827,12 @@ A requirement's verification status is a pure function of the row, the live grap
 the current Source selection, and the files on disk, recomputed at every read.
 First match wins:
 
-1. No row → `missing` (reason `not-generated`). The test artifact is gone from disk,
+1. No row, or a row that owes a [re-bind](./bind.md#when-binding-runs), and a
+   [link settles](../compiler/trace.md#what-a-link-settles) the requirement →
+   `linked`. An agent joined the text to the code while it worked. The reason is
+   `tests-passed` when every test of the link last passed, `test-failed` when one
+   failed, and `untested` otherwise. It is never actionable work.
+2. No row → `missing` (reason `not-generated`). The test artifact is gone from disk,
    or a programmatic artifact no longer contains the declared test `name` → `missing`
    (reason `artifact-gone`): nothing judges the requirement any more, and the repair
    is a [re-bind](./bind.md#when-binding-runs). A row whose requirement id is absent
@@ -833,18 +844,18 @@ First match wins:
    Source. Re-bind against the current selection. The old ledger row and files
    remain; rerunning or recording a verdict cannot make the old binding current.
    Internal criteria under the set's output directory remain test metadata.
-2. The live `statement` hash differs from `hashes.requirement` → `stale-requirement`.
+3. The live `statement` hash differs from `hashes.requirement` → `stale-requirement`.
    The test verifies a sentence the graph does not hold. The repair is a re-bind, then
    generation if the re-bind reads `unimplemented` ([the cascade](#the-cascade));
    `jazyk test` refuses to run the row and says so.
-3. The test artifact bytes differ from `hashes.test` → `stale-test`. Rerun.
-4. The manifest files hash differs from `hashes.files` → `stale-code`. Rerun. The hash
+4. The test artifact bytes differ from `hashes.test` → `stale-test`. Rerun.
+5. The manifest files hash differs from `hashes.files` → `stale-code`. Rerun. The hash
    covers the implementing files alone: a built medium's `artifact` and every path the
    build `produces` are output the tests inspect, rebuilt with fresh bytes on every run
    (a deck's zip carries new timestamps), so a row listing them would read `stale-code`
    after each run and its verify goal would never close, which the slides example did
    for two days. Binding drops such paths from `files` and names them in its reply.
-5. Implementing files present and the criterion tests split, some passing and some
+6. Implementing files present and the criterion tests split, some passing and some
    failing → `partial` (reason `criteria-failing`): the requirement is implemented in
    part and the failing criteria are generation work, like an `unimplemented` row,
    never a contradiction. A requirement whose criteria go past what the code enforces
@@ -864,12 +875,14 @@ First match wins:
    and completion gates apply. A document contradiction needs a diagnostic and an
    author decision. The tool never silently rewrites prose or schedules another
    generation loop.
-6. A passing headline with any bound criterion lacking a passing verdict reads
+7. A passing headline with any bound criterion lacking a passing verdict reads
    `unverified` (reason `criteria-incomplete`). A headline cannot hide an unrun,
    skipped, or interrupted case. Otherwise the last verdict: `pass` → `verified`; `fail` with an empty `files` list
    → `unimplemented` (the requirement is [bound](./bind.md) but nothing implements it:
    generation work, and the bound test is its acceptance gate; after a generation over
-   the current facts it reads `failing` by the same rule); `fail` with
+   the current facts it reads `failing` by the same rule; when a link names files that
+   implement it, it reads `unverified` with reason `linked`, and the next run records
+   those files in the row); `fail` with
    implementing files → `failing` (the deliverable contradicts the statement: the
    `failing-binding` [check](../compiler/compilation.md#checks) files the diagnostic
    for the author at the next check run, since the binding loop has no batch to file
@@ -909,24 +922,26 @@ Generation ledger: The generation ledger records the deliverable evidence for ea
 
 ### Status words
 
-Every frontend shows a reader one of five words for a requirement, mapped from the
+Every frontend shows a reader one of six words for a requirement, mapped from the
 derived status above. First match wins:
 
 1. `question`: an open, unanswered, unsuppressed diagnostic with a
    [prompt](../compiler/model/diagnostic.md#prompts) names the requirement as a
    subject. A failed answer counts as unanswered. A diagnostic with triage
    `suppressed` does not count.
-2. `failing`: status `failing` or `partial`.
+2. `failing`: status `failing` or `partial`, or `linked` with reason `test-failed`.
 3. `stale`: any `stale-*` status, or `missing` with reason `artifact-gone`.
 4. `verified`: status `verified`.
-5. `not built`: everything else (`missing` with reason `not-generated`,
-   `unimplemented`, `unverified`, a project with no ledger at all).
+5. `linked`: status `linked`. A link names the code, and Jazyk ran no test of it.
+6. `not built`: everything else (`missing` with reason `not-generated`,
+   `unimplemented`, `unverified`, a project with neither a ledger nor links).
 
 Each word has one color role:
 
 | Word | Color role |
 | --- | --- |
 | `verified` | green |
+| `linked` | blue |
 | `failing` | red |
 | `stale` | amber |
 | `question` | violet |
@@ -1216,9 +1231,14 @@ Incremental regeneration: Incremental regeneration uses component grouping and c
   over the relationship contributions, group by group. The session develops source
   and tests together. A separate binding pass is optional.
 - Named entities restrict the run to their goals.
+- Criteria come first. The run works the
+  [`derive-criteria`](../compiler/goals/derive-criteria.md) goals of the entities it will
+  generate before the first generation session. A criteria session that fails or leaves a
+  goal open is reported, and generation goes on with the criteria that exist. Entities
+  the run skips owe no criteria session.
 - `--force` ignores the fact-hash skip.
 - In `manual` mode the command records the generate release
-  ([modes and releases](../compiler/control-plane.md#modes-and-releases)).
+  ([the generate release](../compiler/control-plane.md#the-generate-release)).
 - The run stops early the way a build does ([escalation](../compiler/reconciler.md#escalation)):
   five sessions failing in a row without spending a token, or one naming a rate
   limit, stop the binding or the generation with the reason (`stopped` in the

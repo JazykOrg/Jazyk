@@ -223,14 +223,13 @@ impl SkillState {
             .map(|(n, _)| *n)
             .filter(|n| !self.rendered.iter().any(|e| e.name == *n))
             .collect();
-        let mut line = format!("Skills: {}", parts.join("; "));
         if !loadable.is_empty() {
-            if self.rendered.len() >= self.cap {
-                line.push_str(&format!("; {} (cap reached)", loadable.join(", ")));
-            } else {
-                line.push_str(&format!("; {} (load_skill)", loadable.join(", ")));
-            }
+            let how = match self.rendered.len() >= self.cap {
+                true => "cap reached",
+                false => "load_skill",
+            };
+            parts.push(format!("{} ({how})", loadable.join(", ")));
         }
-        line
+        format!("Skills: {}", parts.join("; "))
     }
 }

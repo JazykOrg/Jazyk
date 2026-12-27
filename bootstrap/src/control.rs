@@ -35,8 +35,13 @@ pub struct Control {
 #[derive(Serialize, Deserialize, Default, Clone, PartialEq, Eq)]
 #[serde(default)]
 pub struct Released {
-    // Document -> content hash approved for reconciliation.
+    // Document -> content hash somebody asked to have read.
+    // Mirrors docs/compiler/control-plane.md#compiling-needs-no-approval.
     pub compile: BTreeMap<String, String>,
+    // The same for a part: a section reference with the hash of its text, or a document
+    // of which only the placements are asked for, with its content hash.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub sections: BTreeMap<String, String>,
     // Graph generation approved for generation and binding work.
     pub generate: u64,
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -67,6 +72,11 @@ impl Control {
             c.worker = proj.workflow.worker.clone();
         }
         c
+    }
+
+    // The file as written, without the project's defaults. None without one that parses.
+    fn stored(out: &Path) -> Option<Control> {
+        serde_norway::from_str(&crate::vfs::read_to_string(Self::path(out)).ok()?).ok()
     }
 
     pub fn allows_generation(&self, generation: u64) -> bool {
@@ -110,13 +120,17 @@ impl Control {
     }
 }
 
-// Record a release: approve the pending changes for the stage. Compile approves each
-// document at its current content hash; generate approves the current graph
-// generation. Unnamed approves both. Mirrors docs/compiler/control-plane.md#modes-and-releases.
+// Record a release for the stage. Compile asks for each document at its current content
+// hash, or for the selection in force and nothing else; generate approves the current graph
+// generation. Unnamed does both.
+// Mirrors docs/compiler/control-plane.md#modes-and-releases.
 pub fn release(proj: &Project, out: &Path, stage: Option<&str>) {
     let mut c = Control::load(proj, out);
     if stage.is_none() || stage == Some("compile") {
-        c.released.compile = current_doc_hashes(proj);
+        match crate::selection::current() {
+            Some(items) => ask_for_part(&mut c.released, &as_written(proj, out), &items),
+            None => ask_for_all(&mut c.released, proj),
+        }
     }
     if stage.is_none() || stage == Some("generate") {
         // A pending document edit is journaled first, so the approved generation is
@@ -126,31 +140,174 @@ pub fn release(proj: &Project, out: &Path, stage: Option<&str>) {
         let mut s = crate::store::Store::load(out);
         let (parsed, _) = crate::reconcile::parse_all(proj);
         s.sync_docs(&parsed);
-        c.released.generate = s.status.generation;
-        c.released.generate_zero_approved = s.status.generation == 0;
+        approve_graph(&mut c.released, s.status.generation);
     }
     c.save(out);
 }
 
-// A dual write carries the compile release: a document released at its text before
-// the write is released at its text after, since the commit absorbed the new text and
-// nothing in it waits to be read. A document that was not released stays pending.
+// The same release of the compile stage. It says how many changed sections it covers.
+// Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+pub fn release_compile(proj: &Project, out: &Path) -> usize {
+    let mut c = Control::load(proj, out);
+    let store = as_written(proj, out);
+    let items = crate::selection::current();
+    match &items {
+        Some(items) => ask_for_part(&mut c.released, &store, items),
+        None => ask_for_all(&mut c.released, proj),
+    }
+    c.save(out);
+    let part = items.map(|items| crate::selection::Resolved::new(&store, &items));
+    let covered = |target: &String| {
+        let part = part.as_ref();
+        part.is_none_or(|part| part.sections.contains(target))
+    };
+    let _scope = crate::store::ReadScope::enter(&store);
+    let reads = crate::goals::kind("reconcile-section").expect("a registered goal kind");
+    let reads = reads.derive_goals(&store, &crate::gen::GenSettings::resolve(proj));
+    reads.iter().filter(|goal| covered(&goal.target)).count()
+}
+
+// The store with the documents as they are on disk.
+fn as_written(proj: &Project, out: &Path) -> crate::store::Store {
+    let mut store = crate::store::Store::load(out);
+    store.sync_docs_in_memory(&crate::reconcile::parse_all(proj).0);
+    store
+}
+
+// Every section as a store holds it counts as asked for. An edit of a document then leaves
+// its other sections asked for.
+// Mirrors docs/compiler/compilation.md#a-build.
+pub(crate) fn ask_for_sections(released: &mut Released, store: &crate::store::Store) {
+    let sections = store.docs.iter().flat_map(|(doc, rec)| {
+        let sections = rec.sections.iter();
+        sections.map(move |(section, text)| (format!("{doc}#{section}"), section_hash(text)))
+    });
+    released.sections.extend(sections);
+}
+
+fn ask_for_all(released: &mut Released, proj: &Project) {
+    released.compile = current_doc_hashes(proj);
+    released.sections.clear();
+}
+
+// Approve generation from the graph as it stands. In a conversation the pending documents
+// come in with the work on them.
+// Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+pub fn release_graph(proj: &Project, out: &Path) {
+    let mut c = Control::load(proj, out);
+    approve_graph(&mut c.released, crate::store::read_generation(out));
+    c.save(out);
+}
+
+fn approve_graph(released: &mut Released, generation: u64) {
+    released.generate = generation;
+    released.generate_zero_approved = generation == 0;
+}
+
+// Ask for the selected text as it stands, and for the placements its documents wait for,
+// beside what is asked for already.
+fn ask_for_part(
+    released: &mut Released,
+    store: &crate::store::Store,
+    items: &[crate::selection::Item],
+) {
+    released
+        .sections
+        .retain(|target, asked| text_hash(store, target).as_ref() == Some(asked));
+    let whole = |doc: &str| {
+        let mut wholes = items.iter().filter(|item| item.is_whole());
+        wholes.any(|item| crate::selection::under(doc, &item.path))
+    };
+    for (doc, rec) in store.docs.iter().filter(|(doc, _)| whole(doc)) {
+        let text = rec.content_hash.clone();
+        released.compile.insert(doc.clone(), text);
+    }
+    let part = crate::selection::Resolved::new(store, items);
+    let documents = part.docs.iter().chain(&part.placing);
+    for target in documents.chain(&part.sections) {
+        let (doc, section) = target.split_once('#').unwrap_or((target, ""));
+        // A block is read with the section that holds it.
+        let read =
+            section.is_empty() || crate::goals::owning_section(store, doc, section) == section;
+        if let Some(text) = text_hash(store, target).filter(|_| read && !whole(doc)) {
+            released.sections.insert(target.clone(), text);
+        }
+    }
+}
+
+// The hash of what a goal reads: a section's text, or a document's.
+fn text_hash(store: &crate::store::Store, target: &str) -> Option<String> {
+    let (doc, section) = target.split_once('#').unwrap_or((target, ""));
+    let rec = store.docs.get(doc)?;
+    match section {
+        "" => Some(rec.content_hash.clone()),
+        section => rec.sections.get(section).map(section_hash),
+    }
+}
+
+// A new section below another one leaves a blank line at its end, and that is no other text.
+// Mirrors docs/compiler/control-plane.md#modes-and-releases.
+fn section_hash(section: &crate::model::Section) -> String {
+    crate::model::hash_hex(section.raw.trim_end())
+}
+
+// Whether a compile release covers the text a goal reads, as a store holds it.
+// Mirrors docs/compiler/control-plane.md#modes-and-releases.
+pub fn covers(released: &Released, store: &crate::store::Store, doc: &str, target: &str) -> bool {
+    let whole = store.docs.get(doc).map(|rec| &rec.content_hash);
+    let part = released.sections.get(target);
+    (released.compile.get(doc)).is_some_and(|text| Some(text) == whole)
+        || part.is_some_and(|text| text_hash(store, target).as_ref() == Some(text))
+}
+
+// A dual write carries the compile release: a document or a section released at its text
+// before the write is released at its text after, since the commit absorbed the new text
+// and nothing in it waits to be read. One that was not released stays pending.
 // Mirrors docs/compiler/control-plane.md#modes-and-releases.
 pub fn carry_release(out: &Path, doc: &str, before: &str, after: &str) {
-    let Ok(text) = crate::vfs::read_to_string(Control::path(out)) else {
+    let Some(mut c) = Control::stored(out) else {
         return;
     };
-    let Ok(mut c) = serde_norway::from_str::<Control>(&text) else {
-        return;
-    };
-    let old = crate::model::hash_hex(before);
-    if c.released.compile.get(doc) != Some(&old) {
-        return;
+    let hash = crate::model::hash_hex;
+    let sections = |text: &str| crate::md::parse_document(Path::new(doc), text);
+    let (was, is) = (sections(before), sections(after));
+    let approved = c.released.clone();
+    if approved.compile.get(doc) == Some(&hash(before)) {
+        c.released.compile.insert(doc.to_string(), hash(after));
     }
-    c.released
-        .compile
-        .insert(doc.to_string(), crate::model::hash_hex(after));
-    c.save(out);
+    for (target, text) in &approved.sections {
+        let now = match target.split_once('#') {
+            None if target == doc && *text == hash(before) => Some(hash(after)),
+            Some((d, section)) if d == doc => (was.get(section))
+                .filter(|was| section_hash(was) == *text)
+                .and_then(|_| is.get(section).map(section_hash)),
+            _ => None,
+        };
+        if let Some(now) = now {
+            c.released.sections.insert(target.clone(), now);
+        }
+    }
+    if c.released != approved {
+        c.save(out);
+    }
+}
+
+// A commit that finished only criteria and ledger work, or only filed check findings,
+// carries the generate release: the approval covers the requested work, so one batch of it
+// never gates the next.
+// Mirrors docs/compiler/control-plane.md#modes-and-releases.
+pub fn carry_generate(out: &Path, before: u64, after: u64) {
+    let Some(mut c) = Control::stored(out) else {
+        return;
+    };
+    let released = c.released.generate == before
+        && (before != 0 || c.released.generate_zero_approved)
+        && after > before;
+    if released {
+        c.released.generate = after;
+        c.released.generate_zero_approved = false;
+        c.save(out);
+    }
 }
 
 // Approve decompilation scopes. Scopes accumulate until a submitted draft consumes
@@ -1115,6 +1272,78 @@ mod tests {
         }
         assert!(workers(&out).is_empty());
         crate::vfs::remove_dir_all(&out).ok();
+    }
+
+    // Mirrors docs/compiler/control-plane.md#modes-and-releases.
+    #[test]
+    fn a_release_of_a_part_adds_to_the_others() {
+        use crate::selection::{enter, Handle, Item};
+        let page =
+            |one: &str| format!("# Shop\n\nIt sells.\n\n## One\n\n{one}\n\n## Two\n\nTwo.\n");
+        let _fs = crate::vfs::Scope::enter(&BTreeMap::from([
+            (
+                ".jazyk/jazyk.toml".into(),
+                b"version = 1\n[[sets]]\nid = 'ds_main'\nname = 'Main'\ndocs = ['docs/**']\n"
+                    .to_vec(),
+            ),
+            ("docs/a.md".into(), page("One.").into_bytes()),
+            ("docs/b.md".into(), page("One.").into_bytes()),
+        ]));
+        let project = crate::document_sets::Workspace::load(Path::new("/project"))
+            .unwrap()
+            .resolve(None)
+            .unwrap();
+        let approve = |item: Item| {
+            let _selected = enter(Handle::new(Some(vec![item])));
+            release(&project, &project.out, Some("compile"));
+            Control::load(&project, &project.out).released
+        };
+        let covered = |doc: &str, target: &str| {
+            let mut store = crate::store::Store::load(&project.out);
+            store.sync_docs_in_memory(&crate::reconcile::parse_all(&project).0);
+            let released = Control::load(&project, &project.out).released;
+            covers(&released, &store, doc, target)
+        };
+        let (a, one, two) = ("docs/a.md", "docs/a.md#/shop/one", "docs/a.md#/shop/two");
+        let now = approve(Item::section(a, "/shop/one"));
+        assert!(now.compile.is_empty());
+        assert_eq!(now.sections.keys().collect::<Vec<_>>(), [a, one]);
+        assert!(covered(a, one) && covered(a, a) && !covered(a, two));
+
+        // A whole document is approved beside it.
+        let now = approve(Item::whole("docs/b.md"));
+        assert_eq!(now.compile.keys().collect::<Vec<_>>(), ["docs/b.md"]);
+        assert_eq!(now.sections.len(), 2);
+        assert!(covered("docs/b.md", "docs/b.md#/shop/two"));
+
+        // An edit elsewhere on the page leaves the section approved. One of the section
+        // itself ends that, and the next release drops what it approved.
+        let write = |text: String| crate::vfs::write(project.root.join(a), text).unwrap();
+        write(page("One.").replace("Two.", "Three."));
+        assert!(covered(a, one) && !covered(a, a));
+        write(page("Other."));
+        assert!(!covered(a, one));
+        let now = approve(Item::section(a, "/shop/two"));
+        assert_eq!(now.sections.keys().collect::<Vec<_>>(), [a, two]);
+        assert!(covered(a, two) && !covered(a, one));
+        write(page("Other.") + "\n## Three\n\nThree.\n");
+        assert!(covered(a, two), "a section came in below it");
+        write(page("Other."));
+
+        // A write that takes its text into the graph carries the approval of what it changed.
+        approve(Item::section(a, "/shop/one"));
+        let (before, after) = (page("Other."), page("Other things."));
+        write(after.clone());
+        carry_release(&project.out, a, &before, &after);
+        assert!(covered(a, one) && covered(a, two) && covered(a, a));
+        carry_release(&project.out, a, &page("Unknown."), &page("Last."));
+        write(page("Last."));
+        assert!(!covered(a, one) && covered(a, two));
+
+        // A release of everything replaces all of it.
+        release(&project, &project.out, Some("compile"));
+        let now = Control::load(&project, &project.out).released;
+        assert!(now.sections.is_empty() && now.compile.len() == 2);
     }
 
     #[test]

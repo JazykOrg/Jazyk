@@ -11,15 +11,18 @@ pub fn workers_snapshot(proj: &Project, out: &Path, gs: &GenSettings, c: &Contro
     let board = crate::board::Board::compute(proj, out);
     let graph_kinds = crate::board::Board::graph_kinds();
     let unclaimed = crate::bind::unclaimed_in(proj, out, gs);
+    let counts = board.counts();
     json!({
         "workflow": {"compile": c.compile, "generate": c.generate, "worker": c.worker},
         "workers": crate::control::workers(out),
         "open": crate::control::leases(out),
         "openWork": crate::open_work::list(out).map(|work|work.iter().filter(|r|r.active()).map(|r|r.summary()).collect::<Vec<_>>()).unwrap_or_default(),
         "gated": {
-            "compile": board.gated_of(&graph_kinds),
-            // Bind goals gate under the generate release beside generation.
-            "generate": board.gated_of(&["generate", "bind"]),
+            // What a compile release would ask an attached agent for: nothing waits for it.
+            // Mirrors docs/compiler/control-plane.md#compiling-needs-no-approval.
+            "compile": board.unasked.len(),
+            // Criteria and bind goals gate under the generate release beside generation.
+            "generate": counts.gated,
         },
         "actionable": {
             "compile": board.ready_of(&graph_kinds),
@@ -27,7 +30,7 @@ pub fn workers_snapshot(proj: &Project, out: &Path, gs: &GenSettings, c: &Contro
             "generate": board.ready_of(&["generate"]),
             "verify": board.ready_of(&["verify"]),
         },
-        "board": board.counts(),
+        "board": counts,
         // The unclaimed report: the decompile worklist.
         "unclaimed": unclaimed.len(),
         "decompileReleased": c.released.decompile,

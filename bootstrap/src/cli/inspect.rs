@@ -1,6 +1,7 @@
 // Inspection commands: `status`, `preview`, `explain`, `ripple`, `context`, `viewer`,
 // and `query`. Mirrors docs/frontends/cli.md#jazyk-status.
-use super::{resolve, run_sets, Options};
+use super::trace::{counted, severities};
+use super::{resolve, Options};
 use crate::context;
 use crate::project::{self, Project};
 use crate::reconcile;
@@ -15,15 +16,27 @@ pub fn run_status(opts: &Options) -> i32 {
     // No set: the aggregate read over every set, as text unless JSON is asked for.
     // Mirrors docs/frontends/cli.md#jazyk-status.
     if opts.set.is_none() {
-        if opts.json || opts.costs {
-            return run_sets(&["list".into()], opts);
-        }
         let cwd = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
         let root = project::find_root(&cwd).unwrap_or(cwd);
         return match crate::document_sets::Workspace::load(&root) {
             Ok(workspace) => {
-                let summary = workspace.summary();
-                print!("{}", render_sets_overview(&summary));
+                let (mut summary, meters) =
+                    beside_meters(&root, None, None, || workspace.summary());
+                if opts.json || opts.costs {
+                    if !meters.is_null() {
+                        summary["meters"] = meters;
+                    }
+                    println!(
+                        "{}",
+                        serde_json::to_string_pretty(&summary).unwrap_or_default()
+                    );
+                    return 0;
+                }
+                print!(
+                    "{}{}",
+                    render_sets_overview(&summary),
+                    render_meters(&meters)
+                );
                 // The last line names where this project's logs live
                 // (docs/frontends/cli.md#jazyk-status).
                 println!("logs: {}", crate::layout::log_dir_for_root(&root).display());
@@ -70,7 +83,11 @@ pub fn run_status(opts: &Options) -> i32 {
         }
         return 0;
     }
-    let report = status_report(&proj, &out);
+    let (mut report, meters) =
+        beside_meters(&proj.root, Some(&proj), proj.set_id.as_deref(), || {
+            status_report(&proj, &out)
+        });
+    report["meters"] = meters;
     if opts.json {
         println!(
             "{}",
@@ -81,6 +98,114 @@ pub fn run_status(opts: &Options) -> i32 {
         println!("logs: {}", crate::layout::project_log_dir(&out).display());
     }
     0
+}
+
+// The meters of a project or of one set, read while `other` reads the board: both take
+// seconds on a large graph. Null when no set selects a document.
+fn beside_meters<T>(
+    root: &Path,
+    project: Option<&Project>,
+    set: Option<&str>,
+    other: impl FnOnce() -> T,
+) -> (T, serde_json::Value) {
+    std::thread::scope(|threads| {
+        let meters = threads.spawn(|| {
+            let at = crate::trace::At {
+                root,
+                project,
+                set,
+                base: None,
+                looks: false,
+            };
+            match crate::trace::meters(&at) {
+                Ok(v) => v,
+                Err(e) => {
+                    if e.rule != "no-document-set" {
+                        eprintln!("jazyk: {}", e.message);
+                    }
+                    serde_json::Value::Null
+                }
+            }
+        });
+        (other(), meters.join().unwrap_or_default())
+    })
+}
+
+// How far each part of the project is, one line each. A line with nothing to count is
+// left out. Mirrors docs/frontends/cli.md#meters.
+pub(crate) fn render_meters(m: &serde_json::Value) -> String {
+    if m.is_null() {
+        return String::new();
+    }
+    let of = |part: &str, name: &str| m[part][name].as_u64().unwrap_or(0);
+    let mut out = format!(
+        "extraction: {}% ({} of {})\n",
+        of("extraction", "percent"),
+        of("extraction", "covered"),
+        counted(of("extraction", "total"), "section"),
+    );
+    let mut line = |name: &str, parts: Vec<String>| {
+        let parts: Vec<String> = parts.into_iter().filter(|p| !p.is_empty()).collect();
+        if !parts.is_empty() {
+            out.push_str(&format!("{name}: {}\n", parts.join(", ")));
+        }
+    };
+    let some = |n: u64, text: String| if n > 0 { text } else { String::new() };
+    let plain = |part: &str, name: &str, what: &str| {
+        let n = of(part, name);
+        some(n, format!("{n} {what}"))
+    };
+    line(
+        "links",
+        vec![
+            plain("links", "current", "current"),
+            plain("links", "review", "to review"),
+            plain("links", "broken", "broken"),
+            plain("links", "suggested", "on a suggestion"),
+        ],
+    );
+    let owed = of("backlog", "judgment") + of("backlog", "restructuring");
+    let and = if owed > 0 { "and " } else { "" };
+    let optional = plain("backlog", "optional", "optional");
+    line(
+        "backlog",
+        vec![
+            plain("backlog", "judgment", "to judge"),
+            plain("backlog", "restructuring", "to restructure"),
+            some(of("backlog", "optional"), format!("{and}{optional}")),
+        ],
+    );
+    let documents = of("person", "documents");
+    let proposals = counted(of("person", "proposals"), "proposal");
+    line(
+        "waits on a person",
+        vec![
+            some(
+                of("person", "proposals"),
+                if documents > 0 {
+                    format!("{proposals} in {}", counted(documents, "document"))
+                } else {
+                    proposals
+                },
+            ),
+            some(
+                of("person", "questions"),
+                counted(of("person", "questions"), "question"),
+            ),
+            some(
+                of("person", "suggestions"),
+                counted(of("person", "suggestions"), "suggestion"),
+            ),
+        ],
+    );
+    let open = severities(&m["followUps"]);
+    if !open.is_empty() {
+        line(
+            "follow-ups",
+            vec![format!("{open} (`jazyk follow-ups --all`)")],
+        );
+    }
+    out
 }
 
 // The aggregate status: one line per document set from the sets summary, then its
@@ -100,22 +225,41 @@ pub(crate) fn render_sets_overview(summary: &serde_json::Value) -> String {
             ));
             continue;
         }
+        let verdict = set["verdict"]["state"].as_str().unwrap_or_default();
+        let state = if verdict.is_empty() && set["hasGraph"] == true {
+            "holds a graph, no build here yet".to_string()
+        } else if verdict.is_empty() {
+            "not compiled (optional: `jazyk compile` starts model sessions)".to_string()
+        } else {
+            format!(
+                "{}, generation {}, verdict {verdict}",
+                set["state"].as_str().unwrap_or("?"),
+                set["generation"].as_u64().unwrap_or(0),
+            )
+        };
         let n = |k: &str| set["counts"][k].as_u64().unwrap_or(0);
-        let verdict = set["verdict"]["state"]
-            .as_str()
-            .filter(|v| !v.is_empty())
-            .unwrap_or("none");
+        let counts: Vec<String> = [
+            (n("unread"), "to compile"),
+            (n("backlog_ready"), "ready"),
+            // The backlog counts the parked ones too.
+            (
+                n("backlog").saturating_sub(n("backlog_ready") + n("parked")),
+                "waiting",
+            ),
+            (n("gated"), "on request (`jazyk release generate`)"),
+            (n("blocked").saturating_sub(n("gated")), "for a person"),
+            (n("parked"), "parked"),
+            (n("failed"), "failed"),
+        ]
+        .into_iter()
+        .filter(|(n, _)| *n > 0)
+        .map(|(n, what)| format!("{n} {what}"))
+        .collect();
         out.push_str(&format!(
-            "{}: {}, generation {}, verdict {}; {} open, {} ready, {} blocked, {} parked, {} failed\n",
+            "{}: {state}{}{}\n",
             set["name"].as_str().unwrap_or("?"),
-            set["state"].as_str().unwrap_or("?"),
-            set["generation"].as_u64().unwrap_or(0),
-            verdict,
-            n("open"),
-            n("ready"),
-            n("blocked"),
-            n("parked"),
-            n("failed"),
+            if counts.is_empty() { "" } else { "; " },
+            counts.join(", "),
         ));
         for w in set["warnings"].as_array().into_iter().flatten() {
             out.push_str(&format!("  warning: {}\n", w.as_str().unwrap_or("")));
@@ -148,7 +292,7 @@ pub(super) fn status_report(proj: &Project, out: &Path) -> serde_json::Value {
         crate::board::Board::compute_with_committed(proj, out, |store, _, _| {
             (
                 committed_status(proj, store),
-                store.status.verdict.state.is_empty(),
+                store.status.verdict.state.is_empty() && !store.graph.holds_facts(),
             )
         });
     add_status_board(&mut report, &board, first_build);
@@ -158,18 +302,7 @@ pub(super) fn status_report(proj: &Project, out: &Path) -> serde_json::Value {
 pub(super) fn committed_status(proj: &Project, store: &Store) -> serde_json::Value {
     use serde_json::json;
     let s = &store.status;
-    let (mut total, mut covered) = (0usize, 0usize);
-    for rec in store.docs.values() {
-        for (r, sec) in &rec.sections {
-            if !crate::goals::section_has_body(sec) {
-                continue;
-            }
-            total += 1;
-            if rec.coverage.contains_key(r) {
-                covered += 1;
-            }
-        }
-    }
+    let (covered, total) = crate::goals::extracted(store);
     let pct = (covered * 100).checked_div(total).unwrap_or(100);
     let mut by_sev: std::collections::BTreeMap<&str, usize> = Default::default();
     for d in store.graph.diagnostics.values() {
@@ -255,17 +388,14 @@ fn add_status_board(
     use serde_json::json;
     let counts = board.counts();
     let open_of = |class: &str| {
-        board
-            .goals
-            .iter()
-            .filter(|g| {
-                matches!(
-                    g.state,
-                    crate::model::GoalState::Open | crate::model::GoalState::Parked
-                ) && g.mandatory
-                    && g.class == class
-            })
-            .count()
+        let open = board.goals.iter().filter(|g| {
+            matches!(
+                g.state,
+                crate::model::GoalState::Open | crate::model::GoalState::Parked
+            ) && g.mandatory
+                && g.class == class
+        });
+        open.count()
     };
     // What moves the board from here, one line per owed action, the human's first.
     let human: Vec<&crate::model::Goal> = board
@@ -282,7 +412,7 @@ fn add_status_board(
         .filter(|g| matches!(g.state, crate::model::GoalState::Failed { .. }))
         .collect();
     let mut next: Vec<String> = Vec::new();
-    // No verdict on record: no build has run here yet.
+    // No verdict on record and no graph: nobody compiled this set yet.
     if first_build {
         next.push("`jazyk compile` runs the first build".to_string());
     }
@@ -310,20 +440,10 @@ fn add_status_board(
         }
     }
     if counts.gated > 0 {
-        let ledger_gated = board.gated_of(&crate::board::LEDGER_KINDS);
-        let compile_gated = counts.gated.saturating_sub(ledger_gated);
-        if compile_gated > 0 {
-            next.push(format!(
-                "{} goal(s) await a compile release: `jazyk release compile` approves them (or `jazyk compile`, a typed command is an approval)",
-                compile_gated
-            ));
-        }
-        if ledger_gated > 0 {
-            next.push(format!(
-                "{} bind or generate goal(s) await a generate release: `jazyk release generate` approves them (or `jazyk gen`)",
-                ledger_gated
-            ));
-        }
+        next.push(format!(
+            "{} criteria, bind, or generate goal(s) await a generate release: `jazyk release generate` approves them (or `jazyk gen`)",
+            counts.gated
+        ));
     }
     if let Some(g) = failed.first() {
         next.push(format!(
@@ -351,6 +471,7 @@ fn add_status_board(
         "optional": counts.optional,
         "ready": counts.ready,
         "gated": counts.gated,
+        "unread": counts.unread,
         "waiting": board.waiting.len(),
     });
     report["next"] = json!(next);
@@ -403,17 +524,12 @@ pub(crate) fn render_status(r: &serde_json::Value) -> String {
             n => format!(", {} pair(s) waiting under the cap", n),
         }
     ));
-    let c = &r["coverage"];
-    s.push_str(&format!(
-        "coverage: {}% ({} of {} sections)\n",
-        c["percent"], c["covered"], c["total"]
-    ));
+    s.push_str(&render_meters(&r["meters"]));
     s.push_str(&format!(
         "entities with no interaction evidence: {}\n",
         r["entitiesWithoutInteractionEvidence"]
     ));
     let diags = r["diagnostics"].as_object();
-    let proposals = r["proposals"].as_u64().unwrap_or(0);
     s.push_str(&format!(
         "diagnostics: {}\n",
         match diags {
@@ -428,12 +544,6 @@ pub(crate) fn render_status(r: &serde_json::Value) -> String {
             _ => "none".to_string(),
         }
     ));
-    if proposals > 0 {
-        s.push_str(&format!(
-            "proposals: {} await ratification (`jazyk answer` lists them)\n",
-            proposals
-        ));
-    }
     if let Some(m) = r["medium"].as_str() {
         s.push_str(&format!("medium: {}\n", m));
     }
@@ -550,15 +660,15 @@ pub fn run_preview(args: &[String], opts: &Options) -> i32 {
     }
 }
 
-// The store with the documents on disk synced in, the control plane, and the board
-// derived from them: what `preview` and `explain` read. Nothing is committed.
+// The store read against the documents on disk, the control plane, and the board derived
+// from them: what `preview` and `explain` read. Nothing is written.
 pub(super) fn board_from_disk(
     proj: &Project,
     out: &std::path::Path,
 ) -> (Store, crate::control::Control, crate::board::Board) {
     let mut store = Store::load(out);
     let (parsed, _) = reconcile::parse_all(proj);
-    store.sync_docs(&parsed);
+    store.sync_docs_in_memory(&parsed);
     let control = crate::control::Control::load(proj, out);
     let board = crate::board::Board::derive(&store, proj, &control);
     (store, control, board)
@@ -700,7 +810,7 @@ pub(crate) fn preview_text(
     let reason = match board.readiness.get(&goal.id) {
         Some(crate::goals::Ready::Blocked(r)) => r.clone(),
         _ if board.gated.contains(&goal.id) => {
-            "gated, awaiting release (`jazyk release`, or the GUI)".to_string()
+            "gated, awaiting release (`jazyk release generate`, or the GUI)".to_string()
         }
         _ => match board.open_by.get(&goal.id) {
             Some(w) => format!("open by {}", w.join(", ")),

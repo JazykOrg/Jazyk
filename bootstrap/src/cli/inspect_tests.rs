@@ -1,6 +1,6 @@
 use super::inspect::{
-    board_from_disk, committed_status, preview_text, render_sets_overview, render_status,
-    ripple_text_for, status_report,
+    board_from_disk, committed_status, preview_text, render_meters, render_sets_overview,
+    render_status, ripple_text_for, status_report,
 };
 use super::*;
 use crate::store::Store;
@@ -10,18 +10,71 @@ use crate::store::Store;
 #[test]
 fn status_without_a_set_is_one_line_per_set() {
     let summary = serde_json::json!({"sets": [
-        {"name": "Documents", "state": "clean", "generation": 32, "verdict": {"state": ""},
-         "counts": {"open": 0, "ready": 0, "blocked": 33, "parked": 0, "failed": 0}, "warnings": []},
-        {"name": "Orders", "state": "dirty", "generation": 4, "verdict": {"state": "converged"},
-         "counts": {"open": 2, "ready": 1}, "warnings": ["No files match x/**"]}
+        {"name": "Documents", "state": "clean", "generation": 32, "verdict": {"state": "converged"},
+         "counts": {"open": 0, "ready": 0, "blocked": 33, "gated": 31, "parked": 0, "failed": 0}, "warnings": []},
+        {"name": "Orders", "state": "dirty", "generation": 4, "verdict": {"state": "in-progress"},
+         "counts": {"open": 4, "ready": 1, "backlog": 4, "backlog_ready": 1, "parked": 1, "failed": 4},
+         "warnings": ["No files match x/**"]},
+        {"name": "Notes", "state": "dirty", "generation": 0, "verdict": {"state": ""},
+         "counts": {"open": 12, "ready": 12, "blocked": 2, "gated": 2, "unread": 12}, "warnings": []},
+        {"name": "Cloned", "state": "dirty", "generation": 0, "verdict": {"state": ""},
+         "hasGraph": true, "counts": {"open": 3, "ready": 3, "backlog": 3, "backlog_ready": 3}, "warnings": []},
+        {"name": "Empty", "state": "clean", "generation": 1, "verdict": {"state": "converged"},
+         "counts": {}, "warnings": []}
     ]});
     assert_eq!(
         render_sets_overview(&summary),
-        "Documents: clean, generation 32, verdict none; 0 open, 0 ready, 33 blocked, 0 parked, 0 failed\n\
-         Orders: dirty, generation 4, verdict converged; 2 open, 1 ready, 0 blocked, 0 parked, 0 failed\n  \
-         warning: No files match x/**\n"
+        "Documents: clean, generation 32, verdict converged; 31 on request (`jazyk release generate`), 2 for a person\n\
+         Orders: dirty, generation 4, verdict in-progress; 1 ready, 2 waiting, 1 parked, 4 failed\n  \
+         warning: No files match x/**\n\
+         Notes: not compiled (optional: `jazyk compile` starts model sessions); 12 to compile, 2 on request (`jazyk release generate`)\n\
+         Cloned: holds a graph, no build here yet; 3 ready\n\
+         Empty: clean, generation 1, verdict converged\n"
     );
     assert!(render_sets_overview(&serde_json::json!({"sets": []})).contains("jazyk sets add"));
+}
+
+// A meter with nothing to count leaves its line out, and one with one of a thing says so.
+// Mirrors docs/frontends/cli.md#meters.
+#[test]
+fn meters_are_one_line_each_and_empty_ones_are_left_out() {
+    use serde_json::json;
+    let full = json!({
+        "extraction": {"percent": 96, "covered": 185, "total": 193},
+        "links": {"current": 41, "review": 3, "broken": 1, "suggested": 0},
+        "backlog": {"judgment": 11, "restructuring": 6, "optional": 5},
+        "person": {"proposals": 12, "documents": 3, "questions": 2, "suggestions": 1},
+        "followUps": {"error": 1, "warning": 4, "info": 9},
+    });
+    assert_eq!(
+        render_meters(&full),
+        "extraction: 96% (185 of 193 sections)\n\
+         links: 41 current, 3 to review, 1 broken\n\
+         backlog: 11 to judge, 6 to restructure, and 5 optional\n\
+         waits on a person: 12 proposals in 3 documents, 2 questions, 1 suggestion\n\
+         follow-ups: 1 error, 4 warnings, 9 info (`jazyk follow-ups --all`)\n"
+    );
+    let quiet = json!({
+        "extraction": {"percent": 100, "covered": 1, "total": 1},
+        "links": {"current": 0, "review": 0, "broken": 0, "suggested": 0},
+        "backlog": {"judgment": 0, "restructuring": 0, "optional": 0},
+        "person": {"proposals": 1, "documents": 0, "questions": 0, "suggestions": 0},
+        "followUps": {"error": 0, "warning": 0, "info": 0},
+    });
+    assert_eq!(
+        render_meters(&quiet),
+        "extraction: 100% (1 of 1 section)\nwaits on a person: 1 proposal\n"
+    );
+    let backlog = |judgment: u64, restructuring: u64, optional: u64| {
+        let mut meters = quiet.clone();
+        meters["backlog"] = json!({"judgment": judgment, "restructuring": restructuring,
+            "optional": optional});
+        render_meters(&meters).lines().nth(1).unwrap().to_string()
+    };
+    assert_eq!(backlog(3, 0, 0), "backlog: 3 to judge");
+    assert_eq!(backlog(3, 0, 4), "backlog: 3 to judge, and 4 optional");
+    assert_eq!(backlog(0, 0, 4), "backlog: 4 optional");
+    assert_eq!(render_meters(&serde_json::Value::Null), "");
 }
 
 // A one-document project in a temp dir: the smallest board with a ready batch.
@@ -54,6 +107,8 @@ fn temp_project(name: &str) -> (Project, std::path::PathBuf) {
 fn preview_names_the_boards_own_batch() {
     let (proj, out) = temp_project("preview");
     let (store, control, board) = board_from_disk(&proj, &out);
+    // Reading the documents writes none of them down.
+    assert!(Store::load(&out).docs.is_empty());
     let batch = board.batches.first().expect("a ready batch").clone();
     assert!(
         !batch.id.ends_with("-0"),

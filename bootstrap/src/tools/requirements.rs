@@ -8,7 +8,9 @@ impl ToolSession {
         let statement = Self::str_arg(args, "statement")?;
         statement_present(&statement)?;
         let rid = self.canon_req_id(&Self::str_arg(args, "requirement")?)?;
-        let kind = Self::str_arg(args, "kind")?;
+        let kind = Self::opt_str(args, "kind")
+            .or_else(|| self.criterion_kind(&rid, &statement))
+            .unwrap_or_else(|| crate::model::CRITERION_KINDS[0].to_string());
         if !crate::model::CRITERION_KINDS.contains(&kind.as_str()) {
             return Err(ToolError::new(
                 "bad-kind",
@@ -20,32 +22,26 @@ impl ToolSession {
             ));
         }
         let has_source = Self::present(&args["section"]) || Self::present(&args["quote"]);
-        let has_derived = Self::present(&args["provenance"]);
-        if has_source == has_derived {
-            return Err(ToolError::new(
-                if has_source {
-                    "bad-provenance"
-                } else {
-                    "provenance-required"
-                },
-                include_str!(concat!(
-                    env!("OUT_DIR"),
-                    "/payloads/goals/prompts/inline/tools-requirements/a-criterion-enters-with-exactly-one-provenance-093c8.md"
-                ))
-                .into(),
-            ));
-        }
+        self.one_provenance(
+            has_source,
+            args,
+            include_str!(concat!(
+                env!("OUT_DIR"),
+                "/payloads/goals/prompts/inline/tools-requirements/a-criterion-enters-with-exactly-one-provenance-093c8.md"
+            )),
+        )?;
+        let decided = self.decided(args)?;
         if let Some(req_statement) = self.requirement_statement(&rid) {
             if crate::store::normalize_statement(&req_statement)
                 == crate::store::normalize_statement(&statement)
             {
-                return Err(ToolError::new(
+                self.gate(ToolError::new(
                     "criterion-restates",
                     format!(
                         "the criterion restates {} (\"{}\"); a criterion is one concrete condition and its observable outcome, not the rule again",
                         rid, req_statement
                     ),
-                ));
+                ))?;
             }
         }
         // Another requirement's sentence is that requirement, not evidence for this
@@ -66,13 +62,13 @@ impl ToolSession {
             }))
             .find(|(_, st)| crate::store::normalize_statement(st) == norm);
         if let Some((oid, ost)) = other {
-            return Err(ToolError::new(
+            self.gate(ToolError::new(
                 "criterion-restates",
                 format!(
                     "the criterion restates {} (\"{}\"), another requirement: it is that requirement, not evidence for {}; state one concrete situation of {} and its observable outcome",
                     oid, ost, rid, rid
                 ),
-            ));
+            ))?;
         }
         // The id follows the requirement's document, so a requirement's criteria read
         // as one family whatever section each quotes (criterion.md#identity).
@@ -95,17 +91,20 @@ impl ToolSession {
             let section = Self::str_arg(args, "section")?;
             let quote = Self::str_arg(args, "quote")?;
             let (doc, sec) = self.resolve_section(&section)?;
-            let quote = self.check_quote(&doc, &sec, &quote)?;
-            (
-                Some(SourceRef {
-                    doc: doc.clone(),
-                    section: sec,
-                    quote: quote.trim().to_string(),
-                }),
-                None,
-                req_doc.clone().unwrap_or(doc),
-            )
+            let stem = req_doc.clone().unwrap_or_else(|| doc.clone());
+            match self.quoted(doc, sec, &quote)? {
+                Quoted::Found(source) => (Some(source), None, stem),
+                Quoted::Missing(source) => (
+                    None,
+                    Some(Provenance::unquoted(vec![rid.clone()], &source)),
+                    stem,
+                ),
+            }
+        } else if decided.is_some() {
+            let stem = req_doc.unwrap_or_else(|| "x".to_string());
+            (None, decided.clone(), stem)
         } else {
+            self.takes_derivations(&args["provenance"])?;
             let derived = &args["provenance"]["derived"];
             let reasoning = derived["reasoning"]
                 .as_str()
@@ -135,17 +134,7 @@ impl ToolSession {
                 req_doc.unwrap_or_else(|| "x".to_string()),
             )
         };
-        let mut entities: Vec<String> = Vec::new();
-        for e in Self::str_list(args, "entities") {
-            match self.canon_entity_id(&e) {
-                Some(id) => {
-                    if !entities.contains(&id) {
-                        entities.push(id);
-                    }
-                }
-                None => return Err(self.unknown_entity_error(&e)),
-            }
-        }
+        let entities = self.entity_refs(args)?;
         let criterion = Criterion {
             requirement: rid.clone(),
             statement: statement.clone(),
@@ -185,6 +174,16 @@ impl ToolSession {
             })
             .map(|(cid, _)| cid.clone());
         if let Some(cid) = existing {
+            if decided.is_some() {
+                let text = format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/tools-requirements/a-criterion-is-there-already.md"
+                    )),
+                    cid
+                );
+                self.advise("decision-kept-out", &text);
+            }
             self.stage(Op::CreateCriterion {
                 id: cid.clone(),
                 criterion,
@@ -207,6 +206,23 @@ impl ToolSession {
             criterion,
         })?;
         Ok(json!({"id": id, "created": true}))
+    }
+
+    // The kind of a criterion that is staged or recorded already: a call that leaves the
+    // kind out does not change it.
+    fn criterion_kind(&self, requirement: &str, statement: &str) -> Option<String> {
+        let key = crate::store::normalize_statement(statement);
+        let staged = self.staged.iter().filter_map(|o| match o {
+            Op::CreateCriterion { criterion, .. } => Some(criterion),
+            _ => None,
+        });
+        staged
+            .chain(self.snapshot.graph.criteria.values())
+            .find(|c| {
+                c.requirement == requirement
+                    && crate::store::normalize_statement(&c.statement) == key
+            })
+            .map(|c| c.kind.clone())
     }
 
     pub(super) fn update_criterion_tool(&mut self, args: &Value) -> Result<Value, ToolError> {
@@ -247,55 +263,23 @@ impl ToolSession {
             }
         }
         let entities = match args["entities"].as_array() {
-            Some(_) => {
-                let mut es = Vec::new();
-                for e in Self::str_list(args, "entities") {
-                    match self.canon_entity_id(&e) {
-                        Some(id) => es.push(id),
-                        None => return Err(self.unknown_entity_error(&e)),
-                    }
-                }
-                Some(es)
-            }
+            Some(_) => Some(self.entity_refs(args)?),
             None => None,
         };
         let source = if Self::present(&args["section"]) || Self::present(&args["quote"]) {
-            let criterion = self
-                .staged
-                .iter()
-                .rev()
-                .find_map(|op| match op {
-                    Op::CreateCriterion { id: cid, criterion } if cid == &id => Some(criterion),
-                    _ => None,
-                })
-                .or_else(|| self.snapshot.graph.criteria.get(&id));
-            if criterion.is_some_and(|c| c.source.is_some())
-                || self
-                    .staged
-                    .iter()
-                    .any(|op| matches!(op, Op::RatifyProvenance { id: cid, .. } if cid == &id))
-            {
-                return Err(ToolError::new(
-                    "already-quoted",
-                    include_str!(concat!(
-                        env!("OUT_DIR"),
-                        "/payloads/goals/prompts/inline/tools-requirements/this-criterion-already-has-a-source-quote-74795.md"
-                    ))
-                    .into(),
-                ));
-            }
             if self.staged.len() + 2 > self.mutation_limit {
                 return Err(ToolError::new("mutation-budget", "Linking a criterion needs room for its update and provenance change; finish this batch first.".into()));
             }
             let section = Self::str_arg(args, "section")?;
             let quote = Self::str_arg(args, "quote")?;
             let (doc, section) = self.resolve_section(&section)?;
-            let quote = self.check_quote(&doc, &section, &quote)?;
-            Some(SourceRef {
-                doc,
-                section,
-                quote: quote.trim().into(),
-            })
+            match self.quoted(doc, section, &quote)? {
+                Quoted::Found(source) => Some(source),
+                Quoted::Missing(source) => {
+                    self.kept_provenance(&id, &source, args)?;
+                    None
+                }
+            }
         } else {
             None
         };
@@ -309,11 +293,28 @@ impl ToolSession {
             then: Self::opt_str(args, "then"),
             entities,
         })?;
-        if let Some(source) = source {
-            self.stage(Op::RatifyProvenance {
-                id: id.clone(),
-                source,
-            })?;
+        if let Some(to) = source {
+            // The quote it stands on, as this changeset leaves it.
+            let staged = self.staged.iter().rev().find_map(|op| match op {
+                Op::CreateCriterion { id: x, criterion } if *x == id => {
+                    Some(criterion.source.clone())
+                }
+                Op::PlaceAnchor { id: x, to, .. } if *x == id => Some(Some(to.clone())),
+                Op::RatifyProvenance { id: x, source } if *x == id => Some(Some(source.clone())),
+                _ => None,
+            });
+            let recorded = || self.snapshot.graph.criteria.get(&id)?.source.clone();
+            let id = id.clone();
+            match staged.unwrap_or_else(recorded) {
+                Some(from) if from == to => {}
+                Some(from) => self.stage(Op::PlaceAnchor {
+                    id,
+                    from,
+                    to,
+                    reevaluate: false,
+                })?,
+                None => self.stage(Op::RatifyProvenance { id, source: to })?,
+            }
         }
         Ok(json!({"id": id, "updated": true}))
     }
@@ -337,25 +338,21 @@ impl ToolSession {
     pub(super) fn upsert_requirement_tool(&mut self, args: &Value) -> Result<Value, ToolError> {
         let statement = Self::str_arg(args, "statement")?;
         statement_present(&statement)?;
-        // Exactly one provenance: the source sentence, or a derivation. Empty
+        // Exactly one provenance: the source sentence, a derivation, or a decision. Empty
         // fields count as absent (docs/compiler/tools.md#validation-and-errors).
         let has_source = Self::present(&args["section"]) || Self::present(&args["quote"]);
-        let has_derived = Self::present(&args["provenance"]);
-        if has_source == has_derived {
-            return Err(ToolError::new(
-                if has_source {
-                    "bad-provenance"
-                } else {
-                    "provenance-required"
-                },
-                include_str!(concat!(
-                    env!("OUT_DIR"),
-                    "/payloads/goals/prompts/inline/tools-requirements/a-requirement-enters-with-exactly-one-provenance-2af07.md"
-                ))
-                .into(),
-            ));
+        self.one_provenance(
+            has_source,
+            args,
+            include_str!(concat!(
+                env!("OUT_DIR"),
+                "/payloads/goals/prompts/inline/tools-requirements/a-requirement-enters-with-exactly-one-provenance-2af07.md"
+            )),
+        )?;
+        if let Some(decree) = self.decided(args)? {
+            return self.decided_requirement(args, statement, decree);
         }
-        if has_derived {
+        if Self::present(&args["provenance"]) {
             return self.upsert_derived_requirement(args, statement);
         }
         // Provenance is validated first: a quote that does not locate is the
@@ -364,50 +361,20 @@ impl ToolSession {
         let section = Self::str_arg(args, "section")?;
         let quote = Self::str_arg(args, "quote")?;
         let (doc, sec) = self.resolve_section(&section)?;
-        if let Some(wd) = self.scope.reconcile_doc() {
-            if doc != wd {
-                return Err(ToolError::new(
-                    "wrong-document",
-                    format!(
-                        "source cites {} but this batch reconciles {}; quote the sentence from {}'s own sections (text this document merely links to cannot anchor a requirement here)",
-                        doc, wd, wd
-                    ),
-                ));
-            }
-        }
-        let quote = self.check_quote(&doc, &sec, &quote)?;
-        let raw_entities = Self::str_list(args, "entities");
-        if raw_entities.is_empty() {
+        if let Some(wd) = self.scope.reads_without(&doc) {
             return Err(ToolError::new(
-                "no-entities",
-                include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-requirements/a-requirement-must-reference-at-least-one-aaa54.md")).into(),
+                "wrong-document",
+                format!(
+                    "source cites {} but this batch reconciles {}; quote the sentence from {}'s own sections (text this document merely links to cannot anchor a requirement here)",
+                    doc, wd, wd
+                ),
             ));
         }
-        let mut entities: Vec<String> = Vec::new();
-        for e in &raw_entities {
-            match self.canon_entity_id(e) {
-                Some(id) => {
-                    if !entities.contains(&id) {
-                        entities.push(id);
-                    }
-                }
-                None => return Err(self.unknown_entity_error(e)),
-            }
-        }
-        let edges = match args["edges"].as_array() {
-            Some(arr) => parse_edges(self, arr, Some(&entities))?,
-            None => Vec::new(),
+        let source = match self.quoted(doc, sec, &quote)? {
+            Quoted::Found(source) => source,
+            Quoted::Missing(source) => return self.unquoted_requirement(args, statement, source),
         };
-        let transition = if !Self::present(&args["transition"]) {
-            None
-        } else {
-            Some(self.parse_transition(&args["transition"], &entities)?)
-        };
-        let source = SourceRef {
-            doc: doc.clone(),
-            section: sec.clone(),
-            quote: quote.trim().to_string(),
-        };
+        let (entities, edges, transition) = self.requirement_ends(args)?;
         let requirement = Requirement {
             statement,
             entities,
@@ -526,20 +493,205 @@ impl ToolSession {
             return Ok(v);
         }
         // A new statement: the store mints the id; a supplied id is ignored.
+        self.create_requirement(requirement)
+    }
+
+    // Stage a requirement no node matches. A create under a deleted requirement's
+    // statement brings that requirement back (docs/compiler/graph.md#tombstones).
+    fn create_requirement(&mut self, requirement: Requirement) -> Result<Value, ToolError> {
         let mut taken = self.taken_ids.clone();
         taken.extend(self.staged_reqs.iter().cloned());
-        let id = self.snapshot.mint_req_id(&requirement, &taken);
+        let revived = self
+            .snapshot
+            .revivable_requirement(&requirement.statement)
+            .filter(|id| !taken.contains(id));
+        let back = revived.is_some();
+        let id = revived.unwrap_or_else(|| self.snapshot.mint_req_id(&requirement, &taken));
         self.staged_reqs.insert(id.clone());
         self.taken_ids.insert(id.clone());
         self.stage(Op::CreateRequirement {
             id: id.clone(),
             requirement,
         })?;
-        Ok(json!({"id": id, "created": true}))
+        let mut reply = json!({"id": id, "created": true});
+        if back {
+            reply["revived"] = json!(true);
+        }
+        Ok(reply)
+    }
+
+    // The entities, edges, and transition a requirement call names. A conversational
+    // edit may name none, and the ends of its edges and transition join the list.
+    // Mirrors docs/compiler/follow-ups.md#what-an-edit-refuses.
+    fn requirement_ends(
+        &self,
+        args: &Value,
+    ) -> Result<(Vec<String>, Vec<ReqEdge>, Option<Transition>), ToolError> {
+        let entities = self.entity_refs(args)?;
+        if entities.is_empty() && !self.open() {
+            return Err(ToolError::new(
+                "no-entities",
+                include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-requirements/a-requirement-must-reference-at-least-one-aaa54.md")).into(),
+            ));
+        }
+        let edges = match args["edges"].as_array() {
+            Some(arr) => parse_edges(self, arr, Some(&entities))?,
+            None => Vec::new(),
+        };
+        let transition = if !Self::present(&args["transition"]) {
+            None
+        } else {
+            Some(self.parse_transition(&args["transition"], &entities)?)
+        };
+        let mut ends = Requirement {
+            entities,
+            edges,
+            transition,
+            ..Default::default()
+        };
+        if self.open() {
+            ends.list_ends();
+        }
+        Ok((ends.entities, ends.edges, ends.transition))
+    }
+
+    // A conversational upsert whose quote its section does not contain. A requirement
+    // that already states this keeps its sources; a new one is derived, with the quote
+    // in its reasoning. Mirrors docs/compiler/follow-ups.md#what-an-edit-refuses.
+    fn unquoted_requirement(
+        &mut self,
+        args: &Value,
+        statement: String,
+        source: SourceRef,
+    ) -> Result<Value, ToolError> {
+        let ends = self.requirement_ends(args)?;
+        let said = self.said_already(&statement);
+        if let Some((id, r)) = said.filter(|(_, r)| !r.sources.is_empty()) {
+            self.kept_provenance(&id, &source, args)?;
+            return self.join_requirement(id, r, statement, ends, None);
+        }
+        let (entities, edges, transition) = ends;
+        let from = entities
+            .iter()
+            .filter(|e| self.known_entity(e))
+            .cloned()
+            .collect();
+        self.stage_unquoted_requirement(Requirement {
+            statement,
+            entities,
+            edges,
+            transition,
+            provenance: Some(Provenance::unquoted(from, &source)),
+            reasoning: Self::opt_str(args, "reasoning"),
+            ..Default::default()
+        })
+    }
+
+    // upsert_requirement with the decision of a person. A requirement that says this already
+    // keeps its ID. Its quote stays, because a document states it, and a derivation gives way.
+    // Mirrors docs/compiler/tools.md#a-decision-no-document-states.
+    fn decided_requirement(
+        &mut self,
+        args: &Value,
+        statement: String,
+        decree: Provenance,
+    ) -> Result<Value, ToolError> {
+        let ends = self.requirement_ends(args)?;
+        if let Some((id, r)) = self.said_already(&statement) {
+            let stated = r.sources.first();
+            if let Some(source) = stated {
+                let text = format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/tools-requirements/a-document-says-it-already.md"
+                    )),
+                    id,
+                    format_args!("{}#{}", source.doc, source.section)
+                );
+                self.advise("decision-kept-out", &text);
+            }
+            let decree = stated.is_none().then_some(decree);
+            return self.join_requirement(id, r, statement, ends, decree);
+        }
+        let (entities, edges, transition) = ends;
+        self.stage_unquoted_requirement(Requirement {
+            statement,
+            entities,
+            edges,
+            transition,
+            provenance: Some(decree),
+            reasoning: Self::opt_str(args, "reasoning"),
+            ..Default::default()
+        })
+    }
+
+    // The committed requirement with this statement, one with a quote before the others.
+    fn said_already(&self, statement: &str) -> Option<(String, Requirement)> {
+        let norm = crate::store::normalize_statement(statement);
+        let requirements = self.snapshot.graph.requirements.iter();
+        let same =
+            requirements.filter(|(_, r)| crate::store::normalize_statement(&r.statement) == norm);
+        let found = same.min_by_key(|(_, r)| r.sources.is_empty());
+        found.map(|(id, r)| (id.clone(), r.clone()))
+    }
+
+    // A requirement that is there already takes the entities, edges, and transition of a
+    // call beside its own, and a new origin when the call gives one.
+    fn join_requirement(
+        &mut self,
+        id: String,
+        r: Requirement,
+        statement: String,
+        (entities, edges, transition): (Vec<String>, Vec<ReqEdge>, Option<Transition>),
+        provenance: Option<Provenance>,
+    ) -> Result<Value, ToolError> {
+        let mut all = r.entities;
+        for entity in entities {
+            if !all.contains(&entity) {
+                all.push(entity);
+            }
+        }
+        let mut tied = r.edges;
+        for edge in edges {
+            if !tied
+                .iter()
+                .any(|x| x.a == edge.a && x.b == edge.b && x.rel_type == edge.rel_type)
+            {
+                tied.push(edge);
+            }
+        }
+        self.stage(Op::UpdateRequirement {
+            id: id.clone(),
+            statement: Some(statement),
+            entities: Some(all),
+            edges: Some(tied),
+            transition,
+            clear_transition: false,
+            source: None,
+            provenance,
+        })?;
+        Ok(json!({"id": id, "updated": true}))
     }
 
     pub(super) fn update_requirement_tool(&mut self, args: &Value) -> Result<Value, ToolError> {
         let id = self.canon_req_id(&Self::str_arg(args, "id")?)?;
+        const FIELDS: [&str; 7] = [
+            "statement",
+            "entities",
+            "edges",
+            "transition",
+            "remove_transition",
+            "section",
+            "quote",
+        ];
+        Self::names_a_field(
+            args,
+            &FIELDS,
+            include_str!(concat!(
+                env!("OUT_DIR"),
+                "/payloads/goals/prompts/inline/tools-requirements/name-a-field-to-change.md"
+            )),
+        )?;
         // An empty statement counts as absent: statement unchanged.
         let statement = Self::opt_str(args, "statement");
         // Empty means absent: [] (or [""]) leaves the entity list unchanged.
@@ -547,20 +699,7 @@ impl ToolSession {
             None
         } else {
             match args["entities"].as_array() {
-                Some(_) => {
-                    let mut canon: Vec<String> = Vec::new();
-                    for e in Self::str_list(args, "entities") {
-                        match self.canon_entity_id(&e) {
-                            Some(id) => {
-                                if !canon.contains(&id) {
-                                    canon.push(id);
-                                }
-                            }
-                            None => return Err(self.unknown_entity_error(&e)),
-                        }
-                    }
-                    Some(canon)
-                }
+                Some(_) => Some(self.entity_refs(args)?),
                 None => None,
             }
         };
@@ -621,29 +760,30 @@ impl ToolSession {
             }
         }
         // The entities the edges and the transition are checked against: the
-        // revised list, or the stored one.
+        // revised list, or the one the requirement has by now.
         let listed: Vec<String> = entities.clone().unwrap_or_else(|| {
-            self.snapshot
-                .graph
-                .requirements
-                .get(&id)
-                .map(|r| r.entities.clone())
-                .unwrap_or_default()
+            let held = self.requirement_after(&id);
+            held.map(|r| r.entities).unwrap_or_default()
         });
-        // On the update path an empty edges list is a filled-in blank,
-        // not "replace the judged edges with nothing".
-        let edges = if !Self::present(&args["edges"]) {
-            None
-        } else {
-            args["edges"]
-                .as_array()
-                .map(|arr| parse_edges(self, arr, Some(&listed)))
-                .transpose()?
-        };
-        let transition = if !Self::present(&args["transition"]) {
+        // A filled-in blank is gone by here, so an empty list takes the edges off.
+        // Mirrors docs/compiler/tools.md#validation-and-errors.
+        let edges = args["edges"]
+            .as_array()
+            .map(|arr| parse_edges(self, arr, Some(&listed)))
+            .transpose()?;
+        let clear_transition = args["remove_transition"].as_bool() == Some(true);
+        let transition = if clear_transition || !Self::present(&args["transition"]) {
             None
         } else {
             Some(self.parse_transition(&args["transition"], &listed)?)
+        };
+        let (entities, edges) = match entities {
+            Some(listed) => {
+                let settled = clear_transition || transition.is_some();
+                let (listed, edges) = self.with_ends(&id, listed, edges, settled);
+                (Some(listed), edges)
+            }
+            None => (None, edges),
         };
 
         // A revision may re-anchor its provenance: section plus quote, both or
@@ -663,27 +803,28 @@ impl ToolSession {
             None => include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-requirements/quote-is-the-document-s-own-sentence-d01d1.md")).to_string(),
         }
         };
+        let mut missing: Option<SourceRef> = None;
         let source = match (Self::opt_str(args, "section"), Self::opt_str(args, "quote")) {
             (Some(section), Some(q)) => {
                 let (doc, sec) = self
                     .resolve_section(&section)
                     .map_err(|e| ToolError::new(&e.rule, format!("{}; {}", e.message, anchor_hint())))?;
-                if let Some(wd) = self.scope.reconcile_doc() {
+                if let Some(wd) = self.scope.reads_without(&doc) {
                     let reference_repair = crate::input::is_blob(&self.snapshot, &wd, "/")
                         && self.snapshot.graph.requirements.get(&id)
                             .and_then(|r| r.sources.first())
                             .is_some_and(|source| source.doc == doc && source.section == sec)
                         && crate::input::staged_requirement_links(
                             &self.snapshot,
-                            &wd,
                             &[Op::UpdateRequirement {
                                 id: id.clone(),
                                 source: Some(SourceRef { doc: doc.clone(), section: sec.clone(), quote: q.clone() }),
                                 statement: None, entities: None, edges: None,
-                                transition: None,  provenance: None,
+                                transition: None,
+                                clear_transition: false,  provenance: None,
                             }],
-                        ).contains(&id);
-                    if doc != wd && !reference_repair {
+                        ).get(&wd).is_some_and(|linking| linking.contains(&id));
+                    if !reference_repair {
                         return Err(ToolError::new(
                             "wrong-document",
                             format!(
@@ -693,10 +834,16 @@ impl ToolSession {
                         ));
                     }
                 }
-                let q = self
-                    .check_quote(&doc, &sec, &q)
-                    .map_err(|e| ToolError::new(&e.rule, format!("{}; {}", e.message, anchor_hint())))?;
-                Some(SourceRef { doc, section: sec, quote: q.trim().to_string() })
+                match self
+                    .quoted(doc, sec, &q)
+                    .map_err(|e| ToolError::new(&e.rule, format!("{}; {}", e.message, anchor_hint())))?
+                {
+                    Quoted::Found(source) => Some(source),
+                    Quoted::Missing(source) => {
+                        missing = Some(source);
+                        None
+                    }
+                }
             }
             (None, None) => None,
             _ => {
@@ -706,24 +853,56 @@ impl ToolSession {
                 ))
             }
         };
+        // A quote that does not locate leaves the sources that still do. With none left
+        // the requirement is derived, and the quote stays in its reasoning.
+        // Mirrors docs/compiler/follow-ups.md#what-an-edit-refuses.
+        let provenance = match missing {
+            Some(source) if self.states_a_source(&id) => {
+                self.kept_provenance(&id, &source, args)?;
+                None
+            }
+            Some(source) => Some(Provenance::unquoted(
+                entities
+                    .as_ref()
+                    .unwrap_or(&listed)
+                    .iter()
+                    .filter(|e| self.known_entity(e))
+                    .cloned()
+                    .collect(),
+                &source,
+            )),
+            None => None,
+        };
         self.stage(Op::UpdateRequirement {
             id: id.clone(),
             statement,
             entities,
             edges,
             transition,
-
+            clear_transition,
             source,
-            provenance: None,
+            provenance,
         })?;
         Ok(json!({"id": id, "updated": true}))
+    }
+
+    // Whether a recorded requirement has a source its section still contains.
+    fn states_a_source(&self, id: &str) -> bool {
+        self.snapshot.graph.requirements.get(id).is_some_and(|r| {
+            r.sources
+                .iter()
+                .any(|s| self.snapshot.quote_locates(&s.doc, &s.section, &s.quote))
+        })
     }
 
     pub(super) fn delete_requirement_tool(&mut self, args: &Value) -> Result<Value, ToolError> {
         let id = self.canon_req_id(&Self::str_arg(args, "id")?)?;
         let reason = Self::str_arg(args, "reason")?;
-        self.stage(Op::DeleteRequirement { id, reason })?;
-        Ok(json!({"deleted": true}))
+        self.stage(Op::DeleteRequirement {
+            id: id.clone(),
+            reason,
+        })?;
+        Ok(json!({"id": id, "deleted": true}))
     }
 
     // upsert_requirement with derived provenance: a statement the documents do not
@@ -734,55 +913,27 @@ impl ToolSession {
         args: &Value,
         statement: String,
     ) -> Result<Value, ToolError> {
-        let raw_entities = Self::str_list(args, "entities");
-        if raw_entities.is_empty() {
-            return Err(ToolError::new(
-                "no-entities",
-                include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-requirements/a-requirement-must-reference-at-least-one-aaa54.md")).into(),
-            ));
-        }
-        let mut entities: Vec<String> = Vec::new();
-        for e in &raw_entities {
-            match self.canon_entity_id(e) {
-                Some(id) => {
-                    if !entities.contains(&id) {
-                        entities.push(id);
-                    }
-                }
-                None => return Err(self.unknown_entity_error(e)),
-            }
-        }
-        let edges = match args["edges"].as_array() {
-            Some(arr) => parse_edges(self, arr, Some(&entities))?,
-            None => Vec::new(),
-        };
-        let transition = if !Self::present(&args["transition"]) {
-            None
-        } else {
-            Some(self.parse_transition(&args["transition"], &entities)?)
-        };
-
+        let (entities, edges, transition) = self.requirement_ends(args)?;
         let provenance = self.parse_derived(&args["provenance"])?;
-        let from_set: BTreeSet<String> = match &provenance {
-            Provenance::Derived { from, .. } => from.iter().cloned().collect(),
-            _ => BTreeSet::new(),
-        };
-        let norm = crate::store::normalize_statement(&statement);
-        let same_key = |r: &Requirement| {
-            r.sources.is_empty()
-                && matches!(&r.provenance, Some(Provenance::Derived { from, .. })
-                    if from.iter().cloned().collect::<BTreeSet<String>>() == from_set)
-                && crate::store::normalize_statement(&r.statement) == norm
-        };
-        let requirement = Requirement {
+        self.stage_unquoted_requirement(Requirement {
             statement,
             entities,
             edges,
             transition,
-
             provenance: Some(provenance),
             reasoning: Self::opt_str(args, "reasoning"),
             ..Default::default()
+        })
+    }
+
+    // A requirement that no document states, derived or decided by a person.
+    fn stage_unquoted_requirement(&mut self, requirement: Requirement) -> Result<Value, ToolError> {
+        let norm = crate::store::normalize_statement(&requirement.statement);
+        let origin = requirement.provenance.clone();
+        let same_key = |r: &Requirement| {
+            r.sources.is_empty()
+                && crate::store::same_origin(&r.provenance, &origin)
+                && crate::store::normalize_statement(&r.statement) == norm
         };
         let staged_pos = self.staged.iter().position(
             |op| matches!(op, Op::CreateRequirement { requirement: r, .. } if same_key(r)),
@@ -828,18 +979,17 @@ impl ToolSession {
             })?;
             return Ok(json!({"id": rid, "updated": true}));
         }
-        let mut taken = self.taken_ids.clone();
-        taken.extend(self.staged_reqs.iter().cloned());
-        let id = self.snapshot.mint_req_id(&requirement, &taken);
-        self.staged_reqs.insert(id.clone());
-        self.taken_ids.insert(id.clone());
-        self.stage(Op::CreateRequirement {
-            id: id.clone(),
-            requirement,
-        })?;
-        Ok(
-            json!({"id": id, "created": true, "note": "a derived statement; a ratification proposal asks the owner to state it in the documents"}),
-        )
+        let decided = matches!(requirement.provenance, Some(Provenance::Decree { .. }));
+        let mut reply = self.create_requirement(requirement)?;
+        reply["note"] = json!(match decided {
+            true => include_str!(concat!(
+                env!("OUT_DIR"),
+                "/payloads/goals/prompts/inline/tools-requirements/decided-by-a-person.md"
+            ))
+            .trim(),
+            false => "a derived statement; a ratification proposal asks the owner to state it in the documents",
+        });
+        Ok(reply)
     }
 }
 

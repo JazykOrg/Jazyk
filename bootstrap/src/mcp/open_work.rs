@@ -100,6 +100,7 @@ impl McpServer {
             let Some(o) = guard.as_mut() else {
                 return Ok(None);
             };
+            let opening = o.work.is_none();
             let record = if let Some(receipt) = &o.work {
                 let mut record = work::read(&self.out, &receipt.id)?;
                 record.check(receipt)?;
@@ -124,9 +125,22 @@ impl McpServer {
                 work::warnings(&self.out, &record)?
             };
             let notices = self.work_notices(&record);
-            Ok(Some(
-                json!({"workId":record.receipt.id,"ownerToken":record.receipt.owner,"epoch":record.receipt.epoch,"warnings":warnings,"conflictNotices":notices}),
-            ))
+            // The owner reads its receipt once, with the reply that opened the batch.
+            // Mirrors docs/frontends/mcp.md#recoverable-changesets.
+            let mut extra = match opening {
+                true => {
+                    json!({"workId":record.receipt.id,"ownerToken":record.receipt.owner,"epoch":record.receipt.epoch})
+                }
+                false => json!({}),
+            };
+            // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+            let empty_too = opening && !self.conversational_graph_writer();
+            for (key, list) in [("warnings", warnings), ("conflictNotices", notices)] {
+                if empty_too || !list.is_empty() {
+                    extra[key] = json!(list);
+                }
+            }
+            Ok(Some(extra))
         })();
         match saved_result {
             Ok(Some(extra)) => {

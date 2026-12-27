@@ -21,8 +21,8 @@ impl Answer {
         {
             return None;
         }
-        // An info prompt is advice unless its rule is a decision.
-        if d.severity == "info" && d.rule != "decision" {
+        // An info prompt is advice unless its rule is a decision or a question.
+        if d.severity == "info" && !matches!(d.rule.as_str(), "decision" | crate::trace::QUESTION) {
             return None;
         }
         d.prompt.as_ref()

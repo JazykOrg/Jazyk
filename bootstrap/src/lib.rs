@@ -37,6 +37,7 @@ pub mod edit_watch;
 pub mod effects;
 pub mod feedback;
 pub mod file_tree;
+pub mod followups;
 pub mod gen;
 pub mod goals;
 pub mod harness;
@@ -62,6 +63,7 @@ pub mod portable;
 pub mod project;
 pub mod project_context;
 pub mod protocol;
+pub mod ratify;
 pub mod reconcile;
 pub mod render;
 pub mod runner;
@@ -73,6 +75,7 @@ pub mod store;
 pub mod sys;
 pub mod task_runtime;
 pub mod tools;
+pub mod trace;
 pub mod verify;
 pub mod version;
 pub mod vfs;
@@ -91,6 +94,8 @@ pub mod cli;
 pub mod editor_lsp;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod editor_release;
+#[cfg(not(target_arch = "wasm32"))]
+mod git;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod gui;
 #[cfg(not(target_arch = "wasm32"))]

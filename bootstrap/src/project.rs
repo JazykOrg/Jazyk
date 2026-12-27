@@ -252,6 +252,7 @@ pub struct Project {
     pub llm: LlmSettings,
     pub acp: AcpSettings,
     pub linting: Linting,
+    pub authority: Authority,
     pub executors: Executors,
     // When set (ad-hoc `jazyk compile <paths>` with no jazyk.toml), these files are used
     // directly instead of resolving the docs glob.
@@ -279,10 +280,74 @@ impl Default for Project {
             llm: LlmSettings::default(),
             acp: AcpSettings::default(),
             linting: Linting::default(),
+            authority: Authority::default(),
             executors: Executors::default(),
             explicit_files: None,
             set_docs: None,
         }
+    }
+}
+
+// Who writes a set's documents: the agent, or a person whose documents get suggestions.
+// Mirrors docs/compiler/authority.md#settings.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Authority {
+    human: bool,
+    // The patterns of each override and whether a person owns what they select. The last
+    // one that selects a document decides.
+    paths: Vec<(Vec<String>, bool)>,
+}
+
+impl Authority {
+    pub(crate) fn from_settings(settings: &toml::Value) -> Authority {
+        let human = |v: &toml::Value| {
+            v.get("authority")
+                .and_then(toml::Value::as_str)
+                .map(|a| a == "human")
+        };
+        Authority {
+            human: human(settings).unwrap_or(false),
+            paths: settings
+                .get("authority_paths")
+                .and_then(toml::Value::as_array)
+                .into_iter()
+                .flatten()
+                .filter_map(|entry| {
+                    let patterns = entry
+                        .get("paths")?
+                        .as_array()?
+                        .iter()
+                        .filter_map(|p| p.as_str().map(str::to_string))
+                        .collect();
+                    Some((patterns, human(entry)?))
+                })
+                .collect(),
+        }
+    }
+
+    pub fn is_human(&self, doc: &str) -> bool {
+        self.paths
+            .iter()
+            .rev()
+            .find(|(patterns, _)| crate::document_sets::included(patterns, doc))
+            .map_or(self.human, |(_, human)| *human)
+    }
+
+    // Whether a person owns any document of the set.
+    pub fn any_human(&self) -> bool {
+        self.human || self.paths.iter().any(|(_, human)| *human)
+    }
+
+    // Who owns the set's documents by default: true for a person. And the patterns of
+    // the documents the other one owns.
+    pub fn split(&self) -> (bool, Vec<&str>) {
+        let others = self
+            .paths
+            .iter()
+            .filter(|(_, human)| *human != self.human)
+            .flat_map(|(patterns, _)| patterns.iter().map(String::as_str))
+            .collect();
+        (self.human, others)
     }
 }
 
@@ -494,6 +559,7 @@ impl Project {
         if let Some(v) = t.array("linting.rules.errors") {
             p.linting.errors = v;
         }
+        p.authority = Authority::from_settings(settings);
         p
     }
 
@@ -516,8 +582,8 @@ impl Project {
         Some(parts.join("/"))
     }
 
-    // Resolve the documentation files: walk the tree under root, keep files whose
-    // last-matching glob pattern is an inclusion. The deliverable directory is an
+    // Resolve the documentation files: walk the folders the patterns reach, keep files
+    // whose last-matching glob pattern is an inclusion. The deliverable directory is an
     // implicit exclusion evaluated before the configured patterns, so a later
     // inclusion whitelists paths back in (with the defaults, deliverable `.` excludes
     // everything and `docs/**/*.md` re-includes the docs tree).
@@ -526,13 +592,10 @@ impl Project {
             return files.clone();
         }
         if let Some(sets) = &self.set_docs {
-            return crate::document_sets::files_under(&self.root)
+            let lists: Vec<&[String]> = sets.iter().map(Vec::as_slice).collect();
+            return crate::document_sets::files_matching(&self.root, &lists)
                 .into_iter()
                 .filter(|f| !f.split('/').any(|c| c.starts_with('.')))
-                .filter(|f| {
-                    sets.iter()
-                        .any(|docs| crate::document_sets::included(docs, f))
-                })
                 .map(|f| self.root.join(f))
                 .collect();
         }
@@ -545,36 +608,20 @@ impl Project {
             });
         }
         patterns.extend(self.docs_glob.iter().cloned());
+        // A configuration that cannot be read selects nothing.
+        if crate::document_sets::Workspace::load(&self.root).is_err() {
+            return Vec::new();
+        }
         let recorded = self.recorded_test_artifacts();
-        let mut all = Vec::new();
-        collect_files(&self.root, &self.out, &mut all);
-        let mut out: Vec<PathBuf> = Vec::new();
-        for f in all {
-            let rel = match f.strip_prefix(&self.root) {
-                Ok(r) => r.to_string_lossy().replace('\\', "/"),
-                Err(_) => continue,
-            };
+        let mut out: Vec<PathBuf> = crate::document_sets::files_matching(&self.root, &[&patterns])
+            .into_iter()
             // Project scaffolding is visible to Source inventories, but hidden
             // components remain outside document discovery.
-            if rel.split('/').any(|c| c.starts_with('.')) {
-                continue;
-            }
-            let mut included = false;
-            for pat in &patterns {
-                let (neg, p) = match pat.strip_prefix('!') {
-                    Some(rest) => (true, rest),
-                    None => (false, pat.as_str()),
-                };
-                if crate::document_sets::pattern_reaches(p, &rel) && glob_match(p, &rel) {
-                    included = !neg;
-                }
-            }
-            if included && !recorded.contains(&rel) {
-                out.push(f);
-            }
-        }
+            .filter(|rel| !rel.split('/').any(|c| c.starts_with('.')) && !recorded.contains(rel))
+            .map(|rel| self.root.join(rel))
+            .filter(|f| !f.starts_with(&self.out))
+            .collect();
         out.sort();
-        out.dedup();
         out
     }
 
@@ -620,19 +667,6 @@ impl Project {
         }
         matched
     }
-}
-
-fn collect_files(dir: &Path, out_dir: &Path, out: &mut Vec<PathBuf>) {
-    let Ok(workspace) = crate::document_sets::Workspace::load(dir) else {
-        return;
-    };
-    out.extend(
-        workspace
-            .files()
-            .into_iter()
-            .map(|p| dir.join(p))
-            .filter(|p| !p.starts_with(out_dir)),
-    );
 }
 
 // Glob matcher supporting `**` (any number of path segments), `*` (within a segment),

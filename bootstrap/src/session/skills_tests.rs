@@ -18,6 +18,7 @@ fn every_pinned_skill_fits_under_the_session_cap() {
 #[test]
 fn skill_state_renders_once_caps_and_goes_inactive() {
     let mut sk = SkillState::new();
+    assert!(sk.index_line().starts_with("Skills: diagrams, "));
     sk.cap = 4; // Exercise a deliberately small fixture cap, independent of the production default.
     assert!(matches!(
         sk.activate("extraction"),

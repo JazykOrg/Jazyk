@@ -54,7 +54,14 @@ impl World {
     pub fn unread(&self, at: &At) -> Option<Value> {
         let (sections, set) = self.left_to_read();
         let set = set?;
-        let mut call = json!({"select": [CHANGE]});
+        // A later call cannot tell which links this one wrote when git does not hold them.
+        let unseen = self.change.diff.git && self.change.records.is_none();
+        let implemented = self.implemented_text().map(|(at, _)| at);
+        let implemented = implemented.filter(|at| unseen && !self.change.is_own(at));
+        let named = implemented.map(|(doc, section)| format!("{doc}#{section}"));
+        let mut select = vec![CHANGE.to_string()];
+        select.extend(named.filter(|at| sections.contains(at)));
+        let mut call = json!({ "select": select });
         if needs_set(at) {
             call["setId"] = json!(set);
         }

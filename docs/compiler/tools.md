@@ -134,7 +134,8 @@ midway stages neither the grouping nor any reparent).
   ([the natural key under containment](./concepts/identity.md#the-natural-key-under-containment)).
   Exactly one of `mention: {section, quote}` (the quote provenance) or
   `provenance: {derived: {from, reasoning}}` (an entity the documents do not state,
-  as [`abstract-entity`](./goals/abstract-entity.md) creates) is required; a session
+  as [`abstract-entity`](./goals/abstract-entity.md) creates; `from` lists the graph nodes
+  it follows from, never a section) is required; a session
   never stages a decree. `stereotype` is free-form judgment. `parent` must resolve
   and keep the tree acyclic ([containment](./model/entity.md#containment)).
   `attributes` are `[{name, type?, value?, provenance?}]`, keyed by `name` within the
@@ -516,9 +517,10 @@ graph mutation ([resolving, failing, parking](./sessions.md#resolving-failing-pa
   supplies final claims as `{goal, justification, evidence?}` entries, where `id` can stand
   for `goal`. Each runs
   the same gate as `mark_goal_done`. Use it to resolve the final goals and commit
-  in one call. A repeated goal or an invalid claim refuses the call. If any claim
-  or batch gate fails, none of this call's claims or staged effects remain. Earlier
-  staged work and claims stay available for repair. `checkpoint: true` saves valid
+  in one call. A repeated goal or an invalid claim refuses the call. The refusal names every
+  problem, and [the claims that hold are kept](./sessions.md#commit), so the next `done` needs
+  only the ones that change. Earlier staged work and claims stay available for repair.
+  `checkpoint: true` saves valid
   staged work and accepted outcomes while unclaimed goals remain open. Runs the batch
   gates per goal kind: every goal of the batch marked done or failed, every stale
   anchor addressed (its quote locates again, or a staged mutation
@@ -780,7 +782,7 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
     entry. The others stay staged.
   - A write that names a refused entity waits for it. The batch keeps it, and stages it as it
     was sent once an entity with that name or alias is there. So the agent sends the entity
-    alone. `waiting` counts the kept writes by entity, e.g. `{"Link": 14}`, and `note` says
+    alone. An entity never waits for itself: one that is refused again says why. `waiting` counts the kept writes by entity, e.g. `{"Link": 14}`, and `note` says
     that they are kept. An agent once had 58 writes held back by two refused entities. It
     read a list of their places and sent all of its 77 writes again.
   - A kept write that goes in answers in `results` with `waited: true`. One that is refused for
@@ -809,10 +811,11 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   - `edits` takes the last writes in the shape `stage` takes, so a small batch needs one
     call. They are staged first, and `staged` answers for them as `stage` does. After a
     commit it leaves the status block out, because the loaded set went with the batch. When one is
-    refused nothing is committed and no claim under `goals` is taken. The accepted ones stay
-    staged, so the next `done` sends only the refused ones again.
-  - While a kept write waits, `done` commits nothing and answers `edits-waiting`. With
-    `leaveOut: true` it commits without them, and `leftOut` counts them as `waiting` does.
+    refused nothing is committed. The accepted ones stay staged and the claims under `goals` are
+    kept, so the next `done` sends only the refused ones again.
+  - While a kept write waits, `done` commits nothing, keeps the claims too, and answers
+    `edits-waiting`. With `leaveOut: true` it commits without the writes that wait, and `leftOut`
+    counts them as `waiting` does.
   - `changedSince` says that a document
     [changed while the batch was open](./graph.md#a-document-that-changes-while-a-batch-is-open).
 - `abandon_goals({reason})`: discard the selected own changeset. Its goals remain
@@ -850,15 +853,17 @@ section and every claim repeated the goal. E.g.:
   section without a `note` takes the `justification` for it.
 - `justification` marks the section's goal done, as `mark_goal_done` does. The claims come
   after every write of the call, so the order of the entries does not matter. An entry of
-  which a write was refused claims nothing. A repair of a stale anchor is an ordinary entry.
+  which a write other than an entity was refused claims nothing. A repair of a stale anchor is
+  an ordinary entry.
 - Its result is `{section, entities, requirements, criteria, coverage, goal}` with the IDs,
   and leaves out what the entry did not hold. `notes` carries what else the replies said, each
   with its `at`.
 - A refused part names its place, e.g. `"at": "requirements[2]"`. It is sent again alone, under
   the same `section` and with the `justification`. A refused requirement takes its criteria
   with it. A refused criterion is sent again within its requirement, which stays as it is.
-- When all that an entry lacks is an entity, its claim waits with its parts and is taken with
-  the last of them.
+- When all that an entry lacks is an entity, its claim waits with the parts that name it, and is
+  taken with the last of them. An agent once sent the refused entity alone, as told, and then
+  learned that the justification of the section had been dropped.
 - `accepted` counts every part that was staged.
 
 ## Generation tools

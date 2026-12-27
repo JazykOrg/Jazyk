@@ -63,6 +63,9 @@ pub struct Part {
     pub sentences: Vec<String>,
     // The lines of its fenced blocks.
     pub code: Vec<String>,
+    // Its PlantUML blocks, which the compiler reads one by one: their references, each with
+    // the hash of the block.
+    pub diagrams: BTreeMap<String, String>,
     // The source text, heading included, and the same with its line breaks folded.
     pub raw: String,
     pub flat: String,
@@ -84,6 +87,13 @@ impl Doc {
             .filter(|(_, s)| matches!(s.kind.as_str(), "preamble" | "root" | "heading"))
             .collect();
         found.sort_by_key(|(_, s)| s.lines[0]);
+        let diagrams = |section: &String| {
+            let inside = |(_, s): &(&String, &Section)| {
+                s.kind == "diagram" && s.parent.as_ref() == Some(section)
+            };
+            let blocks = sections.iter().filter(inside);
+            blocks.map(|(at, s)| (at.clone(), s.hash.clone())).collect()
+        };
         Doc {
             sets: Vec::new(),
             parts: found
@@ -100,6 +110,7 @@ impl Doc {
                         text,
                         sentences: texts(said),
                         code: texts(code),
+                        diagrams: diagrams(section),
                         flat: fold(&s.raw),
                         raw: s.raw.clone(),
                     }
@@ -185,7 +196,7 @@ impl Doc {
 }
 
 // A section's text after its heading, whatever the format marks a heading with.
-fn own_text(s: &Section) -> &str {
+pub(crate) fn own_text(s: &Section) -> &str {
     if !matches!(s.kind.as_str(), "root" | "heading") {
         return &s.raw;
     }

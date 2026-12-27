@@ -64,4 +64,38 @@ impl ToolError {
     pub fn to_value(&self) -> Value {
         json!({"error": {"rule": self.rule, "message": self.message}})
     }
+
+    // One refusal for everything a call got wrong, so one repair answers it. The first
+    // problem gives the rule. Mirrors docs/compiler/sessions.md#commit.
+    pub fn joined(problems: Vec<ToolError>) -> ToolError {
+        let mut told: Vec<ToolError> = Vec::new();
+        for problem in problems {
+            if !told.iter().any(|known| known.message == problem.message) {
+                told.push(problem);
+            }
+        }
+        if told.len() == 1 {
+            return told.remove(0);
+        }
+        let shown = told.iter().take(crate::limits::PROBLEMS_IN_REFUSAL);
+        let shown = shown.enumerate();
+        let mut lines: Vec<String> = shown
+            .map(|(index, problem)| format!("({}) {}", index + 1, problem.message.trim()))
+            .collect();
+        let more = told.len() - lines.len();
+        if more > 0 {
+            lines.push(format!("And {more} more."));
+        }
+        let rule = told.first().map_or("", |first| first.rule.as_str());
+        let message = format!("{} problems. {}", told.len(), lines.join(" "));
+        ToolError::new(rule, message)
+    }
+
+    // The refusal of a call with these problems, when there are any.
+    pub fn all(problems: Vec<ToolError>) -> Result<(), ToolError> {
+        match problems.is_empty() {
+            true => Ok(()),
+            false => Err(ToolError::joined(problems)),
+        }
+    }
 }

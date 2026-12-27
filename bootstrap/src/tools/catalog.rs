@@ -1050,7 +1050,7 @@ fn derived_schema() -> Value {
         "type": "object",
         "properties": {
             "derived": {"type": "object", "properties": {
-                "from": {"type": "array", "items": {"type": "string"}},
+                "from": {"type": "array", "items": {"type": "string"}, "description": "The graph nodes the fact follows from, as ent:, req: or view: ids."},
                 "reasoning": {"type": "string"}
             }, "required": ["from", "reasoning"]}
         },

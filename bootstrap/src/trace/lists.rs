@@ -215,7 +215,12 @@ pub fn dismiss(at: &At, args: &Value) -> Result<Value, Refusal> {
     }
     let world = World::load(at)?;
     let all = world.report();
-    let named = |i: &&Item| i.f.id == id || world.wire_id(i) == id;
+    // Every reply's id will do, with the name of its set or without.
+    let spelled = spellings(&world, id);
+    let named = |i: &&Item| {
+        let mut own = spelled.iter().filter(|(set, _)| *set == i.set);
+        own.any(|(_, local)| *local == i.f.id)
+    };
     if undo {
         return withdraw(&world, id);
     }

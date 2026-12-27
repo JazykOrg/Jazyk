@@ -61,6 +61,10 @@ makes zero LLM calls.
   under is a cycle (the commit left the finding behind it true); the second cycle in one
   build parks the goal ([parked and failed](./reconciler.md#parked-and-failed)), so one
   goal never spends the build cap.
+- Text saved while the build runs. In `manual` mode the build leaves it to the next one,
+  because [nobody asked for it](./control-plane.md#compiling-needs-no-approval) yet, and says how
+  many sections that are. A document can be half written at that moment. The sections of the
+  document that did not change are still read. In `auto` mode the running build takes it in.
 - The tail. When no goal is ready or a budget is spent, the [checks](#checks) run, the
   [requirements documents](../consumers/docsgen.md) regenerate, and the
   [verdict](#convergence) lands in `local/build.yaml`. The tail needs no model.
@@ -107,9 +111,10 @@ sections of the set that [the change](./trace.md#what-changed) touched. Of the
 [text committed before it](./trace.md#waiting-text) it takes only what a link that the change
 recorded or confirmed stands on. The sections under them stay outside unless the change
 touched them too, so a new sentence under the title of a document does not select the whole
-document. In a conversation it asks for the sentences of the change alone where a long section
-is unread. A build reads the section. A document or a folder with that name comes first. A change
-that touched no section of the set selects nothing.
+document. A PlantUML block that the change added or edited is a section of its own and comes
+with the one that holds it. In a conversation it asks for the sentences of the change alone
+where a long section is unread. A build reads the section. A document or a folder with that name
+comes first. A change that touched no section of the set selects nothing.
 
 The whole set still parses and aligns, and the dirty set lands for every document
 ([dirty set](./reconciler.md#dirty-set)). Only goal execution narrows. A goal is in the

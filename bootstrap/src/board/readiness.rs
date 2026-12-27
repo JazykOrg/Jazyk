@@ -22,20 +22,35 @@ impl Board {
             .is_some_and(|g| g.mandatory && is_open(g))
     }
 
-    // Whether an alignment goal of the set is open or parked.
-    pub fn aligning(&self) -> bool {
-        self.aligning
+    // Whether a goal waits for text somebody asked for alone.
+    fn waits_as_asked(&self, goal: &Goal) -> bool {
+        !self.unasked.contains(&goal.id)
+    }
+
+    // Whether an alignment goal is open or parked that a reconcile goal waits for.
+    pub fn waits_for_placing(&self, goal: &Goal) -> bool {
+        let mut placing = self.placing.holding(self.waits_as_asked(goal));
+        placing.next().is_some()
+    }
+
+    // The document that refers to a whole-file input and is read before it.
+    // Mirrors docs/compiler/goals/reconcile-section.md#whole-file-inputs.
+    pub fn waits_for_referring(&self, goal: &Goal) -> Option<&String> {
+        let doc = target_doc(&goal.target)?;
+        let mut referring = self.blob_inputs.get(&doc)?.iter();
+        referring.find(|doc| self.reading.holds(doc, self.waits_as_asked(goal)))
     }
 
     // The earlier level a first extraction waits for: levels order documents the graph
     // does not know yet. Mirrors docs/compiler/reconciler.md#link-levels.
-    pub fn level_waiting(&self, doc: &str) -> Option<usize> {
-        if self.known_docs.contains(doc) {
+    pub fn waits_for_level(&self, goal: &Goal) -> Option<usize> {
+        let doc = target_doc(&goal.target)?;
+        if self.known_docs.contains(&doc) {
             return None;
         }
-        let mine = *self.doc_levels.get(doc)?;
-        self.unread_docs
-            .iter()
+        let mine = *self.doc_levels.get(&doc)?;
+        self.never_read
+            .holding(self.waits_as_asked(goal))
             .filter_map(|d| self.doc_levels.get(d))
             .filter(|l| **l < mine)
             .min()

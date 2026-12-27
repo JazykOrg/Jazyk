@@ -352,15 +352,21 @@ impl Board {
         Self::needs_release(&goal.kind) && !control.allows_generation(store.status.generation)
     }
 
-    // Whether the goal reads changed text that nobody asked to have compiled. Anybody can
-    // take it, and it wakes nobody.
+    // Whether the goal reads changed text that somebody asked to have compiled.
     // Mirrors docs/compiler/control-plane.md#compiling-needs-no-approval.
-    fn is_unasked(store: &Store, control: &Control, goal: &Goal) -> bool {
+    pub(crate) fn is_asked(store: &Store, control: &Control, goal: &Goal) -> bool {
         let covered =
-            |doc: &str| crate::control::covers(&control.released, store, doc, &goal.target);
+            |doc: String| crate::control::covers(&control.released, store, &doc, &goal.target);
+        goals::is_extraction(&goal.kind) && target_doc(&goal.target).is_some_and(covered)
+    }
+
+    // Whether it reads text that waits for somebody to ask, in manual mode. Anybody can take
+    // it, and it wakes nobody.
+    fn nobody_asked(store: &Store, control: &Control, goal: &Goal) -> bool {
         control.compile == "manual"
             && goals::is_extraction(&goal.kind)
-            && target_doc(&goal.target).is_some_and(|doc| !covered(&doc))
+            && target_doc(&goal.target).is_some()
+            && !Self::is_asked(store, control, goal)
     }
 
     // The documents with changed text that nobody asked to have compiled, as they are on
@@ -377,7 +383,7 @@ impl Board {
         let mut store = store.clone();
         store.sync_docs_in_memory(&crate::reconcile::parse_all(proj).0);
         let mut goals = Self::unread_goals(&store, proj);
-        goals.retain(|g| Self::is_unasked(&store, control, g));
+        goals.retain(|g| Self::nobody_asked(&store, control, g));
         let documents = goals.iter().filter_map(|g| target_doc(&g.target));
         documents.collect::<BTreeSet<_>>().into_iter().collect()
     }
@@ -440,7 +446,7 @@ impl Board {
             };
         }
         let unasked: BTreeSet<String> = (goals.iter())
-            .filter(|g| is_open(g) && Self::is_unasked(store, control, g))
+            .filter(|g| is_open(g) && Self::nobody_asked(store, control, g))
             .map(|g| g.id.clone())
             .collect();
 
@@ -513,7 +519,6 @@ impl Board {
 
         // Readiness inputs.
         let mut extraction = sources::Extraction::default();
-        let mut aligning = false;
         let mut bind_open_by_entity: BTreeMap<String, usize> = BTreeMap::new();
         // A document whose place-anchors goal failed stays undecided: its sections
         // wait behind the failure, and an undecided document blocks its own sections
@@ -533,7 +538,6 @@ impl Board {
             {
                 continue;
             }
-            aligning |= g.kind == "place-anchors";
             extraction.add(g);
             if g.kind == "bind" {
                 if let Some(e) = g.change["entity"].as_str() {
@@ -646,7 +650,10 @@ impl Board {
             goals,
             readiness: BTreeMap::new(),
             gated: BTreeSet::new(),
-            unasked: BTreeSet::new(),
+            placing: extraction.placing(&unasked),
+            reading: extraction.reading(&unasked),
+            never_read: extraction.never_read(store, &unasked),
+            unasked,
             open_by: BTreeMap::new(),
             open_work: BTreeMap::new(),
             held_batches: BTreeSet::new(),
@@ -661,7 +668,6 @@ impl Board {
             open_diags: store.open_diag_counts(),
             dangling_diags: store.has_dangling_diags(),
             alignment_pending,
-            aligning,
             held_by,
             ages,
             doc_levels: doc_levels(store, proj),
@@ -676,7 +682,6 @@ impl Board {
                 })
                 .collect(),
             known_docs: sources::known_docs(store),
-            unread_docs: extraction.unread_docs(store),
             bind_open_by_entity,
             cone_blockers,
             view_levels,
@@ -710,7 +715,6 @@ impl Board {
                 .insert(id.clone(), Ready::Blocked(waits.into()));
         }
         board.gated = gated;
-        board.unasked = unasked;
         for id in &board.outside {
             board
                 .readiness

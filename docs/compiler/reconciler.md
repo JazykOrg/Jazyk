@@ -586,9 +586,9 @@ outside the tiers and wait for their cone instead.
   could not reconcile must not wedge the judgment
   behind it. They count in the [verdict](./compilation.md#convergence) instead.
 - Changed text that [nobody asked to have compiled](./control-plane.md#compiling-needs-no-approval)
-  holds other extraction, and the review of a diagram the text itself draws. It can wait for
-  months, and neither the judgment nor the generation of what the graph holds waits with it. A
-  batch that names nothing still
+  holds other such text, and the review of a diagram the text itself draws. It can wait for
+  months, and nothing else waits with it: not the text somebody asked for, and neither the
+  judgment nor the generation of what the graph holds. A batch that names nothing still
   [reads before it judges](../frontends/mcp.md#the-control-plane-over-mcp).
 - No goal waits for judgment or for a diagram review. An entity can be generated while
   a pair on it is still open. A judgment that changes a fact later reopens the goals
@@ -645,6 +645,8 @@ on disk at every derivation and never stamped into the store.
   on a section the graph holds nothing from.
 - An edit to a document the graph knows waits for no level and holds none. Current work
   never waits for old edits elsewhere.
+- A document somebody asked for waits for no document that
+  [nobody asked for](./control-plane.md#compiling-needs-no-approval).
 - Documents unreachable by links run last, in path order.
 
 ### Selection
@@ -807,6 +809,9 @@ Batches are formed and started in one order:
 - The tier first, the earliest before the later ones. GC batches follow the compile
   batches, mandatory before optional. [Scheduling](#scheduling) says when a GC burst
   runs before compile work.
+- In tiers 0 and 1, the text somebody asked for before the text that
+  [nobody asked for](./control-plane.md#compiling-needs-no-approval), whatever the tier. No
+  batch holds both.
 - Within tiers 0 to 3 and for `derive-criteria`, the batch with the newest evidence
   first. The age of a goal is the newest generation among its `cause` and its
   [change records](#change-records). A project with a backlog keeps up with current work

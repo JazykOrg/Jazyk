@@ -566,7 +566,7 @@ impl ToolSession {
                 return Err(ToolError::new(
                     "unknown-id",
                     format!(
-                        "provenance.derived.from names `{}`, which does not exist",
+                        "provenance.derived.from names `{}`, which is no node of the graph; from lists the nodes the fact follows from (ent:, req:, view: ids)",
                         raw
                     ),
                 ));

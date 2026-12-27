@@ -526,7 +526,10 @@ with that text in the graph, and no backlog grows behind it.
   the backlog is no work of this agent.
 - Of a long section that nobody has read it takes only
   [those sentences](./goals/reconcile-section.md#a-part-of-a-section). What else stands there waits
-  for a compile of the section.
+  for a compile of the section. A PlantUML block that the change added or edited is
+  [a section of its own](./parsing.md#section-tree), and `sections` names it too.
+- `call` selects `change`. In a repository that ignores `.jazyk/`, git does not say which links the
+  change recorded, so `call` also names the committed text that they stand on.
 - It is no follow-up. It has no severity, nobody dismisses it, and the
   [strict check](../frontends/cli.md#strict-check) does not ask for it, because a project can go
   without a graph.

@@ -181,13 +181,13 @@ impl ToolSession {
             .map(|v| ToolError::new(&v.rule, v.message))
     }
 
-    // One goal's gate over the store plus the staged work: the kind's batch gate and
-    // the scope gates that key on the owning goal. mark_goal_done validates against
+    // What one goal's gate finds over the store plus the staged work: the kind's batch gate
+    // and the scope gates that key on the owning goal. mark_goal_done validates against
     // this and done re-validates every resolution.
     // Mirrors docs/compiler/tools.md#goal-tools.
-    fn goal_gate(&self, gs: &GoalScope) -> Result<(), ToolError> {
+    fn goal_gate(&self, gs: &GoalScope) -> Vec<ToolError> {
         let Some(k) = crate::goals::kind(&gs.kind) else {
-            return Ok(());
+            return Vec::new();
         };
         // A claim answers for its own section or document. A mark on a section that another
         // goal of the batch reads is checked with that goal, and every mark at `done`.
@@ -206,9 +206,7 @@ impl ToolSession {
         if staged.iter().any(others) {
             staged.to_mut().retain(|op| !others(op));
         }
-        if let Some(v) = k.gates(&self.snapshot, &staged).into_iter().next() {
-            return Err(ToolError::new(&v.rule, v.message));
-        }
+        let mut found = k.gates(&self.snapshot, &staged);
         let cx = crate::goals::GateContext {
             store: &self.snapshot,
             staged: &staged,
@@ -216,10 +214,14 @@ impl ToolSession {
             goal: gs,
             batch: &self.scope.goals,
         };
-        match k.goal_gate(&cx) {
-            Some(v) => Err(ToolError::new(&v.rule, v.message)),
-            None => Ok(()),
+        // The kind's batch gate can say why its goal gate would refuse.
+        if found.is_empty() {
+            found.extend(k.goal_gate(&cx));
         }
+        let problems = found.into_iter();
+        problems
+            .map(|v| ToolError::new(&v.rule, v.message))
+            .collect()
     }
 
     pub(super) fn sentence_count(text: &str) -> usize {
@@ -377,7 +379,8 @@ impl ToolSession {
     // work, and every lookalike, open diagnostic, unparented part, and unreferenced
     // statement the hints list carries a verdict the staged work backs. Mirrors
     // docs/compiler/goals/review-entity.md#gate.
-    fn review_evidence(&self, goal: &str, target: &str, evidence: &Value) -> Result<(), ToolError> {
+    fn review_evidence(&self, goal: &str, target: &str, evidence: &Value) -> Vec<ToolError> {
+        let mut problems = Vec::new();
         let target = self.snapshot.resolve_id(target).to_string();
         let shape = "{definition: current | refreshed, lookalikes: [...], unreferenced: [...], diagnostics: [...], parts: [...], lint: [...]}";
         let refreshed_here = self.staged.iter().any(|o| {
@@ -385,20 +388,20 @@ impl ToolSession {
         });
         match evidence["definition"].as_str().map(str::trim) {
             Some("current") if refreshed_here => {
-                return Err(ToolError::new(
+                problems.push(ToolError::new(
                     "definition-unbacked",
                     format!("{} claims the definition current, but this session stages a new definition on {}; claim refreshed", goal, target),
                 ));
             }
             Some("refreshed") if !refreshed_here => {
-                return Err(ToolError::new(
+                problems.push(ToolError::new(
                     "definition-unbacked",
                     format!("{} claims the definition refreshed, but no update_entity with definition on {} is staged; stage it, or claim current", goal, target),
                 ));
             }
             Some("current") | Some("refreshed") => {}
             _ => {
-                return Err(ToolError::new(
+                problems.push(ToolError::new(
                     "bad-evidence",
                     format!(
                         "{} carries evidence {} with definition current or refreshed; received {}",
@@ -423,15 +426,16 @@ impl ToolSession {
         let (similar, related) = crate::goals::lookalikes(&self.snapshot, &target);
         for (lid, name) in similar.iter().chain(related.iter()) {
             let Some(e) = find("lookalikes", "id", lid) else {
-                return Err(ToolError::new(
+                problems.push(ToolError::new(
                     "lookalike-unjudged",
                     format!("{} has no lookalikes entry for {} ({}); judge it and add {{id: {}, verdict: merged | separate, reason}}", goal, lid, name, lid),
                 ));
+                continue;
             };
             match e["verdict"].as_str() {
                 Some("merged") => {
                     if !self.staged_merge_of(&target, lid) {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "merge-unbacked",
                             format!("{} claims {} merged, but no merge_entities naming {} and {} is staged; merge them, or verdict separate with the reason", goal, lid, target, lid),
                         ));
@@ -448,14 +452,14 @@ impl ToolSession {
                                 .any(|s| self.snapshot.resolve_id(s) == lid.as_str())
                     });
                     if !Self::reason_given(&e) && !filed {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "reason-required",
                             format!("{} keeps {} separate without a reason; say what keeps it apart (a part, a role, a threshold, an instance), or file duplicate-entity naming both when the merge is not certain", goal, lid),
                         ));
                     }
                 }
                 other => {
-                    return Err(ToolError::new(
+                    problems.push(ToolError::new(
                         "bad-verdict",
                         format!(
                             "lookalike verdict `{}` for {}: merged or separate",
@@ -482,23 +486,23 @@ impl ToolSession {
         };
         for did in crate::goals::review_diagnostics(&self.snapshot, &target) {
             let Some(e) = find("diagnostics", "id", &did) else {
-                return Err(ToolError::new(
+                problems.push(ToolError::new(
                     "diagnostic-unjudged",
                     format!("{} has no diagnostics entry for {}, open on {} or its statements; judge it and add {{id: {}, verdict: stands | resolved | refiled}}", goal, did, target, did),
                 ));
+                continue;
             };
             let d = &self.snapshot.graph.diagnostics[&did];
             let resolved = self.staged_resolves(&did);
             match e["verdict"].as_str() {
                 Some("stands") => {
                     if resolved {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "diagnostic-unbacked",
                             format!("{} claims {} stands, but this session resolves it; verdict resolved or refiled", goal, did),
                         ));
-                    }
-                    if let Some(dead) = d.subjects.iter().find(|s| !alive(s)) {
-                        return Err(ToolError::new(
+                    } else if let Some(dead) = d.subjects.iter().find(|s| !alive(s)) {
+                        problems.push(ToolError::new(
                             "diagnostic-unbacked",
                             format!("{} names {}, which is deleted, so it cannot stand as filed; resolve_diagnostic it and, when the finding stands, report it again against the surviving statements (verdict refiled)", did, dead),
                         ));
@@ -506,7 +510,7 @@ impl ToolSession {
                 }
                 Some("resolved") => {
                     if !resolved {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "diagnostic-unbacked",
                             format!("{} claims {} resolved, but no resolve_diagnostic on it is staged; resolve it with the reason, or verdict stands", goal, did),
                         ));
@@ -517,14 +521,14 @@ impl ToolSession {
                         matches!(o, Op::ReportDiagnostic { diagnostic, .. } if diagnostic.rule == d.rule)
                     });
                     if !resolved || !refiled {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "diagnostic-unbacked",
                             format!("{} claims {} refiled, which takes resolve_diagnostic on it and a new report_diagnostic rule {} against the surviving statements, both staged", goal, did, d.rule),
                         ));
                     }
                 }
                 other => {
-                    return Err(ToolError::new(
+                    problems.push(ToolError::new(
                         "bad-verdict",
                         format!(
                             "diagnostic verdict `{}` for {}: stands, resolved, or refiled",
@@ -538,15 +542,16 @@ impl ToolSession {
         // Stated compositions whose part sits outside its whole.
         for (whole, part, line) in crate::goals::unparented_parts(&self.snapshot, &target) {
             let Some(e) = find("parts", "id", &part) else {
-                return Err(ToolError::new(
+                problems.push(ToolError::new(
                     "part-unjudged",
                     format!("{} has no parts entry for {}: the composition {} leaves it outside its stated whole; set parent on it with update_entity and add {{id: {}, verdict: parented}}, fix a reversed edge (verdict edge-fixed), or keep a generic rule-carrier parentless (verdict kept, with the reason)", goal, part, line, part),
                 ));
+                continue;
             };
             match e["verdict"].as_str() {
                 Some("parented") => {
                     if !self.under_after(&part, &whole) {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "part-unbacked",
                             format!("{} claims {} parented, but after this session's staged work its parent is not {} or under it; update_entity {} with parent {}", goal, part, whole, part, whole),
                         ));
@@ -574,7 +579,7 @@ impl ToolSession {
                         _ => false,
                     });
                     if !fixed {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "part-unbacked",
                             format!("{} claims the composition {} fixed, but no staged update_requirement replaces that edge; pass the requirement's corrected edges, or set parent (verdict parented)", goal, line),
                         ));
@@ -582,14 +587,14 @@ impl ToolSession {
                 }
                 Some("kept") => {
                     if !Self::reason_given(&e) {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "reason-required",
                             format!("{} keeps {} outside {} without a reason; say why the part is a generic rule-carrier (aggregation, several wholes), or set parent", goal, part, whole),
                         ));
                     }
                 }
                 other => {
-                    return Err(ToolError::new(
+                    problems.push(ToolError::new(
                         "bad-verdict",
                         format!(
                             "part verdict `{}` for {}: parented, edge-fixed, or kept",
@@ -605,7 +610,7 @@ impl ToolSession {
         let listed = crate::goals::unreferenced_statements(&self.snapshot, &target);
         for (rid, _) in &listed {
             if find("unreferenced", "id", rid).is_none() {
-                return Err(ToolError::new(
+                problems.push(ToolError::new(
                     "unreferenced-unjudged",
                     format!("{} has no unreferenced entry for {}, which names {} without referencing it; add {{id: {}, verdict: referenced | word-match, reason}}", goal, rid, target, rid),
                 ));
@@ -616,7 +621,7 @@ impl ToolSession {
             match e["verdict"].as_str() {
                 Some("referenced") => {
                     if !self.requirement_names_entity(&rid, &target) {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "unreferenced-unbacked",
                             format!(
                                 "{} claims {} referenced, but {} does not name {} after this session's staged work; update_requirement with id and the full entities list, or verdict word-match",
@@ -627,7 +632,7 @@ impl ToolSession {
                 }
                 Some("word-match") => {}
                 other => {
-                    return Err(ToolError::new(
+                    problems.push(ToolError::new(
                         "bad-verdict",
                         format!(
                             "unreferenced verdict `{}` for {}: referenced or word-match",
@@ -638,14 +643,15 @@ impl ToolSession {
                 }
             }
         }
-        Ok(())
+        problems
     }
 
     // The evidence of the kinds whose single verdict or per-node verdicts the page's
     // gate reads: each verdict named, each backed by the staged work. Mirrors the
     // `## Gate` of rejudge-pair, declare-edges, dedupe-candidates, curate-view,
     // conform-instance, and derive-criteria under docs/compiler/goals/.
-    fn kind_evidence(&self, gs: &GoalScope, goal: &str, evidence: &Value) -> Result<(), ToolError> {
+    fn kind_evidence(&self, gs: &GoalScope, goal: &str, evidence: &Value) -> Vec<ToolError> {
+        let mut problems = Vec::new();
         let r = |x: &str| self.snapshot.resolve_id(x).to_string();
         match gs.kind.as_str() {
             "consolidate-requirements" => {
@@ -690,7 +696,7 @@ impl ToolSession {
                                     && p["reason"].as_str().is_some_and(|s| !s.trim().is_empty())
                             });
                         if !distinguished {
-                            return Err(ToolError::new(
+                            problems.push(ToolError::new(
                                 "consolidation-unbacked",
                                 format!(
                                     "{} and {} require a merge or distinct evidence with a reason",
@@ -704,7 +710,7 @@ impl ToolSession {
 
             "rejudge-pair" => {
                 let Some((a, b)) = crate::goals::pair_members(&gs.target) else {
-                    return Ok(());
+                    return problems;
                 };
                 let (a, b) = (r(a), r(b));
                 let names_both = |d: &Diagnostic| {
@@ -724,7 +730,7 @@ impl ToolSession {
                         && names_both(d)
                         && d.subjects.iter().any(|s| !alive(s))
                 }) {
-                    return Err(ToolError::new(
+                    problems.push(ToolError::new(
                         "dead-subject",
                         format!("{} names a deleted side of {}, so it cannot stand as filed; resolve_diagnostic it and, when the conflict still holds between surviving requirements, report a new one naming them", id, gs.target),
                     ));
@@ -735,7 +741,7 @@ impl ToolSession {
                             matches!(op, Op::MergeRequirements { keep, absorb, .. }
                             if (r(keep) == a && r(absorb) == b) || (r(keep) == b && r(absorb) == a))
                         }) {
-                            return Err(ToolError::new(
+                            problems.push(ToolError::new(
                                 "duplicate-unbacked",
                                 format!(
                                     include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-claims/duplicate-unbacked.md")),
@@ -747,25 +753,27 @@ impl ToolSession {
                     Some("contradiction") => {
                         let carried = Self::evidence_id(evidence, "carried_by");
                         if !self.states_conflict(&carried, &a, &b) && !pair_open("contradiction") {
-                            return Err(ToolError::new(
+                            problems.push(ToolError::new(
                                 "contradiction-unbacked",
                                 format!("{} claims contradiction, but no open contradiction names both {} and {}; report_diagnostic rule contradiction on the pair, or name the standing one in carried_by", goal, a, b),
                             ));
                         }
                     }
+                    // A finding on a deleted side is named above.
+                    Some("consistent") if !problems.is_empty() => {}
                     Some("consistent") => {
                         if let Some((id, d)) = open.iter().find(|(_, d)| {
                             (d.rule == "contradiction" || d.rule == "duplicate-requirement")
                                 && names_both(d)
                         }) {
-                            return Err(ToolError::new(
+                            problems.push(ToolError::new(
                                 "pair-diagnostic-open",
                                 format!("{} claims consistent, but {} ({}) still stands on the pair; resolve_diagnostic it when its condition lapsed, or claim the verdict it carries", goal, id, d.rule),
                             ));
                         }
                     }
                     other => {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "bad-evidence",
                             format!("{} carries evidence {{verdict: duplicate | contradiction | consistent, carried_by?}}; received {}", goal, other.map(|v| format!("verdict `{}`", v)).unwrap_or_else(|| Self::evidence_shape(evidence))),
                         ));
@@ -780,7 +788,7 @@ impl ToolSession {
                 match Self::evidence_verdict(evidence).as_deref() {
                     Some("declared") => {
                         if !staged_edges {
-                            return Err(ToolError::new(
+                            problems.push(ToolError::new(
                                 "edges-unbacked",
                                 format!("{} claims declared, but no update_requirement with edges on {} is staged; declare the typed edges, or claim not-structural with the sentence and why it relates no pair", goal, target),
                             ));
@@ -788,14 +796,14 @@ impl ToolSession {
                     }
                     Some("not-structural") => {
                         if staged_edges {
-                            return Err(ToolError::new(
+                            problems.push(ToolError::new(
                                 "edges-staged",
                                 format!("{} claims not-structural, but this session stages edges on {}; claim declared", goal, target),
                             ));
                         }
                     }
                     other => {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "bad-evidence",
                             format!("{} carries evidence \"declared\" or \"not-structural\"; received {}", goal, other.map(|v| format!("`{}`", v)).unwrap_or_else(|| Self::evidence_shape(evidence))),
                         ));
@@ -804,13 +812,13 @@ impl ToolSession {
             }
             "dedupe-candidates" => {
                 let Some((a, b)) = crate::goals::pair_members(&gs.target) else {
-                    return Ok(());
+                    return problems;
                 };
                 let merged = self.staged_merge_of(a, b);
                 match Self::evidence_verdict(evidence).as_deref() {
                     Some("merged") => {
                         if !merged {
-                            return Err(ToolError::new(
+                            problems.push(ToolError::new(
                                 "merge-unbacked",
                                 format!("{} claims merged, but no merge_entities naming {} and {} is staged; merge them with the reason, or claim separate", goal, a, b),
                             ));
@@ -818,14 +826,14 @@ impl ToolSession {
                     }
                     Some("separate") => {
                         if merged {
-                            return Err(ToolError::new(
+                            problems.push(ToolError::new(
                                 "merge-staged",
                                 format!("{} claims separate, but this session merges {} and {}; claim merged", goal, a, b),
                             ));
                         }
                     }
                     other => {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "bad-evidence",
                             format!(
                                 "{} carries evidence \"merged\" or \"separate\"; received {}",
@@ -851,7 +859,7 @@ impl ToolSession {
                     })
                     .collect();
                 if matched.is_empty() {
-                    return Ok(());
+                    return problems;
                 }
                 let entries: Vec<Value> = match evidence {
                     Value::Array(a) => a.clone(),
@@ -862,7 +870,7 @@ impl ToolSession {
                     _ => Vec::new(),
                 };
                 let Some(view) = self.view_after(&gs.target) else {
-                    return Ok(());
+                    return problems;
                 };
                 const PLACEHOLDERS: [&str; 5] = ["none", "n/a", "na", "-", "null"];
                 for (id, why) in &matched {
@@ -870,10 +878,11 @@ impl ToolSession {
                         .iter()
                         .find(|e| r(&Self::evidence_id(e, "id")) == r(id))
                     else {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "member-unjudged",
                             format!("{} has no verdict for {} ({}); add it with update_view add_members or exclude it with a note, then list {{id: {}, verdict: added | excluded}} in evidence, one entry per matched node; received {}", goal, id, why, id, Self::evidence_shape(evidence)),
                         ));
+                        continue;
                     };
                     let excluded = view.excluded.iter().find(|x| r(&x.id) == r(id));
                     match e["verdict"].as_str() {
@@ -884,7 +893,7 @@ impl ToolSession {
                                     && view.query.is_some()
                                     && excluded.is_none()))
                             {
-                                return Err(ToolError::new(
+                                problems.push(ToolError::new(
                                     "added-unbacked",
                                     format!("{} claims {} added, but it is not a member of {} after this session's staged work; update_view add_members (at its position in a flow)", goal, id, gs.target),
                                 ));
@@ -895,10 +904,11 @@ impl ToolSession {
                                 let n = x.note.trim().to_lowercase();
                                 !n.is_empty() && !PLACEHOLDERS.contains(&n.as_str())
                             }) else {
-                                return Err(ToolError::new(
+                                problems.push(ToolError::new(
                                     "excluded-unbacked",
                                     format!("{} claims {} excluded, but {} does not exclude it with a note; update_view exclude [{{id: {}, note}}], the note naming the sentence or the rule", goal, id, gs.target, id),
                                 ));
+                                continue;
                             };
                             // A note sending the member to another flow names a view
                             // that lists it (curate-view.md#gate).
@@ -912,7 +922,7 @@ impl ToolSession {
                                 if crate::derive::FLOW_KINDS.contains(&ov.kind.as_str())
                                     && !ov.members.iter().any(|m| r(m) == r(id))
                                 {
-                                    return Err(ToolError::new(
+                                    problems.push(ToolError::new(
                                         "exclusion-points-nowhere",
                                         format!("the note excluding {} from {} names {}, which does not list it; add it there with update_view add_members first, or name the view that holds it", id, gs.target, other),
                                     ));
@@ -920,7 +930,7 @@ impl ToolSession {
                             }
                         }
                         other => {
-                            return Err(ToolError::new(
+                            problems.push(ToolError::new(
                                 "bad-verdict",
                                 format!(
                                     "curate verdict `{}` for {}: added or excluded",
@@ -938,7 +948,7 @@ impl ToolSession {
                     .get(&inst)
                     .cloned()
                 else {
-                    return Ok(());
+                    return problems;
                 };
                 let attrs = crate::goals::declared_attributes(&self.snapshot, &ty);
                 let links = crate::goals::instance_links(&self.snapshot, &inst);
@@ -959,21 +969,21 @@ impl ToolSession {
                 });
                 let shape = "{attributes: [{name, verdict: conforms | missing | nonconformant}], links: [{to, verdict, carried_by?}]}";
                 let mut nonconformant = false;
-                let mut check = |e: &Value, what: String| -> Result<(), ToolError> {
+                let mut check = |e: &Value, what: String| -> Option<ToolError> {
                     match e["verdict"].as_str() {
-                        Some("conforms") | Some("missing") => Ok(()),
+                        Some("conforms") | Some("missing") => None,
                         Some("nonconformant") => {
                             nonconformant = true;
                             if filed || repaired {
-                                Ok(())
+                                None
                             } else {
-                                Err(ToolError::new(
+                                Some(ToolError::new(
                                     "nonconformant-unbacked",
                                     format!("{} claims {} nonconformant, but no nonconformant-instance diagnostic naming {} or {} is staged or open and no repair of the instance is staged; report_diagnostic rule nonconformant-instance, or conform the instance when the example sentence supports it", goal, what, inst, ty),
                                 ))
                             }
                         }
-                        other => Err(ToolError::new(
+                        other => Some(ToolError::new(
                             "bad-verdict",
                             format!("conformance verdict `{}` for {}: conforms, missing, or nonconformant", other.unwrap_or("?"), what),
                         )),
@@ -990,12 +1000,13 @@ impl ToolSession {
                             .cloned()
                     });
                     let Some(e) = e else {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "conformance-unjudged",
                             format!("{} has no attributes entry for `{}`, which {} declares; compare the instance's value and add {{name: {}, verdict: conforms | missing | nonconformant}} to evidence {}", goal, name, ty, name, shape),
                         ));
+                        continue;
                     };
-                    check(&e, format!("attribute `{}`", name))?;
+                    problems.extend(check(&e, format!("attribute `{}`", name)));
                 }
                 for (to, ty_) in &links {
                     let e = evidence["links"].as_array().and_then(|a| {
@@ -1004,12 +1015,13 @@ impl ToolSession {
                             .cloned()
                     });
                     let Some(e) = e else {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "conformance-unjudged",
                             format!("{} has no links entry for {} ({}); compare it with the relationships of {} and add {{to: {}, verdict: conforms | missing | nonconformant}} to evidence {}", goal, to, ty_, ty, to, shape),
                         ));
+                        continue;
                     };
-                    check(&e, format!("the link to {}", to))?;
+                    problems.extend(check(&e, format!("the link to {}", to)));
                 }
                 // A standing finding on the instance is backed by a verdict or resolved.
                 if !nonconformant {
@@ -1019,7 +1031,7 @@ impl ToolSession {
                             && d.subjects.iter().any(|s| r(s) == inst)
                             && !self.staged_resolves(id)
                     }) {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "nonconformant-open",
                             format!("{} stands open on {}, yet no verdict is nonconformant; resolve_diagnostic it when its condition lapsed, or claim the value or link it names nonconformant", id, inst),
                         ));
@@ -1028,7 +1040,7 @@ impl ToolSession {
             }
             "derive-criteria" => {
                 let Some(list) = evidence["requirements"].as_array() else {
-                    return Ok(());
+                    return problems;
                 };
                 for key in ["none", "revised"] {
                     for rid in gs.change[key]
@@ -1038,7 +1050,7 @@ impl ToolSession {
                         .filter_map(|x| x.as_str())
                     {
                         if !list.iter().any(|e| Self::evidence_id(e, "id") == rid) {
-                            return Err(ToolError::new(
+                            problems.push(ToolError::new(
                                 "criteria-unjudged",
                                 format!("{} has no entry for {}, a requirement the goal lists; write its criteria and add {{id: {}, criteria: [ids], verdict: complete | stated-only | open-question}}", goal, rid, rid),
                             ));
@@ -1048,7 +1060,7 @@ impl ToolSession {
             }
             _ => {}
         }
-        Ok(())
+        problems
     }
 
     // The view ids a note names (`view:usecase/returns`).
@@ -1069,10 +1081,11 @@ impl ToolSession {
         out
     }
 
-    fn lint_evidence(&self, goal: &str, target: &str, evidence: &Value) -> Result<(), ToolError> {
+    fn lint_evidence(&self, goal: &str, target: &str, evidence: &Value) -> Vec<ToolError> {
+        let mut problems = Vec::new();
         let rules = self.lint.warnings.len() + self.lint.errors.len();
         if rules == 0 {
-            return Ok(());
+            return problems;
         }
         let entries: Vec<&Value> = evidence["lint"]
             .as_array()
@@ -1110,19 +1123,20 @@ impl ToolSession {
                 e["rule"].as_u64() == Some(n as u64)
                     || e["rule"].as_str() == Some(n.to_string().as_str())
             }) else {
-                return Err(ToolError::new(
+                problems.push(ToolError::new(
                     "lint-unchecked",
                     format!(
                         "{} has no lint entry for rule [{}] on the ## Project lint line; read every quote on {} against it and add {{rule: {}, verdict: clean | filed}} to evidence.lint",
                         goal, n, target, n
                     ),
                 ));
+                continue;
             };
             match e["verdict"].as_str() {
                 Some("clean") => {}
                 Some("filed") => {
                     if !filed {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "lint-unbacked",
                             format!(
                                 "{} claims rule [{}] filed, but no lint diagnostic is staged or open on {} or its statements; report_diagnostic rule lint naming the requirement whose quote violates it, or verdict clean",
@@ -1132,7 +1146,7 @@ impl ToolSession {
                     }
                 }
                 other => {
-                    return Err(ToolError::new(
+                    problems.push(ToolError::new(
                         "bad-verdict",
                         format!(
                             "lint verdict `{}` for rule [{}]: clean or filed",
@@ -1143,29 +1157,25 @@ impl ToolSession {
                 }
             }
         }
-        Ok(())
+        problems
     }
 
     // The evidence checks of one claim, read-only over the store plus the staged work:
     // mark_goal_done runs them before anything stages, and done runs them again over
     // the final changeset. Mirrors docs/compiler/tools.md#goal-tools.
-    fn claim_evidence(
-        &self,
-        gs: &GoalScope,
-        goal: &str,
-        evidence: &Value,
-    ) -> Result<(), ToolError> {
+    fn claim_evidence(&self, gs: &GoalScope, goal: &str, evidence: &Value) -> Vec<ToolError> {
+        let mut problems = Vec::new();
         if gs.kind == "review-entity" {
-            self.review_evidence(goal, &gs.target, evidence)?;
+            problems.extend(self.review_evidence(goal, &gs.target, evidence));
             // One lint entry per declared rule, filed backed by a lint finding on the
             // entity or its statements. Mirrors docs/compiler/goals/review-entity.md#gate.
-            self.lint_evidence(goal, &gs.target, evidence)?;
+            problems.extend(self.lint_evidence(goal, &gs.target, evidence));
         }
-        self.kind_evidence(gs, goal, evidence)?;
+        problems.extend(self.kind_evidence(gs, goal, evidence));
         if gs.kind == "derive-criteria" {
-            self.criteria_evidence(goal, evidence)?;
+            problems.extend(self.criteria_evidence(goal, evidence));
         }
-        Ok(())
+        problems
     }
 
     // Criterion ids and freshness once the staged work applies, in mutation order.
@@ -1203,11 +1213,12 @@ impl ToolSession {
     // derive-criteria: one entry per requirement, complete backed by a criterion,
     // open-question backed by an invented-choice prompt, both read after the staged
     // work applies (docs/compiler/goals/derive-criteria.md#gate).
-    fn criteria_evidence(&self, goal: &str, evidence: &Value) -> Result<(), ToolError> {
+    fn criteria_evidence(&self, goal: &str, evidence: &Value) -> Vec<ToolError> {
+        let mut problems = Vec::new();
         let r = |x: &str| self.snapshot.resolve_id(x).to_string();
         {
             let Some(list) = evidence["requirements"].as_array() else {
-                return Err(ToolError::new(
+                problems.push(ToolError::new(
                     "bad-evidence",
                     format!(
                         "{} carries evidence {{requirements: [{{id, criteria: [ids], verdict: complete | stated-only | open-question}}]}}, one entry per requirement the goal listed; received {}",
@@ -1221,6 +1232,7 @@ impl ToolSession {
                         }
                     ),
                 ));
+                return problems;
             };
             for e in list {
                 let rid = e["id"].as_str().unwrap_or("").to_string();
@@ -1231,7 +1243,7 @@ impl ToolSession {
                     .map(|(id, _)| id.as_str())
                     .collect();
                 if !stale.is_empty() {
-                    return Err(ToolError::new(
+                    problems.push(ToolError::new(
                         "criterion-stale",
                         format!("{} claims {} resolved, but these criteria still need review against the revised requirement: {}. Refresh each still-valid criterion with update_criterion using its id and current or corrected statement, even if the wording is unchanged; replace or delete obsolete criteria before marking the goal done.", goal, rid, stale.join(", ")),
                     ));
@@ -1240,7 +1252,7 @@ impl ToolSession {
                 match e["verdict"].as_str() {
                     Some("complete") | Some("stated-only") => {
                         if !has_criterion {
-                            return Err(ToolError::new(
+                            problems.push(ToolError::new(
                                 "criterion-missing",
                                 format!(
                                     "{} claims {} {}, but no criterion is recorded or staged on it; upsert_criterion, or verdict open-question with an invented-choice prompt",
@@ -1260,7 +1272,7 @@ impl ToolSession {
                         let prompted = self.staged.iter().any(|o| matches!(o, Op::ReportDiagnostic { diagnostic, .. } if names(diagnostic)))
                             || self.open_diagnostics().iter().any(|(_, d)| names(d));
                         if !prompted {
-                            return Err(ToolError::new(
+                            problems.push(ToolError::new(
                                 "unbacked-question",
                                 format!(
                                     "{} claims {} open-question, but no open diagnostic with a prompt names it; report_diagnostic rule invented-choice with a prompt carrying the options, unless a standing contradiction, decision, or ambiguity already asks",
@@ -1270,7 +1282,7 @@ impl ToolSession {
                         }
                     }
                     other => {
-                        return Err(ToolError::new(
+                        problems.push(ToolError::new(
                             "bad-verdict",
                             format!(
                                 "verdict `{}` for {}: complete, stated-only, or open-question",
@@ -1282,25 +1294,32 @@ impl ToolSession {
                 }
             }
         }
-        Ok(())
+        problems
     }
 
     pub(super) fn mark_goal_done(&mut self, args: &Value) -> Result<Value, ToolError> {
-        let goal = Self::str_arg(args, "goal")?;
+        self.claim(args).map_err(ToolError::joined)
+    }
+
+    // One claim, or everything that speaks against it.
+    fn claim(&mut self, args: &Value) -> Result<Value, Vec<ToolError>> {
+        let alone = |problem: ToolError| vec![problem];
+        let goal = Self::str_arg(args, "goal").map_err(alone)?;
         let Some(gs) = self.scope.goal(&goal).cloned() else {
-            return Err(ToolError::new(
+            return Err(alone(ToolError::new(
                 "unknown-goal",
                 format!(
                     "`{}` is not a goal of this batch ({}); only goals in the batch can be marked",
                     goal,
                     self.scope.goal_ids().join(", ")
                 ),
-            ));
+            )));
         };
-        let justification = Self::str_arg(args, "justification")?;
+        let justification = Self::str_arg(args, "justification").map_err(alone)?;
         let sentences = Self::sentence_count(&justification);
+        let mut problems = Vec::new();
         if sentences > 2 {
-            return Err(ToolError::new(
+            problems.push(ToolError::new(
                 "bad-justification",
                 format!(
                     include_str!(concat!(
@@ -1311,7 +1330,7 @@ impl ToolSession {
                 ),
             ));
         }
-        self.goal_gate(&gs)?;
+        problems.extend(self.goal_gate(&gs));
         // A text codec hands evidence as a JSON string: parse it, so the gates read the
         // object the session meant (docs/compiler/tools.md#goal-tools).
         let evidence: Value = match &args["evidence"] {
@@ -1325,7 +1344,10 @@ impl ToolSession {
         // Mirrors docs/compiler/goals/review-entity.md#gate.
         // Every check reads before anything stages, so a refused claim leaves the
         // changeset as it was.
-        self.claim_evidence(&gs, &goal, &evidence)?;
+        problems.extend(self.claim_evidence(&gs, &goal, &evidence));
+        if !problems.is_empty() {
+            return Err(problems);
+        }
         if gs.kind == "review-entity" {
             if let Some(list) = evidence["unreferenced"].as_array() {
                 let target = self.snapshot.resolve_id(&gs.target).to_string();
@@ -1371,7 +1393,8 @@ impl ToolSession {
                         add_attributes: Vec::new(),
                         remove_attributes: Vec::new(),
                         provenance: None,
-                    })?;
+                    })
+                    .map_err(alone)?;
                 }
             }
         }
@@ -1396,57 +1419,111 @@ impl ToolSession {
         Ok(reply)
     }
 
-    fn done_with_goals(&mut self, args: &Value) -> Result<Value, ToolError> {
-        let mut entries = args["goals"].as_array().cloned().ok_or_else(|| {
+    // The claims of a finish by goal, in the order of the call. The lists of goals name each
+    // one as `id`, and an agent copies the entry.
+    fn claims_of(goals: &Value) -> Result<Vec<(String, Value)>, ToolError> {
+        let entries = goals.as_array().ok_or_else(|| {
             ToolError::new(
                 "bad-args",
                 "done.goals takes a list of final {goal, justification, evidence?} claims".into(),
             )
         })?;
-        // The lists of goals name each one as `id`, and an agent copies the entry.
-        for entry in entries.iter_mut().filter(|e| e["goal"].is_null()) {
-            if let Some(id) = entry.as_object_mut().and_then(|e| e.remove("id")) {
-                entry["goal"] = id;
+        let mut claims: Vec<(String, Value)> = Vec::new();
+        for entry in entries {
+            let mut entry = entry.clone();
+            if entry["goal"].is_null() {
+                if let Some(id) = entry.as_object_mut().and_then(|e| e.remove("id")) {
+                    entry["goal"] = id;
+                }
             }
-        }
-        if entries.len() > self.scope.goals.len() {
-            return Err(ToolError::new(
-                "bad-args",
-                "done.goals cannot contain more claims than this batch has goals".into(),
-            ));
-        }
-        let mut named = BTreeSet::new();
-        for entry in &entries {
-            let goal = Self::str_arg(entry, "goal")?;
-            if !named.insert(goal.clone()) {
+            let goal = Self::str_arg(&entry, "goal")?;
+            if claims.iter().any(|(named, _)| *named == goal) {
                 return Err(ToolError::new(
                     "duplicate-goal",
                     format!("done.goals names `{goal}` more than once"),
                 ));
             }
+            claims.push((goal, entry));
         }
-        // mark_goal_done can append a review mutation and replace an outcome.
+        Ok(claims)
+    }
+
+    // Claims of a finish that was refused before anything looked at them. The answer is
+    // whether some are kept. Mirrors docs/compiler/sessions.md#commit.
+    pub(crate) fn keep_claims(&mut self, goals: &Value) -> bool {
+        let claims = Self::claims_of(goals).unwrap_or_default();
+        self.claims.extend(claims);
+        !self.claims.is_empty()
+    }
+
+    // A finish that brings claims, or for which an earlier one left some.
+    // Mirrors docs/compiler/sessions.md#commit.
+    fn done_with_goals(&mut self, args: &Value) -> Result<Value, ToolError> {
+        let mut claims = match args.get("goals") {
+            Some(goals) => Self::claims_of(goals)?,
+            None => Vec::new(),
+        };
+        if claims.len() > self.scope.goals.len() {
+            return Err(ToolError::new(
+                "bad-args",
+                "done.goals cannot contain more claims than this batch has goals".into(),
+            ));
+        }
+        for (goal, claim) in &self.claims {
+            let named = claims.iter().any(|(named, _)| named == goal);
+            if !named && !self.outcomes.contains_key(goal) {
+                claims.push((goal.clone(), claim.clone()));
+            }
+        }
+        // A claim can append a review mutation and replace an outcome.
         // Like settle_one, roll back this call's effects when a later claim or
         // batch gate refuses. The snapshot and earlier staged work stay intact.
         let staged_before = self.staged.len();
         let outcomes_before = self.outcomes.clone();
         let note_before = self.review_staged_note.clone();
         let done_before = self.done.clone();
-        let result = (|| {
-            for entry in &entries {
-                self.mark_goal_done(entry)?;
+        let mut problems = Vec::new();
+        let mut refused = BTreeSet::new();
+        for (goal, claim) in claims {
+            match self.claim(&claim) {
+                Ok(_) => {
+                    self.claims.insert(goal, claim);
+                }
+                Err(found) => {
+                    problems.extend(found);
+                    self.claims.remove(&goal);
+                    refused.insert(goal);
+                }
             }
-            let mut finish = args.clone();
-            finish.as_object_mut().unwrap().remove("goals");
-            self.dispatch_inner("done", &finish)
-        })();
-        if result.is_err() {
-            self.staged.truncate(staged_before);
-            self.outcomes = outcomes_before;
-            self.review_staged_note = note_before;
-            self.done = done_before;
         }
-        result
+        let mut finish = args.clone();
+        if let Some(finish) = finish.as_object_mut() {
+            finish.remove("goals");
+        }
+        let result = match problems.is_empty() {
+            true => self.finish(&finish),
+            false => {
+                // What a refused claim lacks is said with it.
+                let said: BTreeSet<String> = problems.iter().map(|p| p.rule.clone()).collect();
+                let mut missing = self.missing(self.checkpoints(args), &refused);
+                missing.retain(|problem| !said.contains(&problem.rule));
+                problems.extend(missing);
+                Err(ToolError::joined(problems))
+            }
+        };
+        let Err(mut why) = result else {
+            self.claims.clear();
+            return result;
+        };
+        self.staged.truncate(staged_before);
+        self.outcomes = outcomes_before;
+        self.review_staged_note = note_before;
+        self.done = done_before;
+        if !self.claims.is_empty() {
+            let kept = crate::mcp::SERVING.get("done-claims-kept");
+            why.message = format!("{} {}", why.message.trim_end(), kept);
+        }
+        Err(why)
     }
 
     // The batch claim of a pair session: one entry per rejudge-pair goal, each doing
@@ -1815,17 +1892,50 @@ impl ToolSession {
         )
     }
 
+    fn checkpoints(&self, args: &Value) -> bool {
+        args["checkpoint"].as_bool().unwrap_or(false)
+    }
+
     pub(super) fn done_tool(&mut self, args: &Value) -> Result<Value, ToolError> {
-        if args.get("goals").is_some() {
-            return self.done_with_goals(args);
+        let kept = !self.claims.is_empty() && !self.implicit_done;
+        match args.get("goals").is_some() || kept {
+            true => self.done_with_goals(args),
+            false => self.finish(args),
         }
-        let checkpoint = args["checkpoint"].as_bool().unwrap_or(false);
+    }
+
+    // The end of the batch over the outcomes the session recorded.
+    fn finish(&mut self, args: &Value) -> Result<Value, ToolError> {
+        let checkpoint = self.checkpoints(args);
         if checkpoint && self.staged.is_empty() && self.outcomes.is_empty() {
             return Err(ToolError::new(
                 "empty-checkpoint",
                 "there is no staged work or recorded outcome to checkpoint".into(),
             ));
         }
+        // The gates repeat what is missing, so they come once nothing is.
+        ToolError::all(self.missing(checkpoint, &BTreeSet::new()))?;
+        // Every resolution's gate and evidence still hold over the final
+        // changeset: work staged after a claim cannot undo what backs it.
+        let mut problems = Vec::new();
+        for gs in &self.scope.goals {
+            if let Some(GoalOutcome::Done { evidence, .. }) = self.outcomes.get(&gs.goal) {
+                problems.extend(self.goal_gate(gs));
+                problems.extend(self.claim_evidence(gs, &gs.goal, evidence));
+            }
+        }
+        ToolError::all(problems)?;
+        ToolError::all(self.batch_gates(checkpoint))?;
+        let summary = Self::opt_str(args, "summary").unwrap_or_default();
+        self.done = Some(summary);
+        self.checkpoint = checkpoint;
+        Ok(json!({"ok": true}))
+    }
+
+    // What the batch lacks for its commit. A goal whose claim this call refused is named by
+    // that refusal. Mirrors docs/compiler/sessions.md#commit.
+    fn missing(&self, checkpoint: bool, refused: &BTreeSet<String>) -> Vec<ToolError> {
+        let mut problems = Vec::new();
         // A done that leaves a mandatory goal neither done nor failed is
         // rejected naming it; the implicit path commits around it and the
         // goal stays open for its retry. Mirrors docs/compiler/sessions.md#commit.
@@ -1835,10 +1945,11 @@ impl ToolSession {
                 .goals
                 .iter()
                 .filter(|g| g.mandatory && !self.outcomes.contains_key(&g.goal))
+                .filter(|g| !refused.contains(&g.goal))
                 .map(|g| g.goal.as_str())
                 .collect();
             if !open.is_empty() {
-                return Err(ToolError::new(
+                problems.push(ToolError::new(
                     "open-goal",
                     format!(
                         include_str!(concat!(
@@ -1852,13 +1963,9 @@ impl ToolSession {
         }
         // Batch gate: every proposal of its goals is decided.
         let goals = self.answered_for(checkpoint);
-        let answered: BTreeSet<&str> = goals.iter().map(|g| g.goal.as_str()).collect();
-        let places = |g: &&GoalScope| g.kind == "place-anchors";
-        let mut placing = self.scope.goals.iter().filter(places);
-        let all_placed = placing.all(|g| answered.contains(g.goal.as_str()));
         let undecided = self.undecided_proposals(&each_once(goals.iter().map(|g| &g.proposals)));
         if !undecided.is_empty() {
-            return Err(ToolError::new(
+            problems.push(ToolError::new(
                 "undecided-proposal",
                 format!(
                     "proposals left undecided: {}; for each, place_anchor with the section that now holds the statement (reevaluate true when its meaning may have changed), or orphan_anchor when no candidate states it",
@@ -1870,7 +1977,7 @@ impl ToolSession {
         // around, implicit path included.
         let untouched = self.untouched_stale(&goals);
         if !untouched.is_empty() {
-            return Err(ToolError::new(
+            problems.push(ToolError::new(
                 "stale-anchor",
                 format!(
                     include_str!(concat!(
@@ -1885,65 +1992,56 @@ impl ToolSession {
         // section of the batch carries a mark, staged or already recorded; the
         // implicit path commits without one and the section stays unprocessed. A goal that
         // asks for a part of its section leaves it unread.
-        if !self.implicit_done {
-            let whole = |gs: &&GoalScope| crate::goals::part_of(&gs.change).is_none();
-            for gs in self.scope.reconcile_scopes().into_iter().filter(whole) {
-                if checkpoint && !self.outcomes.contains_key(&gs.goal) {
-                    continue;
-                }
-                if matches!(
-                    self.outcomes.get(&gs.goal),
-                    Some(GoalOutcome::Failed { .. })
-                ) {
-                    continue;
-                }
-                if let Some(doc) = &gs.doc {
-                    let unmarked = self.unmarked_sections(doc, &gs.sections);
-                    if !unmarked.is_empty() {
-                        return Err(ToolError::new(
-                            "unmarked-section",
-                            format!(
-                                include_str!(concat!(
-                                    env!("OUT_DIR"),
-                                    "/payloads/goals/prompts/inline/tools-claims/dirty-section-s-without-a-coverage-mark-fb7f3.md"
-                                )),
-                                unmarked.join(", ")
-                            ),
-                        ));
-                    }
-                }
+        let reads = self.scope.reconcile_scopes().into_iter();
+        let reads =
+            reads.filter(|gs| !self.implicit_done && crate::goals::part_of(&gs.change).is_none());
+        for gs in reads {
+            let failed = match self.outcomes.get(&gs.goal) {
+                Some(outcome) => matches!(outcome, GoalOutcome::Failed { .. }),
+                None => checkpoint,
+            };
+            let Some(doc) = gs.doc.as_ref().filter(|_| !failed) else {
+                continue;
+            };
+            let unmarked = self.unmarked_sections(doc, &gs.sections);
+            if !unmarked.is_empty() {
+                problems.push(ToolError::new(
+                    "unmarked-section",
+                    format!(
+                        include_str!(concat!(
+                            env!("OUT_DIR"),
+                            "/payloads/goals/prompts/inline/tools-claims/dirty-section-s-without-a-coverage-mark-fb7f3.md"
+                        )),
+                        unmarked.join(", ")
+                    ),
+                ));
             }
         }
         // Batch gate: every covered claim is honest, implicit path included
         // (finish_implicit drops the offending marks and retries).
-        if let Some(e) = self.dishonest_covered() {
-            return Err(e);
-        }
-        // Every resolution's gate and evidence still hold over the final
-        // changeset: work staged after a claim cannot undo what backs it.
-        let scopes: Vec<GoalScope> = self.scope.goals.clone();
-        for gs in &scopes {
-            if let Some(GoalOutcome::Done { evidence, .. }) = self.outcomes.get(&gs.goal) {
-                let evidence = evidence.clone();
-                self.goal_gate(gs)?;
-                self.claim_evidence(gs, &gs.goal, &evidence)?;
-            }
-        }
-        // The union of the batch's kinds' gates over the whole changeset. The one of the
-        // placements asks for every proposal of a document, and a goal can stay open.
-        for kind in self.scope.kinds() {
-            if kind == "place-anchors" && !all_placed {
-                continue;
-            }
-            if let Some(k) = crate::goals::kind(&kind) {
-                if let Some(v) = k.gates(&self.snapshot, &self.staged).into_iter().next() {
-                    return Err(ToolError::new(&v.rule, v.message));
-                }
-            }
-        }
-        let summary = Self::opt_str(args, "summary").unwrap_or_default();
-        self.done = Some(summary);
-        self.checkpoint = checkpoint;
-        Ok(json!({"ok": true}))
+        problems.extend(self.dishonest_covered());
+        problems
+    }
+
+    // The union of the batch's kinds' gates over the whole changeset. The one of the
+    // placements asks for every proposal of a document, and a goal can stay open.
+    fn batch_gates(&self, checkpoint: bool) -> Vec<ToolError> {
+        let answered = self.answered_for(checkpoint);
+        let answers = |g: &GoalScope| answered.iter().any(|a| a.goal == g.goal);
+        let mut placing = self
+            .scope
+            .goals
+            .iter()
+            .filter(|g| g.kind == "place-anchors");
+        let all_placed = placing.all(answers);
+        let kinds = self.scope.kinds();
+        let asked = kinds
+            .iter()
+            .filter(|kind| *kind != "place-anchors" || all_placed);
+        let gates = asked.filter_map(|kind| crate::goals::kind(kind));
+        gates
+            .flat_map(|kind| kind.gates(&self.snapshot, &self.staged))
+            .map(|v| ToolError::new(&v.rule, v.message))
+            .collect()
     }
 }

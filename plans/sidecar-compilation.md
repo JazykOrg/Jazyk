@@ -727,6 +727,7 @@ round 2 on, `AGENTS.md` was the only text that told them about the loop.
 | 23 | One, on a copy of the same project: a page of nine sections that nobody had compiled | 208 s and 23 tool uses for 110 requirements, 14 criteria, and 4 entities, in three batches and one commit of 131 files, all about the page. Every quote stands in the page, and a real contradiction was left as a question. Two of the five `done` calls were refused, for one name the gate stops and for two entities filed under the wrong section. The refused entities held back 58 other writes, and the agent sent everything again, twice. Each name that `search` did not find brought the same 25 of 65 names | The batch keeps what waits for a refused entity, a mention goes to the section that holds its sentence, and `search` lists the names of the graph once |
 | 24 | Eight, over MCP and ACP, with the release step gone. Each had a feature and compiled its own change: a small project, the same with text a person had committed, one that nobody had compiled, one with a document a person owns, the large project of round 20, two agents at once in one project, and one over ACP with a real model | None met an approval. The small ones took 65 to 104 s in all and 72k to 88k tokens, the large one 249 s, and the two at once 570 s, with a commit of their own each. The ACP session asked the person for none of Jazyk's own calls and took 55 s. The binary before asked for five of them, refused `begin_goals`, and took 114 s. One sentence in a page of the large project cost 30 requirements, because the whole section was unread | A change that asks for its own sentences of an unread section, a small batch of forty sentences, the contract with every opening, `positive` as the default kind of a criterion, and a link of a subsection that speaks for itself |
 | 25 | Five, each with a feature and the compile of its own change: a whole set of eleven documents that nobody had compiled, a chapter of a novel with a plot change, the small project, the large one, and one over ACP on text a person had left uncommitted, in the mode that always asks | The set took 167 s and 132k tokens for 25 sections, with 44 requirements, 14 entities, the planted contradiction filed once, and no planted trap taken. It had no edge and no transition, because the short contract only named the fields. The novel took 111 s, the small project 58 s, ACP 56 s without one question to the person. The large project took 421 s, with calls of 4 to 17 s, for 4 requirements instead of 30 | Edges and transitions explained and shown in the short contract, short sections read whole, alignment in half the time, a `trace` that says when nothing is linked, and less advice nobody can use |
+| 26 | Three: the small project, the set of round 25 with the task to name its contradictions, and the large project. Beside them three builds of `jazyk compile` whose sessions ran on an ACP agent, and a review of the whole branch by an agent that had not seen it before | The small project took 102 s and 71k tokens. The set took 329 s and 162k tokens for 49 requirements, 31 edges, 6 transitions, and exactly the planted contradiction, with no planted trap taken. The large project took 301 s and 110k tokens, where round 25 needed 421 s and 120k. A build of the small example converged after 482 s and nine sessions on a machine under heavy load. The next one found nothing to do, and one changed sentence took 260 s and five sessions. Agents lost most of their calls to refusals that named one problem at a time, to an entity whose second refusal nobody told them, and to a claim that had been dropped with it. The review found eight defects. The gravest: over ACP an agent could record a person's decision without asking, and a build started by hand compiled text that was saved after its start | A refusal names every problem and keeps the claims that hold. The text somebody asked for comes first, and a build ends with it. A chat asks the person before a decision is recorded. The change brings its diagrams, and fenced lines are no sentences |
 
 Round 4 also explained a compilation that stops without a word. When changed sections
 waited for a release, `goals` and `jazyk status` reported `converged` and `clean`, so an
@@ -1057,7 +1058,7 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
     opening that names nothing reads before it judges.
 143. Text nobody asked for holds other extraction, and the review of a diagram it draws itself.
     It can wait for months, so the judgment and the generation of what the graph holds do not
-    wait with it.
+    wait with it. Decision 170 lets it hold only other such text.
 144. The agent that edited a document compiles its change as the last step. `begin_goals` and
     `done` are core tools, the project block says when to call them, and `sync` names the
     sections as `unread` with the ready call. It is no follow-up: it has no severity, nobody has
@@ -1124,3 +1125,41 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
 168. The replies of MCP keep the set in their IDs, also in a project with one set, while the loop
     tools leave it out there. An agent noticed the difference and no call failed over it. Both
     spellings are accepted, and the editor and the hosted service read the long one.
+169. A chat over ACP asks the person before a call that records a decision of theirs, i.e. one whose
+    arguments hold a `decision`, and before a graph write whose arguments it was not shown. The
+    freedom of decision 148 covered that too, so an agent could have written a decree in the name
+    of a person who never saw it. A fact with derived provenance stays free.
+170. Text that nobody asked for holds only other such text. A request for one page had to wait for
+    the alignment, the link levels, and the referring documents of text somebody else had left.
+171. What somebody asked for comes first, and no batch holds both. After the last of it `done` says
+    that the request is read and how much other text is left, and `beginNext` opens nothing. An
+    agent that somebody wakes for one page would otherwise go on with everything that is unread.
+172. A build started by hand reads the text of its start. What is saved afterwards is the next
+    build's, and the last line of the log counts it. A build can run for an hour beside somebody
+    who writes, and it would compile half of a page. The mode `auto` takes it in, because its
+    purpose is to follow.
+173. The lines of a fenced block are no sentences when a change asks for a part of its section. An
+    example of six lines made its section count as somebody else's long text. The mark on a part
+    still accounts for them, because it speaks for the section.
+174. A PlantUML block that the change drew is selected with the change. The compiler reads the block
+    as a section of its own, and nothing named it.
+175. `unread.call` names the text that the change implements when git does not hold the links. The
+    later call sees a change without them, so the text it promised was not in its selection.
+176. A refusal names every problem at once, up to `PROBLEMS_IN_REFUSAL`. The rule of the first one
+    stays the rule of the refusal, because agents and tests read it. What the gates find over the
+    whole changeset comes once nothing is missing, because they repeat it.
+177. The claims of a refused `done` that hold are kept, also when its writes were refused before
+    anything looked at them. The next `done` checks them again over what is staged by then. The
+    contract had promised that a refusal keeps everything else, and the reply asked for all claims
+    again.
+178. An entity does not wait for its own name. Its second refusal looked like a write that waits, so
+    the reply said nothing of it.
+179. A refused entity takes nothing from the claim of its section. The refusal asks for the entity
+    alone, and the agent that sent it alone lost its justification.
+180. A `repeated-call` says the reason of the refusal it repeats.
+181. `begin_goals` with the batch of an open one gives its opening again. An agent that lost the
+    reply had to release the batch to read it.
+182. `dismiss` takes an ID in both spellings, as every other tool does.
+183. Considered and not done: a stored section text without its last blank line. A section that gets
+    a neighbor below it changes its stored hash, which shows as one line in a commit and opens no
+    goal. Cutting the line would change the hash of nearly every stored section of every project.

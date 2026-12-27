@@ -520,6 +520,9 @@ The serving is a worker among workers, and says so:
   `batch`, the id `begin_goals` returned; a call without it is refused with
   `batch-required` listing the open ids. Several open batches let an agent's own
   subagents, which share its connection, work in parallel.
+- In a [conversation](#a-batch-in-a-conversation), `begin_goals` with the `batch` of one that is
+  open here answers with its opening again. `note` says that it was open and how many writes are
+  staged. An agent that had lost the reply once released its batch to read the opening again.
 - In `manual` mode a batch of the [generate stage](../compiler/control-plane.md#the-generate-release)
   that no release covers is refused with `awaiting-release`: the reply names
   the release that opens it (`jazyk release generate`, or the GUI). The board carries
@@ -533,6 +536,11 @@ The serving is a worker among workers, and says so:
   `batch` and `goals` opens the sections first, and a `batch` or `goals` still opens the
   backlog. An agent once started on six such reviews before it noticed that the text it had
   edited was waiting.
+- What somebody asked for comes first. `begin_goals` without `batch` and `goals` opens it before
+  the text nobody asked for, and [no batch holds both](../compiler/reconciler.md#batch-order).
+  After the last of it, `next` names no other batch and `beginNext` opens none: it says that the
+  text somebody asked for is read, and how many other changed sections `begin_goals` would open.
+  An agent that woke for a request then stops, and one that reads everything goes on.
 - `await_changes` and [`jazyk monitor`](./cli.md#changed-text-nobody-asked-for) wake an agent for
   work it did not start. In `manual` mode they wake it for changed text once somebody asks, and
   for the backlog once every section is read. What they say about changed text names
@@ -734,8 +742,8 @@ several are open. The compile lifecycle uses the following tools.
   that wait. It accepts final goal claims with the same
   `{goal, justification, evidence?}` shape and gates as `mark_goal_done`. An entry can name
   its goal as `id` too, because the lists of goals do. It checks
-  every inline claim before accepting the combined finish. A rejected claim or
-  batch gate leaves none of this call's claims or staged effects behind. Earlier
+  every inline claim before accepting the combined finish. A refusal names every problem at once
+  and [keeps the claims that hold](../compiler/sessions.md#commit). Earlier
   work remains available for repair. It runs the batch gates (every goal resolved or failed,
   coverage contract, stale anchors), commits atomically, writes the journal entry
   with `resolved_goals` and `opened_goals`, and re-derives the board. A gate failure
@@ -755,7 +763,8 @@ several are open. The compile lifecycle uses the following tools.
   beside the claim says that `abandon_goals` releases the batch untouched, since a
   session capped at a number of commits once found itself holding a batch it had not
   meant to take.
-- `beginNext` ends at convergence. The commit that reads the last changed section carries
+- `beginNext` ends with [what somebody asked for](#the-control-plane-over-mcp), and at
+  convergence. The commit that reads the last changed section carries
   the verdict, and claims nothing: `next` says that the graph reflects the documents, how
   many goals of the [backlog](../compiler/compilation.md#convergence) are open, and that
   `begin_goals` goes on with them. An agent told to compile once held twelve reviews that

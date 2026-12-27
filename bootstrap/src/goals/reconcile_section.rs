@@ -779,7 +779,7 @@ fn own_and_other(
     if !is_unread(store, &doc, &section) {
         return None;
     }
-    let unread = unread_sentences(store, &[], &doc, &section, "");
+    let unread = unread_sentences(store, &doc, &section);
     let (mut own, other): (Vec<_>, Vec<_>) = unread.into_iter().partition(|s| wrote.contains(s));
     own.retain(|s| !crate::trace::only_points(s) && !s.ends_with(':'));
     Some((own, other))
@@ -837,24 +837,32 @@ pub fn has_left(goal: &Goal) -> bool {
     lists.any(|list| list.as_array().is_some_and(|list| !list.is_empty()))
 }
 
-// The sentences of a section that no quote and no note accounts for.
-pub fn unread_sentences(
+// What a section states under its heading, and the lines of its fenced blocks.
+fn stated(rec: &Section) -> impl Iterator<Item = crate::md::Stated> {
+    let stated = crate::md::stated(crate::trace::own_text(rec)).into_iter();
+    stated.filter(|s| s.text.chars().any(char::is_alphanumeric))
+}
+
+// The sentences of a section that no quote accounts for.
+pub fn unread_sentences(store: &Store, doc: &str, section: &str) -> Vec<String> {
+    let rec = store.docs.get(doc).and_then(|d| d.sections.get(section));
+    let prose = rec.into_iter().flat_map(stated).filter(|s| !s.code);
+    let prose = prose.map(|s| s.text).collect();
+    unaccounted(store, &[], doc, section, "", prose)
+}
+
+// The same with the lines of its fenced blocks, also for what a batch staged and what its
+// note says.
+pub fn unread_text(
     store: &Store,
     staged: &[Op],
     doc: &str,
     section: &str,
     note: &str,
 ) -> Vec<String> {
-    let rec = store
-        .docs
-        .get(doc)
-        .and_then(|rec| rec.sections.get(section));
-    let stated = rec
-        .map(|rec| crate::md::stated(&rec.raw))
-        .unwrap_or_default();
-    let mut sentences: Vec<String> = stated.into_iter().map(|s| s.text).collect();
-    sentences.retain(|s| s.chars().any(char::is_alphanumeric));
-    unaccounted(store, staged, doc, section, note, sentences)
+    let rec = store.docs.get(doc).and_then(|d| d.sections.get(section));
+    let text = rec.into_iter().flat_map(stated).map(|s| s.text).collect();
+    unaccounted(store, staged, doc, section, note, text)
 }
 
 // Whether a section says something the graph can lack. It does not when somebody read it
@@ -911,18 +919,17 @@ fn section_news(store: &Store, doc: &str, section: &str, detail: Option<&Value>)
             return None;
         }
     }
-    let says = |s: &String| s.chars().any(char::is_alphanumeric);
-    let stated = || crate::md::stated(&rec.raw).into_iter().map(|s| s.text);
+    let stated = || stated(rec).map(|s| s.text);
     let mut sentences: Vec<String> = match read {
         Some(detail) => added_sentences(detail),
         None => stated().collect(),
     };
-    sentences.retain(says);
+    sentences.retain(|s| s.chars().any(char::is_alphanumeric));
     if !sentences.is_empty() {
         let quotes = recorded_quotes(store, doc, section);
         sentences.retain(|s| !quotes.iter().any(|q| store::text_contains(q, s)));
     }
-    let whole = stated().filter(says).all(|s| sentences.contains(&s));
+    let whole = stated().all(|s| sentences.contains(&s));
     Some(News { sentences, whole })
 }
 
@@ -1485,7 +1492,7 @@ impl GoalKind for ReconcileSection {
         out
     }
     fn ready(&self, goal: &Goal, board: &Board) -> Ready {
-        if board.aligning() {
+        if board.waits_for_placing(goal) {
             return Ready::Blocked("place-anchors goals decide the anchors first (tier 0)".into());
         }
         let doc = split_section_ref(&goal.target)
@@ -1497,21 +1504,12 @@ impl GoalKind for ReconcileSection {
                 doc
             ));
         }
-        if let Some(section) = board.blob_inputs.get(&doc) {
-            for referring in section {
-                if board.goals.iter().any(|g| {
-                    g.kind == "reconcile-section"
-                        && crate::model::split_section_ref(&g.target)
-                            .is_some_and(|(d, _)| &d == referring)
-                        && board.open(&g.id)
-                }) {
-                    return Ready::Blocked(format!(
-                        "referring document {referring} reconciles before its whole-file input"
-                    ));
-                }
-            }
+        if let Some(referring) = board.waits_for_referring(goal) {
+            return Ready::Blocked(format!(
+                "referring document {referring} reconciles before its whole-file input"
+            ));
         }
-        if let Some(level) = board.level_waiting(&doc) {
+        if let Some(level) = board.waits_for_level(goal) {
             return Ready::Blocked(format!(
                 "a first extraction: level {level} documents reconcile first"
             ));

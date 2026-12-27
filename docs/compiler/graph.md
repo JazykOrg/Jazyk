@@ -1193,7 +1193,8 @@ A [small batch](../frontends/mcp.md#a-small-batch) of a conversation holds at mo
 `SMALL_BATCH_SENTENCES` (40) new sentences, `SMALL_BATCH_SECTIONS` (12) sections, and
 `SMALL_BATCH_CHARS` (24000) characters. `READ_ALONG_SENTENCES` is 5, the other unread sentences up
 to which a change reads a section whole instead of
-[a part of it](./goals/reconcile-section.md#a-part-of-a-section).
+[a part of it](./goals/reconcile-section.md#a-part-of-a-section). `PROBLEMS_IN_REFUSAL` is 12, the
+problems that a refused [`done`](./sessions.md#commit) names one by one.
 
 So are the sizes of a [trace](./trace.md#trace-tool) reply: `TRACE_SECTIONS` and
 `TRACE_FILES` are 20, `TRACE_MATCHES` is 8, the sections of one

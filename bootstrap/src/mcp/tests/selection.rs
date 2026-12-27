@@ -196,6 +196,33 @@ fn a_short_section_is_read_whole() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// The lines of an example are no sentences, so they do not make a section long. Neither does
+// a heading. Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
+#[test]
+fn fenced_lines_do_not_make_a_section_long() {
+    let lines: String = (0..9).map(|n| format!("item_{n}: {n}\n")).collect();
+    let block = format!("{SUMS}\n\n```yaml\n{lines}```");
+    let others = crate::limits::READ_ALONG_SENTENCES;
+    for (doc, others, whole) in [("shop.md", others, true), ("shop.md", others + 1, false)] {
+        let (dir, _, server) = manual("select-fenced");
+        let more: String = (1..others)
+            .map(|n| format!(" The Cart has rule {n}."))
+            .collect();
+        let write = |end: &str| {
+            let text = SHOP.replace("its items.", &format!("its items.{more}{end}"));
+            crate::vfs::write(dir.join("docs").join(doc), text).unwrap();
+        };
+        write("");
+        call(&server, "trace", json!({}));
+        write(&format!(" {block}"));
+        let v = call(&server, "begin_goals", json!({"select": ["change"]}));
+        let asked = v["instructions"].as_str().unwrap();
+        assert_eq!(asked.contains("A part:"), !whole, "{asked}");
+        assert_eq!(asked.contains("item_3: 3"), whole, "{asked}");
+        crate::vfs::remove_dir_all(dir).unwrap();
+    }
+}
+
 // The sections that nobody has read, on the whole board.
 fn unread(server: &McpServer) -> Value {
     let v = call(server, "goals", json!({"select": []}));

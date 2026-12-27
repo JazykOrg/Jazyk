@@ -4,7 +4,7 @@ use super::change::{sentence_hash, Place};
 use super::items::place;
 use super::report::listed;
 use super::resolve::{relative, Reject};
-use super::world::World;
+use super::world::{Doc, World};
 use super::TEXT;
 use crate::selection::{self, Item};
 use std::collections::BTreeMap;
@@ -40,11 +40,29 @@ impl World {
         }])
     }
 
+    // The PlantUML blocks of a section that it did not hold before.
+    fn new_diagrams(&self, (doc, section): &Place, before: Option<&Doc>) -> Vec<Item> {
+        let part = self.docs.get(doc).and_then(|d| d.part(section));
+        let stood = |hash: &String| {
+            let mut parts = before.iter().flat_map(|d| &d.parts);
+            parts.any(|part| part.diagrams.values().any(|was| was == hash))
+        };
+        let blocks = part.iter().flat_map(|part| &part.diagrams);
+        let new = blocks.filter(|(_, hash)| !stood(hash));
+        new.map(|(at, _)| Item::alone(doc, at)).collect()
+    }
+
     // What the change itself wrote or implemented, and the places it took text away from.
     // What stands under them is somebody else's, and so is the rest of a section that nobody
     // has read: each item names its sentences. Without git a sync ends the change before its
     // text is compiled, so what it left unread is here too.
     pub fn changed(&self) -> Vec<Item> {
+        let own = self.change.own_sections();
+        let own = own.flat_map(|at| self.new_diagrams(at, self.change.found(&at.0)));
+        let implemented = self.implemented_text();
+        let implemented =
+            implemented.flat_map(|(at, _)| self.new_diagrams(at, self.change.old(&at.0)));
+        let diagrams: Vec<Item> = own.chain(implemented).collect();
         let mut wrote: BTreeMap<Place, Vec<String>> = BTreeMap::new();
         let mut add = |at: &Place, sentences: &[String]| {
             let known = wrote.entry(at.clone()).or_default();
@@ -81,7 +99,7 @@ impl World {
         });
         let gone = self.change.own_dropped().filter_map(|s| s.split_once('#'));
         let gone = gone.map(|(doc, section)| Item::alone(doc, section));
-        sections.chain(gone).collect()
+        sections.chain(gone).chain(diagrams).collect()
     }
 
     // Why the change selects nothing, and how to name text that belongs to the work.

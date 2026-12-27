@@ -218,6 +218,10 @@ struct OpenBatch {
     #[serde(default)]
     waiting: Vec<staging::Kept>,
     rounds: u32,
+    // The reply that opened it, for an agent that lost it.
+    // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+    #[serde(default)]
+    opening: Value,
 }
 
 // The compilation lifecycle: served beside the catalog, implemented on the server

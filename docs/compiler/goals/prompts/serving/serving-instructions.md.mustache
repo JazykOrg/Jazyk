@@ -75,6 +75,9 @@ saves it. You read it yourself, so no other model runs and nobody has to approve
 by its id from goals (batch), ready goals that one batch holds (goals), or the next ready batch. With
 several batches open, a call names its batch.
 
+<!-- batch-again -->
+This batch is open here already, with {{{staged}}} staged write(s). This is its opening again.
+
 <!-- done-description -->
 Save the open batch in one commit. edits holds what you read, one entry per section: coverage,
 entities, requirements, and a justification. A mistake comes back with its repair, and the other writes
@@ -100,9 +103,9 @@ The writes under waiting name an entity that is not there yet. They are kept: se
 under that name or with it as an alias, and they go in as you sent them.
 
 <!-- done-edits-waiting -->
-Writes you sent earlier still wait for an entity: {{{waiting}}}. Nothing was committed and no claim
-under goals was taken. Call done again with that entity, under this name or with it as an alias, and
-they go in as you sent them. With leaveOut: true the batch commits without them.
+Writes you sent earlier still wait for an entity: {{{waiting}}}. Nothing was committed, and the
+claims under goals are kept. Call done again with that entity, under this name or with it as an
+alias, and they go in as you sent them. With leaveOut: true the batch commits without them.
 
 <!-- done-leave-out -->
 Commit without the writes that still wait for an entity.
@@ -111,16 +114,16 @@ Commit without the writes that still wait for an entity.
 Refused writes: {{{count}}}, staged: {{{staged}}}. Nothing was committed yet. Call done again with
 only the refused ones, repaired.
 
-<!-- done-goals-again -->
-Send goals again too: no claim in them was taken.
+<!-- done-claims-kept -->
+The claims that are not named here are kept: send only what changes.
 
 <!-- part-unrecorded -->
 no fact quotes these sentences of your change. When one of them states something, record it with
 upsert_requirement. Otherwise nothing is missing
 
 <!-- part-mark -->
-the mark is left out: {{{count}}} other sentence(s) of this section are unread, and they are no work of
-yours
+the mark is left out: {{{count}}} other sentence(s) or fenced line(s) of this section are unread, and
+they are no work of yours
 
 <!-- stage-section-fields -->
 an entry for a section holds {{{known}}}; it does not know {{{unknown}}}. One write of its own is
@@ -265,6 +268,10 @@ batches {{{batches}}} are open in this session: name the one a call works on as 
 
 <!-- batches-held -->
 Every goal that is ready is already open in this session, in {{{batches}}}. Finish that work with done, or drop it with abandon_goals.
+
+<!-- asked-text-read -->
+the text that somebody asked for is read. {{{count}}} other changed section(s) are not in the graph,
+and nobody asked for them. begin_goals opens them if your task is to read everything
 
 <!-- no-batch-ready -->
 no goal is ready; goals lists the board with blockedBy per goal

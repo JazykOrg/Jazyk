@@ -189,7 +189,8 @@ impl Staging {
     }
 
     // The entity a refused write waits for: one that was refused itself and is not there yet.
-    // What names an entity that waits waits for the same one.
+    // What names an entity that waits waits for the same one. An entity does not wait for its
+    // own name, so its refusal is told each time.
     fn awaited(
         &mut self,
         session: &ToolSession,
@@ -200,8 +201,12 @@ impl Staging {
         if why.rule != "unknown-id" {
             return None;
         }
+        let mut named = arguments.clone();
+        if let Some(fields) = named.as_object_mut().filter(|_| tool == "upsert_entity") {
+            fields.retain(|field, _| !["name", "aliases"].contains(&field.as_str()));
+        }
         let missing = |(names, entity): &&([String; 2], String)| {
-            uses(arguments, names) && !session.knows_entity(entity)
+            uses(&named, names) && !session.knows_entity(entity)
         };
         let entity = self.missing.iter().find(missing)?.1.clone();
         if let Some(name) = arguments["name"].as_str() {
@@ -259,7 +264,8 @@ impl Staging {
     }
 
     // Everything one section states. The claim of its goal comes after the other entries, and
-    // waits while a part of it does. The answer is whether nothing of it was refused.
+    // waits while a part of it does. The answer is whether the claim still stands: an entity
+    // that was refused takes nothing from it.
     // Mirrors docs/compiler/tools.md#an-entry-for-a-section.
     fn section(
         &mut self,
@@ -336,9 +342,10 @@ impl Staging {
                 }
             }
         }
-        let whole = self.rejected.len() == refused;
+        let mut lost = self.rejected[refused..].iter();
+        let stands = lost.all(|refusal| refusal["tool"] == "upsert_entity");
         let why = entry["justification"].as_str().map_or("", str::trim);
-        let why = Some(why).filter(|why| whole && !why.is_empty());
+        let why = Some(why).filter(|why| stands && !why.is_empty());
         let claims = why.filter(|_| waits.is_empty() && !rest);
         if let Some(why) = claims {
             self.claims.push(Claim {
@@ -355,7 +362,7 @@ impl Staging {
         if claims.is_some() || self.accepted > accepted {
             self.results.push(result);
         }
-        whole
+        stands
     }
 
     // The claims come after every write of the call, so an entry can rest on a later one.

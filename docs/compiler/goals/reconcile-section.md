@@ -159,12 +159,16 @@ sections, and it had to record 30 requirements before its change was compiled.
 - A sentence that only points elsewhere or leads to a list is not asked for. Neither is one that a
   recorded quote holds whole.
 - The goal needs no coverage mark. A mark that comes anyway is left out with a note, unless every
-  sentence of the section is accounted for.
+  sentence and every fenced line of the section is accounted for.
 - A sentence without a fact does not hold the [gate](#gate). The reply of `done` names it once under
   `unrecorded`, because only the agent can say whether it states something. Nobody asks for it
   again while this change lasts.
 - The commit leaves the section unread, for a compile of the whole section. Failing such a goal
   leaves no failure behind.
+- The lines of a fenced block are no sentences here. They are neither asked for nor counted, and
+  they wait for a compile of the whole section. A PlantUML block is
+  [a section of its own](../parsing.md#section-tree), so one that the change wrote is asked for
+  beside the sentences.
 - A section in which at most five other sentences are unread (`READ_ALONG_SENTENCES`) is read
   whole and gets its mark. Reading these costs less than coming back for them. An agent that had
   implemented a whole short section was once asked for a part of it. The sessions of a build read
@@ -483,7 +487,9 @@ Invalid blob coverage is rejected before staging, so a failed goal can be saved
 without retaining an unsupported coverage claim. An explicitly failed goal may
 finish without marking its sections. Its failure remains visible and blocks
 convergence. Staged coverage claims still pass their normal validation.
-The blob follows prose documents in ingest order and waits for referring documents. Its coverage is invalidated when its bytes
+The blob follows prose documents in ingest order and waits for referring documents, by the
+rules of [readiness](../reconciler.md#readiness): neither for one outside the selection nor, when
+somebody asked for the blob, for one nobody asked for. Its coverage is invalidated when its bytes
 or referring section context changes. A `non-normative` mark requires a specific
 reason and is rejected while a requirement references the input. Delivery remains
 [referenced-asset generation](../../consumers/gen.md#referenced-assets).

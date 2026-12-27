@@ -218,6 +218,8 @@ an entity off a requirement hold in a batch as well.
 `dismiss({id, reason})` records that a follow-up is accepted as it is, or that somebody
 acted on an answer. It leaves the lists and the counts.
 
+- `id` is the id of any reply. The graph tools write the document set into theirs, as in
+  `diag:ds_main::question-04db`, and both spellings name the same follow-up.
 - The decision is a file under `graph/decisions/dismissed/`, with the reason and a hash of
   what the follow-up was about. When that changes, the follow-up returns. The file is
   committed with the change, as the tool and the command say.
@@ -277,7 +279,7 @@ answers:
     answer: No, a cancelled event is silent.
     do: bring the text and the code in line with the answer, then dismiss this id. Where a person owns the document, a suggestion is enough for the text
 background:
-  note: left for the compiler, which runs when somebody starts it and also looks for contradictions; nothing for you to do
+  note: left for the compiler, which also looks for contradictions. Your change does not wait for it. When the user asked for it, begin_goals goes on with it
   unextracted: 2
   judgment: 11
 elsewhere: 4

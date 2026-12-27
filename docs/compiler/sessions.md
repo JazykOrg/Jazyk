@@ -345,7 +345,8 @@ session spend its budget on it:
 - The second identical call answers as usual, with a `repeat` field on the result saying
   the answer is unchanged and to act on it.
 - The third is refused with a `repeated-call` error naming the tool and the way forward:
-  act on the answer already given, or finish with `done`. Before refusing, a read
+  act on the answer already given, or finish with `done`. When that answer was a refusal,
+  the error says its reason again. Before refusing, a read
   without side effects answers again and any other call checks whether a mutation was
   staged or committed since its last answer: a moved state is no repeat.
 - A repeat whose answer differs from the previous one is no repeat: the state moved
@@ -571,8 +572,21 @@ Calling `done({summary, goals?, checkpoint?})` runs the batch gates. `goals` is 
 `{goal, justification, evidence?}` claims, validated by the same code as
 `mark_goal_done`. A session can claim its final resolutions and request commit in
 one call. Earlier claims can still use `mark_goal_done` when later work depends on
-their result. A refused inline claim or batch gate rolls back this call's claims
-and staged effects, leaving earlier work intact for repair.
+their result.
+
+A refusal names every problem it found, each with its repair: every claim that does not hold,
+every goal without an outcome, and whatever else the batch lacks. An agent that learned of one
+problem at a time called `done` again for each of them. What the gates find over the whole
+changeset comes once nothing is missing, because they would repeat it. `PROBLEMS_IN_REFUSAL`
+([registry constant](./graph.md#budgets-and-thresholds)) caps the list, and the refusal counts
+the rest.
+
+A refused `done` records no outcome and leaves nothing staged. Earlier work stays for repair. The
+claims that hold are kept with the batch, so the next `done` needs only the ones that change:
+
+- A kept claim is checked again over the changeset as it is then, and named when it no longer holds.
+- A new claim for the same goal replaces it. An outcome that another call recorded stands before it.
+- The implicit end of a session takes no kept claim.
 
 The batch gates check:
 

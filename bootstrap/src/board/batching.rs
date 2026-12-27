@@ -161,9 +161,10 @@ impl Board {
             std::cmp::Reverse(if by_age { self.age(&g.id) } else { 0 })
         };
         let executor = |g: &Goal| proj.executors.resolve(&g.kind, &g.class).map(String::from);
-        // Group key: class, tier, executor, kind. GC goals sit after the compile tiers,
-        // mandatory before optional.
-        let mut groups: BTreeMap<(u8, u8, Option<String>, String), Vec<&Goal>> = BTreeMap::new();
+        // Group key: class, tier, executor, kind, and whether nobody asked for the text. GC
+        // goals sit after the compile tiers, mandatory before optional.
+        type Key = (u8, u8, Option<String>, String, bool);
+        let mut groups: BTreeMap<Key, Vec<&Goal>> = BTreeMap::new();
         for g in ready {
             let key = match Class::parse(&g.class) {
                 Class::Compile => (0, goals::tier(&g.kind).unwrap_or(9), executor(g)),
@@ -179,6 +180,7 @@ impl Board {
                     } else {
                         g.kind.clone()
                     },
+                    self.unasked.contains(&g.id),
                 ))
                 .or_default()
                 .push(g);
@@ -217,7 +219,7 @@ impl Board {
                 .saturating_sub(skills_size(names))
                 .max(6_000)
         };
-        for ((class, tier, exec, _kind), members) in groups {
+        for ((class, tier, exec, _kind, _unasked), members) in groups {
             let mut localities = self.localities(store, &members);
             localities.sort_by_cached_key(|(label, ids)| {
                 let goals = || ids.iter().filter_map(|id| self.goal(id));
@@ -350,9 +352,10 @@ impl Board {
             }
             flush(&mut current, &mut skills, &mut label, &mut batches);
         }
-        // Compile tiers first, then GC with mandatory batches before optional ones;
-        // within a tier the newest evidence first, then batches holding parked goals,
-        // then document level and path. Mirrors docs/compiler/reconciler.md#batch-order.
+        // Compile tiers first, then GC with mandatory batches before optional ones; text
+        // somebody asked for before the rest of the text; within a tier the newest evidence
+        // first, then batches holding parked goals, then document level and path.
+        // Mirrors docs/compiler/reconciler.md#batch-order.
         let rank = |b: &Batch| {
             let newest = b
                 .goals
@@ -382,8 +385,10 @@ impl Board {
                 .filter_map(|id| self.goal(id))
                 .filter_map(&generate_rank)
                 .min();
+            let extracts = b.tier.is_some_and(|tier| tier < 2);
             (
                 matches!(b.class, Class::Gc),
+                (!extracts, self.is_unasked(b)),
                 b.tier.unwrap_or(0),
                 optional,
                 newest,
@@ -428,6 +433,11 @@ impl Board {
         batches
     }
 
+    // Whether a batch reads text that nobody asked for.
+    pub(crate) fn is_unasked(&self, batch: &Batch) -> bool {
+        batch.goals.iter().any(|id| self.unasked.contains(id))
+    }
+
     // Makes one batch of the next ones as long as they are small together. `held` are the
     // goals a caller has open already. Mirrors docs/frontends/mcp.md#one-batch-for-an-edit.
     pub(crate) fn join_small(&mut self, store: &Store, held: &BTreeSet<String>) {
@@ -451,7 +461,9 @@ impl Board {
         let mut end = at + 1;
         while let Some(next) = self.batches.get(end) {
             let more = of(next);
-            let apart = more.len() < next.goals.len() || next.executor != first.executor;
+            let apart = more.len() < next.goals.len()
+                || next.executor != first.executor
+                || self.is_unasked(next) != self.is_unasked(first);
             goals.extend(more);
             if apart || !crate::session::joins(store, &goals) {
                 break;

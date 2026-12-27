@@ -62,7 +62,9 @@ A compile release is that request. It is for a person who wants an attached agen
 now. It maps each document to its current content hash in `released.compile`, or, with a
 [selection](./compilation.md#selected-builds), the selected sections to theirs in
 `released.sections`, and every watcher wakes on it. Text that changes afterwards is a new change
-that nobody asked for yet. A dual write carries the request with it: when `released.compile` maps
+that nobody asked for yet. An agent that wakes for the request
+[reads what was asked for first](../frontends/mcp.md#the-control-plane-over-mcp) and is told when
+that is done. A dual write carries the request with it: when `released.compile` maps
 the document to its hash before the write, the write maps it to the hash after, since the commit
 absorbed the new text and nothing in it waits to be read. What is asked for already stays asked
 for when a later request names another part.

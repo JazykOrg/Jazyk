@@ -12,7 +12,8 @@ Ground the verdict in the quotes as much as in the statements: the quote is the 
 Decide exactly one verdict, as the judgment skill defines them.
 
 Duplicate: the same obligation reworded. Merge the requirements with
-merge_requirements, preserving every source location and redirecting the loser.
+merge_requirements({keep, absorb, reason}), preserving every source location and
+redirecting the loser.
 Reconcile criteria, edges and transitions. Repetition across documents is
 another source location on the same obligation.
 

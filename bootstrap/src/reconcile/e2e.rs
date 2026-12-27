@@ -2452,6 +2452,80 @@ fn a_selected_build_runs_only_its_selection_and_takes_a_widening() {
     assert!(report.converged(), "verdict: {}", report.verdict);
 }
 
+// A document can be half written while a build runs. A build started by hand leaves what is
+// saved after it to the next one and reads the rest of the document. One in `auto` mode takes
+// it in. Mirrors docs/compiler/compilation.md#a-build.
+#[test]
+fn a_build_started_by_hand_leaves_what_is_saved_after_it() {
+    // Saves the document while the first session runs.
+    struct Saving<'a> {
+        inner: ScriptedRunner,
+        save: Mutex<Option<Box<dyn FnOnce() + Send + 'a>>>,
+    }
+    impl SessionRunner for Saving<'_> {
+        fn agent_name(&self) -> String {
+            self.inner.agent_name()
+        }
+        fn set_build_token(&self, token: Option<String>) {
+            self.inner.set_build_token(token);
+        }
+        fn run_item(&self, batch: &BatchRun, trace: &Trace) -> SessionReport {
+            let report = self.inner.run_item(batch, trace);
+            if let Some(save) = self.save.lock().unwrap().take() {
+                save();
+            }
+            report
+        }
+        fn ask(&self, s: &str, u: &str, l: &str, st: &str) -> Result<String, String> {
+            self.inner.ask(s, u, l, st)
+        }
+        fn ask_traced(
+            &self,
+            s: &str,
+            u: &str,
+            l: &str,
+            st: &str,
+            t: Option<&Trace>,
+        ) -> Result<String, String> {
+            self.inner.ask_traced(s, u, l, st, t)
+        }
+    }
+    for mode in ["manual", "auto"] {
+        let (dir, project) = two_roots(&format!("saved-meanwhile-{mode}"));
+        let catalog = dir.join("docs/catalog.md");
+        let text = "# Catalog\n\nThe Catalog lists every Product.\n\n## Prices\n\nA Product has a Price.\n";
+        std::fs::write(&catalog, text).unwrap();
+        let mut control = crate::control::Control::load(&project, &project.out);
+        control.compile = mode.into();
+        control.save(&project.out);
+        let runner = Saving {
+            inner: ScriptedRunner::new(&project),
+            save: Mutex::new(Some(Box::new(|| {
+                let text = std::fs::read_to_string(&catalog).unwrap();
+                std::fs::write(
+                    &catalog,
+                    format!("{text}\n## Stock\n\nA Product has a St\n"),
+                )
+                .unwrap();
+            }))),
+        };
+        let (report, events) = build(&project, &runner);
+        let store = Store::load(&project.out);
+        let read = |section: &str| store.docs["docs/catalog.md"].coverage.contains_key(section);
+        assert!(read("/catalog") && read("/catalog/prices"), "{mode}");
+        assert_eq!(read("/catalog/stock"), mode == "auto", "{mode}");
+        let said = |ev: &TraceEvent| format!("{ev:?}").contains("1 section(s) changed after");
+        assert_eq!(events.iter().any(said), mode == "manual", "{events:?}");
+        assert_eq!(report.converged(), mode == "auto", "{}", report.verdict);
+        // The next one reads it.
+        if mode == "manual" {
+            let (report, _) = build(&project, &runner.inner);
+            assert!(report.converged(), "{}", report.verdict);
+        }
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+}
+
 // The selected board lists only the goals in the selection, counts the rest, and
 // resolves a line range to the sections it overlaps.
 #[test]

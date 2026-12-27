@@ -408,6 +408,8 @@ impl McpServer {
                     "reviewScope is an exclusive selector; full may be a boolean",
                 );
             }
+        } else if let Some(again) = args["batch"].as_str().and_then(|id| self.opening_of(id)) {
+            return again;
         } else if let Some(o) = self.open.lock().unwrap().as_ref() {
             return json!({"error": {"rule": "batch-open", "message": format!(
                 "batch `{}` is already open with {} staged mutation(s); done or abandon_goals first",
@@ -796,6 +798,10 @@ impl McpServer {
             session,
             waiting: Vec::new(),
             rounds: 0,
+            opening: match conversation {
+                true => reply.clone(),
+                false => Value::Null,
+            },
         };
         if let Some(review) = review {
             let work_lock = match crate::open_work::Lock::acquire(&self.out) {
@@ -853,6 +859,25 @@ impl McpServer {
         delivered.skills.extend(delivered_skills);
         delivered.kinds.extend(delivered_kinds);
         reply
+    }
+
+    // The opening of a batch that is open here already, which becomes the active one.
+    // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+    fn opening_of(&self, id: &str) -> Option<Value> {
+        let mut open = self.open.lock().unwrap();
+        let mut parked = self.parked.lock().unwrap();
+        if let Some(batch) = parked.remove(id) {
+            if let Some(active) = open.replace(batch) {
+                parked.insert(active.id.clone(), active);
+            }
+        }
+        let batch = open
+            .as_ref()
+            .filter(|o| o.id == id && !o.opening.is_null())?;
+        let mut again = batch.opening.clone();
+        let staged = batch.session.staged.len().to_string();
+        again["note"] = json!(SERVING.fill("batch-again", &[("staged", &staged)]));
+        Some(again)
     }
 
     fn note_opening(&self, batch: &str) {
@@ -927,10 +952,12 @@ impl McpServer {
         if let Some(staged) = staged.as_mut() {
             let refused = staged["rejected"].as_array().map_or(0, Vec::len);
             if !staged["error"].is_null() {
+                o.session.keep_claims(&arguments["goals"]);
                 *open = Some(o);
                 return staged.take();
             }
             if refused > 0 {
+                let claims_kept = o.session.keep_claims(&arguments["goals"]);
                 *open = Some(o);
                 let fields = [
                     ("count", refused.to_string()),
@@ -940,8 +967,8 @@ impl McpServer {
                     .each_ref()
                     .map(|(name, value)| (*name, value.as_str()));
                 let mut why = SERVING.fill("done-edits-refused", &fields);
-                if arguments["goals"].as_array().is_some_and(|g| !g.is_empty()) {
-                    why = format!("{why} {}", SERVING.get("done-goals-again"));
+                if claims_kept {
+                    why = format!("{why} {}", SERVING.get("done-claims-kept"));
                 }
                 return json!({
                     "error": {"rule": "edits-refused", "message": why},
@@ -959,6 +986,7 @@ impl McpServer {
                 if let Some(staged) = staged.as_object_mut() {
                     staged.remove("note");
                 }
+                o.session.keep_claims(&arguments["goals"]);
                 *open = Some(o);
                 return json!({
                     "error": {"rule": "edits-waiting", "message": why},
@@ -979,6 +1007,9 @@ impl McpServer {
         }
         let batch_id = o.id.clone();
         let read_sections = o.goals.iter().any(|g| crate::goals::is_extraction(&g.kind));
+        let control = crate::control::Control::load(&self.current_project(), &self.out);
+        let is_asked = |goal| crate::board::Board::is_asked(&o.session.snapshot, &control, goal);
+        let asked = o.goals.iter().any(is_asked);
         let mut post_commit_board = None;
         let reuse_pair_scoring = o.session.staged.is_empty()
             && !o.goals.is_empty()
@@ -1189,12 +1220,13 @@ impl McpServer {
             // The checks can surface new work (rare); name its first batch, never the
             // whole board (a novel's board of 205 bind goals once came back as a
             // 508k-character reply the agent could not read).
-            reply["next"] = self.batch_after(&board2);
+            reply["next"] = self.batch_after(&board2, asked);
             return reply;
         }
         // beginNext claims the next ready batch in the same call, saving a round
         // trip per batch. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
-        if params["arguments"]["beginNext"].as_bool() == Some(true) {
+        let goes_on = self.request_read(&board, asked).is_none();
+        if params["arguments"]["beginNext"].as_bool() == Some(true) && goes_on {
             let began = self.open_next(&json!({"arguments": {}}), true);
             if began["error"].is_null() {
                 reply["began"] = began;
@@ -1207,12 +1239,29 @@ impl McpServer {
         // `next` names the next ready batch by id with its goals, never the whole
         // board: a board reply carries every open goal with its contract paragraph
         // and once ran to 169k characters. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
-        reply["next"] = self.batch_after(&board);
+        reply["next"] = self.batch_after(&board, asked);
         reply
     }
 
+    // What `done` says once the text that somebody `asked` for is read and other text is not.
+    // Who reads everything goes on with it, and nobody else has to.
+    // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+    fn request_read(&self, board: &crate::board::Board, asked: bool) -> Option<String> {
+        let next = board.next_batch(&self.held_goals()).filter(|_| asked)?;
+        let count = board.unasked.len().to_string();
+        let told = || SERVING.fill("asked-text-read", &[("count", &count)]);
+        board.is_unasked(next).then(told)
+    }
+
     // What `done` says about the work after it.
-    fn batch_after(&self, board: &crate::board::Board) -> Value {
+    fn batch_after(&self, board: &crate::board::Board, asked: bool) -> Value {
+        let said = |note: String| match self.conversational_graph_writer() {
+            true => json!(note),
+            false => json!({"note": note}),
+        };
+        if let Some(note) = self.request_read(board, asked) {
+            return said(note);
+        }
         match board.next_batch(&self.held_goals()) {
             Some(b) => {
                 let mut v = board.batch_json(b);
@@ -1222,11 +1271,7 @@ impl McpServer {
             None => {
                 let held = self.holds_all(board).then(|| self.batches_held());
                 let waits = held.or_else(|| board.selection_read());
-                let note = waits.unwrap_or_else(|| SERVING.get("no-batch-ready").to_string());
-                match self.conversational_graph_writer() {
-                    true => json!(note),
-                    false => json!({"note": note}),
-                }
+                said(waits.unwrap_or_else(|| SERVING.get("no-batch-ready").to_string()))
             }
         }
     }

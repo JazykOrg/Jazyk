@@ -1015,7 +1015,7 @@ is `2`.
 whole project's. A path lists the ones about that document, file, or folder. Answers of a
 person that wait for an agent follow the list, wherever they stand. Questions and proposals
 that wait for a person get a line of their own. So does what the compiler has left, e.g.
-`left for the compiler, nothing for you to do: 2 sections to extract, 1 outdated fact`
+`left for the compiler, no part of this change: 2 sections to extract, 1 outdated fact`
 ([background](../compiler/follow-ups.md#background)), and what the change itself left unread, as
 in [`jazyk sync`](#jazyk-sync). Exit `0` whatever it finds.
 With `--strict` it is the gate of a change ([strict check](#strict-check)). A list that a

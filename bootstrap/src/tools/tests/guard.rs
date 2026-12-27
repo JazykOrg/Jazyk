@@ -101,10 +101,13 @@ fn repeated_call_guard_follows_state_not_raw_arguments() {
     // With nothing moved, the third call is refused.
     let args = json!({"id": "ent:ghost", "reason": "unused"});
     t.dispatch("delete_entity", &args).unwrap_err();
-    t.dispatch("delete_entity", &args).unwrap_err();
-    assert_eq!(
-        t.dispatch("delete_entity", &args).unwrap_err().rule,
-        "repeated-call"
+    let refusal = t.dispatch("delete_entity", &args).unwrap_err();
+    let repeated = t.dispatch("delete_entity", &args).unwrap_err();
+    assert_eq!(repeated.rule, "repeated-call");
+    assert!(
+        repeated.message.contains(&refusal.message),
+        "{}",
+        repeated.message
     );
     // A commit between per-call sessions moves the state as well.
     let args = json!({"id": "ent:phantom", "reason": "unused"});

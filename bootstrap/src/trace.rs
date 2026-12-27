@@ -45,6 +45,7 @@ pub use settled::{linked_paths, settled, Linked, Settled};
 pub use surface::{surface, Mark, ShownComponent, ShownLink, Spot, Surface};
 pub use sync::{sync, wrote};
 pub use unread::remember_read;
+pub(crate) use world::own_text;
 pub use world::{At, Refusal, World};
 
 // Every sentence the trace says to an agent. Mirrors

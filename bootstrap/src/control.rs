@@ -174,6 +174,17 @@ fn as_written(proj: &Project, out: &Path) -> crate::store::Store {
     store
 }
 
+// Every section as a store holds it counts as asked for. An edit of a document then leaves
+// its other sections asked for.
+// Mirrors docs/compiler/compilation.md#a-build.
+pub(crate) fn ask_for_sections(released: &mut Released, store: &crate::store::Store) {
+    let sections = store.docs.iter().flat_map(|(doc, rec)| {
+        let sections = rec.sections.iter();
+        sections.map(move |(section, text)| (format!("{doc}#{section}"), text.hash.clone()))
+    });
+    released.sections.extend(sections);
+}
+
 fn ask_for_all(released: &mut Released, proj: &Project) {
     released.compile = current_doc_hashes(proj);
     released.sections.clear();

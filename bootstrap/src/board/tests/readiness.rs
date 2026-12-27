@@ -308,6 +308,83 @@ fn text_nobody_asked_for_holds_no_later_goal() {
     assert!(!b.is_ready(REVIEW_ORDER));
 }
 
+// What somebody asked for starts, whatever text nobody asked for: an earlier level, an open
+// placement, or a document that refers to an input.
+// Mirrors docs/compiler/reconciler.md#tiers.
+#[test]
+fn text_somebody_asked_for_waits_for_no_other_text() {
+    let board = |s: &Store, asked: &[&str]| {
+        let mut control = Control {
+            compile: "manual".into(),
+            ..control_auto()
+        };
+        for doc in asked {
+            let text = s.docs[*doc].content_hash.clone();
+            control.released.compile.insert(doc.to_string(), text);
+        }
+        Board::derive(s, &project_for(s), &control)
+    };
+    let mut s = Store::default();
+    s.status.generation = 1;
+    add_doc(&mut s, "a.md", "# A\n\nAlpha holds Beta.\n");
+    add_doc(&mut s, "b.md", "# B\n\nBeta moves.\n");
+    let (a, b) = ("g:reconcile-section:a.md#/a", "g:reconcile-section:b.md#/b");
+    assert!(!board(&s, &[]).is_ready(b) && !board(&s, &["a.md", "b.md"]).is_ready(b));
+    let now = board(&s, &["b.md"]);
+    let due: Vec<&str> = now.due_goals().iter().map(|g| g.id.as_str()).collect();
+    assert_eq!(due, [b]);
+    // The rest of the text is there for whoever reads everything, after it.
+    let batches: Vec<&Vec<String>> = now.batches.iter().map(|b| &b.goals).collect();
+    assert_eq!(batches, [&vec![b.to_string()], &vec![a.into()]]);
+
+    let mut s = read_store();
+    edited(&mut s, "orders.md#/orders/holds", 5);
+    let quote = "A product has a price.";
+    s.status.alignment.push(crate::model::DocAlignment {
+        doc: "catalog.md".into(),
+        changes: vec![],
+        proposals: vec![crate::model::AnchorProposal {
+            anchor: "ent:product".into(),
+            from: "catalog.md#/catalog".into(),
+            quote: quote.into(),
+            excerpt: quote.into(),
+            candidates: vec![crate::model::AnchorCandidate {
+                section: "catalog.md#/catalog".into(),
+                similarity: 0.8,
+                quote_locates: false,
+                nearest: None,
+                excerpt: "Every product has one price.".into(),
+            }],
+        }],
+    });
+    let pending = store::CHANGE_ALIGNMENT_PENDING;
+    record(&mut s, 5, pending, "catalog.md", "alignment", json!({}));
+    let placing = "g:place-anchors:catalog.md";
+    assert!(!board(&s, &[]).is_ready(HOLDS));
+    assert!(!board(&s, &["catalog.md", "orders.md"]).is_ready(HOLDS));
+    let now = board(&s, &["orders.md"]);
+    assert!(now.is_ready(HOLDS) && now.is_ready(placing));
+    let first: Vec<&String> = now.batches.iter().filter_map(|b| b.goals.first()).collect();
+    assert_eq!(first[..2], [HOLDS, placing], "a placement comes after it");
+
+    let mut s = read_store();
+    edited(&mut s, "orders.md#/orders/holds", 5);
+    add_doc(&mut s, "map.png", "bytes");
+    let input = s.docs.get_mut("map.png").unwrap().sections.get_mut("/");
+    let input = input.expect("the text before the first heading");
+    input.kind = "blob".into();
+    input.raw = json!({"references": [{"doc": "orders.md"}]}).to_string();
+    let map = "g:reconcile-section:map.png#/";
+    assert!(!board(&s, &[]).is_ready(map) && !board(&s, &["orders.md"]).is_ready(map));
+    let now = board(&s, &["map.png"]);
+    assert!(now.is_ready(map), "{:?}", now.readiness[map]);
+    // A selection reads the input alone as well.
+    let only = crate::selection::Item::whole("map.png");
+    let _selected = crate::selection::enter(crate::selection::Handle::new(Some(vec![only])));
+    let now = derive(&s);
+    assert!(now.is_ready(map), "{:?}", now.readiness[map]);
+}
+
 // Mirrors docs/compiler/reconciler.md#link-levels.
 #[test]
 fn link_levels_order_a_first_extraction_only() {

@@ -395,6 +395,65 @@ fn unread_sections_wait_for_a_reader_and_for_no_release() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// An agent that woke for a request reads what somebody asked for, and is told when that is
+// done. One that reads everything goes on by itself.
+// Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+#[test]
+fn a_request_ends_with_the_text_it_asked_for() {
+    for begin_next in [false, true] {
+        let dir = bare_dir(&format!("request-ends-{begin_next}"));
+        for name in ["a", "b", "c"] {
+            let text = format!("# {name}\n\nNavigation index.\n");
+            crate::vfs::write(dir.join(format!("docs/{name}.md")), text).unwrap();
+        }
+        let project = crate::document_sets::Workspace::load(&dir)
+            .unwrap()
+            .resolve(Some("ds_main"))
+            .unwrap();
+        let out = project.out.clone();
+        crate::control::release(&project, &out, Some("compile"));
+        let mut control = crate::control::Control::load(&project, &out);
+        assert_eq!(control.compile, "manual");
+        control.released.compile.retain(|doc, _| doc == "docs/b.md");
+        control.save(&out);
+        let server = McpServer::new(project.clone(), out.clone(), vec!["compile".into()], false);
+        let read = |section: &str| {
+            let opened = server.begin_goals(&json!({"arguments": {}}));
+            assert_eq!(opened["goals"][0]["target"], section, "{opened}");
+            let mut open = server.open.lock().unwrap();
+            let session = &mut open.as_mut().unwrap().session;
+            let mark = json!({"section": section, "state": "non-normative", "note": "Navigation."});
+            session.dispatch("set_coverage", &mark).unwrap();
+            drop(open);
+            let goal = opened["goals"][0]["id"].clone();
+            let why = "The section is a navigation index and is marked non-normative.";
+            server.done_batch(&json!({"arguments": {
+                "summary": "Recorded navigation coverage.",
+                "beginNext": begin_next,
+                "goals": [{"goal": goal, "justification": why}],
+            }}))
+        };
+        let done = read("docs/b.md#/b");
+        assert_eq!(done["committed"], true, "{done}");
+        assert!(
+            done["began"].is_null() && done["next"]["id"].is_null(),
+            "{done}"
+        );
+        let next = done["next"]["note"].as_str().unwrap();
+        assert!(
+            next.starts_with("the text that somebody asked for is read. 2 other"),
+            "{next}"
+        );
+        let done = read("docs/a.md#/a");
+        let next = match begin_next {
+            true => &done["began"],
+            false => &done["next"],
+        };
+        assert_eq!(next["goals"][0]["target"], "docs/c.md#/c", "{done}");
+        crate::vfs::remove_dir_all(dir).unwrap();
+    }
+}
+
 // A request only says who wants the work, so taking it back stops no batch that reads.
 // Mirrors docs/compiler/control-plane.md#compiling-needs-no-approval.
 #[test]
@@ -1262,6 +1321,28 @@ fn a_refused_write_of_done_says_what_is_staged() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// The claims of a refused finish are kept, so the repair alone is sent again.
+// Mirrors docs/compiler/sessions.md#commit.
+#[test]
+fn a_refused_finish_keeps_its_claims() {
+    let (dir, project, server) = cart_project("kept-claims");
+    let opened = super::graph_edits::call(&server, "begin_goals", json!({}));
+    let why = "Each sentence of the section is recorded.";
+    let mut edits = cart_edits();
+    edits[2]["arguments"]["quote"] = json!("The Cart hides its items.");
+    let done = json!({"summary": "Read both.", "edits": edits,
+        "goals": claims(&opened["goals"], why)});
+    let v = super::follow_ups::refused(&server, "done", done);
+    assert_eq!(v["error"]["rule"], "edits-refused", "{v}");
+    let told = v["error"]["message"].as_str().unwrap();
+    assert!(told.contains("are kept: send only what changes"), "{told}");
+    let done = json!({"summary": "Read both.", "edits": [cart_edits()[2]]});
+    let v = super::graph_edits::call(&server, "done", done);
+    assert_eq!(v["committed"], true, "{v}");
+    assert_eq!(Store::load(&project.out).graph.requirements.len(), 2);
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 // A commit that opens many judgments counts them by kind, and the journal names them all.
 // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
 #[test]
@@ -1801,6 +1882,68 @@ fn the_claim_of_a_section_waits_with_its_parts() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// The refusal of an entity asks for that entity alone, so the claim of its section has to
+// outlive it. Mirrors docs/compiler/tools.md#an-entry-for-a-section.
+#[test]
+fn a_refused_entity_takes_nothing_from_the_claim_of_its_section() {
+    let (dir, project, server) = served("entity-claim", &[("docs/links.md", LINKS)], &TALK);
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    call("begin_goals", json!({}));
+    let v = call("stage", json!({"edits": links_edits()}));
+    assert_eq!(v["rejected"].as_array().unwrap().len(), 2, "{v}");
+    let entities = [
+        noted("Link", "A Link opens a page."),
+        noted("Table", "A Table lists every Link."),
+    ];
+    let v = call("done", json!({"summary": "read both", "edits": entities}));
+    assert_eq!(v["committed"], true, "{v}");
+    assert_eq!(Store::load(&project.out).graph.requirements.len(), 3, "{v}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// An entity does not wait for its own name, so its second refusal is told like the first.
+// Mirrors docs/compiler/tools.md#compilation-tools.
+#[test]
+fn an_entity_that_is_refused_again_says_why() {
+    let (dir, _, server) = served("refused-again", &[("docs/links.md", LINKS)], &TALK);
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    call("begin_goals", json!({}));
+    call("stage", json!({"edits": links_edits()}));
+    let link = json!({"tool": "upsert_entity", "arguments": {
+        "name": "Link", "note": "a thing of the product",
+        "provenance": {"derived": {"from": [HEAD], "reasoning": "The page is about it."}}}});
+    let v = call("stage", json!({"edits": [link]}));
+    let rejected = v["rejected"].as_array().unwrap();
+    assert_eq!(rejected.len(), 1, "{v}");
+    assert_eq!(rejected[0]["error"]["rule"], "unknown-id", "{v}");
+    let why = rejected[0]["error"]["message"].as_str().unwrap();
+    assert!(why.contains("from names graph nodes"), "{why}");
+    assert_eq!(v["waiting"], json!({"Link": 2, "Table": 1}), "{v}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// An agent that lost the reply of its batch reads it again, and goes on with that batch.
+// Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+#[test]
+fn an_open_batch_gives_its_opening_again() {
+    let (dir, _, server) = served("opened-again", &[("docs/links.md", LINKS)], &TALK);
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    let first = call("begin_goals", json!({}));
+    let mut edits = links_edits();
+    edits[0] = noted("Link", "A Link opens a page.");
+    edits.as_array_mut().unwrap().truncate(1);
+    call("stage", json!({"edits": edits}));
+    let again = call("begin_goals", json!({"batch": first["batch"]}));
+    assert_eq!(again["instructions"], first["instructions"], "{again}");
+    let note = again["note"].as_str().unwrap();
+    assert!(note.contains("with 1 staged write"), "{note}");
+    let v = call("stage", json!({"edits": [links_edits()[1].clone()]}));
+    assert_eq!(v["waiting"], Value::Null, "{v}");
+    let known = v["results"][0]["requirements"].as_array().unwrap();
+    assert_eq!(known.len(), 1, "the Link of the first call is there: {v}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 // The repair of a refused part carries the claim, and waits beside the parts of the first
 // call, which claimed nothing. Mirrors docs/compiler/tools.md#an-entry-for-a-section.
 #[test]
@@ -1985,7 +2128,9 @@ fn a_batch_commits_what_it_read() {
     assert_eq!(v["committed"], true, "{v}");
     let newer = v["changedSince"].as_str().unwrap();
     assert!(newer.starts_with(SHOP), "{newer}");
-    assert_eq!(v["next"]["goals"][0]["target"], SHOP, "{v}");
+    // The release covers the text it was given for, and the sentence came after it.
+    let next = v["next"].as_str().unwrap();
+    assert!(next.contains("1 other changed section(s)"), "{next}");
     // The mark stands for what the batch saw.
     let store = Store::load(&out);
     let read = &store.docs["docs/shop.md"];

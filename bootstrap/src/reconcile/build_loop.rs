@@ -177,7 +177,8 @@ pub(crate) async fn compile_under(
     // A typed command is an approval (docs/compiler/control-plane.md#modes-and-releases):
     // record the compile release so manual mode gates nothing this run asked for.
     crate::control::release(proj, out, Some("compile"));
-    let control = Control::load(proj, out);
+    let mut control = Control::load(proj, out);
+    crate::control::ask_for_sections(&mut control.released, &store);
     // The build's own progress file, beside any other build's on this set; it goes
     // when the build ends (docs/compiler/graph.md#a-builds-progress).
     let mut record = crate::control::RunRecord::start(out, _build.token(), _build.stage());
@@ -378,14 +379,22 @@ impl Loop<'_> {
         let mut control = self.control.clone();
         let now = Control::load(self.proj, self.out).released;
         control.released.generate = control.released.generate.max(now.generate);
-        // What a widened selection approved.
+        // What a widened selection asked for.
         if crate::selection::current().is_some() {
             control.released.compile = now.compile;
-            control.released.sections = now.sections;
+            control.released.sections.extend(now.sections);
         }
         let mut board = Board::derive(store, self.proj, &control);
-        if let Some(only) = &self.work.only {
-            board.focus(only, store, self.proj);
+        // Text saved since the start is the next build's.
+        // Mirrors docs/compiler/compilation.md#a-build.
+        let only = self.work.only.as_ref();
+        if only.is_some() || !board.unasked.is_empty() {
+            let works = |id: &&String| {
+                !board.unasked.contains(*id) && only.is_none_or(|only| only.contains(*id))
+            };
+            let ids = board.goals.iter().map(|g| &g.id);
+            let works: BTreeSet<String> = ids.filter(works).cloned().collect();
+            board.focus(&works, store, self.proj);
         }
         board
     }
@@ -1234,6 +1243,12 @@ pub fn finalize(
     // blocked count and never keeps the build from converging.
     // Mirrors docs/compiler/compilation.md#convergence.
     s.status.verdict = board.verdict();
+    if costs.is_some() && !board.unasked.is_empty() {
+        let left = board.unasked.len();
+        let why =
+            format!("{left} section(s) changed after the build started; the next one reads them");
+        trace.line("build", &why);
+    }
 
     let n = crate::docsgen::write_all(s, &crate::gen::GenSettings::resolve(proj));
     if n > 0 {

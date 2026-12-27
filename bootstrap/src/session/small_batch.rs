@@ -176,7 +176,7 @@ fn block(store: &Store, goal: &Goal, said: &mut BTreeSet<String>) -> Option<Stri
         line(&BLOCKS.fill("small-read-again", &[("ids", &again.join(", "))]));
     }
     if part_only {
-        let rest = goals::unread_sentences(store, &[], &doc, &section, "").len();
+        let rest = goals::unread_sentences(store, &doc, &section).len();
         let rest = rest.saturating_sub(news.sentences.len()).to_string();
         line(&BLOCKS.fill("small-part", &[("count", &rest)]));
     }

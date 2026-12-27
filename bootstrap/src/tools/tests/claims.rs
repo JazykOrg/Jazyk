@@ -936,6 +936,86 @@ fn inline_done_validates_final_claims_and_preserves_earlier_work_for_repair() {
     assert!(commit.resolved.iter().all(|r| !r.justification.is_empty()));
 }
 
+// One refusal names every problem, and a claim that holds need not be sent again.
+// Mirrors docs/compiler/sessions.md#commit.
+#[test]
+fn a_refused_done_names_every_problem_and_keeps_the_claims_that_hold() {
+    let mark = |section: &str| {
+        json!({"section": section, "state": "non-normative",
+            "note": "It introduces the document."})
+    };
+    let claim = |section: &str, why: &str| json!({"goal": format!("g:reconcile-section:shop.md#{section}"), "justification": why});
+    let why = "The section only introduces the document.";
+    let root = claim("/shop", why);
+    let mut t = session();
+    t.dispatch("set_coverage", &mark("/shop")).unwrap();
+
+    // Two things are wrong with the claim of the cart, and nothing with the other one.
+    let long = claim("/shop/cart", "It is read. It is marked. It is done.");
+    let done = json!({"summary": "Read both.", "goals": [root, long]});
+    let error = t.dispatch("done", &done).unwrap_err();
+    assert_eq!(error.rule, "bad-justification");
+    let told = &error.message;
+    assert!(told.starts_with("2 problems. (1) "), "{told}");
+    assert!(
+        told.contains("(2) ") && told.contains("/shop/cart"),
+        "{told}"
+    );
+    assert!(told.ends_with("send only what changes."), "{told}");
+    assert!(t.outcomes.is_empty());
+
+    // The root is named no more, and its claim counts.
+    t.dispatch("set_coverage", &mark("/shop/cart")).unwrap();
+    let done = json!({"summary": "Read both.", "goals": [claim("/shop/cart", why)]});
+    t.dispatch("done", &done).unwrap();
+    assert_eq!(t.commit(1, None).resolved.len(), 2);
+    assert!(t.claims.is_empty());
+}
+
+// A refused claim is named beside the goals that nobody claimed. A kept claim answers for its
+// goal in a finish that brings none. Mirrors docs/compiler/sessions.md#commit.
+#[test]
+fn a_kept_claim_answers_for_its_goal() {
+    let goal = |section: &str| format!("g:reconcile-section:shop.md#{section}");
+    let why = "The section only introduces the document.";
+    let cart = json!({"goal": goal("/shop/cart"), "justification": why});
+    let mut t = session();
+    let alone = json!({"summary": "Read one.", "goals": [cart]});
+    let error = t.dispatch("done", &alone).unwrap_err();
+    assert_eq!(error.rule, "unmarked-section");
+    assert!(error.message.contains(&goal("/shop")), "{}", error.message);
+    assert!(t.claims.is_empty());
+
+    for section in ["/shop", "/shop/cart"] {
+        let mark = json!({"section": section, "state": "non-normative",
+            "note": "It introduces the document."});
+        t.dispatch("set_coverage", &mark).unwrap();
+    }
+    assert_eq!(t.dispatch("done", &alone).unwrap_err().rule, "open-goal");
+    let root = json!({"goal": goal("/shop"), "justification": why});
+    t.dispatch("mark_goal_done", &root).unwrap();
+    let kept = t.outcomes.len();
+    t.dispatch("done", &json!({"summary": "Read both."}))
+        .unwrap();
+    assert_eq!((kept, t.outcomes.len()), (1, 2));
+}
+
+#[test]
+fn a_refusal_tells_a_problem_once_and_counts_the_ones_past_its_limit() {
+    let most = crate::limits::PROBLEMS_IN_REFUSAL;
+    let problem = |n: usize| ToolError::new(&format!("rule-{n}"), format!("problem {n}"));
+    let one = ToolError::joined(vec![problem(1), problem(1)]);
+    assert_eq!(
+        (one.rule.as_str(), one.message.as_str()),
+        ("rule-1", "problem 1")
+    );
+    let all = ToolError::joined((0..most + 2).map(problem).collect());
+    assert_eq!(all.rule, "rule-0");
+    let told = all.message;
+    assert!(told.starts_with(&format!("{} problems. (1) problem 0", most + 2)));
+    assert!(told.ends_with(&format!("({most}) problem {} And 2 more.", most - 1)));
+}
+
 #[test]
 fn inline_done_refuses_foreign_duplicate_and_false_goal_claims() {
     let mut t = session();

@@ -134,6 +134,58 @@ fn text_of_a_commit_belongs_to_the_change_that_links_it() {
     assert_eq!(asked(&s), [(REMINDERS.to_string(), vec![fires])]);
 }
 
+// A project can keep its records out of git, and a later call then cannot see the link.
+#[test]
+fn the_call_names_implemented_text_when_git_ignores_the_links() {
+    let s = Sample::bare("unread-ignored");
+    s.write(".gitignore", ".jazyk/*\n!.jazyk/jazyk.toml\n");
+    s.git(&["init", "-q", "-b", "main"]);
+    s.commit("start");
+    s.edit("docs/product.md", "ten minutes", "five minutes");
+    s.commit("Remind later");
+    s.write("src/calendar/reminders.py", "LEAD = 5\n");
+    let v = s.sync(
+        json!({"links": [{"intent": REMINDERS, "files": ["src/calendar/reminders.py"],
+        "tests": ["tests/test_reminders.py"]}]}),
+    );
+    assert_eq!(v["unread"]["sections"], json!([REMINDERS]), "{v}");
+    let select = &v["unread"]["call"]["begin_goals"]["select"];
+    assert_eq!(*select, json!(["change", REMINDERS]), "{v}");
+    let world = World::load(&s.at()).unwrap();
+    let names: Vec<String> = serde_json::from_value(select.clone()).unwrap();
+    assert_eq!(world.select(&names).unwrap().len(), 1);
+}
+
+// The compiler reads a PlantUML block for itself, so the change has to name the one it drew,
+// and no other. Its section comes too once the change wrote a sentence there.
+// Mirrors docs/compiler/trace.md#compiling-the-change.
+#[test]
+fn a_diagram_of_the_change_comes_with_its_section() {
+    let block = |line: &str| format!("```plantuml\n@startuml\n{line}\n@enduml\n```\n");
+    let s = Sample::new("unread-diagram");
+    let text = |new: &str| format!("# Flow\n\nMail goes out.\n\n{}\n{new}", block("A --> B"));
+    s.write("docs/flow.md", &text(""));
+    s.commit("Draw the flow");
+    s.write("docs/flow.md", &text(&block("B --> C")));
+    let v = s.sync(json!({}));
+    let drawn = json!(["docs/flow.md#/flow/diagram-2"]);
+    assert_eq!(v["unread"]["sections"], drawn, "{v}");
+    let returned = format!("Mail comes back.\n\n{}", block("B --> C"));
+    s.write("docs/flow.md", &text(&returned));
+    let v = s.sync(json!({}));
+    let sections = json!(["docs/flow.md#/flow", "docs/flow.md#/flow/diagram-2"]);
+    assert_eq!(v["unread"]["sections"], sections, "{v}");
+    let names: Vec<String> = asked(&s).into_iter().map(|(at, _)| at).collect();
+    assert_eq!(json!(names), sections);
+    // A new document brings all of its own.
+    s.write("docs/map.md", &format!("# Map\n\n{}", block("C --> D")));
+    let names: Vec<String> = asked(&s).into_iter().map(|(at, _)| at).collect();
+    assert!(
+        names.contains(&"docs/map.md#/map/diagram-1".to_string()),
+        "{names:?}"
+    );
+}
+
 // A call has to say which graph it means when the project has several.
 #[test]
 fn the_call_names_the_set_of_a_project_with_several() {

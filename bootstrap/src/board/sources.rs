@@ -3,6 +3,35 @@
 // Mirrors docs/compiler/reconciler.md#sources-of-a-goal and #link-levels.
 use super::*;
 
+// The documents that extraction still has to read, each with whether somebody asked for any
+// of it. Text nobody asked for holds only other such text.
+// Mirrors docs/compiler/reconciler.md#tiers.
+#[derive(Clone, Debug, Default)]
+pub(super) struct Unread(BTreeMap<String, bool>);
+
+impl Unread {
+    fn of<'a>(
+        goals: impl Iterator<Item = (&'a String, &'a String)>,
+        unasked: &BTreeSet<String>,
+    ) -> Unread {
+        let mut documents = BTreeMap::new();
+        for (doc, goal) in goals {
+            *documents.entry(doc.clone()).or_insert(false) |= !unasked.contains(goal);
+        }
+        Unread(documents)
+    }
+
+    // The documents a goal waits for: `asked` when somebody asked for the text it reads.
+    pub(super) fn holding(&self, asked: bool) -> impl Iterator<Item = &String> {
+        let holds = move |(_, by): &(&String, &bool)| **by || !asked;
+        self.0.iter().filter(holds).map(|(doc, _)| doc)
+    }
+
+    pub(super) fn holds(&self, doc: &str, asked: bool) -> bool {
+        self.0.get(doc).is_some_and(|by| *by || !asked)
+    }
+}
+
 // The open and parked extraction goals of a board, by what they read.
 #[derive(Default)]
 pub(super) struct Extraction {
@@ -41,24 +70,30 @@ impl Extraction {
         out.into_iter().collect()
     }
 
+    // The documents an open alignment goal places anchors in.
+    pub(super) fn placing(&self, unasked: &BTreeSet<String>) -> Unread {
+        Unread::of(self.placing.iter(), unasked)
+    }
+
+    // The documents with an open reconcile goal.
+    pub(super) fn reading(&self, unasked: &BTreeSet<String>) -> Unread {
+        let goals = self.reading.iter().map(|((doc, _), goal)| (doc, goal));
+        Unread::of(goals, unasked)
+    }
+
     // The documents of an open reconcile goal on a section the graph holds nothing from:
     // what a first extraction of a later level waits for.
-    pub(super) fn unread_docs(&self, store: &Store) -> BTreeSet<String> {
+    pub(super) fn never_read(&self, store: &Store, unasked: &BTreeSet<String>) -> Unread {
         if self.reading.is_empty() {
-            return BTreeSet::new();
+            return Unread::default();
         }
         let anchored = anchored_sections(store);
-        self.reading
-            .keys()
-            .filter(|(doc, section)| {
-                !anchored.contains(&(doc.clone(), section.clone()))
-                    && store
-                        .docs
-                        .get(doc)
-                        .is_none_or(|r| !r.coverage.contains_key(section))
-            })
-            .map(|(doc, _)| doc.clone())
-            .collect()
+        let known = |(doc, section): &(String, String)| {
+            anchored.contains(&(doc.clone(), section.clone()))
+                || (store.docs.get(doc)).is_some_and(|r| r.coverage.contains_key(section))
+        };
+        let goals = self.reading.iter().filter(|(section, _)| !known(section));
+        Unread::of(goals.map(|((doc, _), goal)| (doc, goal)), unasked)
     }
 }
 

@@ -304,7 +304,7 @@ fn background_text(v: &Value) -> String {
     let mut out = String::new();
     if !parts.is_empty() {
         out.push_str(&format!(
-            "left for the compiler, nothing for you to do: {}\n",
+            "left for the compiler, no part of this change: {}\n",
             parts.join(", ")
         ));
     }

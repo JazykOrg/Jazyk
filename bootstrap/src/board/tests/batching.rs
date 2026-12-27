@@ -795,6 +795,21 @@ fn small_batches_of_a_conversation_join() {
     // A batch that is not small joins nothing.
     let (_, batches, _) = joined(&store(&docs(&[41, 1, 1])), &[]);
     assert_eq!(batches.len(), 3);
+    // Text somebody asked for joins no other text, and comes first.
+    let s = store(&docs(&[12, 13, 15]));
+    let mut control = Control {
+        compile: "manual".into(),
+        ..control_auto()
+    };
+    let asked = ("b.md".to_string(), s.docs["b.md"].content_hash.clone());
+    control.released.compile.extend([asked]);
+    let mut b = Board::derive(&s, &project_for(&s), &control);
+    b.join_small(&s, &BTreeSet::new());
+    let joined_docs = |b: &Board| -> Vec<String> {
+        let batches = b.batches.iter();
+        batches.map(|batch| batch.locality.clone()).collect()
+    };
+    assert_eq!(joined_docs(&b), ["doc b.md", "doc a.md", "doc c.md"]);
     // Neither does one with a goal the caller has open. The ones after it join.
     let held = "g:reconcile-section:a.md#/t";
     let (apart, batches, _) = joined(&store(&docs(&[12, 13, 15])), &[held]);

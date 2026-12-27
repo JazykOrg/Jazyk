@@ -46,6 +46,10 @@ pub struct ToolSession {
     pub caller: crate::feedback::Caller,
     // Goal outcomes the session recorded: resolved with a justification, or failed.
     pub(super) outcomes: std::collections::BTreeMap<String, GoalOutcome>,
+    // The claims of a refused `done` that were not at fault, by goal. The next one takes
+    // them again. Mirrors docs/compiler/sessions.md#commit.
+    #[serde(default)]
+    pub(super) claims: std::collections::BTreeMap<String, Value>,
     // The repeated-call guard, keyed per open batch: the same call with the same
     // arguments has the same answer (docs/compiler/sessions.md#repeated-calls).
     pub(super) repeats: std::collections::BTreeMap<String, u32>,
@@ -158,6 +162,7 @@ impl ToolSession {
             gen,
             caller: Default::default(),
             outcomes: Default::default(),
+            claims: Default::default(),
             repeats: Default::default(),
             last_answers: Default::default(),
             refusals: 0,
@@ -310,6 +315,7 @@ impl ToolSession {
             keep
         });
         self.outcomes.retain(|goal, _| !drop_goals.contains(goal));
+        self.claims.retain(|goal, _| !drop_goals.contains(goal));
         self.done = None;
     }
 

@@ -53,6 +53,22 @@ fn a_question_waits_for_a_person_and_stops_nobody() {
     assert_eq!(s.open("change"), Vec::<String>::new());
 }
 
+// The graph tools write the document set into their ids.
+// Mirrors docs/compiler/follow-ups.md#dismissing.
+#[test]
+fn an_id_with_the_name_of_its_set_is_the_same_id() {
+    let s = Sample::new("set-in-id");
+    let v = s.sync(ask(ASKED));
+    let id = v["ids"][0].as_str().unwrap();
+    let set = World::load(&s.at()).unwrap().sets[0].id.clone();
+    let named = crate::webapi::sets::qualify(id, &set);
+    assert_ne!(named, id);
+    lists::dismiss(&s.at(), &json!({"id": named, "reason": "no such events"})).unwrap();
+    assert_eq!(s.open("change"), Vec::<String>::new());
+    lists::dismiss(&s.at(), &json!({"id": named, "undo": true})).unwrap();
+    assert_eq!(s.open("change"), [id]);
+}
+
 #[test]
 fn a_question_whose_section_is_gone_says_so_and_stays() {
     let s = Sample::new("question-gone");

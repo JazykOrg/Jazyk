@@ -121,8 +121,11 @@ pub struct Board {
     pub open_diags: BTreeMap<String, u64>,
     pub dangling_diags: bool,
     pub alignment_pending: BTreeSet<String>,
-    // Whether an alignment goal is open: a placement can move an anchor into any document.
-    aligning: bool,
+    // The documents with an open alignment goal: a placement can move an anchor into any
+    // document.
+    placing: sources::Unread,
+    // The documents with an open reconcile goal.
+    reading: sources::Unread,
     // Goal id to the extraction goals its target rests on, for the goals that wait.
     // Mirrors docs/compiler/reconciler.md#sources-of-a-goal.
     held_by: BTreeMap<String, Vec<String>>,
@@ -134,7 +137,7 @@ pub struct Board {
     // The documents the graph knows, and those with unfinished first extraction.
     // Mirrors docs/compiler/reconciler.md#link-levels.
     known_docs: BTreeSet<String>,
-    unread_docs: BTreeSet<String>,
+    never_read: sources::Unread,
     bind_open_by_entity: BTreeMap<String, usize>,
     cone_blockers: BTreeMap<String, Vec<String>>,
     // The level each split-view target belongs to (a level view's own target, a

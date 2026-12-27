@@ -175,6 +175,10 @@ pub const SMALL_BATCH_CHARS: usize = 24_000;
 // sentences there. Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
 pub const READ_ALONG_SENTENCES: usize = 5;
 
+// The problems a refused `done` names, each with its repair. The others are counted.
+// Mirrors docs/compiler/sessions.md#commit.
+pub const PROBLEMS_IN_REFUSAL: usize = 12;
+
 // The entities a search lists in a batch of a conversation when nothing matches a name.
 // Mirrors docs/compiler/tools.md#read-tools.
 pub const NAMES_OF_A_MISS: usize = 200;

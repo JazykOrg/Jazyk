@@ -329,7 +329,7 @@ impl ToolSession {
         if asked.is_some_and(|g| crate::goals::part_of(&g.change).is_some()) {
             let said = note.as_deref().unwrap_or_default();
             let (store, staged) = (&self.snapshot, &self.staged);
-            let rest = crate::goals::unread_sentences(store, staged, &doc, &sec, said);
+            let rest = crate::goals::unread_text(store, staged, &doc, &sec, said);
             if !rest.is_empty() {
                 let count = rest.len().to_string();
                 let why = crate::mcp::SERVING.fill("part-mark", &[("count", &count)]);

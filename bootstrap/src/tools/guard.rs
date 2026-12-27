@@ -120,16 +120,20 @@ impl ToolSession {
                     return result;
                 }
                 self.refusals += 1;
-                return Err(ToolError::new(
-                    "repeated-call",
-                    format!(
-                        include_str!(concat!(
-                            env!("OUT_DIR"),
-                            "/payloads/goals/prompts/inline/tools-guard/this-is-call-to-with-identical-arguments-69f13.md"
-                        )),
-                        seen, name
-                    ),
-                ));
+                let mut why = format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/tools-guard/this-is-call-to-with-identical-arguments-69f13.md"
+                    )),
+                    seen, name
+                );
+                // An accepted call was answered with JSON.
+                let last = self.last_answers.get(&key).map(|(answer, _)| answer);
+                let refusal = last.filter(|answer| serde_json::from_str::<Value>(answer).is_err());
+                if let Some(refusal) = refusal {
+                    why = format!("{} That answer was a refusal: {refusal}", why.trim_end());
+                }
+                return Err(ToolError::new("repeated-call", why));
             }
             // A repeat is marked only when its answer matches the previous one; a
             // changed answer means the state moved, and the count starts again.

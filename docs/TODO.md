@@ -542,7 +542,9 @@ Left open, from the [live rounds](../plans/sidecar-compilation.md#live-rounds):
 - [ ] A topic is looked up in documents, requirements, and component names. Code is not
   searched.
 - [ ] A document that code embeds, e.g. a prompt, shows no source file that embeds it.
-- [ ] An editor that shows the new fields (links, follow-ups, answers, backlog).
+- [ ] An editor that shows the new fields (links, follow-ups, answers, backlog). The page
+  builds the descriptor of a [tab](./frontends/wasm.md#links-and-follow-ups) itself, and
+  announces [`links`](./frontends/gui.md#backends-and-capabilities) there once it shows them.
 - [ ] From the report about a stuck goal: a model preflight before a build, active work as
   the default of `open_work`, refusals that name `discard_open_work`, an integrity check
   after a history rewrite of `.jazyk/`, and a lint for personal data.

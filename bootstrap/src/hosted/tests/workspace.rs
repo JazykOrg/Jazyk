@@ -474,6 +474,47 @@ fn hosted_requests_write_no_graph_snapshots_and_drop_old_ones() {
     assert!(files.contains_key(".jazyk/ds_main/store.yaml"));
 }
 
+// The descriptor announces the routes that a hosted project answers, and a link is part of
+// the snapshot that the next request starts from.
+// Mirrors docs/frontends/gui.md#backends-and-capabilities.
+#[test]
+fn a_hosted_project_announces_and_serves_links() {
+    let page = |lead: &str| {
+        format!("# Alpha\n\n## Reminders\n\nA reminder fires {lead} minutes before its event.\n")
+            .into_bytes()
+    };
+    let read = |reply: Reply| {
+        let v: Value = serde_json::from_slice(&reply.body).unwrap();
+        assert_eq!(reply.status, 200, "{v}");
+        v
+    };
+    let e = Execution::default();
+    let mut w = workspace("Alpha");
+    w.files.insert("docs/main.md".into(), page("ten"));
+    w.files
+        .insert("src/reminders.py".into(), b"LEAD = 10\n".to_vec());
+    let v = read(w.request_test("GET", "/api/capabilities", "", &e).unwrap());
+    assert_eq!(v["links"], true, "{v}");
+    let link = json!({"links": [
+        {"intent": "main.md#reminders", "files": ["src/reminders.py"]}
+    ]});
+    let v = read(
+        w.request_test("POST", "/api/links", &link.to_string(), &e)
+            .unwrap(),
+    );
+    assert_eq!(v["recorded"], json!({"links": 1}), "{v}");
+    let mut w = Workspace::new(w.snapshot()).unwrap();
+    w.files.insert("docs/main.md".into(), page("five"));
+    let v = read(w.request_test("GET", "/api/follow-ups", "", &e).unwrap());
+    let open = v["items"].as_array().unwrap();
+    let changed = |item: &Value| {
+        item["id"]
+            .as_str()
+            .is_some_and(|id| id.starts_with("f:intent-changed:"))
+    };
+    assert!(open.iter().any(changed), "{v}");
+}
+
 #[test]
 fn real_extraction_commits_graph_identity_and_survives_snapshot_reload() {
     let mut w = workspace("Alpha");

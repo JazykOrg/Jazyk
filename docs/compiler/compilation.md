@@ -90,7 +90,9 @@ list of items, each a project-relative path that can name a part of its document
   the block. Selecting part of a section selects the whole section: the section is the
   unit a session reconciles.
 - A document path with `section`, a section reference, selects that section and every
-  section under it.
+  section under it. With `alone: true` it leaves out the ones under it. With `only`, a list of
+  sentences, it asks for [a part of the section](./goals/reconcile-section.md#a-part-of-a-section)
+  when that is long and nobody has read it.
 
 E.g.:
 
@@ -101,9 +103,13 @@ E.g.:
 
 The command line and an agent write an item as text: `docs/orders.md`,
 `docs/billing.md:12-40`, `docs/billing.md#/billing/refunds`. The word `change` stands for the
-sections of the set that [the change](./trace.md#what-changed) touched, without the
-[waiting text](./trace.md#waiting-text). A document or a folder with that name comes first. A
-change that touched no section of the set selects nothing, and the call is refused.
+sections of the set that [the change](./trace.md#what-changed) touched. Of the
+[text committed before it](./trace.md#waiting-text) it takes only what a link that the change
+recorded or confirmed stands on. The sections under them stay outside unless the change
+touched them too, so a new sentence under the title of a document does not select the whole
+document. In a conversation it asks for the sentences of the change alone where a long section
+is unread. A build reads the section. A document or a folder with that name comes first. A change
+that touched no section of the set selects nothing.
 
 The whole set still parses and aligns, and the dirty set lands for every document
 ([dirty set](./reconciler.md#dirty-set)). Only goal execution narrows. A goal is in the
@@ -132,9 +138,7 @@ selected goals resolved and remaining.
 A selection takes effect in [`jazyk compile --select`](../frontends/cli.md#jazyk-compile),
 in the [goal loop of a conversation](../frontends/mcp.md#a-part-of-the-documents),
 in compile and workflow jobs ([selected builds](../frontends/gui.md#selected-builds)), and
-in the selected board the editor reads before it runs one. The
-[approval](./control-plane.md#modes-and-releases) that comes with it covers the selection and
-nothing else.
+in the selected board the editor reads before it runs one.
 
 A build may contain a build selection that identifies the part of one document set whose goals the build runs.
 
@@ -273,7 +277,7 @@ section or a document it took in. The others wait for the run at the end of the 
   a generation over the current facts ([what the verdict means](../consumers/bind.md#what-the-verdict-means)).
 - Criteria: `criterion-missing` for a requirement that has no
   [criterion](./model/criterion.md) while its binding waits for one: the set has a
-  nonempty `source`, the generate [release](./control-plane.md#modes-and-releases)
+  nonempty `source`, the generate [release](./control-plane.md#the-generate-release)
   covers it, and no [link settles it](./trace.md#what-a-link-settles). Before the release
   the waiting `derive-criteria` goal says the same, and a set without `source` binds
   nothing. A finding for every requirement once added 51 files to a compile of twelve
@@ -294,7 +298,9 @@ section or a document it took in. The others wait for the run at the end of the 
   states a rule about draws no warning. `unreachable-entity`: an entity not
   reachable from the declared [roots](./project-settings.md#roots) over relationships,
   shared requirements, and containment (a child through its `parent` and back), so a
-  level under a grouping is as reachable as the grouping.
+  level under a grouping is as reachable as the grouping. It opens only once every section of
+  the set is read, because an unread one can hold the tie. One that stands stays until the
+  entity is reachable.
 - `unstable-extraction`: a natural key deleted and recreated across recent builds
   ([flip detection](./reconciler.md#flip-detection)).
 - `duplicate-requirement`, the mechanical part: near-identical statements on one
@@ -379,9 +385,8 @@ The verdict in `local/build.yaml` is
 `verdict: {state, open, backlog, failed, blocked, optional}`:
 
 - `converged` when the graph reflects the documents and nothing failed: no extraction
-  goal ([tiers](./reconciler.md#tiers) 0 and 1) is open, parked, or waiting for a
-  [release](./control-plane.md#modes-and-releases), and no mandatory goal of either
-  class failed. The counts ride with it: `backlog`, `blocked` (goals waiting on a
+  goal ([tiers](./reconciler.md#tiers) 0 and 1) is open or parked, and no mandatory goal of
+  either class failed. The counts ride with it: `backlog`, `blocked` (goals waiting on a
   human: unanswered prompts, ratification proposals, gated ledger work), and
   `optional` (standing advice). Printed as
   `converged, 12 backlog, 2 blocked, 1 optional advised`.
@@ -390,10 +395,11 @@ The verdict in `local/build.yaml` is
   diagnostics on mandatory work), `blocked`, and `optional`. Printed as
   `incomplete: 15 open (12 backlog), 1 failed, 2 blocked, 5 optional advised`.
 
-A changed section is unread while its compile waits for a release. The verdict and the
+A changed section is unread until a batch has read it. The verdict and the
 counts of the board carry it under `open`, never under `blocked`, because the graph does not
-reflect it. An agent asked
-to compile a `manual` project once read `converged, 12 blocked` and "the graph reflects
+reflect it. It counts whether somebody
+[asked for it](./control-plane.md#compiling-needs-no-approval) or not. An agent asked
+to compile a project once read `converged, 12 blocked` and "the graph reflects
 the docs". It stopped, and none of the twelve sections had been read.
 
 The backlog is the part of `open` that is not extraction: judgment, diagram reviews,

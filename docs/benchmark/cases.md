@@ -274,8 +274,8 @@ their goal must be derived, never assembled:
 ### Conversation cases
 
 A case of the `loop` tier grades what an agent does while it implements a feature:
-[the loop](../frontends/agent-workflows.md#the-loop). It resolves no goal and starts no
-compile.
+[the loop](../frontends/agent-workflows.md#the-loop). It has no goal to resolve. The session can
+[compile its own change](../compiler/trace.md#compiling-the-change), as the policy asks.
 
 - The sandbox is a project on disk with the fixture's documents, code, and recorded
   links. It has no git repository, so its change is what differs from the fixture
@@ -376,5 +376,6 @@ Loop tier:
 
 - [feature-loop](./cases/feature-loop.md): a feature request in a small project, holding
   `feature-loop` (document, code, and link in one piece of work), `feature-loop-owned`
-  (a person owns the document, so the session suggests its text), and
-  `feature-loop-removal` (a behavior dropped with everything that belongs to it).
+  (a person owns the document, so the session suggests its text),
+  `feature-loop-removal` (a behavior dropped with everything that belongs to it), and
+  `feature-loop-compile` (a changed value that reaches the graph).

@@ -600,8 +600,18 @@ fn checks_of(store: &Store, proj: &Project, asked: &dyn Fn(&str) -> bool) -> Vec
                 }
             }
         }
+        // An unread section can hold what ties an entity to the rest.
+        let unread = store.docs.values().any(|rec| {
+            let mut sections = rec.sections.iter();
+            sections.any(|(r, s)| goals::section_has_body(s) && !rec.coverage.contains_key(r))
+        });
+        let open = store.graph.diagnostics.values();
+        let stands: BTreeSet<&String> = open
+            .filter(|d| d.rule == "unreachable-entity" && d.lifecycle == "open")
+            .flat_map(|d| &d.subjects)
+            .collect();
         for id in store.graph.entities.keys() {
-            if !reach.contains(id) {
+            if !reach.contains(id) && (!unread || stands.contains(id)) {
                 f.push(finding(
                     "unreachable-entity",
                     id,

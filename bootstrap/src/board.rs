@@ -62,7 +62,7 @@ pub struct Batch {
 
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize)]
 pub struct Counts {
-    // The open mandatory goals, with the `unread` ones a release holds.
+    // The open mandatory goals, the `unread` ones among them.
     pub open: usize,
     // The open mandatory goals that are not extraction (tiers 0 and 1).
     // Mirrors docs/compiler/compilation.md#convergence.
@@ -72,8 +72,10 @@ pub struct Counts {
     pub blocked: usize,
     pub optional: usize,
     pub ready: usize,
+    // The ready goals of the backlog.
+    pub backlog_ready: usize,
     pub gated: usize,
-    // The gated goals that still have to read a changed section or document.
+    // The goals that still have to read a changed section or document.
     pub unread: usize,
     pub claimed: usize,
     pub by_class: BTreeMap<String, usize>,
@@ -87,7 +89,12 @@ pub struct Board {
     pub(crate) committed_generation: u64,
     pub goals: Vec<Goal>,
     pub readiness: BTreeMap<String, Ready>,
+    // The goals of the generate stage that wait for a release in manual mode.
     pub gated: BTreeSet<String>,
+    // The goals on changed text that nobody asked to have compiled in manual mode. Each is as
+    // ready as any other and wakes no watcher.
+    // Mirrors docs/compiler/control-plane.md#compiling-needs-no-approval.
+    pub unasked: BTreeSet<String>,
     // The workers with each goal open: information, never a block.
     // Mirrors docs/compiler/control-plane.md#workers-and-open-work.
     pub open_by: BTreeMap<String, Vec<String>>,

@@ -288,7 +288,7 @@ A set's `roots` is a glob list (matched like [a set's `docs`](#glob)) naming the
 documents. Roots seed [readiness](./reconciler.md#readiness): `reconcile-section` goals
 order by document link level from the roots, so the core vocabulary exists before other
 documents need it. Roots also anchor the reachability [check](./compilation.md#checks):
-an entity unreachable from a root is flagged `unreachable-entity`.
+an entity unreachable from a root is flagged `unreachable-entity` once every section is read.
 
 ```toml
 roots = ["docs/main.md"]
@@ -349,11 +349,14 @@ generate = "manual"
 worker = "agent"
 ```
 
-- `compile`, `generate`: `manual` (default) or `auto`. `manual` gates the work
-  behind a [release](./control-plane.md#modes-and-releases): goals wait on the board,
-  nothing acts until approved. `auto` lets a watcher act on changes as they land; it
-  spends LLM budget, so it is opt-in. Explicit commands (`jazyk compile`, `jazyk gen`,
-  `jazyk watch`) are their own approval and run under either mode.
+- `compile`: `manual` (default) or `auto`. It says whether changed text is compiled without
+  anybody asking. `auto` lets a watcher act on changes as they land; it spends LLM budget, so
+  it is opt-in. In `manual` mode a command, a click, or a coding agent starts it. None of them
+  needs an [approval](./control-plane.md#compiling-needs-no-approval).
+- `generate`: `manual` (default) or `auto`. `manual` gates the work
+  behind a [release](./control-plane.md#the-generate-release): goals wait on the board,
+  nothing acts until approved. `auto` lets a watcher act on them. An explicit `jazyk gen` is its
+  own approval and runs under either mode.
 - `worker`: who acts on a GUI release. `internal`, `agent`, or `any` (default).
   See [dispatch](./control-plane.md#dispatch).
 

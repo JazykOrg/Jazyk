@@ -241,17 +241,15 @@ impl McpServer {
             due(&["verify"]),
         );
         let gated = board.gated.len();
+        let unasked = board.unasked.len();
         let counts = board.counts();
         let store = Store::load(&self.out);
-        // Stale: documents changed but not yet reconciled, visible as open tier 0/1
-        // goals on the derived board, or as ones a release holds
-        // (docs/frontends/mcp.md#the-work-loop).
-        let graph_stale =
-            board.open_of(&["place-anchors", "reconcile-section"]) + counts.unread > 0;
         json!({
             "changed": changed,
             "changedDocs": changed_docs,
-            "graphStale": graph_stale,
+            // Documents changed but not yet reconciled, whether somebody asked for it or not.
+            // Mirrors docs/frontends/mcp.md#the-work-loop.
+            "graphStale": counts.unread > 0,
             "board": {
                 "open": counts.open,
                 "ready": counts.ready,
@@ -269,19 +267,17 @@ impl McpServer {
             "gatedTasks": gated,
             "verdict": board.verdict.to_string(),
             "openDiagnostics": board.open_diags,
-            "next": SERVING.get(if c_act > 0 {
-                "status-next-goals"
-            } else if b_act > 0 {
-                "status-next-binding"
-            } else if g_act > 0 {
-                "status-next-generation"
-            } else if v_act > 0 {
-                "status-next-verification"
-            } else if gated > 0 {
-                "status-next-gated"
-            } else {
-                "status-next-none"
-            }),
+            "next": match (c_act, b_act, g_act, v_act) {
+                (1.., ..) => SERVING.get("status-next-goals").to_string(),
+                (_, 1.., ..) => SERVING.get("status-next-binding").to_string(),
+                (_, _, 1.., _) => SERVING.get("status-next-generation").to_string(),
+                (_, _, _, 1..) => SERVING.get("status-next-verification").to_string(),
+                _ if unasked > 0 => {
+                    SERVING.fill("status-next-unasked", &[("count", &unasked.to_string())])
+                }
+                _ if gated > 0 => SERVING.get("status-next-gated").to_string(),
+                _ => SERVING.get("status-next-none").to_string(),
+            },
         })
     }
 }

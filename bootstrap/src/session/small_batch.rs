@@ -51,7 +51,13 @@ fn is_short(store: &Store, goals: &[Goal]) -> bool {
 
 // The parts of the contract that some goals need.
 fn parts(store: &Store, goals: &[Goal]) -> BTreeSet<&'static str> {
-    let mut parts = BTreeSet::from(["start", "mark"]);
+    let mut parts = BTreeSet::from(["start"]);
+    let whole = |goal: &&Goal| goals::part_of(&goal.change).is_none();
+    match goals.iter().filter(whole).count() {
+        0 => parts.extend(["part", "part-example"]),
+        all if all == goals.len() => parts.extend(["mark"]),
+        _ => parts.extend(["part", "mark"]),
+    }
     for goal in goals {
         let derived = |id: &String| store.graph.criteria[id].source.is_none();
         let shown = reworded(store, goal).into_iter();
@@ -59,7 +65,7 @@ fn parts(store: &Store, goals: &[Goal]) -> BTreeSet<&'static str> {
         if shown.any(|id| store.criteria_of(&id).iter().any(derived)) {
             parts.insert("derived");
         }
-        if goals::news(store, &goal.target).is_some_and(|news| !news.sentences.is_empty()) {
+        if goals::news(store, goal).is_some_and(|news| !news.sentences.is_empty()) {
             parts.insert("new-sentences");
         }
         for line in goals::left_behind(goal) {
@@ -132,7 +138,8 @@ fn block(store: &Store, goal: &Goal, said: &mut BTreeSet<String>) -> Option<Stri
     let mut line = |text: &str| s.push_str(&format!("- {text}\n"));
     // A quoted line break would end the item.
     let folded = |text: &String| text.split_whitespace().collect::<Vec<_>>().join(" ");
-    let news = goals::news(store, &goal.target)?;
+    let news = goals::news(store, goal)?;
+    let part_only = goals::part_of(&goal.change).is_some();
     let left = goals::left_behind(goal).into_iter().map(folded);
     let left: Vec<String> = left
         .map(|line| goals::in_full(store, line, &news.sentences))
@@ -168,15 +175,20 @@ fn block(store: &Store, goal: &Goal, said: &mut BTreeSet<String>) -> Option<Stri
     if !again.is_empty() {
         line(&BLOCKS.fill("small-read-again", &[("ids", &again.join(", "))]));
     }
+    if part_only {
+        let rest = goals::unread_sentences(store, &[], &doc, &section, "").len();
+        let rest = rest.saturating_sub(news.sentences.len()).to_string();
+        line(&BLOCKS.fill("small-part", &[("count", &rest)]));
+    }
     let title = match part.title.is_empty() {
         true => goal.target.as_str(),
         false => part.title.as_str(),
     };
-    s.push_str(&format!(
-        "\n{}\n\n",
-        BLOCKS.fill("small-text", &[("title", title)])
-    ));
-    s.push_str(&format!("{}\n\n", body(part)));
+    s.push('\n');
+    if !part_only {
+        let text = BLOCKS.fill("small-text", &[("title", title)]);
+        s.push_str(&format!("{text}\n\n{}\n\n", body(part)));
+    }
     let reworded = reworded(store, goal);
     let requirements = &store.graph.requirements;
     let here = requirements.iter().filter(|(_, r)| {
@@ -230,7 +242,7 @@ fn reworded(store: &Store, goal: &Goal) -> BTreeSet<String> {
     let moved = moved.as_array().into_iter().flatten();
     let asked = stale.chain(moved.map(|m| &m["anchor"]));
     let asked = asked.filter_map(|id| id.as_str().map(String::from));
-    let news = goals::news(store, &goal.target);
+    let news = goals::news(store, goal);
     let partly = news.map(|news| partly(store, goal, &news.sentences));
     let criteria = &store.graph.criteria;
     let owner = |id: String| match criteria.get(&id) {

@@ -275,17 +275,31 @@ impl World {
     // Whether the text on disk still shows what a check found in it. None for what the text
     // does not decide.
     fn still_reads(&self, f: &FollowUp) -> Option<bool> {
+        // The links on disk speak for themselves.
+        if f.kind == "broken-link" {
+            return Some(false);
+        }
         let (doc, section) = f.target.split_once('#').unwrap_or((&f.target, ""));
-        let d = self.docs.get(doc);
-        Some(match f.kind.as_str() {
-            "section-too-large" => d
-                .and_then(|d| d.part(section))
-                .is_some_and(|p| p.raw.len() > crate::limits::MAX_SECTION_CHARS),
-            "doc-too-large" => d.is_some_and(|d| d.parts.len() > crate::limits::MAX_DOC_SECTIONS),
-            "empty-file" => d.is_some_and(|d| d.parts.iter().all(|p| p.raw.trim().is_empty())),
-            // The links on disk speak for themselves.
-            "broken-link" => false,
-            _ => return None,
-        })
+        reads(self.docs.get(doc), section, &f.kind)
+    }
+
+    // The same for the text before the change.
+    pub(super) fn read_before(&self, f: &FollowUp) -> bool {
+        let (doc, section) = f.target.split_once('#').unwrap_or((&f.target, ""));
+        reads(self.change.found(doc), section, &f.kind) == Some(true)
+    }
+}
+
+// Whether a document shows what a check finds in its text. None for another kind.
+fn reads(d: Option<&Doc>, section: &str, kind: &str) -> Option<bool> {
+    let is = |of: &dyn Fn(&Doc) -> bool| Some(d.is_some_and(of));
+    match kind {
+        "section-too-large" => is(&|d| {
+            let part = d.part(section);
+            part.is_some_and(|p| p.raw.len() > crate::limits::MAX_SECTION_CHARS)
+        }),
+        "doc-too-large" => is(&|d| d.parts.len() > crate::limits::MAX_DOC_SECTIONS),
+        "empty-file" => is(&|d| d.parts.iter().all(|p| p.raw.trim().is_empty())),
+        _ => None,
     }
 }

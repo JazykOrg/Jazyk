@@ -46,7 +46,7 @@ Use for failed tools, conflicts, interrupted work, and blocked synchronization.
 - A compile that is blocked, parked, or not converged stops no work on documents and
   code. Go on, `sync`, and report the state of the compile separately.
 - Repair the named failure within the authorized scope. A suggested lifecycle
-  does not authorize compilation, generation, task execution, or publication.
+  does not authorize a build with model sessions, generation, task execution, or publication.
 - Preserve successful commits, completed evidence, and active ownership. Resume
   an existing recoverable run instead of repeating uncertain external actions.
 - If requirements are ambiguous, surface a diagnostic or ask for the concrete

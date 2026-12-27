@@ -8,7 +8,7 @@ use crate::project::Project;
 use crate::store::{EditPolicy, Op, ProseEdit};
 use crate::trace::At;
 
-pub(super) const LOOP_TOOLS: [&str; 5] = ["trace", "sync", "follow_ups", "dismiss", "revert"];
+pub(crate) const LOOP_TOOLS: [&str; 5] = ["trace", "sync", "follow_ups", "dismiss", "revert"];
 const LOOP_READS: [&str; 2] = ["trace", "follow_ups"];
 
 // What the tool list says about them. Mirrors
@@ -273,7 +273,6 @@ impl McpServer {
                 "this worker is scoped to another document set".into(),
             )));
         }
-        let batches = self.stores_with_open_batch();
         let empty = json!({});
         let args = match &params["arguments"] {
             Value::Null => &empty,
@@ -282,12 +281,11 @@ impl McpServer {
         let reply = self.loop_answer(name, args, set.or(own));
         Some(Ok(match reply {
             Ok(mut v) => {
-                // A commit beside an open batch: the batch rebases onto it at done.
-                if batches
-                    .iter()
-                    .any(|(out, before)| crate::store::read_generation(out) != *before)
-                {
-                    v["batchRebases"] = json!(true);
+                // What to compile is for a serving that can, and an open batch comes first.
+                // Mirrors docs/compiler/trace.md#compiling-the-change.
+                let compiles = self.serves_goals() && !self.has_open_batch();
+                if let Some(reply) = v.as_object_mut().filter(|_| !compiles) {
+                    reply.remove("unread");
                 }
                 text_result(v, false)
             }
@@ -311,6 +309,12 @@ impl McpServer {
                 "message": SERVING.get("benchmark-no-conversation")}}),
             true,
         ))
+    }
+
+    // Whether this serving lists the goal tools and takes any goal.
+    fn serves_goals(&self) -> bool {
+        let goals = |mode: &String| matches!(mode.as_str(), "compile" | "chat");
+        self.bridge.only.is_none() && !self.bridge.reader && self.modes.iter().any(goals)
     }
 
     // The whole project, for a call that is about one of its documents.
@@ -427,15 +431,14 @@ impl McpServer {
             .map_err(|(_, m)| failed("unknown-set", m))
     }
 
-    // The stores a batch is open on, and the generation each stands at.
-    fn stores_with_open_batch(&self) -> Vec<(PathBuf, u64)> {
-        let mut stores = Vec::new();
-        if self.holds_batch() {
-            stores.push((self.out.clone(), crate::store::read_generation(&self.out)));
-        }
-        for child in self.children.lock().unwrap().values() {
-            stores.extend(child.stores_with_open_batch());
-        }
-        stores
+    // Whether a batch is open here or on another set of the project.
+    fn has_open_batch(&self) -> bool {
+        self.holds_batch()
+            || self
+                .children
+                .lock()
+                .unwrap()
+                .values()
+                .any(|child| child.has_open_batch())
     }
 }

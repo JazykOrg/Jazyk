@@ -1,5 +1,6 @@
 // What the trace stores: links and component mappings, one file each, beside the
 // ledger. Mirrors docs/compiler/trace.md#links and #components.
+use super::world::Doc;
 use crate::ids;
 use crate::layout;
 use serde::{Deserialize, Serialize};
@@ -27,6 +28,9 @@ pub struct Link {
     // The hash of the anchored text at confirmation. A quote has none: it is the text.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub intent_hash: Option<String>,
+    // The same without the subsections that have a link of their own. Absent when none has.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub own_hash: Option<String>,
     // Each path with the hash of its content at confirmation.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub files: BTreeMap<String, String>,
@@ -56,6 +60,18 @@ pub struct LinkTest {
     // agent | jazyk: who ran it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub source: Option<String>,
+}
+
+// The subsections of a place that have a link of their own, out of its document's links.
+pub fn linked_below<'a>(
+    links: impl Iterator<Item = &'a Link>,
+    section: Option<&str>,
+) -> BTreeSet<&'a str> {
+    links
+        .filter(|l| l.implements() && l.quote.is_none())
+        .filter_map(|l| l.section.as_deref())
+        .filter(|s| section.is_none_or(|at| super::change::is_under(s, at)))
+        .collect()
 }
 
 // The source paths one component owns, under the component's id: an entity, or a design
@@ -183,6 +199,19 @@ impl Link {
             }
         }
         out
+    }
+
+    // Whether a document says what this link of a section was confirmed with: all of it, or
+    // the rest when subsections have a link of their own.
+    // Mirrors docs/compiler/trace.md#links.
+    pub fn agrees_with(&self, doc: &Doc, linked: &BTreeSet<&str>) -> bool {
+        let section = self.section.as_deref();
+        let Some(hash) = &self.intent_hash else {
+            return true;
+        };
+        *hash == doc.hash_at(section)
+            || !linked.is_empty()
+                && *self.own_hash.as_ref().unwrap_or(hash) == doc.hash_without(section, linked)
     }
 
     // Take what another copy of this link holds and this one does not.

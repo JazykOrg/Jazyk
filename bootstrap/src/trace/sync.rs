@@ -4,7 +4,9 @@
 use super::authority::{self, Filed};
 use super::change::{is_under, How};
 use super::files::is_test;
-use super::items::{self, components_dir, fold, links_dir, Anchor, Link, LinkTest, Mapping};
+use super::items::{
+    self, components_dir, fold, linked_below, links_dir, Anchor, Link, LinkTest, Mapping,
+};
 use super::links::{Holder, Intent, Status};
 use super::lists::{settle_in, several, strings};
 use super::older::Drifted;
@@ -109,6 +111,60 @@ impl Books {
             None => links.remove(id),
         };
         world.forget_links();
+    }
+
+    // The links around a subsection that got a link of its own, or lost it, stand for
+    // another text now. Each stays as current as it was.
+    // Mirrors docs/compiler/trace.md#links.
+    fn keep_around(&mut self, world: &mut World) {
+        let mut next = Vec::new();
+        for (set, view) in world.sets.iter().enumerate() {
+            let mut before = view.links.clone();
+            let mut docs: BTreeSet<&str> = BTreeSet::new();
+            for ((_, id), was) in self.links.iter().filter(|((s, _), _)| *s == set) {
+                let both = [was.as_ref(), view.links.get(id)];
+                docs.extend(both.iter().flatten().filter_map(|l| l.doc.as_deref()));
+                match was {
+                    Some(link) => before.insert(id.clone(), link.clone()),
+                    None => before.remove(id),
+                };
+            }
+            for path in docs {
+                let path = world.path_now(path);
+                let Some(doc) = world.docs.get(path) else {
+                    continue;
+                };
+                let stands =
+                    |l: &&Link| l.doc.as_deref().is_some_and(|d| world.path_now(d) == path);
+                for (id, link) in view.links.iter().filter(|(_, l)| stands(l)) {
+                    let section = link.section.as_deref();
+                    let linked = linked_below(before.values().filter(stands), section);
+                    if link.quote.is_some()
+                        || link.intent_hash.is_none()
+                        || !link.agrees_with(doc, &linked)
+                    {
+                        continue;
+                    }
+                    let linked = linked_below(world.links_in(set, path), section);
+                    let mut kept = link.clone();
+                    if linked.is_empty() {
+                        kept.intent_hash = Some(doc.hash_at(section));
+                        kept.own_hash = None;
+                    } else {
+                        let own = Some(doc.hash_without(section, &linked));
+                        if link.own_hash.as_ref().or(link.intent_hash.as_ref()) != own.as_ref() {
+                            kept.own_hash = own;
+                        }
+                    }
+                    if kept != *link {
+                        next.push((set, id.clone(), kept));
+                    }
+                }
+            }
+        }
+        for (set, id, link) in next {
+            self.put_link(world, set, &id, Some(link));
+        }
     }
 
     fn put_mapping(&mut self, world: &mut World, set: usize, key: &str, mapping: Option<Mapping>) {
@@ -269,13 +325,14 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
     confirm(&mut world, &mut books, &args["confirm"]);
     note_suggestions(&world, &mut books, &suggested, dry);
 
+    let written = books.links.keys().chain(books.mappings.keys());
+    world.change.written = written.map(|(_, id)| id.clone()).chain(filed).collect();
+    books.keep_around(&mut world);
     let touched = !books.links.is_empty() || !books.mappings.is_empty();
     if touched && !dry {
         books.write(&world)?;
         settle_in(&world);
     }
-    let written = books.links.keys().chain(books.mappings.keys());
-    world.change.written = written.map(|(_, id)| id.clone()).chain(filed).collect();
     let all = world.report();
     if !dry && !asks_nothing {
         world.settle(&all)?;
@@ -310,8 +367,17 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
     if !placed.is_empty() {
         v["newFiles"] = json!(placed);
     }
-    v["followUps"] = world.digest(&mine);
+    // An edited file that also implements other text asks for nothing.
+    let asking: Vec<&Item> = mine
+        .iter()
+        .copied()
+        .filter(|i| i.f.kind != "code-changed")
+        .collect();
+    v["followUps"] = world.digest(&asking);
     super::lists::note_answers(&all, &mut v);
+    if let Some(unread) = world.unread(at) {
+        v["unread"] = unread;
+    }
     let asked = world.unattributed();
     if !asked.is_empty() && !dry {
         v["authoredBy"] = world.author_question(&asked);
@@ -714,6 +780,7 @@ fn confirm_link(
             }
         } else {
             next.intent_hash = world.docs.get(&doc).map(|d| d.hash_at(section.as_deref()));
+            next.own_hash = None;
             next.section = section;
         }
         next.doc = Some(doc);
@@ -910,7 +977,8 @@ fn worked_on(world: &World) -> Vec<Holder> {
             }
             match state.intent {
                 Intent::Changed => {
-                    world.edited_both(*set, link, &state) || world.gave_away(link, &state).is_some()
+                    world.edited_both(*set, link, &state)
+                        || world.gave_away(*set, link, &state).is_some()
                 }
                 Intent::Same => {
                     !state.moved.is_empty()
@@ -1578,6 +1646,7 @@ impl World {
                 kept.docs.insert(doc, said);
             }
         }
+        kept.unread = self.unread_text();
         kept.save(&self.local_dir())?;
         self.baseline = Some(kept);
         Ok(())

@@ -2,7 +2,7 @@
 // what the graph itself holds broken. Mirrors docs/compiler/follow-ups.md#catalog.
 use super::change::{is_under, How};
 use super::components::{literal, topmost, Component, Stated};
-use super::files::{folder, folders, is_test, nearest};
+use super::files::{folder, folders, is_code, is_test, nearest};
 use super::items::{self, place, Anchor, Link};
 use super::links::{Bound, Holder, Intent, State, Status};
 use super::moves::Taken;
@@ -107,6 +107,9 @@ impl World {
     fn was_open(&self, f: &FollowUp) -> bool {
         if f.kind == "broken-link" {
             return self.was_broken(f);
+        }
+        if self.read_before(f) {
+            return true;
         }
         let Some(nodes) = &self.change.nodes else {
             return false;
@@ -418,7 +421,7 @@ impl World {
                 out.push((set, f));
             }
             if link.tests.is_empty()
-                && !link.files.is_empty()
+                && link.files.keys().any(|path| is_code(path))
                 && state.gone.is_empty()
                 && state.intent == Intent::Same
                 && self
@@ -515,7 +518,7 @@ impl World {
         } else {
             !state.changed.is_empty()
         };
-        let gave = self.gave_away(link, state).filter(|_| !both);
+        let gave = self.gave_away(set, link, state).filter(|_| !both);
         let severity = if both && recent || gave.is_some() {
             Severity::Info
         } else {
@@ -1957,7 +1960,7 @@ impl Offered {
 
 // Whether a sentence only sends the reader somewhere else, e.g. "See [receipts](r.md)."
 // It states nothing to implement.
-fn only_points(sentence: &str) -> bool {
+pub fn only_points(sentence: &str) -> bool {
     let mut rest = String::new();
     let mut links = 0;
     let mut text = sentence;

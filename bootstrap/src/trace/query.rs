@@ -6,7 +6,7 @@ use super::files::is_test;
 use super::items::{place, Anchor};
 use super::links::{overlap, Holder, Intent};
 use super::lists::strings;
-use super::report::{counts, Item};
+use super::report::{counts, listed, Item};
 use super::resolve::relative;
 use super::topic::Topic;
 use super::world::{At, Part, Refusal, World};
@@ -162,6 +162,21 @@ pub fn trace(at: &At, args: &Value) -> Result<Value, Refusal> {
             .iter()
             .map(|path| world.file(path, suggest, &mut asked))
             .collect();
+        // The change asks for its missing links in its follow-ups.
+        if !(asked.of_change || suggest) && v["note"].is_null() {
+            let silent = |f: &&Value| {
+                let says = ["intent", "component", "test"].iter();
+                says.into_iter().all(|key| f[*key].is_null())
+            };
+            let paths = list
+                .iter()
+                .filter(silent)
+                .filter_map(|f| f["path"].as_str());
+            let paths: Vec<String> = paths.map(str::to_string).collect();
+            if !paths.is_empty() {
+                v["note"] = json!(TEXT.fill("no-text-linked", &[("files", &listed(&paths))]));
+            }
+        }
         v["files"] = json!(list);
     }
     // A change touches the sections and files of many components, and says little about

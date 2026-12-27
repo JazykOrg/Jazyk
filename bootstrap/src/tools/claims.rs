@@ -1883,9 +1883,11 @@ impl ToolSession {
         }
         // Batch gate: an explicit done finishes the coverage contract. Every
         // section of the batch carries a mark, staged or already recorded; the
-        // implicit path commits without one and the section stays unprocessed.
+        // implicit path commits without one and the section stays unprocessed. A goal that
+        // asks for a part of its section leaves it unread.
         if !self.implicit_done {
-            for gs in self.scope.reconcile_scopes() {
+            let whole = |gs: &&GoalScope| crate::goals::part_of(&gs.change).is_none();
+            for gs in self.scope.reconcile_scopes().into_iter().filter(whole) {
                 if checkpoint && !self.outcomes.contains_key(&gs.goal) {
                     continue;
                 }

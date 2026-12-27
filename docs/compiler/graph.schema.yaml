@@ -1634,6 +1634,11 @@ definitions:
       intentHash:
         type: string
         description: The hash of the anchored text or statement at confirmation
+      ownHash:
+        type: string
+        description: >-
+          The hash of the anchored text without the subsections that have a link of their
+          own. Absent when none has one
       files:
         type: object
         description: Each path to the hash of its content at confirmation

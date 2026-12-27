@@ -129,7 +129,8 @@ Most edits of a conversation add or change a few sentences. A
 full one. It always says how a section is marked and what the gate checks. Its other parts
 come with the goals that need them:
 
-- how a new sentence becomes a requirement, a criterion, or an attribute,
+- how a new sentence becomes a requirement with its edges and its transition, a criterion, or an
+  attribute,
 - what a requirement that moved here needs, and what one that moved away does,
 - what a stale anchor needs,
 - how an entity or an attribute that lost its sentence is renewed,
@@ -144,6 +145,30 @@ A sentence is new when no recorded quote holds it whole, and the edit added or c
 nobody read its section before. The [gate](#gate) stays the same. A session of a build reads
 the full contract also for a single new sentence, because the
 [benchmark](../../benchmark/benchmark.md) measures it with that one.
+
+### A part of a section
+
+A conversation can ask for some sentences of a long section that nobody has read: the ones its
+[change](../trace.md#compiling-the-change) wrote or implemented there. The rest of the section is
+no work of that agent. An agent once added one sentence to a page of a project with 1,200 unread
+sections, and it had to record 30 requirements before its change was compiled.
+
+- The goal is the one of the section. Its `change` lists the sentences under `only`. The prompt
+  shows them, what the edit left behind, and the requirements that the section has. It leaves out
+  the text of the section.
+- A sentence that only points elsewhere or leads to a list is not asked for. Neither is one that a
+  recorded quote holds whole.
+- The goal needs no coverage mark. A mark that comes anyway is left out with a note, unless every
+  sentence of the section is accounted for.
+- A sentence without a fact does not hold the [gate](#gate). The reply of `done` names it once under
+  `unrecorded`, because only the agent can say whether it states something. Nobody asks for it
+  again while this change lasts.
+- The commit leaves the section unread, for a compile of the whole section. Failing such a goal
+  leaves no failure behind.
+- A section in which at most five other sentences are unread (`READ_ALONG_SENTENCES`) is read
+  whole and gets its mark. Reading these costs less than coming back for them. An agent that had
+  implemented a whole short section was once asked for a part of it. The sessions of a build read
+  whole sections as well.
 
 ## Readiness
 

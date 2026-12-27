@@ -18,9 +18,11 @@ pub fn workers_snapshot(proj: &Project, out: &Path, gs: &GenSettings, c: &Contro
         "open": crate::control::leases(out),
         "openWork": crate::open_work::list(out).map(|work|work.iter().filter(|r|r.active()).map(|r|r.summary()).collect::<Vec<_>>()).unwrap_or_default(),
         "gated": {
-            "compile": counts.unread,
+            // What a compile release would ask an attached agent for: nothing waits for it.
+            // Mirrors docs/compiler/control-plane.md#compiling-needs-no-approval.
+            "compile": board.unasked.len(),
             // Criteria and bind goals gate under the generate release beside generation.
-            "generate": counts.gated - counts.unread,
+            "generate": counts.gated,
         },
         "actionable": {
             "compile": board.ready_of(&graph_kinds),

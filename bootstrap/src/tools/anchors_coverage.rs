@@ -322,6 +322,20 @@ impl ToolSession {
                 ),
             ));
         }
+        // A mark says that somebody read the section, and this batch reads a part of it.
+        // Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
+        let asked = (owned.iter())
+            .find(|g| g.doc.as_deref() == Some(doc.as_str()) && g.sections.contains(&sec));
+        if asked.is_some_and(|g| crate::goals::part_of(&g.change).is_some()) {
+            let said = note.as_deref().unwrap_or_default();
+            let (store, staged) = (&self.snapshot, &self.staged);
+            let rest = crate::goals::unread_sentences(store, staged, &doc, &sec, said);
+            if !rest.is_empty() {
+                let count = rest.len().to_string();
+                let why = crate::mcp::SERVING.fill("part-mark", &[("count", &count)]);
+                return Ok(json!({"leftOut": "coverage", "note": why}));
+            }
+        }
         // A section that yielded a statement is not non-normative. The two claims
         // contradict, and the harness settles it deterministically rather than
         // journaling a mark the graph itself refutes.

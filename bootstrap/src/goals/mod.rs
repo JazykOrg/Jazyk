@@ -8,7 +8,7 @@ use crate::board::Board;
 use crate::gen::GenSettings;
 use crate::limits::{
     self, LOOKALIKE_DISTINCTIVE_HOLDERS, LOOKALIKE_DOCUMENT_WEIGHT, LOOKALIKE_THRESHOLD,
-    LOOKALIKE_TOKEN_WEIGHT,
+    LOOKALIKE_TOKEN_WEIGHT, READ_ALONG_SENTENCES,
 };
 use crate::model::*;
 use crate::store::{self, Op, Store};

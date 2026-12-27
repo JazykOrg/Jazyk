@@ -455,6 +455,14 @@ pub struct Baseline {
     // hash. Kept with git too. Mirrors docs/compiler/authority.md#edits-by-hand.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub asked: BTreeMap<String, String>,
+    // The sections a sync took out of the change before the graph read them, each with the
+    // hashes of the sentences the change wrote there.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub unread: BTreeMap<String, BTreeSet<String>>,
+    // The sentences a compile of a part of a section asked for, by that section. Kept with git
+    // too. Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub read: BTreeMap<String, BTreeSet<String>>,
 }
 
 impl Baseline {
@@ -543,6 +551,8 @@ pub struct Change {
     pub written: BTreeSet<String>,
     // What of the text is the change's own. None when nothing waited before it.
     pub own: Option<Own>,
+    // The text that was committed before the change by its section, also what waits no more.
+    pub committed: BTreeMap<Place, Vec<String>>,
 }
 
 // What the change itself did, beside the waiting text it takes in.
@@ -638,6 +648,7 @@ impl Change {
             commits: waiting.commits,
             removed: false,
         };
+        self.committed = all.sections.clone();
         self.sections.extend(all.sections);
         self.dropped.extend(all.dropped);
         own.removed = self.dropped.len() > own.dropped.len();
@@ -698,6 +709,15 @@ impl Change {
     // The sections the change itself touched.
     pub fn own_sections(&self) -> impl Iterator<Item = &Place> {
         self.sections.keys().filter(|at| self.is_own(at))
+    }
+
+    // The sentences the change itself wrote in one of them.
+    pub(super) fn own_sentences(&self, at: &Place) -> &[String] {
+        let own = self
+            .own
+            .as_ref()
+            .map_or(&self.sections, |own| &own.sections);
+        own.get(at).map_or(&[], Vec::as_slice)
     }
 
     // The references of the sections the change itself took away.
@@ -765,6 +785,12 @@ impl Change {
         self.diff.old.get(self.before(doc))
     }
 
+    // The same as the change itself found it, after the text that waited before it.
+    pub(super) fn found(&self, doc: &str) -> Option<&Doc> {
+        let diff = self.own.as_ref().map_or(&self.diff, |own| &own.diff);
+        diff.old.get(diff.before(doc))
+    }
+
     // The sentences a section had before the change. Empty when nobody kept them.
     pub fn sentences_before(&self, doc: &str, section: &str) -> &[String] {
         let part = self.old(doc).and_then(|d| d.part(section));
@@ -813,7 +839,7 @@ impl Change {
     }
 
     // Whether the change wrote a file or an item of the graph.
-    fn wrote(&self, what: &String) -> bool {
+    pub(super) fn wrote(&self, what: &String) -> bool {
         self.files.contains_key(what)
             || self.nodes.as_ref().is_some_and(|n| n.contains(what))
             || self.records.as_ref().is_some_and(|r| r.contains(what))

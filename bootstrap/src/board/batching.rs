@@ -7,6 +7,9 @@ use super::*;
 pub fn estimate(store: &Store, g: &Goal) -> usize {
     match g.kind.as_str() {
         "reconcile-section" => {
+            if let Some(only) = goals::part_of(&g.change) {
+                return only.iter().map(String::len).sum::<usize>() + 1_200;
+            }
             let body = split_section_ref(&g.target)
                 .and_then(|(d, s)| {
                     store

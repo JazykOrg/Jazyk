@@ -64,7 +64,7 @@ never bound.
   at least one criterion, and the entity's `derive-criteria` work must finish.
 - The session writes test files into the deliverable, so in `manual` mode the goal is
   `blocked {on: release}` until the generate
-  [release](../control-plane.md#modes-and-releases) lands. A blocked goal counts in
+  [release](../control-plane.md#the-generate-release) lands. A blocked goal counts in
   the verdict and renders on every status surface.
 - Batches group by locality ([batching](../reconciler.md#batching)): the requirements
   of one entity, and under [containment](../model/entity.md#containment) the entities

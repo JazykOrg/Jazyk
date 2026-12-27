@@ -45,7 +45,14 @@ pub(super) fn selection_in(
             why.error + &repair.unwrap_or_default()
         })?);
         if change {
-            items.extend(world.changed());
+            // A session of a build reads whole sections.
+            // Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
+            items.extend(
+                world
+                    .changed()
+                    .into_iter()
+                    .map(|item| Item { only: None, ..item }),
+            );
         }
     }
     Ok(selection::normalize(items))

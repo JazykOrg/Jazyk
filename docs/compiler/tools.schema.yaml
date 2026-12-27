@@ -866,13 +866,13 @@ definitions:
     required:
       - requirement
       - statement
-      - kind
     properties:
       requirement:
         type: string
       statement:
         type: string
       kind:
+        description: Absent means positive for a new criterion. One that exists keeps its kind
         $ref: '#/definitions/criterionKind'
       measure:
         type: string
@@ -2300,8 +2300,9 @@ definitions:
     additionalProperties: false
   releaseWork:
     description: >-
-      Request payload of release_work (writable native or hosted chat).
-      Approves explicitly requested work without changing manual workflow modes
+      Request payload of release_work (writable native or hosted chat). The stage
+      generate approves explicitly requested work without changing manual workflow
+      modes. The stage compile asks an attached agent to compile, which needs no approval
     type: object
     required:
       - stage
@@ -2310,7 +2311,7 @@ definitions:
         type: string
         enum: [compile, generate]
       select:
-        description: Of a compile release, never empty. Without it the whole set is approved
+        description: Of a compile release, never empty. Without it the whole set is asked for
         $ref: '#/definitions/selection'
       setId:
         type: string
@@ -2329,7 +2330,7 @@ definitions:
       sections:
         type: integer
         minimum: 0
-        description: How many changed sections a compile release approves
+        description: How many changed sections a compile release asks for
       selected:
         type: array
         description: What was selected, by name
@@ -3377,13 +3378,13 @@ definitions:
     additionalProperties: false
   followUp:
     type: object
-    required: [id, severity, note, do]
+    required: [id, severity, note]
     properties:
       id: {type: string}
       severity: {type: string, enum: [error, warning, info]}
       kind: {type: string, description: There when the id does not say it}
       target: {type: string, description: There when the id does not say it}
       note: {type: string}
-      do: {type: string}
+      do: {type: string, description: Left out when the note says it}
       excerpt: {type: string}
       setId: {type: string}

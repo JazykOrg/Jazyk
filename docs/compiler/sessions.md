@@ -828,9 +828,9 @@ Every session prompt is assembled deterministically, so it can be shown before i
 spent. [`jazyk preview`](../frontends/cli.md#jazyk-preview) renders the next session's
 prompt exactly as the model would receive it; `jazyk preview <goal|target>` renders the
 batch that goal would join, or the batch of the first ready goal on that target. The
-[GUI](../frontends/gui.md#editor-specification) shows the same pane before a release in `manual`
-mode, and from a board card. The rendering is the same code that runs the session, it
-makes no LLM call, and it writes nothing.
+[GUI](../frontends/gui.md#editor-specification) shows the same pane before a
+[generate release](./control-plane.md#the-generate-release) and from a board card. The rendering
+is the same code that runs the session, it makes no LLM call, and it writes nothing.
 
 The transcript records the same rendering per round, so post-hoc review sees what the
 model saw, verbatim. `ratify` and `answer` goals have no session; for those, preview

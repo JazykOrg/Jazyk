@@ -95,14 +95,7 @@ pub fn inbox_value(
     }
     let drafts = sections["drafts"].len();
     let control = crate::control::Control::load(proj, out);
-    let mut pending_docs: Vec<String> = Vec::new();
-    if control.compile == "manual" {
-        for (doc, hash) in crate::control::current_doc_hashes(proj) {
-            if control.released.compile.get(&doc) != Some(&hash) {
-                pending_docs.push(doc);
-            }
-        }
-    }
+    let pending_docs = crate::board::Board::unasked_documents(proj, store, &control);
     let mut pending_entities = 0usize;
     if !control.allows_generation(store.status.generation) {
         pending_entities = crate::gen::pending(store, gs).len();
@@ -381,8 +374,8 @@ mod tests {
             .any(|q| q["id"] == "diag:contradiction-1"));
     }
 
-    // A dual write moves the prose and the graph in one commit: in manual mode the
-    // released document stays released, and no reconciliation derives for it
+    // A dual write moves the prose and the graph in one commit: in manual mode a document
+    // somebody asked for stays asked for, and no reconciliation derives for it
     // (docs/compiler/control-plane.md#modes-and-releases).
     #[test]
     fn an_edit_option_leaves_nothing_pending_and_nothing_to_reread() {
@@ -415,7 +408,8 @@ mod tests {
         );
     }
 
-    // A document that waited for a release before the write still waits after it.
+    // A document whose changed text nobody asked for before the write is still pending after
+    // it.
     #[test]
     fn an_unreleased_document_stays_pending_after_an_edit_option() {
         let (proj, out) = fixture("unreleased");

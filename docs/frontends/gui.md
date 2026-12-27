@@ -283,7 +283,8 @@ Project and store reads:
   its root, its shape (documents only, documents and product, product only), and its
   status summary ([home](#home)).
 - `GET /api/inbox`: the [Inbox](#inbox) rollup: the counts of open questions,
-  pending proposals, open problems by severity, documents awaiting a release, and
+  pending proposals, open problems by severity, documents with changed text
+  [nobody asked to have compiled](../compiler/control-plane.md#compiling-needs-no-approval), and
   drafts, plus the sum the top bar shows, and the ids each section lists
   (`sections`). A question or a proposal an answer session works on stays in its section
   and counts under `handling` instead. A
@@ -312,10 +313,10 @@ The board and causality:
   nothing and makes no model call.
 - `GET /api/preview?goal=`: the next session's prompt exactly as the model receives it
   ([preview](../compiler/sessions.md#preview)), plus the batch's toolset and the
-  executor it resolves to. With `goal=`, the batch that goal would join. In
-  `compile: manual` before a release, the gated goals form no batch yet, so the
-  reply carries the batch the release would form, with `gated: true` and a note
-  saying so. A preview makes no LLM call and spends nothing.
+  executor it resolves to. With `goal=`, the batch that goal would join. A goal of the
+  [generate stage](../compiler/control-plane.md#the-generate-release) that waits for a release
+  forms no batch yet, so the reply carries the batch the release would form, with `gated: true`
+  and a note saying so. A preview makes no LLM call and spends nothing.
 - `GET /api/explain?target=`: for a goal id, the change record that produced it, what
   its readiness says, and what blocks it; for a node id or a section reference, the
   cone of goals a change to it would open. The same rendering as `jazyk explain`.
@@ -590,7 +591,7 @@ for one document set in one job: compile, then generate when entities wait to be
 generated, then review when the ledger holds generated code. A failed step ends
 the job; a cancelled one stops at the next step. Its result lists each step it
 ran. A worker preference that dispatches to an attached agent treats `build` as
-a compile release. `GET /api/jobs` lists jobs,
+a compile release, which asks that agent. `GET /api/jobs` lists jobs,
 `GET /api/jobs/{id}` returns one job with its state, result, and its whole trace: the
 server keeps every event a job emitted, numbered per job, so a reloaded page shows the
 same history the live stream showed. `POST /api/jobs/{id}/cancel` requests

@@ -223,6 +223,38 @@ fn a_finding_about_text_closes_when_the_text_is_repaired() {
     assert_eq!(kinds(&s).len(), 1);
 }
 
+// An agent added a sentence to a long page, and its compile was the first that measured the
+// page (plans/sidecar-compilation.md, round 25).
+#[test]
+fn text_that_was_too_large_before_is_older_than_the_change() {
+    let s = Sample::new("large-before");
+    let large = |s: &Sample| {
+        s.graph(vec![finding(
+            "section-too-large",
+            &["docs/product.md#/calendar-app/attendees"],
+        )]);
+        let v = s.follow_ups(json!({}));
+        let mut items = v["items"].as_array().unwrap().iter();
+        let id = "diag:section-too-large";
+        let item = items.find(|i| i["id"].as_str().unwrap().starts_with(id));
+        item.unwrap().clone()
+    };
+    let long = "The app keeps every event of a person. ".repeat(200);
+    let editor = "The attendee editor";
+    s.edit("docs/product.md", editor, &format!("{long}\n{editor}"));
+    let item = large(&s);
+    assert!(item["before"].is_null(), "{item}");
+    // The note says all of it.
+    assert!(item.get("do").is_none(), "{item}");
+
+    let s = Sample::new("large-since");
+    s.edit("docs/product.md", editor, &format!("{long}\n{editor}"));
+    s.commit("everything about events");
+    s.edit("docs/product.md", editor, "The editor for attendees");
+    let item = large(&s);
+    assert_eq!(item["before"], true, "{item}");
+}
+
 // A finding of a check leaves with its condition, before the next build says so in the
 // graph. What a session judged stays, and so does a pair it named under a rule that a check
 // has too. Mirrors docs/compiler/follow-ups.md#findings-and-goals.

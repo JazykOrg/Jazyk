@@ -38,6 +38,18 @@ the first look at a project without git: from now on the change is what differs 
 <!-- nothing-uncommitted -->
 nothing is uncommitted, and this branch has no upstream. An older commit as `base` (`--base` in a shell) shows what was done since
 
+<!-- change-empty -->
+your change touched no section of a document, so there is nothing to compile
+
+<!-- change-waits -->
+your change touched no section of a document. No link covers the text that was committed before it. When you implemented that text, select it by name: {{{sections}}}
+
+<!-- change-committed -->
+no uncommitted edit touched a section of a document, and this branch has no upstream. Select a section that you edited and committed by its name
+
+<!-- change-unknown -->
+this is the first look at a project without git, so nothing says what you edited. Select the sections by their names
+
 <!-- waiting-text -->
 also {{{what}}} from earlier commits that no code followed yet: {{{commits}}}
 
@@ -228,7 +240,7 @@ text of this change without linked code: {{{sections}}}
 link the parts you implemented; dismiss this id with a reason when the text needs no code
 
 <!-- unimplemented-near-do -->
-link the parts you implemented. The files of this command are a guess from what you edited: correct them first. Dismiss this id with a reason when the text needs no code
+link the parts you implemented. The files of this command are a guess from what changed in the working tree: correct them first. Dismiss this id with a reason when the text needs no code
 
 <!-- took-over-note -->
 {{{place}}} took text over from {{{from}}}, and no link covers it there
@@ -446,8 +458,9 @@ the section names `{{{name}}}`, which it contains
 <!-- because-titled -->
 the heading reads as `{{{name}}}`, which it contains
 
+<!-- An agent looked for a word and passed it as a path. -->
 <!-- traces-nothing -->
-{{{name}}} names no document, section, source file, or folder of this project
+{{{name}}} names no document, section, source file, or folder of this project. Words to look for go into `query`
 
 <!-- traces-nothing-near -->
 {{{name}}} names no document, section, source file, or folder of this project; near it: {{{near}}}
@@ -458,11 +471,17 @@ nothing matches "{{{query}}}": no section, requirement, or component contains th
 <!-- says-nothing-of -->
 no document and no requirement contains: {{{words}}}
 
+<!-- no-text-linked -->
+no document is linked to {{{files}}}. `suggest` names text that could belong there
+
 <!-- no-candidates -->
 `suggest` found no candidate for what has no link here
 
 <!-- background-note -->
-left for the compiler, which runs when somebody starts it and also looks for contradictions; nothing for you to do
+left for the compiler, which runs when somebody starts it and also looks for contradictions; nothing for you to do beyond your own change
+
+<!-- unread-note -->
+the graph does not hold what this change wrote there. Compile it when the text is final
 
 <!-- no-such-argument -->
 sync takes no `{{{name}}}`
@@ -491,11 +510,6 @@ the file exists and no document set selects it: add it with save_document_set
 <!-- several-sections -->
 {{{name}}} fits several sections
 
-<!-- nothing-changed -->
-the change touched no section
-
-<!-- nothing-changed-repair -->
-name the documents or the sections, e.g. docs/orders.md#/orders/holds
 
 <!-- quote-missing -->
 {{{place}}} does not contain the quote

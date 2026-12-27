@@ -14,7 +14,7 @@ fn control(project: &crate::project::Project) -> crate::control::Control {
     crate::control::Control::load(project, &project.out)
 }
 
-// Two documents with two sections each, in a project whose compile waits for a release.
+// Two documents with two sections each, in a project that starts no compile by itself.
 fn manual(tag: &str) -> (std::path::PathBuf, crate::project::Project, McpServer) {
     let docs = [("docs/shop.md", SHOP), ("docs/orders.md", ORDERS)];
     let (dir, project, server) = served(tag, &docs, &TALK);
@@ -39,7 +39,7 @@ fn read(section: &str, sentence: &str, entity: &str) -> Value {
 }
 
 #[test]
-fn a_release_of_a_part_approves_only_it() {
+fn a_release_of_a_part_asks_for_only_it() {
     let (dir, project, server) = manual("select-release");
     let v = call(
         &server,
@@ -50,8 +50,8 @@ fn a_release_of_a_part_approves_only_it() {
     assert_eq!(v["sections"], 1, "{v}");
     let released = control(&project).released;
     assert!(released.compile.is_empty());
-    let approved: Vec<&String> = released.sections.keys().collect();
-    assert_eq!(approved, ["docs/orders.md", HOLDS]);
+    let asked: Vec<&String> = released.sections.keys().collect();
+    assert_eq!(asked, ["docs/orders.md", HOLDS]);
 
     // Everything after it stays inside.
     let v = call(&server, "goals", json!({}));
@@ -71,17 +71,20 @@ fn a_release_of_a_part_approves_only_it() {
     let v = call(&server, "done", read(HOLDS, sentence, "Order"));
     assert_eq!(v["committed"], true, "{v}");
     let next = v["next"].as_str().unwrap();
-    assert!(next.contains("3 changed section(s) elsewhere"), "{next}");
-    let v = refused(&server, "begin_goals", json!({}));
-    assert_eq!(v["error"]["rule"], "selection-done", "{v}");
-    assert_eq!(v["error"]["message"], next, "{v}");
+    assert!(next.contains("3 section(s) elsewhere"), "{next}");
+    // Whoever asks once more hears the same, and it is no mistake.
+    for args in [json!({}), json!({"select": ["orders.md#holds"]})] {
+        let v = call(&server, "begin_goals", args);
+        assert_eq!(v["next"], next, "{v}");
+        assert!(v.get("goals").is_none() && v["error"].is_null(), "{v}");
+    }
     // The board offers no batch that a later call would refuse.
     let v = call(&server, "goals", json!({}));
     assert!(v.get("next").is_none(), "{v}");
     assert!(v["note"].as_str().unwrap().starts_with(next), "{v}");
     assert_eq!(v["elsewhere"], 3, "{v}");
 
-    // An empty list reads like nothing, so it approves nothing.
+    // An empty list reads like nothing, so it asks for nothing.
     let nothing = json!({"stage": "compile", "select": []});
     let v = refused(&server, "release_work", nothing);
     assert_eq!(v["error"]["rule"], "bad-argument", "{v}");
@@ -95,7 +98,210 @@ fn a_release_of_a_part_approves_only_it() {
     let v = call(&server, "goals", json!({}));
     assert!(v.get("selection").is_none() && v.get("elsewhere").is_none());
     assert_eq!(v["counts"]["by_kind"]["reconcile-section"], 3, "{v}");
-    assert_eq!(v["counts"]["unread"], 0, "{v}");
+    assert_eq!(v["counts"]["unread"], 3, "{v}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// An agent compiles its own change as the last step, in a project that starts no compile by
+// itself and beside a backlog that nobody read.
+// Mirrors docs/compiler/trace.md#compiling-the-change.
+#[test]
+fn an_agent_compiles_its_own_change() {
+    let (dir, project, server) = manual("select-own");
+    call(&server, "trace", json!({}));
+    let v = call(&server, "sync", json!({}));
+    assert!(v.get("unread").is_none(), "nothing changed: {v}");
+    let text = ORDERS.replace("its payment", "its payment for a day");
+    crate::vfs::write(dir.join("docs/orders.md"), text).unwrap();
+
+    let v = call(&server, "sync", json!({}));
+    assert_eq!(v["unread"]["sections"], json!([HOLDS]), "{v}");
+    assert_eq!(v["unread"]["count"], 1, "{v}");
+    let args = v["unread"]["call"]["begin_goals"].clone();
+    assert_eq!(args, json!({"select": ["change"]}));
+
+    let v = call(&server, "begin_goals", args.clone());
+    assert_eq!(targets(&v), [HOLDS], "{v}");
+    // The open batch comes first, so nothing invites to open another one.
+    assert!(call(&server, "sync", json!({})).get("unread").is_none());
+    let sentence = "A held Order waits for its payment for a day.";
+    let v = call(&server, "done", read(HOLDS, sentence, "Order"));
+    assert_eq!(v["committed"], true, "{v}");
+    assert!(control(&project).released.sections.is_empty());
+
+    let v = call(&server, "sync", json!({}));
+    assert!(v.get("unread").is_none(), "{v}");
+    let v = call(&server, "begin_goals", args);
+    assert!(v["next"].is_string() && v["error"].is_null(), "{v}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+const PAGE: &str = "docs/shop.md#/shop/page";
+const SUMS: &str = "The Cart sums them up.";
+
+// An agent that wrote one sentence into a section that nobody has read and that says some
+// other things: the project, and the opening of its batch.
+fn beside(tag: &str, others: usize) -> (std::path::PathBuf, McpServer, Value) {
+    let (dir, _, server) = manual(tag);
+    let more: String = (1..others)
+        .map(|n| format!(" The Cart has rule {n}."))
+        .collect();
+    let shows = format!("its items.{more}");
+    let write = |shows: &str| {
+        let text = SHOP.replace("its items.", shows);
+        crate::vfs::write(dir.join("docs/shop.md"), text).unwrap();
+    };
+    write(&shows);
+    call(&server, "trace", json!({}));
+    write(&format!("{shows} {SUMS}"));
+    let v = call(&server, "begin_goals", json!({"select": ["change"]}));
+    assert_eq!(targets(&v), [PAGE], "{v}");
+    (dir, server, v)
+}
+
+fn one_sentence(tag: &str) -> (std::path::PathBuf, McpServer) {
+    let others = crate::limits::READ_ALONG_SENTENCES + 1;
+    let (dir, server, v) = beside(tag, others);
+    let asked = v["instructions"].as_str().unwrap();
+    assert!(asked.contains(&format!("- New: \"{SUMS}\"\n")), "{asked}");
+    let part = format!("A part: {others} other sentence(s)");
+    assert!(asked.contains(&part), "{asked}");
+    assert!(!asked.contains("The Cart shows its items."), "{asked}");
+    (dir, server)
+}
+
+// A short section is read whole, so nobody has to come back for a few sentences.
+// Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
+#[test]
+fn a_short_section_is_read_whole() {
+    let others = crate::limits::READ_ALONG_SENTENCES;
+    let (dir, server, v) = beside("select-short", others);
+    let asked = v["instructions"].as_str().unwrap();
+    assert!(!asked.contains("A part:"), "{asked}");
+    assert!(asked.contains("The Cart shows its items."), "{asked}");
+    let rest: Vec<String> = (1..others)
+        .map(|n| format!("The Cart has rule {n}."))
+        .collect();
+    let mut done = read(PAGE, SUMS, "Cart");
+    let requirements = done["edits"][0]["requirements"].as_array_mut().unwrap();
+    let shows = "The Cart shows its items.".to_string();
+    requirements.extend(
+        rest.iter().chain([&shows]).map(
+            |sentence| json!({"statement": sentence, "quote": sentence, "entities": ["Cart"]}),
+        ),
+    );
+    let v = call(&server, "done", done);
+    assert_eq!(v["committed"], true, "{v}");
+    assert_eq!(unread(&server), 3, "{v}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// The sections that nobody has read, on the whole board.
+fn unread(server: &McpServer) -> Value {
+    let v = call(server, "goals", json!({"select": []}));
+    assert!(v["counts"].get("failed").is_none_or(|n| *n == 0), "{v}");
+    v["counts"]["by_kind"]["reconcile-section"].clone()
+}
+
+// The agent answers for the sentence it wrote, and the rest of the section waits for a
+// compile of its own. Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
+#[test]
+fn a_change_asks_for_its_own_sentence_of_an_unread_section() {
+    let (dir, server) = one_sentence("select-part");
+    let mut done = read(PAGE, SUMS, "Cart");
+    done["edits"][0].as_object_mut().unwrap().remove("coverage");
+    let v = call(&server, "done", done);
+    assert_eq!(v["committed"], true, "{v}");
+    assert!(v.get("unrecorded").is_none(), "{v}");
+    let next = v["next"].as_str().unwrap();
+    assert!(next.contains("holds the text you selected"), "{next}");
+    // Nothing of the change is left to compile, and the section is still unread.
+    assert!(call(&server, "sync", json!({})).get("unread").is_none());
+    let v = call(&server, "begin_goals", json!({"select": ["change"]}));
+    assert!(v["next"].is_string() && v.get("goals").is_none(), "{v}");
+    assert_eq!(unread(&server), 4);
+    // Whoever compiles the section reads all of it.
+    let v = call(&server, "begin_goals", json!({"select": ["shop.md#page"]}));
+    let asked = v["instructions"].as_str().unwrap();
+    assert!(asked.contains("The Cart shows its items."), "{asked}");
+    let mut done = read(PAGE, "The Cart shows its items.", "Cart");
+    done["edits"][0]["note"] = json!("The rules only have a number.");
+    let v = call(&server, "done", done);
+    assert_eq!(v["committed"], true, "{v}");
+    assert_eq!(unread(&server), 3);
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// A mark would say that the whole section is read.
+#[test]
+fn a_mark_of_a_part_is_left_out() {
+    let (dir, server) = one_sentence("select-part-mark");
+    let v = call(&server, "done", read(PAGE, SUMS, "Cart"));
+    assert_eq!(v["committed"], true, "{v}");
+    let entry = &v["staged"]["results"][0];
+    assert!(entry.get("coverage").is_none(), "{v}");
+    let note = &entry["notes"][0];
+    assert_eq!(note["leftOut"], "coverage", "{v}");
+    assert!(note["note"].as_str().unwrap().contains("6 other"), "{v}");
+    assert_eq!(unread(&server), 4);
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// The agent decides whether its sentence states something. A sentence that no fact quotes is
+// named once.
+#[test]
+fn a_sentence_of_the_change_without_a_fact_is_named_once() {
+    let (dir, server) = one_sentence("select-part-silent");
+    let edits = json!([{"section": PAGE, "justification": "It only describes the sum."}]);
+    let v = call(
+        &server,
+        "done",
+        json!({"summary": "read it", "edits": edits}),
+    );
+    assert_eq!(v["committed"], true, "{v}");
+    assert_eq!(v["unrecorded"]["sentences"], json!({PAGE: [SUMS]}), "{v}");
+    assert!(call(&server, "sync", json!({})).get("unread").is_none());
+    let v = call(&server, "begin_goals", json!({"select": ["change"]}));
+    assert!(v["next"].is_string() && v.get("goals").is_none(), "{v}");
+    assert_eq!(unread(&server), 4);
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// Giving up on a sentence says nothing about the section.
+#[test]
+fn a_part_that_fails_leaves_no_failure() {
+    let (dir, server) = one_sentence("select-part-failed");
+    let goal = format!("g:reconcile-section:{PAGE}");
+    let why = "The sentence cannot be recorded as it stands.";
+    call(
+        &server,
+        "mark_goal_failed",
+        json!({"goal": goal, "reason": why}),
+    );
+    call(&server, "done", json!({"summary": "left it"}));
+    assert_eq!(unread(&server), 4);
+    let v = call(&server, "begin_goals", json!({"select": ["shop.md#page"]}));
+    assert_eq!(targets(&v), [PAGE], "{v}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// Whoever cannot compile is not told to.
+#[test]
+fn a_serving_without_goals_names_nothing_to_compile() {
+    let (dir, project, _) = manual("select-reader");
+    let flags = BridgeFlags {
+        reader: true,
+        ephemeral: true,
+        ..Default::default()
+    };
+    let out = project.out.clone();
+    let reader = McpServer::with_bridge(project.clone(), out, vec!["chat".into()], false, flags);
+    call(&reader, "trace", json!({}));
+    let text = ORDERS.replace("its payment", "its payment for a day");
+    crate::vfs::write(dir.join("docs/orders.md"), text).unwrap();
+    let v = call(&reader, "follow_ups", json!({}));
+    assert_eq!(v["change"]["sections"], 1, "{v}");
+    assert!(v.get("unread").is_none(), "{v}");
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
@@ -145,14 +351,24 @@ fn a_selection_is_named_as_everywhere_in_the_loop() {
 #[test]
 fn the_change_is_a_selection() {
     let (dir, project, server) = manual("select-change");
+    let change = json!({"select": ["change"]});
+    let v = call(&server, "begin_goals", change);
+    let why = |name: &str| crate::trace::TEXT.get(name);
+    assert_eq!(v["next"], why("change-unknown"), "{v}");
     // The first look records what stood there before it.
     call(&server, "trace", json!({}));
-    let why = refused(&server, "goals", json!({"select": ["change"]}));
-    let message = why["error"]["message"].as_str().unwrap();
-    assert!(
-        message.starts_with("the change touched no section"),
-        "{message}"
-    );
+    // A change of code alone is common, so it is an answer and no mistake.
+    let empty = json!({"stage": "compile", "select": ["change"]});
+    let nothing = why("change-empty");
+    for (tool, args) in [
+        ("goals", json!({"select": ["change"]})),
+        ("begin_goals", json!({"select": ["change"]})),
+        ("release_work", empty),
+    ] {
+        let v = call(&server, tool, args);
+        assert_eq!(v["next"], nothing, "{tool}: {v}");
+    }
+    assert!(control(&project).released.sections.is_empty());
     let text = ORDERS.replace("its payment", "its payment for a day");
     crate::vfs::write(dir.join("docs/orders.md"), text).unwrap();
     let v = call(
@@ -175,6 +391,39 @@ fn the_change_is_a_selection() {
     assert_eq!(v["elsewhere"], 3, "{v}");
     let kept = control(&project).released.sections;
     assert!(kept.contains_key(HOLDS), "{kept:?}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// A commit ends the change of a branch without an upstream, so nothing says what the
+// commits of this agent are.
+#[test]
+fn text_that_is_committed_already_goes_by_its_name() {
+    let (dir, _, server) = manual("select-committed");
+    let git = |args: &[&str]| {
+        let name = ["-c", "user.name=Test", "-c", "user.email=test@example.com"];
+        let quiet = [
+            "-c",
+            "commit.gpgsign=false",
+            "-c",
+            "core.hooksPath=/dev/null",
+        ];
+        let mut git = std::process::Command::new("git");
+        let done = git.arg("-C").arg(&dir).args(name).args(quiet).args(args);
+        assert!(done.output().unwrap().status.success(), "git {args:?}");
+    };
+    git(&["init", "-q", "-b", "main"]);
+    git(&["add", "-A"]);
+    git(&["commit", "-q", "-m", "start"]);
+    let change = json!({"select": ["change"]});
+    let v = call(&server, "begin_goals", change.clone());
+    let committed = crate::trace::TEXT.get("change-committed");
+    assert_eq!(v["next"], committed, "{v}");
+    let v = call(
+        &server,
+        "begin_goals",
+        json!({"select": ["orders.md#holds"]}),
+    );
+    assert_eq!(targets(&v), [HOLDS], "{v}");
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 

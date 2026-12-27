@@ -133,9 +133,6 @@ impl Board {
             more.truncate(MORE_BATCHES);
             full["moreBatches"] = json!(more);
             let mut note = crate::mcp::SERVING.get("batches-note").to_string();
-            if self.compile_gated().is_some() {
-                note.push_str(crate::mcp::SERVING.get("batches-replanned"));
-            }
             if left > 0 {
                 let count = left.to_string();
                 note.push_str(&crate::mcp::SERVING.fill("batches-left", &[("count", &count)]));
@@ -204,22 +201,7 @@ impl Board {
         full
     }
 
-    // What an agent is told while changed sections of its selection wait for their compile
-    // release. Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
-    pub fn compile_gated(&self) -> Option<String> {
-        let unread = |id: &&String| {
-            let kind = goals::parse_goal_id(id).map_or("", |(kind, _)| kind);
-            goals::is_extraction(kind) && !self.outside.contains(*id)
-        };
-        let count = self.gated.iter().filter(unread).count();
-        let text = match self.selected {
-            true => "selected-gated",
-            false => "compile-gated",
-        };
-        (count > 0).then(|| crate::mcp::SERVING.fill(text, &[("count", &count.to_string())]))
-    }
-
-    // What it is told once every section of its selection is read.
+    // What an agent is told once every section of its selection is read.
     // Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
     pub fn selection_read(&self) -> Option<String> {
         let (waiting, sections) = self.elsewhere();
@@ -238,7 +220,6 @@ impl Board {
     // reflects the documents. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
     pub fn answer(&self) -> Value {
         let counts = self.counts();
-        let gated = self.compile_gated();
         let mut v = json!({
             "generation": self.generation,
             "goals": self.goals.iter().map(|g| self.goal_json(g)).collect::<Vec<_>>(),
@@ -248,8 +229,7 @@ impl Board {
         // No mandatory goal open: the verdict stands, and any batch still listed holds
         // optional goals only. Say so, since a reader once weighed "converged" against
         // a next line inviting a claim (docs/frontends/mcp.md#compilation-over-mcp).
-        // Unread sections come before all of it: nothing reflects them yet.
-        if self.open_mandatory() == 0 && gated.is_none() {
+        if self.open_mandatory() == 0 {
             v["verdict"] = json!(self.verdict.to_string());
             if let Some(b) = self.next_batch(&self.own) {
                 let optional: usize = self.batches.iter().map(|b| b.goals.len()).sum();
@@ -270,9 +250,8 @@ impl Board {
             // What is left judges or restructures a graph that reflects the documents.
             // Mirrors docs/compiler/compilation.md#convergence.
             let verdict = self.verdict();
-            let waits = gated.is_some();
-            let mut notes: Vec<String> = gated.into_iter().collect();
-            if verdict.converged() || waits {
+            let mut notes: Vec<String> = Vec::new();
+            if verdict.converged() || counts.unread > 0 {
                 v["verdict"] = json!(verdict.to_string());
             }
             if verdict.converged() {
@@ -283,7 +262,7 @@ impl Board {
             }
             match self.next_batch(&self.own) {
                 // `openBatch` names the batch of this serving that holds them.
-                None if waits || !self.batches.is_empty() => {}
+                None if !self.batches.is_empty() => {}
                 None => notes.push("no goal is ready; blockedBy says why".to_string()),
                 Some(b) => {
                     v["next"] = json!(format!("begin_goals claims the next batch ({})", b.id));

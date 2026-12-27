@@ -38,7 +38,7 @@ fn extracted<'a>(sets: impl Iterator<Item = &'a SetView>) -> (usize, usize) {
 
 impl World {
     // The sets whose graph reads whole. Another one would only look unread.
-    fn readable(&self) -> impl Iterator<Item = &SetView> {
+    pub(super) fn readable(&self) -> impl Iterator<Item = &SetView> {
         self.sets.iter().filter(|v| v.store.load_errors.is_empty())
     }
 

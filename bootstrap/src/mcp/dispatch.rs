@@ -89,7 +89,7 @@ impl McpServer {
                 if !self.bridge.reader && self.modes.iter().any(|m| m == "chat") {
                     tools.push(json!({
                         "name": "release_work",
-                        "description": "Approve the selected set's current compile or generate stage only when the user explicitly requested that work. With select, a compile release approves that part of the documents alone. Leaves manual workflow settings unchanged. Does not approve human decisions, credentials, or publication.",
+                        "description": "Approve the generate stage of the selected set, only when the user explicitly requested that work. Compiling needs no approval: the compile stage asks another attached agent to read the changed text, with select that part alone. Leaves manual workflow settings unchanged. Does not approve human decisions, credentials, or publication.",
                         "inputSchema": {"type":"object","properties":{"stage":{"type":"string","enum":["compile","generate"]},"select":select.clone()},"required":["stage"],"additionalProperties":false}
                     }));
                 }
@@ -124,7 +124,7 @@ impl McpServer {
                         json!({
                             "name": "begin_goals",
                             "description": match self.conversational_graph_writer() {
-                                true => "Claim the named batch (batch, an id from goals), the named goals as one batch (goals, when one scheduled batch holds them all), or the next ready batch. Opens the changeset and returns what the batch needs as instructions. With several batches open, a call names its batch.",
+                                true => SERVING.get("begin-goals-description"),
                                 false => "Claim the named batch (batch, an id from goals), the named goals as one batch (goals, when one scheduled batch holds them all), or the next ready batch. Opens the changeset and returns the assembled session prompt as instructions and the initially loaded set as package. One batch open at a time.",
                             },
                             "inputSchema": {"type": "object", "properties": {"batch": {"type": "string", "description": "a batch id from goals, e.g. b412-1"}, "goals": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "goal ids sharing one locality and one executor"}, "workId":{"type":"string"},"ownerToken":{"type":"string"},"full": {"type": "boolean", "description": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/repeat-the-agent-contract-and-the-skills-8b332.md"))},
@@ -145,7 +145,10 @@ impl McpServer {
                     }
                     tools.push(json!({
                         "name": "done",
-                        "description": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/resolve-final-goals-and-finish-the-open-70cf2.md")),
+                        "description": match self.conversational_graph_writer() {
+                            true => SERVING.get("done-description"),
+                            false => include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/resolve-final-goals-and-finish-the-open-70cf2.md")),
+                        },
                         "inputSchema": done
                     }));
                     tools.push(json!({
@@ -436,8 +439,7 @@ impl McpServer {
                         // The commit of another stage moves the graph a generation covers.
                         // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
                         let other = |goal: &crate::model::Goal| {
-                            let of = crate::board::Board::release_stage(&goal.kind);
-                            stage == "generate" && of != Some("generate")
+                            stage == "generate" && !crate::board::Board::needs_release(&goal.kind)
                         };
                         let open = self.open.lock().unwrap();
                         let beside = open.as_ref().filter(|o| o.goals.iter().any(other));

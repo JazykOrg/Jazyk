@@ -692,9 +692,8 @@ fn a_goal_batch_still_refuses_what_a_conversation_may_do() {
         .graph
         .entities
         .contains_key("ent:cart"));
-    // The loop tools answer beside the batch, and say when it has to rebase.
-    let v = call(&server, "trace", json!({"paths": ["docs/domain.md"]}));
-    assert!(v.get("batchRebases").is_none(), "{v}");
+    // The loop tools answer beside the batch, and it stays open.
+    call(&server, "trace", json!({"paths": ["docs/domain.md"]}));
     let v = call(
         &server,
         "sync",
@@ -702,7 +701,6 @@ fn a_goal_batch_still_refuses_what_a_conversation_may_do() {
             "statement": "A Cart holds items.", "entities": ["ent:cart"]}]}),
     );
     assert_eq!(v["recorded"], json!({"requirements": 1}), "{v}");
-    assert_eq!(v["batchRebases"], true, "{v}");
     assert!(server.open.lock().unwrap().is_some());
     crate::vfs::remove_dir_all(dir).unwrap();
 }

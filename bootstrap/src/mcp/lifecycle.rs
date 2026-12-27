@@ -202,11 +202,9 @@ impl McpServer {
         // An empty board with a stale `incomplete` verdict settles here: the tail is
         // deterministic and idempotent, and a lister that finds nothing to do may as
         // well say so truthfully. A dangling judged diagnostic settles the same way.
-        // Sections that wait for their release leave nothing to settle.
-        let settles = !board.verdict.converged() && board.unread() == 0;
         if board.open_mandatory() == 0
             && selection.is_none()
-            && (settles || board.dangling_diags)
+            && (!board.verdict.converged() || board.dangling_diags)
             && self.open.lock().unwrap().is_none()
         {
             let mut s = Store::load(&self.out);
@@ -389,6 +387,12 @@ impl McpServer {
     }
 
     pub(super) fn begin_goals(&self, params: &Value) -> Value {
+        self.open_next(params, false)
+    }
+
+    // `goes_on` says that the call which ended the last batch opens this one, so its agent has
+    // read what that one brought. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+    fn open_next(&self, params: &Value, goes_on: bool) -> Value {
         let args = &params["arguments"];
         let exact = args.get("reviewScope");
         if exact.is_some() {
@@ -484,6 +488,11 @@ impl McpServer {
             if let Some(reply) = self.take_in(&board) {
                 return reply;
             }
+            // Naming a part asks for its text. What judges it is another request.
+            // Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
+            if board.selected && named("select") && board.to_read() == 0 {
+                return self.nothing_to_read(&board);
+            }
         }
         let wanted_batch = args["batch"].as_str();
         let wanted_goals: Vec<String> = args["goals"]
@@ -557,24 +566,10 @@ impl McpServer {
         };
         let Some(batch) = selected else {
             let unnamed = wanted_batch.is_none() && wanted_goals.is_empty();
-            if let Some(read) = board.selection_read().filter(|_| unnamed) {
-                return json!({"generation": board.generation,
-                    "error": {"rule": "selection-done", "message": read}});
+            if unnamed && board.selection_read().is_some() {
+                return self.nothing_to_read(&board);
             }
             let mut v = board.answer_compact();
-            // The board holds nothing to open because its sections wait for a release:
-            // the refusal names it. Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
-            let unnamed = wanted_batch.is_none() && self.bridge.only.is_none();
-            let gated = board.compile_gated().filter(|_| {
-                board.batches.is_empty()
-                    || (unnamed && wanted_goals.is_empty())
-                    || wanted_goals.iter().any(|id| {
-                        board.gated.contains(id)
-                            && board
-                                .goal(id)
-                                .is_some_and(|g| crate::goals::is_extraction(&g.kind))
-                    })
-            });
             if wanted_batch.is_none() && !wanted_goals.is_empty() {
                 let unavailable: Vec<Value> = wanted_goals
                     .iter()
@@ -587,28 +582,13 @@ impl McpServer {
                     })
                     .collect();
                 if !unavailable.is_empty() {
-                    v["error"] = match gated {
-                        Some(message) => json!({
-                            "rule": "awaiting-release",
-                            "message": message,
-                            "unavailableGoals": unavailable,
-                        }),
-                        None => json!({
-                            "rule": "named-goals-unavailable",
-                            "message": "some named goals are unavailable; review their state and blockers, then pick ready goals from the current batches",
-                            "unavailableGoals": unavailable,
-                        }),
-                    };
+                    v["error"] = json!({
+                        "rule": "named-goals-unavailable",
+                        "message": "some named goals are unavailable; review their state and blockers, then pick ready goals from the current batches",
+                        "unavailableGoals": unavailable,
+                    });
                     return v;
                 }
-            }
-            if let Some(message) = gated {
-                let error = json!({"rule": "awaiting-release", "message": message});
-                if unnamed && wanted_goals.is_empty() {
-                    return json!({"generation": board.generation, "error": error});
-                }
-                v["error"] = error;
-                return v;
             }
             v["error"] = json!({"rule": "no-ready-batch", "message": match (wanted_batch, wanted_goals.is_empty()) {
                 (Some(b), _) => format!("`{}` is not a batch on the current board; pick from the batches above", b),
@@ -648,22 +628,16 @@ impl McpServer {
                     "this serving is scoped to `{}`; batch `{}` belongs to another session", only, batch.id)}});
             }
         }
-        // A gated batch awaits its release; a serving carrying the build's own token is
-        // approved by the build's command. Nothing else refuses: another worker's open
-        // batch or a running build never blocks opening work, and commits synchronize
-        // them. Mirrors docs/compiler/control-plane.md#workers-and-open-work.
+        // A gated batch of the generate stage awaits its release; a serving carrying the
+        // build's own token is approved by the build's command. Nothing else refuses:
+        // another worker's open batch or a running build never blocks opening work, and
+        // commits synchronize them.
+        // Mirrors docs/compiler/control-plane.md#workers-and-open-work.
         if self.bridge.build_token.is_none()
             && batch.goals.iter().any(|id| board.gated.contains(id))
         {
-            let stage = batch
-                .goals
-                .iter()
-                .filter(|id| board.gated.contains(*id))
-                .filter_map(|id| crate::goals::parse_goal_id(id))
-                .find_map(|(kind, _)| crate::board::Board::release_stage(kind))
-                .unwrap_or("compile");
             return json!({"error": {"rule": "awaiting-release", "message": format!(
-                "batch `{}` is awaiting release: `jazyk release {stage}` (or the GUI) approves it", batch.id)}});
+                "batch `{}` is awaiting release: `jazyk release generate` (or the GUI) approves it", batch.id)}});
         }
         if review.is_none() {
             if let Err(why) =
@@ -729,7 +703,7 @@ impl McpServer {
         )
         .with_lint(&self.project.linting);
         pb.batch = batch.id.clone();
-        let seen = match full {
+        let seen = match full || (conversation && !goes_on) {
             true => Delivered::default(),
             false => self.delivered.lock().unwrap().clone(),
         };
@@ -785,8 +759,11 @@ impl McpServer {
                 "batch": batch.id,
                 "goals": rows.collect::<Vec<_>>(),
                 "instructions": instructions,
-                "writeTools": write_tools,
             });
+            // The contract of a small batch names the ones it needs.
+            if !small {
+                reply["writeTools"] = json!(write_tools);
+            }
             // The instructions of a conversation say the rest.
             if !conversation {
                 let pinned: BTreeSet<String> = goals.iter().map(|g| g.target.clone()).collect();
@@ -962,7 +939,10 @@ impl McpServer {
                 let fields = fields
                     .each_ref()
                     .map(|(name, value)| (*name, value.as_str()));
-                let why = SERVING.fill("done-edits-refused", &fields);
+                let mut why = SERVING.fill("done-edits-refused", &fields);
+                if arguments["goals"].as_array().is_some_and(|g| !g.is_empty()) {
+                    why = format!("{why} {}", SERVING.get("done-goals-again"));
+                }
                 return json!({
                     "error": {"rule": "edits-refused", "message": why},
                     "staged": staged.take(),
@@ -1157,10 +1137,9 @@ impl McpServer {
                 // convergence: say so instead of "converged"
                 // (docs/frontends/mcp.md#compilation-over-mcp).
                 let failed = s2.status.failed.len();
-                let gated = board2.compile_gated();
                 let counts = board2.counts();
-                let waiting = counts.open - counts.backlog - counts.unread;
-                let converged = failed == 0 && waiting == 0 && gated.is_none();
+                let waiting = counts.open - counts.backlog;
+                let converged = failed == 0 && waiting == 0;
                 let mut parts: Vec<String> = Vec::new();
                 if failed > 0 {
                     parts.push(
@@ -1175,7 +1154,6 @@ impl McpServer {
                     };
                     parts.push(SERVING.get(state).to_string());
                 }
-                parts.extend(gated.clone());
                 if conversation {
                     // What judges the graph starts when somebody asks for it.
                     if converged && counts.backlog > 0 {
@@ -1196,7 +1174,7 @@ impl McpServer {
                         &[("count", &generate.len().to_string())],
                     ));
                 }
-                if parts.len() == 1 && gated.is_none() && waiting == 0 && !conversation {
+                if parts.len() == 1 && waiting == 0 && !conversation {
                     parts.push(SERVING.get("nothing-pending").to_string());
                 }
                 reply["next"] = json!(parts.join("; "));
@@ -1217,7 +1195,7 @@ impl McpServer {
         // beginNext claims the next ready batch in the same call, saving a round
         // trip per batch. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
         if params["arguments"]["beginNext"].as_bool() == Some(true) {
-            let began = self.begin_goals(&json!({"arguments": {}}));
+            let began = self.open_next(&json!({"arguments": {}}), true);
             if began["error"].is_null() {
                 reply["began"] = began;
                 // A session that reached its own stopping point after the claim
@@ -1243,8 +1221,7 @@ impl McpServer {
             }
             None => {
                 let held = self.holds_all(board).then(|| self.batches_held());
-                let waits = held.or_else(|| board.compile_gated());
-                let waits = waits.or_else(|| board.selection_read());
+                let waits = held.or_else(|| board.selection_read());
                 let note = waits.unwrap_or_else(|| SERVING.get("no-batch-ready").to_string());
                 match self.conversational_graph_writer() {
                     true => json!(note),
@@ -1254,11 +1231,23 @@ impl McpServer {
         }
     }
 
-    // Whether the open batches of this serving hold every goal that is ready.
+    // Whether the open batches of this serving hold every goal that is ready and comes next.
     fn holds_all(&self, board: &crate::board::Board) -> bool {
         let held = self.held_goals();
-        let mut ready = board.batches.iter().flat_map(|b| &b.goals);
-        !board.batches.is_empty() && ready.all(|g| held.contains(g))
+        let later = board.left_for_later();
+        let later = |id: &String| board.goal(id).is_some_and(|g| later(&g.kind));
+        let ready = board.batches.iter().flat_map(|b| &b.goals);
+        let mut next = ready.filter(|id| !later(id)).peekable();
+        next.peek().is_some() && next.all(|g| held.contains(g))
+    }
+
+    // The answer of an opening whose selection has no text left to read. An agent asks at
+    // the end of every piece of work, so it is no refusal.
+    // Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
+    fn nothing_to_read(&self, board: &crate::board::Board) -> Value {
+        let read = || SERVING.get("selection-has-all").to_string();
+        let next = board.selection_read().unwrap_or_else(read);
+        json!({"generation": board.generation, "next": next})
     }
 
     fn batches_held(&self) -> String {
@@ -1283,8 +1272,7 @@ impl McpServer {
         left.clone().next()?;
         let _phase = crate::sys::CheckpointTrace::phase("release_check");
         let board = Board::compute(&project, &self.out);
-        left.clone().find(|g| board.gated.contains(&g.id))?;
-        let stage = left.find_map(|g| Board::release_stage(&g.kind))?;
+        left.find(|g| board.gated.contains(&g.id))?;
         let gated = o.goals.iter().filter(|g| board.gated.contains(&g.id));
         let gated: Vec<&String> = gated.map(|g| &g.id).collect();
         let why = format!(
@@ -1292,7 +1280,7 @@ impl McpServer {
                 env!("OUT_DIR"),
                 "/payloads/goals/prompts/inline/open-work/approval-required.md"
             )),
-            stage
+            "generate"
         );
         Some(json!({"error": {"rule": "awaiting-release", "message": why, "goals": gated}}))
     }
@@ -1382,12 +1370,14 @@ impl McpServer {
                 .iter()
                 .flat_map(|id| o.records.get(id).cloned().unwrap_or_default())
                 .collect(),
+            // One that asked for a part of a section says nothing about the section.
             failed: failed
                 .iter()
                 .filter_map(|(id, reason)| {
                     o.goals
                         .iter()
                         .find(|g| g.id == *id)
+                        .filter(|g| crate::goals::part_of(&g.change).is_none())
                         .map(|g| crate::model::FailedGoal {
                             goal: g.clone(),
                             reason: reason.clone(),
@@ -1499,6 +1489,7 @@ impl McpServer {
         if !failed.is_empty() {
             reply["failed"] = json!(failed.iter().map(|(id, _)| id.clone()).collect::<Vec<_>>());
         }
+        self.end_parts(o, &s, &mut reply);
         // The checks about a part run before the board reads what they found.
         let part = commit.intake.as_ref().is_some_and(|i| i.about.is_some());
         if part && generation.is_some() {

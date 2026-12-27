@@ -1238,7 +1238,7 @@ Incremental regeneration: Incremental regeneration uses component grouping and c
   the run skips owe no criteria session.
 - `--force` ignores the fact-hash skip.
 - In `manual` mode the command records the generate release
-  ([modes and releases](../compiler/control-plane.md#modes-and-releases)).
+  ([the generate release](../compiler/control-plane.md#the-generate-release)).
 - The run stops early the way a build does ([escalation](../compiler/reconciler.md#escalation)):
   five sessions failing in a row without spending a token, or one naming a rate
   limit, stop the binding or the generation with the reason (`stopped` in the

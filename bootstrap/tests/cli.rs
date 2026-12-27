@@ -467,7 +467,7 @@ fn the_loop_links_documents_to_code_without_a_model() {
     ran(0, &["follow-ups", "--strict"]);
 }
 
-// An approval of one section, of the change, and of nothing that does not exist.
+// A release of one section, of the change, and of nothing that does not exist.
 // Mirrors docs/frontends/cli.md#jazyk-release.
 #[test]
 fn a_release_can_cover_a_part() {
@@ -523,7 +523,7 @@ fn a_release_can_cover_a_part() {
         0,
         &["release", "compile", "--select", "docs/alarm.md#snooze"],
     );
-    assert!(v.contains("1 gated goal(s) approved"), "{v}");
+    assert!(v.contains("1 changed section(s) asked for;"), "{v}");
     let one = approved();
     assert!(one.contains("docs/alarm.md#/alarm/snooze:"), "{one}");
     assert!(!one.contains("/alarm/sound"), "{one}");

@@ -74,7 +74,7 @@ Use for prose, requirements, criteria, and intended behavior changes.
   opening a compile batch. `edit_fact` does not accept criterion IDs.
   `section` and `quote` together replace the criterion's quote.
 - For relevant graph repairs, use the authored mutation tools directly in writable
-  chat. No build goal or compile release is needed. Use `edit_graph` for related
+  chat. No build goal is needed. Use `edit_graph` for related
   mutations that must commit together or for an edit independent of an open batch.
   Supply derived provenance for model judgment. Use `decision` only to record an
   explicit human choice.
@@ -92,16 +92,16 @@ Use for prose, requirements, criteria, and intended behavior changes.
   Use `retract_entity_mention` for an independent mention, naming its `section` and
   `quote`. Repair other independent quoted fields explicitly. Do not infer a missing capability merely
   from an entity's mention list. Keep referring layout requirements as requirements.
-- Do not compile merely to obtain graph IDs. A direct prose edit is valid input;
-  the next authorized compile reconciles it. It also drops the requirements of text
-  that is gone, so deleting them by hand is optional.
+- When the text is final, compile the change: `begin_goals` with `select: ["change"]` opens the
+  text you wrote, and `done` saves what it says. That also drops the requirements of text that is
+  gone, so deleting them by hand is optional.
 - If a requested behavior conflicts with what the documents state, surface that
   conflict. Ask for the missing decision rather than silently choosing an
   interpretation.
 - A design document names each component, the source paths it owns, and what it may not
   depend on. `sync` maps those paths, and the follow-ups name code that breaks the rule.
-- Compilation is a separate action. Read the `compile` skill when requested or
-  authorized as a prerequisite. Honor approval and cost rules for that step.
+- Text that others changed is not part of your change. Read the `compile` skill when the user
+  wants that compiled too.
 - `sync` after the edit. Its follow-ups name the code a changed section affects.
 - Report the saved documents and the open follow-ups. Saving prose alone does not
   establish an implementation.

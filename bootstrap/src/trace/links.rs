@@ -4,7 +4,7 @@
 use super::authority::{outcome, Suggestion};
 use super::change::is_under;
 use super::files::names_test;
-use super::items::{fold, place, Link, LinkTest};
+use super::items::{self, fold, place, Link, LinkTest};
 use super::world::{Doc, Part, World};
 use crate::gen::GenSettings;
 use crate::model::hash_hex;
@@ -313,7 +313,7 @@ impl World {
         }
         let hash = link.intent_hash.as_deref();
         if let Some(d) = there {
-            let same = hash.is_none_or(|h| h == d.hash_at(section));
+            let same = self.says_the_same(set, link, doc, d);
             return (if same { Intent::Same } else { Intent::Changed }, here());
         }
         if let Some(at) = hash.and_then(|h| self.moved_text(doc, h)) {
@@ -328,6 +328,24 @@ impl World {
             Some(Suggestion::Declined) => (Intent::Rejected, here()),
             Some(Suggestion::Landed) | None => left(),
         }
+    }
+
+    // Whether a document says at a link's section what the link was confirmed with.
+    pub(super) fn says_the_same(&self, set: usize, link: &Link, path: &str, doc: &Doc) -> bool {
+        link.agrees_with(doc, &BTreeSet::new()) || {
+            let linked = items::linked_below(self.links_in(set, path), link.section.as_deref());
+            link.agrees_with(doc, &linked)
+        }
+    }
+
+    // The links of a set that stand on a document's text.
+    pub(super) fn links_in<'a>(
+        &'a self,
+        set: usize,
+        path: &'a str,
+    ) -> impl Iterator<Item = &'a Link> {
+        let stands = move |l: &&Link| l.doc.as_deref().is_some_and(|d| self.path_now(d) == path);
+        self.sets[set].links.values().filter(stands)
     }
 
     // A renamed document answers under its new path.

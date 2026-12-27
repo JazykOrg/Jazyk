@@ -25,7 +25,7 @@ A follow-up has these fields:
 - `severity`: `error`, `warning`, or `info`.
 - `target`: the node, section, file, folder, or link it is about.
 - `note`: what is wrong, in one sentence.
-- `do`: one action that repairs it.
+- `do`: one action that repairs it. It is left out when `note` says it already.
 - `call`: optional. The arguments of the tool call that does it, when there is only one
   sensible call, e.g. `{sync: {unlink: [lnk:calendar-reminders-1f0c2a9b]}}`. The command
   line prints it as a command to paste.
@@ -79,7 +79,7 @@ or a warning that the change opened ([strict check](../frontends/cli.md#strict-c
 | `test-gone` | warning | a link names a test that its test file no longer contains |
 | `unlinked-change` | warning | the change edited source files that no link and no component covers |
 | `unimplemented` | warning | the change added or rewrote sections that no link covers. `info` when they only took over sentences of a linked section ([sync](./trace.md#sync)). |
-| `untested` | info | a link the change touched names no test |
+| `untested` | info | a link the change touched names code and no test. Prose has none, e.g. the chapter of a book. |
 | `failing-test` | error | a linked test failed when it last ran |
 | `broken-link` | warning | a document links to a document or a heading that does not exist ([links between documents](./trace.md#links-between-documents)) |
 
@@ -288,6 +288,9 @@ elsewhere: 4
   does the [strict check](../frontends/cli.md#strict-check).
 - `elsewhere` counts the other follow-ups outside the change. Both are there only for the
   scope `change`.
+- `unread` names the sections of the change that the graph has not read, with the call that
+  opens them ([compiling the change](./trace.md#compiling-the-change)). It is there only for the
+  scope `change`.
 - A follow-up belongs to the change when the change touched what it is about: its
   section, a linked file, or the stored file of its link, its mapping, or a node it
   names. A section below its section counts too, also one the change took away.
@@ -295,7 +298,8 @@ elsewhere: 4
   the graph and the stored finding did not change, it reads `before: true`. It is listed
   after the change's own. `counts` keeps it apart, under `before`. The
   [strict check](../frontends/cli.md#strict-check) ignores it. The same holds for a graph
-  integrity follow-up whose nodes did not change, and for what only
+  integrity follow-up whose nodes did not change, for a section or a document that was too large
+  before, and for what only
   [waiting text](./trace.md#waiting-text) opened, e.g. a section a person committed and
   nobody implemented yet.
 - When git does not track the graph, every `dangling-reference` belongs to the change.
@@ -320,8 +324,10 @@ A count of zero is left out. So is the whole block when nothing is left. A set n
 compiled yet only counts what waits for a person, because its graph has nothing to fall
 behind. A reply of [`sync`](./trace.md#sync) has no such block.
 
-An agent never has to empty them, and `note` says so. The [compiler](./compilation.md)
-does, when someone runs it. The next compile rewrites an outdated requirement or deletes
+An agent never has to empty them, and `note` says so. The sections of its own change stand
+under `unread` as well ([compiling the change](./trace.md#compiling-the-change)). The
+[compiler](./compilation.md) does the rest, when someone runs it. The next compile rewrites an
+outdated requirement or deletes
 it. It extracts and judges the newest changes first
 ([batch order](./reconciler.md#batch-order)), so a project with a backlog keeps up with
 current work. Criteria, binding, and generation are not in these counts: they start on

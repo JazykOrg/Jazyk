@@ -282,7 +282,7 @@ prompt. Graph access stays explicit and subject to existing context budgets.
 - A set with [unread sections](./compilation.md#convergence) needs compile, also when its
   store already holds their text. A graph edit, a generate release, or the commit of an
   agent brings the documents into the store without anybody reading them. The all-dirty
-  compile action includes such a set, and running it approves the sections.
+  compile action includes such a set.
 - `state` says it in one word, for a status line. It is `empty` without documents, `clean`
   when nothing is left, and `backlog` when every section is read and only the
   [backlog](./compilation.md#convergence) is left. `dirty` is the rest: text to read, an

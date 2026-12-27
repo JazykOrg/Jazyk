@@ -12,12 +12,16 @@ pub const TOOLS: [&str; 2] = ["list_jazyk_skills", "read_jazyk_skill"];
 // What a skill-gated chat catalog always lists; each workflow skill's front
 // matter lists the rest under `tools`.
 // Mirrors docs/frontends/agent-workflows.md#skill-gated-tools.
-pub const CORE_TOOLS: [&str; 32] = [
+pub const CORE_TOOLS: [&str; 34] = [
     "trace",
     "sync",
     "follow_ups",
     "dismiss",
     "revert",
+    // An agent compiles its own change without reading a skill first.
+    // Mirrors docs/compiler/trace.md#compiling-the-change.
+    "begin_goals",
+    "done",
     "list_views",
     "list_diagram_suppressions",
     "project_context",

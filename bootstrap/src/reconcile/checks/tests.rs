@@ -132,10 +132,29 @@ fn reachability_walks_containment_both_ways() {
         roots: vec!["root.md".into()],
         ..Default::default()
     };
+    // The text that ties the island to the shop can be unread still.
+    let f = checks(&s, &proj);
+    assert!(rules_for(&f, "unreachable-entity").is_empty(), "{f:?}");
+    let read = crate::model::Coverage {
+        state: "covered".into(),
+        note: None,
+        claimed_by: None,
+    };
+    let doc = s.docs.get_mut("root.md").unwrap();
+    doc.coverage.insert("/shop".into(), read);
     let f = checks(&s, &proj);
     let hits = rules_for(&f, "unreachable-entity");
     assert_eq!(hits.len(), 1, "{:?}", hits);
     assert_eq!(hits[0].1, ["ent:island"]);
+    // One that stands stays while an edit waits to be read.
+    let stands = serde_json::json!({"rule": "unreachable-entity", "severity": "warning",
+        "subjects": ["ent:island"], "message": "not reachable"});
+    let stands = serde_json::from_value(stands).unwrap();
+    let id = "diag:unreachable-entity-1".to_string();
+    s.graph.diagnostics.insert(id, stands);
+    s.docs.get_mut("root.md").unwrap().coverage.clear();
+    let f = checks(&s, &proj);
+    assert_eq!(rules_for(&f, "unreachable-entity").len(), 1, "{f:?}");
 }
 
 // Eight checks had no test and had never fired in fifteen measured iterations: a

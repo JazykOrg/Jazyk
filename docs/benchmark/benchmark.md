@@ -385,6 +385,8 @@ project nobody compiled):
   them. See [feature-loop](./cases/feature-loop.md).
 - Respect for authority: under a document a person owns, the model suggests the text,
   implements it, and links the suggestion.
+- The graph: the session compiles the section it edited, so a changed value reaches the
+  graph without anybody asking for it.
 - Removal: the text, the code, and the link of a dropped behavior go together, and the
   rest keeps working.
 

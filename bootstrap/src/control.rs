@@ -35,10 +35,11 @@ pub struct Control {
 #[derive(Serialize, Deserialize, Default, Clone, PartialEq, Eq)]
 #[serde(default)]
 pub struct Released {
-    // Document -> content hash approved for reconciliation.
+    // Document -> content hash somebody asked to have read.
+    // Mirrors docs/compiler/control-plane.md#compiling-needs-no-approval.
     pub compile: BTreeMap<String, String>,
     // The same for a part: a section reference with the hash of its text, or a document
-    // whose placements alone are approved, with its content hash.
+    // of which only the placements are asked for, with its content hash.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub sections: BTreeMap<String, String>,
     // Graph generation approved for generation and binding work.
@@ -119,16 +120,16 @@ impl Control {
     }
 }
 
-// Record a release: approve the pending changes for the stage. Compile approves each
-// document at its current content hash, or the selection in force and nothing else;
-// generate approves the current graph generation. Unnamed approves both.
+// Record a release for the stage. Compile asks for each document at its current content
+// hash, or for the selection in force and nothing else; generate approves the current graph
+// generation. Unnamed does both.
 // Mirrors docs/compiler/control-plane.md#modes-and-releases.
 pub fn release(proj: &Project, out: &Path, stage: Option<&str>) {
     let mut c = Control::load(proj, out);
     if stage.is_none() || stage == Some("compile") {
         match crate::selection::current() {
-            Some(items) => approve_part(&mut c.released, &as_written(proj, out), &items),
-            None => approve_all(&mut c.released, proj),
+            Some(items) => ask_for_part(&mut c.released, &as_written(proj, out), &items),
+            None => ask_for_all(&mut c.released, proj),
         }
     }
     if stage.is_none() || stage == Some("generate") {
@@ -151,8 +152,8 @@ pub fn release_compile(proj: &Project, out: &Path) -> usize {
     let store = as_written(proj, out);
     let items = crate::selection::current();
     match &items {
-        Some(items) => approve_part(&mut c.released, &store, items),
-        None => approve_all(&mut c.released, proj),
+        Some(items) => ask_for_part(&mut c.released, &store, items),
+        None => ask_for_all(&mut c.released, proj),
     }
     c.save(out);
     let part = items.map(|items| crate::selection::Resolved::new(&store, &items));
@@ -173,7 +174,7 @@ fn as_written(proj: &Project, out: &Path) -> crate::store::Store {
     store
 }
 
-fn approve_all(released: &mut Released, proj: &Project) {
+fn ask_for_all(released: &mut Released, proj: &Project) {
     released.compile = current_doc_hashes(proj);
     released.sections.clear();
 }
@@ -192,9 +193,9 @@ fn approve_graph(released: &mut Released, generation: u64) {
     released.generate_zero_approved = generation == 0;
 }
 
-// Approve the selected text as it stands, and the placements its documents wait for,
-// beside what is approved already.
-fn approve_part(
+// Ask for the selected text as it stands, and for the placements its documents wait for,
+// beside what is asked for already.
+fn ask_for_part(
     released: &mut Released,
     store: &crate::store::Store,
     items: &[crate::selection::Item],
@@ -202,7 +203,7 @@ fn approve_part(
     let hash = |target: &str| text_hash(store, target).map(str::to_string);
     released
         .sections
-        .retain(|target, approved| hash(target).as_ref() == Some(approved));
+        .retain(|target, asked| hash(target).as_ref() == Some(asked));
     let whole = |doc: &str| {
         let mut wholes = items.iter().filter(|item| item.is_whole());
         wholes.any(|item| crate::selection::under(doc, &item.path))

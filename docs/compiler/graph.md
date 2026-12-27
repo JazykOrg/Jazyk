@@ -500,8 +500,8 @@ document on disk says something else by then.
 - Another writer can have taken the newer text into the store before the commit. The
   section then keeps that text and gets no mark, because nobody read it. The facts of the
   batch still land. A quote that no longer locates is a stale anchor like any other.
-- A [release](./control-plane.md#modes-and-releases) that covers the text the batch read
-  covers its commit.
+- A [generate release](./control-plane.md#the-generate-release) that covered the batch when it
+  opened covers its commit.
 
 A commit once took over the text on disk. A sentence written while a session read its
 section then counted as read, and the graph never learned of it. A build that runs for an
@@ -1185,12 +1185,15 @@ resolved and re-opened with the same `change` in one build before it parks
 The undo depth is one too: `UNDO_COMMITS` is 50, the latest conversational edits whose
 previous nodes stay under `local/undo/` for [`revert`](./follow-ups.md#undo). So are the
 [follow-up](./follow-ups.md) list sizes: `FOLLOW_UPS_IN_REPLY` is 8 and
-`FOLLOW_UPS_PER_PAGE` is 20. `BOARD_CHARS` is 100000, the characters of the
-goals a whole board lists. `OPENED_IN_REPLY` is 5, the opened goals a `done` reply names one
-by one ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
+`FOLLOW_UPS_PER_PAGE` is 20. `UNREAD_IN_REPLY` is 10, the sections left to
+[compile](./trace.md#compiling-the-change) that a reply names. `BOARD_CHARS` is 100000, the
+characters of the goals a whole board lists. `OPENED_IN_REPLY` is 5, the opened goals a `done`
+reply names one by one ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
 A [small batch](../frontends/mcp.md#a-small-batch) of a conversation holds at most
-`SMALL_BATCH_SENTENCES` (10) new sentences, `SMALL_BATCH_SECTIONS` (12) sections, and
-`SMALL_BATCH_CHARS` (24000) characters.
+`SMALL_BATCH_SENTENCES` (40) new sentences, `SMALL_BATCH_SECTIONS` (12) sections, and
+`SMALL_BATCH_CHARS` (24000) characters. `READ_ALONG_SENTENCES` is 5, the other unread sentences up
+to which a change reads a section whole instead of
+[a part of it](./goals/reconcile-section.md#a-part-of-a-section).
 
 So are the sizes of a [trace](./trace.md#trace-tool) reply: `TRACE_SECTIONS` and
 `TRACE_FILES` are 20, `TRACE_MATCHES` is 8, the sections of one

@@ -136,7 +136,8 @@ What the adapter does that a session must account for:
   [MCP over HTTP](./mcp.md#mcp-over-http). With the variable cleared the adapter
   creates sessions over either transport; `JAZYK_ACP_MCP=stdio` pins the other.
 - It asks the client for permission before every tool call, jazyk's tools included,
-  unless its permission mode bypasses that. Worker sessions answer by rule
+  unless its permission mode bypasses that. Worker sessions answer by rule, and chat sessions do
+  so for jazyk's own bookkeeping
   ([permissions](#permissions)), so no Claude Code flag or setting is needed for
   jazyk tools to run. The adapter reads the user's Claude Code settings (`user`,
   `project`, `local` sources), so a rule there applies too.
@@ -600,12 +601,14 @@ Setup and configuration are chat tools too, routed through the same edit delegat
   `workflow.worker`, and `gen.worker`, with the values
   [project settings](../compiler/project-settings.md) allows. The agent, executor,
   and model settings are not editable here, so a chat cannot repoint the agent
-  command or the model endpoint. `auto` for `workflow.compile` or
-  `workflow.generate` lets work run with no release, so it needs a human: the tool
+  command or the model endpoint. `auto` for `workflow.compile` starts compile sessions
+  without anybody asking, and `auto` for `workflow.generate` lets generation run with no
+  release, so it needs a human: the tool
   refuses it (`needs-human`) and the message names the human paths (the GUI's
   workflow toggle, `/config workflow.compile auto` typed in chat, or `[workflow]` in
   `jazyk.toml`). No tool call asks a human mid-call, so a model cannot carry that
-  approval. `manual` stays editable: it only adds a gate. Document-set selections use the document-set tools.
+  approval. `manual` stays editable: it only starts less. Document-set selections use the
+  document-set tools.
   `baseHash` is the configuration hash `list_document_sets` returns. A stale hash is
   refused, and so is any edit while a build runs or another project operation holds
   the project lock. The reply carries the new hash. An uninitialized directory has
@@ -708,7 +711,7 @@ what setup remains. The catalog:
 | `/compile` | Reconcile the graph with the documents: run the board to convergence. |
 | `/generate` | Develop source and tests together, then record and check the deliverable. |
 | `/verify` | Run verification over the ledger. |
-| `/release` | Approve pending work in manual mode. |
+| `/release` | Ask an attached agent to compile, and approve generation, in manual mode. |
 
 The catalog is one list, served identically by the IDE proxy and the
 [GUI pane](./gui.md): a command means the same thing in both, and neither invents its
@@ -757,6 +760,25 @@ Two policies, chosen per session kind:
 - Chat sessions forward permission requests to the user: the GUI shows them in the
   pane, the proxy passes them through to the IDE. An unanswered request cancels with
   the prompt.
+
+A chat session answers one kind of request itself: a call of a Jazyk tool that only reads the
+project or writes Jazyk's own records under `.jazyk/`. Linking, compiling a change, and correcting
+the graph are the agent's bookkeeping. Every write passes the
+[gates](../compiler/graph.md#validation-gates) and is a file in git. An agent whose every graph
+write asks the user first leaves the graph alone.
+
+- Allowed without asking: the [read tools](../compiler/tools.md#read-tools), the
+  [loop tools](../compiler/tools.md#loop-tools), the goal tools (`goals`, `begin_goals`, `stage`,
+  `done`, and the rest of a batch), the graph write tools, the tools that begin and record ledger
+  work (generation, binding, and verification), the workflow skills, and `report_feedback`.
+- Forwarded as before: tools that write documents or project files, start builds, run tests or
+  tasks, answer in place of a person, release work, take over or discard somebody's
+  [open work](../compiler/tools.md#open-work-tools), or change settings.
+- Forwarded as well: a call that names no known Jazyk tool, and a tool of any other server, also
+  when its name looks alike. The server's name decides, and the proxy
+  [injects](#the-ide-proxy) that server itself.
+- The answer picks the option that allows the call once. A request without such an option is
+  forwarded.
 
 ## The IDE proxy
 

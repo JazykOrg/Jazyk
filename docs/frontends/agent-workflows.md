@@ -33,8 +33,8 @@ The main policy contains rules needed on every turn:
 - Resolve document links from the containing file, then pass project-relative
   paths to project file tools. Check the path before declaring a file missing.
 - Surface ambiguity and contradictions. Never edit compiler state by hand.
-- Load a workflow skill for specialized work. The loop needs none. Follow active
-  packages and gates.
+- Load a workflow skill for specialized work. The loop needs none, the compile at its end
+  included. Follow active packages and gates.
 - Report saved changes, evidence, open follow-ups, and publication separately. A
   test pass does not establish coverage or deployment.
 
@@ -47,15 +47,25 @@ The main policy contains rules needed on every turn:
   files and tests, and map a new module to the section or entity that describes it. Then
   act on the [follow-ups](../compiler/follow-ups.md) or report them. An `info` can stay
   open.
+- Compile the text that was written or implemented last. `begin_goals` with
+  `select: ["change"]` opens it, and `done` commits what it says. Nobody has to ask for it or
+  approve it, and no other model runs
+  ([compiling the change](../compiler/trace.md#compiling-the-change)). What others left unread
+  is not part of it.
 - A question goes to the user. An agent that nobody answers takes the smallest option,
   [records the question](../compiler/trace.md#questions-in-sync), and repeats it in its
   final message.
-- Commit what `sync` and graph edits write under `.jazyk/` with the change.
+- Commit what `sync`, `done`, and graph edits write under `.jazyk/` with the change.
 
-Every edit is accepted, and no step of the loop waits for a compile. The policy shows the
-loop on the command line too, with one line per command, for an agent without an MCP
-connection or with one that serves another folder. A session that holds a goal batch
-follows the batch instead.
+Every edit is accepted, and no step of the loop waits for a compile. A session that holds a goal
+batch follows the batch instead.
+
+The policy shows each step as a tool call with its arguments, because a coding agent works through
+MCP or ACP. An agent that read shell commands there ran them in a shell, next to a connected
+server with the same tools. One line names the
+[commands](./cli.md#jazyk-sync) for an agent without the connection. A
+[build with model sessions](./cli.md#jazyk-compile), and a backlog of other people's text, stay a
+request of the user, because they cost much more than the change.
 
 Task execution instructions live in the `execute-task` skill. The task runtime
 and worker packages embed that same skill body when it is needed.
@@ -115,7 +125,8 @@ request, and a catalog of about 90 tools costs a model both context and accuracy
   ([`jazyk mcp`](./cli.md#jazyk-mcp-graph), [flags](./mcp.md#mcp-into-acp-sessions)).
 - The core catalog is always listed: the
   [loop tools](../compiler/tools.md#loop-tools) (`trace`, `sync`, `follow_ups`,
-  `dismiss`, `revert`), `project_context`, `init_project` (served
+  `dismiss`, `revert`), the two calls that compile a change (`begin_goals`, `done`),
+  `project_context`, `init_project` (served
   only where no project exists), `list_jazyk_skills`,
   `read_jazyk_skill`, the [read tools](../compiler/tools.md#read-tools), the
   [file tools](../compiler/goals/generate.md#file-and-command-tools)
@@ -159,13 +170,13 @@ request lists the task and verification tools.
 | General question | None | Answer directly. No project discovery or write. |
 | Explain this project, code, or document | `inspect-project` | Read relevant evidence. Separate intended and observed behavior. |
 | Review a change or assess status | `inspect-project` | Report findings without editing or running a build. |
-| Edit documentation | `edit-documentation` | Make a targeted, version-checked edit. Do not compile implicitly. |
-| Repair code within documented behavior | None | `trace`, repair, test, `sync`. The documents stay as they are. |
-| Add or change behavior | None. `change-code` holds the details. | [The loop](#the-loop): documents and code in one piece of work, then `sync`. Follow-ups acted on or reported. |
+| Edit documentation | None. `edit-documentation` holds the details. | Make a targeted, version-checked edit, then compile the change. Do not implement it. |
+| Repair code within documented behavior | None | `trace`, repair, test, `sync`. The documents stay as they are, so there is nothing to compile. |
+| Add or change behavior | None. `change-code` holds the details. | [The loop](#the-loop): documents and code in one piece of work, then `sync`, then compile the change. Follow-ups acted on or reported. |
 | Remove a feature | `change-code` | `trace` it, delete its text, code, and tests, then `sync` the links and mappings that are left. |
 | Change, merge, or delete graph nodes | `edit-documentation` | One `edit_graph` for edits that belong together. Report the follow-ups. |
 | Import or explain undocumented code | `reverse-compile` | Describe observed behavior and tests. Do not turn observation into invented intent. |
-| Compile or reconcile docs | `compile` | Read a few changed sections in the goal loop, or start the serving's build for a large set. Report convergence and blockers. |
+| Compile or reconcile docs, or work off a backlog | `compile` | Read the changed sections in the goal loop, or start the serving's build for a large set. Report convergence and blockers. |
 | Generate from compiled requirements | `generate` | Follow requirements and criteria. Record the actual deliverable and tests. |
 | Link existing code to documents | None | `trace` with `suggest`, check each candidate against the text, `sync` the links. |
 | Bind existing implementation | `bind` | Inspect the code and evidence. Record observed bindings in the ledger. |
@@ -178,8 +189,8 @@ request lists the task and verification tools.
 | Ambiguous or contradictory requirements | `edit-documentation` | Surface the conflict and request a concrete decision before choosing behavior. |
 
 An implementation repair that preserves behavior does not require rewriting the
-docs or recompiling an unchanged graph. A behavior change updates the prose in the same
-piece of work. It waits for no compile.
+docs or recompiling an unchanged graph. A behavior change updates the prose and the graph in the
+same piece of work. No step of it waits for a compile.
 Reverse compilation can propose documentation for an authorized implementation
 change, but cannot silently ratify a deviation from existing requirements.
 
@@ -212,7 +223,8 @@ managed-file writes. It does not disable the compiler's built-in policy or gates
 - Exercise skill discovery and exact-body retrieval without a graph, across
   multiple sets, in readers, and inside an active batch.
 - Check every main-prompt skill reference against the built-in registry.
-- Check procedural deferral and capability limits, including document edits
-  without implicit compilation and requirements-bound code changes.
+- Check procedural deferral and capability limits, including document edits that start no
+  model session and requirements-bound code changes.
+- Check every tool call that the policy shows against the input schema of its tool.
 - Run local engine tests, the portable check, and a release build. Smoke-test
   actual MCP initialization and skill calls. Report unrelated failures separately.

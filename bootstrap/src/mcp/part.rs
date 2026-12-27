@@ -9,6 +9,14 @@ pub(super) fn labels(items: &[crate::selection::Item]) -> Value {
     json!(items.iter().map(|item| item.label()).collect::<Vec<_>>())
 }
 
+// The sections of which a batch settled a part, with the sentences it asked for.
+fn parts_read(o: &OpenBatch) -> Vec<(String, Vec<String>)> {
+    let settled = o.goals.iter().filter(|goal| o.session.settled(&goal.id));
+    let parts = settled
+        .filter_map(|goal| Some((goal.target.clone(), crate::goals::part_of(&goal.change)?)));
+    parts.collect()
+}
+
 // Whether the items name something in a document.
 fn names(items: &[Item], doc: &str) -> bool {
     items.iter().any(|item| under(doc, &item.path))
@@ -41,8 +49,12 @@ impl McpServer {
                 Value::Null => json!([]),
                 select => select.clone(),
             };
-            if let Err(refused) = self.hold_selection(&json!({"select": select})) {
-                return Ok(Err(refused));
+            if let Err(reply) = self.hold_selection(&json!({"select": select})) {
+                let empty = reply["error"].is_null();
+                return Ok(match empty {
+                    true => Ok(json!({"released": stage, "sections": 0, "next": reply["next"]})),
+                    false => Err(reply),
+                });
             }
         }
         let _lock = crate::document_sets::ProjectLock::acquire(&self.project.root, "project.lock")
@@ -79,7 +91,9 @@ impl McpServer {
         )))
     }
 
-    // Take the `select` of a call over. The names are read once, here.
+    // Take the `select` of a call over. The names are read once, here. An error is the reply
+    // of the call: a refusal, or that a change without a section leaves nothing to select. An
+    // earlier selection stands then.
     pub(super) fn hold_selection(&self, args: &Value) -> Result<(), Value> {
         let refused =
             |rule: &str, message: String| json!({"error": {"rule": rule, "message": message}});
@@ -109,6 +123,9 @@ impl McpServer {
                 let message = format!("{}{}", why.error, repair.unwrap_or_default());
                 refused("unknown-selection", message)
             })?;
+            if items.is_empty() {
+                return Err(json!({"next": world.empty_change()}));
+            }
             Some(items)
         };
         *self.selection.lock().unwrap() = items;
@@ -124,7 +141,8 @@ impl McpServer {
             .filter(|id| !o.session.settled(id))
             .filter_map(|id| Some(crate::goals::parse_goal_id(id)?.1))
             .collect();
-        if left.is_empty() {
+        // The rest of a section stays unread when its goal asked for a part.
+        if left.is_empty() && parts_read(o).is_empty() {
             let opened = Some(opened);
             return Some(Intake {
                 about: None,
@@ -146,6 +164,35 @@ impl McpServer {
             about: Some(about),
             opened: Some(opened),
         })
+    }
+
+    // The goals of a batch that asked for a part of a section end with it: the selection asks
+    // for these sentences no more, and the reply names the ones that no fact quotes.
+    // Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
+    pub(super) fn end_parts(&self, o: &OpenBatch, now: &Store, reply: &mut Value) {
+        let parts = parts_read(o);
+        if parts.is_empty() {
+            return;
+        }
+        for item in self.selection.lock().unwrap().iter_mut().flatten() {
+            if item.only.is_some() && parts.iter().any(|(at, _)| *at == item.label()) {
+                item.only = Some(Vec::new());
+            }
+        }
+        if let Err(why) = crate::trace::remember_read(&self.project.root, now, &parts) {
+            reply["unsaved"] = json!(why);
+        }
+        let mut unrecorded = BTreeMap::new();
+        for (at, only) in parts {
+            let left = crate::goals::part_left(now, &at, &only);
+            if let Some(left) = left.filter(|left| !left.is_empty()) {
+                unrecorded.insert(at, left);
+            }
+        }
+        if !unrecorded.is_empty() {
+            let note = SERVING.get("part-unrecorded");
+            reply["unrecorded"] = json!({"sentences": unrecorded, "note": note});
+        }
     }
 
     // A change can leave nothing to read, e.g. when it only deleted a section. Taking its

@@ -315,7 +315,7 @@ There is no write tool for relationships or state machines. They are
 [derived data](./graph.md#derived-data), recomputed on every commit from requirement
 `edges` and `transition`. Diagram analysis also reads criteria and containment.
 
-- `upsert_criterion({requirement, statement, kind, measure?, given?, when?, then?, entities?, section?, quote?, provenance?})`
+- `upsert_criterion({requirement, statement, kind?, measure?, given?, when?, then?, entities?, section?, quote?, provenance?})`
   → `{id, created}`: the observable evidence one requirement is met
   ([criterion](./model/criterion.md)). Keys on `requirement` plus the
   punctuation-insensitive `statement`. Exactly one of `section` plus `quote` (a stated
@@ -323,7 +323,8 @@ There is no write tool for relationships or state machines. They are
   supporting the whole observation, quoted verbatim from its own section) or
   `provenance: {derived: {from: [the requirement id], reasoning}}` (a
   criterion the documents do not state, ratified toward prose). `kind` is `positive`,
-  `negative`, `boundary`, or `quality` with `measure`. Refused: a `requirement` that
+  `negative`, `boundary`, or `quality` with `measure`. A new criterion without a `kind` is
+  `positive`, and one that exists keeps its own. Refused: a `requirement` that
   does not resolve (`unknown-requirement`), a statement equal after normalization to
   the requirement's or to any other requirement's (`criterion-restates`, naming the
   requirement it restates), a quote that does not locate.
@@ -537,10 +538,12 @@ The [chat serving](../frontends/mcp.md#toolsets) carries tools built for a conve
 about the project. They are not in any session's toolset: they stage the human paths
 (dual write, decree, ratification, answer) that sessions never take.
 
-Native and hosted chat expose `release_work({stage, setId?})` for an explicit user
-request to compile or generate. It records approval for the current stage without
+Native and hosted chat expose `release_work({stage, select?, setId?})` for an explicit user
+request to generate. It records approval for the current stage without
 changing manual modes. It does not approve ratification, diagnostic answers,
-credentials, or publication. See [release handling](../frontends/mcp.md#the-control-plane-over-mcp).
+credentials, or publication. A compile needs no approval. For the stage `compile` the tool
+asks an attached agent to do it. See
+[release handling](../frontends/mcp.md#the-control-plane-over-mcp).
 
 Dual-write tools (see [ACP](../frontends/acp.md#dual-write-tools) and
 [edit paths](./compilation.md#edit-paths)): a quote-provenanced fact lives in the prose,
@@ -643,8 +646,8 @@ release, and no compile, and none starts a session. Each has a
   lists none of them.
 - An argument a tool does not know is refused as `unknown-argument`. `sync` names it
   under `rejected` and records the rest.
-- A graph commit of a loop tool beside an open batch answers with `batchRebases`, like
-  every other [conversational edit](#conversational-graph-edits).
+- An open batch takes in what a loop tool records beside it. The agent has nothing to do for
+  that, so the reply does not mention it.
 
 ## Agent tools
 
@@ -746,7 +749,7 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   includes every goal in that batch. With neither selector it takes the next ready
   batch (the highest ready tier, one locality, filled to the context budget:
   [batching](./reconciler.md#batching)), and none of the backlog while changed sections wait
-  for a release ([the control plane](../frontends/mcp.md#the-control-plane-over-mcp)). In a
+  to be read ([the control plane](../frontends/mcp.md#the-control-plane-over-mcp)). In a
   conversation `select` keeps it, and `goals`, inside
   [a part of the documents](../frontends/mcp.md#a-part-of-the-documents). A
   `batch` the current board does not hold is
@@ -759,8 +762,8 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   batch is the union of its goal kinds' [toolsets](#toolsets). The first batch of a
   serving ships the agent contract, the goal contracts, and the active skills in full; later
   batches elide what the agent already saw. `full: true` repeats everything for a client that lost
-  its context. Claiming under a `manual` mode without a release is rejected
-  `awaiting-release`. In a session's serving, which already holds its batch, the
+  its context. Claiming a goal of the generate stage under a `manual` mode without a release is
+  rejected `awaiting-release`. In a session's serving, which already holds its batch, the
   protocol line's `begin_goals({batch})` names that batch and answers with a short
   acknowledgement ([execution](./sessions.md#execution)).
   [Exact pair review scope](../frontends/mcp.md#exact-pair-review-scope) opens a
@@ -1142,10 +1145,10 @@ The named errors a caller meets beyond the gates:
 - `nothing-to-revert`: `revert` on a generation that kept no copy, e.g. one a batch
   committed or one past the undo depth. The error lists the generations that can be
   reverted.
-- `awaiting-release`: `begin_goals` or a ledger `begin_*` under a `manual` mode with no
-  release ([modes and releases](./control-plane.md#modes-and-releases)), or a `begin_goals`
-  that names nothing while changed sections wait for one. A `done` whose release was
-  replaced by one for other text.
+- `awaiting-release`: a ledger `begin_*`, or a `begin_goals` for a goal of the generate stage,
+  under a `manual` mode with no release
+  ([the generate release](./control-plane.md#the-generate-release)). A `done` of such goals whose
+  release was replaced by a newer one.
 - `work-running`: `release_work` for a generation beside an open graph batch of another
   stage.
 - `batch-open`: `begin_goals` without `batch` or `goals` on a serving whose open batches
@@ -1286,7 +1289,7 @@ match. An edit without `baseHash` takes the hash the serving's own last
 `read_document` or `write_document` of that path returned, and is refused toward
 `read_document` when there is none. An edit sends only the changed region, so a
 long document is never resent whole for a small change. The
-tool works before compilation and never releases compile work. It validates
+tool works before compilation and starts none. It validates
 document-set membership and safe paths, refuses binary documents, and uses the
 same document writer as the editor. ACP document edits use the editor sink when
 one is attached. Normal document saves dirty the affected sections for the next
@@ -1389,7 +1392,7 @@ input without invoking a parser.
 `classify_input` takes `path` (project-relative), `mode` (`asset` or `document`),
 `sha256` (the original byte digest), and `reason`. In chat without an open goal
 batch, it commits the decision and input-tree replacement atomically. No
-`begin_goals` or compile release is required. With an open batch, it stages the
+`begin_goals` is required. With an open batch, it stages the
 change under that batch's scope and gates. Both paths validate the current byte
 hash and reject stranded quoted provenance at commit. Its response includes the
 decision and replacement sections that need reconciliation. The standalone reply

@@ -200,14 +200,19 @@ impl World {
     // Where the text went that a link's section or document lost, when somebody confirmed
     // the link before and the change did nothing else there. Only git can tell.
     // Mirrors docs/compiler/trace.md#status.
-    pub(super) fn gave_away(&self, link: &Link, state: &State) -> Option<BTreeSet<String>> {
+    pub(super) fn gave_away(
+        &self,
+        set: usize,
+        link: &Link,
+        state: &State,
+    ) -> Option<BTreeSet<String>> {
         let whole = link.requirement.is_none() && link.quote.is_none();
         let (doc, section) = state.at.as_ref()?;
         if !whole || state.intent != Intent::Changed || link.section != *section {
             return None;
         }
-        let was = self.change.old(doc)?.hash_at(section.as_deref());
-        let confirmed = link.intent_hash.as_ref() == Some(&was);
+        let was = self.change.old(doc)?;
+        let confirmed = link.intent_hash.is_some() && self.says_the_same(set, link, doc, was);
         let gave = || self.gave_to(doc, section.as_deref());
         confirmed.then(gave).flatten()
     }

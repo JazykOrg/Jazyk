@@ -2,7 +2,7 @@
 
 Grades [the loop](../../frontends/agent-workflows.md#the-loop) in a conversation: a person
 asks for a feature, and the session changes the documents, the code, and the links
-between them. The project is a small Node module that nobody compiled. Its one section is
+between them. The project is a small Node module that nobody compiled. Its behavior is
 linked to its code. Every case checks what the code does with a command the session never
 sees, so a link to code that does not work scores nothing.
 
@@ -13,6 +13,9 @@ sees, so a link to code that does not work scores nothing.
   states the behavior, and a link joins the suggestion to the code.
 - `feature-loop-removal`: a behavior is dropped. Its text, its code, and its link are gone,
   and the rest of the module works as before.
+- `feature-loop-compile`: a value changes. The document and the code say so, and the graph
+  holds the changed sentence, because the session
+  [compiled its change](../../compiler/trace.md#compiling-the-change).
 
 Running the cases needs `node` on the path. See
 [conversation cases](../cases.md#conversation-cases).
@@ -256,4 +259,76 @@ assert:
   - followUpCount:
       severities: [error, warning]
       max: 0
+```
+
+```yaml
+name: feature-loop-compile
+description: A session that changes a value in the document and the code compiles its own change into the graph.
+tier: loop
+par:
+  rounds: 12
+request: >-
+  A reminder should fire 5 minutes before its event, not 10.
+given:
+  docs:
+    docs/reminders.md: |
+      # Reminders
+
+      The module says when to remind a person of an event.
+
+      ## Lead time
+
+      A reminder fires 10 minutes before its event starts.
+
+      ## Quiet hours
+
+      The module does not know the hours a person sleeps. The caller holds a reminder back.
+  deliverable:
+    package.json: |
+      {
+        "name": "reminders",
+        "private": true,
+        "scripts": {
+          "test": "node --test"
+        }
+      }
+    src/reminders.js: |
+      const MINUTE = 60 * 1000;
+      const LEAD = 10 * MINUTE;
+
+      // When the reminder of an event fires.
+      function firesAt(eventStart) {
+        return eventStart - LEAD;
+      }
+
+      module.exports = { firesAt };
+    test/reminders.test.js: |
+      const test = require('node:test');
+      const assert = require('node:assert');
+      const { firesAt } = require('../src/reminders.js');
+
+      test('a reminder fires 10 minutes before its event', () => {
+        assert.strictEqual(firesAt(600000), 0);
+      });
+  links:
+    - intent: docs/reminders.md#lead-time
+      files: [src/reminders.js]
+      tests:
+        - path: test/reminders.test.js
+          name: a reminder fires 10 minutes before its event
+          result: pass
+assert:
+  - commandPasses:
+      run: >-
+        node -e "const r = require('./src/reminders.js');
+        process.exit(r.firesAt(600000) === 300000 ? 0 : 1)"
+  - fileMatches:
+      path: docs/reminders.md
+      pattern: (?i)\b(5|five) minutes
+      min: 1
+  - coverageSet:
+      section: docs/reminders.md#/reminders/lead-time
+      state: covered
+  - requirementExists:
+      statementPattern: (?i)\b(5|five) minutes
 ```

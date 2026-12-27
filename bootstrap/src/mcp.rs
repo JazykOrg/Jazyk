@@ -242,6 +242,8 @@ mod transport;
 mod watch;
 
 pub use chat::{toml_set, try_toml_set};
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) use loop_tools::LOOP_TOOLS;
 #[cfg(test)]
 pub(crate) use loop_tools::TEXT as LOOP_TEXT;
 pub use loop_tools::{generation, record_requirements};

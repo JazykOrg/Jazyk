@@ -28,7 +28,7 @@ office suite, JavaScript runtime, or .NET runtime for reading or compilation.
   does not advertise full Word feature coverage or production PDF interpretation.
 - Reopening saved bytes recomputes the projection. Quote matching locates diagnostics.
   An ambiguous or stale quote is unavailable rather than attached to arbitrary text.
-- Compile dirtiness and release gates hash the reader's text projection. A DOCX-only
+- Compile dirtiness and compile releases hash the reader's text projection. A DOCX-only
   set must be selected for compilation without needing a companion Markdown file.
   The editor's byte revision detects formatting-only changes and save conflicts.
 - DOCX and PDF paths become supported document-link targets in this build.

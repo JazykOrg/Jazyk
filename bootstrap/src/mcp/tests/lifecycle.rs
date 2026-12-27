@@ -317,11 +317,12 @@ fn begin_goals_exposes_pending_reevaluation_for_its_section() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
-// In a `manual` project changed sections wait for their compile. The serving says so, names
-// the release, and never calls such a graph converged, whatever brought the text into the
-// store. Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+// In a `manual` project nobody is woken for changed sections. The serving says that they are
+// unread, opens them for whoever asks, and never calls such a graph converged, whatever
+// brought the text into the store.
+// Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
 #[test]
-fn unread_sections_are_reported_until_their_release() {
+fn unread_sections_wait_for_a_reader_and_for_no_release() {
     let (dir, project, server) = super::graph_edits::fixture("unread-sections");
     let out = project.out.clone();
     let call = |name: &str, arguments: Value| {
@@ -331,38 +332,29 @@ fn unread_sections_are_reported_until_their_release() {
         serde_json::from_str::<Value>(reply["content"][0]["text"].as_str().unwrap()).unwrap()
     };
     let says_unread = |board: &Value| {
-        let waiting = board["counts"]["unread"].as_u64().unwrap();
+        let unread = board["counts"]["unread"].as_u64().unwrap();
         let backlog = board["counts"]["backlog"].as_u64().unwrap();
-        assert!(waiting > 0, "{board}");
+        assert!(unread > 0, "{board}");
         let verdict = board["verdict"].as_str().unwrap();
         assert!(
-            verdict.starts_with(&format!("incomplete: {} open", waiting + backlog)),
+            verdict.starts_with(&format!("incomplete: {} open", unread + backlog)),
             "{board}"
         );
-        let note = board["note"].as_str().unwrap();
-        assert!(note.contains("release_work"), "{note}");
+        // Nothing here waits for an approval.
+        let note = board["note"].as_str().unwrap_or_default();
+        assert!(!note.contains("release"), "{note}");
         assert!(!note.contains("graph reflects the docs"), "{note}");
         // Listing the board settles nothing: no verdict is on record afterwards.
         assert!(Store::load(&out).status.verdict.is_empty());
     };
     says_unread(&call("goals", json!({})));
     says_unread(&call("goals", json!({"full": true})));
-    let refused = call("begin_goals", json!({}));
-    assert_eq!(refused["error"]["rule"], "awaiting-release", "{refused}");
-    let message = refused["error"]["message"].as_str().unwrap();
-    assert!(message.contains("release_work"), "{message}");
-    // The board is what `goals` is for.
-    assert!(refused.get("counts").is_none(), "{refused}");
-    let goal = crate::board::Board::compute(&project, &out)
-        .gated
-        .into_iter()
-        .find(|id| id.starts_with("g:reconcile-section:"))
-        .unwrap();
-    let named = call("begin_goals", json!({"goals": [goal]}));
-    assert_eq!(named["error"]["rule"], "awaiting-release", "{named}");
-    assert_eq!(named["error"]["unavailableGoals"][0]["id"], json!(goal));
-    assert_eq!(server.changes_reply(false, vec![])["graphStale"], true);
-    // Refused calls and reads left the store as it was.
+    // The change wakes nobody, and whoever polls hears of it.
+    let poll = server.changes_reply(false, vec![]);
+    assert_eq!(poll["graphStale"], true);
+    let next = poll["next"].as_str().unwrap();
+    assert!(next.contains("nobody asked for them"), "{next}");
+    // Reads left the store as it was.
     let store = Store::load(&out);
     assert_eq!(store.status.generation, 0);
     assert!(store.docs.is_empty());
@@ -374,27 +366,18 @@ fn unread_sections_are_reported_until_their_release() {
     let board = call("goals", json!({}));
     says_unread(&board);
     assert_eq!(board["counts"]["backlog"], 1, "{board}");
-    // Judging text that nobody read would be made again, so no batch is next. Whoever
-    // names nothing hears what waits, and whoever wants the judgment names it.
-    assert!(board.get("next").is_none(), "{board}");
-    let refused = call("begin_goals", json!({}));
-    assert_eq!(refused["error"]["rule"], "awaiting-release", "{refused}");
-    let waits = refused["error"]["message"].as_str().unwrap();
-    assert!(board["note"].as_str().unwrap().starts_with(waits));
-    let poll = server.changes_reply(false, vec![]);
-    assert!(poll["next"].as_str().unwrap().contains("gated"), "{poll}");
-    // Its id lasts until the release, which plans the batches anew.
-    let note = board["batchesNote"].as_str().unwrap();
-    assert!(note.contains("plans the batches anew"), "{note}");
+    // Judging text that nobody read would be made again, so whoever names nothing reads
+    // first, and whoever wants the judgment names it.
     let judged = board["moreBatches"][0]["id"].clone();
     let opened = call("begin_goals", json!({"batch": judged}));
     assert_eq!(opened["goals"][0]["kind"], "review-entity", "{opened}");
-    call(
-        "abandon_goals",
-        json!({"reason": "the user asked for a compile"}),
-    );
+    call("abandon_goals", json!({"reason": "the user asked to read"}));
+    let opened = call("begin_goals", json!({}));
+    assert_eq!(opened["goals"][0]["kind"], "reconcile-section", "{opened}");
+    call("abandon_goals", json!({"reason": "that was the test"}));
 
-    // Work counts under the release that opens it: the criteria are not a compile's.
+    // The editor asks an attached agent for exactly these sections, and the criteria are
+    // not among them.
     let gated = || {
         let gen = crate::gen::GenSettings::resolve(&project);
         let control = crate::control::Control::load(&project, &out);
@@ -403,15 +386,20 @@ fn unread_sections_are_reported_until_their_release() {
     assert_eq!(gated()["compile"], board["counts"]["unread"]);
     crate::control::release(&project, &out, Some("compile"));
     assert_eq!(gated()["compile"], 0);
+    let poll = server.changes_reply(false, vec![]);
+    let next = poll["next"].as_str().unwrap();
+    assert!(!next.contains("nobody asked for them"), "{next}");
     let opened = call("begin_goals", json!({}));
     assert!(opened["error"].is_null(), "{opened}");
     call("abandon_goals", json!({"reason": "test complete"}));
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// A request only says who wants the work, so taking it back stops no batch that reads.
+// Mirrors docs/compiler/control-plane.md#compiling-needs-no-approval.
 #[test]
-fn done_rechecks_compile_release_for_open_reconcile_batch() {
-    let dir = bare_dir("done-rechecks-release");
+fn a_batch_that_reads_commits_without_a_release() {
+    let dir = bare_dir("reads-without-release");
     crate::vfs::write(dir.join("docs/a.md"), "# A\n\nNavigation index.\n").unwrap();
     let project = crate::document_sets::Workspace::load(&dir)
         .unwrap()
@@ -444,17 +432,14 @@ fn done_rechecks_compile_release_for_open_reconcile_batch() {
     let mut control = crate::control::Control::load(&project, &out);
     assert!(control.released.compile.remove("docs/a.md").is_some());
     control.save(&out);
-    let refused = server.done_batch(&json!({"arguments": {
+    let done = server.done_batch(&json!({"arguments": {
         "summary":"Recorded navigation coverage.",
         "goals":[{"goal":goal,"justification":"The section is a navigation index and is marked non-normative."}],
     }}));
-    assert_eq!(refused["error"]["rule"], "awaiting-release", "{refused}");
-    assert_eq!(refused["error"]["goals"], json!([goal]));
-    let why = refused["error"]["message"].as_str().unwrap();
-    assert!(why.contains("jazyk release compile"), "{why}");
-    assert_eq!(crate::store::read_generation(&out), generation);
-    assert!(server.open.lock().unwrap().is_some());
-    server.abandon_goals(&json!({"arguments": {"reason":"test"}}));
+    assert_eq!(done["committed"], true, "{done}");
+    assert_eq!(done["verdict"], "converged", "{done}");
+    assert!(crate::store::read_generation(&out) > generation);
+    assert!(server.open.lock().unwrap().is_none());
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
@@ -1526,17 +1511,22 @@ fn a_batch_in_a_conversation_opens_light() {
     assert_eq!(begins.matches("- New: the whole text").count(), 2);
     assert_eq!(begins.matches("The Cart shows its items.").count(), 1);
     assert!(!says(&light, skill) && !says(&light, contract) && !says(&light, "## Loaded"));
-    for field in ["package", "readTools", "goalTools", "finishTool", "next"] {
+    for field in [
+        "package",
+        "readTools",
+        "goalTools",
+        "writeTools",
+        "finishTool",
+        "next",
+    ] {
         assert!(light.get(field).is_none(), "{field}");
     }
-    assert!(light["writeTools"].is_array());
     let row = fields(&light["goals"][0]);
     assert_eq!(row, ["id", "kind", "target", "mandatory"], "{light}");
-    // The method comes when somebody asks for it, and the contracts come once.
+    // The method comes when somebody asks for it. Agents can share a serving, so whoever
+    // opens a batch gets all it needs.
     assert!(read.to_string().len() > 10_000, "{read}");
-    let shorter = again["instructions"].as_str().unwrap();
-    assert!(shorter.len() < begins.len() / 3, "{shorter}");
-    assert!(shorter.contains("- New: the whole text"), "{shorter}");
+    assert_eq!(again["instructions"], light["instructions"]);
 
     let (whole, ..) = opened(&TALK, text, json!({"full": true}));
     assert!(says(&whole, skill) && says(&whole, "## Loaded") && !says(&whole, contract));
@@ -1546,7 +1536,7 @@ fn a_batch_in_a_conversation_opens_light() {
     assert!(worker["package"].is_string() && worker["next"].is_string());
 
     // More text, or text that no count covers, needs the method.
-    let page: String = (0..12)
+    let page: String = (0..45)
         .map(|n| format!("Shelf {n} holds books.\n"))
         .collect();
     let drawn = "\n```plantuml\n@startuml\n[Cart] --> [Item]\n@enduml\n```\n";
@@ -1554,6 +1544,50 @@ fn a_batch_in_a_conversation_opens_light() {
         let (v, ..) = opened(&TALK, &text, json!({}));
         assert!(says(&v, skill) && v.get("package").is_none(), "{text}");
     }
+}
+
+// The batch that `beginNext` opens goes to the agent that read the one before it, so it
+// refers to the contract. Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
+#[test]
+fn a_conversation_reads_the_contract_once_per_opening() {
+    let page = |doc: &str| {
+        let parts = (1..8).map(|n| format!("## Part {n}\n\nThe Cart shows {doc} {n}.\n"));
+        format!("# {doc}\n\n{}", Vec::from_iter(parts).join("\n"))
+    };
+    let docs = [
+        ("docs/bills.md", page("bill")),
+        ("docs/items.md", page("item")),
+    ];
+    let docs = docs.each_ref().map(|(path, text)| (*path, text.as_str()));
+    let (dir, _, server) = served("contract-openings", &docs, &TALK);
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    let read = |opened: &Value| {
+        let entries = opened["goals"].as_array().unwrap().iter().map(|goal| {
+            let section = goal["target"].as_str().unwrap();
+            let (doc, n) = (&section[5..9], section.rsplit('-').next().unwrap());
+            let says = format!("The Cart shows {doc} {n}.");
+            json!({"section": section, "coverage": "covered", "justification": "It is recorded.",
+                "entities": [{"name": "Cart", "quote": says}],
+                "requirements": [{"statement": says, "quote": says, "entities": ["Cart"]}]})
+        });
+        json!({"summary": "read them", "edits": Vec::from_iter(entries), "beginNext": true})
+    };
+    let earlier = crate::session::BLOCKS.get("small-contract-read");
+    let first = call("begin_goals", json!({}));
+    assert_eq!(first["goals"].as_array().unwrap().len(), 7, "{first}");
+    assert!(!first["instructions"].as_str().unwrap().contains(earlier));
+    let v = call("done", read(&first));
+    let next = v["began"]["instructions"].as_str();
+    let next = next.unwrap_or_else(|| panic!("no next batch: {v}"));
+    assert!(next.contains(earlier), "{next}");
+    call("abandon_goals", json!({"reason": "test"}));
+    let v = call("begin_goals", json!({}));
+    let again = v["instructions"].as_str().unwrap();
+    assert!(
+        !again.contains(earlier) && again.contains("### New sentences"),
+        "{again}"
+    );
+    crate::vfs::remove_dir_all(dir).unwrap();
 }
 
 // Its writes say nothing about the loaded set and the backlog, and the verdict says what the
@@ -1919,8 +1953,7 @@ fn states(sentence: &str) -> Value {
 }
 
 // A sentence written while its section is open in a batch is the next change. The batch
-// commits what it read under the release it opened with, and its section opens again for the
-// new sentence alone.
+// commits what it read, and its section opens again for the new sentence alone.
 // Mirrors docs/compiler/graph.md#a-document-that-changes-while-a-batch-is-open.
 #[test]
 fn a_batch_commits_what_it_read() {
@@ -1952,17 +1985,13 @@ fn a_batch_commits_what_it_read() {
     assert_eq!(v["committed"], true, "{v}");
     let newer = v["changedSince"].as_str().unwrap();
     assert!(newer.starts_with(SHOP), "{newer}");
-    let next = v["next"].as_str().unwrap();
-    assert!(next.contains("release_work"), "{next}");
-    assert!(!next.contains("reflects the documents"), "{next}");
+    assert_eq!(v["next"]["goals"][0]["target"], SHOP, "{v}");
     // The mark stands for what the batch saw.
     let store = Store::load(&out);
     let read = &store.docs["docs/shop.md"];
     assert!(!read.sections["/shop"].raw.contains(EMPTIED), "{v}");
     assert_eq!(read.coverage["/shop"].state, "covered");
 
-    // A release covers the text on disk, also beside an open batch.
-    call("release_work", json!({"stage": "compile"}));
     let opened = call("begin_goals", json!({}));
     let asked = opened["instructions"].as_str().unwrap();
     let new = asked
@@ -1972,6 +2001,7 @@ fn a_batch_commits_what_it_read() {
     assert!(new.contains(EMPTIED) && !new.contains(HOLDS), "{asked}");
     let packed = "An order packs its Cart.";
     write_shop(&dir, &[HOLDS, EMPTIED, packed]);
+    // Asking for the text on disk goes beside an open batch.
     let v = call("release_work", json!({"stage": "compile"}));
     assert_eq!(v["released"], "compile", "{v}");
     let v = super::follow_ups::refused(&server, "release_work", json!({"stage": "generate"}));

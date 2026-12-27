@@ -50,7 +50,7 @@ pub(crate) const COMMAND_GROUPS: &[(&str, &[(&str, &str)])] = &[
         ("test [target...]", "resolve the verify goals (--kind programmatic|llm, --list, --audit, --force)"),
         ("decompile [path...]", "draft docs describing what unclaimed code does"),
         ("docsgen", "render the requirements documents, entity cards, level and diagram pages"),
-        ("release [compile|generate]", "approve gated goals in manual mode without running anything"),
+        ("release [compile|generate]", "ask an attached agent to compile, approve generation, without running anything"),
         ("answer <diag|goal> [--option N | --text T]", "answer a prompted diagnostic; without a reply, list its options"),
         ("ratify [document...] [--accept | --retract]", "read and answer the sentences proposed for a document together"),
         ("dismiss <follow-up> --reason TEXT", "accept one follow-up as it is, until what it is about changes"),
@@ -603,10 +603,11 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              every state change print the ready goals on the board and which MCP tool\n\
              claims them (`goals`, then `begin_goals`), with blocked goals and their\n\
              reasons, then go quiet until the next change. Gated goals print as\n\
-             awaiting release.\n\n\
+             awaiting release. In manual mode changed text nobody asked for is one\n\
+             line: an agent compiles it whenever it wants.\n\n\
              options:\n  \
              --json   one JSON object per notice instead of text\n  \
-             --once   block until a goal is claimable, print that notice, exit 0\n\
+             --once   block until a goal calls for an agent, print that notice, exit 0\n\
              {}",
             COMMON_OUT
         ),
@@ -644,13 +645,17 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
         ),
         "release" => format!(
             "usage: jazyk release [compile|generate] [--select PART]...\n\n\
-             Record a release: approve the gated goals for the named stage (both when\n\
-             unnamed) without running anything. The watchers wake, whichever worker\n\
-             is attached does the work. The generate stage covers binding too;\n\
-             decompilation releases through `jazyk decompile`. Prints how many gated\n\
-             goals the release approved and what is ready now.\n\n\
+             Record a release for the named stage (both when unnamed) without running\n\
+             anything. The watchers wake, whichever worker is attached does the work.\n\n\
+             compile    ask an attached agent to read the changed text. It approves\n\
+             \x20          nothing: `jazyk compile` and an agent need no release\n\
+             generate   approve the gated criteria, bind, and generate goals, as\n\
+             \x20          `jazyk gen` does\n\n\
+             Decompilation releases through `jazyk decompile`. Prints how many changed\n\
+             sections the release asks for, how many gated goals it approved, and what\n\
+             is ready now.\n\n\
              options:\n  \
-             --select PART   with `compile`, approve only a part of the documents, as in\n  \
+             --select PART   with `compile`, ask for only a part of the documents, as in\n  \
              \x20               `jazyk compile --select`\n\n\
              {}\n\n\
              exit: 0; 2 on an unknown stage",

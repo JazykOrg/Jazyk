@@ -875,18 +875,20 @@ async fn handle_dispatch(a: HandleArgs<'_>) -> Result<(), agent_client_protocol:
         .if_request(async |req: RequestPermissionRequest, responder| {
             // A cancelled turn answers every pending permission request `cancelled`,
             // per the protocol; otherwise the policy decides: automated sessions by
-            // rule, chat sessions by forwarding to the user.
+            // rule, chat sessions by rule for Jazyk's own bookkeeping and by forwarding
+            // to the user for the rest.
             if was_cancelled {
                 return responder.respond(RequestPermissionResponse::new(
                     agent_client_protocol::schema::v1::RequestPermissionOutcome::Cancelled,
                 ));
             }
-            match a.policy {
-                PermissionPolicy::Auto => {
-                    let outcome = policy::answer(a.policy, &req);
-                    responder.respond(RequestPermissionResponse::new(outcome))
-                }
-                PermissionPolicy::Forward => {
+            let by_rule = match a.policy {
+                PermissionPolicy::Auto => Some(policy::answer(&req)),
+                PermissionPolicy::Forward => policy::answer_in_chat(&req),
+            };
+            match by_rule {
+                Some(outcome) => responder.respond(RequestPermissionResponse::new(outcome)),
+                None => {
                     let n = a.ask_seq.fetch_add(1, Ordering::Relaxed) + 1;
                     let id = format!("ask-{}-{}", a.session_id, n);
                     (a.on_update)(&HostEvent::Permission {

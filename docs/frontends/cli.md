@@ -282,7 +282,7 @@ Exit codes: `0` on `converged` (the backlog, blocked, and optional counts do not
 it), `1` on `incomplete` (a section the graph does not reflect yet, or a failed mandatory
 goal), `2` on a usage error (see [help](#help)).
 
-CLI compilation and release: CLI compilation and release commands build, check, or watch selected document sets and approve work when a release is required.
+CLI compilation and release: CLI compilation and release commands build, check, or watch selected document sets, ask an attached agent to compile, and approve generation.
 
 ### jazyk check
 
@@ -347,7 +347,9 @@ Blocked goals print with their reason (an unanswered prompt, a ratification prop
 gated release), so the notice says what a human owes. The text notice lists at most
 five ready goals and three blocked ones, the goals blocked on a human before the gated
 ones, and counts the rest (`... and N more ready`, `... and N more blocked`); the JSON
-notice carries every goal. E.g.:
+notice carries every goal. In `manual` [mode](../compiler/control-plane.md#modes-and-releases)
+changed text that nobody asked to have compiled is one line with its count
+([below](#changed-text-nobody-asked-for)). E.g.:
 
 ```
 jazyk: 3 goals ready, 1 blocked
@@ -371,38 +373,65 @@ This is the external agent's trigger, in two shapes:
 `watch` is the same trigger wired to the internal loop instead; the notice an agent
 reads is the goal batch the internal loop would run.
 
-In `manual` [mode](../compiler/control-plane.md#modes-and-releases), gated goals print
+In `manual` mode the gated goals of the
+[generate stage](../compiler/control-plane.md#the-generate-release) print
 as "awaiting release" instead of prompting the agent to begin, and the notice fires
-again when the release lands. `--once` waits for a goal that is actually claimable,
-so a released click is what makes it exit. While changed sections wait for their release,
-the [backlog](../compiler/compilation.md#convergence) prompts nobody and does not end
-`--once` either ([the control plane](./mcp.md#the-control-plane-over-mcp)).
+again when the release lands. `--once` waits for a goal that prompts,
+so a click on the release is what makes it exit.
+
+#### Changed text nobody asked for
+
+An agent may [compile whenever it wants](../compiler/control-plane.md#compiling-needs-no-approval).
+A monitor only decides what wakes it. In `manual` mode changed text wakes nobody until somebody
+asks, with [`jazyk release compile`](#jazyk-release) or in the GUI:
+
+- The notice counts the changed sections in one line and says that `begin_goals` takes them at
+  any time.
+- They do not end `--once`. While they wait, the
+  [backlog](../compiler/compilation.md#convergence) prompts nobody and does not end it either,
+  because it judges a graph that the text has yet to reach.
+
+E.g.:
+
+```
+jazyk: 0 goals ready, 0 blocked
+  3 changed sections to compile when you want (begin_goals takes them at any time)
+```
+
+`--json` carries the same count as `unasked`.
 
 ### jazyk release
 
 `jazyk release [compile|generate] [--select <path>]` records a
-[release](../compiler/control-plane.md#modes-and-releases): approve the pending changes
-for the named stage (both when unnamed) without running anything. The watchers wake,
+[release](../compiler/control-plane.md#modes-and-releases) for the named stage (both when
+unnamed) without running anything. The watchers wake,
 whichever worker is attached does the work. This is the scriptable form of the GUI's
-release button. An explicit `jazyk compile` or `jazyk gen` is itself a release for
-its stage: a typed command is an approval. The generate stage covers
-[binding](../consumers/bind.md#when-binding-runs) too, and it journals any pending
-document edit before approving the generation, so an edit saved since the last build
-does not re-gate the release one command later; decompilation releases through
-[`jazyk decompile`](#jazyk-decompile), never through `release`.
+release button.
 
-The output says what the release did: how many gated goals it approved, how many
-goals are ready now per stage (compile, bind, generate), and a `next:` line naming the
-command that runs them. In `auto` mode nothing is gated and the line says so. E.g.:
+- `compile` asks an attached agent to read the changed text. It
+  [approves nothing](../compiler/control-plane.md#compiling-needs-no-approval): `jazyk compile`
+  and an agent's `begin_goals` need no release. Without an attached agent it only leaves the
+  request on file.
+- `generate` approves the pending work of the
+  [generate stage](../compiler/control-plane.md#the-generate-release). An explicit `jazyk gen`
+  is itself that release: a typed command is an approval. The stage covers
+  [binding](../consumers/bind.md#when-binding-runs) too, and it journals any pending
+  document edit before approving the generation, so an edit saved since the last build
+  does not re-gate the release one command later. Decompilation releases through
+  [`jazyk decompile`](#jazyk-decompile), never through `release`.
+
+The output says what the release did: how many changed sections it asks for, how many gated
+goals it approved, how many goals are ready now per stage (compile, bind, generate), and a
+`next:` line naming the command that runs them. When nothing waited for a release, as always
+in `auto` mode, a line says so. E.g.:
 
 ```
 jazyk: released generate: 73 gated goal(s) approved; ready now: 63 compile, 0 bind, 0 generate
 next: `jazyk compile` runs the compile goals (or an attached worker claims them)
 ```
 
-`--select` approves a part of the documents, written as for
-[`jazyk compile`](#jazyk-compile), and everything else keeps waiting. It goes with the
-`compile` stage alone.
+`--select` asks for a part of the documents, written as for
+[`jazyk compile`](#jazyk-compile). It goes with the `compile` stage alone.
 
 Exit `0`; `2` when the stage is not `compile` or `generate`, or the selection names nothing.
 
@@ -528,7 +557,7 @@ indented `warning:` line per selection that matches no file. The
   compiled project says `holds a graph, no build here yet`: the graph travels with git,
   and the record of a build is local.
 - the board counts that are not zero: goals `to compile`, i.e. changed sections nobody
-  read yet because their compile waits for a [release](#jazyk-release), goals `ready`,
+  read yet, other goals `ready`,
   goals `waiting` for other goals, goals `on request` that
   [`jazyk release generate`](#jazyk-release) or their own command starts, goals
   `for a person`, and the ones `parked` and `failed`.
@@ -591,8 +620,8 @@ store at the working directory. The lines, in order:
 - `next:` lines, one per owed action, naming the command that moves the board: the
   first build when none has run and there is no graph, the goals blocked on a human with the `answer`
   command for the first of them, the ready goals with the command that runs them
-  (`compile` for graph goals, `gen` and `test` for ledger goals), the gated goals
-  with the `release` that approves them, the failed goals with the `explain` that
+  (`compile` for graph goals, `gen` and `test` for ledger goals), the gated goals of the
+  generate stage with the `release` that approves them, the failed goals with the `explain` that
   shows the reason. With nothing owed the line says the graph reflects the docs, or
   points at `explain` when open goals all wait on something.
 
@@ -965,6 +994,16 @@ suggestions:
 confirm: change
 ```
 
+The last lines name the sections of the change that the graph has not read
+([compiling the change](../compiler/trace.md#compiling-the-change)). A command cannot read them
+in the session of the agent that calls it, so it names both ways. E.g.:
+
+```
+not in the graph yet: docs/calendar.md#/calendar/reminders, docs/calendar.md#/calendar/attendees
+  an agent reads them itself with begin_goals {"select": ["change"]} on the jazyk MCP server
+  jazyk compile --select change starts a model session that does
+```
+
 Exit `0`. Exit `1` when an item was rejected; the valid ones are recorded. A usage error
 is `2`.
 
@@ -977,7 +1016,8 @@ whole project's. A path lists the ones about that document, file, or folder. Ans
 person that wait for an agent follow the list, wherever they stand. Questions and proposals
 that wait for a person get a line of their own. So does what the compiler has left, e.g.
 `left for the compiler, nothing for you to do: 2 sections to extract, 1 outdated fact`
-([background](../compiler/follow-ups.md#background)). Exit `0` whatever it finds.
+([background](../compiler/follow-ups.md#background)), and what the change itself left unread, as
+in [`jazyk sync`](#jazyk-sync). Exit `0` whatever it finds.
 With `--strict` it is the gate of a change ([strict check](#strict-check)). A list that a
 severity narrows says how many milder ones it left out, e.g. `follow-ups: only 3 milder
 ones` when nothing else is open.
@@ -1100,7 +1140,7 @@ matched, `1` when nothing did (the text form says so on stderr).
 the ledger goals: [`bind`](../compiler/goals/bind.md), [`generate`](../compiler/goals/generate.md),
 and [`verify`](../compiler/goals/verify.md) sit on the same board at tier 4. `bind`,
 `generate`, and [`derive-criteria`](../compiler/goals/derive-criteria.md) are gated by the generate
-[release](../compiler/control-plane.md#modes-and-releases), and `jazyk gen` is that
+[release](../compiler/control-plane.md#the-generate-release), and `jazyk gen` is that
 release. `verify` is not release-gated (verification writes nothing into the
 deliverable). It writes the criteria its entities still lack, then runs `generate` goals
 without an exhaustive binding phase first:

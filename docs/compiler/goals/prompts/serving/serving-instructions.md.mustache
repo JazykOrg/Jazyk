@@ -39,7 +39,7 @@ Write tools are enabled for manual graph surgery; each call commits as its own c
 The loop between documents and code needs no skill. Read list_jazyk_skills and
 read_jazyk_skill for specialized work.
 
-Writable chat can mutate the authored graph without a build goal or release.
+Writable chat can mutate the authored graph without a build goal.
 Single graph calls commit outside a batch and stage within one. The
 edit-documentation skill covers atomic groups of graph edits and edits independent
 of an open batch. Compiler workers remain scoped to their goals. An edit outside a batch
@@ -51,11 +51,12 @@ Use report_feedback for wrong or confusing Jazyk instructions or tools.
 
 <!-- skill-gated -->
 <!-- Selected for a skill-gated catalog (docs/frontends/agent-workflows.md#skill-gated-tools). -->
-Your tool list starts with the core tools: reading the graph, project files and
+Your tool list starts with the core tools: the loop between documents and code,
+compiling your change, reading the graph, project files and
 documents, editing files and documents, and the workflow skills. Each workflow skill
 lists the tools its procedure uses, and reading it with read_jazyk_skill adds them to
-your tool list. To compile, generate, bind, verify, run a task, or edit the graph,
-read the matching skill first. A result that names a tool you do not have yet says
+your tool list. To work off a backlog, generate, bind, verify, run a task, or edit the
+graph, read the matching skill first. A result that names a tool you do not have yet says
 which skill adds it.
 
 <!-- reader -->
@@ -66,6 +67,19 @@ You cannot start a build: the Build button at the top of the page builds the doc
 
 <!-- begin-goals-next -->
 load what the goals name, stage findings, then done with a one-line summary and final goals claims ({goal, justification, evidence?}) in the same call
+
+<!-- begin-goals-description -->
+Open changed text to compile it into the graph. With select ["change"], the sections you edited: the
+last step of a change to the documents. The reply holds their text and says what to write down, and done
+saves it. You read it yourself, so no other model runs and nobody has to approve it. Also opens a batch
+by its id from goals (batch), ready goals that one batch holds (goals), or the next ready batch. With
+several batches open, a call names its batch.
+
+<!-- done-description -->
+Save the open batch in one commit. edits holds what you read, one entry per section: coverage,
+entities, requirements, and a justification. A mistake comes back with its repair, and the other writes
+stay staged. goals finishes the goals that are no section, as {goal, justification, evidence?}. The reply
+says what the commit opened and names the next batch, which beginNext: true opens too.
 
 <!-- stage-description -->
 Stage several writes of the open batch in one call. An entry of edits is {tool, arguments} with one of
@@ -94,8 +108,19 @@ they go in as you sent them. With leaveOut: true the batch commits without them.
 Commit without the writes that still wait for an entity.
 
 <!-- done-edits-refused -->
-Refused writes: {{{count}}}, staged: {{{staged}}}. Nothing was committed and no claim under goals was
-taken. Call done again with only the refused ones, repaired, and with the same goals.
+Refused writes: {{{count}}}, staged: {{{staged}}}. Nothing was committed yet. Call done again with
+only the refused ones, repaired.
+
+<!-- done-goals-again -->
+Send goals again too: no claim in them was taken.
+
+<!-- part-unrecorded -->
+no fact quotes these sentences of your change. When one of them states something, record it with
+upsert_requirement. Otherwise nothing is missing
+
+<!-- part-mark -->
+the mark is left out: {{{count}}} other sentence(s) of this section are unread, and they are no work of
+yours
 
 <!-- stage-section-fields -->
 an entry for a section holds {{{known}}}; it does not know {{{unknown}}}. One write of its own is
@@ -126,7 +151,8 @@ compilation converged
 the graph reflects the documents, and your edit needs nothing more here
 
 <!-- conversation-backlog -->
-what judges the graph, e.g. a search for contradictions, starts when somebody asks for it
+what judges the graph, e.g. a search for contradictions, is work of its own: begin_goals goes on
+with it when the user asked for that
 
 <!-- derived-wait -->
 {{{count}}} derived fact(s) of this commit, e.g. a criterion or an entity that no document states, wait
@@ -143,9 +169,6 @@ too. begin_goals goes on with them
 <!-- batches-note -->
 batches name the goals the verdict waits for, moreBatches count the others by kind
 
-<!-- batches-replanned -->
-; the release plans the batches anew, so an id named here can hold other goals afterwards
-
 <!-- batches-left -->
 ; further batches left out: {{{count}}}
 
@@ -154,28 +177,20 @@ goals {full: true} lists all {{{count}}} goals with their hints, a long answer t
 
 <!-- counts-note -->
 open, ready, parked, and failed count mandatory goals, optional counts the rest, by_class and by_kind
-include both. open includes unread, the changed sections that wait for a compile release, and backlog,
-the goals the verdict does not wait for. blocked are the goals that wait for a generate release or a
-person, gated every goal a release opens
+include both. open includes unread, the changed sections nobody has read into the graph yet, and
+backlog, the goals the verdict does not wait for. blocked are the goals that wait for a generate
+release or a person, gated the ones a generate release opens
 
-<!-- compile-gated -->
-{{{count}}} goal(s) read changed sections and wait for approval, so the graph does not reflect the
-docs yet. If the user asked for this compile and release_work is available, call release_work with
-stage compile, then begin_goals. When the request is about one change or some documents, pass them as
-select, and the rest keeps waiting. Otherwise `jazyk release compile` or the GUI records the
-approval. Without such a request, leave them and say that they wait
+<!-- selection-has-all -->
+the graph reflects the selected text, so there is nothing to compile
 
-<!-- selected-gated -->
-{{{count}}} goal(s) read changed sections of your selection and wait for approval. If the user asked
-for this compile, call release_work with stage compile and the same select, then begin_goals. Without
-such a request, leave them and say that they wait
 
 <!-- selection-read -->
-the graph reflects the selected text. {{{count}}} changed section(s) elsewhere wait to be read, which
-is work of another request
+the graph holds the text you selected. {{{count}}} section(s) elsewhere are not read yet, which is work
+of another request
 
 <!-- selection-read-facts -->
-the graph reflects the selected text. Facts elsewhere wait for a place, which is work of another
+the graph holds the text you selected. Facts elsewhere wait for a place, which is work of another
 request
 
 <!-- took-in -->
@@ -221,8 +236,8 @@ ends it.
 select goes with the stage compile
 
 <!-- select-nothing -->
-an empty select approves nothing. Leave select out to approve every changed section. To end a
-selection without an approval, call goals with an empty select
+an empty select names nothing. Leave select out to ask for every changed section. To end a
+selection, call goals with an empty select
 
 <!-- board-cut -->
 {{{shown}}} of {{{count}}} goals, and leftOut counts the others. A select narrows the board to some
@@ -301,7 +316,12 @@ generation_tasks lists the work
 verification_tasks lists the work
 
 <!-- status-next-gated -->
-work is gated; a release (`jazyk release` or the GUI) opens it, and this poll returns when it lands
+work of the generate stage is gated; a release (`jazyk release generate` or the GUI) opens it, and
+this poll returns when it lands
+
+<!-- status-next-unasked -->
+{{{count}}} changed section(s) are not in the graph, and nobody asked for them. begin_goals opens
+them whenever you want, and this poll returns when somebody asks
 
 <!-- status-next-none -->
 nothing to do
@@ -310,7 +330,7 @@ nothing to do
 generation_tasks, then verification_tasks; binding_tasks is available for explicit inspection
 
 <!-- released-compile -->
-begin_goals opens the first batch; goals shows the board
+begin_goals opens the first batch, with or without this release; goals shows the board
 
 <!-- decompile-none -->
 no unclaimed files; every deliverable file is named by a binding

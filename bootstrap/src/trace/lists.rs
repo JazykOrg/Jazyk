@@ -179,6 +179,9 @@ fn list(at: &At, args: &Value, paged: bool) -> Result<Value, Refusal> {
         if rest > 0 {
             v["elsewhere"] = json!(rest);
         }
+        if let Some(unread) = world.unread(at) {
+            v["unread"] = unread;
+        }
     }
     Ok(v)
 }

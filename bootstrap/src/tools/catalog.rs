@@ -246,7 +246,7 @@ pub fn catalog() -> Vec<ToolDef> {
                     "quote": {"type": "string"},
                     "provenance": derived_schema()
                 }),
-                &["requirement", "statement", "kind"],
+                &["requirement", "statement"],
             ),
         },
         ToolDef {

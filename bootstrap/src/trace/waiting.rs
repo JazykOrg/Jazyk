@@ -8,6 +8,20 @@ use crate::followups::{Dismissals, FollowUp};
 use std::collections::BTreeSet;
 
 impl World {
+    // The text committed before the change that a link of the change stands on. Whoever
+    // implemented it has read it. Mirrors docs/compiler/trace.md#compiling-the-change.
+    pub(super) fn implemented_text(&self) -> impl Iterator<Item = (&Place, &Vec<String>)> {
+        let holds = |holder: Holder| match holder {
+            Holder::Link(set, id) if self.change.wrote(&id) => {
+                let status = self.state(set, &id, &self.sets[set].links[&id]).status();
+                matches!(status, Status::Current | Status::CodeChanged)
+            }
+            _ => false,
+        };
+        let committed = self.change.committed.iter();
+        committed.filter(move |((doc, s), _)| self.holders_at(doc, s).into_iter().any(holds))
+    }
+
     // The same project without the waiting text that is done.
     pub(super) fn without_followed_text(self) -> World {
         let Some(own) = &self.change.own else {

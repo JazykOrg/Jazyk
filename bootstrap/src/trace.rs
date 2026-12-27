@@ -25,6 +25,7 @@ mod settled;
 mod surface;
 mod sync;
 mod topic;
+mod unread;
 mod waiting;
 mod world;
 
@@ -38,11 +39,12 @@ pub use lists::{all_follow_ups, dismiss, follow_ups};
 pub use meters::meters;
 pub use query::trace;
 pub use questions::RULE as QUESTION;
-pub use report::orphans;
+pub use report::{only_points, orphans};
 pub use settled::{linked_paths, settled, Linked, Settled};
 #[cfg(not(target_arch = "wasm32"))]
 pub use surface::{surface, Mark, ShownComponent, ShownLink, Spot, Surface};
 pub use sync::{sync, wrote};
+pub use unread::remember_read;
 pub use world::{At, Refusal, World};
 
 // Every sentence the trace says to an agent. Mirrors

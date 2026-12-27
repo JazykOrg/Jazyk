@@ -212,14 +212,17 @@ struct GoalList {
 }
 
 impl GoalList {
-    fn derive(store: &Store, gen: &GenSettings, ledger: bool) -> GoalList {
+    // The goals of the kinds somebody asks for.
+    fn derive(store: &Store, gen: &GenSettings, wanted: fn(&str) -> bool) -> GoalList {
         // The pair plan is computed once: its open goals stand in for the kind's
         // derivation, its waiting pairs ride on the board.
-        let pairs = goals::pair_plan(store);
+        let pairs = match wanted("rejudge-pair") {
+            true => goals::pair_plan(store),
+            false => goals::PairPlan::default(),
+        };
         let mut goals: Vec<Goal> = REGISTRY
             .iter()
-            .filter(|k| k.kind() != "rejudge-pair")
-            .filter(|k| ledger || !LEDGER_KINDS.contains(&k.kind()))
+            .filter(|k| k.kind() != "rejudge-pair" && wanted(k.kind()))
             .flat_map(|k| k.derive_goals(store, gen))
             .chain(pairs.open)
             .collect();
@@ -237,7 +240,8 @@ impl GoalList {
             .enumerate()
             .map(|(i, g)| (g.id.clone(), i))
             .collect();
-        for entry in &store.status.parked {
+        let parked = store.status.parked.iter();
+        for entry in parked.filter(|entry| wanted(&entry.goal.kind)) {
             let p = &entry.goal;
             let mut kept = true;
             // A pair parked by flip detection stays parked while its ruling is owed,
@@ -297,7 +301,8 @@ impl GoalList {
                 parked_reasons.insert(p.id.clone(), r.clone());
             }
         }
-        for f in &store.status.failed {
+        let failed = store.status.failed.iter();
+        for f in failed.filter(|f| wanted(&f.goal.kind)) {
             match at.get(&f.goal.id).map(|&i| &mut goals[i]) {
                 Some(g) => {
                     if failure_stands(&f.goal, g) {
@@ -336,28 +341,52 @@ impl GoalList {
 }
 
 impl Board {
-    pub(crate) fn release_stage(kind: &str) -> Option<&'static str> {
-        match kind {
-            "reconcile-section" | "place-anchors" => Some("compile"),
-            "derive-criteria" | "bind" | "generate" => Some("generate"),
-            _ => None,
-        }
+    // The kinds of the generate stage, whose goals wait for a release in manual mode.
+    // Mirrors docs/compiler/control-plane.md#the-generate-release.
+    pub(crate) fn needs_release(kind: &str) -> bool {
+        matches!(kind, "derive-criteria" | "bind" | "generate")
     }
 
-    // Whether the release on file covers the goal as this store holds its document and its
-    // graph. Mirrors docs/compiler/control-plane.md#modes-and-releases.
+    // Whether the goal waits for a release that covers the graph as this store holds it.
     pub(crate) fn awaits_release(store: &Store, control: &Control, goal: &Goal) -> bool {
-        match Self::release_stage(&goal.kind) {
-            Some("compile") => {
-                let Some(doc) = target_doc(&goal.target).filter(|_| control.compile == "manual")
-                else {
-                    return false;
-                };
-                !crate::control::covers(&control.released, store, &doc, &goal.target)
-            }
-            Some(_) => !control.allows_generation(store.status.generation),
-            None => false,
+        Self::needs_release(&goal.kind) && !control.allows_generation(store.status.generation)
+    }
+
+    // Whether the goal reads changed text that nobody asked to have compiled. Anybody can
+    // take it, and it wakes nobody.
+    // Mirrors docs/compiler/control-plane.md#compiling-needs-no-approval.
+    fn is_unasked(store: &Store, control: &Control, goal: &Goal) -> bool {
+        let covered =
+            |doc: &str| crate::control::covers(&control.released, store, doc, &goal.target);
+        control.compile == "manual"
+            && goals::is_extraction(&goal.kind)
+            && target_doc(&goal.target).is_some_and(|doc| !covered(&doc))
+    }
+
+    // The documents with changed text that nobody asked to have compiled, as they are on
+    // disk. Mirrors docs/frontends/gui.md#api (`GET /api/inbox`).
+    pub(crate) fn unasked_documents(
+        proj: &Project,
+        store: &Store,
+        control: &Control,
+    ) -> Vec<String> {
+        let hashes = crate::control::current_doc_hashes(proj);
+        if control.compile != "manual" || hashes == control.released.compile {
+            return Vec::new();
         }
+        let mut store = store.clone();
+        store.sync_docs_in_memory(&crate::reconcile::parse_all(proj).0);
+        let mut goals = Self::unread_goals(&store, proj);
+        goals.retain(|g| Self::is_unasked(&store, control, g));
+        let documents = goals.iter().filter_map(|g| target_doc(&g.target));
+        documents.collect::<BTreeSet<_>>().into_iter().collect()
+    }
+
+    // The goals that still have to read text, without the rest of the board.
+    pub(crate) fn unread_goals(store: &Store, proj: &Project) -> Vec<Goal> {
+        let _scope = crate::store::ReadScope::enter(store);
+        let list = GoalList::derive(store, &GenSettings::resolve(proj), goals::is_extraction);
+        list.goals.into_iter().filter(is_open).collect()
     }
 
     // Derive the board from a store synced against the documents. Every process
@@ -376,7 +405,8 @@ impl Board {
     // ledger's goals, which hash every deliverable, nor what each goal waits for counts.
     pub(crate) fn graph_goals(store: &Store, proj: &Project) -> Vec<Goal> {
         let _scope = crate::store::ReadScope::enter(store);
-        GoalList::derive(store, &GenSettings::resolve(proj), false).goals
+        let graph = |kind: &str| !LEDGER_KINDS.contains(&kind);
+        GoalList::derive(store, &GenSettings::resolve(proj), graph).goals
     }
 
     fn derive_inner(
@@ -396,7 +426,7 @@ impl Board {
             parked_reasons,
             reopened,
             dropped_failed,
-        } = GoalList::derive(store, &gen, true);
+        } = GoalList::derive(store, &gen, |_| true);
 
         // Manual-mode gating first: a gated goal is blocked on a release, not open,
         // so it neither schedules nor holds a cone.
@@ -405,11 +435,14 @@ impl Board {
             .map(|g| g.id.clone())
             .collect();
         for g in goals.iter_mut().filter(|g| gated.contains(&g.id)) {
-            let stage = Self::release_stage(&g.kind).expect("gated goal has a release stage");
             g.state = GoalState::Blocked {
-                on: format!("release: {}", stage),
+                on: "release: generate".into(),
             };
         }
+        let unasked: BTreeSet<String> = (goals.iter())
+            .filter(|g| is_open(g) && Self::is_unasked(store, control, g))
+            .map(|g| g.id.clone())
+            .collect();
 
         // Records the goals stand on, and the ones whose evidence lapsed. The records
         // are indexed by goal target; a goal's list keeps the records' own order.
@@ -468,6 +501,7 @@ impl Board {
         let outside: BTreeSet<String> = match crate::selection::current() {
             Some(items) => {
                 let sel = crate::selection::Resolved::new(store, &items);
+                goals.iter_mut().for_each(|goal| sel.narrow(goal));
                 goals
                     .iter()
                     .filter(|g| !sel.holds(g))
@@ -507,8 +541,9 @@ impl Board {
                 }
             }
         }
-        // What each later goal still waits to read. Nothing to look up once extraction
-        // is finished. Mirrors docs/compiler/reconciler.md#sources-of-a-goal.
+        // What each later goal still waits to read: never text nobody asked for. Nothing to
+        // look up once extraction is finished.
+        // Mirrors docs/compiler/reconciler.md#sources-of-a-goal.
         let mut held_by: BTreeMap<String, Vec<String>> = BTreeMap::new();
         if !extraction.is_empty() {
             for g in goals
@@ -516,7 +551,8 @@ impl Board {
                 .filter(|g| is_open(g) && !outside.contains(&g.id))
                 .filter(|g| goals::tier(&g.kind).is_some_and(|t| t > 1))
             {
-                let holding = extraction.holding(store, g);
+                let mut holding = extraction.holding(store, g);
+                holding.retain(|id| !unasked.contains(id));
                 if !holding.is_empty() {
                     held_by.insert(g.id.clone(), holding);
                 }
@@ -540,6 +576,9 @@ impl Board {
         let mut compile_by_key: BTreeMap<&str, Vec<usize>> = BTreeMap::new();
         for (i, o) in goals.iter().enumerate() {
             if o.class != "compile" || !is_open(o) || outside.contains(&o.id) {
+                continue;
+            }
+            if unasked.contains(&o.id) {
                 continue;
             }
             if goals::tier(&o.kind).is_none_or(|t| t > 2) {
@@ -607,6 +646,7 @@ impl Board {
             goals,
             readiness: BTreeMap::new(),
             gated: BTreeSet::new(),
+            unasked: BTreeSet::new(),
             open_by: BTreeMap::new(),
             open_work: BTreeMap::new(),
             held_batches: BTreeSet::new(),
@@ -664,18 +704,13 @@ impl Board {
         }
         board.readiness = readiness;
         for id in &gated {
-            let stage = goals::parse_goal_id(id)
-                .and_then(|(kind, _)| Self::release_stage(kind))
-                .expect("gated goal has a release stage");
-            board.readiness.insert(
-                id.clone(),
-                Ready::Blocked(format!(
-                    "awaiting release: `jazyk release {}` (or the GUI) approves it",
-                    stage
-                )),
-            );
+            let waits = "awaiting release: `jazyk release generate` (or the GUI) approves it";
+            board
+                .readiness
+                .insert(id.clone(), Ready::Blocked(waits.into()));
         }
         board.gated = gated;
+        board.unasked = unasked;
         for id in &board.outside {
             board
                 .readiness

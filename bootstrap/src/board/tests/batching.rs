@@ -785,19 +785,19 @@ fn small_batches_of_a_conversation_join() {
             .collect()
     };
     // The first batch keeps its id and says what it holds.
-    let (apart, batches, b) = joined(&store(&docs(&[2, 3, 5])), &[]);
+    let (apart, batches, b) = joined(&store(&docs(&[12, 13, 15])), &[]);
     assert_eq!(apart.len(), 3);
     assert_eq!(batches, [(apart[0].clone(), 3)]);
     assert_eq!(b.batches[0].locality, "doc a.md, doc b.md, doc c.md");
     // One sentence too many, and the last document stays apart.
-    let (apart, batches, _) = joined(&store(&docs(&[2, 3, 6])), &[]);
+    let (apart, batches, _) = joined(&store(&docs(&[12, 13, 16])), &[]);
     assert_eq!(batches, [(apart[0].clone(), 2), (apart[2].clone(), 1)]);
     // A batch that is not small joins nothing.
-    let (_, batches, _) = joined(&store(&docs(&[11, 1, 1])), &[]);
+    let (_, batches, _) = joined(&store(&docs(&[41, 1, 1])), &[]);
     assert_eq!(batches.len(), 3);
     // Neither does one with a goal the caller has open. The ones after it join.
     let held = "g:reconcile-section:a.md#/t";
-    let (apart, batches, _) = joined(&store(&docs(&[2, 3, 5])), &[held]);
+    let (apart, batches, _) = joined(&store(&docs(&[12, 13, 15])), &[held]);
     assert_eq!(batches, [(apart[0].clone(), 1), (apart[1].clone(), 2)]);
     // Many sections and much text have limits of their own.
     let short = |n: usize| {

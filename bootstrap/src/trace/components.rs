@@ -1,7 +1,7 @@
 // Components and the code they own: mappings, the paths design documents state, and the
 // dependencies they deny. Mirrors docs/compiler/trace.md#components.
 use super::change::is_under;
-use super::files::{folder, folders, nearest};
+use super::files::{folder, folders, is_code, is_test, nearest};
 use super::items::place;
 use super::world::{Part, SetView, World};
 use crate::document_sets::included;
@@ -438,7 +438,8 @@ impl World {
                             Resolved::Ends(path) if leads => Some(path),
                             _ => continue,
                         };
-                        if found.as_deref().is_some_and(|p| self.holds_documents(p)) {
+                        let whole = |p: &str| self.holds_documents(p) || self.holds_all_code(p);
+                        if found.as_deref().is_some_and(whole) {
                             continue;
                         }
                         if out.iter().any(|s| {
@@ -480,6 +481,19 @@ impl World {
         let mut files = self.files.range(path.to_string()..).take_while(inside);
         self.docs.keys().filter(|doc| folder(doc) == top).count() > 1
             && !files.any(|f| folder(f) == top)
+    }
+
+    // Whether a folder is the home of all code, split into several folders. Tests can lie
+    // beside it.
+    fn holds_all_code(&self, path: &str) -> bool {
+        let mut folders = BTreeSet::new();
+        for file in self.files.iter().filter(|f| is_code(f) && !is_test(f)) {
+            let Some(rest) = file.strip_prefix(path) else {
+                return false;
+            };
+            folders.extend(rest.split_once('/').map(|(folder, _)| folder));
+        }
+        path.ends_with('/') && folders.len() > 1
     }
 
     // The entity a sentence gives a path to: the one it starts with, else the one it names

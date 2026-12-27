@@ -243,8 +243,9 @@ fn unfinished_extraction_holds_only_the_goals_that_read_it() {
     );
 }
 
-// A section whose compile waits for a release is unread, so it is open work. Gated ledger
-// work only waits beside the verdict. Mirrors docs/compiler/compilation.md#convergence.
+// A changed section is unread, whether somebody asked for it or not, so it is open work.
+// Gated ledger work only waits beside the verdict.
+// Mirrors docs/compiler/compilation.md#convergence.
 #[test]
 fn an_unread_section_holds_the_verdict_and_gated_ledger_work_does_not() {
     let mut s = read_store();
@@ -257,26 +258,54 @@ fn an_unread_section_holds_the_verdict_and_gated_ledger_work_does_not() {
     };
     let project = project_for(&s);
     let b = Board::derive(&s, &project, &control);
-    assert!(b.gated.contains(refunds));
+    assert!(b.unasked.contains(refunds) && b.is_ready(refunds));
+    assert!(b.due_goals().is_empty(), "it wakes nobody");
     let c = b.counts();
-    assert_eq!((c.open, c.unread), (1, 1), "{c:?}");
-    assert!(c.gated > c.unread, "{c:?}");
+    assert_eq!((c.open, c.unread, c.ready), (1, 1, 1), "{c:?}");
+    assert!(c.gated > 0 && c.gated <= c.blocked, "{c:?}");
     let v = b.verdict();
     assert_eq!((v.state.as_str(), v.open), ("incomplete", 1), "{v}");
     assert_eq!(v.blocked as usize, c.blocked);
 
-    // Released, the section is ordinary open work. Read, it holds nothing.
+    // Asked for, the section wakes whoever is attached. Read, it holds nothing.
     control
         .released
         .compile
         .insert("refunds.md".into(), hash_hex(text));
     let b = Board::derive(&s, &project, &control);
-    assert_eq!(b.unread(), 0);
-    assert_eq!(b.verdict().open, 1, "{}", b.verdict());
+    assert!(b.unasked.is_empty());
+    let due: Vec<&str> = b.due_goals().iter().map(|g| g.id.as_str()).collect();
+    assert_eq!(due, [refunds]);
+    assert_eq!((b.unread(), b.verdict().open), (1, 1), "{}", b.verdict());
     mark(&mut s, "refunds.md", "/refunds", 4);
     let b = Board::derive(&s, &project, &control);
     assert!(b.verdict().converged(), "{}", b.verdict());
     assert!(b.verdict().blocked > 0, "{}", b.verdict());
+}
+
+// Text can wait for a compile for months, so what the graph holds does not wait with it.
+// Mirrors docs/compiler/reconciler.md#readiness.
+#[test]
+fn text_nobody_asked_for_holds_no_later_goal() {
+    let mut s = read_store();
+    touched(&mut s, "ent:order", 4);
+    edited(&mut s, "orders.md#/orders/holds", 5);
+    let mut control = Control {
+        compile: "manual".into(),
+        ..control_auto()
+    };
+    let project = project_for(&s);
+    let b = Board::derive(&s, &project, &control);
+    assert!(b.unasked.contains(HOLDS) && b.is_ready(HOLDS));
+    assert!(b.is_ready(REVIEW_ORDER), "{:?}", b.readiness[REVIEW_ORDER]);
+    // Whoever names nothing reads first.
+    assert!(b.due_goals().is_empty());
+
+    let text = &s.docs["orders.md"].content_hash;
+    let asked = ("orders.md".to_string(), text.clone());
+    control.released.compile.extend([asked]);
+    let b = Board::derive(&s, &project, &control);
+    assert!(!b.is_ready(REVIEW_ORDER));
 }
 
 // Mirrors docs/compiler/reconciler.md#link-levels.

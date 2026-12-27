@@ -77,16 +77,16 @@ pub fn preview_value(proj: &Project, out: &Path, target: &str) -> Value {
             });
         }
     }
-    // In compile: manual the pane opens before the release: a gated goal forms no
-    // batch yet, so the batch a release would form is derived as if released and
-    // marked `gated` (docs/frontends/gui.md#api, `GET /api/preview`).
+    // The pane opens before a generate release: a gated goal forms no batch yet, so the
+    // batch the release would form is derived as if released and marked `gated`
+    // (docs/frontends/gui.md#api, `GET /api/preview`).
     let mut gated = false;
     let released_board;
     let (board, batch) = match find_batch(&board, target) {
         Some(b) => (&board, Some(b)),
-        None if !board.gated.is_empty() && control.compile == "manual" => {
+        None if !board.gated.is_empty() => {
             let mut released = control.clone();
-            released.compile = "auto".into();
+            released.generate = "auto".into();
             released_board = crate::board::Board::derive(&store, proj, &released);
             let b = find_batch(&released_board, target);
             gated = b.is_some();
@@ -262,18 +262,52 @@ mod tests {
         crate::vfs::remove_dir_all(&proj.root).ok();
     }
 
-    // In compile: manual, before any release, the goals a document opens are gated
-    // and form no batch; the preview still shows the batch the release would form,
-    // marked gated, so the compile click has a prompt to show
+    // Reading waits for no release, so its batch has a preview at once. A goal of the
+    // generate stage forms no batch before its release; the preview still shows the batch
+    // the release would form, marked gated, so the click has a prompt to show
     // (docs/frontends/gui.md#api, `GET /api/preview`).
     #[test]
     fn preview_value_shows_the_gated_batch_before_a_release() {
-        let (proj, out) = temp_project("gated");
-        let mut control = crate::control::Control::load(&proj, &out);
-        control.compile = "manual".into();
-        control.save(&out);
+        use crate::model::{Coverage, Entity, Requirement, SourceRef};
+        use crate::store::Store;
+        let (mut proj, out) = temp_project("gated");
+        // Only a project with a deliverable has a generate stage.
+        proj.gen_deliverable = Some("src".into());
+        assert_eq!(crate::control::Control::load(&proj, &out).compile, "manual");
         let v = preview_value(&proj, &out, "");
-        assert_eq!(v["gated"], json!(true));
+        assert_eq!(v["gated"], json!(false), "{v}");
+        assert!(v["prompt"].as_str().expect("a prompt").contains("## Goals"));
+
+        let mut store = Store::load(&out);
+        store.sync_docs(&crate::reconcile::parse_all(&proj).0);
+        let source = |quote: &str| SourceRef {
+            doc: "docs/a.md".into(),
+            section: "/shop".into(),
+            quote: quote.into(),
+        };
+        let order = Entity {
+            name: "Order".into(),
+            mentions: vec![source("An order holds items.")],
+            ..Default::default()
+        };
+        store.graph.entities.insert("ent:order".into(), order);
+        let holds = Requirement {
+            statement: "An Order holds items.".into(),
+            entities: vec!["ent:order".into()],
+            sources: vec![source("An order holds items.")],
+            ..Default::default()
+        };
+        store.graph.requirements.insert("req:order-1".into(), holds);
+        let read = Coverage {
+            state: "covered".into(),
+            note: None,
+            claimed_by: None,
+        };
+        let doc = store.docs.get_mut("docs/a.md").unwrap();
+        doc.coverage.insert("/shop".into(), read);
+        store.save_for_test();
+        let v = preview_value(&proj, &out, "g:derive-criteria:ent:order");
+        assert_eq!(v["gated"], json!(true), "{v}");
         assert!(v["batch"]["id"]
             .as_str()
             .unwrap_or_default()

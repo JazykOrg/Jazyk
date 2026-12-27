@@ -421,8 +421,8 @@ notice it prints (`--once` for a single blocking wake-up), or call `await_change
   an error; a client configured without that bound passes 0 and polls again when the
   call returns. A `notifications/cancelled` naming the call, or the end of input, ends
   the wait at once, and a cancelled call gets no response. The reply carries the changed documents,
-  whether the graph is stale (documents changed but not yet reconciled, whether their
-  compile waits for a release or not), the board
+  whether the graph is stale (documents changed but not yet reconciled, whether somebody
+  asked for it or not), the board
   counts (open, blocked, parked, failed, per class), the open diagnostic counts, the
   pending generation work, the pending verification work grouped by reason, and the
   workflow modes with the gated counts.
@@ -451,8 +451,8 @@ sees their effect before a build.
   (every edit since the serving started when absent), one row per path with its
   latest state. Each row names the sets and roles that select the path. A document
   row lists the compile goals the board derives on it (`place-anchors` on the
-  document, `reconcile-section` on its sections), ready or awaiting a compile
-  release, so the agent sees which sections its edit dirtied. A source row names
+  document, `reconcile-section` on its sections), so the agent sees which sections its
+  edit dirtied. A source row names
   the entity whose generation manifest lists the file (`owner`). The reply carries
   `cursor` (pass it as the next `since`), `graphStale` (such a goal stands in a set
   the rows name), and `watching`. Each call compares fingerprints itself before it
@@ -479,18 +479,28 @@ The browser engine reports no edits and answers `watching: false`. An
 
 ## The control plane over MCP
 
+A compile needs no approval ([control plane](../compiler/control-plane.md#compiling-needs-no-approval)).
+An agent that wants changed text in the graph calls `begin_goals`, whether the mode is `auto` or
+`manual` and whether anybody asked for it or not.
+
 Writable native and hosted `chat` servings expose
-`release_work({stage: "compile" | "generate", select?, setId?})`. The tool records approval
-for the selected set's current work and leaves workflow modes unchanged. With `select` a
-compile release covers [a part of the documents](#a-part-of-the-documents). The agent uses it only for an explicit user request covering that stage. It
-refuses to release a generation while a graph batch of another stage is open, because the
-commit of that batch moves the graph the approval would cover. A compile release covers the
-documents on disk, so an open batch does not hold it up. The tool records approval under
-the project settings lock. The reply is `{released, sections, next}`: the stage, how many
+`release_work({stage: "compile" | "generate", select?, setId?})`. It leaves workflow modes
+unchanged and records under the project settings lock:
+
+- `generate` [approves](../compiler/control-plane.md#the-generate-release) the pending
+  generation, binding, and criteria of the selected set. The agent uses it only for an explicit
+  user request covering that stage. It
+  refuses while a graph batch of another stage is open, because the
+  commit of that batch moves the graph the approval would cover. The generation is approved from
+  the graph as it stands, and no document comes in with it.
+- `compile` asks an attached agent or a watcher to read the changed text. An agent that reads it
+  itself has no use for it. With `select` it covers
+  [a part of the documents](#a-part-of-the-documents). An open batch does not hold it up.
+
+The reply is `{released, sections, next}`: the stage, how many
 changed sections a compile release covers, and the tool that goes on, `begin_goals` for a
 compile and `generation_tasks` for a generation. A release of a part names it under
-`selected`. A generation is approved from the graph as it stands, and no document comes in
-with it. Other builds may keep running. Other servings retain
+`selected`. Other builds may keep running. Other servings retain
 the CLI and GUI release paths. A read-only chat cannot release work.
 
 The serving is a worker among workers, and says so:
@@ -510,21 +520,23 @@ The serving is a worker among workers, and says so:
   `batch`, the id `begin_goals` returned; a call without it is refused with
   `batch-required` listing the open ids. Several open batches let an agent's own
   subagents, which share its connection, work in parallel.
-- In `manual` mode a gated batch is refused with `awaiting-release`: the reply names
-  the release that opens it (`jazyk release compile`, or the GUI). The board carries
+- In `manual` mode a batch of the [generate stage](../compiler/control-plane.md#the-generate-release)
+  that no release covers is refused with `awaiting-release`: the reply names
+  the release that opens it (`jazyk release generate`, or the GUI). The board carries
   `gated` and `openBy` per goal, so an agent sees the whole board before opening work.
   `done` gives the same refusal only when the release on file covers neither what the batch
   read nor what stands now, e.g. for adopted work after a newer release. A new release
   repairs it, and the batch stays open for it.
-- While changed sections wait for a release, the
+- While changed sections wait to be read, the
   [backlog](../compiler/compilation.md#convergence) is not next. It judges a graph that the
   waiting text has yet to reach, so most of it would be done again. `begin_goals` without
-  `batch` and `goals` then answers `awaiting-release` as if nothing were ready. It says how
-  many sections wait, and that `release_work` approves them when the user asked for the
-  compile. It leaves the board to `goals`. A batch of released sections or of [ledger](../compiler/reconciler.md#tiers) work
-  still opens, and a `batch` or `goals` still opens the backlog. An agent once started on six
-  such reviews before it noticed that the text it had edited was waiting. `await_changes` and
-  [`jazyk monitor`](./cli.md#jazyk-monitor) follow the same rule.
+  `batch` and `goals` opens the sections first, and a `batch` or `goals` still opens the
+  backlog. An agent once started on six such reviews before it noticed that the text it had
+  edited was waiting.
+- `await_changes` and [`jazyk monitor`](./cli.md#changed-text-nobody-asked-for) wake an agent for
+  work it did not start. In `manual` mode they wake it for changed text once somebody asks, and
+  for the backlog once every section is read. What they say about changed text names
+  `begin_goals`, because the agent may take it at any time.
 
 ## Exact pair review scope
 
@@ -609,10 +621,7 @@ several are open. The compile lifecycle uses the following tools.
   reason names up to eight goals the verdict waits for and counts the rest by kind. The
   counted ones that wait for other goals share one reason.
   `moreBatches` lists the next twelve of the other batches, those of the backlog too, as id,
-  locality, and goal counts by kind, and `batchesNote` says how many are left out. While
-  changed sections wait for a release, that note also says that the release plans the batches
-  anew. An agent once found its two changed sections under an id that had held a judgment
-  before the release. A 41-batch
+  locality, and goal counts by kind, and `batchesNote` says how many are left out. A 41-batch
   board once answered with ninety thousand characters, and a small project with five changed
   sections named each of its forty open judgments.
   A `countsNote` says which counts include optional goals (`open`,
@@ -638,8 +647,8 @@ several are open. The compile lifecycle uses the following tools.
   verdict reads `converged` once the graph reflects the documents, and it carries the
   [backlog](../compiler/compilation.md#convergence) while judgment or restructuring is
   open. The note then says the rest can wait for a later build. While changed sections wait
-  for a release the verdict reads `incomplete`, the counts carry them under `open` and name
-  them as `unread`, and the note says how to approve them. The reply then names no batch of
+  to be read the verdict reads `incomplete`, and the counts carry them under `open` and name
+  them as `unread`. The reply then names no batch of
   the backlog as `next` ([the control plane](#the-control-plane-over-mcp)). On a
   board with no mandatory goal
   that still lists optional batches, the note says how many
@@ -767,6 +776,10 @@ several are open. The compile lifecycle uses the following tools.
   `load_skill` returns its text, since a session once heard that a skill it had never
   seen "already stands in the conversation". `begin_goals` with `full: true` repeats everything
   for a client that lost its context.
+- In a [conversation](#a-batch-in-a-conversation) only the batch that `beginNext` opens leaves
+  out what an earlier one brought. `begin_goals` always brings it, because several agents can use
+  one serving, and a long conversation loses its beginning. Two agents that shared a serving once
+  read that a contract they had never seen was unchanged.
 - An ordinary `done` requires an outcome for every mandatory goal.
   `checkpoint: true` saves validated progress and leaves unfinished goals open for a
   later batch. A checkpoint requires staged work or an outcome, and its gates judge only the
@@ -777,14 +790,12 @@ several are open. The compile lifecycle uses the following tools.
   remains. A server that dies mid-batch retains staging for resume or adoption.
 - A document can change while its batch is open, e.g. when the agent misses a sentence and
   writes it. The batch
-  [commits what it read](../compiler/graph.md#a-document-that-changes-while-a-batch-is-open).
-  So `done` needs no new release for it, and the new text is not lost. `changedSince` says
+  [commits what it read](../compiler/graph.md#a-document-that-changes-while-a-batch-is-open),
+  and the new text is not lost. `changedSince` says
   so in the two replies that depend on it. Beside a refused quote that is new text it names
   the documents that changed, and how to go on. In the reply of `done` it names the sections
   of the batch that are open again. A serving scoped to one batch leaves that one out,
-  because the build opens them for the next session. An agent once edited its document in
-  the middle of a batch and found no way on: `done` asked for a release, and `release_work`
-  asked for `done`.
+  because the build opens them for the next session.
 - GC goals become ready as their cones settle
   ([compile and garbage collection](../compiler/compilation.md#compile-and-garbage-collection)).
   The board offers them in the same order the internal scheduler would, so an
@@ -800,8 +811,8 @@ several are open. The compile lifecycle uses the following tools.
   `generation` stays the counter in every reply. A verdict that counts blocked goals
   carries a `verdictNote` saying how many of them wait for a `jazyk release` of the ledger
   work, how many for a person, and that they do not hold the verdict, since a Codex session
-  read "converged, 15 blocked" as a contradiction. Changed sections that wait for a
-  release do hold it, and `next` says how to approve them. A refused status write (the
+  read "converged, 15 blocked" as a contradiction. Changed sections that nobody has read do
+  hold it. A refused status write (the
   verdict, or the failed and parked goals a `done` recorded) carries `unsaved` with
   the refusal ([concurrency](../compiler/graph.md#concurrency)).
 
@@ -847,9 +858,10 @@ A serving without chat tools, e.g. `jazyk mcp compile`, is a worker and gets the
 A batch is small when all of this holds:
 
 - It only reads sections, at most twelve of them (`SMALL_BATCH_SECTIONS`).
-- They hold at most ten sentences that the graph lacks (`SMALL_BATCH_SENTENCES`). Each line
+- They hold at most forty sentences that the graph lacks (`SMALL_BATCH_SENTENCES`). Each line
   of a fenced block counts as a sentence. The sentences of a diagram, of a whole-file input,
-  and of an edit whose record names only some of its lines cannot be counted.
+  and of an edit whose record names only some of its lines cannot be counted. An agent that
+  compiled two new pages with 23 requirements once had to read 43,000 characters first.
 - Their text and what belongs to it stay within 24000 characters (`SMALL_BATCH_CHARS`).
 
 The reply holds what such a batch needs, and says it once:
@@ -868,15 +880,18 @@ The reply holds what such a batch needs, and says it once:
 - A sentence is new too when a recorded quote holds only a part of it. Its line then names
   the facts with such a quote. An agent once read that a whole text was new and found two
   requirements below it.
+- [A part of a section](../compiler/goals/reconcile-section.md#a-part-of-a-section) comes as the
+  sentences it asks for, how many others nobody has read, and the requirements of the section.
+  The text of the section stays out.
 - A requirement whose statement can change is shown with its edges, its transition, and its
   criteria, e.g. one that quotes a part of a new sentence. So is one of another section that
   a line of the goal begins with, e.g. a
   [list](../compiler/goals/reconcile-section.md#hints) that a new section joins. A criterion
   that was derived from the statement is marked `derived`, and the contract says what a new
   statement means for it.
-- `## Project`, `## Loaded`, and the change and the gate of each goal are left out. A row
-  under `goals` holds only `id`, `kind`, `target`, and `mandatory`. A reply once held the same
-  edit four times.
+- `## Project`, `## Loaded`, and the change and the gate of each goal are left out, and so is
+  `writeTools`. A row under `goals` holds only `id`, `kind`, `target`, and `mandatory`. A reply
+  once held the same edit four times.
 - Nothing else is loaded. `search`, `load`, and `get_entity` bring more.
 
 `full: true` opens the batch as one that is not small. E.g. one goal of a small batch:
@@ -917,37 +932,45 @@ commits.
 ### A part of the documents
 
 A request often covers one page or one change, and the project has a backlog besides. In a
-[conversation](#a-batch-in-a-conversation) `release_work`, `goals`, and `begin_goals` take
+[conversation](#a-batch-in-a-conversation) `goals`, `begin_goals`, and `release_work` take
 `select`, a list of what to work on, written as in a
 [selected build](../compiler/compilation.md#selected-builds): a document, a folder, lines or a
-section of a document, or `change`. E.g.:
+section of a document, or `change`. E.g. as arguments of `begin_goals`, for the text that the agent
+itself wrote or implemented and for two places in the documents:
 
 ```json
-{"stage": "compile", "select": ["docs/orders.md#/orders/holds", "docs/billing.md"]}
+{"select": ["change"]}
+{"select": ["docs/orders.md#/orders/holds", "docs/billing.md"]}
 ```
 
 - A name can leave out the folders of a document and the headings above a section, as
   everywhere in the [loop](../compiler/trace.md#intent-anchors). One that names nothing, or
   several things, is refused with `unknown-selection` and the closest names.
-- `release_work` approves the selected text and nothing else.
 - The selection holds in this serving. `begin_goals`, `goals`, `next`, and `beginNext` stay
   inside it, so the later calls need not repeat it. Another `select` replaces it. An empty list
   in `goals` or `begin_goals` ends it, and so does a compile release without `select`.
-- `release_work` refuses an empty list with `bad-argument`, because it reads like nothing and
-  would approve everything. An agent that wanted to end its selection once approved 1,197
-  sections with it. The reply counts them under `sections`, so nobody approves them unseen.
+- `release_work` asks for the selected text and nothing else. It refuses an empty list with
+  `bad-argument`, because it reads like nothing and would ask for everything. An agent that
+  wanted to end its selection once released 1,197 sections with it.
 - The board counts what is inside. `selection` names the items, and `elsewhere` counts the
   changed sections outside that nobody has read.
 - What is inside goes by the [rule of a selected build](../compiler/compilation.md#selected-builds).
   So a [placement](../compiler/goals/place-anchors.md) of a selected fact comes first, also
   when it asks about another document.
 - Once every selected section is read, `next` says so and how many sections elsewhere wait.
-  They belong to another request. `begin_goals` then answers `selection-done`. What judges the
-  selected text waits for the sections elsewhere, unless `goals` or `batch` name it.
+  They belong to another request. `begin_goals` then opens nothing and answers with that `next`.
+  The same holds for a `change` that touched no section, e.g. after a repair of code alone. It is
+  an answer and no error, because an agent asks at the end of every piece of work. What judges
+  the selected text waits for the sections elsewhere, unless `goals` or `batch` name it.
+- An empty `change` can still leave text that belongs to the work, and `next` then says how to
+  select it by name: text that somebody [committed before it](../compiler/trace.md#waiting-text)
+  and no link covers yet, text the agent committed itself on a default branch
+  [without an upstream](../compiler/trace.md#the-change), and text that was edited before the
+  first look at a project [without git](../compiler/trace.md#without-git).
 
 An agent was once asked to bring the graph up to date with one change, in a project with 1,197
-unread sections. The release approved all of them, and the batch held two sections that the
-change had not touched. It gave the batch up and edited the graph by hand.
+unread sections. The batch it opened held two sections that the change had not touched. It gave
+the batch up and edited the graph by hand.
 
 ### What a commit writes
 

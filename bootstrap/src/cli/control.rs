@@ -5,9 +5,9 @@ use crate::project::Project;
 use crate::store::Store;
 use std::path::Path;
 
-// Record a release: approve the pending changes for a stage (both when unnamed)
-// without running anything. The scriptable form of the GUI's release button.
-// Mirrors docs/frontends/cli.md#jazyk-release.
+// Record a release for a stage (both when unnamed) without running anything: ask an
+// attached agent to compile, approve the generate stage. The scriptable form of the GUI's
+// release button. Mirrors docs/frontends/cli.md#jazyk-release.
 pub fn run_release(paths: &[String], opts: &Options) -> i32 {
     let stage = paths.first().map(String::as_str);
     if let Some(s) = stage {
@@ -37,24 +37,31 @@ pub fn run_release(paths: &[String], opts: &Options) -> i32 {
     };
     use crate::selection::{enter, Handle};
     let _selection = part.then(|| enter(Handle::new(Some(items))));
-    let gated_before = crate::board::Board::compute(&proj, &out).counts().gated;
+    let before = crate::board::Board::compute(&proj, &out);
     crate::control::release(&proj, &out, stage);
     let board = crate::board::Board::compute(&proj, &out);
-    let counts = board.counts();
-    let approved = gated_before.saturating_sub(counts.gated);
+    let asked = before.unasked.len().saturating_sub(board.unasked.len());
+    let approved = before.gated.len().saturating_sub(board.gated.len());
+    let mut did = Vec::new();
+    if stage != Some("generate") {
+        did.push(format!("{asked} changed section(s) asked for"));
+    }
+    if stage != Some("compile") {
+        did.push(format!("{approved} gated goal(s) approved"));
+    }
     let ready_compile = board.ready_of(&crate::board::Board::graph_kinds());
     let ready_bind = board.ready_of(&["bind"]);
     let ready_generate = board.ready_of(&["generate"]);
     println!(
-        "jazyk: released {}: {} gated goal(s) approved; ready now: {} compile, {} bind, {} generate",
+        "jazyk: released {}: {}; ready now: {} compile, {} bind, {} generate",
         stage.unwrap_or("compile and generate"),
-        approved,
+        did.join(", "),
         ready_compile,
         ready_bind,
         ready_generate,
     );
-    if approved == 0 && gated_before == 0 {
-        println!("jazyk: nothing was gated; in auto mode a release changes nothing");
+    if before.unasked.is_empty() && before.gated.is_empty() {
+        println!("jazyk: nothing waited for a release; in auto mode it changes nothing");
     }
     if ready_compile > 0 {
         let run = match part {
@@ -65,7 +72,7 @@ pub fn run_release(paths: &[String], opts: &Options) -> i32 {
     }
     if ready_bind + ready_generate > 0 {
         println!("next: `jazyk gen` runs the bind and generate goals");
-    } else if counts.gated == 0 && ready_compile == 0 && !board.open_goals().is_empty() {
+    } else if board.gated.is_empty() && ready_compile == 0 && !board.open_goals().is_empty() {
         println!("next: no goal is ready yet; `jazyk explain` says what each waits for");
     }
     0
@@ -482,13 +489,15 @@ pub fn run_monitor(opts: &Options) -> i32 {
         }
         s
     };
-    // Prints the queue notice and reports whether actionable work exists (ready, not
-    // gated, not claimed). Under --once the monitor stays silent until it does: one
+    // Prints the queue notice and reports whether work exists that wakes an agent (ready,
+    // not gated, asked for). Under --once the monitor stays silent until it does: one
     // notice, then exit 0. Gated work prints as awaiting release.
     let once = opts.once;
     let notice = |last: &mut String| -> bool {
         let board = crate::board::Board::compute(&proj, &out);
-        let ready = board.ready_goals();
+        let unasked = board.unasked.len();
+        let mut ready = board.ready_goals();
+        ready.retain(|g| !board.unasked.contains(&g.id));
         let due = board.due_goals();
         let has_work = !due.is_empty();
         if once && !has_work {
@@ -497,17 +506,19 @@ pub fn run_monitor(opts: &Options) -> i32 {
         // One JSON object per line: the object, then the newline a line reader waits
         // for. Mirrors docs/frontends/cli.md#jazyk-monitor.
         let rendered = if json_mode {
-            format!("{}\n", board.answer())
+            let mut answer = board.answer();
+            answer["unasked"] = serde_json::json!(unasked);
+            format!("{answer}\n")
         } else {
             let counts = board.counts();
             let mut s = String::new();
-            if board.open_goals().is_empty() && counts.unread + counts.blocked == 0 {
+            if board.open_goals().is_empty() && counts.blocked == 0 {
                 s.push_str(&format!("jazyk: nothing to do ({})\n", board.verdict));
             } else {
                 s.push_str(&format!(
                     "jazyk: {} goals ready, {} blocked\n",
-                    counts.ready,
-                    counts.unread + counts.blocked
+                    ready.iter().filter(|g| g.mandatory).count(),
+                    counts.blocked
                 ));
                 for g in ready.iter().take(5) {
                     s.push_str(&format!(
@@ -545,8 +556,15 @@ pub fn run_monitor(opts: &Options) -> i32 {
                 }
                 if counts.gated > 0 {
                     s.push_str(&format!(
-                        "  {} gated, awaiting release (`jazyk release` or the GUI)\n",
+                        "  {} gated, awaiting release (`jazyk release generate` or the GUI)\n",
                         counts.gated
+                    ));
+                }
+                // Mirrors docs/frontends/cli.md#changed-text-nobody-asked-for.
+                if unasked > 0 {
+                    let sections = super::trace::counted(unasked as u64, "changed section");
+                    s.push_str(&format!(
+                        "  {sections} to compile when you want (begin_goals takes them at any time)\n"
                     ));
                 }
                 if has_work {

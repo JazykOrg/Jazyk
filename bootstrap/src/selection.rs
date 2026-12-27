@@ -6,12 +6,12 @@ use crate::store::Store;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::cell::RefCell;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 // One selected path: a document, a folder, lines of a document (one-based, inclusive), or
-// a section of one with the sections under it.
+// a section of one with the sections under it, or without them.
 #[derive(Clone, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Item {
@@ -20,6 +20,12 @@ pub struct Item {
     pub lines: Option<[usize; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub section: Option<String>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub alone: bool,
+    // The sentences to ask for as long as nobody has read the section.
+    // Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub only: Option<Vec<String>>,
 }
 
 impl Item {
@@ -35,6 +41,14 @@ impl Item {
         Item {
             section: Some(section.to_string()),
             ..Item::whole(path)
+        }
+    }
+
+    // The section without the ones under it: what one edit touched.
+    pub fn alone(path: &str, section: &str) -> Item {
+        Item {
+            alone: true,
+            ..Item::section(path, section)
         }
     }
 
@@ -56,8 +70,13 @@ impl Item {
         if self.is_whole() {
             return under(&other.path, &self.path);
         }
-        let above =
-            |(mine, its): (&String, &String)| mine == its || crate::trace::is_under(its, mine);
+        if self.only.is_some() {
+            return false;
+        }
+        let above = |(mine, its): (&String, &String)| match self.alone {
+            true => mine == its && other.alone,
+            false => mine == its || crate::trace::is_under(its, mine),
+        };
         let sections = self.section.as_ref().zip(other.section.as_ref());
         self.path == other.path && sections.is_some_and(above)
     }
@@ -104,6 +123,16 @@ pub fn parse(value: &Value) -> Result<Option<Vec<Item>>, String> {
             }
         }
         item.section = item.section.filter(|section| !section.is_empty());
+        if item.only.is_some() && !item.alone {
+            return Err(format!(
+                "`{path}` asks for some sentences, and only a section `alone` has them."
+            ));
+        }
+        if item.alone && item.section.is_none() {
+            return Err(format!(
+                "`{path}` selects no section, so nothing is under it."
+            ));
+        }
         item.path = path;
         out.push(item);
     }
@@ -245,55 +274,74 @@ pub struct Resolved {
     pub nodes: BTreeSet<String>,
     // The documents with a proposal for a fact that stands in a selected section.
     pub placing: BTreeSet<String>,
+    // The sections nobody has read of which it asks for some sentences, with those.
+    // Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
+    parts: BTreeMap<String, Vec<String>>,
+}
+
+// The sections of a document that an item selects, as `<doc>#<ref>`.
+fn sections_of(store: &Store, doc: &str, item: &Item) -> BTreeSet<String> {
+    let rec = &store.docs[doc];
+    let mut sections = BTreeSet::new();
+    let owner = |r: &str| {
+        let owner = crate::goals::owning_section(store, doc, r);
+        format!("{doc}#{owner}")
+    };
+    if let Some(above) = &item.section {
+        let below = |r: &&String| !item.alone && crate::trace::is_under(r, above);
+        sections.extend(
+            rec.sections
+                .keys()
+                .filter(below)
+                .map(|r| format!("{doc}#{r}")),
+        );
+        if rec.sections.contains_key(above) {
+            sections.insert(owner(above));
+        }
+        return sections;
+    }
+    match item.lines {
+        None => sections.extend(rec.sections.keys().map(|r| format!("{doc}#{r}"))),
+        Some([a, b]) => {
+            // Section lines are zero-based and half-open.
+            let (from, to) = (a - 1, b);
+            for (r, s) in &rec.sections {
+                let [l0, l1] = s.lines;
+                let hit = if l1 > l0 {
+                    l0 < to && from < l1
+                } else {
+                    l0 >= from && l0 < to
+                };
+                if hit {
+                    sections.insert(owner(r));
+                }
+            }
+        }
+    }
+    sections
 }
 
 impl Resolved {
     pub fn new(store: &Store, items: &[Item]) -> Resolved {
         let mut sections = BTreeSet::new();
-        for (doc, rec) in &store.docs {
-            for item in items {
-                if !under(doc, &item.path) {
+        let mut parts: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        for doc in store.docs.keys() {
+            for item in items.iter().filter(|item| under(doc, &item.path)) {
+                let found = sections_of(store, doc, item);
+                let Some(wrote) = &item.only else {
+                    sections.extend(found);
                     continue;
-                }
-                let owner = |r: &str| {
-                    let owner = crate::goals::owning_section(store, doc, r);
-                    format!("{doc}#{owner}")
                 };
-                if let Some(above) = &item.section {
-                    let below = |r: &&String| crate::trace::is_under(r, above);
-                    sections.extend(
-                        rec.sections
-                            .keys()
-                            .filter(below)
-                            .map(|r| format!("{doc}#{r}")),
-                    );
-                    if rec.sections.contains_key(above) {
-                        sections.insert(owner(above));
-                    }
-                    continue;
-                }
-                match item.lines {
-                    None => {
-                        sections.extend(rec.sections.keys().map(|r| format!("{doc}#{r}")));
-                    }
-                    Some([a, b]) => {
-                        // Section lines are zero-based and half-open.
-                        let (from, to) = (a - 1, b);
-                        for (r, s) in &rec.sections {
-                            let [l0, l1] = s.lines;
-                            let hit = if l1 > l0 {
-                                l0 < to && from < l1
-                            } else {
-                                l0 >= from && l0 < to
-                            };
-                            if hit {
-                                sections.insert(owner(r));
-                            }
-                        }
+                for at in found {
+                    match crate::goals::part_to_read(store, &at, wrote) {
+                        Some(only) => parts.entry(at).or_default().extend(only),
+                        None => _ = sections.insert(at),
                     }
                 }
             }
         }
+        parts.retain(|at, _| !sections.contains(at));
+        sections.extend(parts.keys().cloned());
         let docs: BTreeSet<String> = sections
             .iter()
             .filter_map(|s| s.split_once('#').map(|(d, _)| d.to_string()))
@@ -353,6 +401,17 @@ impl Resolved {
             sections,
             nodes,
             placing,
+            parts,
+        }
+    }
+
+    // Leave in a goal what the selection asks for of its section.
+    pub fn narrow(&self, goal: &mut Goal) {
+        if goal.kind != "reconcile-section" {
+            return;
+        }
+        if let Some(only) = self.parts.get(&goal.target) {
+            crate::goals::narrow(goal, only);
         }
     }
 
@@ -377,6 +436,11 @@ impl Resolved {
             return goal.change["candidates"]
                 .as_object()
                 .is_some_and(|c| c.keys().any(|id| self.holds_target(id)));
+        }
+        if goal.kind == "reconcile-section" {
+            if let Some(only) = self.parts.get(&goal.target) {
+                return !only.is_empty() || crate::goals::has_left(goal);
+            }
         }
         self.holds_target(&goal.target)
     }
@@ -569,6 +633,37 @@ mod tests {
         assert_eq!(normalize(with_doc), [Item::whole("docs/a.md")]);
         let both = serde_json::json!([{"path": "a.md", "lines": [1, 2], "section": "/a"}]);
         assert!(parse(&both).is_err());
+        // One alone leaves them where they are.
+        let alone = Item::alone("docs/a.md", "/a/part");
+        let below = Item::section("docs/a.md", "/a/part/deep");
+        let apart = [alone.clone(), below.clone()];
+        assert_eq!(normalize(apart.to_vec()), apart);
+        let whole = Item::section("docs/a.md", "/a/part");
+        assert_eq!(normalize(vec![alone.clone(), whole.clone()]), [whole]);
+        let json = serde_json::to_value([&alone]).unwrap();
+        assert_eq!(parse(&json).unwrap(), Some(vec![alone]));
+        let nothing = serde_json::json!([{"path": "a.md", "alone": true}]);
+        assert!(parse(&nothing).is_err());
+    }
+
+    // Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
+    #[test]
+    fn some_sentences_of_a_section_are_not_the_section() {
+        let part = |only: &[&str]| Item {
+            only: Some(only.iter().map(|s| s.to_string()).collect()),
+            ..Item::alone("docs/a.md", "/a")
+        };
+        let one = part(&["It opens."]);
+        let whole = Item::alone("docs/a.md", "/a");
+        assert_eq!(normalize(vec![one.clone(), whole.clone()]), [whole]);
+        assert_eq!(one.label(), "docs/a.md#/a");
+        // An empty list is one too: nothing of the section is left to ask for.
+        for item in [one, part(&[])] {
+            let json = serde_json::to_value([&item]).unwrap();
+            assert_eq!(parse(&json).unwrap(), Some(vec![item]));
+        }
+        let below = serde_json::json!([{"path": "a.md", "section": "/a", "only": ["It opens."]}]);
+        assert!(parse(&below).is_err());
     }
 
     #[test]

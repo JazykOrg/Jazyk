@@ -495,8 +495,9 @@ The field reports above asked for these, and they exist now:
   `change.root` names the one an MCP server serves.
 - A link from code to a section without a compile: `jazyk sync --link`.
 - The section that owns a feature: [`jazyk trace --query`](./compiler/trace.md#topics).
-- A short recipe with ready commands in the project block, and an answer to whether a
-  document edit obliges a compile: it does not.
+- A short recipe with ready tool calls in the project block. An agent that edited documents
+  [compiles its own change](./compiler/trace.md#compiling-the-change) as the last step, with no
+  approval and no other model.
 - What a workflow costs, per skill in `list_jazyk_skills`.
 - `jazyk status` in a fresh worktree: `holds a graph, no build here yet`.
 - Judgment and pairs hold neither generation nor `converged`. A parked goal holds the goals
@@ -531,15 +532,15 @@ Left open, from the [live rounds](../plans/sidecar-compilation.md#live-rounds):
 - [ ] The backlog is mostly pairs. Fewer candidates per requirement would help more than a
   faster judgment.
 - [ ] Served file tools cannot delete or move a file.
-- [ ] `release_work` covers what is dirty when it is called, so a document written later needs
-  another release.
+- [ ] Replies of MCP name the set in their IDs also when the project has one, and the loop tools
+  leave it out there. Both are accepted. Drop it once the editor and the hosted service no longer
+  count on it.
 - [ ] Text left out by a commit that also touched code shows only where a link stands on it.
 - [ ] The project block and the MCP instructions say the same, so a client that reads both
   pays twice.
 - [ ] A topic is looked up in documents, requirements, and component names. Code is not
   searched.
 - [ ] A document that code embeds, e.g. a prompt, shows no source file that embeds it.
-- [ ] A section and one under it that both changed open two follow-ups when both are linked.
 - [ ] An editor that shows the new fields (links, follow-ups, answers, backlog).
 - [ ] From the report about a stuck goal: a model preflight before a build, active work as
   the default of `open_work`, refusals that name `discard_open_work`, an integrity check

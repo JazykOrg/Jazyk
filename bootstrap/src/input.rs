@@ -779,10 +779,8 @@ mod tests {
             .iter()
             .find(|g| g.target == "logo.svg#/")
             .unwrap();
-        assert!(matches!(
-            blob.state,
-            crate::model::GoalState::Blocked { .. }
-        ));
+        let waits = board.readiness[&blob.id].reason().unwrap();
+        assert!(waits.starts_with("referring document"), "{waits}");
     }
 }
 

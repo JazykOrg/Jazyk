@@ -30,6 +30,37 @@ fn quote_must_locate() {
     assert_eq!(err.rule, "quote-not-found");
 }
 
+// Most criteria show the requirement at work, so nobody has to say so. A later call that
+// leaves the kind out does not change it. Mirrors docs/compiler/tools.md#write-tools.
+#[test]
+fn a_criterion_is_positive_unless_a_call_says_otherwise() {
+    let mut t = session();
+    let holds = "The Shopping Cart holds items a Customer intends to buy.";
+    let requirement = json!({"statement": holds, "entities": ["ent:customer"],
+        "section": "/shop/cart", "quote": holds});
+    let requirement = t.dispatch("upsert_requirement", &requirement).unwrap()["id"].clone();
+    let mut criterion = |statement: &str, kind: Value| {
+        let mut args = json!({"requirement": requirement, "statement": statement,
+            "section": "/shop/cart", "quote": holds, "kind": kind});
+        if args["kind"].is_null() {
+            args.as_object_mut().unwrap().remove("kind");
+        }
+        t.dispatch("upsert_criterion", &args).unwrap();
+        let staged = t.staged.iter().rev().find_map(|op| match op {
+            Op::CreateCriterion { criterion, .. } if criterion.statement == statement => {
+                Some(criterion.kind.clone())
+            }
+            _ => None,
+        });
+        staged.unwrap()
+    };
+    let two = "A Customer who adds two items sees both.";
+    assert_eq!(criterion(two, Value::Null), "positive");
+    let none = "A new Cart shows no item.";
+    assert_eq!(criterion(none, json!("boundary")), "boundary");
+    assert_eq!(criterion(none, Value::Null), "boundary");
+}
+
 // A sentence copied right and placed wrong: the refusal names its section, and the mention
 // of an entity goes there without a second call.
 // Mirrors docs/compiler/graph.md#validation-gates.

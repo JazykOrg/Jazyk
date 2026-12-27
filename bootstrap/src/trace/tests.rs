@@ -6,11 +6,13 @@ use std::path::{Path, PathBuf};
 mod changes;
 mod given;
 mod moves;
+mod nested;
 mod prose;
 mod questions;
 mod replies;
 mod settled;
 mod suggestions;
+mod unread;
 mod waiting;
 
 const CONFIG: &str = "version = 1\n\n[[sets]]\nid = \"app\"\nname = \"App\"\ndocs = [\"docs/**/*.md\"]\nroots = [\"docs/product.md\"]\n";
@@ -967,6 +969,26 @@ fn only_a_path_a_sentence_is_about_is_a_component() {
     );
     let files = "f:stated-path-missing:docs/architecture.md#/architecture/files";
     assert_eq!(stated(&s), [files, mail]);
+}
+
+// A component that owns all code answers for every edit.
+#[test]
+fn the_folder_of_all_code_is_no_component() {
+    let s = Sample::new("all-code");
+    s.write(
+        "docs/architecture.md",
+        "# Architecture\n\nThe code lives under `src/`.\n\n\
+         ## Mail\n\nThe module that sends invitations lives in `src/mail/`.\n",
+    );
+    let mapped = |s: &Sample| {
+        let v = s.follow_ups(json!({"scope": "project", "kinds": ["unmapped-component"]}));
+        ids(&v["items"])
+    };
+    let mail = "f:unmapped-component:docs/architecture.md#/architecture/mail";
+    assert_eq!(mapped(&s), [mail]);
+    // It is a part once other code stands beside it.
+    s.write("tools/release.sh", "echo released\n");
+    assert_eq!(mapped(&s).len(), 2);
 }
 
 #[test]

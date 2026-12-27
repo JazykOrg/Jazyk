@@ -206,7 +206,7 @@ the requirements of one entity, and under containment the entities of one compon
 subtree, so one session searches one part of the deliverable
 ([batching](../compiler/reconciler.md#batching)). The goal writes test files into the
 deliverable, so in `manual` mode it is blocked on the generate
-[release](../compiler/control-plane.md#modes-and-releases) beside generation; a blocked
+[release](../compiler/control-plane.md#the-generate-release) beside generation; a blocked
 goal counts in the verdict. The executor resolves per goal kind
 ([executors](../compiler/project-settings.md#executors),
 [dispatch](../compiler/control-plane.md#dispatch)); a coding agent is the natural choice,

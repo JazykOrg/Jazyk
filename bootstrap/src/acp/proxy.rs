@@ -8,8 +8,8 @@ use crate::vfs::VPathExt;
 use agent_client_protocol::schema::v1::{
     CancelNotification, ContentBlock, ContentChunk, InitializeRequest, McpServerStdio,
     NewSessionRequest, PromptRequest, PromptResponse, ReadTextFileRequest,
-    RequestPermissionRequest, SessionId, SessionNotification, SessionUpdate, StopReason,
-    WriteTextFileRequest,
+    RequestPermissionRequest, RequestPermissionResponse, SessionId, SessionNotification,
+    SessionUpdate, StopReason, WriteTextFileRequest,
 };
 use agent_client_protocol::{AcpAgent, AcpAgentConfig, Agent, Client, ConnectionTo, Stdio};
 use serde_json::json;
@@ -710,6 +710,10 @@ fn ensure_down(
         )
         .on_receive_request(
             async move |mut req: RequestPermissionRequest, responder, _cx| {
+                // Mirrors docs/frontends/acp.md#permissions.
+                if let Some(outcome) = crate::acp::policy::answer_in_chat(&req) {
+                    return responder.respond(RequestPermissionResponse::new(outcome));
+                }
                 let up = up_p.clone().ok_or_else(not_initialized)?;
                 let Some(sid) = st_p.route_up(&name_p, &req.session_id.to_string()) else {
                     return responder.respond_with_internal_error("retired conversation route");
@@ -1050,7 +1054,7 @@ fn run_command(
         "ripple" => commands::ripple_text(proj, &out, args),
         "release" => {
             crate::control::release(proj, &out, None);
-            "released: pending compile and generate work is approved".into()
+            commands::RELEASED.into()
         }
         "compile" => compile_in(st, up, sid, proj, &out, &llm),
         "generate" | "verify" => {

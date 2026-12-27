@@ -235,8 +235,8 @@ fn a_case_batch_lists_the_sections_that_owe_a_mark() {
 fn parses_all_embedded_cases() {
     let cases = parse_cases();
     // Thirty-three files; review, verify-judge, rejudge-pair, dedupe-candidates,
-    // abstract-entity, and declare-edges hold two blocks each, feature-loop three.
-    assert_eq!(cases.len(), 41);
+    // abstract-entity, and declare-edges hold two blocks each, feature-loop four.
+    assert_eq!(cases.len(), 42);
     // The new tiers parse with their pars and fixtures.
     let gen = cases.iter().find(|c| c.name == "gen-basic").unwrap();
     assert_eq!(gen.tier, "generation");
@@ -282,7 +282,7 @@ fn parses_all_embedded_cases() {
     assert_eq!(cases.iter().filter(|c| c.tier == "structure").count(), 6);
     // A conversation case has a request, and no goal to derive or assemble.
     let loops: Vec<&Case> = cases.iter().filter(|c| c.tier == "loop").collect();
-    assert_eq!(loops.len(), 3);
+    assert_eq!(loops.len(), 4);
     for case in &loops {
         assert!(
             case.is_conversation() && !case.derives_goal(),

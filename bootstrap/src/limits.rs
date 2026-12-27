@@ -167,9 +167,13 @@ pub const ROUNDS_PER_SECTION: u32 = 8;
 pub const SKILLS_PER_SESSION: usize = 9;
 // What a small batch of a conversation holds at most: sentences the graph lacks, sections,
 // and characters of its goals. Mirrors docs/frontends/mcp.md#a-small-batch.
-pub const SMALL_BATCH_SENTENCES: usize = 10;
+pub const SMALL_BATCH_SENTENCES: usize = 40;
 pub const SMALL_BATCH_SECTIONS: usize = 12;
 pub const SMALL_BATCH_CHARS: usize = 24_000;
+
+// The other unread sentences up to which a change reads a section whole, not only its own
+// sentences there. Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
+pub const READ_ALONG_SENTENCES: usize = 5;
 
 // The entities a search lists in a batch of a conversation when nothing matches a name.
 // Mirrors docs/compiler/tools.md#read-tools.
@@ -265,6 +269,9 @@ pub const OPEN_WORK_HEARTBEAT_SECS: u64 = 30;
 pub const UNDO_COMMITS: usize = 50;
 pub const FOLLOW_UPS_IN_REPLY: usize = 8;
 pub const FOLLOW_UPS_PER_PAGE: usize = 20;
+// The sections of the change a reply names that the graph has not read.
+// Mirrors docs/compiler/trace.md#compiling-the-change.
+pub const UNREAD_IN_REPLY: usize = 10;
 // The characters of the goals a whole board lists.
 pub const BOARD_CHARS: usize = 100_000;
 // The documents that a commit in a conversation names beside the ones of its batch.

@@ -317,6 +317,28 @@ fn background_text(v: &Value) -> String {
     out
 }
 
+// What the change wrote and the graph has not read, with who can read it: this process
+// cannot do it in the session of the agent that calls it.
+// Mirrors docs/frontends/cli.md#jazyk-sync.
+fn unread_text(v: &Value) -> String {
+    let mut sections = joined(&v["sections"]);
+    let left = v["count"].as_u64().unwrap_or(0) as usize - list(&v["sections"]).len();
+    if sections.is_empty() {
+        return sections;
+    }
+    if left > 0 {
+        sections.push_str(&format!(" and {left} more"));
+    }
+    let call = &v["call"]["begin_goals"];
+    let set = call["setId"].as_str();
+    let set = set.map_or(String::new(), |id| format!(" --set {id}"));
+    format!(
+        "not in the graph yet: {sections}\n  \
+         an agent reads them itself with begin_goals {call} on the jazyk MCP server\n  \
+         jazyk compile --select change{set} starts a model session that does\n"
+    )
+}
+
 fn tests_text(tests: &Value) -> String {
     list(tests)
         .iter()
@@ -693,10 +715,10 @@ fn sync_text(v: &Value) -> String {
     let digest = digest_text(&v["followUps"]);
     out.push_str(&none_of_change(digest, !answered.is_empty()));
     out.push_str(&answered);
-    out.push_str(&background_text(&v["background"]));
     if let Some(question) = v["authoredBy"]["question"].as_str() {
         out.push_str(&format!("{question}\n"));
     }
+    out.push_str(&unread_text(&v["unread"]));
     out
 }
 
@@ -714,6 +736,7 @@ fn list_text(v: &Value) -> String {
         ));
     }
     out.push_str(&background_text(&v["background"]));
+    out.push_str(&unread_text(&v["unread"]));
     out
 }
 

@@ -724,9 +724,20 @@ fn unaccounted_sentences(
     section: &str,
     note: &str,
 ) -> Vec<String> {
-    let mut added = section_added_sentences(store, doc, section);
-    if added.is_empty() {
-        return added;
+    let added = section_added_sentences(store, doc, section);
+    unaccounted(store, staged, doc, section, note, added)
+}
+
+fn unaccounted(
+    store: &Store,
+    staged: &[Op],
+    doc: &str,
+    section: &str,
+    note: &str,
+    mut sentences: Vec<String>,
+) -> Vec<String> {
+    if sentences.is_empty() {
+        return sentences;
     }
     let mut quotes = Vec::new();
     for op in staged {
@@ -735,13 +746,115 @@ fn unaccounted_sentences(
         }
     }
     let recorded = recorded_quotes(store, doc, section);
-    added.retain(|sentence| {
+    sentences.retain(|sentence| {
         let said = sentence.trim_end_matches(['.', ':', ';', '!', '?']);
         !quotes.iter().any(|q| crate::trace::overlap(q, sentence))
             && !recorded.iter().any(|q| store::text_contains(q, sentence))
             && !store::text_contains(note, said)
     });
-    added
+    sentences
+}
+
+// ---- a part of a section ----
+// Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
+
+// Whether nobody has read a section, not even before an edit took its mark away.
+fn is_unread(store: &Store, doc: &str, section: &str) -> bool {
+    let was_marked = || {
+        let detail = section_dirty_detail(store, doc, section);
+        detail.is_some_and(|detail| detail.get("wasMarked").is_some())
+    };
+    let doc = store.docs.get(doc);
+    doc.is_some_and(|rec| !rec.coverage.contains_key(section)) && !was_marked()
+}
+
+// The unread sentences of a section that nobody has read: the ones of a change that state
+// something, and the others.
+fn own_and_other(
+    store: &Store,
+    target: &str,
+    wrote: &[String],
+) -> Option<(Vec<String>, Vec<String>)> {
+    let (doc, section) = split_section_ref(target)?;
+    if !is_unread(store, &doc, &section) {
+        return None;
+    }
+    let unread = unread_sentences(store, &[], &doc, &section, "");
+    let (mut own, other): (Vec<_>, Vec<_>) = unread.into_iter().partition(|s| wrote.contains(s));
+    own.retain(|s| !crate::trace::only_points(s) && !s.ends_with(':'));
+    Some((own, other))
+}
+
+// Which of the sentences a change wrote to ask for. `None` where the section is read whole:
+// somebody has read it before, or few other sentences come along.
+pub fn part_to_read(store: &Store, target: &str, wrote: &[String]) -> Option<Vec<String>> {
+    let (own, other) = own_and_other(store, target, wrote)?;
+    let along = match own.is_empty() {
+        // The change asks for nothing, so the others are no work of it.
+        true => 0,
+        false => READ_ALONG_SENTENCES,
+    };
+    (other.len() > along).then_some(own)
+}
+
+// Which of some sentences are unread still, in a section that waits for a compile of its own.
+pub fn part_left(store: &Store, target: &str, asked: &[String]) -> Option<Vec<String>> {
+    let (own, other) = own_and_other(store, target, asked)?;
+    (!other.is_empty()).then_some(own)
+}
+
+// Ask for some sentences of a section, and for what the edit left behind.
+pub fn narrow(goal: &mut Goal, only: &[String]) {
+    goal.change["only"] = json!(only);
+    let ends = [
+        include_str!(concat!(
+            env!("OUT_DIR"),
+            "/payloads/goals/prompts/inline/goals-reconcile_section/part.md"
+        )),
+        include_str!(concat!(
+            env!("OUT_DIR"),
+            "/payloads/goals/prompts/inline/goals-reconcile_section/part-end.md"
+        )),
+    ];
+    let [first, last] = ends.map(|text| text.trim_end().to_string());
+    if let Some(hint) = goal.hints.first_mut() {
+        *hint = first;
+    }
+    if let Some(hint) = goal.hints.last_mut() {
+        *hint = last;
+    }
+}
+
+// The sentences a goal asks for when it does not ask for the section.
+pub fn part_of(change: &Value) -> Option<Vec<String>> {
+    change["only"].is_array().then(|| str_list(&change["only"]))
+}
+
+// Whether the edit left a goal something beside new sentences that somebody has to look at.
+pub fn has_left(goal: &Goal) -> bool {
+    let moves = MOVES.iter().map(|(list, ..)| &goal.change["dirty"][*list]);
+    let mut lists = moves.chain([&goal.change["staleAnchors"]]);
+    lists.any(|list| list.as_array().is_some_and(|list| !list.is_empty()))
+}
+
+// The sentences of a section that no quote and no note accounts for.
+pub fn unread_sentences(
+    store: &Store,
+    staged: &[Op],
+    doc: &str,
+    section: &str,
+    note: &str,
+) -> Vec<String> {
+    let rec = store
+        .docs
+        .get(doc)
+        .and_then(|rec| rec.sections.get(section));
+    let stated = rec
+        .map(|rec| crate::md::stated(&rec.raw))
+        .unwrap_or_default();
+    let mut sentences: Vec<String> = stated.into_iter().map(|s| s.text).collect();
+    sentences.retain(|s| s.chars().any(char::is_alphanumeric));
+    unaccounted(store, staged, doc, section, note, sentences)
 }
 
 // Whether a section says something the graph can lack. It does not when somebody read it
@@ -773,8 +886,12 @@ pub struct News {
 }
 
 // `None` where a sentence cannot be told from the rest.
-pub fn news(store: &Store, target: &str) -> Option<News> {
-    let (doc, section) = split_section_ref(target)?;
+pub fn news(store: &Store, goal: &Goal) -> Option<News> {
+    if let Some(sentences) = part_of(&goal.change) {
+        let whole = false;
+        return Some(News { sentences, whole });
+    }
+    let (doc, section) = split_section_ref(&goal.target)?;
     let detail = section_dirty_detail(store, &doc, &section);
     section_news(store, &doc, &section, detail.as_ref())
 }
@@ -840,7 +957,7 @@ pub fn quoted_in_part(store: &Store, target: &str, sentence: &str) -> Vec<String
 pub fn new_sentences(store: &Store, batch: &[Goal]) -> Option<usize> {
     let reads = batch.iter().filter(|goal| goal.kind == "reconcile-section");
     reads
-        .map(|goal| news(store, &goal.target).map(|news| news.sentences.len()))
+        .map(|goal| news(store, goal).map(|news| news.sentences.len()))
         .sum()
 }
 
@@ -1634,7 +1751,9 @@ impl GoalKind for ReconcileSection {
                 ),
             ));
         }
-        if let Some(doc) = &cx.goal.doc {
+        // A part of a section leaves the rest of it to its next reader.
+        let whole = part_of(&cx.goal.change).is_none();
+        if let Some(doc) = cx.goal.doc.as_ref().filter(|_| whole) {
             let unmarked = unmarked_sections(cx.store, cx.staged, doc, &cx.goal.sections);
             if !unmarked.is_empty() {
                 return Some(Violation::new(

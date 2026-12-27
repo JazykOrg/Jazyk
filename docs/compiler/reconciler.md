@@ -583,8 +583,13 @@ outside the tiers and wait for their cone instead.
   because a placement can move an anchor into another document.
 - Open and parked extraction holds the goals that rest on it. Blocked goals hold
   nothing, a goal blocked on a `goal-failed` diagnostic included: a section the model
-  could not reconcile, or a document awaiting a release, must not wedge the judgment
+  could not reconcile must not wedge the judgment
   behind it. They count in the [verdict](./compilation.md#convergence) instead.
+- Changed text that [nobody asked to have compiled](./control-plane.md#compiling-needs-no-approval)
+  holds other extraction, and the review of a diagram the text itself draws. It can wait for
+  months, and neither the judgment nor the generation of what the graph holds waits with it. A
+  batch that names nothing still
+  [reads before it judges](../frontends/mcp.md#the-control-plane-over-mcp).
 - No goal waits for judgment or for a diagram review. An entity can be generated while
   a pair on it is still open. A judgment that changes a fact later reopens the goals
   that rest on the fact. Diagrams can lag the documents.
@@ -598,8 +603,8 @@ outside the tiers and wait for their cone instead.
   row's entity is generated. `ratify` and `answer` are never ready for
   a session: they are `blocked {on: human}` and resolve through the human paths their
   pages describe.
-- A release gate ([modes and releases](./control-plane.md#modes-and-releases)) renders
-  as `blocked {on: release}`.
+- The gate of the generate stage ([the generate release](./control-plane.md#the-generate-release))
+  renders as `blocked {on: release}`. No compile goal has one.
 
 Readiness: The Reconciler computes goal readiness from the sources of each goal, document link levels, target cones, selection and release gates.
 
@@ -664,7 +669,8 @@ target's [cone](#cones). Diagram reviews and ledger work hold no cone: they read
 structure and change none of it. Blocked compile goals do not count, a goal blocked on
 a `goal-failed` diagnostic included: a ratification proposal that a GC goal itself
 created must not hold its own cone, and a section the model could not reconcile is as
-settled as it will get. Restructuring therefore always sees settled
+settled as it will get. Changed text nobody asked for does not count either. Restructuring
+therefore always sees settled
 content: an entity is abstracted knowing every requirement this build gives it, never a
 stream of partial states. Nothing waits for a global phase: as each cone settles, its GC
 goals become ready and run right there, while the graph is loaded. Mandatory GC goals

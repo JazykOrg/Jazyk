@@ -1287,8 +1287,7 @@
       "type": "object",
       "required": [
         "requirement",
-        "statement",
-        "kind"
+        "statement"
       ],
       "properties": {
         "requirement": {
@@ -1298,6 +1297,7 @@
           "type": "string"
         },
         "kind": {
+          "description": "Absent means positive for a new criterion. One that exists keeps its kind",
           "$ref": "#/definitions/criterionKind"
         },
         "measure": {
@@ -3485,7 +3485,7 @@
       "additionalProperties": false
     },
     "releaseWork": {
-      "description": "Request payload of release_work (writable native or hosted chat). Approves explicitly requested work without changing manual workflow modes",
+      "description": "Request payload of release_work (writable native or hosted chat). The stage generate approves explicitly requested work without changing manual workflow modes. The stage compile asks an attached agent to compile, which needs no approval",
       "type": "object",
       "required": [
         "stage"
@@ -3499,7 +3499,7 @@
           ]
         },
         "select": {
-          "description": "Of a compile release, never empty. Without it the whole set is approved",
+          "description": "Of a compile release, never empty. Without it the whole set is asked for",
           "$ref": "#/definitions/selection"
         },
         "setId": {
@@ -3527,7 +3527,7 @@
         "sections": {
           "type": "integer",
           "minimum": 0,
-          "description": "How many changed sections a compile release approves"
+          "description": "How many changed sections a compile release asks for"
         },
         "selected": {
           "type": "array",
@@ -5199,8 +5199,7 @@
       "required": [
         "id",
         "severity",
-        "note",
-        "do"
+        "note"
       ],
       "properties": {
         "id": {
@@ -5226,7 +5225,8 @@
           "type": "string"
         },
         "do": {
-          "type": "string"
+          "type": "string",
+          "description": "Left out when the note says it"
         },
         "excerpt": {
           "type": "string"

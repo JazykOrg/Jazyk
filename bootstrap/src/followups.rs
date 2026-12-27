@@ -60,7 +60,7 @@ pub struct FollowUp {
     pub severity: Severity,
     pub target: String,
     pub note: String,
-    #[serde(rename = "do")]
+    #[serde(rename = "do", skip_serializing_if = "String::is_empty")]
     pub action: String,
     // The arguments of the one sensible call that does it, under the name of its tool.
     #[serde(skip_serializing_if = "Option::is_none")]

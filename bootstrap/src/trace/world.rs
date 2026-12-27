@@ -158,8 +158,18 @@ impl Doc {
     // The hash of what an anchor at a section stands for. Its own heading stays out, so
     // renaming it changes nothing.
     pub fn hash_at(&self, section: Option<&str>) -> String {
+        self.hash_without(section, &BTreeSet::new())
+    }
+
+    // The same without some of the subsections.
+    pub fn hash_without(&self, section: Option<&str>, without: &BTreeSet<&str>) -> String {
         let mut text: Vec<&str> = Vec::new();
-        for p in self.under(section) {
+        let stays = |p: &&Part| {
+            !without
+                .iter()
+                .any(|w| p.section == *w || change::is_under(&p.section, w))
+        };
+        for p in self.under(section).filter(stays) {
             if section != Some(p.section.as_str()) {
                 text.push(&p.title);
             }
@@ -364,7 +374,7 @@ impl World {
                     }
                 })
         };
-        let local = local_dir(at.root, &sets);
+        let local = local_dir(at.root, sets.first().map(SetView::out));
         let mut baseline = Baseline::load(&local);
         #[cfg(not(target_arch = "wasm32"))]
         let asked = Git::new(at.root, PATIENCE);
@@ -414,10 +424,10 @@ impl World {
                 if !known {
                     // The first look: from here on the change is what differs.
                     fresh = true;
-                    let asked = baseline.take().map(|b| b.asked).unwrap_or_default();
                     let first = Baseline {
-                        asked,
-                        ..now.clone()
+                        docs: now.docs.clone(),
+                        files: now.files.clone(),
+                        ..baseline.take().unwrap_or_default()
                     };
                     if at.looks {
                         first.save(&local).ok();
@@ -611,7 +621,7 @@ impl World {
 
     // Where the local files of the trace live: beside the sets, not in one of them.
     pub fn local_dir(&self) -> PathBuf {
-        local_dir(&self.root, &self.sets)
+        local_dir(&self.root, self.sets.first().map(SetView::out))
     }
 
     // The baseline as the project stands now.
@@ -742,11 +752,11 @@ fn hash_of_bytes(bytes: &[u8]) -> String {
     hash_hex(&String::from_utf8_lossy(bytes).replace("\r\n", "\n"))
 }
 
-fn local_dir(root: &Path, sets: &[SetView]) -> PathBuf {
+pub(super) fn local_dir(root: &Path, set: Option<&Path>) -> PathBuf {
     let jazyk = root.join(".jazyk");
-    match sets.first() {
+    match set {
         // A project served without a configuration keeps everything in its own folder.
-        Some(set) if !set.out().starts_with(&jazyk) => crate::layout::local_dir(set.out()),
+        Some(out) if !out.starts_with(&jazyk) => crate::layout::local_dir(out),
         _ => crate::layout::project_local_dir(&jazyk),
     }
 }
@@ -774,7 +784,7 @@ fn baseline_now(
     Baseline {
         docs,
         files,
-        asked: BTreeMap::new(),
+        ..Default::default()
     }
 }
 

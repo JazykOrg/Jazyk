@@ -13,11 +13,12 @@ fn status_without_a_set_is_one_line_per_set() {
         {"name": "Documents", "state": "clean", "generation": 32, "verdict": {"state": "converged"},
          "counts": {"open": 0, "ready": 0, "blocked": 33, "gated": 31, "parked": 0, "failed": 0}, "warnings": []},
         {"name": "Orders", "state": "dirty", "generation": 4, "verdict": {"state": "in-progress"},
-         "counts": {"open": 4, "ready": 1, "parked": 1, "failed": 4}, "warnings": ["No files match x/**"]},
+         "counts": {"open": 4, "ready": 1, "backlog": 4, "backlog_ready": 1, "parked": 1, "failed": 4},
+         "warnings": ["No files match x/**"]},
         {"name": "Notes", "state": "dirty", "generation": 0, "verdict": {"state": ""},
-         "counts": {"open": 12, "blocked": 2, "gated": 14, "unread": 12}, "warnings": []},
+         "counts": {"open": 12, "ready": 12, "blocked": 2, "gated": 2, "unread": 12}, "warnings": []},
         {"name": "Cloned", "state": "dirty", "generation": 0, "verdict": {"state": ""},
-         "hasGraph": true, "counts": {"open": 3, "ready": 3}, "warnings": []},
+         "hasGraph": true, "counts": {"open": 3, "ready": 3, "backlog": 3, "backlog_ready": 3}, "warnings": []},
         {"name": "Empty", "state": "clean", "generation": 1, "verdict": {"state": "converged"},
          "counts": {}, "warnings": []}
     ]});

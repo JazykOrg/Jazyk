@@ -38,7 +38,7 @@ annotations are a viewer concern.
 
 ## Hashing
 
-The compiler hashes original bytes for input dirtiness, release gates, and document
+The compiler hashes original bytes for input dirtiness, compile releases, and document
 status. File saves use the same SHA-256 revision. Extracted section hashes drive
 alignment. Formatting-only changes update the input inventory without forcing
 semantic reconciliation when the extracted sections are unchanged.

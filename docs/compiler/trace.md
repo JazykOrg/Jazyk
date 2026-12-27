@@ -59,6 +59,8 @@ tests:
 - `intentHash`: the hash of the anchored text when the link was last
   [confirmed](#confirming), ignoring whitespace. A quote anchor has none, because its
   quote is the text.
+- `ownHash`: the same hash without the subsections that have a link of their own. Absent
+  when none has one.
 - `files`: each path with the hash its content had at confirmation. Paths are relative to
   the project root.
 - `tests`: each test file, an optional test name, the hash of the file, and the last
@@ -75,6 +77,11 @@ tests:
   ([edits by hand](./authority.md#edits-by-hand)).
 
 A link can hold `refines` or `authored` without files. It then covers nothing.
+
+A subsection with files of its own answers for itself. The link of the section around it
+stands for the rest of that section. E.g. a new subsection that names its files leaves the
+link of its parent `current`, and so does a later edit of that subsection. Linking or
+unlinking a subsection keeps the link around it as current as it was.
 
 Links are committed with the store. A merge of two branches that changed one link keeps
 the files and the tests of both.
@@ -224,6 +231,10 @@ files. A file is a test when its folder or its name says so, e.g. `tests/`,
   so. The change is what differs from them.
 - A `sync` moves a section or a file out of the change once no follow-up of the change
   names it.
+- The file keeps the sections that a `sync` moved out before the graph read them.
+  [`unread`](#compiling-the-change) and the selection
+  [`change`](../frontends/mcp.md#a-part-of-the-documents) hold them until they are compiled,
+  because an agent compiles its change after it synced.
 - The file is local. It is never committed.
 - A project that its enclosing repository ignores counts as one without git.
 
@@ -310,7 +321,8 @@ components:
   section, so a change of it needs no link. `components` also lists the ones its
   requirements are about.
 - A file that no link and no component covers lists the sections that name its path as
-  `namedIn`.
+  `namedIn`. When the call names it, or its folder, `note` says that no document is linked to it.
+  Tests are left out of that note.
 - `intent` of a component names the sections whose requirements are about it, then the
   ones linked to its files. `openFollowUps` counts the follow-ups about it, its files, and
   its sections. It is left out at zero.
@@ -318,7 +330,8 @@ components:
 - `authority: human` marks a document [a person owns](./authority.md).
 - `followUps` holds the ones about what the reply shows. For a topic it only counts those
   of the change.
-- A path that names nothing comes back under `unknown` with the nearest name.
+- A path that names nothing comes back under `unknown` with the nearest name. A call that names
+  nothing else is refused. The refusal says that words to look for go into `query`.
 - One reply lists at most twenty sections and twenty files, or eight sections of a topic.
   `cursor` continues. It describes at most five components, and `moreComponents` counts
   the rest.
@@ -429,6 +442,11 @@ followUps:
       note: "changed, and no link or component says what for: AttendeePicker.kt"
       do: link the section each file implements, or map the folder to a component
   more: 3
+unread:
+  count: 2
+  sections: [docs/calendar.md#/calendar/reminders, docs/calendar.md#/calendar/attendees]
+  note: the graph does not hold what this change wrote there. Compile it when the text is final
+  call: {begin_goals: {select: [change]}}
 ```
 
 - `top` lists at most eight follow-ups of the change, the most severe first. `more` counts
@@ -445,7 +463,10 @@ followUps:
   the design text still describes them. A new file that no component owns is not in it.
 - `answered` counts the answers of a person outside the change that wait for an agent
   ([questions in sync](#questions-in-sync)).
-- What the compiler has left and what waits for a person elsewhere stays out
+- `unread` names the changed sections of the change that nobody has
+  [read](./compilation.md#convergence) into the graph, at most ten
+  ([compiling the change](#compiling-the-change)).
+- What else the compiler has left and what waits for a person elsewhere stays out
   ([background](./follow-ups.md#background)). It asks nothing of the agent, and it stood under
   every reply while nothing about it changed. A question about the change is a follow-up.
 
@@ -453,8 +474,9 @@ Some follow-ups group what one edit left open, so a large change stays readable:
 
 - `code-changed` is one per edited source file. It names the sections the file implements
   whose text did not change, at most ten and the ones with the fewest files first, and the
-  test files they link. Tests and deleted files are not reported. Several of them are one
-  entry of `top`, `f:code-changed`, because none asks for anything. It stands last.
+  test files they link. Tests and deleted files are not reported. None of them asks for
+  anything, so a `sync` reply neither lists nor counts them. In a `trace` reply several of
+  them are one entry of `top`, `f:code-changed`, which stands last.
   [`follow_ups`](./follow-ups.md#reading-follow-ups) lists each of them.
 - `code-gone` is one per link. It also says when the text changed. When the file became a
   folder or moved, its `call` links what stands in for it.
@@ -488,6 +510,30 @@ Some follow-ups group what one edit left open, so a large change stays readable:
 - When design sections name the path of every changed file, or of a folder above it,
   `unlinked-change` or `unmapped-code` offers that mapping. `unmapped-component` and
   `unimplemented` do not repeat it.
+
+### Compiling the change
+
+The agent that wrote a sentence, or the code for it, knows what it says. So a piece of work ends
+with that text in the graph, and no backlog grows behind it.
+
+- `unread` in the reply of [`sync`](#sync) and of
+  [`follow_ups`](./follow-ups.md#reading-follow-ups) names the sections that are left. `call` opens
+  them with [`begin_goals`](../frontends/mcp.md#a-part-of-the-documents). The agent writes down what
+  they say, and `done` commits it. No other model runs and nobody has to
+  [approve](./control-plane.md#compiling-needs-no-approval) it.
+- It names what the change wrote. It also names the [text committed before it](#waiting-text)
+  that a link of the change stands on, because whoever implemented a text has read it. The rest of
+  the backlog is no work of this agent.
+- Of a long section that nobody has read it takes only
+  [those sentences](./goals/reconcile-section.md#a-part-of-a-section). What else stands there waits
+  for a compile of the section.
+- It is no follow-up. It has no severity, nobody dismisses it, and the
+  [strict check](../frontends/cli.md#strict-check) does not ask for it, because a project can go
+  without a graph.
+- It is left out when nothing of the change is unread. A serving without the
+  [goal tools](./tools.md#goal-tools) leaves it out too. So does a session that holds a goal batch.
+- On the command line it names `jazyk compile --select change`, which starts a model session.
+- An agent that skips it breaks nothing. The next compile reads the text.
 
 ### Confirming
 
@@ -627,7 +673,9 @@ A design sentence that names a source path in a code span is a candidate mapping
   `src/calendar/`.
 - A file, and a path that resolves by its end, count when the sentence starts with them.
   Further on they are only mentioned.
-- A folder that holds several documents and no source file beside them is no candidate.
+- A folder that holds several documents and no source file beside them is no candidate. Neither
+  is one that holds all code of the project in several folders. A component that owns everything
+  answers for every edit and says nothing about any.
 - The component is the entity the section [reads as](#components), else the entity the
   sentence is about, else the section itself. A sentence is about an entity when it starts
   with its name or names it right after the path, e.g. "`calendar/` holds the Calendar". An

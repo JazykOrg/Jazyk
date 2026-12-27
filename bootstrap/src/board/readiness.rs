@@ -131,19 +131,21 @@ impl Board {
     }
 
     // Whether a goal of a kind is left for later when nobody names it. While changed
-    // sections wait for a release, that is every judgment and every restructuring: the
+    // sections wait to be read, that is every judgment and every restructuring: the
     // graph they work on has yet to take that text in.
     // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
-    pub(super) fn left_for_later(&self) -> impl Fn(&str) -> bool {
+    pub(crate) fn left_for_later(&self) -> impl Fn(&str) -> bool {
         let waits = self.unread() > 0 || self.elsewhere().0 > 0;
         move |kind| waits && !goals::is_extraction(kind) && !on_request(kind)
     }
 
-    // The ready goals a worker starts on unasked.
+    // The ready goals that wake a worker: neither changed text nobody asked for, nor what
+    // is left for later because of changed text.
+    // Mirrors docs/frontends/cli.md#changed-text-nobody-asked-for.
     pub fn due_goals(&self) -> Vec<&Goal> {
         let later = self.left_for_later();
         let mut due = self.ready_goals();
-        due.retain(|g| !later(&g.kind));
+        due.retain(|g| !later(&g.kind) && !self.unasked.contains(&g.id));
         due
     }
 
@@ -204,12 +206,12 @@ impl Board {
             .count()
     }
 
-    // The extraction goals a release holds: nobody has read their sections, so the graph
-    // does not reflect the documents. Mirrors docs/compiler/compilation.md#convergence.
+    // The extraction goals still open or parked: nobody has read their sections, so the
+    // graph does not reflect the documents. Mirrors docs/compiler/compilation.md#convergence.
     pub fn unread(&self) -> usize {
         self.goals
             .iter()
-            .filter(|g| goals::is_extraction(&g.kind) && self.gated.contains(&g.id))
+            .filter(|g| goals::is_extraction(&g.kind) && is_open(g))
             .count()
     }
 
@@ -221,8 +223,8 @@ impl Board {
         self.goals.iter().filter(reads).filter(selected).count()
     }
 
-    // Every goal on the board that waits to read a section, for a reader, a release, or
-    // another goal. A failed one waits for a change.
+    // Every goal on the board that waits to read a section, for a reader or another goal. A
+    // failed one waits for a change.
     // Mirrors docs/frontends/mcp.md#what-a-commit-writes.
     pub fn waiting_to_read(&self) -> BTreeSet<String> {
         let waits = |g: &&Goal| {
@@ -248,6 +250,7 @@ impl Board {
         let outside = std::mem::take(&mut self.outside);
         self.goals.retain(|g| !outside.contains(&g.id));
         self.gated.retain(|id| !outside.contains(id));
+        self.unasked.retain(|id| !outside.contains(id));
         self.open_by.retain(|id, _| !outside.contains(id));
         let ids = self.goals.iter().enumerate();
         self.by_id = ids.map(|(i, g)| (g.id.clone(), i)).collect();
@@ -266,10 +269,9 @@ impl Board {
     pub fn blocked_on(&self) -> (usize, usize) {
         let (mut release, mut person) = (0, 0);
         for g in &self.goals {
-            let unread = goals::is_extraction(&g.kind) && self.gated.contains(&g.id);
             match &g.state {
                 GoalState::Blocked { on } if on.starts_with("human") => person += 1,
-                GoalState::Blocked { .. } if !unread => release += 1,
+                GoalState::Blocked { .. } => release += 1,
                 _ => {}
             }
         }
@@ -280,12 +282,13 @@ impl Board {
     // work here, and not one of the goals that only wait on a human.
     // Mirrors docs/compiler/compilation.md#convergence.
     pub fn counts(&self) -> Counts {
-        let mut c = Counts::default();
+        let mut c = Counts {
+            unread: self.unread(),
+            ..Counts::default()
+        };
         for g in &self.goals {
-            let unread = goals::is_extraction(&g.kind) && self.gated.contains(&g.id);
-            c.unread += usize::from(unread);
             match &g.state {
-                GoalState::Blocked { .. } if !unread => c.blocked += 1,
+                GoalState::Blocked { .. } => c.blocked += 1,
                 GoalState::Failed { .. } => {
                     if g.mandatory {
                         c.failed += 1;
@@ -311,6 +314,7 @@ impl Board {
                     // batch stays under optional (docs/frontends/mcp.md#compilation-over-mcp).
                     if g.mandatory && self.is_ready(&g.id) {
                         c.ready += 1;
+                        c.backlog_ready += usize::from(!goals::is_extraction(&g.kind));
                     }
                 }
             }

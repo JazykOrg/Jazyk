@@ -8,7 +8,9 @@ impl ToolSession {
         let statement = Self::str_arg(args, "statement")?;
         statement_present(&statement)?;
         let rid = self.canon_req_id(&Self::str_arg(args, "requirement")?)?;
-        let kind = Self::str_arg(args, "kind")?;
+        let kind = Self::opt_str(args, "kind")
+            .or_else(|| self.criterion_kind(&rid, &statement))
+            .unwrap_or_else(|| crate::model::CRITERION_KINDS[0].to_string());
         if !crate::model::CRITERION_KINDS.contains(&kind.as_str()) {
             return Err(ToolError::new(
                 "bad-kind",
@@ -196,6 +198,23 @@ impl ToolSession {
             criterion,
         })?;
         Ok(json!({"id": id, "created": true}))
+    }
+
+    // The kind of a criterion that is staged or recorded already: a call that leaves the
+    // kind out does not change it.
+    fn criterion_kind(&self, requirement: &str, statement: &str) -> Option<String> {
+        let key = crate::store::normalize_statement(statement);
+        let staged = self.staged.iter().filter_map(|o| match o {
+            Op::CreateCriterion { criterion, .. } => Some(criterion),
+            _ => None,
+        });
+        staged
+            .chain(self.snapshot.graph.criteria.values())
+            .find(|c| {
+                c.requirement == requirement
+                    && crate::store::normalize_statement(&c.statement) == key
+            })
+            .map(|c| c.kind.clone())
     }
 
     pub(super) fn update_criterion_tool(&mut self, args: &Value) -> Result<Value, ToolError> {

@@ -561,16 +561,20 @@ pub fn landed(out: &Path, id: &str, path: &str, was: &str, now: &str) -> Result<
         if !links.values().any(stands) {
             return Ok(());
         }
-        for (id, mut link) in links {
-            let section = link.section.clone();
-            let section = section.as_deref();
-            let current = link.doc.as_deref() == Some(path)
-                && link.quote.is_none()
-                && link.intent_hash == Some(was.hash_at(section))
+        let here = |l: &&Link| l.doc.as_deref() == Some(path);
+        for (id, link) in links.iter().filter(|(_, l)| here(l)) {
+            let section = link.section.as_deref();
+            let linked = items::linked_below(links.values().filter(here), section);
+            let current = link.quote.is_none()
+                && link.intent_hash.is_some()
+                && link.agrees_with(&was, &linked)
                 && section.is_none_or(|s| now.has(s));
             if current {
+                let mut link = link.clone();
+                let own = || now.hash_without(section, &linked);
+                link.own_hash = (!linked.is_empty()).then(own);
                 link.intent_hash = Some(now.hash_at(section));
-                crate::store::write_side(&items::links_dir(out), &id, &link)?;
+                crate::store::write_side(&items::links_dir(out), id, &link)?;
             }
         }
         Ok(())

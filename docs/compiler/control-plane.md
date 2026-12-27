@@ -17,7 +17,7 @@ The service owns project scheduling and snapshot persistence.
 
 ## Modes and releases
 
-`control.yaml` holds the workflow policy and the standing approvals:
+`control.yaml` holds the workflow policy and the releases:
 
 - `compile` and `generate`: `auto` or `manual` (the default). Defaults come from the
   project's [`[workflow]`](./project-settings.md#workflow) section; the file records
@@ -26,31 +26,55 @@ The service owns project scheduling and snapshot persistence.
   releases, and it is never overwritten: the next write (a release, a mode change)
   first moves it aside to `control.yaml.bad`, replacing an older one, and warns naming
   both files, so the human's text survives for repair.
-- `released.compile`: a map of document to the content hash approved for
-  reconciliation. `released.sections`: the same for a part of a document, a map of a section
-  reference to the hash of its text. `released.generate`: the graph generation number approved for
-  generation and [binding](../consumers/bind.md). `released.decompile`: the list of
-  scopes approved for [decompilation](../consumers/decompile.md#triggering).
+- `released.compile`: a map of document to the content hash that somebody
+  [asked to have read](#compiling-needs-no-approval). `released.sections`: the same for a part of a
+  document, a map of a section reference to the hash of its text. `released.generate`: the graph
+  generation number approved for generation and [binding](../consumers/bind.md).
+  `released.decompile`: the list of scopes approved for
+  [decompilation](../consumers/decompile.md#triggering).
 
 The document hash inventory follows the parser's
 [format handlers](./parsing.md#format-handlers) and includes matched opaque inputs.
 Files that cannot be read carry an unreadable marker instead of a content hash,
 so a release cannot make their stored content current.
 
-In `auto` mode nothing is gated. In `manual` mode a change still updates the board
-(dirty sets are hashing, no model runs), but its goals carry `blocked {on: release}`
-until a release approves them:
+A change updates the board in every mode, because deriving it is hashing and no model runs.
+Reading the changed text needs no approval. Generation does, in `manual` mode.
 
-- A `place-anchors` or `reconcile-section` goal is blocked until `released.compile`
-  maps its document to the document's current content hash, or `released.sections` maps its
-  section to the current hash. Editing after a release
-  re-gates exactly that document. A batch that opened before the edit still commits,
-  because the release covers the text
-  [it read](./graph.md#a-document-that-changes-while-a-batch-is-open). A dual write
-  carries the release with it: when
-  `released.compile` maps the document to its hash before the write, the write maps
-  it to the hash after, since the commit absorbed the new text and nothing in it
-  waits to be read.
+### Compiling needs no approval
+
+Whoever wants the graph up to date brings it up to date, at any time and in both modes. No goal
+of a compile waits for a release. An approval in front of it would protect nothing: a commit
+passes the [gates](./graph.md#validation-gates), it changes files that git tracks, and no document
+or code changes with it.
+
+- A person runs `jazyk compile` or clicks. Both start model sessions.
+- A coding agent opens the changed sections with
+  [`begin_goals`](../frontends/mcp.md#compilation-over-mcp) and reads them itself, so no other
+  model runs.
+- Nobody has to. Unread text stays on the board, is counted, and stops nothing.
+
+The mode `compile` says whether work starts without anybody asking. In `auto` mode the GUI
+compiles changed text as it lands, and every watcher wakes for it. In `manual` mode changed text
+wakes nobody until somebody asks for it.
+
+A compile release is that request. It is for a person who wants an attached agent to do the work
+now. It maps each document to its current content hash in `released.compile`, or, with a
+[selection](./compilation.md#selected-builds), the selected sections to theirs in
+`released.sections`, and every watcher wakes on it. Text that changes afterwards is a new change
+that nobody asked for yet. A dual write carries the request with it: when `released.compile` maps
+the document to its hash before the write, the write maps it to the hash after, since the commit
+absorbed the new text and nothing in it waits to be read. What is asked for already stays asked
+for when a later request names another part.
+
+In one project agents kept the documents up to date and stopped compiling them. Compiling was a
+task of its own there, with an approval in front of it.
+
+### The generate release
+
+In `auto` mode nothing is gated. In `manual` mode the goals of the generate stage carry
+`blocked {on: release}` until a release approves them:
+
 - A `generate` goal is blocked until `released.generate` equals the graph's current
   generation. At generation zero, the control file must also record an explicit
   generation release in `released.generate_zero_approved`. A missing marker or a
@@ -81,24 +105,14 @@ until a release approves them:
   names their scope. `jazyk decompile` and the GUI's decompile action record it; a
   submitted draft covering a scope consumes it
   ([decompilation](../consumers/decompile.md#triggering)).
-- `rejudge-pair`, `review-entity`, `retrace`, `conform-instance`, and `verify` goals
-  are never gated: judgment is the second half of a reconciliation already approved,
-  and verification only exists for recorded generation work. GC goals are never gated
-  either: they follow from approved content, and the prose they propose goes through
-  ratification. The fix-fail-reverify loop stays self-driving.
+- `verify` goals are never gated: verification only exists for recorded generation work. The
+  fix-fail-reverify loop stays self-driving.
 - `ratify` and `answer` goals wait on a human in every mode; a release does not touch
   them.
 
-A compile release can cover a part of the set, with a
-[selection](./compilation.md#selected-builds): `jazyk release compile --select <path>`, the
-`select` of `release_work`, and every `jazyk compile --select`. It approves the text of that
-part as it stands, and the placements its documents wait for. It adds to what is approved
-already, and everything else keeps waiting. A request to read one changed section once
-approved all 1,197 of a project. The reply of `release_work` counts the sections it covers.
-
-A release records the approval: `jazyk release [compile|generate]` from the CLI, the
-compile and generate actions in the [GUI](../frontends/gui.md#workflow-modes), or an
-explicit `jazyk compile` or `jazyk gen` (a typed command is an approval; `manual`
+A release records the approval: `jazyk release generate` from the CLI, the generate
+action in the [GUI](../frontends/gui.md#workflow-modes), or an
+explicit `jazyk gen` (a typed command is an approval; `manual`
 means nothing acts unprompted, not that prompts need a second prompt). The approval
 covers an explicit chat request too. A writable native or hosted chat uses
 `release_work` for the requested stage and document set. It records the current
@@ -106,8 +120,8 @@ release without changing workflow modes. The agent only calls it for work the us
 requested, never to act on unrelated pending goals. Binding commits can advance
 the graph; the same requested workflow can release its generation phase again.
 Ratification, diagnostic answers, publishing credentials, and external publication
-keep their separate authorization rules. Switching a mode to `auto` is a standing
-approval of all future work, so only a human makes it (the GUI toggle, a CLI flag,
+keep their separate authorization rules. Switching a mode to `auto` makes all future work start
+by itself, so only a human does it (the GUI toggle, a CLI flag,
 `/config` typed in chat, or the project file); `update_project_settings` refuses
 `auto` from a model ([project tools](../frontends/acp.md#project-tools)).
 
@@ -116,7 +130,7 @@ gate never refuses a session holding one, only real readiness does; `jazyk gen` 
 stamps the release again after its bind phase. An erp run bound all 34 requirements and
 then every generate session read "awaiting release" against a release stamped before
 the bindings committed. Every watcher
-wakes on it: the control file is a watched surface of
+wakes on a release of either stage: the control file is a watched surface of
 [`await_changes`](../frontends/mcp.md#the-work-loop) and `jazyk monitor`, so the
 release a user clicks is the trigger an attached agent acts on. In `manual` mode the
 GUI shows the next batch's prompt before the release
@@ -125,10 +139,10 @@ GUI shows the next batch's prompt before the release
 Gated work is visible everywhere but actionable nowhere: the board renders the block
 with the release that would lift it, `begin_goals` refuses a blocked goal with an
 `awaiting-release` error naming that release, and the notices `monitor` prints say
-"awaiting release" instead of prompting the agent to begin. A gated extraction goal
-counts in the [verdict](./compilation.md#convergence) as `open`: its section is unread, so
-the graph has not converged. Every other blocked goal counts as `blocked`. None of them
-holds a [cone](./reconciler.md#cones).
+"awaiting release" instead of prompting the agent to begin. A gated goal counts in the
+[verdict](./compilation.md#convergence) as `blocked` and holds no [cone](./reconciler.md#cones).
+Unread text counts as `open` whether somebody asked for it or not, because the graph has not
+converged.
 
 Control Plane: The Control Plane records workflow policy and releases and tells engine workers and frontends what work is authorized and active.
 
@@ -154,9 +168,9 @@ Commits serialize publication. Later commits merge fields and report overwrites
   the same goal. Nothing filters or refuses on it.
 - Opening work (`begin_goals`, `begin_binding`, `begin_generation`, an internal
   session) builds a scoped package: the goals, the prompt, the loaded context, and
-  write tools limited to those goals. It takes nothing from anyone. Releases still
-  gate it ([modes and releases](#modes-and-releases)): a release is an approval, not
-  a lock.
+  write tools limited to those goals. It takes nothing from anyone. The
+  [generate release](#the-generate-release) still gates its stage: a release is an approval,
+  not a lock.
 - The store's commit lock (`local/.lock`) serializes graph changeset publication
   ([concurrency](./graph.md#concurrency)). Native `local/.open.lock` separately
   serializes persisted open-work receipt checks and updates.

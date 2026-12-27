@@ -320,12 +320,16 @@ impl Staging {
             };
             ids.push(reply["id"].clone());
             if write.list == "coverage" {
-                result["coverage"] = arguments["state"].clone();
+                if reply["leftOut"].is_null() {
+                    result["coverage"] = arguments["state"].clone();
+                }
             } else {
                 push(&mut result[write.list], reply["id"].clone());
             }
             if let Some(more) = reply.as_object_mut() {
-                more.retain(|key, _| !["id", "created", "updated", "set"].contains(&key.as_str()));
+                // An entry that comes again with its repair repeats what was staged.
+                const TOLD: [&str; 5] = ["id", "created", "updated", "set", "repeat"];
+                more.retain(|key, _| !TOLD.contains(&key.as_str()));
                 if !more.is_empty() {
                     more.insert("at".into(), json!(write.at));
                     push(&mut result["notes"], reply);

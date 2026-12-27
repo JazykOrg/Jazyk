@@ -147,9 +147,9 @@ the files on disk, with no session and no model. What does not line up is a
 
 ### The control plane
 
-The [control plane](./control-plane.md) decides whether anyone may act and who is
-acting: everything in `auto` mode, only released work in `manual`
-([modes and releases](./control-plane.md#modes-and-releases)). Modes, releases, and the
+The [control plane](./control-plane.md) decides what starts by itself, what waits for an
+approval, and who is acting. Anybody may compile at any time. Generation waits for a release in
+`manual` mode ([modes and releases](./control-plane.md#modes-and-releases)). Modes, releases, and the
 worker registry are files in the out directory, so every frontend reads the same
 policy. Builds, sessions, and agents can open the same work concurrently.
 Commits serialize publication. Later commits replay against the current graph,

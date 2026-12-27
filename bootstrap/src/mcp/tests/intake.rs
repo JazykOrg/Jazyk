@@ -290,7 +290,7 @@ fn a_question_about_a_selected_fact_comes_first() {
     let read = states(HOLDS, shipped, "Order");
     let v = site.call("done", json!({"summary": "read it", "edits": [read]}));
     let next = v["next"].as_str().unwrap();
-    assert!(next.contains("1 changed section(s) elsewhere"), "{next}");
+    assert!(next.contains("1 section(s) elsewhere"), "{next}");
 }
 
 // A change that only took text away leaves nothing to read, so the call that opens a batch
@@ -307,7 +307,7 @@ fn a_change_without_new_text_needs_no_batch() {
     assert_eq!(v["tookIn"], json!(["docs/orders.md"]), "{v}");
     assert!(v["swept"].to_string().contains(&id), "{v}");
     let next = v["next"].as_str().unwrap();
-    assert!(next.contains("1 changed section(s) elsewhere"), "{next}");
+    assert!(next.contains("1 section(s) elsewhere"), "{next}");
     assert!(!site.store().graph.requirements.contains_key(&id));
     assert!(site.text(PAGE).unwrap().contains("shows"));
 

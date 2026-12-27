@@ -76,7 +76,7 @@ E.g.:
   ([order from relationships](../../consumers/gen.md#order-from-relationships)):
   leaf entities first, then the entities that compose or depend on them.
 - In `manual` mode the goal is `blocked {on: generate release}` until the generate
-  [release](../control-plane.md#modes-and-releases) lands.
+  [release](../control-plane.md#the-generate-release) lands.
 - Batches group by locality ([batching](../reconciler.md#batching)): one entity per
   session by default; where [containment](../model/entity.md#containment) exists, a
   component subtree (a parent and the children whose goals are ready) batches into

@@ -111,11 +111,15 @@ pub const COMMANDS: [Command; 17] = [
     },
     Command {
         name: "release",
-        description: "approve pending changes in manual mode",
+        description: "ask an agent to compile and approve generation, in manual mode",
         hint: None,
         needs_project: true,
     },
 ];
+
+// What `/release` answers, in the IDE and in the GUI pane.
+pub const RELEASED: &str =
+    "released: an attached agent is asked to compile the changed text, and generation is approved";
 
 // What this session offers. Outside a project only the commands that can act
 // there. Mirrors docs/frontends/acp.md#slash-commands.

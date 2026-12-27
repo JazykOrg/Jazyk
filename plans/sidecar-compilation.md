@@ -48,6 +48,7 @@ What changes is who waits for whom:
 | Writes that would leave the graph imperfect are refused in conversations | They apply and report follow-ups |
 | Criteria are derived for every requirement, and each opens a ratification | Criteria are derived when generation is released |
 | A compile in a conversation reads whatever changed anywhere, and its commit holds all of it | It can cover one page or one change, and its commit holds the files of that part |
+| In `manual` mode a compile waits for a release somebody records | Anybody compiles at any time. The agent that edited a document compiles that change as its last step. |
 | Diagram review holds generation | Diagrams are updated in the background and can lag the docs |
 
 The last row is the price. A diagram or a judgment can be older than the documents. The
@@ -308,7 +309,7 @@ they protect automated extraction from weak models.
 | Deleting a requirement its document still states | Already applies. Now opens `doc-graph-drift`. |
 | `non-normative` coverage without a note | Applies and opens an info follow-up. |
 | `begin_generation` before a code repair | Not needed. Links are many-to-many and ownership is information, not a lock. |
-| `awaiting-release` on the agent's own writes | Does not apply. Releases gate only sessions Jazyk runs. |
+| `awaiting-release` on the agent's own writes | Does not apply. A release gates the generate stage alone. |
 
 ### Tombstones
 
@@ -430,7 +431,11 @@ followUps:
       note: "changed, and no link or component says what for: AttendeePicker.kt"
       do: link the section each file implements, or map the folder to a component
   more: 3
-background: {unextracted: 2, judgment: 11}
+unread:
+  count: 2
+  sections: [docs/calendar.md#/calendar/attendees, docs/calendar.md#/calendar/reminders]
+  note: the graph does not hold what this change wrote there. Compile it when the text is final
+  call: {begin_goals: {select: [change]}}
 ```
 
 `confirm: change` confirms every link whose text and code the change both edited, and the
@@ -455,18 +460,20 @@ Jazyk links this project's documents (intent) to its code.
   New files join what a link already names.
 - `sync` answers with follow-ups. Repair the errors and warnings, or report them. An
   `info` can stay open.
+- When you edited documents, compile your change as the last step. `begin_goals` with
+  `select: ["change"]` opens the sections you edited and says what to write down, and `done`
+  saves it. You read your own text, so no other model runs and nobody has to approve it.
 - Edits are accepted. Follow-ups show what an edit broke or left open.
 - Contradictions and questions go to the user. Do not pick silently. When nobody can
   answer while you work, take the smallest option, record the question with `sync`, and
   repeat it in your final message.
-- `sync` and graph edits write small files under `.jazyk/`. Commit them with the change.
-- Semantic compilation runs separately, and only when asked. With the MCP tools an agent can
-  compile without another model.
+- `sync`, `done`, and graph edits write small files under `.jazyk/`. Commit them with the
+  change.
 ```
 
-A block of ready commands for the command line follows, then a line per document set with
-who owns its documents. The [template](../docs/compiler/goals/prompts/conversation/agent-main.md.mustache)
-holds the full text.
+Examples of the tool calls follow, then a line per document set with who owns its documents.
+The [template](../docs/compiler/goals/prompts/conversation/agent-main.md.mustache) holds the
+full text.
 
 ### The change boundary
 
@@ -516,8 +523,11 @@ authority = "human"
 - Within a tier the newest cause goes first, so a project with a backlog keeps up with
   current work before old debt. `--sessions` bounds a run as today.
 - `converged` means extraction reflects the documents and nothing failed. Judgment and
-  restructuring goals are counted as `backlog`. The build still works on them. A section
-  whose compile waits for a release is unread and holds the verdict.
+  restructuring goals are counted as `backlog`. The build still works on them. A changed
+  section is unread until somebody compiled it, and holds the verdict.
+- Compiling needs [no approval](../docs/compiler/control-plane.md#compiling-needs-no-approval).
+  The mode `compile` says whether it starts by itself, and a compile release asks an attached
+  agent to do it.
 - `derive-criteria` joins `bind` and `generate` in the generation release stage. The
   default workflow mode is already `manual`, so none of them run until
   `jazyk release generate`, `jazyk gen`, or an equivalent request.
@@ -539,13 +549,13 @@ authority = "human"
 | Goal board, tiers | Unchanged, as the background compiler's schedule |
 | Readiness across the set | Readiness over what the goal reads |
 | `mandatory` | Order and display. Only extraction and failures hold `converged`. |
-| `begin_goals` and `done` | Unchanged, the batch protocol. `stage` and `done` also take several writes, or a whole section, in one call. |
+| `begin_goals` and `done` | Unchanged, the batch protocol. `stage` and `done` also take several writes, or a whole section, in one call. A conversation lists both without a skill. |
 | Semantic gate refusals | Unchanged in batches. Applied with follow-ups in conversations. |
 | Bubbling preview | Unchanged on staged writes. `followUps` on committed ones. |
 | `retrace` | Unchanged. It also covers requirements naming a dead entity. |
 | Ledger requirement rows | Unchanged. They read as links anchored to requirements. |
 | `begin_binding`, `begin_generation` | Unchanged, on request. No longer the only way to link. |
-| Releases in `control.yaml` | Unchanged for sessions. Agents' own writes never wait for one. |
+| Releases in `control.yaml` | The generate stage waits for one as before. A compile release only asks for the work. |
 | `recent_edits`, `await_changes` | Unchanged |
 | Workflow skills | Stay for specialized work. The loop needs none of them. |
 
@@ -715,6 +725,8 @@ round 2 on, `AGENTS.md` was the only text that told them about the loop.
 | 21 | Two, on fresh copies of the same project: the feature and its graph step again, and the one page again | The feature took 75 s and 8 tool uses. Its graph step took 124 s and 11, with one batch, one `done`, and 9 files. Most of that time went into finding out why files had changed that the agent had not edited. The page took 213 s and 20, because the agent did its batch three times. A second source had pulled another page into the commit, and a question left with `sync` had deleted facts of two other pages | A write that only adds to a fact leaves the page of that fact out, a write about no page takes none in, and `done` names what it wrote beside the edits |
 | 22 | The same two requests again, from the same commits | The feature took 81 s and 7 tool uses, its graph step 76 s and 7 with 8 files, and the page 146 s and 17 with 16. Each graph step was one batch. The page used a requirement of another page as it should, and the closing messages explained the files from the reply. One `done` was refused, because the agent had copied `id` from the list of goals. Both agents read that a finding about a missing criterion no longer holds, and there was still no criterion | `done` takes a goal by its `id`, such a finding stays while it is true, a long changed sentence stands once and in full, and the opening marks the criteria that a new statement concerns |
 | 23 | One, on a copy of the same project: a page of nine sections that nobody had compiled | 208 s and 23 tool uses for 110 requirements, 14 criteria, and 4 entities, in three batches and one commit of 131 files, all about the page. Every quote stands in the page, and a real contradiction was left as a question. Two of the five `done` calls were refused, for one name the gate stops and for two entities filed under the wrong section. The refused entities held back 58 other writes, and the agent sent everything again, twice. Each name that `search` did not find brought the same 25 of 65 names | The batch keeps what waits for a refused entity, a mention goes to the section that holds its sentence, and `search` lists the names of the graph once |
+| 24 | Eight, over MCP and ACP, with the release step gone. Each had a feature and compiled its own change: a small project, the same with text a person had committed, one that nobody had compiled, one with a document a person owns, the large project of round 20, two agents at once in one project, and one over ACP with a real model | None met an approval. The small ones took 65 to 104 s in all and 72k to 88k tokens, the large one 249 s, and the two at once 570 s, with a commit of their own each. The ACP session asked the person for none of Jazyk's own calls and took 55 s. The binary before asked for five of them, refused `begin_goals`, and took 114 s. One sentence in a page of the large project cost 30 requirements, because the whole section was unread | A change that asks for its own sentences of an unread section, a small batch of forty sentences, the contract with every opening, `positive` as the default kind of a criterion, and a link of a subsection that speaks for itself |
+| 25 | Five, each with a feature and the compile of its own change: a whole set of eleven documents that nobody had compiled, a chapter of a novel with a plot change, the small project, the large one, and one over ACP on text a person had left uncommitted, in the mode that always asks | The set took 167 s and 132k tokens for 25 sections, with 44 requirements, 14 entities, the planted contradiction filed once, and no planted trap taken. It had no edge and no transition, because the short contract only named the fields. The novel took 111 s, the small project 58 s, ACP 56 s without one question to the person. The large project took 421 s, with calls of 4 to 17 s, for 4 requirements instead of 30 | Edges and transitions explained and shown in the short contract, short sections read whole, alignment in half the time, a `trace` that says when nothing is linked, and less advice nobody can use |
 
 Round 4 also explained a compilation that stops without a word. When changed sections
 waited for a release, `goals` and `jazyk status` reported `converged` and `clean`, so an
@@ -848,7 +860,7 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
     told from an absent one.
 61. Two quotes of one section that differ only in whitespace are the same quote.
 62. `retract_entity_mention` names the quote it takes away.
-63. While changed sections wait for a release, nothing starts on the backlog unasked. It would
+63. While changed sections are unread, nothing starts on the backlog unasked. It would
     judge a graph that the new text has not reached.
 64. A section that only lost sentences to other sections stays read.
 65. A changed section with nothing new asks for a look and a mark, not for an extraction.
@@ -1034,3 +1046,81 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
 139. The published schema describes the batch tools as they are: what they take, down to
     `select` and `leaveOut`, and what they answer. The pages had both arguments and the schema
     had neither. Tests now compare the requests, and real replies, with it.
+140. A compile waits for no release. The approval protected nothing: a commit passes the gates,
+    changes files that git tracks, and touches no document and no code. In the project this
+    plan started from, agents kept the documents up to date and stopped compiling them.
+    Decisions 23, 110, and 126 still hold for the generate stage.
+141. The mode `compile` says whether a compile starts without anybody asking. A compile release
+    asks an attached agent for it. Text nobody asked for is counted everywhere, can be opened at
+    any time, and wakes nobody.
+142. A changed section is unread until a batch read it, whether somebody asked for it or not. An
+    opening that names nothing reads before it judges.
+143. Text nobody asked for holds other extraction, and the review of a diagram it draws itself.
+    It can wait for months, so the judgment and the generation of what the graph holds do not
+    wait with it.
+144. The agent that edited a document compiles its change as the last step. `begin_goals` and
+    `done` are core tools, the project block says when to call them, and `sync` names the
+    sections as `unread` with the ready call. It is no follow-up: it has no severity, nobody has
+    to dismiss it, and `--strict` leaves it out.
+145. A selection of `change` takes each touched section alone. One new sentence under the title
+    of a document used to select every section under it, and in a project with a backlog that is
+    the burden this plan removes.
+146. An opening with nothing left to read is an answer and no refusal. An agent asks at the end of
+    every piece of work, also when it changed code alone.
+147. The project block shows tool calls. Coding agents work over MCP, and the block showed shell
+    commands. A test holds every example against the schema of its tool.
+148. A chat over ACP allows Jazyk's own records without asking the person: links, graph writes,
+    batches, and ledger records. The adapter names the tool and its server beside the call, and a
+    title names nothing, because the model writes it. Documents, project files, builds, tests,
+    tasks, answers, and settings still ask.
+149. Considered and not done: a generate stage without a release. It writes tests and code and
+    starts model work for every entity, so a person starts it. `auto` stays the switch of a
+    person for both stages.
+150. Without git a `sync` ends the change, and the agent compiles after it. So the baseline
+    keeps the sentences it moved out before the graph read them, and `change` still selects
+    them.
+151. Text that a person committed belongs to the change that implements it. Whoever linked it has
+    read it, and nobody is better placed to compile it. The link decides, not the author.
+152. A selection of `change` that finds nothing says why: no document was touched, the edit is
+    committed already, a first look without git, or text of a person that no link covers yet.
+    The last one names its sections. An agent that got one sentence for all of them guessed.
+153. In a section nobody has read, a change asks for its own sentences only. In a project with a
+    backlog one new sentence used to cost the whole page: 30 requirements in the largest trial.
+    The section stays unread, so it takes no mark and the backlog keeps it. A build with models
+    reads whole sections.
+154. A small batch holds forty new sentences, up from ten. An agent wrote 23 requirements from
+    its short form without a mistake, and the long form carries a manual for sessions.
+155. Every `begin_goals` brings the contract. Two agents of one client share a server, and the
+    second one read that it knew a contract it had never seen. Only the batch that `beginNext`
+    opens refers to the one before it.
+156. A criterion is `positive` unless a call says otherwise. The refusal for the missing word was
+    the most common one of a small batch.
+157. A link of a section does not answer for a subsection that has a link of its own. New
+    features mostly arrive as subsections, and each asked for a `confirm` of the link around it,
+    for text that its own link had just confirmed.
+158. `code-changed` leaves the reply of `sync`. It asks for nothing, two agents named it as noise,
+    and `trace` and `follow_ups` still show it.
+159. An open batch takes in what the other tools record. The reply said so in a field nobody could
+    act on, so it is gone there.
+160. The short contract explains `edges`, `transition`, `attributes`, `stereotype`, and `parent`,
+    and both of its examples use them. An agent compiled eleven documents into 44 requirements
+    without one edge, so no diagram had an arrow and no order had a state machine.
+161. A section with at most five other unread sentences is read whole (`READ_ALONG_SENTENCES`).
+    Decision 153 was made for a page with 30. An agent that had implemented a section of three
+    sentences was asked for a part of it, and the section stayed in the backlog.
+162. `trace` says when no document is linked to a file that the call names, and its refusal of an
+    unknown path says that words go into `query`. One agent could not tell a missing link from a
+    failed call, and another one passed a topic as a path.
+163. Prose needs no test, so a link without code never opens `untested`. A chapter did.
+164. A follow-up without an action leaves `do` out. One about size is `before` when the text was
+    too large already, also when the compile of the change was the first to measure it.
+165. `unreachable-entity` waits until every section of the set is read. In a project that reads
+    only its changes, nearly every new entity was unreachable, because the text that ties it to
+    the rest had not been read.
+166. The folder of all code is no candidate for a component. It would answer for every edit.
+167. Alignment looks a quote up in the folded text of all sections at once, and computes words and
+    shingles only for a section that holds it. `trace` on the large project takes 2.4 s instead of
+    5.2 s, with the same reply.
+168. The replies of MCP keep the set in their IDs, also in a project with one set, while the loop
+    tools leave it out there. An agent noticed the difference and no call failed over it. Both
+    spellings are accepted, and the editor and the hosted service read the long one.

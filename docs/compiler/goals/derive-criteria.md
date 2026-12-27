@@ -46,7 +46,7 @@ a requirement without one is no finding ([checks](../compilation.md#checks)).
 ## Readiness
 
 - In `manual` mode the goal is `blocked {on: release}` until the generate
-  [release](../control-plane.md#modes-and-releases) lands. Compiling documents writes
+  [release](../control-plane.md#the-generate-release) lands. Compiling documents writes
   the criteria the documents state and derives none.
 - `jazyk gen` and a workflow's `bind` or `generate` action are that release. Each works
   the `derive-criteria` goals of its own targets first

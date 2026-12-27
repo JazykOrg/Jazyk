@@ -140,6 +140,47 @@ fn a_search_for_candidates_says_when_there_are_none() {
     assert!(first_section(&v)["candidates"].is_array(), "{v}");
 }
 
+// A reply without `intent` left an agent to guess whether something links to the file, and
+// a word that it passed as a path was only refused (plans/sidecar-compilation.md, round 25).
+#[test]
+fn a_file_that_no_document_names_says_so() {
+    let s = Sample::new("silent-file");
+    let note = |s: &Sample, args: Value| {
+        let v = s.trace(args);
+        v["note"].as_str().map(str::to_string)
+    };
+    let said = note(&s, json!({"paths": ["src/"]})).unwrap();
+    assert!(said.contains(CODE) && said.contains("`suggest`"), "{said}");
+    // The change lists its missing links as follow-ups, and a test needs none.
+    s.write("tests/test_mail.py", "def test_mail(): ...\n");
+    s.write(CODE, "LEAD = 5\n");
+    assert_eq!(note(&s, json!({})), None);
+    assert_eq!(note(&s, json!({"paths": ["tests/test_mail.py"]})), None);
+    s.sync(json!({"links": {"intent": REMINDERS, "files": [CODE]}}));
+    assert_eq!(note(&s, json!({"paths": [CODE]})), None);
+
+    let why = query::trace(&s.at(), &json!({"paths": ["snooze button"]})).unwrap_err();
+    assert_eq!(why.rule, "unknown-path");
+    assert!(why.message.ends_with("go into `query`"), "{}", why.message);
+}
+
+// The chapter of a novel was asked for a test.
+#[test]
+fn a_link_of_prose_needs_no_test() {
+    let s = Sample::new("prose-file");
+    s.write("book/one.md", "# One\n\nThe rain came at ten.\n");
+    s.edit("docs/product.md", "ten minutes", "five minutes");
+    let link = |file: &str| json!({"links": {"intent": REMINDERS, "files": [file]}});
+    s.sync(link("book/one.md"));
+    let untested = |s: &Sample| {
+        let open = s.open("change");
+        open.iter().any(|id| id.starts_with("f:untested:"))
+    };
+    assert!(!untested(&s));
+    s.sync(link(CODE));
+    assert!(untested(&s));
+}
+
 #[test]
 fn a_severity_counts_the_milder_ones() {
     let s = Sample::new("milder");
@@ -421,11 +462,15 @@ fn notes_about_edited_files_share_one_entry() {
     s.write(code, "LEAD = 10  # minutes\n");
     let top = |v: Value| v["followUps"]["top"].clone();
     // One edited file is named by its id.
-    let v = top(s.sync(json!({})));
+    let v = top(s.trace(json!({})));
     assert_eq!(ids(&v), [format!("f:code-changed:{code}")]);
+    // It asks for nothing, so a reply to a record leaves it out.
+    let v = s.sync(json!({}));
+    let nothing = json!({"error": 0, "warning": 0, "info": 0});
+    assert_eq!(v["followUps"], json!({"counts": nothing, "top": []}), "{v}");
     s.write(mail, "# Sends the invitation.\n");
     s.edit("docs/architecture.md", "two modules", "three modules");
-    let v = s.sync(json!({}));
+    let v = s.trace(json!({}));
     let list = ids(&top(v.clone()));
     assert_eq!(list.last().unwrap(), "f:code-changed", "{v}");
     assert_eq!(

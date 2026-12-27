@@ -139,15 +139,13 @@ fn graph_ready(proj: &Project, store: &Store) -> Result<(), String> {
     }
     let control = crate::control::Control::load(proj, &proj.out);
     let board = crate::board::Board::derive(store, proj, &control);
-    graph_complete(&board)?;
-    if board.goals.iter().any(|goal| {
-        mandatory_graph_goal(goal)
-            && !board.outside.contains(&goal.id)
-            && matches!(&goal.state, crate::model::GoalState::Blocked { on } if !on.starts_with("human"))
-    }) {
-        return Err("Mandatory graph work is waiting on a release. Compile documents before continuing.".into());
+    if board.unasked.iter().any(|id| !board.outside.contains(id)) {
+        return Err(
+            "The graph has not read all of the changed text. Compile documents before continuing."
+                .into(),
+        );
     }
-    Ok(())
+    graph_complete(&board)
 }
 fn artifact_exists(store: &Store, gs: &gen::GenSettings) -> Result<(), String> {
     if let Some(build) = gen::Ledger::load(&store.out).build {
@@ -850,7 +848,7 @@ mod tests {
         store.sync_docs(&crate::reconcile::parse_all(&project).0);
         assert!(graph_ready(&project, &store)
             .unwrap_err()
-            .contains("waiting on a release"));
+            .contains("Compile documents before continuing"));
         let mut board = crate::board::Board::derive(
             &store,
             &project,

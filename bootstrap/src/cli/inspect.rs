@@ -238,17 +238,16 @@ pub(crate) fn render_sets_overview(summary: &serde_json::Value) -> String {
             )
         };
         let n = |k: &str| set["counts"][k].as_u64().unwrap_or(0);
-        let on_request = n("gated").saturating_sub(n("unread"));
         let counts: Vec<String> = [
             (n("unread"), "to compile"),
-            (n("ready"), "ready"),
-            // The open ones count the unread and the parked too.
+            (n("backlog_ready"), "ready"),
+            // The backlog counts the parked ones too.
             (
-                n("open").saturating_sub(n("unread") + n("ready") + n("parked")),
+                n("backlog").saturating_sub(n("backlog_ready") + n("parked")),
                 "waiting",
             ),
-            (on_request, "on request (`jazyk release generate`)"),
-            (n("blocked").saturating_sub(on_request), "for a person"),
+            (n("gated"), "on request (`jazyk release generate`)"),
+            (n("blocked").saturating_sub(n("gated")), "for a person"),
             (n("parked"), "parked"),
             (n("failed"), "failed"),
         ]
@@ -440,16 +439,10 @@ fn add_status_board(
             ));
         }
     }
-    if counts.unread > 0 {
-        next.push(format!(
-            "{} goal(s) await a compile release: `jazyk release compile` approves them (or `jazyk compile`, a typed command is an approval)",
-            counts.unread
-        ));
-    }
-    if counts.gated > counts.unread {
+    if counts.gated > 0 {
         next.push(format!(
             "{} criteria, bind, or generate goal(s) await a generate release: `jazyk release generate` approves them (or `jazyk gen`)",
-            counts.gated - counts.unread
+            counts.gated
         ));
     }
     if let Some(g) = failed.first() {
@@ -470,7 +463,7 @@ fn add_status_board(
     }
     report["board"] = json!({
         "open": counts.open,
-        "compile": open_of("compile") + counts.unread,
+        "compile": open_of("compile"),
         "gc": open_of("gc"),
         "blocked": counts.blocked,
         "parked": counts.parked,
@@ -817,7 +810,7 @@ pub(crate) fn preview_text(
     let reason = match board.readiness.get(&goal.id) {
         Some(crate::goals::Ready::Blocked(r)) => r.clone(),
         _ if board.gated.contains(&goal.id) => {
-            "gated, awaiting release (`jazyk release`, or the GUI)".to_string()
+            "gated, awaiting release (`jazyk release generate`, or the GUI)".to_string()
         }
         _ => match board.open_by.get(&goal.id) {
             Some(w) => format!("open by {}", w.join(", ")),

@@ -89,7 +89,7 @@ fn a_clean_store_derives_zero_goals() {
 }
 
 #[test]
-fn source_diagram_waits_for_release_gated_extraction() {
+fn a_source_diagram_waits_for_its_text_also_when_nobody_asked_for_it() {
     let mut store = settled_store();
     let text = "```plantuml\n@startuml\nCart --> Item\n@enduml\n```\n";
     let sections = crate::md::parse_sections(text);
@@ -127,12 +127,14 @@ fn source_diagram_waits_for_release_gated_extraction() {
     };
 
     let board = Board::derive(&store, &project, &control);
-    assert!(board.gated.contains(&extraction));
+    assert!(board.unasked.contains(&extraction));
+    assert!(board.is_ready(&extraction));
     assert!(board.goal(&diagram).expect("source review").mandatory);
     assert!(!board.is_ready(&diagram));
 
     control.released.compile.insert(doc.into(), hash);
     let board = Board::derive(&store, &project, &control);
+    assert!(board.unasked.is_empty());
     assert!(board.is_ready(&extraction));
     assert!(!board.is_ready(&diagram));
 

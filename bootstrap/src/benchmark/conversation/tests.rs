@@ -194,6 +194,55 @@ fn a_conversation_that_links_its_work_passes_every_check() {
     assert_eq!(left, Vec::<String>::new(), "{:?}", model.replies);
 }
 
+// The last step of a change to a document brings it into the graph, with no approval and
+// before any skill is read. Mirrors docs/compiler/trace.md#compiling-the-change.
+#[test]
+fn a_conversation_compiles_its_own_change() {
+    if std::process::Command::new("node")
+        .arg("--version")
+        .output()
+        .is_err()
+    {
+        return;
+    }
+    let sentence = "A reminder fires 5 minutes before its event starts.";
+    let edited: Vec<(&'static str, Value)> = vec![
+        ("read_document", json!({"path": DOC})),
+        (
+            "write_document",
+            json!({"path": DOC, "old_text": "A reminder fires 10 minutes before its event starts.",
+                "text": sentence}),
+        ),
+        ("read_text_file", json!({"path": CODE})),
+        (
+            "write_text_file",
+            json!({"path": CODE, "old_text": "10 * MINUTE", "content": "5 * MINUTE"}),
+        ),
+        ("sync", json!({"confirm": "change"})),
+    ];
+    let (left, model) = converse("feature-loop-compile", edited.clone());
+    assert_eq!(left.len(), 2, "{left:?}");
+    let synced = model.replies.last().unwrap().as_str().unwrap();
+    let synced: Value = serde_json::from_str(synced).unwrap();
+    let section = format!("{DOC}#/reminders/lead-time");
+    assert_eq!(synced["unread"]["sections"], json!([section]), "{synced}");
+
+    let mut calls = edited;
+    calls.push(("begin_goals", json!({"select": ["change"]})));
+    let read = json!({"summary": "read the new lead time", "edits": [{
+        "section": section, "coverage": "covered",
+        "justification": "The one sentence of the section is a requirement.",
+        "entities": [{"name": "Reminder", "quote": sentence}],
+        "requirements": [{"statement": sentence, "quote": sentence, "entities": ["Reminder"]}],
+    }]});
+    calls.push(("done", read));
+    let (left, model) = converse("feature-loop-compile", calls);
+    assert_eq!(left, Vec::<String>::new(), "{:?}", model.replies);
+    for tool in ["begin_goals", "done"] {
+        assert!(model.offered.iter().any(|t| t == tool), "{tool}");
+    }
+}
+
 // The checks tell a session that did nothing, and one that never linked its work.
 #[test]
 fn a_conversation_that_skips_a_part_fails_the_check_for_it() {

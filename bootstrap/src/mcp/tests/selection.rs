@@ -122,8 +122,13 @@ fn an_agent_compiles_its_own_change() {
 
     let v = call(&server, "begin_goals", args.clone());
     assert_eq!(targets(&v), [HOLDS], "{v}");
-    // The open batch comes first, so nothing invites to open another one.
-    assert!(call(&server, "sync", json!({})).get("unread").is_none());
+    // The open batch comes first: the text is named with the batch to finish, and nothing
+    // invites to open another one.
+    let v = call(&server, "sync", json!({}));
+    assert_eq!(v["unread"]["sections"], json!([HOLDS]), "{v}");
+    assert!(v["unread"].get("call").is_none(), "{v}");
+    let note = v["unread"]["note"].as_str().unwrap();
+    assert!(note.contains("is open in this session"), "{note}");
     let sentence = "A held Order waits for its payment for a day.";
     let v = call(&server, "done", read(HOLDS, sentence, "Order"));
     assert_eq!(v["committed"], true, "{v}");

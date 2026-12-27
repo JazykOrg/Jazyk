@@ -134,9 +134,10 @@ fn text_of_a_commit_belongs_to_the_change_that_links_it() {
     assert_eq!(asked(&s), [(REMINDERS.to_string(), vec![fires])]);
 }
 
-// A project can keep its records out of git, and a later call then cannot see the link.
+// A project can keep its records out of git. A later call still knows the link of the change,
+// and takes the sentences it stands on and nothing else. A commit ends the change.
 #[test]
-fn the_call_names_implemented_text_when_git_ignores_the_links() {
+fn a_later_call_knows_the_links_that_git_ignores() {
     let s = Sample::bare("unread-ignored");
     s.write(".gitignore", ".jazyk/*\n!.jazyk/jazyk.toml\n");
     s.git(&["init", "-q", "-b", "main"]);
@@ -150,10 +151,12 @@ fn the_call_names_implemented_text_when_git_ignores_the_links() {
     );
     assert_eq!(v["unread"]["sections"], json!([REMINDERS]), "{v}");
     let select = &v["unread"]["call"]["begin_goals"]["select"];
-    assert_eq!(*select, json!(["change", REMINDERS]), "{v}");
-    let world = World::load(&s.at()).unwrap();
-    let names: Vec<String> = serde_json::from_value(select.clone()).unwrap();
-    assert_eq!(world.select(&names).unwrap().len(), 1);
+    assert_eq!(*select, json!(["change"]), "{v}");
+    let fires = "A reminder fires five minutes before the event.".to_string();
+    assert_eq!(asked(&s), [(REMINDERS.to_string(), vec![fires])]);
+    assert_eq!(s.follow_ups(json!({}))["unread"], v["unread"]);
+    s.commit("Remind five minutes early");
+    assert_eq!(asked(&s), []);
 }
 
 // The compiler reads a PlantUML block for itself, so the change has to name the one it drew,

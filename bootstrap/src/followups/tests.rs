@@ -9,6 +9,40 @@ fn severities_order_errors_first() {
     assert_eq!(Severity::parse("fatal"), None);
 }
 
+// What to do about a finding is to ask, when a person has to choose. Why somebody filed it is
+// no action. Mirrors docs/compiler/follow-ups.md#findings-and-goals.
+#[test]
+fn a_finding_says_what_to_do_only_when_somebody_can_choose() {
+    let mut store = Store::default();
+    let mut file = |id: &str, rule: &str, question: Option<&str>| {
+        let prompt = question.map(|question| serde_json::json!({ "question": question }));
+        let filed = serde_json::json!({
+            "rule": rule,
+            "severity": "warning",
+            "subjects": [],
+            "message": "Two sections give two numbers.",
+            "reasoning": "Both speak of the same limit.",
+            "prompt": prompt,
+        });
+        let filed = serde_json::from_value(filed).unwrap();
+        store.graph.diagnostics.insert(id.into(), filed);
+    };
+    file("diag:a", "contradiction", Some("Which number holds?"));
+    file("diag:b", "contradiction", None);
+    file("diag:c", "ambiguity", None);
+    let found = findings(&store, &[]);
+    let actions: Vec<&str> = found.iter().map(|f| f.action.as_str()).collect();
+    assert_eq!(
+        actions,
+        [
+            "ask the user: Which number holds?",
+            "ask the user which of them holds, then correct the other",
+            ""
+        ]
+    );
+    assert!(found[2].brief().get("do").is_none());
+}
+
 // A requirement whose entities all live and whose edge names one that does not is
 // repaired through its edges. Mirrors docs/compiler/follow-ups.md#graph-integrity.
 #[test]

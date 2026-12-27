@@ -398,6 +398,23 @@ fn exact_preview_retry_returns_only_valid_endpoints_through_workspace() {
     assert_eq!(abandoned["abandoned"], opened["batch"]);
 }
 
+// The opening that an agent asks for again names its work as the first one did.
+// Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+#[test]
+fn an_exact_scope_gives_its_opening_again() {
+    let f = Fixture::new("exact-scope-again");
+    let modes = vec!["chat".into(), "compile".into()];
+    let server = McpServer::new(f.project.clone(), f.project.out.clone(), modes, true);
+    let preview = call(&server, "goals", json!({"reviewPairs":[AB]}));
+    let scope = json!({"reviewScope":preview["reviewScope"]});
+    let opened = call(&server, "begin_goals", scope);
+    assert!(opened["workId"].is_string(), "{opened}");
+    let mut again = call(&server, "begin_goals", json!({"batch":opened["batch"]}));
+    let note = again.as_object_mut().unwrap().remove("note");
+    assert!(note.is_some_and(|note| note.is_string()), "{again}");
+    assert_eq!(again, opened);
+}
+
 #[test]
 fn pure_pair_checkpoint_records_the_refilled_goal_and_its_cause() {
     let mut f = Fixture::new("exact-pair-checkpoint-refill");

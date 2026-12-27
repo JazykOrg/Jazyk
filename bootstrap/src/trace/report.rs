@@ -1428,9 +1428,14 @@ impl World {
                 )
                 .excerpt(&sections[0].1[0]);
             if near {
+                let (tests, files): (Vec<&String>, Vec<&String>) =
+                    guess.iter().partition(|path| is_test(path));
                 let mut links: Vec<Value> = Vec::new();
                 for top in &tops {
-                    let at = json!({"intent": place(doc, Some(top)), "files": guess});
+                    let mut at = json!({"intent": place(doc, Some(top)), "files": files});
+                    if !tests.is_empty() {
+                        at["tests"] = json!(tests);
+                    }
                     let below = sections.iter().any(|(s, _)| is_under(s, top));
                     let rest = sections
                         .iter()
@@ -1762,6 +1767,22 @@ impl World {
         v
     }
 
+    // The follow-ups of one list. What to do with a question stands at the first one only.
+    // Mirrors docs/compiler/follow-ups.md#what-a-follow-up-is.
+    pub fn show_all<'i>(&self, items: impl IntoIterator<Item = &'i Item>) -> Vec<Value> {
+        let mut told = false;
+        let mut shown = Vec::new();
+        for item in items {
+            let mut v = self.show(item);
+            let asks = item.f.kind == super::QUESTION && item.f.answer.is_none();
+            if asks && std::mem::replace(&mut told, true) {
+                v.as_object_mut().map(|fields| fields.remove("do"));
+            }
+            shown.push(v);
+        }
+        shown
+    }
+
     // Where the text of a link or a ledger row stands, by the target of its follow-up.
     pub fn place_named(&self, target: &str) -> String {
         let Some((set, link)) = self.find_link(target) else {
@@ -1786,7 +1807,7 @@ impl World {
         let several = edited.len() > 1;
         let most = crate::limits::FOLLOW_UPS_IN_REPLY - usize::from(several);
         let listed: &[&Item] = if several { &asking } else { items };
-        let mut top: Vec<Value> = listed.iter().take(most).map(|i| self.show(i)).collect();
+        let mut top = self.show_all(listed.iter().take(most).copied());
         let more = listed.len() - top.len();
         if several {
             top.push(self.show_edited(&edited));

@@ -39,6 +39,76 @@ fn a_rate_limit_trips_the_breaker_and_spends_no_attempt() {
     assert!(!rate_limited("the batch failed its gate"));
 }
 
+// A document can be saved half moved while a build runs. Once some anchors need a place, the next
+// build reads it as a whole, and the running one goes on with the other documents.
+// Mirrors docs/compiler/compilation.md#a-build.
+#[test]
+fn a_document_with_anchors_to_place_is_the_next_builds() {
+    use crate::board::tests::{control_auto, project_for, record};
+    let small = "Alpha is small.";
+    let text = format!("# A\n\nAlpha holds Beta.\n\n## More\n\n{small}\n");
+    let mut s = Store {
+        out: std::env::temp_dir().join(format!("jazyk-placing-{}", crate::sys::process_id())),
+        ..Default::default()
+    };
+    s.status.generation = 1;
+    seed_doc(&mut s, "a.md", &text);
+    seed_doc(&mut s, "b.md", "# B\n\nBeta moves.\n");
+    let mut proj = project_for(&s);
+    proj.roots = vec!["*.md".into()];
+    let mut control = control_auto();
+    control.compile = "manual".into();
+    let hashes = s
+        .docs
+        .iter()
+        .map(|(d, rec)| (d.clone(), rec.content_hash.clone()));
+    control.released.compile = hashes.collect();
+    crate::control::ask_for_sections(&mut control.released, &s);
+    let quiet = Trace::stderr(crate::session::TraceLevel::Quiet);
+    let unasked = |s: &Store| {
+        let asked = asked_so_far(&control, s, &proj, &s.out);
+        let board = Board::derive(s, &proj, &asked);
+        assert!(board.is_ready("g:reconcile-section:b.md#/b"));
+        let left = left_to_the_next(s, &proj, &asked, &quiet);
+        assert_eq!(left, Vec::from_iter(board.unasked.iter().cloned()));
+        left
+    };
+    assert_eq!(unasked(&s), Vec::<String>::new());
+
+    let section = |at: &str| format!("g:reconcile-section:a.md#{at}");
+    seed_doc(&mut s, "a.md", &format!("{text}\n## New\n\n{small}\n"));
+    assert_eq!(unasked(&s), [section("/a/new")]);
+
+    let moved = crate::model::AnchorProposal {
+        anchor: "req:small".into(),
+        from: "a.md#/a/gone".into(),
+        quote: small.into(),
+        excerpt: small.into(),
+        candidates: vec![],
+    };
+    let holds = Requirement {
+        statement: small.into(),
+        sources: vec![SourceRef {
+            doc: "a.md".into(),
+            section: "/a/gone".into(),
+            quote: small.into(),
+        }],
+        ..Default::default()
+    };
+    s.graph.requirements.insert("req:small".into(), holds);
+    s.status.alignment.push(crate::model::DocAlignment {
+        doc: "a.md".into(),
+        changes: vec![],
+        proposals: vec![moved],
+    });
+    let pending = crate::store::CHANGE_ALIGNMENT_PENDING;
+    let detail = serde_json::json!({"proposals": 1});
+    record(&mut s, 1, pending, "a.md", "alignment", detail);
+    let mut all = vec![section("/a"), section("/a/more"), section("/a/new")];
+    all.insert(0, "g:place-anchors:a.md".into());
+    assert_eq!(unasked(&s), all);
+}
+
 #[test]
 fn the_verdict_displays_its_counts() {
     let mut s = crate::derive::tests::showcase_store();

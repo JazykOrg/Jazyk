@@ -33,6 +33,25 @@ fn delete_cart(server: &McpServer) -> Value {
     )
 }
 
+// A section that states nothing on purpose keeps no fact, so a deletion opens nothing there.
+// Mirrors docs/compiler/follow-ups.md#graph-integrity.
+#[test]
+fn a_deleted_term_of_a_glossary_is_no_drift() {
+    let (dir, _, server) = fixture("follow-glossary");
+    cart(&server);
+    delete_cart(&server);
+    let drift = || {
+        let asked = json!({"scope": "project", "kinds": ["doc-graph-drift"]});
+        call(&server, "follow_ups", asked)["items"].clone()
+    };
+    assert_eq!(ids(&drift()), ["f:doc-graph-drift:ent:cart"]);
+    let mark = json!({"section": "docs/domain.md#/domain", "state": "non-normative",
+        "note": "It explains the words of the other pages."});
+    call(&server, "set_coverage", mark);
+    assert_eq!(drift(), json!([]));
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 // Every reader of a graph goes through references that may name nothing.
 fn read_everything(project: &crate::project::Project) {
     let mut store = Store::load(&project.out);

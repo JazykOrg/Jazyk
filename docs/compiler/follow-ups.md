@@ -25,7 +25,8 @@ A follow-up has these fields:
 - `severity`: `error`, `warning`, or `info`.
 - `target`: the node, section, file, folder, or link it is about.
 - `note`: what is wrong, in one sentence.
-- `do`: one action that repairs it. It is left out when `note` says it already.
+- `do`: one action that repairs it. It is left out when `note` says it already. A list with
+  several questions says what to do with one at the first of them only.
 - `call`: optional. The arguments of the tool call that does it, when there is only one
   sensible call, e.g. `{sync: {unlink: [lnk:calendar-reminders-1f0c2a9b]}}`. The command
   line prints it as a command to paste.
@@ -65,7 +66,7 @@ or a warning that the change opened ([strict check](../frontends/cli.md#strict-c
 | `dangling-reference` | error | a requirement, criterion, view, or component mapping names a node that does not exist. A derived fact whose `from` names one is a `warning`. |
 | `unquoted-fact` | warning | a conversational edit gave a quote its section does not contain, so the fact is recorded as derived |
 | `unattached-requirement` | warning | a requirement names no entity |
-| `doc-graph-drift` | warning | a conversational edit deleted a fact and a document still states it |
+| `doc-graph-drift` | warning | a conversational edit deleted a fact and a document still states it, in a section that is not marked `non-normative` |
 | `unexplained-non-normative` | info | a section is marked `non-normative` without a note |
 
 ### Trace
@@ -110,6 +111,10 @@ or a warning that the change opened ([strict check](../frontends/cli.md#strict-c
 - A question somebody left for a person
   ([questions in sync](./trace.md#questions-in-sync)) is one of them. Its `do` says who
   answers it and what to do then.
+- A finding that offers a choice of edits puts its question to the person: `do` says to ask it.
+  For a `contradiction` without such a choice, `do` says that the person decides which text
+  holds. Any other finding has no `do`. Its reasoning is no action, and
+  [`diagnostics`](./tools.md#read-tools) shows it.
 - A finding a person answered is at least a `warning` until somebody acted on it. Its
   `answer` is an instruction: bring the text and the code in line with it, then
   [dismiss](#dismissing) the finding. In a document a person owns, a

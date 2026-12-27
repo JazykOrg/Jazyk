@@ -2514,9 +2514,15 @@ fn a_build_started_by_hand_leaves_what_is_saved_after_it() {
         let read = |section: &str| store.docs["docs/catalog.md"].coverage.contains_key(section);
         assert!(read("/catalog") && read("/catalog/prices"), "{mode}");
         assert_eq!(read("/catalog/stock"), mode == "auto", "{mode}");
-        let said = |ev: &TraceEvent| format!("{ev:?}").contains("1 section(s) changed after");
+        let left = "changed while this build ran, so the next one reads it: docs/catalog.md";
+        let said = |ev: &TraceEvent| format!("{ev:?}").contains(left);
         assert_eq!(events.iter().any(said), mode == "manual", "{events:?}");
         assert_eq!(report.converged(), mode == "auto", "{}", report.verdict);
+        let later = match mode {
+            "manual" => vec!["g:reconcile-section:docs/catalog.md#/catalog/stock"],
+            _ => vec![],
+        };
+        assert_eq!(report.later, later);
         // The next one reads it.
         if mode == "manual" {
             let (report, _) = build(&project, &runner.inner);

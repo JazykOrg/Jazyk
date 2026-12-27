@@ -79,6 +79,15 @@ fn a_search_for_several_names_lists_the_graph_once() {
         next.contains("`trace`") && !next.contains("customer"),
         "{next}"
     );
+    // The agent has the names now, so another miss of the batch leaves them out.
+    let v = t.dispatch("search", &json!({"query": "pages"})).unwrap();
+    assert_eq!(v["entityCount"], 61, "{v}");
+    assert!(v.get("entities").is_none(), "{v}");
+    let next = v["next"].as_str().unwrap();
+    assert!(
+        next.contains("An earlier search of this batch listed the names"),
+        "{next}"
+    );
     // Without a miss there is nothing to say.
     let v = t
         .dispatch("search", &json!({"queries": ["customer"]}))

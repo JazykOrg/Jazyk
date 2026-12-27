@@ -1,8 +1,7 @@
 # Plan: sidecar compilation
 
-Status: implemented on the branch `feat/sidecar-compilation`, every phase and every
-optional item. It is not merged, because the merge publishes jazyk.org
-([risks](#risks)). The pages under `docs/` specify the behavior, starting with
+Status: implemented, every phase and every optional item. It goes out with Jazyk 0.3.0.
+The pages under `docs/` specify the behavior, starting with
 [follow-ups](../docs/compiler/follow-ups.md), the [trace](../docs/compiler/trace.md), and
 [authority](../docs/compiler/authority.md). This plan keeps the reasons.
 [Results](#results) says what was checked, and the [decision log](#decision-log) what is
@@ -640,8 +639,8 @@ Paths are under `bootstrap/src/`.
   convergence, mandatory judgment, and refusing gates.
 - It overlaps the agent prompt revamp on the `prompt-revamp` branch. The generated
   project block needs a merge by hand.
-- Published schemas live under `site/`. Pushing them to `master` publishes jazyk.org, so
-  the merge waits for the owner.
+- Published schemas live under `site/`. Pushing them to `master` publishes jazyk.org. The
+  owner asked for the merge and the release on 2026-12-27.
 
 ## Results
 
@@ -692,8 +691,23 @@ Checked on the branch on 2026-12-23:
   14,800. The prompts of a build differ from round 16 by one clause.
 - Each release binary of these rounds was compared with the one before it on 34 to 42 sample
   projects. Every difference in what `status`, `trace`, and `follow-ups` print was intended.
-- No build with a model of its own was measured. The new order of background work is covered
-  by tests, and by the agents that compiled over MCP.
+
+Checked again on 2026-12-27, with the release step of compiling gone:
+
+- Repository validation passes: 1,913 library tests, the command tests, formatting, Clippy with
+  warnings denied, the WASM check, and the release build.
+- An agent compiles its own change within the request that made it. A feature with its document,
+  code, tests, links, and graph took 102 s in round 26 and 34 s in round 27 in the small project.
+  In the large one it took 421 s, 301 s, and 200 s in rounds 25 to 27.
+- A whole set that nobody had compiled, 25 sections in eleven documents, took 167 s, 329 s, and
+  146 s in rounds 25 to 27.
+- Over ACP the person is asked for shell commands and for a decision that is recorded in their
+  name, and for nothing else.
+- `trace` on the large project answers in 2.4 s, where it took 5.2 s in round 25.
+- `jazyk compile` on `f1`, with its sessions on an ACP agent and the machine under heavy load:
+  converged after 482 s and nine sessions, one of them a repeated diagram review. The next build
+  found nothing to do. One changed sentence took 260 s and five sessions. `f2` was compiled by
+  agents over MCP only.
 
 ### Live rounds
 
@@ -728,6 +742,7 @@ round 2 on, `AGENTS.md` was the only text that told them about the loop.
 | 24 | Eight, over MCP and ACP, with the release step gone. Each had a feature and compiled its own change: a small project, the same with text a person had committed, one that nobody had compiled, one with a document a person owns, the large project of round 20, two agents at once in one project, and one over ACP with a real model | None met an approval. The small ones took 65 to 104 s in all and 72k to 88k tokens, the large one 249 s, and the two at once 570 s, with a commit of their own each. The ACP session asked the person for none of Jazyk's own calls and took 55 s. The binary before asked for five of them, refused `begin_goals`, and took 114 s. One sentence in a page of the large project cost 30 requirements, because the whole section was unread | A change that asks for its own sentences of an unread section, a small batch of forty sentences, the contract with every opening, `positive` as the default kind of a criterion, and a link of a subsection that speaks for itself |
 | 25 | Five, each with a feature and the compile of its own change: a whole set of eleven documents that nobody had compiled, a chapter of a novel with a plot change, the small project, the large one, and one over ACP on text a person had left uncommitted, in the mode that always asks | The set took 167 s and 132k tokens for 25 sections, with 44 requirements, 14 entities, the planted contradiction filed once, and no planted trap taken. It had no edge and no transition, because the short contract only named the fields. The novel took 111 s, the small project 58 s, ACP 56 s without one question to the person. The large project took 421 s, with calls of 4 to 17 s, for 4 requirements instead of 30 | Edges and transitions explained and shown in the short contract, short sections read whole, alignment in half the time, a `trace` that says when nothing is linked, and less advice nobody can use |
 | 26 | Three: the small project, the set of round 25 with the task to name its contradictions, and the large project. Beside them three builds of `jazyk compile` whose sessions ran on an ACP agent, and a review of the whole branch by an agent that had not seen it before | The small project took 102 s and 71k tokens. The set took 329 s and 162k tokens for 49 requirements, 31 edges, 6 transitions, and exactly the planted contradiction, with no planted trap taken. The large project took 301 s and 110k tokens, where round 25 needed 421 s and 120k. A build of the small example converged after 482 s and nine sessions on a machine under heavy load. The next one found nothing to do, and one changed sentence took 260 s and five sessions. Agents lost most of their calls to refusals that named one problem at a time, to an entity whose second refusal nobody told them, and to a claim that had been dropped with it. The review found eight defects. The gravest: over ACP an agent could record a person's decision without asking, and a build started by hand compiled text that was saved after its start | A refusal names every problem and keeps the claims that hold. The text somebody asked for comes first, and a build ends with it. A chat asks the person before a decision is recorded. The change brings its diagrams, and fenced lines are no sentences |
+| 27 | Four: the small project, the set of round 25 with the same task, the large project, and one over ACP that also had to record a decision the person wanted in no document. A second reader reviewed the changes since round 26 | 34 s and 70k tokens, 146 s and 139k, 200 s and 110k, where round 26 needed 102 s, 329 s, and 301 s. The small project had no refused call. The set had 48 requirements, 19 with edges, 4 transitions, the planted contradiction, and a part of the glossary trap. Over ACP the person was asked only for shell commands and for their decision, which took the agent three attempts. The reader found nine defects in sequences that no test had, e.g. a workflow that failed when a document was saved while it compiled | A decision goes into a new fact with one call, an entity finds its own quote, replies repeat less, and the nine defects are fixed, each with a test |
 
 Round 4 also explained a compilation that stops without a word. When changed sections
 waited for a release, `goals` and `jazyk status` reported `converged` and `clean`, so an
@@ -1163,3 +1178,42 @@ Settled 2026-12-22, from the [live rounds](#live-rounds):
 183. Considered and not done: a stored section text without its last blank line. A section that gets
     a neighbor below it changes its stored hash, which shows as one line in a commit and opens no
     goal. Cutting the line would change the hash of nearly every stored section of every project.
+184. A person's decision becomes a new fact in one call: `decision` in place of a quote on
+    `upsert_requirement`, `upsert_entity`, and `upsert_criterion`, in a conversation only. An agent
+    that was told to keep a rule out of the documents wrote a derived fact first and decreed it
+    afterwards, after two refusals.
+185. A mention without a quote takes the first sentence of its section that names the entity. One
+    forgotten quote held back the whole entry of a section. When no sentence names it, the refusal
+    stands.
+186. A later miss of `search` in a batch says that the names were listed before. Each miss had
+    brought up to 65 of them again.
+187. A list with several questions says once what to do with one. A finding with a choice puts the
+    question to the person, and any other one has no `do`: why somebody filed it is no action.
+188. A deleted fact whose sentence stands in a `non-normative` section is no drift. An agent took
+    the entity of a glossary term back and was warned about its own correction.
+189. Beside an open batch, `sync` names the unread text without a `call` and names the batch to
+    finish. It said nothing there, and an agent whose `done` had been refused searched for what the
+    graph held.
+190. `sync` counts what was open before the change and no longer lists it. The same old size
+    warnings came with every reply. `trace` lists them.
+191. The examples of the short contract show a new entity with its quote. A glossary that says that
+    it sets no rules is `non-normative` and brings no entity.
+192. The compile action of a workflow is done when it read the text of its start. Decision 172 left
+    later text to the next build, and the workflow then failed over that text. `later` in the
+    result lists its goals. The actions after it still refuse, as they did before.
+193. A document that gets anchors to place while a build started by hand runs is the next build's
+    as a whole. Its unchanged sections waited for a placement that nobody took, and the other
+    documents waited for them. Placing anchors in a half-written document would give facts away.
+194. A request for a section asks for the placement it waits for, also when the anchors lost their
+    place after the request. The request reached nobody otherwise.
+195. The later word on a goal holds, whichever call brought it, and withdrawing a write drops the
+    kept claims. A goal marked failed stayed failed although a later claim about it held.
+196. A refusal says what each goal lacks, also when two goals lack the same. Decision 176 compared
+    the rules alone, so the second goal was not named.
+197. `done` says that a request is read only when it is. Another open batch that holds a part of it
+    comes first, and a section whose goal failed is named.
+198. An opening that is asked for again is whole: the contracts and skills that `beginNext` left
+    out, and what identifies the work of an exact review.
+199. Where git ignores the links, `sync` remembers the ones of the change, and `unread.call` is
+    `change` alone. This replaces decision 175. The section it named was read whole with everything
+    under it, and a second call of the same change no longer knew the text.

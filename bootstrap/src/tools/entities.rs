@@ -22,6 +22,81 @@ impl ToolSession {
         }
     }
 
+    // The decision of a person that a new fact rests on. A batch reads documents, so its
+    // facts come from them.
+    // Mirrors docs/compiler/tools.md#a-decision-no-document-states.
+    pub(super) fn decided(&self, args: &Value) -> Result<Option<Provenance>, ToolError> {
+        let Some(decision) = Self::opt_str(args, "decision") else {
+            return Ok(None);
+        };
+        if self.scope.serving != "chat" {
+            return Err(ToolError::new(
+                "human-only",
+                include_str!(concat!(
+                    env!("OUT_DIR"),
+                    "/payloads/goals/prompts/inline/tools-entities/a-decision-needs-a-conversation.md"
+                ))
+                .trim()
+                .into(),
+            ));
+        }
+        Ok(Some(self.decree(Some(decision))))
+    }
+
+    // A new fact rests on one thing: text, a derivation, or the decision of a person.
+    // `rule` is the message that names the first two.
+    pub(super) fn one_provenance(
+        &self,
+        quoted: bool,
+        args: &Value,
+        rule: &str,
+    ) -> Result<(), ToolError> {
+        let decided = Self::opt_str(args, "decision").is_some();
+        let given = [quoted, Self::present(&args["provenance"]), decided];
+        let name = match given.into_iter().filter(|given| *given).count() {
+            1 => return Ok(()),
+            0 => "provenance-required",
+            _ => "bad-provenance",
+        };
+        let person = match self.scope.serving == "chat" {
+            true => include_str!(concat!(
+                env!("OUT_DIR"),
+                "/payloads/goals/prompts/inline/tools-entities/or-the-decision-of-a-person.md"
+            )),
+            false => "",
+        };
+        Err(ToolError::new(
+            name,
+            format!("{}{}", rule.trim(), person.trim()),
+        ))
+    }
+
+    // The first sentence of a section that names an entity: what a mention without a quote
+    // rests on. Mirrors docs/compiler/tools.md#write-tools.
+    fn naming_sentence(&self, doc: &str, section: &str, args: &Value) -> Result<String, ToolError> {
+        let named = Entity {
+            name: Self::str_arg(args, "name")?,
+            aliases: Self::str_list(args, "aliases"),
+            ..Default::default()
+        };
+        let raw = (self.snapshot.docs.get(doc))
+            .and_then(|record| record.sections.get(section))
+            .map_or("", |section| section.raw.as_str());
+        let names_it = |sentence: &String| crate::store::names_entity(sentence, &named);
+        let found = crate::md::sentences(raw).into_iter().find(names_it);
+        found.ok_or_else(|| {
+            let text = format!(
+                include_str!(concat!(
+                    env!("OUT_DIR"),
+                    "/payloads/goals/prompts/inline/tools-entities/no-sentence-names-the-entity.md"
+                )),
+                format_args!("{doc}#{section}"),
+                named.name
+            );
+            ToolError::new("mention-unnamed", text.trim().into())
+        })
+    }
+
     // The parent of an entity as this session sees it: staged first, then the snapshot.
     // The parent an entity holds once this session's staged work applies: a staged
     // move wins, a staged create carries its own, and a child of a staged dissolve
@@ -583,31 +658,25 @@ impl ToolSession {
             (Some(n), Some((eid, _))) => [(eid.clone(), n.clone())].into_iter().collect(),
             _ => std::collections::BTreeMap::new(),
         };
-        // Exactly one provenance: a located mention, or a derivation. Empty
+        // Exactly one provenance: a located mention, a derivation, or a decision. Empty
         // objects count as absent (docs/compiler/tools.md#validation-and-errors).
         let mention = &args["mention"];
         let has_mention = Self::present(mention);
         let has_derived = Self::present(&args["provenance"]);
-        if has_mention == has_derived {
-            return Err(ToolError::new(
-                if has_mention {
-                    "bad-provenance"
-                } else {
-                    "provenance-required"
-                },
-                include_str!(concat!(
-                    env!("OUT_DIR"),
-                    "/payloads/goals/prompts/inline/tools-entities/an-entity-enters-with-exactly-one-provenance-5ce59.md"
-                ))
-                .into(),
-            ));
-        }
+        self.one_provenance(
+            has_mention,
+            args,
+            include_str!(concat!(
+                env!("OUT_DIR"),
+                "/payloads/goals/prompts/inline/tools-entities/an-entity-enters-with-exactly-one-provenance-5ce59.md"
+            )),
+        )?;
+        let decided = self.decided(args)?;
         // The sentence of a conversational edit that its section does not contain. A new
         // entity is derived from it; an existing one keeps the provenance it has.
         let mut missing: Option<SourceRef> = None;
         let mention_ref = if has_mention {
             let section = mention["section"].as_str().unwrap_or_default();
-            let quote = mention["quote"].as_str().unwrap_or_default();
             let (doc, sec) = self.resolve_section(section)?;
             if let Some(wd) = self.scope.reads_without(&doc) {
                 return Err(ToolError::new(
@@ -618,8 +687,12 @@ impl ToolSession {
                     ),
                 ));
             }
-            let sec = self.mention_section(&doc, sec, quote);
-            let found = self.quoted(doc, sec, quote).map_err(|e| {
+            let quote = match Self::opt_str(mention, "quote") {
+                Some(quote) => quote,
+                None => self.naming_sentence(&doc, &sec, args)?,
+            };
+            let sec = self.mention_section(&doc, sec, &quote);
+            let found = self.quoted(doc, sec, &quote).map_err(|e| {
                 // An entity named only by a heading enters from nothing: say so,
                 // so the model stops looking for another way to mint it.
                 // Mirrors docs/compiler/graph.md#validation-gates.
@@ -642,7 +715,7 @@ impl ToolSession {
         let mut provenance = if has_derived {
             Some(self.parse_derived(&args["provenance"])?)
         } else {
-            None
+            decided.clone()
         };
         let stereotype = Self::opt_str(args, "stereotype");
         let parent = match Self::opt_str(args, "parent") {
@@ -658,11 +731,12 @@ impl ToolSession {
         let mut attributes = if args["attributes"].is_null() {
             Vec::new()
         } else {
-            let own = mention_ref.clone().map(Provenance::Quote).or_else(|| {
-                missing
-                    .as_ref()
-                    .map(|source| Provenance::unquoted(Vec::new(), source))
-            });
+            let unquoted = missing
+                .as_ref()
+                .map(|source| Provenance::unquoted(Vec::new(), source));
+            let own = (mention_ref.clone().map(Provenance::Quote))
+                .or(unquoted)
+                .or_else(|| decided.clone());
             self.parse_attributes(&args["attributes"], own.as_ref())?
         };
 
@@ -777,10 +851,14 @@ impl ToolSession {
             if let Some(p) = &parent {
                 self.staged_parents.insert(id.clone(), p.clone());
             }
+            let definition = Self::opt_str(args, "definition");
+            // What the call says about an entity that is there already is what the person
+            // decided, as with `edit_fact`.
+            let says = definition.is_some() || stereotype.is_some() || parent.is_some();
             self.stage(Op::UpdateEntity {
                 id: id.clone(),
                 name: None,
-                definition: Self::opt_str(args, "definition"),
+                definition,
                 add_aliases: Self::str_list(args, "aliases"),
                 remove_aliases: Vec::new(),
                 clear_parent: false,
@@ -791,7 +869,7 @@ impl ToolSession {
                 set_attributes: None,
                 add_attributes: attributes,
                 remove_attributes: Vec::new(),
-                provenance: None,
+                provenance: decided.filter(|_| says),
             })?;
             return Ok(json!({"id": id, "created": false}));
         }

@@ -175,9 +175,20 @@ impl ToolSession {
     }
 
     // A `covered` claim is honest only when a requirement is sourced from that
-    // section, staged or recorded.
-    fn dishonest_covered(&self) -> Option<ToolError> {
-        crate::goals::dishonest_covered(&self.snapshot, &self.staged)
+    // section, staged or recorded. The marks of the `refused` goals are judged already.
+    fn dishonest_covered(&self, refused: &BTreeSet<String>) -> Option<ToolError> {
+        let judged = |op: &Op| match op {
+            Op::SetCoverage { doc, section, .. } => {
+                let reader = self.scope.section_goal(doc, section);
+                reader.is_some_and(|goal| refused.contains(&goal))
+            }
+            _ => false,
+        };
+        let mut staged = Cow::Borrowed(self.staged.as_slice());
+        if !refused.is_empty() {
+            staged.to_mut().retain(|op| !judged(op));
+        }
+        crate::goals::dishonest_covered(&self.snapshot, &staged)
             .map(|v| ToolError::new(&v.rule, v.message))
     }
 
@@ -1315,9 +1326,12 @@ impl ToolSession {
                 ),
             )));
         };
-        let justification = Self::str_arg(args, "justification").map_err(alone)?;
-        let sentences = Self::sentence_count(&justification);
         let mut problems = Vec::new();
+        let justification = Self::str_arg(args, "justification").unwrap_or_else(|missing| {
+            problems.push(missing);
+            String::new()
+        });
+        let sentences = Self::sentence_count(&justification);
         if sentences > 2 {
             problems.push(ToolError::new(
                 "bad-justification",
@@ -1398,13 +1412,11 @@ impl ToolSession {
                 }
             }
         }
-        self.outcomes.insert(
-            goal.clone(),
-            GoalOutcome::Done {
-                justification,
-                evidence,
-            },
-        );
+        let done = GoalOutcome::Done {
+            justification,
+            evidence,
+        };
+        self.settle_goal(goal.clone(), done);
         let open: Vec<&str> = self
             .scope
             .goals
@@ -1417,6 +1429,13 @@ impl ToolSession {
             reply["note"] = json!(n);
         }
         Ok(reply)
+    }
+
+    // Record what became of a goal. The later word on it holds, so a claim that a refused finish
+    // left goes. Mirrors docs/compiler/sessions.md#commit.
+    fn settle_goal(&mut self, goal: String, outcome: GoalOutcome) {
+        self.claims.remove(&goal);
+        self.outcomes.insert(goal, outcome);
     }
 
     // The claims of a finish by goal, in the order of the call. The lists of goals name each
@@ -1470,8 +1489,7 @@ impl ToolSession {
             ));
         }
         for (goal, claim) in &self.claims {
-            let named = claims.iter().any(|(named, _)| named == goal);
-            if !named && !self.outcomes.contains_key(goal) {
+            if !claims.iter().any(|(named, _)| named == goal) {
                 claims.push((goal.clone(), claim.clone()));
             }
         }
@@ -1503,11 +1521,7 @@ impl ToolSession {
         let result = match problems.is_empty() {
             true => self.finish(&finish),
             false => {
-                // What a refused claim lacks is said with it.
-                let said: BTreeSet<String> = problems.iter().map(|p| p.rule.clone()).collect();
-                let mut missing = self.missing(self.checkpoints(args), &refused);
-                missing.retain(|problem| !said.contains(&problem.rule));
-                problems.extend(missing);
+                problems.extend(self.missing(self.checkpoints(args), &refused));
                 Err(ToolError::joined(problems))
             }
         };
@@ -1885,8 +1899,7 @@ impl ToolSession {
                 ),
             ));
         }
-        self.outcomes
-            .insert(goal.clone(), GoalOutcome::Failed { reason });
+        self.settle_goal(goal.clone(), GoalOutcome::Failed { reason });
         Ok(
             json!({"failed": goal, "note": "recorded; a failed mandatory goal blocks convergence and stays visible on its target"}),
         )
@@ -1932,8 +1945,8 @@ impl ToolSession {
         Ok(json!({"ok": true}))
     }
 
-    // What the batch lacks for its commit. A goal whose claim this call refused is named by
-    // that refusal. Mirrors docs/compiler/sessions.md#commit.
+    // What the batch lacks for its commit. A refused claim names everything its own goal lacks.
+    // Mirrors docs/compiler/sessions.md#commit.
     fn missing(&self, checkpoint: bool, refused: &BTreeSet<String>) -> Vec<ToolError> {
         let mut problems = Vec::new();
         // A done that leaves a mandatory goal neither done nor failed is
@@ -1962,7 +1975,8 @@ impl ToolSession {
             }
         }
         // Batch gate: every proposal of its goals is decided.
-        let goals = self.answered_for(checkpoint);
+        let mut goals = self.answered_for(checkpoint);
+        goals.retain(|g| !refused.contains(&g.goal));
         let undecided = self.undecided_proposals(&each_once(goals.iter().map(|g| &g.proposals)));
         if !undecided.is_empty() {
             problems.push(ToolError::new(
@@ -1995,7 +2009,7 @@ impl ToolSession {
         let reads = self.scope.reconcile_scopes().into_iter();
         let reads =
             reads.filter(|gs| !self.implicit_done && crate::goals::part_of(&gs.change).is_none());
-        for gs in reads {
+        for gs in reads.filter(|gs| !refused.contains(&gs.goal)) {
             let failed = match self.outcomes.get(&gs.goal) {
                 Some(outcome) => matches!(outcome, GoalOutcome::Failed { .. }),
                 None => checkpoint,
@@ -2019,7 +2033,7 @@ impl ToolSession {
         }
         // Batch gate: every covered claim is honest, implicit path included
         // (finish_implicit drops the offending marks and retries).
-        problems.extend(self.dishonest_covered());
+        problems.extend(self.dishonest_covered(refused));
         problems
     }
 

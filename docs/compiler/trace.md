@@ -171,7 +171,8 @@ tree did.
   its files too late.
 - Every reply starts with `change`: the root it serves, the base it compared with, and
   how many sections and files changed. A serving bound to another checkout is visible
-  that way. [Waiting text](#waiting-text) counts apart, as `waiting`.
+  that way. [Waiting text](#waiting-text) counts apart, as `waiting`. A trace of paths or of a
+  topic leaves the note about the change out, because it is about something else.
 
 ### Waiting text
 
@@ -450,7 +451,9 @@ unread:
 ```
 
 - `top` lists at most eight follow-ups of the change, the most severe first. `more` counts
-  the rest, which [`follow_ups`](./follow-ups.md#reading-follow-ups) lists.
+  the rest, which [`follow_ups`](./follow-ups.md#reading-follow-ups) lists. One that was open
+  [before the change](./follow-ups.md#reading-follow-ups) is counted under `before` and not
+  listed, because it came back with every reply. `trace` lists it.
 - `confirmed` names the places whose links the call confirmed, at most twenty.
 - `ids` lists the requirements, the questions, and the suggestions the call created.
 - `notes` says what the call did that its arguments do not say, e.g. that a link of a
@@ -493,7 +496,7 @@ Some follow-ups group what one edit left open, so a large change stays readable:
 - When the change edited few files, the `call` of `unimplemented` links its sections to
   the source and test files the change edited. It leaves out a file that is linked to
   another text of the change, unless the file contains the section's heading as a
-  [name](#candidates). `do` says that these files are a guess.
+  [name](#candidates). Test files stand under `tests`. `do` says that these files are a guess.
 - That `call` quotes the passage the change added to a section with other text, so the link
   does not claim the rest. With more than two such passages it names the section.
 - A sentence that moved is not new, but the link of the section it left stays behind. When
@@ -528,13 +531,17 @@ with that text in the graph, and no backlog grows behind it.
   [those sentences](./goals/reconcile-section.md#a-part-of-a-section). What else stands there waits
   for a compile of the section. A PlantUML block that the change added or edited is
   [a section of its own](./parsing.md#section-tree), and `sections` names it too.
-- `call` selects `change`. In a repository that ignores `.jazyk/`, git does not say which links the
-  change recorded, so `call` also names the committed text that they stand on.
+- `call` selects `change`. A repository that ignores `.jazyk/` does not say which links the change
+  recorded. There `sync` keeps their IDs in `.jazyk/local/sync.yaml` until the change ends, so later
+  calls know the committed text that they stand on.
 - It is no follow-up. It has no severity, nobody dismisses it, and the
   [strict check](../frontends/cli.md#strict-check) does not ask for it, because a project can go
   without a graph.
 - It is left out when nothing of the change is unread. A serving without the
-  [goal tools](./tools.md#goal-tools) leaves it out too. So does a session that holds a goal batch.
+  [goal tools](./tools.md#goal-tools) leaves it out too.
+- In a session that holds a goal batch it has no `call`. `note` names the batch to finish with
+  `done` first. An agent whose `done` was refused once saw no `unread` in the next reply and
+  had to find out whether the graph held its text.
 - On the command line it names `jazyk compile --select change`, which starts a model session.
 - An agent that skips it breaks nothing. The next compile reads the text.
 

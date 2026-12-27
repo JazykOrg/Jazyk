@@ -780,7 +780,7 @@ impl Store {
 }
 
 // Whether a text names an entity: its name or an alias, word for word.
-fn names_entity(text: &str, entity: &Entity) -> bool {
+pub(crate) fn names_entity(text: &str, entity: &Entity) -> bool {
     let words = |s: &str| -> String {
         let words = s
             .split(|c: char| !c.is_alphanumeric())

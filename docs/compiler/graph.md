@@ -352,7 +352,9 @@ Their semantics:
   quote (the `mention` of an entity, the `source` of a requirement, the `provenance` of
   an attribute), a derivation (`from` naming live nodes, with `reasoning`), or a decree
   (author, time, note). A session can stage quotes and derivations; only a human path
-  stages a decree. Nothing enters the graph without provenance.
+  stages a decree, e.g. [the decision an agent records in a
+  conversation](./tools.md#a-decision-no-document-states). Nothing enters the graph without
+  provenance.
 - An attribute staged without its own provenance takes the quote of the call that
   carries it.
 - Deletes require a `reason`, which is recorded in the journal. A deleted node that

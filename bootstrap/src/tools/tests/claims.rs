@@ -1000,6 +1000,73 @@ fn a_kept_claim_answers_for_its_goal() {
     assert_eq!((kept, t.outcomes.len()), (1, 2));
 }
 
+// The later word on a goal holds, whichever call brought it. A withdrawn write takes the claims
+// along that stood on it. Mirrors docs/compiler/sessions.md#commit.
+#[test]
+fn the_later_word_on_a_goal_holds() {
+    let goal = |section: &str| format!("g:reconcile-section:shop.md#{section}");
+    let why = "The section only introduces the document.";
+    let claim = |section: &str| json!({"goal": goal(section), "justification": why});
+    let mark = |section: &str| {
+        json!({"section": section, "state": "non-normative",
+            "note": "It introduces the document."})
+    };
+    let fail = json!({"goal": goal("/shop"), "reason": "The text of the root contradicts itself."});
+    let both = json!({"summary": "Read both.", "goals": [claim("/shop"), claim("/shop/cart")]});
+    let cart = json!({"summary": "Read both.", "goals": [claim("/shop/cart")]});
+    // The claim of the root holds and is kept. The one of the cart lacks a mark.
+    let refused = |t: &mut ToolSession| {
+        let error = t.dispatch("done", &both).unwrap_err();
+        assert_eq!(error.rule, "unmarked-section");
+        assert_eq!(Vec::from_iter(t.claims.keys()), [&goal("/shop")]);
+        t.dispatch("set_coverage", &mark("/shop/cart")).unwrap();
+    };
+
+    let mut t = session();
+    t.dispatch("set_coverage", &mark("/shop")).unwrap();
+    t.dispatch("mark_goal_failed", &fail).unwrap();
+    refused(&mut t);
+    t.dispatch("done", &cart).unwrap();
+    assert!(t.failed_goals().is_empty());
+    assert_eq!(t.commit(1, None).resolved.len(), 2);
+
+    let mut t = session();
+    t.dispatch("set_coverage", &mark("/shop")).unwrap();
+    refused(&mut t);
+    t.dispatch("mark_goal_failed", &fail).unwrap();
+    t.dispatch("done", &cart).unwrap();
+    assert_eq!(t.failed_goals().len(), 1);
+
+    let mut t = session();
+    t.dispatch("set_coverage", &mark("/shop")).unwrap();
+    refused(&mut t);
+    t.unstage(&BTreeSet::from([0])).unwrap();
+    assert!(t.claims.is_empty());
+    let error = t.dispatch("done", &cart).unwrap_err();
+    assert!(error.message.contains(&goal("/shop")), "{}", error.message);
+}
+
+// A refused claim says what its own goal lacks, and another goal that lacks the same is named
+// too. Mirrors docs/compiler/sessions.md#commit.
+#[test]
+fn a_refusal_names_the_same_problem_of_every_goal() {
+    let mut t = session();
+    let cart = json!({"goal": "g:reconcile-section:shop.md#/shop/cart"});
+    let done = json!({"summary": "Read both.", "goals": [cart]});
+    let error = t.dispatch("done", &done).unwrap_err();
+    let told = &error.message;
+    assert!(told.starts_with("4 problems. (1) "), "{told}");
+    // The claim lacks its justification and its section a mark. The root lacks both a claim
+    // and a mark.
+    assert!(told.contains("justification"), "{told}");
+    assert_eq!(told.matches("coverage mark").count(), 2, "{told}");
+    assert!(
+        told.contains("g:reconcile-section:shop.md#/shop,")
+            || told.contains("g:reconcile-section:shop.md#/shop."),
+        "{told}"
+    );
+}
+
 #[test]
 fn a_refusal_tells_a_problem_once_and_counts_the_ones_past_its_limit() {
     let most = crate::limits::PROBLEMS_IN_REFUSAL;

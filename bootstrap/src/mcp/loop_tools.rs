@@ -2,6 +2,7 @@
 // code, the follow-ups, and undo. They are about the whole project, so the router answers
 // them before it picks a document set. They need no batch and no compile, and none starts
 // a session. Mirrors docs/compiler/tools.md#loop-tools.
+use super::lifecycle::still_open;
 use super::*;
 use crate::model::{FactChange, SuggestedEdit};
 use crate::project::Project;
@@ -283,9 +284,18 @@ impl McpServer {
             Ok(mut v) => {
                 // What to compile is for a serving that can, and an open batch comes first.
                 // Mirrors docs/compiler/trace.md#compiling-the-change.
-                let compiles = self.serves_goals() && !self.has_open_batch();
-                if let Some(reply) = v.as_object_mut().filter(|_| !compiles) {
-                    reply.remove("unread");
+                if let Some(reply) = v.as_object_mut() {
+                    let batches = self.batches_open_anywhere();
+                    match reply.get_mut("unread").and_then(Value::as_object_mut) {
+                        Some(_) if !self.serves_goals() => drop(reply.remove("unread")),
+                        Some(unread) if !batches.is_empty() => {
+                            let open = still_open(&batches);
+                            let note = SERVING.fill("unread-beside-batch", &[("open", &open)]);
+                            unread.insert("note".into(), json!(note));
+                            unread.remove("call");
+                        }
+                        _ => {}
+                    }
                 }
                 text_result(v, false)
             }
@@ -431,14 +441,12 @@ impl McpServer {
             .map_err(|(_, m)| failed("unknown-set", m))
     }
 
-    // Whether a batch is open here or on another set of the project.
-    fn has_open_batch(&self) -> bool {
-        self.holds_batch()
-            || self
-                .children
-                .lock()
-                .unwrap()
-                .values()
-                .any(|child| child.has_open_batch())
+    // The batches that are open here or on another set of the project.
+    fn batches_open_anywhere(&self) -> Vec<String> {
+        let mut batches = self.open_batches();
+        for child in self.children.lock().unwrap().values() {
+            batches.extend(child.batches_open_anywhere());
+        }
+        batches
     }
 }

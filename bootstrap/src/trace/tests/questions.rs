@@ -233,6 +233,10 @@ fn a_section_holds_several_questions_and_each_once() {
     let mut messages: Vec<String> = asked(&s).into_iter().map(|(_, d)| d.message).collect();
     messages.sort();
     assert_eq!(messages, ["Does a reminder repeat?", ASKED]);
+    // A list says what to do with one of them, and not again for the next.
+    let v = s.follow_ups(json!({"kinds": ["question"]}));
+    let says: Vec<bool> = [0, 1].map(|n| v["items"][n].get("do").is_some()).into();
+    assert_eq!(says, [true, false], "{v}");
 }
 
 #[test]

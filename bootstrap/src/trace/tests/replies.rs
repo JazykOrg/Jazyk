@@ -208,6 +208,11 @@ fn a_topic_brings_only_the_follow_ups_of_the_change() {
     // The name of the section asks for all of them.
     let v = s.trace(json!({"paths": [REMINDERS]}));
     assert_eq!(v["followUps"]["counts"]["error"], 1, "{v}");
+    // Neither of them is about the change, so no reply says that it is empty.
+    assert!(v["change"].get("note").is_none(), "{v}");
+    let v = s.trace(json!({}));
+    let note = v["change"]["note"].as_str().unwrap();
+    assert!(note.starts_with("nothing is uncommitted"), "{v}");
     s.edit("docs/product.md", "ten minutes", "five minutes");
     let v = s.trace(json!({"query": "reminder title"}));
     assert_eq!(v["followUps"]["counts"]["error"], 1, "{v}");
@@ -235,12 +240,12 @@ fn new_sections_are_named_from_the_top_with_the_files_they_may_be_in() {
         note.ends_with("/export/format with 1 below it, /export/range"),
         "{note}"
     );
-    let files = json!(["src/calendar/ics.py", "tests/test_ics.py"]);
+    let (files, tests) = (["src/calendar/ics.py"], ["tests/test_ics.py"]);
     assert_eq!(
         item["call"]["sync"]["links"],
         json!([
-            {"intent": "docs/export.md#/export/format", "files": files},
-            {"intent": "docs/export.md#/export/range", "files": files},
+            {"intent": "docs/export.md#/export/format", "files": files, "tests": tests},
+            {"intent": "docs/export.md#/export/range", "files": files, "tests": tests},
         ]),
         "{v}"
     );

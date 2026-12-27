@@ -463,6 +463,10 @@ pub struct Baseline {
     // too. Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub read: BTreeMap<String, BTreeSet<String>>,
+    // The links and mappings a change recorded in a repository that ignores them, by the
+    // commit it is compared with. Mirrors docs/compiler/trace.md#compiling-the-change.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub wrote: BTreeMap<String, BTreeSet<String>>,
 }
 
 impl Baseline {
@@ -547,7 +551,8 @@ pub struct Change {
     pub nodes: Option<BTreeSet<String>>,
     // The same for the links and the mappings.
     pub records: Option<BTreeSet<String>>,
-    // The links and mappings this very call wrote.
+    // The links and mappings this very call wrote, and the ones that earlier calls of the change
+    // wrote where git does not hold them.
     pub written: BTreeSet<String>,
     // What of the text is the change's own. None when nothing waited before it.
     pub own: Option<Own>,

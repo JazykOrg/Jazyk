@@ -522,7 +522,9 @@ The serving is a worker among workers, and says so:
   subagents, which share its connection, work in parallel.
 - In a [conversation](#a-batch-in-a-conversation), `begin_goals` with the `batch` of one that is
   open here answers with its opening again. `note` says that it was open and how many writes are
-  staged. An agent that had lost the reply once released its batch to read the opening again.
+  staged. An agent that had lost the reply once released its batch to read the opening again. The
+  reply brings the contracts and the skills also when the batch came with `beginNext`, which leaves
+  them out. `full: true` brings the longer form of a [small batch](#a-small-batch).
 - In `manual` mode a batch of the [generate stage](../compiler/control-plane.md#the-generate-release)
   that no release covers is refused with `awaiting-release`: the reply names
   the release that opens it (`jazyk release generate`, or the GUI). The board carries
@@ -540,7 +542,9 @@ The serving is a worker among workers, and says so:
   the text nobody asked for, and [no batch holds both](../compiler/reconciler.md#batch-order).
   After the last of it, `next` names no other batch and `beginNext` opens none: it says that the
   text somebody asked for is read, and how many other changed sections `begin_goals` would open.
-  An agent that woke for a request then stops, and one that reads everything goes on.
+  An agent that woke for a request then stops, and one that reads everything goes on. While
+  another batch that is open here holds a part of the request, `next` names that batch instead. A
+  requested section whose goal failed is named as not read.
 - `await_changes` and [`jazyk monitor`](./cli.md#changed-text-nobody-asked-for) wake an agent for
   work it did not start. In `manual` mode they wake it for changed text once somebody asks, and
   for the backlog once every section is read. What they say about changed text names

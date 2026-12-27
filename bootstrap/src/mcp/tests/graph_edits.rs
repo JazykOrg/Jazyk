@@ -195,6 +195,135 @@ fn graph_edits_record_model_judgment_and_explicit_human_decisions_separately() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// A person's decision that no document states is a new fact in one call, alone or in a
+// transaction, and what says it already keeps its ID.
+// Mirrors docs/compiler/tools.md#a-decision-no-document-states.
+#[test]
+fn a_decision_becomes_a_new_fact_in_one_call() {
+    use crate::model::Provenance;
+    let (dir, project, server) = fixture("chat-graph-decided");
+    let graph = || Store::load(&project.out).graph;
+    let id = |reply: &Value| reply["id"].as_str().unwrap().to_string();
+    let decided = |provenance: &Option<Provenance>| match provenance {
+        Some(Provenance::Decree { note, .. }) => note.clone().unwrap_or_default(),
+        other => panic!("no decision: {other:?}"),
+    };
+    let cart = json!({"name": "Cart", "definition": "What a customer fills.",
+        "attributes": [{"name": "lifetime", "value": "30 days"}],
+        "decision": "The cart lives for 30 days."});
+    call(&server, "upsert_entity", cart);
+    let entity = graph().entities["ent:cart"].clone();
+    assert_eq!(decided(&entity.provenance), "The cart lives for 30 days.");
+    assert_eq!(entity.attributes[0].provenance, entity.provenance.unwrap());
+
+    let kept = json!({"statement": "A Cart stays on record forever.",
+        "entities": ["ent:cart"], "decision": "Keep every cart."});
+    let reply = call(&server, "upsert_requirement", kept.clone());
+    assert_eq!(reply["created"], true, "{reply}");
+    assert!(
+        reply["note"].as_str().unwrap().contains("user's decision"),
+        "{reply}"
+    );
+    let rid = id(&reply);
+    assert_eq!(
+        decided(&graph().requirements[&rid].provenance),
+        "Keep every cart."
+    );
+    assert!(Store::load(&project.out).pending_proposals() > 0);
+    let twice = json!({"edits": [{"tool": "upsert_requirement", "arguments": kept}]});
+    call(&server, "edit_graph", twice);
+    assert_eq!(graph().requirements.len(), 1);
+
+    let case = json!({"requirement": rid, "statement": "A Cart from ten years ago can be read.",
+        "decision": "Ten years is a good example."});
+    let case = id(&call(&server, "upsert_criterion", case));
+    assert_eq!(
+        decided(&graph().criteria[&case].provenance),
+        "Ten years is a good example."
+    );
+
+    // A derivation gives way to the person. The sentence of a document does not.
+    let guess = json!({"statement": "A Cart belongs to one customer.", "entities": ["ent:cart"]});
+    let mut derived = guess.clone();
+    derived["provenance"] = json!({"derived": {"from": ["ent:cart"], "reasoning": "A guess."}});
+    let guessed = id(&call(&server, "upsert_requirement", derived));
+    let mut confirmed = guess;
+    confirmed["decision"] = json!("One cart, one customer.");
+    let reply = call(&server, "upsert_requirement", confirmed);
+    assert_eq!(id(&reply), guessed);
+    assert_eq!(
+        decided(&graph().requirements[&guessed].provenance),
+        "One cart, one customer."
+    );
+    let stated = requirement(&server);
+    let same = json!({"statement": "The Cart shows its items.", "entities": ["ent:cart"],
+        "decision": "It shows them."});
+    let reply = call(&server, "upsert_requirement", same);
+    assert_eq!(id(&reply), stated);
+    let advice = reply["advice"].to_string();
+    assert!(advice.contains("docs/reader.md#/reader"), "{reply}");
+    assert!(graph().requirements[&stated].provenance.is_none());
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// The argument is there where a person can speak, and a refusal says where it goes.
+// Mirrors docs/compiler/tools.md#a-decision-no-document-states.
+#[test]
+fn only_a_conversation_takes_a_decision() {
+    let (dir, project, server) = fixture("chat-graph-decided-where");
+    let refused = |name: &str, args: Value| {
+        refusal(server.handle("tools/call", &json!({"name": name, "arguments": args})))
+    };
+    let takes = |server: &McpServer| -> Vec<bool> {
+        let listed = server.handle("tools/list", &json!({})).unwrap();
+        let listed = listed["tools"].as_array().unwrap().clone();
+        let tools = ["upsert_entity", "upsert_requirement", "upsert_criterion"];
+        let schema = |name: &str| listed.iter().find(|tool| tool["name"] == name).unwrap();
+        let decision =
+            |name: &str| !schema(name)["inputSchema"]["properties"]["decision"].is_null();
+        tools.map(decision).to_vec()
+    };
+    call(
+        &server,
+        "read_jazyk_skill",
+        json!({"name": "edit-documentation"}),
+    );
+    assert_eq!(takes(&server), [true; 3]);
+    let worker = McpServer::with_bridge(
+        project.clone(),
+        project.out.clone(),
+        vec!["compile".into()],
+        true,
+        BridgeFlags::default(),
+    );
+    assert_eq!(takes(&worker), [false; 3]);
+
+    let said = json!({"statement": "A Cart is kept.", "entities": []});
+    let none = refused("upsert_requirement", said.clone());
+    assert!(
+        none.contains("`decision` in the user's own words"),
+        "{none}"
+    );
+    let mut misplaced = said.clone();
+    misplaced["provenance"] = json!({"decision": {"by": "the owner", "text": "Keep it."}});
+    let misplaced = refused("upsert_requirement", misplaced);
+    assert!(misplaced.contains("goes into `decision`"), "{misplaced}");
+
+    call(&server, "begin_goals", json!({}));
+    let mut decided = said;
+    decided["decision"] = json!("Keep it.");
+    let batch = refused("upsert_requirement", decided.clone());
+    assert!(
+        batch.contains("human-only") && batch.contains("edit_graph"),
+        "{batch}"
+    );
+    let beside = json!({"edits": [{"tool": "upsert_requirement", "arguments": decided}]});
+    let reply = call(&server, "edit_graph", beside);
+    assert_eq!(reply["committed"], true, "{reply}");
+    assert!(server.open.lock().unwrap().is_some());
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 #[test]
 fn independent_transaction_leaves_the_batch_open_to_rebase() {
     let (dir, project, server) = fixture("chat-graph-independent");

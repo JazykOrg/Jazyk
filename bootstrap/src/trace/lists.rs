@@ -151,7 +151,7 @@ fn list(at: &At, args: &Value, paged: bool) -> Result<Value, Refusal> {
     let mut v = json!({
         "change": world.change_line(),
         "counts": counts(&items),
-        "items": shown.iter().map(|i| world.show(i)).collect::<Vec<_>>(),
+        "items": world.show_all(shown.iter().copied()),
     });
     if !milder.is_empty() {
         v["milder"] = json!(milder.len());

@@ -470,6 +470,11 @@ impl World {
             &listing,
             &change,
         );
+        // Mirrors docs/compiler/trace.md#compiling-the-change.
+        if let (None, Some(base)) = (&change.records, &change.diff.commit) {
+            let wrote = baseline.as_ref().and_then(|b| b.wrote.get(base));
+            change.written.extend(wrote.into_iter().flatten().cloned());
+        }
         #[cfg(not(target_arch = "wasm32"))]
         if at.base.is_none() && !sources.is_empty() {
             let text = change::from_git::waiting(&asked, &change.diff, is_doc, is_source);

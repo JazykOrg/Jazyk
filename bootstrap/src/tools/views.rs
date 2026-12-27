@@ -539,22 +539,14 @@ impl ToolSession {
 
 impl ToolSession {
     fn diagram_human_decision(&self, args: &Value) -> Result<Option<Provenance>, ToolError> {
-        let Some(decision) = Self::opt_str(args, "decision") else {
-            return Ok(None);
-        };
-        if self.scope.serving != "chat" {
-            return Err(ToolError::new(
-                "human-only",
-                "A human decision is available only in writable chat".into(),
-            ));
-        }
-        if args.get("section").is_some() {
+        let decided = self.decided(args)?;
+        if decided.is_some() && args.get("section").is_some() {
             return Err(ToolError::new(
                 "provenance-required",
                 "A diagram has one provenance source".into(),
             ));
         }
-        Ok(Some(self.decree(Some(decision))))
+        Ok(decided)
     }
     // The graph the authored fields of a diagram are checked against. A conversational
     // edit may name nodes that do not exist, so each one stands in as an empty node.

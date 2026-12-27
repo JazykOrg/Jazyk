@@ -18,7 +18,8 @@ Each goal is one section that an edit changed. `New` names the sentences the gra
 - `transition` says that the sentence puts an entity into a state: `subject`, `from`, `to`, and a stated `trigger` and `guard`. State machines come from it. The state before can stand in another sentence, e.g. the one that creates the entity. When no sentence tells it, leave the transition out.
 - A typed property or a value goes into the `attributes` of its entity, beside the requirement. The entity also takes the `stereotype` and the `parent` that the text states, e.g. `actor` for a person who uses the product.
 - An entity exists only for what a statement is about. "The system" is the product, not the topic of the page. "It" and the page's own noun are the `primarySubject`, where a goal names one.
-- A new entity can come in the same call, and the call can use its name in place of an ID. When its name is that of another entity and a word like module or service, give it a `note` that says how the two differ.
+<!-- An agent left the quote of a new entity out, and the four requirements about it waited for it (plans/sidecar-compilation.md, round 27). -->
+- A new entity goes into the `entities` of the same entry, with its `name` and the sentence that names it as `quote`. The call can use the name in place of an ID. When its name is that of another entity and a word like module or service, give it a `note` that says how the two differ.
 - Record what the sentences say, also when two sections disagree.
 
 When a sentence is hard to record, `load_skill` with `extraction` brings the whole method.
@@ -56,19 +57,22 @@ E.g. a whole batch in one call of `done`:
 ```json
 {"summary": "read the new text about holds", "edits": [
   {"section": "docs/orders.md#/orders/holds",
+   "entities": [{"name": "Order desk", "stereotype": "actor", "quote": "The order desk releases a held order."}],
    "requirements": [
     {"statement": "A customer can put an open order on hold.", "quote": "Customers can put an open order on hold.", "entities": ["ent:customer", "ent:order"],
      "edges": [{"a": "ent:customer", "b": "ent:order", "type": "association"}],
      "transition": {"subject": "ent:order", "from": "open", "to": "on hold"}},
-    {"statement": "An order is held for at most 14 days.", "quote": "Nobody holds an order for longer than 14 days.", "entities": ["ent:order"]}],
-   "justification": "Both new sentences are requirements."}
+    {"statement": "An order is held for at most 14 days.", "quote": "Nobody holds an order for longer than 14 days.", "entities": ["ent:order"]},
+    {"statement": "The order desk releases a held order.", "quote": "The order desk releases a held order.", "entities": ["Order desk", "ent:order"],
+     "transition": {"subject": "ent:order", "from": "on hold", "to": "open"}}],
+   "justification": "All three new sentences are requirements."}
 ]}
 ```
 
 <!-- mark -->
 ### The mark
 
-Each section that is read whole gets one mark: `coverage` in its entry, or `set_coverage`. It is `covered` when a requirement or a criterion quotes the section. Only a text that states nothing is `non-normative`, e.g. one that leads to the sections below it, with a `note` that says what it is for. "It states a fact, not a requirement" is no such note.
+Each section that is read whole gets one mark: `coverage` in its entry, or `set_coverage`. It is `covered` when a requirement or a criterion quotes the section. Only a text that states nothing is `non-normative`, e.g. one that leads to the sections below it, or a glossary that says it sets no rules. It brings no entity either, and its `note` says what it is for. "It states a fact, not a requirement" is no such note.
 
 The gate holds when the section has its mark, every `stale` line is settled, every quote stands in its section, and every new sentence is accounted for: by a quote you send, or by the `note` of the mark, which repeats the sentence and says why it states nothing.
 
@@ -77,12 +81,15 @@ E.g. a whole batch in one call of `done`:
 ```json
 {"summary": "read the new text about holds", "edits": [
   {"section": "docs/orders.md#/orders/holds",
+   "entities": [{"name": "Order desk", "stereotype": "actor", "quote": "The order desk releases a held order."}],
    "requirements": [
     {"statement": "A customer can put an open order on hold.", "quote": "Customers can put an open order on hold.", "entities": ["ent:customer", "ent:order"],
      "edges": [{"a": "ent:customer", "b": "ent:order", "type": "association"}],
      "transition": {"subject": "ent:order", "from": "open", "to": "on hold"}},
-    {"statement": "An order is held for at most 14 days.", "quote": "Nobody holds an order for longer than 14 days.", "entities": ["ent:order"]}],
-   "coverage": "covered", "justification": "Both new sentences are requirements."},
+    {"statement": "An order is held for at most 14 days.", "quote": "Nobody holds an order for longer than 14 days.", "entities": ["ent:order"]},
+    {"statement": "The order desk releases a held order.", "quote": "The order desk releases a held order.", "entities": ["Order desk", "ent:order"],
+     "transition": {"subject": "ent:order", "from": "on hold", "to": "open"}}],
+   "coverage": "covered", "justification": "All three new sentences are requirements."},
   {"tool": "update_requirement", "arguments": {"id": "req:orders-6", "section": "docs/orders.md#/orders/holds", "quote": "A held order is not billed."}}
 ]}
 ```

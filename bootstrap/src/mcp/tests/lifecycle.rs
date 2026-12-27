@@ -454,6 +454,74 @@ fn a_request_ends_with_the_text_it_asked_for() {
     }
 }
 
+// It has not ended while another batch here holds a part of it, and what failed is named.
+// Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+#[test]
+fn a_request_that_is_not_read_to_its_end_says_so() {
+    for fails in [false, true] {
+        let dir = bare_dir(&format!("request-left-{fails}"));
+        for name in ["a", "b", "c"] {
+            let text = format!("# {name}\n\nNavigation index.\n");
+            crate::vfs::write(dir.join(format!("docs/{name}.md")), text).unwrap();
+        }
+        // All of them are roots, so none waits for another one.
+        let config = dir.join(".jazyk/jazyk.toml");
+        let text = crate::vfs::read_to_string(&config).unwrap();
+        let text = text.replace("roots = []", "roots = [\"docs/*.md\"]");
+        crate::vfs::write(&config, text).unwrap();
+        let project = crate::document_sets::Workspace::load(&dir)
+            .unwrap()
+            .resolve(Some("ds_main"))
+            .unwrap();
+        let out = project.out.clone();
+        crate::control::release(&project, &out, Some("compile"));
+        let mut control = crate::control::Control::load(&project, &out);
+        control.released.compile.remove("docs/a.md");
+        control.save(&out);
+        let server = McpServer::new(project, out, vec!["compile".into()], true);
+        let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+        let begin = |section: &str| {
+            let goal = format!("g:reconcile-section:{section}");
+            let opened = call("begin_goals", json!({"goals": [goal]}));
+            assert_eq!(opened["goals"].as_array().unwrap().len(), 1, "{opened}");
+            assert_eq!(opened["goals"][0]["target"], section, "{opened}");
+            opened["batch"].clone()
+        };
+        let read = |batch: &Value, section: &str| {
+            let mark = json!({"batch": batch, "section": section, "state": "non-normative",
+                "note": "Navigation."});
+            call("set_coverage", mark);
+            let why = "The section is a navigation index and is marked non-normative.";
+            let goal = format!("g:reconcile-section:{section}");
+            let done = json!({"batch": batch, "summary": "Read it.",
+                "goals": [{"goal": goal, "justification": why}]});
+            call("done", done)["next"]["note"]
+                .as_str()
+                .unwrap()
+                .to_string()
+        };
+        let b = begin("docs/b.md#/b");
+        if fails {
+            let why = json!({"batch": b, "goal": "g:reconcile-section:docs/b.md#/b",
+                "reason": "The index names a page that nobody wrote."});
+            call("mark_goal_failed", why);
+            call("done", json!({"batch": b, "summary": "It failed."}));
+        }
+        let c = begin("docs/c.md#/c");
+        let next = read(&c, "docs/c.md#/c");
+        if fails {
+            let except = "is read, except docs/b.md#/b, whose goal failed. 1 other";
+            assert!(next.contains(except), "{next}");
+        } else {
+            let open = format!("is open in this session, in {}.", b.as_str().unwrap());
+            assert!(next.contains(&open), "{next}");
+            let next = read(&b, "docs/b.md#/b");
+            assert!(next.contains("is read. 1 other"), "{next}");
+        }
+        crate::vfs::remove_dir_all(dir).unwrap();
+    }
+}
+
 // A request only says who wants the work, so taking it back stops no batch that reads.
 // Mirrors docs/compiler/control-plane.md#compiling-needs-no-approval.
 #[test]
@@ -1661,6 +1729,13 @@ fn a_conversation_reads_the_contract_once_per_opening() {
     let next = v["began"]["instructions"].as_str();
     let next = next.unwrap_or_else(|| panic!("no next batch: {v}"));
     assert!(next.contains(earlier), "{next}");
+    // Whoever asks for the opening again has lost what came earlier too.
+    let v = call("begin_goals", json!({"batch": v["began"]["batch"]}));
+    let whole = v["instructions"].as_str().unwrap();
+    assert!(
+        !whole.contains(earlier) && whole.contains("### New sentences"),
+        "{whole}"
+    );
     call("abandon_goals", json!({"reason": "test"}));
     let v = call("begin_goals", json!({}));
     let again = v["instructions"].as_str().unwrap();
@@ -1718,7 +1793,7 @@ fn the_replies_of_a_conversation_leave_the_backlog_out() {
     assert_eq!(done["verdict"], "converged", "{done}");
     let next = done["next"].as_str().unwrap();
     assert!(
-        next.contains("needs nothing more here; what judges the graph"),
+        next.contains("needs nothing more here; a search for contradictions"),
         "{next}"
     );
     for field in [
@@ -1765,7 +1840,8 @@ fn the_writes_that_name_a_refused_entity_wait_for_it() {
     ]});
     let v = super::follow_ups::refused(&server, "done", batch);
     let why = v["error"]["message"].as_str().unwrap();
-    assert!(why.contains("Refused writes: 2, staged: 4."), "{why}");
+    let counts = "Refused writes: 2, staged: 4, kept until the entity they name is there: 2.";
+    assert!(why.contains(counts), "{why}");
     let rejected = v["staged"]["rejected"].as_array().unwrap();
     assert_eq!(rejected.len(), 2, "{v}");
     assert_eq!(rejected[0]["error"]["rule"], "near-duplicate", "{v}");
@@ -1808,6 +1884,34 @@ fn the_writes_that_name_a_refused_entity_wait_for_it() {
     assert_eq!(graph.requirements.len(), 3, "{v}");
     let module = &graph.entities["ent:shopping-cart-module"];
     assert!(module.distinct_from.contains_key("ent:shopping-cart"));
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// An entity of a section's entry needs no quote: the section's sentence that names it is
+// found, also in a list and in a table.
+// Mirrors docs/compiler/tools.md#an-entry-for-a-section.
+#[test]
+fn an_entity_of_an_entry_finds_its_own_quote() {
+    let text = "# Shop\n\nThe shop has these parts:\n\n- a Shelf for each kind of article\n\n| part | use |\n| --- | --- |\n| Till | takes the money |\n";
+    let (dir, project, server) = served("own-quote", &[("docs/shop.md", text)], &TALK);
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    call("begin_goals", json!({}));
+    let stated = json!([
+        {"statement": "The shop has a Shelf for each kind of article.",
+         "quote": "a Shelf for each kind of article", "entities": ["Shelf"]},
+        {"statement": "The Till takes the money.", "quote": "takes the money", "entities": ["Till"]}]);
+    let entry = json!({"section": "docs/shop.md#/shop", "coverage": "covered",
+        "entities": [{"name": "Shelf"}, {"name": "Till"}], "requirements": stated,
+        "justification": "Both parts are recorded."});
+    let v = call(
+        "done",
+        json!({"summary": "read the shop", "edits": [entry]}),
+    );
+    assert_eq!(v["committed"], true, "{v}");
+    let graph = Store::load(&project.out).graph;
+    let quote = |id: &str| graph.entities[id].mentions[0].quote.clone();
+    assert_eq!(quote("ent:shelf"), "a Shelf for each kind of article");
+    assert!(quote("ent:till").contains("Till"), "{}", quote("ent:till"));
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
@@ -1937,6 +2041,18 @@ fn an_open_batch_gives_its_opening_again() {
     assert_eq!(again["instructions"], first["instructions"], "{again}");
     let note = again["note"].as_str().unwrap();
     assert!(note.contains("with 1 staged write"), "{note}");
+    // The longer form names the tools and the project too.
+    let long = call(
+        "begin_goals",
+        json!({"batch": first["batch"], "full": true}),
+    );
+    assert!(first.get("writeTools").is_none() && long["writeTools"].is_array());
+    let text = long["instructions"].as_str().unwrap();
+    assert!(
+        text.contains("## Project") && text.contains(SHEET),
+        "{text}"
+    );
+    assert_eq!(long["note"], again["note"]);
     let v = call("stage", json!({"edits": [links_edits()[1].clone()]}));
     assert_eq!(v["waiting"], Value::Null, "{v}");
     let known = v["results"][0]["requirements"].as_array().unwrap();

@@ -28,7 +28,8 @@ The service owns project scheduling and snapshot persistence.
   both files, so the human's text survives for repair.
 - `released.compile`: a map of document to the content hash that somebody
   [asked to have read](#compiling-needs-no-approval). `released.sections`: the same for a part of a
-  document, a map of a section reference to the hash of its text. `released.generate`: the graph
+  document, a map of a section reference to the hash of its text. The blank lines at the end of a
+  section do not count, so a new section below it changes nothing. `released.generate`: the graph
   generation number approved for generation and [binding](../consumers/bind.md).
   `released.decompile`: the list of scopes approved for
   [decompilation](../consumers/decompile.md#triggering).
@@ -61,8 +62,9 @@ wakes nobody until somebody asks for it.
 A compile release is that request. It is for a person who wants an attached agent to do the work
 now. It maps each document to its current content hash in `released.compile`, or, with a
 [selection](./compilation.md#selected-builds), the selected sections to theirs in
-`released.sections`, and every watcher wakes on it. Text that changes afterwards is a new change
-that nobody asked for yet. An agent that wakes for the request
+`released.sections`, and every watcher wakes on it. A request for a section also asks for the
+[placement](./goals/place-anchors.md) that the section waits for. Text that changes afterwards is
+a new change that nobody asked for yet. An agent that wakes for the request
 [reads what was asked for first](../frontends/mcp.md#the-control-plane-over-mcp) and is told when
 that is done. A dual write carries the request with it: when `released.compile` maps
 the document to its hash before the write, the write maps it to the hash after, since the commit

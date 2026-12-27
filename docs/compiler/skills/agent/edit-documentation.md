@@ -77,7 +77,9 @@ Use for prose, requirements, criteria, and intended behavior changes.
   chat. No build goal is needed. Use `edit_graph` for related
   mutations that must commit together or for an edit independent of an open batch.
   Supply derived provenance for model judgment. Use `decision` only to record an
-  explicit human choice.
+  explicit human choice. When the user decided something and wants it in no document,
+  `upsert_requirement`, `upsert_entity`, or `upsert_criterion` with `decision` in place of
+  a quote records it in one call.
 - `delete_requirement` and `delete_entity` leave the documents as they are.
   `retract_requirement` removes the sentence too. `merge_entities` and
   `merge_requirements` keep one of two and redirect the other.

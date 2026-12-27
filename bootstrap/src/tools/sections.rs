@@ -47,6 +47,13 @@ pub fn section_writes(entry: &Value) -> Result<Vec<SectionWrite>, String> {
     let mut writes = Vec::new();
     for (at, mut arguments) in items(entry, "entities") {
         move_quote(&mut arguments, "mention", section);
+        // Without a quote, the sentence of the section that names the entity is found.
+        if let Some(fields) = arguments.as_object_mut() {
+            let origins = ["mention", "provenance", "decision"];
+            if !origins.iter().any(|origin| fields.contains_key(*origin)) {
+                fields.insert("mention".into(), json!({"section": section}));
+            }
+        }
         let attributes = arguments
             .get_mut("attributes")
             .and_then(Value::as_array_mut);

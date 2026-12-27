@@ -62,9 +62,12 @@ makes zero LLM calls.
   build parks the goal ([parked and failed](./reconciler.md#parked-and-failed)), so one
   goal never spends the build cap.
 - Text saved while the build runs. In `manual` mode the build leaves it to the next one,
-  because [nobody asked for it](./control-plane.md#compiling-needs-no-approval) yet, and says how
-  many sections that are. A document can be half written at that moment. The sections of the
-  document that did not change are still read. In `auto` mode the running build takes it in.
+  because [nobody asked for it](./control-plane.md#compiling-needs-no-approval) yet, and names the
+  documents. A document can be half written at that moment. The sections of the
+  document that did not change are still read. When the new text leaves
+  [anchors to place](./goals/place-anchors.md), the whole document waits for the next build,
+  because its sections are read once the anchors have a place. In `auto` mode the running build
+  takes it in.
 - The tail. When no goal is ready or a budget is spent, the [checks](#checks) run, the
   [requirements documents](../consumers/docsgen.md) regenerate, and the
   [verdict](#convergence) lands in `local/build.yaml`. The tail needs no model.

@@ -326,12 +326,15 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
     note_suggestions(&world, &mut books, &suggested, dry);
 
     let written = books.links.keys().chain(books.mappings.keys());
-    world.change.written = written.map(|(_, id)| id.clone()).chain(filed).collect();
+    let written: BTreeSet<String> = written.map(|(_, id)| id.clone()).collect();
+    world.change.written.extend(written.iter().cloned());
+    world.change.written.extend(filed);
     books.keep_around(&mut world);
     let touched = !books.links.is_empty() || !books.mappings.is_empty();
     if touched && !dry {
         books.write(&world)?;
         settle_in(&world);
+        world.remember_written(written)?;
     }
     let all = world.report();
     if !dry && !asks_nothing {
@@ -373,7 +376,10 @@ pub fn sync(at: &At, args: &Value, record: RecordFacts) -> Result<Value, Refusal
         .copied()
         .filter(|i| i.f.kind != "code-changed")
         .collect();
-    v["followUps"] = world.digest(&asking);
+    // What was open before the change is only counted: it came back with every reply.
+    let news: Vec<&Item> = asking.iter().copied().filter(|i| !i.before).collect();
+    v["followUps"] = world.digest(&news);
+    v["followUps"]["counts"] = super::report::counts(&asking);
     super::lists::note_answers(&all, &mut v);
     if let Some(unread) = world.unread(at) {
         v["unread"] = unread;
@@ -1649,6 +1655,23 @@ impl World {
         kept.unread = self.unread_text();
         kept.save(&self.local_dir())?;
         self.baseline = Some(kept);
+        Ok(())
+    }
+
+    // Keep the links that a call wrote where git does not hold them, so that a later call of the
+    // same change knows them. Mirrors docs/compiler/trace.md#compiling-the-change.
+    fn remember_written(&mut self, written: BTreeSet<String>) -> Result<(), Refusal> {
+        let (None, Some(base)) = (&self.change.records, &self.change.diff.commit) else {
+            return Ok(());
+        };
+        let mut baseline = self.baseline.clone().unwrap_or_default();
+        baseline.wrote.retain(|commit, _| commit == base);
+        let known = baseline.wrote.entry(base.clone()).or_default();
+        known.extend(written);
+        baseline
+            .save(&self.local_dir())
+            .map_err(|m| Refusal::new("not-recorded", m))?;
+        self.baseline = Some(baseline);
         Ok(())
     }
 

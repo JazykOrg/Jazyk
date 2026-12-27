@@ -17,6 +17,32 @@ fn goal_claim_parameters() -> Value {
     )
 }
 
+fn decision_schema() -> Value {
+    json!({"type": "string", "description": "The explicit human decision being recorded. Never use for model inference."})
+}
+
+/// The write tools that record a new fact from the decision of a person, and take it in a
+/// conversation only. A session of a build has no person to hear.
+/// Mirrors docs/compiler/tools.md#a-decision-no-document-states.
+const DECIDED_TOOLS: [&str; 3] = ["upsert_entity", "upsert_requirement", "upsert_criterion"];
+
+/// The listing of a graph write tool in a conversation: its description says when the call
+/// commits, and a tool that records a new fact takes `decision`. Listing it again changes
+/// nothing.
+pub(crate) fn for_conversation(tool: &mut Value) {
+    let name = tool["name"].as_str().unwrap_or_default();
+    if !GRAPH_WRITE_TOOLS.contains(&name) {
+        return;
+    }
+    if DECIDED_TOOLS.contains(&name) {
+        tool["inputSchema"]["properties"]["decision"] = decision_schema();
+    }
+    let description = tool["description"].as_str().unwrap_or_default();
+    if !description.contains(CHAT_GRAPH_DESCRIPTION) {
+        tool["description"] = json!(format!("{description} {CHAT_GRAPH_DESCRIPTION}"));
+    }
+}
+
 pub(crate) fn done_parameters(begin_next: bool) -> Value {
     let mut properties = json!({
         "summary": {"type": "string"},
@@ -226,7 +252,7 @@ pub fn catalog() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "delete_requirement",
-            description: "Delete a requirement and its criteria. A criterion, a view, or a derived fact that still names it comes back as a follow-up in a conversation.",
+            description: "Delete a requirement and its criteria, with a reason. A criterion, a view, or a derived fact that still names it comes back as a follow-up in a conversation.",
             parameters: obj(json!({"id": {"type": "string"}, "reason": {"type": "string"}}), &["id", "reason"]),
         },
         ToolDef {
@@ -270,7 +296,7 @@ pub fn catalog() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "delete_criterion",
-            description: "Delete a criterion the documents no longer support.",
+            description: "Delete a criterion the documents no longer support, with a reason.",
             parameters: obj(json!({"id": {"type": "string"}, "reason": {"type": "string"}}), &["id", "reason"]),
         },
         ToolDef {
@@ -394,7 +420,7 @@ pub fn catalog() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "delete_view",
-            description: "Delete an authored diagram without deleting its semantic facts.",
+            description: "Delete an authored diagram, with a reason, without deleting its semantic facts.",
             parameters: obj(json!({"id": {"type": "string"}, "reason": {"type": "string"}}), &["id", "reason"]),
         },
         ToolDef {
@@ -413,7 +439,7 @@ pub fn catalog() -> Vec<ToolDef> {
                     "note": {"type": "string"},
                     "source": {"type":"object", "required":["doc","section","quote"],"properties":{"doc":{"type":"string"},"section":{"type":"string"},"quote":{"type":"string"}}},
                     "provenance": derived_schema(),
-                    "decision": {"type": "string", "description": "The explicit human decision being recorded. Never use for model inference."}
+                    "decision": decision_schema()
                 }),
                 &["id", "field", "value"],
             ),
@@ -887,7 +913,7 @@ pub const VIEW_TOOLS: [&str; 3] = ["upsert_view", "update_view", "delete_view"];
 // See docs/compiler/tools.md#chat-tools.
 pub const CHAT_TOOLS: [&str; 1] = ["edit_fact"];
 
-pub const CHAT_GRAPH_DESCRIPTION: &str = "In writable chat, commits directly without a build goal or release when no batch is open. Within a batch, stages under its goal scope. Use edit_graph for related atomic edits or a separate request independent of that batch.";
+const CHAT_GRAPH_DESCRIPTION: &str = "In writable chat, commits directly without a build goal or release when no batch is open. Within a batch, stages under its goal scope. Use edit_graph for related atomic edits or a separate request independent of that batch.";
 
 // The judged rules a session may file. Mirrors docs/compiler/model/diagnostic.md#rules-catalog.
 pub const REVIEW_RULES: [&str; 9] = [

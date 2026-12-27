@@ -137,6 +137,10 @@ pub fn trace(at: &At, args: &Value) -> Result<Value, Refusal> {
     let files = asked.files.get(f..f_end).unwrap_or_default().to_vec();
 
     let mut v = json!({"change": world.change_line()});
+    // The notes about the change are for somebody who works on it.
+    if !asked.of_change {
+        v["change"].as_object_mut().map(|line| line.remove("note"));
+    }
     if let Some(topic) = &asked.topic {
         if asked.sections.is_empty() && asked.components.is_empty() {
             v["note"] = json!(TEXT.fill("matches-nothing", &[("query", query)]));

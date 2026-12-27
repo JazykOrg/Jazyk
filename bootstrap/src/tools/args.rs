@@ -137,9 +137,9 @@ pub(super) fn own_names(tool: &str, args: &mut Value) {
     }
 }
 
-// A fact that arrives with its quote and a derivation both keeps the quote: the one
-// provenance of a stated fact is the sentence that states it. The derivation is
-// dropped and the reply says so. Mirrors docs/compiler/tools.md#validation-and-errors.
+// A fact that arrives with its quote and a derivation or a decision keeps the quote: the
+// one provenance of a stated fact is the sentence that states it. The other is dropped and
+// the reply says so. Mirrors docs/compiler/tools.md#validation-and-errors.
 pub(super) fn prefer_quote(name: &str, args: &mut Value) -> Option<String> {
     let quoted = match name {
         "upsert_entity" => args.get("mention").is_some(),
@@ -148,10 +148,13 @@ pub(super) fn prefer_quote(name: &str, args: &mut Value) -> Option<String> {
         }
         _ => false,
     };
-    if !quoted || args.get("provenance").is_none() {
+    if !quoted {
         return None;
     }
-    args.as_object_mut()?.remove("provenance");
+    let args = args.as_object_mut()?;
+    let beside = [("provenance", "a derivation"), ("decision", "a decision")];
+    let given = beside.map(|(field, origin)| args.remove(field).map(|_| (field, origin)));
+    let (field, origin) = given.into_iter().flatten().next()?;
     let what = if name == "upsert_entity" {
         "the mention"
     } else {
@@ -162,7 +165,7 @@ pub(super) fn prefer_quote(name: &str, args: &mut Value) -> Option<String> {
             env!("OUT_DIR"),
             "/payloads/goals/prompts/inline/tools-args/provenance-dropped-the-call-carried-and-a-0cc94.md"
         )),
-        what
+        what, origin, field
     ))
 }
 
@@ -529,9 +532,28 @@ impl ToolSession {
         Err(ToolError::new("bad-args", repair.into()))
     }
 
+    // In a conversation the decision of a person has an argument of its own.
+    // Mirrors docs/compiler/tools.md#a-decision-no-document-states.
+    pub(super) fn takes_derivations(&self, provenance: &Value) -> Result<(), ToolError> {
+        let derived = provenance["derived"].is_object() && !provenance["decree"].is_object();
+        if derived || self.scope.serving != "chat" {
+            return Ok(());
+        }
+        Err(ToolError::new(
+            "bad-provenance",
+            include_str!(concat!(
+                env!("OUT_DIR"),
+                "/payloads/goals/prompts/inline/tools-args/a-decision-goes-beside-the-statement.md"
+            ))
+            .trim()
+            .into(),
+        ))
+    }
+
     // Parse a provenance argument a session may stage: a derivation naming live nodes
     // with its reasoning. A decree is refused: only a human path stages one.
     pub(super) fn parse_derived(&self, v: &Value) -> Result<Provenance, ToolError> {
+        self.takes_derivations(v)?;
         if v["decree"].is_object() {
             return Err(ToolError::new(
                 "bad-provenance",

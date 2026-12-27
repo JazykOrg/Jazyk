@@ -180,7 +180,7 @@ fn as_written(proj: &Project, out: &Path) -> crate::store::Store {
 pub(crate) fn ask_for_sections(released: &mut Released, store: &crate::store::Store) {
     let sections = store.docs.iter().flat_map(|(doc, rec)| {
         let sections = rec.sections.iter();
-        sections.map(move |(section, text)| (format!("{doc}#{section}"), text.hash.clone()))
+        sections.map(move |(section, text)| (format!("{doc}#{section}"), section_hash(text)))
     });
     released.sections.extend(sections);
 }
@@ -211,10 +211,9 @@ fn ask_for_part(
     store: &crate::store::Store,
     items: &[crate::selection::Item],
 ) {
-    let hash = |target: &str| text_hash(store, target).map(str::to_string);
     released
         .sections
-        .retain(|target, asked| hash(target).as_ref() == Some(asked));
+        .retain(|target, asked| text_hash(store, target).as_ref() == Some(asked));
     let whole = |doc: &str| {
         let mut wholes = items.iter().filter(|item| item.is_whole());
         wholes.any(|item| crate::selection::under(doc, &item.path))
@@ -230,29 +229,35 @@ fn ask_for_part(
         // A block is read with the section that holds it.
         let read =
             section.is_empty() || crate::goals::owning_section(store, doc, section) == section;
-        if let Some(text) = hash(target).filter(|_| read && !whole(doc)) {
+        if let Some(text) = text_hash(store, target).filter(|_| read && !whole(doc)) {
             released.sections.insert(target.clone(), text);
         }
     }
 }
 
 // The hash of what a goal reads: a section's text, or a document's.
-fn text_hash<'a>(store: &'a crate::store::Store, target: &str) -> Option<&'a str> {
+fn text_hash(store: &crate::store::Store, target: &str) -> Option<String> {
     let (doc, section) = target.split_once('#').unwrap_or((target, ""));
     let rec = store.docs.get(doc)?;
     match section {
-        "" => Some(&rec.content_hash),
-        section => Some(&rec.sections.get(section)?.hash),
+        "" => Some(rec.content_hash.clone()),
+        section => rec.sections.get(section).map(section_hash),
     }
+}
+
+// A new section below another one leaves a blank line at its end, and that is no other text.
+// Mirrors docs/compiler/control-plane.md#modes-and-releases.
+fn section_hash(section: &crate::model::Section) -> String {
+    crate::model::hash_hex(section.raw.trim_end())
 }
 
 // Whether a compile release covers the text a goal reads, as a store holds it.
 // Mirrors docs/compiler/control-plane.md#modes-and-releases.
 pub fn covers(released: &Released, store: &crate::store::Store, doc: &str, target: &str) -> bool {
-    let whole = text_hash(store, doc).unwrap_or_default();
+    let whole = store.docs.get(doc).map(|rec| &rec.content_hash);
     let part = released.sections.get(target);
-    released.compile.get(doc).is_some_and(|text| text == whole)
-        || part.is_some_and(|text| text_hash(store, target) == Some(text))
+    (released.compile.get(doc)).is_some_and(|text| Some(text) == whole)
+        || part.is_some_and(|text| text_hash(store, target).as_ref() == Some(text))
 }
 
 // A dual write carries the compile release: a document or a section released at its text
@@ -274,8 +279,8 @@ pub fn carry_release(out: &Path, doc: &str, before: &str, after: &str) {
         let now = match target.split_once('#') {
             None if target == doc && *text == hash(before) => Some(hash(after)),
             Some((d, section)) if d == doc => (was.get(section))
-                .filter(|was| was.hash == *text)
-                .and_then(|_| Some(is.get(section)?.hash.clone())),
+                .filter(|was| section_hash(was) == *text)
+                .and_then(|_| is.get(section).map(section_hash)),
             _ => None,
         };
         if let Some(now) = now {
@@ -1321,6 +1326,9 @@ mod tests {
         let now = approve(Item::section(a, "/shop/two"));
         assert_eq!(now.sections.keys().collect::<Vec<_>>(), [a, two]);
         assert!(covered(a, two) && !covered(a, one));
+        write(page("Other.") + "\n## Three\n\nThree.\n");
+        assert!(covered(a, two), "a section came in below it");
+        write(page("Other."));
 
         // A write that takes its text into the graph carries the approval of what it changed.
         approve(Item::section(a, "/shop/one"));

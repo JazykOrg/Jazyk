@@ -111,6 +111,9 @@ impl Sample {
                 "commit.gpgsign=false",
                 "-c",
                 "core.hooksPath=/dev/null",
+                // A checkout on Windows would change every line otherwise.
+                "-c",
+                "core.autocrlf=false",
             ])
             .args(args)
             .output()

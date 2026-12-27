@@ -27,6 +27,93 @@ impl CheckpointBoard {
     }
 }
 
+// A batch as its opening says it.
+struct Opening<'a> {
+    batch: &'a str,
+    store: &'a Store,
+    goals: &'a [Goal],
+    loaded: &'a crate::context::LoadedSet,
+    block: &'a crate::session::ProjectBlock,
+    protocol: crate::session::Protocol,
+}
+
+impl Opening<'_> {
+    // The reply of `begin_goals`, without the texts that its agent has `seen`. A skill that it
+    // leaves to `load_skill` takes no place in `skills`.
+    // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+    fn reply(&self, skills: &mut crate::session::SkillState, seen: &Delivered) -> Value {
+        use crate::session::Protocol;
+        let Opening {
+            store,
+            goals,
+            loaded,
+            ..
+        } = *self;
+        let small = self.protocol == Protocol::SmallBatch;
+        let conversation = small || self.protocol == Protocol::Conversation;
+        let prompt = |skills: &crate::session::SkillState| {
+            crate::session::session_prompt_elided(
+                store,
+                goals,
+                loaded,
+                skills,
+                self.block,
+                seen,
+                self.protocol,
+            )
+        };
+        let mut instructions = prompt(skills);
+        // A first reply over the client's inline limit ships the skills as pointers.
+        const INLINE_LIMIT: usize = 45_000;
+        let inline_skills: Vec<String> = skills
+            .rendered_names()
+            .into_iter()
+            .filter(|n| !seen.skills.contains(n))
+            .collect();
+        if instructions.len() > INLINE_LIMIT && !inline_skills.is_empty() {
+            // An omitted payload has not entered this serving's model context.
+            for name in &inline_skills {
+                skills.forget(name);
+            }
+            instructions = format!(
+                include_str!(concat!(
+                    env!("OUT_DIR"),
+                    "/payloads/goals/prompts/inline/mcp-lifecycle/skills-not-inlined-the-reply-would-pass-cf6f3.md"
+                )),
+                inline_skills.join(", "),
+                prompt(skills)
+            );
+        }
+        // Where `instructions` hold the evidence, a row only names its goal.
+        let told = |goal: &Goal| small || (conversation && goal.kind == "place-anchors");
+        let rows = goals.iter().map(|goal| match told(goal) {
+            true => goal_row(goal),
+            false => opening_goal_row(goal, store),
+        });
+        let mut reply = json!({
+            "batch": self.batch,
+            "goals": rows.collect::<Vec<_>>(),
+            "instructions": instructions,
+        });
+        // The contract of a small batch names the ones it needs.
+        if !small {
+            let kinds = WorkScope::for_batch(self.batch, goals).kinds();
+            reply["writeTools"] = json!(write_tools(&kinds));
+        }
+        // The instructions of a conversation say the rest.
+        if !conversation {
+            let pinned: BTreeSet<String> = goals.iter().map(|g| g.target.clone()).collect();
+            let (index, chars) = (skills.index_line(), skills.rendered_chars());
+            reply["package"] = json!(loaded.render_status(&index, chars, &pinned));
+            reply["readTools"] = json!(crate::tools::READ_TOOLS);
+            reply["goalTools"] = json!(crate::tools::GOAL_TOOLS);
+            reply["finishTool"] = json!("done");
+            reply["next"] = json!(SERVING.get("begin-goals-next"));
+        }
+        reply
+    }
+}
+
 // The write tools of a batch: its goal kinds' toolset without the reads and the goal
 // tools.
 pub(super) fn write_tools(kinds: &[String]) -> Vec<&'static str> {
@@ -39,6 +126,14 @@ pub(super) fn write_tools(kinds: &[String]) -> Vec<&'static str> {
             && *t != crate::tools::SPEND_TOOL
     });
     tools
+}
+
+// Which batches are open here, and what ends them.
+pub(super) fn still_open(batches: &[String]) -> String {
+    match batches {
+        [batch] => SERVING.fill("open-batch", &[("batch", batch)]),
+        several => SERVING.fill("open-batches", &[("batches", &several.join(", "))]),
+    }
 }
 
 // The refusal of a write that no goal of the batch may make.
@@ -246,13 +341,9 @@ impl McpServer {
                 ));
             }
         }
-        match self.open_batches().as_slice() {
-            [] => {}
-            [batch] => v["openBatch"] = json!(SERVING.fill("open-batch", &[("batch", batch)])),
-            several => {
-                v["openBatch"] =
-                    json!(SERVING.fill("open-batches", &[("batches", &several.join(", "))]))
-            }
+        let batches = self.open_batches();
+        if !batches.is_empty() {
+            v["openBatch"] = json!(still_open(&batches));
         }
         v
     }
@@ -281,11 +372,20 @@ impl McpServer {
     }
 
     // The batches this serving has open, the active one and those put aside.
-    fn open_batches(&self) -> Vec<String> {
+    pub(super) fn open_batches(&self) -> Vec<String> {
         let mut ids: Vec<String> = self.parked.lock().unwrap().keys().cloned().collect();
         ids.extend(self.open.lock().unwrap().as_ref().map(|o| o.id.clone()));
         ids.sort();
         ids
+    }
+
+    // Those of them that hold some goal.
+    fn batches_with(&self, holds: impl Fn(&str) -> bool) -> Vec<String> {
+        let some = |o: &OpenBatch| o.goals.iter().any(|goal| holds(&goal.id));
+        let parked = self.parked.lock().unwrap();
+        let open = self.open.lock().unwrap();
+        let held = parked.values().chain(open.iter()).filter(|o| some(o));
+        held.map(|o| o.id.clone()).collect()
     }
 
     // Claim a goal batch: the named batch, the named goals when one batch holds them
@@ -408,7 +508,10 @@ impl McpServer {
                     "reviewScope is an exclusive selector; full may be a boolean",
                 );
             }
-        } else if let Some(again) = args["batch"].as_str().and_then(|id| self.opening_of(id)) {
+        } else if let Some(again) = args["batch"]
+            .as_str()
+            .and_then(|id| self.opening_of(id, args["full"] == true))
+        {
             return again;
         } else if let Some(o) = self.open.lock().unwrap().as_ref() {
             return json!({"error": {"rule": "batch-open", "message": format!(
@@ -709,40 +812,23 @@ impl McpServer {
             true => Delivered::default(),
             false => self.delivered.lock().unwrap().clone(),
         };
-        let mut instructions = crate::session::session_prompt_elided(
-            &store, &goals, &loaded, &skills, &pb, &seen, protocol,
-        );
-        // A first reply over the client's inline limit ships the skills as pointers
-        // (docs/frontends/mcp.md#compilation-over-mcp).
-        const INLINE_LIMIT: usize = 45_000;
-        let inline_skills: Vec<String> = skills
-            .rendered_names()
-            .into_iter()
-            .filter(|n| !seen.skills.contains(n))
-            .collect();
-        if instructions.len() > INLINE_LIMIT && !inline_skills.is_empty() {
-            // An omitted payload has not entered this serving's model context.
-            for name in &inline_skills {
-                skills.forget(name);
-            }
-            let body = crate::session::session_prompt_elided(
-                &store, &goals, &loaded, &skills, &pb, &seen, protocol,
-            );
-            instructions = format!(
-                include_str!(concat!(
-                    env!("OUT_DIR"),
-                    "/payloads/goals/prompts/inline/mcp-lifecycle/skills-not-inlined-the-reply-would-pass-cf6f3.md"
-                )),
-                inline_skills.join(", "),
-                body
-            );
-        }
+        let opening = Opening {
+            batch: &batch.id,
+            store: &store,
+            goals: &goals,
+            loaded: &loaded,
+            block: &pb,
+            protocol,
+        };
+        // An agent that asks for the opening again may have lost what this one leaves out.
+        let whole = (goes_on && !full && !self.bridge.packaged)
+            .then(|| opening.reply(&mut skills.clone(), &Delivered::default()));
+        let told = opening.reply(&mut skills, &seen);
         let delivered_skills = skills.rendered_names();
         let delivered_kinds = crate::session::contract_keys(&store, &goals, protocol);
         let contract = crate::session::Contract::of(&store, &goals, protocol);
         let scope = WorkScope::for_batch(&batch.id, &goals);
         let kinds = scope.kinds();
-        let write_tools = write_tools(&kinds);
         let mut reply = if self.bridge.packaged {
             // The bridge already delivered the contract as the session prompt.
             json!({
@@ -751,32 +837,7 @@ impl McpServer {
                 "note": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-lifecycle/changeset-open-stage-findings-with-the-write-a81e7.md")),
             })
         } else {
-            // Where `instructions` hold the evidence, a row only names its goal.
-            let told = |goal: &Goal| small || (conversation && goal.kind == "place-anchors");
-            let rows = goals.iter().map(|goal| match told(goal) {
-                true => goal_row(goal),
-                false => opening_goal_row(goal, &store),
-            });
-            let mut reply = json!({
-                "batch": batch.id,
-                "goals": rows.collect::<Vec<_>>(),
-                "instructions": instructions,
-            });
-            // The contract of a small batch names the ones it needs.
-            if !small {
-                reply["writeTools"] = json!(write_tools);
-            }
-            // The instructions of a conversation say the rest.
-            if !conversation {
-                let pinned: BTreeSet<String> = goals.iter().map(|g| g.target.clone()).collect();
-                let (index, chars) = (skills.index_line(), skills.rendered_chars());
-                reply["package"] = json!(loaded.render_status(&index, chars, &pinned));
-                reply["readTools"] = json!(crate::tools::READ_TOOLS);
-                reply["goalTools"] = json!(crate::tools::GOAL_TOOLS);
-                reply["finishTool"] = json!("done");
-                reply["next"] = json!(SERVING.get("begin-goals-next"));
-            }
-            reply
+            told
         };
         let mut session = ToolSession::new(store, scope, self.mutation_limit, self.context_budget);
         session.loaded = loaded;
@@ -799,7 +860,7 @@ impl McpServer {
             waiting: Vec::new(),
             rounds: 0,
             opening: match conversation {
-                true => reply.clone(),
+                true => whole.unwrap_or_else(|| reply.clone()),
                 false => Value::Null,
             },
         };
@@ -840,6 +901,9 @@ impl McpServer {
             reply["epoch"] = json!(record.receipt.epoch);
             reply["warnings"] = json!([]);
             reply["conflictNotices"] = json!([]);
+            if conversation {
+                opening.opening = reply.clone();
+            }
             opening.work = Some(record.receipt);
             self.work_heartbeat(&mut opening);
             self.note_opening(&opening.id);
@@ -861,9 +925,10 @@ impl McpServer {
         reply
     }
 
-    // The opening of a batch that is open here already, which becomes the active one.
+    // The opening of a batch that is open here already, which becomes the active one. In
+    // `full` a small batch gets the longer form.
     // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
-    fn opening_of(&self, id: &str) -> Option<Value> {
+    fn opening_of(&self, id: &str, full: bool) -> Option<Value> {
         let mut open = self.open.lock().unwrap();
         let mut parked = self.parked.lock().unwrap();
         if let Some(batch) = parked.remove(id) {
@@ -875,6 +940,23 @@ impl McpServer {
             .as_ref()
             .filter(|o| o.id == id && !o.opening.is_null())?;
         let mut again = batch.opening.clone();
+        let store = &batch.session.snapshot;
+        if full && crate::session::is_small(store, &batch.goals) {
+            let (loaded, mut skills) = crate::session::initial_loaded(store, &batch.goals);
+            let mode = crate::control::Control::load(&self.project, &self.out).compile;
+            let block = crate::session::ProjectBlock::compute(store, &batch.goals, &mode);
+            let mut block = block.with_lint(&self.project.linting);
+            block.batch = batch.id.clone();
+            let opening = Opening {
+                batch: &batch.id,
+                store,
+                goals: &batch.goals,
+                loaded: &loaded,
+                block: &block,
+                protocol: crate::session::Protocol::Conversation,
+            };
+            again = opening.reply(&mut skills, &Delivered::default());
+        }
         let staged = batch.session.staged.len().to_string();
         again["note"] = json!(SERVING.fill("batch-again", &[("staged", &staged)]));
         Some(again)
@@ -958,10 +1040,15 @@ impl McpServer {
             }
             if refused > 0 {
                 let claims_kept = o.session.keep_claims(&arguments["goals"]);
+                let kept = match o.waiting.len() {
+                    0 => String::new(),
+                    n => SERVING.fill("done-edits-kept", &[("count", &n.to_string())]),
+                };
                 *open = Some(o);
                 let fields = [
                     ("count", refused.to_string()),
                     ("staged", staged["accepted"].to_string()),
+                    ("waiting", kept),
                 ];
                 let fields = fields
                     .each_ref()
@@ -1248,9 +1335,24 @@ impl McpServer {
     // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
     fn request_read(&self, board: &crate::board::Board, asked: bool) -> Option<String> {
         let next = board.next_batch(&self.held_goals()).filter(|_| asked)?;
+        if !board.is_unasked(next) {
+            return None;
+        }
+        let requested = |goal: &str| board.is_requested(goal);
+        let held: Vec<String> = self.batches_with(requested);
+        if !held.is_empty() {
+            return Some(SERVING.fill("asked-text-open", &[("batches", &held.join(", "))]));
+        }
+        let except = match board.requests_failed.is_empty() {
+            true => String::new(),
+            false => {
+                let sections = board.requests_failed.join(", ");
+                SERVING.fill("asked-text-failed", &[("sections", &sections)])
+            }
+        };
         let count = board.unasked.len().to_string();
-        let told = || SERVING.fill("asked-text-read", &[("count", &count)]);
-        board.is_unasked(next).then(told)
+        let fields = [("except", except.as_str()), ("count", &count)];
+        Some(SERVING.fill("asked-text-read", &fields))
     }
 
     // What `done` says about the work after it.

@@ -35,12 +35,13 @@ use self::scope::each_once;
 
 pub(crate) use self::args::{call_args, normalize_args};
 pub use self::catalog::{
-    catalog, toolset, toolset_for_kinds, ToolDef, BIND_TOOLS, CHAT_GRAPH_DESCRIPTION, CHAT_TOOLS,
-    FEEDBACK_LIMIT, FEEDBACK_TOOL, FILE_TOOLS, GEN_TOOLS, GOAL_TOOLS, GRAPH_WRITE_TOOLS,
-    PAIR_SETTLE_TOOL, PAIR_VERDICTS, READ_TOOLS, REVIEW_RULES, SPEND_TOOL, VERIFY_TOOLS,
-    VIEW_TOOLS,
+    catalog, toolset, toolset_for_kinds, ToolDef, BIND_TOOLS, CHAT_TOOLS, FEEDBACK_LIMIT,
+    FEEDBACK_TOOL, FILE_TOOLS, GEN_TOOLS, GOAL_TOOLS, GRAPH_WRITE_TOOLS, PAIR_SETTLE_TOOL,
+    PAIR_VERDICTS, READ_TOOLS, REVIEW_RULES, SPEND_TOOL, VERIFY_TOOLS, VIEW_TOOLS,
 };
-pub(crate) use self::catalog::{done_parameters, prompt_schema, read_only, staged_edits};
+pub(crate) use self::catalog::{
+    done_parameters, for_conversation, prompt_schema, read_only, staged_edits,
+};
 pub(crate) use self::files::{edit_match_error, literal_edit};
 pub use self::scope::{harness_owned_rule, GoalOutcome, GoalScope, WorkScope};
 pub(crate) use self::sections::{is_section, section_writes, SectionWrite, SECTION_FIELDS};

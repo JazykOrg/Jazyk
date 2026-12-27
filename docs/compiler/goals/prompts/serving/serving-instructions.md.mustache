@@ -111,8 +111,11 @@ alias, and they go in as you sent them. With leaveOut: true the batch commits wi
 Commit without the writes that still wait for an entity.
 
 <!-- done-edits-refused -->
-Refused writes: {{{count}}}, staged: {{{staged}}}. Nothing was committed yet. Call done again with
-only the refused ones, repaired.
+Refused writes: {{{count}}}, staged: {{{staged}}}{{{waiting}}}. Nothing was committed yet. Call done
+again with only the refused ones, repaired.
+
+<!-- done-edits-kept -->
+, kept until the entity they name is there: {{{count}}}
 
 <!-- done-claims-kept -->
 The claims that are not named here are kept: send only what changes.
@@ -154,8 +157,7 @@ compilation converged
 the graph reflects the documents, and your edit needs nothing more here
 
 <!-- conversation-backlog -->
-what judges the graph, e.g. a search for contradictions, is work of its own: begin_goals goes on
-with it when the user asked for that
+a search for contradictions and other reviews wait. begin_goals opens them when the user asked for that
 
 <!-- derived-wait -->
 {{{count}}} derived fact(s) of this commit, e.g. a criterion or an entity that no document states, wait
@@ -266,12 +268,22 @@ batch {{{batch}}} is open in this session: finish it with done, or drop it with 
 <!-- open-batches -->
 batches {{{batches}}} are open in this session: name the one a call works on as `batch`
 
+<!-- unread-beside-batch -->
+<!-- An agent whose done was refused saw the next sync without `unread` and searched for what the graph held (plans/sidecar-compilation.md, round 27). -->
+the graph does not hold what this change wrote there. {{{open}}}
+
 <!-- batches-held -->
 Every goal that is ready is already open in this session, in {{{batches}}}. Finish that work with done, or drop it with abandon_goals.
 
 <!-- asked-text-read -->
-the text that somebody asked for is read. {{{count}}} other changed section(s) are not in the graph,
+the text that somebody asked for is read{{{except}}}. {{{count}}} other changed section(s) are not in the graph,
 and nobody asked for them. begin_goals opens them if your task is to read everything
+
+<!-- asked-text-failed -->
+, except {{{sections}}}, whose goal failed
+
+<!-- asked-text-open -->
+more text that somebody asked for is open in this session, in {{{batches}}}. Finish that next
 
 <!-- no-batch-ready -->
 no goal is ready; goals lists the board with blockedBy per goal

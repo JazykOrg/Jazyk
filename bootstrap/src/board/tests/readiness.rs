@@ -385,6 +385,42 @@ fn text_somebody_asked_for_waits_for_no_other_text() {
     assert!(now.is_ready(map), "{:?}", now.readiness[map]);
 }
 
+// Whoever asks for a section asks for what it waits for, also when the anchors of its document
+// lost their place after the request. Mirrors
+// docs/compiler/control-plane.md#compiling-needs-no-approval.
+#[test]
+fn a_request_for_a_section_takes_the_placement_along() {
+    let mut s = read_store();
+    edited(&mut s, "catalog.md#/catalog", 5);
+    let quote = "A product has a price.";
+    s.status.alignment.push(crate::model::DocAlignment {
+        doc: "catalog.md".into(),
+        changes: vec![],
+        proposals: vec![crate::model::AnchorProposal {
+            anchor: "ent:product".into(),
+            from: "catalog.md#/catalog".into(),
+            quote: quote.into(),
+            excerpt: quote.into(),
+            candidates: vec![],
+        }],
+    });
+    let pending = store::CHANGE_ALIGNMENT_PENDING;
+    record(&mut s, 5, pending, "catalog.md", "alignment", json!({}));
+    let placing = "g:place-anchors:catalog.md";
+    let mut control = Control {
+        compile: "manual".into(),
+        ..control_auto()
+    };
+    let now = Board::derive(&s, &project_for(&s), &control);
+    assert!(now.unasked.contains(CATALOG) && now.unasked.contains(placing));
+    let asked = &mut control.released;
+    crate::control::ask_for_sections(asked, &s);
+    asked.sections.retain(|at, _| at == "catalog.md#/catalog");
+    let now = Board::derive(&s, &project_for(&s), &control);
+    assert!(now.unasked.is_empty(), "{:?}", now.unasked);
+    assert!(now.is_ready(placing) && !now.is_ready(CATALOG));
+}
+
 // Mirrors docs/compiler/reconciler.md#link-levels.
 #[test]
 fn link_levels_order_a_first_extraction_only() {

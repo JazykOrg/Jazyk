@@ -95,6 +95,9 @@ pub struct Board {
     // ready as any other and wakes no watcher.
     // Mirrors docs/compiler/control-plane.md#compiling-needs-no-approval.
     pub unasked: BTreeSet<String>,
+    // The sections that somebody asked for in manual mode and whose goal failed.
+    // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
+    pub requests_failed: Vec<String>,
     // The workers with each goal open: information, never a block.
     // Mirrors docs/compiler/control-plane.md#workers-and-open-work.
     pub open_by: BTreeMap<String, Vec<String>>,

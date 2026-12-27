@@ -372,13 +372,20 @@ fn unattached(store: &Store, out: &mut Vec<FollowUp>) {
     }
 }
 
-// The facts a conversational edit deleted while a document still states them.
+// The facts a conversational edit deleted while a document still states them. A section that
+// states nothing on purpose, e.g. a glossary, keeps no fact.
 fn drifted(store: &Store, out: &mut Vec<FollowUp>) {
+    let states = |s: &&SourceRef| {
+        let doc = store.docs.get(&s.doc);
+        let mark = doc.and_then(|doc| doc.coverage.get(&s.section));
+        mark.is_none_or(|mark| mark.state != "non-normative")
+    };
     for (id, t) in &store.tombstones {
         if store.holds_node(id) {
             continue;
         }
-        let standing = store.standing_sources(t);
+        let mut standing = store.standing_sources(t);
+        standing.retain(states);
         let Some(first) = standing.first() else {
             continue;
         };
@@ -700,8 +707,9 @@ pub fn findings(store: &Store, integrity: &[FollowUp]) -> Vec<FollowUp> {
                 Some(_) if d.rule == crate::trace::QUESTION => {
                     TEXT.fill("question-do", &[("id", id)])
                 }
-                Some(p) => p.question.clone(),
-                None => d.reasoning.clone().unwrap_or_default(),
+                Some(p) => TEXT.fill("choice-do", &[("question", &p.question)]),
+                None if d.rule == "contradiction" => TEXT.get("contradiction-do").into(),
+                None => String::new(),
             };
             // A session that works on the reply right now needs no second hand.
             if let Some(reply) = d.answer.as_ref().filter(|a| a.status != "handling") {

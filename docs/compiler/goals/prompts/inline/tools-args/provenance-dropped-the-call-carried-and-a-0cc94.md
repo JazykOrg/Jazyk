@@ -6,4 +6,5 @@ workflow: >-
 used_by:
   - "bootstrap/src/tools/args.rs"
 ---
-provenance dropped: the call carried {} and a derivation; a fact the documents state keeps its quote as its one provenance, so send `provenance` only for what no sentence states
+<!-- {0} {1} {2}: the quote as the call gave it, the origin beside it, and the argument that holds that one. -->
+{2} dropped: the call carried {0} and {1}; a fact the documents state keeps its quote as its one provenance, so send `{2}` only for what no sentence states

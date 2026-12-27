@@ -22,21 +22,15 @@ impl ToolSession {
             ));
         }
         let has_source = Self::present(&args["section"]) || Self::present(&args["quote"]);
-        let has_derived = Self::present(&args["provenance"]);
-        if has_source == has_derived {
-            return Err(ToolError::new(
-                if has_source {
-                    "bad-provenance"
-                } else {
-                    "provenance-required"
-                },
-                include_str!(concat!(
-                    env!("OUT_DIR"),
-                    "/payloads/goals/prompts/inline/tools-requirements/a-criterion-enters-with-exactly-one-provenance-093c8.md"
-                ))
-                .into(),
-            ));
-        }
+        self.one_provenance(
+            has_source,
+            args,
+            include_str!(concat!(
+                env!("OUT_DIR"),
+                "/payloads/goals/prompts/inline/tools-requirements/a-criterion-enters-with-exactly-one-provenance-093c8.md"
+            )),
+        )?;
+        let decided = self.decided(args)?;
         if let Some(req_statement) = self.requirement_statement(&rid) {
             if crate::store::normalize_statement(&req_statement)
                 == crate::store::normalize_statement(&statement)
@@ -106,7 +100,11 @@ impl ToolSession {
                     stem,
                 ),
             }
+        } else if decided.is_some() {
+            let stem = req_doc.unwrap_or_else(|| "x".to_string());
+            (None, decided.clone(), stem)
         } else {
+            self.takes_derivations(&args["provenance"])?;
             let derived = &args["provenance"]["derived"];
             let reasoning = derived["reasoning"]
                 .as_str()
@@ -176,6 +174,16 @@ impl ToolSession {
             })
             .map(|(cid, _)| cid.clone());
         if let Some(cid) = existing {
+            if decided.is_some() {
+                let text = format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/tools-requirements/a-criterion-is-there-already.md"
+                    )),
+                    cid
+                );
+                self.advise("decision-kept-out", &text);
+            }
             self.stage(Op::CreateCriterion {
                 id: cid.clone(),
                 criterion,
@@ -330,25 +338,21 @@ impl ToolSession {
     pub(super) fn upsert_requirement_tool(&mut self, args: &Value) -> Result<Value, ToolError> {
         let statement = Self::str_arg(args, "statement")?;
         statement_present(&statement)?;
-        // Exactly one provenance: the source sentence, or a derivation. Empty
+        // Exactly one provenance: the source sentence, a derivation, or a decision. Empty
         // fields count as absent (docs/compiler/tools.md#validation-and-errors).
         let has_source = Self::present(&args["section"]) || Self::present(&args["quote"]);
-        let has_derived = Self::present(&args["provenance"]);
-        if has_source == has_derived {
-            return Err(ToolError::new(
-                if has_source {
-                    "bad-provenance"
-                } else {
-                    "provenance-required"
-                },
-                include_str!(concat!(
-                    env!("OUT_DIR"),
-                    "/payloads/goals/prompts/inline/tools-requirements/a-requirement-enters-with-exactly-one-provenance-2af07.md"
-                ))
-                .into(),
-            ));
+        self.one_provenance(
+            has_source,
+            args,
+            include_str!(concat!(
+                env!("OUT_DIR"),
+                "/payloads/goals/prompts/inline/tools-requirements/a-requirement-enters-with-exactly-one-provenance-2af07.md"
+            )),
+        )?;
+        if let Some(decree) = self.decided(args)? {
+            return self.decided_requirement(args, statement, decree);
         }
-        if has_derived {
+        if Self::present(&args["provenance"]) {
             return self.upsert_derived_requirement(args, statement);
         }
         // Provenance is validated first: a quote that does not locate is the
@@ -560,48 +564,19 @@ impl ToolSession {
         statement: String,
         source: SourceRef,
     ) -> Result<Value, ToolError> {
-        let (entities, edges, transition) = self.requirement_ends(args)?;
-        let norm = crate::store::normalize_statement(&statement);
-        let stated = self
-            .snapshot
-            .graph
-            .requirements
-            .iter()
-            .find(|(_, r)| {
-                !r.sources.is_empty() && crate::store::normalize_statement(&r.statement) == norm
-            })
-            .map(|(id, r)| (id.clone(), r.clone()));
-        if let Some((id, r)) = stated {
+        let ends = self.requirement_ends(args)?;
+        let said = self.said_already(&statement);
+        if let Some((id, r)) = said.filter(|(_, r)| !r.sources.is_empty()) {
             self.kept_provenance(&id, &source, args)?;
-            let mut all = r.entities.clone();
-            all.extend(entities.into_iter().filter(|e| !r.entities.contains(e)));
-            let mut tied = r.edges.clone();
-            for edge in edges {
-                if !tied
-                    .iter()
-                    .any(|x| x.a == edge.a && x.b == edge.b && x.rel_type == edge.rel_type)
-                {
-                    tied.push(edge);
-                }
-            }
-            self.stage(Op::UpdateRequirement {
-                id: id.clone(),
-                statement: Some(statement),
-                entities: Some(all),
-                edges: Some(tied),
-                transition,
-                clear_transition: false,
-                source: None,
-                provenance: None,
-            })?;
-            return Ok(json!({"id": id, "updated": true}));
+            return self.join_requirement(id, r, statement, ends, None);
         }
+        let (entities, edges, transition) = ends;
         let from = entities
             .iter()
             .filter(|e| self.known_entity(e))
             .cloned()
             .collect();
-        self.stage_derived_requirement(Requirement {
+        self.stage_unquoted_requirement(Requirement {
             statement,
             entities,
             edges,
@@ -610,6 +585,92 @@ impl ToolSession {
             reasoning: Self::opt_str(args, "reasoning"),
             ..Default::default()
         })
+    }
+
+    // upsert_requirement with the decision of a person. A requirement that says this already
+    // keeps its ID. Its quote stays, because a document states it, and a derivation gives way.
+    // Mirrors docs/compiler/tools.md#a-decision-no-document-states.
+    fn decided_requirement(
+        &mut self,
+        args: &Value,
+        statement: String,
+        decree: Provenance,
+    ) -> Result<Value, ToolError> {
+        let ends = self.requirement_ends(args)?;
+        if let Some((id, r)) = self.said_already(&statement) {
+            let stated = r.sources.first();
+            if let Some(source) = stated {
+                let text = format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/tools-requirements/a-document-says-it-already.md"
+                    )),
+                    id,
+                    format_args!("{}#{}", source.doc, source.section)
+                );
+                self.advise("decision-kept-out", &text);
+            }
+            let decree = stated.is_none().then_some(decree);
+            return self.join_requirement(id, r, statement, ends, decree);
+        }
+        let (entities, edges, transition) = ends;
+        self.stage_unquoted_requirement(Requirement {
+            statement,
+            entities,
+            edges,
+            transition,
+            provenance: Some(decree),
+            reasoning: Self::opt_str(args, "reasoning"),
+            ..Default::default()
+        })
+    }
+
+    // The committed requirement with this statement, one with a quote before the others.
+    fn said_already(&self, statement: &str) -> Option<(String, Requirement)> {
+        let norm = crate::store::normalize_statement(statement);
+        let requirements = self.snapshot.graph.requirements.iter();
+        let same =
+            requirements.filter(|(_, r)| crate::store::normalize_statement(&r.statement) == norm);
+        let found = same.min_by_key(|(_, r)| r.sources.is_empty());
+        found.map(|(id, r)| (id.clone(), r.clone()))
+    }
+
+    // A requirement that is there already takes the entities, edges, and transition of a
+    // call beside its own, and a new origin when the call gives one.
+    fn join_requirement(
+        &mut self,
+        id: String,
+        r: Requirement,
+        statement: String,
+        (entities, edges, transition): (Vec<String>, Vec<ReqEdge>, Option<Transition>),
+        provenance: Option<Provenance>,
+    ) -> Result<Value, ToolError> {
+        let mut all = r.entities;
+        for entity in entities {
+            if !all.contains(&entity) {
+                all.push(entity);
+            }
+        }
+        let mut tied = r.edges;
+        for edge in edges {
+            if !tied
+                .iter()
+                .any(|x| x.a == edge.a && x.b == edge.b && x.rel_type == edge.rel_type)
+            {
+                tied.push(edge);
+            }
+        }
+        self.stage(Op::UpdateRequirement {
+            id: id.clone(),
+            statement: Some(statement),
+            entities: Some(all),
+            edges: Some(tied),
+            transition,
+            clear_transition: false,
+            source: None,
+            provenance,
+        })?;
+        Ok(json!({"id": id, "updated": true}))
     }
 
     pub(super) fn update_requirement_tool(&mut self, args: &Value) -> Result<Value, ToolError> {
@@ -854,7 +915,7 @@ impl ToolSession {
     ) -> Result<Value, ToolError> {
         let (entities, edges, transition) = self.requirement_ends(args)?;
         let provenance = self.parse_derived(&args["provenance"])?;
-        self.stage_derived_requirement(Requirement {
+        self.stage_unquoted_requirement(Requirement {
             statement,
             entities,
             edges,
@@ -865,16 +926,13 @@ impl ToolSession {
         })
     }
 
-    fn stage_derived_requirement(&mut self, requirement: Requirement) -> Result<Value, ToolError> {
-        let from_set: BTreeSet<String> = match &requirement.provenance {
-            Some(Provenance::Derived { from, .. }) => from.iter().cloned().collect(),
-            _ => BTreeSet::new(),
-        };
+    // A requirement that no document states, derived or decided by a person.
+    fn stage_unquoted_requirement(&mut self, requirement: Requirement) -> Result<Value, ToolError> {
         let norm = crate::store::normalize_statement(&requirement.statement);
+        let origin = requirement.provenance.clone();
         let same_key = |r: &Requirement| {
             r.sources.is_empty()
-                && matches!(&r.provenance, Some(Provenance::Derived { from, .. })
-                    if from.iter().cloned().collect::<BTreeSet<String>>() == from_set)
+                && crate::store::same_origin(&r.provenance, &origin)
                 && crate::store::normalize_statement(&r.statement) == norm
         };
         let staged_pos = self.staged.iter().position(
@@ -921,10 +979,16 @@ impl ToolSession {
             })?;
             return Ok(json!({"id": rid, "updated": true}));
         }
+        let decided = matches!(requirement.provenance, Some(Provenance::Decree { .. }));
         let mut reply = self.create_requirement(requirement)?;
-        reply["note"] = json!(
-            "a derived statement; a ratification proposal asks the owner to state it in the documents"
-        );
+        reply["note"] = json!(match decided {
+            true => include_str!(concat!(
+                env!("OUT_DIR"),
+                "/payloads/goals/prompts/inline/tools-requirements/decided-by-a-person.md"
+            ))
+            .trim(),
+            false => "a derived statement; a ratification proposal asks the owner to state it in the documents",
+        });
         Ok(reply)
     }
 }

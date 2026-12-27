@@ -498,6 +498,32 @@ fn a_new_entity_whose_quote_never_names_it_is_refused() {
         .is_ok());
 }
 
+// A mention without a quote takes the first sentence of the section that names the entity,
+// by its name or an alias. Mirrors docs/compiler/tools.md#write-tools.
+#[test]
+fn a_mention_without_a_quote_finds_its_sentence() {
+    let mut t = session();
+    let mut enter = |entity: Value| t.dispatch("upsert_entity", &entity);
+    let cart = json!({"section": "/shop/cart"});
+    enter(json!({"name": "Department", "definition": "d", "mention": cart})).unwrap();
+    enter(json!({"name": "Buyer", "definition": "d", "aliases": ["customer"], "mention": cart}))
+        .unwrap();
+    let err = enter(json!({"name": "Warehouse", "definition": "d", "mention": cart})).unwrap_err();
+    assert_eq!(err.rule, "mention-unnamed", "{}", err.message);
+    assert!(
+        err.message
+            .starts_with("no sentence of shop.md#/shop/cart names `Warehouse`"),
+        "{}",
+        err.message
+    );
+    let quote = |id: &str| t.staged_entities[id].mentions[0].quote.clone();
+    assert!(quote("ent:department").starts_with("A Gadget and a Line"));
+    assert_eq!(
+        quote("ent:buyer"),
+        "The Shopping Cart holds items a Customer intends to buy."
+    );
+}
+
 // An entity quoting a heading hears it is not minted from one.
 // Mirrors docs/compiler/graph.md#validation-gates.
 #[test]

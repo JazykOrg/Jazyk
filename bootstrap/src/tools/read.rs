@@ -117,6 +117,17 @@ impl ToolSession {
             }
         }
         let total = known.len();
+        // The agent has the names from the first miss of the batch.
+        if self.conversation && total > 0 && self.names_told.replace(true) {
+            let next = format!(
+                include_str!(concat!(
+                    env!("OUT_DIR"),
+                    "/payloads/goals/prompts/inline/tools-read/no-match-again-in-a-batch-of-a-conversation.md"
+                )),
+                query
+            );
+            return json!({"hits": [], "entityCount": total, "next": next.trim()});
+        }
         known.truncate(match self.conversation {
             true => crate::limits::NAMES_OF_A_MISS,
             false => 25,
@@ -384,6 +395,7 @@ impl ToolSession {
         if let Some(qs) = args.get("queries").and_then(Value::as_array) {
             let mut results = Vec::new();
             let mut missed: Vec<&str> = Vec::new();
+            let told = self.names_told.get();
             for q in qs {
                 let Some(q) = q.as_str().map(str::trim).filter(|q| !q.is_empty()) else {
                     return Err(ToolError::new(
@@ -406,7 +418,9 @@ impl ToolSession {
                 r["query"] = json!(q);
                 results.push(r);
             }
-            // In a conversation the names of the graph come once for all that missed.
+            // In a conversation the names of the graph come once for all that missed, so what
+            // the single queries said about them does not count.
+            self.names_told.set(told);
             let once = match missed.join("`, `") {
                 names if names.is_empty() => Value::Null,
                 names if args["kind"] == "view" => self.search_view_miss(&names),

@@ -585,7 +585,9 @@ A refused `done` records no outcome and leaves nothing staged. Earlier work stay
 claims that hold are kept with the batch, so the next `done` needs only the ones that change:
 
 - A kept claim is checked again over the changeset as it is then, and named when it no longer holds.
-- A new claim for the same goal replaces it. An outcome that another call recorded stands before it.
+- The later word on a goal holds. A kept claim replaces an outcome recorded before it. A new claim
+  for the same goal, or an outcome that another call records afterwards, replaces the kept claim.
+- Withdrawing a staged write drops the kept claims with the outcomes, because they stood on it.
 - The implicit end of a session takes no kept claim.
 
 The batch gates check:

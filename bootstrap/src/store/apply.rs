@@ -100,6 +100,19 @@ impl Dirt {
     }
 }
 
+// Whether two facts that no document states have the same origin: derived from the same
+// nodes, or both decided by a person. With an equal statement they are one requirement.
+// Mirrors docs/compiler/model/requirement.md#identity.
+pub(crate) fn same_origin(a: &Option<Provenance>, b: &Option<Provenance>) -> bool {
+    match (a, b) {
+        (Some(Provenance::Derived { from: a, .. }), Some(Provenance::Derived { from: b, .. })) => {
+            a.iter().collect::<BTreeSet<_>>() == b.iter().collect::<BTreeSet<_>>()
+        }
+        (Some(Provenance::Decree { .. }), Some(Provenance::Decree { .. })) => true,
+        _ => false,
+    }
+}
+
 // Whether a section says something else than the text a batch read.
 // Mirrors docs/compiler/graph.md#a-document-that-changes-while-a-batch-is-open.
 fn says_otherwise(
@@ -1068,20 +1081,8 @@ impl Store {
                                     })
                                 });
                         }
-                        match (&r.provenance, &incoming.provenance) {
-                            (
-                                Some(Provenance::Derived { from: a, .. }),
-                                Some(Provenance::Derived { from: b, .. }),
-                            ) => {
-                                normalize_statement(&r.statement) == incoming_statement
-                                    && a.iter().collect::<BTreeSet<_>>()
-                                        == b.iter().collect::<BTreeSet<_>>()
-                            }
-                            (Some(Provenance::Decree { .. }), Some(Provenance::Decree { .. })) => {
-                                normalize_statement(&r.statement) == incoming_statement
-                            }
-                            _ => false,
-                        }
+                        same_origin(&r.provenance, &incoming.provenance)
+                            && normalize_statement(&r.statement) == incoming_statement
                     };
                     let same_anchor = |r: &Requirement, incoming: &Requirement| -> bool {
                         r.sources.iter().any(|a| {

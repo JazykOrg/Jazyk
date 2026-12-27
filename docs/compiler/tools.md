@@ -70,7 +70,8 @@ loaded set as a stub.
   [batch of a conversation](../frontends/mcp.md#a-batch-in-a-conversation) the inventory names
   up to 200 entities. In both, a call with `queries` says all this once, beside `results`,
   for the names that missed. An agent once got the same 25 of 69 names for every name it had
-  asked about, and listed the files of the graph to see the others.
+  asked about, and listed the files of the graph to see the others. A later miss in the same
+  batch leaves the names out and says so, because the agent has them.
   View misses return `viewCount`, `views`, and a `next` line guiding `get_view` with
   a listed id, or reading entities and requirements directly with `get_entity` or
   `load`. A view miss never suggests creating an entity. When the view inventory is
@@ -132,11 +133,15 @@ midway stages neither the grouping nor any reparent).
   with that name and scope may exist, whatever its parent; several matches is an error
   naming the candidates and asking for `parent`
   ([the natural key under containment](./concepts/identity.md#the-natural-key-under-containment)).
-  Exactly one of `mention: {section, quote}` (the quote provenance) or
+  Exactly one of `mention: {section, quote?}` (the quote provenance) or
   `provenance: {derived: {from, reasoning}}` (an entity the documents do not state,
   as [`abstract-entity`](./goals/abstract-entity.md) creates; `from` lists the graph nodes
   it follows from, never a section) is required; a session
-  never stages a decree. `stereotype` is free-form judgment. `parent` must resolve
+  never stages a decree. In a conversation the
+  [decision of a person](#a-decision-no-document-states) can stand in place of both.
+  A mention without a `quote` takes the first sentence of the section that names the entity or
+  one of its aliases. When none does, the call is refused. `stereotype` is free-form
+  judgment. `parent` must resolve
   and keep the tree acyclic ([containment](./model/entity.md#containment)).
   `attributes` are `[{name, type?, value?, provenance?}]`, keyed by `name` within the
   entity; an attribute without its own provenance takes the call's quote. A name
@@ -844,7 +849,9 @@ section and every claim repeated the goal. E.g.:
 ```
 
 - `entities` take the arguments of `upsert_entity`, with a `quote` from the section in place
-  of `mention`. An attribute can carry a `quote` in place of its `provenance`.
+  of `mention`. Without one, the first sentence of the section that names the entity is its
+  quote. An agent that added an entity to four requirements had left the quote out, and all five
+  writes waited for it. An attribute can carry a `quote` in place of its `provenance`.
 - `requirements` take the arguments of `upsert_requirement` without `section`. Each can carry
   `criteria`, which take the arguments of `upsert_criterion` without `requirement` and
   `section`. So a criterion the section states needs no second call for the ID of its
@@ -1125,8 +1132,9 @@ supplies empty values for fields it means to omit.
   a finding's `prompt`. It does not count as absent.
 - A fact that arrives with its quote and a derivation both (an entity's `mention`, a
   requirement's or a criterion's `section` and `quote`, beside `provenance.derived`)
-  keeps the quote, its one provenance, and the derivation is dropped. The reply says
-  so in `note`. A quote that does not locate is still refused (`bad-quote`).
+  keeps the quote, its one provenance, and the derivation is dropped. So is a `decision`
+  beside a quote. The reply says so in `note`. A quote that does not locate is still
+  refused (`bad-quote`).
 - A refusal names the case it met. An exclusive pair that arrives with both says to
   drop one and which; with neither, it says which to give. E.g., a prompt option with
   both `edit` and `answer` is told to keep `edit` when the option changes the document.
@@ -1368,6 +1376,27 @@ records a `decree` with the decision as its note. Neither infers a human decisio
 from the fact that a model called the tool. Both retain ratification proposals.
 With neither argument, a quoted fact and an accepted sentence in `note` still use
 the prose dual-write path. View curation does not decree an entity or requirement.
+
+### A decision no document states
+
+A person can decide something and want it in no document. In a conversation
+`upsert_requirement`, `upsert_entity`, and `upsert_criterion` take `decision` for that, the
+person's own decision in words, in place of a quote or `provenance`. The new fact is a `decree`
+with the decision as its note, and it retains a ratification proposal as any decree does.
+
+- `decision` is for what the person said, never for what the model infers.
+- The call works outside a goal batch and as an entry of `edit_graph`. A goal batch reads
+  documents, so it refuses `decision` and names `edit_graph`, which leaves the batch alone.
+- A fact that is there already keeps its ID. A derived or decreed requirement with the same
+  statement takes the decision as its origin. One that a document states keeps its quote, and a
+  criterion that is there already keeps its origin. `advice` in the reply then says that the
+  decision was left out (`decision-kept-out`).
+- For an entity that is there already, the decision is the origin of the fields that the call gives.
+- `edit_fact` decrees one field of a fact.
+- Over ACP [the person confirms the call](../frontends/acp.md#permissions).
+
+An agent that was told to record such a decision once wrote a derived requirement first and then
+set its statement again with `edit_fact`, because no tool took the decision with a new fact.
 
 ## Conversational repairs
 

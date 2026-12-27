@@ -311,6 +311,17 @@ fn a_finding_that_was_open_before_counts_apart() {
         json!({"error": 0, "warning": 0, "info": 0, "before": 1}),
         "{v}"
     );
+    // `sync` answers what a call left open, so it counts this one and does not repeat it.
+    // Whoever starts on the section reads it with `trace`.
+    let old = "f:unattached-requirement:req:old";
+    let new_text = "f:unimplemented:docs/product.md";
+    let v = s.sync(json!({}));
+    assert_eq!(v["followUps"]["counts"]["before"], 1, "{v}");
+    assert_eq!(ids(&v["followUps"]["top"]), [new_text], "{v}");
+    assert!(v["followUps"].get("more").is_none(), "{v}");
+    let v = s.trace(json!({}));
+    assert_eq!(ids(&v["followUps"]["top"]), [new_text, old], "{v}");
+    assert_eq!(v["followUps"]["top"][1]["before"], true, "{v}");
     // One of its own does count, and comes first.
     s.graph(vec![requirement("req:new")]);
     let v = s.follow_ups(json!({"kinds": ["unattached-requirement"]}));

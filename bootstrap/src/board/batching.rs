@@ -433,6 +433,12 @@ impl Board {
         batches
     }
 
+    // Whether a goal still has to read text that somebody asked for.
+    pub(crate) fn is_requested(&self, goal: &str) -> bool {
+        let reads = |g: &Goal| goals::is_extraction(&g.kind);
+        self.open(goal) && self.goal(goal).is_some_and(reads) && !self.unasked.contains(goal)
+    }
+
     // Whether a batch reads text that nobody asked for.
     pub(crate) fn is_unasked(&self, batch: &Batch) -> bool {
         batch.goals.iter().any(|id| self.unasked.contains(id))

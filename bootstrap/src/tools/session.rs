@@ -109,6 +109,10 @@ pub struct ToolSession {
     // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
     #[serde(default)]
     pub conversation: bool,
+    // The names of the graph came with a search that found nothing.
+    // Mirrors docs/compiler/tools.md#read-tools.
+    #[serde(default)]
+    pub(super) names_told: std::cell::Cell<bool>,
     // The gate messages of the current call that did not refuse it.
     // Mirrors docs/compiler/follow-ups.md#edit-replies.
     #[serde(default)]
@@ -184,6 +188,7 @@ impl ToolSession {
             file_hashes: Default::default(),
             policy: Default::default(),
             conversation: false,
+            names_told: Default::default(),
             advice: Vec::new(),
         }
     }
@@ -363,7 +368,10 @@ impl ToolSession {
             i += 1;
             keep
         });
+        // A claim kept from a refused finish stood on the staged work too.
+        // Mirrors docs/compiler/sessions.md#commit.
         self.outcomes.clear();
+        self.claims.clear();
         self.done = None;
         self.staged_entities.clear();
         self.staged_diags.clear();

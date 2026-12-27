@@ -31,6 +31,7 @@ mod tombstones;
 mod undo;
 mod v5;
 
+pub(crate) use self::apply::same_origin;
 use self::apply::*;
 pub use self::files::*;
 pub use self::intake::*;

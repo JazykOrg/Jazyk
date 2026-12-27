@@ -56,7 +56,9 @@ Compile completion and generation readiness are separate checks. A compile actio
 finishes when no extraction goal remains open or parked and no `goal-failed`
 diagnostic is open on mandatory graph work. The
 [backlog](./compilation.md#convergence) and ledger work
-not selected by the action do not prevent compile completion. An incomplete
+not selected by the action do not prevent compile completion. Neither does text that was
+saved while the compile ran and that [waits for the next build](./compilation.md#a-build).
+`later` in the result lists the goals that read it. An incomplete
 compile keeps its report, including its verdict and counts, beside the reason the
 workflow stopped. The error names up to five blocking goals, their states, and
 stored parking or failure reasons, followed by the count of further blockers.

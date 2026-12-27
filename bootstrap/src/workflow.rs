@@ -78,12 +78,14 @@ fn mandatory_graph_goal(goal: &crate::model::Goal) -> bool {
 }
 
 // Extraction still open, or graph work that failed, holds the workflow; the backlog does
-// not. Outside a selection nothing holds it (docs/compiler/workflows.md#execution).
-fn graph_complete(board: &crate::board::Board) -> Result<(), String> {
+// not, and neither does what a compile left to the next one as `later`. Outside a selection
+// nothing holds it (docs/compiler/workflows.md#execution).
+fn graph_complete(board: &crate::board::Board, later: &[String]) -> Result<(), String> {
     let blockers: Vec<_> = board
         .goals
         .iter()
         .filter(|goal| mandatory_graph_goal(goal) && !board.outside.contains(&goal.id))
+        .filter(|goal| !later.contains(&goal.id))
         .filter(|goal| match goal.state {
             crate::model::GoalState::Open | crate::model::GoalState::Parked => {
                 crate::goals::is_extraction(&goal.kind)
@@ -145,7 +147,7 @@ fn graph_ready(proj: &Project, store: &Store) -> Result<(), String> {
                 .into(),
         );
     }
-    graph_complete(&board)
+    graph_complete(&board, &[])
 }
 fn artifact_exists(store: &Store, gs: &gen::GenSettings) -> Result<(), String> {
     if let Some(build) = gen::Ledger::load(&store.out).build {
@@ -390,7 +392,7 @@ async fn run_step(
                 let store = Store::load(&proj.out);
                 let control = crate::control::Control::load(proj, &proj.out);
                 let board = crate::board::Board::derive(&store, proj, &control);
-                if let Err(mut error) = graph_complete(&board) {
+                if let Err(mut error) = graph_complete(&board, &report.later) {
                     match crate::open_work::list(&proj.out) {
                         Ok(records) => {
                             let saved: Vec<_> = records
@@ -872,7 +874,7 @@ mod tests {
                 "g:reconcile-section:docs/main.md#/site".into(),
                 "reopened-after-resolve: same change twice".into(),
             );
-            let error = graph_complete(&board).unwrap_err();
+            let error = graph_complete(&board, &[]).unwrap_err();
             assert!(
                 error.contains("g:reconcile-section:docs/main.md#/site"),
                 "{error}"
@@ -901,11 +903,18 @@ mod tests {
             ..Default::default()
         };
         board.goals = vec![judging(GoalState::Open), judging(GoalState::Parked)];
-        graph_complete(&board).unwrap();
+        graph_complete(&board, &[]).unwrap();
+        // What was saved while the compile ran is for the next one.
+        board.goals = vec![Goal {
+            state: GoalState::Open,
+            ..blocker.clone()
+        }];
+        graph_complete(&board, std::slice::from_ref(&blocker.id)).unwrap();
+        graph_complete(&board, &[]).unwrap_err();
         board.goals = vec![judging(GoalState::Failed {
             reason: "Needs repair.".into(),
         })];
-        let error = graph_complete(&board).unwrap_err();
+        let error = graph_complete(&board, &[]).unwrap_err();
         assert!(error.contains("g:review-entity:ent:site"), "{error}");
         board.goals = (0..7)
             .map(|i| Goal {
@@ -913,7 +922,7 @@ mod tests {
                 ..blocker.clone()
             })
             .collect();
-        let error = graph_complete(&board).unwrap_err();
+        let error = graph_complete(&board, &[]).unwrap_err();
         assert!(error.contains("2 more"), "{error}");
         assert!(!error.contains("site-5"), "{error}");
         // Scope, optional work, ledger work, and human waits cannot inflate this error.
@@ -931,7 +940,7 @@ mod tests {
                 }
             }
         }
-        graph_complete(&board).unwrap();
+        graph_complete(&board, &[]).unwrap();
     }
 
     #[cfg(not(target_arch = "wasm32"))]

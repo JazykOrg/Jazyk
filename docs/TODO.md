@@ -517,8 +517,9 @@ The field reports above asked for these, and they exist now:
 
 Left open, from the [live rounds](../plans/sidecar-compilation.md#live-rounds):
 
-- [ ] A build with models on `f1` and `f2` under the new order of work, measured against the
-  last one.
+- [ ] A build with models on `f2` under the new order of work, measured against the last one.
+  One on `f1`, with its sessions on an ACP agent,
+  [converged](../plans/sidecar-compilation.md#results).
 - [ ] A short extraction method for the sessions of a build. Only a
   [small batch](./frontends/mcp.md#a-small-batch) of a conversation has one. The skill is 25k
   characters, and the contract holds parts that no batch of sections needs (the ledger,

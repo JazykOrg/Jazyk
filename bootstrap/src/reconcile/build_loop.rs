@@ -218,6 +218,10 @@ pub(crate) async fn compile_under(
     report.goals = run.derived;
     report.sessions = run.sessions;
     report.applied = run.applied;
+    if !trace.is_cancelled() {
+        let asked = asked_so_far(&control, &store, proj, out);
+        report.later = left_to_the_next(&store, proj, &asked, trace);
+    }
     if let Some(mut state) = match Continuation::load(&command_key, max_sessions) {
         Ok(state) => state,
         Err(reason) => {
@@ -260,6 +264,53 @@ fn suspended_build(
         suspend_reason: Some(reason),
         ..Default::default()
     }
+}
+
+// The releases a running build works under: its own, the generate release as its commits carried
+// it, and what a widened selection asked for. A document that got anchors to place since the
+// build started is the next one's as a whole.
+// Mirrors docs/compiler/compilation.md#a-build.
+fn asked_so_far(control: &Control, store: &Store, proj: &Project, out: &Path) -> Control {
+    let mut control = control.clone();
+    let now = Control::load(proj, out).released;
+    let released = &mut control.released;
+    released.generate = released.generate.max(now.generate);
+    if crate::selection::current().is_some() {
+        released.compile = now.compile;
+        released.sections.extend(now.sections);
+    }
+    let placing = (store.status.changes.iter())
+        .filter(|c| c.kind == crate::store::CHANGE_ALIGNMENT_PENDING)
+        .map(|c| c.subject.as_str());
+    let later: BTreeSet<&str> = placing
+        .filter(|doc| !crate::control::covers(released, store, doc, doc))
+        .collect();
+    released.sections.retain(|at, _| {
+        let doc = at.split_once('#').map_or(at.as_str(), |(doc, _)| doc);
+        !later.contains(doc)
+    });
+    control
+}
+
+// Say what a build left to the next one, because it was saved while the build ran. Answers with
+// the goals that read it. Mirrors docs/compiler/compilation.md#a-build.
+fn left_to_the_next(store: &Store, proj: &Project, asked: &Control, trace: &Trace) -> Vec<String> {
+    const NAMED: usize = 3;
+    let goals = Board::left_to_ask_for(store, proj, asked);
+    let docs = goals
+        .iter()
+        .filter_map(|g| crate::board::target_doc(&g.target));
+    let docs: Vec<String> = docs.collect::<BTreeSet<_>>().into_iter().collect();
+    if !docs.is_empty() {
+        let more = match docs.len().saturating_sub(NAMED) {
+            0 => String::new(),
+            n => format!(" and {n} more"),
+        };
+        let named = docs[..docs.len().min(NAMED)].join(", ");
+        let why = format!("changed while this build ran, so the next one reads it: {named}{more}");
+        trace.line("build", &why);
+    }
+    goals.into_iter().map(|g| g.id).collect()
 }
 
 // What the session loop leaves for the tail: the goals the board derived when the
@@ -373,17 +424,9 @@ pub(super) struct Loop<'a> {
 }
 
 impl Loop<'_> {
-    // The board the loop takes batches from: under the generate release as its own
-    // commits carried it, and limited to the goals the loop works.
+    // The board the loop takes batches from, limited to the goals the loop works.
     pub(super) fn derive(&self, store: &Store) -> Board {
-        let mut control = self.control.clone();
-        let now = Control::load(self.proj, self.out).released;
-        control.released.generate = control.released.generate.max(now.generate);
-        // What a widened selection asked for.
-        if crate::selection::current().is_some() {
-            control.released.compile = now.compile;
-            control.released.sections.extend(now.sections);
-        }
+        let control = asked_so_far(self.control, store, self.proj, self.out);
         let mut board = Board::derive(store, self.proj, &control);
         // Text saved since the start is the next build's.
         // Mirrors docs/compiler/compilation.md#a-build.
@@ -1243,12 +1286,6 @@ pub fn finalize(
     // blocked count and never keeps the build from converging.
     // Mirrors docs/compiler/compilation.md#convergence.
     s.status.verdict = board.verdict();
-    if costs.is_some() && !board.unasked.is_empty() {
-        let left = board.unasked.len();
-        let why =
-            format!("{left} section(s) changed after the build started; the next one reads them");
-        trace.line("build", &why);
-    }
 
     let n = crate::docsgen::write_all(s, &crate::gen::GenSettings::resolve(proj));
     if n > 0 {
@@ -1290,9 +1327,6 @@ pub fn finalize(
     let v = &s.status.verdict;
     BuildReport {
         verdict: v.to_string(),
-        goals: 0,
-        sessions: 0,
-        applied: 0,
         parked: s.status.parked.len(),
         failed: v.failed as usize,
         blocked: v.blocked as usize,
@@ -1304,9 +1338,8 @@ pub fn finalize(
             .map(|pct| pct as u32)
             .unwrap_or(100),
         tokens: own_tokens.unwrap_or(s.status.costs.tokens),
-        suspend_reason: None,
-        retired_tasks: Vec::new(),
         unsaved,
+        ..Default::default()
     }
 }
 

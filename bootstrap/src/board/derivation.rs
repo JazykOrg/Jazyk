@@ -369,6 +369,34 @@ impl Board {
             && !Self::is_asked(store, control, goal)
     }
 
+    // The open goals of some that read text nobody asked for. A section waits for the anchors of
+    // its document, so whoever asked for it asked to have them placed.
+    // Mirrors docs/compiler/control-plane.md#compiling-needs-no-approval.
+    fn unasked_of(store: &Store, control: &Control, goals: &[Goal]) -> BTreeSet<String> {
+        if control.compile != "manual" {
+            return BTreeSet::new();
+        }
+        let open = || goals.iter().filter(|g| is_open(g));
+        let asked = open().filter(|g| Self::is_asked(store, control, g));
+        let read: BTreeSet<String> = asked.filter_map(|g| target_doc(&g.target)).collect();
+        let placed = |g: &Goal| g.kind == "place-anchors" && read.contains(&g.target);
+        let unasked = open().filter(|g| Self::nobody_asked(store, control, g) && !placed(g));
+        unasked.map(|g| g.id.clone()).collect()
+    }
+
+    // The goals of the current selection that read text nobody asked for: under the releases of
+    // a build that ends, what was saved after it started.
+    // Mirrors docs/compiler/compilation.md#a-build.
+    pub(crate) fn left_to_ask_for(store: &Store, proj: &Project, control: &Control) -> Vec<Goal> {
+        let mut goals = Self::unread_goals(store, proj);
+        let unasked = Self::unasked_of(store, control, &goals);
+        let items = crate::selection::current();
+        let part = items.map(|items| crate::selection::Resolved::new(store, &items));
+        let selected = |g: &Goal| part.as_ref().is_none_or(|part| part.holds(g));
+        goals.retain(|g| unasked.contains(&g.id) && selected(g));
+        goals
+    }
+
     // The documents with changed text that nobody asked to have compiled, as they are on
     // disk. Mirrors docs/frontends/gui.md#api (`GET /api/inbox`).
     pub(crate) fn unasked_documents(
@@ -445,9 +473,13 @@ impl Board {
                 on: "release: generate".into(),
             };
         }
-        let unasked: BTreeSet<String> = (goals.iter())
-            .filter(|g| is_open(g) && Self::nobody_asked(store, control, g))
-            .map(|g| g.id.clone())
+        let unasked = Self::unasked_of(store, control, &goals);
+        let failed = goals
+            .iter()
+            .filter(|g| matches!(g.state, GoalState::Failed { .. }));
+        let requests_failed: Vec<String> = failed
+            .filter(|g| control.compile == "manual" && Self::is_asked(store, control, g))
+            .map(|g| g.target.clone())
             .collect();
 
         // Records the goals stand on, and the ones whose evidence lapsed. The records
@@ -654,6 +686,7 @@ impl Board {
             reading: extraction.reading(&unasked),
             never_read: extraction.never_read(store, &unasked),
             unasked,
+            requests_failed,
             open_by: BTreeMap::new(),
             open_work: BTreeMap::new(),
             held_batches: BTreeSet::new(),

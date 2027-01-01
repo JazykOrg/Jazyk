@@ -981,8 +981,8 @@ itself wrote or implemented and for two places in the documents:
 - An empty `change` can still leave text that belongs to the work, and `next` then says how to
   select it by name: text that somebody [committed before it](../compiler/trace.md#waiting-text)
   and no link covers yet, text the agent committed itself on a default branch
-  [without an upstream](../compiler/trace.md#the-change), and text that was edited before the
-  first look at a project [without git](../compiler/trace.md#without-git).
+  [without an upstream close by](../compiler/trace.md#the-change), and text that was edited
+  before the first look at a project [without git](../compiler/trace.md#without-git).
 
 An agent was once asked to bring the graph up to date with one change, in a project with 1,197
 unread sections. The batch it opened held two sections that the change had not touched. It gave

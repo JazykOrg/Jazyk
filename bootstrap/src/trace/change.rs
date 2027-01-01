@@ -205,15 +205,32 @@ pub mod from_git {
                 "@{upstream}",
             ]);
             let upstream = upstream.filter(|u| !u.is_empty());
+            let most = crate::limits::UNPUSHED_COMMITS;
+            let near = |at: &str| {
+                let (stop, since) = (format!("-{}", most + 1), format!("{at}..HEAD"));
+                let count = git.text(&["rev-list", "--count", "--first-parent", &stop, &since]);
+                count.is_some_and(|n| n.parse().is_ok_and(|n: usize| n <= most))
+            };
             return Ok(match upstream.and_then(|u| Some((fork(&u)?, u))) {
-                Some((at, upstream)) => (upstream, at, false),
-                None => ("HEAD".into(), head, true),
+                Some((at, upstream)) if near(&at) => (upstream, at, false),
+                _ => ("HEAD".into(), head, true),
             });
         }
         let default = short(default.unwrap_or_default());
-        Ok(match fork(&default) {
-            Some(at) => (default, at, false),
-            None => ("HEAD".into(), head, true),
+        // The same branch on this machine can be ahead of the remote one. The later fork is
+        // where the work began.
+        let here = default.strip_prefix("origin/");
+        let here = here.and_then(|name| Some((name, fork(&format!("refs/heads/{name}"))?)));
+        let later = |there: &str, here: &str| {
+            there != here && git.text(&["merge-base", there, here]).as_deref() == Some(there)
+        };
+        Ok(match (fork(&default), here) {
+            (Some(there), Some((name, here))) if later(&there, &here) => {
+                (name.to_string(), here, false)
+            }
+            (Some(there), _) => (default, there, false),
+            (None, Some((name, here))) => (name.to_string(), here, false),
+            (None, None) => ("HEAD".into(), head, true),
         })
     }
 

@@ -309,6 +309,9 @@ pub const HISTORY_COMMITS: usize = 40;
 // How far back the text counts that no code followed yet. Mirrors
 // docs/compiler/trace.md#waiting-text.
 pub const WAITING_COMMITS: usize = 20;
+// How many commits nobody pushed are still one piece of work. Mirrors
+// docs/compiler/trace.md#the-change.
+pub const UNPUSHED_COMMITS: usize = 20;
 
 #[cfg(test)]
 mod tests {

@@ -254,15 +254,23 @@ what the session has staged:
   - A quote the graph already holds for the section contains it whole, e.g. one that a
     placement or a conversation saved after the edit. A quote from before the edit holds
     only a part of a sentence that gained a clause.
-  - The `set_coverage` note repeats it and says why it imposes no obligation.
+  - The `set_coverage` note names it and says why it imposes no obligation. Four of its
+    words in a row name it, or all of a shorter one. The text of a link stands for the link.
+
+  A sentence that only points somewhere else, e.g. "See [Refunds](refunds.md).", states
+  nothing and needs none of them.
 
   The refusal (`added-line-unaccounted`) quotes the sentences that are left and nothing
   else. A gate that compared lines once refused a good quote because a paragraph was
   wrapped differently, and an agent shortened the quote to get past it. A section edited
   by adding "Written as separate paragraphs:" above three quoted paragraphs was
   once marked covered with the note "no new or changed sentences", and the deliverable
-  kept one paragraph per sentence. A record of an older version lists no sentences. Its
-  `addedLines` count in their place.
+  kept one paragraph per sentence.
+
+  A record of an older version lists no sentences. Each sentence that stands on one of its
+  `addedLines`, in whole or in part, counts in their place. The lines themselves once
+  refused a quarter of the `done` calls on a large project: an agent had repeated the
+  sentence that ends in the middle of a line, and the gate asked for the line.
 - A `non-normative` note is not one of the three rejected reasons ("it states a fact,
   not a requirement", "it describes content or appearance, not behavior", "it is not a
   requirement on the system"). The `suspicious-non-normative` check judges the rest

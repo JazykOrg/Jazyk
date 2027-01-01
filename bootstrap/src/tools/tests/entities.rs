@@ -498,6 +498,50 @@ fn a_new_entity_whose_quote_never_names_it_is_refused() {
         .is_ok());
 }
 
+// A heading with the whole name over a sentence names the entity too. The title of a page
+// does so for the text right under it. Mirrors docs/compiler/graph.md#validation-gates.
+#[test]
+fn a_heading_over_the_quote_names_an_entity() {
+    let text = "# Tools\n\nThese run on a computer.\n\n## The voice model\n\nIt is about 230 MB.\n\n### Source\n\nIt comes from a mirror.\n";
+    let mut store = Store::default();
+    let record = DocRecord {
+        content_hash: hash_hex(text),
+        sections: crate::md::parse_sections(text),
+        coverage: BTreeMap::new(),
+    };
+    store.docs.insert("t.md".into(), record);
+    let goal = Goal {
+        id: "g:reconcile-section:t.md".into(),
+        kind: "reconcile-section".into(),
+        target: "t.md".into(),
+        mandatory: true,
+        ..Default::default()
+    };
+    let scope = WorkScope::for_batch("b0-1", &[goal]);
+    let mut t = ToolSession::new(store, scope, 64, 24_000);
+    let mut enter = |name: &str, section: &str, quote: Option<&str>| {
+        let mut mention = json!({"section": section});
+        if let Some(quote) = quote {
+            mention["quote"] = json!(quote);
+        }
+        let entity = json!({"name": name, "definition": "d", "mention": mention});
+        t.dispatch("upsert_entity", &entity).map_err(|e| e.rule)
+    };
+    let (model, size) = ("t.md#/tools/the-voice-model", Some("It is about 230 MB."));
+    enter("Voice model", model, size).unwrap();
+    // A word of the name is not the name.
+    assert_eq!(
+        enter("Voice recorder", model, size).unwrap_err(),
+        "mention-unnamed"
+    );
+    // The heading of a section speaks for the sections in it, and no quote is needed.
+    let source = "t.md#/tools/the-voice-model/source";
+    enter("Voice models", source, None).unwrap();
+    // The title of the page speaks for the text right under it alone.
+    enter("Tool", "t.md#/tools", None).unwrap();
+    assert_eq!(enter("Tools", source, None).unwrap_err(), "mention-unnamed");
+}
+
 // A mention without a quote takes the first sentence of the section that names the entity,
 // by its name or an alias. Mirrors docs/compiler/tools.md#write-tools.
 #[test]

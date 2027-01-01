@@ -1062,10 +1062,10 @@ fn a_refused_done_names_every_problem_and_keeps_the_claims_that_hold() {
     t.dispatch("set_coverage", &mark("/shop")).unwrap();
 
     // Two things are wrong with the claim of the cart, and nothing with the other one.
-    let long = claim("/shop/cart", "It is read. It is marked. It is done.");
-    let done = json!({"summary": "Read both.", "goals": [root, long]});
+    let bare = claim("/shop/cart", "");
+    let done = json!({"summary": "Read both.", "goals": [root, bare]});
     let error = t.dispatch("done", &done).unwrap_err();
-    assert_eq!(error.rule, "bad-justification");
+    assert_eq!(error.rule, "bad-args");
     let told = &error.message;
     assert!(told.starts_with("2 problems. (1) "), "{told}");
     assert!(
@@ -1457,19 +1457,33 @@ fn mark_goal_failed_refuses_a_placeholder_reason() {
     assert_eq!(v["failed"], "g:reconcile-section:shop.md#/shop");
 }
 
+// A justification of any length resolves a goal, and the journal keeps its beginning.
+// Mirrors docs/compiler/tools.md#goal-tools.
 #[test]
-fn mark_goal_done_rejects_an_essay_and_a_false_claim() {
+fn mark_goal_done_keeps_the_beginning_of_an_essay() {
     let mut t = session();
     let goal = "g:reconcile-section:shop.md#/shop/cart";
-    let essay = "First I read the section. Then I extracted everything. Then I checked the anchors. Finally I marked coverage.";
-    let err = t
-        .dispatch(
-            "mark_goal_done",
-            &json!({"goal": goal, "justification": essay}),
-        )
-        .unwrap_err();
-    assert_eq!(err.rule, "bad-justification");
-    // A false claim: the section carries no coverage mark.
+    let mark = json!({"section": "/shop/cart", "state": "non-normative",
+        "note": "It introduces the cart."});
+    t.dispatch("set_coverage", &mark).unwrap();
+    let essay = "First I read the section. Then I looked for statements. ".repeat(20);
+    let claim = json!({"goal": goal, "justification": essay});
+    t.dispatch("mark_goal_done", &claim).unwrap();
+    let commit = t.commit(1, None);
+    let kept = &commit.resolved[0].justification;
+    assert_eq!(
+        kept.chars().count(),
+        crate::limits::JUSTIFICATION_CHARS + 1,
+        "{kept}"
+    );
+    assert!(essay.starts_with(kept.trim_end_matches('…')), "{kept}");
+}
+
+#[test]
+fn mark_goal_done_rejects_a_false_claim() {
+    let mut t = session();
+    let goal = "g:reconcile-section:shop.md#/shop/cart";
+    // The section carries no coverage mark.
     let err = t
         .dispatch(
             "mark_goal_done",

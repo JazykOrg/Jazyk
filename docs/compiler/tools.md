@@ -306,8 +306,9 @@ midway stages neither the grouping nor any reparent).
   `non-normative` requires the `note`; a placeholder note (`<nil>`, `none`, `n/a`)
   counts as absent. `non-normative` is rejected for a section that already yielded a
   requirement, in the store or in this session's own staged work: the mark and the
-  statement contradict each other, and the statement is the evidence. The rejection
-  names the statements and asks for `covered`. A repeated call for the same section
+  statement contradict each other, and the statement is the evidence. One that this
+  session deletes is no evidence. The rejection names the statements and asks for
+  `covered`. A repeated call for the same section
   within one session replaces the earlier mark: a changeset carries at most one
   coverage mark per section. For prose, a `covered` claim requires a requirement
   or criterion sourced from that section. The `done` gate enforces it
@@ -436,7 +437,8 @@ graph mutation ([resolving, failing, parking](./sessions.md#resolving-failing-pa
 - `mark_goal_done({goal, justification, evidence?})`: claim one goal of the batch
   resolved. `justification` is mandatory and concise, one or two sentences of why the
   goal is complete; the journal records it and `jazyk ripple` shows it beside each
-  step. The serving validates the claim against the goal kind's gate when staged and
+  step. A longer one refuses nothing. The journal keeps its first 600 characters. The
+  serving validates the claim against the goal kind's gate when staged and
   again at commit, and rejects a false one with the gate named (each gate is stated on
   the kind's page under `goals/`). The ledger kinds read the landed ledger, never the
   changeset: a [`bind`](./goals/bind.md#gate) claim needs a current row recorded by

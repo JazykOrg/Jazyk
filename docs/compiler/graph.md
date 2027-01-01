@@ -591,9 +591,12 @@ The gates of a batch:
   refusal asked it to copy the sentence verbatim, which it had done.
 - An entity created with a `mention` enters with a sentence that names it: the quote
   carries a word of its name or of an alias (case, a plural ending, words under three
-  letters, and `system` aside). A quote that never names it is refused as
-  `mention-unnamed`; an entity the documents never name enters with `derived`
-  provenance, or not at all. A local model minted a Shop «system» twice from "the system
+  letters, and `system` aside). A heading over the sentence can name it instead, when it
+  says the whole name or a whole alias. E.g. "It is about 230 MB." under "The voice
+  model" brings in the entity Voice model. The title of a page says what the page is
+  about, so it names an entity for the text right under it alone. A quote that
+  nothing of this names it for is refused as `mention-unnamed`; an entity the documents
+  never name enters with `derived` provenance, or not at all. A local model minted a Shop «system» twice from "the system
   shall empty the Cart" on a page headed Shop, and 1 of 810 first mentions across the
   collected runs would have been refused, itself a concept the sentence never named.
 - Each requirement source quote is a non-empty verbatim contiguous passage within

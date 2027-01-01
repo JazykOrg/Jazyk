@@ -1330,15 +1330,71 @@ fn a_wrapped_paragraph_is_compared_by_its_sentences() {
     assert!(refusals(&s, &[covered(None)]).is_empty());
     s.graph.requirements.remove("req:t-2");
 
-    // A record of an older version has lines alone, and each stands for a sentence.
+    // A record of an older version has lines alone. The sentences on them count.
     for c in &mut s.status.changes {
         if let Some(detail) = c.detail.as_object_mut() {
             detail.remove("addedSentences");
         }
     }
     let refused = refusals(&s, &[covered(None)]);
-    let line = "opens with the next one. A day without events";
-    assert!(refused[0].contains(line), "{refused:?}");
+    let sentences = [changed, "A day without events says so."];
+    assert!(
+        sentences.iter().all(|one| refused[0].contains(one)),
+        "{refused:?}"
+    );
+    assert!(!refused[0].contains(kept), "{refused:?}");
+    let note = Some("\"It opens with the next\" and \"A day without events\" repeat the intro.");
+    assert!(refusals(&s, &[covered(note)]).is_empty());
+    crate::vfs::remove_dir_all(s.out).unwrap();
+}
+
+// A note names a sentence by a few of its words, the text of a link for the link. A
+// sentence that only leads to another page needs no note.
+// Mirrors docs/compiler/goals/reconcile-section.md#gate.
+#[test]
+fn a_note_names_an_added_sentence_by_a_few_of_its_words() {
+    use crate::goals::GoalKind;
+
+    let parse = |text: &str| {
+        let sections = crate::md::parse_sections(text);
+        BTreeMap::from([("t.md".to_string(), (hash_hex(text), sections))])
+    };
+    let mut s = Store {
+        out: own_dir("noted"),
+        ..Default::default()
+    };
+    s.sync_docs(&parse("# T\n\nThe agenda lists every event.\n"));
+    let added = "The [day view](day.md) opens beside it. See [Reminders](reminders.md). Both stay.";
+    s.sync_docs(&parse(&format!(
+        "# T\n\nThe agenda lists every event. {added}\n"
+    )));
+    let refused = |note: &str| -> Vec<String> {
+        let staged = [Op::SetCoverage {
+            doc: "t.md".into(),
+            section: "/t".into(),
+            state: "covered".into(),
+            note: Some(note.into()),
+        }];
+        let found = crate::goals::ReconcileSection
+            .gates(&s, &staged)
+            .into_iter();
+        let unnamed = found.filter(|v| v.rule == "added-line-unaccounted");
+        unnamed.map(|v| v.message).collect()
+    };
+    let told = refused("The added text repeats another page.");
+    assert_eq!(told.len(), 1, "{told:?}");
+    assert!(
+        told[0].contains("opens beside it") && told[0].contains("Both stay."),
+        "{told:?}"
+    );
+    assert!(!told[0].contains("reminders.md"), "{told:?}");
+
+    let named = "\"The day view opens\" is stated on its page, and \"both stay\" repeats it.";
+    assert_eq!(refused(named), Vec::<String>::new());
+    // Three words of a longer sentence can be of any.
+    let told = refused("The day view is stated on its page, and both stay.");
+    assert_eq!(told.len(), 1, "{told:?}");
+    assert!(!told[0].contains("Both stay."), "{told:?}");
     crate::vfs::remove_dir_all(s.out).unwrap();
 }
 

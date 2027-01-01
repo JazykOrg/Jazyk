@@ -504,7 +504,7 @@ fn update_requirement_reanchors_with_section_and_quote() {
 // into lowercase never end a sentence; an opener after the period does.
 #[test]
 fn sentence_count_ignores_dots_in_names_and_abbreviations() {
-    let n = ToolSession::sentence_count;
+    let n = |text: &str| crate::md::split_sentences(text).len();
     assert_eq!(n("The definition fits customer.md verbatim."), 1);
     assert_eq!(
         n("Order is a separate concept (the area vs. its member), so it stands."),

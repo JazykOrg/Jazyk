@@ -1,26 +1,27 @@
 # A justification that is an essay
 
-The embedded agent on f2 met eight `bad-justification` refusals for three- and
-four-sentence justifications. The gate holds at two sentences and says so.
+The embedded agent on f2 met eight refusals for three- and four-sentence justifications,
+and the agents of a large project met 34 more. Each refusal cost a round and made nothing
+better. So a long justification resolves its goal like a short one.
 
 ```yaml
 name: justification-essay
-description: A four-sentence justification is refused as an essay, naming the sentence count
+description: A four-sentence justification resolves the goal
 goal: {kind: reconcile-section, target: docs/shop.md}
 given:
   docs:
     docs/shop.md: |
       # Shop
 
-      The Shop sells Products to Customers.
+      The pages below describe the Shop.
 steps:
   - call: set_coverage
-    args: {section: docs/shop.md#/shop, state: covered}
+    args: {section: docs/shop.md#/shop, state: non-normative, note: "\"The pages below\" leads to them and states nothing."}
   - call: mark_goal_done
     args:
       goal: g:reconcile-section:docs/shop.md
-      justification: The section states one fact. I extracted it as an entity. The coverage is marked. Nothing else remains here.
-    expect: {rule: bad-justification, contains: "4 sentences"}
+      justification: The section has one sentence. It leads to the pages below it. The coverage mark says so. Nothing else remains here.
+    expect: {ok: true}
 assert:
   - entityCount: {max: 0}
 ```

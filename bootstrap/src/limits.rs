@@ -186,6 +186,10 @@ pub const SMALL_BATCH_CHARS: usize = 24_000;
 // sentences there. Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
 pub const READ_ALONG_SENTENCES: usize = 5;
 
+// What the journal keeps of the justification of a resolved goal.
+// Mirrors docs/compiler/tools.md#goal-tools.
+pub const JUSTIFICATION_CHARS: usize = 600;
+
 // The problems a refused `done` names, each with its repair. The others are counted.
 // Mirrors docs/compiler/sessions.md#commit.
 pub const PROBLEMS_IN_REFUSAL: usize = 12;

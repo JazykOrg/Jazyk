@@ -37,6 +37,24 @@ fn non_normative_contradicts_an_extracted_statement() {
     .unwrap();
 }
 
+// A statement that the same batch deletes or moves away is no evidence against the mark.
+// Mirrors docs/compiler/tools.md#write-tools.
+#[test]
+fn a_statement_the_batch_deletes_leaves_its_section_free() {
+    let quote = "The Shopping Cart holds items a Customer intends to buy.";
+    let mut t = session();
+    let stated = quoted_req(quote, &["ent:customer"], quote);
+    let snapshot = std::sync::Arc::make_mut(&mut t.snapshot);
+    let requirements = &mut snapshot.graph.requirements;
+    requirements.insert("req:cart-1".into(), stated);
+    let mark = json!({"section": "/shop/cart", "state": "non-normative", "note": "It leads on."});
+    let refused = t.dispatch("set_coverage", &mark).unwrap_err();
+    assert_eq!(refused.rule, "contradicts-extraction");
+    let delete = json!({"id": "req:cart-1", "reason": "The section states nothing."});
+    t.dispatch("delete_requirement", &delete).unwrap();
+    t.dispatch("set_coverage", &mark).unwrap();
+}
+
 // The listing renders the committed snapshot; a line a staged mutation touches
 // says so (docs/compiler/context.md#the-loaded-set).
 #[test]

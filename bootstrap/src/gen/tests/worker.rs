@@ -83,6 +83,7 @@ fn repeated_generation_in_the_same_timestamp_second_proves_completion() {
         id: "same-second".into(),
         goals: vec![],
         executor: None,
+        prompt: None,
     };
     writer.run_item(&batch, &trace);
     let timestamp = "2026-10-30T12:00:00Z";

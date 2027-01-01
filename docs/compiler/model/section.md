@@ -59,5 +59,7 @@ a block's is its parent's followed by `/<kind>-<n>`. E.g.
 
 Every section carries a coverage state in the store (`unprocessed`, `covered`, or
 `non-normative`, with a `note` and `claimedBy`). Coverage is the completeness meter of a
-build. `reconcile-section` sessions set it through `set_coverage`. See
-[coverage](../compilation.md#coverage).
+build. `reconcile-section` sessions set it through `set_coverage`. The harness sets it for an
+opaque input that
+[leaves nothing to decide](../goals/reconcile-section.md#inputs-that-leave-nothing-to-decide).
+See [coverage](../compilation.md#coverage).

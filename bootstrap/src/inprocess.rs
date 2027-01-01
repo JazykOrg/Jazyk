@@ -452,6 +452,7 @@ async fn run_answer(
         id: label.to_string(),
         goals: Vec::new(),
         executor: None,
+        prompt: None,
     };
     let mut lt = LoopTrace::new(trace, &batch);
     let mut dispatch = |name: &str, args: &Value| -> Result<String, String> {

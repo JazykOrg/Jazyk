@@ -990,15 +990,6 @@ pub fn quoted_in_part(store: &Store, target: &str, sentence: &str) -> Vec<String
     ids
 }
 
-// How many sentences the section goals of a batch can bring to the graph. `None` when one of
-// them holds more than sentences. Mirrors docs/frontends/mcp.md#a-small-batch.
-pub fn new_sentences(store: &Store, batch: &[Goal]) -> Option<usize> {
-    let reads = batch.iter().filter(|goal| goal.kind == "reconcile-section");
-    reads
-        .map(|goal| news(store, goal).map(|news| news.sentences.len()))
-        .sum()
-}
-
 // The hints that name what an edit left behind. The counts before them, the handle to load,
 // and the closing line say how a session goes about its goal.
 pub fn left_behind(goal: &Goal) -> Vec<&String> {
@@ -1267,6 +1258,11 @@ impl GoalKind for ReconcileSection {
                 continue;
             };
             let sec = &store.docs[&doc].sections[&sec_ref];
+            let linking = || input_links.get_or_init(|| crate::input::requirement_links(store));
+            // Mirrors docs/compiler/goals/reconcile-section.md#inputs-that-leave-nothing-to-decide.
+            if sec.kind == "blob" && crate::input::only_mark(store, &doc, linking).is_some() {
+                continue;
+            }
             let stale: Vec<String> = w.stale.iter().cloned().collect();
             let here = |s: &&SourceRef| {
                 s.doc == doc && owning_section(store, &s.doc, &s.section) == sec_ref
@@ -1464,17 +1460,10 @@ impl GoalKind for ReconcileSection {
             hints.push(format!("load {}", full));
             if sec.kind == "blob" {
                 hints.push("Whole-file input: envelope metadata is not prose. Never quote it. Reconcile its role against incoming document context; a covered note names linked requirement IDs.".into());
-                let linking = input_links
-                    .get_or_init(|| crate::input::requirement_links(store))
-                    .get(&doc);
+                let linking = linking().get(&doc).into_iter();
                 hints.push(format!(
                     "linked requirements: {}",
-                    linking
-                        .into_iter()
-                        .flatten()
-                        .cloned()
-                        .collect::<Vec<_>>()
-                        .join(", ")
+                    linking.flatten().cloned().collect::<Vec<_>>().join(", ")
                 ));
             }
             if sec.kind == "code" {

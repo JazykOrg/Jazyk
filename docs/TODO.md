@@ -612,6 +612,28 @@ Left open:
 - [ ] Nothing says how much room abandoned work takes. Four batches of earlier versions held
   1.4 GB, because their records repeat the whole store.
 
+### Builds of that project (2027-01-01)
+
+Then `jazyk compile` read its changed sections, with each session on Claude Code. No session
+failed. What slowed the builds down, and is repaired:
+
+- Pauses. More than half of each session was Jazyk's own time, because the build and its session
+  derived the same large board again and again. The build now renders the prompt from the
+  [board it holds](./compiler/sessions.md#the-prompt), and the session derives
+  [what it was given](./frontends/mcp.md#mcp-into-acp-sessions). On a copy, 75 seconds per
+  session went to 13.
+- Files that leave nothing to decide. Four of five open sections were small templates with one
+  possible mark each. The harness [sets it](./compiler/goals/reconcile-section.md#inputs-that-leave-nothing-to-decide).
+- A session for every few sentences. [Small batches](./compiler/reconciler.md#small-batches) of
+  different documents share one.
+
+Left open:
+
+- [ ] A session of Claude Code starts with the tools and the instructions of a coding agent, and
+  a batch needs none of them.
+- [ ] `jazyk status` counts no tokens for the sessions of Claude Code, and says 0.
+- [ ] A build that stops at its session limit says `incomplete`, like one that could not go on.
+
 ## Evidence audit (2026-09-25)
 
 Every model-executed kind's contract was read against its gate: each duty the hints make

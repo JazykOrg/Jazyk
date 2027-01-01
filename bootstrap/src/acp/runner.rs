@@ -458,6 +458,18 @@ impl AcpRunner {
         crate::runner::batch_prompt(&self.project, &self.out, batch)
     }
 
+    // The ones of some goals that the board holds open. The journal says what a session
+    // resolved, so one that finished its batch needs no board.
+    // Mirrors docs/frontends/acp.md#worker-sessions.
+    fn still_open<'a>(&self, goals: impl Iterator<Item = &'a String>) -> Vec<String> {
+        let mut goals = goals.peekable();
+        if goals.peek().is_none() {
+            return Vec::new();
+        }
+        let board = crate::board::Board::compute(&self.project, &self.out);
+        goals.filter(|id| board.open(id)).cloned().collect()
+    }
+
     // Run one goal batch as one session. The commit happens inside the injected
     // serving; the report is derived from the journal and the board afterwards.
     pub fn run_item(&self, batch: &BatchRun, trace: &Trace) -> SessionReport {
@@ -514,21 +526,8 @@ impl AcpRunner {
         let _preview_guard = crate::live_preview::SidecarGuard::start(&self.out, &label);
         let report = self.run_attempt(batch, trace, attempt, &failed_report);
         let prior = crate::live_preview::read(&self.out, &label);
-        let store = crate::store::Store::load(&self.out);
         trace.event(TraceEvent::GraphPreview {
-            preview: crate::live_preview::Preview {
-                label: label.clone(),
-                attempt: prior
-                    .as_ref()
-                    .map(|p| p.attempt.clone())
-                    .unwrap_or_default(),
-                revision: prior.map_or(1, |p| p.revision + 1),
-                phase: "committed".into(),
-                generation: store.status.generation,
-                graph: Some(crate::live_preview::authored(&store.graph)),
-                reason: None,
-            }
-            .bounded(),
+            preview: crate::live_preview::Preview::committed(&self.out, &label, prior),
         });
         // A goal that resolved starts its count over; anything else spent an attempt.
         let mut attempts = self.attempts.lock().unwrap();
@@ -651,9 +650,8 @@ impl AcpRunner {
                     // One that the session resolved and that opened again waits for the next.
                     let now = crate::store::read_generation(&self.out);
                     let (_, resolved) = journal_diff(&self.out, gen_before, now, &goal_ids);
-                    let board = crate::board::Board::compute(&self.project, &self.out);
-                    let left = |id: &&String| board.open(id) && !resolved.contains(id);
-                    let left: Vec<String> = goal_ids.iter().filter(left).cloned().collect();
+                    let left = goal_ids.iter().filter(|id| !resolved.contains(id));
+                    let left = self.still_open(left);
                     if !left.is_empty() {
                         let reminder = format!(
                             include_str!(concat!(
@@ -737,9 +735,7 @@ impl AcpRunner {
         }
         // Success is the store's word: the batch's goals must be resolved, failed,
         // or parked; a batch whose goals all still stand open did not land.
-        let board = crate::board::Board::compute(&self.project, &self.out);
-        let still_open: Vec<&String> = goal_ids.iter().filter(|id| board.open(id)).collect();
-        let landed = !(resolved.is_empty() && !still_open.is_empty());
+        let landed = !resolved.is_empty() || self.still_open(goal_ids.iter()).is_empty();
         let failed = close_compile_attempt(
             attempt,
             landed,
@@ -865,6 +861,13 @@ impl SessionRunner for AcpRunner {
     fn run_item(&self, batch: &BatchRun, trace: &Trace) -> SessionReport {
         AcpRunner::run_item(self, batch, trace)
     }
+    fn reads_prompt(&self) -> bool {
+        true
+    }
+    fn joins_small(&self, batch: &BatchRun) -> bool {
+        let agent = self.executor_for(batch);
+        agent.is_ok_and(|agent| agent.name != EMBEDDED)
+    }
     fn session_slots(&self, batch: &BatchRun) -> (String, usize) {
         match self.executor_for(batch) {
             Ok(agent) => {
@@ -941,6 +944,37 @@ mod tests {
     }
 
     // The terminal events among what a label produced, as (kind, detail).
+    // The embedded agent works within a budget of rounds, so it takes no batch along.
+    // Mirrors docs/compiler/reconciler.md#small-batches.
+    #[test]
+    fn agents_without_a_round_budget_take_small_batches_together() {
+        let batch = BatchRun {
+            id: "b1-1".into(),
+            goals: vec![],
+            executor: None,
+            prompt: None,
+        };
+        let llm = Llm {
+            api: "openai".into(),
+            reasoning_summary: None,
+            base_url: "http://127.0.0.1:9/v1".into(),
+            model: "none".into(),
+            api_key: String::new(),
+            temperature: None,
+            trace: None,
+        };
+        let joins = |agent: &str| {
+            let mut project = Project::default();
+            project.acp.runtime_agent = Some(agent.into());
+            let runner = AcpRunner::start(&project, &llm, &std::env::temp_dir()).unwrap();
+            assert!(runner.reads_prompt());
+            runner.joins_small(&batch)
+        };
+        assert!(joins("claude"));
+        assert!(joins("codex"));
+        assert!(!joins(EMBEDDED));
+    }
+
     fn terminals(events: &[TraceEvent], label: &str) -> Vec<(String, String)> {
         events
             .iter()

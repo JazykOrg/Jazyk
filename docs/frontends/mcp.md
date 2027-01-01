@@ -194,6 +194,17 @@ flags use the surrounding run or batch context. Standalone servings can also use
   process ([doc edit delegation](./acp.md#doc-edit-delegation)). Absent, or with
   nothing listening, writes land on disk directly.
 
+A build derives the board before a session and after it. A serving with `--only`,
+`--build-token`, and `--packaged` does not repeat that when its batch holds no ledger goal:
+
+- It derives only the kinds of goals that it was given. Each goal has the state that it has on
+  the whole board.
+- The `done` that ends its session says what it committed, and that the session is over. The
+  build records the opened goals on the journal entry, and runs the deterministic tail.
+
+A session of a large project once waited more than a minute for boards that its build derived
+again.
+
 The `initialize` reply answers the client's requested `protocolVersion` when the
 serving supports it (`2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`), and its
 latest supported version otherwise, so a client never reads support for a version the
@@ -768,7 +779,9 @@ several are open. The compile lifecycle uses the following tools.
   with `resolved_goals` and `opened_goals`, and re-derives the board. A gate failure
   leaves the changeset open and names the repair. `opened` names the goals the commit opened.
   More than 5 are counted by kind under `openedByKind` instead, because a commit that reads
-  twelve sections opens dozens of judgments and the journal keeps them all. `swept` lists
+  twelve sections opens dozens of judgments and the journal keeps them all. The session of a
+  build gets neither these nor a next batch, because
+  [its build](#mcp-into-acp-sessions) derives the board. `swept` lists
   what went without a mutation of the batch, e.g. the facts of a deleted section, as an
   [edit reply](../compiler/follow-ups.md#edit-replies) does. The reply is
   `{committed, next}`, `next` naming the next ready batch by id with its goals, and a
@@ -943,8 +956,9 @@ Requirements here:
 
 #### One batch for an edit
 
-One edit often touches several documents, and a build reads one document per batch. In a
-conversation small batches become one, so one `done` commits the whole edit:
+One edit often touches several documents, and every document has batches of its own. In a
+conversation [small batches](../compiler/reconciler.md#small-batches) become one, so one
+`done` commits the whole edit:
 
 - Batches that read sections join in [batch order](../compiler/reconciler.md#batch-order), as
   long as they are a [small batch](#a-small-batch) together.

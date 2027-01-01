@@ -782,8 +782,8 @@ requirement), never by the representative of the locality group it was cut from:
 such group once labeled forty-one batches with a scene
 none of them touched. The batch fills until the budget says stop. A locality group is
 where a batch starts, not where it must end: the document and ledger localities are walls (two documents
-never share a batch, nor two component subtrees; only a conversation
-[joins small ones](../frontends/mcp.md#one-batch-for-an-edit)), but the node, view, level, and
+never share a batch, nor two component subtrees, unless the batches are
+[small](#small-batches)), but the node, view, level, and
 criteria localities of one class, tier, and executor pack on into the same batch,
 neighborhood after neighborhood in [batch order](#batch-order), until the budget is spent. Criteria
 goals pack at most four to a batch (`CRITERIA_GOALS_PER_BATCH`, a
@@ -803,7 +803,7 @@ high-water mark: a goal's own target always loads full, and a supporting item th
 would land the set past the mark enters as a stub instead
 ([policy](./context.md#policy)). The round budget bounds the count too: at least 8 of the session's
 24 rounds per section in the batch, so a reconcile batch holds at most three sections. An
-agent in a conversation has no round budget, so its joined batch can hold more.
+agent without a round budget takes [small batches](#small-batches) together, and then holds more.
 A batch is one to a handful of goals; the count is a consequence of budget and locality,
 never a fixed number.
 
@@ -830,6 +830,28 @@ prompt exactly as the model would receive it
 ([preview](./sessions.md#preview)).
 
 Batching: The Reconciler packs ready goals into batches by locality and budget and previews additional goals an open session can handle.
+
+### Small batches
+
+A session costs the same start and end whether it reads one sentence or forty. An agent
+without a round budget takes several small batches in one session, whatever documents they
+are about. That is an agent in a [conversation](../frontends/mcp.md#one-batch-for-an-edit),
+and every agent of a build but the embedded one.
+
+- The sizes are the ones of a [small batch](../frontends/mcp.md#a-small-batch), and the
+  joined batch stays within them. Only batches that read sections join, or batches that
+  only place anchors. In a build a whole-file input counts as one sentence.
+- The next batch takes the ones after it in [batch order](#batch-order). One that does not
+  fit stays as it is, and a later one can still fit.
+- They have the same executor. Text that somebody asked for and other text stay apart.
+- The joined batch keeps the id of the first one and names the localities of all.
+- In a build, a batch with a goal that a session attempted before does not join. So work
+  that was too much for one session comes back in the smaller batches it was made of.
+- A build with several sessions joins nothing that overlaps a session in flight, and
+  nothing that another worker has open.
+
+A project whose documents had changed in many small places once needed a session for each
+of them, and half of the time went into starting and ending sessions.
 
 ### Batch order
 

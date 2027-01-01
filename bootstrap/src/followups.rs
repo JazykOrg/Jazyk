@@ -24,7 +24,7 @@ const QUOTED_CHARS: usize = 120;
 const NAMED_IDS: usize = 3;
 // The ids a reply lists as resolved.
 const RESOLVED_IDS: usize = 20;
-const SWEPT_LINES: usize = 20;
+pub const SWEPT_LINES: usize = 20;
 // The generations a refused revert offers instead.
 const REVERTABLE_IDS: usize = 10;
 

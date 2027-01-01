@@ -204,6 +204,7 @@ mod tests {
             run: BatchRun {
                 id: "saved-batch".into(),
                 executor: Some("saved-executor".into()),
+                prompt: None,
                 goals: vec![Goal {
                     id: "g:review-entity:ent:gone".into(),
                     kind: "review-entity".into(),

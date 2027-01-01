@@ -48,13 +48,23 @@ fn cone_of(store: &Store, refs: &Refs, targets: &[String]) -> Cone {
     cone
 }
 
+// The documents some goal targets lie in. A joined batch has several.
+fn documents(targets: &[String]) -> BTreeSet<String> {
+    let documents = targets.iter().filter_map(|t| crate::board::target_doc(t));
+    documents.collect()
+}
+
 // Whether a candidate overlaps a session in flight: one locality key, or a target of
 // either inside the other's cone.
 fn overlaps(store: &Store, refs: &Refs, board: &Board, batch: &Batch, flight: &[InFlight]) -> bool {
     let mine = targets(board, batch);
+    let docs = documents(&mine);
     let mut cone: Option<Cone> = None;
     flight.iter().any(|f| {
         if !batch.locality.is_empty() && batch.locality == f.batch.locality {
+            return true;
+        }
+        if !docs.is_disjoint(&documents(&f.targets)) {
             return true;
         }
         if mine.iter().any(|t| f.cone.holds_target(t)) {
@@ -65,11 +75,18 @@ fn overlaps(store: &Store, refs: &Refs, board: &Board, batch: &Batch, flight: &[
     })
 }
 
+// Whether another worker has a goal of a batch open.
+fn is_open_elsewhere(board: &Board, batch: &Batch) -> bool {
+    batch.goals.iter().any(|g| board.open_by.contains_key(g))
+}
+
 // The next batch to open, or none while every candidate waits: the executor's free slots,
 // and no overlap with this build's sessions in flight. Readiness already keeps a goal
 // behind the extraction it reads, so a later tier runs beside an earlier one. A batch
 // another worker has open runs only when nothing else may.
 fn pick(
+    lp: &Loop,
+    t: &Tally,
     runner: &dyn SessionRunner,
     store: &Store,
     board: &Board,
@@ -77,24 +94,25 @@ fn pick(
     flight: &[InFlight],
 ) -> Option<(Batch, String)> {
     let refs = (!flight.is_empty()).then(|| Refs::build(store));
+    let collides = |b: &Batch| {
+        let refs = refs.as_ref();
+        refs.is_some_and(|refs| overlaps(store, refs, board, b, flight))
+    };
     let mut fallback = None;
-    for b in candidates {
+    for (at, b) in candidates.iter().enumerate() {
         let (slot, n) = runner.session_slots(&batch_run(board, b));
-        if flight.iter().filter(|f| f.slot == slot).count() >= n.max(1) {
+        if flight.iter().filter(|f| f.slot == slot).count() >= n.max(1) || collides(b) {
             continue;
         }
-        if let Some(refs) = &refs {
-            if overlaps(store, refs, board, b, flight) {
-                continue;
-            }
-        }
-        if b.goals.iter().any(|g| board.open_by.contains_key(g)) {
+        if is_open_elsewhere(board, b) {
             if fallback.is_none() {
                 fallback = Some((b.clone(), slot));
             }
             continue;
         }
-        return Some((b.clone(), slot));
+        let apart = |b: &Batch| is_open_elsewhere(board, b) || collides(b);
+        let joined = lp.join(t, runner, store, board, &candidates[at..], &apart)?;
+        return Some((joined, slot));
     }
     fallback
 }
@@ -154,10 +172,11 @@ pub(super) fn run(
                     }
                     break;
                 }
-                let Some((batch, slot)) = pick(runner, store, board, &candidates, &flight) else {
+                let next = pick(lp, t, runner, store, board, &candidates, &flight);
+                let Some((batch, slot)) = next else {
                     break;
                 };
-                let active = lp.open(t, board, &batch);
+                let active = lp.open(t, runner, store, board, &batch);
                 // The session's scoped serving opens exactly this batch under this id,
                 // however a later board numbers it (docs/frontends/mcp.md#mcp-into-acp-sessions).
                 let (id, goals) = (&batch.id, &batch.goals);

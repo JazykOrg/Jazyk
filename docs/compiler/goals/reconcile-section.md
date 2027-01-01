@@ -60,6 +60,9 @@ The board derives reconciliation goals from section change records and coverage
   `unprocessed` derives the goal ([coverage](../compilation.md#coverage)); its `change`
   is `{unprocessed: true}`.
 
+An opaque input that [leaves nothing to decide](#inputs-that-leave-nothing-to-decide)
+derives no goal.
+
 Successful reconciliation records coverage for the current section and retires
 its outstanding change evidence. The source tree can already carry the current
 text from intake. A goal's `cause` is the build's `edit` journal entry that first
@@ -503,6 +506,27 @@ reason and is rejected while a requirement references the input. Delivery remain
 [referenced-asset generation](../../consumers/gen.md#referenced-assets).
 
 `classify_input` selects whole-file asset processing or normal document parsing. See [asset classification](../parsing.md#asset-classification).
+
+### Inputs that leave nothing to decide
+
+The gate leaves most opaque inputs one possible mark. The harness sets it, and no session
+reads the file:
+
+- No document links the file: `non-normative`, with a note that says so.
+- The sections that link the file are read, and a requirement quotes the link: `covered`,
+  with a note that names every requirement whose quote selects the file.
+
+The [sweep](../graph.md#the-sweep) writes the mark. Until then the file derives no goal.
+A session decides the rest:
+
+- A file that a document links and no requirement quotes. Its links can state an obligation
+  that the graph lacks.
+- A file whose format has a [handler](../parsing.md#format-handlers). It can be read as a
+  document instead.
+
+A section that links the file and is not read yet holds the file back, because its session
+can change the requirement. A project once had hundreds of small templates among its
+documents, and each of them would have taken a model session to get the one mark it could have.
 
 ## Concept extraction
 

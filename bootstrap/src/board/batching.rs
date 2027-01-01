@@ -489,35 +489,51 @@ impl Board {
         else {
             return;
         };
-        let of = |batch: &Batch| -> Vec<Goal> {
-            let goals = batch.goals.iter().filter(|id| !held.contains(*id));
-            goals.filter_map(|id| self.goal(id)).cloned().collect()
+        let apart = |batch: &Batch| batch.goals.iter().any(|id| held.contains(id));
+        let others = self.batches.split_off(at + 1);
+        let (joined, apart) = self.joined(store, &self.batches[at], others, false, &apart);
+        self.batches[at] = joined;
+        self.batches.extend(apart);
+    }
+
+    // A batch with the ones after it that are small together with it, and the ones that stay
+    // `apart` or do not fit. Mirrors docs/compiler/reconciler.md#small-batches.
+    pub(crate) fn joined(
+        &self,
+        store: &Store,
+        first: &Batch,
+        others: Vec<Batch>,
+        in_build: bool,
+        apart: &dyn Fn(&Batch) -> bool,
+    ) -> (Batch, Vec<Batch>) {
+        let _scope = crate::store::ReadScope::within(store);
+        let size = |batch: &Batch| {
+            let goals = batch.goals.iter().filter_map(|id| self.goal(id)).cloned();
+            crate::session::Size::of(store, &goals.collect::<Vec<Goal>>(), in_build)
         };
-        let first = &self.batches[at];
-        let mut goals = of(first);
-        if goals.len() < first.goals.len() || !crate::session::joins(store, &goals) {
-            return;
-        }
-        let mut end = at + 1;
-        while let Some(next) = self.batches.get(end) {
-            let more = of(next);
-            let apart = more.len() < next.goals.len()
-                || next.executor != first.executor
-                || self.is_unasked(next) != self.is_unasked(first);
-            goals.extend(more);
-            if apart || !crate::session::joins(store, &goals) {
-                break;
-            }
-            end += 1;
-        }
-        let joined: Vec<Batch> = self.batches.drain(at + 1..end).collect();
-        let first = &mut self.batches[at];
-        for batch in joined {
-            first.goals.extend(batch.goals);
-            if batch.locality != first.locality {
-                first.locality.push_str(&format!(", {}", batch.locality));
+        let mut joined = first.clone();
+        let Some(mut held) = size(first).filter(|_| !apart(first)) else {
+            return (joined, others);
+        };
+        let mut left = Vec::new();
+        for next in others {
+            let alike =
+                next.executor == first.executor && self.is_unasked(&next) == self.is_unasked(first);
+            let both = || size(&next).and_then(|more| held.with(more));
+            let fits = (alike && joined.goals.len() < limits::SMALL_BATCH_SECTIONS)
+                .then(both)
+                .flatten();
+            let Some(both) = fits.filter(|_| !apart(&next)) else {
+                left.push(next);
+                continue;
+            };
+            held = both;
+            joined.goals.extend(next.goals);
+            if next.locality != first.locality {
+                joined.locality.push_str(&format!(", {}", next.locality));
             }
         }
+        (joined, left)
     }
 
     // Locality groups within one class and tier: document, node neighborhood, view,

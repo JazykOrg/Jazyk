@@ -49,7 +49,8 @@ Uncommitted work remains outside the graph until explicit completion. A goal lef
 ## The prompt
 
 The prompt is assembled, never authored per goal. The same disk state renders the same
-prompt, so it can be shown before it is spent. The parts, in order:
+prompt, so it can be shown before it is spent. A build renders it from the graph and the board
+that it cut the batch from, and reads neither again. The parts, in order:
 
 1. The agent contract, [`goals/prompts/session/agent-contract.md`](./goals/prompts/session/agent-contract.md.mustache),
    with [`feedback-note.md`](./goals/prompts/session/feedback-note.md) filled into its

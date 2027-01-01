@@ -153,6 +153,29 @@ impl Preview {
         graph.is_none().then(|| why.into())
     }
 
+    // The graph that a session left, after what was shown while it ran. A graph over the
+    // limit is not read for that.
+    pub fn committed(out: &Path, label: &str, prior: Option<Preview>) -> Preview {
+        let over = prior.as_ref().is_some_and(Preview::is_over_limit);
+        let store = (!over).then(|| crate::store::Store::load(out));
+        let generation = match &store {
+            Some(store) => store.status.generation,
+            None => crate::store::read_generation(out),
+        };
+        let graph = store.map(|store| authored(&store.graph));
+        let (attempt, revision) = prior.map_or((String::new(), 0), |p| (p.attempt, p.revision));
+        Preview {
+            label: label.into(),
+            attempt,
+            revision: revision + 1,
+            phase: "committed".into(),
+            generation,
+            reason: Self::absent(&graph, over),
+            graph,
+        }
+        .bounded()
+    }
+
     pub fn is_over_limit(&self) -> bool {
         self.reason.as_deref() == Some(OVER_LIMIT)
     }

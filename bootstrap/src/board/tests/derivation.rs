@@ -644,6 +644,54 @@ fn a_large_store_derives_and_checks_in_bounded_time() {
     );
 }
 
+// A session of a build derives the kinds of goals it was given, and finds them as they stand on
+// the whole board. Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
+#[test]
+fn the_goals_of_some_kinds_are_the_ones_of_the_whole_board() {
+    let mut s = crate::derive::tests::authored_showcase_store();
+    let mut batch = RecordBatch::new(1);
+    crate::derive::recompute(&mut s, "g1", &mut batch);
+    for r in batch.records() {
+        s.status.record_change(r.clone());
+    }
+    let text = "# Shop\n\nThe shop sells books.\n";
+    let page = DocRecord {
+        content_hash: hash_hex(text),
+        sections: crate::md::parse_sections(text),
+        coverage: BTreeMap::new(),
+    };
+    s.docs.insert("shop.md".into(), page);
+    s.status.generation = 3;
+    // One goal is parked, so its state does not come from the derivation alone.
+    let parked = derive(&s).open_goals()[0].clone();
+    s.status
+        .parked
+        .push(ParkedGoal::new(parked.clone(), "left open"));
+    let (project, control) = (project_for(&s), control_auto());
+    let whole = Board::derive(&s, &project, &control);
+    assert_eq!(whole.goal(&parked.id).unwrap().state, GoalState::Parked);
+    let kinds: BTreeSet<&str> = whole.goals.iter().map(|g| g.kind.as_str()).collect();
+    assert!(kinds.len() > 3, "{kinds:?}");
+    let of = |board: &Board, kinds: &BTreeSet<&str>| -> Vec<Value> {
+        let goals = board
+            .goals
+            .iter()
+            .filter(|g| kinds.contains(g.kind.as_str()));
+        let whole = |g: &Goal| {
+            let (goal, open) = (serde_json::to_value(g).unwrap(), board.open(&g.id));
+            json!({"goal": goal, "open": open, "records": board.records_of(&g.id)})
+        };
+        goals.map(whole).collect()
+    };
+    let pairs = kinds.iter().zip(kinds.iter().skip(1));
+    let some = pairs.map(|(a, b)| BTreeSet::from([*a, *b]));
+    for some in some.chain([kinds.clone()]) {
+        let part = Board::derive_kinds(&s, &project, &control, &some);
+        assert_eq!(part.goals.len(), of(&part, &some).len());
+        assert_eq!(of(&part, &some), of(&whole, &some), "{some:?}");
+    }
+}
+
 // The goals counted without the ledger are the board's own, the ledger's left out.
 #[test]
 fn the_goals_of_the_graph_are_the_ones_the_board_shows() {

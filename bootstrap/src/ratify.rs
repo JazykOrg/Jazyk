@@ -272,9 +272,9 @@ fn accept(
 ) -> Result<(), String> {
     let mut s = Store::load(out);
     let (parsed, _) = crate::reconcile::parse_all(project);
-    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    // Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
     let facts = waiting.iter().flat_map(|p| &p.subjects);
-    let mut about = crate::store::documents_behind(facts.map(String::as_str), &s);
+    let mut about = crate::store::text_behind(facts.map(String::as_str), &s);
     about.insert(document.to_string());
     s.sync_part(&parsed, Some(&about), true);
     let path = project.root.join(document);

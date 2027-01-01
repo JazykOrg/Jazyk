@@ -156,7 +156,8 @@ flags use the surrounding run or batch context. Standalone servings can also use
   the session exists for one batch, and a long poll is a stall wearing a tool's name
   (a weak model was observed idling a build on it instead of calling `done`).
 - `--only <batch|goal>`: `begin_goals` accepts only the named batch
-  (`b<generation>-<n>`), or the batch the named goal (`g:...`) belongs to. When a
+  (`b<generation>-<n>`), or the batch the named goal (`g:...`, also with its set as in
+  `g:<set>::...`) belongs to. When a
   live open entry names that batch with its goals (a concurrent build registers each
   batch it opens), `begin_goals` opens exactly those goals, the ones still open, under
   that id: a board re-derived after another session's commit numbers its batches
@@ -691,7 +692,8 @@ several are open. The compile lifecycle uses the following tools.
 - An `id` in the replies of `goals`, `begin_goals`, `stage`, and `done` names its document
   set. They leave out the separate `setId` and `localId` that other replies carry.
 - `begin_goals({batch?, goals?, select?, full?})` opens the named batch on the current board,
-  the entire scheduled batch containing all named `goals`, or (with neither)
+  the entire scheduled batch containing all named `goals` (a named section waits for no
+  [link level](../compiler/reconciler.md#link-levels)), or (with neither)
   the next ready batch (the highest ready tier, one locality, filled to the
   context budget: [batching](../compiler/reconciler.md#batching)). The next batch is one
   with a goal this serving does not have open yet. When there is none, the call is refused
@@ -700,7 +702,8 @@ several are open. The compile lifecycle uses the following tools.
   current board does not hold is refused, and the reply carries the current
   batches so the agent picks again without a second `goals` call. A refused call writes
   nothing. An opened batch journals the document edits made since the last commit. In a
-  conversation [its commit](#what-a-commit-writes) does that. The
+  conversation, with a [selection](#a-part-of-the-documents), and for named `goals`
+  [its commit](#what-a-commit-writes) does that. The
   claim reloads the store, syncs the section trees in memory, opens a changeset, assembles the
   [session prompt](../compiler/sessions.md#the-prompt) for the batch as
   `instructions` (ending in the
@@ -988,9 +991,11 @@ itself wrote or implemented and for two places in the documents:
   The same holds for a `change` that touched no section, e.g. after a repair of code alone. It is
   an answer and no error, because an agent asks at the end of every piece of work. What judges
   the selected text waits for the sections elsewhere, unless `goals` or `batch` name it.
-- The same holds in a serving for the compiler alone (`jazyk mcp compile`), although it takes in
-  every changed document when it opens a batch. While text outside the selection waits, its `done`
-  runs only the [checks about what the commit wrote](#what-a-commit-writes) and has no `verdict`.
+- The same holds in a serving for the compiler alone (`jazyk mcp compile`). With a selection it
+  opens a batch without writing, and its `done`
+  [writes what a conversation writes](#what-a-commit-writes). While text outside the selection
+  waits, it runs only the checks about what the commit wrote and has no `verdict`. A batch of
+  named `goals` works the same way. Any other one takes in every changed document when it opens.
 - An empty `change` can still leave text that belongs to the work, and `next` then says how to
   select it by name: text that somebody [committed before it](../compiler/trace.md#waiting-text)
   and no link covers yet, text the agent committed itself on a default branch
@@ -1005,16 +1010,16 @@ the batch up and edited the graph by hand.
 
 In a [conversation](#a-batch-in-a-conversation) `begin_goals` opens a batch without writing
 anything that is committed. `done` takes in
-[the documents of the batch](../compiler/graph.md#the-documents-a-commit-takes-in) together with
+[the sections of the batch](../compiler/graph.md#the-sections-a-commit-takes-in) together with
 its facts, and a graph edit those of its quotes. While other changed sections wait to be read,
-the rest of the project keeps the state it has:
+the rest of the project keeps the state it has, also in the same document:
 
 - The [checks](../compiler/compilation.md#checks) file and settle only findings about what the
   commit wrote. `openDiagnostics` counts the open ones about it.
-- The [sweep](../compiler/graph.md#the-sweep) removes only facts of the documents it took in.
+- The [sweep](../compiler/graph.md#the-sweep) removes only facts of the sections it took in.
 - The reply has no `verdict`, because the graph as a whole is not up to date. `next` says in one
   sentence what is left, when no batch follows.
-- `tookIn` names the documents that came in beside those of the batch, at most ten
+- `tookIn` names the documents of which something came in beside those of the batch, at most ten
   (`TOOK_IN_NAMES`). E.g. a page that a sentence of the batch moved to.
 
 `alsoWrote` says what a commit wrote beside the edits of its batch. It has one line for each of
@@ -1050,7 +1055,7 @@ deterministic tail, and carries the verdict.
 A change can leave nothing to read at all, e.g. when it only deleted a section. `begin_goals`
 without a name takes it in right away and answers `committed`, `tookIn`, `alsoWrote`, `swept`,
 and `next`. It opens no batch in that call, because the edit is done with it. With a selection
-it does so for the documents of the selection.
+it does so for the text of the selection.
 
 ## Generation and verification over MCP
 

@@ -42,8 +42,8 @@ fn session_for(proj: &Project, out: &Path, target: &str) -> ToolSession {
     session
 }
 
-// The store with the documents of an edit taken in, and the commit that lands it.
-// Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+// The store with the text of an edit taken in, and the commit that lands it.
+// Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
 fn part_of(
     proj: &Project,
     out: &Path,
@@ -52,7 +52,7 @@ fn part_of(
     kind: &str,
 ) -> (Store, Commit) {
     let mut store = Store::load(out);
-    let mut about = crate::store::documents_of(ops, &store);
+    let mut about = crate::store::text_of(ops, &store);
     about.extend(doc.cloned());
     store.sync_part(&crate::reconcile::parse_all(proj).0, Some(&about), true);
     let commit = Commit {

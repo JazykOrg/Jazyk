@@ -36,6 +36,7 @@ pub(crate) fn control_auto() -> Control {
         generate: "manual".into(),
         worker: "any".into(),
         released: Default::default(),
+        named: BTreeSet::new(),
     }
 }
 

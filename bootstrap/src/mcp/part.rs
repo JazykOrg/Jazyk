@@ -1,8 +1,8 @@
-// Work on a part of the documents: the selection a conversation holds, and the documents
-// its commits take in. Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
+// Work on a part of the documents: the selection a serving holds, and the text its commits
+// take in. Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
 use super::*;
 use crate::selection::{under, Item};
-use crate::store::Intake;
+use crate::store::{Intake, Opened};
 
 // The items of a selection, as a call spells them.
 pub(super) fn labels(items: &[crate::selection::Item]) -> Value {
@@ -17,9 +17,41 @@ fn parts_read(o: &OpenBatch) -> Vec<(String, Vec<String>)> {
     parts.collect()
 }
 
-// Whether the items name something in a document.
-fn names(items: &[Item], doc: &str) -> bool {
-    items.iter().any(|item| under(doc, &item.path))
+// What some items name of the text that moved on: sections, and documents as a whole. The
+// sections of a range of lines are the ones of `read`.
+fn behind(items: &[Item], opened: &Opened, read: &Store) -> BTreeSet<String> {
+    let whole = |doc: &String| (items.iter()).any(|i| i.is_whole() && under(doc, &i.path));
+    let docs = opened.behind.keys().filter(|doc| whole(doc));
+    let mut places: BTreeSet<String> = docs.cloned().collect();
+    let lines = items.iter().filter(|item| item.lines.is_some());
+    let lines: Vec<Item> = lines.cloned().collect();
+    places.extend(crate::selection::Resolved::new(read, &lines).sections);
+    let named = |at: &&String| {
+        let (doc, section) = at.split_once('#').unwrap_or((at, ""));
+        let mut named = items.iter().filter(|item| item.path == doc);
+        named.any(|item| {
+            let above = item.section.as_deref();
+            above.is_some_and(|above| {
+                above == section || (!item.alone && crate::trace::is_under(section, above))
+            })
+        })
+    };
+    places.extend(opened.sections.keys().filter(named).cloned());
+    places
+}
+
+// The text that a goal reads: its section, or the places that a document's placements name.
+fn text_read(goal: &Goal, read: &Store) -> Vec<String> {
+    if crate::model::split_section_ref(&goal.target).is_some() {
+        return vec![goal.target.clone()];
+    }
+    let blocks = read.status.alignment.iter();
+    let asked = blocks.filter(|block| block.doc == goal.target);
+    let places = asked.flat_map(|block| &block.proposals).flat_map(|p| {
+        let candidates = p.candidates.iter().map(|c| &c.section);
+        candidates.chain([&p.from])
+    });
+    places.cloned().collect()
 }
 
 impl McpServer {
@@ -83,6 +115,17 @@ impl McpServer {
         !self.bridge.reader && self.bridge.only.is_none() && self.bridge.build_token.is_none()
     }
 
+    // Whether a batch leaves the text beside it alone: in a conversation, under a selection,
+    // and when somebody names its goals.
+    // Mirrors docs/frontends/mcp.md#what-a-commit-writes.
+    pub(super) fn opens_a_part(&self, named: &[String]) -> bool {
+        let goal = |id: &String| crate::goals::parse_goal_id(id).is_some();
+        let named = named.iter().chain(&self.bridge.only).any(goal);
+        self.conversational_graph_writer()
+            || self.held_selection().is_some()
+            || (named && self.bridge.build_token.is_none())
+    }
+
     // The part of the documents this serving works on.
     // Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
     pub(super) fn held_selection(&self) -> Option<Vec<Item>> {
@@ -138,9 +181,9 @@ impl McpServer {
         Ok(())
     }
 
-    // What the commit of a batch takes in: the documents it worked on, and all of them once
-    // it read the last changed section. The last one of a selection ends the work on its
-    // documents. Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    // What the commit of a batch takes in: the sections it worked on, and everything once it
+    // read the last changed one. The last batch of a selection ends the work on all that the
+    // selection names. Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
     pub(super) fn intake(&self, o: &OpenBatch) -> Option<Intake> {
         let opened = o.opened.clone()?;
         let left: Vec<&str> = (o.unread.iter().map(String::as_str))
@@ -156,14 +199,13 @@ impl McpServer {
             });
         }
         let read = &o.session.snapshot;
-        let mut about = crate::store::documents_of(&o.session.staged, read);
+        let mut about = crate::store::text_of(&o.session.staged, read);
         let goals = o.goals.iter().filter(|goal| o.session.settled(&goal.id));
-        about.extend(goals.filter_map(|goal| crate::board::target_doc(&goal.target)));
+        about.extend(goals.flat_map(|goal| text_read(goal, read)));
         if let Some(items) = self.held_selection() {
             let part = crate::selection::Resolved::new(read, &items);
             if !left.iter().any(|target| part.holds_target(target)) {
-                let behind = opened.behind.keys().filter(|doc| names(&items, doc));
-                about.extend(behind.cloned());
+                about.extend(behind(&items, &opened, read));
             }
         }
         Some(Intake {
@@ -201,8 +243,8 @@ impl McpServer {
         }
     }
 
-    // A change can leave nothing to read, e.g. when it only deleted a section. Taking its
-    // documents in is the whole work then, and no batch opens for it.
+    // A change can leave nothing to read, e.g. when it only deleted a section. Taking that in
+    // is the whole work then, and no batch opens for it.
     // Mirrors docs/frontends/mcp.md#what-a-commit-writes.
     pub(super) fn take_in(&self, board: &crate::board::Board) -> Option<Value> {
         let items = self.held_selection();
@@ -211,20 +253,31 @@ impl McpServer {
         }
         let (parsed, _) = crate::reconcile::parse_all(&self.current_project());
         let mut s = Store::load(&self.out);
-        let beside = super::beside::Beside::new(s.clone(), &[], &[]);
-        let behind = s.opened(&parsed).behind.into_keys();
-        let named = |doc: &String| items.as_ref().is_none_or(|items| names(items, doc));
-        let docs: BTreeSet<String> = behind.filter(named).collect();
-        if docs.is_empty() {
+        let opened = s.opened(&parsed);
+        if opened.sections.is_empty() {
             return None;
         }
-        s.sync_part(&parsed, Some(&docs), true);
+        let beside = super::beside::Beside::new(s.clone(), &[], &[]);
+        let mut about = match &items {
+            Some(items) => {
+                let mut read = s.clone();
+                read.sync_docs_in_memory(&parsed);
+                behind(items, &opened, &read)
+            }
+            None => opened.behind.into_keys().collect(),
+        };
+        let took_in = s.sync_part(&parsed, Some(&about), true);
+        if took_in.sections.is_empty() {
+            return None;
+        }
+        about.extend(took_in.sections.iter().cloned());
         let report = crate::store::CommitReport {
-            swept: s.sweep_part(Some(&docs)),
+            swept: s.sweep_part(Some(&about)),
             ..Default::default()
         };
         let mut reply = json!({"committed": true, "generation": s.status.generation});
-        reply["tookIn"] = json!(super::beside::first_names(docs.into_iter()));
+        let docs = took_in.documents().into_iter();
+        reply["tookIn"] = json!(super::beside::first_names(docs));
         beside.tell(&s, &mut reply);
         crate::followups::name_swept(&mut reply, &report);
         let left = match board.selection_read() {

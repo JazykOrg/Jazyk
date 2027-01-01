@@ -509,8 +509,9 @@ The field reports above asked for these, and they exist now:
 - Judgment and pairs hold neither generation nor `converged`. A parked goal holds the goals
   of its own documents only.
 - One page, one section, or one change of a backlog, compiled alone:
-  [`select`](./frontends/mcp.md#a-part-of-the-documents). Its commit writes the files of those
-  documents, and `goals` says how many sections wait elsewhere.
+  [`select`](./frontends/mcp.md#a-part-of-the-documents). Its commit
+  [takes in those sections](./compiler/graph.md#the-sections-a-commit-takes-in) and leaves the
+  others as they are, and `goals` says how many sections wait elsewhere.
 - A goal marked failed lets its batch commit. A placement whose text is gone needs no
   decision, and a later placement of the batch replaces the earlier one.
 - Replies with a bound: `goals` says what it leaves out, a small batch opens lightly, and
@@ -586,10 +587,20 @@ What got in the way, and is repaired:
 - Warnings about paths that exist, because a document names them from another folder or Git
   ignores them ([stated paths](./compiler/trace.md#stated-paths)).
 - No way to compile a change without an MCP server:
-  [`jazyk call`](./frontends/cli.md#jazyk-call).
+  [`jazyk call`](./frontends/cli.md#jazyk-call). Four agents had started `jazyk mcp` from scripts
+  of their own, and two of them gave up before their first write.
+- Correct work that was thrown away. The other two had written down their sentences, and the
+  commit also took in what others had changed on the same long page: about a thousand lines of
+  its record, and 21 deleted requirements. Both agents took these for somebody else's files. A
+  commit now takes in [the sections it is about](./compiler/graph.md#the-sections-a-commit-takes-in).
 
 Left open:
 
+- [ ] A build of a [selection](./compiler/compilation.md#selected-builds) still takes in every
+  changed document when it starts. Its commits hold the text of others, which nobody has read.
+- [ ] A [dual write](./compiler/graph.md#mutations) takes in the whole document that it edits.
+- [ ] Two branches that each add a section to one page leave two sections with one `order` after
+  a merge. The lines that Jazyk names in that page are off until its text changes again.
 - [ ] `get_entity` answers with every requirement of an entity. The largest answer had 1.36
   million characters, and a client writes such a reply to a file.
 - [ ] The opening of a compile serving stands just under its inline limit. A longer contract

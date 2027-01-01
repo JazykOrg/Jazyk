@@ -171,9 +171,9 @@ pub fn answer(
             }));
         }
         let mut s = Store::load(out);
-        // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+        // Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
         let facts = subjects.iter().chain(e.facts.iter().map(|fact| &fact.id));
-        let mut about = crate::store::documents_behind(facts.map(String::as_str), &s);
+        let mut about = crate::store::text_behind(facts.map(String::as_str), &s);
         about.insert(e.doc.clone());
         s.sync_part(&parsed, Some(&about), true);
         let mut ops = Vec::new();

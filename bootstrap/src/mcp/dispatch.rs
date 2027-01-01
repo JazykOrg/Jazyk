@@ -1178,7 +1178,7 @@ impl McpServer {
                 }
                 // A conversation reads the documents as they are on disk, the ones too that
                 // no commit took in yet.
-                // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+                // Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
                 let talks = self.bridge.only.is_none() && self.modes.iter().any(|m| m == "chat");
                 if talks && crate::tools::READ_TOOLS.contains(&name.as_str()) {
                     let (parsed, _) = crate::reconcile::parse_all(&self.current_project());

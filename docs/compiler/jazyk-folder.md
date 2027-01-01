@@ -371,7 +371,9 @@ placement clears, so an old local snapshot cannot revive the proposals.
 One source document's sections as the graph last reflected them. A build compares the
 document on disk with this file to know which sections changed since, and to move a
 fact whose section was renamed or split ([alignment](./alignment.md)). No line numbers
-and no whole-file hash, so an edit to one section changes only that section's entry.
+and no whole-file hash, so an edit to one section changes only that section's entry. A commit
+writes the entries of [the sections it took in](./graph.md#the-sections-a-commit-takes-in). The
+other entries keep the text they have until a commit takes in theirs.
 
 ```yaml
 # Jazyk source: docs/system.md as the graph last reflected it, used to spot edits. Written by jazyk.

@@ -312,6 +312,7 @@ impl McpServer {
     }
 
     // The program that calls, for a serving that no `initialize` names one to.
+    #[cfg(not(target_arch = "wasm32"))]
     pub(crate) fn named(self, client: &str) -> McpServer {
         *self.client.lock().unwrap() = Some(client.into());
         self

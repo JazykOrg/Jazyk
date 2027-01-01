@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 
 pub const BEGIN: &str = "<!-- JAZYK:BEGIN -->";
 pub const END: &str = "<!-- JAZYK:END -->";
-const NOTICE: &str = "<!-- Automatically updated by Jazyk. To opt out, set [agents] block = false in .jazyk/jazyk.toml. -->";
+const NOTICE: &str = "<!-- Automatically updated by Jazyk. Commit an update like any other file. To opt out, set [agents] block = false in .jazyk/jazyk.toml. -->";
 pub const AGENTS: &str = "AGENTS.md";
 // The files that get the import, when they exist.
 const IMPORTERS: &[&str] = &["CLAUDE.md", ".claude/CLAUDE.md", "GEMINI.md"];
@@ -340,13 +340,33 @@ pub fn sync(root: &Path) -> Outcome {
     outcome
 }
 
-// Working commands ensure the section and imports exist at every start.
+// Working commands ensure the section and imports exist at every start, but for a linked
+// worktree: an edit there would sit in the change of whoever works on its branch.
 // Mirrors docs/frontends/agent-context.md#when-it-is-written.
 pub fn refresh(start: &Path) {
     let Some(root) = crate::project::find_root(start) else {
         return;
     };
-    sync(&root).report();
+    if !in_linked_worktree(&root) {
+        sync(&root).report();
+    }
+}
+
+// Whether a folder is in a linked git worktree. Its `.git` is a file there, and names a place
+// among the worktrees of the repository. The one of a submodule names a place among its modules.
+fn in_linked_worktree(root: &Path) -> bool {
+    for dir in root.ancestors() {
+        let git = dir.join(".git");
+        if git.vis_dir() {
+            return false;
+        }
+        if let Ok(text) = crate::vfs::read_to_string(&git) {
+            let place = text.trim().strip_prefix("gitdir:").map(Path::new);
+            let holder = place.and_then(Path::parent).and_then(Path::file_name);
+            return holder.is_some_and(|name| name == "worktrees");
+        }
+    }
+    false
 }
 
 // The section's state for `jazyk setup --list`.
@@ -616,6 +636,40 @@ mod tests {
             .unwrap()
             .contains("@AGENTS.md"));
         assert!(sync(root).changed.is_empty());
+    }
+
+    // An update in the worktree of an agent was an edit nobody there had made, and the agents
+    // took it back before every commit. Mirrors docs/frontends/agent-context.md#when-it-is-written.
+    #[test]
+    fn a_start_in_a_linked_worktree_writes_nothing() {
+        let dir = project();
+        let root = dir.path();
+        let old = format!("# Ours\n\n{BEGIN}\nAn older text.\n{END}\n");
+        std::fs::write(root.join(AGENTS), &old).unwrap();
+        std::fs::write(root.join("CLAUDE.md"), "# Mine\n").unwrap();
+        let git = |place: &str| std::fs::write(root.join(".git"), format!("gitdir: {place}\n"));
+        git("/work/shop/.git/worktrees/holds").unwrap();
+        refresh(&root.join("docs"));
+        assert_eq!(std::fs::read_to_string(root.join(AGENTS)).unwrap(), old);
+        assert_eq!(
+            std::fs::read_to_string(root.join("CLAUDE.md")).unwrap(),
+            "# Mine\n"
+        );
+        assert_eq!(state(root), "stale");
+        // Setup was asked for, so it writes there too.
+        assert_eq!(sync(root).changed.len(), 2);
+        assert_eq!(state(root), "installed");
+        // A submodule is a checkout of its own, and so is the main one.
+        for (place, text) in [(Some("../.git/modules/shop"), &old), (None, &old)] {
+            std::fs::write(root.join(AGENTS), text).unwrap();
+            std::fs::remove_file(root.join(".git")).unwrap();
+            match place {
+                Some(place) => git(place).unwrap(),
+                None => std::fs::create_dir(root.join(".git")).unwrap(),
+            }
+            refresh(root);
+            assert_eq!(state(root), "installed", "{place:?}");
+        }
     }
 
     #[test]

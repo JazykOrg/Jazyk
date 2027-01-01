@@ -15,6 +15,8 @@ fn now() -> u64 {
 const WORKER_STALE_SECS: u64 = 90;
 // An open entry lives this long unless refreshed by activity on the open task.
 pub const LEASE_TTL_SECS: u64 = 120;
+const HEARTBEAT: std::time::Duration =
+    std::time::Duration::from_secs(crate::limits::OPEN_WORK_HEARTBEAT_SECS);
 // The task name of an internal build run's entry.
 pub const BUILD_LEASE: &str = "build";
 
@@ -591,6 +593,18 @@ fn refresh_owned_lease(saved: &OwnedLease) -> Result<bool, String> {
     Ok(true)
 }
 
+// The step of a heartbeat: false ends it, because another claim stands there. An entry that
+// is gone was swept after it ran out, e.g. while the computer slept.
+#[cfg(not(target_arch = "wasm32"))]
+fn keep_owned_lease(saved: &OwnedLease) -> bool {
+    let path = entry_file(&saved.out, &saved.lease.task, &saved.lease.worker);
+    if read_lease(&path).is_none() {
+        let text = serde_norway::to_string(&saved.lease).unwrap_or_default();
+        write_lease_whole(&path, &text).ok();
+    }
+    refresh_owned_lease(saved).unwrap_or(true)
+}
+
 fn nonce() -> String {
     let mut bytes = [0u8; 8];
     if getrandom::fill(&mut bytes).is_err() {
@@ -642,6 +656,53 @@ pub fn claim_goals(out: &Path, task: &str, worker: &str, goals: &[String]) -> Re
         lease,
     });
     Ok(())
+}
+
+/// Keeps an entry fresh until it is dropped, whatever its worker does meanwhile. Closing the
+/// entry is the worker's own step, after it. A browser tab runs one backend on one thread,
+/// with no thread to spare (docs/frontends/wasm.md#the-seams).
+pub(crate) struct Heartbeat {
+    #[cfg(not(target_arch = "wasm32"))]
+    beating: Option<(std::sync::mpsc::Sender<()>, std::thread::JoinHandle<()>)>,
+}
+
+impl Heartbeat {
+    /// Opens a goal batch for one session of a build.
+    /// Mirrors docs/compiler/reconciler.md#scheduling.
+    pub(crate) fn claiming(out: &Path, task: &str, worker: &str, goals: &[String]) -> Heartbeat {
+        claim_goals(out, task, worker, goals).ok();
+        Heartbeat::of(owned_lease(out, task, worker), HEARTBEAT)
+    }
+
+    #[cfg(target_arch = "wasm32")]
+    fn of(_: Option<OwnedLease>, _: std::time::Duration) -> Heartbeat {
+        Heartbeat {}
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    fn of(claim: Option<OwnedLease>, every: std::time::Duration) -> Heartbeat {
+        use std::sync::mpsc::RecvTimeoutError::Timeout;
+        let claim = claim.filter(|_| !crate::vfs::is_scoped());
+        let beating = claim.map(|claim| {
+            let (alive, dropped) = std::sync::mpsc::channel::<()>();
+            let beat = std::thread::spawn(move || {
+                while dropped.recv_timeout(every) == Err(Timeout) && keep_owned_lease(&claim) {}
+            });
+            (alive, beat)
+        });
+        Heartbeat { beating }
+    }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+impl Drop for Heartbeat {
+    // The thread ends before the entry is closed, so it never writes a closed one again.
+    fn drop(&mut self) {
+        if let Some((alive, beat)) = self.beating.take() {
+            drop(alive);
+            beat.join().ok();
+        }
+    }
 }
 
 pub fn refresh_lease(out: &Path, task: &str, worker: &str) {
@@ -714,7 +775,7 @@ pub fn owns_build(out: &Path, token: &str) -> bool {
 // beside it. Mirrors docs/compiler/control-plane.md#concurrent-work.
 pub struct BuildGuard {
     claim: OwnedLease,
-    stop: std::sync::Arc<std::sync::atomic::AtomicBool>,
+    beat: Option<Heartbeat>,
     stage: String,
 }
 
@@ -761,36 +822,16 @@ pub fn begin_internal_build(proj: &Project, out: &Path, stage: &str) -> Result<B
     let claim =
         owned_lease(out, BUILD_LEASE, &token).ok_or("the build run lost its ownership receipt")?;
     release(proj, out, Some(stage));
-    let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
-    let (heartbeat_claim, stop2) = (claim.clone(), stop.clone());
-    // The heartbeat keeps a long build's entry fresh. A browser tab runs one backend on
-    // one thread, with no thread to spare (docs/frontends/wasm.md#the-seams).
-    #[cfg(target_arch = "wasm32")]
-    let _ = (&heartbeat_claim, &stop2);
-    #[cfg(not(target_arch = "wasm32"))]
-    if !crate::vfs::is_scoped() {
-        std::thread::spawn(move || {
-            while !stop2.load(std::sync::atomic::Ordering::Relaxed) {
-                std::thread::sleep(std::time::Duration::from_secs(30));
-                if stop2.load(std::sync::atomic::Ordering::Relaxed) {
-                    break;
-                }
-                if !refresh_owned_lease(&heartbeat_claim).unwrap_or(false) {
-                    break;
-                }
-            }
-        });
-    }
     Ok(BuildGuard {
+        beat: Some(Heartbeat::of(Some(claim.clone()), HEARTBEAT)),
         claim,
-        stop,
         stage: stage.to_string(),
     })
 }
 
 impl Drop for BuildGuard {
     fn drop(&mut self) {
-        self.stop.store(true, std::sync::atomic::Ordering::Relaxed);
+        self.beat = None;
         let _ = release_owned_lease(&self.claim);
     }
 }
@@ -1204,6 +1245,41 @@ mod tests {
         assert_eq!(builds(&out).len(), 2);
         assert!(owns_build(&out, "internal-b"));
         assert_eq!(task_leases(&out).len(), 1);
+        crate::vfs::remove_dir_all(&out).ok();
+    }
+
+    // A session of a build can outlive its entry, e.g. when the computer slept. The entry is
+    // written again while the session runs, and stays closed once it ended.
+    // Mirrors docs/compiler/reconciler.md#scheduling.
+    #[test]
+    fn an_entry_stays_while_its_session_runs() {
+        let out = tmp();
+        let goals = vec!["g:a".to_string()];
+        let wait = |what: &str, done: &dyn Fn() -> bool| {
+            let end = std::time::Instant::now() + std::time::Duration::from_secs(20);
+            while !done() {
+                assert!(std::time::Instant::now() < end, "{what}");
+                std::thread::sleep(std::time::Duration::from_millis(2));
+            }
+        };
+        claim_goals(&out, "b1-1", "w1", &goals).unwrap();
+        let path = entry_file(&out, "b1-1", "w1");
+        let claimed = owned_lease(&out, "b1-1", "w1").unwrap();
+        let beat = Heartbeat::of(Some(claimed), std::time::Duration::from_millis(5));
+        crate::vfs::remove_file(&path).unwrap();
+        wait("a swept entry is written again", &|| {
+            leases(&out).iter().any(|l| l.goals == goals)
+        });
+        let mut old = read_lease(&path).unwrap();
+        old.expires_at = now() + 1;
+        write_lease_whole(&path, &serde_norway::to_string(&old).unwrap()).unwrap();
+        wait("an old entry is renewed", &|| {
+            read_lease(&path).is_some_and(|l| l.expires_at > now() + 60)
+        });
+        drop(beat);
+        release_lease(&out, "b1-1", "w1");
+        std::thread::sleep(std::time::Duration::from_millis(30));
+        assert!(leases(&out).is_empty());
         crate::vfs::remove_dir_all(&out).ok();
     }
 

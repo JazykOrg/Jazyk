@@ -1144,7 +1144,8 @@ pub(super) async fn run_loop(
                     // The session's serving opens exactly this batch under this id, however
                     // its own board numbers it (docs/frontends/mcp.md#mcp-into-acp-sessions).
                     let (id, goals) = (&current.run.id, current.run.goal_ids());
-                    crate::control::claim_goals(out, id, &lp.work.worker, &goals).ok();
+                    let worker = &lp.work.worker;
+                    let _beat = crate::control::Heartbeat::claiming(out, id, worker, &goals);
                     runner.run_item(&current.run, trace).await
                 }
             };

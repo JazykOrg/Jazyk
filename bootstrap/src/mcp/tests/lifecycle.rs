@@ -822,6 +822,36 @@ fn a_committed_scoped_serving_says_the_session_is_complete() {
         .contains("no-open-batch"));
 }
 
+// Other work can resolve what a build gave to a session. Its serving opens nothing else, so
+// it says that the session is over. Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
+#[test]
+fn a_scoped_serving_without_an_open_goal_says_the_session_is_complete() {
+    let dir = bare_dir("session-resolved");
+    let project = crate::document_sets::Workspace::load(&dir)
+        .unwrap()
+        .resolve(Some("ds_main"))
+        .unwrap();
+    let begin = |only: Option<&str>, args: Value| {
+        let flags = BridgeFlags {
+            only: only.map(String::from),
+            ..BridgeFlags::default()
+        };
+        let modes = vec!["compile".to_string()];
+        let s = McpServer::with_bridge(project.clone(), project.out.clone(), modes, true, flags);
+        let call = json!({"name": "begin_goals", "arguments": args});
+        let reply = s.handle("tools/call", &call).unwrap();
+        reply["content"][0]["text"].as_str().unwrap().to_string()
+    };
+    for args in [json!({}), json!({"batch": "b7-1"})] {
+        let text = begin(Some("b7-1"), args);
+        assert!(text.contains("session-complete"), "{text}");
+        assert!(text.contains("end your turn now"), "{text}");
+    }
+    let text = begin(None, json!({"batch": "b7-1"}));
+    assert!(text.contains("no-ready-batch"), "{text}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 // The agent-run benchmark runs a derived-goal case end to end: the fixture seeds
 // and derives, the session opens holding its prompt's loaded set, and finish_case
 // commits the staged work before grading. A serving that committed only extraction

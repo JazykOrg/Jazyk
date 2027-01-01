@@ -203,6 +203,9 @@ pub const NAMES_OF_A_MISS: usize = 200;
 pub const CRITERIA_GOALS_PER_BATCH: usize = 4;
 // The fraction of the context budget past which `load` refuses.
 pub const LOADED_HIGH_WATER: f64 = 0.9;
+// The items that refusal offers to unload when no loaded one is stale.
+// Mirrors docs/compiler/context.md#policy.
+pub const UNLOAD_NAMES: usize = 8;
 
 // The build cap: BUILD_SESSION_FACTOR times the derived goals, plus the floor.
 pub const BUILD_SESSION_FACTOR: usize = 8;

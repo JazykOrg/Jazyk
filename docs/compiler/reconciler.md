@@ -538,7 +538,8 @@ one batch ([concurrent work](./control-plane.md#concurrent-work)); with
   scoped serving opens exactly those goals under that id
   ([`--only`](../frontends/mcp.md#mcp-into-acp-sessions)), whatever a board derived
   after another session's commit numbers them. The build refreshes the entry while
-  the session runs and removes it when the session ends.
+  the session runs, whatever the build itself does meanwhile, and removes it when the
+  session ends. An entry that was swept while the computer slept is written again.
 - A GC goal is ready once the open or parked compile work that blocks its cone under
   [GC gating](#gc-gating) has settled.
 - Each executor runs at most its `max_sessions` sessions at once. Slots are counted

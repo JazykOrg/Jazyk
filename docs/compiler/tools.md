@@ -1152,7 +1152,7 @@ The named errors a caller meets beyond the gates:
   ([repeated calls](./sessions.md#repeated-calls)); `load` of a loaded target and
   `expand` of a closed handle count.
 - `context-full`: `load` or `expand` past the high-water mark of the context budget;
-  the error names the unload candidates ([policy](./context.md#policy)).
+  the error names what to unload ([policy](./context.md#policy)).
 - `unknown-handle`: `expand` on a closed or unknown handle; the error names the open
   handles ([expansion handles](./context.md#expansion-handles)).
 - `unknown-anchor`: `place_anchor` or `orphan_anchor` on an id outside the batch's
@@ -1186,7 +1186,8 @@ The named errors a caller meets beyond the gates:
 - `store-busy`: the commit lock stayed held past `STORE_LOCK_WAIT`; nothing changed,
   retry ([concurrency](./graph.md#concurrency)).
 - `session-complete`: a write tool, goal tool, `done`, `abandon_goals`, or
-  `begin_goals` on a scoped serving whose batch already committed; the error names the
+  `begin_goals` on a scoped serving whose batch already committed, or `begin_goals` when
+  other work resolved its goals; the error names the
   batch and says to end the turn ([`--only`](../frontends/mcp.md#mcp-into-acp-sessions)).
 - A compiler write or goal tool outside an open worker batch: rejected toward
   `begin_goals`. Conversational graph writes need no batch.

@@ -204,6 +204,8 @@ Placement or orphaning changes only that source and preserves the other location
 
 `place_anchor` and `orphan_anchor` accept `from: {doc, section, quote}` to
 select one source. A requirement with several proposals requires this selector.
+`section` is the reference inside the document or the one the proposal shows, e.g.
+`/orders/holds` or `docs/orders.md#/orders/holds`.
 Completion and proposal retirement identify each source by its quote as well as
 its document and section.
 

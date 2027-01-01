@@ -733,6 +733,18 @@ impl McpServer {
             next
         };
         let Some(batch) = selected else {
+            // The serving of one batch opens no other, so a list of them leads nowhere.
+            // Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
+            let own = |only: &&String| wanted_batch.is_none_or(|b| b == *only);
+            if let Some(only) = self.bridge.only.as_ref().filter(own) {
+                return json!({"error": {"rule": "session-complete", "message": format!(
+                    include_str!(concat!(
+                        env!("OUT_DIR"),
+                        "/payloads/goals/prompts/inline/mcp-lifecycle/session-goals-resolved.md"
+                    )),
+                    only
+                )}});
+            }
             let unnamed = wanted_batch.is_none() && wanted_goals.is_empty();
             if unnamed && board.selection_read().is_some() {
                 return self.nothing_to_read(&board);

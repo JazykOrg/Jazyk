@@ -421,6 +421,23 @@ fn a_placement_can_be_decided_again() {
     ));
 }
 
+// A proposal shows its place as one reference, and a caller copies that.
+// Mirrors docs/compiler/goals/place-anchors.md#source-identity.
+#[test]
+fn the_source_of_a_placement_goes_by_either_reference() {
+    for section in ["/shop/cart", "shop.md#/shop/cart"] {
+        let mut s = align_session();
+        let from =
+            json!({"doc": "shop.md", "section": section, "quote": "Items stay until checkout."});
+        let placed = json!({"id": "req:shop-1", "from": from, "section": "/shop/basket", "reevaluate": false});
+        s.dispatch("place_anchor", &placed).unwrap();
+        assert!(
+            matches!(&s.staged[..], [Op::PlaceAnchor { from, .. }] if from.section == "/shop/cart"),
+            "{section}"
+        );
+    }
+}
+
 // The placement it could decide lands, and the other one waits with the failed goal.
 #[test]
 fn a_failed_placement_goal_does_not_hold_up_its_batch() {

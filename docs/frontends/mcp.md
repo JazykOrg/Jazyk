@@ -166,7 +166,9 @@ flags use the surrounding run or batch context. Standalone servings can also use
   answers every write, goal tool, `done`, and `abandon_goals` with `session-complete`,
   naming the batch and its generation: the session's work is done and the agent ends
   its turn. A plain `no-open-batch` there would send the agent back to `begin_goals`
-  (a local model once re-marked goals of a committed batch eight times).
+  (a local model once re-marked goals of a committed batch eight times). `begin_goals`
+  answers `session-complete` too when none of the batch's goals is open any more, because
+  other work resolved them. It lists no other batches, since the serving opens none of them.
 - `--build-token <id>`: the serving is part of the running internal build. The
   release gate does not apply to its batch: the build's command is its approval.
 - `--packaged`: the bridge already delivered the

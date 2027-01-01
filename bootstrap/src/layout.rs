@@ -326,6 +326,10 @@ fn native_log_dir(root: &Path) -> PathBuf {
 }
 
 fn cache_base() -> PathBuf {
+    // A test binary that runs without cargo has no setting, and its logs are nobody's.
+    if cfg!(test) {
+        return std::env::temp_dir().join("jazyk-test-logs");
+    }
     #[cfg(not(target_arch = "wasm32"))]
     if let Some(dir) = dirs::cache_dir() {
         return dir.join("jazyk");

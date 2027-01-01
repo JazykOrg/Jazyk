@@ -238,7 +238,8 @@ The status block is one line per item: the id, what is loaded (`full`, `stub`,
 the items, the skill index line, then the unload suggestion when there is one. The
 header carries the used and total budget. The full form lists every item; the condensed
 form, rendered on every mutating reply, keeps the header and lists only the lines that
-changed since the last rendering (a new stub, a `staged:` note, a freed handle).
+changed since the last rendering (a new stub, a `staged:` note, a freed handle), and says how
+many lines stand as before. The opening counts as a rendering.
 
 A `load` reply renders the item itself. E.g.:
 

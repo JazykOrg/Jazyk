@@ -905,6 +905,7 @@ impl McpServer {
         let mut session = ToolSession::new(store, scope, self.mutation_limit, self.context_budget);
         session.loaded = loaded;
         session.skills = skills;
+        session.loaded_shown();
         session.gen = self.current_gen_settings();
         session.lint = self.project.linting.clone();
         session.caller = self.caller(&kinds.join("+"), &batch.id);

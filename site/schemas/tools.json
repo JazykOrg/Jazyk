@@ -181,6 +181,7 @@
       "additionalProperties": false
     },
     "openWorkSummary": {
+      "description": "One open changeset. goalCount and targetCount say how long a list is that an entry of open_work cuts",
       "type": "object",
       "required": [
         "workId",
@@ -222,6 +223,10 @@
             "type": "string"
           }
         },
+        "goalCount": {
+          "type": "integer",
+          "minimum": 0
+        },
         "snapshotGeneration": {
           "type": "integer",
           "minimum": 0
@@ -257,6 +262,10 @@
             "type": "string"
           },
           "uniqueItems": true
+        },
+        "targetCount": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "additionalProperties": false
@@ -583,7 +592,7 @@
       "additionalProperties": false
     },
     "getEntityRequest": {
-      "description": "Request payload of get_entity",
+      "description": "Request payload of get_entity. query takes words that order the requirements and the mentions; offset is the entry each list starts at",
       "type": "object",
       "required": [
         "id"
@@ -591,6 +600,13 @@
       "properties": {
         "id": {
           "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "additionalProperties": false

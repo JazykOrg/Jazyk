@@ -44,6 +44,7 @@ pub use settled::{linked_paths, settled, Linked, Settled};
 #[cfg(not(target_arch = "wasm32"))]
 pub use surface::{surface, Mark, ShownComponent, ShownLink, Spot, Surface};
 pub use sync::{sync, wrote};
+pub use topic::closest_first;
 pub use unread::remember_read;
 pub(crate) use world::own_text;
 pub use world::{At, Refusal, World};

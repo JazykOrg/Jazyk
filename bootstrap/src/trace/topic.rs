@@ -168,6 +168,18 @@ impl Topic {
     }
 }
 
+// The texts that say a word of a query, what says most of it first, and how many those are.
+// The others follow in their order.
+pub fn closest_first(query: &str, texts: &[String]) -> (Vec<usize>, usize) {
+    let texts: Vec<Vec<String>> = texts.iter().map(|text| words_of(text)).collect();
+    let topic = Topic::of(query, &texts);
+    let said = texts.iter().map(|text| topic.weigh(&topic.held(text)));
+    let mut order: Vec<(f64, usize)> = said.zip(0..).collect();
+    order.sort_by(|a, b| b.0.total_cmp(&a.0));
+    let say_it = order.iter().filter(|(said, _)| *said > 0.0).count();
+    (order.into_iter().map(|(_, n)| n).collect(), say_it)
+}
+
 fn plainly(words: usize, long: f64) -> f64 {
     (long / words.max(1) as f64).min(1.0)
 }

@@ -46,7 +46,7 @@ Apply the extraction skill to every sentence, list item, code block step, and te
 
 A sentence that marks, sets, or puts the subject in a state records a transition beside the statement, and the event that creates the subject names its initial state.
 
-Before creating a requirement, check the requirements already sourced from this section in the loaded body. Use `search` to find the relevant entities by name or alias (`search` looks up entities and views, not requirements). Call `get_entity` with each relevant entity ID and compare the returned requirement statements with the obligation being extracted.
+Before creating a requirement, check the requirements already sourced from this section in the loaded body. Use `search` to find the relevant entities by name or alias (it looks up entities and views, not requirements). Call `get_entity` with each relevant ID and the words of the obligation as `query`, and compare the statements it returns with the obligation.
 
 {{! Alignment moves such an anchor without a placement goal, so this goal checks what the new place makes of the sentence (docs/compiler/alignment.md#what-applies-and-what-is-proposed). }}
 A hint `moved here` lists requirements whose sentence the edit moved into this section word for word. Their quotes stand. Read each sentence among its new neighbors. When it now speaks of another subject, condition, or scope, call `update_requirement` with the revised `statement` and the `entities` it names now, and update or delete the criteria the hint names beside it. Otherwise leave the requirement alone.

@@ -3,6 +3,25 @@
 use super::*;
 use crate::open_work::{self as work, Receipt};
 
+// One entry of the listing: who has the work, and a few of its goals and targets. Who had it
+// before is in the record. Mirrors docs/compiler/tools.md#open-work-tools.
+fn listed(record: &work::Record) -> Value {
+    let mut shown = record.summary();
+    for (list, count) in [("goals", "goalCount"), ("targets", "targetCount")] {
+        let names = shown[list].as_array_mut();
+        let Some(names) = names.filter(|names| names.len() > crate::limits::OPEN_WORK_NAMES) else {
+            continue;
+        };
+        let total = names.len();
+        names.truncate(crate::limits::OPEN_WORK_NAMES);
+        shown[count] = json!(total);
+    }
+    if let Some(identity) = shown["identity"].as_object_mut() {
+        identity.remove("previousOwner");
+    }
+    shown
+}
+
 impl McpServer {
     pub(super) fn handle_local(
         &self,
@@ -283,8 +302,12 @@ impl McpServer {
 
     fn work_call(&self, name: &str, args: &Value) -> Result<Value, String> {
         if name == "open_work" {
-            let all = work::list(&self.out)?;
             let state = args["state"].as_str().unwrap_or("active");
+            let mut all = match state {
+                "all" | "expired" => work::list(&self.out)?,
+                _ => work::active(&self.out)?,
+            };
+            all.sort_by_key(|r| std::cmp::Reverse(r.last_activity));
             let rows: Vec<_> = all
                 .iter()
                 .filter(|r| match state {
@@ -302,7 +325,7 @@ impl McpServer {
             let offset = args["cursor"].as_u64().unwrap_or(0) as usize;
             let limit = args["limit"].as_u64().unwrap_or(25).clamp(1, 100) as usize;
             return Ok(
-                json!({"work":rows.iter().skip(offset).take(limit).map(|r|r.summary()).collect::<Vec<_>>(),"nextCursor":(offset+limit<rows.len()).then_some(offset+limit)}),
+                json!({"work":rows.iter().skip(offset).take(limit).map(|r|listed(r)).collect::<Vec<_>>(),"nextCursor":(offset+limit<rows.len()).then_some(offset+limit)}),
             );
         }
         if name == "unstage" {

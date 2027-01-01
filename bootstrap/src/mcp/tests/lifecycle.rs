@@ -3472,6 +3472,39 @@ fn native_opening_publishes_one_event_and_resumes_from_its_receipt() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// The listing names the latest work first, with a few of its goals and targets.
+// Mirrors docs/compiler/tools.md#open-work-tools.
+#[test]
+fn the_listing_of_open_work_names_a_few_targets_of_each() {
+    let text = "# Shop\n\nA Cart holds items.\n";
+    let (dir, project, server) = served("work-listing", &[("docs/shop.md", text)], &["compile"]);
+    let call = |name: &str, args: Value| super::graph_edits::call(&server, name, args);
+    let opened = call("begin_goals", json!({}));
+    let id = opened["workId"].as_str().unwrap();
+    let mut record = crate::open_work::read(&project.out, id).unwrap();
+    let sequence = record.sequence;
+    record.targets = (0..40).map(|n| format!("req:shop-{n:02}")).collect();
+    record.identity["previousOwner"] = json!({"workerId": "earlier"});
+    crate::open_work::save(&project.out, &mut record, Some(sequence)).unwrap();
+
+    for args in [json!({}), json!({"state": "all"})] {
+        let listed = call("open_work", args);
+        let row = &listed["work"][0];
+        assert_eq!(row["workId"], id, "{listed}");
+        assert_eq!(row["targets"].as_array().unwrap().len(), 5, "{row}");
+        assert_eq!(row["targetCount"], 40, "{row}");
+        assert_eq!(row["goals"].as_array().unwrap().len(), 1, "{row}");
+        assert!(row.get("goalCount").is_none(), "{row}");
+        assert!(row["identity"]["workerId"].is_string(), "{row}");
+        assert!(row["identity"].get("previousOwner").is_none(), "{row}");
+    }
+    // A node finds its work, also one that the entry leaves out.
+    let found = call("open_work", json!({"node": "req:shop-39"}));
+    assert_eq!(found["work"][0]["workId"], id, "{found}");
+    call("abandon_goals", json!({"reason": "test complete"}));
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 #[test]
 fn durable_open_work_survives_disconnect_and_expired_adoption_fences_old_owner() {
     let dir = bare_dir("durable-open-adopt");

@@ -106,6 +106,7 @@ pub fn case_session_batch(
     s.lint = lint.clone();
     s.loaded = loaded;
     s.skills = skills;
+    s.loaded_shown();
     // The prompt opened with the deliverable contracts a build session opens with
     // (docs/benchmark/benchmark.md#runs).
     s.opening_contracts = true;

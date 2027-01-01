@@ -423,8 +423,9 @@ The automated path. For each goal batch the runner:
    calls ends its prompt by design, so when the prompt ends, the batch has not
    committed, and the watchdog did not fire, the runner sends one follow-up prompt in
    the same session ("the goals are not resolved; continue with tool calls, finish
-   with `done`"). The agent stays generic; the client owns the reminder. One reminder
-   per batch; a second prose ending is a failed session.
+   with `done`"). It names the goals that are still open. A goal that the session resolved
+   and that opened again is the next session's. The agent stays generic; the client owns the
+   reminder. One reminder per batch; a second prose ending is a failed session.
 4. Consumes the update stream and translates it into
    [trace events](../compiler/sessions.md#trace-events): message and thought chunks
    become model text, `tool_call` and `tool_call_update` become tool rows, usage

@@ -166,11 +166,19 @@ flags use the surrounding run or batch context. Standalone servings can also use
   answers every write, goal tool, `done`, and `abandon_goals` with `session-complete`,
   naming the batch and its generation: the session's work is done and the agent ends
   its turn. A plain `no-open-batch` there would send the agent back to `begin_goals`
-  (a local model once re-marked goals of a committed batch eight times). `begin_goals`
+  (a local model once re-marked goals of a committed batch eight times). The `next` of that
+  `done` says so as well, and names no batch of another session. `begin_goals`
   answers `session-complete` too when none of the batch's goals is open any more, because
   other work resolved them. It lists no other batches, since the serving opens none of them.
+  In a build it also does when no entry names the batch, because the number alone can mean
+  other goals by now.
+  A `done` with `checkpoint: true` that leaves goals of the batch open does not end the
+  session. `next` names what is left, and `begin_goals` opens it again under the same id.
+  A build's agent that had saved one goal of three was once told to end its turn, and then
+  reminded of the other two.
 - `--build-token <id>`: the serving is part of the running internal build. The
-  release gate does not apply to its batch: the build's command is its approval.
+  release gate does not apply to its batch: the build's command is its approval. The open
+  entry of the batch is the build's, so the serving never closes it.
 - `--packaged`: the bridge already delivered the
   [assembled prompt](../compiler/sessions.md#the-prompt) as the session prompt;
   `begin_goals` answers with a short ack instead of repeating it.
@@ -799,7 +807,8 @@ several are open. The compile lifecycle uses the following tools.
   read that a contract they had never seen was unchanged.
 - An ordinary `done` requires an outcome for every mandatory goal.
   `checkpoint: true` saves validated progress and leaves unfinished goals open for a
-  later batch. A checkpoint requires staged work or an outcome, and its gates judge only the
+  later batch, in a [scoped serving](#mcp-into-acp-sessions) for the same session. A
+  checkpoint requires staged work or an outcome, and its gates judge only the
   goals that have an outcome. The stale anchors, the undecided placements, and the coverage of
   an unfinished goal stay as they are, for the batch that reads it. An agent that had finished
   one section of three was once refused for the stale anchors of the other two.
@@ -1291,6 +1300,10 @@ call persists before its reply. Disconnect, HTTP shutdown, EOF and Stop retain w
 The owner resumes with `begin_goals({workId, ownerToken})`. Discovery exposes `open_work` and
 `read_open_work`. Expired work is explicitly adopted or discarded; active foreign
 work cannot be discarded. `abandon_goals` explicitly discards own work.
+
+A record that cannot be read blocks nothing else. `open_work` lists the others and names it
+under `damaged` with the reason, and `discard_open_work` removes it. An engine that ran out
+of disk space once left three empty records, and no tool could list or remove any of them.
 
 The lease of a serving can run out while it holds its batch, e.g. when the machine slept.
 Its next call renews the lease and goes on, as long as nobody adopted or discarded the work.

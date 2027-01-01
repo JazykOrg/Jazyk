@@ -165,7 +165,7 @@ fn ruling_owed(store: &Store, subject: &str) -> bool {
 }
 
 // `b<generation>-<n>`, the id a batch lease is filed under.
-fn is_batch_id(s: &str) -> bool {
+pub(crate) fn is_batch_id(s: &str) -> bool {
     let Some(rest) = s.strip_prefix('b') else {
         return false;
     };

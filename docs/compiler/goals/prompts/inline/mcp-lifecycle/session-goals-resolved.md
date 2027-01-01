@@ -6,4 +6,4 @@ workflow: >-
 used_by:
   - "bootstrap/src/mcp/lifecycle.rs"
 ---
-none of the goals of batch `{}` is open any more: other work resolved them. Nothing is left to do in this session; end your turn now
+batch `{}` has no open goal for this session any more: other work resolved them, or the build that gave it ended. Nothing is left to do in this session; end your turn now

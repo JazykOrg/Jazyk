@@ -182,6 +182,15 @@ impl Lock {
 }
 
 pub fn read(out: &Path, id: &str) -> Result<Record, String> {
+    // Somebody has to find the record that is damaged.
+    let named = |why: String| match why.starts_with("open-work-corrupt") {
+        true => format!("{why} ({id})"),
+        false => why,
+    };
+    read_latest(out, id).map_err(named)
+}
+
+fn read_latest(out: &Path, id: &str) -> Result<Record, String> {
     let p = path(out, id)?;
     #[cfg(not(target_arch = "wasm32"))]
     if keeps_one_record() {
@@ -192,9 +201,16 @@ pub fn read(out: &Path, id: &str) -> Result<Record, String> {
         let record: Record = serde_json::from_value(meta).map_err(|e| e.to_string())?;
         return completed_from_journal(out, record);
     }
+    let events = p.join("events.jsonl");
+    if !crate::vfs::exists(&events) {
+        return Err(match crate::vfs::is_dir(&p) {
+            true => "open-work-corrupt: no complete event".into(),
+            false => "unknown open work".into(),
+        });
+    }
     #[cfg(not(target_arch = "wasm32"))]
     if !crate::vfs::is_scoped() {
-        let record = read_native_event(&p.join("events.jsonl"))?;
+        let record = read_native_event(&events)?;
         if record.receipt.id != id {
             return Err("open-work-corrupt: event work ID does not match its directory".into());
         }
@@ -204,7 +220,7 @@ pub fn read(out: &Path, id: &str) -> Result<Record, String> {
         }
         return Ok(record);
     }
-    let data = crate::vfs::read_to_string(p.join("events.jsonl")).map_err(|e| e.to_string())?;
+    let data = crate::vfs::read_to_string(&events).map_err(|e| e.to_string())?;
     let mut last = None;
     for line in data.split_inclusive('\n') {
         if !line.ends_with('\n') {
@@ -455,11 +471,10 @@ pub fn save(out: &Path, record: &mut Record, expected: Option<u64>) -> Result<()
         } else {
             "adopt"
         };
-        let audit = json!({"kind":kind,"workId":record.receipt.id,"epoch":record.receipt.epoch,"sequence":record.sequence,"state":record.state,"identity":record.identity,"at":crate::sys::now_unix()});
-        let audit_dir = out.join("local/journal");
-        crate::vfs::create_dir_all(&audit_dir).map_err(|e| e.to_string())?;
-        crate::vfs::append_line(audit_dir.join("open-work.jsonl"), &audit.to_string())
-            .map_err(|e| e.to_string())?;
+        audit(
+            out,
+            &json!({"kind":kind,"workId":record.receipt.id,"epoch":record.receipt.epoch,"sequence":record.sequence,"state":record.state,"identity":record.identity,"at":crate::sys::now_unix()}),
+        )?;
     }
     let closed = record.state != "open";
     if closed {
@@ -596,6 +611,41 @@ pub fn list(out: &Path) -> Result<Vec<Record>, String> {
             .collect();
     }
     ids(out)?.iter().map(|id| read(out, id)).collect()
+}
+
+/// The changesets that can be read, and why the others cannot, by ID.
+/// Mirrors docs/frontends/mcp.md#recoverable-changesets.
+pub(crate) fn readable(out: &Path) -> Result<(Vec<Record>, Vec<(String, String)>), String> {
+    let (mut records, mut damaged) = (Vec::new(), Vec::new());
+    if keeps_one_record() {
+        return Ok((list(out)?, damaged));
+    }
+    for id in ids(out)? {
+        match read(out, &id) {
+            Ok(record) => records.push(record),
+            Err(why) => damaged.push((id, why)),
+        }
+    }
+    Ok((records, damaged))
+}
+
+/// Remove a changeset that cannot be read, and tell the lifecycle audit. The caller holds the
+/// metadata lock, so nobody is writing it.
+pub(crate) fn discard_damaged(out: &Path, id: &str, reason: &Value) -> Result<(), String> {
+    let record = path(out, id)?;
+    let at = crate::sys::now_unix();
+    audit(
+        out,
+        &json!({"kind":"discard","workId":id,"state":"damaged","identity":{"reason":reason},"at":at}),
+    )?;
+    crate::vfs::remove_dir_all(record).map_err(|e| e.to_string())
+}
+
+fn audit(out: &Path, line: &Value) -> Result<(), String> {
+    let dir = out.join("local/journal");
+    crate::vfs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    crate::vfs::append_line(dir.join("open-work.jsonl"), &line.to_string())
+        .map_err(|e| e.to_string())
 }
 
 /// A changeset before its first event.

@@ -594,15 +594,22 @@ fn refresh_owned_lease(saved: &OwnedLease) -> Result<bool, String> {
 }
 
 // The step of a heartbeat: false ends it, because another claim stands there. An entry that
-// is gone was swept after it ran out, e.g. while the computer slept.
+// is gone was swept after it ran out, e.g. while the computer slept. The serving of a build's
+// session opens the batch under the build's name, and that claim is the one to keep.
+// Mirrors docs/compiler/reconciler.md#scheduling.
 #[cfg(not(target_arch = "wasm32"))]
-fn keep_owned_lease(saved: &OwnedLease) -> bool {
+fn keep_owned_lease(saved: &mut OwnedLease) -> bool {
     let path = entry_file(&saved.out, &saved.lease.task, &saved.lease.worker);
-    if read_lease(&path).is_none() {
-        let text = serde_norway::to_string(&saved.lease).unwrap_or_default();
-        write_lease_whole(&path, &text).ok();
+    let batch = !saved.lease.goals.is_empty();
+    match read_lease(&path) {
+        Some(now) if batch => saved.lease = now,
+        Some(_) => {}
+        None => {
+            let text = serde_norway::to_string(&saved.lease).unwrap_or_default();
+            write_lease_whole(&path, &text).ok();
+        }
     }
-    refresh_owned_lease(saved).unwrap_or(true)
+    refresh_owned_lease(saved).unwrap_or(true) || batch
 }
 
 fn nonce() -> String {
@@ -683,10 +690,10 @@ impl Heartbeat {
     fn of(claim: Option<OwnedLease>, every: std::time::Duration) -> Heartbeat {
         use std::sync::mpsc::RecvTimeoutError::Timeout;
         let claim = claim.filter(|_| !crate::vfs::is_scoped());
-        let beating = claim.map(|claim| {
+        let beating = claim.map(|mut claim| {
             let (alive, dropped) = std::sync::mpsc::channel::<()>();
             let beat = std::thread::spawn(move || {
-                while dropped.recv_timeout(every) == Err(Timeout) && keep_owned_lease(&claim) {}
+                while dropped.recv_timeout(every) == Err(Timeout) && keep_owned_lease(&mut claim) {}
             });
             (alive, beat)
         });
@@ -1273,9 +1280,16 @@ mod tests {
         let mut old = read_lease(&path).unwrap();
         old.expires_at = now() + 1;
         write_lease_whole(&path, &serde_norway::to_string(&old).unwrap()).unwrap();
-        wait("an old entry is renewed", &|| {
-            read_lease(&path).is_some_and(|l| l.expires_at > now() + 60)
-        });
+        let renewed = || read_lease(&path).is_some_and(|l| l.expires_at > now() + 60);
+        wait("an old entry is renewed", &renewed);
+        // The session's serving opens the batch in the same entry, and what a checkpoint left
+        // of it once more.
+        claim_goals(&out, "b1-1", "w1", &["g:b".to_string()]).unwrap();
+        let mut reopened = read_lease(&path).unwrap();
+        reopened.expires_at = now() + 1;
+        write_lease_whole(&path, &serde_norway::to_string(&reopened).unwrap()).unwrap();
+        wait("the serving's claim is renewed", &renewed);
+        assert_eq!(read_lease(&path).unwrap().goals, ["g:b"]);
         drop(beat);
         release_lease(&out, "b1-1", "w1");
         std::thread::sleep(std::time::Duration::from_millis(30));

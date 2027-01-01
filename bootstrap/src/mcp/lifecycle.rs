@@ -671,42 +671,23 @@ impl McpServer {
                     .collect()
             })
             .unwrap_or_default();
-        // A scoped serving of a concurrent build's session takes the batch the build
-        // opened under its id, with the goals the build registered that are still
-        // open: a board re-derived since another session's commit numbers its
-        // batches anew. Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
-        let registered: Option<crate::board::Batch> = self.bridge.only.as_ref().and_then(|only| {
-            if wanted_batch.is_some_and(|b| b != only) {
-                return None;
-            }
-            let entry = crate::control::leases(&self.out)
-                .into_iter()
-                .find(|l| &l.task == only && !l.goals.is_empty())?;
-            if !wanted_goals.iter().all(|g| entry.goals.contains(g)) {
-                return None;
-            }
-            // The build's command is the approval its sessions work under.
-            let approved = |g: &str| self.bridge.build_token.is_some() && board.gated.contains(g);
-            let goals: Vec<String> = entry
-                .goals
-                .into_iter()
-                .filter(|g| board.open(g) || approved(g))
-                .collect();
-            let first = board.goal(goals.first()?)?;
-            Some(crate::board::Batch {
-                id: only.clone(),
-                class: crate::goals::Class::parse(&first.class),
-                tier: crate::goals::tier(&first.kind),
-                executor: project
-                    .executors
-                    .resolve(&first.kind, &first.class)
-                    .map(String::from),
-                locality: String::new(),
-                goals,
-            })
-        });
+        // A scoped serving takes what is left of its batch. The number of one that a build
+        // gave can mean other goals on a later board, so it is never looked up there.
+        // Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
+        let scope =
+            (self.bridge.only.as_ref()).filter(|only| wanted_batch.is_none_or(|b| b == *only));
+        let given = scope
+            .and_then(|_| self.registered_goals())
+            .unwrap_or_default();
+        let registered = self.own_batch(&given, &board, &project);
+        let nothing_left = registered.is_none();
+        let by_build = self.bridge.build_token.is_some();
+        let over = nothing_left && by_build && scope.is_some_and(|b| crate::board::is_batch_id(b));
+        let registered = registered.filter(|_| wanted_goals.iter().all(|g| given.contains(g)));
         let selected = if let Some(review) = &review {
             Some(&review.batch)
+        } else if over {
+            None
         } else if let Some(b) = registered.as_ref() {
             Some(b)
         } else if let Some(bid) = wanted_batch {
@@ -735,8 +716,7 @@ impl McpServer {
         let Some(batch) = selected else {
             // The serving of one batch opens no other, so a list of them leads nowhere.
             // Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
-            let own = |only: &&String| wanted_batch.is_none_or(|b| b == *only);
-            if let Some(only) = self.bridge.only.as_ref().filter(own) {
+            if let Some(only) = scope.filter(|_| nothing_left) {
                 return json!({"error": {"rule": "session-complete", "message": format!(
                     include_str!(concat!(
                         env!("OUT_DIR"),
@@ -1198,7 +1178,9 @@ impl McpServer {
         if conversation {
             drop_empty(&mut reply, &["overwrites", "conflictNotices"]);
         }
-        *self.finished.lock().unwrap() = Some(batch_id);
+        if !self.leaves_a_rest(&o) {
+            *self.finished.lock().unwrap() = Some(batch_id);
+        }
         drop(open);
         // The consumer that reads the last changed section, or empties the board of
         // mandatory work, runs the deterministic tail; optional goals stand aside, as
@@ -1361,6 +1343,11 @@ impl McpServer {
                     if converged && counts.backlog > 0 {
                         parts.push(SERVING.get("conversation-backlog").to_string());
                     }
+                } else if self.bridge.only.is_some() {
+                    parts.push(match self.rest_of_batch(&board2) {
+                        Some(rest) => SERVING.fill("rest-of-batch", &[("batch", &rest.id)]),
+                        None => SERVING.get("session-over").to_string(),
+                    });
                 } else if converged && counts.backlog > 0 {
                     parts.push(
                         SERVING.fill("backlog-left", &[("count", &counts.backlog.to_string())]),
@@ -1448,6 +1435,16 @@ impl McpServer {
             true => json!(note),
             false => json!({"note": note}),
         };
+        // The other batches belong to other sessions.
+        // Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
+        if self.bridge.only.is_some() {
+            let Some(rest) = self.rest_of_batch(board) else {
+                return said(SERVING.get("session-over").to_string());
+            };
+            let mut v = board.batch_json(&rest);
+            v["note"] = json!(SERVING.fill("rest-of-batch", &[("batch", &rest.id)]));
+            return v;
+        }
         if let Some(note) = self.request_read(board, asked) {
             return said(note);
         }
@@ -1462,6 +1459,66 @@ impl McpServer {
                 let waits = held.or_else(|| board.selection_read());
                 said(waits.unwrap_or_else(|| SERVING.get("no-batch-ready").to_string()))
             }
+        }
+    }
+
+    // The goals that are registered for the one batch of this session. Two builds can number
+    // their batches alike. Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
+    fn registered_goals(&self) -> Option<Vec<String>> {
+        let only = self.bridge.only.as_ref()?;
+        let entries = crate::control::leases(&self.out).into_iter();
+        let named = entries.filter(|l| &l.task == only && !l.goals.is_empty());
+        let worker = self.worker_id();
+        named.min_by_key(|l| l.worker != worker).map(|l| l.goals)
+    }
+
+    // The ones of them that are still open, under the number of that batch.
+    fn own_batch(
+        &self,
+        given: &[String],
+        board: &crate::board::Board,
+        project: &crate::project::Project,
+    ) -> Option<crate::board::Batch> {
+        let id = self.bridge.only.clone()?;
+        // The build's command is the approval its sessions work under.
+        let approved = |g: &String| self.bridge.build_token.is_some() && board.gated.contains(g);
+        let open = given.iter().filter(|g| board.open(g) || approved(g));
+        let goals: Vec<String> = open.cloned().collect();
+        let first = board.goal(goals.first()?)?;
+        let executor = project.executors.resolve(&first.kind, &first.class);
+        Some(crate::board::Batch {
+            id,
+            class: crate::goals::Class::parse(&first.class),
+            tier: crate::goals::tier(&first.kind),
+            executor: executor.map(String::from),
+            locality: String::new(),
+            goals,
+        })
+    }
+
+    // Whether a commit leaves goals of its batch to this session, as a checkpoint does.
+    fn leaves_a_rest(&self, o: &OpenBatch) -> bool {
+        let unfinished = || !o.session.unfinished_goals().is_empty();
+        self.bridge.only.is_some() && o.session.checkpoint && unfinished()
+    }
+
+    // What the last commit left of the one batch that this session works on.
+    fn rest_of_batch(&self, board: &crate::board::Board) -> Option<crate::board::Batch> {
+        if self.finished.lock().unwrap().is_some() {
+            return None;
+        }
+        let only = self.bridge.only.as_ref()?;
+        let given = self.registered_goals().unwrap_or_default();
+        let rest = self.own_batch(&given, board, &self.current_project());
+        let holds = |batch: &&crate::board::Batch| batch.goals.contains(only);
+        rest.or_else(|| board.batches.iter().find(holds).cloned())
+    }
+
+    // Closes the entry of a batch. A build closes the ones of its sessions.
+    // Mirrors docs/compiler/reconciler.md#scheduling.
+    pub(super) fn close_entry(&self, batch: &str) {
+        if self.bridge.only.is_none() || self.bridge.build_token.is_none() {
+            crate::control::release_lease(&self.out, batch, &self.worker_id());
         }
     }
 
@@ -1710,7 +1767,9 @@ impl McpServer {
             }
         }
         o.session.staged.clear();
-        crate::control::release_lease(&self.out, &o.id, &self.worker_id());
+        if !self.leaves_a_rest(o) {
+            self.close_entry(&o.id);
+        }
         if let Some(h) = self.worker.lock().unwrap().as_mut() {
             h.refresh(Some(""));
         }
@@ -1830,7 +1889,7 @@ impl McpServer {
 
     fn eof_finish_active(&self) {
         if let Some(o) = self.open.lock().unwrap().take() {
-            crate::control::release_lease(&self.out, &o.id, &self.worker_id());
+            self.close_entry(&o.id);
             // Accepted calls are already durable. Dropping the heartbeat unlocks
             // this retained work after its TTL without committing it.
         }
@@ -1858,7 +1917,7 @@ impl McpServer {
                 return json!({"error":{"rule":"open-work","message":error}});
             }
         }
-        crate::control::release_lease(&self.out, &o.id, &self.worker_id());
+        self.close_entry(&o.id);
         if let Some(h) = self.worker.lock().unwrap().as_mut() {
             h.refresh(Some(""));
         }

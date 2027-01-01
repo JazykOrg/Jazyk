@@ -627,6 +627,8 @@ mod tests {
                 ("generation-ready", &["count"]),
                 ("nothing-pending", &[]),
                 ("next-batch", &["batch"]),
+                ("rest-of-batch", &["batch"]),
+                ("session-over", &[]),
                 ("open-batch", &["batch"]),
                 ("open-batches", &["batches"]),
                 ("unread-beside-batch", &["open"]),

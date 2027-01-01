@@ -986,6 +986,19 @@ pub(crate) async fn run_sessions_recorded(
     run_loop(&lp, runner, store, record).await
 }
 
+// One session with its batch registered: the session's serving opens exactly that batch under
+// its id, however its own board numbers it (docs/frontends/mcp.md#mcp-into-acp-sessions).
+#[cfg_attr(not(target_arch = "wasm32"), maybe_async::must_be_sync)]
+async fn run_registered(
+    lp: &Loop<'_>,
+    runner: &dyn crate::runner::SessionRunner,
+    run: &crate::runner::BatchRun,
+) -> SessionReport {
+    let goals = run.goal_ids();
+    let _beat = crate::control::Heartbeat::claiming(lp.out, &run.id, &lp.work.worker, &goals);
+    runner.run_item(run, lp.trace).await
+}
+
 // The session loop over the part of the board it is given.
 #[cfg_attr(not(target_arch = "wasm32"), maybe_async::must_be_sync)]
 pub(super) async fn run_loop(
@@ -1011,7 +1024,7 @@ pub(super) async fn run_loop(
         if active.report.is_none() {
             let report = match active.committed_report(out) {
                 Some(report) => report,
-                None => runner.run_item(&active.run, trace).await,
+                None => run_registered(lp, runner, &active.run).await,
             };
             if let Some(reason) = interruption(&report) {
                 return SessionsRun {
@@ -1140,13 +1153,7 @@ pub(super) async fn run_loop(
             t.record(&mut record, vec![in_flight_line(current)]);
             let report = match current.report.clone() {
                 Some(report) => report,
-                None => {
-                    // The session's serving opens exactly this batch under this id, however
-                    // its own board numbers it (docs/frontends/mcp.md#mcp-into-acp-sessions).
-                    let (id, goals) = (&current.run.id, current.run.goal_ids());
-                    crate::control::claim_goals(out, id, &lp.work.worker, &goals).ok();
-                    runner.run_item(&current.run, trace).await
-                }
+                None => run_registered(lp, runner, &current.run).await,
             };
             if let Some(reason) = interruption(&report) {
                 suspend_reason = Some(reason);

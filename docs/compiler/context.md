@@ -62,8 +62,9 @@ What joins the set:
   entity or view `get_entity` and `get_view` returned, the subjects of the diagnostics
   `diagnostics` listed.
 
-What leaves it: `unload`. Nothing else shrinks the set; a session that loads freely and
-never unloads reaches the high-water mark and is told so.
+What leaves it: `unload`, and the part of an item that was read before an `expand`
+[continues it](#policy) in a full set. Nothing else shrinks the set; a session that loads
+freely and never unloads reaches the high-water mark and is told so.
 
 The status block renders in the [session prompt](./sessions.md#the-prompt) as the
 `## Loaded` block, condensed on a mutating tool reply when the set changed since the
@@ -164,8 +165,14 @@ rendered this session; an inactive skill keeps its chars, because its text is st
 the conversation.
 
 - High-water mark: at 90 percent of the budget, `load` and `expand` are refused with a
-  `context-full` error naming the unload candidates, until something is unloaded. Reads
+  `context-full` error naming the unload candidates, until something is unloaded. When
+  only what the open goals name is loaded, it names that, the largest first: the text
+  stays in the conversation. Reads
   still answer; their stubs are one line each and count like any item.
+- An item that fills the set by itself can be read to its end. An `expand` of one of its
+  handles past the high-water mark sets aside what the item showed before, and the next
+  part takes that room. Unloading the item instead would close the handle. E.g. an
+  alignment block of 250,000 characters comes in three parts.
 - Unload suggestions: the status names candidates that are least recently referenced
   (not named in any tool call's arguments for 6 rounds) and not named by any open goal
   in the batch, as target or hint. Suggestions are advice; the model decides.

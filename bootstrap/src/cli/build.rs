@@ -352,7 +352,7 @@ pub fn run_watch(paths: &[String], opts: &Options) -> i32 {
         return 1;
     }
     println!("jazyk: watching {} (Ctrl-C to stop)", proj.root.display());
-    // An incomplete build (work parked, e.g. by a transient endpoint outage) retries on
+    // An incomplete build (work left open, e.g. by a transient endpoint outage) retries on
     // its own with backoff instead of idling until the next edit. Unfinished work is
     // never silent, and watch is the loop that owns resuming it. Mirrors
     // docs/frontends/cli.md#jazyk-watch.
@@ -364,7 +364,7 @@ pub fn run_watch(paths: &[String], opts: &Options) -> i32 {
     loop {
         let retry_due = if watch_incomplete(&watch_stores(&proj.root, &cwd, paths, opts, &out)) {
             eprintln!(
-                "jazyk: build incomplete; retrying parked work in {}s",
+                "jazyk: build incomplete; trying the open work again in {}s",
                 backoff.as_secs()
             );
             match rx.recv_timeout(backoff) {

@@ -166,8 +166,13 @@ impl ToolSession {
             .get("from")
             .filter(|s| !s.is_null())
             .map(|s| {
-                serde_json::from_value(s.clone())
-                    .map_err(|e| ToolError::new("bad-source", e.to_string()))
+                let mut from: SourceRef = serde_json::from_value(s.clone())
+                    .map_err(|e| ToolError::new("bad-source", e.to_string()))?;
+                // A proposal shows its place as one reference.
+                if let Some((doc, section)) = split_section_ref(&from.section) {
+                    (from.doc, from.section) = (doc, section);
+                }
+                Ok(from)
             })
             .transpose()?;
         let proposals: Vec<AnchorProposal> = self

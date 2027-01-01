@@ -296,6 +296,48 @@ fn a_search_for_active_work_opens_no_log_that_nobody_can_hold() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+// Mirrors docs/frontends/mcp.md#recoverable-changesets.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_damaged_record_is_named_and_can_be_removed() {
+    let f = Fixture::new("open-work-damaged");
+    let server = f.server();
+    let opened = call(&server, "begin_goals", json!({}));
+    let id = opened["workId"].as_str().unwrap();
+    for name in ["w-empty", "w-no-log"] {
+        std::fs::create_dir_all(f.file(name, "")).unwrap();
+    }
+    std::fs::write(f.file("w-empty", "events.jsonl"), "").unwrap();
+    let listed = call(&f.server(), "open_work", json!({"state": "all"}));
+    assert_eq!(listed["work"][0]["workId"], id, "{listed}");
+    for (at, name) in ["w-empty", "w-no-log"].into_iter().enumerate() {
+        let damaged = &listed["damaged"][at];
+        assert_eq!(damaged["workId"], name);
+        let why = damaged["error"].as_str().unwrap();
+        assert!(
+            why.contains("no complete event") && why.contains(name),
+            "{why}"
+        );
+        let args = json!({"id": name, "expectedEpoch": 1, "reason": "It never got an event."});
+        assert_eq!(
+            call(&f.server(), "discard_open_work", args)["discarded"],
+            name
+        );
+        assert!(!f.file(name, "").exists());
+    }
+    let listed = call(&f.server(), "open_work", json!({}));
+    assert!(listed["damaged"].is_null(), "{listed}");
+    // Nothing else can be removed without its epoch and its owner.
+    for (name, why) in [(id, "active foreign work"), ("w-none", "unknown open work")] {
+        let args = json!({"id": name, "expectedEpoch": 1, "reason": "No longer needed."});
+        let refused = call(&f.server(), "discard_open_work", args);
+        let said = refused["error"]["message"].as_str().unwrap();
+        assert!(said.contains(why), "{refused}");
+    }
+    cover(&server, NOTE);
+    assert_eq!(finish(&server)["committed"], true);
+}
+
 #[test]
 fn a_delete_touches_every_node_that_names_what_goes() {
     let named = |statement: &str, entities: &[&str]| crate::model::Requirement {

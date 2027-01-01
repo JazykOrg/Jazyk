@@ -494,6 +494,38 @@ fn load_past_the_high_water_mark_names_unload_candidates() {
     );
 }
 
+// A text that fills the set by itself is read to its end, part by part. When only what an
+// open goal names is loaded, the refusal names that. Mirrors docs/compiler/context.md#policy.
+#[test]
+fn reading_on_in_a_full_set_makes_its_own_room() {
+    let mut t = session();
+    let cart = "shop.md#/shop/cart";
+    let text: String = (0..6_000).map(|n| format!("Line {n}. ")).collect();
+    let doc = t.snapshot_mut().docs.get_mut("shop.md").unwrap();
+    doc.sections.get_mut("/shop/cart").unwrap().raw = text;
+    t.dispatch("load", &json!({ "target": cart })).unwrap();
+    let mut read = Vec::new();
+    while let Some(handle) = t.loaded.open_handles().pop() {
+        let part = t.dispatch("expand", &json!({ "handle": handle })).unwrap();
+        read.push(part["pack"].as_str().unwrap().to_string());
+        assert!(t.loaded.used() <= t.loaded.budget, "{handle}");
+        // Another item waits while a part fills the set.
+        let other = t.dispatch("load", &json!({"target": "ent:customer"}));
+        assert_eq!(
+            other.is_ok(),
+            t.loaded.open_handles().is_empty(),
+            "{handle}"
+        );
+        if let Err(full) = other {
+            assert_eq!(full.rule, "context-full");
+            let offer = format!("unload one of: {cart}, then retry");
+            assert!(full.message.contains(&offer), "{}", full.message);
+        }
+    }
+    assert_eq!(read.len(), 3);
+    assert!(read[2].ends_with("Line 5999. "));
+}
+
 // get_view carries the relationships among its members, a hidden member's lifted
 // to its nearest shown ancestor. Mirrors docs/compiler/tools.md#read-tools.
 #[test]

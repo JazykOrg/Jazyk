@@ -648,16 +648,21 @@ impl AcpRunner {
         if !batch.is_ledger() && !cancelled() {
             if let Ok(o) = &outcome {
                 if o.stop == "end_turn" && !o.idled {
+                    // One that the session resolved and that opened again waits for the next.
+                    let now = crate::store::read_generation(&self.out);
+                    let (_, resolved) = journal_diff(&self.out, gen_before, now, &goal_ids);
                     let board = crate::board::Board::compute(&self.project, &self.out);
-                    if goal_ids.iter().any(|id| board.open(id)) {
-                        outcome = session.prompt_cancellable(
-                            &format!(
-                                "The goals are not resolved: {}. Continue with the tool calls the instructions name, mark each goal with mark_goal_done or mark_goal_failed, then finish with done.",
-                                goal_ids.join(", ")
-                            ),
-                            on_update,
-                            &cancelled,
+                    let left = |id: &&String| board.open(id) && !resolved.contains(id);
+                    let left: Vec<String> = goal_ids.iter().filter(left).cloned().collect();
+                    if !left.is_empty() {
+                        let reminder = format!(
+                            include_str!(concat!(
+                                env!("OUT_DIR"),
+                                "/payloads/goals/prompts/inline/acp-runner/goals-left-open.md"
+                            )),
+                            left.join(", ")
                         );
+                        outcome = session.prompt_cancellable(&reminder, on_update, &cancelled);
                     }
                 }
             }

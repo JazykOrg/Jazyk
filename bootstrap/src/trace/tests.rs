@@ -974,6 +974,48 @@ fn only_a_path_a_sentence_is_about_is_a_component() {
     assert_eq!(stated(&s), [files, mail]);
 }
 
+// A section about tests says where they are, and the folder is not its own.
+// Mirrors docs/compiler/trace.md#stated-paths.
+#[test]
+fn a_section_about_tests_owns_no_code() {
+    let s = Sample::new("stated-in-tests");
+    s.write(
+        "docs/invites.md",
+        "# Invites\n\n## Tests\n\n\
+         - `src/mail/`: an invite reaches its reader.\n\n\
+         ### By hand\n\n- `src/calendar`: a guest answers.\n- `src/fax/`: nothing is sent.\n",
+    );
+    let kinds = ["unmapped-component", "stated-path-missing"];
+    let v = s.follow_ups(json!({"scope": "docs/invites.md", "kinds": kinds}));
+    assert_eq!(
+        ids(&v["items"]),
+        ["f:stated-path-missing:docs/invites.md#/invites/tests/by-hand"],
+        "{v}"
+    );
+}
+
+// A build makes what git ignores, and three dots leave folders out. Neither is a lost path.
+// Mirrors docs/compiler/trace.md#stated-paths.
+#[test]
+fn a_stated_path_can_be_ignored_or_shortened() {
+    let s = Sample::new("stated-ignored");
+    s.write(".gitignore", "/src/build/\n*.pyc\n");
+    s.write(
+        "docs/building.md",
+        "# Building\n\n\
+         The pages are cached in `src/build/pages`, and `src/build/` is never committed.\n\
+         `src/mail/invite.pyc` comes from a run.\n\
+         The lead is set in `src/.../reminders.py`.\n\
+         The fonts lie in `src/fonts/`, and `src/.../fonts.py` loads them.\n",
+    );
+    s.commit("building");
+    let v = s.follow_ups(json!({"all": true, "kinds": ["stated-path-missing"]}));
+    let items = v["items"].as_array().unwrap();
+    assert_eq!(items.len(), 1, "{v}");
+    let note = items[0]["note"].as_str().unwrap();
+    assert!(note.ends_with(": src/.../fonts.py, src/fonts/"), "{note}");
+}
+
 // A component that owns all code answers for every edit.
 #[test]
 fn the_folder_of_all_code_is_no_component() {
@@ -1535,8 +1577,20 @@ fn a_topic_finds_sections_and_a_wrong_path_says_so() {
     let section = &v["documents"][0]["sections"][0]["section"];
     assert_eq!(*section, first["section"], "{v}");
     assert!(v["note"].as_str().unwrap().ends_with(": fax"), "{v}");
-    let e = query::trace(&s.at(), &json!({"paths": ["src/calender"]})).unwrap_err();
+    let refused = |path: &str| query::trace(&s.at(), &json!({ "paths": [path] })).unwrap_err();
+    let e = refused("src/calender");
     assert_eq!(e.rule, "unknown-path");
+    assert!(
+        e.message.ends_with("project: did you mean src/calendar/?"),
+        "{}",
+        e.message
+    );
+    let e = refused("product.md#nobody-wrote-this");
+    assert!(
+        e.message.contains("of this project: name one of: "),
+        "{}",
+        e.message
+    );
     let v = s.trace(json!({"paths": ["src/mail", "src/calender/reminders.py"]}));
     assert_eq!(v["files"].as_array().unwrap().len(), 1);
     assert_eq!(v["unknown"][0]["path"], "src/calender/reminders.py", "{v}");
@@ -1545,6 +1599,35 @@ fn a_topic_finds_sections_and_a_wrong_path_says_so() {
             .as_str()
             .unwrap()
             .contains("src/calendar/reminders.py"),
+        "{v}"
+    );
+}
+
+// The end of a path is enough when only one file or folder has it.
+// Mirrors docs/compiler/trace.md#trace-tool.
+#[test]
+fn the_end_of_a_path_names_the_one_file_that_has_it() {
+    let s = Sample::new("path-end");
+    let v = s.trace(json!({"paths": ["attendees.py", "mail"]}));
+    assert!(v["unknown"].is_null(), "{v}");
+    let files: Vec<&Value> = v["files"].as_array().unwrap().iter().collect();
+    let paths: Vec<&str> = files.iter().map(|f| f["path"].as_str().unwrap()).collect();
+    assert_eq!(
+        paths,
+        ["src/calendar/attendees.py", "src/mail/invite.py"],
+        "{v}"
+    );
+    let link = json!({"links": {"intent": "product.md#attendees", "files": ["attendees.py"]}});
+    let v = s.sync(link);
+    assert_eq!(v["recorded"], json!({"links": 1}), "{v}");
+
+    // Two files with the name: the caller chooses.
+    s.write("src/mail/attendees.py", "def guests(): ...\n");
+    let v = s.trace(json!({"paths": ["attendees.py", "invite.py"]}));
+    assert_eq!(
+        v["unknown"],
+        json!([{"path": "attendees.py",
+            "repair": "name one of: src/calendar/attendees.py, src/mail/attendees.py"}]),
         "{v}"
     );
 }

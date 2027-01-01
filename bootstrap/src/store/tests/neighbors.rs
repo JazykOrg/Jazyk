@@ -420,15 +420,11 @@ fn snapshot_pair_neighbors_preserve_ranks_and_include_sticky_partners() {
     let scoring = store.pair_scoring();
     assert_eq!(
         store.requirement_neighbors_scored_with("req:subject", &scoring),
-        (0..6)
-            .map(|index| (3, format!("req:{index}")))
-            .collect::<Vec<_>>()
+        [0, 1, 2].map(|index| (100, format!("req:{index}")))
     );
     assert_eq!(
         store.pair_review_neighbors_with("req:subject", &scoring),
-        (0..7)
-            .map(|index| format!("req:{index}"))
-            .collect::<Vec<_>>()
+        [0, 1, 2, 6].map(|index| format!("req:{index}"))
     );
     assert_eq!(scoring.ranked_count(), 1);
     let before = crate::store::neighbors::PAIR_SCORINGS.get();
@@ -747,8 +743,34 @@ fn sibling_transitions_of_one_machine_never_pair() {
     assert!(n.contains(&"req:h-3".to_string()), "{:?}", n);
 }
 
+// Two long statements that share two words by chance are no pair, and two short ones that
+// share as many are. Mirrors docs/compiler/reconciler.md#pairs.
+#[test]
+fn a_pair_says_much_of_the_same() {
+    let mut s = Store::default();
+    let mk = |statement: &str| Requirement {
+        statement: statement.into(),
+        entities: vec!["ent:ledger".into()],
+        sources: vec![mention("ledger.md", "/rows", "q")],
+        ..Default::default()
+    };
+    for (id, statement) in [
+        ("req:long-1", "An auditor downloads yearly totals as a signed spreadsheet before the March deadline."),
+        ("req:long-2", "A cashier who closes a drawer compares counted coins with yearly totals and notes any gap."),
+        ("req:short-1", "Refunds close within seven days."),
+        ("req:short-2", "Refunds close within nine days."),
+    ] {
+        s.graph.requirements.insert(id.into(), mk(statement));
+    }
+    assert!(s.requirement_neighbors("req:long-1").is_empty());
+    let short = s.requirement_neighbors_scored("req:short-1");
+    assert_eq!(short.len(), 1, "{short:?}");
+    assert_eq!(short[0].1, "req:short-2");
+    assert!(short[0].0 > 50, "{short:?}");
+}
+
 // The erp operation bullets: six statements of one entity sharing "supports" and
-// "operation" pair on nothing, and the two about a password still pair on it.
+// "operation" pair on nothing, and the two that set a new password still pair on it.
 // Mirrors docs/compiler/reconciler.md#pairs.
 #[test]
 fn entity_boilerplate_never_counts_as_a_shared_token() {
@@ -788,12 +810,7 @@ fn entity_boilerplate_never_counts_as_a_shared_token() {
     let n = s.requirement_neighbors("req:u-3");
     assert!(n.is_empty(), "{:?}", n);
     let n = s.requirement_neighbors("req:u-2");
-    assert_eq!(
-        n,
-        vec!["req:u-1".to_string(), "req:u-6".to_string()],
-        "{:?}",
-        n
-    );
+    assert_eq!(n, vec!["req:u-6".to_string()]);
 }
 
 // The qwen pair flood: requirements sharing only the hub entity need three shared
@@ -919,15 +936,11 @@ fn snapshot_pair_inputs_preserve_neighbor_scores_order_and_sticky_partners() {
     }
     assert_eq!(
         store.requirement_neighbors_scored_with("req:subject", &scoring),
-        (0..6)
-            .map(|index| (3, format!("req:{index}")))
-            .collect::<Vec<_>>()
+        [0, 1, 2].map(|index| (100, format!("req:{index}")))
     );
     assert_eq!(
         store.pair_review_neighbors_with("req:subject", &scoring),
-        (0..7)
-            .map(|index| format!("req:{index}"))
-            .collect::<Vec<_>>()
+        [0, 1, 2, 6].map(|index| format!("req:{index}"))
     );
 
     let scorings = crate::store::neighbors::PAIR_SCORINGS.with(|count| count.get());
@@ -944,7 +957,7 @@ fn snapshot_pair_inputs_preserve_neighbor_scores_order_and_sticky_partners() {
             store
                 .pair_review_neighbors_with("req:subject", &before)
                 .len(),
-            7
+            4
         );
         // A different committed generation uses the same ranking. Sticky partners
         // still come from the current diagnostic state.
@@ -954,9 +967,7 @@ fn snapshot_pair_inputs_preserve_neighbor_scores_order_and_sticky_partners() {
         let after = committed.pair_scoring();
         assert_eq!(
             committed.pair_review_neighbors_with("req:subject", &after),
-            (0..6)
-                .map(|index| format!("req:{index}"))
-                .collect::<Vec<_>>()
+            [0, 1, 2].map(|index| format!("req:{index}"))
         );
         assert_eq!(crate::store::neighbors::PAIR_SCORINGS.get() - scorings, 1);
     });
@@ -1134,6 +1145,13 @@ fn ranked_by_scan(store: &Store, rid: &str) -> Vec<(usize, String)> {
         });
         shared.cloned().collect()
     };
+    // The rarer a word is among the statements, the more it weighs.
+    let weigh = |word: &String| -> u64 {
+        let carried = said.values().filter(|words| words.contains(word)).count();
+        let halvings =
+            |n: usize| std::iter::successors(Some(n), |n| Some(n / 2)).take_while(|n| *n > 1);
+        1 + halvings(said.len().max(1000)).count() as u64 - halvings(carried).count() as u64
+    };
     let place = |r: &Requirement| {
         let source = r.sources.first()?;
         let opening = store.opening_section(&source.doc)?;
@@ -1150,8 +1168,18 @@ fn ranked_by_scan(store: &Store, rid: &str) -> Vec<(usize, String)> {
             continue;
         }
         let dropped: BTreeSet<String> = both.iter().flat_map(|e| boilerplate(e)).collect();
-        let shared = said[oid].intersection(&said[&rid.to_string()]);
-        let shared = shared.filter(|word| !dropped.contains(*word)).count();
+        let left = |id: &String| -> BTreeSet<&String> {
+            said[id].iter().filter(|w| !dropped.contains(*w)).collect()
+        };
+        let (a, b) = (left(&rid.to_string()), left(oid));
+        let weight = |words: &BTreeSet<&String>| words.iter().map(|w| weigh(w)).sum::<u64>();
+        let lighter = weight(&a).min(weight(&b));
+        let common: BTreeSet<&String> = a.intersection(&b).copied().collect();
+        let part = match lighter {
+            0 => 0,
+            _ => (weight(&common) * 100 + lighter / 2) / lighter,
+        };
+        let shared = common.len();
         let hub_shared = hub.as_ref().is_some_and(|hub| both.contains(hub));
         let shared_entities = both.len() - usize::from(hub_shared);
         let bar = if hub_shared && shared_entities == 0 {
@@ -1177,17 +1205,20 @@ fn ranked_by_scan(store: &Store, rid: &str) -> Vec<(usize, String)> {
             }
             _ => false,
         };
-        if shared >= bar
+        let enough = shared >= bar
             || (shared_entities >= 2 && shared >= 1)
             || same_transition
-            || (intro && shared >= 1)
-        {
-            let boost = usize::from(same_transition) * 2 + usize::from(intro);
-            scored.push((shared + shared_entities + boost, oid));
+            || (intro && shared >= 1);
+        let score = part as usize
+            + usize::from(same_transition) * 50
+            + usize::from(intro) * 10
+            + usize::from(shared_entities >= 2) * 10;
+        if enough && score >= 40 {
+            scored.push((score, oid));
         }
     }
     scored.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(b.1)));
-    let best = scored.into_iter().take(6);
+    let best = scored.into_iter().take(3);
     best.map(|(score, id)| (score, id.clone())).collect()
 }
 

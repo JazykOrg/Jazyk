@@ -99,11 +99,22 @@ pub const VIEW_LIMITS: [&str; 5] = [
     "instances-per-object-view",
 ];
 
-// The pair degree cap: the most open rejudge-pair goals one requirement takes part
-// in at once, the count a pair session settles. Pinned pairs never wait; the rest
-// open by score as slots free. No soft and hard, no resolving goal, so it is a
-// constant beside the budgets and not a row of the table.
+// The pairs of requirements to judge: the neighbors one requirement picks, the least score
+// of a pair, and the score from which it is mandatory. A score is the percent of the
+// lighter statement that the other one says too, and what a restated transition, a
+// restated opening, and two shared entities add. No soft and hard, no resolving goal, so
+// they are constants beside the budgets and not rows of the table.
 // Mirrors docs/compiler/reconciler.md#pairs and graph.md#budgets-and-thresholds.
+pub const PAIRS_PICKED: usize = 3;
+pub const PAIR_SCORE: usize = 40;
+pub const PAIR_CLOSE_SCORE: usize = 50;
+pub const PAIR_SAME_MOVE: usize = 50;
+pub const PAIR_RESTATED_OPENING: usize = 10;
+pub const PAIR_TWO_ENTITIES: usize = 10;
+// The statements a word is weighed against, at least.
+pub const PAIR_STATEMENTS: usize = 1000;
+// The pair degree cap: the most open rejudge-pair goals one requirement takes part
+// in at once. Pinned pairs never wait; the rest open by score as slots free.
 pub const PAIRS_PER_REQUIREMENT: &str = "pairs-per-requirement";
 pub const PAIRS_PER_REQUIREMENT_CAP: usize = 8;
 

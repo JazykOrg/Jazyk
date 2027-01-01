@@ -2,6 +2,7 @@
 // one, so a ranking walks the requirements that carry its words and compares no text.
 // Mirrors docs/compiler/reconciler.md#pairs.
 use super::*;
+use crate::limits;
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
@@ -20,6 +21,8 @@ struct PairIndex {
     words: Vec<String>,
     // Each word to the requirements that carry it.
     carrying: Vec<Vec<u32>>,
+    // What each word weighs: the rarer, the more.
+    weights: Vec<u64>,
     entities: HashMap<String, u32>,
     // Each entity's boilerplate words, in order.
     boilerplate: Vec<Vec<u32>>,
@@ -38,6 +41,9 @@ struct Numbered {
     words: Vec<u32>,
     transition: Option<Move>,
     place: Option<Place>,
+    // The weight of its words that are boilerplate of no entity it names: no pair counts
+    // less for it.
+    least: u64,
 }
 
 // Where the first source of a requirement stands.
@@ -106,47 +112,54 @@ impl PairScoring {
 impl PairIndex {
     fn rank(&self, subject: u32) -> Vec<(usize, u32)> {
         let mine = &self.requirements[subject as usize];
-        // The words each other requirement shares with it. One that shares none pairs only
-        // when it states the same move.
-        let mut shares = vec![0u32; self.requirements.len()];
+        // The weight of the words each other requirement shares with it. One that shares
+        // none pairs only when it states the same move.
+        let mut shared = vec![0u64; self.requirements.len()];
         let mut candidates: Vec<u32> = Vec::new();
         for word in &mine.words {
             for &other in &self.carrying[*word as usize] {
-                if shares[other as usize] == 0 {
+                if shared[other as usize] == 0 {
                     candidates.push(other);
                 }
-                shares[other as usize] += 1;
+                shared[other as usize] += self.weights[*word as usize];
             }
         }
         if let Some(stated) = mine.transition {
             let same = self.moving[&stated].iter();
-            candidates.extend(same.filter(|other| shares[**other as usize] == 0));
+            candidates.extend(same.filter(|other| shared[**other as usize] == 0));
         }
-        let mut best: Vec<(usize, u32)> = Vec::with_capacity(NEIGHBORS + 1);
+        let mut best: Vec<(usize, u32)> = Vec::with_capacity(limits::PAIRS_PICKED + 1);
         for other in candidates {
             if other == subject {
                 continue;
             }
-            // Nothing adds more to the shared words than every entity and both boosts.
-            let words = shares[other as usize] as usize;
-            let most = words + mine.entities.len() + SAME_MOVE + RESTATED_INTRO;
-            if best.len() == NEIGHBORS && most < best[NEIGHBORS - 1].0 {
+            let them = &self.requirements[other as usize];
+            let same_move = mine.transition.is_some() && mine.transition == them.transition;
+            // Nothing makes its score higher than this.
+            let most = match mine.least.min(them.least) {
+                0 => 100,
+                lighter => percent(shared[other as usize], lighter),
+            } + usize::from(same_move) * limits::PAIR_SAME_MOVE
+                + limits::PAIR_RESTATED_OPENING
+                + limits::PAIR_TWO_ENTITIES;
+            let kept = best.get(limits::PAIRS_PICKED - 1);
+            if most < kept.map_or(0, |(score, _)| *score).max(limits::PAIR_SCORE) {
                 continue;
             }
-            let Some(score) = self.score(mine, &self.requirements[other as usize], words) else {
+            let Some(score) = self.score(mine, them, same_move) else {
                 continue;
             };
             let at = best.partition_point(|(s, id)| *s > score || (*s == score && *id < other));
-            if at < NEIGHBORS {
+            if at < limits::PAIRS_PICKED {
                 best.insert(at, (score, other));
-                best.truncate(NEIGHBORS);
+                best.truncate(limits::PAIRS_PICKED);
             }
         }
         best
     }
 
-    // The score of two requirements that share `words` words, when they qualify as a pair.
-    fn score(&self, mine: &Numbered, other: &Numbered, words: usize) -> Option<usize> {
+    // The score of two requirements, when they qualify as a pair.
+    fn score(&self, mine: &Numbered, other: &Numbered, same_move: bool) -> Option<usize> {
         let both = |entity: &&u32| mine.entities.binary_search(entity).is_ok();
         let entities: Vec<u32> = other.entities.iter().filter(both).copied().collect();
         if entities.is_empty() {
@@ -156,7 +169,6 @@ impl PairIndex {
         // distinct by construction: the state machine checks judge their conflicts
         // (nondeterministic-transition), never a pair. Six transition bullets once opened
         // twenty-eight pairs, every one consistent.
-        let same_move = mine.transition.is_some() && mine.transition == other.transition;
         let siblings = match (mine.transition, other.transition) {
             (Some(a), Some(b)) => a[0] == b[0] && !same_move,
             _ => false,
@@ -171,16 +183,12 @@ impl PairIndex {
             .map(|entity| &self.boilerplate[*entity as usize])
             .filter(|words| !words.is_empty())
             .collect();
-        let words = match boilerplate.is_empty() {
-            true => words,
-            false => {
-                let said = |word: &&u32| {
-                    other.words.binary_search(word).is_ok()
-                        && !boilerplate.iter().any(|b| b.binary_search(word).is_ok())
-                };
-                mine.words.iter().filter(said).count()
-            }
-        };
+        let counts = |word: &&u32| !boilerplate.iter().any(|b| b.binary_search(word).is_ok());
+        let whole = |r: &Numbered| self.weight(r.words.iter().filter(counts));
+        let said = |word: &&u32| other.words.binary_search(word).is_ok();
+        let shared: Vec<u32> = (mine.words.iter().filter(said).filter(counts))
+            .copied()
+            .collect();
         // The hub never counts as a shared entity: sharing it says little (a hub-sharing
         // flood once derived forty-nine pair goals with one real pair among them, and the
         // hub plus one entity paired every statement of a shop with no word in common). A
@@ -193,32 +201,39 @@ impl PairIndex {
         };
         // An intro-versus-steps restatement: one sourced in the document's opening section,
         // the other in a later section of the same document.
-        let restated_intro = match (mine.place, other.place) {
+        let restated_opening = match (mine.place, other.place) {
             (Some(a), Some(b)) if a.doc == b.doc => {
                 (a.opening && b.order > a.order) || (b.opening && a.order > b.order)
             }
             _ => false,
         };
-        // Two shared words qualify, and so do two shared entities with one word: a
-        // restatement built from the same entities shares few other words, since the shared
-        // names leave the word pool, but two entities alone are what every statement of one
-        // page shares, and a same-entity restatement with no word in common is
-        // review-entity's catch. A restated transition qualifies on its own.
-        let qualifies = words >= word_bar
-            || (entities >= 2 && words >= 1)
-            || same_move
-            || (restated_intro && words >= 1);
-        let boost =
-            usize::from(same_move) * SAME_MOVE + usize::from(restated_intro) * RESTATED_INTRO;
-        qualifies.then_some(words + entities + boost)
+        // Two shared words, or two shared entities with one word: a restatement built from
+        // the same entities shares few other words, since the shared names leave the word
+        // pool, but two entities alone are what every statement of one page shares, and a
+        // same-entity restatement with no word in common is review-entity's catch.
+        let enough =
+            shared.len() >= word_bar || (!shared.is_empty() && (entities >= 2 || restated_opening));
+        // A few words in common are chance between two long statements, so what counts is
+        // how much of the lighter one they are.
+        let part = percent(self.weight(shared.iter()), whole(mine).min(whole(other)));
+        let score = part
+            + usize::from(same_move) * limits::PAIR_SAME_MOVE
+            + usize::from(restated_opening) * limits::PAIR_RESTATED_OPENING
+            + usize::from(entities >= 2) * limits::PAIR_TWO_ENTITIES;
+        ((same_move || enough) && score >= limits::PAIR_SCORE).then_some(score)
+    }
+
+    fn weight<'a>(&self, words: impl Iterator<Item = &'a u32>) -> u64 {
+        words.map(|word| self.weights[*word as usize]).sum()
     }
 }
 
-// The neighbors one requirement keeps, and what a restated transition and a restated
-// opening add to a score.
-const NEIGHBORS: usize = 6;
-const SAME_MOVE: usize = 2;
-const RESTATED_INTRO: usize = 1;
+fn percent(part: u64, whole: u64) -> usize {
+    match whole {
+        0 => 0,
+        _ => ((part * 100 + whole / 2) / whole) as usize,
+    }
+}
 
 impl Store {
     pub(super) fn build_pair_scoring(
@@ -277,6 +292,7 @@ impl Store {
                 words: said,
                 transition,
                 place,
+                least: 0,
             });
         }
         let mut carrying: Vec<Vec<u32>> = vec![Vec::new(); words.0.len()];
@@ -294,10 +310,25 @@ impl Store {
             texts[number as usize] = text;
         }
         let hub = self.hub_entity();
+        let boilerplate = boilerplate(&requirements, entities.0.len());
+        // A word weighs one more each time the statements that carry it halve. A few new
+        // statements change few weights, and no platform rounds them differently.
+        let all = requirements.len().max(limits::PAIR_STATEMENTS).ilog2();
+        let weight = |with: &Vec<u32>| u64::from(1 + all - with.len().max(1).ilog2());
+        let weights: Vec<u64> = carrying.iter().map(weight).collect();
+        for r in &mut requirements {
+            let common = |word: &u32| {
+                let mut named = r.entities.iter().map(|e| &boilerplate[*e as usize]);
+                named.any(|words| words.binary_search(word).is_ok())
+            };
+            let own = r.words.iter().filter(|word| !common(word));
+            r.least = own.map(|word| weights[*word as usize]).sum();
+        }
         PairScoring {
             index: Arc::new(PairIndex {
+                weights,
                 ids: self.graph.requirements.keys().cloned().collect(),
-                boilerplate: boilerplate(&requirements, entities.0.len()),
+                boilerplate,
                 ranked: requirements.iter().map(|_| OnceLock::new()).collect(),
                 hub: hub.and_then(|hub| entities.0.get(&hub).copied()),
                 requirements,

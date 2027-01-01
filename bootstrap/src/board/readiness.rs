@@ -108,9 +108,13 @@ impl Board {
 
     // One line for a waiting pair: that it waits, its score, the full side.
     pub(super) fn explain_waiting(&self, store: &Store, w: &goals::WaitingPair) -> String {
+        let mandatory = match goals::is_close(w.score) {
+            true => "mandatory",
+            false => "optional",
+        };
         let mut s = format!(
-            "g:rejudge-pair:{}  rejudge-pair, compile, mandatory, waiting under the cap\n",
-            w.target
+            "g:rejudge-pair:{}  rejudge-pair, compile, {}, waiting under the cap\n",
+            w.target, mandatory
         );
         s.push_str(&format!(
             "  waits:  score {}; {} hold(s) {} open pairs ({})\n",

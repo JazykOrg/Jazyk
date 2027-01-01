@@ -34,7 +34,7 @@ requirement IDs with `~`.
 One synthetic candidate row looks like this.
 
 ```json
-{"score":6,"locality":"same-entity","sides":[{"id":"req:a","doc":"docs/orders.md","section":"docs/orders.md#/orders","statement":"Hold reserved items for 15 minutes.","quote":"Hold reserved items for 15 minutes."},{"id":"req:b","doc":"docs/inventory.md","section":"docs/inventory.md#/inventory","statement":"Hold reserved items for 30 minutes.","quote":"Hold reserved items for 30 minutes."}]}
+{"score":83,"locality":"same-entity","sides":[{"id":"req:a","doc":"docs/orders.md","section":"docs/orders.md#/orders","statement":"Hold reserved items for 15 minutes.","quote":"Hold reserved items for 15 minutes."},{"id":"req:b","doc":"docs/inventory.md","section":"docs/inventory.md#/inventory","statement":"Hold reserved items for 30 minutes.","quote":"Hold reserved items for 30 minutes."}]}
 ```
 
 ## Sample and label
@@ -43,7 +43,7 @@ Run from the repository root. `sample` selects up to `--per-stratum` pairs from
 each populated combination of score band, locality, and document relation. For
 the same pair IDs and seed, selections repeat regardless of input row order.
 Repeated `--score-cut` values are inclusive lower bounds for new bands. The
-defaults are `4` and `8`. Use the same cuts when evaluating the sample.
+defaults are `50` and `75`. Use the same cuts when evaluating the sample.
 
 ```sh
 python3 scripts/benchmark/pair-ranking.py sample candidates.jsonl \

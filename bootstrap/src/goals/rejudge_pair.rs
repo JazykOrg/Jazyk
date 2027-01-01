@@ -31,10 +31,12 @@ pub struct WaitingPair {
     pub cause: Cause,
 }
 
-// The pair board: the open pair goals and the pairs waiting under the cap.
+// The pair board: the open pair goals with their scores by goal id, and the pairs waiting
+// under the cap.
 #[derive(Debug, Default)]
 pub struct PairPlan {
     pub open: Vec<Goal>,
+    pub scores: BTreeMap<String, usize>,
     pub waiting: BTreeMap<String, WaitingPair>,
 }
 
@@ -72,7 +74,7 @@ pub fn pair_plan(store: &Store) -> PairPlan {
             if !store.graph.requirements.contains_key(&nbr) {
                 continue;
             }
-            let pinned = !findings_on_pair(store, rid, &nbr).is_empty();
+            let tied = !findings_on_pair(store, rid, &nbr).is_empty();
             let cause = Cause {
                 generation: rec.generation,
                 mutation: rec.mutation,
@@ -80,11 +82,11 @@ pub fn pair_plan(store: &Store) -> PairPlan {
             };
             match pairs.entry(pair_target(rid, &nbr)) {
                 // The same pair from the other side: the earliest cause names the
-                // goal, the score is the same from either side, a sticky tie pins.
+                // goal, the score is the same from either side.
                 std::collections::btree_map::Entry::Occupied(mut pair) => {
                     let p = pair.get_mut();
                     p.score = p.score.max(score);
-                    p.pinned |= pinned;
+                    p.tied |= tied;
                     if (cause.generation, cause.mutation) < (p.cause.generation, p.cause.mutation) {
                         p.cause = cause;
                         p.origin = Origin::Changed(rec, nbr);
@@ -95,7 +97,8 @@ pub fn pair_plan(store: &Store) -> PairPlan {
                         origin: Origin::Changed(rec, nbr),
                         cause,
                         score,
-                        pinned,
+                        tied,
+                        pinned: false,
                     });
                 }
             }
@@ -124,7 +127,7 @@ pub fn pair_plan(store: &Store) -> PairPlan {
         }
         let target = pair_target(&rec.subject, dead);
         if let Some(p) = pairs.get_mut(&target) {
-            p.pinned = true;
+            p.tied = true;
             continue;
         }
         let hints = vec![
@@ -144,7 +147,8 @@ pub fn pair_plan(store: &Store) -> PairPlan {
                 ),
                 cause: rec.cause(),
                 score: 0,
-                pinned: true,
+                tied: true,
+                pinned: false,
             },
         );
     }
@@ -165,9 +169,7 @@ pub fn pair_plan(store: &Store) -> PairPlan {
         .map(|f| f.goal.target.as_str())
         .collect();
     for (target, p) in pairs.iter_mut() {
-        if parked.contains(target.as_str()) || failed.contains(target.as_str()) {
-            p.pinned = true;
-        }
+        p.pinned = p.tied || parked.contains(target.as_str()) || failed.contains(target.as_str());
     }
 
     // The order: pinned by target, then score descending, ties by target.
@@ -227,10 +229,12 @@ pub fn pair_plan(store: &Store) -> PairPlan {
         questions: open_questions(store),
         words: BTreeMap::new(),
     };
+    let mut scores = BTreeMap::new();
     let open = opened
         .into_iter()
         .map(|target| {
             let p = &pairs[target];
+            scores.insert(goal_id("rejudge-pair", target), p.score);
             let (change, mut hints) = match &p.origin {
                 Origin::Changed(rec, nbr) => evidence.of(rec, nbr),
                 Origin::Survived(change, hints) => (change.clone(), hints.clone()),
@@ -242,10 +246,28 @@ pub fn pair_plan(store: &Store) -> PairPlan {
                 };
                 hints.push(format!("score {}; {}, {}", p.score, side(a), side(b)));
             }
-            build_goal(kind, target, true, change, Some(p.cause.clone()), hints)
+            let mandatory = p.tied || is_close(p.score);
+            build_goal(
+                kind,
+                target,
+                mandatory,
+                change,
+                Some(p.cause.clone()),
+                hints,
+            )
         })
         .collect();
-    PairPlan { open, waiting }
+    PairPlan {
+        open,
+        scores,
+        waiting,
+    }
+}
+
+// Whether two statements are close enough that the verdict waits for their judgment.
+// Mirrors docs/compiler/reconciler.md#pairs.
+pub fn is_close(score: usize) -> bool {
+    score >= limits::PAIR_CLOSE_SCORE
 }
 
 // A pair on its way to the board, with the one record or finding that names its goal.
@@ -253,6 +275,9 @@ struct PairWork<'a> {
     origin: Origin<'a>,
     cause: Cause,
     score: usize,
+    // An open finding names both sides, or the one that is left.
+    tied: bool,
+    // It opens before the others, whatever its score.
     pinned: bool,
 }
 

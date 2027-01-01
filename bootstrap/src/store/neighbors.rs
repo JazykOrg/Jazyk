@@ -526,8 +526,8 @@ impl Store {
     }
 
     // Deterministic neighbor set for one requirement: other requirements sharing an
-    // entity, scored by overlapping content tokens, at least two shared, best six.
-    // The rejudge-pair locality. Mirrors docs/compiler/reconciler.md#pairs.
+    // entity that say much of the same, the closest few. The rejudge-pair locality.
+    // Mirrors docs/compiler/reconciler.md#pairs.
     pub fn requirement_neighbors(&self, rid: &str) -> Vec<String> {
         self.requirement_neighbors_scored(rid)
             .into_iter()
@@ -536,7 +536,7 @@ impl Store {
     }
 
     // The neighbor set with each neighbor's score, best first. The score is
-    // symmetric (shared tokens, shared entities, the transition and intro boosts
+    // symmetric (the shared part, the shared entities, the transition and the opening
     // read the same from either side), so a pair scores the same whichever side
     // derived it. Mirrors docs/compiler/reconciler.md#pairs.
     pub fn requirement_neighbors_scored(&self, rid: &str) -> Vec<(usize, String)> {

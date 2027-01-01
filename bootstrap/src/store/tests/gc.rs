@@ -1025,7 +1025,7 @@ fn resolving_a_pair_marks_judged_and_opens_the_next_waiting_pair() {
     s.apply(vec![], &Commit::store("checks"));
     assert!(s.status.has_change(CHANGE_REQ_CREATED, "req:p08"));
     assert!(s.status.has_change(CHANGE_REQ_CREATED, "req:p12"));
-    // The session resolves the hub against req:p12 (score 4, opened first).
+    // The session resolves the hub against req:p12 (the closest, opened first).
     let mut commit = Commit::session(vec![pair("req:p12")], 3, None);
     commit.resolved.push(Resolved {
         goal: pair("req:p12"),

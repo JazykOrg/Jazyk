@@ -1221,10 +1221,13 @@ The sub-agent limits are registry constants too: `AGENT_MAX_DEPTH` is 3,
 and `AGENT_WAIT_MAX_MS` (300000) bound a wait for sub-agents
 ([limits](../frontends/subagents.md#limits)).
 
-The pair degree cap is a registry constant of the same kind: `pairs-per-requirement`
+The constants of the [pairs](./reconciler.md#pairs) are of the same kind. `pairs-picked` is
+3, the neighbors one requirement picks. `pair-score` is 40, the least score of a pair.
+`pair-close-score` is 50, the score from which a pair
+is mandatory. `pairs-per-requirement`
 is 8, the most open `rejudge-pair` goals one requirement takes part in at once, the
-rest waiting by score ([pairs](./reconciler.md#pairs)). It has no soft and hard
-thresholds and no goal resolves it, so it is not a row of the table above.
+rest waiting by score. They have no soft and hard
+thresholds and no goal resolves them, so they are not rows of the table above.
 
 ## Concurrency
 

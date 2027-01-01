@@ -205,6 +205,7 @@ fn memo_key(proj: &Project, out: &Path) -> String {
 struct GoalList {
     goals: Vec<Goal>,
     waiting: BTreeMap<String, goals::WaitingPair>,
+    closeness: BTreeMap<String, usize>,
     dropped_parked: Vec<String>,
     parked_reasons: BTreeMap<String, String>,
     reopened: Vec<String>,
@@ -285,6 +286,7 @@ impl GoalList {
                     if target_exists(store, &p.target)
                         && !goals::blocked_on_human(&p.kind)
                         && !needs_current_finding(&p.kind)
+                        && p.kind != "rejudge-pair"
                     {
                         let mut g = p.clone();
                         g.state = parked_state(p);
@@ -332,6 +334,7 @@ impl GoalList {
         GoalList {
             goals,
             waiting: pairs.waiting,
+            closeness: pairs.scores,
             dropped_parked,
             parked_reasons,
             reopened,
@@ -456,6 +459,7 @@ impl Board {
         let GoalList {
             mut goals,
             waiting,
+            closeness,
             dropped_parked,
             parked_reasons,
             reopened,
@@ -617,7 +621,7 @@ impl Board {
             if unasked.contains(&o.id) {
                 continue;
             }
-            if goals::tier(&o.kind).is_none_or(|t| t > 2) {
+            if !o.mandatory || goals::tier(&o.kind).is_none_or(|t| t > 2) {
                 continue;
             }
             match goals::pair_members(&o.target) {
@@ -719,6 +723,7 @@ impl Board {
             by_id,
             open_kinds,
             waiting,
+            closeness,
             outside,
             read_elsewhere: (0, 0),
             selected: crate::selection::current().is_some(),

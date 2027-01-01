@@ -11,7 +11,8 @@ reliably than "is this entity coherent?". The reach is lexical by design, and th
 [`review-entity`](./review-entity.md) goal is the net for conflicts a pair cannot
 reach.
 
-- Class: compile. Mandatory. Readiness tier 2.
+- Class: compile. Mandatory for a close pair, optional for a looser one
+  ([pairs](../reconciler.md#pairs)). Readiness tier 2.
 - Unit: one pair. Goal id `g:rejudge-pair:req:a~req:b`, the smaller id first, e.g.
   `g:rejudge-pair:req:orders-6~req:payment-9`.
 - Skill: [`judgment`](../skills/judgment.md).
@@ -23,9 +24,10 @@ Three findings derive the goal ([pairs](../reconciler.md#pairs)):
 
 - A candidate pair with no current judgment. For every requirement the reconciler
   computes the neighbor set deterministically: requirements sharing an entity with it,
-  scored by overlapping content tokens (statement tokens minus stop words and the shared
-  entities' own name tokens, reduced to crude stems), at least two shared tokens, best
-  six by score. A neighbor pair derives a goal when no
+  compared by their content tokens (statement tokens minus stop words and the shared
+  entities' own name tokens, reduced to crude stems). A neighbor says about two fifths
+  of the same, by the weight of the tokens, and the requirement picks its closest
+  three. A neighbor pair derives a goal when no
   [`pairs/` decision](../jazyk-folder.md#graphdecisionskindidyaml) holds statement hashes
   that match both statements now: never judged, or either side changed in substance
   (normalized text, not punctuation) since. The finding is a `requirement-revised`
@@ -98,11 +100,10 @@ both statements hold.
 - Tier 2: ready when the sections both sides come from are extracted
   ([sources of a goal](../reconciler.md#sources-of-a-goal)). A statement still being
   extracted is not worth judging. Unfinished work elsewhere in the set holds no pair.
-- Locality is the node neighborhood ([batching](../reconciler.md#batching)): a changed
-  requirement's pair goals batch together, and with the `review-entity` goals of the
-  entities they share when the budget allows, pairs first in the batch order so the
-  entity review sees the pairs' verdicts. A changed requirement loaded once serves all
-  its pairs.
+- Pairs batch by closeness, the closest first ([batching](../reconciler.md#batching)). They
+  go before the `review-entity` goals of the same age, so
+  the entity review sees the pairs' verdicts. A requirement loaded once serves all
+  its pairs of the batch.
 - A statement the session repairs before judging (`update_requirement` on a drifted
   `statement`) changes its statement hash, so the pair derives again with the new cause ([bubbling](../reconciler.md#bubbling)). The second judgment
   stages nothing, and the cascade ends there: that is the fixed point.
@@ -176,8 +177,8 @@ Computed by the harness and rendered under the goal block:
 - Why the pair exists: `revised req:orders-6 (statement, quote); shares ent:order and
   tokens hold, expire`, or `sticky: diag:contradiction-3`, or
   `req:payment-9 (deleted in g413: duplicate); diag:contradiction-3 names it`.
-- The pair's score (the neighbor score, [pairs](../reconciler.md#pairs)) and, per
-  side, how many of its pairs wait under the cap: `score 4; req:orders-6: 3 pair(s)
+- The pair's [score](../reconciler.md#pairs) and, per
+  side, how many of its pairs wait under the cap: `score 64; req:orders-6: 3 pair(s)
   waiting, req:payment-9: none waiting`.
 - Whether the two quote the same document: merge duplicates regardless of source document.
 - The open diagnostics naming either side, with `(deleted)` on dead subjects.
@@ -220,8 +221,8 @@ The initially loaded set for the batch holds:
 - The shared entity as a stub (name, one definition line, stereotype, edge count).
 - The open diagnostics naming either requirement, each with its rule, severity,
   message, and subjects, `(deleted)` where a subject is gone.
-- The other pairs of the batch share what is loaded: a changed requirement loaded once
-  serves its six pairs.
+- The other pairs of the batch share what is loaded: a requirement loaded once
+  serves all its pairs there.
 
 E.g.:
 

@@ -526,8 +526,8 @@ impl ToolSession {
         target: Option<&str>,
     ) -> Result<(), ToolError> {
         // Skills show in the total but never trigger the refusal: measured over the
-        // items alone, and a target already held as a stub is reloaded in place, so
-        // its own chars never count against it. Mirrors docs/compiler/context.md#the-loaded-set.
+        // items alone. A target already held makes room for itself, so its own chars never
+        // count against it. Mirrors docs/compiler/context.md#the-loaded-set.
         let held = target
             .and_then(|t| self.loaded.items.iter().find(|i| i.target == t))
             .map(|i| i.chars)
@@ -536,28 +536,31 @@ impl ToolSession {
             return Ok(());
         }
         let pinned = self.pinned_targets();
-        let mut candidates = self.loaded.unload_candidates(&pinned);
-        if candidates.is_empty() {
-            candidates = self
-                .loaded
-                .items
-                .iter()
-                .map(|i| i.target.clone())
-                .filter(|t| !pinned.contains(t))
-                .collect();
-        }
         // The thing being loaded is never the thing to unload.
+        let mut others: Vec<&crate::context::LoadedItem> = self.loaded.items.iter().collect();
+        others.retain(|i| Some(i.target.as_str()) != target);
+        others.sort_by_key(|i| std::cmp::Reverse(i.chars));
+        let mut candidates = self.loaded.unload_candidates(&pinned);
         candidates.retain(|c| Some(c.as_str()) != target);
+        // Without a stale item it is a large one, and one an open goal names comes last.
+        for free in [true, false] {
+            if candidates.is_empty() {
+                let fits = others
+                    .iter()
+                    .filter(|i| !free || !pinned.contains(&i.target));
+                let largest = fits.take(crate::limits::UNLOAD_NAMES);
+                candidates = largest.map(|i| i.target.clone()).collect();
+            }
+        }
         Err(ToolError::new(
             "context-full",
             format!(
-                "{} refused: unload one of: {}, then retry. The loaded set is at {} chars, past the high-water mark {} (budget {}). If this refusal seems wrong, say so with report_feedback.",
+                include_str!(concat!(
+                    env!("OUT_DIR"),
+                    "/payloads/goals/prompts/inline/tools-session/context-full.md"
+                )),
                 what,
-                if candidates.is_empty() {
-                    "(any loaded item)".to_string()
-                } else {
-                    candidates.join(", ")
-                },
+                candidates.join(", "),
                 self.loaded.used() + self.skills.rendered_chars(),
                 self.loaded.high_water,
                 self.loaded.budget,

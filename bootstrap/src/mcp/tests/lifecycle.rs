@@ -822,6 +822,36 @@ fn a_committed_scoped_serving_says_the_session_is_complete() {
         .contains("no-open-batch"));
 }
 
+// Other work can resolve what a build gave to a session. Its serving opens nothing else, so
+// it says that the session is over. Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
+#[test]
+fn a_scoped_serving_without_an_open_goal_says_the_session_is_complete() {
+    let dir = bare_dir("session-resolved");
+    let project = crate::document_sets::Workspace::load(&dir)
+        .unwrap()
+        .resolve(Some("ds_main"))
+        .unwrap();
+    let begin = |only: Option<&str>, args: Value| {
+        let flags = BridgeFlags {
+            only: only.map(String::from),
+            ..BridgeFlags::default()
+        };
+        let modes = vec!["compile".to_string()];
+        let s = McpServer::with_bridge(project.clone(), project.out.clone(), modes, true, flags);
+        let call = json!({"name": "begin_goals", "arguments": args});
+        let reply = s.handle("tools/call", &call).unwrap();
+        reply["content"][0]["text"].as_str().unwrap().to_string()
+    };
+    for args in [json!({}), json!({"batch": "b7-1"})] {
+        let text = begin(Some("b7-1"), args);
+        assert!(text.contains("session-complete"), "{text}");
+        assert!(text.contains("end your turn now"), "{text}");
+    }
+    let text = begin(None, json!({"batch": "b7-1"}));
+    assert!(text.contains("no-ready-batch"), "{text}");
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 // The agent-run benchmark runs a derived-goal case end to end: the fixture seeds
 // and derives, the session opens holding its prompt's loaded set, and finish_case
 // commits the staged work before grading. A serving that committed only extraction
@@ -3730,6 +3760,111 @@ fn crash_mid_session_leaves_a_resumable_changeset_on_disk() {
         !log.contains("Crash-safe review."),
         "discard retained payload"
     );
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// The session of a build works on the goals that the build registered, whatever the number of
+// its batch means on a later board, and goes on with what a checkpoint left of them.
+// Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
+#[test]
+fn a_build_session_keeps_its_batch_until_nothing_is_left() {
+    let dir = bare_dir("scoped-checkpoint");
+    let text = "# Intro\n\nFirst note.\n\n## Middle\n\nSecond note.\n\n## Last\n\nThird note.\n";
+    crate::vfs::write(dir.join("docs/a.md"), "# Other\n\nOther note.\n").unwrap();
+    crate::vfs::write(dir.join("docs/b.md"), text).unwrap();
+    let workspace = crate::document_sets::Workspace::load(&dir).unwrap();
+    let project = workspace.resolve(Some("ds_main")).unwrap();
+    let out = project.out.clone();
+    crate::board::tests::control_auto().save(&out);
+    let goal = |section: &str| format!("g:reconcile-section:docs/{section}");
+    let sections = ["b.md#/intro", "b.md#/intro/middle", "b.md#/intro/last"];
+    let given = sections.map(goal);
+    let other = goal("a.md#/other");
+    let board = crate::board::Board::compute(&project, &out);
+    let holds = |b: &&crate::board::Batch| b.goals.contains(&other);
+    let number = board.batches.iter().find(holds).unwrap().id.clone();
+
+    let serve = |token: Option<&str>| {
+        let flags = BridgeFlags {
+            only: Some(number.clone()),
+            build_token: token.map(String::from),
+            ..BridgeFlags::default()
+        };
+        let modes = vec!["compile".to_string()];
+        McpServer::with_bridge(project.clone(), out.clone(), modes, true, flags)
+    };
+    let call = |server: &McpServer, name: &str, args: Value| -> Value {
+        let params = json!({"name": name, "arguments": args});
+        let reply = server.handle("tools/call", &params).unwrap();
+        serde_json::from_str(reply["content"][0]["text"].as_str().unwrap()).unwrap()
+    };
+    let goals = |reply: &Value| -> Vec<String> {
+        let goals = reply["goals"].as_array().unwrap().iter();
+        let id = |goal: &Value| goal["id"].as_str().or(goal.as_str()).unwrap().to_string();
+        goals.map(id).collect()
+    };
+    let read = |server: &McpServer, section: &str, more: Value| {
+        let target = format!("docs/{section}");
+        let note = json!({"section": target, "state": "non-normative", "note": "A plain note."});
+        call(server, "set_coverage", note);
+        let why = "The section is a plain note and obliges nobody to anything.";
+        let claim = json!([{"goal": goal(section), "justification": why}]);
+        let mut args = json!({"summary": "read", "goals": claim});
+        let more = more.as_object().unwrap().clone();
+        args.as_object_mut().unwrap().extend(more);
+        let done = call(server, "done", args);
+        assert_eq!(done["committed"], true, "{done}");
+        done
+    };
+
+    let lost = call(&serve(Some("build-1")), "begin_goals", json!({}));
+    assert_eq!(lost["error"]["rule"], "session-complete", "{lost}");
+    crate::control::claim_goals(&out, &number, "build-0", std::slice::from_ref(&other)).unwrap();
+    crate::control::claim_goals(&out, &number, "build-1", &given).unwrap();
+    let session = serve(Some("build-1"));
+    let opened = call(&session, "begin_goals", json!({"goals": given}));
+    assert_eq!(opened["batch"], number, "{opened}");
+
+    let done = read(&session, sections[0], json!({"checkpoint": true}));
+    assert_eq!(done["next"]["id"], number, "{done}");
+    assert_eq!(goals(&done["next"]), given[1..]);
+    let again = call(&session, "begin_goals", json!({}));
+    assert_eq!(again["batch"], number, "{again}");
+    let more = json!({"checkpoint": true, "beginNext": true});
+    let done = read(&session, sections[1], more);
+    assert_eq!(done["began"]["batch"], number, "{done}");
+    let held = session.open.lock().unwrap().as_ref().unwrap().goals.clone();
+    assert_eq!(held.iter().map(|g| &g.id).collect::<Vec<_>>(), [&given[2]]);
+
+    // Text of another document waits, for another session.
+    let done = read(&session, sections[2], json!({"beginNext": true}));
+    assert!(done["began"].is_null(), "{done}");
+    assert!(done["next"]["goals"].is_null(), "{done}");
+    let note = done["next"]["note"].as_str().unwrap();
+    assert!(note.contains("session is complete"), "{note}");
+    let over = call(&session, "begin_goals", json!({}));
+    assert_eq!(over["error"]["rule"], "session-complete", "{over}");
+    // The build closes the entry when the session ends.
+    let entries = crate::control::leases(&out);
+    assert!(entries.iter().any(|l| l.worker == "build-1"));
+    crate::control::release_lease(&out, &number, "build-0");
+    crate::control::release_lease(&out, &number, "build-1");
+
+    // Somebody who names a number without a build means the board they saw. The commit that
+    // reads the last section says that the session is over, too.
+    let board = crate::board::Board::compute(&project, &out);
+    let number = board.batches.iter().find(holds).unwrap().id.clone();
+    let flags = BridgeFlags {
+        only: Some(number.clone()),
+        ..BridgeFlags::default()
+    };
+    let modes = vec!["compile".to_string()];
+    let by_hand = McpServer::with_bridge(project.clone(), out.clone(), modes, true, flags);
+    let opened = call(&by_hand, "begin_goals", json!({}));
+    assert_eq!(opened["batch"], number, "{opened}");
+    let done = read(&by_hand, "a.md#/other", json!({}));
+    let next = done["next"].as_str().unwrap();
+    assert!(next.contains("session is complete"), "{done}");
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 

@@ -404,6 +404,13 @@ impl LoadedSet {
             return Ok(text);
         }
         self.note_reference(&target);
+        // In a full set an item makes room for its own next part.
+        // Mirrors docs/compiler/context.md#policy.
+        if self.over_high_water(0) {
+            if let Some(item) = self.items.iter_mut().find(|i| i.target == target) {
+                item.chars = 0;
+            }
+        }
         let remaining = self.budget.saturating_sub(self.used()).max(400);
         if axis == "body" {
             let raw = if let Some(text) = alignment_text(store, &target) {
@@ -1833,6 +1840,8 @@ mod tests {
             .find(|h| h.contains("requirements"))
             .unwrap()
             .clone();
+        // Short of the high-water mark nothing makes room.
+        set.high_water = usize::MAX;
         let before = set.used();
         let expansion = set.expand(&s, &h).unwrap();
         assert!(expansion.contains("req:shop-"));

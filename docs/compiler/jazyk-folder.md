@@ -660,7 +660,9 @@ The same publication rule applies to Windows lease renewals.
 Native local readers scan backward in bounded chunks for the latest
 newline-terminated event and deserialize that event alone. An unterminated tail
 is ignored on read and removed before the next append. Reads fail if the log has
-no complete event or the latest complete event is invalid. A published graph
+no complete event or the latest complete event is invalid, and the error names the record.
+Discarding such a [damaged record](../frontends/mcp.md#recoverable-changesets) removes its
+folder, and the lifecycle audit keeps a line about it. A published graph
 journal receipt takes precedence over an open event when commit recovery confirms
 publication.
 

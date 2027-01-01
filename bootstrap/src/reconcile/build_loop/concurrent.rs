@@ -13,6 +13,8 @@ use crate::runner::SessionRunner;
 // and the cone its goal targets cover, for the overlap test.
 struct InFlight {
     active: ActiveBatch,
+    // Keeps the batch registered while the session runs.
+    beat: crate::control::Heartbeat,
     batch: Batch,
     slot: String,
     targets: Vec<String>,
@@ -158,7 +160,8 @@ pub(super) fn run(
                 let active = lp.open(t, board, &batch);
                 // The session's scoped serving opens exactly this batch under this id,
                 // however a later board numbers it (docs/frontends/mcp.md#mcp-into-acp-sessions).
-                crate::control::claim_goals(lp.out, &batch.id, worker, &batch.goals).ok();
+                let (id, goals) = (&batch.id, &batch.goals);
+                let beat = crate::control::Heartbeat::claiming(lp.out, id, worker, goals);
                 let targets = targets(board, &batch);
                 let cone = cone_of(store, &Refs::build(store), &targets);
                 let line = in_flight_line(&active);
@@ -172,6 +175,7 @@ pub(super) fn run(
                 });
                 flight.push(InFlight {
                     active,
+                    beat,
                     batch,
                     slot,
                     targets,
@@ -191,24 +195,14 @@ pub(super) fn run(
                     _ => break,
                 }
             }
-            // The entries of the sessions in flight stay fresh while they run.
-            let (id, result) = loop {
-                match rx.recv_timeout(std::time::Duration::from_secs(30)) {
-                    Ok(message) => break message,
-                    Err(std::sync::mpsc::RecvTimeoutError::Timeout) => {
-                        for f in &flight {
-                            crate::control::refresh_lease(lp.out, &f.batch.id, worker);
-                        }
-                    }
-                    Err(e) => panic!("a session in flight stopped reporting: {e}"),
-                }
-            };
-            crate::control::release_lease(lp.out, &id, worker);
+            let (id, result) = rx.recv().expect("a session in flight reports");
             let at = flight
                 .iter()
                 .position(|f| f.active.run.id == id)
                 .expect("the reporting session is in flight");
-            let done = flight.remove(at);
+            let InFlight { active, beat, .. } = flight.remove(at);
+            drop(beat);
+            crate::control::release_lease(lp.out, &id, worker);
             let report = match result {
                 Ok(report) => report,
                 Err(panic) => std::panic::resume_unwind(panic),
@@ -219,7 +213,7 @@ pub(super) fn run(
                 t.record(record, lines(&flight));
                 continue;
             }
-            lp.settle(t, store, board, &done.active, &report, true);
+            lp.settle(t, store, board, &active, &report, true);
             crate::session_recovery::remove_frame(&crate::session_recovery::batch_key(lp.out, &id));
             t.record(record, lines(&flight));
         }

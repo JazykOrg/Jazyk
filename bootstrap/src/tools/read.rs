@@ -308,7 +308,8 @@ impl ToolSession {
 
     pub(super) fn expand_tool(&mut self, args: &Value) -> Result<Value, ToolError> {
         let handle = Self::str_arg(args, "handle")?;
-        self.refuse_past_high_water("expand", None)?;
+        let of = crate::context::parse_handle(&handle).ok();
+        self.refuse_past_high_water("expand", of.as_ref().map(|(target, ..)| target.as_str()))?;
         let text = self
             .loaded
             .expand(&self.snapshot, &handle)

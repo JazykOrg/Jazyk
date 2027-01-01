@@ -336,7 +336,10 @@ components:
 - `authority: human` marks a document [a person owns](./authority.md).
 - `followUps` holds the ones about what the reply shows. For a topic it only counts those
   of the change.
-- A path that names nothing comes back under `unknown` with the nearest name. A call that names
+- The end of a path names the one file or folder that has it, e.g. `reminders.py`. `sync` reads
+  a file the same way.
+- A path that names nothing comes back under `unknown` with the nearest name, or with the paths
+  that end in it. A call that names
   nothing else is refused. The refusal says that words to look for go into `query`.
 - One reply lists at most twenty sections and twenty files, or eight sections of a topic.
   `cursor` continues. It describes at most five components, and `moreComponents` counts
@@ -685,9 +688,12 @@ A design sentence that names a source path in a code span is a candidate mapping
 
 - The path resolves against the project root, then against the document's folder, then as
   the unique folder or file whose path ends in it. `calendar/` resolves to
-  `src/calendar/`.
+  `src/calendar/`. Three dots stand for folders a path leaves out:
+  `src/.../reminders.py` resolves to the unique file that fits around them.
 - A file, and a path that resolves by its end, count when the sentence starts with them.
   Further on they are only mentioned.
+- A section about tests says where they are and owns no code, so a path in it is no candidate.
+  Its heading, or one above it, has the word `test`, `tests`, or `testing`.
 - A folder that holds several documents and no source file beside them is no candidate. Neither
   is one that holds all code of the project in several folders. A component that owns everything
   answers for every edit and says nothing about any.
@@ -698,8 +704,9 @@ A design sentence that names a source path in a code span is a candidate mapping
 - A resolved path that no mapping confirms opens
   [`unmapped-component`](./follow-ups.md#architecture). `sync` confirms it.
 - A path that starts with an existing top-level folder and does not resolve opens
-  `stated-path-missing`, unless a set selects it as a document. So does a mapping that
-  matches no file.
+  `stated-path-missing`, unless a set selects it as a document or git ignores it. A build writes
+  what git ignores, so a fresh checkout does not have it. A mapping that matches no file opens
+  the same follow-up.
 
 ### Architecture guidance
 

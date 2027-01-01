@@ -210,7 +210,7 @@ Local models are slow; start with `bootstrap/example/f1`. A local endpoint runs 
 session at a time by default (`max_sessions`).
 
 <!-- JAZYK:BEGIN -->
-<!-- Automatically updated by Jazyk. To opt out, set [agents] block = false in .jazyk/jazyk.toml. -->
+<!-- Automatically updated by Jazyk. Commit an update like any other file. To opt out, set [agents] block = false in .jazyk/jazyk.toml. -->
 ## Jazyk project
 
 You are a coding agent working in a Jazyk project. Answer the current request and
@@ -260,7 +260,8 @@ begin_goals {"select": ["change"]}                the text of your change that t
 
 `change.root` in a reply is the project the server serves. When that is another folder, or you
 have no such server, the shell has `jazyk trace`, `jazyk sync`, `jazyk follow-ups`, and
-`jazyk dismiss` (`--help` lists their options). `jazyk compile` and a plain `jazyk check`
+`jazyk dismiss` (`--help` lists their options), and `jazyk call` for every other tool, e.g.
+`jazyk call begin_goals '{"select": ["change"]}'`. `jazyk compile` and a plain `jazyk check`
 start model sessions, so run them only when the user asks. A session that holds a goal batch
 follows the batch instead.
 
@@ -336,7 +337,7 @@ a reason, or report them. A review alone does not authorize graph edits.
 ### Workflow skills
 
 Features, fixes, document edits, and compiling your change need no skill. For specialized work, call
-`read_jazyk_skill` with a name below. Skills need the MCP server. A skill carries the
+`read_jazyk_skill` with a name below, in a shell through `jazyk call`. A skill carries the
 procedure, and reading it adds the tools it uses to your tool list, so read the skill
 before looking for a workflow's tools. Reuse a skill while its instructions remain in
 context. Read it again after history compaction removed it.

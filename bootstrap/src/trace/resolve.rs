@@ -74,13 +74,13 @@ impl Found {
     }
 }
 
-fn choices<S: AsRef<str>>(names: impl IntoIterator<Item = S>) -> String {
+pub(super) fn choices<S: AsRef<str>>(names: impl IntoIterator<Item = S>) -> String {
     let names: Vec<S> = names.into_iter().collect();
     let shown: Vec<&str> = names.iter().take(CHOICES).map(AsRef::as_ref).collect();
     TEXT.fill("name-one", &[("choices", &shown.join(", "))])
 }
 
-fn did_you_mean(name: &str) -> String {
+pub(super) fn did_you_mean(name: &str) -> String {
     TEXT.fill("did-you-mean", &[("name", name)])
 }
 
@@ -448,7 +448,15 @@ impl World {
                 )),
             );
         }
+        // The end of a path names the one file that has it.
+        let mut ends = self.ending_in(&path);
+        ends.retain(|end| !end.ends_with('/'));
         let error = Reject::new(TEXT.fill("no-such-file", &[("name", &path)]));
+        match ends.as_slice() {
+            [one] => return Ok((*one).clone()),
+            [] => {}
+            several => return Err(error.repair(choices(several))),
+        }
         Err(match self.nearest_file(&path) {
             Some(near) => error.repair(did_you_mean(&near)),
             None => error,

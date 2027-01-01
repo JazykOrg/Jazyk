@@ -536,8 +536,6 @@ Left open, from the [live rounds](../plans/sidecar-compilation.md#live-rounds):
   session. An agent over MCP that compiles a whole project has no such limit.
 - [ ] `stage` for the sessions of a build. Their toolset is what the benchmark measures.
 - [ ] A cheap look for contradictions between documents within a small compile.
-- [ ] The backlog is mostly pairs. Fewer candidates per requirement would help more than a
-  faster judgment.
 - [ ] Served file tools cannot delete or move a file.
 - [ ] Replies of MCP name the set in their IDs also when the project has one, and the loop tools
   leave it out there. Both are accepted. Drop it once the editor and the hosted service no longer
@@ -551,9 +549,56 @@ Left open, from the [live rounds](../plans/sidecar-compilation.md#live-rounds):
 - [ ] An editor that shows the new fields (links, follow-ups, answers, backlog). The page
   builds the descriptor of a [tab](./frontends/wasm.md#links-and-follow-ups) itself, and
   announces [`links`](./frontends/gui.md#backends-and-capabilities) there once it shows them.
-- [ ] From the report about a stuck goal: a model preflight before a build, active work as
-  the default of `open_work`, refusals that name `discard_open_work`, an integrity check
-  after a history rewrite of `.jazyk/`, and a lint for personal data.
+- [ ] From the report about a stuck goal: a model preflight before a build, refusals that
+  name `discard_open_work`, an integrity check after a history rewrite of `.jazyk/`, and a
+  lint for personal data.
+
+## Field report: a large project at work (2027-01-01)
+
+Coding agents of a doc-first project with 949 sections and 13,167 requirements used Jazyk
+for five weeks. Most wrote features, and one line of sessions compiled the documents. The
+review read 17,540 tool calls and 158 reports of `report_feedback`.
+
+What held up:
+
+- Agents without an MCP server ran `jazyk trace` before a change and `jazyk sync` after it.
+  They committed the links together with the code.
+- Follow-ups led to repairs. One said that new text stood in a section about something else.
+  Within minutes the text had a section of its own, linked to its code and its test.
+- The compile read every section, left no failed goal, and converged.
+
+What got in the way, and is repaired:
+
+- Waiting. Jazyk's own tools took 21 of 24 agent hours. On a copy, opening a batch went from
+  86 seconds to 8, a staged write from 3 seconds to under 0.1, and `done` from 314 seconds
+  to 14.
+- [Pairs](./compiler/reconciler.md#pairs). Two shared words were enough for a comparison. The
+  project went from 56,463 candidates to 19,791. This one went from 13,272 to 1,488, and
+  still finds 98 of its 124 merges.
+- Gates that refused good work, for about 200 rounds: a changed line that a statement covers,
+  a long justification, a statement deleted in the same batch, and an entity named in the
+  heading.
+- Sessions of a build that lost their batch, e.g. after two minutes, after a checkpoint, or
+  for a batch of another session ([`--only`](./frontends/mcp.md#mcp-into-acp-sessions)).
+- A comparison with a remote branch that was thousands of commits behind.
+- An update of `AGENTS.md` in every linked worktree, which agents took back more than two
+  hundred times ([agent context](./frontends/agent-context.md)).
+- Warnings about paths that exist, because a document names them from another folder or Git
+  ignores them ([stated paths](./compiler/trace.md#stated-paths)).
+- No way to compile a change without an MCP server:
+  [`jazyk call`](./frontends/cli.md#jazyk-call).
+
+Left open:
+
+- [ ] `get_entity` answers with every requirement of an entity. The largest answer had 1.36
+  million characters, and a client writes such a reply to a file.
+- [ ] The opening of a compile serving stands just under its inline limit. A longer contract
+  or skill turns the skills into pointers, which costs a round. A new hint there has to take
+  the place of another one.
+- [ ] One of three candidate pairs of that project is loose, and so optional. Measure with a
+  model what these pairs find before they go.
+- [ ] Nothing says how much room abandoned work takes. Four batches of earlier versions held
+  1.4 GB, because their records repeat the whole store.
 
 ## Evidence audit (2026-09-25)
 

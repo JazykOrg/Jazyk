@@ -36,7 +36,7 @@ fn jobs_hook_on_docs_changed(st: &SharedState) {
     }
 }
 
-// Watch-mode retry: a compile that ends incomplete (work parked, e.g. a transient
+// Watch-mode retry: a compile that ends incomplete (work left open, e.g. a transient
 // endpoint outage) retries with backoff, the same loop `jazyk watch` runs. A document
 // change resets the backoff by queueing a fresh compile through the hook above.
 fn jobs_hook_on_job_finished(st: &SharedState, kind: &jobs::JobKind) {

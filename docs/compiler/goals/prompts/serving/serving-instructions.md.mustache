@@ -262,6 +262,14 @@ nothing pending
 <!-- next-batch -->
 begin_goals claims the next batch ({{{batch}}})
 
+<!-- rest-of-batch -->
+<!-- For a session that serves one batch of a build. An agent that had saved one goal of three was told to end its turn, and then reminded of the other two. -->
+these goals of batch {{{batch}}} are left for this session; begin_goals opens them again
+
+<!-- session-over -->
+<!-- The other batches belong to other sessions. One agent in twenty tried to open the one that this reply used to name. -->
+this session is complete; end your turn now
+
 <!-- open-batch -->
 batch {{{batch}}} is open in this session: finish it with done, or drop it with abandon_goals
 

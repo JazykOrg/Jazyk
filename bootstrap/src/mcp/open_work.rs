@@ -236,7 +236,7 @@ impl McpServer {
     // A serving holds one piece of work once, and not at all after somebody closed it.
     fn forget_work(&self, id: &str) {
         for batch in self.take_work(id) {
-            crate::control::release_lease(&self.out, &batch.id, &self.worker_id());
+            self.close_entry(&batch.id);
         }
     }
 
@@ -283,7 +283,7 @@ impl McpServer {
 
     fn work_call(&self, name: &str, args: &Value) -> Result<Value, String> {
         if name == "open_work" {
-            let all = work::list(&self.out)?;
+            let (all, damaged) = work::readable(&self.out)?;
             let state = args["state"].as_str().unwrap_or("active");
             let rows: Vec<_> = all
                 .iter()
@@ -301,9 +301,17 @@ impl McpServer {
                 .collect();
             let offset = args["cursor"].as_u64().unwrap_or(0) as usize;
             let limit = args["limit"].as_u64().unwrap_or(25).clamp(1, 100) as usize;
-            return Ok(
-                json!({"work":rows.iter().skip(offset).take(limit).map(|r|r.summary()).collect::<Vec<_>>(),"nextCursor":(offset+limit<rows.len()).then_some(offset+limit)}),
-            );
+            let mut reply = json!({"work":rows.iter().skip(offset).take(limit).map(|r|r.summary()).collect::<Vec<_>>(),"nextCursor":(offset+limit<rows.len()).then_some(offset+limit)});
+            if !damaged.is_empty() {
+                let named = damaged.iter();
+                let named = named.map(|(id, why)| json!({"workId": id, "error": why}));
+                reply["damaged"] = named.collect();
+                reply["damagedNote"] = json!(include_str!(concat!(
+                    env!("OUT_DIR"),
+                    "/payloads/goals/prompts/inline/open-work/damaged-record.md"
+                )));
+            }
+            return Ok(reply);
         }
         if name == "unstage" {
             return self.unstage_work(args);
@@ -315,8 +323,9 @@ impl McpServer {
         }]
         .as_str()
         .ok_or("work id is required")?;
-        let mut r = work::read(&self.out, id)?;
+        let record = work::read(&self.out, id);
         if name == "read_open_work" {
+            let r = record?;
             return Ok(
                 json!({"work":r.summary(),"mutations":r.mutations.iter().enumerate().map(|(i,m)|json!({"mutationId":r.mutation_ids.get(i),"mutation":m})).collect::<Vec<_>>(),"callGroups":r.call_groups,"conflictNotices":self.work_notices(&r)}),
             );
@@ -326,6 +335,17 @@ impl McpServer {
         {
             return Err("read-only serving".into());
         }
+        // Nobody can go on with a damaged record, or tell whose it was.
+        // Mirrors docs/frontends/mcp.md#recoverable-changesets.
+        let damaged = |why: &String| why.starts_with("open-work-corrupt");
+        if name == "discard_open_work"
+            && self.bridge.only.is_none()
+            && record.as_ref().is_err_and(damaged)
+        {
+            work::discard_damaged(&self.out, id, &args["reason"])?;
+            return Ok(json!({"discarded": id}));
+        }
+        let mut r = record?;
         if self
             .bridge
             .only

@@ -31,6 +31,8 @@ pub fn write_all(store: &Store, gs: &GenSettings) -> usize {
     // Render the diagrams first, so every image link below resolves even when this
     // run is `jazyk docsgen` alone. Unchanged views are skipped by content.
     crate::render::render_all(store, &store.out);
+    // Every page asks for the document order and the levels of the same graph.
+    let _scope = crate::store::ReadScope::within(store);
     let vmap = crate::verify::status_map(store, gs);
     let ledger = crate::gen::Ledger::load(&store.out);
     let instances = instance_types(store);

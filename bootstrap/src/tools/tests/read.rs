@@ -49,7 +49,7 @@ fn a_search_for_several_names_lists_the_graph_once() {
     let mut t = session();
     for n in 0..60 {
         let name = format!("Part {n:02}");
-        t.snapshot
+        t.snapshot_mut()
             .graph
             .entities
             .insert(format!("ent:part-{n:02}"), plain(&name));
@@ -183,7 +183,7 @@ fn search_miss_names_the_graph_and_the_next_step() {
 #[test]
 fn search_kind_view_matches_on_title() {
     let mut t = session();
-    t.snapshot.graph.views.insert(
+    t.snapshot_mut().graph.views.insert(
         "view:class/public".into(),
         View {
             kind: "class".into(),
@@ -220,7 +220,7 @@ fn search_kind_view_matches_on_title() {
 #[test]
 fn view_search_miss_includes_staged_titles_once_and_bounds_inventory() {
     let mut t = session();
-    t.snapshot.graph.views.clear();
+    t.snapshot_mut().graph.views.clear();
     let empty = t
         .dispatch("search", &json!({"query": "requirements", "kind": "view"}))
         .unwrap();
@@ -232,7 +232,7 @@ fn view_search_miss_includes_staged_titles_once_and_bounds_inventory() {
         .contains("get_entity or load"));
 
     for i in 0..26 {
-        t.snapshot.graph.views.insert(
+        t.snapshot_mut().graph.views.insert(
             format!("view:class/{i:02}"),
             View {
                 title: format!("Diagram {i}"),
@@ -301,7 +301,7 @@ fn read_section_and_diagnostics_replies_are_capped() {
     for i in 0..(READ_SECTION_LINES + 20) {
         body.push_str(&format!("Line {} of the long section.\n", i));
     }
-    t.snapshot.docs.insert(
+    t.snapshot_mut().docs.insert(
         "big.md".into(),
         DocRecord {
             content_hash: hash_hex(&body),
@@ -324,7 +324,7 @@ fn read_section_and_diagnostics_replies_are_capped() {
         .unwrap()
         .contains(&format!("Line {} of", READ_SECTION_LINES + 19)));
     for i in 0..(DIAGNOSTICS_PAGE + 7) {
-        t.snapshot.graph.diagnostics.insert(
+        t.snapshot_mut().graph.diagnostics.insert(
             format!("diag:x-{:03}", i),
             open_diag("ambiguity", &["ent:customer"]),
         );
@@ -344,11 +344,11 @@ fn read_section_and_diagnostics_replies_are_capped() {
 #[test]
 fn a_huge_load_depth_saturates_instead_of_wrapping() {
     let mut t = session();
-    t.snapshot
+    t.snapshot_mut()
         .graph
         .entities
         .insert("ent:order".into(), plain("Order"));
-    t.snapshot.graph.requirements.insert(
+    t.snapshot_mut().graph.requirements.insert(
         "req:a".into(),
         quoted_req(
             "A Customer places an Order.",
@@ -385,7 +385,7 @@ fn diagnostics_count_bookkeeping_unless_its_rule_is_asked() {
         ("diag:ratification-pending-2", "ratification-pending"),
         ("diag:ambiguity-1", "ambiguity"),
     ] {
-        t.snapshot.graph.diagnostics.insert(
+        t.snapshot_mut().graph.diagnostics.insert(
             id.into(),
             Diagnostic {
                 goal: None,
@@ -561,7 +561,7 @@ fn get_view_lists_the_members_level_views_as_children() {
         ])
     );
     // A flow view links through its participants.
-    t.snapshot.graph.requirements.insert(
+    t.snapshot_mut().graph.requirements.insert(
         "req:shop-1".into(),
         quoted_req(
             "The server reads the model.",
@@ -569,7 +569,7 @@ fn get_view_lists_the_members_level_views_as_children() {
             "reads",
         ),
     );
-    t.snapshot.graph.views.insert(
+    t.snapshot_mut().graph.views.insert(
         "view:usecase/backend-server-shop".into(),
         view("Server: Shop", "use-case", &["req:shop-1"]),
     );

@@ -172,6 +172,16 @@ pub(super) fn open_diags_naming<'a>(
     store: &'a Store,
     ids: &[&str],
 ) -> Vec<(&'a String, &'a Diagnostic)> {
+    if let Some(ix) = store::ScopeIndex::of(store) {
+        let naming = ix.open_findings(store);
+        let named = ids.iter().filter_map(|id| naming.get(*id)).flatten();
+        let named: BTreeSet<&String> = named.collect();
+        let found = named.into_iter();
+        return found
+            .filter_map(|id| store.graph.diagnostics.get_key_value(id))
+            .collect();
+    }
+    let ids: std::collections::HashSet<&str> = ids.iter().copied().collect();
     store
         .graph
         .diagnostics
@@ -179,7 +189,7 @@ pub(super) fn open_diags_naming<'a>(
         .filter(|(_, d)| {
             d.lifecycle == "open"
                 && !crate::tools::harness_owned_rule(&d.rule)
-                && d.subjects.iter().any(|s| ids.contains(&s.as_str()))
+                && d.subjects.iter().any(|s| ids.contains(s.as_str()))
         })
         .collect()
 }

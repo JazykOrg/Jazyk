@@ -290,7 +290,7 @@ fn update_requirement_takes_an_empty_statement_as_unchanged_and_rejects_a_bad_ca
 // A requirement with an edge, in a session that revises it.
 fn session_with_an_edge() -> ToolSession {
     let mut t = session();
-    let g = &mut t.snapshot.graph;
+    let g = &mut t.snapshot_mut().graph;
     g.entities.insert("ent:cart".into(), plain("Cart"));
     let edge = ReqEdge {
         a: "ent:cart".into(),
@@ -367,7 +367,7 @@ fn an_empty_edge_list_takes_the_edges_off_unless_the_call_is_filled_in() {
 #[test]
 fn a_second_revision_sees_the_first() {
     let mut t = session_with_an_edge();
-    t.snapshot
+    t.snapshot_mut()
         .graph
         .entities
         .insert("ent:line".into(), plain("Line"));

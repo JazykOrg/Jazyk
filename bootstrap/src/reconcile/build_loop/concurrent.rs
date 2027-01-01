@@ -145,7 +145,7 @@ pub(super) fn run(
                     break;
                 }
                 if lp.exhausted(t) {
-                    // The sessions in flight finish first; then the open goals park.
+                    // The sessions in flight finish first.
                     if flight.is_empty() {
                         lp.exhaust(t, board);
                         halted = true;

@@ -1170,8 +1170,10 @@ The named errors a caller meets beyond the gates:
 - `batch-required`: a write tool, goal tool, `done`, or `abandon_goals` without
   `batch` on a serving with several open batches; the error lists the open ids
   ([the control plane over MCP](../frontends/mcp.md#the-control-plane-over-mcp)).
-- `open-work-owner`: the work expired or ownership changed. Resume with the current
-  receipt or adopt expired work explicitly. Staged data remains persisted.
+- `open-work-owner`: another session adopted the work, or somebody closed it. The serving
+  forgets its batch, and `begin_goals` opens other work. Staged data remains persisted
+  with the work. An expired lease alone refuses nothing
+  ([recoverable changesets](../frontends/mcp.md#recoverable-changesets)).
 - A ledger `record_*` retains its row-conflict guards. Staged graph `done` reports
   field overwrites as successful commit data, not a conflict refusal.
 - `store-busy`: the commit lock stayed held past `STORE_LOCK_WAIT`; nothing changed,

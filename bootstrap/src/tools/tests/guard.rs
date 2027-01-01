@@ -9,7 +9,7 @@ fn runtime_observation_is_not_a_repeated_graph_mutation() {
     let _scope = crate::vfs::Scope::enter(&files);
     let mut tool = session();
     tool.gen.deliverable = "/project".into();
-    tool.snapshot.out = "/project/.jazyk/ds_main".into();
+    tool.snapshot_mut().out = "/project/.jazyk/ds_main".into();
     for _ in 0..5 {
         let result = tool.dispatch("task_context", &json!({})).unwrap();
         assert!(result["tasks"].is_array());
@@ -51,7 +51,7 @@ fn repeated_calls_are_marked_then_refused_with_exemptions() {
     // A repeat whose answer changed is no repeat: the state moved between them.
     let args = json!({"query": "wishlist"});
     t.dispatch("search", &args).unwrap();
-    t.snapshot
+    t.snapshot_mut()
         .graph
         .entities
         .insert("ent:wishlist".into(), plain("Wishlist"));
@@ -80,7 +80,7 @@ fn repeated_call_guard_follows_state_not_raw_arguments() {
     let args = json!({"query": "gizmo"});
     t.dispatch("search", &args).unwrap();
     assert!(t.dispatch("search", &args).unwrap()["repeat"].is_string());
-    t.snapshot
+    t.snapshot_mut()
         .graph
         .entities
         .insert("ent:gizmo".into(), plain("Gizmo"));
@@ -113,7 +113,7 @@ fn repeated_call_guard_follows_state_not_raw_arguments() {
     let args = json!({"id": "ent:phantom", "reason": "unused"});
     t.dispatch("delete_entity", &args).unwrap_err();
     t.dispatch("delete_entity", &args).unwrap_err();
-    t.snapshot.status.generation += 1;
+    t.snapshot_mut().status.generation += 1;
     assert_ne!(
         t.dispatch("delete_entity", &args).unwrap_err().rule,
         "repeated-call"
@@ -125,7 +125,7 @@ fn repeated_call_guard_follows_state_not_raw_arguments() {
 #[test]
 fn a_refused_write_leaves_no_staged_lookup_entries() {
     let mut t = session();
-    t.snapshot
+    t.snapshot_mut()
         .graph
         .entities
         .insert("ent:gadget".into(), plain("Gadget"));

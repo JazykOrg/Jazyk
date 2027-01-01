@@ -427,8 +427,8 @@ fn a_failed_placement_goal_does_not_hold_up_its_batch() {
 #[test]
 fn a_proposal_that_is_not_pending_any_more_needs_no_decision() {
     let mut s = align_session();
-    s.snapshot.graph.requirements.remove("req:shop-2");
-    for block in &mut s.snapshot.status.alignment {
+    s.snapshot_mut().graph.requirements.remove("req:shop-2");
+    for block in &mut s.snapshot_mut().status.alignment {
         block.proposals.retain(|p| p.anchor != "req:shop-2");
     }
     let err = s
@@ -496,7 +496,7 @@ fn place_anchor_gates_quote_and_section_and_rejects_strangers() {
 #[test]
 fn reconcile_done_holds_a_flagged_anchor_whose_quote_locates() {
     let mut s = session();
-    s.snapshot.graph.requirements.insert(
+    s.snapshot_mut().graph.requirements.insert(
         "req:shop-9".into(),
         Requirement {
             statement: "The Shopping Cart shall hold items a Customer intends to buy.".into(),
@@ -510,7 +510,7 @@ fn reconcile_done_holds_a_flagged_anchor_whose_quote_locates() {
             ..Default::default()
         },
     );
-    s.snapshot.status.reevaluate.push("req:shop-9".into());
+    s.snapshot_mut().status.reevaluate.push("req:shop-9".into());
     s.scope
         .goals
         .retain(|g| g.sections == vec!["/shop/cart".to_string()]);
@@ -553,7 +553,7 @@ fn update_criterion_replaces_the_quote_of_a_quoted_criterion() {
     };
     let gone = quote("The cart keeps two items.");
     let items = "The Shopping Cart holds items a Customer intends to buy.";
-    t.snapshot.graph.requirements.insert(
+    t.snapshot_mut().graph.requirements.insert(
         "req:shop-1".into(),
         Requirement {
             statement: "The cart holds items.".into(),
@@ -561,7 +561,7 @@ fn update_criterion_replaces_the_quote_of_a_quoted_criterion() {
             ..Default::default()
         },
     );
-    t.snapshot.graph.criteria.insert(
+    t.snapshot_mut().graph.criteria.insert(
         "crit:shop-1".into(),
         Criterion {
             requirement: "req:shop-1".into(),
@@ -590,7 +590,7 @@ fn update_criterion_replaces_the_quote_of_a_quoted_criterion() {
         .collect();
     let (items, gadget) = (quote(items), quote(gadget));
     assert_eq!(placed, vec![(&gone, &items), (&items, &gadget)]);
-    let mut store = t.snapshot.clone();
+    let mut store = Store::clone(&t.snapshot);
     store.out =
         std::env::temp_dir().join(format!("jazyk-tool-requote-{}", crate::sys::process_id()));
     let report = store.apply(t.staged.clone(), &crate::store::Commit::store("test"));

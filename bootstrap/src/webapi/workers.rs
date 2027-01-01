@@ -16,7 +16,7 @@ pub fn workers_snapshot(proj: &Project, out: &Path, gs: &GenSettings, c: &Contro
         "workflow": {"compile": c.compile, "generate": c.generate, "worker": c.worker},
         "workers": crate::control::workers(out),
         "open": crate::control::leases(out),
-        "openWork": crate::open_work::list(out).map(|work|work.iter().filter(|r|r.active()).map(|r|r.summary()).collect::<Vec<_>>()).unwrap_or_default(),
+        "openWork": crate::open_work::active(out).map(|work|work.iter().map(|r|r.summary()).collect::<Vec<_>>()).unwrap_or_default(),
         "gated": {
             // What a compile release would ask an attached agent for: nothing waits for it.
             // Mirrors docs/compiler/control-plane.md#compiling-needs-no-approval.

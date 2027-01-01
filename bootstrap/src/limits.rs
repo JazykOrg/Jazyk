@@ -266,6 +266,9 @@ pub const DIAGRAM_COMPONENT_PATHS: usize = 3;
 // Persisted changesets unlock on inactivity, but retain their staged data.
 pub const OPEN_WORK_TTL_SECS: u64 = 120;
 pub const OPEN_WORK_HEARTBEAT_SECS: u64 = 30;
+// An event log longer than this is replaced by the next event, because only the last one is
+// read. Mirrors docs/compiler/jazyk-folder.md#open-changeset-records.
+pub const OPEN_WORK_LOG_BYTES: u64 = 4 * 1024 * 1024;
 
 // Conversational edits whose previous nodes stay under `local/undo/`, and how many
 // follow-ups a reply and one page of the list carry.

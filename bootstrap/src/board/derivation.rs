@@ -628,27 +628,24 @@ impl Board {
                 None => compile_by_key.entry(o.target.as_str()).or_default().push(i),
             }
         }
+        let mut reach = Reach::new(store, &refs);
+        let blocking: BTreeMap<u32, Vec<usize>> = compile_by_key
+            .into_iter()
+            .map(|(key, goals)| (reach.number(key), goals))
+            .collect();
         let mut cone_blockers: BTreeMap<String, Vec<String>> = BTreeMap::new();
         for g in goals.iter().filter(|g| g.class == "gc") {
-            let cone = cone_with(store, &refs, &g.target);
-            let mut hits: Vec<usize> = cone
-                .held_keys()
-                .flat_map(|k| compile_by_key.get(k).into_iter().flatten().copied())
-                .collect();
+            let mut targets = vec![g.target.clone()];
             if g.kind == "consolidate-requirements" {
-                for id in g.change["requirements"]
-                    .as_array()
-                    .into_iter()
-                    .flatten()
-                    .filter_map(Value::as_str)
-                {
-                    let member_cone = cone_with(store, &refs, id);
-                    hits.extend(
-                        member_cone
-                            .held_keys()
-                            .flat_map(|k| compile_by_key.get(k).into_iter().flatten().copied()),
-                    );
-                }
+                let members = g.change["requirements"].as_array().into_iter().flatten();
+                targets.extend(members.filter_map(|id| id.as_str().map(String::from)));
+            }
+            let mut hits: Vec<usize> = Vec::new();
+            // Nothing to walk for while no compile goal is open.
+            for target in targets.iter().filter(|_| !blocking.is_empty()) {
+                let held = reach.held(target);
+                let waits = held.iter().filter_map(|number| blocking.get(number));
+                hits.extend(waits.flatten());
             }
             hits.sort_unstable();
             hits.dedup();
@@ -756,62 +753,73 @@ impl Board {
         if !discover_open {
             return board;
         }
-        // Who has each goal open, for information: an open goal stays ready, since
-        // nothing claims work and the first commit wins.
-        // Mirrors docs/compiler/control-plane.md#workers-and-open-work.
-        let open = crate::control::task_leases(&store.out);
-        if !open.is_empty() {
-            let mut open_by: BTreeMap<String, Vec<String>> = BTreeMap::new();
-            for g in &board.goals {
-                let mut keys: Vec<String> = vec![g.id.clone(), g.target.clone()];
-                if let Some((a, b)) = goals::pair_members(&g.target) {
-                    keys.push(a.to_string());
-                    keys.push(b.to_string());
-                }
-                if let Some(d) = target_doc(&g.target) {
-                    keys.push(d);
-                }
-                let mut workers: Vec<String> = open
-                    .iter()
-                    .filter(|l| keys.contains(&l.task) || l.goals.iter().any(|x| x == &g.id))
-                    .map(|l| l.worker.clone())
-                    .collect();
-                workers.dedup();
-                if !workers.is_empty() {
-                    open_by.insert(g.id.clone(), workers);
-                }
+        board.find_open(&store.out);
+        board.batches = board.form_batches(store, proj);
+        board
+    }
+
+    // Who has each goal open, for information: an open goal stays ready, since nothing
+    // claims work and the first commit wins.
+    // Mirrors docs/compiler/control-plane.md#workers-and-open-work.
+    fn find_open(&mut self, out: &Path) {
+        self.open_by.clear();
+        self.open_work.clear();
+        let open = crate::control::task_leases(out);
+        for g in &self.goals {
+            if open.is_empty() {
+                break;
             }
-            board.open_by = open_by;
-            board.held_batches = open
+            let mut keys: Vec<String> = vec![g.id.clone(), g.target.clone()];
+            if let Some((a, b)) = goals::pair_members(&g.target) {
+                keys.push(a.to_string());
+                keys.push(b.to_string());
+            }
+            if let Some(d) = target_doc(&g.target) {
+                keys.push(d);
+            }
+            let mut workers: Vec<String> = open
                 .iter()
-                .filter(|l| is_batch_id(&l.task))
-                .map(|l| l.task.clone())
+                .filter(|l| keys.contains(&l.task) || l.goals.iter().any(|x| x == &g.id))
+                .map(|l| l.worker.clone())
                 .collect();
+            workers.dedup();
+            if !workers.is_empty() {
+                self.open_by.insert(g.id.clone(), workers);
+            }
         }
-        match crate::open_work::list(&store.out) {
+        self.held_batches = open
+            .iter()
+            .filter(|l| is_batch_id(&l.task))
+            .map(|l| l.task.clone())
+            .collect();
+        match crate::open_work::active(out) {
             Ok(work) => {
-                for record in work.iter().filter(|r| r.active()) {
+                for record in &work {
+                    let worker = record.identity["workerId"]
+                        .as_str()
+                        .unwrap_or(&record.receipt.id);
                     for goal in &record.goals {
-                        board
-                            .open_work
-                            .entry(goal.clone())
-                            .or_default()
-                            .push(record.summary());
-                        let worker = record.identity["workerId"]
-                            .as_str()
-                            .unwrap_or(&record.receipt.id)
-                            .to_string();
-                        let workers = board.open_by.entry(goal.clone()).or_default();
-                        if !workers.contains(&worker) {
-                            workers.push(worker);
+                        let told = self.open_work.entry(goal.clone()).or_default();
+                        told.push(record.summary());
+                        let workers = self.open_by.entry(goal.clone()).or_default();
+                        if !workers.iter().any(|w| w == worker) {
+                            workers.push(worker.to_string());
                         }
                     }
                 }
             }
             Err(error) => eprintln!("[jazyk] open work unavailable: {error}"),
         }
-        board.batches = board.form_batches(store, proj);
-        board
+    }
+
+    // The same for a board that a caller goes on with, since others open and close work
+    // meanwhile. A batch gets a name that nobody holds.
+    pub(crate) fn find_open_again(&mut self, store: &Store, proj: &Project) {
+        let held = self.held_batches.clone();
+        self.find_open(&store.out);
+        if self.held_batches != held {
+            self.batches = self.form_batches(store, proj);
+        }
     }
 
     // Load the store, align the documents in memory, read the control plane, derive.
@@ -877,17 +885,43 @@ impl Board {
         conversation: Option<&BTreeSet<String>>,
         read: impl FnOnce(&Store, &crate::reconcile::ParsedDocs, &Control) -> T,
     ) -> (Board, T) {
-        let mut store = Store::load(out);
-        let committed_generation = store.status.generation;
+        Self::over(&Store::load(out), proj, conversation, read)
+    }
+
+    // The same board over a store that was loaded before.
+    pub(crate) fn over<T>(
+        store: &Store,
+        proj: &Project,
+        conversation: Option<&BTreeSet<String>>,
+        read: impl FnOnce(&Store, &crate::reconcile::ParsedDocs, &Control) -> T,
+    ) -> (Board, T) {
         let (parsed, _) = crate::reconcile::parse_all(proj);
-        let control = Control::load(proj, out);
-        let committed = read(&store, &parsed, &control);
-        store.sync_docs_in_memory(&parsed);
-        let mut board = Self::derive(&store, proj, &control);
-        board.committed_generation = committed_generation;
+        let control = Control::load(proj, &store.out);
+        let committed = read(store, &parsed, &control);
+        let synced = (!store.holds(&parsed)).then(|| {
+            let mut synced = store.clone();
+            synced.sync_docs_in_memory(&parsed);
+            synced
+        });
+        let store_now = synced.as_ref().unwrap_or(store);
+        let mut board = Self::derive(store_now, proj, &control);
+        board.committed_generation = store.status.generation;
         if let Some(held) = conversation {
-            board.join_small(&store, held);
+            board.join_small(store_now, held);
         }
         (board, committed)
+    }
+
+    // The board after the store took over what this derivation found: another one over the
+    // same files would say the same.
+    pub(crate) fn absorbed(mut self, store: &Store) -> Board {
+        self.lapsed.clear();
+        self.reopened.clear();
+        self.dropped_parked.clear();
+        self.dropped_failed.clear();
+        self.verdict = store.status.verdict.clone();
+        self.open_diags = store.open_diag_counts();
+        self.dangling_diags = store.has_dangling_diags();
+        self
     }
 }

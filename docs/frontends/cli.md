@@ -201,8 +201,8 @@ lives for the run. `--sessions N` runs
 at most N sessions and stops with an honest verdict, so a project advances one
 batch at a time and any moment can be copied for a
 [snippet](../benchmark/benchmark.md#snippets-from-a-real-project). `--sessions 0`
-derives the board, parks every ready goal with the limit as the reason, and makes no
-LLM call. A value that is not a whole number is a usage error, never an unlimited run.
+derives the board and makes no LLM call. A value that is not a whole number is a usage
+error, never an unlimited run.
 [Executor overrides](../compiler/project-settings.md#executors) per goal kind or class
 send some sessions to a different agent.
 
@@ -240,11 +240,14 @@ gc burst: abstract-entity ent:order (54 > 50)
   and no mandatory goal failed; the backlog, blocked, and optional counts ride beside it.
   `incomplete` otherwise, with the counts of open, failed, blocked, and optional goals.
   Judgment and restructuring a bounded run left open are the
-  [backlog](../compiler/compilation.md#convergence). E.g.:
+  [backlog](../compiler/compilation.md#convergence). A build that
+  [stopped early](../compiler/reconciler.md#a-build-that-stops-early) says why in the same
+  line. E.g.:
 
 ```
 converged, 12 backlog, 2 blocked, 1 optional advised
 incomplete: 15 open (12 backlog), 1 failed, 2 blocked, 5 optional advised
+incomplete: 15 open, 0 failed, 0 blocked, 0 optional advised (stopped early: the session limit of 1 (--sessions) ran out)
 ```
 
 Live trace:
@@ -329,7 +332,7 @@ resolved g:reconcile-section:docs/orders.md#/orders/holds  req:orders-6 revised 
 opened   g:rejudge-pair:req:orders-6~req:payment-9  (g88 via entities)
 ```
 
-A build that ends `incomplete` (work parked, e.g. by a transient endpoint outage)
+A build that ends `incomplete` (work left open, e.g. by a transient endpoint outage)
 retries on its own with backoff (30s doubling to 5 minutes, reset by any file change)
 instead of idling until the next edit. The verdict that decides it is the named set's
 with `--set`, otherwise that of each set the watch compiles (the sets the paths claim,
@@ -858,8 +861,8 @@ change records, and the graph. It makes no LLM call and writes nothing.
   is mandatory, its [readiness](../compiler/reconciler.md#readiness) (the tier, ready
   or the reason it waits, rendered as a sentence), what blocks it, its hints, and for
   a [parked](../compiler/reconciler.md#parked-and-failed) goal a `parked:` line with
-  the reason the build parked it (e.g. `parked: the build cap of 23 sessions ran
-  out`). E.g.:
+  the reason the build parked it (e.g. `parked: left open after 4 attempts in
+  session b12-3`). E.g.:
 
 ```
 g:retrace:view:usecase/holds  retrace, compile, mandatory, open

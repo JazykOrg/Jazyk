@@ -176,74 +176,100 @@ pub fn statement_hash(statement: &str) -> String {
 // children, the requirements naming it, and the edges touching it, order-insensitive,
 // so nothing but a change a review would see moves it.
 // Mirrors docs/compiler/goals/review-entity.md#created-when.
+#[cfg(test)]
 pub fn entity_fact_hash(store: &Store, id: &str) -> String {
-    let Some(e) = store.graph.entities.get(id) else {
-        return String::new();
-    };
-    let mut aliases = e.aliases.clone();
-    aliases.sort();
-    // Only the mentions the entity's file states: a mention that is the source of a
-    // requirement naming the entity comes back at load, so it is covered by `reqs`.
-    let mut by_reference: Vec<&SourceRef> = store
-        .graph
-        .requirements
-        .values()
-        .filter(|r| r.entities.iter().any(|x| x == id))
-        .flat_map(|r| r.sources.iter())
-        .collect();
-    by_reference
-        .sort_by(|a, b| (&a.doc, &a.section, &a.quote).cmp(&(&b.doc, &b.section, &b.quote)));
-    let mut mentions: Vec<String> = e
-        .mentions
-        .iter()
-        .filter(|m| !by_reference.contains(m))
-        .map(|m| format!("{}#{}\n{}", m.doc, m.section, m.quote))
-        .collect();
-    mentions.sort();
-    let mut children: Vec<&String> = store
-        .graph
-        .entities
-        .iter()
-        .filter(|(_, c)| c.parent.as_deref() == Some(id))
-        .map(|(cid, _)| cid)
-        .collect();
-    children.sort();
-    let mut reqs: Vec<serde_json::Value> = Vec::new();
-    let mut edges: Vec<String> = Vec::new();
-    for (rid, r) in &store.graph.requirements {
-        if r.entities.iter().any(|x| x == id) {
-            let mut sources = r.sources.clone();
-            sources.sort_by(|a, b| {
-                (&a.doc, &a.section, &a.quote).cmp(&(&b.doc, &b.section, &b.quote))
-            });
-            reqs.push(serde_json::json!({"id":rid,"statement": normalize_statement(&r.statement),"sources":sources,"provenance":r.provenance,"transition":r.transition}));
-        }
-        for ed in &r.edges {
-            if ed.a == id || ed.b == id {
-                edges.push(format!(
-                    "{}>{}:{}",
-                    ed.a,
-                    ed.b,
-                    ed.rel_type.as_deref().unwrap_or("")
-                ));
+    EntityFacts::of(store).hash(store, id)
+}
+
+// What the graph says about each entity, for a pass that hashes them all: the requirements
+// naming it and those with an edge that touches it, by id, and its children.
+#[derive(Default)]
+struct EntityFacts<'a> {
+    naming: std::collections::HashMap<&'a str, Vec<(&'a String, &'a Requirement)>>,
+    touching: std::collections::HashMap<&'a str, Vec<&'a ReqEdge>>,
+    children: std::collections::HashMap<&'a str, Vec<&'a String>>,
+}
+
+impl<'a> EntityFacts<'a> {
+    fn of(store: &'a Store) -> EntityFacts<'a> {
+        let mut facts = EntityFacts::default();
+        for (rid, r) in &store.graph.requirements {
+            let named: BTreeSet<&str> = r.entities.iter().map(String::as_str).collect();
+            for id in named {
+                facts.naming.entry(id).or_default().push((rid, r));
+            }
+            for edge in &r.edges {
+                let ends: BTreeSet<&str> = [edge.a.as_str(), edge.b.as_str()].into();
+                for id in ends {
+                    facts.touching.entry(id).or_default().push(edge);
+                }
             }
         }
+        for (id, e) in &store.graph.entities {
+            if let Some(parent) = e.parent.as_deref() {
+                facts.children.entry(parent).or_default().push(id);
+            }
+        }
+        facts
     }
-    edges.sort();
-    let v = serde_json::json!({
-        "name": e.name,
-        "aliases": aliases,
-        "definition": e.definition,
-        "stereotype": e.stereotype,
-        "parent": e.parent,
-        "attributes": e.attributes,
-        "mentions": mentions,
-        "children": children,
-        "requirements": reqs,
-        "requirementSources": by_reference,
-        "edges": edges,
-    });
-    hash_hex(&v.to_string())
+
+    fn hash(&self, store: &Store, id: &str) -> String {
+        let Some(e) = store.graph.entities.get(id) else {
+            return String::new();
+        };
+        let naming = self.naming.get(id).map_or(&[][..], Vec::as_slice);
+        let mut aliases = e.aliases.clone();
+        aliases.sort();
+        // Only the mentions the entity's file states: a mention that is the source of a
+        // requirement naming the entity comes back at load, so it is covered by `reqs`.
+        let by_place = |a: &SourceRef, b: &SourceRef| {
+            (&a.doc, &a.section, &a.quote).cmp(&(&b.doc, &b.section, &b.quote))
+        };
+        let mut by_reference: Vec<&SourceRef> =
+            naming.iter().flat_map(|(_, r)| r.sources.iter()).collect();
+        by_reference.sort_by(|a, b| by_place(a, b));
+        // As sources compare: any run of whitespace in a quote matches any other.
+        let place = |s: &SourceRef| (s.doc.clone(), s.section.clone(), collapsed(&s.quote));
+        let referenced: std::collections::HashSet<_> =
+            by_reference.iter().map(|s| place(s)).collect();
+        let mut mentions: Vec<String> = e
+            .mentions
+            .iter()
+            .filter(|m| !referenced.contains(&place(m)))
+            .map(|m| format!("{}#{}\n{}", m.doc, m.section, m.quote))
+            .collect();
+        mentions.sort();
+        let children = self.children.get(id).cloned().unwrap_or_default();
+        let reqs: Vec<serde_json::Value> = naming
+            .iter()
+            .map(|(rid, r)| {
+                let mut sources = r.sources.clone();
+                sources.sort_by(by_place);
+                serde_json::json!({"id":rid,"statement": normalize_statement(&r.statement),"sources":sources,"provenance":r.provenance,"transition":r.transition})
+            })
+            .collect();
+        let touching = self.touching.get(id).map_or(&[][..], Vec::as_slice);
+        let edges = touching.iter().map(|edge| {
+            let kind = edge.rel_type.as_deref().unwrap_or("");
+            format!("{}>{}:{}", edge.a, edge.b, kind)
+        });
+        let mut edges: Vec<String> = edges.collect();
+        edges.sort();
+        let v = serde_json::json!({
+            "name": e.name,
+            "aliases": aliases,
+            "definition": e.definition,
+            "stereotype": e.stereotype,
+            "parent": e.parent,
+            "attributes": e.attributes,
+            "mentions": mentions,
+            "children": children,
+            "requirements": reqs,
+            "requirementSources": by_reference,
+            "edges": edges,
+        });
+        hash_hex(&v.to_string())
+    }
 }
 
 // The two ids of a pair, smaller first, joined by `~`.
@@ -442,40 +468,102 @@ pub(super) fn save_decisions(out: &Path, d: &Decisions, lookalikes: &[LookalikeV
 // the goals a build parked and the anchors placed for re-evaluation. The local
 // alignment mirror also supports checkouts written before canonical alignment.
 // Mirrors docs/compiler/graph.md#a-builds-progress.
-#[derive(Serialize, Deserialize, Default)]
+#[derive(Deserialize, Default)]
 pub(super) struct RunFile {
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(default)]
     pub(super) changes: Vec<ChangeRecord>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(default)]
     pub(super) parked: Vec<ParkedGoal>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(default)]
     pub(super) alignment: Vec<DocAlignment>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(default)]
     pub(super) reevaluate: Vec<String>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(default)]
     pub(super) reevaluate_sources: Vec<SourceReevaluation>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(default)]
     pub(super) roots: Vec<String>,
+}
+
+// The same file for a write.
+#[derive(Serialize)]
+struct RunFileOf<'a> {
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    changes: Vec<&'a ChangeRecord>,
+    #[serde(skip_serializing_if = "<[_]>::is_empty")]
+    parked: &'a [ParkedGoal],
+    #[serde(skip_serializing_if = "<[_]>::is_empty")]
+    alignment: &'a [DocAlignment],
+    #[serde(skip_serializing_if = "<[_]>::is_empty")]
+    reevaluate: &'a [String],
+    #[serde(skip_serializing_if = "<[_]>::is_empty")]
+    reevaluate_sources: &'a [SourceReevaluation],
+    #[serde(skip_serializing_if = "<[_]>::is_empty")]
+    roots: &'a [String],
 }
 
 // A finding (generation 0, never caused by a commit here) stays out: the next load
 // derives it again from the committed files.
-pub(super) fn save_run(out: &Path, status: &Status) {
-    let run = RunFile {
-        changes: status
-            .changes
-            .iter()
+fn run_of(status: &Status) -> RunFileOf<'_> {
+    RunFileOf {
+        changes: (status.changes.iter())
             .filter(|c| c.generation != 0)
-            .cloned()
             .collect(),
-        parked: status.parked.clone(),
-        alignment: status.alignment.clone(),
-        reevaluate: status.reevaluate.clone(),
-        reevaluate_sources: status.reevaluate_sources.clone(),
-        roots: status.roots.clone(),
-    };
+        parked: &status.parked,
+        alignment: &status.alignment,
+        reevaluate: &status.reevaluate,
+        reevaluate_sources: &status.reevaluate_sources,
+        roots: &status.roots,
+    }
+}
+
+pub(super) fn save_run(out: &Path, status: &Status) {
+    let run = run_of(status);
     let path = layout::run_file(out);
-    report_write(&path, write_yaml(&path, &run));
+    let floor = highest(run.changes.iter().copied());
+    super::files::write_tracked(&path, "run", &run, || &run);
+    written::set_floor(&path, written::identity(&path), floor);
+}
+
+fn highest<'a>(changes: impl Iterator<Item = &'a ChangeRecord>) -> u64 {
+    changes.map(|c| c.generation).max().unwrap_or(0)
+}
+
+pub(super) fn load_run(out: &Path, errors: &mut Vec<String>) -> RunFile {
+    let path = layout::run_file(out);
+    let file = written::identity(&path);
+    let before = errors.len();
+    let mut run: RunFile = shard(&path, errors);
+    if errors.len() == before {
+        written::set_floor(&path, file, highest(run.changes.iter()));
+    }
+    run.parked.retain(|p| !p.left_by_a_stop());
+    run
+}
+
+// The highest generation that the records of the run file name. The file is long in a large
+// project, so one that this process read or wrote already is not read again.
+pub(super) fn run_floor(out: &Path) -> Result<Option<u64>, String> {
+    let path = layout::run_file(out);
+    if let Some(floor) = written::floor(&path) {
+        return Ok(Some(floor));
+    }
+    let file = written::identity(&path);
+    let Some(run) = super::files::yaml_read::<RunFile>(&path)? else {
+        return Ok(None);
+    };
+    let floor = highest(run.changes.iter());
+    written::set_floor(&path, file, floor);
+    Ok(Some(floor))
+}
+
+impl Store {
+    // Whether the run file still says what this store holds. Another worker can write it
+    // without a commit. A tree in memory has one worker.
+    pub(crate) fn run_file_stands(&self) -> bool {
+        let fp = || written::fingerprint("run", &run_of(&self.status));
+        !written::tracked()
+            || fp().is_some_and(|fp| written::holds(&layout::run_file(&self.out), fp))
+    }
 }
 
 // ---- the projection: decisions and failures from the state in memory ----
@@ -529,12 +617,11 @@ impl Store {
             .diagram_coverage
             .retain(|_, d| d["target"].as_str().is_some_and(|id| targets.contains(id)));
 
-        let open = |kind: &[&str], subject: &str, changes: &[ChangeRecord]| {
-            changes
-                .iter()
-                .any(|c| kind.contains(&c.kind.as_str()) && c.subject == subject)
-        };
-        let changes = self.status.changes.clone();
+        let recorded: std::collections::HashSet<(String, String)> = (self.status.changes.iter())
+            .map(|c| (c.kind.clone(), c.subject.clone()))
+            .collect();
+        let open =
+            |kind: &str, subject: &str| recorded.contains(&(kind.to_string(), subject.to_string()));
 
         let hashes: BTreeMap<_, _> = self
             .graph
@@ -560,37 +647,35 @@ impl Store {
         });
 
         // Reviews: an entity with no open entity-changed record was reviewed as it is.
+        let facts = EntityFacts::of(self);
         let mut reviews = BTreeMap::new();
         for id in self.graph.entities.keys() {
-            if !open(&[CHANGE_ENTITY], id, &changes) {
-                reviews.insert(id.clone(), entity_fact_hash(self, id));
+            if !open(CHANGE_ENTITY, id) {
+                reviews.insert(id.clone(), facts.hash(self, id));
             }
         }
-        self.decisions.reviews = reviews;
 
         // Conformance: an instance with no open instance-changed record conforms.
         let mut conformance = BTreeMap::new();
         for (inst, ty) in crate::derive::instance_types(self) {
-            if !open(&[CHANGE_INSTANCE], &inst, &changes) {
+            if !open(CHANGE_INSTANCE, &inst) {
                 conformance.insert(
                     inst.clone(),
                     BTreeMap::from([
-                        (inst.clone(), entity_fact_hash(self, &inst)),
-                        (ty.clone(), entity_fact_hash(self, &ty)),
+                        (inst.clone(), facts.hash(self, &inst)),
+                        (ty.clone(), facts.hash(self, &ty)),
                     ]),
                 );
             }
         }
+        self.decisions.reviews = reviews;
         self.decisions.conformance = conformance;
 
         // Structure: a requirement naming several entities with no edges and no open
         // edges-missing record was judged not structural.
         let mut structure = BTreeMap::new();
         for (rid, r) in &self.graph.requirements {
-            if r.entities.len() >= 2
-                && r.edges.is_empty()
-                && !open(&[CHANGE_EDGES_MISSING], rid, &changes)
-            {
+            if r.entities.len() >= 2 && r.edges.is_empty() && !open(CHANGE_EDGES_MISSING, rid) {
                 structure.insert(rid.clone(), statement_hash(&r.statement));
             }
         }
@@ -605,7 +690,7 @@ impl Store {
                 continue;
             }
             let Some(q) = &v.query else { continue };
-            if open(&[CHANGE_QUERY_MATCH], vid, &changes) {
+            if open(CHANGE_QUERY_MATCH, vid) {
                 if let Some(prev) = self.decisions.curation.get(vid) {
                     curation.insert(vid.clone(), prev.clone());
                 }
@@ -751,8 +836,7 @@ impl Store {
             .map(|(rid, r)| (rid.as_str(), statement_hash(&r.statement)))
             .collect();
         let rids: Vec<&String> = self.graph.requirements.keys().collect();
-        let neighbors =
-            super::files::side_by_side(&rids, |rid| self.pair_review_neighbors_with(rid, &scoring));
+        let neighbors = self.pair_sets(&rids, &scoring);
         for (rid, nbrs) in rids.into_iter().zip(neighbors) {
             if nbrs.is_empty() {
                 continue;
@@ -782,8 +866,9 @@ impl Store {
         }
 
         // Entities whose facts differ from their review.
+        let facts = EntityFacts::of(self);
         for id in self.graph.entities.keys() {
-            if self.decisions.reviews.get(id) != Some(&entity_fact_hash(self, id)) {
+            if self.decisions.reviews.get(id) != Some(&facts.hash(self, id)) {
                 found.push(rec(CHANGE_ENTITY, id, "decision", serde_json::Value::Null));
             }
         }
@@ -791,8 +876,8 @@ impl Store {
         // Instances whose or whose type's facts differ from their conformance check.
         for (inst, ty) in crate::derive::instance_types(self) {
             let now = BTreeMap::from([
-                (inst.clone(), entity_fact_hash(self, &inst)),
-                (ty.clone(), entity_fact_hash(self, &ty)),
+                (inst.clone(), facts.hash(self, &inst)),
+                (ty.clone(), facts.hash(self, &ty)),
             ]);
             if self.decisions.conformance.get(&inst) != Some(&now) {
                 found.push(rec(
@@ -952,13 +1037,11 @@ impl Store {
             }
         }
 
+        let mut held: std::collections::HashSet<(String, String)> = (self.status.changes.iter())
+            .map(|c| (c.kind.clone(), c.subject.clone()))
+            .collect();
         for f in found {
-            if !self
-                .status
-                .changes
-                .iter()
-                .any(|c| c.kind == f.kind && c.subject == f.subject)
-            {
+            if held.insert((f.kind.clone(), f.subject.clone())) {
                 self.status.changes.push(f);
             }
         }

@@ -978,6 +978,144 @@ fn an_unfinished_goal_gets_four_fresh_sessions_before_parking() {
     crate::vfs::remove_dir_all(&out).ok();
 }
 
+// A spent budget or a dead endpoint ends a build. The goals it did not reach stay open and
+// leave no record, and the reason is said once.
+// Mirrors docs/compiler/reconciler.md#a-build-that-stops-early.
+#[test]
+fn a_build_that_stops_early_leaves_its_goals_open() {
+    use crate::board::tests::{control_auto, project_for};
+    use crate::runner::{BatchRun, SessionReport, SessionRunner};
+    use std::sync::{Arc, Mutex};
+
+    struct Idle {
+        slots: usize,
+        answer: (u64, Option<&'static str>),
+    }
+    impl SessionRunner for Idle {
+        fn agent_name(&self) -> String {
+            "stub".into()
+        }
+        fn set_build_token(&self, _: Option<String>) {}
+        fn session_slots(&self, _: &BatchRun) -> (String, usize) {
+            ("stub".into(), self.slots)
+        }
+        fn max_sessions_any(&self) -> usize {
+            self.slots
+        }
+        fn concurrent(&self) -> Option<&(dyn SessionRunner + Sync)> {
+            Some(self)
+        }
+        fn run_item(&self, _: &BatchRun, _: &Trace) -> SessionReport {
+            SessionReport {
+                applied: 0,
+                rounds: 1,
+                tokens: self.answer.0,
+                cached: 0,
+                failed: self.answer.1.map(String::from),
+                resolved: Vec::new(),
+                stopped: None,
+            }
+        }
+        fn ask(&self, _: &str, _: &str, _: &str, _: &str) -> Result<String, String> {
+            Err("stub".into())
+        }
+        fn ask_traced(
+            &self,
+            _: &str,
+            _: &str,
+            _: &str,
+            _: &str,
+            _: Option<&Trace>,
+        ) -> Result<String, String> {
+            Err("stub".into())
+        }
+    }
+    let docs = [
+        ("docs/cart.md", "# Cart\n\nA cart holds products.\n"),
+        ("docs/mail.md", "# Mail\n\nA mail names its sender.\n"),
+        ("docs/shop.md", "# Shop\n\nA shop opens at nine.\n"),
+    ];
+    let works = (10, None);
+    let down = (0, Some("HTTP 500"));
+    let limit = |n: usize| format!("the session limit of {n} (--sessions) ran out");
+    let dead = "the endpoint answers only errors (HTTP 500)".to_string();
+    for (slots, limited, answer, sessions, why) in [
+        (1, Some(0), works, 0, limit(0)),
+        (1, Some(2), works, 2, limit(2)),
+        (2, Some(2), works, 2, limit(2)),
+        (1, None, down, 5, dead.clone()),
+    ] {
+        let case = format!("{slots} at once, {limited:?}, {answer:?}");
+        let out = std::env::temp_dir().join(format!(
+            "jazyk-stops-early-{slots}-{}-{}",
+            limited.map_or("none".into(), |n| n.to_string()),
+            crate::sys::process_id()
+        ));
+        crate::vfs::remove_dir_all(&out).ok();
+        crate::vfs::create_dir_all(&out).unwrap();
+        let parsed: ParsedDocs = (docs.iter())
+            .map(|(path, text)| {
+                let read = (hash_hex(text), crate::md::parse_sections(text));
+                (path.to_string(), read)
+            })
+            .collect();
+        let mut store = Store {
+            out: out.clone(),
+            ..Default::default()
+        };
+        store.sync_docs(&parsed);
+        let mut project = project_for(&store);
+        project.root = out.join("project");
+        crate::vfs::create_dir_all(project.root.join("docs")).unwrap();
+        for (path, text) in docs {
+            crate::vfs::write(project.root.join(path), text).unwrap();
+        }
+        let files = docs.iter().map(|(path, _)| project.root.join(path));
+        project.explicit_files = Some(files.collect());
+        project.roots = docs.map(|(path, _)| path.into()).to_vec();
+        let events: Arc<Mutex<Vec<TraceEvent>>> = Default::default();
+        let sink = events.clone();
+        let trace = Trace::to_sink(
+            crate::session::TraceLevel::Normal,
+            Arc::new(move |ev: &TraceEvent| sink.lock().unwrap().push(ev.clone())),
+            Default::default(),
+        );
+        let runner = Idle { slots, answer };
+        let control = control_auto();
+        let run = run_sessions(
+            &project, &out, &trace, limited, &runner, &mut store, &parsed, &control,
+        );
+        assert_eq!(run.sessions, sessions, "{case}");
+        assert_eq!(run.stopped_early.as_deref(), Some(why.as_str()), "{case}");
+        assert!(run.parked.is_empty(), "{case}: {:?}", run.parked);
+        let (mut said, mut goals) = (Vec::new(), Vec::new());
+        for event in events.lock().unwrap().iter() {
+            match event {
+                TraceEvent::Note { text, .. } if text.starts_with("stopped") => {
+                    said.push(text.clone())
+                }
+                TraceEvent::Goal { event, .. } if event == "parked" => goals.push(event.clone()),
+                _ => {}
+            }
+        }
+        assert_eq!(
+            said,
+            [format!("stopped early: {why}; 3 goals stay open")],
+            "{case}"
+        );
+        assert!(goals.is_empty(), "{case}");
+        let report = finalize(&mut store, &project, run.parked, None, &trace);
+        assert_eq!(
+            (report.parked, store.status.verdict.open),
+            (0, 3),
+            "{case}: {report:?}"
+        );
+        let kept = crate::vfs::read_to_string(crate::layout::run_file(&out)).unwrap();
+        assert!(!kept.contains("parked:"), "{case}: {kept}");
+        crate::vfs::remove_dir_all(&out).ok();
+    }
+}
+
 // Nothing is committed here, so every board of the build counts its batches from one.
 // Mirrors docs/compiler/reconciler.md#batching.
 #[test]

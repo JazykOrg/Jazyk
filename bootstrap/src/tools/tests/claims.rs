@@ -380,7 +380,7 @@ fn review_owes_nothing_for_what_came_since_the_batch_opened() {
     for id in ["ent:cart-page", "diag:question-2", "ent:item", "req:c"] {
         assert!(missing.contains(id), "{id}: {missing}");
     }
-    t.opened = Some(Box::new(opened));
+    t.opened = Some(std::sync::Arc::new(opened));
     let err = mark(&mut t, json!({"definition": "current"})).unwrap_err();
     assert_eq!(err.rule, "diagnostic-unjudged", "{}", err.message);
     assert!(err.message.contains("diag:ambiguity-1"), "{}", err.message);
@@ -421,7 +421,7 @@ fn rejudge_pair_verdict_is_backed_by_the_staged_work() {
         "contradiction-unbacked"
     );
     assert!(mark(&mut t, ab, json!({"verdict": "consistent"})).is_ok());
-    t.snapshot.graph.diagnostics.insert(
+    t.snapshot_mut().graph.diagnostics.insert(
         "diag:contradiction-1".into(),
         open_diag("contradiction", &["req:a", "req:c"]),
     );
@@ -438,7 +438,7 @@ fn rejudge_pair_verdict_is_backed_by_the_staged_work() {
         json!({"verdict": "contradiction", "carried_by": "diag:contradiction-1"})
     )
     .is_ok());
-    t.snapshot.graph.diagnostics.insert(
+    t.snapshot_mut().graph.diagnostics.insert(
         "diag:duplicate-requirement-2".into(),
         open_diag("duplicate-requirement", &["req:b", "req:c", "req:gone"]),
     );
@@ -469,13 +469,13 @@ fn rejudge_pair_is_consistent_beside_a_finding_on_a_third_statement() {
             &json!({"goal": "g:rejudge-pair:req:a~req:b", "justification": "Judged.", "evidence": evidence}),
         )
     };
-    t.snapshot.graph.diagnostics.insert(
+    t.snapshot_mut().graph.diagnostics.insert(
         "diag:contradiction-1".into(),
         open_diag("contradiction", &["req:a", "req:b", "req:c"]),
     );
     assert!(mark(&mut t, json!({"verdict": "contradiction"})).is_ok());
     assert!(mark(&mut t, json!({"verdict": "consistent"})).is_ok());
-    t.snapshot.graph.diagnostics.insert(
+    t.snapshot_mut().graph.diagnostics.insert(
         "diag:contradiction-2".into(),
         open_diag("contradiction", &["req:a", "req:b", "ent:cart"]),
     );
@@ -862,7 +862,7 @@ fn derive_criteria_requires_refreshing_every_stale_criterion() {
                 &json!({"summary": "Reviewed the existing criteria."}),
             )
             .unwrap();
-            let mut store = t.snapshot.clone();
+            let mut store = Store::clone(&t.snapshot);
             store.out = format!("/project/.jazyk/{verdict}-{repair}").into();
             let report = store.apply(t.staged.clone(), &t.commit(1, None));
             assert!(report.skipped.is_empty(), "{:?}", report.skipped);
@@ -1381,7 +1381,7 @@ fn skills_auto_load_once_cap_and_go_inactive() {
     assert!(v.get("skill").is_none(), "a pinned skill never re-renders");
     // A batch reads a view as reference: no structural-views skill rides along
     // with the load (docs/compiler/sessions.md#skills).
-    t.snapshot.graph.views.insert(
+    t.snapshot_mut().graph.views.insert(
         "view:class/public".into(),
         View {
             kind: "class".into(),
@@ -1552,11 +1552,11 @@ fn mark_goal_done_on_ledger_goals_reads_the_ledger() {
 fn review_keeps_findings_on_live_sections_and_criteria() {
     for subject in ["shop.md#/shop/cart", "crit:cart"] {
         let mut t = session();
-        t.snapshot
+        t.snapshot_mut()
             .graph
             .criteria
             .insert("crit:cart".into(), Criterion::default());
-        t.snapshot.graph.diagnostics.insert(
+        t.snapshot_mut().graph.diagnostics.insert(
             "diag:ambiguity-live".into(),
             open_diag("ambiguity", &["ent:customer", subject]),
         );
@@ -1571,11 +1571,11 @@ fn review_keeps_findings_on_live_sections_and_criteria() {
             .unwrap();
         let mut missing = session();
         missing.scope = WorkScope::for_batch("b0-1", &goals);
-        missing.snapshot.graph.diagnostics.insert(
+        missing.snapshot_mut().graph.diagnostics.insert(
             "diag:ambiguity-live".into(),
             open_diag("ambiguity", &["ent:customer", subject]),
         );
-        missing.snapshot.docs.clear();
+        missing.snapshot_mut().docs.clear();
         assert_eq!(
             missing.dispatch("mark_goal_done", &claim).unwrap_err().rule,
             "diagnostic-unbacked"
@@ -1611,7 +1611,7 @@ fn checkpoint_keeps_stale_anchor_integrity_and_refuses_empty_progress() {
             .rule,
         "empty-checkpoint"
     );
-    t.snapshot.graph.requirements.insert(
+    t.snapshot_mut().graph.requirements.insert(
         "req:stale".into(),
         quoted_req(
             "The Cart holds items.",
@@ -1636,7 +1636,7 @@ fn checkpoint_keeps_stale_anchor_integrity_and_refuses_empty_progress() {
 // The stale anchor stands in /shop/cart, and only /shop is read.
 fn one_section_read() -> ToolSession {
     let mut t = session();
-    t.snapshot.graph.requirements.insert(
+    t.snapshot_mut().graph.requirements.insert(
         "req:stale".into(),
         quoted_req(
             "The Cart holds items.",

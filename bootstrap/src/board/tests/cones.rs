@@ -174,8 +174,16 @@ fn the_referrer_index_matches_the_scan() {
             let scanned: BTreeSet<String> = referrers_scan(&s, id).into_iter().collect();
             assert_eq!(indexed, scanned, "{}", id);
         }
+        // Many cones over one numbering hold what each one holds by itself.
+        let mut reach = Reach::new(&s, &refs);
+        ids.push("scope:public".into());
+        ids.push("req:a~req:b".into());
         for id in &ids {
-            assert_eq!(cone_with(&s, &refs, id), cone(&s, id), "{}", id);
+            let by_itself = cone_with(&s, &refs, id);
+            assert_eq!(by_itself, cone(&s, id), "{}", id);
+            let held = reach.held(id);
+            let held: BTreeSet<&str> = held.iter().map(|n| reach.name(*n)).collect();
+            assert_eq!(held, by_itself.held_keys().collect(), "{}", id);
         }
     }
 }

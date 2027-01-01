@@ -469,8 +469,9 @@ node, with mentions unioned.
 Open changesets persist before accepted tool replies. Their runtime records live in
 `local/open/<work-id>/`, never in committed graph files. The manifest identifies
 the worker, client, conversation/session, host and PID where available, batch,
-goals, opening generation, ownership epoch, heartbeat and expiry. An append-only
-event log retains accepted staging and lifecycle changes. On native local
+goals, opening generation, ownership epoch, heartbeat and expiry. What the batch
+found when it opened is stored once. An event log retains accepted staging and
+lifecycle changes. On native local
 workspaces, a [compact lease](jazyk-folder.md#open-changeset-records) records
 periodic heartbeats. Reads derive node locks from the current work and its
 effective expiry. Expiry unlocks work without deleting it.
@@ -829,15 +830,16 @@ Change records: The Graph store uses change records and durable judgments to rep
 
 ### A build's progress
 
-What a build is doing (its batches, the goals it parked when a budget ran out, its
-spend, its reopen counts) is not graph state. A local build keeps it in memory and in
+What a build is doing (its batches, the goals it [parked](./reconciler.md#parked-and-failed),
+its spend, its reopen counts) is not graph state. A local build keeps it in memory and in
 two machine-local kinds of file.
 
 `local/run.yaml` holds what this machine's commits and ended builds leave:
 
 - the change records this machine's commits opened, each with its cause (generation and
   mutation), so `jazyk explain` and `ripple` can name it;
-- the goals ended builds parked;
+- the goals ended builds parked, and never the ones a build
+  [stopped before](./reconciler.md#a-build-that-stops-early);
 - the anchor moves [alignment](./alignment.md) proposed and a person has not placed yet;
 - the exact requirement sources a `place_anchor` marked for reevaluation;
 - the document set's resolved roots.

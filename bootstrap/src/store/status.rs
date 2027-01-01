@@ -128,13 +128,7 @@ pub(super) struct StoreFile {
 pub(super) fn disk_generation(out: &Path) -> Result<Option<u64>, String> {
     if crate::layout::store_file(out).vexists() {
         let build = yaml_read::<BuildFile>(&crate::layout::build_file(out))?.map(|b| b.generation);
-        let run = yaml_read::<super::v5::RunFile>(&crate::layout::run_file(out))?;
-        let floor = run.map(|r| {
-            generation_floor(&Status {
-                changes: r.changes,
-                ..Default::default()
-            })
-        });
+        let floor = super::v5::run_floor(out)?;
         return Ok(match (build, floor) {
             (None, None) => None,
             (b, f) => Some(b.unwrap_or(0).max(f.unwrap_or(0))),
@@ -530,7 +524,8 @@ impl Store {
         if self.refuse("clear-changes").is_some() {
             return;
         }
-        self.status.changes.retain(|c| !ids.contains(&c.id));
+        let gone: std::collections::HashSet<&String> = ids.iter().collect();
+        self.status.changes.retain(|c| !gone.contains(&c.id));
         self.save_status();
     }
 

@@ -37,6 +37,67 @@ pub fn lookalikes(store: &Store, id: &str) -> (Vec<(String, String)>, Vec<(Strin
     (similar, related)
 }
 
+// The text of every statement and of its quote, lower case and with code spans blanked, and
+// the statements whose quote holds each word. Read once per derivation.
+pub(crate) struct SpokenText {
+    // By requirement: the quote, then the statement.
+    texts: Vec<(String, String, String)>,
+    saying: std::collections::HashMap<String, Vec<usize>>,
+}
+
+// The runs of letters and digits of a text.
+fn spoken(text: &str) -> impl Iterator<Item = &str> {
+    let words = text.split(|c: char| !c.is_alphanumeric());
+    words.filter(|word| !word.is_empty())
+}
+
+impl SpokenText {
+    pub(crate) fn of(store: &Store) -> SpokenText {
+        let blank_code = |s: &str| -> String {
+            let mut out = String::new();
+            let mut inside = false;
+            for c in s.chars() {
+                if c == '`' {
+                    inside = !inside;
+                    out.push(' ');
+                } else if inside {
+                    out.push(' ');
+                } else {
+                    out.push(c);
+                }
+            }
+            out.to_lowercase()
+        };
+        let mut texts = Vec::with_capacity(store.graph.requirements.len());
+        let mut saying = std::collections::HashMap::<String, Vec<usize>>::new();
+        for (at, (rid, r)) in store.graph.requirements.iter().enumerate() {
+            let quote = r.sources.first().map_or(&r.statement, |s| &s.quote);
+            let quote = blank_code(quote);
+            for word in spoken(&quote) {
+                let list = saying.entry(word.to_string()).or_default();
+                if list.last() != Some(&at) {
+                    list.push(at);
+                }
+            }
+            texts.push((rid.clone(), quote, blank_code(&r.statement)));
+        }
+        SpokenText { texts, saying }
+    }
+
+    // The requirements whose quote can hold one of some names, in order: a name that stands
+    // there by itself brings its first word as a whole one.
+    fn about(&self, names: &[String]) -> Vec<usize> {
+        let mut out = BTreeSet::new();
+        for name in names {
+            match spoken(name).next() {
+                Some(word) => out.extend(self.saying.get(word).into_iter().flatten().copied()),
+                None => return (0..self.texts.len()).collect(),
+            }
+        }
+        out.into_iter().collect()
+    }
+}
+
 // Statements whose prose names the entity or an alias (word-bounded, code spans
 // blanked) without referencing it.
 pub fn unreferenced_statements(store: &Store, id: &str) -> Vec<(String, String)> {
@@ -48,21 +109,6 @@ pub fn unreferenced_statements(store: &Store, id: &str) -> Vec<(String, String)>
         .map(|n| n.to_lowercase())
         .filter(|n| n.len() >= 3)
         .collect();
-    let blank_code = |s: &str| -> String {
-        let mut out = String::new();
-        let mut inside = false;
-        for c in s.chars() {
-            if c == '`' {
-                inside = !inside;
-                out.push(' ');
-            } else if inside {
-                out.push(' ');
-            } else {
-                out.push(c);
-            }
-        }
-        out.to_lowercase()
-    };
     let word_bounded = |hay: &str, needle: &str| -> bool {
         let mut start = 0;
         while let Some(pos) = hay[start..].find(needle) {
@@ -77,8 +123,14 @@ pub fn unreferenced_statements(store: &Store, id: &str) -> Vec<(String, String)>
         }
         false
     };
+    let text = match store::ScopeIndex::of(store) {
+        Some(ix) => ix.spoken(store),
+        None => std::rc::Rc::new(SpokenText::of(store)),
+    };
     let mut out = Vec::new();
-    for (rid, r) in &store.graph.requirements {
+    for at in text.about(&names) {
+        let (rid, quote, statement) = &text.texts[at];
+        let r = &store.graph.requirements[rid];
         // A word match a review already judged stays off the list
         // (docs/compiler/model/entity.md#fields).
         if e.not_about.contains(rid) || r.entities.iter().any(|x| store.resolve_id(x) == id) {
@@ -90,17 +142,9 @@ pub fn unreferenced_statements(store: &Store, id: &str) -> Vec<(String, String)>
         // Both the quote (the document's text) and the statement (the session's) must
         // name the entity: a paraphrase that added the name fails the first, a sentence
         // split into several statements fails the second for the parts not about it.
-        let quote_text = blank_code(
-            r.sources
-                .first()
-                .as_ref()
-                .map(|s| s.quote.as_str())
-                .unwrap_or(&r.statement),
-        );
-        let statement_text = blank_code(&r.statement);
         if names
             .iter()
-            .any(|n| word_bounded(&quote_text, n) && word_bounded(&statement_text, n))
+            .any(|n| word_bounded(quote, n) && word_bounded(statement, n))
         {
             out.push((rid.clone(), r.statement.clone()));
             if out.len() >= 6 {

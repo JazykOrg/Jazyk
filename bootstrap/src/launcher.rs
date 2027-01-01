@@ -365,7 +365,7 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              with its counts last.\n\n\
              options:\n  \
              --sessions N    run at most N sessions, then stop with an honest incomplete\n  \
-             \x20               (0 derives the board and parks every goal without an LLM call)\n  \
+             \x20               (0 derives the board without an LLM call)\n  \
              --select PART   only a part of the documents: PATH, PATH:12-40 (lines),\n  \
              \x20               PATH#SECTION, or `change` for what your change touched\n  \
              --verbose, -v   every session's prompt, the goal cascade, raw payloads\n  \

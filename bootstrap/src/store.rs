@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
 
 mod apply;
 mod files;
@@ -19,6 +19,7 @@ mod journal;
 mod lock;
 mod minting;
 mod neighbors;
+mod pairs;
 mod placements;
 mod prose;
 mod read_scope;
@@ -38,6 +39,7 @@ pub use self::intake::*;
 pub use self::journal::*;
 pub use self::lock::*;
 pub use self::neighbors::*;
+pub use self::pairs::*;
 pub use self::read_scope::*;
 pub(crate) use self::runs::{paragraph, swap};
 pub use self::status::*;
@@ -498,28 +500,6 @@ pub fn scope_root_target(scope: &str) -> String {
     format!("{}{}", SCOPE_ROOT_PREFIX, scope)
 }
 
-// The pair scorer's inputs over one graph state, computed once per pass: the hub,
-// each entity's statement and token counts, and the requirements naming each entity
-// (resolved), so a requirement's candidates are the union over its entities rather
-// than a walk of every requirement. Mirrors docs/compiler/reconciler.md#pairs.
-#[derive(Clone)]
-pub struct PairScoring {
-    shared: Arc<PairScoringData>,
-}
-
-struct PairScoringData {
-    hub: Option<String>,
-    // Each entity's boilerplate tokens.
-    boilerplate: BTreeMap<String, BTreeSet<String>>,
-    by_entity: BTreeMap<String, Vec<String>>,
-    // Each requirement's content tokens, stemmed once.
-    tokens: BTreeMap<String, BTreeSet<String>>,
-    opening_sections: BTreeMap<String, String>,
-    ranked: Mutex<RankedNeighbors>,
-}
-
-type RankedNeighbors = BTreeMap<String, Vec<(usize, String)>>;
-
 // One entity's parent move as the journal records it. `None` is the scope root.
 // Mirrors docs/compiler/graph.md#journal.
 #[derive(Clone, Debug, PartialEq)]
@@ -570,11 +550,12 @@ impl EditPolicy {
 
 #[derive(Clone, Default)]
 pub struct Commit {
-    pub base: Option<Box<Store>>,
+    pub base: Option<Arc<Store>>,
     pub policy: EditPolicy,
     pub actor: Option<serde_json::Value>,
     pub work_id: Option<String>,
-    pub validation: Option<serde_json::Value>,
+    // The session whose gates run again on the store the commit lands on.
+    pub validation: Option<Box<crate::tools::ToolSession>>,
     pub progress: Option<CommitProgress>,
     pub kind: String,
     pub batch: Vec<String>,
@@ -734,6 +715,17 @@ pub struct CommitReport {
     // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
     pub took_in: BTreeSet<String>,
     pub wrote: BTreeSet<String>,
+    // The files as the commit read them back, when nothing was written after that.
+    pub(crate) read_back: Option<Box<Store>>,
+}
+
+impl CommitReport {
+    // The store that a load finds after this commit, without reading the files again.
+    pub(crate) fn take_loaded(&mut self) -> Option<Store> {
+        let mut store = *self.read_back.take()?;
+        store.add_findings();
+        Some(store)
+    }
 }
 
 // A document that changed, with what a reconcile session needs to know.
@@ -873,6 +865,15 @@ pub struct Store {
     // lists them. Mirrors docs/compiler/graph.md#node-files.
     #[serde(skip)]
     pub(crate) listed: BTreeMap<String, Vec<SourceRef>>,
+}
+
+impl std::fmt::Debug for Store {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let mut store = f.debug_struct("Store");
+        store.field("out", &self.out);
+        store.field("generation", &self.status.generation);
+        store.finish_non_exhaustive()
+    }
 }
 
 #[cfg(test)]

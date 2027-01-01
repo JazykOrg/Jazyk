@@ -11,6 +11,7 @@ use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::{BufRead, Write};
 use std::path::PathBuf;
+use std::sync::Arc;
 
 pub struct McpServer {
     children: std::sync::Mutex<BTreeMap<String, McpServer>>,
@@ -189,12 +190,12 @@ struct CaseGoal {
     session: ToolSession,
 }
 
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 struct OpenBatch {
     #[serde(default)]
     work: Option<crate::open_work::Receipt>,
     #[serde(skip)]
-    heartbeat: Option<std::sync::Arc<()>>,
+    heartbeat: Option<Heartbeat>,
     // The project configuration the batch opened against; a commit after another
     // configuration write refuses `config-moved` (docs/compiler/control-plane.md#workers-and-open-work).
     #[serde(default)]
@@ -204,14 +205,15 @@ struct OpenBatch {
     // Change record ids each goal stood on when claimed; a resolution clears them.
     records: BTreeMap<String, Vec<String>>,
     // Open goal ids on the board when claimed; the diff after commit is `opened`.
-    known_open: BTreeSet<String>,
+    #[serde(default)]
+    known_open: Arc<BTreeSet<String>>,
     // A batch of a conversation opens in memory: the store it found, and every goal on the
     // board that waited to read a section. Its commit takes in what it worked on.
     // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
     #[serde(default)]
     opened: Option<crate::store::Opened>,
     #[serde(default)]
-    unread: BTreeSet<String>,
+    unread: Arc<BTreeSet<String>>,
     session: ToolSession,
     // The writes that wait for an entity the batch refused.
     // Mirrors docs/compiler/tools.md#compilation-tools.
@@ -221,7 +223,68 @@ struct OpenBatch {
     // The reply that opened it, for an agent that lost it.
     // Mirrors docs/frontends/mcp.md#the-control-plane-over-mcp.
     #[serde(default)]
-    opening: Value,
+    opening: Arc<Value>,
+}
+
+// What a batch found when it opened. It is the size of the project and never changes, so
+// the record of the batch holds it once.
+// Mirrors docs/compiler/jazyk-folder.md#open-changeset-records.
+#[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+struct Found {
+    store: Arc<Store>,
+    known_open: Arc<BTreeSet<String>>,
+    unread: Arc<BTreeSet<String>>,
+    opening: Arc<Value>,
+}
+
+impl OpenBatch {
+    fn found(&self) -> Found {
+        Found {
+            store: self.session.snapshot.clone(),
+            known_open: self.known_open.clone(),
+            unread: self.unread.clone(),
+            opening: self.opening.clone(),
+        }
+    }
+
+    fn with(mut self, found: Found) -> OpenBatch {
+        self.session.snapshot = found.store;
+        self.known_open = found.known_open;
+        self.unread = found.unread;
+        self.opening = found.opening;
+        self
+    }
+
+    // The batch without what it found.
+    fn moving(&self) -> Result<Value, String> {
+        let rest = self.clone().with(Found::default());
+        let mut rest = serde_json::to_value(rest).map_err(|e| e.to_string())?;
+        for (at, key) in [
+            ("/session", "snapshot"),
+            ("", "known_open"),
+            ("", "unread"),
+            ("", "opening"),
+        ] {
+            let part = rest.pointer_mut(at).and_then(Value::as_object_mut);
+            part.map(|part| part.remove(key));
+        }
+        Ok(rest)
+    }
+}
+
+// The thread that renews the lease of a batch. It ends with the batch, and also when it
+// finds the lease run out, e.g. after the machine slept.
+#[derive(Clone)]
+struct Heartbeat {
+    _alive: Arc<()>,
+    running: std::sync::Weak<()>,
+}
+
+impl Heartbeat {
+    fn beats(&self) -> bool {
+        self.running.strong_count() > 0
+    }
 }
 
 // The compilation lifecycle: served beside the catalog, implemented on the server

@@ -1,6 +1,7 @@
 // The build loop: the build entry points, the session loop, the deterministic tail,
 // and the dead-endpoint breaker.
 use super::*;
+use std::collections::{HashMap, HashSet};
 
 #[cfg(not(target_arch = "wasm32"))]
 mod concurrent;
@@ -23,13 +24,15 @@ fn absorb_derivation(store: &mut Store, board: &Board) {
         || !board.dropped_parked.is_empty()
         || !board.dropped_failed.is_empty()
     {
-        store.status.failed.retain(|f| {
-            !board.reopened.contains(&f.goal.id) && !board.dropped_failed.contains(&f.goal.id)
-        });
+        let named = |ids: &[String]| ids.iter().cloned().collect::<HashSet<String>>();
+        let (reopened, dropped) = (named(&board.reopened), named(&board.dropped_failed));
+        let gone = |id: &String| reopened.contains(id) || dropped.contains(id);
+        store.status.failed.retain(|f| !gone(&f.goal.id));
+        let dropped = named(&board.dropped_parked);
         store
             .status
             .parked
-            .retain(|p| !board.dropped_parked.contains(&p.goal.id));
+            .retain(|p| !dropped.contains(&p.goal.id));
         // A refusal is reported on stderr; the next derivation lapses the same goals.
         store.write_status("absorb derivation").ok();
     }
@@ -218,6 +221,7 @@ pub(crate) async fn compile_under(
     report.goals = run.derived;
     report.sessions = run.sessions;
     report.applied = run.applied;
+    report.stopped_early = run.stopped_early;
     if !trace.is_cancelled() {
         let asked = asked_so_far(&control, &store, proj, out);
         report.later = left_to_the_next(&store, proj, &asked, trace);
@@ -314,14 +318,16 @@ fn left_to_the_next(store: &Store, proj: &Project, asked: &Control, trace: &Trac
 }
 
 // What the session loop leaves for the tail: the goals the board derived when the
-// build opened, the sessions run, the mutations applied, the spend, and the goals
-// parked along the way.
+// build opened, the sessions run, the mutations applied, the spend, the goals parked
+// along the way, and why it stopped before the open goals ran out.
+#[derive(Default)]
 pub(crate) struct SessionsRun {
     pub derived: usize,
     pub sessions: u32,
     pub applied: usize,
     pub costs: Costs,
     pub parked: Vec<ParkedGoal>,
+    pub stopped_early: Option<String>,
     pub suspend_reason: Option<String>,
 }
 
@@ -344,6 +350,8 @@ pub(super) struct Tally {
     pub cycles: BTreeMap<String, (serde_json::Value, u32)>,
     pub dead_endpoint: usize,
     pub endpoint_error: String,
+    // Why no further session opens, once a budget is spent.
+    pub stopped_early: Option<String>,
     // The goals of each batch the build opened, by batch id.
     pub opened: BTreeMap<String, Vec<String>>,
 }
@@ -363,6 +371,7 @@ impl Tally {
             cycles: std::mem::take(&mut saved.cycles),
             dead_endpoint: saved.dead_endpoint,
             endpoint_error: std::mem::take(&mut saved.endpoint_error),
+            stopped_early: saved.stopped_early.take(),
             opened: std::mem::take(&mut saved.opened),
         }
     }
@@ -380,6 +389,7 @@ impl Tally {
         saved.cycles = self.cycles.clone();
         saved.dead_endpoint = self.dead_endpoint;
         saved.endpoint_error = self.endpoint_error.clone();
+        saved.stopped_early = self.stopped_early.clone();
         saved.opened = self.opened.clone();
     }
 
@@ -539,33 +549,26 @@ impl Loop<'_> {
         t.sessions as usize >= self.cap(t) || t.dead_endpoint >= crate::limits::ENDPOINT_BREAKER
     }
 
-    // Exhaustion parks every open goal the loop could still run.
+    // A spent budget ends the loop. The goals it did not reach stay open, and the reason is
+    // said once. Mirrors docs/compiler/reconciler.md#a-build-that-stops-early.
     fn exhaust(&self, t: &mut Tally, board: &Board) {
         let cap = self.cap(t);
         let reason = if t.dead_endpoint >= crate::limits::ENDPOINT_BREAKER {
-            format!(
-                "the endpoint answers only errors ({}); the build stopped early",
-                t.endpoint_error
-            )
+            format!("the endpoint answers only errors ({})", t.endpoint_error)
         } else if self.max_sessions.is_some() {
             format!("the session limit of {} (--sessions) ran out", cap)
         } else {
             format!("the build cap of {} sessions ran out", cap)
         };
-        for g in board.selected_open_goals() {
-            if !t.parked_ids.contains(&g.id) {
-                t.parked_ids.insert(g.id.clone());
-                t.parked.push(ParkedGoal::new(g.clone(), reason.clone()));
-                self.trace.event(TraceEvent::Goal {
-                    label: "build".into(),
-                    goal: g.id.clone(),
-                    event: "parked".into(),
-                    cause: None,
-                    justification: None,
-                    reason: Some(reason.clone()),
-                });
-            }
-        }
+        let left = board.selected_open_goals();
+        let left = (left.iter())
+            .filter(|g| !t.parked_ids.contains(&g.id))
+            .count();
+        self.trace.line(
+            "build",
+            &format!("stopped early: {reason}; {left} goals stay open"),
+        );
+        t.stopped_early = Some(reason);
     }
 
     // Open one batch: the graph as it sees it, its trace events, and the run its
@@ -997,12 +1000,8 @@ pub(super) async fn run_loop(
         Ok(saved) => saved.unwrap_or_else(|| Continuation::fresh(max_sessions)),
         Err(reason) => {
             return SessionsRun {
-                derived: 0,
-                sessions: 0,
-                applied: 0,
-                costs: Costs::default(),
-                parked: Vec::new(),
                 suspend_reason: Some(reason),
+                ..Default::default()
             }
         }
     };
@@ -1022,6 +1021,7 @@ pub(super) async fn run_loop(
                     costs: saved.costs,
                     parked: saved.parked,
                     suspend_reason: Some(reason),
+                    ..Default::default()
                 };
             }
             active.report = Some(report);
@@ -1033,6 +1033,7 @@ pub(super) async fn run_loop(
                     costs: saved.costs,
                     parked: saved.parked,
                     suspend_reason: Some(reason),
+                    ..Default::default()
                 };
             }
         }
@@ -1192,6 +1193,7 @@ pub(super) async fn run_loop(
         applied: t.applied,
         costs: t.costs,
         parked: t.parked,
+        stopped_early: t.stopped_early,
         suspend_reason,
     }
 }
@@ -1253,6 +1255,18 @@ pub fn finalize(
     costs: Option<(&str, &Costs)>,
     trace: &Trace,
 ) -> BuildReport {
+    finalize_with_board(s, proj, parked, costs, trace).0
+}
+
+// The same tail, with the board of the store as it leaves it. None when the checks wrote
+// findings: a load reads more out of these than the store in memory holds.
+pub(crate) fn finalize_with_board(
+    s: &mut Store,
+    proj: &Project,
+    parked: Vec<ParkedGoal>,
+    costs: Option<(&str, &Costs)>,
+    trace: &Trace,
+) -> (BuildReport, Option<Board>) {
     // The tail lands the build's own spend beside the verdict; a tail with no build
     // (an MCP consumer's) lands only the token delta.
     // Mirrors docs/compiler/graph.md#storage-layout.
@@ -1266,10 +1280,15 @@ pub fn finalize(
     // Parked goals persist whole, deduplicated by id; a cancelled build keeps the
     // ones it parked before the stop. Mirrors docs/compiler/reconciler.md#parked-and-failed.
     let keep_parked = |s: &mut Store, parked: Vec<ParkedGoal>| {
+        let kept = s.status.parked.iter().enumerate();
+        let mut at: HashMap<String, usize> = kept.map(|(i, p)| (p.goal.id.clone(), i)).collect();
         for g in parked {
-            match s.status.parked.iter_mut().find(|p| p.goal.id == g.goal.id) {
-                Some(p) => *p = g,
-                None => s.status.parked.push(g),
+            match at.get(&g.goal.id) {
+                Some(&i) => s.status.parked[i] = g,
+                None => {
+                    at.insert(g.goal.id.clone(), s.status.parked.len());
+                    s.status.parked.push(g);
+                }
             }
         }
     };
@@ -1279,11 +1298,12 @@ pub fn finalize(
             .parked
             .retain(|p| !s.status.failed.iter().any(|f| f.goal.id == p.goal.id));
         let control = Control::load(proj, &s.out);
-        s.status.verdict = Board::derive(s, proj, &control).verdict();
+        let board = Board::derive(s, proj, &control);
+        s.status.verdict = board.verdict();
         s.status.verdict.state = "incomplete".into();
         let unsaved = write_tail(s, "stopped build");
         trace.line("build", "stopped; completed commits retained");
-        return BuildReport {
+        let report = BuildReport {
             unsaved,
             verdict: s.status.verdict.to_string(),
             tokens: own_tokens.unwrap_or(s.status.costs.tokens),
@@ -1292,7 +1312,9 @@ pub fn finalize(
             optional: s.status.verdict.optional as usize,
             ..Default::default()
         };
+        return (report, None);
     }
+    let opening = s.status.generation;
     let settled = s.settle_dangling_diags();
     if !settled.is_empty() {
         trace.line("build", &format!("settle: {}", settled.join("; ")));
@@ -1355,7 +1377,7 @@ pub fn finalize(
     }
     let (covered_secs, total_secs) = goals::extracted(s);
     let v = &s.status.verdict;
-    BuildReport {
+    let report = BuildReport {
         verdict: v.to_string(),
         parked: s.status.parked.len(),
         failed: v.failed as usize,
@@ -1370,7 +1392,9 @@ pub fn finalize(
         tokens: own_tokens.unwrap_or(s.status.costs.tokens),
         unsaved,
         ..Default::default()
-    }
+    };
+    let same = s.status.generation == opening && settled.is_empty();
+    (report, same.then(|| board.absorbed(s)))
 }
 
 // One session's step of the dead-endpoint breaker: a failure that spent nothing is the

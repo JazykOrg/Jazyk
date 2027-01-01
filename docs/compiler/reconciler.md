@@ -656,7 +656,7 @@ selected goals alone. Tier counts, link levels, alignment, and GC cones count on
 goals in the selection, so a dirty section outside it holds no selected goal. A goal
 outside the selection is never ready: its readiness reads `outside the selection` and
 it forms no batch. Its state does not change, so it is neither parked nor failed by the
-build. A session cap that parks the remaining work parks only selected goals.
+build. A build that stops early names only the selected goals it leaves open.
 
 In a [conversation](../frontends/mcp.md#a-part-of-the-documents) the goals outside the
 selection are off the board that its agent sees. The board says how many of them read a
@@ -881,10 +881,11 @@ in `jazyk.toml`; the registry is built into the binary, and bumps are per node.
 The other escalations are states, not thresholds: a mandatory goal a session fails files
 a `goal-failed` diagnostic and holds convergence ([parked and failed](#parked-and-failed));
 a goal that waits on a human is `blocked` and counted; a build that exhausts its cap
-parks what is open, and the verdict counts it as open work. A dead endpoint trips a breaker before the cap: five
-consecutive failed sessions that spent no tokens park what is open the same way, the
-last error named in the reason, because an endpoint answering only errors (a rate
-limit, an outage) must not grind the session cap into hundreds of futile attempts. A
+[stops](#a-build-that-stops-early), and the verdict counts what is open. A dead endpoint
+trips a breaker before the cap: five consecutive failed sessions that spent no tokens
+stop the build the same way, the last error named in the reason, because an endpoint
+answering only errors (a rate limit, an outage) must not grind the session cap into
+hundreds of futile attempts. A
 failure naming a rate limit (HTTP 429, a rate, usage, or quota limit, an agent's "hit
 your limit") trips the breaker at once, since a quota does not reset between sessions,
 and so does one saying the prompt does not fit the model's context ("too large", "too
@@ -917,8 +918,7 @@ Parked is a build's progress, failed is the graph's. Neither is a stored work qu
   again.
 
 The park `reason` says which road ran out, in the words the trace uses: the retry
-(`left open after 4 attempts in session b12-3`), the build cap or the `--sessions`
-limit, the dead-endpoint breaker with the last error, a reopen cycle
+(`left open after 4 attempts in session b12-3`), a reopen cycle
 (`reopened-after-resolve: ...`), or a flip (`cross-class flip: ...`,
 `reparent flip: ...`). A cancelled build keeps the goals it parked before the stop and
 parks nothing for the stop itself. The reason rides wherever a parked goal is shown
@@ -926,10 +926,9 @@ while its build lives: `jazyk explain` (a `parked:` line), the whole-build repor
 `jazyk ripple`, the board's goal payload (`parkedReason`), and the `parked` list of
 `GET /api/status`.
 
-- Parked means "ran out of road": a session that exhausted its rounds without meeting
-  the gate gets up to four attempts, each with a fresh session, then its goals park;
-  a build that hits its cap (8 × the distinct goals derived so far in the build + 64
-  sessions, the count cumulative over every board of the build) parks every open goal.
+- Parked means that a session tried: one that exhausted its rounds without meeting
+  the gate gets up to four attempts, each with a fresh session, then its goals park.
+  A goal that no session of the build opened is never parked.
 - Parked also means "the same work came back". A finding the commit leaves standing
   deterministically (a `threshold-crossed` count still over its limit, a `ledger-stale`
   row the ledger still disagrees on) derives again when the measured condition still
@@ -965,6 +964,22 @@ while its build lives: `jazyk explain` (a `parked:` line), the whole-build repor
   gone, parked or not: the ledger judges what landed, so a verify goal parked mid-run
   whose row reads verified since has nothing to resume. A `goal-failed` diagnostic on a
   ledger goal resolves the same way when the ledger no longer derives it.
+
+### A build that stops early
+
+A build can stop with open goals that no session tried: it hit its cap (8 × the distinct
+goals derived so far in the build + 64 sessions, the count cumulative over every board of
+the build), it ran the sessions that `--sessions` allows, or its endpoint answered only
+errors. These goals stay open. The verdict counts them, and the next build derives them
+again from the same findings.
+
+The build says once why it stopped: in the trace with the number of goals that stay open,
+in its report (`stoppedEarly`), and in the [printed verdict](../frontends/cli.md#jazyk-compile).
+E.g.: `stopped early: the session limit of 1 (--sessions) ran out; 812 goals stay open`. It
+writes no record per goal. In a large project the boards of stopped builds
+once left 48,000 parked entries, 55 MB that every command read and wrote again. An entry
+that an earlier version left for such a stop says nothing about its goal, so a load drops
+it.
 
 ## Flip detection
 

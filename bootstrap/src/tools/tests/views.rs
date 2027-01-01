@@ -5,19 +5,19 @@ use super::*;
 #[test]
 fn view_gates_name_their_rules() {
     let mut t = session();
-    t.snapshot
+    t.snapshot_mut()
         .graph
         .entities
         .insert("ent:cart".into(), plain("Cart"));
-    t.snapshot
+    t.snapshot_mut()
         .graph
         .entities
         .insert("ent:item".into(), under("Item", "ent:cart"));
-    t.snapshot.graph.requirements.insert(
+    t.snapshot_mut().graph.requirements.insert(
         "req:shop-1".into(),
         quoted_req("The Cart holds items.", &["ent:cart"], "holds items"),
     );
-    t.snapshot.graph.views.insert(
+    t.snapshot_mut().graph.views.insert(
         "view:class/public".into(),
         View {
             kind: "class".into(),
@@ -140,8 +140,8 @@ fn every_catalog_kind_can_be_authored_edited_and_deleted_through_gated_tools() {
     for kind in VIEW_KINDS {
         let dir = tempfile::tempdir().unwrap();
         let mut t = session();
-        t.snapshot.out = dir.path().to_path_buf();
-        t.snapshot.graph.requirements.insert(
+        t.snapshot_mut().out = dir.path().to_path_buf();
+        t.snapshot_mut().graph.requirements.insert(
             "req:step".into(),
             quoted_req("The Customer buys.", &["ent:customer"], "Customer"),
         );
@@ -159,7 +159,7 @@ fn every_catalog_kind_can_be_authored_edited_and_deleted_through_gated_tools() {
             .unwrap()
             .gates(&t.snapshot, &t.staged)
             .is_empty());
-        let mut store = t.snapshot.clone();
+        let mut store = Store::clone(&t.snapshot);
         let result = store.apply(t.staged.clone(), &crate::store::Commit::store("session"));
         assert_eq!(result.applied, 2, "{kind}: {:?}", result.skipped);
         assert_eq!(
@@ -173,7 +173,7 @@ fn every_catalog_kind_can_be_authored_edited_and_deleted_through_gated_tools() {
             &json!({"id":id,"reason":"The owner no longer needs this example"}),
         )
         .unwrap();
-        let mut store = next.snapshot.clone();
+        let mut store = Store::clone(&next.snapshot);
         let result = store.apply(next.staged.clone(), &crate::store::Commit::store("session"));
         assert_eq!(result.applied, 1, "{kind}: {:?}", result.skipped);
         assert!(!store.graph.views.contains_key(&id));

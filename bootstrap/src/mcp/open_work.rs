@@ -63,37 +63,38 @@ impl McpServer {
             }
             return Ok(result);
         }
-        let before = self
-            .open
-            .lock()
-            .unwrap()
-            .as_ref()
-            .map(serde_json::to_value)
-            .transpose()
-            .map_err(|e| (-32603, e.to_string()))?;
-        if let Some(saved) = before.as_ref() {
-            if let Ok(receipt) = serde_json::from_value::<Receipt>(saved["work"].clone()) {
-                let record = work::read(&self.out, &receipt.id);
-                if name == "done" {
-                    if let Ok(record) = &record {
-                        if record.state == "committed"
-                            && record.receipt.epoch == receipt.epoch
-                            && record.receipt.owner == receipt.owner
-                        {
-                            return Ok(text_result(record.result.clone(), false));
-                        }
+        if name == "begin_goals" {
+            self.forget_lost_work();
+        }
+        // The store in it is shared, so this copy is small.
+        let before = self.open.lock().unwrap().clone();
+        if let Some(receipt) = before.as_ref().and_then(|batch| batch.work.clone()) {
+            let lost = |error| {
+                let error = json!({"error":{"rule":"open-work-owner","message":error}});
+                Ok(text_result(error, true))
+            };
+            match work::read(&self.out, &receipt.id) {
+                Ok(record)
+                    if name == "done"
+                        && record.state == "committed"
+                        && record.receipt.epoch == receipt.epoch
+                        && record.receipt.owner == receipt.owner =>
+                {
+                    return Ok(text_result(record.result, false));
+                }
+                Ok(record) => {
+                    if let Err(error) = record.check(&receipt) {
+                        self.forget_work(&receipt.id);
+                        return lost(error);
                     }
                 }
-                if let Err(e) = record.and_then(|r| r.check(&receipt)) {
-                    return Ok(text_result(
-                        json!({"error":{"rule":"open-work-owner","message":e}}),
-                        true,
-                    ));
-                }
+                Err(error) => return lost(error),
             }
         }
         drop(_lock);
-        let mut reply = self.handle_local_inner(method, params)?;
+        // One call ranks the pairs of one graph once, however many boards it derives.
+        let mut reply =
+            crate::store::with_pair_scoring_reuse(|| self.handle_local_inner(method, params))?;
         let _lock = work::Lock::acquire(&self.out).map_err(|e| (-32603, e))?;
         let saved_result = (|| -> Result<Option<Value>, String> {
             let mut guard = self.open.lock().unwrap();
@@ -105,10 +106,9 @@ impl McpServer {
                 let mut record = work::read(&self.out, &receipt.id)?;
                 record.check(receipt)?;
                 let sequence = record.sequence;
-                record.payload = serde_json::to_value(&*o).map_err(|e| e.to_string())?;
+                self.put_batch(&mut record, o)?;
                 record.last_activity = crate::sys::now_unix();
                 record.expires_at = record.last_activity + crate::limits::OPEN_WORK_TTL_SECS;
-                work::update_targets(&mut record);
                 work::save(&self.out, &mut record, Some(sequence))?;
                 record
             } else {
@@ -116,7 +116,7 @@ impl McpServer {
                 o.work = Some(record.receipt.clone());
                 record
             };
-            if o.heartbeat.is_none() {
+            if !o.heartbeat.as_ref().is_some_and(Heartbeat::beats) {
                 self.work_heartbeat(o);
             }
             let warnings = if record.targets.is_empty() {
@@ -156,8 +156,7 @@ impl McpServer {
             }
             Ok(None) => {}
             Err(e) => {
-                let restored = before.and_then(|v| serde_json::from_value(v).ok());
-                *self.open.lock().unwrap() = restored;
+                *self.open.lock().unwrap() = before;
                 return Ok(text_result(
                     json!({"error":{"rule":"open-work-persistence","message":e}}),
                     true,
@@ -175,12 +174,81 @@ impl McpServer {
         if let Some(extra) = self.identity.lock().unwrap().as_object() {
             identity.as_object_mut().unwrap().extend(extra.clone());
         }
-        work::create(
-            &self.out,
-            &token,
+        let whole = work::keeps_one_record();
+        let new = work::New {
+            owner: &token,
             identity,
-            serde_json::to_value(batch).map_err(|e| e.to_string())?,
-        )
+            batch: batch.id.clone(),
+            generation: batch.session.snapshot.status.generation,
+            payload: payload(batch, whole)?,
+        };
+        let found = (!whole).then(|| batch.found());
+        let graph = &batch.session.snapshot.graph;
+        work::create(&self.out, new, found.as_ref(), graph)
+    }
+
+    // The batch as its record holds it. A record of an earlier version gets its opening file.
+    pub(super) fn put_batch(
+        &self,
+        record: &mut work::Record,
+        batch: &OpenBatch,
+    ) -> Result<(), String> {
+        let whole = work::keeps_one_record();
+        if !whole && record.opening.is_none() {
+            work::save_opening(&self.out, record, &batch.found())?;
+        }
+        record.payload = payload(batch, whole)?;
+        work::update_targets(record, &batch.session.snapshot.graph);
+        Ok(())
+    }
+
+    // The batch that a record holds.
+    fn batch_of(&self, record: &work::Record) -> Result<OpenBatch, String> {
+        let mut batch: OpenBatch =
+            serde::Deserialize::deserialize(&record.payload).map_err(|e| e.to_string())?;
+        if let Some(found) = work::read_opening(&self.out, record)? {
+            batch = batch.with(found);
+        }
+        if batch.session.snapshot.out != self.out {
+            return Err("open work belongs to another document set".into());
+        }
+        batch.session.done = None;
+        Ok(batch)
+    }
+
+    // An opening goes on without the batches whose work another session took or closed.
+    // Mirrors docs/frontends/mcp.md#recoverable-changesets.
+    fn forget_lost_work(&self) {
+        let receipts: Vec<Receipt> = {
+            let open = self.open.lock().unwrap();
+            let parked = self.parked.lock().unwrap();
+            let held = open.iter().chain(parked.values());
+            held.filter_map(|batch| batch.work.clone()).collect()
+        };
+        for receipt in receipts {
+            let record = work::read(&self.out, &receipt.id);
+            if record.is_ok_and(|record| record.check(&receipt).is_err()) {
+                self.forget_work(&receipt.id);
+            }
+        }
+    }
+
+    // A serving holds one piece of work once, and not at all after somebody closed it.
+    fn forget_work(&self, id: &str) {
+        for batch in self.take_work(id) {
+            crate::control::release_lease(&self.out, &batch.id, &self.worker_id());
+        }
+    }
+
+    // Every copy of one piece of work that this serving holds.
+    fn take_work(&self, id: &str) -> Vec<OpenBatch> {
+        let holds = |batch: &OpenBatch| batch.work.as_ref().is_some_and(|work| work.id == id);
+        let open = self.open.lock().unwrap().take_if(|batch| holds(batch));
+        let mut parked = self.parked.lock().unwrap();
+        let ids = parked.iter().filter(|(_, batch)| holds(batch));
+        let ids: Vec<String> = ids.map(|(id, _)| id.clone()).collect();
+        let parked = ids.iter().filter_map(|id| parked.remove(id));
+        open.into_iter().chain(parked).collect()
     }
 
     fn open_work_tools(&self) -> Vec<Value> {
@@ -250,7 +318,7 @@ impl McpServer {
         let mut r = work::read(&self.out, id)?;
         if name == "read_open_work" {
             return Ok(
-                json!({"work":r.summary(),"mutations":r.mutations.iter().enumerate().map(|(i,m)|json!({"mutationId":r.mutation_ids.get(i),"mutation":m})).collect::<Vec<_>>(),"callGroups":r.call_groups,"callGroups":r.call_groups,"conflictNotices":self.work_notices(&r)}),
+                json!({"work":r.summary(),"mutations":r.mutations.iter().enumerate().map(|(i,m)|json!({"mutationId":r.mutation_ids.get(i),"mutation":m})).collect::<Vec<_>>(),"callGroups":r.call_groups,"conflictNotices":self.work_notices(&r)}),
             );
         }
         if self.bridge.reader
@@ -296,10 +364,9 @@ impl McpServer {
         r.identity["reason"] = args["reason"].clone();
         if name == "discard_open_work" {
             r.state = "discarded".into();
-            r.payload = Value::Null;
-            r.mutations.clear();
-            r.targets.clear();
+            r.clear();
             work::save(&self.out, &mut r, Some(sequence))?;
+            self.forget_work(id);
             return Ok(json!({"discarded":id}));
         }
         if name == "adopt_open_work" {
@@ -313,16 +380,12 @@ impl McpServer {
         }
         r.last_activity = crate::sys::now_unix();
         r.expires_at = r.last_activity + crate::limits::OPEN_WORK_TTL_SECS;
-        let mut batch: OpenBatch =
-            serde_json::from_value(r.payload.clone()).map_err(|e| e.to_string())?;
-        if batch.session.snapshot.out != self.out {
-            return Err("open work belongs to another document set".into());
-        }
+        let mut batch = self.batch_of(&r)?;
         batch.work = Some(r.receipt.clone());
-        batch.session.done = None;
-        r.payload = serde_json::to_value(&batch).map_err(|e| e.to_string())?;
+        self.put_batch(&mut r, &batch)?;
         work::save(&self.out, &mut r, Some(sequence))?;
         self.work_heartbeat(&mut batch);
+        self.take_work(id);
         if let Some(old) = self.open.lock().unwrap().replace(batch) {
             self.parked.lock().unwrap().insert(old.id.clone(), old);
         }
@@ -334,7 +397,7 @@ impl McpServer {
     fn unstage_work(&self, args: &Value) -> Result<Value, String> {
         let mut guard = self.open.lock().unwrap();
         let o = guard.as_mut().ok_or("no open work")?;
-        let before = serde_json::to_value(&*o).map_err(|e| e.to_string())?;
+        let before = o.clone();
         let receipt = o.work.clone().ok_or("work is not persisted")?;
         let mut r = work::read(&self.out, &receipt.id)?;
         r.check(&receipt)?;
@@ -363,21 +426,13 @@ impl McpServer {
             .filter_map(|(i, id)| ids.contains(id).then_some(i))
             .collect();
         o.session.unstage(&indices).map_err(|e| e.message)?;
-        r.mutations = r
-            .mutations
-            .iter()
-            .zip(&r.mutation_ids)
-            .filter(|(_, id)| !ids.contains(id))
-            .map(|(m, _)| m.clone())
-            .collect();
-        r.mutation_ids.retain(|id| !ids.contains(id));
-        r.call_groups
-            .retain(|g| !g.iter().any(|id| ids.contains(id)));
+        r.withdraw(&ids);
         let sequence = r.sequence;
-        r.payload = serde_json::to_value(&*o).map_err(|e| e.to_string())?;
-        work::update_targets(&mut r);
-        if let Err(e) = work::save(&self.out, &mut r, Some(sequence)) {
-            *o = serde_json::from_value(before).map_err(|e| e.to_string())?;
+        let saved = self
+            .put_batch(&mut r, o)
+            .and_then(|()| work::save(&self.out, &mut r, Some(sequence)));
+        if let Err(e) = saved {
+            *o = before;
             return Err(e);
         }
         Ok(json!({"unstaged":ids,"stillStaged":o.session.staged.len(),"claimsInvalidated":true}))
@@ -387,7 +442,7 @@ impl McpServer {
         if r.targets.is_empty() {
             return Vec::new();
         }
-        let generation = Store::committed_generation(&self.out);
+        let generation = crate::store::read_generation(&self.out);
         let mut notices = Vec::new();
         for g in r.snapshot_generation + 1..=generation {
             if let Some(e) =
@@ -422,11 +477,9 @@ impl McpServer {
         if record.state == "committed" {
             return Ok(true);
         }
-        let mut latest: OpenBatch =
-            serde_json::from_value(record.payload.clone()).map_err(|e| e.to_string())?;
+        let mut latest = self.batch_of(&record)?;
         latest.work = Some(receipt);
-        latest.session.done = None;
-        if latest.session.snapshot.out != self.out || latest.id != batch.id {
+        if latest.id != batch.id {
             return Err("persisted work belongs to another scope".into());
         }
         let seq = record.sequence;
@@ -450,13 +503,18 @@ impl McpServer {
     }
 
     pub(super) fn work_heartbeat(&self, o: &mut OpenBatch) {
-        let alive = std::sync::Arc::new(());
-        let weak = std::sync::Arc::downgrade(&alive);
-        o.heartbeat = Some(alive);
+        let alive = Arc::new(());
+        let weak = Arc::downgrade(&alive);
+        let running = Arc::new(());
+        o.heartbeat = Some(Heartbeat {
+            _alive: alive,
+            running: Arc::downgrade(&running),
+        });
         let out = self.out.clone();
         let receipt = o.work.clone().unwrap();
         #[cfg(target_arch = "wasm32")]
         wasm_bindgen_futures::spawn_local(async move {
+            let _running = running;
             loop {
                 gloo_timers::future::TimeoutFuture::new(
                     (crate::limits::OPEN_WORK_HEARTBEAT_SECS * 1000) as u32,
@@ -468,7 +526,7 @@ impl McpServer {
                 let Ok(mut r) = work::read(&out, &receipt.id) else {
                     break;
                 };
-                if r.check(&receipt).is_err() {
+                if !r.active() || r.check(&receipt).is_err() {
                     break;
                 }
                 let seq = r.sequence;
@@ -486,6 +544,7 @@ impl McpServer {
             let cancel = crate::hosted::open_work_cancel();
             let key = work::key(&out, &receipt.id);
             std::thread::spawn(move || loop {
+                let _running = &running;
                 std::thread::sleep(std::time::Duration::from_secs(
                     crate::limits::OPEN_WORK_HEARTBEAT_SECS,
                 ));
@@ -504,7 +563,7 @@ impl McpServer {
                 let Ok(mut r) = serde_json::from_value::<work::Record>(value) else {
                     break;
                 };
-                if r.check(&receipt).is_err() {
+                if !r.active() || r.check(&receipt).is_err() {
                     break;
                 }
                 let seq = r.sequence;
@@ -521,6 +580,7 @@ impl McpServer {
         } else {
             let cancel = self.bridge.cancel_file.clone();
             std::thread::spawn(move || loop {
+                let _running = &running;
                 std::thread::sleep(std::time::Duration::from_secs(
                     crate::limits::OPEN_WORK_HEARTBEAT_SECS,
                 ));
@@ -550,6 +610,13 @@ pub(super) fn native_heartbeat_tick(
         Err(_) => return false,
     };
     work::renew_native_lease(out, receipt, stopped).is_ok()
+}
+
+fn payload(batch: &OpenBatch, whole: bool) -> Result<Value, String> {
+    match whole {
+        true => serde_json::to_value(batch).map_err(|e| e.to_string()),
+        false => batch.moving(),
+    }
 }
 
 fn host_name() -> Option<String> {

@@ -307,7 +307,7 @@ fn accepted_unranked_pair_expires_after_an_endpoint_revision() {
     assert_eq!(store.graph.requirements[left].entities, [parent]);
     assert!(!store.decisions.pairs.contains_key(&key));
 
-    commit.base = Some(Box::new(store.clone()));
+    commit.base = Some(std::sync::Arc::new(store.clone()));
     let report = store.apply(
         vec![Op::UpdateRequirement {
             id: right.into(),
@@ -430,7 +430,7 @@ fn snapshot_pair_neighbors_preserve_ranks_and_include_sticky_partners() {
             .map(|index| format!("req:{index}"))
             .collect::<Vec<_>>()
     );
-    assert_eq!(scoring.shared.ranked.lock().unwrap().len(), 1);
+    assert_eq!(scoring.ranked_count(), 1);
     let before = crate::store::neighbors::PAIR_SCORINGS.get();
     store.add_findings();
     assert_eq!(crate::store::neighbors::PAIR_SCORINGS.get() - before, 1);
@@ -1102,4 +1102,203 @@ fn kept_section_texts_answer_like_the_plain_check() {
     }
     let elsewhere = source("/nowhere", "A cart holds one item.");
     assert!(!checks.holds(&elsewhere) && !checks.stale(&elsewhere));
+}
+
+// The neighbors of one requirement by one scan over the graph, over text: the reference the
+// numbered index is checked against.
+fn ranked_by_scan(store: &Store, rid: &str) -> Vec<(usize, String)> {
+    let Some(req) = store.graph.requirements.get(rid) else {
+        return Vec::new();
+    };
+    let norm = crate::derive::normalize_state;
+    let words = |r: &Requirement| -> BTreeSet<String> {
+        let words = store.content_token_words(&r.statement, &r.entities, content_stem);
+        words.into_iter().map(|(stem, _)| stem).collect()
+    };
+    let entities = |r: &Requirement| -> BTreeSet<String> {
+        let ids = r.entities.iter().map(|e| store.resolve_id(e).to_string());
+        ids.collect()
+    };
+    let said: BTreeMap<&String, BTreeSet<String>> = (store.graph.requirements.iter())
+        .map(|(id, r)| (id, words(r)))
+        .collect();
+    let boilerplate = |entity: &String| -> BTreeSet<String> {
+        let naming: Vec<&BTreeSet<String>> = (store.graph.requirements.iter())
+            .filter(|(_, r)| entities(r).contains(entity))
+            .map(|(id, _)| &said[id])
+            .collect();
+        let all: BTreeSet<&String> = naming.iter().flat_map(|words| words.iter()).collect();
+        let shared = all.into_iter().filter(|word| {
+            let n = naming.iter().filter(|words| words.contains(*word)).count();
+            n >= 4 && n * 2 >= naming.len()
+        });
+        shared.cloned().collect()
+    };
+    let place = |r: &Requirement| {
+        let source = r.sources.first()?;
+        let opening = store.opening_section(&source.doc)?;
+        let order = store.docs[&source.doc].sections.get(&source.section)?.order;
+        Some((source.doc.clone(), source.section == opening, order))
+    };
+    let hub = store.hub_entity();
+    let mine = entities(req);
+    let mut scored: Vec<(usize, &String)> = Vec::new();
+    for (oid, other) in &store.graph.requirements {
+        let theirs = entities(other);
+        let both: BTreeSet<&String> = theirs.intersection(&mine).collect();
+        if oid == rid || both.is_empty() {
+            continue;
+        }
+        let dropped: BTreeSet<String> = both.iter().flat_map(|e| boilerplate(e)).collect();
+        let shared = said[oid].intersection(&said[&rid.to_string()]);
+        let shared = shared.filter(|word| !dropped.contains(*word)).count();
+        let hub_shared = hub.as_ref().is_some_and(|hub| both.contains(hub));
+        let shared_entities = both.len() - usize::from(hub_shared);
+        let bar = if hub_shared && shared_entities == 0 {
+            3
+        } else {
+            2
+        };
+        let same_transition = match (&req.transition, &other.transition) {
+            (Some(a), Some(b)) => {
+                let same_subject = store.resolve_id(&a.subject) == store.resolve_id(&b.subject);
+                let same =
+                    same_subject && norm(&a.from) == norm(&b.from) && norm(&a.to) == norm(&b.to);
+                if same_subject && !same {
+                    continue;
+                }
+                same
+            }
+            _ => false,
+        };
+        let intro = match (place(req), place(other)) {
+            (Some((a, opens, at)), Some((b, other_opens, other_at))) if a == b => {
+                (opens && other_at > at) || (other_opens && at > other_at)
+            }
+            _ => false,
+        };
+        if shared >= bar
+            || (shared_entities >= 2 && shared >= 1)
+            || same_transition
+            || (intro && shared >= 1)
+        {
+            let boost = usize::from(same_transition) * 2 + usize::from(intro);
+            scored.push((shared + shared_entities + boost, oid));
+        }
+    }
+    scored.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(b.1)));
+    let best = scored.into_iter().take(6);
+    best.map(|(score, id)| (score, id.clone())).collect()
+}
+
+// Graphs of every shape the scorer has a rule for: aliases and redirects, a hub, shared
+// boilerplate, restated and sibling transitions, and openings that restate later sections.
+#[test]
+fn the_numbered_index_ranks_as_a_scan_of_the_text_does() {
+    let mut seed = 7u64;
+    let mut pick = move |n: usize| {
+        seed = seed
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
+        ((seed >> 33) as usize) % n
+    };
+    let vocabulary = [
+        "queue",
+        "retries",
+        "message",
+        "messages",
+        "deliver",
+        "delivered",
+        "sorting",
+        "sorts",
+        "window",
+        "banner",
+        "closes",
+        "opens",
+        "every",
+        "the",
+        "30",
+        "7",
+        "archive",
+        "archived",
+        "refund",
+        "refunds",
+        "supports",
+        "operation",
+        "label",
+        "labels",
+        "notify",
+    ];
+    for round in 0..12 {
+        let mut store = Store::default();
+        let entities = 2 + pick(7);
+        for e in 0..entities {
+            let mut node = entity(vocabulary[pick(vocabulary.len())]);
+            if pick(3) == 0 {
+                node.aliases.push(vocabulary[pick(vocabulary.len())].into());
+            }
+            store.graph.entities.insert(format!("ent:e{e}"), node);
+        }
+        store
+            .graph
+            .redirects
+            .insert("ent:old".into(), "ent:e0".into());
+        let text = "# One\n\nOpens.\n\n## Two\n\nLater.\n\n## Three\n\nLast.\n";
+        for doc in ["a.md", "b.md"] {
+            let sections = crate::md::parse_sections(text);
+            let record = DocRecord {
+                sections,
+                ..Default::default()
+            };
+            store.docs.insert(doc.into(), record);
+        }
+        for r in 0..60 {
+            let words: Vec<&str> = (0..3 + pick(6))
+                .map(|_| vocabulary[pick(vocabulary.len())])
+                .collect();
+            let mut requirement = Requirement {
+                statement: words.join(" "),
+                ..Default::default()
+            };
+            requirement.entities = (0..1 + pick(3))
+                .map(|_| match pick(9) {
+                    0 => "ent:old".to_string(),
+                    1 => "ent:gone".to_string(),
+                    _ => format!("ent:e{}", pick(entities)),
+                })
+                .collect();
+            if pick(4) == 0 {
+                let states = ["open", "Open", "closed", "held"];
+                requirement.transition = Some(Transition {
+                    subject: requirement.entities[0].clone(),
+                    from: states[pick(4)].into(),
+                    to: states[pick(4)].into(),
+                    trigger: None,
+                    guard: None,
+                });
+            }
+            requirement.sources = (0..pick(3))
+                .map(|_| SourceRef {
+                    doc: ["a.md", "b.md", "gone.md"][pick(3)].into(),
+                    section: ["/one", "/one/two", "/one/three", "/gone"][pick(4)].into(),
+                    quote: "quote".into(),
+                })
+                .collect();
+            store
+                .graph
+                .requirements
+                .insert(format!("req:r{r}"), requirement);
+        }
+        let scoring = store.pair_scoring();
+        for id in store.graph.requirements.keys() {
+            assert_eq!(
+                store.requirement_neighbors_scored_with(id, &scoring),
+                ranked_by_scan(&store, id),
+                "round {round}, {id}"
+            );
+        }
+        assert!(store
+            .requirement_neighbors_scored_with("req:gone", &scoring)
+            .is_empty());
+    }
 }

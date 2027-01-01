@@ -3051,6 +3051,23 @@ fn a_project_serving_holds_several_batches_and_sends_a_loaded_skill_once() {
     crate::vfs::remove_dir_all(&dir).ok();
 }
 
+// A changeset with a payload of its own, for the file layer alone.
+#[cfg(not(target_arch = "wasm32"))]
+pub(super) fn raw_work(
+    dir: &std::path::Path,
+    owner: &str,
+    payload: Value,
+) -> crate::open_work::Record {
+    let new = crate::open_work::New {
+        owner,
+        identity: json!({}),
+        batch: String::new(),
+        generation: 0,
+        payload,
+    };
+    crate::open_work::create(dir, new, None::<&Value>, &Default::default()).unwrap()
+}
+
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn native_work_events_read_latest_and_recover_a_partial_tail() {
@@ -3059,8 +3076,7 @@ fn native_work_events_read_latest_and_recover_a_partial_tail() {
 
     let dir = bare_dir("native-work-event-tail");
     let lock = work::Lock::acquire(&dir).unwrap();
-    let mut record =
-        work::create(&dir, "owner", json!({}), json!({"body": "x".repeat(24576)})).unwrap();
+    let mut record = raw_work(&dir, "owner", json!({"body": "x".repeat(24576)}));
     let events = dir
         .join("local/open")
         .join(&record.receipt.id)
@@ -3130,13 +3146,11 @@ fn native_heartbeat_renews_only_the_lease() {
     let dir = bare_dir("native-compact-heartbeat");
     let lock = work::Lock::acquire(&dir).unwrap();
     let mutation = json!({"op": "update_entity", "id": "ent:example"});
-    let mut record = work::create(
+    let mut record = raw_work(
         &dir,
         "owner",
-        json!({}),
         json!({"session": {"staged": [mutation]}, "body": "x".repeat(16384)}),
-    )
-    .unwrap();
+    );
     record.expires_at = crate::sys::now_unix() + crate::limits::OPEN_WORK_TTL_SECS / 2;
     work::save(&dir, &mut record, Some(0)).unwrap();
     let work_dir = dir.join("local/open").join(&record.receipt.id);
@@ -3195,7 +3209,7 @@ fn native_heartbeat_lease_is_fenced_by_full_events_and_owner_epoch() {
 
     let dir = bare_dir("native-compact-heartbeat-fence");
     let lock = work::Lock::acquire(&dir).unwrap();
-    let mut record = work::create(&dir, "old-owner", json!({}), json!({})).unwrap();
+    let mut record = raw_work(&dir, "old-owner", json!({}));
     record.expires_at = crate::sys::now_unix() + crate::limits::OPEN_WORK_TTL_SECS / 2;
     work::save(&dir, &mut record, Some(0)).unwrap();
     let old_receipt = record.receipt.clone();
@@ -3262,7 +3276,7 @@ fn native_heartbeat_retries_busy_lock_without_reviving_work() {
 
     let dir = bare_dir("native-heartbeat-busy");
     let lock = work::Lock::acquire(&dir).unwrap();
-    let mut record = work::create(&dir, "owner", json!({}), json!({})).unwrap();
+    let mut record = raw_work(&dir, "owner", json!({}));
     record.expires_at = crate::sys::now_unix() + crate::limits::OPEN_WORK_TTL_SECS / 2;
     work::save(&dir, &mut record, Some(0)).unwrap();
     let receipt = record.receipt.clone();
@@ -3316,7 +3330,7 @@ fn native_work_replay_takes_precedence_over_the_lease() {
 
     let dir = bare_dir("native-heartbeat-replay");
     let lock = work::Lock::acquire(&dir).unwrap();
-    let mut record = work::create(&dir, "owner", json!({}), json!({"staged": true})).unwrap();
+    let mut record = raw_work(&dir, "owner", json!({"staged": true}));
     record.expires_at = crate::sys::now_unix() + crate::limits::OPEN_WORK_TTL_SECS / 2;
     work::save(&dir, &mut record, Some(0)).unwrap();
     work::renew_native_lease(&dir, &record.receipt, || false).unwrap();

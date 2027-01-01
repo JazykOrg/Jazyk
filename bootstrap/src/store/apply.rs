@@ -214,17 +214,17 @@ impl Store {
         let doc_sync = (as_read.as_ref().or(parsed))
             .map(|parsed| self.sync_docs_for_commit(parsed, about))
             .unwrap_or_default();
-        if let Some(value) = &commit.validation {
+        if let Some(session) = &commit.validation {
             let validation = (|| -> Result<(), String> {
-                let mut session: crate::tools::ToolSession =
-                    serde_json::from_value(value.clone()).map_err(|e| e.to_string())?;
-                session.snapshot = self.clone();
-                session.opened = base
-                    .filter(|base| base.status.generation != self.status.generation)
-                    .map(|base| Box::new(base.clone()));
+                let mut session = session.as_ref().clone();
+                let mut landing = self.clone();
                 if let Some(read) = read {
-                    session.snapshot.docs = read.clone();
+                    landing.docs = read.clone();
                 }
+                session.snapshot = Arc::new(landing);
+                session.opened = (commit.base.as_ref())
+                    .filter(|base| base.status.generation != self.status.generation)
+                    .cloned();
                 session.done = None;
                 session
                     .dispatch(
@@ -3261,14 +3261,18 @@ impl Store {
                 ..Default::default()
             };
         }
+        let mut read_back = None;
         if commit.work_id.is_some() {
             let _verify = crate::sys::CheckpointTrace::phase("publication_verify");
-            if let Err(error) = self.verify_publication() {
-                return CommitReport {
-                    skipped: vec![format!("commit-recovery-pending: {error}")],
-                    generation,
-                    ..Default::default()
-                };
+            match self.verify_publication() {
+                Ok(store) => read_back = Some(Box::new(store)),
+                Err(error) => {
+                    return CommitReport {
+                        skipped: vec![format!("commit-recovery-pending: {error}")],
+                        generation,
+                        ..Default::default()
+                    };
+                }
             }
         }
         if commit.work_id.is_some() && read_generation(&self.out) == generation {
@@ -3317,6 +3321,7 @@ impl Store {
                 .chain(dirt.revised.keys())
                 .cloned()
                 .collect(),
+            read_back: read_back.filter(|_| swept.is_empty()),
             swept,
             took_in: doc_sync.docs,
             wrote,

@@ -31,6 +31,7 @@ pub use derivation::{doc_levels, target_doc};
 pub use explain::{opened_by_change, recomputed_by_change, staged_opens};
 
 use answer::{condense_change, state_word};
+use cones::Reach;
 use derivation::{is_open, target_exists};
 
 #[cfg(test)]

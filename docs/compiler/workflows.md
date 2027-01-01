@@ -61,7 +61,8 @@ saved while the compile ran and that [waits for the next build](./compilation.md
 `later` in the result lists the goals that read it. An incomplete
 compile keeps its report, including its verdict and counts, beside the reason the
 workflow stopped. The error names up to five blocking goals, their states, and
-stored parking or failure reasons, followed by the count of further blockers.
+stored parking or failure reasons, followed by the count of further blockers. It also
+says why a compile [stopped early](./reconciler.md#a-build-that-stops-early).
 It directs the user to those blockers instead of asking them to run the compile
 that just failed. When saved unfinished attempts exist, the report lists their work
 IDs, batch names, mutation counts, and goal counts under `unfinishedWork`. The error

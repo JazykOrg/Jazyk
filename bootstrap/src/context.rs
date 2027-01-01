@@ -76,7 +76,7 @@ pub struct LoadedItem {
 }
 
 // The session's working set. Mirrors docs/compiler/context.md#the-loaded-set.
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub struct LoadedSet {
     pub items: Vec<LoadedItem>,
     pub budget: usize,
@@ -92,24 +92,17 @@ pub struct LoadedSet {
     // Supporting items the opening set left out for budget, named on the status so the
     // model loads them by id. Mirrors docs/compiler/context.md#the-loaded-set.
     pub deferred: Vec<String>,
-    // The stored section bodies before this session's sync, read lazily from disk for
-    // the dirty-section diff. None until first asked; Some(empty) when unavailable.
+    // The stored section bodies before this session's sync, for the dirty-section diff. A
+    // document is read from disk when first asked for, and stays empty when it has none.
     prev_docs: Option<BTreeMap<String, BTreeMap<String, String>>>,
 }
 
-// Source bodies are a derived read cache. A per-call serving keeps its working
-// set, but the next snapshot must read source history afresh.
-impl Clone for LoadedSet {
-    fn clone(&self) -> Self {
-        Self {
-            items: self.items.clone(),
-            budget: self.budget,
-            high_water: self.high_water,
-            last_referenced: self.last_referenced.clone(),
-            round: self.round,
-            initial_pack: self.initial_pack.clone(),
-            deferred: self.deferred.clone(),
+impl LoadedSet {
+    // The set for a session on another snapshot, which reads the source history afresh.
+    pub fn for_next_snapshot(&self) -> LoadedSet {
+        LoadedSet {
             prev_docs: None,
+            ..self.clone()
         }
     }
 }
@@ -1313,24 +1306,17 @@ impl LoadedSet {
 
     // The stored body before this session's sync, read once from disk.
     fn previous_body(&mut self, store: &Store, doc: &str, sec: &str) -> Option<String> {
-        if self.prev_docs.is_none() {
-            let mut map: BTreeMap<String, BTreeMap<String, String>> = BTreeMap::new();
-            if !store.out.as_os_str().is_empty() {
-                let disk = Store::load(&store.out);
-                for (d, rec) in disk.docs {
-                    map.insert(
-                        d,
-                        rec.sections.into_iter().map(|(r, s)| (r, s.raw)).collect(),
-                    );
-                }
-            }
-            self.prev_docs = Some(map);
+        let read = self.prev_docs.get_or_insert_default();
+        if !read.contains_key(doc) {
+            let stored = match store.out.as_os_str().is_empty() {
+                true => None,
+                false => crate::store::stored_doc(&store.out, doc),
+            };
+            let sections = stored.map(|rec| rec.sections).unwrap_or_default();
+            let bodies = sections.into_iter().map(|(r, s)| (r, s.raw)).collect();
+            read.insert(doc.to_string(), bodies);
         }
-        self.prev_docs
-            .as_ref()
-            .and_then(|m| m.get(doc))
-            .and_then(|d| d.get(sec))
-            .cloned()
+        read.get(doc).and_then(|d| d.get(sec)).cloned()
     }
 
     // The status block. Mirrors docs/compiler/context.md#rendering.

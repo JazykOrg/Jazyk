@@ -1285,6 +1285,12 @@ The owner resumes with `begin_goals({workId, ownerToken})`. Discovery exposes `o
 `read_open_work`. Expired work is explicitly adopted or discarded; active foreign
 work cannot be discarded. `abandon_goals` explicitly discards own work.
 
+The lease of a serving can run out while it holds its batch, e.g. when the machine slept.
+Its next call renews the lease and goes on, as long as nobody adopted or discarded the work.
+When somebody did, that call answers `open-work-owner` and the serving forgets the batch, so
+`begin_goals` opens other work. Resuming or discarding work that the serving holds replaces
+or drops its batch. One piece of work is never open twice.
+
 A staging overlap succeeds with an immediate warning naming the other work. The
 warning says that if the other work commits first, the later commit reports any
 merge conflicts. Disjoint fields merge and the later writer wins overlapping

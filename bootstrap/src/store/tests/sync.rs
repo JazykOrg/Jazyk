@@ -809,6 +809,51 @@ fn pending_alignment_survives_a_canonical_transfer_and_a_second_edit() {
     }
 }
 
+// Earlier versions parked every open goal when a build ran out of budget, tried or not.
+// Mirrors docs/compiler/reconciler.md#a-build-that-stops-early.
+#[test]
+fn a_load_drops_what_a_stopped_build_left_parked() {
+    let mut store = Store {
+        out: own_dir("parked-by-a-stop"),
+        ..Default::default()
+    };
+    let text = "# Main\n\nThe queue keeps its order.\n";
+    let read = (hash_hex(text), crate::md::parse_sections(text));
+    store.sync_docs(&[("docs/main.md".to_string(), read)].into());
+    let goal = |n: usize| crate::model::Goal {
+        id: format!("g:review-entity:ent:e{n}"),
+        kind: "review-entity".into(),
+        target: format!("ent:e{n}"),
+        ..Default::default()
+    };
+    let reasons = [
+        "the build cap of 1096 sessions ran out",
+        "the session limit of 1 (--sessions) ran out",
+        "the endpoint answers only errors (HTTP 429: try later); the build stopped early",
+        "left open after 4 attempts in session b12-3",
+        "reopened-after-resolve: resolved and re-derived with the same change 2 times in this build",
+    ];
+    let named = reasons.iter().enumerate();
+    store.status.parked = named
+        .map(|(n, why)| crate::model::ParkedGoal::new(goal(n), *why))
+        .collect();
+    store.status.parked.push(goal(9).into());
+    store.save_for_test();
+    let run = crate::layout::run_file(&store.out);
+    assert!(std::fs::read_to_string(&run).unwrap().contains("build cap"));
+
+    let mut loaded = Store::load(&store.out);
+    let kept: Vec<&str> = (loaded.status.parked.iter())
+        .map(|p| p.goal.target.as_str())
+        .collect();
+    assert_eq!(kept, ["ent:e3", "ent:e4", "ent:e9"]);
+    // The next write leaves them out of the file too.
+    loaded.write_status("test").unwrap();
+    let text = std::fs::read_to_string(&run).unwrap();
+    assert!(text.contains("left open after 4 attempts"), "{text}");
+    assert!(!text.contains("ran out") && !text.contains("stopped early"));
+}
+
 #[test]
 fn pending_alignment_tracks_a_matched_destination_across_files() {
     let mut store = Store {

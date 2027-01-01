@@ -148,10 +148,15 @@ impl McpServer {
             return;
         }
         let open = self.open.lock().unwrap();
+        // One commit does not bring a graph over the display limit back under it.
+        let mut too_large = name != "begin_goals"
+            && (self.preview.lock().unwrap().as_ref()).is_some_and(|p| p.is_over_limit());
         let (phase, label, generation, graph) = if let Some(batch) = open.as_ref() {
             if name != "begin_goals" && crate::tools::READ_TOOLS.contains(&name) {
                 return;
             }
+            let graph = &batch.session.snapshot.graph;
+            too_large = too_large || crate::live_preview::too_large(graph);
             (
                 if name == "begin_goals" {
                     "base"
@@ -160,15 +165,23 @@ impl McpServer {
                 },
                 batch.id.as_str(),
                 batch.session.snapshot.status.generation,
-                crate::live_preview::staged(&batch.session.snapshot.graph, &batch.session.staged),
+                (!too_large)
+                    .then(|| crate::live_preview::staged(graph, &batch.session.staged))
+                    .flatten(),
             )
         } else if name == "done" || name == "abandon_goals" {
-            let store = Store::load(&self.out);
+            let (generation, graph) = if too_large {
+                (crate::store::read_generation(&self.out), None)
+            } else {
+                let store = Store::load(&self.out);
+                let graph = crate::live_preview::authored(&store.graph);
+                (store.status.generation, Some(graph))
+            };
             (
                 if name == "done" { "committed" } else { "base" },
                 label,
-                store.status.generation,
-                Some(crate::live_preview::authored(&store.graph)),
+                generation,
+                graph,
             )
         } else {
             return;
@@ -195,9 +208,7 @@ impl McpServer {
             revision: prior.as_ref().map_or(1, |p| p.revision + 1),
             phase: phase.into(),
             generation,
-            reason: graph
-                .is_none()
-                .then(|| "Live preview waits for this compound change to commit.".into()),
+            reason: crate::live_preview::Preview::absent(&graph, too_large),
             graph,
         }
         .bounded();

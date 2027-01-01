@@ -108,7 +108,7 @@ impl Store {
         put(&edit.full, &edit.old_text, &edit.new_text)?;
         let mut commit = commit.clone();
         commit.all_or_nothing = true;
-        commit.base.get_or_insert_with(|| Box::new(self.clone()));
+        commit.base.get_or_insert_with(|| Arc::new(self.clone()));
         let report = self.apply(ops, &commit);
         if !report.skipped.is_empty() {
             let reason = report.skipped.join("; ");

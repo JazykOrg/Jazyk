@@ -676,10 +676,11 @@ Budgets are registry constants built into the binary, not settings
   derive only after an earlier batch commits (the deeper link levels of a project)
   widen the cap instead of exhausting it ([convergence](./compilation.md#convergence)).
   When the cap is tight, compile outranks GC: the scheduler stops opening GC
-  bursts before it stops compile batches. Exhaustion parks every open goal
-  ([convergence](./compilation.md#convergence)). Five consecutive failed sessions
+  bursts before it stops compile batches. Exhaustion
+  [stops the build](./reconciler.md#a-build-that-stops-early), and its open goals stay
+  open. Five consecutive failed sessions
   that spent no tokens stop the build early the same way: an endpoint answering only
-  errors parks the rest instead of grinding the cap, and a rate limit stops it at the
+  errors never grinds the cap, and a rate limit stops it at the
   first such failure; a session that spent nothing never counts as its goals' attempt
   ([escalation](./reconciler.md#escalation)). `jazyk compile --sessions N` replaces
   the cap with N for one run ([compile](../frontends/cli.md#jazyk-compile)).

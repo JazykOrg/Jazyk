@@ -393,6 +393,9 @@ async fn run_step(
                 let control = crate::control::Control::load(proj, &proj.out);
                 let board = crate::board::Board::derive(&store, proj, &control);
                 if let Err(mut error) = graph_complete(&board, &report.later) {
+                    if let Some(why) = &report.stopped_early {
+                        error.push_str(&format!(" The compile stopped early: {why}."));
+                    }
                     match crate::open_work::list(&proj.out) {
                         Ok(records) => {
                             let saved: Vec<_> = records
@@ -1119,7 +1122,10 @@ mod tests {
                 .starts_with("incomplete"),
             "{report}"
         );
-        assert!(report["parked"].as_u64().unwrap() > 0);
+        // No session spent a token, so none of them tried its goals.
+        assert_eq!(report["parked"], 0);
+        let why = report["stoppedEarly"].as_str().unwrap();
+        assert!(why.contains("the endpoint answers only errors"), "{why}");
         assert!(report["sessions"].as_u64().unwrap() > 0);
         assert!(report["error"]
             .as_str()
@@ -1127,7 +1133,8 @@ mod tests {
             .contains("Mandatory graph work remains"));
         let error = report["error"].as_str().unwrap();
         assert!(error.contains("g:"), "{error}");
-        assert!(error.contains("parked"), "{error}");
+        assert!(error.contains("(open)"), "{error}");
+        assert!(error.contains(why), "{error}");
         assert!(
             !error.contains("Compile documents before continuing"),
             "{error}"

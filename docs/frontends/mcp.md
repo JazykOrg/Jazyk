@@ -702,7 +702,7 @@ several are open. The compile lifecycle uses the following tools.
   current board does not hold is refused, and the reply carries the current
   batches so the agent picks again without a second `goals` call. A refused call writes
   nothing. An opened batch journals the document edits made since the last commit. In a
-  conversation, and with a [selection](#a-part-of-the-documents),
+  conversation, with a [selection](#a-part-of-the-documents), and for named `goals`
   [its commit](#what-a-commit-writes) does that. The
   claim reloads the store, syncs the section trees in memory, opens a changeset, assembles the
   [session prompt](../compiler/sessions.md#the-prompt) for the batch as
@@ -994,8 +994,8 @@ itself wrote or implemented and for two places in the documents:
 - The same holds in a serving for the compiler alone (`jazyk mcp compile`). With a selection it
   opens a batch without writing, and its `done`
   [writes what a conversation writes](#what-a-commit-writes). While text outside the selection
-  waits, it runs only the checks about what the commit wrote and has no `verdict`. Without a
-  selection it takes in every changed document when it opens a batch.
+  waits, it runs only the checks about what the commit wrote and has no `verdict`. A batch of
+  named `goals` works the same way. Any other one takes in every changed document when it opens.
 - An empty `change` can still leave text that belongs to the work, and `next` then says how to
   select it by name: text that somebody [committed before it](../compiler/trace.md#waiting-text)
   and no link covers yet, text the agent committed itself on a default branch

@@ -115,6 +115,17 @@ impl McpServer {
         !self.bridge.reader && self.bridge.only.is_none() && self.bridge.build_token.is_none()
     }
 
+    // Whether a batch leaves the text beside it alone: in a conversation, under a selection,
+    // and when somebody names its goals.
+    // Mirrors docs/frontends/mcp.md#what-a-commit-writes.
+    pub(super) fn opens_a_part(&self, named: &[String]) -> bool {
+        let goal = |id: &String| crate::goals::parse_goal_id(id).is_some();
+        let named = named.iter().chain(&self.bridge.only).any(goal);
+        self.conversational_graph_writer()
+            || self.held_selection().is_some()
+            || (named && self.bridge.build_token.is_none())
+    }
+
     // The part of the documents this serving works on.
     // Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
     pub(super) fn held_selection(&self) -> Option<Vec<Item>> {

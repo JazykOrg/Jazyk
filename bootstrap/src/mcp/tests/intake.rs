@@ -107,6 +107,20 @@ impl Site {
         )
     }
 
+    // A serving for the compiler alone.
+    fn worker(&self) -> McpServer {
+        McpServer::with_bridge(
+            self.project.clone(),
+            self.project.out.clone(),
+            vec!["compile".to_string()],
+            false,
+            BridgeFlags {
+                ephemeral: true,
+                ..Default::default()
+            },
+        )
+    }
+
     // The requirement somebody recorded from a sentence.
     fn stated(&self, sentence: &str) -> String {
         let store = self.store();
@@ -233,13 +247,7 @@ fn a_graph_edit_takes_in_what_it_quotes() {
 #[test]
 fn a_compile_serving_keeps_to_a_part() {
     let site = Site::compiled("intake-worker");
-    let bridge = BridgeFlags {
-        ephemeral: true,
-        ..Default::default()
-    };
-    let modes = vec!["compile".to_string()];
-    let (project, out) = (site.project.clone(), site.project.out.clone());
-    let worker = McpServer::with_bridge(project, out, modes, false, bridge);
+    let worker = site.worker();
     site.write("docs/shop.md", &SHOP.replace("shows", "lists"));
     site.write("docs/orders.md", &ORDERS.replace(HELD, PAID));
     let held = site.stated(HELD);
@@ -267,14 +275,38 @@ fn a_compile_serving_keeps_to_a_part() {
     assert_eq!(v["goals"][0]["target"], PAGE, "{v}");
 }
 
+// Who names a goal wants to read that text, also in a serving that compiles everything.
+// Mirrors docs/frontends/mcp.md#what-a-commit-writes.
+#[test]
+fn a_named_goal_leaves_the_other_text_alone() {
+    let site = Site::compiled("intake-named");
+    let worker = site.worker();
+    site.write("docs/shop.md", &SHOP.replace("shows", "lists"));
+    site.write("docs/orders.md", &ORDERS.replace(HELD, PAID));
+    let before = site.files();
+    let goal = format!("g:reconcile-section:{HOLDS}");
+    let v = call(&worker, "begin_goals", json!({"goals": [goal]}));
+    assert_eq!(v["goals"].as_array().unwrap().len(), 1, "{v}");
+    assert_eq!(site.files(), before);
+    let held = site.stated(HELD);
+    let v = call(&worker, "done", revised(&held, HOLDS, PAID));
+    assert!(v["committed"] == true && v.get("verdict").is_none(), "{v}");
+    assert_eq!(
+        site.changed(&before),
+        [file_of(&held), record_of("docs/orders.md")]
+    );
+    // Without a name the serving goes on with everything.
+    let v = call(&worker, "begin_goals", json!({}));
+    assert_eq!(v["goals"][0]["target"], PAGE, "{v}");
+    assert!(site.text(PAGE).unwrap().contains("lists"));
+}
+
 // The next batch of a part opens like the first one.
 // Mirrors docs/frontends/mcp.md#what-a-commit-writes.
 #[test]
 fn the_next_batch_of_a_part_writes_nothing_either() {
     let site = Site::compiled("intake-worker-next");
-    let modes = vec!["compile".to_string()];
-    let (project, out) = (site.project.clone(), site.project.out.clone());
-    let worker = McpServer::with_bridge(project, out, modes, false, BridgeFlags::default());
+    let worker = site.worker();
     site.write("docs/shop.md", &SHOP.replace("shows", "lists"));
     site.write("docs/orders.md", &ORDERS.replace(HELD, PAID));
     site.write("docs/bills.md", &BILLS.replace("one Order.", "each Order."));

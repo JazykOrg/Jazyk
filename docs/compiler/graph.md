@@ -554,8 +554,9 @@ change under `.jazyk/` belong to the work, and a commit of it can be read.
 The rule holds for a batch of a conversation, a graph edit, a [dual write](#mutations), an edit
 in an editor, [the answer of a person](./model/diagnostic.md#answers), and what
 [`sync`](./trace.md#sync) records. It holds for a serving of the compiler alone while that one
-keeps to [a part of the documents](../frontends/mcp.md#a-part-of-the-documents). Opening such a
-batch writes nothing. The batch whose commit leaves nothing to read takes in all the rest.
+keeps to [a part of the documents](../frontends/mcp.md#a-part-of-the-documents), or when it opens
+goals by name. Opening such a batch writes nothing. The batch whose commit leaves nothing to read
+takes in all the rest.
 
 An agent was once asked for the graph of one page in a project with a backlog of 1,197
 sections. Its commit had 1,139 files, among them the facts of other pages and the settled

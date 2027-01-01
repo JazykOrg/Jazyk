@@ -623,10 +623,10 @@ impl McpServer {
             let committed = store.status.generation;
             let project = self.current_project();
             let (parsed, _) = crate::reconcile::parse_all(&project);
-            // In a conversation the documents wait for the commit, and so they do beside a part.
+            // The documents wait for the commit of a part.
             // Mirrors docs/frontends/mcp.md#what-a-commit-writes.
-            let waits = conversation || self.held_selection().is_some();
-            opened = waits.then(|| store.opened(&parsed));
+            let part = self.opens_a_part(&wanted_goals);
+            opened = part.then(|| store.opened(&parsed));
             store.sync_docs_in_memory(&parsed);
             let mut control = crate::control::Control::load(&project, &self.out);
             let named = wanted_goals.iter().chain(&self.bridge.only);
@@ -1154,6 +1154,7 @@ impl McpServer {
         let control = crate::control::Control::load(&self.current_project(), &self.out);
         let is_asked = |goal| crate::board::Board::is_asked(&o.session.snapshot, &control, goal);
         let asked = o.goals.iter().any(is_asked);
+        let part = self.opens_a_part(&[]) || o.opened.is_some();
         let mut post_commit_board = None;
         let mut reply = self.commit_open(&mut o, &mut post_commit_board);
         let landed = reply["error"].is_null();
@@ -1196,7 +1197,6 @@ impl McpServer {
         };
         // While other changed sections wait for a reader, the rest of the project keeps the
         // state it has. Mirrors docs/frontends/mcp.md#what-a-commit-writes.
-        let part = conversation || self.held_selection().is_some();
         let reads_on = |b: &crate::board::Board| part && !b.waiting_to_read().is_empty();
         let project = self.current_project();
         let next_board = || {

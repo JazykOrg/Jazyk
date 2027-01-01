@@ -599,6 +599,8 @@ Left open:
 - [ ] A build of a [selection](./compiler/compilation.md#selected-builds) still takes in every
   changed document when it starts. Its commits hold the text of others, which nobody has read.
 - [ ] A [dual write](./compiler/graph.md#mutations) takes in the whole document that it edits.
+- [ ] Two branches that each add a section to one page leave two sections with one `order` after
+  a merge. The lines that Jazyk names in that page are off until its text changes again.
 - [ ] `get_entity` answers with every requirement of an entity. The largest answer had 1.36
   million characters, and a client writes such a reply to a file.
 - [ ] The opening of a compile serving stands just under its inline limit. A longer contract

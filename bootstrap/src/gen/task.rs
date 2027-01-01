@@ -741,11 +741,12 @@ pub fn ledger_stale_records(store: &Store, gs: &GenSettings) -> Vec<crate::model
             detail,
         });
     };
-    let bind_owed: std::collections::BTreeSet<String> = crate::bind::pending(store, gs)
+    let to_bind = crate::bind::pending(store, gs);
+    let bind_owed: std::collections::BTreeSet<&str> = to_bind
         .iter()
-        .filter_map(|p| p["requirement"].as_str().map(String::from))
+        .filter_map(|p| p["requirement"].as_str())
         .collect();
-    for p in crate::bind::pending(store, gs) {
+    for p in &to_bind {
         push(
             &mut index,
             p["requirement"].as_str().unwrap_or_default().to_string(),

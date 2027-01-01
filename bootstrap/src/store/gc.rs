@@ -666,6 +666,66 @@ impl Store {
         let mut actions = self.gc_keeping(kept, part);
         actions.extend(self.settle_dangling_diags_locked());
         actions.extend(self.settle_cleared_markers_locked());
+        actions.extend(self.mark_inputs_locked(part));
+        actions
+    }
+
+    // Mark the whole-file inputs that leave nothing to decide, so no session reads them.
+    // Mirrors docs/compiler/goals/reconcile-section.md#inputs-that-leave-nothing-to-decide.
+    fn mark_inputs_locked(&mut self, part: Option<&BTreeSet<String>>) -> Vec<String> {
+        let links = std::cell::OnceCell::new();
+        let linking = || links.get_or_init(|| crate::input::requirement_links(self));
+        let covers = |doc: &String| {
+            part.is_none_or(|part| part.contains(doc) || part.contains(&format!("{doc}#/")))
+        };
+        let unread = (self.docs.iter()).filter(|(doc, record)| {
+            crate::input::is_blob(self, doc, "/") && record.coverage.is_empty() && covers(doc)
+        });
+        let marks: Vec<(String, Coverage)> = unread
+            .filter_map(|(doc, _)| {
+                let mark = crate::input::only_mark(self, doc, linking)?;
+                Some((doc.clone(), mark))
+            })
+            .collect();
+        if marks.is_empty() {
+            return Vec::new();
+        }
+        self.status.generation += 1;
+        let build = format!("g{}", self.status.generation);
+        let marked: BTreeSet<String> = marks.iter().map(|(doc, _)| format!("{doc}#/")).collect();
+        self.status
+            .changes
+            .retain(|c| c.kind != CHANGE_SECTION_DIRTY || !marked.contains(&c.subject));
+        self.status
+            .failed
+            .retain(|f| !marked.contains(&f.goal.target));
+        self.status
+            .parked
+            .retain(|p| !marked.contains(&p.goal.target));
+        let mut actions = Vec::new();
+        let mut ops = Vec::new();
+        for (doc, mut mark) in marks {
+            let (state, note) = (mark.state.clone(), mark.note.clone());
+            actions.push(format!(
+                "marked {doc} {state} ({})",
+                note.as_deref().unwrap_or_default()
+            ));
+            let section = "/".to_string();
+            let op = Op::SetCoverage {
+                doc: doc.clone(),
+                section: section.clone(),
+                state,
+                note,
+            };
+            ops.push(serde_json::to_value(op).unwrap_or_default());
+            mark.claimed_by = Some(build.clone());
+            if let Some(record) = self.docs.get_mut(&doc) {
+                record.coverage.insert(section, mark);
+            }
+        }
+        let entry = self.journal_entry(&build, &Commit::store("inputs"), ops);
+        self.write_journal(&entry);
+        self.persist();
         actions
     }
 

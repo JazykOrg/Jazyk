@@ -841,7 +841,8 @@ impl SessionRunner for ScriptedRunner {
                 stopped: None,
             };
         }
-        // The serving the in-process runner opens: one batch, the build's token.
+        // The serving an external agent of the build gets: one batch, the build's token, and
+        // the instructions in the prompt.
         let server = McpServer::with_bridge(
             self.project.clone(),
             self.out.clone(),
@@ -851,6 +852,7 @@ impl SessionRunner for ScriptedRunner {
                 ephemeral: true,
                 only: Some(batch.id.clone()),
                 build_token: self.token.lock().unwrap().clone(),
+                packaged: true,
                 ..Default::default()
             },
         );
@@ -2849,4 +2851,202 @@ fn one_slot_builds_exactly_as_the_sequential_loop() {
     assert_eq!(runner.flight.lock().unwrap().most, 1);
     assert_eq!(report.sessions, plain_report.sessions);
     assert_eq!(session_batches(&project.out), session_batches(&plain.out));
+}
+
+// An agent without a round budget, which takes small batches together. No two of its
+// sessions read one document at the same time.
+struct Joining {
+    inner: ScriptedRunner,
+    slots: usize,
+    reading: Mutex<Vec<BTreeSet<String>>>,
+    // The documents that each session read, in the order the sessions started.
+    read: Mutex<Vec<BTreeSet<String>>>,
+}
+
+impl Joining {
+    fn new(project: &Project, slots: usize) -> Joining {
+        Joining {
+            inner: ScriptedRunner::new(project),
+            slots,
+            reading: Default::default(),
+            read: Default::default(),
+        }
+    }
+
+    // The documents of the sessions that read some.
+    fn sessions(&self) -> Vec<Vec<String>> {
+        let read = self.read.lock().unwrap().clone().into_iter();
+        let read = read.filter(|docs| !docs.is_empty());
+        read.map(|docs| docs.into_iter().collect()).collect()
+    }
+}
+
+impl SessionRunner for Joining {
+    fn agent_name(&self) -> String {
+        "scripted-joining".into()
+    }
+    fn set_build_token(&self, token: Option<String>) {
+        self.inner.set_build_token(token)
+    }
+    fn session_slots(&self, _batch: &BatchRun) -> (String, usize) {
+        ("scripted".into(), self.slots)
+    }
+    fn max_sessions_any(&self) -> usize {
+        self.slots
+    }
+    fn concurrent(&self) -> Option<&(dyn SessionRunner + Sync)> {
+        (self.slots > 1).then_some(self)
+    }
+    fn reads_prompt(&self) -> bool {
+        true
+    }
+    fn joins_small(&self, _batch: &BatchRun) -> bool {
+        true
+    }
+    fn run_item(&self, batch: &BatchRun, trace: &Trace) -> SessionReport {
+        // The build renders the prompt from what it holds, and the files render the same one.
+        // Mirrors docs/compiler/sessions.md#the-prompt.
+        let given = batch.prompt.as_ref().unwrap();
+        if self.slots == 1 {
+            let files = BatchRun {
+                prompt: None,
+                ..batch.clone()
+            };
+            let (project, out) = (&self.inner.project, &self.inner.out);
+            assert_eq!(*given, crate::runner::batch_prompt(project, out, &files));
+        }
+        let docs = batch.goals.iter();
+        let docs = docs.filter_map(|g| crate::board::target_doc(&g.target));
+        let docs: BTreeSet<String> = docs.collect();
+        {
+            let mut reading = self.reading.lock().unwrap();
+            let beside = reading.iter().find(|other| !other.is_disjoint(&docs));
+            assert!(beside.is_none(), "{docs:?} beside {beside:?}");
+            reading.push(docs.clone());
+            self.read.lock().unwrap().push(docs.clone());
+        }
+        if self.slots > 1 {
+            // The build has the time to start another one beside it.
+            std::thread::sleep(std::time::Duration::from_millis(300));
+        }
+        let report = self.inner.run_item(batch, trace);
+        let mut reading = self.reading.lock().unwrap();
+        let at = reading.iter().position(|other| *other == docs).unwrap();
+        reading.remove(at);
+        report
+    }
+    fn ask(&self, s: &str, u: &str, l: &str, st: &str) -> Result<String, String> {
+        self.inner.ask(s, u, l, st)
+    }
+    fn ask_traced(
+        &self,
+        s: &str,
+        u: &str,
+        l: &str,
+        st: &str,
+        t: Option<&Trace>,
+    ) -> Result<String, String> {
+        self.inner.ask_traced(s, u, l, st, t)
+    }
+}
+
+// Mirrors docs/compiler/reconciler.md#small-batches.
+#[test]
+fn a_build_reads_small_documents_in_one_session() {
+    let names = |out: &Path| -> BTreeSet<String> {
+        let entities = Store::load(out).graph.entities;
+        entities.into_values().map(|e| e.name).collect()
+    };
+    let (_a, plain) = two_roots("small-plain");
+    let (plain_report, events) = build(&plain, &ScriptedRunner::new(&plain));
+    assert_clean_build(&plain_report, &events);
+    let (_b, project) = two_roots("small-joined");
+    let runner = Joining::new(&project, 1);
+    let (report, events) = build(&project, &runner);
+    assert_clean_build(&report, &events);
+    let both = vec!["docs/catalog.md".to_string(), "docs/orders.md".to_string()];
+    assert_eq!(runner.sessions(), std::slice::from_ref(&both));
+    assert_eq!(report.sessions + 1, plain_report.sessions);
+    assert_eq!(names(&project.out), names(&plain.out));
+    // The build records what the commit opened, the same as for the separate sessions.
+    let opened = |out: &Path| -> BTreeSet<String> {
+        let entries = session_entries(out, crate::store::read_generation(out));
+        let goals = entries.into_iter().flat_map(|e| e.opened_goals);
+        goals.map(|o| o.goal).collect()
+    };
+    let (ours, theirs) = (opened(&project.out), opened(&plain.out));
+    assert!(!theirs.is_empty());
+    let kinds = |ids: &BTreeSet<String>| -> BTreeSet<String> {
+        let kind = |id: &String| crate::goals::parse_goal_id(id).unwrap().0.to_string();
+        ids.iter().map(kind).collect()
+    };
+    assert_eq!(
+        (ours.len(), kinds(&ours)),
+        (theirs.len(), kinds(&theirs)),
+        "{ours:?} {theirs:?}"
+    );
+
+    // A session that did not get there leaves each document to a session of its own.
+    let (_c, project) = two_roots("small-retry");
+    let runner = Joining::new(&project, 1);
+    runner.inner.fail_batches_of("reconcile-section", 1);
+    let (report, _) = build(&project, &runner);
+    assert!(report.converged(), "{}", report.verdict);
+    let alone = |doc: &str| vec![doc.to_string()];
+    let apart = [both, alone("docs/catalog.md"), alone("docs/orders.md")];
+    assert_eq!(runner.sessions(), apart);
+}
+
+// The files of a project that nobody links get their mark before the first session, and the log
+// stays readable. Mirrors docs/compiler/goals/reconcile-section.md#inputs-that-leave-nothing-to-decide.
+#[test]
+fn a_build_marks_the_files_that_nobody_links() {
+    let (dir, _) = two_roots("marked-files");
+    let config = dir.join(".jazyk/jazyk.toml");
+    let text = std::fs::read_to_string(&config).unwrap();
+    std::fs::write(&config, text.replace("docs/**/*.md", "docs/**/*")).unwrap();
+    for n in 0..25 {
+        let file = dir.join(format!("docs/{n:02}.mustache"));
+        std::fs::write(file, format!("Order {n}\n")).unwrap();
+    }
+    let project = Project::load(&dir);
+    let runner = Joining::new(&project, 1);
+    let (report, events) = build(&project, &runner);
+    assert_clean_build(&report, &events);
+    let pages = vec!["docs/catalog.md".to_string(), "docs/orders.md".to_string()];
+    assert_eq!(runner.sessions(), [pages]);
+    let said = |event: &TraceEvent| match event {
+        TraceEvent::Note { text, .. } if text.starts_with("sweep: marked") => Some(text.clone()),
+        _ => None,
+    };
+    let said: Vec<String> = events.iter().filter_map(said).collect();
+    assert_eq!(said.len(), 1, "{said:?}");
+    let first = "sweep: marked docs/00.mustache non-normative (no document links this file); ";
+    assert!(said[0].starts_with(first), "{said:?}");
+    assert!(said[0].ends_with("; and 5 more"), "{said:?}");
+}
+
+// Mirrors docs/compiler/reconciler.md#scheduling.
+#[test]
+fn a_joined_session_keeps_each_of_its_documents_to_itself() {
+    let (dir, _) = two_roots("small-beside");
+    // Three short sections are one batch. The last one is too long to join.
+    let long: String = (0..45)
+        .map(|n| format!("The Catalog lists Product {n}.\n"))
+        .collect();
+    let catalog = format!(
+        "# Catalog\n\nThe Catalog lists every Product.\n\n## Place\n\nA Product is in the Catalog.\n\n\
+         ## Count\n\nThe Catalog counts each Product.\n\n## List\n\n{long}"
+    );
+    std::fs::write(dir.join("docs/catalog.md"), catalog).unwrap();
+    let project = Project::load(&dir);
+    let runner = Joining::new(&project, 2);
+    let (trace, _) = capture();
+    let guard = begin_internal_build(&project, &project.out, "compile").unwrap();
+    super::compile_under(&project, &project.out, &trace, Some(2), &runner, guard);
+    let (catalog, orders) = ("docs/catalog.md".to_string(), "docs/orders.md".to_string());
+    assert_eq!(
+        runner.sessions(),
+        [vec![catalog.clone(), orders], vec![catalog]]
+    );
 }

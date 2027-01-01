@@ -27,26 +27,75 @@ const LINES: [(&str, &[&str]); 4] = [
 // How the line of a requirement or a criterion begins that needs a new quote.
 const STALE: &[&str] = &["stale req:", "stale crit:"];
 
-// Whether some goals only read sections and hold little of everything.
-pub fn is_small(store: &Store, goals: &[Goal]) -> bool {
-    goals.len() <= SMALL_BATCH_SECTIONS
-        && goals.iter().all(|goal| goal.kind == SECTION)
-        && is_short(store, goals)
-        && goals::new_sentences(store, goals).is_some_and(|n| n <= SMALL_BATCH_SENTENCES)
+// How much some goals hold that only read sections, or only place anchors, and together are
+// small. Mirrors docs/frontends/mcp.md#a-small-batch.
+#[derive(Clone, Copy)]
+pub struct Size {
+    reads: bool,
+    sections: usize,
+    sentences: usize,
+    chars: usize,
 }
 
-// Whether a conversation takes some goals in one batch, whatever documents they are about.
-// Mirrors docs/frontends/mcp.md#one-batch-for-an-edit.
-pub fn joins(store: &Store, goals: &[Goal]) -> bool {
-    match goals.iter().all(|goal| goal.kind == "place-anchors") {
-        true => is_short(store, goals),
-        false => is_small(store, goals),
+impl Size {
+    // None when they are no such goals. A build counts a whole-file input as one sentence.
+    // Mirrors docs/compiler/reconciler.md#small-batches.
+    pub fn of(store: &Store, goals: &[Goal], in_build: bool) -> Option<Size> {
+        let sizes = goals.iter().map(|goal| crate::board::estimate(store, goal));
+        let chars = sizes.sum();
+        if !goals.is_empty() && goals.iter().all(|goal| goal.kind == "place-anchors") {
+            let (reads, sections, sentences) = (false, 0, 0);
+            return Size {
+                reads,
+                sections,
+                sentences,
+                chars,
+            }
+            .if_small();
+        }
+        let size = Size {
+            reads: goals.iter().all(|goal| goal.kind == SECTION),
+            sections: goals.len(),
+            sentences: 0,
+            chars,
+        };
+        let mut size = size.if_small().filter(|size| size.reads)?;
+        let whole_file = |goal: &Goal| {
+            split_section_ref(&goal.target)
+                .is_some_and(|(doc, section)| crate::input::is_blob(store, &doc, &section))
+        };
+        for goal in goals {
+            size.sentences += match goals::news(store, goal) {
+                Some(news) => news.sentences.len(),
+                None if in_build && whole_file(goal) => 1,
+                None => return None,
+            };
+        }
+        size.if_small()
+    }
+
+    // Both together, when they still are small and one batch can hold both.
+    pub fn with(self, more: Size) -> Option<Size> {
+        let both = Size {
+            reads: self.reads,
+            sections: self.sections + more.sections,
+            sentences: self.sentences + more.sentences,
+            chars: self.chars + more.chars,
+        };
+        both.if_small().filter(|_| self.reads == more.reads)
+    }
+
+    fn if_small(self) -> Option<Size> {
+        let small = self.sections <= SMALL_BATCH_SECTIONS
+            && self.sentences <= SMALL_BATCH_SENTENCES
+            && self.chars <= SMALL_BATCH_CHARS;
+        small.then_some(self)
     }
 }
 
-fn is_short(store: &Store, goals: &[Goal]) -> bool {
-    let sizes = goals.iter().map(|goal| crate::board::estimate(store, goal));
-    sizes.sum::<usize>() <= SMALL_BATCH_CHARS
+// Whether some goals only read sections and hold little of everything.
+pub fn is_small(store: &Store, goals: &[Goal]) -> bool {
+    Size::of(store, goals, false).is_some_and(|size| size.reads)
 }
 
 // The parts of the contract that some goals need.

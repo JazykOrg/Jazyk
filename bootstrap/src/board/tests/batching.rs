@@ -741,42 +741,46 @@ fn two_documents_never_share_a_batch() {
     }
 }
 
+// Documents that were read once and edited since, so none waits for another one.
+fn edited(docs: &[(&str, String)]) -> Store {
+    let mut s = Store::default();
+    s.status.generation = 3;
+    for (doc, text) in docs {
+        let sections = crate::md::parse_sections(text);
+        let mut coverage = BTreeMap::new();
+        for (section, _) in sections.iter().filter(|(_, s)| s.kind != "code-block") {
+            let mark = Coverage {
+                state: "covered".into(),
+                note: None,
+                claimed_by: Some("g1".into()),
+            };
+            coverage.insert(section.clone(), mark);
+            let place = format!("{doc}#{section}");
+            let kind = store::CHANGE_SECTION_DIRTY;
+            record(&mut s, 2, kind, &place, "section", json!({"changed": 1}));
+        }
+        let record = DocRecord {
+            content_hash: hash_hex(text),
+            sections,
+            coverage,
+        };
+        s.docs.insert(doc.to_string(), record);
+    }
+    s
+}
+
+// A number of new sentences.
+fn shelves(n: usize) -> String {
+    (0..n)
+        .map(|i| format!("Shelf {i} holds books.\n"))
+        .collect()
+}
+
 // An agent in a conversation takes the documents of one edit in one batch while they are
 // small together. Mirrors docs/frontends/mcp.md#one-batch-for-an-edit.
 #[test]
 fn small_batches_of_a_conversation_join() {
-    // Read once and edited since, so no document waits for another one.
-    let store = |docs: &[(&str, String)]| {
-        let mut s = Store::default();
-        s.status.generation = 3;
-        for (doc, text) in docs {
-            let sections = crate::md::parse_sections(text);
-            let mut coverage = BTreeMap::new();
-            for (section, _) in sections.iter().filter(|(_, s)| s.kind != "code-block") {
-                let mark = Coverage {
-                    state: "covered".into(),
-                    note: None,
-                    claimed_by: Some("g1".into()),
-                };
-                coverage.insert(section.clone(), mark);
-                let place = format!("{doc}#{section}");
-                let kind = store::CHANGE_SECTION_DIRTY;
-                record(&mut s, 2, kind, &place, "section", json!({"changed": 1}));
-            }
-            let record = DocRecord {
-                content_hash: hash_hex(text),
-                sections,
-                coverage,
-            };
-            s.docs.insert(doc.to_string(), record);
-        }
-        s
-    };
-    let page = |n: usize| {
-        (0..n)
-            .map(|i| format!("Shelf {i} holds books.\n"))
-            .collect::<String>()
-    };
+    let store = edited;
     let joined = |s: &Store, held: &[&str]| {
         let mut b = derive(s);
         let apart: Vec<String> = b.batches.iter().map(|b| b.id.clone()).collect();
@@ -787,7 +791,7 @@ fn small_batches_of_a_conversation_join() {
     let docs = |sizes: &[usize]| -> Vec<(&'static str, String)> {
         let names = ["a.md", "b.md", "c.md"].into_iter().zip(sizes);
         names
-            .map(|(doc, n)| (doc, format!("# T\n\n{}", page(*n))))
+            .map(|(doc, n)| (doc, format!("# T\n\n{}", shelves(*n))))
             .collect()
     };
     // The first batch keeps its id and says what it holds.
@@ -832,6 +836,76 @@ fn small_batches_of_a_conversation_join() {
     let long = format!("# T\n\n{} ends.\n", "a word ".repeat(1_700));
     let (_, batches, _) = joined(&store(&[("a.md", long.clone()), ("b.md", long)]), &[]);
     assert_eq!(batches.len(), 2);
+}
+
+// A session of a build takes along every batch that still fits, and a whole file counts as one
+// sentence. Mirrors docs/compiler/reconciler.md#small-batches.
+#[test]
+fn a_build_joins_every_batch_that_still_fits() {
+    let page = |n: usize| format!("# T\n\n{}", shelves(n));
+    let pages = [("a.md", 12), ("b.md", 40), ("c.md", 13), ("d.md", 14)];
+    let pages = pages.map(|(doc, n)| (doc, page(n)));
+    let mut s = edited(&pages);
+    // A page that is read links a file, and no requirement quotes the link.
+    let read = edited(&[("read.md", page(1))]).docs.remove("read.md");
+    s.docs.insert("read.md".into(), read.unwrap());
+    let references = json!({"references": [{"doc": "read.md", "section": "/t"}]});
+    let file = crate::model::Section {
+        title: "x.json".into(),
+        kind: "blob".into(),
+        order: 0,
+        parent: None,
+        raw: references.to_string(),
+        hash: "x".into(),
+        lines: [0, 0],
+        reflected: None,
+    };
+    let file = DocRecord {
+        content_hash: "x".into(),
+        sections: BTreeMap::from([("/".into(), file)]),
+        coverage: BTreeMap::new(),
+    };
+    s.docs.insert("x.json".into(), file);
+    let kind = store::CHANGE_SECTION_DIRTY;
+    record(
+        &mut s,
+        1,
+        kind,
+        "x.json#/",
+        "section",
+        json!({"changed": 1}),
+    );
+
+    let mut b = derive(&s);
+    let docs = |batches: &[Batch]| -> Vec<String> {
+        let names = batches.iter().map(|b| b.locality.replace("doc ", ""));
+        names.collect()
+    };
+    assert_eq!(docs(&b.batches), ["a.md", "b.md", "c.md", "d.md", "x.json"]);
+    let join = |b: &Board, from: usize, in_build: bool, apart: &str| {
+        let (first, others) = b.batches[from..].split_first().unwrap();
+        let apart = |batch: &Batch| docs(std::slice::from_ref(batch)) == [apart];
+        let (joined, left) = b.joined(&s, first, others.to_vec(), in_build, &apart);
+        assert_eq!((&joined.id, joined.tier), (&first.id, first.tier));
+        let goals = left.iter().chain([&joined]).map(|batch| batch.goals.len());
+        assert_eq!(goals.sum::<usize>(), b.batches[from..].len());
+        (docs(&[joined]).remove(0), docs(&left))
+    };
+    let left = |names: &[&str]| -> Vec<String> { names.iter().map(|n| n.to_string()).collect() };
+    let all = ("a.md, c.md, d.md, x.json".to_string(), left(&["b.md"]));
+    assert_eq!(join(&b, 0, true, ""), all);
+    // A conversation opens a whole file in a batch of its own.
+    let all = ("a.md, c.md, d.md".to_string(), left(&["b.md", "x.json"]));
+    assert_eq!(join(&b, 0, false, ""), all);
+    // One that has to stay apart does not join, and takes nothing along.
+    let others = ("a.md, d.md, x.json".to_string(), left(&["b.md", "c.md"]));
+    assert_eq!(join(&b, 0, true, "c.md"), others);
+    let alone = ("c.md".to_string(), left(&["d.md", "x.json"]));
+    assert_eq!(join(&b, 2, true, "c.md"), alone);
+    // One session has one executor.
+    b.batches[3].executor = Some("other".into());
+    let same = ("a.md, c.md, x.json".to_string(), left(&["b.md", "d.md"]));
+    assert_eq!(join(&b, 0, true, ""), same);
 }
 
 #[test]

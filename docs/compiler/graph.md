@@ -958,6 +958,7 @@ The entry kinds:
   The move of a whole section names the two sections, and the move of one sentence names its
   `anchor` too.
 - `gc`: the [sweep](#the-sweep)'s deletions and dissolutions, when it did either.
+- `inputs`: the marks the [sweep](#the-sweep) gave to opaque inputs, one mutation per file.
 - `settle-diagnostics`: diagnostics the store resolved because their subjects are gone.
 - `checks`: the deterministic checks' findings and the diagnostics they settled, once
   per check run, under a generation of its own ([checks](./compilation.md#checks)).
@@ -1020,9 +1021,10 @@ decree, a dual write, a ratification, an answer, a triage, a check run. It runs 
 the commit's lock, after the commit's own entry, and a build runs it once more after
 alignment, since the `edit` and `align` entries are no changeset. What it did lands as
 entries of its own (`gc` for deletions and dissolutions, `settle-diagnostics` for the
-settles below), each a generation; a sweep with nothing to do writes nothing. The
+settles below, `inputs` for marks), each a generation; a sweep with nothing to do writes nothing. The
 commit's reply lists the sweep's actions, so a serving or a frontend can say what a
-commit swept. Nothing waits for the next build: the graph is honest between builds. The sweep
+commit swept. A build names the first twenty in its log and counts the others, which are in the
+journal. Nothing waits for the next build: the graph is honest between builds. The sweep
 of a commit that [takes in a part](#the-sections-a-commit-takes-in) covers the facts of the
 sections it is about, and leaves the others to the commit that takes them in. A write about no
 text, e.g. a question, sweeps none of them.
@@ -1072,6 +1074,9 @@ text, e.g. a question, sweeps none of them.
   derivation computes, and the verdict counts it
   ([convergence](./compilation.md#convergence)). The settle is journaled as
   `settle-diagnostics`.
+- An opaque input without a mark gets one when it
+  [leaves nothing to decide](./goals/reconcile-section.md#inputs-that-leave-nothing-to-decide).
+  Its change record goes with that, and so does an earlier failure to reconcile it.
 
 Deletion runs the edit paths in reverse: dead prose kills quotes, which kills quoted
 facts, which opens `retrace` on the views and instances that referenced them; derived
@@ -1224,7 +1229,7 @@ previous nodes stay under `local/undo/` for [`revert`](./follow-ups.md#undo). So
 [compile](./trace.md#compiling-the-change) that a reply names. `BOARD_CHARS` is 100000, the
 characters of the goals a whole board lists. `OPENED_IN_REPLY` is 5, the opened goals a `done`
 reply names one by one ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
-A [small batch](../frontends/mcp.md#a-small-batch) of a conversation holds at most
+A [small batch](../frontends/mcp.md#a-small-batch) holds at most
 `SMALL_BATCH_SENTENCES` (40) new sentences, `SMALL_BATCH_SECTIONS` (12) sections, and
 `SMALL_BATCH_CHARS` (24000) characters. `READ_ALONG_SENTENCES` is 5, the other unread sentences up
 to which a change reads a section whole instead of

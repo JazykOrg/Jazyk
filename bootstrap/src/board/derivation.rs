@@ -214,7 +214,7 @@ struct GoalList {
 
 impl GoalList {
     // The goals of the kinds somebody asks for.
-    fn derive(store: &Store, gen: &GenSettings, wanted: fn(&str) -> bool) -> GoalList {
+    fn derive(store: &Store, gen: &GenSettings, wanted: impl Fn(&str) -> bool) -> GoalList {
         // The pair plan is computed once: its open goals stand in for the kind's
         // derivation, its waiting pairs ride on the board.
         let pairs = match wanted("rejudge-pair") {
@@ -429,13 +429,25 @@ impl Board {
     // Derive the board from a store synced against the documents. Every process
     // computes the same board from the same disk state.
     pub fn derive(store: &Store, proj: &Project, control: &Control) -> Board {
-        Self::derive_inner(store, proj, control, true)
+        Self::derive_inner(store, proj, control, |_| true, true)
+    }
+
+    // The goals of some kinds with the state they have on the whole board. What each of them
+    // waits for, and the batches, are not on it.
+    // Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
+    pub(crate) fn derive_kinds(
+        store: &Store,
+        proj: &Project,
+        control: &Control,
+        kinds: &BTreeSet<&str>,
+    ) -> Board {
+        Self::derive_inner(store, proj, control, |kind| kinds.contains(kind), false)
     }
 
     // Exact selection uses readiness and packs only its own pairs. Lease and open
     // work discovery serve display and batch numbering, and can sweep stale leases.
     pub(crate) fn derive_for_selection(store: &Store, proj: &Project, control: &Control) -> Board {
-        Self::derive_inner(store, proj, control, false)
+        Self::derive_inner(store, proj, control, |_| true, false)
     }
 
     // The goals that read the graph alone, for counting the compiler's work. Neither the
@@ -450,6 +462,7 @@ impl Board {
         store: &Store,
         proj: &Project,
         control: &Control,
+        wanted: impl Fn(&str) -> bool,
         discover_open: bool,
     ) -> Board {
         // The per-goal scans answer from indices built once for this derivation.
@@ -464,7 +477,7 @@ impl Board {
             parked_reasons,
             reopened,
             dropped_failed,
-        } = GoalList::derive(store, &gen, |_| true);
+        } = GoalList::derive(store, &gen, wanted);
 
         // Manual-mode gating first: a gated goal is blocked on a release, not open,
         // so it neither schedules nor holds a cone.

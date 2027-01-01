@@ -161,6 +161,7 @@ impl ProjectBlock {
     // Derives every goal kind once. A caller holding a derived board passes its goals
     // to `from_goals` instead of deriving the board a second time.
     pub fn compute(store: &Store, batch: &[Goal], mode: &str) -> ProjectBlock {
+        let _scope = crate::store::ReadScope::within(store);
         let gs = crate::gen::GenSettings::from_out(&store.out);
         let derived: Vec<Goal> = goals::REGISTRY
             .iter()

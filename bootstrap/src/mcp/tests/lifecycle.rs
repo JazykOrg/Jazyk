@@ -3810,11 +3810,17 @@ fn crash_mid_session_leaves_a_resumable_changeset_on_disk() {
 }
 
 // The session of a build works on the goals that the build registered, whatever the number of
-// its batch means on a later board, and goes on with what a checkpoint left of them.
+// its batch means on a later board, and goes on with what a checkpoint left of them. One that
+// got its prompt before derives a part of the board, and does the same.
 // Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
 #[test]
 fn a_build_session_keeps_its_batch_until_nothing_is_left() {
-    let dir = bare_dir("scoped-checkpoint");
+    a_build_session_keeps_its_batch(false);
+    a_build_session_keeps_its_batch(true);
+}
+
+fn a_build_session_keeps_its_batch(packaged: bool) {
+    let dir = bare_dir(&format!("scoped-checkpoint-{packaged}"));
     let text = "# Intro\n\nFirst note.\n\n## Middle\n\nSecond note.\n\n## Last\n\nThird note.\n";
     crate::vfs::write(dir.join("docs/a.md"), "# Other\n\nOther note.\n").unwrap();
     crate::vfs::write(dir.join("docs/b.md"), text).unwrap();
@@ -3834,6 +3840,7 @@ fn a_build_session_keeps_its_batch_until_nothing_is_left() {
         let flags = BridgeFlags {
             only: Some(number.clone()),
             build_token: token.map(String::from),
+            packaged,
             ..BridgeFlags::default()
         };
         let modes = vec!["compile".to_string()];
@@ -3912,6 +3919,71 @@ fn a_build_session_keeps_its_batch_until_nothing_is_left() {
     let next = done["next"].as_str().unwrap();
     assert!(next.contains("session is complete"), "{done}");
     crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+// The build derives the board after a session and records what the commit opened, so the reply
+// of `done` says none of it. Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
+#[test]
+fn the_session_of_a_build_hears_of_its_commit_alone() {
+    let reads = |token: Option<&str>| {
+        let dir = bare_dir(&format!("commit-alone-{}", token.unwrap_or("none")));
+        crate::vfs::write(
+            dir.join("docs/a.md"),
+            "# Desk\n\nThe Clerk files the Report.\n",
+        )
+        .unwrap();
+        let workspace = crate::document_sets::Workspace::load(&dir).unwrap();
+        let project = workspace.resolve(Some("ds_main")).unwrap();
+        let out = project.out.clone();
+        crate::board::tests::control_auto().save(&out);
+        let goal = "g:reconcile-section:docs/a.md#/desk".to_string();
+        let worker = token.unwrap_or("build-0");
+        crate::control::claim_goals(&out, "b1-1", worker, std::slice::from_ref(&goal)).unwrap();
+        let flags = BridgeFlags {
+            only: Some("b1-1".into()),
+            build_token: token.map(String::from),
+            packaged: true,
+            ..BridgeFlags::default()
+        };
+        let modes = vec!["compile".to_string()];
+        let server = McpServer::with_bridge(project.clone(), out.clone(), modes, true, flags);
+        let call = |name: &str, args: Value| -> Value {
+            let params = json!({"name": name, "arguments": args});
+            let reply = server.handle("tools/call", &params).unwrap();
+            serde_json::from_str(reply["content"][0]["text"].as_str().unwrap()).unwrap()
+        };
+        let opened = call("begin_goals", json!({}));
+        assert_eq!(opened["batch"], "b1-1", "{opened}");
+        let quote = "The Clerk files the Report.";
+        let done = call(
+            "done",
+            json!({"summary": "read it", "edits": [{
+                "section": "docs/a.md#/desk",
+                "entities": [{"name": "Clerk"}, {"name": "Report"}],
+                "requirements": [{"statement": quote, "quote": quote, "entities": ["Clerk", "Report"]}],
+                "coverage": "covered",
+                "justification": "The one sentence of the section is a requirement.",
+            }]}),
+        );
+        assert_eq!(done["committed"], true, "{done}");
+        let committed = crate::store::read_generation(&out);
+        let entries = crate::goals::read_journal_range(&out, 0, committed);
+        let session = entries.into_iter().find(|e| e.kind == "session").unwrap();
+        assert_eq!(session.resolved_goals.len(), 1);
+        crate::vfs::remove_dir_all(dir).unwrap();
+        (done, session.opened_goals.len())
+    };
+    let tells = |done: &Value| ["opened", "openedByKind"].map(|key| !done[key].is_null());
+    let (done, recorded) = reads(None);
+    assert!(tells(&done).contains(&true), "{done}");
+    assert!(recorded > 0);
+    let (done, recorded) = reads(Some("build-1"));
+    assert!(!tells(&done).contains(&true), "{done}");
+    assert_eq!(recorded, 0);
+    assert!(done["verdict"].is_null(), "{done}");
+    let note = done["next"]["note"].as_str().unwrap();
+    assert!(note.contains("session is complete"), "{note}");
+    assert_eq!(done["next"].as_object().unwrap().len(), 1, "{done}");
 }
 
 #[test]

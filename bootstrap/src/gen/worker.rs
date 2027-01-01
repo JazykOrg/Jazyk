@@ -457,6 +457,7 @@ pub(super) async fn gen_session(
         let batch = crate::runner::BatchRun {
             id: format!("g:generate:{root}"),
             executor: None,
+            prompt: None,
             goals: ids
                 .iter()
                 .map(|id| crate::model::Goal {

@@ -631,7 +631,9 @@ impl McpServer {
             let mut control = crate::control::Control::load(&project, &self.out);
             let named = wanted_goals.iter().chain(&self.bridge.only);
             control.named.extend(named.cloned());
-            let board = crate::board::Board::derive(&store, &project, &control);
+            let given = self.given_board(&store, &project, &control);
+            let board =
+                given.unwrap_or_else(|| crate::board::Board::derive(&store, &project, &control));
             super::review_scope::ReviewSnapshot {
                 pending_docs: (store.status.generation != committed).then_some((committed, parsed)),
                 store,
@@ -1183,6 +1185,10 @@ impl McpServer {
             *self.finished.lock().unwrap() = Some(batch_id);
         }
         drop(open);
+        if self.ends_for_a_build(&o) {
+            reply["next"] = json!({"note": SERVING.get("session-over")});
+            return reply;
+        }
         // The consumer that reads the last changed section, or empties the board of
         // mandatory work, runs the deterministic tail; optional goals stand aside, as
         // blocked ones do. A build runs the tail of its own sessions.
@@ -1472,6 +1478,39 @@ impl McpServer {
         named.min_by_key(|l| l.worker != worker).map(|l| l.goals)
     }
 
+    // Whether this session only does graph work that a build gave it. The build derives the
+    // board before the session and after it.
+    // Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
+    fn works_for_a_build<'a>(&self, goals: impl IntoIterator<Item = &'a String>) -> bool {
+        let of_graph = |id: &String| {
+            crate::goals::parse_goal_id(id)
+                .is_some_and(|(kind, _)| !crate::board::LEDGER_KINDS.contains(&kind))
+        };
+        self.bridge.packaged
+            && self.bridge.only.is_some()
+            && self.bridge.build_token.is_some()
+            && goals.into_iter().all(of_graph)
+    }
+
+    // The board of the goals that a build gave this session, while one of them is open.
+    fn given_board(
+        &self,
+        store: &Store,
+        project: &crate::project::Project,
+        control: &crate::control::Control,
+    ) -> Option<crate::board::Board> {
+        let given = self.registered_goals()?;
+        if !self.works_for_a_build(&given) {
+            return None;
+        }
+        let kinds = given
+            .iter()
+            .filter_map(|id| crate::goals::parse_goal_id(id));
+        let kinds: BTreeSet<&str> = kinds.map(|(kind, _)| kind).collect();
+        let board = crate::board::Board::derive_kinds(store, project, control, &kinds);
+        self.own_batch(&given, &board, project).map(|_| board)
+    }
+
     // The ones of them that are still open, under the number of that batch.
     fn own_batch(
         &self,
@@ -1500,6 +1539,11 @@ impl McpServer {
     fn leaves_a_rest(&self, o: &OpenBatch) -> bool {
         let unfinished = || !o.session.unfinished_goals().is_empty();
         self.bridge.only.is_some() && o.session.checkpoint && unfinished()
+    }
+
+    // Whether a commit ends the session of a build, which records the goals that it opened.
+    fn ends_for_a_build(&self, o: &OpenBatch) -> bool {
+        self.works_for_a_build(o.goals.iter().map(|g| &g.id)) && !self.leaves_a_rest(o)
     }
 
     // What the last commit left of the one batch that this session works on.
@@ -1795,6 +1839,9 @@ impl McpServer {
         if let Some(beside) = &beside {
             beside.tell(&s, &mut reply);
         }
+        if self.ends_for_a_build(o) {
+            return reply;
+        }
         let post_commit = crate::sys::CheckpointTrace::phase("post_commit_board");
         let project = self.current_project();
         // `done` holds the batch it commits, and its goals are no longer held.
@@ -1831,8 +1878,10 @@ impl McpServer {
             let count = proposed.to_string();
             reply["ratificationNote"] = json!(SERVING.fill("derived-wait", &[("count", &count)]));
         }
+        // A build records what its sessions opened, and they know a part of the board alone.
+        let for_a_build = self.works_for_a_build(o.goals.iter().map(|g| &g.id));
         let new: Vec<&Goal> = (board.open_goals().into_iter())
-            .filter(|g| !o.known_open.contains(&g.id))
+            .filter(|g| !for_a_build && !o.known_open.contains(&g.id))
             .collect();
         // A conversation reads the ones it goes on with. The journal keeps them all.
         // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.

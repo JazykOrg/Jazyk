@@ -742,6 +742,7 @@ fn owned_generation_carries_each_contract_once_through_the_inprocess_harness() {
             .cloned()
             .collect(),
         executor: scheduled.executor.clone(),
+        prompt: None,
     };
     assert!(
         batch.id.starts_with('b'),

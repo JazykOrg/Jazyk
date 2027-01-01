@@ -33,7 +33,10 @@ including whole-file envelopes for opaque inputs.
 - `reconcile-section` compiles the whole blob. The model decides its role from the
   referring documents and existing facts. A covered mark names requirements that
   reference the input. An input with no stated obligation may be non-normative
-  with a specific justification. An unknown format alone is not a warning.
+  with a specific justification. An unknown format alone is not a warning. The harness
+  marks a file that
+  [leaves nothing to decide](./goals/reconcile-section.md#inputs-that-leave-nothing-to-decide)
+  without a model.
 - Byte changes reopen compilation. Changes to a referring section also reopen
   blob compilation. The blob follows its referring documents in ingest order.
   Unchanged inputs derive no new work. Selected input bytes participate in compile

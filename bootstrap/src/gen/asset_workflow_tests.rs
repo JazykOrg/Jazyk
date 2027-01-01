@@ -205,7 +205,7 @@ fn footer_row(files: &Snapshot) -> Value {
     serde_json::to_value(&Ledger::load(&project().out).entities["footer"]).unwrap()
 }
 
-fn workflow(files: Snapshot, execution: &Execution, compile_sessions: u64) -> (Value, Snapshot) {
+fn workflow(files: Snapshot, execution: &Execution) -> (Value, Snapshot) {
     let mut workspace = crate::hosted::Workspace::new(files).unwrap();
     let reply = workspace
         .request(
@@ -220,8 +220,9 @@ fn workflow(files: Snapshot, execution: &Execution, compile_sessions: u64) -> (V
     let result: Value = serde_json::from_slice(&reply.body).unwrap();
     assert_eq!(reply.status, 200, "{result}");
     assert_eq!(result["report"]["state"], "done", "{result}");
+    // The requirement quotes the link to the logo, so its compile has nothing to decide.
     assert_eq!(
-        result["report"]["steps"][0]["result"]["sessions"], compile_sessions,
+        result["report"]["steps"][0]["result"]["sessions"], 0,
         "{result}"
     );
     (result, workspace.snapshot())
@@ -273,9 +274,6 @@ fn logo_model(expected: &'static str) -> (Execution, Arc<AtomicUsize>) {
         transport_async: Some(Arc::new(move |body| {
             let request: Value = serde_json::from_str(&body).unwrap();
             seen.fetch_add(1, Ordering::SeqCst);
-            if let Some(reply) = crate::input::scripted_blob_reply(&request, Some("req:site")) {
-                return Box::pin(async move { Ok(reply.to_string()) });
-            }
             let round = generation_round.fetch_add(1, Ordering::SeqCst) + 1;
             let (tool, args) = match round {
                 1 => ("begin_generation", json!({"entity":"ent:site"})),
@@ -346,9 +344,9 @@ fn uploaded_logo_survives_real_gdk_workflow_noop_and_same_path_replacement() {
     assert_ne!(package(&changed)["factHash"], original_hash);
     assert_eq!(pending_ids(&changed), ["ent:site"]);
     let (execution, calls) = logo_model(SVG_A);
-    let (report, generated) = workflow(changed, &execution, 1);
+    let (report, generated) = workflow(changed, &execution);
     assert_eq!(report["report"]["steps"][1]["result"]["regenerated"], 1);
-    assert_eq!(calls.load(Ordering::SeqCst), 7);
+    assert_eq!(calls.load(Ordering::SeqCst), 6);
     assert_eq!(generated["src/logo.svg"], SVG_A.as_bytes());
     assert_eq!(generated["docs/assets/logo.svg"], SVG_A.as_bytes());
     assert!(String::from_utf8_lossy(&generated["src/site.html"]).contains("src=\"logo.svg\""));
@@ -365,7 +363,7 @@ fn uploaded_logo_survives_real_gdk_workflow_noop_and_same_path_replacement() {
         })),
         ..Default::default()
     };
-    let (report, unchanged) = workflow(generated.clone(), &noop, 0);
+    let (report, unchanged) = workflow(generated.clone(), &noop);
     assert_eq!(report["report"]["steps"][1]["result"]["regenerated"], 0);
     assert_eq!(no_calls.load(Ordering::SeqCst), 0);
     assert_eq!(unchanged["src/logo.svg"], SVG_A.as_bytes());
@@ -378,9 +376,9 @@ fn uploaded_logo_survives_real_gdk_workflow_noop_and_same_path_replacement() {
     );
     assert_eq!(pending_ids(&replaced), ["ent:site"]);
     let (execution, calls) = logo_model(SVG_B);
-    let (report, final_files) = workflow(replaced, &execution, 1);
+    let (report, final_files) = workflow(replaced, &execution);
     assert_eq!(report["report"]["steps"][1]["result"]["regenerated"], 1);
-    assert_eq!(calls.load(Ordering::SeqCst), 7);
+    assert_eq!(calls.load(Ordering::SeqCst), 6);
     assert_eq!(final_files["src/logo.svg"], SVG_B.as_bytes());
     assert_eq!(final_files["src/footer.html"], original["src/footer.html"]);
     assert_eq!(footer_row(&final_files), footer);

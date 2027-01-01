@@ -176,8 +176,8 @@ pub const GRAPH_FINISH_REMINDERS: u32 = 3;
 pub const GOAL_ATTEMPTS: u32 = 4;
 pub const ROUNDS_PER_SECTION: u32 = 8;
 pub const SKILLS_PER_SESSION: usize = 9;
-// What a small batch of a conversation holds at most: sentences the graph lacks, sections,
-// and characters of its goals. Mirrors docs/frontends/mcp.md#a-small-batch.
+// What a small batch holds at most: sentences the graph lacks, sections, and characters of
+// its goals. Mirrors docs/frontends/mcp.md#a-small-batch.
 pub const SMALL_BATCH_SENTENCES: usize = 40;
 pub const SMALL_BATCH_SECTIONS: usize = 12;
 pub const SMALL_BATCH_CHARS: usize = 24_000;

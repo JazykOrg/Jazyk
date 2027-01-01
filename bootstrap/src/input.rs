@@ -279,13 +279,56 @@ pub fn is_blob(store: &crate::store::Store, doc: &str, section: &str) -> bool {
 }
 
 pub fn referring_documents(section: &Section) -> BTreeSet<String> {
-    serde_json::from_str::<Value>(&section.raw)
-        .ok()
-        .and_then(|v| v["references"].as_array().cloned())
-        .unwrap_or_default()
-        .iter()
-        .filter_map(|r| r["doc"].as_str().map(String::from))
+    let referring = referring_sections(section).into_iter();
+    referring.map(|(doc, _)| doc).collect()
+}
+
+// The sections that link a whole-file input, as references.
+fn referring_sections(section: &Section) -> Vec<(String, String)> {
+    let envelope = serde_json::from_str::<Value>(&section.raw).unwrap_or_default();
+    let references = envelope["references"].as_array().into_iter().flatten();
+    let section = |r: &Value| r["section"].as_str().unwrap_or_default().to_string();
+    references
+        .filter_map(|r| Some((r["doc"].as_str()?.to_string(), section(r))))
         .collect()
+}
+
+// The mark of a whole-file input when the gate leaves it only one. `links` are the
+// requirements that quote a link to an input.
+// Mirrors docs/compiler/goals/reconcile-section.md#inputs-that-leave-nothing-to-decide.
+pub(crate) fn only_mark<'a>(
+    store: &crate::store::Store,
+    doc: &str,
+    links: impl FnOnce() -> &'a BTreeMap<String, BTreeSet<String>>,
+) -> Option<crate::model::Coverage> {
+    let section = store.docs.get(doc)?.sections.get("/")?;
+    if section.kind != "blob" || md::supported_format(std::path::Path::new(doc)) {
+        return None;
+    }
+    let referring = referring_sections(section);
+    let is_read = |(doc, section): &(String, String)| {
+        let record = store.docs.get(doc);
+        record.is_some_and(|record| record.coverage.contains_key(section))
+    };
+    if !referring.iter().all(is_read) {
+        return None;
+    }
+    let quoted = links().get(doc).filter(|ids| !ids.is_empty());
+    let (state, note) = match quoted {
+        // The quote of a requirement that no section holds any more says nothing.
+        Some(_) if referring.is_empty() => return None,
+        Some(ids) => {
+            let ids: Vec<&str> = ids.iter().map(String::as_str).collect();
+            ("covered", format!("quoted by {}", ids.join(", ")))
+        }
+        None if referring.is_empty() => ("non-normative", "no document links this file".into()),
+        None => return None,
+    };
+    Some(crate::model::Coverage {
+        state: state.into(),
+        note: Some(note),
+        claimed_by: None,
+    })
 }
 
 // The requirements whose quotes link an input, by the input's path. Reading the documents
@@ -416,6 +459,12 @@ mod tests {
         };
         store.sync_docs(&crate::reconcile::parse_all(project).0);
         store
+    }
+    // What a session still has to read.
+    fn reads(store: &Store) -> Vec<String> {
+        let gen = crate::gen::GenSettings::resolve(&project());
+        let goals = crate::goals::ReconcileSection.derive_goals(store, &gen);
+        goals.into_iter().map(|g| g.target).collect()
     }
     fn link(store: &mut Store) {
         store.graph.entities.insert(
@@ -578,10 +627,10 @@ mod tests {
         assert_ne!(before["logo.svg"], after["logo.svg"]);
         assert_eq!(before["photo.png"], after["photo.png"]);
         store.sync_docs(&crate::reconcile::parse_all(&project).0);
-        let goals = crate::goals::ReconcileSection
-            .derive_goals(&store, &crate::gen::GenSettings::resolve(&project));
-        assert!(goals.iter().any(|g| g.target == "logo.svg#/"));
-        assert!(!goals.iter().any(|g| g.target == "photo.png#/"));
+        assert!(store.docs["logo.svg"].coverage.is_empty());
+        assert!(!store.docs["photo.png"].coverage.is_empty());
+        // What its requirement says still holds, so the new bytes need no session.
+        assert!(reads(&store).is_empty());
         let before = after;
         crate::vfs::write(
             project.root.join("main.md"),
@@ -591,10 +640,119 @@ mod tests {
         let after = crate::control::current_doc_hashes(&project);
         assert_ne!(before["logo.svg"], after["logo.svg"]);
         assert_eq!(before["photo.png"], after["photo.png"]);
+        store.sync_docs(&crate::reconcile::parse_all(&project).0);
+        assert_eq!(reads(&store), ["logo.svg#/", "main.md#/site"]);
         crate::vfs::write(project.root.join("main.md"), "# Site\nNo reference.\n").unwrap();
         let parsed = crate::reconcile::parse_all(&project).0;
         assert!(referring_documents(&parsed["logo.svg"].1["/"]).is_empty());
     }
+
+    // The gate leaves most inputs one mark, and the sweep sets it.
+    // Mirrors docs/compiler/goals/reconcile-section.md#inputs-that-leave-nothing-to-decide.
+    #[test]
+    fn an_input_that_leaves_nothing_to_decide_needs_no_session() {
+        let _scope = crate::vfs::Scope::enter(&fixture());
+        let project = project();
+        let mut store = store(&project);
+        let mark = |store: &Store, doc: &str| {
+            let mark = store.docs[doc].coverage.get("/").cloned();
+            mark.map(|mark| (mark.state, mark.note.unwrap()))
+        };
+        // Nobody links the photo. What the document says about the logo is still to be read.
+        assert_eq!(reads(&store), ["logo.svg#/", "main.md#/site"]);
+        store.status.failed.push(crate::model::FailedGoal {
+            goal: crate::model::Goal {
+                id: "g:reconcile-section:photo.png#/".into(),
+                kind: "reconcile-section".into(),
+                target: "photo.png#/".into(),
+                ..Default::default()
+            },
+            reason: "no requirement covers it".into(),
+        });
+        let generation = store.status.generation;
+        let swept = store.sweep();
+        assert_eq!(
+            swept,
+            ["marked photo.png non-normative (no document links this file)"]
+        );
+        let none = "no document links this file".to_string();
+        assert_eq!(
+            mark(&store, "photo.png"),
+            Some(("non-normative".into(), none))
+        );
+        assert_eq!(mark(&store, "logo.svg"), None);
+        assert!(store.status.failed.is_empty());
+        let about = |c: &&crate::model::ChangeRecord| c.subject == "photo.png#/";
+        assert_eq!(store.status.changes.iter().filter(about).count(), 0);
+        assert_eq!(store.status.generation, generation + 1);
+        let file = crate::layout::journal_file(&store.out, generation + 1);
+        let entry = crate::goals::read_journal_entry(&file, generation + 1).unwrap();
+        assert_eq!((entry.kind.as_str(), entry.mutations.len()), ("inputs", 1));
+        assert_eq!(entry.mutations[0]["op"], "set_coverage");
+        assert!(Store::load(&store.out).docs["photo.png"]
+            .coverage
+            .contains_key("/"));
+        assert!(store.sweep().is_empty(), "nothing is left to mark");
+
+        // A link that no requirement quotes can state something, so a session decides.
+        let read = Coverage {
+            state: "covered".into(),
+            note: None,
+            claimed_by: None,
+        };
+        let page = store.docs.get_mut("main.md").unwrap();
+        page.coverage.insert("/site".into(), read);
+        store.status.changes.clear();
+        assert_eq!(reads(&store), ["logo.svg#/"]);
+        assert!(store.sweep().is_empty());
+        link(&mut store);
+        assert!(reads(&store).is_empty());
+        assert_eq!(
+            store.sweep(),
+            ["marked logo.svg covered (quoted by req:logo)"]
+        );
+        // It is a mark that a session could have set.
+        let (state, note) = mark(&store, "logo.svg").unwrap();
+        let set = Op::SetCoverage {
+            doc: "logo.svg".into(),
+            section: "/".into(),
+            state,
+            note: Some(note),
+        };
+        let gates = crate::goals::ReconcileSection.gates(&store, &[set]);
+        assert!(gates.is_empty(), "{gates:?}");
+
+        // A quote that its document no longer has says nothing about the file.
+        let mut lost = store.clone();
+        lost.docs.get_mut("logo.svg").unwrap().coverage.clear();
+        let envelope = lost.docs.get_mut("logo.svg").unwrap().sections.get_mut("/");
+        envelope.unwrap().raw = json!({"references": []}).to_string();
+        assert_eq!(reads(&lost), ["logo.svg#/"]);
+    }
+
+    // A format with a handler can be read as a document instead.
+    #[test]
+    fn an_asset_that_can_be_read_keeps_its_session() {
+        let mut files = fixture();
+        files.insert("notes.md".into(), b"# Notes\n\nRaw notes.\n".to_vec());
+        let _scope = crate::vfs::Scope::enter(&files);
+        let project = project();
+        let mut store = store(&project);
+        let bytes = crate::vfs::read(project.root.join("notes.md")).unwrap();
+        let decision = crate::model::InputDecision {
+            mode: "asset".into(),
+            sha256: crate::task_runtime::digest(&bytes),
+            reason: "An attachment.".into(),
+        };
+        store.decisions.inputs.insert("notes.md".into(), decision);
+        store.save_for_test();
+        store.sync_docs(&crate::reconcile::parse_all(&project).0);
+        assert!(is_blob(&store, "notes.md", "/"));
+        store.sweep();
+        assert!(store.docs["notes.md"].coverage.is_empty());
+        assert!(reads(&store).contains(&"notes.md#/".to_string()));
+    }
+
     #[test]
     fn covered_blob_requires_real_external_requirement_and_cannot_be_dismissed() {
         let _scope = crate::vfs::Scope::enter(&fixture());
@@ -851,9 +1009,9 @@ mod session_tests {
     }
 }
 
-// Shared scripted-provider fixture: exercise actual blob sessions before generation.
+// Scripted-provider fixture: exercise an actual blob session before generation.
 #[cfg(test)]
-pub(crate) fn scripted_blob_reply(request: &Value, requirement: Option<&str>) -> Option<Value> {
+pub(crate) fn scripted_blob_reply(request: &Value) -> Option<Value> {
     let payload = request["messages"]
         .as_array()?
         .iter()
@@ -869,16 +1027,16 @@ pub(crate) fn scripted_blob_reply(request: &Value, requirement: Option<&str>) ->
     {
         return None;
     }
-    let note = requirement
-        .map(|id| {
-            format!(
-                "{id} identifies the supplied logo; preserve its exact bytes in the deliverable."
+    let note = "No referring document or requirement assigns an obligation to this input.";
+    let mut actions = goals
+        .iter()
+        .map(|g| {
+            (
+                "set_coverage",
+                json!({"section":g["target"],"state":"non-normative","note":note}),
             )
         })
-        .unwrap_or_else(|| {
-            "No referring document or requirement assigns an obligation to this input.".into()
-        });
-    let mut actions = goals.iter().map(|g| ("set_coverage", json!({"section":g["target"],"state":if requirement.is_some() {"covered"} else {"non-normative"},"note":note}))).collect::<Vec<_>>();
+        .collect::<Vec<_>>();
     actions.push(("done",json!({"summary":"Reconciled whole-file inputs.","goals":goals.iter().map(|g| json!({"goal":g["id"],"justification":note})).collect::<Vec<_>>()})));
     Some(
         json!({"choices":[{"message":{"role":"assistant","content":null,"tool_calls":actions.iter().enumerate().map(|(i,(tool,args))|json!({"id":format!("blob-{i}"),"type":"function","function":{"name":tool,"arguments":args.to_string()}})).collect::<Vec<_>>()}}],"usage":{"prompt_tokens":10,"completion_tokens":10,"total_tokens":20}}),

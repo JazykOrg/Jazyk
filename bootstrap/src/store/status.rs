@@ -501,7 +501,7 @@ impl Store {
     // records a pair stands on: those keep their other candidates, the commit marked
     // the partner judged, and the sweep clears them when none remains.
     // Mirrors docs/compiler/graph.md#change-records.
-    pub fn clear_resolved(&mut self, ids: &[String]) {
+    pub fn clear_resolved(&mut self, ids: &[String]) -> bool {
         let ids: Vec<String> = ids
             .iter()
             .filter(|id| {
@@ -512,21 +512,22 @@ impl Store {
             })
             .cloned()
             .collect();
-        self.clear_changes(&ids);
+        self.clear_changes(&ids)
     }
 
-    // Clear the named records. Persists at once.
-    pub fn clear_changes(&mut self, ids: &[String]) {
-        if ids.is_empty() {
-            return;
+    // Clear the named records, and say whether the store held one. Persists at once.
+    pub fn clear_changes(&mut self, ids: &[String]) -> bool {
+        let gone: std::collections::HashSet<&String> = ids.iter().collect();
+        if !self.status.changes.iter().any(|c| gone.contains(&c.id)) {
+            return false;
         }
         let _flock = FileLock::acquire(&self.out);
         if self.refuse("clear-changes").is_some() {
-            return;
+            return false;
         }
-        let gone: std::collections::HashSet<&String> = ids.iter().collect();
         self.status.changes.retain(|c| !gone.contains(&c.id));
         self.save_status();
+        true
     }
 
     // Land a batch of records, superseding older records for the same findings.

@@ -17,9 +17,7 @@ fn write_status_traced(s: &mut Store, what: &str, trace: &Trace) -> Option<Strin
 // Apply what a derivation learned to the store: records whose evidence lapsed, failed
 // entries whose subject changed again, parked entries whose target is gone.
 fn absorb_derivation(store: &mut Store, board: &Board) {
-    if !board.lapsed.is_empty() {
-        store.clear_changes(&board.lapsed);
-    }
+    store.clear_changes(&board.lapsed);
     if !board.reopened.is_empty()
         || !board.dropped_parked.is_empty()
         || !board.dropped_failed.is_empty()
@@ -545,6 +543,28 @@ impl Loop<'_> {
         next
     }
 
+    // The batch to open, with the small ones after it when its agent takes them. What a
+    // session left open comes back in the batches the board forms, so a batch that was too
+    // much for one session is smaller the next time.
+    // Mirrors docs/compiler/reconciler.md#small-batches.
+    fn join(
+        &self,
+        t: &Tally,
+        runner: &dyn crate::runner::SessionRunner,
+        store: &Store,
+        board: &Board,
+        batches: &[crate::board::Batch],
+        apart: &dyn Fn(&crate::board::Batch) -> bool,
+    ) -> Option<crate::board::Batch> {
+        let (first, others) = batches.split_first()?;
+        if !runner.joins_small(&batch_run(board, first)) {
+            return Some(first.clone());
+        }
+        let tried = |b: &crate::board::Batch| b.goals.iter().any(|g| t.attempts.contains_key(g));
+        let apart = |b: &crate::board::Batch| tried(b) || apart(b);
+        Some(board.joined(store, first, others.to_vec(), true, &apart).0)
+    }
+
     fn exhausted(&self, t: &Tally) -> bool {
         t.sessions as usize >= self.cap(t) || t.dead_endpoint >= crate::limits::ENDPOINT_BREAKER
     }
@@ -573,7 +593,14 @@ impl Loop<'_> {
 
     // Open one batch: the graph as it sees it, its trace events, and the run its
     // session gets, at the generation it starts from.
-    fn open(&self, t: &mut Tally, board: &Board, batch: &crate::board::Batch) -> ActiveBatch {
+    fn open(
+        &self,
+        t: &mut Tally,
+        runner: &dyn crate::runner::SessionRunner,
+        store: &Store,
+        board: &Board,
+        batch: &crate::board::Batch,
+    ) -> ActiveBatch {
         t.sessions += 1;
         t.opened.insert(batch.id.clone(), batch.goals.clone());
         // The graph as this batch sees it, for replays (docs/compiler/sessions.md#snapshots).
@@ -604,6 +631,14 @@ impl Loop<'_> {
             }
         }
         let generation = crate::store::read_generation(self.out);
+        let mut run = batch_run(board, batch);
+        if runner.reads_prompt() {
+            // The batch was cut from this board over this graph, so nobody derives them again.
+            let (goals, mode) = (&board.goals, &self.control.compile);
+            let block = crate::session::ProjectBlock::from_goals(store, goals, &run.goals, mode);
+            let prompt = crate::runner::render_prompt(self.proj, store, &run, block);
+            run.prompt = Some(prompt);
+        }
         // One session per batch: the runner resolves the executor, ships the
         // assembled prompt, and the serving commits under its own gates.
         ActiveBatch {
@@ -612,7 +647,7 @@ impl Loop<'_> {
                 .iter()
                 .map(|id| (id.clone(), board.records_of(id)))
                 .collect(),
-            run: batch_run(board, batch),
+            run,
             class: batch.class.name().into(),
             tier: batch.tier,
             generation,
@@ -681,6 +716,9 @@ impl Loop<'_> {
         crate::derive::record_ledger_stale(store, &crate::gen::GenSettings::resolve(proj));
         *board = self.derive(store);
         absorb_derivation(store, board);
+        // Whether a record went that a goal of this board still stands on. No goal stands on
+        // a lapsed one.
+        let mut moved = false;
         let gen_after = crate::store::read_generation(out);
         // Only the entries this session wrote (docs/compiler/graph.md#journal).
         let written = goals::read_journal_range(out, gen_before, gen_after);
@@ -723,10 +761,9 @@ impl Loop<'_> {
                     justification: Some(justification),
                     reason: None,
                 });
+                // The commit cleared them already, as a rule.
                 let ids = active.records.get(id).cloned().unwrap_or_default();
-                if !ids.is_empty() {
-                    store.clear_resolved(&ids);
-                }
+                moved |= store.clear_resolved(&ids);
                 if let Some(g) = active.run.goals.iter().find(|goal| goal.id == *id) {
                     t.resolved_changes.insert(id.clone(), g.change.clone());
                 }
@@ -773,7 +810,7 @@ impl Loop<'_> {
                 }
             }
         }
-        if !resolved_in_journal.is_empty() || !board.lapsed.is_empty() {
+        if moved {
             reload(store, out, proj);
             *board = self.derive(store);
         }
@@ -905,6 +942,7 @@ fn batch_run(board: &Board, batch: &crate::board::Batch) -> crate::runner::Batch
             .cloned()
             .collect(),
         executor: batch.executor.clone(),
+        prompt: None,
     }
 }
 
@@ -1128,7 +1166,9 @@ pub(super) async fn run_loop(
                     .extend(board.selected_open_goals().iter().map(|g| g.id.clone()));
                 // Goals parked this build take no batch; their neighbors still run.
                 board.withhold(&t.parked_ids, store, proj);
-                let Some(batch) = lp.candidates(&board, &t).into_iter().next() else {
+                let candidates = lp.candidates(&board, &t);
+                let next = lp.join(&t, runner, store, &board, &candidates, &|_| false);
+                let Some(batch) = next else {
                     // A selection widened during the last batch runs before the build
                     // ends; otherwise the selection closes and later requests queue.
                     match crate::selection::handle() {
@@ -1143,7 +1183,7 @@ pub(super) async fn run_loop(
                     lp.exhaust(&mut t, &board);
                     break;
                 }
-                active = Some(lp.open(&mut t, &board, &batch));
+                active = Some(lp.open(&mut t, runner, store, &board, &batch));
                 if let Err(reason) = persist!() {
                     suspend_reason = Some(reason);
                     break;
@@ -1211,9 +1251,15 @@ pub(super) async fn run_loop(
 // says what a session's commit swept. Mirrors docs/compiler/graph.md#the-sweep.
 fn sweep(store: &mut Store, trace: &Trace) {
     let actions = store.sweep();
-    if !actions.is_empty() {
-        trace.line("build", &format!("sweep: {}", actions.join("; ")));
+    if actions.is_empty() {
+        return;
     }
+    let (named, others) = actions.split_at(actions.len().min(crate::followups::SWEPT_LINES));
+    let more = match others.len() {
+        0 => String::new(),
+        n => format!("; and {n} more"),
+    };
+    trace.line("build", &format!("sweep: {}{more}", named.join("; ")));
 }
 
 // The deterministic tail of a build: the checks, flip detection, the verdict with its

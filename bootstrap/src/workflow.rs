@@ -1007,6 +1007,32 @@ mod tests {
             "metadata.json".into(),
             br#"{"name":"UTF-8 asset"}"#.to_vec(),
         );
+        files.insert(
+            "docs/data.md".into(),
+            b"# Data\n\nSee the [metadata](../metadata.json).\n".to_vec(),
+        );
+        // Nobody links the logo. The link to the metadata is read, and no requirement quotes
+        // it, so a session decides about that file alone.
+        let files = {
+            let fs = crate::vfs::Scope::enter(&files);
+            let project = crate::document_sets::Workspace::load(Path::new("/project"))
+                .unwrap()
+                .resolve(None)
+                .unwrap();
+            let mut store = Store::load(&project.out);
+            store.sync_docs(&crate::reconcile::parse_all(&project).0);
+            let page = store.docs.get_mut("docs/data.md").unwrap();
+            let read = crate::model::Coverage {
+                state: "non-normative".into(),
+                note: Some("A pointer to a file.".into()),
+                claimed_by: None,
+            };
+            page.coverage.insert("/data".into(), read);
+            let changes = &mut store.status.changes;
+            changes.retain(|c| c.subject != "docs/data.md#/data");
+            store.save_for_test();
+            fs.snapshot()
+        };
         let (fact_hash, test_name, criteria_file) = {
             let _fs = crate::vfs::Scope::enter(&files);
             let project = crate::document_sets::Workspace::load(Path::new("/project"))
@@ -1025,10 +1051,10 @@ mod tests {
             transport_async: Some(Arc::new(move |body| {
                 let round = observed.fetch_add(1, Ordering::Relaxed);
                 let request = serde_json::from_str(&body).unwrap();
-                if let Some(reply) = crate::input::scripted_blob_reply(&request, None) {
+                if let Some(reply) = crate::input::scripted_blob_reply(&request) {
                     return Box::pin(async move { Ok(reply.to_string()) });
                 }
-                assert_eq!(round, 2, "unexpected extra model request: {body}");
+                assert_eq!(round, 1, "unexpected extra model request: {body}");
                 let actions = [
                     ("begin_generation", json!({"entity":"ent:site"})),
                     (
@@ -1067,11 +1093,11 @@ mod tests {
             .as_str()
             .unwrap()
             .starts_with("converged"));
-        assert_eq!(result["report"]["steps"][0]["result"]["sessions"], 2);
+        assert_eq!(result["report"]["steps"][0]["result"]["sessions"], 1);
         assert_eq!(result["report"]["steps"][0]["result"]["warnings"], 0,
             "Opaque inputs compile with justified decisions rather than unsupported-format warnings");
         assert_eq!(result["report"]["steps"][1]["result"]["regenerated"], 1);
-        assert_eq!(calls.load(Ordering::Relaxed), 3);
+        assert_eq!(calls.load(Ordering::Relaxed), 2);
         assert_eq!(files["src/site.md"], b"# Site\n\nItem 1 is visible.\n");
         let _fs = crate::vfs::Scope::enter(&files);
         let ledger = gen::Ledger::load(Path::new("/project/.jazyk/ds_main"));

@@ -36,6 +36,10 @@ pub struct BatchRun {
     pub id: String,
     pub goals: Vec<Goal>,
     pub executor: Option<String>,
+    // What its session reads first, as the build loop renders it from the graph and the
+    // board it holds. Mirrors docs/compiler/sessions.md#the-prompt.
+    #[serde(skip)]
+    pub prompt: Option<String>,
 }
 
 impl BatchRun {
@@ -44,6 +48,7 @@ impl BatchRun {
             id: goal.id.clone(),
             goals: vec![goal],
             executor: None,
+            prompt: None,
         }
     }
 
@@ -97,6 +102,17 @@ pub trait SessionRunner {
     // whether the goals are resolved, which is read from the store.
     async fn run_item(&self, batch: &BatchRun, trace: &Trace) -> SessionReport;
 
+    // Whether the session of a batch opens on the prompt the build loop renders.
+    fn reads_prompt(&self) -> bool {
+        false
+    }
+
+    // Whether the agent that runs a batch takes the small ones after it along. One with a
+    // budget of rounds does not. Mirrors docs/compiler/reconciler.md#small-batches.
+    fn joins_small(&self, _batch: &BatchRun) -> bool {
+        false
+    }
+
     // The executor slot a batch's session takes (the profile's name) and how many
     // sessions of it one build runs at once, and the most any executor this runner
     // serves allows. A runner that runs sessions on the build's own thread runs one.
@@ -142,15 +158,29 @@ pub(crate) fn batch_prompt(
     out: &std::path::Path,
     batch: &BatchRun,
 ) -> String {
+    if let Some(prompt) = &batch.prompt {
+        return prompt.clone();
+    }
     let mut store = crate::store::Store::load(out);
     let (parsed, _) = crate::reconcile::parse_all(project);
     store.sync_docs(&parsed);
     let control = crate::control::Control::load(project, out);
-    let (loaded, skills) = crate::session::initial_loaded(&store, &batch.goals);
-    let mut pb = crate::session::ProjectBlock::compute(&store, &batch.goals, &control.compile)
-        .with_lint(&project.linting);
-    pb.batch = batch.id.clone();
-    let prompt = crate::session::session_prompt(&store, &batch.goals, &loaded, &skills, &pb);
+    let block = crate::session::ProjectBlock::compute(&store, &batch.goals, &control.compile);
+    render_prompt(project, &store, batch, block)
+}
+
+// The prompt over a graph and the counts of its board that a caller has at hand.
+pub(crate) fn render_prompt(
+    project: &crate::project::Project,
+    store: &crate::store::Store,
+    batch: &BatchRun,
+    block: crate::session::ProjectBlock,
+) -> String {
+    let _scope = crate::store::ReadScope::within(store);
+    let (loaded, skills) = crate::session::initial_loaded(store, &batch.goals);
+    let mut block = block.with_lint(&project.linting);
+    block.batch = batch.id.clone();
+    let prompt = crate::session::session_prompt(store, &batch.goals, &loaded, &skills, &block);
     crate::session::with_opening_contract(prompt, &batch.goals)
 }
 
@@ -423,6 +453,7 @@ mod tests {
                 ..Default::default()
             }],
             executor: None,
+            prompt: None,
         }
     }
 

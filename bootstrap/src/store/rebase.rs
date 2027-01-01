@@ -81,7 +81,7 @@ impl Store {
         let keys: BTreeSet<_> = before.keys().chain(after.keys()).cloned().collect();
         // A batch that opened in memory read documents its commit leaves out, so its base
         // differs from the store without a commit in between.
-        // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+        // Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
         let opened = commit.intake.as_ref().and_then(|i| i.opened.as_ref());
         let base = commit
             .base

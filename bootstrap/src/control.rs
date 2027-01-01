@@ -4,7 +4,7 @@
 // Mirrors docs/compiler/control-plane.md.
 use crate::project::Project;
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 fn now() -> u64 {
@@ -32,6 +32,10 @@ pub struct Control {
     // internal | agent | any: who acts on a GUI release.
     pub worker: String,
     pub released: Released,
+    // The goals that the current call names. They wait for no link level.
+    // Mirrors docs/compiler/reconciler.md#link-levels.
+    #[serde(skip)]
+    pub named: BTreeSet<String>,
 }
 
 #[derive(Serialize, Deserialize, Default, Clone, PartialEq, Eq)]
@@ -194,7 +198,7 @@ fn ask_for_all(released: &mut Released, proj: &Project) {
 
 // Approve generation from the graph as it stands. In a conversation the pending documents
 // come in with the work on them.
-// Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+// Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
 pub fn release_graph(proj: &Project, out: &Path) {
     let mut c = Control::load(proj, out);
     approve_graph(&mut c.released, crate::store::read_generation(out));

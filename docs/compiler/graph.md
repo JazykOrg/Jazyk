@@ -505,6 +505,8 @@ document on disk says something else by then.
 - Another writer can have taken the newer text into the store before the commit. The
   section then keeps that text and gets no mark, because nobody read it. The facts of the
   batch still land. A quote that no longer locates is a stale anchor like any other.
+- Each section counts for itself. Two batches can have sections of one document open, and the
+  second commit takes in its own after the first.
 - A [generate release](./control-plane.md#the-generate-release) that covered the batch when it
   opened covers its commit.
 
@@ -512,36 +514,59 @@ A commit once took over the text on disk. A sentence written while a session rea
 section then counted as read, and the graph never learned of it. A build that runs for an
 hour beside somebody who edits the documents loses sentences that way.
 
-### The documents a commit takes in
+### The sections a commit takes in
 
-Before a graph write lands, the store takes in the documents that changed: their sections, the
+Before a graph write lands, the store takes in the text that changed: the sections, the
 facts that [moved](./alignment.md#what-applies-and-what-is-proposed) with them, and the facts
-that went. A build takes in all of them when it starts. Every other write does it itself, in
+that went. A build takes in all of it when it starts. Every other write does it itself, in
 one commit, and takes in a part:
 
-- the documents it is about, i.e. the ones its goals read, its quotes come from, or it edits,
+- the sections it is about, i.e. the ones its goals read and its quotes come from,
 - the ones that state a fact it changes or deletes, because what goes along with the fact
   depends on their text,
-- and every document that exchanged a section or a fact with one of these since the last commit.
+- and every changed section that exchanged text or a fact with one of these since the last
+  commit, in the same document or in another one. E.g. the section a sentence moved to, the one
+  that a [placement](./goals/place-anchors.md) asks about, and the old place of a renamed
+  heading.
 
-A document stays out when the write only adds to one of its facts, e.g. a second source from
-another page or a criterion, and when a finding names it. A write that is about no document
-takes in none, e.g. a question, an answer in words, a triage, or a raised limit.
+Some sections cannot stand without each other, so they come in together:
 
-The others keep the text and the facts the store has of them, and their placements stay as they
-are. Their text on disk is still what everybody sees: the board, `trace`, and the graph reads of
-a conversation [align the documents in memory](./reconciler.md#goal-derivation). So the files
-that change under `.jazyk/` belong to the work, and a commit of it can be read.
+- a section with its code blocks and diagrams, because both hold the same text,
+- a new section with the headings above it that the store does not have,
+- a heading that is gone with the sections that stood under it.
+
+A section stays out when the write only adds to one of its facts, e.g. a second source from
+another page or a criterion, and when a finding names it. A write that is about no text takes
+in none, e.g. a question, an answer in words, a triage, or a raised limit. A
+[dual write](#mutations) takes in all of the document that it edits, because it stores the text
+of the file.
+
+The other sections keep the text, the mark, and the facts the store has of them, also in the
+same document, and their placements stay as they are. So a record can hold one section as it
+is now beside one as it was, and the document counts as changed until the last one came in. A
+section in which only blank space changed has nothing to read, and comes in with the first one
+of its document.
+
+The text on disk is still what everybody sees: the board, `trace`, and the graph reads of a
+conversation [align the documents in memory](./reconciler.md#goal-derivation). So the files that
+change under `.jazyk/` belong to the work, and a commit of it can be read.
 
 The rule holds for a batch of a conversation, a graph edit, a [dual write](#mutations), an edit
 in an editor, [the answer of a person](./model/diagnostic.md#answers), and what
-[`sync`](./trace.md#sync) records. Opening a batch in a conversation writes nothing. The batch
-whose commit leaves nothing to read takes in all the rest.
+[`sync`](./trace.md#sync) records. It holds for a serving of the compiler alone while that one
+keeps to [a part of the documents](../frontends/mcp.md#a-part-of-the-documents). Opening such a
+batch writes nothing. The batch whose commit leaves nothing to read takes in all the rest.
 
 An agent was once asked for the graph of one page in a project with a backlog of 1,197
 sections. Its commit had 1,139 files, among them the facts of other pages and the settled
 findings of the whole project. Another one left a question with `sync`, and the question
 deleted the facts of two other pages.
+
+A commit once took in whole documents. Two agents each wrote down a few sentences they had
+added to a long page. One commit also had 683 changed lines of sections that nobody had read,
+and deleted 21 requirements of text that somebody else had removed. The other one had 1,024
+such lines. Both agents took all of it for somebody else's files, and left their own facts out
+of the repository.
 
 ## Validation gates
 
@@ -997,9 +1022,9 @@ entries of its own (`gc` for deletions and dissolutions, `settle-diagnostics` fo
 settles below), each a generation; a sweep with nothing to do writes nothing. The
 commit's reply lists the sweep's actions, so a serving or a frontend can say what a
 commit swept. Nothing waits for the next build: the graph is honest between builds. The sweep
-of a commit that [takes in a part](#the-documents-a-commit-takes-in) covers the facts of the
-documents it is about, and leaves the others to the commit that takes them in. A write about no
-document, e.g. a question, sweeps none of them.
+of a commit that [takes in a part](#the-sections-a-commit-takes-in) covers the facts of the
+sections it is about, and leaves the others to the commit that takes them in. A write about no
+text, e.g. a question, sweeps none of them.
 
 - The sweep removes disappeared source locations unless alignment still proposes them.
   It deletes a quoted requirement and its criteria when no source location remains.

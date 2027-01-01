@@ -590,6 +590,10 @@ impl McpServer {
             }
         }
         let _selected = exact.is_none().then(|| self.enter_selection());
+        let wanted_goals = args["goals"].as_array().into_iter().flatten();
+        let wanted_goals: Vec<String> = wanted_goals
+            .filter_map(|id| Some(crate::webapi::sets::unqualify(id.as_str()?).1))
+            .collect();
         // The snapshot and the board derive from the same synced store.
         let mut opened = None;
         let super::review_scope::ReviewSnapshot {
@@ -619,11 +623,14 @@ impl McpServer {
             let committed = store.status.generation;
             let project = self.current_project();
             let (parsed, _) = crate::reconcile::parse_all(&project);
-            // In a conversation the documents wait for the commit.
+            // In a conversation the documents wait for the commit, and so they do beside a part.
             // Mirrors docs/frontends/mcp.md#what-a-commit-writes.
-            opened = conversation.then(|| store.opened(&parsed));
+            let waits = conversation || self.held_selection().is_some();
+            opened = waits.then(|| store.opened(&parsed));
             store.sync_docs_in_memory(&parsed);
-            let control = crate::control::Control::load(&project, &self.out);
+            let mut control = crate::control::Control::load(&project, &self.out);
+            let named = wanted_goals.iter().chain(&self.bridge.only);
+            control.named.extend(named.cloned());
             let board = crate::board::Board::derive(&store, &project, &control);
             super::review_scope::ReviewSnapshot {
                 pending_docs: (store.status.generation != committed).then_some((committed, parsed)),
@@ -663,14 +670,6 @@ impl McpServer {
             }
         }
         let wanted_batch = args["batch"].as_str();
-        let wanted_goals: Vec<String> = args["goals"]
-            .as_array()
-            .map(|a| {
-                a.iter()
-                    .filter_map(|x| x.as_str().map(String::from))
-                    .collect()
-            })
-            .unwrap_or_default();
         // A scoped serving takes what is left of its batch. The number of one that a build
         // gave can mean other goals on a later board, so it is never looked up there.
         // Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
@@ -1240,7 +1239,7 @@ impl McpServer {
         }
         if !waits && mandatory_ready(&board) == 0 {
             let mut s2 = store.take().unwrap_or_else(|| Store::load(&self.out));
-            if conversation {
+            if part {
                 // The last commit left alone what others changed while its batch was open.
                 let committed = s2.status.generation;
                 s2.sync_docs(&crate::reconcile::parse_all(&project).0);
@@ -1385,8 +1384,8 @@ impl McpServer {
         // trip per batch. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
         let goes_on = self.request_read(&board, asked).is_none();
         if params["arguments"]["beginNext"].as_bool() == Some(true) && goes_on {
-            // A conversation takes the documents in with its opening.
-            let known = store.filter(|_| !conversation).map(|s| (s, board.clone()));
+            // Work on a part reads the documents with its opening.
+            let known = store.filter(|_| !part).map(|s| (s, board.clone()));
             let known = known.filter(|(store, _)| self.holds_documents(store));
             let began = self.open_next(&json!({"arguments": {}}), true, known);
             if began["error"].is_null() {
@@ -1723,12 +1722,14 @@ impl McpServer {
                 .iter()
                 .filter_map(|g| crate::board::target_doc(&g.target));
             let own: BTreeSet<String> = own.collect();
-            let brought: Vec<&String> = report.took_in.difference(&own).collect();
+            let mut brought = report.took_in.documents();
+            brought.retain(|doc| !own.contains(doc));
             if !brought.is_empty() {
-                let docs = super::beside::first_names(brought.into_iter().cloned());
+                let docs = super::beside::first_names(brought.into_iter());
                 reply["tookIn"] = json!(docs);
             }
-            wrote.extend(report.took_in);
+            wrote.extend(report.took_in.sections);
+            wrote.extend(report.took_in.docs);
             wrote.extend(report.wrote);
             if let Some(from) = commit.rebased_from {
                 reply["rebasedFrom"] = json!(from);

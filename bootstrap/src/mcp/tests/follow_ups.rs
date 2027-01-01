@@ -635,8 +635,7 @@ fn a_batch_names_what_its_sweep_deleted() {
     control.save(&project.out);
     write(reader);
     let section = "docs/reader.md#/reader";
-    let goal = format!("g:reconcile-section:{section}");
-    call(&server, "begin_goals", json!({"goals": [goal]}));
+    call(&server, "begin_goals", json!({"select": ["reader.md"]}));
     let v = call(
         &server,
         "done",

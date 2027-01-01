@@ -253,6 +253,11 @@ impl McpServer {
         write: bool,
         bridge: BridgeFlags,
     ) -> McpServer {
+        let only = bridge.only.as_deref().map(crate::webapi::sets::unqualify);
+        let bridge = BridgeFlags {
+            only: only.map(|(_, id)| id),
+            ..bridge
+        };
         let generation_contract = bridge.ephemeral
             && modes.iter().any(|mode| mode == "generate")
             && bridge.only.as_deref().is_some_and(|only| {

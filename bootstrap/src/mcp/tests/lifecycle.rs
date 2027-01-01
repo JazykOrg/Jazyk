@@ -2902,13 +2902,26 @@ fn a_disjoint_changeset_rebases_onto_a_later_commit() {
     let b_goals = goals_for("docs/b.md");
     let c_goals = goals_for("docs/c.md");
     assert!(!c_goals.is_empty());
-    let blocked = call(&one, "begin_goals", json!({"goals": c_goals}));
-    assert_eq!(blocked["error"]["rule"], "named-goals-unavailable");
-    let unavailable = &blocked["error"]["unavailableGoals"][0];
-    assert_eq!(unavailable["id"].as_str(), Some(c_goals[0].as_str()));
+    // Whoever names a section waits for no level (docs/compiler/reconciler.md#link-levels).
     let board = crate::board::Board::compute(&project, &out);
-    let blocker = board.readiness[&c_goals[0]].reason().unwrap();
-    assert_eq!(unavailable["blockedBy"].as_str(), Some(blocker));
+    let waits = board.readiness[&c_goals[0]].reason().unwrap();
+    assert!(waits.contains("level 0 documents"), "{waits}");
+    let named = call(&one, "begin_goals", json!({"goals": c_goals}));
+    assert_eq!(named["goals"][0]["id"], c_goals[0].as_str(), "{named}");
+    let first = json!({"reason": "The others first."});
+    call(&one, "abandon_goals", first.clone());
+    // A serving of that goal alone opens it too, also by the name it has beside its set.
+    let full_name = crate::webapi::sets::qualify(&c_goals[0], "ds_main");
+    let bridge = BridgeFlags {
+        ephemeral: true,
+        only: Some(full_name.clone()),
+        ..Default::default()
+    };
+    let modes = vec!["compile".into()];
+    let alone = McpServer::with_bridge(project.clone(), out.clone(), modes, true, bridge);
+    let named = call(&alone, "begin_goals", json!({"goals": [full_name]}));
+    assert_eq!(named["goals"][0]["id"], c_goals[0].as_str(), "{named}");
+    call(&alone, "abandon_goals", first);
     assert!(!a_goals.is_empty() && !b_goals.is_empty());
     let split = call(
         &one,

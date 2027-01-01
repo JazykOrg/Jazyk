@@ -296,6 +296,7 @@ impl McpServer {
             }),
             finished: std::sync::Mutex::new(None),
             selection: Default::default(),
+            arguments: Default::default(),
             ledger_target: std::sync::Mutex::new(None),
             parked: std::sync::Mutex::new(BTreeMap::new()),
             ledger_seen: std::sync::Mutex::new(BTreeMap::new()),

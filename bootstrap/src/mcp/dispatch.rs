@@ -100,10 +100,9 @@ impl McpServer {
                 // its API when a name repeats.
                 if !self.bridge.reader && self.modes.iter().any(|m| m == "compile" || m == "chat") {
                     tools.retain(|t| !LIFECYCLE.contains(&t["name"].as_str().unwrap_or_default()));
-                    // A conversation can keep to a part of the documents.
                     // Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
                     let push = |tools: &mut Vec<Value>, mut tool: Value| {
-                        if self.conversational_graph_writer() {
+                        if self.takes_selection() {
                             tool["inputSchema"]["properties"]["select"] = select.clone();
                         }
                         tools.push(tool);

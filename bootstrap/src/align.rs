@@ -6,7 +6,7 @@ use crate::model::*;
 use crate::store::collapsed;
 use memchr::memmem::Finder;
 use std::cell::OnceCell;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 // The alignment thresholds, registry constants (docs/compiler/graph.md#budgets-and-thresholds).
 #[derive(Clone, Debug)]
@@ -226,12 +226,68 @@ fn dice(a: &BTreeSet<u64>, b: &BTreeSet<u64>) -> f64 {
     2.0 * a.intersection(b).count() as f64 / (a.len() + b.len()) as f64
 }
 
-// The share of `part` held by `whole`.
-fn containment(part: &BTreeSet<u64>, whole: &BTreeSet<u64>) -> f64 {
-    if part.is_empty() {
-        return 0.0;
+// Texts of a pool by the runs they hold. Nearly every pair of sections shares none, so the
+// runs of a text lead to the few it has to be compared with.
+struct Shared<'a> {
+    pool: &'a [Print],
+    at: HashMap<u64, Vec<usize>>,
+    empty: Vec<usize>,
+}
+
+impl<'a> Shared<'a> {
+    fn new(pool: &'a [Print], takes_part: impl Fn(usize) -> bool) -> Shared<'a> {
+        let mut at: HashMap<u64, Vec<usize>> = HashMap::new();
+        let mut empty = Vec::new();
+        for (i, p) in pool.iter().enumerate().filter(|(i, _)| takes_part(*i)) {
+            for run in p.shingles() {
+                at.entry(*run).or_default().push(i);
+            }
+            if p.shingles().is_empty() {
+                empty.push(i);
+            }
+        }
+        Shared { pool, at, empty }
     }
-    part.intersection(whole).count() as f64 / part.len() as f64
+
+    // How many runs of a text each other one has, without the ones that have none.
+    fn with(&self, text: &Print) -> BTreeMap<usize, usize> {
+        let mut shared = BTreeMap::new();
+        for i in (text.shingles().iter())
+            .filter_map(|run| self.at.get(run))
+            .flatten()
+        {
+            *shared.entry(*i).or_default() += 1;
+        }
+        shared
+    }
+
+    // The texts that are a part of a whole, each with the share of it that stands there.
+    fn parts(
+        &self,
+        whole: &Print,
+        counts: impl Fn(usize) -> bool,
+    ) -> Vec<(f64, usize, &'a BTreeSet<u64>)> {
+        let parts = self.with(whole).into_iter().filter(|(i, _)| counts(*i));
+        parts
+            .map(|(i, shared)| (shared as f64, i, self.pool[i].shingles()))
+            .map(|(shared, i, part)| (shared / part.len() as f64, i, part))
+            .filter(|(held, _, _)| *held >= PART_FLOOR)
+            .collect()
+    }
+
+    // How alike a text is to each other one, without the ones that are not alike at all.
+    fn alike(&self, text: &Print) -> Vec<(f64, usize)> {
+        let own = text.shingles();
+        if own.is_empty() {
+            return self.empty.iter().map(|i| (1.0, *i)).collect();
+        }
+        (self.with(text).into_iter())
+            .map(|(i, shared)| {
+                let both = own.len() + self.pool[i].shingles().len();
+                (2.0 * shared as f64 / both as f64, i)
+            })
+            .collect()
+    }
 }
 
 fn print(full: Full, sec: &Section) -> Print {
@@ -928,8 +984,8 @@ pub fn align(
     // Phase 3: fuzzy. Splits and merges first: they are one-sided containments, and
     // a half would otherwise pair with its whole as a move. Then moves, taken greedily
     // by descending Dice (git's rename rule), one to one.
-    let score = |o: &Print, n: &Print| -> f64 {
-        let mut s = dice(o.shingles(), n.shingles());
+    let score = |alike: f64, o: &Print, n: &Print| -> f64 {
+        let mut s = alike;
         if o.slug == n.slug {
             s += 0.15;
         }
@@ -964,7 +1020,8 @@ pub fn align(
         (kept, coverage)
     };
     let take_moves =
-        |old_free: &mut Vec<bool>,
+        |among: &Shared,
+         old_free: &mut Vec<bool>,
          new_free: &mut Vec<bool>,
          matched_old: &mut BTreeMap<usize, (String, Vec<usize>, f64)>| {
             let mut pairs: Vec<(f64, usize, usize)> = Vec::new();
@@ -972,12 +1029,10 @@ pub fn align(
                 if !old_free[i] {
                     continue;
                 }
-                for (j, n) in new_pool.iter().enumerate() {
-                    if !new_free[j] {
-                        continue;
-                    }
-                    let s = score(o, n);
-                    if s >= th.move_similarity {
+                // One that shares nothing stays below the threshold, whatever its place adds.
+                for (alike, j) in among.alike(o) {
+                    let s = score(alike, o, &new_pool[j]);
+                    if new_free[j] && s >= th.move_similarity {
                         pairs.push((s, i, j));
                     }
                 }
@@ -996,6 +1051,11 @@ pub fn align(
                 }
             }
         };
+    let edited: BTreeSet<usize> = (matched_old.values())
+        .filter(|(op, _, _)| op == "edited")
+        .map(|(_, js, _)| js[0])
+        .collect();
+    let among_new = Shared::new(&new_pool, |j| new_free[j] || edited.contains(&j));
     // Splits: one old section covered by two or more new sections. The old may be
     // free, or `edited` in place: the common split keeps the original heading for one
     // half and gives the rest a new one, and that half must count as a part.
@@ -1006,13 +1066,7 @@ pub fn align(
             _ => continue,
         };
         let o = &old_pool[i];
-        let parts: Vec<(f64, usize, &BTreeSet<u64>)> = new_pool
-            .iter()
-            .enumerate()
-            .filter(|(j, _)| new_free[*j] || Some(*j) == own)
-            .map(|(j, n)| (containment(n.shingles(), o.shingles()), j, n.shingles()))
-            .filter(|(c, _, _)| *c >= PART_FLOOR)
-            .collect();
+        let parts = among_new.parts(o, |j| new_free[j] || Some(j) == own);
         let (js, coverage) = assemble(o.shingles(), parts);
         if js.len() >= 2
             && coverage >= th.split_coverage
@@ -1026,19 +1080,14 @@ pub fn align(
         }
     }
     // Merges: one free new covering two or more free old sections.
+    let among_old = Shared::new(&old_pool, |i| old_free[i]);
     let mut merged_new: BTreeMap<usize, (Vec<usize>, f64)> = BTreeMap::new();
     for j in 0..new_pool.len() {
         if !new_free[j] {
             continue;
         }
         let n = &new_pool[j];
-        let parts: Vec<(f64, usize, &BTreeSet<u64>)> = old_pool
-            .iter()
-            .enumerate()
-            .filter(|(i, _)| old_free[*i])
-            .map(|(i, o)| (containment(o.shingles(), n.shingles()), i, o.shingles()))
-            .filter(|(c, _, _)| *c >= PART_FLOOR)
-            .collect();
+        let parts = among_old.parts(n, |i| old_free[i]);
         let (is, coverage) = assemble(n.shingles(), parts);
         if is.len() >= 2 && coverage >= th.split_coverage {
             new_free[j] = false;
@@ -1049,7 +1098,7 @@ pub fn align(
             merged_new.insert(j, (is, coverage));
         }
     }
-    take_moves(&mut old_free, &mut new_free, &mut matched_old);
+    take_moves(&among_new, &mut old_free, &mut new_free, &mut matched_old);
 
     // A title kept together with most of the text makes it the same section.
     let carried: BTreeMap<usize, usize> = matched_old

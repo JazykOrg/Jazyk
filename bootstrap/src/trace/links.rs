@@ -9,6 +9,7 @@ use super::world::{Doc, Part, World};
 use crate::gen::GenSettings;
 use crate::model::hash_hex;
 use crate::vfs::VPathExt;
+use memchr::memmem::Finder;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::rc::Rc;
 
@@ -358,11 +359,11 @@ impl World {
 
     // The one section of all documents a quote locates in.
     fn only_place(&self, flat: &str) -> Option<(String, Option<String>)> {
+        // Prepared once, because it looks into every section of every document.
+        let sought = Finder::new(flat);
+        let holds = |p: &&Part| sought.find(p.flat.as_bytes()).is_some();
         let mut found = self.docs.iter().flat_map(|(path, d)| {
-            d.parts
-                .iter()
-                .filter(|p| p.flat.contains(flat))
-                .map(move |p| (path.clone(), Some(p.section.clone())))
+            (d.parts.iter().filter(holds)).map(move |p| (path.clone(), Some(p.section.clone())))
         });
         match (found.next(), found.next()) {
             (Some(at), None) => Some(at),

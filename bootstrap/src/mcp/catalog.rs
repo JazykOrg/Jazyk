@@ -89,6 +89,25 @@ impl McpServer {
             .collect()
     }
 
+    // The arguments a tool of this serving takes. None for a tool it does not list now.
+    pub(super) fn arguments_of(&self, tool: &str) -> Option<BTreeSet<String>> {
+        if let Some(known) = self.arguments.lock().unwrap().get(tool) {
+            return Some(known.clone());
+        }
+        UNGATED.with(|flag| flag.set(true));
+        let listed = self.handle("tools/list", &json!({}));
+        UNGATED.with(|flag| flag.set(false));
+        let listed = listed.ok()?;
+        let names = |t: &Value| {
+            let fields = t["inputSchema"]["properties"].as_object()?;
+            let name = t["name"].as_str()?.to_string();
+            Some((name, fields.keys().cloned().collect()))
+        };
+        let mut known = self.arguments.lock().unwrap();
+        known.extend(listed["tools"].as_array()?.iter().filter_map(names));
+        known.get(tool).cloned()
+    }
+
     // Whether this serving lists a skill-gated catalog.
     // Mirrors docs/frontends/agent-workflows.md#skill-gated-tools.
     pub(crate) fn skill_gated(&self) -> bool {

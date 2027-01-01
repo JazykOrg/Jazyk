@@ -91,11 +91,36 @@ impl McpServer {
             }
             other => other,
         };
+        let reply = reply.map(|value| self.name_ignored(params, value));
         // The skill tools name every skill's tools by design: no hint there.
         if crate::agent_workflows::TOOLS.contains(&params["name"].as_str().unwrap_or_default()) {
             return reply;
         }
         reply.map(|value| self.hint_locked_tools(value))
+    }
+
+    // An argument that the tool of a call does not know changed nothing, and the reply says so.
+    // Mirrors docs/compiler/tools.md#validation-and-errors.
+    fn name_ignored(&self, params: &Value, mut reply: Value) -> Value {
+        let name = params["name"].as_str().unwrap_or_default();
+        let given = crate::tools::call_args(name, &params["arguments"]);
+        let given = given.as_object().filter(|given| !given.is_empty());
+        let Some(given) = given.filter(|_| !super::loop_tools::LOOP_TOOLS.contains(&name)) else {
+            return reply;
+        };
+        let Some(known) = self.arguments_of(name) else {
+            return reply;
+        };
+        let ignored: Vec<&String> = given.keys().filter(|key| !known.contains(*key)).collect();
+        let text = reply["content"][0]["text"].as_str();
+        let value = text.and_then(|text| serde_json::from_str::<Value>(text).ok());
+        if let (false, Some(Value::Object(mut value))) = (ignored.is_empty(), value) {
+            let ignored = json!({"given": ignored, "known": known});
+            value.insert("ignoredArguments".into(), ignored);
+            let text = serde_json::to_string_pretty(&value).unwrap_or_default();
+            reply["content"][0]["text"] = json!(text);
+        }
+        reply
     }
 
     // Whether this serving holds batches of its own. A serving of the whole project holds

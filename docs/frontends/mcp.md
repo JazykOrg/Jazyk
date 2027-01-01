@@ -944,11 +944,11 @@ commits.
 
 ### A part of the documents
 
-A request often covers one page or one change, and the project has a backlog besides. In a
-[conversation](#a-batch-in-a-conversation) `goals`, `begin_goals`, and `release_work` take
-`select`, a list of what to work on, written as in a
-[selected build](../compiler/compilation.md#selected-builds): a document, a folder, lines or a
-section of a document, or `change`. E.g. as arguments of `begin_goals`, for the text that the agent
+A request often covers one page or one change, and the project has a backlog besides. `goals`
+and `begin_goals` take `select`, a list of what to work on, in every serving that schedules
+batches itself, and so does `release_work` of a [conversation](#a-batch-in-a-conversation). It is
+written as in a [selected build](../compiler/compilation.md#selected-builds): a document, a
+folder, lines or a section of a document, or `change`. E.g. as arguments of `begin_goals`, for the text that the agent
 itself wrote or implemented and for two places in the documents:
 
 ```json
@@ -975,6 +975,9 @@ itself wrote or implemented and for two places in the documents:
   The same holds for a `change` that touched no section, e.g. after a repair of code alone. It is
   an answer and no error, because an agent asks at the end of every piece of work. What judges
   the selected text waits for the sections elsewhere, unless `goals` or `batch` name it.
+- The same holds in a serving for the compiler alone (`jazyk mcp compile`), although it takes in
+  every changed document when it opens a batch. While text outside the selection waits, its `done`
+  runs only the [checks about what the commit wrote](#what-a-commit-writes) and has no `verdict`.
 - An empty `change` can still leave text that belongs to the work, and `next` then says how to
   select it by name: text that somebody [committed before it](../compiler/trace.md#waiting-text)
   and no link covers yet, text the agent committed itself on a default branch

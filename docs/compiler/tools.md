@@ -1124,6 +1124,11 @@ supplies empty values for fields it means to omit.
   off when no other field of the call is empty. Beside another empty field it is a
   filled-in blank: the stored edges stay, and the reply's `note` says so. An empty `value`
   for the field `edges`, in `edit_fact` or in the `facts` of an option, takes them off too.
+- An argument that a tool does not know changes nothing. A serving answers the call without it,
+  and the reply names it: `ignoredArguments` has the `given` ones and the `known` ones of the
+  tool. An agent once asked a serving for its own change with an argument this serving did not
+  take, and got a batch of unrelated work without a word. The [loop tools](#loop-tools) have
+  their own rule.
 - A field also answers to the name another reply or entry gives it: `anchor` for the `id` of
   `place_anchor` and `orphan_anchor`, as in `alignmentProposals`, and `coverage` for the
   `state` of `set_coverage`, as in [an entry for a section](#an-entry-for-a-section). When

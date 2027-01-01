@@ -289,7 +289,7 @@ impl McpServer {
     // batches the scheduler would form, and the verdict with its counts when nothing
     // is open. Mirrors docs/frontends/mcp.md#compilation-over-mcp.
     pub(super) fn goals_answer(&self, args: &Value) -> Value {
-        if self.conversational_graph_writer() {
+        if self.takes_selection() {
             if let Err(refused) = self.hold_selection(args) {
                 return refused;
             }
@@ -584,7 +584,7 @@ impl McpServer {
             }
         }
         let conversation = self.conversational_graph_writer();
-        if conversation && exact.is_none() {
+        if self.takes_selection() && exact.is_none() {
             if let Err(refused) = self.hold_selection(args) {
                 return refused;
             }
@@ -651,7 +651,8 @@ impl McpServer {
         // A change that left nothing to read needs no batch, and what judges the graph is
         // other work. Mirrors docs/frontends/mcp.md#what-a-commit-writes.
         let named = |key: &str| !args[key].is_null();
-        if conversation && review.is_none() && !named("batch") && !named("goals") {
+        let part = conversation || board.selected;
+        if part && review.is_none() && !named("batch") && !named("goals") {
             if let Some(reply) = self.take_in(&board) {
                 return reply;
             }
@@ -1202,7 +1203,8 @@ impl McpServer {
         };
         // While other changed sections wait for a reader, the rest of the project keeps the
         // state it has. Mirrors docs/frontends/mcp.md#what-a-commit-writes.
-        let reads_on = |b: &crate::board::Board| conversation && !b.waiting_to_read().is_empty();
+        let part = conversation || self.held_selection().is_some();
+        let reads_on = |b: &crate::board::Board| part && !b.waiting_to_read().is_empty();
         let project = self.current_project();
         let next_board = || {
             let _phase = crate::sys::CheckpointTrace::phase("next_board");

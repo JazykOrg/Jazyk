@@ -76,6 +76,9 @@ pub struct McpServer {
     // returned: the version a write_document literal edit applies to without
     // baseHash. Mirrors docs/compiler/tools.md#conversational-document-writes.
     doc_hashes: std::sync::Mutex<std::collections::BTreeMap<String, String>>,
+    // The arguments of the tools this serving listed, for a call that gives another one.
+    // Mirrors docs/compiler/tools.md#validation-and-errors.
+    arguments: std::sync::Mutex<BTreeMap<String, BTreeSet<String>>>,
     // The workflow skills this serving's agent read: their tools join a
     // skill-gated catalog. Mirrors docs/frontends/agent-workflows.md#skill-gated-tools.
     skills: std::sync::Mutex<std::collections::BTreeSet<String>>,

@@ -13,6 +13,10 @@ use std::io::{BufRead, Write};
 use std::path::PathBuf;
 use std::sync::Arc;
 
+// The toolsets of `all`: what an agent working a whole project needs. `benchmark` and
+// `graph` stay out. Mirrors docs/frontends/mcp.md#toolsets.
+pub const ALL: &[&str] = &["compile", "generate", "verify", "decompile", "chat"];
+
 pub struct McpServer {
     children: std::sync::Mutex<BTreeMap<String, McpServer>>,
     project: crate::project::Project,
@@ -427,7 +431,7 @@ fn compile_interruption(value: &Value) -> Option<String> {
 const AWAIT_CAP_SECS: u64 = 3600;
 
 // The prefix of the JSON-RPC error for a tool the serving does not serve.
-const UNKNOWN_TOOL: &str = "unknown or disabled tool";
+pub(crate) const UNKNOWN_TOOL: &str = "unknown or disabled tool";
 
 // The MCP protocol versions the serving speaks, oldest first.
 const PROTOCOL_VERSIONS: [&str; 4] = ["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"];

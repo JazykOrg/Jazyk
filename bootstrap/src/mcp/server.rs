@@ -311,6 +311,12 @@ impl McpServer {
         }
     }
 
+    // The program that calls, for a serving that no `initialize` names one to.
+    pub(crate) fn named(self, client: &str) -> McpServer {
+        *self.client.lock().unwrap() = Some(client.into());
+        self
+    }
+
     pub(super) fn start_transcript(&mut self) {
         self.trace = crate::session::Trace::stderr(crate::session::TraceLevel::Quiet)
             .with_transcript(&self.out, "mcp");

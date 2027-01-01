@@ -166,7 +166,8 @@ Commits serialize publication. Later commits merge fields and report overwrites
   lifetime of a `jazyk compile`/`gen`/`test` run.
 - `open/<work-id>/`: persisted graph changesets, retained on expiry.
 - `open/<task>~<worker>.yaml`: short-lived ledger and build visibility entries.
-  They carry no staged mutations and may be swept on expiry.
+  They carry no staged mutations and may be swept on expiry. The entry of a batch moves to
+  the worker that [resumes or adopts](../frontends/mcp.md#recoverable-changesets) it.
 - The registry is information, never a lock. The board reports `openBy` per goal (the
   workers with it open) so an agent can choose other work and avoid paying twice for
   the same goal. Nothing filters or refuses on it.

@@ -361,6 +361,8 @@ impl McpServer {
             }
         }
         let sequence = r.sequence;
+        let before = r.identity["workerId"].as_str().unwrap_or_default();
+        let before = before.to_string();
         r.identity["reason"] = args["reason"].clone();
         if name == "discard_open_work" {
             r.state = "discarded".into();
@@ -375,15 +377,19 @@ impl McpServer {
             let mut token = [0u8; 24];
             getrandom::fill(&mut token).map_err(|e| e.to_string())?;
             r.receipt.owner = token.iter().map(|b| format!("{b:02x}")).collect::<String>();
-            r.identity["workerId"] = json!(self.worker_id());
             r.identity["clientName"] = json!(self.client.lock().unwrap().clone());
         }
+        r.identity["workerId"] = json!(self.worker_id());
         r.last_activity = crate::sys::now_unix();
         r.expires_at = r.last_activity + crate::limits::OPEN_WORK_TTL_SECS;
         let mut batch = self.batch_of(&r)?;
         batch.work = Some(r.receipt.clone());
         self.put_batch(&mut r, &batch)?;
         work::save(&self.out, &mut r, Some(sequence))?;
+        // The board shows who has the batch open now.
+        // Mirrors docs/compiler/control-plane.md#workers-and-open-work.
+        crate::control::release_lease(&self.out, &r.batch, &before);
+        crate::control::claim_goals(&self.out, &r.batch, &self.worker_id(), &r.goals).ok();
         self.work_heartbeat(&mut batch);
         self.take_work(id);
         if let Some(old) = self.open.lock().unwrap().replace(batch) {

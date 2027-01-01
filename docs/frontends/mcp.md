@@ -19,7 +19,9 @@ document.
 `jazyk mcp <toolsets>` serves the [tool registry](../compiler/tools.md) over stdio as an
 MCP server: line-delimited JSON-RPC per the Model Context Protocol. It dispatches the
 same tool implementations the compiler's own [sessions](../compiler/sessions.md) use.
-There is one registry, not a second API beside it.
+There is one registry, not a second API beside it. A serving belongs to one project folder.
+In another one, e.g. a second worktree, [`jazyk call`](./cli.md#jazyk-call) calls the same
+tools from a shell.
 
 The serving has two audiences: an agent that connects on its own (the standalone
 loops below), and an [ACP session](./acp.md) that gets the serving injected per

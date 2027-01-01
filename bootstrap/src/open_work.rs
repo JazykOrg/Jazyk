@@ -566,7 +566,7 @@ fn lease_ran_out(work_dir: &Path) -> bool {
 }
 
 // The changesets that have a folder here, in order.
-fn ids(out: &Path) -> Result<Vec<String>, String> {
+pub(crate) fn ids(out: &Path) -> Result<Vec<String>, String> {
     let mut ids = Vec::new();
     if !crate::vfs::exists(&dir(out)) {
         return Ok(ids);

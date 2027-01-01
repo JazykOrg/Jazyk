@@ -55,6 +55,39 @@ fn a_statement_the_batch_deletes_leaves_its_section_free() {
     t.dispatch("set_coverage", &mark).unwrap();
 }
 
+// A reply says what changed in the loaded set since the last one, and how much stands.
+// Mirrors docs/compiler/context.md#rendering.
+#[test]
+fn a_reply_lists_only_the_lines_of_the_loaded_set_that_changed() {
+    let mut t = session();
+    let graph = &mut t.snapshot_mut().graph;
+    for name in ["Shelf", "Till", "Door"] {
+        let id = format!("ent:{}", name.to_lowercase());
+        graph.entities.insert(id, plain(name));
+    }
+    t.dispatch("load", &json!({"target": "ent:shelf"})).unwrap();
+    let mut load = |id: &str| {
+        let v = t.dispatch("load", &json!({"target": id})).unwrap();
+        v["status"].as_str().unwrap().to_string()
+    };
+    let status = load("ent:till");
+    assert!(status.starts_with("## Loaded ("), "{status}");
+    assert!(
+        status.contains("- ent:till ") && !status.contains("- ent:shelf "),
+        "{status}"
+    );
+    assert!(
+        status.contains("1 more as before; graph_status renders them"),
+        "{status}"
+    );
+    // The opening of a batch is a rendering too.
+    t.loaded_shown();
+    let note = json!({"id": "ent:door", "definition": "A Door opens."});
+    let v = t.dispatch("update_entity", &note).unwrap();
+    let status = v["status"].as_str().unwrap();
+    assert!(!status.contains("ent:till"), "{status}");
+}
+
 // The listing renders the committed snapshot; a line a staged mutation touches
 // says so (docs/compiler/context.md#the-loaded-set).
 #[test]

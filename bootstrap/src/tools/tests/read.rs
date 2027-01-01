@@ -41,6 +41,62 @@ fn get_entity_sees_the_sessions_staged_entities() {
     assert_eq!(v["definition"], "a person who buys things");
 }
 
+// An entity that many statements name answers in pages, and words bring the closest first.
+// Mirrors docs/compiler/tools.md#read-tools.
+#[test]
+fn a_large_entity_comes_in_pages_and_by_words() {
+    let mut t = session();
+    let quote = "The Shopping Cart holds items a Customer intends to buy.";
+    let graph = &mut t.snapshot_mut().graph;
+    for n in 0..70 {
+        let text = format!("The Customer sees shelf {n:02}.");
+        let mut stated = quoted_req(&text, &["ent:customer"], quote);
+        if n >= 65 {
+            stated.statement = format!("The Customer pays order {n} with a saved card.");
+            stated.sources[0].section = "/shop/payment".into();
+        }
+        graph.requirements.insert(format!("req:{n:02}"), stated);
+    }
+    let customer = graph.entities.get_mut("ent:customer").unwrap();
+    customer.mentions = (["First", "Second", "Third"].iter())
+        .map(|nth| SourceRef {
+            doc: "shop.md".into(),
+            section: "/shop/cart".into(),
+            quote: format!("{nth} mention of a shop."),
+        })
+        .collect();
+    let mut read = |args: Value| t.dispatch("get_entity", &args).unwrap();
+    let ids = |v: &Value| -> Vec<String> {
+        let listed = v["requirements"].as_array().unwrap().iter();
+        listed.map(|r| r["id"].as_str().unwrap().into()).collect()
+    };
+
+    let v = read(json!({"id": "ent:customer"}));
+    assert_eq!((ids(&v).len(), ids(&v)[0].as_str()), (30, "req:00"), "{v}");
+    assert_eq!(v["requirementCount"], 70);
+    assert_eq!(
+        (&v["truncated"], &v["nextOffset"]),
+        (&json!(true), &json!(30))
+    );
+    assert_eq!(v["mentionCount"], 3);
+    assert_eq!(v["mentions"].as_array().unwrap().len(), 3);
+    let v = read(json!({"id": "ent:customer", "offset": 60}));
+    assert_eq!((ids(&v).len(), ids(&v)[0].as_str()), (10, "req:60"), "{v}");
+    assert_eq!(v["requirementCount"], 70);
+    assert!(v.get("truncated").is_none(), "{v}");
+
+    // A long list leaves out what says none of the words, and a short one only puts it last.
+    // The path of the section counts too.
+    let v = read(json!({"id": "ent:customer", "query": "saved cards, second time"}));
+    assert_eq!(ids(&v), ["req:65", "req:66", "req:67", "req:68", "req:69"]);
+    let first = v["mentions"][0]["quote"].as_str().unwrap();
+    assert_eq!(first, "Second mention of a shop.", "{v}");
+    assert_eq!(v["mentions"].as_array().unwrap().len(), 3, "{v}");
+    assert!(v.get("truncated").is_none(), "{v}");
+    let v = read(json!({"id": "ent:customer", "query": "payment"}));
+    assert_eq!(ids(&v).len(), 5, "{v}");
+}
+
 // An agent in a conversation asks for every name of a section at once. What missed is
 // answered once, with all the names there are. Mirrors docs/compiler/tools.md#read-tools.
 #[test]
@@ -54,10 +110,12 @@ fn a_search_for_several_names_lists_the_graph_once() {
             .entities
             .insert(format!("ent:part-{n:02}"), plain(&name));
     }
-    // A session of a build reads one answer for each name.
-    let v = t.dispatch("search", &ask).unwrap();
-    assert_eq!(v["results"][2]["entities"].as_array().unwrap().len(), 25);
-    assert!(v.get("entities").is_none(), "{v}");
+    // A session of a build gets a part of the names, for each call that misses one.
+    for _ in 0..2 {
+        let v = t.dispatch("search", &ask).unwrap();
+        assert_eq!(v["results"][2], json!({"query": "decks", "hits": []}));
+        assert_eq!(v["entities"].as_array().unwrap().len(), 25, "{v}");
+    }
 
     t.conversation = true;
     let v = t.dispatch("search", &ask).unwrap();
@@ -261,13 +319,18 @@ fn view_search_miss_includes_staged_titles_once_and_bounds_inventory() {
         )
         .unwrap();
     for row in result["results"].as_array().unwrap() {
-        assert_eq!(row["viewCount"], 27);
-        assert_eq!(row["views"].as_array().unwrap().len(), 25);
-        assert_eq!(row["views"][0], "view:class/00 (Renamed diagram)");
-        assert_eq!(row["views"][2], "view:class/01-new (Staged diagram)");
-        assert!(row["next"].as_str().unwrap().contains("Refine the query"));
-        assert!(!row.to_string().contains("ent:customer"));
+        assert_eq!(row["hits"], json!([]));
+        assert!(row.get("views").is_none(), "{row}");
     }
+    assert_eq!(result["viewCount"], 27);
+    assert_eq!(result["views"].as_array().unwrap().len(), 25);
+    assert_eq!(result["views"][0], "view:class/00 (Renamed diagram)");
+    assert_eq!(result["views"][2], "view:class/01-new (Staged diagram)");
+    assert!(result["next"]
+        .as_str()
+        .unwrap()
+        .contains("Refine the query"));
+    assert!(!result.to_string().contains("ent:customer"));
     let unlisted = t
         .dispatch("search", &json!({"query": "Diagram 25", "kind": "view"}))
         .unwrap();

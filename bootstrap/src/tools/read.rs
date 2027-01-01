@@ -1,5 +1,42 @@
 use super::*;
 
+// One list of an entity's reply: the entries from an offset up to the limit, and how long the
+// list is. Words put the entries whose text says most of them first, and a list that is longer
+// than a page leaves out what says none of them.
+// Mirrors docs/compiler/tools.md#read-tools.
+fn page(
+    mut entries: Vec<(String, Value)>,
+    query: Option<&str>,
+    offset: usize,
+) -> (Vec<Value>, usize) {
+    const LIMIT: usize = crate::limits::ENTITY_ENTRIES;
+    let mut order: Vec<usize> = (0..entries.len()).collect();
+    if let Some(query) = query {
+        let texts: Vec<String> = (entries.iter_mut())
+            .map(|(text, _)| std::mem::take(text))
+            .collect();
+        let (closest, say_it) = crate::trace::closest_first(query, &texts);
+        order = closest;
+        if order.len() > LIMIT {
+            order.truncate(say_it);
+        }
+    }
+    let shown = order.iter().skip(offset).take(LIMIT);
+    let shown = shown.map(|n| entries[*n].1.take()).collect();
+    (shown, order.len())
+}
+
+// One group of a relationship. What many requirements state names a few of them.
+fn contribution(group: &crate::model::Contribution) -> Value {
+    const LIMIT: usize = crate::limits::RELATIONSHIP_REQUIREMENTS;
+    let mut shown = json!(group);
+    if group.requirements.len() > LIMIT {
+        shown["requirements"] = json!(group.requirements[..LIMIT]);
+        shown["requirementCount"] = json!(group.requirements.len());
+    }
+    shown
+}
+
 impl ToolSession {
     // Search across the snapshot plus this turn's staged creates.
     pub(super) fn search_all(&self, query: &str) -> Vec<(String, String, String)> {
@@ -412,15 +449,15 @@ impl ToolSession {
                 // under the repeated-call guard, never one per name.
                 let mut r = self.dispatch_inner("search", &one)?;
                 let hit = r["hits"].as_array().is_some_and(|hits| !hits.is_empty());
-                if !hit && (self.conversation || self.open()) {
+                if !hit {
                     missed.push(q);
                     r = json!({"hits": []});
                 }
                 r["query"] = json!(q);
                 results.push(r);
             }
-            // In a conversation the names of the graph come once for all that missed, so what
-            // the single queries said about them does not count.
+            // The names of the graph come once for all that missed, so what the single
+            // queries said about them does not count.
             self.names_told.set(told);
             let once = match missed.join("`, `") {
                 names if names.is_empty() => Value::Null,
@@ -601,31 +638,66 @@ impl ToolSession {
             (e.attributes).retain(|a| !remove_attributes.contains(&a.name));
         }
         let e = &e;
-        let reqs: Vec<Value> = self
-            .snapshot
-            .requirements_referencing(&rid)
+        let query = Self::opt_str(args, "query");
+        let offset = args["offset"].as_u64().unwrap_or(0) as usize;
+        let graph = &self.snapshot.graph;
+        let stated = self.snapshot.requirements_referencing(&rid);
+        let stated = stated
             .iter()
-            .filter_map(|r| {
-                self.snapshot
-                    .graph
-                    .requirements
-                    .get(r)
-                    .map(|req| json!({"id": r, "statement": req.statement}))
-            })
-            .collect();
-        let rels: Vec<Value> = self
-            .snapshot
-            .graph
-            .relationships
-            .iter()
+            .filter_map(|id| graph.requirements.get(id).map(|r| (id, r)))
+            .map(|(id, r)| {
+                let places = r
+                    .sources
+                    .iter()
+                    .map(|s| format!(" {}#{}", s.doc, s.section));
+                let text = r.statement.clone() + &places.collect::<String>();
+                (text, json!({"id": id, "statement": r.statement}))
+            });
+        let mentioned = e.mentions.iter().map(|m| {
+            let text = format!("{} {}#{}", m.quote, m.doc, m.section);
+            (
+                text,
+                json!({"doc": m.doc, "section": m.section, "quote": m.quote}),
+            )
+        });
+        let related = (graph.relationships.iter())
             .filter(|(_, rel)| rel.members.contains(&rid))
-            .map(|(id, rel)| json!({"id": id, "type": rel.strongest(), "members": rel.members, "contributions": rel.contributions}))
-            .collect();
+            .map(|(id, rel)| {
+                let groups: Vec<Value> = rel.contributions.iter().map(contribution).collect();
+                let relationship = json!({"id": id, "type": rel.strongest(),
+                    "members": rel.members, "contributions": groups});
+                (String::new(), relationship)
+            });
+        let lists = [
+            (
+                "requirement",
+                page(stated.collect(), query.as_deref(), offset),
+            ),
+            (
+                "mention",
+                page(mentioned.collect(), query.as_deref(), offset),
+            ),
+            ("relationship", page(related.collect(), None, offset)),
+        ];
         let mut v = json!({
             "id": rid, "name": e.name, "definition": e.definition, "aliases": e.aliases,
-            "mentions": e.mentions.iter().map(|m| json!({"doc": m.doc, "section": m.section, "quote": m.quote})).collect::<Vec<_>>(),
-            "requirements": reqs, "relationships": rels
         });
+        let next = offset + crate::limits::ENTITY_ENTRIES;
+        let goes_on = lists.iter().any(|(_, (_, total))| *total > next);
+        for (one, (entries, total)) in lists {
+            v[format!("{one}s")] = json!(entries);
+            if goes_on || offset > 0 {
+                v[format!("{one}Count")] = json!(total);
+            }
+        }
+        if goes_on {
+            v["truncated"] = json!(true);
+            v["nextOffset"] = json!(next);
+        }
+        let machine = format!("sm:{}", crate::ids::entity_slug(&rid));
+        if let Some(machine) = graph.state_machines.get(&machine) {
+            v["stateMachine"] = json!(machine);
+        }
         // The default scope is noise; showing it reads as a value someone set.
         if e.scope != "public" {
             v["scope"] = json!(e.scope);

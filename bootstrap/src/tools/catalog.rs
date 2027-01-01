@@ -116,7 +116,10 @@ pub fn catalog() -> Vec<ToolDef> {
         ToolDef {
             name: "get_entity",
             description: include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-catalog/one-entity-ent-with-its-definition-mentions-4fbad.md")),
-            parameters: obj(json!({"id": {"type": "string"}}), &["id"]),
+            parameters: obj(
+                json!({"id": {"type": "string"}, "query": {"type": "string"}, "offset": {"type": "integer", "minimum": 0}}),
+                &["id"],
+            ),
         },
         ToolDef {
             name: "get_view",

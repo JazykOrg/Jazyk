@@ -499,13 +499,21 @@ impl ToolSession {
             + "\n"
     }
 
+    // The opening of the batch showed the set as it is now.
+    pub fn loaded_shown(&self) {
+        self.last_condensed.replace(self.condensed_listing());
+    }
+
+    fn condensed_listing(&self) -> String {
+        self.with_staged_notes(self.loaded.render_condensed(self.skills.rendered_chars()))
+    }
+
     pub(super) fn condensed_status(&self) -> String {
-        // The listing only when it changed; twenty-six updates echoing the same two
-        // thousand characters was repetition. Mirrors docs/compiler/context.md#the-loaded-set.
-        let full =
-            self.with_staged_notes(self.loaded.render_condensed(self.skills.rendered_chars()));
-        let mut last = self.last_condensed.borrow_mut();
-        if *last == full {
+        // Only the lines that changed: twenty-six updates echoing the same two thousand
+        // characters was repetition. Mirrors docs/compiler/context.md#rendering.
+        let listing = self.condensed_listing();
+        let last = self.last_condensed.replace(listing.clone());
+        if last == listing {
             return format!(
                 "## Loaded: unchanged ({} items, {} of {} chars; skills {} besides, uncounted; graph_status renders it in full)",
                 self.loaded.items.len(),
@@ -514,8 +522,24 @@ impl ToolSession {
                 crate::context::fmt_k(self.skills.rendered_chars())
             );
         }
-        *last = full.clone();
-        full
+        let known: BTreeSet<&str> = last.lines().skip(1).collect();
+        let mut lines = listing.lines();
+        let mut shown = lines.next().unwrap_or_default().to_string() + "\n";
+        let mut same = 0;
+        for line in lines {
+            if known.contains(line) {
+                same += 1;
+            } else {
+                shown.push_str(line);
+                shown.push('\n');
+            }
+        }
+        if same > 0 {
+            shown.push_str(&format!(
+                "{same} more as before; graph_status renders them\n"
+            ));
+        }
+        shown
     }
 
     // Past the high-water mark, load and expand are refused with the unload

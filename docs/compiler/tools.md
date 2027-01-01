@@ -68,10 +68,10 @@ loaded set as a stub.
   a conversation an entity miss leaves the inventory out and points at
   [`trace`](./trace.md#trace-tool), which searches the documents too. In a
   [batch of a conversation](../frontends/mcp.md#a-batch-in-a-conversation) the inventory names
-  up to 200 entities. In both, a call with `queries` says all this once, beside `results`,
+  up to 200 entities. A call with `queries` says all this once, beside `results`,
   for the names that missed. An agent once got the same 25 of 69 names for every name it had
   asked about, and listed the files of the graph to see the others. A later miss in the same
-  batch leaves the names out and says so, because the agent has them.
+  batch of a conversation leaves the names out and says so, because the agent has them.
   View misses return `viewCount`, `views`, and a `next` line guiding `get_view` with
   a listed id, or reading entities and requirements directly with `get_entity` or
   `load`. A view miss never suggests creating an entity. When the view inventory is
@@ -83,11 +83,18 @@ loaded set as a stub.
   way a reader opens a file to see what it is about. The body is capped at 400 lines and
   16 KiB from `line` (default `1`); when more remains the reply carries `truncated:
   true`, `totalLines`, and `nextLine`. A single longer line returns a UTF-8-safe prefix.
-- `get_entity({id})`: one entity with its definition, stereotype, parent, children,
-  attributes, mentions, requirements, relationships, and its derived state machine
+- `get_entity({id, query?, offset?})`: one entity with its definition, stereotype, parent,
+  children, attributes, mentions, requirements, relationships, and its derived state machine
   when one exists; `parent`, `stereotype`, `attributes`, and `children` appear only
   when set, so a review can tell an absent parent from an unknown one.
   The lookup sees the session's own staged entities, same as `search`.
+  The mentions, the requirements, and the relationships list up to 30 entries each from
+  `offset` (default `0`). A cut list makes the reply carry `truncated: true`, `nextOffset`, and
+  the length of each list (`requirementCount`, `mentionCount`, `relationshipCount`). `query`
+  takes words. The requirements and the mentions that say most of them come first, in their text
+  or in the path of their section. A list longer than 30 leaves out what says none of them. In a
+  large project one entity had 1,175 requirements. Its reply was larger than the agent could
+  take, so the agent searched a file that held it, with the words that `query` takes.
 - `get_view({id})`: one view with its members in order, its exclusions, query, and
   collapse list, the relationships among its members as the rendering draws them
   (`{a, b, type, cardinality?, count?}`, lifted where a member is hidden or
@@ -1488,8 +1495,9 @@ records derived provenance with the area's sources and reasoning.
 
 ## Open work tools
 
-`open_work({node?, goal?, state?, cursor?, limit?})` lists persisted work, and names the
-records it cannot read under `damaged`.
+`open_work({node?, goal?, state?, cursor?, limit?})` lists persisted work, the latest activity
+first. An entry names up to 5 of its goals and 5 of its targets, and says how many there are
+(`goalCount`, `targetCount`). `damaged` names the records that it cannot read.
 `read_open_work({id})` returns its manifest and staged mutations.
 `adopt_open_work({id, expectedEpoch, reason})` transfers expired work explicitly.
 `discard_open_work({id, expectedEpoch, reason})` discards own or expired work. A damaged

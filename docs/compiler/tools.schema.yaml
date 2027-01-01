@@ -98,6 +98,9 @@ definitions:
         items: {type: integer, minimum: 0}
     additionalProperties: false
   openWorkSummary:
+    description: >-
+      One open changeset. goalCount and targetCount say how long a list is that an entry of
+      open_work cuts
     type: object
     required: [workId, epoch, identity, batch, goals, snapshotGeneration, createdAt, lastActivity, heartbeatAt, expiresAt, state, targets]
     properties:
@@ -107,6 +110,7 @@ definitions:
       identity: {type: object}
       batch: {type: string}
       goals: {type: array, items: {type: string}}
+      goalCount: {type: integer, minimum: 0}
       snapshotGeneration: {type: integer, minimum: 0}
       createdAt: {type: integer, minimum: 0}
       lastActivity: {type: integer, minimum: 0}
@@ -114,6 +118,7 @@ definitions:
       expiresAt: {type: integer, minimum: 0}
       state: {type: string, enum: [open, expired, committed, discarded]}
       targets: {type: array, items: {type: string}, uniqueItems: true}
+      targetCount: {type: integer, minimum: 0}
     additionalProperties: false
   openWorkWarning:
     type: object
@@ -336,13 +341,20 @@ definitions:
         description: The first body line returned; the body is capped at 400 lines and 16 KiB
     additionalProperties: false
   getEntityRequest:
-    description: Request payload of get_entity
+    description: >-
+      Request payload of get_entity. query takes words that order the requirements and the
+      mentions; offset is the entry each list starts at
     type: object
     required:
       - id
     properties:
       id:
         type: string
+      query:
+        type: string
+      offset:
+        type: integer
+        minimum: 0
     additionalProperties: false
   getViewRequest:
     description: Request payload of get_view

@@ -613,14 +613,21 @@ pub fn list(out: &Path) -> Result<Vec<Record>, String> {
     ids(out)?.iter().map(|id| read(out, id)).collect()
 }
 
-/// The changesets that can be read, and why the others cannot, by ID.
+/// The changesets that can be read, and why the others cannot, by ID. Only with `old_too` it
+/// opens the ones that nobody can hold any more.
 /// Mirrors docs/frontends/mcp.md#recoverable-changesets.
-pub(crate) fn readable(out: &Path) -> Result<(Vec<Record>, Vec<(String, String)>), String> {
+pub(crate) fn readable(
+    out: &Path,
+    old_too: bool,
+) -> Result<(Vec<Record>, Vec<(String, String)>), String> {
     let (mut records, mut damaged) = (Vec::new(), Vec::new());
     if keeps_one_record() {
         return Ok((list(out)?, damaged));
     }
     for id in ids(out)? {
+        if !old_too && lease_ran_out(&dir(out).join(&id)) {
+            continue;
+        }
         match read(out, &id) {
             Ok(record) => records.push(record),
             Err(why) => damaged.push((id, why)),

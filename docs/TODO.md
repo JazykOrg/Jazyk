@@ -593,6 +593,9 @@ What got in the way, and is repaired:
   commit also took in what others had changed on the same long page: about a thousand lines of
   its record, and 21 deleted requirements. Both agents took these for somebody else's files. A
   commit now takes in [the sections it is about](./compiler/graph.md#the-sections-a-commit-takes-in).
+- Replies that grow with a project. `get_entity` answered with every requirement of an
+  entity, up to 1.36 million characters, and agents searched the reply in a file. It answers
+  [in pages](./compiler/tools.md#read-tools) now.
 
 Left open:
 
@@ -601,8 +604,6 @@ Left open:
 - [ ] A [dual write](./compiler/graph.md#mutations) takes in the whole document that it edits.
 - [ ] Two branches that each add a section to one page leave two sections with one `order` after
   a merge. The lines that Jazyk names in that page are off until its text changes again.
-- [ ] `get_entity` answers with every requirement of an entity. The largest answer had 1.36
-  million characters, and a client writes such a reply to a file.
 - [ ] The opening of a compile serving stands just under its inline limit. A longer contract
   or skill turns the skills into pointers, which costs a round. A new hint there has to take
   the place of another one.

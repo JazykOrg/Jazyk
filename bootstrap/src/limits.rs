@@ -186,6 +186,16 @@ pub const SMALL_BATCH_CHARS: usize = 24_000;
 // sentences there. Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
 pub const READ_ALONG_SENTENCES: usize = 5;
 
+// What one reply of `get_entity` lists of the requirements, the mentions, and the
+// relationships of an entity, and the requirements it names behind one relationship.
+// Mirrors docs/compiler/tools.md#read-tools.
+pub const ENTITY_ENTRIES: usize = 30;
+pub const RELATIONSHIP_REQUIREMENTS: usize = 8;
+
+// What one entry of `open_work` names of its goals, and of its targets.
+// Mirrors docs/compiler/tools.md#open-work-tools.
+pub const OPEN_WORK_NAMES: usize = 5;
+
 // What the journal keeps of the justification of a resolved goal.
 // Mirrors docs/compiler/tools.md#goal-tools.
 pub const JUSTIFICATION_CHARS: usize = 600;
